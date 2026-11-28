@@ -29,7 +29,9 @@ def test_catalog_profile_is_not_applied_by_filename(tmp_path):
     source = resolve_dataset('YTT')
     external = tmp_path/source.name
     shutil.copyfile(source, external)
-    assert dataset_record(source)['audit'] == 'audits/YTT/provenance.json'
+    assert dataset_record(source)['audit'] == 'audits/YTT/second-review/provenance.json'
+    previous = ROOT/'data/eruptions/YTT_tephra.csv'
+    assert dataset_record(previous)['audit'] == 'audits/YTT/provenance.json'
     assert dataset_record(external) is None
 
 
@@ -73,3 +75,9 @@ def test_review_membership_cannot_drift_from_selection_rules(tmp_path):
         writer.writeheader(); writer.writerows(rows)
     with pytest.raises(ValueError, match='Review/selection disagreement'):
         verify_inputs(tmp_path)
+
+
+def test_second_review_preserves_all_localities_and_replays_reported_bounds():
+    from benchmarks.ytt_second_review import verify_second_review
+
+    assert verify_second_review() == (257, 109, 343)

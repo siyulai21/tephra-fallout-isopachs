@@ -1,10 +1,14 @@
-# YTT reviewed thickness inputs
+# YTT thickness audits
 
-The principal dataset contains **46 measured-thickness records**: the original 43 accepted observations, two qualified Maninjau primary beds, and **U1445B at 8 cm**. All 88 records were screened against the inherited audit. New primary-source checks focused on U1445B/U1448B and their IODP descriptions; this is not a claim that all cited original papers were independently re-audited.
+The [second field review](second-review/README.md) registers 109 quantitative observations and accounts for 257 evidence records. The selection below documents the edition used by the published model results.
+
+## Earlier 46-measurement input
+
+The previously fitted dataset contains **46 measured-thickness records**: the original 43 accepted observations, two qualified Maninjau primary beds, and **U1445B at 8 cm**. All 88 records were screened against the inherited audit. New primary-source checks focused on U1445B/U1448B and their IODP descriptions; this is not a claim that all cited original papers were independently re-audited.
 
 The [original workbook](YTT_thickness_audit.xlsx) remains byte-for-byte unchanged. The [selection manifest](selection_manifest.csv) preserves all 17 source columns, including original blank `fit_cm` cells, and adds effective coordinates and model-row mappings. [Selection rules](selection_rules.json) contain the explicit overrides. [Record review](record_review.csv) gives a decision, reason, evidence scope and remaining action for every record.
 
-| Current case | Records | Purpose |
+| Historical case | Records | Purpose |
 |---|---:|---|
 | [Principal](../../eruptions/YTT_tephra.csv) | 46 | Accepted observations, including Maninjau and U1445B |
 | [Without Maninjau](sensitivity/without_maninjau.csv) | 44 | Tests approximate-position primary beds; retains U1445B |

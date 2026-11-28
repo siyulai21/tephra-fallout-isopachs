@@ -2,6 +2,7 @@
 import argparse
 
 from .ytt_inputs import prepare_inputs, verify_inputs
+from .ytt_second_review import verify_second_review
 
 
 def main(argv=None):
@@ -12,6 +13,9 @@ def main(argv=None):
         prepare_inputs()
     result = verify_inputs()
     print(f"Verified {result['audit_records']} YTT source rows and {len(result['cases'])} reviewed selections.")
+
+    reviewed, accepted, entries = verify_second_review()
+    print(f"Verified {reviewed} field records, {accepted} principal sites and {entries} source-table entries.")
 
 
 if __name__ == "__main__":
