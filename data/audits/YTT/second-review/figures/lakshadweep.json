@@ -1,0 +1,163 @@
+{
+  "source": "Jayaprakash et al. (2009), p. 1671, Fig. 3. X positions of labelled longitude ticks and Y positions of labelled latitude ticks are combined to reconstruct graticule intersections. Thicknesses are printed in Figs. 1–2.",
+  "url": "https://www.currentscience.ac.in/Volumes/97/11/1670.pdf",
+  "source_pdf_sha256": "34a60db4d0cdb78cd2612f36346b993474200c46ff75ecb5414f43c0b3f39d10",
+  "pdf_page_1based": 2,
+  "render_dpi": 150,
+  "original_page_pixels": [
+    1240,
+    1754
+  ],
+  "origin": "top left of rendered PDF page; x right, y down",
+  "source_crop_xyxy": [
+    638,
+    1073,
+    1141,
+    1547
+  ],
+  "source_crop_sha256": "4938edeb6f7d1014725f8d4f7e7661200b5e4a5b27520ddac87e8eb0272ce942",
+  "transform": "[x, y, 1] @ coefficients gives [longitude, latitude] in degrees",
+  "coefficients": [
+    [
+      0.003717461844770926,
+      -3.087996498644044e-08
+    ],
+    [
+      6.960930654689644e-08,
+      -0.0037241855690472517
+    ],
+    [
+      67.3006629441187,
+      18.282625683068357
+    ]
+  ],
+  "controls": [
+    {
+      "label": "west, north",
+      "pixel": [
+        726,
+        1195
+      ],
+      "lon": 70,
+      "lat": 13.833333333333334,
+      "residual_km": 0.132,
+      "leave_one_out_km": 0.437
+    },
+    {
+      "label": "east, north",
+      "pixel": [
+        995,
+        1195
+      ],
+      "lon": 71,
+      "lat": 13.833333333333334,
+      "residual_km": 0.133,
+      "leave_one_out_km": 0.439
+    },
+    {
+      "label": "west, south",
+      "pixel": [
+        726,
+        1374
+      ],
+      "lon": 70,
+      "lat": 13.166666666666666,
+      "residual_km": 0.127,
+      "leave_one_out_km": 0.427
+    },
+    {
+      "label": "east, south",
+      "pixel": [
+        995,
+        1374
+      ],
+      "lon": 71,
+      "lat": 13.166666666666666,
+      "residual_km": 0.128,
+      "leave_one_out_km": 0.43
+    },
+    {
+      "label": "central intersection",
+      "pixel": [
+        861,
+        1283
+      ],
+      "lon": 70.5,
+      "lat": 13.5,
+      "residual_km": 0.52,
+      "leave_one_out_km": 0.65
+    }
+  ],
+  "sites": [
+    {
+      "id": "L01",
+      "label": "1",
+      "page_pixel": [
+        861,
+        1195
+      ],
+      "longitude": 70.5015,
+      "latitude": 13.8322
+    },
+    {
+      "id": "L02",
+      "label": "2",
+      "page_pixel": [
+        799,
+        1196
+      ],
+      "longitude": 70.271,
+      "latitude": 13.8285
+    },
+    {
+      "id": "L03",
+      "label": "3",
+      "page_pixel": [
+        799,
+        1282
+      ],
+      "longitude": 70.271,
+      "latitude": 13.5082
+    },
+    {
+      "id": "L04",
+      "label": "4",
+      "page_pixel": [
+        927,
+        1283
+      ],
+      "longitude": 70.7468,
+      "latitude": 13.5045
+    },
+    {
+      "id": "L05",
+      "label": "5",
+      "page_pixel": [
+        994,
+        1374
+      ],
+      "longitude": 70.9959,
+      "latitude": 13.1656
+    },
+    {
+      "id": "L06",
+      "label": "6",
+      "page_pixel": [
+        862,
+        1372
+      ],
+      "longitude": 70.5052,
+      "latitude": 13.173
+    },
+    {
+      "id": "L07",
+      "label": "7",
+      "page_pixel": [
+        796,
+        1371
+      ],
+      "longitude": 70.2599,
+      "latitude": 13.1767
+    }
+  ]
+}

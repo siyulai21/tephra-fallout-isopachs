@@ -14,7 +14,7 @@ LEDGERS = {
     "minoan": "Minoan/selection_manifest.csv",
     "pinatubo-1991-layer-c": "Pinatubo-1991/reaudit/localities.csv",
     "sakurajima-satsuma": "Sakurajima-Satsuma/selection.csv",
-    "ytt": "YTT/selection_manifest.csv",
+    "ytt": "YTT/second-review/sites.csv",
 }
 PINATUBO_SOURCES = {
     "P2": "Paladio-Melosantos et al., Table 2",
@@ -58,7 +58,7 @@ def provenance_reader(slug):
     elif slug == "minoan":
         keyed = lookup(rows, "combined_csv_row")
     elif slug == "ytt":
-        keyed = lookup(rows, "principal_csv_row")
+        keyed = lookup(rows, "record_id")
     elif slug == "sakurajima-satsuma":
         keyed = lookup(rows, "evidence_id", accepted="accepted_csv_row")
     elif slug in {"b-tm", "ilopango-tbj", "pinatubo-1991-layer-c"}:
@@ -82,10 +82,9 @@ def provenance_reader(slug):
             if row["reference"]:
                 source += f' (workbook cites {row["reference"]})'
         elif slug == "ytt":
-            row = keyed[str(number)]
-            check_position(raw, row, "effective_latitude", "effective_longitude")
-            identity = identity or row["record_id"]
-            source = source or row["reference"] or row["origin"]
+            row = keyed[identity]
+            check_position(raw, row, "latitude", "longitude")
+            source = source or row["source"]
         elif slug == "b-tm":
             source = source or keyed[identity]["source"]
         elif slug == "ilopango-tbj":

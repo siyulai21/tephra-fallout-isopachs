@@ -57,7 +57,7 @@ def released_edition(record):
     if record.get("published_methods") != []:
         return record
     for previous in reversed(record.get("previous_inputs", [])):
-        if previous.get("release_receipt"):
+        if previous.get("release_receipt") or previous.get("matched_results"):
             return dataset_record(data_directory() / previous["file"])
     return record
 
