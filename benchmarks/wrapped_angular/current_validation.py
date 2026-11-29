@@ -328,21 +328,8 @@ def publish(work):
     block.to_csv(OUT / "geographic-blocks.csv", index=False)
     case.to_csv(OUT / "geographic-eruptions.csv", index=False)
     case.groupby("family")[numeric].mean().to_csv(OUT / "geographic-summary.csv")
-    checks = pd.read_csv(ROOT / "current-control-checks.csv")
-    now = pd.DataFrame(
-        [{"slug": "ytt", "fold": r["fold"], "passed": r["passed"]} for r in details]
-    )
-    valid = (
-        pd.concat([checks[checks.slug != "ytt"], now])
-        .groupby(["slug", "fold"])
-        .passed.all()
-    )
-    comparable = block.merge(valid[valid].rename("passed"), on=["slug", "fold"])
-    peers = (
-        comparable.groupby(["slug", "family"])[numeric].mean().groupby("family").mean()
-    )
-    peers["common_geographic_blocks"] = int(valid.sum())
-    peers.to_csv(OUT / "geographic-common-passed.csv")
+    sensitivity = without_toba_warnings(block, details, numeric)
+    sensitivity.to_csv(OUT / "geographic-toba-warning-sensitivity.csv")
     pivot = case.pivot(index="slug", columns="family", values="nll")
     rng = np.random.default_rng(43951)
     boot = rng.integers(0, len(pivot), (20000, len(pivot)))
@@ -361,6 +348,19 @@ def publish(work):
             )
         )
     pd.DataFrame(diffs).to_csv(OUT / "geographic-differences.csv", index=False)
+
+
+def without_toba_warnings(block, fits, numeric):
+    """Keep the other eight editions intact and remove the same warned Toba folds for all methods."""
+    warnings = {r["fold"] for r in fits if not r["passed"]}
+    eligible = block[~(block.slug.eq("ytt") & block.fold.isin(warnings))]
+    geographic_blocks = eligible[["slug", "fold"]].drop_duplicates()
+    assert len(geographic_blocks) == 36 - len(warnings)
+    result = (
+        eligible.groupby(["slug", "family"])[numeric].mean().groupby("family").mean()
+    )
+    result["remaining_geographic_blocks"] = len(geographic_blocks)
+    return result
 
 
 def verify_current_controls(record, events):
@@ -427,6 +427,14 @@ def verify_current_controls(record, events):
         native_summary.loc[published.index, ["nll", "coverage95"]],
         published[["nll", "coverage95"]],
         rtol=1e-9,
+    )
+    retained = pd.read_csv(OUT / "geographic-toba-warning-sensitivity.csv").set_index(
+        "family"
+    )
+    current_blocks = pd.read_csv(OUT / "geographic-blocks.csv")
+    sensitivity = without_toba_warnings(current_blocks, summary, ["nll", "coverage95"])
+    np.testing.assert_allclose(
+        retained.loc[sensitivity.index, sensitivity.columns], sensitivity, rtol=1e-9
     )
 
 
