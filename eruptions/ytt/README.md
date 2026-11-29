@@ -4,6 +4,8 @@ The November 2026 field audit accepts **109 observations** from 257 reviewed sit
 
 The new input includes at least 250 cm of fall at Haranggaol, new southern marine cores and site-specific archive bounds. The due-north sector still has no quantitative locality. The input audit gives the geographic effects of omitting or weakening the more conditional readings. [Field ledger](../../data/audits/YTT/second-review/sites.csv) · [Geographic coverage](../../data/audits/YTT/second-review/sensitivity-coverage.csv)
 
+The Lake Malawi central core (T063) contributes a conditional **≤0.1 cm** limit. The calibration uses wet-weight glass counts and a measured comparison bed in the same core. [T063 counts, assumptions and weaker limits](../../data/audits/YTT/second-review/malawi-profile.md)
+
 ## Published results for the preceding 46-measurement input
 
 All model results below were calculated on the 46-site edition. Its regional observation hull covers 17,719,965 km². The northern sector had no accepted site and contributed about 32% of the nested median-map volume in the published sector calculation. [Fitted 46-site input](../../data/eruptions/YTT_tephra.csv) · [Evidence by sector](results/nested-isopachs/footprints/sector-volumes.csv) · [Immutable result edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/49aaaa448ec2e9ab8f017873a4aba62190ce71fa/eruptions/ytt/results)

@@ -14,7 +14,7 @@
   "cases": {
     "principal": {
       "file": "data/eruptions/YTT_second_review.csv",
-      "sha256": "51d9e33a1c9beace853b8cad682f125a24ccbca86bb06c840e9b38fd88fd86e6",
+      "sha256": "3baeb40090a69c5b2b91994237f6164e24808389ffed6e81a27ae69535489f37",
       "n_measurements": 71,
       "n_lower_limits": 3,
       "n_upper_limits": 19,
@@ -24,7 +24,7 @@
   },
   "fitting_table": {
     "file": "data/eruptions/YTT_second_review_minimum_fit.csv",
-    "sha256": "eda4e1c6aac4a300ac755d1c1f5d023a0fd351ab2f08be4f1c3f519d5b001751",
+    "sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
     "reported_minima_fit_as_points": 3
   },
   "principal_limits": [
@@ -72,9 +72,9 @@
     },
     {
       "evidence_id": "T063",
-      "interpreted_upper_cm": 2.0,
-      "source_observation": "Lane et al. Fig. 2: sharp 1 cm onset/peak at 28.10 m; main influx is exhausted after 2 cm. Finely laminated anoxic sediments, undisturbed microfabric, no macroscopic ash or SEM bed. Use the 2 cm main-influx host as a deliberately loose local bulk upper under retention.",
-      "handling": "~3,500 shards/g peak. No universal invisibility threshold; the 1 cm peak bin alone would omit the tail. Conditional ceiling on local preserved bulk fallout. Requires retention of the primary inventory within the logged host, negligible lateral loss and comparable deposited/preserved volume. Omit in the weaker-transfer case."
+      "interpreted_upper_cm": 0.1,
+      "source_observation": "Sharp basal influx in laminated diatomaceous mud at 28.08–28.10 mblf. Chorn Appendices A and B give 5,954.51 shard·cm/g wet in the fine scan and 6,182.11 including four flanking screens. The separate ~1 mm M151 bed at 29.22 mblf supplies the local wet-count calibration.",
+      "handling": "Equal count response gives 0.38 or 0.60 mm with the extended inventory and the two M151 scans. The 1 mm ceiling requires at least 60.3% of the coarse reference response (38.0% of the fine response, rounded). Pumice versus platy glass, missing fines, capture, wet host density and compaction affect the transfer. See malawi-profile.md for the response threshold, the weaker cases and the measured-component calculation."
     },
     {
       "evidence_id": "N007",
@@ -240,9 +240,23 @@
     "figures/piston-core-survey-source.png": "25baeac7511f34ff28dd63824307c1104b387ba3c86d2b54edaaca764a4e370b",
     "figures/piston-core-survey.json": "36915a90ec4d41a8b5595b67f106c6f6b0517e7b3abcef7013a476df4fdfff37",
     "geographic-context.csv": "45ee061b24410cf0b55b2cbf2bba39735630cb1a64994cc28f363ddc56fb5720",
-    "sensitivity-cases.csv": "bc62d1f88b993a62523cda58e4c5e38e44f7d14a60b6f2e5d3b41de6c6ef9831",
-    "sensitivity-coverage.csv": "e84119a5e892837e89bc16d2aa9002d44a74ecb3f88ad62541af3f82d617bad5",
-    "sites.csv": "03587837cdaa39c874cc1881e4f1fecd2f49a21fcf7ad30d86f8f59e33d314e6",
-    "source-search.csv": "a6b3be69c5dedf49b62c4d06e78407e773fc0a486e160503c9b3736a90d4f809"
+    "malawi-chorn-counts.csv": "040d428f44ba15087b2251997053d33972154915e8412bf5feae2be69c4f5c59",
+    "malawi-profile.md": "e6304eb6bd4f44a1bf7f0e5406da07c716d0367250e48f9012408c721974dc44",
+    "malawi-yost-core-1c.csv": "b071aa90354b73206230687a0c46d0b8053ff5b032ba9af2625a5c47f4f72bf4",
+    "sensitivity-cases.csv": "49c88bdab6d421493001a3480510a726436f596a5fad69521b39c1aec7b8226e",
+    "sensitivity-coverage.csv": "d1aebfcabed3669525b9a95f9733e98bce0168190c4f57f3daaffc01e82dd25f",
+    "sites.csv": "e3fb460262c1f05f3ec4551b2a87113d6446f22f6a1bf8987c813de003442690",
+    "source-search.csv": "403c6d4913185a543d5dde561136f5eeec6f8b47aeae7b5e924c7c90242191a6"
+  },
+  "last_revised": "2026-11-29",
+  "malawi_profile_review": {
+    "evidence_id": "T063",
+    "prior_revision": "7d077cb8c6e1f5d03668248c77e04834358b96dd",
+    "prior_reported_sha256": "51d9e33a1c9beace853b8cad682f125a24ccbca86bb06c840e9b38fd88fd86e6",
+    "prior_fitting_sha256": "eda4e1c6aac4a300ac755d1c1f5d023a0fd351ab2f08be4f1c3f519d5b001751",
+    "prior_upper_cm": 2,
+    "decision": "malawi-profile.md",
+    "wet_counts": "malawi-chorn-counts.csv",
+    "dry_counts": "malawi-yost-core-1c.csv"
   }
 }
