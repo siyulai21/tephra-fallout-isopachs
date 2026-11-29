@@ -1,0 +1,75 @@
+{
+  "family": "spherical-mixture",
+  "input_sha256": "eda4e1c6aac4a300ac755d1c1f5d023a0fd351ab2f08be4f1c3f519d5b001751",
+  "posterior_sha256": "1d88f1933684b40a3c01c60af12d279b35c2a4a017118bca4791a0e2649ef00d",
+  "median_grid_sha256": "b6fb6b3a73fb0e99ef714856eb45285db6bb0c5446378fe1103cac6c115e5ee5",
+  "source_packet": "spherical/posteriors/baseline/attempt-2.npz",
+  "full_map_integral_km3": 1265.1452501200677,
+  "coarse_map_integral_km3": 1264.2670293838378,
+  "levels_cm": [
+    2,
+    8,
+    16,
+    32
+  ],
+  "areas_km2": [
+    15040427.696216065,
+    4582823.366844319,
+    641647.2081361887,
+    101092.72013693672
+  ],
+  "coarse_areas_km2": [
+    15017833.113736771,
+    4577020.826079331,
+    642044.7539371346,
+    101307.92537179367
+  ],
+  "checks": {
+    "calibration": {
+      "states": [
+        "broad",
+        "resolved"
+      ],
+      "weights": [
+        0.7725688877198859,
+        0.227431112280114
+      ],
+      "donors": [
+        "mazama",
+        "tambora",
+        "aso-4",
+        "b-tm",
+        "minoan",
+        "ilopango-tbj",
+        "sakurajima-satsuma",
+        "pinatubo-1991-layer-c"
+      ],
+      "eligible_folds": 26
+    },
+    "posterior_refinement": [
+      {
+        "draws_per_chain": 64,
+        "p95_log10_change": null
+      },
+      {
+        "draws_per_chain": 128,
+        "p95_log10_change": 0.10742864613154363
+      },
+      {
+        "draws_per_chain": 256,
+        "p95_log10_change": 0.055914223635687606
+      },
+      {
+        "draws_per_chain": 512,
+        "p95_log10_change": 0.037553756664039456
+      },
+      {
+        "draws_per_chain": 1024,
+        "p95_log10_change": 0.021199373847011756
+      }
+    ],
+    "sampling_passed": true,
+    "p95_log10_tolerance": 0.035,
+    "map_draws_passed": true
+  }
+}

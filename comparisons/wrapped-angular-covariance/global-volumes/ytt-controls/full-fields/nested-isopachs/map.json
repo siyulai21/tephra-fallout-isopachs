@@ -1,0 +1,96 @@
+{
+  "family": "nested-isopachs",
+  "input_sha256": "eda4e1c6aac4a300ac755d1c1f5d023a0fd351ab2f08be4f1c3f519d5b001751",
+  "posterior_sha256": "b8159a161b7dc6786668c53b367171266ab7288f94e8710ef4aef26ca5f3cbe9",
+  "median_grid_sha256": "4f7e8d40e0eec5d74839f5838d7070c62141c0de959d72584eff0f130536a79b",
+  "source_packet": "nested/ytt/refinement/full.npz",
+  "full_map_integral_km3": 1819.5769129106454,
+  "coarse_map_integral_km3": 1819.0421233757816,
+  "levels_cm": [
+    2,
+    8,
+    16,
+    32
+  ],
+  "areas_km2": [
+    21802379.577037465,
+    4468603.282586545,
+    773795.1970241457,
+    146672.4694123065
+  ],
+  "coarse_areas_km2": [
+    21784909.999139927,
+    4465613.068576048,
+    774260.0420709923,
+    147031.0451538011
+  ],
+  "checks": {
+    "population_and_map_checks": {
+      "identity": {
+        "input_sha256": "eda4e1c6aac4a300ac755d1c1f5d023a0fd351ab2f08be4f1c3f519d5b001751",
+        "posterior_sha256": "b8159a161b7dc6786668c53b367171266ab7288f94e8710ef4aef26ca5f3cbe9",
+        "diagnostic_sha256": "8aefffbb83a4ed0f3349a20ce0d7ca89408d6f7936fd434a8e1a80dc4168957c"
+      },
+      "checks": [
+        {
+          "draws": 1024,
+          "median_map_km3": 1832.8934542144964,
+          "quartile_map_km3": [
+            1267.017916670291,
+            1832.8934542144964,
+            2498.914241072146
+          ],
+          "relative_change": null,
+          "quartile_relative_change": null,
+          "p95_abs_log10_change_visible": null,
+          "quartile_p95_abs_log10_change_visible": null,
+          "passed": false
+        },
+        {
+          "draws": 2048,
+          "median_map_km3": 1828.2293261246361,
+          "quartile_map_km3": [
+            1271.5540893567081,
+            1828.2293261246361,
+            2499.4447338361088
+          ],
+          "relative_change": 0.002544680422713941,
+          "quartile_relative_change": [
+            0.0035801961651324987,
+            0.002544680422713941,
+            0.00021228930358763165
+          ],
+          "p95_abs_log10_change_visible": 0.028918265001624744,
+          "quartile_p95_abs_log10_change_visible": [
+            0.04244423237641792,
+            0.028918265001624744,
+            0.02216061746868934
+          ],
+          "passed": false
+        },
+        {
+          "draws": 4096,
+          "median_map_km3": 1818.4708051771695,
+          "quartile_map_km3": [
+            1255.516508768643,
+            1818.4708051771695,
+            2494.8403397143893
+          ],
+          "relative_change": 0.005337689756980346,
+          "quartile_relative_change": [
+            0.012612582289895924,
+            0.005337689756980346,
+            0.001842166805846035
+          ],
+          "p95_abs_log10_change_visible": 0.019147577660735403,
+          "quartile_p95_abs_log10_change_visible": [
+            0.03287716742380898,
+            0.019147577660735403,
+            0.02183286103571236
+          ],
+          "passed": true
+        }
+      ]
+    }
+  }
+}

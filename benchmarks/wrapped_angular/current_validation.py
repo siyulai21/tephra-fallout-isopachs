@@ -25,7 +25,9 @@ from src.empirical_isopach.models.mass_mixture.bearings.field import (
     phases,
     selected,
 )
-from src.empirical_isopach.models.directional.multiscale.validation import observations_digest
+from src.empirical_isopach.models.directional.multiscale.validation import (
+    observations_digest,
+)
 
 ROOT = Path("comparisons/wrapped-angular-covariance")
 OUT = ROOT / "global-volumes"
@@ -43,7 +45,14 @@ def sphere_draws(folder, train, test, meta, fold):
     assert digest(dep) == fit["posterior_sha256"]
     train = train.canonical()
     checksum = sha256()
-    for v in (train.xy, train.log_value, train.log_sd, train.censored, train.lower_censored, train.row_ids):
+    for v in (
+        train.xy,
+        train.log_value,
+        train.log_sd,
+        train.censored,
+        train.lower_censored,
+        train.row_ids,
+    ):
         checksum.update(np.asarray(v).tobytes())
     if train.interval.any():
         checksum.update(train.interval_log_upper.tobytes())
@@ -52,11 +61,18 @@ def sphere_draws(folder, train, test, meta, fold):
     with np.load(dep) as f:
         draws, _, shape = selected(dict(f), 256)
     field = ExtentFields(
-        "spherical-mixture", BearingField(draws, BearingSupport(train, lat), phases(shape)), train, lat
+        "spherical-mixture",
+        BearingField(draws, BearingSupport(train, lat), phases(shape)),
+        train,
+        lat,
     )
     raw = pd.DataFrame(
         dict(
-            design="geographic", fold=fold, row_id=test.row_ids, exact=~test.censored, **scores(field, test)
+            design="geographic",
+            fold=fold,
+            row_id=test.row_ids,
+            exact=~test.censored,
+            **scores(field, test),
         )
     )
     result, _ = predictive_summary(
@@ -80,7 +96,11 @@ def prepare_spherical(work):
         frame, posterior, records, passed = sphere_draws(folder, tr, te, meta, fold)
         dest = work / "spherical-scored" / f"fold-{fold}"
         dest.mkdir(parents=True, exist_ok=True)
-        frame.to_csv(dest / "heldout.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+        frame.to_csv(
+            dest / "heldout.csv.gz",
+            index=False,
+            compression={"method": "gzip", "mtime": 0},
+        )
         receipt = dict(
             input_sha256=meta["input_sha256"],
             train=tr.row_ids.tolist(),
@@ -102,7 +122,12 @@ def nested_partition(work, fold):
     key = f"fold-{fold}"
     roots = [work / f"nested-part-{fold}" / "ytt", work / "nested" / "ytt"]
     for base in roots:
-        for dst in (base, base / "refinement", base / "refinement-24576", base / "rejuvenation"):
+        for dst in (
+            base,
+            base / "refinement",
+            base / "refinement-24576",
+            base / "rejuvenation",
+        ):
             path = dst / (key + ".json")
             if path.is_file():
                 rec = json.loads(path.read_text())
@@ -135,7 +160,9 @@ def publish(work):
         block = pd.DataFrame(
             dict(
                 row_id=t.index,
-                kind=np.where(point, "point", np.where(data.interval[ids], "interval", "upper")),
+                kind=np.where(
+                    point, "point", np.where(data.interval[ids], "interval", "upper")
+                ),
                 nll=nll,
                 cdf=t.cdf.to_numpy(),
                 coverage50=np.where(point, t.cdf.between(0.25, 0.75), np.nan),
@@ -165,7 +192,8 @@ def publish(work):
                 path = root / "fit.json"
                 r = json.loads(path.read_text())
                 assert (
-                    r["train_row_ids"] == tr.row_ids.tolist() and r["test_row_ids"] == te.row_ids.tolist()
+                    r["train_row_ids"] == tr.row_ids.tolist()
+                    and r["test_row_ids"] == te.row_ids.tolist()
                 )
                 assert r["training_identity"] == observations_digest(tr) and r[
                     "test_identity"
@@ -181,21 +209,31 @@ def publish(work):
             elif family == "nested-isopachs":
                 base, path, r = nested_partition(work, fold)
                 assert (
-                    r["identity"]["input_sha256"] == key and r["identity"]["train"] == tr.row_ids.tolist()
+                    r["identity"]["input_sha256"] == key
+                    and r["identity"]["train"] == tr.row_ids.tolist()
                 )
                 assert r["identity"]["test"] == te.row_ids.tolist()
                 frame = pd.DataFrame(r["heldout"])
                 dep = path.with_suffix(".npz")
                 assert digest(dep) == r["posterior_sha256"]
                 passed = r["numerics"]["passed"]
-                receipts = []
                 for f in sorted(base.rglob(f"fold-{fold}.json")):
                     dest = out / "attempts" / f.relative_to(base)
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(f, dest)
+                    for checkpoint in json.loads(f.read_text()).get("checkpoints", []):
+                        if "packet" not in checkpoint:
+                            continue
+                        raw = f.parent / checkpoint["packet"]
+                        assert digest(raw) == checkpoint["posterior_sha256"]
+                        retained = dest.parent / checkpoint["packet"]
+                        retained.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(raw, retained)
                 receipts = [path]
             else:
-                folder = work / "spherical" / "posteriors" / "validation" / f"fold-{fold}"
+                folder = (
+                    work / "spherical" / "posteriors" / "validation" / f"fold-{fold}"
+                )
                 scored = work / "spherical-scored" / f"fold-{fold}"
                 proof = json.loads((scored / "scoring.json").read_text())
                 assert (
@@ -208,6 +246,14 @@ def publish(work):
                     digest(dep) == proof["posterior_sha256"]
                     and digest(scored / "heldout.csv.gz") == proof["heldout_sha256"]
                 )
+                for name in proof["attempts"]:
+                    archive = folder / Path(name).with_suffix(".npz")
+                    assert (
+                        digest(archive)
+                        == json.loads((folder / name).read_text())["posterior_sha256"]
+                    )
+                    if archive != dep:
+                        shutil.copyfile(archive, out / archive.name)
                 frame = pd.read_csv(scored / "heldout.csv.gz")
                 passed = proof["passed"]
                 receipts = [
@@ -237,17 +283,42 @@ def publish(work):
                     },
                 )
             )
+    artifact_list = json.loads((work / "spherical/artifacts.json").read_text())
+    assert {a["name"] for a in artifact_list} == {
+        f"posterior-ytt-fold-{k}" for k in range(4)
+    }
+    assert all(
+        a["workflow_run"]["head_sha"] == "7d077cb8c6e1f5d03668248c77e04834358b96dd"
+        for a in artifact_list
+    )
+    (OUT / "ytt-controls/spherical-mixture/workflow-artifacts.json").write_text(
+        json.dumps(artifact_list, indent=2) + "\n"
+    )
     all_new = pd.concat(tables)
     all_new.to_csv(
-        OUT / "ytt-matched-events.csv.gz", index=False, compression={"method": "gzip", "mtime": 0}
+        OUT / "ytt-matched-events.csv.gz",
+        index=False,
+        compression={"method": "gzip", "mtime": 0},
     )
-    (OUT / "ytt-controls" / "folds.json").write_text(json.dumps(details, indent=2) + "\n")
+    (OUT / "ytt-controls" / "folds.json").write_text(
+        json.dumps(details, indent=2) + "\n"
+    )
     previous = old[
         (old.slug != "ytt")
-        & old.family.isin([FAMILY, "directional", "spherical-mixture", "nested-isopachs"])
+        & old.family.isin(
+            [FAMILY, "directional", "spherical-mixture", "nested-isopachs"]
+        )
     ]
     both = pd.concat([previous, all_new])
-    numeric = ["nll", "coverage50", "coverage95", "point_nll", "bound_nll", "outside_nll", "local_nll"]
+    numeric = [
+        "nll",
+        "coverage50",
+        "coverage95",
+        "point_nll",
+        "bound_nll",
+        "outside_nll",
+        "local_nll",
+    ]
     block = (
         both[both.design == "geographic"]
         .groupby(["slug", "family", "fold"], as_index=False)[numeric]
@@ -257,6 +328,21 @@ def publish(work):
     block.to_csv(OUT / "geographic-blocks.csv", index=False)
     case.to_csv(OUT / "geographic-eruptions.csv", index=False)
     case.groupby("family")[numeric].mean().to_csv(OUT / "geographic-summary.csv")
+    checks = pd.read_csv(ROOT / "current-control-checks.csv")
+    now = pd.DataFrame(
+        [{"slug": "ytt", "fold": r["fold"], "passed": r["passed"]} for r in details]
+    )
+    valid = (
+        pd.concat([checks[checks.slug != "ytt"], now])
+        .groupby(["slug", "fold"])
+        .passed.all()
+    )
+    comparable = block.merge(valid[valid].rename("passed"), on=["slug", "fold"])
+    peers = (
+        comparable.groupby(["slug", "family"])[numeric].mean().groupby("family").mean()
+    )
+    peers["common_geographic_blocks"] = int(valid.sum())
+    peers.to_csv(OUT / "geographic-common-passed.csv")
     pivot = case.pivot(index="slug", columns="family", values="nll")
     rng = np.random.default_rng(43951)
     boot = rng.integers(0, len(pivot), (20000, len(pivot)))
@@ -278,11 +364,19 @@ def publish(work):
 
 
 def verify_current_controls(record, events):
+    from .ytt_controls_map import verify_fields
+
     summary = json.loads((OUT / "ytt-controls/folds.json").read_text())
     data, meta = audited_data(record["path"])
-    folds = {i: (tr, te) for i, tr, te in partitions(data, meta, record["path"], "geographic")}
+    verify_fields(meta["input_sha256"])
+    folds = {
+        i: (tr, te)
+        for i, tr, te in partitions(data, meta, record["path"], "geographic")
+    }
     assert {(r["family"], r["fold"]) for r in summary} == {
-        (family, n) for family in ("directional", "nested-isopachs", "spherical-mixture") for n in folds
+        (family, n)
+        for family in ("directional", "nested-isopachs", "spherical-mixture")
+        for n in folds
     }
     for run in summary:
         family, n = run["family"], run["fold"]
@@ -291,7 +385,9 @@ def verify_current_controls(record, events):
         assert all(digest(parent / k) == v for k, v in run["files"].items())
         assert digest(parent / "posterior.npz") == run["posterior_sha256"]
         tr, te = folds[n]
-        assert run["train"] == tr.row_ids.tolist() and run["test"] == te.row_ids.tolist()
+        assert (
+            run["train"] == tr.row_ids.tolist() and run["test"] == te.row_ids.tolist()
+        )
         if family == "nested-isopachs":
             native = json.loads((parent / f"fold-{n}.json").read_text())
             assert native["posterior_sha256"] == run["posterior_sha256"]
@@ -299,11 +395,18 @@ def verify_current_controls(record, events):
             logp = saved.log_score
             cdf = saved.cdf
         else:
-            saved = pd.read_csv(parent / ("scores.csv.gz" if family == "directional" else "heldout.csv.gz"))
+            saved = pd.read_csv(
+                parent
+                / ("scores.csv.gz" if family == "directional" else "heldout.csv.gz")
+            )
             logp = saved.principal_log_score
             cdf = saved.principal_cdf
         block = (
-            events[(events.family == family) & (events.design == "geographic") & (events.fold == n)]
+            events[
+                (events.family == family)
+                & (events.design == "geographic")
+                & (events.fold == n)
+            ]
             .set_index("row_id")
             .loc[saved.row_id]
         )
@@ -316,7 +419,9 @@ def verify_current_controls(record, events):
         .groupby(["family", "slug", "fold"])[["nll", "coverage95"]]
         .mean()
     )
-    native_summary = native_summary.groupby(["family", "slug"]).mean().groupby("family").mean()
+    native_summary = (
+        native_summary.groupby(["family", "slug"]).mean().groupby("family").mean()
+    )
     published = pd.read_csv(OUT / "geographic-summary.csv").set_index("family")
     np.testing.assert_allclose(
         native_summary.loc[published.index, ["nll", "coverage95"]],

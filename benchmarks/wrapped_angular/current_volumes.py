@@ -100,10 +100,18 @@ def publish():
             + " | ".join([f"[{record['name']}]({link(home / 'thickness-area.png')})", *nums, band])
             + " |"
         )
+    weaker = [
+        record["name"]
+        for record, _, _, receipt in displays
+        if receipt["principal_screen"] == "site-brackets-only"
+    ]
+    fallback_note = (
+        " Station brackets alone support the reported band for " + ", ".join(weaker) + "." if weaker else ""
+    )
     body.extend(
         [
             "",
-            "Each figure shows the fitted range at left and the extrapolated tail at right. The blue-black line gives the complete direct map. Open circles are candidate regional contours, filled circles are the retained ranks, and dashed lines begin at the common outer anchor. Aso-4 meets the station-bracketing rule alone. The 90% survey-enclosure sensitivity and every rejected rank are recorded per case.",
+            f"Each figure shows the fitted range at left and the extrapolated tail at right. The blue-black line gives the complete direct map. Open circles are candidate regional contours, filled circles are retained ranks, and dashed lines begin at the common outer anchor.{fallback_note} The 90% survey-enclosure sensitivity and every rejected rank are recorded per case.",
             "",
             "## Contour and volume records",
             "",
@@ -122,6 +130,12 @@ def publish():
             + " | ".join([record["name"], *(f"[{label}]({link(home / name)})" for label, name in files)])
             + " |"
         )
+    body.extend(
+        [
+            "",
+            "[Outer-distance validation by eruption](distal-by-eruption.csv) · [Recovery on frozen deposits with known volumes](known-volume-laws.csv) · [Predictive, geological and visual limitations](../evidence.md)",
+        ]
+    )
     (ROOT / "README.md").write_text("\n".join(body) + "\n")
 
 

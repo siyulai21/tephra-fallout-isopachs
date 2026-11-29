@@ -104,7 +104,9 @@ def volume_analysis(argv):
     parser.add_argument("--fit", required=True, type=Path, help="Wrapped angular covariance fit directory")
     parser.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
     args = parser.parse_args(argv)
-    return calculate(resolve_dataset(args.csv), args.fit, args.output or args.fit/"volume-methods")
+    output = args.output or args.fit/"volume-methods"
+    rows = calculate(resolve_dataset(args.csv), args.fit, output)
+    print(rows.loc[rows.principal, ["method", "volume_km3", "screen"]].to_string(index=False))
 
 
 def main(argv=None):

@@ -10,7 +10,7 @@ The integrated median map gives **1,630 km³**. The source-local excess contribu
 
 [Four global volume estimates](results/second-review-2026-11-28/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Thickness–√area plot](results/second-review-2026-11-28/wrapped-angular-covariance/volume-methods/thickness-area.png) · [Contour and source rules](../../docs/methods/wrapped-volume.md) · [Three-scale isopach atlas](../../comparisons/wrapped-angular-covariance/maps/nine-eruptions.pdf)
 
-[109-site three-scale map](../../comparisons/wrapped-angular-covariance/maps/ytt-three-scales.png) · [All 14 field-audit sensitivities](../../comparisons/wrapped-angular-covariance/global-volumes/ytt-audit-sensitivity.csv) · [Numerical release](results/second-review-2026-11-28/release.json)
+[109-site three-scale map](../../comparisons/wrapped-angular-covariance/maps/ytt-three-scales.png) · [Same windows for all four methods](../../comparisons/wrapped-angular-covariance/maps/ytt-current-controls.jpg) · [All 14 field-audit sensitivities](../../comparisons/wrapped-angular-covariance/global-volumes/ytt-audit-sensitivity.csv) · [Numerical release](results/second-review-2026-11-28/release.json)
 
 ## Volumes and geographic prediction
 
@@ -28,6 +28,14 @@ Each full map follows the thickest power-of-two contour enclosing at least 95% o
 
 ![YTT · Wrapped angular covariance. Full deposit, near-vent detail and thickness versus square root of area.](results/second-review-2026-11-28/wrapped-angular-covariance/deposit.png)
 
+
+## Cross-checks on the 109-site input
+
+The four models agree on a broadly northwest–southeast trend through Toba. The wrapped intermediate 8–32 cm contours turn gradually. The directional field makes a western indentation and a southern point. The spherical mixture has a pinched eastern flank at intermediate thickness, and the nested footprints extend a longer northwest axis offshore. Near the vent the wrapped 256 cm boundary has small bends that vary between two independent source fits. Haranggaol is the only local section. The full windows include every audited quantitative site. [Four-method plate](../../comparisons/wrapped-angular-covariance/maps/ytt-current-controls.jpg) · [Full-field packets and quadrature](../../comparisons/wrapped-angular-covariance/global-volumes/ytt-controls/full-fields/) · [Source-contour crossing tests](../../comparisons/wrapped-angular-covariance/global-volumes/ytt-source-populations.csv)
+
+On the four matched geographic holdouts, the mean negative log scores are 1.611 for wrapped angular covariance, 1.538 for directional ensemble, 1.471 for spherical mixture, 1.559 for nested footprints. Lower scores indicate better prediction. The table retains the numerical warnings for Spherical mixture fold 2. [Scores and point coverage](../../comparisons/wrapped-angular-covariance/global-volumes/geographic-eruptions.csv) · [Native fits and held-site membership](../../comparisons/wrapped-angular-covariance/global-volumes/ytt-controls/folds.json)
+
+The regional GP and spline were also refit on the audited sites. Over the 25.42 million km² observation hull, their median maps integrate to 1,101 and 1,125 km³, respectively. Their equal-block geographic scores are 1.467 and 1.608. Their domains end at the survey hull. [Regional controls and data identity](../../comparisons/wrapped-angular-covariance/global-volumes/ytt-regional-controls.csv) · [Withheld regional predictions](../../comparisons/wrapped-angular-covariance/global-volumes/ytt-regional-heldout.csv)
 
 ## Published results for the preceding 46-measurement input
 

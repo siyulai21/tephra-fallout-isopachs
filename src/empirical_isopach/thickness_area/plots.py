@@ -8,6 +8,9 @@ COLORS = ("#b34f16", "#685299", "#14786d")
 
 
 def plate(name, ranks, screen, curves, stop, profile, totals, path):
+    def volume_label(value):
+        return f"{value:,.0f}" if value >= 1000 else f"{value:,.3g}"
+
     with plt.rc_context({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False}):
         fig, (local, global_) = plt.subplots(
             1, 2, figsize=(10, 4.4), gridspec_kw={"width_ratios": [1.24, 1]}, layout="constrained"
@@ -64,7 +67,7 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path):
                     np.exp(law.predict_log(x)),
                     lw=1.6,
                     color=color,
-                    label=f"{label}  {totals[label]:,.3g} km³",
+                    label=f"{label}  {volume_label(totals[label])} km³",
                 )
                 u = np.geomspace(x1, stop, 360)
                 z = law.predict_log(u) - law.predict_log(x1) + np.log(t1)
@@ -84,7 +87,9 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path):
         else:
             local.text(0.05, 0.08, "Insufficient consecutive supported contours", transform=local.transAxes)
         handles = [
-            Line2D([], [], color="#1b3b4d", lw=1.25, label=f"Direct map  {totals.iloc[0]:,.3g} km³"),
+            Line2D(
+                [], [], color="#1b3b4d", lw=1.25, label=f"Direct map  {volume_label(totals.iloc[0])} km³"
+            ),
             Line2D(
                 [], [], marker="o", ls="", color="#253947", markersize=4, label="Selected regional contour"
             ),

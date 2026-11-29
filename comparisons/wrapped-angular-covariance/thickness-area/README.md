@@ -1,5 +1,7 @@
 # Empirical continuation of supported thickness–area curves
 
+This development study uses the earlier 46-site Toba edition and the combined near-source and regional field. The current nine-eruption volume release publishes an explicit regional-only contour-selection rule, the four global estimates, and an updated outer-distance validation. [Current results and thickness–√area atlas](../global-volumes/README.md)
+
 The second volume approach retains the mapped deposit inside the outermost supported contour and fits classical thinning laws to the available contour areas. With $x=\sqrt{A}$, the added mass is $10^{-5}\int_{x_*}^{\sqrt{A_{Earth}}}2xT(x)\,dx$ in km³ for thickness in cm and area in km². Each curve passes through the retained anchor. Disconnected patches contribute their full area. The experiment also reports the behavior of extending the same curve to infinity, the integration grid sensitivity and the eligibility of the retained levels. [Volume calculations](classical-volumes.csv) · [Supported levels by eruption](eruptions-levels.csv)
 
 The primary geographic screen requires point observations bracketing a rank and 90% of its contour support inside the survey hull. Alternative screens test near-site support, radial support and 99% enclosure. Some fits have no eligible band. For the outer-distance validation, only the training survey determines both the contour ranks and the tail law. When training lacks support the direct forecast carries forward.

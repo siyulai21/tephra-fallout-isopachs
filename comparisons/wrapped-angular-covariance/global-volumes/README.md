@@ -16,7 +16,7 @@ All four estimates use the same fitted observation edition for each eruption. Th
 | [Tambora](../../../eruptions/tambora/results/wrapped-angular-covariance/volume-methods/thickness-area.png) | 119 | 108 | 251 | 104 | 2–45.3 |
 | [YTT](../../../eruptions/ytt/results/second-review-2026-11-28/wrapped-angular-covariance/volume-methods/thickness-area.png) | 1,630 | 1,511 | 2,229 | 1,558 | 2–22.6 |
 
-Each figure shows the fitted range at left and the extrapolated tail at right. The blue-black line gives the complete direct map. Open circles are candidate regional contours, filled circles are the retained ranks, and dashed lines begin at the common outer anchor. Aso-4 meets the station-bracketing rule alone. The 90% survey-enclosure sensitivity and every rejected rank are recorded per case.
+Each figure shows the fitted range at left and the extrapolated tail at right. The blue-black line gives the complete direct map. Open circles are candidate regional contours, filled circles are retained ranks, and dashed lines begin at the common outer anchor. Station brackets alone support the reported band for Aso-4. The 90% survey-enclosure sensitivity and every rejected rank are recorded per case.
 
 ## Contour and volume records
 
@@ -31,3 +31,5 @@ Each figure shows the fitted range at left and the extrapolated tail at right. T
 | Sakurajima Satsuma (P14) | [Candidate contours](../../../eruptions/sakurajima-satsuma/results/minimum-fit-2026-11-25/wrapped-angular-covariance/volume-methods/contour-selection.csv) | [Stations](../../../eruptions/sakurajima-satsuma/results/minimum-fit-2026-11-25/wrapped-angular-covariance/volume-methods/source-stations.csv) | [Receipt and parameters](../../../eruptions/sakurajima-satsuma/results/minimum-fit-2026-11-25/wrapped-angular-covariance/volume-methods/volume-methods.json) |
 | Tambora | [Candidate contours](../../../eruptions/tambora/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) | [Stations](../../../eruptions/tambora/results/wrapped-angular-covariance/volume-methods/source-stations.csv) | [Receipt and parameters](../../../eruptions/tambora/results/wrapped-angular-covariance/volume-methods/volume-methods.json) |
 | YTT | [Candidate contours](../../../eruptions/ytt/results/second-review-2026-11-28/wrapped-angular-covariance/volume-methods/contour-selection.csv) | [Stations](../../../eruptions/ytt/results/second-review-2026-11-28/wrapped-angular-covariance/volume-methods/source-stations.csv) | [Receipt and parameters](../../../eruptions/ytt/results/second-review-2026-11-28/wrapped-angular-covariance/volume-methods/volume-methods.json) |
+
+[Outer-distance validation by eruption](distal-by-eruption.csv) · [Recovery on frozen deposits with known volumes](known-volume-laws.csv) · [Predictive, geological and visual limitations](../evidence.md)
