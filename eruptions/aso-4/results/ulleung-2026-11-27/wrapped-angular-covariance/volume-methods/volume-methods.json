@@ -1,0 +1,131 @@
+{
+  "protocol": "wrapped-regional-thickness-area-v1",
+  "algorithm_sha256": "1d66e6c927152ab4fe1a6422d2be3560c5016cd241e426e4f1d7f656f278ff1b",
+  "input_sha256": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea",
+  "native_manifest_sha256": "b587dde1bc84d63f91e0bfd3078d1bbd67de6c546789800b48e976f293cbbf4a",
+  "native_median_grid_sha256": "f44b5c6c34f1455bb05536691e91204ce1dd6d6c1bcd001f9989fdfe1b93af8f",
+  "source": {
+    "area_km2": 370.9989871718926,
+    "centroid_km": [
+      -3.27984691233763,
+      1.0377061508785923
+    ],
+    "covariance_km2": [
+      [
+        22.136864564349942,
+        1.194220685632175
+      ],
+      [
+        1.194220685632175,
+        41.41860959121795
+      ]
+    ],
+    "traced_vertices": 5533,
+    "closing_gaps_km": [
+      2.8849060094552192,
+      3.28532523187654
+    ],
+    "event": "Aso-4 eruption",
+    "reference": "Hoshizumi et al. (2004, 2015)*; Ono and Watanabe (1985); Ono et al. (1997); Machida and Arai (2003); Machida et al. (1985); Aoki (2008); Takarada and Hoshizumi (2016)",
+    "scope": "Second moments of enclosed area. Straight joins across open ends of the mapped rim.",
+    "source": "Takarada 2019, GSJ Open-File Report 685",
+    "source_sha256": "3e34e556838b49fd1f055a96b0a3bdca35097cba0f1063da552103cc4c8433ec",
+    "slug": "aso-4",
+    "vent_lonlat": [
+      131.103889,
+      32.884444
+    ],
+    "input_sha256": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea",
+    "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
+    "parent_geometry_sha256": "46eb6c6aea6ea79fd2547663c037b4f7782904566993bfb8a223cc134a7e6ea3"
+  },
+  "source_state": "mapped, prior only",
+  "source_counts": {
+    "1.0": 0,
+    "1.5": 0,
+    "2.0": 0,
+    "3.0": 0
+  },
+  "source_local_rows": [],
+  "whole_earth_area_km2": 510065621.7240883,
+  "direct_km3": 556.9461556251465,
+  "regional_km3": 556.6978944661005,
+  "local_excess_km3": 0.24826115904602375,
+  "coarse_local_excess_km3": 0.24903485656420798,
+  "principal_screen": "site-brackets-only",
+  "fits": {
+    "site-brackets-only": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.19382845436071863,
+        "2": 0.08236670382481585,
+        "3": 0.055428319394329656,
+        "4": 0.04227847780850452,
+        "5": 0.03250441968103057
+      },
+      "identifiable_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            401.19483044492495,
+            610.6214146628872,
+            860.1291142069276,
+            1228.4154694738465,
+            1836.5093907977719
+          ],
+          "log_thickness": [
+            3.459696003133494,
+            2.849825276382835,
+            2.3383654329260324,
+            1.80187045959027,
+            1.0961307420774058
+          ],
+          "rates": [
+            0.0029120979508309793,
+            0.002049875993372,
+            0.0014567332339720615,
+            0.0011605768332239648,
+            0.0009470116269538224
+          ],
+          "counts": [
+            4,
+            3,
+            3,
+            4,
+            5
+          ]
+        },
+        "power law": {
+          "reference": 1106.666442852937,
+          "log_thickness": 1.9061547465398514,
+          "exponent": 1.6317430941528366
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 1106.666442852937,
+          "log_thickness": 1.979185355108327,
+          "rate": 0.49136358645014566,
+          "shape": 0.8751928235593076,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "contour-selection.csv": "71ffdc8602dbbdeac1eac767e910a265741377f4f88a73a6c4cbb6d53983bb0b",
+    "profiles.csv": "b0286bfa9dc20fc7d7e33bd3a2723cd6f6bba79a071f79f3518ef3a22407ecaf",
+    "source-stations.csv": "e57d683826f5343a3abc8b694c7c7cca4b3bb508f03d1ce7fc15f3266a9b323f",
+    "thickness-area.png": "1b424d6314d398f45c40e05baeb8a22322fb0639091f05c2d0ec55e783b9d3c1",
+    "volume-methods.csv": "1c3c3070b7c63e2147a918ddc919907e8690c98e568bc7b5fbef81b6970e3f3c"
+  }
+}

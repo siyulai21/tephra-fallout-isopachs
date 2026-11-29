@@ -8,6 +8,5 @@ The ensemble fits direction, thinning and spatial departures across distances. [
 | [Pinatubo 1991 (Layer C)](../../eruptions/pinatubo-1991-layer-c/results/minimum-fit-2026-11-25/directional/README.md) | 235 | **5.66** | 4.38–7.73 | 0.889 | 97.8% |
 | [Sakurajima Satsuma (P14)](../../eruptions/sakurajima-satsuma/results/minimum-fit-2026-11-25/directional/README.md) | 57 | **8.19** | 4.76–17.1 | 0.993 | 100.0% |
 | [Tambora](../../eruptions/tambora/results/directional/README.md) | 26 | **135** | 90.9–224 | 1.437 | 100.0% |
-| [YTT](../../eruptions/ytt/results/directional/README.md) | 46 | **1,423** | 946–2,204 | 1.515 | 93.5% |
 
 Each endpoint integrates a pointwise thickness quartile over Earth. A dagger marks a numerical warning. [All current volumes and numerical flags](../principal-volumes.csv)

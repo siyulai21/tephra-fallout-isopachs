@@ -1,0 +1,119 @@
+{
+  "source": "Caress (1985), p. 48, Fig. 3.1, locality 27. Shoreline registration uses Natural Earth 1:10m Lakes, Lake Toba. Thickness is from p. 75.",
+  "url": "https://www.soest.hawaii.edu/earthsciences/academics/theses/Caress_ME_1985_Thesis.pdf",
+  "source_pdf_sha256": "9ebf2ebc219d7e7950403c1b1a0bd75e692bf95c057e1aa6e911526f501517df",
+  "pdf_page_1based": 61,
+  "render_dpi": 132,
+  "original_page_pixels": [
+    1122,
+    1453
+  ],
+  "origin": "top left of rendered PDF page; x right, y down",
+  "source_crop_xyxy": [
+    21,
+    166,
+    1100,
+    1303
+  ],
+  "source_crop_sha256": "1064d45c811e96fa378d5c18d4a73d35a9d01db8675ba8a4eed7bc315b774205",
+  "transform": "[x, y, 1] @ coefficients gives [longitude, latitude] in degrees",
+  "coefficients": [
+    [
+      0.0014996027471132357,
+      -0.00015937188366318568
+    ],
+    [
+      6.796097075063117e-05,
+      -0.0014856399236532125
+    ],
+    [
+      98.0201921632637,
+      3.8196709284448827
+    ]
+  ],
+  "controls": [
+    {
+      "label": "northwest lake corner",
+      "pixel": [
+        307,
+        591
+      ],
+      "lon": 98.514111,
+      "lat": 2.88812,
+      "residual_km": 0.896,
+      "leave_one_out_km": 2.88
+    },
+    {
+      "label": "southwest shore southern tip",
+      "pixel": [
+        499,
+        942
+      ],
+      "lon": 98.82702,
+      "lat": 2.336482,
+      "residual_km": 0.767,
+      "leave_one_out_km": 3.109
+    },
+    {
+      "label": "north tip of Samosir",
+      "pixel": [
+        439,
+        674
+      ],
+      "lon": 98.732529,
+      "lat": 2.754773,
+      "residual_km": 1.154,
+      "leave_one_out_km": 1.789
+    },
+    {
+      "label": "southeast bend beyond Parapat",
+      "pixel": [
+        643,
+        895
+      ],
+      "lon": 99.04897,
+      "lat": 2.396827,
+      "residual_km": 1.106,
+      "leave_one_out_km": 1.562
+    },
+    {
+      "label": "southeast lake extremity",
+      "pixel": [
+        721,
+        867
+      ],
+      "lon": 99.152586,
+      "lat": 2.408012,
+      "residual_km": 1.291,
+      "leave_one_out_km": 3.994
+    },
+    {
+      "label": "south edge of Samosir",
+      "pixel": [
+        550,
+        875
+      ],
+      "lon": 98.912385,
+      "lat": 2.433916,
+      "residual_km": 0.907,
+      "leave_one_out_km": 1.183
+    }
+  ],
+  "sites": [
+    {
+      "id": "X001",
+      "label": "27",
+      "page_pixel": [
+        394,
+        594
+      ],
+      "longitude": 98.6514,
+      "latitude": 2.8744
+    }
+  ],
+  "shoreline_reference": {
+    "name": "Natural Earth 1:10m lakes, Lake Toba",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson",
+    "download_sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9"
+  }
+}

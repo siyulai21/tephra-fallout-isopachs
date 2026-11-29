@@ -6,6 +6,8 @@ The principal input contains **168 localities** with 65 measured thicknesses, 84
 
 [Wrapped angular covariance at three scales](results/petapilla-2026-11-27/wrapped-angular-covariance/three-scales.png) · [Geological review and matched validation](../../comparisons/wrapped-angular-covariance/evidence.md)
 
+[Four global volume estimates](results/petapilla-2026-11-27/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Thickness–√area plot](results/petapilla-2026-11-27/wrapped-angular-covariance/volume-methods/thickness-area.png) · [Contour and source rules](../../docs/methods/wrapped-volume.md) · [Three-scale isopach atlas](../../comparisons/wrapped-angular-covariance/maps/nine-eruptions.pdf)
+
 ## Volumes and geographic prediction
 
 Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.

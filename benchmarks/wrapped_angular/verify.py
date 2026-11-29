@@ -11,17 +11,22 @@ from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.models.wrapped_angular.packet import FAMILY, PROTOCOL, read
 from src.empirical_isopach.models.wrapped_angular.validation import partitions
 from src.empirical_isopach.models.wrapped_angular.fitting import source_for
-from benchmarks.publication import result_home
+from benchmarks.publication import result_home, study_input
 from src.empirical_isopach.models.wrapped_angular.report import engine_sha256, verified_release
 
 ROOT = Path("comparisons/wrapped-angular-covariance")
+
+
+def publication_engines():
+    predecessor = Path(__file__).resolve().parents[2] / "archive/2026-11-28-wrapped-volume-update/report.py"
+    return {engine_sha256(), engine_sha256(original_report=predecessor)}
 
 
 def verify(record, peers):
     data, meta = audited_data(record["path"])
     home = result_home(record) / FAMILY
     manifest = json.loads((home / "artifacts.json").read_text())
-    assert manifest["identity"]["engine_sha256"] == engine_sha256() and verified_release(
+    assert manifest["identity"]["engine_sha256"] in publication_engines() and verified_release(
         home, manifest["identity"]
     )
     rec = json.loads((home / "report.json").read_text())
@@ -78,7 +83,18 @@ def main():
     comparison = pd.read_csv(ROOT / "events.csv.gz")
     for rec in datasets():
         if args.case is None or rec["slug"] == args.case:
-            verify(rec, comparison[comparison.slug == rec["slug"]])
+            historical = comparison[comparison.slug == rec["slug"]]
+            editions = historical.input_sha256.unique()
+            assert len(editions) == 1
+            original = study_input(rec, editions[0])
+            verify(original, historical)
+            if original["path"] != rec["path"]:
+                update = pd.read_csv(ROOT / "global-volumes" / f"{rec['slug']}-matched-events.csv.gz")
+                verify(rec, update)
+                from benchmarks.wrapped_angular.current_validation import verify_current_controls
+                verify_current_controls(rec, update)
+            from benchmarks.wrapped_angular.volume_replay import verify_volumes
+            verify_volumes(rec)
 
 
 if __name__ == "__main__":

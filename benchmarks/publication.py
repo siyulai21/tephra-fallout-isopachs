@@ -70,7 +70,7 @@ def released_edition(record):
     if record.get("published_methods") != []:
         return record
     for previous in reversed(record.get("previous_inputs", [])):
-        if previous.get("release_receipt"):
+        if previous.get("release_receipt") or previous.get("matched_results"):
             return dataset_record(data_directory() / previous["file"])
     return record
 
@@ -90,7 +90,9 @@ def released_datasets(family=None):
                 edition=dataset_record(data_directory()/earlier["file"])
                 # A historical lower-censored fit cannot substitute for the current reported-minimum policy.
                 if current.get("reported_file") and not edition.get("reported_file"):
-                    continue
+                    from src.empirical_isopach.core.fitting import fitting_bytes
+                    if fitting_bytes(edition["path"]) != edition["path"].read_bytes():
+                        continue
                 if family in published_methods(edition):
                     records.append(edition)
                     break

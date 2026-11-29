@@ -2,6 +2,8 @@
 
 [Principal input maps and numbered detail plates](observations/README.md)
 
+[Four global volume estimates](results/ulleung-2026-11-27/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Thickness–√area plot](results/ulleung-2026-11-27/wrapped-angular-covariance/volume-methods/thickness-area.png) · [Contour and source rules](../../docs/methods/wrapped-volume.md) · [Three-scale isopach atlas](../../comparisons/wrapped-angular-covariance/maps/nine-eruptions.pdf)
+
 ## Principal thickness dataset
 
 The principal input contains **92 localities**. It includes 88 measured or depth-derived thicknesses, three reported minima fitted at their thresholds and one upper limit. Four Ulleung Basin cores record Aso-4 at 441–515 km north of the vent. Their tabulated layer spans give 0.8, 0.6, 3.0 and 3.0 cm. The field audit records the core-specific evidence for each interpretation. The preceding addition was the 27 cm bed at IODP Hole U1429B in the East China Sea. [Reported table](../../data/eruptions/Aso-4_ulleung.csv) · [Fitting table](../../data/eruptions/Aso-4_ulleung_minimum_fit.csv) · [Ulleung Basin audit](../../data/audits/Aso-4/ulleung/README.md) · [U1429 audit](../../data/audits/Aso-4/u1429/README.md)

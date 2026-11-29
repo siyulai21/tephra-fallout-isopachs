@@ -55,7 +55,7 @@ def volume_plot(rows,path):
 
 def family_page(family, rows, records):
     introductions = {
-        "wrapped-angular-covariance":("Wrapped angular covariance","[Nine-eruption maps, paired validations, known volumes and distal thinning experiments](evidence.md)", ""),
+        "wrapped-angular-covariance":("Wrapped angular covariance","[Three-scale isopach atlas](maps/nine-eruptions.pdf) · [Four global volume estimates and thickness–√area plots](global-volumes/README.md) · [Geographic prediction and limitations](evidence.md)", ""),
         "directional":("Directional ensemble","The ensemble fits direction, thinning and spatial departures across distances. [Three-scale maps and matched tests](geographic-regularity/README.md) · [Original multiscale study](multiscale/README.md) ·",
                        "[Paired continuations and validation](../global-extent/README.md) · [Training and fixed-direction controls](fixed-ensemble/README.md)"),
         "spherical-mixture":("Spherical mixture","A mass-normalized mixture reconstructs the deposit on Earth. Eight fixed prior fits test sensitivity to unsampled directions.",

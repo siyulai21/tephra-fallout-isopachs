@@ -26,6 +26,8 @@ The finite mixture starts with 75,264 combinations of regional geometry, covaria
 
 The principal bulk volume integrates the pointwise median primary thickness over the physical Earth. Integrated pointwise quartiles accompany that estimate. A separate 95% interval integrates coherent fields, each with one set of regional coefficients and its conditionally paired source contribution. The source-area map calculation pairs each stored regional field with 25 local samples. The whole-field interval uses two larger independent populations at 256, 1,024, 4,096 and up to 16,384 draws per population. Each draw receives its own conditional source excess. Both interval endpoints and the median must stabilize under spatial integration, sampling refinement and comparison of the populations. The volume computation uses positive quadrature in disk annuli and an independent Bessel integral for the local excess of each draw. The published map is also integrated on its polar grid and checked with independently scrambled coordinates. The recorded annulus at the farthest station exposes the contribution beyond the survey. [Earth integrals](../../src/empirical_isopach/models/wrapped_angular/integrate.py) · [Alternative distal laws](../../comparisons/wrapped-angular-covariance/thickness-area/README.md)
 
+[Source-region selection, contour eligibility and four global volume estimates](wrapped-volume.md) · [Current results and thickness–√area atlas](../../comparisons/wrapped-angular-covariance/global-volumes/README.md)
+
 ## Run and inspect a fit
 
 ```sh

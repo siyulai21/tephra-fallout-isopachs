@@ -44,6 +44,8 @@ def test_cli_runs_global_companion_and_allows_explicit_regional_scope(tmp_path, 
     from src.empirical_isopach.models.directional import reporting as directional
     from src.empirical_isopach.models.wrapped_angular import report as wrapped
     calls, destinations = [], {}
+    from src.empirical_isopach.thickness_area import estimates
+    monkeypatch.setattr(estimates, "calculate", lambda *a, **k: calls.append("volume-methods"))
     monkeypatch.setattr(wrapped, "wrapped_dataset", lambda *a, **kw: calls.append("wrapped"))
     def spherical_run(path, output, **kwargs):
         destinations["spherical"] = output
@@ -66,7 +68,7 @@ def test_cli_runs_global_companion_and_allows_explicit_regional_scope(tmp_path, 
     monkeypatch.setattr(cli, "add_comparison_to_run", lambda output: calls.append(("maps and table", output)))
     (tmp_path/"a").mkdir()
     cli.main(["compare", "YTT", "--output", str(tmp_path/"a")])
-    assert calls == ["regional", ("global", False), "directional", "nested", "geographic reach", "wrapped", "sensitivities", "overview", ("maps and table", tmp_path/"a")]
+    assert calls == ["regional", ("global", False), "directional", "nested", "geographic reach", "wrapped", "volume-methods", "sensitivities", "overview", ("maps and table", tmp_path/"a")]
     assert destinations == {"spherical": tmp_path/"a/spherical-mixture", "directional": tmp_path/"a/directional"}
     assert not (tmp_path/"a/global").exists()
     calls.clear()
@@ -80,7 +82,7 @@ def test_cli_runs_global_companion_and_allows_explicit_regional_scope(tmp_path, 
     assert calls == ["directional"]
     calls.clear()
     cli.main(["global", "YTT", "--geometry", "wrapped-angular-covariance", "--output", str(tmp_path/"wrapped"), "--resume"])
-    assert calls == ["wrapped"]
+    assert calls == ["wrapped", "volume-methods"]
 
 
 @pytest.mark.parametrize("geometry,expected", [

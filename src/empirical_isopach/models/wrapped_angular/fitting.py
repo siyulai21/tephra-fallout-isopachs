@@ -29,12 +29,34 @@ def evidence_fingerprint(data):
 def source_for(meta, data=None):
     """Use independently mapped moments only when the fitting edition and registered vent match."""
     ledger = files("src.empirical_isopach").joinpath("assets/wrapped-source-areas.json")
-    for row in json.loads(ledger.read_text()):
-        if np.array_equal(row["vent_lonlat"], meta["vent_lonlat"]):
-            if row["input_sha256"] == meta["input_sha256"] or (
-                data is not None and evidence_fingerprint(data) == row["numeric_evidence_sha256"]
-            ):
-                return {key: value for key, value in row.items() if key != "numeric_evidence_sha256"}
+    candidates = [r for r in json.loads(ledger.read_text()) if np.array_equal(r["vent_lonlat"], meta["vent_lonlat"])]
+    def geometry(row):
+        return {key: value for key, value in row.items() if key != "numeric_evidence_sha256"}
+    for row in candidates:
+        if row["input_sha256"] == meta["input_sha256"]:
+            return geometry(row)
+    if data is None or not candidates:
+        return None
+    target = evidence_fingerprint(data)
+    for row in candidates:
+        if row["numeric_evidence_sha256"] == target:
+            return geometry(row)
+    # PROJ and NumPy releases can round projected coordinates and logarithms differently.
+    # Re-read the signed CSV in this runtime so qualifier-only equivalence is exact.
+    from ...core.catalog import data_directory, datasets
+    from ...core.observations import read_observations
+    catalog = {record["slug"]: record for record in datasets()}
+    for row in candidates:
+        record = catalog.get(row["slug"])
+        if record is None:
+            continue
+        for edition in (record, *record.get("previous_inputs", [])):
+            path = data_directory() / edition["file"]
+            if sha256(path.read_bytes()).hexdigest() == row["input_sha256"]:
+                reference, _ = read_observations(path)
+                if evidence_fingerprint(reference) == target:
+                    return geometry(row)
+                break
     return None
 
 

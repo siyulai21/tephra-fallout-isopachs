@@ -206,17 +206,33 @@
     {
       "name": "YTT",
       "slug": "ytt",
-      "file": "eruptions/YTT_tephra.csv",
-      "audit": "audits/YTT/provenance.json",
+      "file": "eruptions/YTT_second_review_minimum_fit.csv",
+      "audit": "audits/YTT/second-review/provenance.json",
       "audit_case": "principal",
+      "reported_file": "eruptions/YTT_second_review.csv",
+      "previous_inputs": [
+        {
+          "file": "eruptions/YTT_tephra.csv",
+          "audit": "audits/YTT/provenance.json",
+          "audit_case": "principal",
+          "revision": "49aaaa448ec2e9ab8f017873a4aba62190ce71fa",
+          "sha256": "14f8c0367d8daf84c0a611cc1c3637e77ebee434509c1446e3f4962c4ce18427",
+          "matched_results": "eruptions/ytt/results",
+          "published_methods": [
+            "stacked",
+            "spline",
+            "directional",
+            "spherical-mixture",
+            "nested-isopachs",
+            "wrapped-angular-covariance"
+          ]
+        }
+      ],
       "published_methods": [
-        "stacked",
-        "spline",
-        "directional",
-        "spherical-mixture",
-        "nested-isopachs",
         "wrapped-angular-covariance"
-      ]
+      ],
+      "results_directory": "eruptions/ytt/results/second-review-2026-11-28",
+      "release_receipt": "release.json"
     },
     {
       "name": "Minoan",

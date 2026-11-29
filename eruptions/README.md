@@ -12,7 +12,7 @@ Each case identifies its current audited input and the edition behind its publis
 | [Pinatubo 1991, Layer C](pinatubo-1991-layer-c/README.md) | 5.66 | 6.04 | 5.42 | 5.42 | 235 sites, including 18 thickness ranges | Geographic fits passed in 4/4 directional, 3/4 spherical and 3/4 nested regions. The spherical baseline passed. Three alternative spherical priors and the full-data nested fit carry sampling warnings. | [Maps](pinatubo-1991-layer-c/observations/README.md) |
 | [Sakurajima Satsuma](sakurajima-satsuma/README.md) | 8.19 | 6.32 | 7.41 | 7.21 | 50 measurements, 5 lower bounds, 2 upper bounds | All eight bearings are sampled. Both northwest sites are proximal. The single distal western core materially constrains the spherical upper tail. | [Maps](sakurajima-satsuma/observations/README.md) |
 | [Tambora](tambora/README.md) | 135 | 117 | 131 | 119 | 26 exact | Four of six full-data directional fits carry a numerical warning. | [Maps](tambora/observations/README.md) |
-| [Younger Toba Tuff (YTT)](ytt/README.md) | 1,423 | 1,227 | 1,782 | 2,056 | 46 exact | The audited principal selection includes two qualified Maninjau beds and the U1445B core. | [Maps](ytt/observations/README.md) |
+| [Younger Toba Tuff (YTT)](ytt/README.md) | — | — | — | 1,630 | 109 (71 measured, 3 minima, 16 ranges, 19 upper) | Second field audit. The 109-site wrapped fit includes the Haranggaol rim section. | [Maps](ytt/observations/README.md) |
 
 The earlier Unit G, Layer C and Pinatubo intake editions retain their original evidence and fit identities. Calbuco supplies an independent survey in the nested-method validation. [Earlier case editions](../archive/2026-11-24-case-editions/README.md) · [Calbuco survey](../comparisons/nested-reach/field-surveys/README.md)
 

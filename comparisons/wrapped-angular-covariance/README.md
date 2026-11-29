@@ -1,6 +1,6 @@
 # Wrapped angular covariance
 
-[Nine-eruption maps, paired validations, known volumes and distal thinning experiments](evidence.md)
+[Three-scale isopach atlas](maps/nine-eruptions.pdf) · [Four global volume estimates and thickness–√area plots](global-volumes/README.md) · [Geographic prediction and limitations](evidence.md)
 
 | Eruption | Localities | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
@@ -12,6 +12,6 @@
 | [Pinatubo 1991 (Layer C)](../../eruptions/pinatubo-1991-layer-c/results/minimum-fit-2026-11-25/wrapped-angular-covariance/README.md) | 235 | **5.42** | 4.32–6.94 | 0.970 | 95.5% |
 | [Sakurajima Satsuma (P14)](../../eruptions/sakurajima-satsuma/results/minimum-fit-2026-11-25/wrapped-angular-covariance/README.md) | 57 | **7.21** | 5.05–11.1 | 0.962 | 100.0% |
 | [Tambora](../../eruptions/tambora/results/wrapped-angular-covariance/README.md) | 26 | **119** | 88.2–164 | 1.362 | 95.8% |
-| [YTT](../../eruptions/ytt/results/wrapped-angular-covariance/README.md) | 46 | **2,056** | 1,278–3,352 | 1.789 | 90.9% |
+| [YTT](../../eruptions/ytt/results/second-review-2026-11-28/wrapped-angular-covariance/README.md) | 109 | **1,630** | 1,084–2,532 | 1.611 | 90.5% |
 
 Each endpoint integrates a pointwise thickness quartile over Earth. A dagger marks a numerical warning. [All current volumes and numerical flags](../principal-volumes.csv)

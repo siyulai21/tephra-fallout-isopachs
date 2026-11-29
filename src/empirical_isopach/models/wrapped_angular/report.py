@@ -25,7 +25,7 @@ def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
 
 
-def engine_sha256():
+def engine_sha256(*, original_report=None):
     root = Path(__file__).parent
     empirical = root.parents[1]
     paths = [
@@ -36,9 +36,16 @@ def engine_sha256():
         empirical / "models/directional/multiscale/posterior.py",
         empirical.parent / "probabilistic_isopach/global_volume.py",
     ]
-    return sha256(
-        b"".join(p.relative_to(empirical.parent).as_posix().encode() + p.read_bytes() for p in sorted(paths))
-    ).hexdigest()
+    if original_report is None:
+        paths.append(empirical / "thickness_area/source_geometry.py")
+    digest = sha256()
+    for path in sorted(paths):
+        digest.update(path.relative_to(empirical.parent).as_posix().encode())
+        source = path
+        if original_report is not None and path.parent == root and path.name in {"report.py", "fitting.py"}:
+            source = original_report.with_name(path.name)
+        digest.update(source.read_bytes())
+    return digest.hexdigest()
 
 
 @contextmanager
@@ -240,17 +247,18 @@ def assemble(
     return report, receipt
 
 
-def wrapped_dataset(path, output, name=None, resume=False, archives=None):
+def wrapped_dataset(path, output, name=None, resume=False, archives=None, source_geometry=None):
     folder = Path(output)
     folder.mkdir(parents=True, exist_ok=True)
     with publication_lock(folder):
-        return _run_locked(path, folder, name, resume, archives)
+        return _run_locked(path, folder, name, resume, archives, source_geometry)
 
 
-def _run_locked(path, folder, name, resume, archives):
+def _run_locked(path, folder, name, resume, archives, source_geometry):
     path = model_input(path, folder)
     data, meta = audited_data(path)
-    source = source_for(meta, data)
+    from ...thickness_area.source_geometry import prepare
+    source = prepare(source_geometry, meta, data) if source_geometry else source_for(meta, data)
     _, inventory_path = load_inventory(path, archives)
     from ...core.catalog import dataset_record
 

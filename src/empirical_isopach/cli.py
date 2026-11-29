@@ -20,8 +20,11 @@ def compare(argv=None):
     parser.add_argument("--regional-only", action="store_true", help="Run the GP/spline regional comparison and local support audit only")
     parser.add_argument("--global-geometry", choices=("displaced", "source-fans", "source-envelope"), help="Override the catalogued spherical-mixture geometry; source-envelope remains experimental")
     parser.add_argument("--archives", type=Path, help="Audited archive inspections and named visibility sensitivities")
+    parser.add_argument("--source-geometry", type=Path, help="Phase-specific WGS84 source-evidence GeoJSON for wrapped angular covariance")
     args = parser.parse_args(argv)
     path = model_input(resolve_dataset(args.csv), args.output)
+    if args.regional_only and args.source_geometry:
+        parser.error("--source-geometry requires a wrapped angular covariance fit")
     if args.regional_only and args.archives:
         parser.error("Archive continuation requires a full comparison or directional run")
     compare_dataset(path, args.output, name=args.name,
@@ -35,8 +38,8 @@ def compare(argv=None):
         directional_dataset(path, args.output/"directional", name=args.name, archives=args.archives)
         whole_area_dataset(path, args.output/"nested-whole-area", name=args.name, archives=args.archives)
         nested_dataset(path, args.output/"nested-isopachs", name=args.name, archives=args.archives)
-        from .models.wrapped_angular.report import wrapped_dataset
-        wrapped_dataset(path, args.output/"wrapped-angular-covariance", name=args.name, archives=args.archives)
+        wrapped_with_volumes(path, args.output/"wrapped-angular-covariance", name=args.name,
+                             archives=args.archives, source_geometry=args.source_geometry)
         review_continuations(path, args.output)
         from .core.audit import audited_data
         from .visualization.deposit import align_near_views
@@ -62,11 +65,14 @@ def global_analysis(argv=None):
     parser.add_argument("--resume", action="store_true", help="Resume only checksum-verified matching posterior caches")
     parser.add_argument("--geometry", choices=("directional", "wrapped-angular-covariance", "nested-isopachs", "nested-reach", "nested-whole-area", "displaced", "source-fans", "source-envelope"), help="Select a complete-deposit method or a spherical mixture geometry")
     parser.add_argument("--archives", type=Path, help="Audited archive inventory for conditional global predictions")
+    parser.add_argument("--source-geometry", type=Path, help="Phase-specific WGS84 source-evidence GeoJSON for wrapped angular covariance")
     args = parser.parse_args(argv)
     path = model_input(resolve_dataset(args.csv), args.output)
+    if args.source_geometry and args.geometry != "wrapped-angular-covariance":
+        parser.error("--source-geometry requires --geometry wrapped-angular-covariance")
     if args.geometry == "wrapped-angular-covariance":
-        from .models.wrapped_angular.report import wrapped_dataset
-        return wrapped_dataset(path, args.output, name=args.name, resume=args.resume, archives=args.archives)
+        return wrapped_with_volumes(path, args.output, name=args.name, resume=args.resume,
+                                    archives=args.archives, source_geometry=args.source_geometry)
     if args.geometry == "nested-whole-area":
         return whole_area_dataset(path, args.output, name=args.name, resume=args.resume, archives=args.archives)
     if args.geometry == "nested-reach":
@@ -83,8 +89,28 @@ def global_analysis(argv=None):
                    progress=lambda message: print(message, flush=True))
 
 
+def wrapped_with_volumes(path, folder, **options):
+    from .models.wrapped_angular.report import wrapped_dataset
+    from .thickness_area.estimates import calculate
+    report = wrapped_dataset(path, folder, **options)
+    calculate(path, folder, folder/"volume-methods")
+    return report
+
+
+def volume_analysis(argv):
+    from .thickness_area.estimates import calculate
+    parser = argparse.ArgumentParser(description="Compare four whole-Earth estimates on one verified wrapped deposit")
+    parser.add_argument("csv", help="Registered eruption or original observations CSV")
+    parser.add_argument("--fit", required=True, type=Path, help="Wrapped angular covariance fit directory")
+    parser.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
+    args = parser.parse_args(argv)
+    return calculate(resolve_dataset(args.csv), args.fit, args.output or args.fit/"volume-methods")
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "volumes":
+        return volume_analysis(argv[1:])
     if argv and argv[0] == "compare":
         return compare(argv[1:])
     if argv and argv[0] == "global":
@@ -98,6 +124,7 @@ def main(argv=None):
     subparsers = parser.add_subparsers(dest="command")
     subparsers.add_parser("compare", help="Compare every active method; no preferred family")
     subparsers.add_parser("global", help="Global fallout posterior with explicit assumption sensitivity")
+    subparsers.add_parser("volumes", help="Thickness–area estimates from an existing wrapped deposit")
     subparsers.add_parser("methods", help="List the active empirical model families")
     args = parser.parse_args(argv)
     if args.command == "methods":

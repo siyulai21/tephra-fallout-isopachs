@@ -8,6 +8,8 @@ The revised field record includes two rim minima of 1,500 and 1,200 cm, separate
 
 [Wrapped angular covariance at three scales](results/two-phase-2026-11-26/wrapped-angular-covariance/three-scales.png) · [Geological review and matched validation](../../comparisons/wrapped-angular-covariance/evidence.md)
 
+[Four global volume estimates](results/two-phase-2026-11-26/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Thickness–√area plot](results/two-phase-2026-11-26/wrapped-angular-covariance/volume-methods/thickness-area.png) · [Contour and source rules](../../docs/methods/wrapped-volume.md) · [Three-scale isopach atlas](../../comparisons/wrapped-angular-covariance/maps/nine-eruptions.pdf)
+
 ## Volumes and geographic prediction
 
 Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.

@@ -199,10 +199,11 @@ def verify_release(record):
     for filename, expected in release["files"].items():
         assert digest(Path(filename)) == expected, filename
     if 'wrapped-angular-covariance' in published_methods(record):
-        from src.empirical_isopach.models.wrapped_angular.report import engine_sha256, verified_release
+        from src.empirical_isopach.models.wrapped_angular.report import verified_release
+        from benchmarks.wrapped_angular.verify import publication_engines
         wrapped = home / "wrapped-angular-covariance"
         identity = json.loads((wrapped / "artifacts.json").read_text())["identity"]
-        assert identity["input_sha256"] == meta["input_sha256"] and identity["engine_sha256"] == engine_sha256()
+        assert identity["input_sha256"] == meta["input_sha256"] and identity["engine_sha256"] in publication_engines()
         assert verified_release(wrapped, identity)
     if release.get("protocol") == "wrapped-angular-release-v1":
         assert tuple(release["published_methods"]) == published_methods(record) == ("wrapped-angular-covariance",)

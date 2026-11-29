@@ -1,0 +1,48 @@
+{
+  "protocol": "wrapped-angular-release-v1",
+  "input_sha256": "eda4e1c6aac4a300ac755d1c1f5d023a0fd351ab2f08be4f1c3f519d5b001751",
+  "reported_source_sha256": "51d9e33a1c9beace853b8cad682f125a24ccbca86bb06c840e9b38fd88fd86e6",
+  "observation_policy": "lower-only-at-reported-minimum-v1",
+  "observations": 109,
+  "published_methods": [
+    "wrapped-angular-covariance"
+  ],
+  "reported_site_types": {
+    "upper_limit": 19,
+    "measurement": 71,
+    "interval": 16,
+    "lower_limit": 3
+  },
+  "fitted_site_types": {
+    "upper_limit": 19,
+    "measurement": 74,
+    "interval": 16
+  },
+  "matched_geographic_folds": 4,
+  "methods": [
+    {
+      "method": "wrapped-angular-covariance",
+      "domain": "whole Earth",
+      "median_map_volume_km3": 1630.2308979608913,
+      "thickness_q25_volume_km3": 1084.160982093157,
+      "thickness_q75_volume_km3": 2531.674956536834,
+      "map_integration_passed": true,
+      "thickness_band_integration_passed": true,
+      "posterior_checks_passed": true,
+      "heldout_log_score": 1.6110938640803516,
+      "heldout_coverage95": 0.9053030303030303,
+      "heldout_checks_passed": true,
+      "input_sha256": "eda4e1c6aac4a300ac755d1c1f5d023a0fd351ab2f08be4f1c3f519d5b001751"
+    }
+  ],
+  "files": {
+    "data/eruptions/YTT_second_review_minimum_fit.csv": "eda4e1c6aac4a300ac755d1c1f5d023a0fd351ab2f08be4f1c3f519d5b001751",
+    "data/eruptions/YTT_second_review.csv": "51d9e33a1c9beace853b8cad682f125a24ccbca86bb06c840e9b38fd88fd86e6",
+    "data/audits/YTT/second-review/provenance.json": "12ef57ce7aaa82eaae781f76816d50ab3bfb756540da1533dc3b759761b62b62",
+    "eruptions/ytt/results/second-review-2026-11-28/wrapped-angular-covariance/artifacts.json": "a3c177159495ad92076e029aeb5ffbb1c0a776176e29aa39d57d98f3caba621e",
+    "eruptions/ytt/results/second-review-2026-11-28/accepted_observations.csv": "a643422635f9b76fffd8979f8e7c47f88f9e0d00ca500ee72ff046afd3aaffd3",
+    "eruptions/ytt/results/second-review-2026-11-28/principal-volumes.csv": "13dbad2f81283e0dbf80bac48612c597e1b0eb99caa4d80c4a39a24beae7adeb",
+    "eruptions/ytt/results/second-review-2026-11-28/reported-and-fitted-sites.csv": "e1b3e97700d261e3302fe46fda6a83f5803efc3e2ee8a99fc238528e26866292",
+    "eruptions/ytt/results/second-review-2026-11-28/minimum-fit-comparison.csv": "bf02aed59dd1350587ec66bb5a9fb522b2015585a6554ac746e0722a1f2eaa5e"
+  }
+}
