@@ -1,0 +1,29 @@
+# Sakurajima An-ei (1779–1782), P2 airfall
+
+The VEI 4 eruption began on 8 November 1779. Pumice-fall sections near Sakurajima define an easterly lobe. Five contemporary ash depths extend the quantitative field from Shikoku to central Honshu, including 0.4 mm at Akechi and about 6 mm at Tatsunokuchi. The input combines 72 point thicknesses and two local ranges. A 4 cm marine horizon has a less secure age assignment. The directional median-map integral is 17.5 km³ with the historical depths. Omitting those ten readings gives 0.182 km³. Treating them as upper limits gives 0.177 km³. [Source audit](../../data/audits/Sakurajima-historical/README.md) · [Observation atlas](observations/README.md) · [Registered fitting data](../../data/eruptions/Sakurajima_Anei.csv)
+
+## Volumes and geographic prediction
+
+Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
+
+| Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
+|---|---|---:|---:|---:|---:|
+| GP ensemble | observation hull | **0.228** | 0.137–0.401 | 4.675 | 94.4% |
+| Cubic spline | observation hull | **0.54** | 0.303–1.06 | 2.571 | 79.2% |
+| [Multiscale directional ensemble](results/directional/README.md) | whole Earth | **17.5** | 5.72–49.7 | 1.843 | 90.3% |
+
+Lower scores indicate better geographic prediction. Coverage counts exact withheld measurements. A dagger marks a fit, integration or validation warning.
+
+## Full deposits and near-vent detail
+
+Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
+
+![Sakurajima An-ei (1779–1782), P2 airfall · Multiscale directional ensemble. Full deposit, near-vent detail and thickness versus square root of area.](results/directional/deposit.png)
+
+## Inside the observation hull
+
+![Sakurajima An-ei (1779–1782), P2 airfall · GP ensemble and cubic spline on a common scale and the full observation hull](results/isopachs.png)
+
+The GP and spline integrate over the dashed hull. Gaps inside it can still be poorly constrained. [Regional fits and numerical checks](results/README.md)
+
+[Regional support and deletion checks](results/support/README.md) · [Machine-readable comparison](results/principal-volumes.csv)

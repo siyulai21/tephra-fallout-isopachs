@@ -344,7 +344,11 @@
       "file": "eruptions/Sakurajima_Bunmei_fit.csv",
       "audit": "audits/Sakurajima-historical/bunmei/provenance.json",
       "audit_case": "principal",
-      "published_methods": [],
+      "published_methods": [
+        "stacked",
+        "spline",
+        "directional"
+      ],
       "reported_file": "eruptions/Sakurajima_Bunmei.csv",
       "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json"
     },
@@ -354,7 +358,11 @@
       "file": "eruptions/Sakurajima_Anei.csv",
       "audit": "audits/Sakurajima-historical/anei/provenance.json",
       "audit_case": "principal",
-      "published_methods": [],
+      "published_methods": [
+        "stacked",
+        "spline",
+        "directional"
+      ],
       "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json"
     }
   ]
