@@ -35,7 +35,7 @@ def partition(record, key, folder):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=[r["slug"] for r in datasets() if r.get("reported_file")])
+    parser.add_argument("case", choices=[r["slug"] for r in datasets()])
     parser.add_argument("part", help="A fixed prior name, fold-0 through fold-3, or assemble")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
