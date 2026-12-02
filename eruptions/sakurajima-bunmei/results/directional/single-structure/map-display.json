@@ -1,0 +1,58 @@
+{
+  "protocol": "report-cartography-v1",
+  "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+  "posterior_sha256": "7ad65bb8bc36598b61c1bb543c4c5e933cb3aa7c76ca11e4b8102b4961e83c73",
+  "coastline_sha256": "db8b8a451c11fa91b6cd36f457d238f204f1ade8f337ef2da9f6cd84a30e6f8e",
+  "coastline_scale": "1:10 million",
+  "central_statistic": "Geometric-mean thickness",
+  "posterior_fields": 512,
+  "posterior_flat_indices_sha256": "2e601144da4a4f551c56f22e9583ca3f06c12eed99f18c7eab70afb6964b9856",
+  "global_bounds_km": [
+    -35.07165107478552,
+    -25.98965052573017,
+    129.53041016876102,
+    78.43505567406737
+  ],
+  "local_bounds_km": [
+    -13.95068772057331,
+    -9.3243728948557,
+    80.84075126713243,
+    52.17786760227667
+  ],
+  "global_grid_shape": [
+    205,
+    322
+  ],
+  "local_grid_shape": [
+    210,
+    322
+  ],
+  "extent_audit": {
+    "minimum_display_contour_cm": 0.1,
+    "search_points": 51840,
+    "edge_refinements": [
+      {
+        "bounds_km": [
+          -35.07165107478552,
+          -25.98965052573017,
+          129.53041016876102,
+          78.43505567406737
+        ],
+        "maximum_edge_log10_cm": -1.0578818187908614
+      }
+    ],
+    "physical_rim_maximum_log10_cm": -87.00039348598003,
+    "lowest_contour_within_chart": true,
+    "scope": "Display-only finite-grid extent audit, not contour-support validation or an integration boundary."
+  },
+  "whole_earth_view": {
+    "projection": "Mollweide, source longitude at centre",
+    "grid_shape": [
+      181,
+      361
+    ],
+    "edge_note": "Longitude edges join; polar display rows stop at \u00b189.95\u00b0. This display raster is not used to integrate volume."
+  },
+  "volume_calculation_changed": false,
+  "note": "Finite plotting grids summarize saved fields. Thresholds and map windows do not enter inference or volume."
+}

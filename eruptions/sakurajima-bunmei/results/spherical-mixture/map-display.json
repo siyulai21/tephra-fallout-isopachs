@@ -1,0 +1,67 @@
+{
+  "protocol": "report-cartography-v1",
+  "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+  "posterior_sha256": "253ecf4d2947fe87bf9735070c240434ea10d298b5fd63aecc476cf031b86fc3",
+  "coastline_sha256": "db8b8a451c11fa91b6cd36f457d238f204f1ade8f337ef2da9f6cd84a30e6f8e",
+  "coastline_scale": "1:10 million",
+  "central_statistic": "Bearing-conditioned spherical median",
+  "posterior_fields": 384,
+  "posterior_flat_indices_sha256": "f2009493979a004070a2268a9772023afe004604275eb704dfc3cac72bfc9092",
+  "global_bounds_km": [
+    -109.57925017317618,
+    -120.53483760956468,
+    142.8056726303927,
+    125.10696892390628
+  ],
+  "local_bounds_km": [
+    -13.95068772057331,
+    -9.3243728948557,
+    80.84075126713243,
+    52.17786760227667
+  ],
+  "global_grid_shape": [
+    314,
+    322
+  ],
+  "local_grid_shape": [
+    210,
+    322
+  ],
+  "extent_audit": {
+    "minimum_display_contour_cm": 0.1,
+    "search_points": 51840,
+    "edge_refinements": [
+      {
+        "bounds_km": [
+          -109.57925017317618,
+          -120.53483760956468,
+          142.8056726303927,
+          125.10696892390628
+        ],
+        "maximum_edge_log10_cm": -1.1499959105987505
+      }
+    ],
+    "physical_rim_maximum_log10_cm": -9.1767865227478,
+    "lowest_contour_within_chart": true,
+    "scope": "Display-only finite-grid extent audit, not contour-support validation or an integration boundary."
+  },
+  "whole_earth_view": {
+    "projection": "Mollweide, source longitude at centre",
+    "grid_shape": [
+      181,
+      361
+    ],
+    "edge_note": "Longitude edges join; polar display rows stop at \u00b189.95\u00b0. This display raster is not used to integrate volume."
+  },
+  "volume_calculation_changed": false,
+  "note": "Finite plotting grids summarize saved fields. Thresholds and map windows do not enter inference or volume.",
+  "field_protocol": "spherical-mixture-bearing-continuation-v1",
+  "gap_half_reach_degrees": 22.5,
+  "assumptions_sha256": {
+    "field.py": "862f5c54765c2645b9d4495d172f40f3fde4926046aaa9e1ee891beef5effb56",
+    "maps.py": "4b62dad506dc4b15e90c9e356f7624fc85898a26298263a9c0ebab6b78a19140",
+    "study.py": "51d98a54abc7a5db0ce44093359f4843ff34f1035c1ceeaa5788b5d720de5278",
+    "volume.py": "b3a1412c81b3b654c35b87ba1eee5c443754bf4c1a8f603c0efea36d56b75fb2"
+  },
+  "display_orientation_seed": 204917
+}

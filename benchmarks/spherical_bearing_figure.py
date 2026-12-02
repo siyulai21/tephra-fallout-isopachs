@@ -25,10 +25,11 @@ def grid(view, bounds, size):
     return x,y,xy,fields.reshape(2,*xx.shape)
 
 
-def draw(output, case_dirs):
+def draw(output, case_dirs, *, records=None):
     previous, current = "#a44926", "#075d72"
     sources = {}
-    records=sorted((r for r in datasets() if r["slug"] in case_dirs),key=lambda r:r["slug"])
+    records = datasets() if records is None else records
+    records=sorted((r for r in records if r["slug"] in case_dirs),key=lambda r:r["slug"])
     archived=read_hashes(ROOT/SPHERICAL_REFERENCE/"previous-files.sha256")
     rows=(len(records)+1)//2
     with plt.rc_context(STYLE):

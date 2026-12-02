@@ -1,0 +1,1361 @@
+{
+  "diffuse_tail": {
+    "posterior_sha256": "dcec955178502e16870ec2821885a64c5c4ad2d08b7728097d73e718d02ac4a5",
+    "conditional_interval": [
+      2.5097164384705275,
+      3598.960140231582
+    ],
+    "draws_per_chain": 512,
+    "split_relative_difference": 0.05497946044902493,
+    "passed": true,
+    "parent_fit_passed": true,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          2.5835345999169173,
+          2632.9370488817876
+        ],
+        "split_relative_difference": 1.0891495387898749,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.728549575261255,
+                20.743605029454088,
+                2734.3678160779837
+              ],
+              [
+                2.031652785189329,
+                6.837833464652908,
+                2224.647138788011
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.010713540992340844,
+              0.006589081252251075
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.7447178992059715,
+                20.745932303552514,
+                2754.11529310093
+              ],
+              [
+                2.022827785297278,
+                6.802526480802612,
+                2225.3427218358242
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.002732196066847111,
+              0.0019919676648125877
+            ],
+            "max_relative_refinement_by_state": [
+              0.007170170788570074,
+              0.005190275105864783
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 256,
+        "conditional_interval": [
+          2.5619224959481617,
+          3432.1931267837244
+        ],
+        "split_relative_difference": 0.28978156116025866,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.458263343263698,
+                20.39563813457287,
+                3735.240001592073
+              ],
+              [
+                1.9237051835334547,
+                6.922092959356181,
+                2916.699186101159
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.028208992603213617,
+              0.010087784695880533
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.484945597173711,
+                20.362408613428155,
+                3740.468338567975
+              ],
+              [
+                1.897520938898792,
+                6.883035706534752,
+                2913.7040066845097
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0031586625403513167,
+              0.01718302186873794
+            ],
+            "max_relative_refinement_by_state": [
+              0.005949292657379757,
+              0.013799186136970176
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 512,
+        "conditional_interval": [
+          2.5097164384705275,
+          3598.960140231582
+        ],
+        "split_relative_difference": 0.05497946044902493,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.377836959965417,
+                21.12992849215516,
+                3652.9349239085523
+              ],
+              [
+                1.9110340209487333,
+                7.031158335705305,
+                3172.3632501404973
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.027294543309930593,
+              0.009835918158058106
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.3980583575162315,
+                21.08171448194105,
+                3673.7948092057036
+              ],
+              [
+                1.898675165138972,
+                6.985841093507603,
+                3169.623124517375
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0011875864557098566,
+              0.011498938012414358
+            ],
+            "max_relative_refinement_by_state": [
+              0.005678021332296779,
+              0.00650919969707231
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "wide_geography": {
+    "posterior_sha256": "c8ddbdde4480d0117df16126113857f757750b1480b222562f86e0bd75a8e3a6",
+    "conditional_interval": [
+      3.816131711019899,
+      10394.950217403493
+    ],
+    "draws_per_chain": 256,
+    "split_relative_difference": 0.0704379366852076,
+    "passed": true,
+    "parent_fit_passed": true,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          3.4074265451061754,
+          9290.092267668377
+        ],
+        "split_relative_difference": 0.17983184278624947,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                5.600083188073284,
+                39.55016857599388,
+                9468.536306442711
+              ],
+              [
+                2.3391965007100928,
+                15.894967612870714,
+                7508.197426039616
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.035921657718429686,
+              0.02888023393853389
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                5.679475688538042,
+                39.20987999908779,
+                9470.975907961863
+              ],
+              [
+                2.356432001701586,
+                15.596143132906079,
+                7530.837849396042
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.022477179580863604,
+              0.024695800816375586
+            ],
+            "max_relative_refinement_by_state": [
+              0.013978843262765106,
+              0.019160152443981504
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 256,
+        "conditional_interval": [
+          3.816131711019899,
+          10394.950217403493
+        ],
+        "split_relative_difference": 0.0704379366852076,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                6.562897699244779,
+                41.29615170952456,
+                10724.973727021626
+              ],
+              [
+                2.640598690761568,
+                17.030723307255293,
+                9234.84891652067
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.021134839291871387,
+              0.046739395987924086
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                6.5458447198004395,
+                40.92006379953828,
+                10732.737909372077
+              ],
+              [
+                2.6190887414080644,
+                16.69350326500512,
+                9001.643136880826
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.01269012030465171,
+              0.03333729417028774
+            ],
+            "max_relative_refinement_by_state": [
+              0.009190794809819325,
+              0.025907023428241915
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "volume_prior_shift": {
+    "posterior_sha256": "8e3387df0e06182ec9f46e8091402cd6dd63621eabf6058c7ed44a80778bb071",
+    "conditional_interval": [
+      2.7274427852530008,
+      5115.858807422308
+    ],
+    "draws_per_chain": 512,
+    "split_relative_difference": 0.14930424251041127,
+    "passed": true,
+    "parent_fit_passed": true,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          2.7337888258023226,
+          5462.179868682444
+        ],
+        "split_relative_difference": 0.39739530567097664,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                5.009097435832167,
+                26.378737023440877,
+                5648.029420907624
+              ],
+              [
+                2.0632629625302172,
+                8.901378760488154,
+                4530.422162363298
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.02228581177381117,
+              0.008378201848240008
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                5.01457093572469,
+                26.382414155712844,
+                5642.59707015299
+              ],
+              [
+                2.0666157620855707,
+                8.864392906032103,
+                4531.425538363824
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0019757900545889716,
+              0.002461999149396363
+            ],
+            "max_relative_refinement_by_state": [
+              0.0010915190876108483,
+              0.004172406937296591
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 256,
+        "conditional_interval": [
+          2.6911670408045447,
+          5521.815745437266
+        ],
+        "split_relative_difference": 0.47078376175387954,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.444954188713733,
+                22.707987924952768,
+                5627.746421809633
+              ],
+              [
+                1.8797310612519582,
+                7.314803982133103,
+                4401.518347519638
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.014463224809193344,
+              0.007404155960735687
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.465193445205733,
+                22.65085717536907,
+                5648.666551811452
+              ],
+              [
+                1.8693061698110232,
+                7.284962654784735,
+                4393.406751977401
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0026746352409758537,
+              0.0018919428156019228
+            ],
+            "max_relative_refinement_by_state": [
+              0.004532671818223477,
+              0.005576877458222329
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 512,
+        "conditional_interval": [
+          2.7274427852530008,
+          5115.858807422308
+        ],
+        "split_relative_difference": 0.14930424251041127,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.929720658006956,
+                24.900079053264015,
+                5366.65957593034
+              ],
+              [
+                2.0551908876978984,
+                8.190589069274083,
+                4266.909968443634
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.022302455817048664,
+              0.006670535930749375
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.9085350587889165,
+                24.807820581987794,
+                5372.408178334642
+              ],
+              [
+                2.0387416802378984,
+                8.170592146232847,
+                4260.3043662657365
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0018922642072080327,
+              0.002195707407163357
+            ],
+            "max_relative_refinement_by_state": [
+              0.004316073729595971,
+              0.008068313714997277
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "one_fan": {
+    "posterior_sha256": "ec56f195a9f338064d91baf61618c1d0cccef79fac81347aafe3766db9863ec3",
+    "conditional_interval": [
+      4.059495920897746,
+      269.7393976446943
+    ],
+    "draws_per_chain": 256,
+    "split_relative_difference": 0.0826481744639361,
+    "passed": false,
+    "parent_fit_passed": false,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          4.2746324616791185,
+          260.67443369409716
+        ],
+        "split_relative_difference": 0.21723003489217904,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                9.937461351581511,
+                62.54112153294851,
+                275.2607573910261
+              ],
+              [
+                2.8424330385276284,
+                13.049454123878066,
+                46.697528422100966
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.012359192481561733,
+              0.006784201123400486
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                9.949782543029386,
+                62.46718308768898,
+                279.88720280721304
+              ],
+              [
+                2.8423201776610654,
+                12.989084268658509,
+                47.22082382972294
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.006480167065120403,
+              0.0033413898828025456
+            ],
+            "max_relative_refinement_by_state": [
+              0.016529678276765103,
+              0.011081877976313215
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 256,
+        "conditional_interval": [
+          4.059495920897746,
+          269.7393976446943
+        ],
+        "split_relative_difference": 0.0826481744639361,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                8.75939749872616,
+                60.06876738547699,
+                285.76886841855793
+              ],
+              [
+                2.5809633101466822,
+                12.511924531438948,
+                49.578988909139625
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.00976893319353303,
+              0.008433690036242216
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                8.752777306434512,
+                59.7228964371609,
+                287.6556018598405
+              ],
+              [
+                2.5784080407902965,
+                12.46667503303641,
+                49.65279500174988
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.012203402031580315,
+              0.0072089617176717274
+            ],
+            "max_relative_refinement_by_state": [
+              0.006559001212157356,
+              0.0036296364734484943
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "five_fans": {
+    "posterior_sha256": "334a9c80069d1f624069ee7fe47970602f7796825daf9b3e251d4e97e6b4ad6c",
+    "conditional_interval": [
+      2.6979187217977283,
+      2637.771833198479
+    ],
+    "draws_per_chain": 512,
+    "split_relative_difference": 0.0875858792781383,
+    "passed": true,
+    "parent_fit_passed": true,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          2.76124874086843,
+          2520.3530779404605
+        ],
+        "split_relative_difference": 0.15750878096636686,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.83132054364648,
+                21.475433464956797,
+                2622.0902088113608
+              ],
+              [
+                2.0336881665875657,
+                7.703181736493022,
+                1993.2736723993053
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.014074477326677355,
+              0.018620273265850522
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.8222014336709895,
+                21.494016339651008,
+                2649.896268701685
+              ],
+              [
+                2.0358885986955095,
+                7.701521021015866,
+                1998.0667362049594
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.003416366802545932,
+              0.005879891495939373
+            ],
+            "max_relative_refinement_by_state": [
+              0.010493263535914954,
+              0.0023988507084392596
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 256,
+        "conditional_interval": [
+          2.650882307277567,
+          2811.619595233341
+        ],
+        "split_relative_difference": 0.43645276399683447,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.92402057166409,
+                20.298275288559005,
+                2896.830851900865
+              ],
+              [
+                2.020824486749126,
+                7.113821010839514,
+                2287.134888231048
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.01991571325083028,
+              0.006018762813679528
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.904880695688597,
+                20.20971184868989,
+                2878.0729023769536
+              ],
+              [
+                2.005303913478491,
+                7.090448068220003,
+                2298.3347649056655
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.001985901358067756,
+              0.0030630197337838385
+            ],
+            "max_relative_refinement_by_state": [
+              0.006517538005524237,
+              0.007739761123645383
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 512,
+        "conditional_interval": [
+          2.6979187217977283,
+          2637.771833198479
+        ],
+        "split_relative_difference": 0.0875858792781383,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.685654282726107,
+                20.408228620648437,
+                2763.3811778895515
+              ],
+              [
+                2.0013803666409706,
+                7.003363841546793,
+                2040.6707908078458
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.026917441910879428,
+              0.013300811868217997
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                4.721874127657695,
+                20.41365461540675,
+                2762.406470925197
+              ],
+              [
+                1.9916373811897063,
+                6.962350704077595,
+                2038.107443163972
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.001285231217079293,
+              0.0070650908016225275
+            ],
+            "max_relative_refinement_by_state": [
+              0.007670650244451682,
+              0.00589070261071134
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "gaussian_errors": {
+    "posterior_sha256": "3a8e811ca2860f419670181605b20ae4d53ec022c77ca03f6c148b52d3a11252",
+    "conditional_interval": [
+      2.060013726793932,
+      1524.3617923493657
+    ],
+    "draws_per_chain": 1024,
+    "split_relative_difference": 0.24584272275558472,
+    "passed": false,
+    "parent_fit_passed": true,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          2.1032793865362067,
+          1336.3924790674555
+        ],
+        "split_relative_difference": 0.19687278069517605,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                3.4688213762814675,
+                21.375400739364164,
+                1388.4115086279794
+              ],
+              [
+                1.4272971349152779,
+                7.609944799707027,
+                975.3023107696365
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.025065413417516138,
+              0.017263022436610608
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                3.4536225868659542,
+                21.395517421903875,
+                1379.8115124137696
+              ],
+              [
+                1.4191521433442307,
+                7.569570552148232,
+                973.1687397566063
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.003054375501662949,
+              0.0010345018798358124
+            ],
+            "max_relative_refinement_by_state": [
+              0.006232732613721481,
+              0.005739336412411422
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 256,
+        "conditional_interval": [
+          2.0196323222524555,
+          1291.3627691861925
+        ],
+        "split_relative_difference": 0.22281914591948818,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                3.237440552956361,
+                22.052059126753495,
+                1374.2535761095432
+              ],
+              [
+                1.331436729742689,
+                7.731910436031775,
+                1081.095684423562
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0266039492791457,
+              0.008609118633922297
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                3.2293858479433744,
+                22.108320985487886,
+                1364.427932530717
+              ],
+              [
+                1.3226859589360542,
+                7.726834873935413,
+                1076.3666142707764
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0025647966279879384,
+              0.010163876843054725
+            ],
+            "max_relative_refinement_by_state": [
+              0.0072012917242185726,
+              0.006615909655284913
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 512,
+        "conditional_interval": [
+          2.0943012731489095,
+          1585.1418318911324
+        ],
+        "split_relative_difference": 0.23648753605482495,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                3.472171214892248,
+                22.593189026609558,
+                1674.0478451913214
+              ],
+              [
+                1.40534560089731,
+                8.215915237578088,
+                1211.02917676952
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.019751093201193407,
+              0.005128971783370677
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                3.4944635312429373,
+                22.533412008094288,
+                1670.5760363029772
+              ],
+              [
+                1.4019865864346106,
+                8.216413665073254,
+                1212.332155738856
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.002383162617114893,
+              0.0033035790700741297
+            ],
+            "max_relative_refinement_by_state": [
+              0.006379324365923589,
+              0.002395896291163213
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 1024,
+        "conditional_interval": [
+          2.060013726793932,
+          1524.3617923493657
+        ],
+        "split_relative_difference": 0.24584272275558472,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                3.366790253112823,
+                21.85491624782427,
+                1614.6983972768624
+              ],
+              [
+                1.3991235609627914,
+                7.806671183708582,
+                1222.1559946042935
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.020522907491992013,
+              0.005196029964919217
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                3.3895703580768712,
+                21.862679515364643,
+                1611.396998833586
+              ],
+              [
+                1.3881004657785616,
+                7.801531974395278,
+                1221.7841966386247
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0024282591233350482,
+              0.0035618206541278025
+            ],
+            "max_relative_refinement_by_state": [
+              0.006720646736176006,
+              0.00794113643499661
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "diffuse_mixture_weights": {
+    "posterior_sha256": "64c9b9a796ba4bab300b49cd74f9058ccb889c6b94d57c6c43bff4f14adbba19",
+    "conditional_interval": [
+      1.7840601348201224,
+      147.70055211591796
+    ],
+    "draws_per_chain": 512,
+    "split_relative_difference": 0.13007309362898284,
+    "passed": false,
+    "parent_fit_passed": false,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          1.6483862849715911,
+          180.18499945981515
+        ],
+        "split_relative_difference": 0.179847410583028,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                2.3740199481749866,
+                9.910328703110142,
+                193.8948650605453
+              ],
+              [
+                1.1840319966632127,
+                3.9760006771284386,
+                103.57600297082222
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.03299212949835728,
+              0.012121348321869932
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                2.3711653318766417,
+                9.88816861147861,
+                194.35404325793272
+              ],
+              [
+                1.184390607334867,
+                3.983857887097466,
+                103.67921386625748
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.008070822847658704,
+              0.012940778405386407
+            ],
+            "max_relative_refinement_by_state": [
+              0.0023625862868107417,
+              0.001972261609650916
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 256,
+        "conditional_interval": [
+          1.6498371425336107,
+          181.1001416943687
+        ],
+        "split_relative_difference": 0.20465903488877346,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                2.3838814943206112,
+                10.099055167523254,
+                198.47000147411174
+              ],
+              [
+                1.2050256188482278,
+                3.9839568991777683,
+                115.7440656176994
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.03428978471396124,
+              0.0311581359567879
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                2.414463742331209,
+                10.084548266014034,
+                197.52277483365282
+              ],
+              [
+                1.2129882830034922,
+                3.9526260649119083,
+                113.89046731883495
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.003730423061958308,
+              0.0208602045148702
+            ],
+            "max_relative_refinement_by_state": [
+              0.012666269314555945,
+              0.016275271693067417
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 512,
+        "conditional_interval": [
+          1.7840601348201224,
+          147.70055211591796
+        ],
+        "split_relative_difference": 0.13007309362898284,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                2.721932599604865,
+                10.041944374371333,
+                160.9005957946061
+              ],
+              [
+                1.2932506390531977,
+                3.9784464377064106,
+                98.86090623438083
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.022008760347251157,
+              0.014860229669245158
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                2.731529828986546,
+                10.061811301239679,
+                160.94081475813678
+              ],
+              [
+                1.2896723541697463,
+                3.9588023332356537,
+                99.0150203391248
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.002837215805964385,
+              0.012270206953238667
+            ],
+            "max_relative_refinement_by_state": [
+              0.003513499753814431,
+              0.004962133195142604
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "baseline": {
+    "posterior_sha256": "e4ca0877e1bcff8cd3ed8cd1903d5ce65eb04ff7fdeb5c50075cda835f37ad5f",
+    "conditional_interval": [
+      2.5332532683431173,
+      3037.585525334952
+    ],
+    "passed": true
+  }
+}

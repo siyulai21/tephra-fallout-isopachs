@@ -12,7 +12,7 @@ from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.models.mass_mixture.bearings.study import read
 
 
-def build_validation(trials, output, case_dirs, link_prefix=""):
+def build_validation(trials, output, case_dirs, link_prefix="", *, records=None):
     """Write paired data and the map; return their findings for the family report."""
     output.mkdir(parents=True,exist_ok=True)
     packet_file = output / "known-deposits.json.gz"
@@ -54,7 +54,8 @@ def build_validation(trials, output, case_dirs, link_prefix=""):
     grouped["pair_resolved"]=grouped.groupby(keys[:-1]).effective_union_nodes.transform("min")>=64
     grouped.to_csv(output/"known-areas.csv",index=False)
     real=[]
-    for rec in sorted(datasets(),key=lambda r:r["slug"]):
+    records = datasets() if records is None else records
+    for rec in sorted(records,key=lambda r:r["slug"]):
         if rec["slug"] not in case_dirs:
             continue
         home=case_dirs[rec["slug"]]
@@ -122,16 +123,17 @@ def build_validation(trials, output, case_dirs, link_prefix=""):
     rows+=["",f"Each resolved fit receives equal weight. Both model–truth unions must have at least 64 effective area nodes. Empty or inadequately resolved unions are listed in the CSV. {warnings} parent fits had sampling warnings and {split} bearing-volume estimates retained split-draw warnings. The scores describe these development simulations.","",
        f"Four missing-quadrant fits also have a second compatible truth. Within an 80 km disk centred 110 km east and north of the source, a weaker hidden fan gives identical thickness at every sampled site. The tables retain both truths. [Volume errors and failures]({link_prefix}known-volumes.csv) · [Contour errors by threshold and truth]({link_prefix}known-areas.csv) · [Quadrature replicates and numerical checks]({link_prefix}known-deposits.json.gz)",""]
     from .spherical_bearing_figure import draw
-    draw(output, case_dirs)
+    draw(output, case_dirs, records=records)
     return real.set_index("slug"), score_text, map_section, "\n".join(rows)
 
 
 def summarize(trials, output, cases=Path("eruptions")):
     """Replay the paired validation files separately in a research output directory."""
     from .publication import published_methods, released_datasets, result_home
-    case_dirs = {r["slug"]: cases / result_home(r).relative_to("eruptions") / "spherical-mixture" for r in released_datasets()
+    records = released_datasets()
+    case_dirs = {r["slug"]: cases / result_home(r).relative_to("eruptions") / "spherical-mixture" for r in records
                  if "spherical-mixture" in published_methods(r)}
-    _, scores, maps, trials_text = build_validation(trials, output, case_dirs)
+    _, scores, maps, trials_text = build_validation(trials, output, case_dirs, records=records)
     (output / "README.md").write_text(f"# Spherical bearing validation\n\n{scores}\n\n{maps}\n{trials_text}")
 
 

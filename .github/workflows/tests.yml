@@ -121,6 +121,12 @@ jobs:
         run: |
           python -m benchmarks.minimum_fit_results
           python -m benchmarks.minimum_fit_release --verify
+      - name: Replay historical Sakurajima geographic predictions and sampling attempts
+        run: |
+          python -m benchmarks.global_case_validation --case sakurajima-bunmei
+          python -m benchmarks.global_case_validation --case sakurajima-anei
+          python -m benchmarks.directional_archive_probes sakurajima-bunmei
+          python -m benchmarks.directional_archive_probes sakurajima-anei
       - name: Verify all five Mazama fits and the matched 300-locality holdouts
         run: python -m benchmarks.mazama_release_check
       - run: python -m pytest -q

@@ -1,6 +1,6 @@
 {
   "protocol": "spherical-median-thickness-and-finite-spread-v2",
-  "summary_source_sha256": "eec8c20e2071e51a33edb8c1c6db93af2095667b56a26296b98f8455c104610f",
+  "summary_source_sha256": "783194934b08edf24735c13086636276313ec0dc684801b54bd689a2fb86ebf3",
   "cases": [
     {
       "name": "Aso-4",
@@ -46,6 +46,24 @@
       "regional_report_sha256": "ab29074fd8411e80239756f2bb4eb9d80458572a83af9e0175f7e0c608c98751",
       "deposit_sha256": "67e301fc87bf8f39111b9f5600fb6b7904ae411139f2cd35cd78d2674057928f",
       "extent_report_sha256": "2dbd71459c9e6726f51ea99f77ca060a4ad9914b8f2af3841439dc55f343bb09"
+    },
+    {
+      "name": "Sakurajima An-ei (1779\u20131782), P2 airfall",
+      "slug": "sakurajima-anei",
+      "input_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+      "global_report_sha256": "8f725df5e36bfb15991e783f94451abe5b46b345a6eb760e87219573a6de2717",
+      "regional_report_sha256": "698b58a2ffb21c7a10c511ef440489f283d1395192ec28647e09095b6c1f1894",
+      "deposit_sha256": "da83f7774d7cf6fd811fe4af6daa0772a27184110752cca35e226684e2ca9ed9",
+      "extent_report_sha256": "77dd2a55c4110841c92c8380d68eb25f3e2cd78bf6ccc8a8e5a6be23e86bcb83"
+    },
+    {
+      "name": "Sakurajima Bunmei (1471\u20131476), P3 airfall",
+      "slug": "sakurajima-bunmei",
+      "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+      "global_report_sha256": "6d13b4085a567f0416558d4902dc3f8f7eb74687954f081b65e3034fced4470e",
+      "regional_report_sha256": "8243a93cda4fed16e203f2fbd3b6c4a08927abfd7d88696d4173b2bfe641fc95",
+      "deposit_sha256": "62c9ed90be0e8f9e5f6fc196aebff6dc77f58887884d1a653e1a1bfd36ee477c",
+      "extent_report_sha256": "e64341c46991f032e4ba285b1543df4937b164302906cd3b207ffe76bf4c36c8"
     },
     {
       "name": "Sakurajima Satsuma (P14)",
@@ -170,6 +188,44 @@
       "global_observation_coverage95": 0.9662921348314607,
       "stacked_equal_region_negative_log_score": 1.036686265814925,
       "spline_equal_region_negative_log_score": 0.9291037096670887
+    },
+    {
+      "eruption": "Sakurajima An-ei (1779\u20131782), P2 airfall",
+      "slug": "sakurajima-anei",
+      "geometry": "displaced",
+      "review_status": "conditional",
+      "median_map_volume_km3": 7.132666826589046,
+      "thickness_q25_volume_km3": 3.0831267319919347,
+      "thickness_q75_volume_km3": 23.71380940293438,
+      "sensitivity_lower": 1.7840601348201224,
+      "sensitivity_upper": 10394.950217403493,
+      "baseline_sampling_passed": true,
+      "all_sensitivity_sampling_passed": false,
+      "all_outer_sampling_passed": true,
+      "median_fraction_outside_local_footprint": 1.0,
+      "global_equal_region_negative_log_score": 2.3301907512326143,
+      "global_observation_coverage95": 0.8888888888888888,
+      "stacked_equal_region_negative_log_score": 4.674662150885517,
+      "spline_equal_region_negative_log_score": 2.5708924064004295
+    },
+    {
+      "eruption": "Sakurajima Bunmei (1471\u20131476), P3 airfall",
+      "slug": "sakurajima-bunmei",
+      "geometry": "displaced",
+      "review_status": "conditional",
+      "median_map_volume_km3": 0.5888964042468642,
+      "thickness_q25_volume_km3": 0.4176514547739313,
+      "thickness_q75_volume_km3": 1.5061555444830326,
+      "sensitivity_lower": 0.4322176782023728,
+      "sensitivity_upper": 1055.254249703461,
+      "baseline_sampling_passed": false,
+      "all_sensitivity_sampling_passed": false,
+      "all_outer_sampling_passed": true,
+      "median_fraction_outside_local_footprint": 0.9731126544466187,
+      "global_equal_region_negative_log_score": 1.791892348617318,
+      "global_observation_coverage95": 0.8285714285714286,
+      "stacked_equal_region_negative_log_score": 3.689995649256309,
+      "spline_equal_region_negative_log_score": 5.151447761533443
     },
     {
       "eruption": "Sakurajima Satsuma (P14)",
@@ -434,6 +490,88 @@
       },
       "matched_input_folds_buffer_and_training_rows": true,
       "global_outer_sampling_passed": false
+    },
+    {
+      "eruption": "Sakurajima An-ei (1779\u20131782), P2 airfall",
+      "global": {
+        "equal_region_log_score": 2.3301907512326143,
+        "coverage95_observations": 0.8888888888888888,
+        "fold_log_scores": [
+          2.106586814363813,
+          3.1128349481341586,
+          1.1769518928994156,
+          2.924389349533071
+        ]
+      },
+      "stacked": {
+        "mean_log_score": 4.7552794560333,
+        "rmse_log": 3.6499791268162385,
+        "coverage95_observations": 0.9444444444444444,
+        "mean_interval_width_log": 7.08799015327886,
+        "equal_region_log_score": 4.674662150885517,
+        "fold_log_scores": [
+          1.7155155479706417,
+          2.0225849957072044,
+          1.6681281728645727,
+          13.292419886999651
+        ]
+      },
+      "spline": {
+        "mean_log_score": 2.6007685998222483,
+        "rmse_log": 40.92571191050256,
+        "coverage95_observations": 0.7916666666666666,
+        "mean_interval_width_log": 15.987393828991022,
+        "equal_region_log_score": 2.5708924064004295,
+        "fold_log_scores": [
+          1.8515768121521405,
+          3.063443907867666,
+          1.0793696874341034,
+          4.289179218147807
+        ]
+      },
+      "matched_input_folds_buffer_and_training_rows": true,
+      "global_outer_sampling_passed": true
+    },
+    {
+      "eruption": "Sakurajima Bunmei (1471\u20131476), P3 airfall",
+      "global": {
+        "equal_region_log_score": 1.791892348617318,
+        "coverage95_observations": 0.8285714285714286,
+        "fold_log_scores": [
+          3.1363148527991704,
+          1.4399445518333622,
+          1.2880915437289246,
+          1.303218446107815
+        ]
+      },
+      "stacked": {
+        "mean_log_score": 3.6727781101032635,
+        "rmse_log": 2.019379705709663,
+        "coverage95_observations": 0.7428571428571429,
+        "mean_interval_width_log": 4.899859381667721,
+        "equal_region_log_score": 3.689995649256309,
+        "fold_log_scores": [
+          9.739930537830764,
+          1.7449828928020448,
+          1.5306554414303393,
+          1.744413724962089
+        ]
+      },
+      "spline": {
+        "mean_log_score": 5.125437111450911,
+        "rmse_log": 2.5483493031561872,
+        "coverage95_observations": 0.6761904761904762,
+        "mean_interval_width_log": 5.462341996366266,
+        "equal_region_log_score": 5.151447761533443,
+        "fold_log_scores": [
+          14.31774697993328,
+          3.0612897670613823,
+          1.0145099969317786,
+          2.212244302207328
+        ]
+      },
+      "matched_input_folds_buffer_and_training_rows": true,
+      "global_outer_sampling_passed": true
     },
     {
       "eruption": "Sakurajima Satsuma (P14)",

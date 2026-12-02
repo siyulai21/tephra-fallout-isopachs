@@ -1,0 +1,57 @@
+{
+  "registered_input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+  "localities": 113,
+  "regional_methods": [
+    "stacked",
+    "spline"
+  ],
+  "global_software_runs": {
+    "spherical-mixture": {
+      "workflow": "Refit spherical maps at reported minima",
+      "run_url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46808002972",
+      "commit": "d539c659e701369ea9a1859760defd5f5a2ceac7",
+      "artifact": "spherical-sakurajima-bunmei",
+      "artifact_id": 15573407749,
+      "archive_bytes": 66375166,
+      "archive_digest": "sha256:60583526f9ed3fb06e01643831fdd7b01559d35b5884c33e3165cd06b40e42bc"
+    },
+    "nested-isopachs": {
+      "workflow": "Fit historical Sakurajima airfall",
+      "run_url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46808245415",
+      "commit": "3d15e68f36d837e746f89c84cce4849559e30159",
+      "artifact": "nested-isopachs-sakurajima-bunmei",
+      "artifact_id": 15571998099,
+      "archive_bytes": 251416211,
+      "archive_digest": "sha256:3b031ed94cf37601c12cff2b053bbf4da07752e786719aca0ad989fae3d93e09"
+    },
+    "nested-whole-area": {
+      "workflow": "Fit historical Sakurajima airfall",
+      "run_url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46808245415",
+      "commit": "3d15e68f36d837e746f89c84cce4849559e30159",
+      "artifact": "nested-whole-area-sakurajima-bunmei",
+      "artifact_id": 15570122583,
+      "archive_bytes": 14270707,
+      "archive_digest": "sha256:750adb0196c9321b688342fde8d7ce1908e6be81824a53ab41a9f63feb7b39fa"
+    },
+    "directional": {
+      "workflow": "Fit historical Sakurajima airfall",
+      "run_url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46808245415",
+      "commit": "3d15e68f36d837e746f89c84cce4849559e30159",
+      "artifact": "directional-sakurajima-bunmei",
+      "artifact_id": 15574203377,
+      "archive_bytes": 381891920,
+      "archive_digest": "sha256:7dc366c720690d3aa5a53364aa5a1e7bebd93267d78e2622e737fd3717003264"
+    }
+  },
+  "principal_fields": {
+    "directional": "2d9189382a6581f2612c1c6ae64ee0533939b0c33acf699add7a6bbb877878db",
+    "spherical-mixture": "62c9ed90be0e8f9e5f6fc196aebff6dc77f58887884d1a653e1a1bfd36ee477c",
+    "nested-isopachs": "eaf55d219f94973f6a4c562179b190c61c00ec33fa16145591c8be6a03342774"
+  },
+  "archive_inventory_sha256": "afba20d52b906bc445e56ea4ceb4a08c47bba93c9b8fcc98b18d0b631965bfd7",
+  "archive_sites": 23,
+  "archive_likelihood_scenarios": 0,
+  "archive_evaluation": "All inspected horizons are prediction-only. The principal maps and whole-area control retain actual-site predictions. The two directional reference controls were evaluated at the same locations from their signed quantitative field draws.",
+  "public_sampling_inventory": "sampling/attempts.csv",
+  "nested_posterior_locations": "nested-isopachs/work/footprint-fits/posterior-files.json"
+}
