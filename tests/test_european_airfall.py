@@ -66,3 +66,17 @@ def test_field_registers_and_marker_positions():
             assert (float(r["latitude"]),float(r["longitude"])) == (loc["latitude"],loc["longitude"])
         if p["profile"].isdigit():
             assert r["kind"] == "lower_limit" and r["value_cm"] == p["printed_cm"].lstrip(">")
+
+
+def test_previous_maps_resolve_to_original_inputs():
+    from benchmarks.publication import released_edition, reported_edition
+    from src.empirical_isopach.core.catalog import dataset_record
+    for case, count in ((CI, 128), (LST, 136)):
+        current = dataset_record(resolve_dataset(case))
+        earlier = released_edition(current)
+        source = reported_edition(current)
+        assert current["published_methods"] == []
+        assert len(earlier["published_methods"]) == 3 and not earlier["previous_inputs"]
+        assert source["file"] == earlier["reported_file"]
+        assert len(audited_data(earlier["path"])[0].xy) == count
+        assert len(audited_data(source["path"])[0].xy) == count
