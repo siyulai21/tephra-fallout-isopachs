@@ -33,7 +33,10 @@ def write_support_analysis(output, name, data, bounds, models, deletion_models, 
                 volumes[key] = {"status": "empty_support", "expected_km3": None}
                 continue
             volume = integrate_region(model, mesh)
-            removed = [integrate_region(m, mesh) for m in deletion]
+            removed = [integrate_region(m, mesh, allow_unrepresentable_mean=True) for m in deletion]
+            warnings = {str(fold): v for fold, v in enumerate(removed) if v.get("expected_volume_warning")}
+            if warnings:
+                volume["deletion_expected_volume_warnings"] = warnings
             volume["deletion_median_surface_km3"] = [v["median_surface_km3"] for v in removed]
             volume["deletion_expected_km3"] = [v["expected_km3"] for v in removed]
             volume["deletion_integrals_converged"] = all(v["converged"] for v in removed)
@@ -175,6 +178,8 @@ def support_readme(output, name, report):
         counts = [standard[k]["n_exact"] for k in ("inside_training_support", "outside_training_support")]
         lines.append(f"- {result['label']}: {counts[0]} exact outer-test sites inside training-only support; {counts[1]} outside. See the JSON for separate errors/coverage and row identities; sparse strata do not establish calibration.")
         for key, volume in result["footprint_volumes"].items():
+            for fold in volume.get("deletion_expected_volume_warnings", {}):
+                lines.append(f"- {result['label']}, {key}, geographic deletion {fold} has an expected volume outside numerical range. The median map and log integral are retained in the report.")
             if volume.get("expected_km3") is not None and (not volume["converged"] or not volume["deletion_integrals_converged"]):
                 lines.append(f"- {result['label']} / {key}: integral refinement did not converge; this result needs numerical refinement before quantitative use.")
     lines += ["", "The contour gate uses fitted responses and model deletion stability. Its selected band has no selection-adjusted confidence interval. Geographic holdouts test prediction at observed sites, not an unobserved distal tail. Even smooth positive finite-mass fields can agree at every sampled site yet have arbitrarily different missing volume.", "",
