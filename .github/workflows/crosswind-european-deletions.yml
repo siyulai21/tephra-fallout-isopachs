@@ -1,4 +1,4 @@
-name: Geographic deletions on the reviewed European airfall
+name: Geographic deletions on the reviewed Toba airfall
 on:
   push:
     branches: [codex/wrapped-review-geographic-workers]
@@ -15,9 +15,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        eruption: [laacher-see, campanian-ignimbrite]
+        eruption: [ytt]
         family: [spherical-mixture, nested-isopachs, directional]
         fold: [0, 1, 2, 3]
+        include:
+          - eruption: campanian-ignimbrite
+            family: nested-isopachs
+            fold: 3
     steps:
       - uses: actions/checkout@v4
         with:
