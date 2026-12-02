@@ -6,7 +6,9 @@ The ensemble fits direction, thinning and spatial departures across distances. [
 |---|---:|---:|---:|---:|---:|
 | [Aso-4](../../eruptions/aso-4/results/minimum-fit-2026-11-25/directional/README.md) | 87 | **541** | 333–1,049 | 1.225 | 97.7% |
 | [B-Tm](../../eruptions/b-tm/results/minimum-fit-2026-11-25/directional/README.md) | 71 | **31.7** | 21.3–48.2 | 1.414 | 94.0% |
+| [Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall](../../eruptions/campanian-ignimbrite/results/directional/README.md) | 128 | **544** | 353–929 | 1.959 | 92.1% |
 | [Ilopango TBJ (total primary airfall)](../../eruptions/ilopango-tbj/results/minimum-fit-2026-11-25/directional/README.md) | 168 | **40.3** | 24.3–75.5 | 1.734 | 93.3% |
+| [Laacher See (ca. 13 ka), primary airfall](../../eruptions/laacher-see/results/directional/README.md) | 136 | **22.3** | 15.9–31.3 | 1.733 | 96.5% |
 | [Mazama](../../eruptions/mazama/results/minimum-fit-2026-11-25/directional/README.md) | 300 | **100** | 73.3–140 | 1.380 | 85.1% |
 | [Minoan](../../eruptions/minoan/results/minimum-fit-2026-11-25/directional/README.md) | 101 | **33.2** | 20.9–60.9 | 1.597 | 95.0% |
 | [Pinatubo 1991 (Layer C)](../../eruptions/pinatubo-1991-layer-c/results/minimum-fit-2026-11-25/directional/README.md) | 235 | **5.66** | 4.38–7.73 | 0.889 | 97.8% |

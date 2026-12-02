@@ -375,7 +375,11 @@
       "file": "eruptions/Laacher_See_fit.csv",
       "audit": "audits/Laacher-See/provenance.json",
       "audit_case": "principal",
-      "published_methods": [],
+      "published_methods": [
+        "directional",
+        "spherical-mixture",
+        "nested-isopachs"
+      ],
       "reported_file": "eruptions/Laacher_See.csv",
       "archive_evidence": "audits/Laacher-See/archive-probes.json"
     },
@@ -385,7 +389,11 @@
       "file": "eruptions/Campanian_Ignimbrite_fit.csv",
       "audit": "audits/Campanian-Ignimbrite/provenance.json",
       "audit_case": "principal",
-      "published_methods": [],
+      "published_methods": [
+        "directional",
+        "spherical-mixture",
+        "nested-isopachs"
+      ],
       "reported_file": "eruptions/Campanian_Ignimbrite.csv",
       "archive_evidence": "audits/Campanian-Ignimbrite/archive-probes.json"
     }

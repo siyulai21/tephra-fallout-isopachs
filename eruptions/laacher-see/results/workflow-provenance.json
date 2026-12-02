@@ -1,0 +1,59 @@
+{
+  "registered_input_revision": "7548b7031a2e08c2a1864e303c3182edbd5bd305",
+  "registered_input_sha256": "e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22",
+  "reported_source_sha256": "bf577090dd28c1973f42c66cf192dbe1ed93f3b21e76db8ca4d696dedeac2099",
+  "localities": 136,
+  "published_methods": [
+    "directional",
+    "spherical-mixture",
+    "nested-isopachs"
+  ],
+  "actions_artifacts": {
+    "directional": {
+      "run": 46836678968,
+      "workflow_head_sha": "ca2a7bdbaaabf38e7f94ad3e1091f134b5cfc76e",
+      "url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46836678968",
+      "artifact": 15590912041,
+      "artifact_name": "directional-laacher-see",
+      "artifact_digest": "sha256:475476ec27d35ae482ff3224efb5ae25edbf3754a15c599f6144c5f7a3b58c8d",
+      "artifact_size_bytes": 511335378
+    },
+    "nested-isopachs": {
+      "run": 46836678968,
+      "workflow_head_sha": "ca2a7bdbaaabf38e7f94ad3e1091f134b5cfc76e",
+      "url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46836678968",
+      "artifact": 15587717865,
+      "artifact_name": "nested-isopachs-laacher-see",
+      "artifact_digest": "sha256:901fcb3dc17e57733f9f41b4930c047ce43e87fa6e00c3f80e5ae93efdac689b",
+      "artifact_size_bytes": 205190762
+    },
+    "nested-whole-area": {
+      "run": 46836678968,
+      "workflow_head_sha": "ca2a7bdbaaabf38e7f94ad3e1091f134b5cfc76e",
+      "url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46836678968",
+      "artifact": 15583688359,
+      "artifact_name": "nested-whole-area-laacher-see",
+      "artifact_digest": "sha256:873573f83a406f456b9a69c6cb1c30d48b2e0dbe144de43d97452fb5a24deaab",
+      "artifact_size_bytes": 15008378
+    },
+    "spherical-mixture": {
+      "run": 46836282269,
+      "workflow_head_sha": "7548b7031a2e08c2a1864e303c3182edbd5bd305",
+      "url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46836282269",
+      "artifact": 15588242624,
+      "artifact_name": "spherical-laacher-see",
+      "artifact_digest": "sha256:eb3a1aed6009f2638890678748347793cb3f88c79b8316ae0c8b80fdddb0f1b5",
+      "artifact_size_bytes": 60229914
+    }
+  },
+  "principal_fields": {
+    "directional": "ead74d24630b754b6ef052177f117ae66c3fd081ca0ff84b6be8e1ba09b5d9e8",
+    "spherical-mixture": "b124a4323e57eb4f1a82c3af798078d0f42fd25c593f4ef96bde5b1628dbf549",
+    "nested-isopachs": "d8da78c18077e2b2fbdcc86f120eed078e6f379d175a7c27dc8b67bb632388c4"
+  },
+  "archive_inventory_sha256": "267dfa79796e935a8d363726036e02337b945cbb2c3ecdf86e59fb12975aae2d",
+  "archive_records": 506,
+  "archive_likelihood_scenarios": 0,
+  "public_sampling_inventory": "sampling/attempts.csv",
+  "nested_posterior_locations": "nested-isopachs/work/footprint-fits/posterior-files.json"
+}
