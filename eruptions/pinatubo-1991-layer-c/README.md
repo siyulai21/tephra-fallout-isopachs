@@ -8,6 +8,8 @@ The site table pairs each source classification with its fitting value, geograph
 
 [Four global volume estimates](results/minimum-fit-2026-11-25/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Thickness–√area plot](results/minimum-fit-2026-11-25/wrapped-angular-covariance/volume-methods/thickness-area.png) · [Contour and source rules](../../docs/methods/wrapped-volume.md) · [Three-scale isopach atlas](../../comparisons/wrapped-angular-covariance/maps/nine-eruptions.pdf)
 
+[Revised wrapped contours at three scales](../../comparisons/wrapped-angular-covariance/source-continuation/maps/pinatubo-1991-layer-c.png) · [Source-continuation fit and four volume estimates](results/wrapped-source-continuation/README.md) · [Matched geographic tests](../../comparisons/wrapped-angular-covariance/source-continuation/README.md)
+
 ## Volumes and geographic prediction
 
 Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.

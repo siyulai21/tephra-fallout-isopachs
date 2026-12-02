@@ -349,10 +349,46 @@
     "numeric_evidence_sha256": "feb9b1a9c7798e06958671cf09a7942cad065ba4cea5f0ec8fb06045e36c508e"
   },
   {
+    "area_km2": 2841.826703319596,
+    "centroid_km": [
+      2.112881617407936,
+      -4.425082648040553
+    ],
+    "covariance_km2": [
+      [
+        409.15332409834053,
+        -263.9034376892796
+      ],
+      [
+        -263.9034376892796,
+        308.6814362985059
+      ]
+    ],
+    "traced_vertices": 5671,
+    "closing_gaps_km": [
+      0.002880471942741259
+    ],
+    "event": "Toba 74ka eruption",
+    "reference": "Aldiss et al. (1982)*; Clark et al. (1982)*; Cameron et al. (1981, 1982)*; Aspden et al. (1982)*; Chesner and Rose (1991); Knight et al. (1986); Aldiss et al. (1983); Acharyya and Basu (1993); Ninkovich et al. (1978)",
+    "scope": "Second moments of enclosed area. Straight joins across open ends of the mapped rim.",
+    "source": "Takarada 2019, GSJ Open-File Report 685",
+    "source_sha256": "3e34e556838b49fd1f055a96b0a3bdca35097cba0f1063da552103cc4c8433ec",
+    "slug": "ytt",
+    "vent_lonlat": [
+      98.8417,
+      2.6083
+    ],
+    "input_sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
+    "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
+    "parent_geometry_sha256": "f17596cbde2454da5a281164721ebb8f3efeb4ac1e41788832463bc7c63b21ab",
+    "numeric_evidence_sha256": "c0605e6a265a5feba9c5439ee29431dddb8426e7be2709754ce1a466d582bf73"
+  },
+  {
     "event": "Sakurajima Bunmei (1471–1476), P3 airfall",
     "target_phase": "Historical Plinian airfall",
     "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html GSJ historical eruption account locates the Plinian episode on the NE and SW flanks (https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html). Include the four event-assigned GSJ representative vent points in the broad geographic envelope.",
     "basis": "event-envelope",
+    "source_role": "outlet-locations",
     "vent_lonlat": [
       130.6588888888889,
       31.577222222222222
@@ -382,6 +418,7 @@
     "target_phase": "Historical Plinian airfall",
     "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html",
     "basis": "event-envelope",
+    "source_role": "outlet-locations",
     "vent_lonlat": [
       130.6588888888889,
       31.577222222222222

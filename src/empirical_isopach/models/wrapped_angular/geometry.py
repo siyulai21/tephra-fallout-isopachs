@@ -1,8 +1,10 @@
 """Vent-centred transport mean and wrapped angular covariance on an equal-area Earth."""
 
+from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
+from scipy.linalg import solve_triangular
 from scipy.optimize import brentq
 from scipy.spatial.distance import cdist
 
@@ -21,7 +23,66 @@ PRIOR /= PRIOR.sum()
 LOGPRIOR = np.log(PRIOR)
 
 
-def transported_mean(xy, axis, scale):
+def upwind_variances(points):
+    """Angular interpolation variance at the sixteen possible opposing transport bearings."""
+    points = points[np.any(points != 0.0, axis=1)]
+    if not len(points):
+        return (1.0,) * 16
+    angles = np.unique(np.arctan2(points[:, 0], points[:, 1]) % (2.0 * np.pi))
+    directions = np.column_stack((np.sin(angles), np.cos(angles)))
+    opposed = np.arange(16) * (2.0 * np.pi / 16) + np.pi
+    targets = np.column_stack((np.sin(opposed), np.cos(opposed)))
+    orders = REFERENCE_ORDERS.astype(float)
+    curvature = np.mean([np.sum(orders**(2-2*p)) / (1 + np.sum(orders**(-2*p))) for p in (1, 2)])
+
+    def correlation(a, b):
+        # Matérn-3/2 correlation of unit vectors in the bearing plane. Match
+        # the directional derivative variance of the two existing angular priors.
+        z = np.sqrt(curvature) * cdist(a, b)
+        return (1.0 + z) * np.exp(-z)
+
+    gram = correlation(directions, directions)
+    chol = np.linalg.cholesky(gram + 1.e-12 * np.eye(len(gram)))
+    projection = solve_triangular(chol, correlation(directions, targets), lower=True)
+    return tuple(np.clip(1.0 - np.sum(projection**2, axis=0), 0.0, 1.0))
+
+
+@dataclass(frozen=True)
+class Continuation:
+    """Regional continuation fitted on training coordinates and shared by every field draw."""
+
+    mode: str = "original"
+    inner_radius_km: float = 0.0
+    upwind_variance: tuple = ()
+
+    def __post_init__(self):
+        if self.mode not in ("original", "sampling-gap", "finite-source", "upwind-continuation"):
+            raise ValueError(f"Unknown wrapped continuation {self.mode}")
+        if not np.isfinite(self.inner_radius_km) or self.inner_radius_km < 0:
+            raise ValueError("Invalid radius of the unsampled central disk")
+        if self.mode == "original" and self.inner_radius_km != 0:
+            raise ValueError("The original continuation has no sampling-radius parameter")
+
+        values = np.asarray(self.upwind_variance)
+        if self.mode == "upwind-continuation":
+            if values.shape != (16,) or not np.all((values >= 0) & (values <= 1)):
+                raise ValueError("The upwind continuation requires sixteen angular variances")
+        elif values.size:
+            raise ValueError("Angular variances require the upwind continuation")
+
+    @classmethod
+    def from_training(cls, mode, xy, axis, exterior=None):
+        if mode == "original":
+            return cls()
+        radius = np.linalg.norm(np.asarray(xy) * [1.0 / axis, axis], axis=1)
+        variance = ()
+        if mode == "upwind-continuation":
+            regional = np.asarray(xy if exterior is None else exterior) * [1.0 / axis, axis]
+            variance = upwind_variances(regional)
+        return cls(mode, float(radius.min()), variance)
+
+
+def transported_mean(xy, axis, scale, continuation=Continuation()):
     p = np.asarray(xy) * [1 / axis, axis]
     r2 = np.sum(p * p, axis=1)
     q = np.sqrt(scale * scale + r2)
@@ -29,13 +90,24 @@ def transported_mean(xy, axis, scale):
     reach, e, a = np.array(SHAPES).T
     alpha = 1 / (reach * (1 - e))
     along = (np.sin(a)[:, None] * p[:, 0] + np.cos(a)[:, None] * p[:, 1]) * rim
-    return (
+    mean = (
         np.log(100.0)
         + np.log1p(alpha[:, None] * q)
         - np.log1p(alpha[:, None] * scale)
         - 3 * np.log(q / scale)
         - alpha[:, None] * ((q - scale) - e[:, None] * along)
     )
+    if continuation.mode not in ("finite-source", "upwind-continuation"):
+        return mean
+    # Opposing transport can increase geometric dilution. The one-sided cubic
+    # matches the value and first two derivatives across the crosswind axis.
+    upstream = np.maximum(-along / q, 0.0)
+    core_fraction = scale / q
+    stretch = (e / (1.0 - e))[:, None] * core_fraction * (1.0 - core_fraction) * upstream**3
+    if continuation.mode == "upwind-continuation":
+        bearing = np.rint(a * (16.0 / (2.0 * np.pi))).astype(int) % 16
+        stretch *= np.asarray(continuation.upwind_variance)[bearing, None]
+    return mean - 3.0 * np.log1p(stretch)
 
 
 def local_kernel(a, b, scale):
@@ -69,7 +141,7 @@ def heat_weights(power):
     return np.sqrt(variance * v / v.sum())
 
 
-def basis(xy, axis, scale, amplitude, power, covariance="wrapped"):
+def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=Continuation()):
     """Seven cumulative radial transitions with a periodic angular covariance.
 
     The taper removes the bearing singularity at both poles of the equal-area disk.
@@ -92,7 +164,19 @@ def basis(xy, axis, scale, amplitude, power, covariance="wrapped"):
         match = np.ones_like(h)
     else:
         raise ValueError(f"Unknown angular covariance {covariance}")
-    columns = [np.full((len(points), 1), 4.0), step * (match * amplitudes[0])[:, None]]
+    radial = step
+    inside = radius < continuation.inner_radius_km
+    if inside.any():
+        # Quadratic continuation in squared radius matches value and two derivatives
+        # at the first observed radius. The directional harmonics retain their taper.
+        radial = step.copy()
+        boundary = continuation.inner_radius_km**2
+        u = square[inside]
+        radial[inside] += (
+            amplitude / np.sqrt(3.0) * BANDS**2 / (u + BANDS**2)
+            * ((boundary - u) / (boundary + BANDS**2)) ** 3
+        )
+    columns = [np.full((len(points), 1), 4.0), radial * (match * amplitudes[0])[:, None]]
     for m, a in enumerate(amplitudes[1:], 1):
         angular = step * (match * a * h**m)[:, None]
         columns.extend((angular * np.cos(m * theta)[:, None], angular * np.sin(m * theta)[:, None]))

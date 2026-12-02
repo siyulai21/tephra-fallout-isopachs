@@ -1,0 +1,60 @@
+{
+  "identity": {
+    "protocol": "wrapped-angular-source-and-transport-v2",
+    "engine_sha256": "253be26a7aa85e2d0bbdc65491ebeb2f2c0668339b96ed4358d4b3410a672ca9",
+    "input_sha256": "f2726bad82f67bfc76cb74c83e6fa2499b36d9a25cfcc04e7cb9626a1d292aed",
+    "name": "Pinatubo 1991 (Layer C)",
+    "source": {
+      "area_km2": 5.449172141822067,
+      "centroid_km": [
+        0.6417849165535998,
+        -0.09400155158905349
+      ],
+      "covariance_km2": [
+        [
+          0.4214837033955799,
+          0.028494299879601212
+        ],
+        [
+          0.028494299879601212,
+          0.45867577952565064
+        ]
+      ],
+      "traced_vertices": 452,
+      "closing_gaps_km": [
+        0.0
+      ],
+      "event": "Pinatubo 1991AD eruption",
+      "reference": "Wolfe and Hoblitt (1996)*; Scott et al. (1996)*; Torres et al. (1996)*; Paladio-Melosantos et al. (1996); Catane et al. (2005)",
+      "scope": "Second moments of enclosed area. Straight joins across open ends of the mapped rim.",
+      "source": "Takarada 2019, GSJ Open-File Report 685",
+      "source_sha256": "3e34e556838b49fd1f055a96b0a3bdca35097cba0f1063da552103cc4c8433ec",
+      "slug": "pinatubo-1991-layer-c",
+      "vent_lonlat": [
+        120.345455,
+        15.142857
+      ],
+      "input_sha256": "f2726bad82f67bfc76cb74c83e6fa2499b36d9a25cfcc04e7cb9626a1d292aed",
+      "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
+      "parent_geometry_sha256": "e86d78c02fbe679b030b41c14156662186f21f18422191cc073c9cf3680022e6"
+    },
+    "inventory_sha256": "e2fe3de36df60df0f4390c8c711372688a0e70111157d262daaed1f225ea4890",
+    "continuation": "upwind-continuation"
+  },
+  "artifacts_sha256": {
+    "posterior.npz": "db06e4007a6fe593446603796f97449c3c7078a36e7b33a99c2271e563e3b5d3",
+    "measured-sites.csv.gz": "ecd7b2f4ecb87f9ac3343922e0bcd27f508eb89e6d646d157c4689837730d4a5",
+    "heldout.csv.gz": "ac48f89b9ea372a1f0600fb78827d2ec5779db097d548765e26fd951efac9780",
+    "support.json.gz": "45a40d1185b1cc68c55be7d62a8da63d89fbe8fc6facf9e89fa8eb177bf4af2b",
+    "archive-probes.json": "c0a66ab59646938aef4f0df324f74397bf1e1c0acd3757ba3a2aa2a949e064b7",
+    "earth-integrals.json": "caa83c3f2889141b80490ee6e74c1d99064e04cd61a66b9639464b4fae2e3a23",
+    "partitions.json": "346f15ab045912a128c46f7e36e4ee6914a36467fa26040fda9f3ce404fdbfe4",
+    "report.json": "28b8cbba5fa48a979a55faa248105059a1e5c108c4dacf2b352e27f5e2041291",
+    "deposit.json": "7c46054b623a32133691a23a9bd3bab6fab9d01e8c0ee0436640039e9a33ff9e",
+    "deposit.png": "c80fabb983c70a8fdb508d3fc77ca2c4435fa55b34dbbc5077eafcf804db5f9f",
+    "three-scales.png": "c8ab1cd9b19e4930f491b2ba5777b795f3363111368e5dacd638dd39f4e5d541",
+    "median-grid.npz": "832109cd934f76e0e377d9e8727bf8e19d89c8d06d381f1fb1a227840087858e",
+    "thickness-area.csv": "c0fc3f8076bbd09d649bcf87765d47957b21b11f36d4a585c56e60c52af190a4",
+    "README.md": "6a2c9a453c50585de6132834155fa2be89d395cbdb57803c7b7dc7e9ee2c4344"
+  }
+}

@@ -4,6 +4,8 @@ The VEI 4 eruption began on 8 November 1779. Pumice-fall sections near Sakurajim
 
 [Source audit](../../data/audits/Sakurajima-historical/README.md) · [Observation atlas](observations/README.md) · [Candidate-model comparison](../../comparisons/wrapped-angular-covariance/historical-sakurajima.md)
 
+[Revised wrapped contours at three scales](../../comparisons/wrapped-angular-covariance/source-continuation/maps/sakurajima-anei.png) · [Source-continuation fit and four volume estimates](results/wrapped-source-continuation/README.md) · [Matched geographic tests](../../comparisons/wrapped-angular-covariance/source-continuation/README.md)
+
 ## Volumes and geographic prediction
 
 Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.

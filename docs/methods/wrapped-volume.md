@@ -56,3 +56,5 @@ tephra-isopachs global observations.csv --geometry wrapped-angular-covariance \
 ```
 
 Supply a WGS84 GeoJSON Feature with properties `event`, `target_phase`, `source`, `vent_lonlat` and `basis`. The GeoJSON coordinates and registered vent use longitude then latitude in degrees. An `active-ring` uses a closed LineString, an `active-fissure` uses an open LineString with `corridor_half_width_km` and `width_source`, and an `event-envelope` uses a Polygon. An `event-dimensions` Point supplies `diameters_km` and optionally `major_azimuth_deg` clockwise from north. Use null geometry for `unresolved`. The native fit signs the geometry, input and source file hash. The volumes command checks the native receipt and posterior before integrating.
+
+The source-continuation option uses the audited role of a vent envelope and the availability of measured local sections in each training set. The estimated excess enters each thinning-law volume once. [Source selection and upwind continuation](wrapped-angular-covariance.md#sampling-around-the-source-and-on-the-upwind-side)

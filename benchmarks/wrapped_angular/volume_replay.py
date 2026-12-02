@@ -13,8 +13,8 @@ from src.empirical_isopach.thickness_area.contours import SCREENS, select_ranks
 from src.empirical_isopach.thickness_area.estimates import PROTOCOL, DIRECT, FAMILIES, algorithm_sha256
 
 
-def verify_volumes(record):
-    native = result_home(record) / FAMILY
+def verify_volumes(record, native=None):
+    native = result_home(record) / FAMILY if native is None else native
     home = native / "volume-methods"
     data, meta = audited_data(record["path"])
     rec = json.loads((home / "volume-methods.json").read_text())
@@ -29,7 +29,13 @@ def verify_volumes(record):
         "profiles.csv",
     }
     assert all(digest(home / k) == v for k, v in rec["artifacts_sha256"].items())
-    assert rec["algorithm_sha256"] == algorithm_sha256()
+    # The previous engine at f4168ee6 used the same source partition for all
+    # historical packets. Recompute every retained rank integral below.
+    previous = "9e877a18bd79035bc8b1dd21e2376fc318399032280cb0be2d723133c8eedd3b"
+    allowed = {algorithm_sha256()}
+    if json.loads((native / "report.json").read_text())["protocol"] == "wrapped-angular-cumulative-thinning-v1":
+        allowed.add(previous)
+    assert rec["algorithm_sha256"] in allowed
     profiles = pd.read_csv(home / "profiles.csv")
     sample = profiles.iloc[np.linspace(0, len(profiles) - 1, 5, dtype=int)]
     with np.load(native / "median-grid.npz") as grid:

@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 import numpy as np
 from ..directional.multiscale.posterior import Marginals
-from .geometry import basis, transported_mean
+from .geometry import Continuation, basis, transported_mean
 from .source import coordinates, log_shape, taper
 from .source_prior import sample_prior, prior_quantile
 
@@ -20,9 +20,10 @@ class Coefficients:
 class RegionalField:
     """Finite mixture after marginalizing geometry, attenuation, noise and censored beds."""
 
-    def __init__(self, axis, weights, groups, covariance="wrapped"):
+    def __init__(self, axis, weights, groups, covariance="wrapped", continuation=Continuation()):
         self.axis, self.weights, self.groups = axis, weights, groups
         self.covariance = covariance
+        self.continuation = continuation
 
     @classmethod
     def from_fit(cls, fit):
@@ -30,7 +31,7 @@ class RegionalField:
         for gid, (index, shape, _, _, beta, cov) in fit.geometry.items():
             g = fit.groups[gid]
             groups.append(Coefficients((g.scale, g.amplitude, g.power), index, shape, beta, cov))
-        return cls(fit.axis, fit.weights, groups, fit.covariance)
+        return cls(fit.axis, fit.weights, groups, fit.covariance, fit.continuation)
 
     def distribution(self, xy):
         means, designs = {}, {}
@@ -39,9 +40,9 @@ class RegionalField:
         for g in self.groups:
             scale = g.design[0]
             if scale not in means:
-                means[scale] = transported_mean(xy, self.axis, scale)
+                means[scale] = transported_mean(xy, self.axis, scale, self.continuation)
             if g.design not in designs:
-                designs[g.design] = basis(xy, self.axis, *g.design, self.covariance)
+                designs[g.design] = basis(xy, self.axis, *g.design, self.covariance, self.continuation)
             design = designs[g.design]
             mu[g.index] = means[scale][g.shape] + g.beta @ design.T
             var[g.index] = np.maximum(np.sum((design @ g.covariance) * design, axis=1), 1.0e-12)
@@ -53,8 +54,8 @@ class RegionalField:
         for g in self.groups:
             if g.design not in designs:
                 designs[g.design] = (
-                    basis(centre, self.axis, *g.design, self.covariance),
-                    basis(xy, self.axis, *g.design, self.covariance),
+                    basis(centre, self.axis, *g.design, self.covariance, self.continuation),
+                    basis(xy, self.axis, *g.design, self.covariance, self.continuation),
                 )
             a, b = designs[g.design]
             cross[g.index] = (a @ g.covariance) @ b.T
@@ -79,7 +80,7 @@ class RegionalField:
                 noise = rng.normal(size=(len(rows), len(eig))) @ (vec * np.sqrt(np.maximum(eig, 0.0))).T
                 fields.append((pop, selected, g.design, g.shape[rows], g.beta[rows] + noise))
 
-        return CoherentFields(self.axis, self.covariance, count, fields)
+        return CoherentFields(self.axis, self.covariance, count, fields, self.continuation)
 
 
 @dataclass
@@ -88,6 +89,7 @@ class CoherentFields:
     covariance: str
     count: int
     groups: list
+    continuation: Continuation = Continuation()
 
     def __call__(self, xy):
         result = np.empty((2, self.count, len(xy)))
@@ -95,9 +97,9 @@ class CoherentFields:
         for pop, selected, design, shape, beta in self.groups:
             scale = design[0]
             if scale not in means:
-                means[scale] = transported_mean(xy, self.axis, scale)
+                means[scale] = transported_mean(xy, self.axis, scale, self.continuation)
             if design not in designs:
-                designs[design] = basis(xy, self.axis, *design, self.covariance)
+                designs[design] = basis(xy, self.axis, *design, self.covariance, self.continuation)
             result[pop, selected] = means[scale][shape] + beta @ designs[design].T
         return result
 

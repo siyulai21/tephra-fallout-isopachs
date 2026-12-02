@@ -6,16 +6,27 @@ from tempfile import NamedTemporaryFile
 import os
 import numpy as np
 from src.probabilistic_isopach.global_volume import EarthDomain
+from .geometry import Continuation
 from .field import Coefficients, RegionalField, Deposit, CoherentFields
 
 FAMILY = "wrapped-angular-covariance"
 PROTOCOL = "wrapped-angular-cumulative-thinning-v1"
 
 
+PROTOCOL_V2 = "wrapped-angular-source-and-transport-v2"
+
+
+def protocol(mode):
+    return PROTOCOL if mode == "original" else PROTOCOL_V2
+
+
 def write(path, deposit, meta):
     reg = deposit.regional
     arrays = dict(
-        protocol=PROTOCOL,
+        protocol=protocol(reg.continuation.mode),
+        continuation=reg.continuation.mode,
+        inner_radius_km=reg.continuation.inner_radius_km,
+        upwind_variance=np.asarray(reg.continuation.upwind_variance),
         input_sha256=meta["input_sha256"],
         vent_lonlat=meta["vent_lonlat"],
         covariance=reg.covariance,
@@ -50,8 +61,13 @@ def write(path, deposit, meta):
 
 def read(path, meta):
     with np.load(path, allow_pickle=False) as f:
+        version = str(f["protocol"])
+        if version == PROTOCOL_V2:
+            continuation = Continuation(str(f["continuation"]), float(f["inner_radius_km"]), tuple(f.get("upwind_variance", ())))
+        else:
+            continuation = Continuation()
         if (
-            str(f["protocol"]) != PROTOCOL
+            version != protocol(continuation.mode)
             or str(f["input_sha256"]) != meta["input_sha256"]
             or not np.array_equal(f["vent_lonlat"], meta["vent_lonlat"])
         ):
@@ -60,7 +76,7 @@ def read(path, meta):
             Coefficients(tuple(row), *(f[f"{name}_{i}"] for name in ("index", "shape", "beta", "covariance")))
             for i, row in enumerate(f["designs"])
         ]
-        reg = RegionalField(float(f["axis"]), f["weights"], groups, str(f["covariance"]))
+        reg = RegionalField(float(f["axis"]), f["weights"], groups, str(f["covariance"]), continuation)
         draws = [
             (
                 int(f[f"bank_pop_{i}"]),
@@ -74,7 +90,7 @@ def read(path, meta):
         return Deposit(
             reg,
             json.loads(str(f["source"])),
-            CoherentFields(reg.axis, reg.covariance, int(f["bank_count"]), draws),
+            CoherentFields(reg.axis, reg.covariance, int(f["bank_count"]), draws, continuation),
             f.get("source_params"),
             f.get("regional_centre"),
             bool(f["prior_only"]),
