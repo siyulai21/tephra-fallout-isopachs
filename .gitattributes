@@ -8,3 +8,6 @@ src/empirical_isopach/assets/shorelines/LICENSE.TXT -text
 data/sources/mazama/** -text -diff
 data/audits/Mazama/**/*.csv -text -whitespace
 data/audits/Mazama/*.csv -text -whitespace
+
+# Preserve the publisher’s original S2 line endings and checksum.
+data/sources/campanian-ignimbrite/Marti-S2.csv -text -whitespace

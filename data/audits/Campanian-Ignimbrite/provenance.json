@@ -1,0 +1,54 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout.",
+      "sha256": "761b33bea1acf635145baea1b081a44836386c5730e7d16715ed180a5277b1b3"
+    }
+  },
+  "fitting_sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+  "rows_reviewed": 141,
+  "rows_fitted": 128,
+  "distinct_fitted_coordinates": 125,
+  "reported_events": {
+    "measurement": 124,
+    "interval": 1,
+    "lower_limit": 3
+  },
+  "archive_records": 9,
+  "vent_lonlat": [
+    14.14,
+    40.83
+  ],
+  "source_class_counts": {
+    "vent origin": 1,
+    "unimodal thickness": 114,
+    "phase-resolved deep sea": 8,
+    "phase-resolved lake": 1,
+    "phase-resolved cave": 1,
+    "excavation mean": 1,
+    "archaeological section": 1,
+    "geochemically correlated loess section": 1,
+    "tentative correlation": 1,
+    "mapped basal fall": 1,
+    "borehole basal fall": 1,
+    "correlation and section location qualified": 1,
+    "logged proximal beds": 1,
+    "maar core": 3,
+    "field sample": 4,
+    "conflicting published location": 1
+  },
+  "sources": [
+    {
+      "file": "data/sources/campanian-ignimbrite/Marti-S2.csv",
+      "sha256": "284666b8d82fa1dd88d1004fc70cfd6bc0bd6c49e013216a336f7767d582b0fe"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/Marti-Table1.csv",
+      "sha256": "db9ec755a35c362739fc2a5ff8c126a456a893198d81ba7f6234aa5e6a520a3e"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/field-review.csv",
+      "sha256": "ecc252428a7f84cee2eb616e3040e20fe7d5ab7846cadeb8cc207254ada03043"
+    }
+  ]
+}
