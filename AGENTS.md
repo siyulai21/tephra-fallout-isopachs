@@ -4,7 +4,6 @@ Users submit eruption data in chat. Follow the [intake workflow](docs/NEW_ERUPTI
 
 Publish the directional and spherical continuation packets under `extent/` and the principal nested dispersal footprint packet under `footprints/`. Include the fit, held-out predictions and contour support with each median-thickness map. Publish all eight spherical intervals in `extent/prior-sensitivity.json`. The family-specific fit reports preserve the underlying posterior and earlier continuation. [Current continuation rules](docs/methods/finite-spread.md)
 
-
 For data intake, method changes, validation, new fits and replots, fit every lower-only thickness at every distance as a measurement at its reported minimum and draw it with the measurement symbol. The source qualifier is provenance only. It must leave model geometry, weighting, contour support and integrated results numerically identical to the same explicitly measured values. Keep upper limits upper-censored and fit a two-sided range over both endpoints. Preserve the original geological qualifier and row identity. Verify the same policy in new families and figures with the four-kind regression tests. [Lower limits, upper limits and ranges](docs/methods/reported-minimum-fitting.md)
 
 ## Sources of truth
@@ -34,6 +33,10 @@ tephra-isopachs compare ERUPTION_OR_CSV --output results/new-case
 Publish reviewed outputs under `eruptions/<slug>/results/`. Use **one case home** for the accepted inputs, the three global deposit plates, the two regional isopachs and the matched table of median and quartile thickness-map integrals, the support decision and material source or numerical qualifications. Use the shared comparison section and preserve the case-specific interpretation. Link directly to the regional, directional ensemble, spherical-mixture, nested-isopach and support reports. Add one row to `eruptions/README.md`. Refresh each cross-eruption summary from the registered case reports when replacing an input. Publish the current regional table at `comparisons/regional/comparison.csv`. Keep the matched benchmark used by a dated case study with that study. Group directional validation and sensitivity studies under `comparisons/directional/`. Publish the spherical estimates, paired maps and known-volume tests together in `comparisons/spherical-mixture/README.md` using the [summary commands](benchmarks/README.md#current-evaluations). Link each family once from the comparison index.
 
 Preserve earlier result identities, raw evidence, relevant sensitivity studies, failed attempts and hashes when revising a case. Record the preceding immutable revision and retain any locally required historical evidence. Leave unrelated work in progress untouched. [Publication and retention policy](docs/maintenance/README.md)
+
+## Cleanup with every change
+
+Before publishing a change, follow the [repository cleanup checklist](docs/maintenance/README.md#cleanup-with-every-change). Check the current audit and the input behind each result, update their readers, and preserve the evidence needed to replay them.
 
 ## Verify
 

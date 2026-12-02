@@ -1,8 +1,8 @@
-# YTT sensitivity inputs
+# YTT sensitivity inputs for the 46-site edition
 
-[Principal audit](../README.md) · [Accepted principal input](../../../eruptions/YTT_tephra.csv) · [Regional sensitivity reports](https://github.com/siyulai21/tephra-fallout-isopachs/blob/41b8f2f28ac8b1c877810b782005ff243e101c63/archive/reports/ytt/regional/sensitivity/README.md)
+[Current 109-site audit and sensitivity cases](../second-review/README.md) · [Earlier 46-site input](../../../eruptions/YTT_tephra.csv) · [Regional sensitivity reports](https://github.com/siyulai21/tephra-fallout-isopachs/blob/41b8f2f28ac8b1c877810b782005ff243e101c63/archive/reports/ytt/regional/sensitivity/README.md)
 
-These are explicitly named alternatives to the 46-record principal selection. They do not silently modify the accepted eruption CSV.
+These four selections reproduce the comparisons for the 46-site edition. The second field review records its own [site omissions and weaker bounds](../second-review/sensitivity-cases.csv).
 
 | CSV | Records | Change |
 |---|---:|---|

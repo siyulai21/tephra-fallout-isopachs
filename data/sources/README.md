@@ -8,6 +8,6 @@
 - The Ilopango sources include the field-stop table and appendices, modern unit workbook, mapped airfall readings and distal cores. [Original sources for total TBJ airfall and Unit G](ilopango-tbj/README.md)
 - The B-Tm sources include the Yang compilation, Costa phase table, Hokkaido sections, Greenland particle series and Sihailongwan varve chronology. [B-Tm originals and attribution](b-tm/README.md)
 - [Minoan published workbook and catalogue](minoan/README.md): source downloads, attribution and their distinct roles in the audit.
-- The supplied YTT workbook remains in [the YTT audit](../audits/YTT/README.md), alongside its original provenance. It has not been moved or rewritten.
+- The [supplied YTT workbook](../audits/YTT/YTT_thickness_audit.xlsx) records the first review. The [second field audit](../audits/YTT/second-review/README.md) reconciles those records with additional primary sources.
 
 Source bytes and checksums are preserved. Derived selections live under `audits/`; accepted model CSVs live under `eruptions/`. A source file is not automatically an accepted training dataset. Follow its audit before using it.

@@ -1,10 +1,10 @@
 # Lyman Lake and the 67-observation citation review
 
-Historical stage. The [current source decisions](principal-ranges/locality-decisions.csv) give the fitted reading and field qualification for each record in the 300-locality release.
+Historical stage. The [300-locality source decisions](principal-ranges/locality-decisions.csv) give the fitted reading and field qualification for each record in the 300-locality release.
 
-[Audit](README.md) · [All locality decisions](LOCALITIES.md) · [Source manifest](../../sources/mazama/source-manifest.csv) · [Superseded 62-site trial](history/2026-11-23-before-final-citation-pass/README.md)
+[Audit](README.md) · [All locality decisions](LOCALITIES.md) · [Source manifest](../../sources/mazama/source-manifest.csv) · [Superseded 62-site trial](https://github.com/siyulai21/tephra-fallout-isopachs/tree/4542bdf23d95f6c307ed125af13110155176ad0f/data/audits/Mazama/history/2026-11-23-before-final-citation-pass)
 
-This stage reopened earlier exclusions and followed primary publications to additional sites. Its 67 observations comprised 43 measurements, 23 conditional lower bounds and one conditional upper bound. The current selection uses 244 locations. Each ledger entry identifies the source passage, location evidence and preservation assumption. [Current locality ledger](revised-locality-ledger.csv)
+This stage reopened earlier exclusions and followed primary publications to additional sites. Its 67 observations comprised 43 measurements, 23 conditional lower bounds and one conditional upper bound. The subsequent selection used 244 locations. Each ledger entry identifies the source passage, location evidence and preservation assumption. [244-location ledger](revised-locality-ledger.csv)
 
 | Evidence ID / locality | Evidence and principal treatment | Main qualification |
 |---|---|---|
