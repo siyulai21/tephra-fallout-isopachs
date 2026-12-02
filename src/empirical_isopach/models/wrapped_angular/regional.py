@@ -10,7 +10,7 @@ from src.probabilistic_isopach.global_volume import EarthDomain
 from ...core.likelihood import normal_log_event
 from ..directional.multiscale.posterior import Marginals
 from .conditioning import BedConditioner, correction
-from .geometry import SCALES, NOISES, LOGPRIOR, Continuation, transported_mean, local_kernel, basis
+from .geometry import SCALES, NOISES, Continuation, transported_mean, local_kernel, basis
 
 GEOMETRIES = ((1.0, 1.0), (1.0, 2.0), (2.0, 1.0), (2.0, 2.0))
 ARCHIVES = ((0.0, 1.0, 0.5), (0.5, 3.0, 1 / 6), (0.5, 30.0, 1 / 6), (0.5, 300.0, 1 / 6))
@@ -57,6 +57,7 @@ class SourceField:
         self.axis = EarthDomain.wgs84(latitude).axis_scale
         physical = d.xy * [1 / self.axis, self.axis]
         distances = {l: local_kernel(physical, physical, l) for f, l, _ in ARCHIVES if f}
+        log_prior = continuation.log_shape_prior
         groups = []
         proposals = []
         for scale in SCALES:
@@ -69,7 +70,7 @@ class SourceField:
                         gram = signal + fraction * n * n * distances[length] if fraction else signal
                         independent = n * np.sqrt(1.0 - fraction)
                         evidence = screen(d, mean, gram, independent)
-                        proposals.append(evidence + LOGPRIOR + np.log(prior))
+                        proposals.append(evidence + log_prior + np.log(prior))
                         groups.append(
                             Group(
                                 scale,
@@ -96,7 +97,7 @@ class SourceField:
             gi, j = np.unravel_index(ix, preliminary.shape)
             g = groups[gi]
             st = conditioner.evaluate(gi, g.gram, g.mean[j], g.independent)
-            scores.append(st["logz"] + np.log(g.prior) + LOGPRIOR[j])
+            scores.append(st["logz"] + np.log(g.prior) + log_prior[j])
             self.parts.append((gi, j, st))
         scores = np.array(scores)
         self.weights = np.exp(scores - logsumexp(scores))

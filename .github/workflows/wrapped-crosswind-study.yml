@@ -1,0 +1,45 @@
+name: Compare crosswind thinning across audited eruptions
+on:
+  push:
+    branches: [codex/wrapped-crosswind-study-workers]
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MPLBACKEND: Agg
+jobs:
+  case:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [aso-4, b-tm, campanian-ignimbrite, ilopango-tbj, laacher-see, mazama, minoan, pinatubo-1991-layer-c, sakurajima-anei, sakurajima-bunmei, sakurajima-satsuma, tambora, ytt]
+    env:
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            benchmarks
+            data
+            comparisons/wrapped-angular-covariance/source-continuation/inputs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -e .
+      - name: Fit every training fold and grid
+        run: |
+          for mode in crosswind-scales crosswind-continuation; do
+            python -u -m benchmarks.wrapped_angular.crosswind "$CASE" "$mode" --output study
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crosswind-${{ matrix.case }}
+          path: study/
+          if-no-files-found: error
+          retention-days: 14
