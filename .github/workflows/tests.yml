@@ -18,6 +18,8 @@ jobs:
           python -m pytest -q tests/test_minimum_fitting.py
       - name: Verify principal input figures, panel coverage and input identities
         run: python -m benchmarks.principal_input_figures --verify
+      - name: Replay historical Sakurajima field, excavation and documentary evidence
+        run: python -m benchmarks.sakurajima_historical --verify
       - name: Replay Satsuma field, excavation and marine thickness evidence
         run: |
           python -m benchmarks.sakurajima_satsuma

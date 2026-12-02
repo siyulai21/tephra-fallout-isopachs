@@ -1,0 +1,294 @@
+{
+  "input": "data/eruptions/Sakurajima_Bunmei_fit.csv",
+  "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+  "projection": "+proj=laea +lat_0=31.577222222222222 +lon_0=130.6588888888889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    130.6588888888889,
+    31.577222222222222
+  ],
+  "reported_counts": {
+    "Lower limit": 1,
+    "Measured": 104,
+    "Range": 5,
+    "Upper limit": 3
+  },
+  "n_rows": 113,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -13.950687720573308,
+    -11.863379559390598,
+    80.84075126713242,
+    54.716874266810485
+  ],
+  "colour_limits_cm": [
+    1.0,
+    1000.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -7.978301934905226,
+        0.5256862594148437,
+        -0.7010969922891787,
+        13.975145114391779
+      ],
+      "input_rows": [
+        5,
+        59,
+        65,
+        66,
+        69,
+        71,
+        73,
+        89,
+        95,
+        96,
+        100,
+        102,
+        113
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -0.7010969922891787,
+        -1.4792915136925873,
+        5.5079250499071115,
+        5.433995933985383
+      ],
+      "input_rows": [
+        2,
+        6,
+        7,
+        86,
+        87,
+        88,
+        90,
+        92,
+        94,
+        97,
+        98,
+        99,
+        101,
+        104,
+        107,
+        108,
+        109,
+        114
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        7.510349536908157,
+        -5.899127636139154,
+        17.996003425972226,
+        7.243164159016496
+      ],
+      "input_rows": [
+        10,
+        11,
+        12,
+        14,
+        16,
+        91,
+        93,
+        103,
+        105,
+        106,
+        110,
+        111
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        8.421036144120164,
+        7.243164159016496,
+        17.996003425972226,
+        19.2843556553224
+      ],
+      "input_rows": [
+        8,
+        9,
+        13,
+        15,
+        17,
+        18,
+        27,
+        28,
+        33,
+        54,
+        55,
+        67,
+        112
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        23.0,
+        6.18018477202375,
+        23.850268965197298,
+        9.237278886335043
+      ],
+      "input_rows": [
+        21,
+        77,
+        79
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        24.675927593112128,
+        4.149461781746782,
+        31.436116221876794,
+        15.011188177657715
+      ],
+      "input_rows": [
+        22,
+        23,
+        26,
+        56,
+        60,
+        61,
+        62,
+        72,
+        76,
+        80,
+        85
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        32.22343190103382,
+        4.713855541827301,
+        78.16312715534222,
+        52.039250155020284
+      ],
+      "input_rows": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        57,
+        58,
+        70
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        17.996003425972226,
+        2.144358988726399,
+        23.0,
+        18.511199870878933
+      ],
+      "input_rows": [
+        3,
+        4,
+        19,
+        20,
+        24,
+        25,
+        29,
+        30,
+        31,
+        32,
+        63,
+        64,
+        68,
+        74,
+        75,
+        78,
+        81,
+        82,
+        83,
+        84
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Sakurajima and the eastern bay",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -14.0,
+      -17.0,
+      23.0,
+      23.0
+    ],
+    "detail_numbers": [
+      1,
+      2,
+      3,
+      4,
+      8
+    ],
+    "observations": 76,
+    "split_details": [
+      {
+        "original_detail": 5,
+        "regional_detail": 8
+      }
+    ]
+  },
+  "reported_input": "data/eruptions/Sakurajima_Bunmei.csv",
+  "reported_input_sha256": "9de7ff2774e7a14d4059ef97b07fdce587c0fac79783e3d06574dbed0715030d",
+  "audit": "data/audits/Sakurajima-historical/bunmei/provenance.json",
+  "audit_sha256": "c97167f059b8dc2536967b57e9dbf99f889067259aec3996c9e452724096399f",
+  "files_sha256": {
+    "overview.png": "88ddbe1872e4c39581c88e56162a59da00f140c15c218b4cad19fdafc0510693",
+    "detail-01.png": "bf325986813dd5ad4084dcb148954ba5682e2d43b9926926f14a954071af80d5",
+    "detail-02.png": "805d55041ac77eb46372dc7a0d87d048ae6974810b6834453d52c440d6493b2e",
+    "detail-03.png": "43697f563670d66a921842a88148e851630ad6fdb2ad2d1b0f159a113f9ade21",
+    "detail-04.png": "e381b301f7849a158fd91f73c107a5b7e3c956deb1cd14ee1ef06b5e43d6ef1f",
+    "detail-05.png": "dcfe1ecab068f8f8eca426c779743403f6d64f72392006d02f5a1dc752ecdce7",
+    "detail-06.png": "7585e156f95cc2c5a55ef21f8ca959e9d68a05e66f1b24a06ae730fcc857e866",
+    "detail-07.png": "988de58ebc3ed3d99ed031b5f53f4885d5fe12b5b3bce56b8b521f073f7e4b0e",
+    "detail-08.png": "4884ab95eead414f19fa9ab1a6499f59de5519f1eba5565b6dbc9803c93e5927",
+    "near-vent.png": "8e5e6f3c71e6f8a129ebb2bcce10b5d6f9353559038f22dadd38561516aaf911",
+    "sites.csv": "330c58b12bf722b7b66f3a6ff7c0b10ba4fa1383e67013c24738e2c1391bb466",
+    "README.md": "b91078655e2bf466d71cefb756f7a0c709df5c32f111c662d1e140f18d2016be"
+  }
+}

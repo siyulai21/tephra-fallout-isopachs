@@ -1,0 +1,127 @@
+"""Rebuild the Bunmei and An-ei observation editions from their row-level sources."""
+import argparse
+from collections import Counter
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import unicodedata
+
+from benchmarks.sakurajima_satsuma import BOOKS, SRC as WORKBOOKS, csv_bytes, sheet
+from src.empirical_isopach.core.fitting import fitting_bytes
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = ROOT / "data/sources/sakurajima-historical"
+AUDIT = ROOT / "data/audits/Sakurajima-historical"
+VENT = {"Vent Lon": 130 + 39 / 60 + 32 / 3600, "Vent Lat": 31 + 34 / 60 + 38 / 3600}
+CASES = {"P3": ("Bunmei", "I", "N"), "P2": ("Anei", "H", "M")}
+FIELDS = ["EvidenceID", "Site", "Lon", "Lat", "Thickness", *VENT, "Kind", "Limit_cm", "Lower_cm", "Upper_cm", "Reference"]
+NO_AMOUNT = {
+    "": "No entry for this layer. Exposure, preservation and a local detection threshold are unknown.",
+    "scat": "Scattered pumice in soil. The source supplies neither bed contacts nor a local recovery-to-bulk calibration.",
+    "obs": "Layer reported without thickness. No section-specific bound is supplied.",
+    "tr": "Microscopic occurrence. The local concentration, recovery and bulk-thickness conversion are unresolved.",
+}
+
+
+def events(raw):
+    value = unicodedata.normalize("NFKC", raw).strip().replace("‐", "-").lstrip("~∼")
+    if value.rstrip("?") in NO_AMOUNT or value == "?":
+        return {}
+    if re.fullmatch(r"\d+(?:\.\d+)?-\d+(?:\.\d+)?", value):
+        lower, upper = value.split("-")
+        return {"Kind": "interval", "Lower_cm": lower, "Upper_cm": upper}
+    if value.startswith(("<", ">")):
+        return {"Kind": "upper_limit" if value[0] == "<" else "lower_limit", "Limit_cm": value[1:]}
+    if not re.fullmatch(r"\d+(?:\.\d+)?", value) or float(value) <= 0:
+        raise ValueError(f"Unclassified thickness {raw!r}")
+    return {"Kind": "measurement", "Thickness": value}
+
+
+def source_rows(unit):
+    name, field, excavation = CASES[unit]
+    rows = []
+
+    def add(sid, site, lon, lat, raw, value, source, location, reason, original=""):
+        fit = events(value)
+        if not fit and not reason:
+            reason = NO_AMOUNT.get(raw, "Questioned attribution, no defensible local primary-fall bound.")
+        rows.append(dict(EvidenceID=sid, Site=site, Lon=lon, Lat=lat, raw=raw, location=location,
+                         decision=reason, original=original, Reference=source, **VENT, **fit))
+
+    for n, row in sheet(WORKBOOKS / "nishihara-2022-tables.xlsx", 2):
+        if n < 7 or "D" not in row:
+            continue
+        raw = row.get(field, "")
+        add(f"S2-{field}{n}", row.get("C") or row["B"], row["E"], row["D"], raw, raw,
+            f"Nishihara et al. (2022), Table S2 {field}{n}", f"Table S2 D{n}:E{n}",
+            "Measured pumice-fall section. Retain the field team's original qualifier." if events(raw) else "")
+    assert len(rows) == 65
+    for n, row in sheet(WORKBOOKS / "gsj-737.xlsx", 1):
+        if n == 1:
+            continue
+        raw = row.get(excavation, "")
+        reason = "Site-specific thickness or range of the assigned fall horizon in the native excavation catalogue." if events(raw) else ""
+        if row["A"] == "1A-07":
+            reason = ("GSJ 737 reassigns the excavators' P2 to P3. The working table gives 56–69 cm; the companion text rounds to 60–70 cm."
+                      if unit == "P3" else "Originally identified as P2 and reassigned to P3 by GSJ 737. Fits only Bunmei.")
+        add("GSJ-" + row["A"], row["B"], row["E"], row["D"], raw, raw,
+            f"GSJ Open-File 737, {row['A']}, {excavation}{n}", f"GSJ 737 D{n}:E{n}", reason,
+            " | ".join(filter(None, [row.get("AB"), row.get("AD")])))
+    assert len(rows) == 197
+    with (SOURCES / f"{unit}-literature.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            raw, reason = row["source_cm"], row["decision"]
+            add(row["id"], "Mapped literature station " + row["id"], row["lon"], row["lat"], raw,
+                raw if reason == "accepted" else "", f"Nishihara et al. (2022), Figs. S1–S2, {row['id']}",
+                "Registered vector diamond; original page coordinates in literature.csv",
+                "Label attached to the compiled field station (cm)." if reason == "accepted" else reason)
+    with (SOURCES / "field-accounts.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            if row["unit"] == unit:
+                add(row["id"], row["site"], row["lon"], row["lat"], row["raw"], row["cm"],
+                    row["reference"], row["location_source"], row["decision"])
+    return rows
+
+
+def build(unit, verify):
+    name = CASES[unit][0]
+    case_dir = AUDIT / name.lower()
+    rows = source_rows(unit)
+    selected = [r for r in rows if r.get("Kind")]
+    if len({r["EvidenceID"] for r in rows}) != len(rows):
+        raise ValueError("Duplicate evidence ID")
+    def publish(path, content):
+        if verify:
+            if path.read_bytes() != content:
+                raise ValueError(f"Replay differs at {path}")
+        else:
+            path.write_bytes(content)
+    reported = ROOT / f"data/eruptions/Sakurajima_{name}.csv"
+    accepted = reported.with_stem(reported.stem + "_fit")
+    publish(reported, csv_bytes(FIELDS, [{k: r.get(k, "") for k in FIELDS} for r in selected]))
+    if any(r["Kind"] == "lower_limit" for r in selected):
+        publish(accepted, fitting_bytes(reported))
+    else:
+        accepted = reported
+    for i, row in enumerate(selected, start=2):
+        row["accepted_csv_row"] = i
+    columns = [*FIELDS, "raw", "location", "decision", "original", "accepted_csv_row"]
+    publish(case_dir / "localities.csv", csv_bytes(columns, rows))
+    sources = [*sorted(WORKBOOKS / f for f in BOOKS), *sorted(p for p in SOURCES.iterdir() if p.is_file() and p.suffix != ".md")]
+    provenance = dict(cases={"principal": dict(definition=f"{name} ({unit}) Plinian airfall, from field sections, archaeological horizons, published stations and site accounts.",
+            sha256=sha256(reported.read_bytes()).hexdigest())}, fitting_sha256=sha256(accepted.read_bytes()).hexdigest(),
+            rows_reviewed=len(rows), rows_fitted=len(selected), reported_events=dict(Counter(r["Kind"] for r in selected)),
+            vent="JMA Minamidake summit reference, 31°34′38″ N 130°39′32″ E. Both events erupted from flank vents.",
+            sources=[dict(file=str(p.relative_to(ROOT)),sha256=sha256(p.read_bytes()).hexdigest()) for p in sources])
+    publish(case_dir / "provenance.json", (json.dumps(provenance, indent=2, ensure_ascii=False)+"\n").encode())
+    print(unit, len(rows), len(selected), provenance["reported_events"])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify", action="store_true")
+    args = parser.parse_args()
+    for unit in CASES:
+        build(unit, args.verify)

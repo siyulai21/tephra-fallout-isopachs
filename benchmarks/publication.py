@@ -108,10 +108,17 @@ def matched_edition(record):
     return dataset_record(data_directory() / earlier[0]["file"]) if earlier else record
 
 
+def study_datasets():
+    """Return the fixed cohort signed by the original directional validation study."""
+    from src.empirical_isopach.core.catalog import datasets
+    provenance = ROOT / "comparisons/directional/geographic-regularity/provenance.json"
+    records = {r["slug"]: r for r in datasets()}
+    return [records[s] for s in json.loads(provenance.read_text())["cases"]]
+
+
 def published_datasets():
     """Verify the actual input of every fixed five-family benchmark before replay."""
-    from src.empirical_isopach.core.catalog import datasets
-    records = [matched_edition(r) for r in datasets()]
+    records = [matched_edition(r) for r in study_datasets()]
     for r in records:
         report = json.loads((ROOT / result_home(r) / "report.json").read_text())
         if report["input"]["input_sha256"] != sha256(r["path"].read_bytes()).hexdigest():

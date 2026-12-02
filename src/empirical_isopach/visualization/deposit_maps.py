@@ -204,8 +204,12 @@ def plate(path, name, family, field, data, meta, model, levels, rows, receipt, n
     volume=receipt["median_map_volume_km3"]
     volume_label=f"{volume:,.0f}" if volume>=1000 else f"{volume:,.3g}"
     edition = f"   |   historical {len(data.xy)} sites" if receipt.get("historical_input") else ""
-    fig.suptitle(f"{name}  ·  {display_name(family, receipt['sources_sha256'])}\nMedian thickness   |   {volume_label} km³ over Earth{edition}",
-                 fontsize=15,color=INK,fontweight="bold")
+    method = display_name(family, receipt["sources_sha256"])
+    volume_title = f"Median thickness   |   {volume_label} km³ over Earth{edition}"
+    title = fig.suptitle(f"{name}  ·  {method}\n{volume_title}", fontsize=15, color=INK, fontweight="bold")
+    if title.get_window_extent(fig.canvas.get_renderer()).width > .95 * fig.bbox.width:
+        title.set_text(f"{name}\n{method}\n{volume_title}")
+        title.set_wrap(True)
     ax=fig.add_subplot(grid[0,:])
     handles,count=panel(ax,field,data,meta,family,model,bounds,levels,palette,True,outer_cm,inner_cm)
     covered = selection["inside"]

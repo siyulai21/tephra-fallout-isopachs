@@ -347,5 +347,63 @@
     "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
     "parent_geometry_sha256": "f17596cbde2454da5a281164721ebb8f3efeb4ac1e41788832463bc7c63b21ab",
     "numeric_evidence_sha256": "feb9b1a9c7798e06958671cf09a7942cad065ba4cea5f0ec8fb06045e36c508e"
+  },
+  {
+    "event": "Sakurajima Bunmei (1471–1476), P3 airfall",
+    "target_phase": "Historical Plinian airfall",
+    "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html GSJ historical eruption account locates the Plinian episode on the NE and SW flanks (https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html). Include the four event-assigned GSJ representative vent points in the broad geographic envelope.",
+    "basis": "event-envelope",
+    "vent_lonlat": [
+      130.6588888888889,
+      31.577222222222222
+    ],
+    "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+    "source_sha256": "da953c5d55264d3b9e76850f8a5712d7b31a6a5eb0b44c40fbf663727c0890f4",
+    "centroid_km": [
+      -0.3246471040251489,
+      0.5360783461870902
+    ],
+    "covariance_km2": [
+      [
+        0.9779073437515866,
+        1.121983271207944
+      ],
+      [
+        1.121983271207944,
+        1.351307916276821
+      ]
+    ],
+    "area_km2": 2.7983528778227553,
+    "slug": "sakurajima-bunmei",
+    "numeric_evidence_sha256": "83b31048992935ec6af56ca7d0eff99e432cf1f5d147919e39d434a8fe49b87c"
+  },
+  {
+    "event": "Sakurajima An-ei (1779–1782), P2 airfall",
+    "target_phase": "Historical Plinian airfall",
+    "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html",
+    "basis": "event-envelope",
+    "vent_lonlat": [
+      130.6588888888889,
+      31.577222222222222
+    ],
+    "input_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+    "source_sha256": "9de5c9d5ff5841b8f64dc69007718bb26abcfe6ba2b157f4022da4f3d8c8e7c2",
+    "centroid_km": [
+      0.2499480011025536,
+      0.7144889251989387
+    ],
+    "covariance_km2": [
+      [
+        0.14164313867774916,
+        0.34084699655073386
+      ],
+      [
+        0.34084699655073386,
+        0.9810627512983986
+      ]
+    ],
+    "area_km2": 1.8074380879053198,
+    "slug": "sakurajima-anei",
+    "numeric_evidence_sha256": "5231bbb79f8a021b5fdf1b005d37fac391138339a95b660bbaa7ec670d66b1ff"
   }
 ]
