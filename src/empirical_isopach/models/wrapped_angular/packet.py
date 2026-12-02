@@ -6,7 +6,7 @@ from tempfile import NamedTemporaryFile
 import os
 import numpy as np
 from src.probabilistic_isopach.global_volume import EarthDomain
-from .geometry import Continuation
+from .geometry import ALL_BEARING, Continuation
 from .field import Coefficients, RegionalField, Deposit, CoherentFields
 
 FAMILY = "wrapped-angular-covariance"
@@ -16,7 +16,12 @@ PROTOCOL = "wrapped-angular-cumulative-thinning-v1"
 PROTOCOL_V2 = "wrapped-angular-source-and-transport-v2"
 
 
+PROTOCOL_V3 = "wrapped-angular-dilution-v3"
+
+
 def protocol(mode):
+    if mode in ALL_BEARING:
+        return PROTOCOL_V3
     return PROTOCOL if mode == "original" else PROTOCOL_V2
 
 
@@ -62,7 +67,7 @@ def write(path, deposit, meta):
 def read(path, meta):
     with np.load(path, allow_pickle=False) as f:
         version = str(f["protocol"])
-        if version == PROTOCOL_V2:
+        if version in (PROTOCOL_V2, PROTOCOL_V3):
             continuation = Continuation(str(f["continuation"]), float(f["inner_radius_km"]), tuple(f.get("upwind_variance", ())))
         else:
             continuation = Continuation()

@@ -1,0 +1,47 @@
+name: Reconstruct wrapped audit and Sakurajima packets
+on:
+  push:
+    branches: [codex/wrapped-crosswind-native-workers]
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MPLBACKEND: Agg
+jobs:
+  surface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [sakurajima-anei, laacher-see, campanian-ignimbrite]
+        mode: [crosswind-scales, crosswind-continuation]
+        include:
+          - case: sakurajima-bunmei
+            mode: crosswind-scales
+          - case: pinatubo-1991-layer-c
+            mode: crosswind-scales
+    env:
+      CASE: ${{ matrix.case }}
+      MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            benchmarks
+            data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -e .
+      - run: python -u -m src.empirical_isopach.cli global "$CASE" --geometry wrapped-angular-covariance --wrapped-continuation "$MODE" --output packet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wrapped-${{ matrix.case }}-${{ matrix.mode }}
+          path: packet/
+          if-no-files-found: error
+          retention-days: 14
