@@ -16,6 +16,10 @@ Each pair uses the same accepted sites, geographic holdouts and integration area
 | [Minoan](../../eruptions/minoan/results/minimum-fit-2026-11-25/README.md) | Trend-regularized cubic spline | 24.09 | 1.928 | 92.1% |
 | [Pinatubo 1991 (Layer C)](../../eruptions/pinatubo-1991-layer-c/results/minimum-fit-2026-11-25/README.md) | GP ensemble | 4.17 | 1.037 | 98.9% |
 | [Pinatubo 1991 (Layer C)](../../eruptions/pinatubo-1991-layer-c/results/minimum-fit-2026-11-25/README.md) | Trend-regularized cubic spline | 5.57 | 0.929 | 95.5% |
+| [Sakurajima An-ei (1779–1782), P2 airfall](../../eruptions/sakurajima-anei/results/README.md) | GP ensemble | 0.23 | 4.675 | 94.4% |
+| [Sakurajima An-ei (1779–1782), P2 airfall](../../eruptions/sakurajima-anei/results/README.md) | Trend-regularized cubic spline | 0.54 | 2.571 | 79.2% |
+| [Sakurajima Bunmei (1471–1476), P3 airfall](../../eruptions/sakurajima-bunmei/results/README.md) | GP ensemble | 0.37 | 3.690 | 74.3% |
+| [Sakurajima Bunmei (1471–1476), P3 airfall](../../eruptions/sakurajima-bunmei/results/README.md) | Trend-regularized cubic spline | 0.32 | 5.151 | 67.6% |
 | [Sakurajima Satsuma (P14)](../../eruptions/sakurajima-satsuma/results/minimum-fit-2026-11-25/README.md) | GP ensemble | 3.03 | 1.097 | 96.4% |
 | [Sakurajima Satsuma (P14)](../../eruptions/sakurajima-satsuma/results/minimum-fit-2026-11-25/README.md) | Trend-regularized cubic spline | 2.97 | 1.103 | 94.5% |
 | [Tambora](../../eruptions/tambora/results/README.md) | GP ensemble | 91.14 | 1.620 | 96.2% |

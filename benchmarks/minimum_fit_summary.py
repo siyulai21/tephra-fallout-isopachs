@@ -21,7 +21,7 @@ def summarize(output):
     names = {"mazama":"Mazama", "ilopango-tbj":"Ilopango TBJ", "minoan":"Minoan",
              "pinatubo-1991-layer-c":"Pinatubo Layer C", "sakurajima-satsuma":"Sakurajima–Satsuma",
              "aso-4":"Aso-4", "b-tm":"B-Tm"}
-    records = {r["slug"]: r for r in released_datasets() if r.get("release_receipt") and r.get("reported_file") and published_methods(r)}
+    records = {r["slug"]: r for r in released_datasets() if r.get("previous_inputs") and r.get("reported_file") and published_methods(r)}
     cases = [slug for slug in names if slug in records] + sorted(set(records)-set(names))
     rows = []
     fig, axes = plt.subplots(int(np.ceil((len(cases)+1)/2)), 2, figsize=(11.2, 2.35*np.ceil((len(cases)+1)/2)+.9),

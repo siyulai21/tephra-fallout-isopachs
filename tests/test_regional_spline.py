@@ -170,6 +170,17 @@ def test_deletion_keeps_median_and_records_unrepresentable_mean():
     assert result["converged"] and result["median_surface_km3"] == pytest.approx(.05)
     assert result["refinement"][-1]["log_expected_km3"] == pytest.approx(1000 + np.log(.05))
 
+    class Stable:
+        def predict_log(self, xy):
+            return np.zeros(len(xy)), np.zeros(len(xy))
+
+    from src.empirical_isopach.support_reporting import footprint_volume
+    support = footprint_volume(Stable(), region, [Stable(), Uncertain()])
+    assert support["deletion_expected_km3"] == [pytest.approx(.05), None]
+    assert support["deletion_median_surface_km3"] == pytest.approx([.05, .05])
+    assert support["deletion_expected_volume_warnings"]["1"] == result
+
+
 
 def test_automatic_buffer_uses_geometry_and_kinds_only():
     data = sample(n=50)

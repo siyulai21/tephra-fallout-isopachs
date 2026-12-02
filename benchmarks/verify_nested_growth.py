@@ -160,10 +160,10 @@ def verify_study(archive):
     for name,expected in read(folder/'study-files.json').items():
         assert digest(folder/name)==expected, name
     inspected=read(folder/'visual-inspection.json')
-    catalogue={r['slug']:r for r in released_datasets()}
-    records={slug:catalogue[slug] for slug in inspected}
-    assert set(inspected)==set(records)
     paired=pd.read_csv(folder/'paired-results.csv')
+    catalogue={r['slug']:r for r in released_datasets()}
+    records={slug:catalogue[slug] for slug in paired.slug.unique()}
+    assert set(inspected)==set(records)
     assert len(paired)==2*len(records)
     for slug,record in records.items():
         current=result_home(record)/'nested-isopachs'
