@@ -6,9 +6,26 @@ The VEI 6 Laacher See eruption dispersed ash from the East Eifel across central 
 
 The 80 measurements, 6 reported minima, 47 ranges and 3 upper limits cover all eight compass sectors. Much of the measured record lies northeast of the vent. The full site ledger preserves reworked beds and distal cryptotephra occurrences, including the geochemically correlated Nahe and Körslättamossen cores. [Numbered maps, close-ups and site index](observations/README.md) · [All 643 locality decisions](../../data/audits/Laacher-See/localities.csv)
 
-## Wrapped angular covariance
+## Volumes and geographic prediction
 
-The whole-Earth median-thickness map integrates to **19.9 km³** of bulk primary fallout. Integrating its pointwise 25th and 75th thickness percentiles gives **14.1–28.7 km³**. The mapped crater dimensions supply a source-area prior. Glees is the closest accepted site, 2.36 km from the reference vent, and all observations fall outside the model’s source-local partition. The western continuation and near-vent maximum therefore depend on the model. [Native fit and median map](results/wrapped-angular-covariance/README.md) · [Mapped source dimensions](../../data/audits/Laacher-See/wrapped-source.geojson)
+Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
+
+| Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
+|---|---|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | whole Earth | **19.9** | 14.1–28.7 | 1.719 | 91.3% |
+
+Lower scores indicate better geographic prediction. Coverage counts held-out measurements and reported minima fitted as points. A dagger marks a fit, integration or validation warning.
+
+## Full deposits and near-vent detail
+
+Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
+
+![Laacher See (ca. 13 ka), primary airfall · Wrapped angular covariance. Full deposit, near-vent detail and thickness versus square root of area.](results/wrapped-angular-covariance/deposit.png)
+
+
+## Field interpretation
+
+The mapped crater dimensions supply a source-area prior. Glees is the closest accepted site, 2.36 km from the reference vent, and all observations fall outside the model’s source-local partition. The western continuation and near-vent maximum therefore depend on the model. [Native fit and median map](results/wrapped-angular-covariance/README.md) · [Mapped source dimensions](../../data/audits/Laacher-See/wrapped-source.geojson)
 
 ![Laacher See proximal, intermediate and full deposit](results/wrapped-angular-covariance/three-scales.png)
 

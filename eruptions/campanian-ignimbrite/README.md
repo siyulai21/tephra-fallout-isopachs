@@ -6,9 +6,26 @@ The VEI 7 Campanian Ignimbrite eruption at Campi Flegrei about 39,900 years ago 
 
 The evidence includes ten phase-resolved deposits, a logged proximal pumice sequence at Trefola and geochemically correlated distal layers at Urluia and Kostenki. Three proximal readings preserve only part of the airborne sequence. The original bulk thickness is poorly constrained to the northwest, where three German maar cores contain microscopic ash. [Numbered maps, close-ups and site index](observations/README.md) · [Locality crosswalk](../../data/audits/Campanian-Ignimbrite/localities.csv)
 
-## Wrapped angular covariance
+## Volumes and geographic prediction
 
-The whole-Earth median-thickness map integrates to **441 km³** of bulk airfall. Integrating its pointwise 25th and 75th thickness percentiles gives **327–628 km³**. San Martino and Trefola condition the near-source component within the caldera-based envelope. The plume that lofted co-ignimbrite ash also drew material from currents beyond the caldera, and distal continuation has sparse control to the west and northwest. [Native fit and median map](results/wrapped-angular-covariance/README.md) · [Source dimensions and phase assumption](../../data/audits/Campanian-Ignimbrite/wrapped-source.geojson)
+Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
+
+| Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
+|---|---|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | whole Earth | **441** | 327–628 | 3.754 | 70.2% |
+
+Lower scores indicate better geographic prediction. Coverage counts held-out measurements and reported minima fitted as points. A dagger marks a fit, integration or validation warning.
+
+## Full deposits and near-vent detail
+
+Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
+
+![Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall · Wrapped angular covariance. Full deposit, near-vent detail and thickness versus square root of area.](results/wrapped-angular-covariance/deposit.png)
+
+
+## Field interpretation
+
+San Martino and Trefola condition the near-source component within the caldera-based envelope. The plume that lofted co-ignimbrite ash also drew material from currents beyond the caldera, and distal continuation has sparse control to the west and northwest. [Native fit and median map](results/wrapped-angular-covariance/README.md) · [Source dimensions and phase assumption](../../data/audits/Campanian-Ignimbrite/wrapped-source.geojson)
 
 ![Campanian Ignimbrite proximal, intermediate and full deposit](results/wrapped-angular-covariance/three-scales.png)
 
