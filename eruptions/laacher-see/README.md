@@ -10,7 +10,7 @@ The wrapped angular covariance fit is under separate model review. [Wrapped resu
 
 ## Volumes and geographic prediction
 
-Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The quartiles give a 50% interval for thickness at each location.
+Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
 
 | Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
 |---|---|---:|---:|---:|---:|
@@ -18,11 +18,7 @@ Each estimate integrates the median thickness on its map. The conditional range 
 | [Spherical mixture](results/spherical-mixture/README.md) | whole Earth | **27.8** | 18.7–42.1 | 1.864 | 94.2% |
 | [Bayesian nested footprints](results/nested-isopachs/README.md) | whole Earth | **73.9** | 43.9–169 | 2.201 | 83.7% |
 
-Lower scores indicate better geographic prediction. Coverage counts withheld readings fitted as points, including reported minima. A dagger marks a fit, integration or validation warning.
-
-All three contour-support policies rejected a complete supported band for each model. The whole-Earth volumes depend on the fitted continuation.
-
-At the 1 cm display floor, the directional, spherical-mixture and nested footprint contours enclose 67, 66 and 62 of the 136 fitted locations, respectively. The nested footprint model covered 17 of 28 point readings in its weakest geographic holdout. The spherical baseline passed its sampling checks. The diffuse-tail and Gaussian-error prior fits retained warnings. The nested whole-area sensitivity integrates to 53.9 km³ and retains numerical warnings in the full fit and all four holdouts.
+Lower scores indicate better geographic prediction. Coverage counts exact withheld measurements. A dagger marks a fit, integration or validation warning.
 
 ## Full deposits and near-vent detail
 
@@ -33,6 +29,14 @@ Each full map follows the thickest power-of-two contour enclosing at least 95% o
 ![Laacher See (ca. 13 ka), primary airfall · Spherical mixture. Full deposit, near-vent detail and thickness versus square root of area.](results/spherical-mixture/deposit.png)
 
 ![Laacher See (ca. 13 ka), primary airfall · Bayesian nested footprints. Full deposit, near-vent detail and thickness versus square root of area.](results/nested-isopachs/deposit.png)
+
+## Contour support and validation
+
+All three contour-support policies rejected a complete supported band for each model. The whole-Earth volumes depend on the fitted continuation.
+
+At the 1 cm display floor, the directional, spherical-mixture and nested footprint contours enclose 67, 66 and 62 of the 136 fitted locations, respectively. The nested footprint model covered 17 of 28 point readings in its weakest geographic holdout. The spherical baseline passed its sampling checks. The diffuse-tail and Gaussian-error prior fits retained warnings. The nested whole-area sensitivity integrates to 53.9 km³ and retains numerical warnings in the full fit and all four holdouts.
+
+Reported minima count as point measurements in the geographic coverage calculation.
 
 [Volume table](results/principal-volumes.csv) · [Geographic validation by observation](results/geographic-site-validation.csv) · [Sampling attempts](results/sampling/attempts.csv) · [Fit provenance](results/workflow-provenance.json)
 

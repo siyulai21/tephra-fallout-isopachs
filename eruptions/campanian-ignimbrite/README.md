@@ -10,7 +10,7 @@ The wrapped angular covariance fit is under separate model review. [Wrapped resu
 
 ## Volumes and geographic prediction
 
-Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The quartiles give a 50% interval for thickness at each location.
+Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
 
 | Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
 |---|---|---:|---:|---:|---:|
@@ -18,11 +18,7 @@ Each estimate integrates the median thickness on its map. The conditional range 
 | [Spherical mixture](results/spherical-mixture/README.md) | whole Earth | **674** | 385–1,313 † | 2.130 † | 82.7% |
 | [Bayesian nested footprints](results/nested-isopachs/README.md) | whole Earth | **1,075** | 646–2,058 | 2.731 | 73.2% |
 
-Lower scores indicate better geographic prediction. Coverage counts withheld readings fitted as points, including reported minima. A dagger marks a fit, integration or validation warning.
-
-All three contour-support policies rejected a complete supported band for each model. The whole-Earth volumes depend on the fitted continuation.
-
-The spherical fit retained chain-mixing warnings after three full-data attempts, with a maximum split R-hat of 1.137 and a minimum bulk effective sample size of 20. Two of its four geographic holdouts retained sampling warnings. The nested footprint fit covered 5 of 31 point readings in its weakest holdout. Its 1 cm contour extends thousands of kilometres beyond the sampled sites. The nested whole-area sensitivity integrates to 509 km³ and retains warnings in two geographic holdouts.
+Lower scores indicate better geographic prediction. Coverage counts exact withheld measurements. A dagger marks a fit, integration or validation warning.
 
 ## Full deposits and near-vent detail
 
@@ -33,6 +29,14 @@ Each full map follows the thickest power-of-two contour enclosing at least 95% o
 ![Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall · Spherical mixture. Full deposit, near-vent detail and thickness versus square root of area.](results/spherical-mixture/deposit.png)
 
 ![Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall · Bayesian nested footprints. Full deposit, near-vent detail and thickness versus square root of area.](results/nested-isopachs/deposit.png)
+
+## Contour support and validation
+
+All three contour-support policies rejected a complete supported band for each model. The whole-Earth volumes depend on the fitted continuation.
+
+The spherical fit retained chain-mixing warnings after three full-data attempts, with a maximum split R-hat of 1.137 and a minimum bulk effective sample size of 20. Two of its four geographic holdouts retained sampling warnings. The nested footprint fit covered 5 of 31 point readings in its weakest holdout. Its 1 cm contour extends thousands of kilometres beyond the sampled sites. The nested whole-area sensitivity integrates to 509 km³ and retains warnings in two geographic holdouts.
+
+Reported minima count as point measurements in the geographic coverage calculation.
 
 [Volume table](results/principal-volumes.csv) · [Geographic validation by observation](results/geographic-site-validation.csv) · [Sampling attempts](results/sampling/attempts.csv) · [Fit provenance](results/workflow-provenance.json)
 
