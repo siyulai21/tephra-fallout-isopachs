@@ -36,6 +36,8 @@ BOX_COLORS = ("#854315", "#72488c", "#126067", "#8b3650", "#385790", "#52611c")
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "sakurajima-bunmei": ("Sakurajima and the eastern bay", (-14., -17., 23., 23.)),
+    "sakurajima-anei": ("Sakurajima and eastern Kyushu", (-16., -25., 62., 35.)),
     "mazama": ("Crater Lake area", (-27., -202., 186., 125.)),
     "b-tm": ("Changbaishan–Tianchi area", (-47., -21., 71., 62.)),
     "ilopango-tbj": ("Lake Ilopango area", (-109., -48., 99., 80.)),
