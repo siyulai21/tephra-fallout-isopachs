@@ -1,10 +1,12 @@
 # Campanian Ignimbrite airfall
 
-The VEI 7 Campanian Ignimbrite eruption at Campi Flegrei about 39,900 years ago produced both Plinian and co-ignimbrite fallout. This case combines their airborne deposits across Italy, the Mediterranean and eastern Europe. The 128 accepted observations occupy 125 distinct published positions. [Source audit](../../data/audits/Campanian-Ignimbrite/README.md) · [Reported evidence](../../data/eruptions/Campanian_Ignimbrite.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_fit.csv)
+The VEI 7 Campanian Ignimbrite eruption at Campi Flegrei about 39,900 years ago produced both Plinian and co-ignimbrite fallout. This case combines their airborne deposits across Italy, the Mediterranean and eastern Europe. The second review accepts 194 observations at 192 positions. [Source audit](../../data/audits/Campanian-Ignimbrite/second-review/README.md) · [Reported evidence](../../data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_second_review_fit.csv)
+
+**The second review updates the input and observation maps only.** All model maps, integrals and scores below still use the [128-row prior input](../../data/eruptions/Campanian_Ignimbrite_fit.csv) at [revision de84842](https://github.com/siyulai21/tephra-fallout-isopachs/tree/de84842fbcd3ba473407c97f0c151c9409557097/eruptions/campanian-ignimbrite). Its SHA-256 is `81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f`. No method has been refitted to this edition.
 
 ![Campanian Ignimbrite primary airfall observations](observations/overview.png)
 
-The evidence includes ten phase-resolved deposits, a logged proximal pumice sequence at Trefola and geochemically correlated distal layers at Urluia and Kostenki. Three proximal readings preserve only part of the airborne sequence. The original bulk thickness is poorly constrained to the northwest, where three German maar cores contain microscopic ash. [Numbered maps, close-ups and site index](observations/README.md) · [Locality crosswalk](../../data/audits/Campanian-Ignimbrite/localities.csv)
+The evidence includes ten phase-resolved deposits, a logged proximal pumice sequence at Trefola and geochemically correlated distal layers at Urluia and Kostenki. The input includes 135 point measurements, 53 minima, five local ranges and one interpreted ceiling. Black Sea core BSC_721 records a 0.1 cm visible bed. The original bulk thickness is poorly constrained to the northwest, where three German maar cores contain microscopic ash. [Numbered maps, close-ups and site index](observations/README.md) · [Locality crosswalk](../../data/audits/Campanian-Ignimbrite/second-review/localities.csv)
 
 ## Volumes and geographic prediction
 

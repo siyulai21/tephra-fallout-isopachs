@@ -1,10 +1,12 @@
 # Laacher See airfall
 
-The VEI 6 Laacher See eruption dispersed ash from the East Eifel across central and northern Europe about 13,000 years ago. This case combines primary fallout from the lower, middle and upper eruptive sequence. The audit accepts 136 geolocated thickness observations from a catalogue of 643 localities. [Source audit](../../data/audits/Laacher-See/README.md) · [Reported evidence](../../data/eruptions/Laacher_See.csv) · [Fitting CSV](../../data/eruptions/Laacher_See_fit.csv)
+The VEI 6 Laacher See eruption dispersed ash from the East Eifel across central and northern Europe about 13,000 years ago. This case combines primary fallout from the lower, middle and upper eruptive sequence. The second review accepts 149 observations and accounts for 649 evidence records. [Source audit](../../data/audits/Laacher-See/second-review/README.md) · [Reported evidence](../../data/eruptions/Laacher_See_second_review.csv) · [Fitting CSV](../../data/eruptions/Laacher_See_second_review_fit.csv)
+
+**The second review updates the input and observation maps only.** All model maps, integrals and scores below still use the [136-row prior input](../../data/eruptions/Laacher_See_fit.csv) at [revision de84842](https://github.com/siyulai21/tephra-fallout-isopachs/tree/de84842fbcd3ba473407c97f0c151c9409557097/eruptions/laacher-see). Its SHA-256 is `e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22`. No method has been refitted to this edition.
 
 ![Laacher See primary fall thickness observations](observations/overview.png)
 
-The 80 measurements, 6 reported minima, 47 ranges and 3 upper limits cover all eight compass sectors. Much of the measured record lies northeast of the vent. The full site ledger preserves reworked beds and distal cryptotephra occurrences, including the geochemically correlated Nahe and Körslättamossen cores. [Numbered maps, close-ups and site index](observations/README.md) · [All 643 locality decisions](../../data/audits/Laacher-See/localities.csv)
+The 79 measurements, 9 reported minima, 53 ranges and 8 upper limits cover all eight compass sectors. Much of the measured record lies northeast of the vent. The full site ledger preserves reworked beds and distal cryptotephra occurrences, including the geochemically correlated Nahe and Körslättamossen cores. [Numbered maps, close-ups and site index](observations/README.md) · [649 locality decisions](../../data/audits/Laacher-See/second-review/localities.csv)
 
 ## Volumes and geographic prediction
 

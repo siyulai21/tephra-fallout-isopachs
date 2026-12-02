@@ -18,4 +18,6 @@ The original eruption CSVs retain supplied flags. Aso-4 and B-Tm now have separa
 
 Source locations reflect their acquisition history: the supplied YTT workbook remains with its audit, while the downloaded Minoan workbook is under [sources/](../sources/README.md). Accepted model inputs are listed separately in [eruptions/](../eruptions/README.md).
 
-The Laacher See audit traces 643 localities to 136 accepted records. The Campanian Ignimbrite audit reconciles the unimodal and phase-resolved thickness tables with field sections and independent cores. [Laacher See](Laacher-See/README.md) · [Campanian Ignimbrite](Campanian-Ignimbrite/README.md)
+The [Bunmei and An-ei audit](Sakurajima-historical/README.md) reconciles historical Sakurajima field stations, excavation records, logged outcrops, a marine core and documentary observations.
+
+The [Laacher See review](Laacher-See/second-review/README.md) traces 649 records to 149 accepted observations. The [Campanian Ignimbrite review](Campanian-Ignimbrite/second-review/README.md) reconciles 236 records and accepts 194 observations, including a measured Black Sea bed. The published models still use the previous editions.

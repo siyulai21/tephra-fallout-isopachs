@@ -1,0 +1,108 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout.",
+      "sha256": "6183f4f1f6f9d3cb692aa437ae56bf8d6db6b7722417b43dd30c5a02284006ad"
+    }
+  },
+  "fitting_sha256": "419badf0558abe464dc36855f4f1e28ab0129ed5e9243e5137b2ac32acaaf54b",
+  "rows_reviewed": 236,
+  "rows_fitted": 194,
+  "distinct_fitted_coordinates": 192,
+  "reported_events": {
+    "measurement": 135,
+    "lower_limit": 53,
+    "interval": 5,
+    "upper_limit": 1
+  },
+  "archive_records": 29,
+  "vent_lonlat": [
+    14.14,
+    40.83
+  ],
+  "source_class_counts": {
+    "vent origin": 1,
+    "unimodal thickness": 84,
+    "Plinian component": 52,
+    "Y-5 correlated bed": 61,
+    "compiler only": 1,
+    "excavation mean": 1,
+    "archaeological section": 1,
+    "geochemically correlated loess section": 1,
+    "tentative correlation": 1,
+    "mapped basal fall": 1,
+    "borehole basal fall": 1,
+    "correlation and section location qualified": 1,
+    "logged proximal beds": 1,
+    "maar core": 3,
+    "field sample": 4,
+    "conflicting published location": 1,
+    "CI glass": 1,
+    "displaced shards": 1,
+    "reworked": 2,
+    "mixed eruptions": 2,
+    "CI cryptotephra": 6,
+    "RESET catalogue": 9
+  },
+  "sources": [
+    {
+      "file": "data/sources/campanian-ignimbrite/Marti-S2.csv",
+      "sha256": "284666b8d82fa1dd88d1004fc70cfd6bc0bd6c49e013216a336f7767d582b0fe"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/Marti-Table1.csv",
+      "sha256": "db9ec755a35c362739fc2a5ff8c126a456a893198d81ba7f6234aa5e6a520a3e"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/field-review.csv",
+      "sha256": "ecc252428a7f84cee2eb616e3040e20fe7d5ab7846cadeb8cc207254ada03043"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/field-records.csv",
+      "sha256": "1b59ac7621b0cc165e5498a57771b4f8bc1d908e2fe38b5b130fce5bd01a93ea"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/reset.csv",
+      "sha256": "4fc5e862548502cd92f919cf7784c1ecd06be362bb4139368842c403b5989a09"
+    },
+    {
+      "file": "data/sources/minoan/pangaea_937486.tsv",
+      "sha256": "ec840d2ff061d370f21dad6b6f8f7b1122f5dd3528b86a316f47aa9377feb326"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/black-sea.csv",
+      "sha256": "1a0549a1c5fdb2555aa6075f8e6415efff77bc87fcec5d04fa3897f347128db5"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/engwell.csv",
+      "sha256": "5f575a0b75d86e4a0287d609595aa70690232985313ab63083c480975f753f36"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/figures/fig1.jpg",
+      "sha256": "8c0c01d8392bf526e908fd8a5d6da82a9a4ff9f0d6cbe7a69baff6877028f800"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/figures/fig4.png",
+      "sha256": "358b14aef232c91d10c13c8d360ab36ee5670494a10ba69ba64ce99d6b79d613"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/figures/ohrid.png",
+      "sha256": "c481564cd25eb0e1bbe3966859f177a020bd1f061636bd71fd723873cc3a091a"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/figures/profiles.csv",
+      "sha256": "d78c528fdf1be97b930113c6a3425230849183fdd8512892d64f1a93f4619750"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/figures/lake.csv",
+      "sha256": "07783b6f1ed4704b48f00cd6137fd05e075f3390377d5eac9657cd543f777039"
+    }
+  ],
+  "principal_limits": [
+    {
+      "evidence_id": "I08T-30.14",
+      "interpreted_upper_cm": 25.0,
+      "interpretation": "Allocate all 7 cm missing during extraction to the 18 cm apparent layer. An ash dropstone and possible secondary upper portion prevent a positive primary floor. Requires containment outside the known extraction gap and comparable bulk volume."
+    }
+  ]
+}
