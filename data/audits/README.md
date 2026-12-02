@@ -19,4 +19,4 @@ Source locations reflect their acquisition history: the supplied YTT workbook re
 
 The [Bunmei and An-ei audit](Sakurajima-historical/README.md) reconciles historical Sakurajima field stations, excavation records, logged outcrops, a marine core and documentary observations.
 
-The Laacher See audit traces 643 localities to 136 accepted records. The Campanian Ignimbrite audit reconciles the unimodal and phase-resolved thickness tables with field sections and independent cores. [Laacher See](Laacher-See/README.md) · [Campanian Ignimbrite](Campanian-Ignimbrite/README.md)
+The [Laacher See review](Laacher-See/second-review/README.md) traces 649 records to 149 accepted observations. The [Campanian Ignimbrite review](Campanian-Ignimbrite/second-review/README.md) reconciles 236 records and accepts 194 observations, including a measured Black Sea bed. The published models still use the previous editions.

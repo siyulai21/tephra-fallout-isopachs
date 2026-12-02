@@ -150,13 +150,19 @@ def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-def build(slug):
+def build(slug, revised=False):
     audit, stem, vent, definition = CASES[slug]
     folder = SOURCE / slug
     for name, expected in SOURCES[slug].items():
         if sha256((folder / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Published source differs: {name}")
     rows = laacher() if slug == LST else campanian()
+    if revised:
+        from benchmarks.european_review import decode_rows, coverage
+        audit += "/second-review"
+        stem += "_second_review"
+        directory = ROOT / "data/audits" / audit
+        rows = decode_rows(slug, rows, directory)
     fitted = [r for r in rows if r["kind"]]
     ids = {r["id"] for r in fitted}
     if len({r["id"] for r in rows}) != len(rows) or any(r["accepted_id"] and r["accepted_id"] not in ids for r in rows):
@@ -170,9 +176,10 @@ def build(slug):
             stations.append(dict(zip(COLUMNS, (r["id"], r["site"], r["longitude"], r["latitude"],
                 v if kind == "measurement" else "", *vent, kind, v if kind.endswith("_limit") else "",
                 v if kind == "interval" else "", r["upper_cm"], r["reference"]), strict=True)))
-        elif r["reading"] and r["latitude"] and not r["accepted_id"]:
+        ceiling = r.get("review_group") == "conditional ceiling"
+        if ceiling or (r["reading"] and r["latitude"] and not r["accepted_id"]):
             probes.append(dict(id=r["id"], name=r["site"], latitude=float(r["latitude"]),
-                               longitude=float(r["longitude"]), reading=r["reading"],
+                               longitude=float(r["longitude"]), reading=r["reading"] or "unclear_thickness",
                                confidence=r["source_class"] or "see field review", archive=r["profile"] or r["site"],
                                reference=r["reference"], inspection=r["decision"], reported_fallout_limit_cm=None))
     source_csv = csv_bytes(COLUMNS, stations)
@@ -194,6 +201,18 @@ def build(slug):
                       vent_lonlat=list(map(float, vent)), source_class_counts=dict(Counter(r["source_class"] for r in rows)),
                       sources=[dict(file=str(p.relative_to(ROOT)), sha256=sha256(p.read_bytes()).hexdigest())
                                for p in sorted(folder.iterdir()) if p.suffix in {".csv", ".xlsx"}])
+    if revised:
+        inputs = [directory / "field-records.csv", directory / "reset.csv"]
+        if slug == CI:
+            inputs += [SOURCE/"minoan/pangaea_937486.tsv", directory/"black-sea.csv", directory/"engwell.csv"]
+            inputs += [directory/"figures"/n for n in ("fig1.jpg","fig4.png","ohrid.png","profiles.csv","lake.csv")]
+        provenance["sources"] += [dict(file=str(p.relative_to(ROOT)), sha256=sha256(p.read_bytes()).hexdigest())
+                                  for p in inputs]
+        provenance["principal_limits"] = [
+            dict(evidence_id=r["id"], interpreted_upper_cm=float(r["value_cm"]), interpretation=r["decision"])
+            for r in fitted if r["review_group"] == "conditional ceiling"]
+        metrics = coverage(slug, rows)
+        files[base / "coverage.csv"] = csv_bytes(list(metrics[0]), metrics)
     files[base / "provenance.json"] = json_bytes(provenance)
     return files
 
@@ -203,7 +222,7 @@ def main():
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     for slug in CASES:
-        for path, contents in build(slug).items():
+        for path, contents in (build(slug) | build(slug, revised=True)).items():
             if args.verify:
                 if (ROOT / path).read_bytes() != contents:
                     raise ValueError(f"Published audit differs: {path}")

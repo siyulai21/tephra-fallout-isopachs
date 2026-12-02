@@ -8,8 +8,8 @@ AUDITS = ROOT / "data/audits"
 # These are the row-level ledgers for the registered editions. Source IDs already in
 # the fitting table take precedence. The two older manifests expose their CSV row.
 LEDGERS = {
-    "laacher-see": "Laacher-See/localities.csv",
-    "campanian-ignimbrite": "Campanian-Ignimbrite/localities.csv",
+    "laacher-see": "Laacher-See/second-review/localities.csv",
+    "campanian-ignimbrite": "Campanian-Ignimbrite/second-review/localities.csv",
     "aso-4": "Aso-4/record-review.csv",
     "b-tm": "B-Tm/two-phase/sites.csv",
     "ilopango-tbj": "Ilopango-TBJ/petapilla/localities.csv",
