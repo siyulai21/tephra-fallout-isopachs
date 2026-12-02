@@ -1,0 +1,378 @@
+{
+  "input": "data/eruptions/Campanian_Ignimbrite_fit.csv",
+  "input_sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+  "projection": "+proj=laea +lat_0=40.83 +lon_0=14.14 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    14.14,
+    40.83
+  ],
+  "reported_counts": {
+    "Lower limit": 3,
+    "Measured": 124,
+    "Range": 1
+  },
+  "n_rows": 128,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -338.24451157595473,
+    -1149.7492588682285,
+    2454.099185173761,
+    2353.8445807857
+  ],
+  "colour_limits_cm": [
+    1.0,
+    2000.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "529c6294774312a91eb9f81344cd5009ee9f1f755458cfe6bc50edc9b779d12a"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        3.2699837391398887,
+        -258.90103542594704,
+        59.327485173602746,
+        -202.84353399148418
+      ],
+      "input_rows": [
+        56
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -99.05000333653061,
+        -135.40511009288562,
+        -42.992501902067744,
+        -79.34760865842277
+      ],
+      "input_rows": [
+        55
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        31.392636643986243,
+        -93.47219049247431,
+        69.99096608483164,
+        -62.72479600811035
+      ],
+      "input_rows": [
+        3,
+        115
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -2.3791378581063505,
+        -33.41259732626252,
+        33.918727777062074,
+        -0.949286213730826
+      ],
+      "input_rows": [
+        128
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        39.66641242234251,
+        -18.197528170770447,
+        45.19953899189445,
+        -0.949286213730826
+      ],
+      "input_rows": [
+        4,
+        5,
+        6,
+        28,
+        32,
+        33,
+        51
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        45.19953899189445,
+        -18.84073165904651,
+        70.85081123106129,
+        -2.9244795617331034
+      ],
+      "input_rows": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        37,
+        42,
+        49,
+        50,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        0.8521096276205091,
+        0.6428789025825781,
+        9.31494607697432,
+        7.510016822587204
+      ],
+      "input_rows": [
+        127,
+        129
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        40.64136056478836,
+        -0.949286213730826,
+        65.58483247084824,
+        14.61227664171035
+      ],
+      "input_rows": [
+        16,
+        17,
+        20,
+        21,
+        22,
+        23,
+        26,
+        29,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40,
+        48
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        45.289263997115334,
+        14.61227664171035,
+        73.2786567842616,
+        29.424911081975946
+      ],
+      "input_rows": [
+        2,
+        24,
+        25,
+        27,
+        30,
+        31,
+        41,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        97.23189470873146,
+        -0.949286213730826,
+        151.83077779801147,
+        40.16884747191747
+      ],
+      "input_rows": [
+        116
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        209.4689627966638,
+        -938.6234609247173,
+        759.2516833326008,
+        -338.624530088477
+      ],
+      "input_rows": [
+        71,
+        72,
+        87,
+        89,
+        90,
+        91,
+        92,
+        112,
+        119,
+        121,
+        122,
+        123,
+        124
+      ]
+    },
+    {
+      "file": "detail-12.png",
+      "bounds_km": [
+        759.2516833326008,
+        -815.0335108121824,
+        1318.7168247255413,
+        -317.0538387824648
+      ],
+      "input_rows": [
+        66,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        88
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        200.2821587569435,
+        -317.0538387824648,
+        1189.77472815582,
+        574.0127398706877
+      ],
+      "input_rows": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        67,
+        68,
+        69,
+        70,
+        113,
+        114,
+        117,
+        118,
+        120,
+        126
+      ]
+    },
+    {
+      "file": "detail-14.png",
+      "bounds_km": [
+        1514.162846475242,
+        831.0590171391646,
+        2316.3733836514875,
+        2216.118779263427
+      ],
+      "input_rows": [
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        125
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Campi Flegrei and the Campanian Plain",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -29.0,
+      -36.0,
+      93.0,
+      53.0
+    ],
+    "detail_numbers": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "observations": 55
+  },
+  "row_sources": "data/audits/Campanian-Ignimbrite/localities.csv",
+  "row_sources_sha256": "7683a9291d860b182a4d7cb1d44c4ecdc007f8e9742f81f057dee68371431cfd",
+  "reported_input": "data/eruptions/Campanian_Ignimbrite.csv",
+  "reported_input_sha256": "761b33bea1acf635145baea1b081a44836386c5730e7d16715ed180a5277b1b3",
+  "audit": "data/audits/Campanian-Ignimbrite/provenance.json",
+  "audit_sha256": "6ee95c1e235598e3c915e80d917e0458915aa9117624cb99c031fc1f8af78dbf",
+  "files_sha256": {
+    "overview.png": "f17f8e61439d21e1a9e8f549c7f1b5bb5dd05d0a3a1a9501e201eb73768e9224",
+    "detail-01.png": "597f04fd60ddc348f556077f64627c68cb6c9d3d3c717f10f86c0c385b5f0c2b",
+    "detail-02.png": "22e8156c702b74c48b805da759c42cee8cdb1b79aac4ceb2a547b8aa0b4cc2f6",
+    "detail-03.png": "d1ecf41bf981552e52a2be70731f43448ee93559c8e3a5da874efdc87d09507c",
+    "detail-04.png": "8d3eebde30647c1fc32a977e28ce7549d5d5ac46185bf71037d3ded3eeb817cb",
+    "detail-05.png": "4d1d16165dec9eb14cb7bf32b4e2cc33acf44e20863e05e5e79876fa2feec165",
+    "detail-06.png": "75339af6115168a777abe2026a7f69e935f0997a03bfa6b407e9990585f1f185",
+    "detail-07.png": "8b2c80d04910e440db580b3e2939b37bdc606b589bb31f58470ae0a688555541",
+    "detail-08.png": "ef0a1d629c41b73e3a48ac367fd28e53a0b790548e324ae737a2b1e01749c460",
+    "detail-09.png": "4205a4fab14ddc69bdea66b98f34f2a46254288c59de31a9092a08b14e41f363",
+    "detail-10.png": "37b6324912dfdc083e5cbe0ce01d9c8aa44081bef6155ab3f8a04ff68f8159aa",
+    "detail-11.png": "293eee864add35bebed419485484fe1fa1e904112195a7c6fbb9e1c5084ffda1",
+    "detail-12.png": "b37062fd8b091184ebee5761099eac2d5710fd0f3f6a77e37d848ba67672d10c",
+    "detail-13.png": "01d587ed9e2dabbc912bc7c48aa621091fa7e48903d8f78c6d51df078c87bb10",
+    "detail-14.png": "a8a51a369604dff340e7ccaddb36d132c31b4020374b91c5d1f6e2ce6796e410",
+    "near-vent.png": "28052784e99f08d693c5895f472c252c6208db0366c5e84a4904ba7b338ef16c",
+    "sites.csv": "8b526e65607f55296283dfab242c2565ce6167e3ea5abf05972f94f21b241e6c",
+    "README.md": "f344a90ff80f5e4da67cc65c05986d58a3d552afca45bc064f0003c0f13858d5"
+  }
+}

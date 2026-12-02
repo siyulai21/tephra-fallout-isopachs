@@ -65,7 +65,8 @@ def released_edition(record):
 def released_datasets():
     """Use each published fit with the input that generated it."""
     from src.empirical_isopach.core.catalog import datasets
-    return [released_edition(record) for record in datasets()]
+    editions = (released_edition(record) for record in datasets())
+    return [edition for edition in editions if published_methods(edition)]
 
 
 def matched_edition(record):

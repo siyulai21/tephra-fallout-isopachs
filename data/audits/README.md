@@ -18,3 +18,5 @@ Tambora uses the inclusion flags in the supplied table. [Registered inputs for e
 Source locations reflect their acquisition history: the supplied YTT workbook remains with its audit, while the downloaded Minoan workbook is under [sources/](../sources/README.md). Accepted model inputs are listed separately in [eruptions/](../eruptions/README.md).
 
 The [Bunmei and An-ei audit](Sakurajima-historical/README.md) reconciles historical Sakurajima field stations, excavation records, logged outcrops, a marine core and documentary observations.
+
+The Laacher See audit traces 643 localities to 136 accepted records. The Campanian Ignimbrite audit reconciles the unimodal and phase-resolved thickness tables with field sections and independent cores. [Laacher See](Laacher-See/README.md) · [Campanian Ignimbrite](Campanian-Ignimbrite/README.md)

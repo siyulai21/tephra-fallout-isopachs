@@ -37,9 +37,9 @@ WRITTEN = set("""1A-09 1A-11 1A-13 1A-16 1A-17 1A-20 1A-21 1A-23 1A-25
 1D-32 1D-37 1D-43 1D-48 1D-50 1F-02""".split())
 
 
-def sheet(path, index):
+def sheet(path, index, *, expected_sha256=None):
     """Read original cell addresses and cached numeric values without formatting them."""
-    if sha256(path.read_bytes()).hexdigest() != BOOKS[path.name]:
+    if sha256(path.read_bytes()).hexdigest() != (expected_sha256 or BOOKS[path.name]):
         raise ValueError(f"Source workbook hash differs: {path}")
     with ZipFile(path) as book:
         strings = []

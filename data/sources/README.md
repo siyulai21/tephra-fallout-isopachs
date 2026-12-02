@@ -13,3 +13,5 @@
 Source bytes and checksums are preserved. Derived selections live under `audits/`; accepted model CSVs live under `eruptions/`. A source file is not automatically an accepted training dataset. Follow its audit before using it.
 
 [Sakurajima Bunmei and An-ei](sakurajima-historical/README.md) includes the original mapped field supplements, preserved vector positions and the published outcrop, marine-core and documentary readings.
+
+The European field collections include the original LSTbase workbook, the Campanian S2 file, the phase-resolved table and site-specific field reviews. [Laacher See](laacher-see/README.md) · [Campanian Ignimbrite](campanian-ignimbrite/README.md)
