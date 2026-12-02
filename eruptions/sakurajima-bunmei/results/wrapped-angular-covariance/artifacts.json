@@ -1,0 +1,53 @@
+{
+  "identity": {
+    "protocol": "wrapped-angular-cumulative-thinning-v1",
+    "engine_sha256": "0489b534adc883bbdb6fc9969de583d61b1abb3dc8b0ab3ec9e153929d256d98",
+    "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+    "name": "Sakurajima Bunmei (1471\u20131476), P3 airfall",
+    "source": {
+      "event": "Sakurajima Bunmei (1471\u20131476), P3 airfall",
+      "target_phase": "Historical Plinian airfall",
+      "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html GSJ historical eruption account locates the Plinian episode on the NE and SW flanks (https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html). Include the four event-assigned GSJ representative vent points in the broad geographic envelope.",
+      "basis": "event-envelope",
+      "vent_lonlat": [
+        130.6588888888889,
+        31.577222222222222
+      ],
+      "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+      "source_sha256": "da953c5d55264d3b9e76850f8a5712d7b31a6a5eb0b44c40fbf663727c0890f4",
+      "centroid_km": [
+        -0.3246471040251489,
+        0.5360783461870902
+      ],
+      "covariance_km2": [
+        [
+          0.9779073437515866,
+          1.121983271207944
+        ],
+        [
+          1.121983271207944,
+          1.351307916276821
+        ]
+      ],
+      "area_km2": 2.7983528778227553,
+      "slug": "sakurajima-bunmei"
+    },
+    "inventory_sha256": "afba20d52b906bc445e56ea4ceb4a08c47bba93c9b8fcc98b18d0b631965bfd7"
+  },
+  "artifacts_sha256": {
+    "posterior.npz": "89077fa0871837a8075e197ea581423b01eb36f7d27c710a3b4c22c1dc1b38e9",
+    "measured-sites.csv.gz": "59aa7d7ea1fe8b2eeb2d310b10988c2723c6dbfdd5a71b0717aeb0683210b74b",
+    "heldout.csv.gz": "9e5c79b114ba6d591939f46c6003db7e21c728de0723ab46701c505140033ae9",
+    "support.json.gz": "1e1d8d478df81d19853b428b7594ed30178b9ef9c187d993b28e67ea00154b91",
+    "archive-probes.json": "f5143ebbff371217ec2023198f07892cbd9685a0b700db58436546ff2ee8b477",
+    "earth-integrals.json": "3edc66c9eb44543deec0619925b871f562b3a31d7eb9a83d8ae8b6ba1372548a",
+    "partitions.json": "b142aeadbf3367905da4d45c8107ca049e2ad03c201ae37b8b6eb3e219bf4025",
+    "report.json": "e0af63e7eac62a408b3185a62f87feb862c63d8589b6e6c6d6c4a20217c5df24",
+    "deposit.json": "d99f24094eadb1aae8f5bc667985d47a425bbfce5fea234ee42ce372c0c378da",
+    "deposit.png": "d8604aadf8fb3b8376ad07d22e61ddb7b246d5a323ac844adfab29365d3da0d9",
+    "three-scales.png": "d29e44c889d4d4a06312f88089754bd63abff335ddbc0981a61f217045ae7042",
+    "median-grid.npz": "6415111bb4c299c1e4dd82a98aaa503d43b324af6e44879d2b5dd7a07f931796",
+    "thickness-area.csv": "65a47f92512f7aa9f82f5d9ee561d091d753a63ec86b17680bd14db2b53d19a5",
+    "README.md": "271d2e8c4fd0e2bdccec80e0c4281a655218dd4afd230f3991229c02a2baccad"
+  }
+}

@@ -1,5 +1,7 @@
 # Wrapped angular covariance
 
+[Historical Sakurajima airfall, Bunmei and An-ei](historical-sakurajima.md)
+
 [Three-scale isopach atlas](maps/nine-eruptions.pdf) · [Four global volume estimates and thickness–√area plots](global-volumes/README.md) · [Geographic prediction and limitations](evidence.md)
 
 | Eruption | Localities | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |

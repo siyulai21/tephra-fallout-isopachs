@@ -1,0 +1,189 @@
+{
+  "protocol": "wrapped-regional-thickness-area-v1",
+  "algorithm_sha256": "9e877a18bd79035bc8b1dd21e2376fc318399032280cb0be2d723133c8eedd3b",
+  "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+  "native_manifest_sha256": "4864c8771e68cad137597d166c69a8404f165b3b3dfc8636ecaf62070c7dc238",
+  "native_median_grid_sha256": "6415111bb4c299c1e4dd82a98aaa503d43b324af6e44879d2b5dd7a07f931796",
+  "source": {
+    "event": "Sakurajima Bunmei (1471\u20131476), P3 airfall",
+    "target_phase": "Historical Plinian airfall",
+    "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html GSJ historical eruption account locates the Plinian episode on the NE and SW flanks (https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html). Include the four event-assigned GSJ representative vent points in the broad geographic envelope.",
+    "basis": "event-envelope",
+    "vent_lonlat": [
+      130.6588888888889,
+      31.577222222222222
+    ],
+    "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+    "source_sha256": "da953c5d55264d3b9e76850f8a5712d7b31a6a5eb0b44c40fbf663727c0890f4",
+    "centroid_km": [
+      -0.3246471040251489,
+      0.5360783461870902
+    ],
+    "covariance_km2": [
+      [
+        0.9779073437515866,
+        1.121983271207944
+      ],
+      [
+        1.121983271207944,
+        1.351307916276821
+      ]
+    ],
+    "area_km2": 2.7983528778227553,
+    "slug": "sakurajima-bunmei"
+  },
+  "source_state": "mapped, prior only",
+  "source_counts": {
+    "1.0": 0,
+    "1.5": 0,
+    "2.0": 0,
+    "3.0": 5
+  },
+  "source_local_rows": [],
+  "whole_earth_area_km2": 510065621.7240883,
+  "direct_km3": 0.6136609877286838,
+  "regional_km3": 0.6088700240971336,
+  "local_excess_km3": 0.0047909636315501825,
+  "coarse_local_excess_km3": 0.004790324597477746,
+  "principal_screen": "survey-majority",
+  "fits": {
+    "survey-majority": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.13832824091641416,
+        "2": 0.06157971906586238,
+        "3": 0.040280368799273214,
+        "4": 0.03221258083675149
+      },
+      "identifiable_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            4.868323212873869,
+            7.770012454950706,
+            11.313069759349016,
+            16.316037678199088
+          ],
+          "log_thickness": [
+            5.019258012720381,
+            4.410424811392828,
+            3.8993690544459385,
+            3.3778157998425433
+          ],
+          "rates": [
+            0.20982026348617183,
+            0.1442414595757375,
+            0.10424877054244107,
+            0.082859514810632
+          ],
+          "counts": [
+            4,
+            3,
+            3,
+            3
+          ]
+        },
+        "power law": {
+          "reference": 10.579796859183293,
+          "log_thickness": 3.985596288219686,
+          "exponent": 1.396793570472996
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 10.579796859183293,
+          "log_thickness": 4.0109541308534045,
+          "rate": 0.2655567115590737,
+          "shape": 0.8768439716587927,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    },
+    "site-brackets-only": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.29629116378186215,
+        "2": 0.14658489699692082,
+        "3": 0.09648054229200705,
+        "4": 0.07602204095937011,
+        "5": 0.06804696512754106,
+        "6": 0.054658339279893296
+      },
+      "identifiable_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            4.868323212873869,
+            7.770012454950695,
+            11.50848779849095,
+            18.21793403853448,
+            27.538274274626257,
+            39.320240758057864
+          ],
+          "log_thickness": [
+            5.01925801272038,
+            4.410424811392833,
+            3.8711816712526774,
+            3.201106701334266,
+            2.5029963457836546,
+            1.8119593795312312
+          ],
+          "rates": [
+            0.2098202634861711,
+            0.144241459575738,
+            0.09987038362707922,
+            0.07490181022011104,
+            0.058652090652625284,
+            0.04673478892609108
+          ],
+          "counts": [
+            4,
+            3,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "power law": {
+          "reference": 17.983775581214193,
+          "log_thickness": 3.119162312519754,
+          "exponent": 1.5962083448995186
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 17.983775581214193,
+          "log_thickness": 3.2321096198535133,
+          "rate": 0.4788303259561988,
+          "shape": 0.9058655652604897,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "contour-selection.csv": "f26bde9335a500972eda8ba908a37a86d04cebb7badfc8d085c24ba78a35e5f3",
+    "profiles.csv": "65a9884fe8f0d333896997f5aab51c54e4f60b0a9593647964e0fd2273efeb06",
+    "source-stations.csv": "271ac9d8e2f061ac26587f07cc8828d4aba25d3ea2a138a4d458f657ae67f7a0",
+    "thickness-area.png": "2603aba11e6646530fc6786a2a748993df27eba42e589f998bfda2a8d49dac9d",
+    "volume-methods.csv": "389112fba838ac48017b59846ffc1522c435ea5fde75d42e46ab5b17a65992c8"
+  }
+}

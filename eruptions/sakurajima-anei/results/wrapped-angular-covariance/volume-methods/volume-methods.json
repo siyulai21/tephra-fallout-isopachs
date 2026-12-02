@@ -1,0 +1,140 @@
+{
+  "protocol": "wrapped-regional-thickness-area-v1",
+  "algorithm_sha256": "9e877a18bd79035bc8b1dd21e2376fc318399032280cb0be2d723133c8eedd3b",
+  "input_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+  "native_manifest_sha256": "0d6450b9e93dbfdb097eaf55fe67314f0b6dbf5d81ac04a527a7b667c48e0253",
+  "native_median_grid_sha256": "0638f9b36cee119ec7258c26c90a355c3d1b403496dc6e9111e0645ad9f80fe0",
+  "source": {
+    "event": "Sakurajima An-ei (1779\u20131782), P2 airfall",
+    "target_phase": "Historical Plinian airfall",
+    "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html",
+    "basis": "event-envelope",
+    "vent_lonlat": [
+      130.6588888888889,
+      31.577222222222222
+    ],
+    "input_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+    "source_sha256": "9de5c9d5ff5841b8f64dc69007718bb26abcfe6ba2b157f4022da4f3d8c8e7c2",
+    "centroid_km": [
+      0.2499480011025536,
+      0.7144889251989387
+    ],
+    "covariance_km2": [
+      [
+        0.14164313867774916,
+        0.34084699655073386
+      ],
+      [
+        0.34084699655073386,
+        0.9810627512983986
+      ]
+    ],
+    "area_km2": 1.8074380879053198,
+    "slug": "sakurajima-anei"
+  },
+  "source_state": "locally conditioned",
+  "source_counts": {
+    "1.0": 0,
+    "1.5": 1,
+    "2.0": 1,
+    "3.0": 1
+  },
+  "source_local_rows": [
+    53
+  ],
+  "whole_earth_area_km2": 510065621.7240883,
+  "direct_km3": 4.120121456154655,
+  "regional_km3": 4.118017127192267,
+  "local_excess_km3": 0.002104328962387214,
+  "coarse_local_excess_km3": 0.0021025849887452708,
+  "principal_screen": "site-brackets-only",
+  "fits": {
+    "site-brackets-only": {
+      "segment_forecast_mae_log_cm": {
+        "1": 1.5571956674613758,
+        "2": 0.8398042650075839,
+        "3": 0.6111521576663773,
+        "4": 0.4868473183934379,
+        "5": 0.416734491245254,
+        "6": 0.4167344912452544,
+        "7": 0.35118755833664755
+      },
+      "identifiable_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            4.18096219277332,
+            7.473765441874143,
+            11.561294530615783,
+            16.929059972408176,
+            24.48937252715279,
+            34.112699034883846,
+            50.87508166019672
+          ],
+          "log_thickness": [
+            5.186731577511422,
+            4.207626793522008,
+            3.3799464917808617,
+            2.6564444959600975,
+            1.9698410459133653,
+            1.4566691911779195,
+            1.073004377469422
+          ],
+          "rates": [
+            0.29734688346677896,
+            0.20248915268171244,
+            0.13478644021732322,
+            0.09081680751622385,
+            0.05332582806196805,
+            0.022888441475445446,
+            0.004022458624230055
+          ],
+          "counts": [
+            6,
+            5,
+            4,
+            4,
+            3,
+            2,
+            2
+          ]
+        },
+        "power law": {
+          "reference": 14.902931873323718,
+          "log_thickness": 3.0325189149497582,
+          "exponent": 1.5915990306631158
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 14.902931873323718,
+          "log_thickness": 3.03251891494976,
+          "rate": 0.0,
+          "shape": 0.4084009632759883,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "contour-selection.csv": "860e19c1b750db791a9dac16c04418e5e1fb5288b726d9a1932fa488bca30345",
+    "profiles.csv": "cf14106332b10da3c3163368498a00d77d317c1eb234a0023a41380389b16ced",
+    "source-stations.csv": "af2d0343bfdb0ddb574f177772a43b5f6696ae0ade28bf57bdfa76dc04095468",
+    "thickness-area.png": "87f99a80af124efa8e46aaf2ec4979abc9700efd7c90bc938bf27d5dc8b1e3db",
+    "volume-methods.csv": "ccd7fbf83ed07d989d66279f9d260a6d1d55962318128de9564f4f3f18ad4c8c"
+  }
+}
