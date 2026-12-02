@@ -6,7 +6,9 @@ Positive angular area growth allows the dispersal direction and eccentricity to 
 |---|---:|---:|---:|---:|---:|
 | [Aso-4](../../eruptions/aso-4/results/minimum-fit-2026-11-25/nested-isopachs/README.md) | 87 | **2,201** | 1,099–5,647 | 1.372 | 93.0% |
 | [B-Tm](../../eruptions/b-tm/results/minimum-fit-2026-11-25/nested-isopachs/README.md) | 71 | **34.3** | 27.7–43.4 | 1.362 | 94.0% |
+| [Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall](../../eruptions/campanian-ignimbrite/results/nested-isopachs/README.md) | 128 | **1,075** | 646–2,058 | 2.731 | 73.2% |
 | [Ilopango TBJ (total primary airfall)](../../eruptions/ilopango-tbj/results/minimum-fit-2026-11-25/nested-isopachs/README.md) | 168 | **47.1** | 31.7–76.9 | 1.788 | 89.9% |
+| [Laacher See (ca. 13 ka), primary airfall](../../eruptions/laacher-see/results/nested-isopachs/README.md) | 136 | **73.9** | 43.9–169 | 2.201 | 83.7% |
 | [Mazama](../../eruptions/mazama/results/minimum-fit-2026-11-25/nested-isopachs/README.md) | 300 | **144** | 124–172 | 1.380 | 85.1% |
 | [Minoan](../../eruptions/minoan/results/minimum-fit-2026-11-25/nested-isopachs/README.md) | 101 | **60.9** | 34.6–116 | 1.675 | 90.1% |
 | [Pinatubo 1991 (Layer C)](../../eruptions/pinatubo-1991-layer-c/results/minimum-fit-2026-11-25/nested-isopachs/README.md) | 235 | **5.42** | 5.08–6.02 | 1.350 | 83.1% |

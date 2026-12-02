@@ -1,0 +1,59 @@
+{
+  "registered_input_revision": "7548b7031a2e08c2a1864e303c3182edbd5bd305",
+  "registered_input_sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+  "reported_source_sha256": "761b33bea1acf635145baea1b081a44836386c5730e7d16715ed180a5277b1b3",
+  "localities": 128,
+  "published_methods": [
+    "directional",
+    "spherical-mixture",
+    "nested-isopachs"
+  ],
+  "actions_artifacts": {
+    "directional": {
+      "run": 46836678968,
+      "workflow_head_sha": "ca2a7bdbaaabf38e7f94ad3e1091f134b5cfc76e",
+      "url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46836678968",
+      "artifact": 15590508269,
+      "artifact_name": "directional-campanian-ignimbrite",
+      "artifact_digest": "sha256:f0ba09cfc81dfca9e53d7d06d51e5e7b6467b00697f1b6ddc85afc338c8405d0",
+      "artifact_size_bytes": 320597936
+    },
+    "nested-isopachs": {
+      "run": 46836678968,
+      "workflow_head_sha": "ca2a7bdbaaabf38e7f94ad3e1091f134b5cfc76e",
+      "url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46836678968",
+      "artifact": 15587842183,
+      "artifact_name": "nested-isopachs-campanian-ignimbrite",
+      "artifact_digest": "sha256:7e70b2d39701b006815e748eb4c70b12b594aedc8a032e7b8d6d004e91861450",
+      "artifact_size_bytes": 165703163
+    },
+    "nested-whole-area": {
+      "run": 46836678968,
+      "workflow_head_sha": "ca2a7bdbaaabf38e7f94ad3e1091f134b5cfc76e",
+      "url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46836678968",
+      "artifact": 15583853017,
+      "artifact_name": "nested-whole-area-campanian-ignimbrite",
+      "artifact_digest": "sha256:60cf74e127372fdbb8ecd732d873f7ab3838e949ecfd11b9a92fcb5dbc708717",
+      "artifact_size_bytes": 13589741
+    },
+    "spherical-mixture": {
+      "run": 46836285474,
+      "workflow_head_sha": "7548b7031a2e08c2a1864e303c3182edbd5bd305",
+      "url": "https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/46836285474",
+      "artifact": 15595121621,
+      "artifact_name": "spherical-campanian-ignimbrite",
+      "artifact_digest": "sha256:3754610b07e354ce7102afae6c6b670162d70505043cea3b881f2c7a6a834a05",
+      "artifact_size_bytes": 81054137
+    }
+  },
+  "principal_fields": {
+    "directional": "abf9de705de391814f33c3288fd2497abd073ec615ced6b0fb40ca6cf21aafea",
+    "spherical-mixture": "2b9b734e04a1f5b5b2f56a3f646b06aaeac39d49ea90beb12ee3487575bb5c47",
+    "nested-isopachs": "8761a8d23308287d922b5eb0076e142840ce32cce6d1d2b523a1dfcbd62df9b6"
+  },
+  "archive_inventory_sha256": "5e1fb8200e4cca97eb7a6e1afff0b4d4809207e3aa65a764ca7ba53bd9979df7",
+  "archive_records": 9,
+  "archive_likelihood_scenarios": 0,
+  "public_sampling_inventory": "sampling/attempts.csv",
+  "nested_posterior_locations": "nested-isopachs/work/footprint-fits/posterior-files.json"
+}

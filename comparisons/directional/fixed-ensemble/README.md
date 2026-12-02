@@ -6,7 +6,9 @@ Each row declares the input edition of its saved controls. Where the current edi
 |---|---|---:|---:|---:|---:|---:|
 | [Aso-4](../../../eruptions/aso-4/results/directional/ensemble/README.md) | preceding reported-input edition | 87 | 1.555 | 1.507 | — | 739.97 |
 | [B-Tm](../../../eruptions/b-tm/results/directional/ensemble/README.md) | preceding reported-input edition | 71 | 1.274 | 1.266 † | 1.244 | 33.92 |
+| [Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall](../../../eruptions/campanian-ignimbrite/results/directional/ensemble/README.md) | current | 128 | 3.796 | 2.168 | 2.267 | 346.05 |
 | [Ilopango TBJ (total primary airfall)](../../../eruptions/ilopango-tbj/results/directional/ensemble/README.md) | preceding reported-input edition | 168 | 1.328 | 1.252 | 1.361 | 71.11 |
+| [Laacher See (ca. 13 ka), primary airfall](../../../eruptions/laacher-see/results/directional/ensemble/README.md) | current | 136 | 2.951 | 2.622 † | 2.586 | 16.44 |
 | [Mazama](../../../eruptions/mazama/results/directional/ensemble/README.md) | preceding reported-input edition | 300 | 1.002 | 0.781 † | 0.898 | 306.79 |
 | [Minoan](../../../eruptions/minoan/results/minimum-fit-2026-11-25/directional/ensemble/README.md) | current | 101 | 1.857 | 1.820 | 1.902 | 35.17 |
 | [Pinatubo 1991 (Layer C)](../../../eruptions/pinatubo-1991-layer-c/results/directional/ensemble/README.md) | preceding reported-input edition | 235 | 2.072 | 1.014 † | 1.072 | 5.96 |

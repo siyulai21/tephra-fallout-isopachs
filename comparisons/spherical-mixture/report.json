@@ -12,6 +12,15 @@
       "extent_report_sha256": "648629982afce4e955f83f3a2e2f5b2d61e6f42eaca41d278591cb3fbe2ba43b"
     },
     {
+      "name": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
+      "slug": "campanian-ignimbrite",
+      "input_sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+      "global_report_sha256": "3e255c9160fa706f8e845304c051bd83bd00b6ff7f739b26348c4abc14dd8d94",
+      "regional_report_sha256": null,
+      "deposit_sha256": "2b9b734e04a1f5b5b2f56a3f646b06aaeac39d49ea90beb12ee3487575bb5c47",
+      "extent_report_sha256": "414971593793df3cf25e0a409125125ce2f14cc4f89a492c385978596b668f5c"
+    },
+    {
       "name": "Ilopango TBJ (total primary airfall)",
       "slug": "ilopango-tbj",
       "input_sha256": "5a7c65dd2db00796bbb1107aad165f077452c067e9a6ef3863bd5667aecd2665",
@@ -19,6 +28,15 @@
       "regional_report_sha256": "f56b3414cabf4e36727f08b7fb14c3cf01979f4557f71836e99e158852cc6cc4",
       "deposit_sha256": "d4bb32aaeb0296feedba61461c89378ab192a570e7b954c4eeb72a08d81fe48f",
       "extent_report_sha256": "ad35ee78576b2f2b1e6ac5e904360f7c11f41c221454460e6012cc8ae95e21b4"
+    },
+    {
+      "name": "Laacher See (ca. 13 ka), primary airfall",
+      "slug": "laacher-see",
+      "input_sha256": "e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22",
+      "global_report_sha256": "9ac6c94c0e0f292d4e901ac402b07b95ac719dd351a631db1a9af181a74160d3",
+      "regional_report_sha256": null,
+      "deposit_sha256": "b124a4323e57eb4f1a82c3af798078d0f42fd25c593f4ef96bde5b1628dbf549",
+      "extent_report_sha256": "2b81b6ab635e6e075a59e0db49be968c3c842827234889e53e82b807515c7a72"
     },
     {
       "name": "Mazama",
@@ -114,6 +132,23 @@
       "spline_equal_region_negative_log_score": 1.6938124533786487
     },
     {
+      "eruption": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
+      "slug": "campanian-ignimbrite",
+      "geometry": "displaced",
+      "review_status": "conditional",
+      "median_map_volume_km3": 673.9392913132859,
+      "thickness_q25_volume_km3": 385.3479543570169,
+      "thickness_q75_volume_km3": 1312.925551217753,
+      "sensitivity_lower": 304.86040476009015,
+      "sensitivity_upper": 10340.896833269813,
+      "baseline_sampling_passed": false,
+      "all_sensitivity_sampling_passed": false,
+      "all_outer_sampling_passed": false,
+      "median_fraction_outside_local_footprint": 0.9837146911973593,
+      "global_equal_region_negative_log_score": 2.1303039923964504,
+      "global_observation_coverage95": 0.8267716535433071
+    },
+    {
       "eruption": "Ilopango TBJ (total primary airfall)",
       "slug": "ilopango-tbj",
       "geometry": "displaced",
@@ -131,6 +166,23 @@
       "global_observation_coverage95": 0.9060402684563759,
       "stacked_equal_region_negative_log_score": 1.799339891653151,
       "spline_equal_region_negative_log_score": 1.7568266821952339
+    },
+    {
+      "eruption": "Laacher See (ca. 13 ka), primary airfall",
+      "slug": "laacher-see",
+      "geometry": "displaced",
+      "review_status": "conditional",
+      "median_map_volume_km3": 27.794220556227828,
+      "thickness_q25_volume_km3": 18.65098040228151,
+      "thickness_q75_volume_km3": 42.147993279001206,
+      "sensitivity_lower": 16.987852405949624,
+      "sensitivity_upper": 953.3342646970852,
+      "baseline_sampling_passed": true,
+      "all_sensitivity_sampling_passed": false,
+      "all_outer_sampling_passed": true,
+      "median_fraction_outside_local_footprint": 0.8869076189413813,
+      "global_equal_region_negative_log_score": 1.8635269458367048,
+      "global_observation_coverage95": 0.9418604651162791
     },
     {
       "eruption": "Mazama",
@@ -328,6 +380,21 @@
       "global_outer_sampling_passed": true
     },
     {
+      "eruption": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
+      "global": {
+        "equal_region_log_score": 2.1303039923964504,
+        "coverage95_observations": 0.8267716535433071,
+        "fold_log_scores": [
+          1.6080778867380252,
+          1.489975154138679,
+          2.854869839180397,
+          2.568293089528701
+        ]
+      },
+      "matched_input_folds_buffer_and_training_rows": null,
+      "global_outer_sampling_passed": false
+    },
+    {
       "eruption": "Ilopango TBJ (total primary airfall)",
       "global": {
         "equal_region_log_score": 1.7932355475257573,
@@ -366,6 +433,21 @@
         ]
       },
       "matched_input_folds_buffer_and_training_rows": true,
+      "global_outer_sampling_passed": true
+    },
+    {
+      "eruption": "Laacher See (ca. 13 ka), primary airfall",
+      "global": {
+        "equal_region_log_score": 1.8635269458367048,
+        "coverage95_observations": 0.9418604651162791,
+        "fold_log_scores": [
+          2.162487769356043,
+          2.1017603653164265,
+          1.8856750830649815,
+          1.304184565609369
+        ]
+      },
+      "matched_input_folds_buffer_and_training_rows": null,
       "global_outer_sampling_passed": true
     },
     {

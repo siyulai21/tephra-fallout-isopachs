@@ -1,0 +1,668 @@
+{
+  "diffuse_tail": {
+    "posterior_sha256": "7bbc655a3fd50250a1529cbb1a0d6ef22fd3e2afd971502ab62d5ae819d384b6",
+    "conditional_interval": [
+      367.5756767627334,
+      3672.16244512324
+    ],
+    "draws_per_chain": 128,
+    "split_relative_difference": 0.07127665944038965,
+    "passed": false,
+    "parent_fit_passed": false,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          367.5756767627334,
+          3672.16244512324
+        ],
+        "split_relative_difference": 0.07127665944038965,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                528.1359923512936,
+                1107.0222059045304,
+                3923.0395802576904
+              ],
+              [
+                316.2251951706783,
+                529.893013791191,
+                1564.4195455731347
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.006906723656580159,
+              0.011361150364073832
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                527.785280932764,
+                1109.6324646620328,
+                3925.8306809642136
+              ],
+              [
+                316.1037176997259,
+                530.4144140387083,
+                1566.5587565861752
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0024023882428865677,
+              0.002123836303029065
+            ],
+            "max_relative_refinement_by_state": [
+              0.0023523633641139297,
+              0.0013655478953769062
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "wide_geography": {
+    "posterior_sha256": "24f2da6b4d63469fc365d1d59e7a9373c3ebd416cdaffc9471c81839258a4b0a",
+    "conditional_interval": [
+      382.77977196845745,
+      4084.7124439113904
+    ],
+    "draws_per_chain": 128,
+    "split_relative_difference": 0.06345506247109561,
+    "passed": false,
+    "parent_fit_passed": false,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          382.77977196845745,
+          4084.7124439113904
+        ],
+        "split_relative_difference": 0.06345506247109561,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                572.0034292175505,
+                1183.7785051359174,
+                4458.874005417943
+              ],
+              [
+                334.9425818733094,
+                540.8942218267545,
+                1301.8910837369297
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.04325529784563738,
+              0.05387674618934667
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                573.0330755371564,
+                1183.819018338882,
+                4275.011218773944
+              ],
+              [
+                334.2138675540127,
+                541.8250237761498,
+                1287.8437890581192
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.03270234364027208,
+              0.006662300427234173
+            ],
+            "max_relative_refinement_by_state": [
+              0.043008726114344586,
+              0.010907607582658851
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "volume_prior_shift": {
+    "posterior_sha256": "a9511efc478f0af2cf543f33361889eac58673edcd0627bac94a213545b5af76",
+    "conditional_interval": [
+      353.73149403587,
+      3768.158208952592
+    ],
+    "draws_per_chain": 128,
+    "split_relative_difference": 0.1266080837399624,
+    "passed": false,
+    "parent_fit_passed": false,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          353.73149403587,
+          3768.158208952592
+        ],
+        "split_relative_difference": 0.1266080837399624,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                535.4568524724687,
+                1115.2047694076548,
+                3955.4280194934054
+              ],
+              [
+                311.52398627250585,
+                495.9999853745565,
+                1091.6374507661096
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.00697791072920659,
+              0.021482162776254914
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                534.9861865245451,
+                1118.530896936686,
+                3970.1423955850178
+              ],
+              [
+                311.4794701400963,
+                496.45078265948064,
+                1089.859419446481
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.002909551270137114,
+              0.004364528607325464
+            ],
+            "max_relative_refinement_by_state": [
+              0.003706259026874048,
+              0.0016314318047840892
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "one_fan": {
+    "posterior_sha256": "82fcfa7dc5471fb729b8dba1bf3f34978d9e1cd5dfdbe1a0eb4340a6f71c7702",
+    "conditional_interval": [
+      658.8743008177469,
+      10340.896833269813
+    ],
+    "draws_per_chain": 128,
+    "split_relative_difference": 0.08179876536220032,
+    "passed": false,
+    "parent_fit_passed": false,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          658.8743008177469,
+          10340.896833269813
+        ],
+        "split_relative_difference": 0.08179876536220032,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                1478.1249348448346,
+                3949.676525052923,
+                10685.955364769852
+              ],
+              [
+                563.9451203775718,
+                1059.8381340739938,
+                2027.9074007053316
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.028238617206616443,
+              0.017180191799189178
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                1483.6436498366782,
+                3958.187559400578,
+                10773.552448763126
+              ],
+              [
+                567.7589679761664,
+                1062.5299889425905,
+                2033.6352358996487
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.009389200917520721,
+              0.004907503264228739
+            ],
+            "max_relative_refinement_by_state": [
+              0.008130752081067838,
+              0.006717370950897528
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "five_fans": {
+    "posterior_sha256": "82ff536547e728cb08daf48eb7cf4e9cfb2556cfe4723414cbe4fef7b6a8763f",
+    "conditional_interval": [
+      304.86040476009015,
+      5022.153758382679
+    ],
+    "draws_per_chain": 256,
+    "split_relative_difference": 0.0712538857218968,
+    "passed": false,
+    "parent_fit_passed": false,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          304.82089808501075,
+          5152.943195112321
+        ],
+        "split_relative_difference": 0.31507736110719226,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                398.3864874854426,
+                941.4685817516392,
+                5380.454100997277
+              ],
+              [
+                275.114585513209,
+                444.50477688591536,
+                1634.9972559927346
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.014684044355328602,
+              0.023402805859598048
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                396.8462825554525,
+                942.5491468681421,
+                5384.008349687617
+              ],
+              [
+                275.37999974174954,
+                443.89056793731925,
+                1615.7264413056691
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0012120383845988275,
+              0.0032101110763965196
+            ],
+            "max_relative_refinement_by_state": [
+              0.0038811121527260184,
+              0.011927028112192595
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 256,
+        "conditional_interval": [
+          304.86040476009015,
+          5022.153758382679
+        ],
+        "split_relative_difference": 0.0712538857218968,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                403.2060481140489,
+                905.8071208016723,
+                5456.147821481865
+              ],
+              [
+                271.8891550981053,
+                437.74574989186726,
+                1788.1799664480614
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.008114646778330717,
+              0.019718360203254293
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                401.40456210164615,
+                905.2558762047763,
+                5463.0389491625165
+              ],
+              [
+                271.7624336168406,
+                437.89095508350425,
+                1774.3272492469057
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0007852275061255524,
+              0.0009268374534752941
+            ],
+            "max_relative_refinement_by_state": [
+              0.004487955998732751,
+              0.007807306801513203
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "gaussian_errors": {
+    "posterior_sha256": "2d73c6781afd814ff815d815458090ca6648a22340ac6106180dab52c985b65b",
+    "conditional_interval": [
+      368.36044695770636,
+      3266.3974603960423
+    ],
+    "draws_per_chain": 256,
+    "split_relative_difference": 0.1296648933703479,
+    "passed": false,
+    "parent_fit_passed": false,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          371.0092634162521,
+          3133.116246050531
+        ],
+        "split_relative_difference": 0.21307110956908132,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                488.0873089798296,
+                980.5107511735808,
+                3243.215983127099
+              ],
+              [
+                315.60291527598656,
+                501.8959673292399,
+                1290.925523379478
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.00822897721522203,
+              0.012069931037903306
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                487.30126511894264,
+                984.9383731287319,
+                3259.0241854988944
+              ],
+              [
+                315.18180823900724,
+                503.8540661652362,
+                1293.0949091448408
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0019991260471539205,
+              0.0016238575619402587
+            ],
+            "max_relative_refinement_by_state": [
+              0.004850593758136013,
+              0.003886242004354723
+            ],
+            "passed": true
+          }
+        ]
+      },
+      {
+        "draws_per_chain": 256,
+        "conditional_interval": [
+          368.36044695770636,
+          3266.3974603960423
+        ],
+        "split_relative_difference": 0.1296648933703479,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                487.45822778922707,
+                958.4130267445746,
+                3477.1315810641468
+              ],
+              [
+                319.2115110110269,
+                493.9360562144194,
+                1304.1810665998185
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.009845549814513958,
+              0.008260766252577769
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                488.0480485707929,
+                961.6365720141656,
+                3499.706451044074
+              ],
+              [
+                319.25074231924424,
+                495.52868873794773,
+                1307.8758970147903
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0011905957458655202,
+              0.002343460896248847
+            ],
+            "max_relative_refinement_by_state": [
+              0.006450503862457491,
+              0.003214006695726468
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "diffuse_mixture_weights": {
+    "posterior_sha256": "926cb1eb85433246d5008fe4a13b1b8fa63f33bc71b7ad0f368b12338a4abfcd",
+    "conditional_interval": [
+      372.6739326329296,
+      1801.0053731160424
+    ],
+    "draws_per_chain": 128,
+    "split_relative_difference": 0.04780930044177835,
+    "passed": true,
+    "parent_fit_passed": true,
+    "refinements": [
+      {
+        "draws_per_chain": 128,
+        "conditional_interval": [
+          372.6739326329296,
+          1801.0053731160424
+        ],
+        "split_relative_difference": 0.04780930044177835,
+        "integration": [
+          {
+            "nodes_per_scramble": 1024,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                479.97777703628185,
+                782.1614825968228,
+                1946.5377232623423
+              ],
+              [
+                326.57967614905465,
+                477.46245688216584,
+                873.7933319516952
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.004498776913881226,
+              0.01756062680649127
+            ],
+            "max_relative_refinement_by_state": null,
+            "passed": false
+          },
+          {
+            "nodes_per_scramble": 2048,
+            "scrambles": [
+              32147,
+              81701
+            ],
+            "conditional_q025_q50_q975": [
+              [
+                479.313324288566,
+                783.6111508915469,
+                1944.8837811654425
+              ],
+              [
+                326.98274134881717,
+                479.336040652684,
+                882.2381395731044
+              ]
+            ],
+            "max_relative_scramble_by_state": [
+              0.0008606989099022875,
+              0.002364918471769984
+            ],
+            "max_relative_refinement_by_state": [
+              0.0018499842595077753,
+              0.009572027372898861
+            ],
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "baseline": {
+    "posterior_sha256": "18c85ccfd24e7702d8474c2ab51c018d4206e4ea7724f7b0cb05143627194dfb",
+    "conditional_interval": [
+      353.940112084871,
+      3301.159577449278
+    ],
+    "passed": false
+  }
+}

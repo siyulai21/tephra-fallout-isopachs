@@ -1,0 +1,352 @@
+{
+  "input_sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+  "inventory_sha256": "5e1fb8200e4cca97eb7a6e1afff0b4d4809207e3aa65a764ca7ba53bd9979df7",
+  "control_files_sha256": {
+    "bearing/quantitative/map-fields.npz": "d8bf4c03269d3ad9b5237b6d56b763ec3dbc9b47ebac4a421e3eafb7e669de8e",
+    "bearing/quantitative/result.json": "b684a1002b705619143da04d48f38a5666eb80c5f5db2d8d1f756c6c7a9e0c74",
+    "azimuth/fields.npz": "01ea28bbab9e561a6832429dcdd0e63cac2d0163bf93cc353dfba439d0b5b7ef",
+    "azimuth/report.json": "97dc939175a9561f1b18e002cc9122cadc8799479be9d478d457c8258753d5cf"
+  },
+  "interpretation": "At inspected sites, evaluate the published quantitative field packets with their original weights.",
+  "measured_fan_map": [
+    {
+      "id": "P06-B5",
+      "site": "Borschevo 5, Kostenki district",
+      "reading": "occurrence_only",
+      "mesh_weight": 1.0,
+      "latent_cm": {
+        "lower95": 0.957645214249445,
+        "lower90": 1.054509636882572,
+        "median": 1.7888395856728392,
+        "upper95": 3.409294569223055
+      },
+      "new_site_cm": {
+        "lower95": 0.5213090850576829,
+        "lower90": 0.6352805510555197,
+        "median": 1.7766938932743483,
+        "upper95": 6.198642929358172
+      },
+      "probability_local_below": {
+        "0.1": 3.0569814910895475e-06,
+        "1.0": 0.17912841899661647,
+        "10.0": 0.9962732097807034
+      }
+    },
+    {
+      "id": "R03-TF",
+      "site": "Torre Franco, Camaldoli",
+      "reading": "unclear_thickness",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 329.16193558225694,
+        "lower90": 396.2979174289949,
+        "median": 970.9108412575134,
+        "upper95": 2684.0322324254
+      },
+      "new_site_cm": {
+        "lower95": 156.01643342624268,
+        "lower90": 210.62125649140555,
+        "median": 965.0975260679921,
+        "upper95": 5588.3412998785225
+      },
+      "probability_local_below": {
+        "0.1": 2.0893158520397918e-22,
+        "1.0": 1.9786884838972225e-13,
+        "10.0": 7.345500525593956e-07
+      }
+    },
+    {
+      "id": "E24-AU3",
+      "site": "Auel maar AU3",
+      "reading": "cryptotephra_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 3.366848904869585e-52,
+        "lower90": 3.011745237472713e-39,
+        "median": 4.214058224220605e-07,
+        "upper95": 0.0738964408835902
+      },
+      "new_site_cm": {
+        "lower95": 2.2414585511708697e-52,
+        "lower90": 1.824644646063498e-39,
+        "median": 4.398633238592845e-07,
+        "upper95": 0.08039979609156767
+      },
+      "probability_local_below": {
+        "0.1": 0.9787780377416999,
+        "1.0": 0.9975892509922099,
+        "10.0": 0.9999707280631703
+      }
+    },
+    {
+      "id": "E24-AU4",
+      "site": "Auel maar AU4",
+      "reading": "cryptotephra_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 3.365645029462959e-52,
+        "lower90": 3.018931950078003e-39,
+        "median": 4.2003573189852405e-07,
+        "upper95": 0.07390034810556088
+      },
+      "new_site_cm": {
+        "lower95": 2.2444684458699806e-52,
+        "lower90": 1.82724787262699e-39,
+        "median": 4.39677418513869e-07,
+        "upper95": 0.08037961754491312
+      },
+      "probability_local_below": {
+        "0.1": 0.9787816559156859,
+        "1.0": 0.9975893067363225,
+        "10.0": 0.9999707282089673
+      }
+    },
+    {
+      "id": "E24-DE3",
+      "site": "Dehner maar DE3",
+      "reading": "cryptotephra_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 2.015712909918018e-52,
+        "lower90": 2.140402669832422e-39,
+        "median": 3.488570995081731e-07,
+        "upper95": 0.06797461740552294
+      },
+      "new_site_cm": {
+        "lower95": 1.349898680571905e-52,
+        "lower90": 1.2659831088118332e-39,
+        "median": 3.920411364889125e-07,
+        "upper95": 0.07636583964755418
+      },
+      "probability_local_below": {
+        "0.1": 0.9795113939383081,
+        "1.0": 0.9976232881892446,
+        "10.0": 0.9999714639141336
+      }
+    },
+    {
+      "id": "GES-C18-3a",
+      "site": "Altavilla",
+      "reading": "occurrence_only",
+      "mesh_weight": 1.0,
+      "latent_cm": {
+        "lower95": 23.569460573718274,
+        "lower90": 26.319653533512877,
+        "median": 37.53144334321344,
+        "upper95": 60.391103584325876
+      },
+      "new_site_cm": {
+        "lower95": 9.675118515948297,
+        "lower90": 12.096044452155054,
+        "median": 37.91815887010104,
+        "upper95": 149.2586160651603
+      },
+      "probability_local_below": {
+        "0.1": 3.4476797459074875e-14,
+        "1.0": 4.37420018982941e-07,
+        "10.0": 0.027838363450408046
+      }
+    },
+    {
+      "id": "GES-C19-26d",
+      "site": "Acqua Fidia",
+      "reading": "occurrence_only",
+      "mesh_weight": 1.0000000000000002,
+      "latent_cm": {
+        "lower95": 48.190497515786866,
+        "lower90": 51.75153313421393,
+        "median": 77.8049319050106,
+        "upper95": 115.3325886920314
+      },
+      "new_site_cm": {
+        "lower95": 18.785005885714693,
+        "lower90": 23.65966296828524,
+        "median": 76.60866803672297,
+        "upper95": 309.36102089900163
+      },
+      "probability_local_below": {
+        "0.1": 4.925720272857495e-17,
+        "1.0": 7.384020461666531e-09,
+        "10.0": 0.0025381072482006444
+      }
+    },
+    {
+      "id": "GES-CF321",
+      "site": "Vigna San Martino",
+      "reading": "occurrence_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 265.42556325860227,
+        "lower90": 305.6450832864011,
+        "median": 700.5174214320886,
+        "upper95": 1706.79476943895
+      },
+      "new_site_cm": {
+        "lower95": 118.98673761976072,
+        "lower90": 158.92579880583227,
+        "median": 691.7185334381455,
+        "upper95": 3789.394839897919
+      },
+      "probability_local_below": {
+        "0.1": 1.7785803645374637e-21,
+        "1.0": 8.952020835236746e-13,
+        "10.0": 2.0915695949165236e-06
+      }
+    },
+    {
+      "id": "GES-CF342",
+      "site": "Baiano",
+      "reading": "occurrence_only",
+      "mesh_weight": 0.9820297046636699,
+      "latent_cm": {
+        "lower95": 48.91116635340471,
+        "lower90": 53.29020562855298,
+        "median": 85.23956625648002,
+        "upper95": 146.1888994220684
+      },
+      "new_site_cm": {
+        "lower95": 21.7346127434787,
+        "lower90": 27.2083925755121,
+        "median": 85.24041938027867,
+        "upper95": 331.38006536851327
+      },
+      "probability_local_below": {
+        "0.1": 3.755939493221916e-17,
+        "1.0": 5.4331291566928014e-09,
+        "10.0": 0.0013166023435661044
+      }
+    }
+  ],
+  "uncertain_azimuth": {
+    "scenarios": {
+      "quantitative": {
+        "assumed_effective_scales_cm": {},
+        "log_predictive_probability": 0.0,
+        "effective_draws": 5506.816863867394,
+        "maximum_weight": 0.00027172376361274197,
+        "sites": {
+          "P06-B5": {
+            "name": "Borschevo 5, Kostenki district",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 0.0,
+            "latent_cm_p025_p50_p975": [
+              0.9017021145712336,
+              1.764719888682469,
+              3.455658160012363
+            ],
+            "predictive_probability_below_1cm": 0.1838770721056061
+          },
+          "R03-TF": {
+            "name": "Torre Franco, Camaldoli",
+            "reading": "unclear_thickness",
+            "in_likelihood": false,
+            "exposure": 7.397482458696226e-08,
+            "latent_cm_p025_p50_p975": [
+              348.43206704115005,
+              993.6301317000996,
+              2703.7693029976094
+            ],
+            "predictive_probability_below_1cm": 3.6281094590526283e-12
+          },
+          "E24-AU3": {
+            "name": "Auel maar AU3",
+            "reading": "cryptotephra_only",
+            "in_likelihood": false,
+            "exposure": 0.8588461413070518,
+            "latent_cm_p025_p50_p975": [
+              1.5435363369345693e-37,
+              2.8320142918502387e-05,
+              4.070896773489611
+            ],
+            "predictive_probability_below_1cm": 0.9234606070336466
+          },
+          "E24-AU4": {
+            "name": "Auel maar AU4",
+            "reading": "cryptotephra_only",
+            "in_likelihood": false,
+            "exposure": 0.8588486449946574,
+            "latent_cm_p025_p50_p975": [
+              1.5460785557724797e-37,
+              2.8269574531551037e-05,
+              4.071418408054533
+            ],
+            "predictive_probability_below_1cm": 0.923457057420804
+          },
+          "E24-DE3": {
+            "name": "Dehner maar DE3",
+            "reading": "cryptotephra_only",
+            "in_likelihood": false,
+            "exposure": 0.8591771636089037,
+            "latent_cm_p025_p50_p975": [
+              1.1998336876363863e-37,
+              2.5523069782620515e-05,
+              4.10213586423556
+            ],
+            "predictive_probability_below_1cm": 0.9237921335597421
+          },
+          "GES-C18-3a": {
+            "name": "Altavilla",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 0.0,
+            "latent_cm_p025_p50_p975": [
+              23.629990199326862,
+              38.14956038176728,
+              61.70408250035672
+            ],
+            "predictive_probability_below_1cm": 5.370799265229725e-07
+          },
+          "GES-C19-26d": {
+            "name": "Acqua Fidia",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 0.0,
+            "latent_cm_p025_p50_p975": [
+              48.72131103633585,
+              77.03265557904761,
+              120.4424062934065
+            ],
+            "predictive_probability_below_1cm": 1.5197465905638975e-08
+          },
+          "GES-CF321": {
+            "name": "Vigna San Martino",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 3.982321840070483e-06,
+            "latent_cm_p025_p50_p975": [
+              281.9997883764666,
+              715.0175768607663,
+              1739.1723312042398
+            ],
+            "predictive_probability_below_1cm": 9.263479491994583e-12
+          },
+          "GES-CF342": {
+            "name": "Baiano",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 2.1775378601948214e-06,
+            "latent_cm_p025_p50_p975": [
+              48.98349872732779,
+              84.13994607904364,
+              148.53035954756217
+            ],
+            "predictive_probability_below_1cm": 3.6227427798413813e-09
+          }
+        }
+      }
+    },
+    "matched_control_median_cm": {
+      "P06-B5": 1.7646847261395748,
+      "R03-TF": 993.6301317000996,
+      "E24-AU3": 0.0002610634002912109,
+      "E24-AU4": 0.000260619676262107,
+      "E24-DE3": 0.0002192070729001685,
+      "GES-C18-3a": 38.14030299052497,
+      "GES-C19-26d": 77.03265557904761,
+      "GES-CF321": 715.0294181339431,
+      "GES-CF342": 84.13934574108063
+    },
+    "mapped_scenario": null
+  }
+}
