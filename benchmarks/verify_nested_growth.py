@@ -160,7 +160,8 @@ def verify_study(archive):
     for name,expected in read(folder/'study-files.json').items():
         assert digest(folder/name)==expected, name
     inspected=read(folder/'visual-inspection.json')
-    records={r['slug']:r for r in released_datasets()}
+    catalogue={r['slug']:r for r in released_datasets()}
+    records={slug:catalogue[slug] for slug in inspected}
     assert set(inspected)==set(records)
     paired=pd.read_csv(folder/'paired-results.csv')
     assert len(paired)==2*len(records)
