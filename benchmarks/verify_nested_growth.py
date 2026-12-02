@@ -162,7 +162,7 @@ def verify_study(archive):
     inspected=read(folder/'visual-inspection.json')
     paired=pd.read_csv(folder/'paired-results.csv')
     catalogue={r['slug']:r for r in released_datasets()}
-    records={slug:catalogue[slug] for slug in paired.slug.unique()}
+    records={slug:catalogue[slug] for slug in paired.case.unique()}
     assert set(inspected)==set(records)
     assert len(paired)==2*len(records)
     for slug,record in records.items():
