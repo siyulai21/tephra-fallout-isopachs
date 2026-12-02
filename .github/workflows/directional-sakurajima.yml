@@ -1,0 +1,72 @@
+name: Parallel Sakurajima directional controls
+on:
+  push:
+    branches: [codex/directional-controls-sakurajima]
+permissions:
+  contents: read
+env:
+  MPLBACKEND: Agg
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [sakurajima-bunmei, sakurajima-anei]
+        part: [full-0, full-1, full-2, full-3, full-4, geographic-0, geographic-1, geographic-2, geographic-3, geographic-4, geographic-5, quadrants-0, quadrants-1, quadrants-2, quadrants-3, quadrants-4, quadrants-5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            src
+            data
+            benchmarks
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -e .
+      - run: python -u .github/directional-sakurajima.py "${{ matrix.case }}" "${{ matrix.part }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: control-${{ matrix.case }}-${{ matrix.part }}
+          path: packet/work
+          retention-days: 7
+  assemble:
+    needs: fit
+    runs-on: ubuntu-latest
+    timeout-minutes: 310
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [sakurajima-bunmei, sakurajima-anei]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            src
+            data
+            benchmarks
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: control-${{ matrix.case }}-*
+          merge-multiple: true
+          path: packet/work
+      - run: python -u .github/directional-sakurajima.py "${{ matrix.case }}" assemble
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: directional-${{ matrix.case }}
+          path: packet
+          retention-days: 14
