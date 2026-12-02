@@ -6,4 +6,4 @@ The VEI 6 Laacher See eruption dispersed ash from the East Eifel across central 
 
 The 80 measurements, 6 reported minima, 47 ranges and 3 upper limits cover all eight compass sectors. Much of the measured record lies northeast of the vent. The full site ledger preserves reworked beds and distal cryptotephra occurrences, including the geochemically correlated Nahe and Körslättamossen cores. [Numbered maps, close-ups and site index](observations/README.md) · [All 643 locality decisions](../../data/audits/Laacher-See/localities.csv)
 
-This edition publishes the observations. The wrapped angular covariance fit is under separate model review. [Candidate model](https://github.com/siyulai21/tephra-fallout-isopachs/pull/69)
+This edition publishes the observations. The wrapped angular covariance fit is under separate model review. [Wrapped results in draft PR #77](https://github.com/siyulai21/tephra-fallout-isopachs/pull/77) · [Candidate model](https://github.com/siyulai21/tephra-fallout-isopachs/pull/69)

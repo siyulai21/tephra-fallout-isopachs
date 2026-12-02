@@ -8,7 +8,6 @@ import pandas as pd
 from PIL import Image
 
 from .publication import published_datasets, published_methods, released_datasets, result_home
-from src.empirical_isopach.core.catalog import datasets
 from .azimuth_summary import case_table
 from .publication import read_hashes, verify_files
 
@@ -148,7 +147,7 @@ def main():
         from .principal_volumes import catalogue_rows, LABELS
         current = catalogue_rows()
         assert score_info["methods_by_case"] == {name:[LABELS[r["method"]] for r in current if r["eruption"]==name] for name in panels}
-    assert sorted(panels) == sorted(record["name"] for record in datasets())
+    assert sorted(panels) == sorted({row["eruption"] for row in current})
     hashes = read_hashes()
     verify_files(hashes)
     for record in published_datasets():

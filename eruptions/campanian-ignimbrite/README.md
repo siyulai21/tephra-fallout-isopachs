@@ -6,4 +6,4 @@ The VEI 7 Campanian Ignimbrite eruption at Campi Flegrei about 39,900 years ago 
 
 The evidence includes ten phase-resolved deposits, a logged proximal pumice sequence at Trefola and geochemically correlated distal layers at Urluia and Kostenki. Three proximal readings preserve only part of the airborne sequence. The original bulk thickness is poorly constrained to the northwest, where three German maar cores contain microscopic ash. [Numbered maps, close-ups and site index](observations/README.md) · [Locality crosswalk](../../data/audits/Campanian-Ignimbrite/localities.csv)
 
-This edition publishes the observations. The wrapped angular covariance fit is under separate model review. [Candidate model](https://github.com/siyulai21/tephra-fallout-isopachs/pull/69)
+This edition publishes the observations. The wrapped angular covariance fit is under separate model review. [Wrapped results in draft PR #77](https://github.com/siyulai21/tephra-fallout-isopachs/pull/77) · [Candidate model](https://github.com/siyulai21/tephra-fallout-isopachs/pull/69)
