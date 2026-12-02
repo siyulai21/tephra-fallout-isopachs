@@ -1,0 +1,234 @@
+{
+  "input": "data/eruptions/Sakurajima_Anei.csv",
+  "input_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+  "projection": "+proj=laea +lat_0=31.577222222222222 +lon_0=130.6588888888889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    130.6588888888889,
+    31.577222222222222
+  ],
+  "reported_counts": {
+    "Measured": 72,
+    "Range": 2
+  },
+  "n_rows": 74,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -60.076588612205875,
+    -66.75920349398852,
+    716.2803053928917,
+    524.7964130469064
+  ],
+  "colour_limits_cm": [
+    0.04,
+    1000.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -2.2173736783114593,
+        -8.059386764478187,
+        11.910517612235282,
+        -0.2574581113966097
+      ],
+      "input_rows": [
+        3,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        53,
+        54,
+        60,
+        61,
+        62,
+        64,
+        70
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -0.2872654063187338,
+        -0.14171844776930687,
+        5.956068196821023,
+        5.183098855146943
+      ],
+      "input_rows": [
+        5,
+        8,
+        32,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        3.362218186303319,
+        7.177529728850049,
+        11.910517612235282,
+        15.966542067082614
+      ],
+      "input_rows": [
+        65
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        11.910517612235282,
+        -9.452355437719296,
+        31.69666993401889,
+        0.26386666817088306
+      ],
+      "input_rows": [
+        2,
+        14,
+        16,
+        20,
+        26,
+        27,
+        50,
+        51,
+        52,
+        55,
+        56,
+        57,
+        58,
+        59,
+        63
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        12.02647343192391,
+        0.26386666817088306,
+        21.43536995980282,
+        8.692359115978633
+      ],
+      "input_rows": [
+        15,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        30,
+        31,
+        33,
+        40,
+        45,
+        68,
+        69
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        31.29676872028063,
+        0.8276164292911523,
+        39.6999120441911,
+        17.406918135447903
+      ],
+      "input_rows": [
+        28,
+        29,
+        41,
+        66,
+        67
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        288.09963640503594,
+        160.68355523580908,
+        695.1215371442694,
+        503.6376447982842
+      ],
+      "input_rows": [
+        71,
+        72,
+        73,
+        74,
+        75
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Sakurajima and eastern Kyushu",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -16.0,
+      -25.0,
+      62.0,
+      35.0
+    ],
+    "detail_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": 69
+  },
+  "audit": "data/audits/Sakurajima-historical/anei/provenance.json",
+  "audit_sha256": "7e4cee4018e594cb239356e0478a18db2815a69ed2f58e7870cbd97ba5e21bd4",
+  "files_sha256": {
+    "overview.png": "75536cefcb9a07fce6d734e367b28e3e3b1588697e0a87c8349e7936cb037b2a",
+    "detail-01.png": "78b7691548a3e582b3c108a9cad46f749c0d649ad071507b72debe1972e25bf9",
+    "detail-02.png": "1c2ad3cb743a869b0bfc89d893bf0ac2eca27c6d2996860009fe175d547a8352",
+    "detail-03.png": "2a802be7ebef89a0dde554389353f534247008dcf4c5c6d91c3b822874a49456",
+    "detail-04.png": "8f141d2a4549d574cf32c5dcd4086f280e950d55e13c5d29d724d90616645c52",
+    "detail-05.png": "0d2df5353a2d03b52d6a9528351abb6d7e87cfc2ed56de6e315918032c8ca973",
+    "detail-06.png": "2e336dac5a51359f179ea4aa19baa9c4ed36cd6c1a7d096cb3a20551aa6c455d",
+    "detail-07.png": "7f6466f3e666b8d7a7f40db0c46887e10ca48b453f1c98307e153b4b0eacd014",
+    "near-vent.png": "6bc86e12f2af4b333c2169c8f481a5206c2ba5f39451b3ddbeff58160d88b34e",
+    "sites.csv": "7321214e07327d7a7511c252357b16ef6ed26e90c65d6d9c99a0c0c23c77d284",
+    "README.md": "11a47444817c7b007d059ee5b3be0cd6a7b07de42c35a0319bcb8b446cb2d132"
+  }
+}

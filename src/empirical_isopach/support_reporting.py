@@ -14,6 +14,21 @@ from .core.validation import interval_metrics
 from .models.registry import method_label
 
 
+def footprint_volume(model, mesh, deletions):
+    if mesh.area <= 0:
+        return {"status": "empty_support", "expected_km3": None}
+    volume = integrate_region(model, mesh)
+    removed = [integrate_region(fit, mesh, allow_unrepresentable_mean=True) for fit in deletions]
+    warnings = {str(fold): item for fold, item in enumerate(removed) if item.get("expected_volume_warning")}
+    if warnings:
+        volume["deletion_expected_volume_warnings"] = warnings
+    volume["deletion_median_surface_km3"] = [item["median_surface_km3"] for item in removed]
+    volume["deletion_expected_km3"] = [item["expected_km3"] for item in removed]
+    volume["deletion_integrals_converged"] = all(item["converged"] for item in removed)
+    volume["uncertainty"] = "Geographic-deletion sensitivity only; not a confidence interval. Common footprint held fixed. Selection-adjusted volume intervals are not supplied."
+    return volume
+
+
 def write_support_analysis(output, name, data, bounds, models, deletion_models, validation,
                            base_provenance, progress=print, resolution=257):
     output = Path(output)
@@ -27,18 +42,7 @@ def write_support_analysis(output, name, data, bounds, models, deletion_models, 
     maps, rows = {}, []
     for method, model in models.items():
         deletion = deletion_models[method]
-        volumes = {}
-        for key, mesh in meshes.items():
-            if mesh.area <= 0:
-                volumes[key] = {"status": "empty_support", "expected_km3": None}
-                continue
-            volume = integrate_region(model, mesh)
-            removed = [integrate_region(m, mesh) for m in deletion]
-            volume["deletion_median_surface_km3"] = [v["median_surface_km3"] for v in removed]
-            volume["deletion_expected_km3"] = [v["expected_km3"] for v in removed]
-            volume["deletion_integrals_converged"] = all(v["converged"] for v in removed)
-            volume["uncertainty"] = "Geographic-deletion sensitivity only; not a confidence interval. Common footprint held fixed. Selection-adjusted volume intervals are not supplied."
-            volumes[key] = volume
+        volumes = {key: footprint_volume(model, mesh, deletion) for key, mesh in meshes.items()}
         contour, grid, polygons, deletion_grids = audit_contours(model, data, bounds, deletion, meshes, resolution)
         # Use training geometry only for out-of-fold support labels. Never use
         # the withheld site's response or add its coordinate to the support mesh.
@@ -175,6 +179,8 @@ def support_readme(output, name, report):
         counts = [standard[k]["n_exact"] for k in ("inside_training_support", "outside_training_support")]
         lines.append(f"- {result['label']}: {counts[0]} exact outer-test sites inside training-only support; {counts[1]} outside. See the JSON for separate errors/coverage and row identities; sparse strata do not establish calibration.")
         for key, volume in result["footprint_volumes"].items():
+            for fold in volume.get("deletion_expected_volume_warnings", {}):
+                lines.append(f"- {result['label']}, {key}, geographic deletion {fold} has an expected volume outside numerical range. The median map and log integral are retained in the report.")
             if volume.get("expected_km3") is not None and (not volume["converged"] or not volume["deletion_integrals_converged"]):
                 lines.append(f"- {result['label']} / {key}: integral refinement did not converge; this result needs numerical refinement before quantitative use.")
     lines += ["", "The contour gate uses fitted responses and model deletion stability. Its selected band has no selection-adjusted confidence interval. Geographic holdouts test prediction at observed sites, not an unobserved distal tail. Even smooth positive finite-mass fields can agree at every sampled site yet have arbitrarily different missing volume.", "",

@@ -1,6 +1,6 @@
 # Spherical bearing validation
 
-The geographic score averaged equally across eruptions changed from 1.485 to 1.477. Of the withheld readings, 274 had gap exposure of at least 0.5. Within those readings the site-weighted score was 1.615 → 1.593. Giving each represented eruption equal weight gives 1.796 → 1.814. [Paired predictions and gap-exposure scores](paired-cases.csv)
+The geographic score averaged equally across eruptions changed from 1.597 to 1.596. Of the withheld readings, 292 had gap exposure of at least 0.5. Within those readings the site-weighted score was 1.641 → 1.641. Giving each represented eruption equal weight gives 1.788 → 1.870. [Paired predictions and gap-exposure scores](paired-cases.csv)
 
 ## Where the map changes
 

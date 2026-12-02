@@ -133,7 +133,9 @@ def main():
     parser.add_argument("--check-history", action="store_true",
                         help="Also read every replaced artifact from the pinned, locally available Git revision.")
     verify_previous_release(parser.parse_args().check_history)
-    for rec in datasets():
+    study = datasets()
+    verified = {rec["slug"] for rec in study}
+    for rec in study:
         verify_case(rec)
     base=Path("comparisons/spherical-mixture")
     from PIL import Image
@@ -143,6 +145,9 @@ def main():
     mapped = [rec for rec in released_datasets() if "spherical-mixture" in published_methods(rec)]
     assert set(sources) == {rec["slug"] for rec in mapped}
     for rec in mapped:
+        if rec["slug"] not in verified:
+            verify_case(rec)
+            verified.add(rec["slug"])
         folder=result_home(rec)/"spherical-mixture"
         assert sources[rec["slug"]]["report_sha256"]==digest(folder/"report.json")
         assert sources[rec["slug"]]["parent_posterior_sha256"]==digest(folder/"posterior.npz")
@@ -157,7 +162,7 @@ def main():
         ref=refs[packet["geometry"],packet["scenario"],packet["seed"]]
         assert packet["posterior_sha256"]==ref["fits"]["baseline"]["posterior_sha256"]
         assert packet["volumes_km3"]["original"]==ref["truth_km3"]
-    print(f"Verified {len(datasets())} spherical reconstructions, their prior fits and geographic deletions, and {len(refs)} known-volume fits.")
+    print(f"Verified {len(verified)} spherical reconstructions, their prior fits and geographic deletions, and {len(refs)} known-volume fits.")
 
 
 if __name__=="__main__":

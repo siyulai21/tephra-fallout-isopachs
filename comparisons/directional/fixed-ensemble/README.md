@@ -10,6 +10,8 @@ Each row declares the input edition of its saved controls. Where the current edi
 | [Mazama](../../../eruptions/mazama/results/directional/ensemble/README.md) | preceding reported-input edition | 300 | 1.002 | 0.781 † | 0.898 | 306.79 |
 | [Minoan](../../../eruptions/minoan/results/minimum-fit-2026-11-25/directional/ensemble/README.md) | current | 101 | 1.857 | 1.820 | 1.902 | 35.17 |
 | [Pinatubo 1991 (Layer C)](../../../eruptions/pinatubo-1991-layer-c/results/directional/ensemble/README.md) | preceding reported-input edition | 235 | 2.072 | 1.014 † | 1.072 | 5.96 |
+| [Sakurajima An-ei (1779–1782), P2 airfall](../../../eruptions/sakurajima-anei/results/directional/ensemble/README.md) | current | 74 | 1.949 | 1.910 | 1.901 | 2.72 |
+| [Sakurajima Bunmei (1471–1476), P3 airfall](../../../eruptions/sakurajima-bunmei/results/directional/ensemble/README.md) | current | 113 | 1.630 | 1.662 | 1.715 | 0.59 |
 | [Sakurajima Satsuma (P14)](../../../eruptions/sakurajima-satsuma/results/minimum-fit-2026-11-25/directional/ensemble/README.md) | current | 57 | 1.289 | 1.127 † | 1.295 | 8.31 |
 | [Tambora](../../../eruptions/tambora/results/directional/ensemble/README.md) | current | 26 | 1.953 | 1.964 † | — | 105.80 |
 | [YTT](../../../eruptions/ytt/results/directional/ensemble/README.md) | current | 46 | 1.811 | 1.777 † | — | 985.66 |

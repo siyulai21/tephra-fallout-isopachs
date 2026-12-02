@@ -1,0 +1,55 @@
+{
+  "protocol": "uncertain-azimuth-v1",
+  "surface": "quantitative pointwise median",
+  "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+  "fields_sha256": "381f3ef681bdc688cdcf05d47d40cd17c8d3fcabd8bf479c63a9b444539586cd",
+  "median_map_km3": 0.5583379497116595,
+  "colour_limits_log10_cm": [
+    -1.0,
+    4.0
+  ],
+  "local_bounds_km": [
+    -13.95068772057331,
+    -9.3243728948557,
+    80.84075126713243,
+    52.17786760227667
+  ],
+  "expanded_bounds_km": [
+    -40.818857788324706,
+    -29.068079794691403,
+    146.82082904166975,
+    78.71491288033657
+  ],
+  "extent_audit": {
+    "minimum_display_contour_cm": 0.1,
+    "search_points": 51840,
+    "edge_refinements": [
+      {
+        "bounds_km": [
+          -40.818857788324706,
+          -29.068079794691403,
+          146.82082904166975,
+          78.71491288033657
+        ],
+        "maximum_edge_log10_cm": -1.2782874798356763
+      }
+    ],
+    "physical_rim_maximum_log10_cm": -48.83074746228016,
+    "lowest_contour_within_chart": true,
+    "scope": "Display-only finite-grid extent audit, not contour-support validation or an integration boundary."
+  },
+  "source_bounds_km": [
+    -16.19637218348865,
+    -16.19637218348865,
+    16.19637218348865,
+    16.19637218348865
+  ],
+  "world": {
+    "projection": "Mollweide, source longitude at centre",
+    "grid_shape": [
+      181,
+      361
+    ],
+    "edge_note": "Longitude edges join; polar display rows stop at \u00b189.95\u00b0. This display raster is not used to integrate volume."
+  }
+}

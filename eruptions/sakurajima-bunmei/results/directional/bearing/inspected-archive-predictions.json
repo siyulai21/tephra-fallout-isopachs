@@ -1,0 +1,856 @@
+{
+  "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+  "inventory_sha256": "afba20d52b906bc445e56ea4ceb4a08c47bba93c9b8fcc98b18d0b631965bfd7",
+  "control_files_sha256": {
+    "bearing/quantitative/map-fields.npz": "5ff1189805107f7a647fa13738a3be9ac6496d96e7132f1a65934505861642c8",
+    "bearing/quantitative/result.json": "b4ccaeda5b2072ba40171f05e00b54b1e70a50180148cc38ef2d47429c4fa60f",
+    "azimuth/fields.npz": "381f3ef681bdc688cdcf05d47d40cd17c8d3fcabd8bf479c63a9b444539586cd",
+    "azimuth/report.json": "a00e974a6660be0a0c43d5ef6b034e21542ceea99b035c5aa30d30d1eca12041"
+  },
+  "interpretation": "At inspected sites, evaluate the published quantitative field packets with their original weights.",
+  "measured_fan_map": [
+    {
+      "id": "S2-I47",
+      "site": "Loc. 35",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 9.046577407753203,
+        "lower90": 10.316572814585502,
+        "median": 20.243148658621646,
+        "upper95": 34.85259821428353
+      },
+      "new_site_cm": {
+        "lower95": 3.8338995105109,
+        "lower90": 5.0017330462238245,
+        "median": 19.455865199924183,
+        "upper95": 97.23152587398843
+      },
+      "probability_local_below": {
+        "0.1": 2.9194468974093805e-09,
+        "1.0": 0.00026360769769768507,
+        "10.0": 0.20884442297058714
+      }
+    },
+    {
+      "id": "S2-I52",
+      "site": "Loc. 40",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.6289816961158717,
+      "latent_cm": {
+        "lower95": 11.043722743088441,
+        "lower90": 12.950430189208259,
+        "median": 23.391266561601416,
+        "upper95": 43.542353185941195
+      },
+      "new_site_cm": {
+        "lower95": 5.356695270033972,
+        "lower90": 6.794050422499532,
+        "median": 22.984968452340503,
+        "upper95": 99.35662763555024
+      },
+      "probability_local_below": {
+        "0.1": 2.8833411513823133e-12,
+        "1.0": 2.356886513226048e-05,
+        "10.0": 0.12993750038142865
+      }
+    },
+    {
+      "id": "S2-I53",
+      "site": "Loc. 41",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.6371914023505525,
+      "latent_cm": {
+        "lower95": 11.0461969108684,
+        "lower90": 12.997693453558226,
+        "median": 23.392583328292904,
+        "upper95": 43.6867719483573
+      },
+      "new_site_cm": {
+        "lower95": 5.378686755479189,
+        "lower90": 6.818579111676973,
+        "median": 23.00898675893683,
+        "upper95": 99.19303132655938
+      },
+      "probability_local_below": {
+        "0.1": 2.491264983708231e-12,
+        "1.0": 2.2651737932394475e-05,
+        "10.0": 0.12914430988836587
+      }
+    },
+    {
+      "id": "S2-I56",
+      "site": "Loc. 44",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 1.0000000000000002,
+      "latent_cm": {
+        "lower95": 11.707264485820144,
+        "lower90": 12.577419289805254,
+        "median": 18.000314618052567,
+        "upper95": 30.001607962391127
+      },
+      "new_site_cm": {
+        "lower95": 4.530675619289173,
+        "lower90": 5.677967786045629,
+        "median": 18.19860287037928,
+        "upper95": 74.41037685064799
+      },
+      "probability_local_below": {
+        "0.1": 7.1509214917842625e-12,
+        "1.0": 3.40991182958397e-05,
+        "10.0": 0.19834906795788512
+      }
+    },
+    {
+      "id": "GSJ-1A-01",
+      "site": "\u524d\u539f\u548c\u7530\u907a\u8de1",
+      "reading": "occurrence_only",
+      "mesh_weight": 0.7655094993311002,
+      "latent_cm": {
+        "lower95": 16.455876601549832,
+        "lower90": 18.11461792566536,
+        "median": 28.183965425580418,
+        "upper95": 46.62278903057699
+      },
+      "new_site_cm": {
+        "lower95": 6.9592658025118554,
+        "lower90": 8.744918523447863,
+        "median": 28.018050921215305,
+        "upper95": 111.25756160229393
+      },
+      "probability_local_below": {
+        "0.1": 1.5653428785180045e-13,
+        "1.0": 3.6392809797343477e-06,
+        "10.0": 0.07236974717146284
+      }
+    },
+    {
+      "id": "GSJ-1A-02",
+      "site": "\u57ce\u30f6\u5c3e\u907a\u8de1",
+      "reading": "occurrence_only",
+      "mesh_weight": 1.0,
+      "latent_cm": {
+        "lower95": 15.912254325194223,
+        "lower90": 17.344887177846378,
+        "median": 27.58906714919886,
+        "upper95": 47.43445964228349
+      },
+      "new_site_cm": {
+        "lower95": 6.979311574819708,
+        "lower90": 8.74322424214392,
+        "median": 27.55371313661172,
+        "upper95": 107.37821418727404
+      },
+      "probability_local_below": {
+        "0.1": 7.624770967187375e-14,
+        "1.0": 3.1807752157888427e-06,
+        "10.0": 0.07277006860422507
+      }
+    },
+    {
+      "id": "GSJ-1D-03",
+      "site": "\u897f\u90fd\u539f\u5730\u533a\u907a\u8de1",
+      "reading": "cryptotephra_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 0.004274030854142419,
+        "lower90": 0.007187391582810969,
+        "median": 0.0655365528858253,
+        "upper95": 0.46524724059182293
+      },
+      "new_site_cm": {
+        "lower95": 0.003081151145063315,
+        "lower90": 0.005085811843448724,
+        "median": 0.061084057447379346,
+        "upper95": 0.79378114265773
+      },
+      "probability_local_below": {
+        "0.1": 0.6327208003031854,
+        "1.0": 0.9844713559640319,
+        "10.0": 0.9999884403510927
+      }
+    },
+    {
+      "id": "GSJ-1D-09",
+      "site": "\u4e0b\u30ce\u5c71\u907a\u8de1",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 0.3339264528979186,
+        "lower90": 0.3848082438300908,
+        "median": 0.7949444702762196,
+        "upper95": 1.866496399382401
+      },
+      "new_site_cm": {
+        "lower95": 0.14783314070605907,
+        "lower90": 0.19452833046937457,
+        "median": 0.7974032697188,
+        "upper95": 4.273506919172215
+      },
+      "probability_local_below": {
+        "0.1": 0.008105635505712748,
+        "1.0": 0.6046935649012606,
+        "10.0": 0.9983294413612573
+      }
+    },
+    {
+      "id": "GSJ-1D-10",
+      "site": "\u585a\u539f\u907a\u8de1\u2161\uff27\u30fb\uff28\u30fb\uff29\u30fb\uff2a\u5730\u70b9",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 0.46421291109280977,
+        "lower90": 0.5232962080850164,
+        "median": 1.0097996410260306,
+        "upper95": 2.220843433881078
+      },
+      "new_site_cm": {
+        "lower95": 0.1977182064956864,
+        "lower90": 0.25860521486823246,
+        "median": 1.0224715206061556,
+        "upper95": 5.222832981885141
+      },
+      "probability_local_below": {
+        "0.1": 0.002998914160355606,
+        "1.0": 0.4892957334657214,
+        "10.0": 0.9967569367025695
+      }
+    },
+    {
+      "id": "GSJ-1D-11",
+      "site": "\u4e2d\u5225\u5e9c\u907a\u8de1",
+      "reading": "attribution_uncertain",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 0.559729523978944,
+        "lower90": 0.614274516761168,
+        "median": 1.1533584441861269,
+        "upper95": 2.4576764291318054
+      },
+      "new_site_cm": {
+        "lower95": 0.22891676058848917,
+        "lower90": 0.29870721994911764,
+        "median": 1.167098691843324,
+        "upper95": 5.88454822021093
+      },
+      "probability_local_below": {
+        "0.1": 0.001737777274074644,
+        "1.0": 0.4254118626532204,
+        "10.0": 0.9951937901999903
+      }
+    },
+    {
+      "id": "GSJ-1D-13",
+      "site": "\u53cb\u5c3b\u907a\u8de1",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 0.7756457017416358,
+        "lower90": 0.8658689491309868,
+        "median": 1.5235463950192363,
+        "upper95": 3.0912965727452026
+      },
+      "new_site_cm": {
+        "lower95": 0.30579387255210777,
+        "lower90": 0.3976256047016038,
+        "median": 1.5268971531173712,
+        "upper95": 7.569916994839049
+      },
+      "probability_local_below": {
+        "0.1": 0.0005436225392321895,
+        "1.0": 0.30125012388396266,
+        "10.0": 0.9891438692235948
+      }
+    },
+    {
+      "id": "GSJ-1D-16",
+      "site": "\u6c60\u958b\u30fb\u6c5f\u53e3\u907a\u8de1",
+      "reading": "occurrence_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 0.6407274868502975,
+        "lower90": 0.7223461795923124,
+        "median": 1.3592914828941705,
+        "upper95": 2.980663270011066
+      },
+      "new_site_cm": {
+        "lower95": 0.2687662254529713,
+        "lower90": 0.35038645636652865,
+        "median": 1.3716848934649941,
+        "upper95": 7.020456682795078
+      },
+      "probability_local_below": {
+        "0.1": 0.0009328143140832421,
+        "1.0": 0.3510448121689975,
+        "10.0": 0.9912694636883729
+      }
+    },
+    {
+      "id": "GSJ-1D-19",
+      "site": "\u6a29\u73fe\u539f\u7b2c1\u907a\u8de1",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 1.2219744324201516,
+        "lower90": 1.3558996378003467,
+        "median": 2.2628302934432805,
+        "upper95": 4.305151773264928
+      },
+      "new_site_cm": {
+        "lower95": 0.47047477806044485,
+        "lower90": 0.6080312736289664,
+        "median": 2.269574201073647,
+        "upper95": 10.964449678788583
+      },
+      "probability_local_below": {
+        "0.1": 7.291861687148392e-05,
+        "1.0": 0.15215762191929338,
+        "10.0": 0.9676301147833469
+      }
+    },
+    {
+      "id": "GSJ-1D-21",
+      "site": "\u7af9\u30ce\u5185\u907a\u8de1",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 1.2235777786600266,
+        "lower90": 1.3322043937869172,
+        "median": 2.2209487548088624,
+        "upper95": 4.274288460164489
+      },
+      "new_site_cm": {
+        "lower95": 0.46248251012380265,
+        "lower90": 0.5977261906722234,
+        "median": 2.2326199026192053,
+        "upper95": 10.794238436351709
+      },
+      "probability_local_below": {
+        "0.1": 7.88677240746564e-05,
+        "1.0": 0.1571766165347139,
+        "10.0": 0.968999982419138
+      }
+    },
+    {
+      "id": "GSJ-1D-22",
+      "site": "\u67af\u6728\u30f6\u8feb\u907a\u8de1",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 0.8920516580853461,
+        "lower90": 1.0486672252678078,
+        "median": 1.8194861427098752,
+        "upper95": 3.6626283449731782
+      },
+      "new_site_cm": {
+        "lower95": 0.3699878680316511,
+        "lower90": 0.47970680129652465,
+        "median": 1.8235570105452958,
+        "upper95": 8.985886387238006
+      },
+      "probability_local_below": {
+        "0.1": 0.00022926780265489482,
+        "1.0": 0.22866955561554084,
+        "10.0": 0.9816581397883346
+      }
+    },
+    {
+      "id": "GSJ-1D-24",
+      "site": "\u516b\u91cd\u5730\u533a\u907a\u8de1",
+      "reading": "attribution_uncertain",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 1.9919330537247992,
+        "lower90": 2.1426309639754586,
+        "median": 3.236160402607677,
+        "upper95": 5.575919574623577
+      },
+      "new_site_cm": {
+        "lower95": 0.6999702233548086,
+        "lower90": 0.9010467488567726,
+        "median": 3.2802498189071505,
+        "upper95": 15.297627972934837
+      },
+      "probability_local_below": {
+        "0.1": 9.458302674142651e-06,
+        "1.0": 0.0650130902458813,
+        "10.0": 0.9228216589892878
+      }
+    },
+    {
+      "id": "GSJ-1D-25",
+      "site": "\u7247\u4e95\u91ce\u7b2c1\u907a\u8de1",
+      "reading": "attribution_uncertain",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 2.2821277122267016,
+        "lower90": 2.472017228804433,
+        "median": 3.681311001248866,
+        "upper95": 6.252673147823145
+      },
+      "new_site_cm": {
+        "lower95": 0.8038418792487272,
+        "lower90": 1.0320173476298777,
+        "median": 3.712637987142368,
+        "upper95": 17.11998986124338
+      },
+      "probability_local_below": {
+        "0.1": 4.118799811624647e-06,
+        "1.0": 0.046018155128557975,
+        "10.0": 0.8991885218747656
+      }
+    },
+    {
+      "id": "GSJ-1D-26",
+      "site": "\u5c71\u4e4b\u53e3\u4e00\u672c\u677e\u907a\u8de1",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 1.0,
+      "latent_cm": {
+        "lower95": 3.0685056395720354,
+        "lower90": 3.3861005411503533,
+        "median": 5.0562141736887165,
+        "upper95": 8.424841115421668
+      },
+      "new_site_cm": {
+        "lower95": 1.2476656335050573,
+        "lower90": 1.5686396244160479,
+        "median": 5.040480896164753,
+        "upper95": 20.340781611487348
+      },
+      "probability_local_below": {
+        "0.1": 1.2692185441090932e-07,
+        "1.0": 0.01188027789285465,
+        "10.0": 0.8342949828992859
+      }
+    },
+    {
+      "id": "GSJ-1D-28",
+      "site": "\u6771\u539f\u7b2c3\u907a\u8de1",
+      "reading": "occurrence_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 6.225974759843777,
+        "lower90": 6.549966826801011,
+        "median": 8.969736153065616,
+        "upper95": 12.496875801845578
+      },
+      "new_site_cm": {
+        "lower95": 1.9950168160743051,
+        "lower90": 2.5510874390270737,
+        "median": 8.912631454622295,
+        "upper95": 38.991884326869
+      },
+      "probability_local_below": {
+        "0.1": 1.727088486545014e-08,
+        "1.0": 0.0023575928930185367,
+        "10.0": 0.5610042064765776
+      }
+    },
+    {
+      "id": "GSJ-1D-30",
+      "site": "\u5927\u5cf6\u7560\u7530\u907a\u8de1",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 6.500412582531468,
+        "lower90": 6.787599393953781,
+        "median": 9.046117826785222,
+        "upper95": 12.796084793753563
+      },
+      "new_site_cm": {
+        "lower95": 2.0302727276723975,
+        "lower90": 2.5942836069280046,
+        "median": 9.042180510988677,
+        "upper95": 39.61866109438298
+      },
+      "probability_local_below": {
+        "0.1": 1.4976926168508303e-08,
+        "1.0": 0.0021853448055163542,
+        "10.0": 0.5534284133416989
+      }
+    },
+    {
+      "id": "GSJ-1D-31",
+      "site": "\u8429\u30f6\u4e45\u4fdd\u7b2c1\u907a\u8de1",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 4.673078600968763,
+        "lower90": 4.899206168578014,
+        "median": 6.506355005280233,
+        "upper95": 9.415403765481491
+      },
+      "new_site_cm": {
+        "lower95": 1.4775135319109474,
+        "lower90": 1.8851941943802968,
+        "median": 6.556270930315542,
+        "upper95": 28.967409061159618
+      },
+      "probability_local_below": {
+        "0.1": 9.770244726600156e-08,
+        "1.0": 0.006986418615288537,
+        "10.0": 0.7127737262697362
+      }
+    },
+    {
+      "id": "GSJ-1D-36",
+      "site": "\u8acf\u8a2a\u5efb\u7b2c1\u907a\u8de1",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 6.07138754575818,
+        "lower90": 6.395907082192915,
+        "median": 8.15521083450364,
+        "upper95": 11.237528409027524
+      },
+      "new_site_cm": {
+        "lower95": 1.8708773654503852,
+        "lower90": 2.382683857339934,
+        "median": 8.20436612449598,
+        "upper95": 35.79953126917031
+      },
+      "probability_local_below": {
+        "0.1": 2.0512708274253766e-08,
+        "1.0": 0.00288615981250097,
+        "10.0": 0.6047261254942021
+      }
+    },
+    {
+      "id": "GSJ-1D-47",
+      "site": "\u5ac1\u5742\u907a\u8de1II",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.04132984429963047,
+      "latent_cm": {
+        "lower95": 4.115477388778048,
+        "lower90": 4.553390420163532,
+        "median": 7.091668826830235,
+        "upper95": 13.053091802620736
+      },
+      "new_site_cm": {
+        "lower95": 1.5330293021831027,
+        "lower90": 1.9686229724046487,
+        "median": 7.23359705900045,
+        "upper95": 35.44508697413195
+      },
+      "probability_local_below": {
+        "0.1": 9.155267850492048e-08,
+        "1.0": 0.006315529797198241,
+        "10.0": 0.6574042490129552
+      }
+    }
+  ],
+  "uncertain_azimuth": {
+    "scenarios": {
+      "quantitative": {
+        "assumed_effective_scales_cm": {},
+        "log_predictive_probability": 0.0,
+        "effective_draws": 1375.7211965898653,
+        "maximum_weight": 0.0011173588799373107,
+        "sites": {
+          "S2-I47": {
+            "name": "Loc. 35",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.018918907447757535,
+            "latent_cm_p025_p50_p975": [
+              9.469109402737853,
+              22.661355995954075,
+              35.20564708057954
+            ],
+            "predictive_probability_below_1cm": 0.0001617677450582119
+          },
+          "S2-I52": {
+            "name": "Loc. 40",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 2.320454723352239e-05,
+            "latent_cm_p025_p50_p975": [
+              11.979002987255615,
+              24.48879304411464,
+              44.696149693019294
+            ],
+            "predictive_probability_below_1cm": 1.445360336914364e-05
+          },
+          "S2-I53": {
+            "name": "Loc. 41",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 2.68224026877957e-05,
+            "latent_cm_p025_p50_p975": [
+              11.978490271430047,
+              24.52230978785889,
+              44.84077895528584
+            ],
+            "predictive_probability_below_1cm": 1.3864119107910634e-05
+          },
+          "S2-I56": {
+            "name": "Loc. 44",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.0,
+            "latent_cm_p025_p50_p975": [
+              11.654798671620537,
+              18.376795115712298,
+              28.81250979159914
+            ],
+            "predictive_probability_below_1cm": 3.7583535322398784e-05
+          },
+          "GSJ-1A-01": {
+            "name": "\u524d\u539f\u548c\u7530\u907a\u8de1",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 6.664923606708802e-05,
+            "latent_cm_p025_p50_p975": [
+              16.14019270535404,
+              27.43967387330016,
+              45.81993570071983
+            ],
+            "predictive_probability_below_1cm": 3.5287889740954513e-06
+          },
+          "GSJ-1A-02": {
+            "name": "\u57ce\u30f6\u5c3e\u907a\u8de1",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 0.0,
+            "latent_cm_p025_p50_p975": [
+              15.760891928256598,
+              27.007476125113858,
+              47.33328345907863
+            ],
+            "predictive_probability_below_1cm": 2.771880939670131e-06
+          },
+          "GSJ-1D-03": {
+            "name": "\u897f\u90fd\u539f\u5730\u533a\u907a\u8de1",
+            "reading": "cryptotephra_only",
+            "in_likelihood": false,
+            "exposure": 0.14428303702634454,
+            "latent_cm_p025_p50_p975": [
+              0.004540032244699165,
+              0.07478091877964485,
+              0.6806340264090383
+            ],
+            "predictive_probability_below_1cm": 0.9718710749534317
+          },
+          "GSJ-1D-09": {
+            "name": "\u4e0b\u30ce\u5c71\u907a\u8de1",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.004030727460503024,
+            "latent_cm_p025_p50_p975": [
+              0.3104117600016148,
+              0.8100935855300919,
+              1.8103906158673746
+            ],
+            "predictive_probability_below_1cm": 0.6050782760872844
+          },
+          "GSJ-1D-10": {
+            "name": "\u585a\u539f\u907a\u8de1\u2161\uff27\u30fb\uff28\u30fb\uff29\u30fb\uff2a\u5730\u70b9",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.006492320886073132,
+            "latent_cm_p025_p50_p975": [
+              0.43351372826257,
+              1.031669864033269,
+              2.122523885971348
+            ],
+            "predictive_probability_below_1cm": 0.48993192619948184
+          },
+          "GSJ-1D-11": {
+            "name": "\u4e2d\u5225\u5e9c\u907a\u8de1",
+            "reading": "attribution_uncertain",
+            "in_likelihood": false,
+            "exposure": 0.0037516640649040865,
+            "latent_cm_p025_p50_p975": [
+              0.5104935158341225,
+              1.1711534394345426,
+              2.3651910310201067
+            ],
+            "predictive_probability_below_1cm": 0.428474205113704
+          },
+          "GSJ-1D-13": {
+            "name": "\u53cb\u5c3b\u907a\u8de1",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.00518012653316502,
+            "latent_cm_p025_p50_p975": [
+              0.6961793281897577,
+              1.5264696782259748,
+              3.021911478428984
+            ],
+            "predictive_probability_below_1cm": 0.3067005854953137
+          },
+          "GSJ-1D-16": {
+            "name": "\u6c60\u958b\u30fb\u6c5f\u53e3\u907a\u8de1",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 5.5532474959639716e-05,
+            "latent_cm_p025_p50_p975": [
+              0.619153141966018,
+              1.3733272423420746,
+              2.892479190773718
+            ],
+            "predictive_probability_below_1cm": 0.34872547477039734
+          },
+          "GSJ-1D-19": {
+            "name": "\u6a29\u73fe\u539f\u7b2c1\u907a\u8de1",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.0005469409995131841,
+            "latent_cm_p025_p50_p975": [
+              1.1915114034926302,
+              2.262881788755238,
+              4.268544663655885
+            ],
+            "predictive_probability_below_1cm": 0.15279299349326114
+          },
+          "GSJ-1D-21": {
+            "name": "\u7af9\u30ce\u5185\u907a\u8de1",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.003072963387619904,
+            "latent_cm_p025_p50_p975": [
+              1.1768239814001498,
+              2.2317576438795523,
+              4.231454112479971
+            ],
+            "predictive_probability_below_1cm": 0.15647283180209956
+          },
+          "GSJ-1D-22": {
+            "name": "\u67af\u6728\u30f6\u8feb\u907a\u8de1",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.015979355750685653,
+            "latent_cm_p025_p50_p975": [
+              0.9231813442534723,
+              1.8534686479364118,
+              3.650177325073809
+            ],
+            "predictive_probability_below_1cm": 0.22309922585113362
+          },
+          "GSJ-1D-24": {
+            "name": "\u516b\u91cd\u5730\u533a\u907a\u8de1",
+            "reading": "attribution_uncertain",
+            "in_likelihood": false,
+            "exposure": 0.0044547349678496434,
+            "latent_cm_p025_p50_p975": [
+              1.8113806069862615,
+              3.207855634786365,
+              5.560196086797906
+            ],
+            "predictive_probability_below_1cm": 0.06862924409264932
+          },
+          "GSJ-1D-25": {
+            "name": "\u7247\u4e95\u91ce\u7b2c1\u907a\u8de1",
+            "reading": "attribution_uncertain",
+            "in_likelihood": false,
+            "exposure": 0.003261582895175878,
+            "latent_cm_p025_p50_p975": [
+              2.2091402985961826,
+              3.692077250665283,
+              6.194628060389704
+            ],
+            "predictive_probability_below_1cm": 0.04735593052115018
+          },
+          "GSJ-1D-26": {
+            "name": "\u5c71\u4e4b\u53e3\u4e00\u672c\u677e\u907a\u8de1",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.0,
+            "latent_cm_p025_p50_p975": [
+              3.192335749854499,
+              5.053831708693516,
+              8.198036505046739
+            ],
+            "predictive_probability_below_1cm": 0.011941976356064633
+          },
+          "GSJ-1D-28": {
+            "name": "\u6771\u539f\u7b2c3\u907a\u8de1",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 0.003613583466295214,
+            "latent_cm_p025_p50_p975": [
+              5.860926740805543,
+              8.76791475965452,
+              12.093400809886726
+            ],
+            "predictive_probability_below_1cm": 0.0028308933295217286
+          },
+          "GSJ-1D-30": {
+            "name": "\u5927\u5cf6\u7560\u7530\u907a\u8de1",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.007350498041430681,
+            "latent_cm_p025_p50_p975": [
+              6.165059192031721,
+              8.879384847890464,
+              12.486230982077156
+            ],
+            "predictive_probability_below_1cm": 0.002584953623805096
+          },
+          "GSJ-1D-31": {
+            "name": "\u8429\u30f6\u4e45\u4fdd\u7b2c1\u907a\u8de1",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.012639122345072303,
+            "latent_cm_p025_p50_p975": [
+              4.491049182825993,
+              6.53853015709393,
+              9.485612784769938
+            ],
+            "predictive_probability_below_1cm": 0.00741076080276371
+          },
+          "GSJ-1D-36": {
+            "name": "\u8acf\u8a2a\u5efb\u7b2c1\u907a\u8de1",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.015379100513849777,
+            "latent_cm_p025_p50_p975": [
+              5.980572970632357,
+              8.177081699769767,
+              11.256613280036296
+            ],
+            "predictive_probability_below_1cm": 0.003113062430334308
+          },
+          "GSJ-1D-47": {
+            "name": "\u5ac1\u5742\u907a\u8de1II",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.0038699060987637543,
+            "latent_cm_p025_p50_p975": [
+              4.2687143448161295,
+              7.708983730046411,
+              13.383822251853244
+            ],
+            "predictive_probability_below_1cm": 0.005187486243132628
+          }
+        }
+      }
+    },
+    "matched_control_median_cm": {
+      "S2-I47": 22.869812738563382,
+      "S2-I52": 24.48879304411464,
+      "S2-I53": 24.52230978785889,
+      "S2-I56": 18.376795115712298,
+      "GSJ-1A-01": 27.43657777841094,
+      "GSJ-1A-02": 27.007476125113858,
+      "GSJ-1D-03": 0.08379143367111293,
+      "GSJ-1D-09": 0.8109089113999954,
+      "GSJ-1D-10": 1.0315899234858135,
+      "GSJ-1D-11": 1.170525439912854,
+      "GSJ-1D-13": 1.5235536182490745,
+      "GSJ-1D-16": 1.3734387495103724,
+      "GSJ-1D-19": 2.2622832261205583,
+      "GSJ-1D-21": 2.234630532672311,
+      "GSJ-1D-22": 1.8565096546788924,
+      "GSJ-1D-24": 3.2206412478592665,
+      "GSJ-1D-25": 3.692728397800863,
+      "GSJ-1D-26": 5.053831708693516,
+      "GSJ-1D-28": 8.778580252559754,
+      "GSJ-1D-30": 8.865689454757899,
+      "GSJ-1D-31": 6.5369297753162705,
+      "GSJ-1D-36": 8.171874592432292,
+      "GSJ-1D-47": 7.70568850703459
+    },
+    "mapped_scenario": null
+  }
+}

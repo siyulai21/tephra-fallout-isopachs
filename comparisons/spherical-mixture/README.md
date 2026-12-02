@@ -9,6 +9,8 @@ A mass-normalized mixture reconstructs the deposit on Earth. Eight fixed prior f
 | [Mazama](../../eruptions/mazama/results/minimum-fit-2026-11-25/spherical-mixture/README.md) | 300 | **78.1** | 66–92.3 | 1.361 † | 90.3% |
 | [Minoan](../../eruptions/minoan/results/minimum-fit-2026-11-25/spherical-mixture/README.md) | 101 | **26.5** | 20.2–38.5 | 1.594 | 95.0% |
 | [Pinatubo 1991 (Layer C)](../../eruptions/pinatubo-1991-layer-c/results/minimum-fit-2026-11-25/spherical-mixture/README.md) | 235 | **6.04** | 5.04–7.28 | 0.901 † | 96.6% |
+| [Sakurajima An-ei (1779–1782), P2 airfall](../../eruptions/sakurajima-anei/results/spherical-mixture/README.md) | 74 | **7.13** | 3.08–23.7 | 2.330 | 88.9% |
+| [Sakurajima Bunmei (1471–1476), P3 airfall](../../eruptions/sakurajima-bunmei/results/spherical-mixture/README.md) | 113 | **0.589** | 0.418–1.51 † | 1.792 | 82.9% |
 | [Sakurajima Satsuma (P14)](../../eruptions/sakurajima-satsuma/results/minimum-fit-2026-11-25/spherical-mixture/README.md) | 57 | **6.32** | 3.95–11.7 † | 1.358 | 89.1% |
 | [Tambora](../../eruptions/tambora/results/spherical-mixture/README.md) | 26 | **117** | 82.3–176 | 1.590 | 100.0% |
 | [YTT](../../eruptions/ytt/results/spherical-mixture/README.md) | 46 | **1,227** | 980–1,524 | 1.737 | 84.8% |

@@ -1,0 +1,280 @@
+{
+  "input_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+  "inventory_sha256": "b5c89f28b359c76f26a72944ec1e259a92f438971d68a1828365319d99fe74a5",
+  "control_files_sha256": {
+    "bearing/quantitative/map-fields.npz": "fd6861a17c57f85365592b7959ed0087d6c45d68fe7f27cad83fa427fa18e358",
+    "bearing/quantitative/result.json": "353a5aa9c6051f219b65e1f5ce0c76e54fb3ef285253c75e76211fb8365a2b2f",
+    "azimuth/fields.npz": "c378c1a55b01d16d98fea7a26f8942e2fb51ad2b64dba69c373c0bb29659e84a",
+    "azimuth/report.json": "28cbe15ab46468e484bfeafce848c46a0cbf701fb997ff0c2198f32bfba8b135"
+  },
+  "interpretation": "At inspected sites, evaluate the published quantitative field packets with their original weights.",
+  "measured_fan_map": [
+    {
+      "id": "GSJ-1A-21",
+      "site": "\u91ce\u65b9\u524d\u6bb5\u907a\u8de1B\u5730\u70b9",
+      "reading": "dispersed_no_continuous_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 1.5907849870952024,
+        "lower90": 2.1286565068212364,
+        "median": 4.389033423749873,
+        "upper95": 8.859615921111995
+      },
+      "new_site_cm": {
+        "lower95": 0.4652873287892571,
+        "lower90": 0.6682412666260086,
+        "median": 4.223148064555099,
+        "upper95": 38.09653477562621
+      },
+      "probability_local_below": {
+        "0.1": 0.0005678265627097638,
+        "1.0": 0.09848752636900004,
+        "10.0": 0.7814364871007078
+      }
+    },
+    {
+      "id": "T11-22",
+      "site": "Suwa",
+      "reading": "occurrence_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 0.027119238817174558,
+        "lower90": 0.04675157450840494,
+        "median": 0.3343755396998756,
+        "upper95": 1.1359038700861734
+      },
+      "new_site_cm": {
+        "lower95": 0.014625510255737433,
+        "lower90": 0.026646923899383203,
+        "median": 0.3085624489442167,
+        "upper95": 3.6688154337650523
+      },
+      "probability_local_below": {
+        "0.1": 0.2052098859631195,
+        "1.0": 0.8219398941562975,
+        "10.0": 0.9969466064720965
+      }
+    },
+    {
+      "id": "T11-32",
+      "site": "Koriyama",
+      "reading": "occurrence_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 0.0011944446675805779,
+        "lower90": 0.004443830666914819,
+        "median": 0.1735426862816849,
+        "upper95": 0.7298544454457971
+      },
+      "new_site_cm": {
+        "lower95": 0.0008793865613663682,
+        "lower90": 0.00337508263930171,
+        "median": 0.14856044571872218,
+        "upper95": 2.2131151557079614
+      },
+      "probability_local_below": {
+        "0.1": 0.4006429208406332,
+        "1.0": 0.9132263520783166,
+        "10.0": 0.9989845972764466
+      }
+    },
+    {
+      "id": "T11-37",
+      "site": "Aiko (Sendai)",
+      "reading": "occurrence_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 6.14428862948487e-08,
+        "lower90": 5.693802447563967e-06,
+        "median": 0.10881419462745423,
+        "upper95": 0.6320387930277992
+      },
+      "new_site_cm": {
+        "lower95": 5.6475783039516406e-08,
+        "lower90": 5.061226619660976e-06,
+        "median": 0.08970640320514356,
+        "upper95": 1.7319103465848558
+      },
+      "probability_local_below": {
+        "0.1": 0.5230609975569428,
+        "1.0": 0.9408590533815545,
+        "10.0": 0.9993851458975683
+      }
+    },
+    {
+      "id": "T11-38",
+      "site": "Mano (Ishinomaki)",
+      "reading": "occurrence_only",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 2.4440877470023335e-07,
+        "lower90": 2.1859227662570987e-05,
+        "median": 0.09918126051004494,
+        "upper95": 0.6019772380841233
+      },
+      "new_site_cm": {
+        "lower95": 2.902135503482757e-07,
+        "lower90": 1.6515782365073968e-05,
+        "median": 0.08470309283009603,
+        "upper95": 1.6280482110411436
+      },
+      "probability_local_below": {
+        "0.1": 0.5361389067500267,
+        "1.0": 0.9460553454935178,
+        "10.0": 0.9994650408598219
+      }
+    },
+    {
+      "id": "T11-40",
+      "site": "Tsuruoka",
+      "reading": "inspected_no_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 3.652043819400776e-29,
+        "lower90": 2.675927893877683e-20,
+        "median": 0.06296567793824397,
+        "upper95": 0.533266338824999
+      },
+      "new_site_cm": {
+        "lower95": 5.142394446442248e-29,
+        "lower90": 2.4208241801233215e-20,
+        "median": 0.0464310807241069,
+        "upper95": 1.2829068170278368
+      },
+      "probability_local_below": {
+        "0.1": 0.6364831876495992,
+        "1.0": 0.9629019429742197,
+        "10.0": 0.9996957501537616
+      }
+    },
+    {
+      "id": "T11-41",
+      "site": "Sakata",
+      "reading": "inspected_no_bed",
+      "mesh_weight": 0.0,
+      "latent_cm": {
+        "lower95": 2.250218674134365e-31,
+        "lower90": 1.4696513680476274e-21,
+        "median": 0.049899635362550904,
+        "upper95": 0.4966141597030422
+      },
+      "new_site_cm": {
+        "lower95": 3.1151695714062956e-31,
+        "lower90": 2.415114457297563e-21,
+        "median": 0.036803324113220626,
+        "upper95": 1.1528862732208276
+      },
+      "probability_local_below": {
+        "0.1": 0.6705428602909179,
+        "1.0": 0.9686741049155517,
+        "10.0": 0.9997573248154483
+      }
+    }
+  ],
+  "uncertain_azimuth": {
+    "scenarios": {
+      "quantitative": {
+        "assumed_effective_scales_cm": {},
+        "log_predictive_probability": -8.881784197001252e-16,
+        "effective_draws": 2753.196918360913,
+        "maximum_weight": 0.0005472778187448059,
+        "sites": {
+          "GSJ-1A-21": {
+            "name": "\u91ce\u65b9\u524d\u6bb5\u907a\u8de1B\u5730\u70b9",
+            "reading": "dispersed_no_continuous_bed",
+            "in_likelihood": false,
+            "exposure": 0.003230827233481578,
+            "latent_cm_p025_p50_p975": [
+              1.8048333921792539,
+              4.275319640399295,
+              8.584534961821388
+            ],
+            "predictive_probability_below_1cm": 0.10039068046768844
+          },
+          "T11-22": {
+            "name": "Suwa",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 0.011281435016487637,
+            "latent_cm_p025_p50_p975": [
+              0.024050993128443526,
+              0.34311267028959375,
+              1.0876344938649607
+            ],
+            "predictive_probability_below_1cm": 0.8192316310378814
+          },
+          "T11-32": {
+            "name": "Koriyama",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 0.021963832565203782,
+            "latent_cm_p025_p50_p975": [
+              0.001296351033161109,
+              0.18559061175155248,
+              0.7528163374664489
+            ],
+            "predictive_probability_below_1cm": 0.9087153655900213
+          },
+          "T11-37": {
+            "name": "Aiko (Sendai)",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 0.0760610633085369,
+            "latent_cm_p025_p50_p975": [
+              6.984829088950099e-08,
+              0.12365906345550623,
+              0.6582223242713744
+            ],
+            "predictive_probability_below_1cm": 0.9375539742697085
+          },
+          "T11-38": {
+            "name": "Mano (Ishinomaki)",
+            "reading": "occurrence_only",
+            "in_likelihood": false,
+            "exposure": 0.0618490864243285,
+            "latent_cm_p025_p50_p975": [
+              2.174559898571725e-07,
+              0.11600535364805226,
+              0.6137447990910638
+            ],
+            "predictive_probability_below_1cm": 0.9430727634016061
+          },
+          "T11-40": {
+            "name": "Tsuruoka",
+            "reading": "inspected_no_bed",
+            "in_likelihood": false,
+            "exposure": 0.19219175092850083,
+            "latent_cm_p025_p50_p975": [
+              2.7611950001365154e-26,
+              0.06892157044739806,
+              0.5843593850976148
+            ],
+            "predictive_probability_below_1cm": 0.9557498639088658
+          },
+          "T11-41": {
+            "name": "Sakata",
+            "reading": "inspected_no_bed",
+            "in_likelihood": false,
+            "exposure": 0.2137427186242103,
+            "latent_cm_p025_p50_p975": [
+              7.904243077981783e-28,
+              0.0563621476976007,
+              0.5601396223759633
+            ],
+            "predictive_probability_below_1cm": 0.9611402851869506
+          }
+        }
+      }
+    },
+    "matched_control_median_cm": {
+      "GSJ-1A-21": 4.281989097754773,
+      "T11-22": 0.34311267028959375,
+      "T11-32": 0.18544995049835958,
+      "T11-37": 0.12841932780059798,
+      "T11-38": 0.11919480015971876,
+      "T11-40": 0.08271961425291355,
+      "T11-41": 0.06879890101655063
+    },
+    "mapped_scenario": null
+  }
+}

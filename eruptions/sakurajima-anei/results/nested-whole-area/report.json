@@ -1,0 +1,493 @@
+{
+  "protocol": "nested-observed-range-v3",
+  "name": "Sakurajima An-ei (1779\u20131782), P2 airfall",
+  "input": {
+    "source": "data/eruptions/Sakurajima_Anei.csv",
+    "input_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+    "vent_lonlat": [
+      130.6588888888889,
+      31.577222222222222
+    ],
+    "projection": "+proj=laea +lat_0=31.577222222222222 +lon_0=130.6588888888889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+    "n_measurements": 72,
+    "n_upper_limits": 0,
+    "n_lower_limits": 0,
+    "ignored_pseudo_rows": [],
+    "ignored_extra_columns": [
+      "EvidenceID",
+      "Reference",
+      "Site"
+    ],
+    "n_intervals": 2,
+    "audit": {
+      "file": "audits/Sakurajima-historical/anei/provenance.json",
+      "sha256": "7e4cee4018e594cb239356e0478a18db2815a69ed2f58e7870cbd97ba5e21bd4",
+      "case": "principal",
+      "definition": "Anei (P2) Plinian airfall, from field sections, archaeological horizons, published stations and site accounts."
+    }
+  },
+  "thinning_source_sha256": "fa89b48de0bfeef6e67e9c2bf8ffa9d929bd7a09388f615f5ad8cdd7d8bd7ec7",
+  "posterior_sha256": "8d0589a03a449ea87988bcf678697d6e6529fc1252270789ab2fe90a2796537a",
+  "draws": 49152,
+  "population_check_passed": false,
+  "area_check": [
+    {
+      "nodes_per_scramble": 8192,
+      "median_relative_error": 0.00021457342498909515,
+      "q95_relative_error": 0.002593875944645413,
+      "maximum_relative_error": 0.22445982736514025,
+      "passed": true
+    }
+  ],
+  "spatial_volume_budget": {
+    "parts": [
+      "retained_exact_site_triangles",
+      "unmeasured_proximal",
+      "beyond_farthest_exact_site",
+      "other_gaps"
+    ],
+    "sectors": [
+      "N",
+      "NE",
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW"
+    ],
+    "fraction_by_part": [
+      [
+        1.8642246766114763e-05,
+        0.00045775938958429095,
+        0.0021601740948469033
+      ],
+      [
+        2.3108347391291924e-05,
+        0.0006389595937466351,
+        0.002537533317970551
+      ],
+      [
+        0.018254359673400316,
+        0.22910818248958356,
+        0.9186757969166836
+      ],
+      [
+        0.08127033457177853,
+        0.7696344768219014,
+        0.9780879327243506
+      ]
+    ],
+    "fraction_by_sector": [
+      [
+        0.015701393625686247,
+        0.07950413975705059,
+        0.3406629811839643
+      ],
+      [
+        0.022289155281759298,
+        0.14675333227475554,
+        0.3779089670652895
+      ],
+      [
+        0.021004713825299524,
+        0.16708371540006475,
+        0.3007928136529665
+      ],
+      [
+        0.0187423636807219,
+        0.12499890117478968,
+        0.26858983181039753
+      ],
+      [
+        0.009889491642922075,
+        0.12498208612666334,
+        0.2668405781109879
+      ],
+      [
+        0.0060766815959051946,
+        0.12500073235643414,
+        0.2427101453394853
+      ],
+      [
+        0.005995943744950722,
+        0.08302810290575015,
+        0.322072173891817
+      ],
+      [
+        0.008949571890510856,
+        0.048451811715554675,
+        0.24058829177091653
+      ]
+    ],
+    "highest_5pct_by_total_median_fraction": [
+      1.8634665207688142e-05,
+      2.2297884340738192e-05,
+      0.9239607029157185,
+      0.0759967678272298
+    ],
+    "sampled_fields": 256,
+    "highest_5pct_fields": 13
+  },
+  "exact_site_coverage95": {
+    "exact_sites": 72,
+    "covered": 60,
+    "fraction": 0.8333333333333334
+  },
+  "prior_sensitivity": {
+    "baseline": {
+      "effective_draws": 49151.9999999989,
+      "relative_ess": 0.9999999999999777,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        5.752988762476639,
+        296.18316066310524
+      ]
+    },
+    "weak_profile_transfer": {
+      "effective_draws": 42373.094022433645,
+      "relative_ess": 0.8620828048183928,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        6.545865589631194,
+        403.0440604555306
+      ]
+    },
+    "broader_peak_prior": {
+      "effective_draws": 48921.18768637732,
+      "relative_ess": 0.9953041114578719,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        5.7610938713369215,
+        290.81993691616776
+      ]
+    },
+    "power_tail_prior_80pct": {
+      "effective_draws": 33432.37820560427,
+      "relative_ess": 0.6801834758627171,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        5.499192720173675,
+        269.2629107855188
+      ]
+    },
+    "exponential_tail_prior_80pct": {
+      "effective_draws": 39252.82516500592,
+      "relative_ess": 0.7986007724000227,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        5.937765195714159,
+        313.66151569334477
+      ]
+    },
+    "detached_prior_50pct": {
+      "effective_draws": 27696.48520905662,
+      "relative_ess": 0.5634864341035283,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        5.889735485341111,
+        244.7504082047552
+      ]
+    },
+    "more_distal_ash_prior": {
+      "effective_draws": 48344.15170928582,
+      "relative_ess": 0.9835642844499882,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        5.617513852976541,
+        284.4925461083209
+      ]
+    },
+    "less_distal_ash_prior": {
+      "effective_draws": 48284.617686724385,
+      "relative_ess": 0.9823530616602455,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        5.926374269530565,
+        309.5722083887023
+      ]
+    },
+    "distal_prior_without_Santa Maria 1902": {
+      "effective_draws": 31098.036195785277,
+      "relative_ess": 0.6326911660926366,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        5.731756077491988,
+        258.44546391844045
+      ]
+    },
+    "distal_prior_without_Quizapu 1932": {
+      "effective_draws": 44534.200792632226,
+      "relative_ess": 0.9060506346157272,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        6.101115386400613,
+        328.14555035298855
+      ]
+    },
+    "distal_prior_without_Novarupta 1912": {
+      "effective_draws": 44447.087529803066,
+      "relative_ess": 0.9042783107463189,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        6.1074887503310045,
+        328.14555035298855
+      ]
+    },
+    "distal_prior_without_Hudson 1991": {
+      "effective_draws": 44384.151539683975,
+      "relative_ess": 0.9029978747494298,
+      "weight_check_passed": true,
+      "volume_interval95_km3": [
+        6.118125166199354,
+        328.15199401834764
+      ]
+    }
+  },
+  "area_km2_at_cm": {
+    "0.01": [
+      1126085.7940469317,
+      4485472.612570743,
+      142965140.9434538
+    ],
+    "0.1": [
+      850299.2541058321,
+      2554886.43106845,
+      51424951.936158866
+    ],
+    "1.0": [
+      5140.136758071062,
+      675883.9229386218,
+      6286757.5578111475
+    ],
+    "10.0": [
+      299.191546334823,
+      715.8235960514894,
+      27958.620990745065
+    ],
+    "100.0": [
+      0.0,
+      7.031986086991702,
+      462.1684359483537
+    ],
+    "1000.0": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "slab_edges_cm": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "power_tail_posterior_fraction": 0.3712565104166667,
+  "geographic_score": 2.2767059627462354,
+  "geographic_folds_passed": 1,
+  "support_status": "completed",
+  "supported_band_policies": [],
+  "fitted_bound_checks": [
+    {
+      "row_id": 69,
+      "name": null,
+      "event": "interval",
+      "lower_cm": 119.99999999999997,
+      "upper_cm": 149.99999999999997,
+      "latent_cm": [
+        13.11399837738234,
+        20.087370047878075,
+        29.363570133396575
+      ],
+      "latent_satisfies": 0.0,
+      "predictive_probability_of_event": 0.012356546152567227
+    },
+    {
+      "row_id": 73,
+      "name": null,
+      "event": "interval",
+      "lower_cm": 1.5,
+      "upper_cm": 2.1,
+      "latent_cm": [
+        0.25479260296146156,
+        0.8083040846132812,
+        2.2764692785729745
+      ],
+      "latent_satisfies": 0.1007080078125,
+      "predictive_probability_of_event": 0.09538270124764599
+    }
+  ],
+  "archive_predictions": {
+    "inventory_sha256": "b5c89f28b359c76f26a72944ec1e259a92f438971d68a1828365319d99fe74a5",
+    "sites": {
+      "GSJ-1A-21": {
+        "reading": "dispersed_no_continuous_bed",
+        "latent_cm": [
+          1.8883761936956656,
+          3.7123688138345754,
+          9.490806708351128
+        ],
+        "coincident_with_training": false
+      },
+      "T11-22": {
+        "reading": "occurrence_only",
+        "latent_cm": [
+          0.014765649631045452,
+          0.33670419044038663,
+          1.6222376832180467
+        ],
+        "coincident_with_training": false
+      },
+      "T11-32": {
+        "reading": "occurrence_only",
+        "latent_cm": [
+          4.6744935711897204e-07,
+          0.041650568514679916,
+          0.9479701633496143
+        ],
+        "coincident_with_training": false
+      },
+      "T11-37": {
+        "reading": "occurrence_only",
+        "latent_cm": [
+          5.20575771371726e-09,
+          0.021135439840100967,
+          0.8245634287013601
+        ],
+        "coincident_with_training": false
+      },
+      "T11-38": {
+        "reading": "occurrence_only",
+        "latent_cm": [
+          5.047453670822757e-10,
+          0.014614727432448139,
+          0.7613363627037061
+        ],
+        "coincident_with_training": false
+      },
+      "T11-40": {
+        "reading": "inspected_no_bed",
+        "latent_cm": [
+          4.234306542792587e-09,
+          0.02309906405089326,
+          0.8587896772690468
+        ],
+        "coincident_with_training": false
+      },
+      "T11-41": {
+        "reading": "inspected_no_bed",
+        "latent_cm": [
+          1.7367212422932953e-09,
+          0.020377322712547576,
+          0.8396647448018989
+        ],
+        "coincident_with_training": false
+      }
+    },
+    "scenarios": {},
+    "usage": "Predictions only. Coincident bounds already contribute once to the accepted quantitative likelihood."
+  },
+  "world_map": {
+    "projection": "Mollweide, source longitude at centre",
+    "grid_shape": [
+      181,
+      361
+    ],
+    "edge_note": "Longitude edges join; polar display rows stop at \u00b189.95\u00b0. This display raster is not used to integrate volume."
+  },
+  "distal_budget": {
+    "donor_reference_tail_to_core_odds": {
+      "Santa Maria 1902": 0.12228980213463429,
+      "Quizapu 1932": 2.7009896692936874,
+      "Novarupta 1912": 2.420692312263672,
+      "Hudson 1991": 1.1875241164291008
+    },
+    "predictive_df": 3,
+    "centre_log_odds": -0.012954807438837042,
+    "scale_log_odds": 1.609013260484478,
+    "reference_log_odds": [
+      2.494475173919528,
+      5.292547154950255,
+      11.393448262479389
+    ],
+    "physical_distal_volume_fraction": [
+      0.8496962433608916,
+      0.9879055537951114,
+      0.9983658860004984
+    ]
+  },
+  "terminal_continuation": {
+    "volume_fraction_beyond_last_sampled_rank": [
+      0.015535723309332273,
+      0.15653613899202062,
+      0.7983377349737676
+    ],
+    "sampling_rule": "Matched donor remaining/interior mass ratio at the last training-site isopach rank, with one independent factor-two lognormal transfer per deposit.",
+    "unrestricted_volume_interval95_km3": [
+      8.906144642862893,
+      4260.1253233577445
+    ],
+    "transfer_multiplier_intervals95_km3": {
+      "0.25": [
+        5.32066623901805,
+        156.70431945582777
+      ],
+      "1.0": [
+        5.752988762476639,
+        296.18316066310524
+      ],
+      "4.0": [
+        6.8609283664049805,
+        684.1795327357582
+      ]
+    }
+  },
+  "median_map_volume_km3": 15.255402612929974,
+  "estimate_source": "median-field.json#median_map_volume_km3",
+  "conditional_volume_interval95_km3": [
+    5.752988762476639,
+    296.18316066310524
+  ],
+  "slab_volume_intervals95_km3": [
+    [
+      0.12548323666955793,
+      23.398905502462984
+    ],
+    [
+      0.8519700484582763,
+      68.1604843701809
+    ],
+    [
+      3.6991338986946563,
+      156.06229553616626
+    ],
+    [
+      0.1380506464111379,
+      48.62053157471495
+    ],
+    [
+      0.05812894308803176,
+      3.9511535662600012
+    ],
+    [
+      -0.0,
+      0.15976075076088667
+    ],
+    [
+      -0.0,
+      0.0
+    ]
+  ],
+  "volume_intervals95_by_tail_km3": {
+    "power": [
+      5.3103407758096255,
+      246.52778288646513
+    ],
+    "exponential": [
+      6.022889319494369,
+      320.75614118418986
+    ]
+  }
+}

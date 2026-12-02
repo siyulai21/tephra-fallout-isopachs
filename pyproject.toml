@@ -23,6 +23,8 @@ include = ["src*"]
 "src.empirical_isopach" = ["assets/*.geojson.gz", "assets/*.csv.gz", "assets/*.json", "assets/shorelines/*"]
 
 [tool.setuptools.data-files]
+"share/tephra-fallout-isopachs/audits/Sakurajima-historical/anei" = ["data/audits/Sakurajima-historical/anei/*.json"]
+"share/tephra-fallout-isopachs/audits/Sakurajima-historical/bunmei" = ["data/audits/Sakurajima-historical/bunmei/*.json"]
 "share/tephra-fallout-isopachs" = ["data/datasets.json", "data/README.md"]
 "share/tephra-fallout-isopachs/eruptions" = ["data/eruptions/*.csv"]
 "share/tephra-fallout-isopachs/audits/B-Tm" = ["data/audits/B-Tm/*.json", "data/audits/B-Tm/*.csv", "data/audits/B-Tm/*.md"]

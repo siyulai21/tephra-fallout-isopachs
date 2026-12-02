@@ -100,7 +100,7 @@ def summarize(output, regional_root=Path('eruptions'), published=False, trials=N
         'cases': cases, 'estimates': rows, 'matched_validation': validation_rows,
         'scope': 'Conditional whole-Earth bulk fallout. The principal estimate and band integrate pointwise Q50, Q25 and Q75 thickness. The prior envelope spans total-volume draw endpoints across eight named priors. Geographic scores measure prediction at withheld sites.'}, indent=2, allow_nan=False)+'\n')
     figures(output, rows)
-    build_validation(trials, output / "bearings", case_dirs, link_prefix="bearings/")
+    build_validation(trials, output / "bearings", case_dirs, link_prefix="bearings/", records=records)
     lines = ['# Spherical-mixture maps and validation','',
         'Each estimate integrates the pointwise median thickness over Earth. The range integrates the pointwise Q25 and Q75 thickness maps. '
         'The separate prior sensitivity envelope summarizes total-volume draws under eight alternative assumptions. '

@@ -193,6 +193,6 @@ if __name__ == "__main__":
     parser.add_argument("--case", action="append", default=[])
     args = parser.parse_args()
     for r in released_datasets():
-        if r.get("reported_file") and (not args.case or r["slug"] in args.case):
+        if r.get("previous_inputs") and r.get("reported_file") and (not args.case or r["slug"] in args.case):
             assess(r, args.write)
             print(r["name"], "published maps, geographic holdouts and source categories verified")

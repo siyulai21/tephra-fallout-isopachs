@@ -337,6 +337,37 @@
       "reported_file": "eruptions/Pinatubo_1991_layer_C_reviewed.csv",
       "results_directory": "eruptions/pinatubo-1991-layer-c/results/minimum-fit-2026-11-25",
       "release_receipt": "release.json"
+    },
+    {
+      "name": "Sakurajima Bunmei (1471–1476), P3 airfall",
+      "slug": "sakurajima-bunmei",
+      "file": "eruptions/Sakurajima_Bunmei_fit.csv",
+      "audit": "audits/Sakurajima-historical/bunmei/provenance.json",
+      "audit_case": "principal",
+      "published_methods": [
+        "stacked",
+        "spline",
+        "directional",
+        "spherical-mixture",
+        "nested-isopachs"
+      ],
+      "reported_file": "eruptions/Sakurajima_Bunmei.csv",
+      "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json"
+    },
+    {
+      "name": "Sakurajima An-ei (1779–1782), P2 airfall",
+      "slug": "sakurajima-anei",
+      "file": "eruptions/Sakurajima_Anei.csv",
+      "audit": "audits/Sakurajima-historical/anei/provenance.json",
+      "audit_case": "principal",
+      "published_methods": [
+        "stacked",
+        "spline",
+        "directional",
+        "spherical-mixture",
+        "nested-isopachs"
+      ],
+      "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json"
     }
   ]
 }
