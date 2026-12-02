@@ -372,30 +372,58 @@
     {
       "name": "Laacher See (ca. 13 ka), primary airfall",
       "slug": "laacher-see",
-      "file": "eruptions/Laacher_See_fit.csv",
-      "audit": "audits/Laacher-See/provenance.json",
+      "file": "eruptions/Laacher_See_second_review_fit.csv",
+      "audit": "audits/Laacher-See/second-review/provenance.json",
       "audit_case": "principal",
-      "published_methods": [
-        "directional",
-        "spherical-mixture",
-        "nested-isopachs"
+      "published_methods": [],
+      "reported_file": "eruptions/Laacher_See_second_review.csv",
+      "archive_evidence": "audits/Laacher-See/second-review/archive-probes.json",
+      "previous_inputs": [
+        {
+          "file": "eruptions/Laacher_See_fit.csv",
+          "audit": "audits/Laacher-See/provenance.json",
+          "audit_case": "principal",
+          "published_methods": [
+            "directional",
+            "spherical-mixture",
+            "nested-isopachs"
+          ],
+          "reported_file": "eruptions/Laacher_See.csv",
+          "archive_evidence": "audits/Laacher-See/archive-probes.json",
+          "sha256": "e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22",
+          "revision": "de84842fbcd3ba473407c97f0c151c9409557097",
+          "matched_results": "eruptions/laacher-see/results"
+        }
       ],
-      "reported_file": "eruptions/Laacher_See.csv",
-      "archive_evidence": "audits/Laacher-See/archive-probes.json"
+      "results_directory": "eruptions/laacher-see/results/second-review-2026-12-02"
     },
     {
       "name": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
       "slug": "campanian-ignimbrite",
-      "file": "eruptions/Campanian_Ignimbrite_fit.csv",
-      "audit": "audits/Campanian-Ignimbrite/provenance.json",
+      "file": "eruptions/Campanian_Ignimbrite_second_review_fit.csv",
+      "audit": "audits/Campanian-Ignimbrite/second-review/provenance.json",
       "audit_case": "principal",
-      "published_methods": [
-        "directional",
-        "spherical-mixture",
-        "nested-isopachs"
+      "published_methods": [],
+      "reported_file": "eruptions/Campanian_Ignimbrite_second_review.csv",
+      "archive_evidence": "audits/Campanian-Ignimbrite/second-review/archive-probes.json",
+      "previous_inputs": [
+        {
+          "file": "eruptions/Campanian_Ignimbrite_fit.csv",
+          "audit": "audits/Campanian-Ignimbrite/provenance.json",
+          "audit_case": "principal",
+          "published_methods": [
+            "directional",
+            "spherical-mixture",
+            "nested-isopachs"
+          ],
+          "reported_file": "eruptions/Campanian_Ignimbrite.csv",
+          "archive_evidence": "audits/Campanian-Ignimbrite/archive-probes.json",
+          "sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+          "revision": "de84842fbcd3ba473407c97f0c151c9409557097",
+          "matched_results": "eruptions/campanian-ignimbrite/results"
+        }
       ],
-      "reported_file": "eruptions/Campanian_Ignimbrite.csv",
-      "archive_evidence": "audits/Campanian-Ignimbrite/archive-probes.json"
+      "results_directory": "eruptions/campanian-ignimbrite/results/second-review-2026-12-02"
     }
   ]
 }

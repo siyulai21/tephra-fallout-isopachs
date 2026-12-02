@@ -1,0 +1,84 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Laacher See eruption, primary airborne tephra from the lower, middle and upper eruptive sequence.",
+      "sha256": "fbc5009c3d574176bac9e5a24b6ef0776b8a8c4f564ab66ee85e2f26c3682549"
+    }
+  },
+  "fitting_sha256": "70f22d9e64eaedb9073c98888842c2ffe3935e58ec5bf512ba4c9fceeb3fff73",
+  "rows_reviewed": 649,
+  "rows_fitted": 149,
+  "distinct_fitted_coordinates": 149,
+  "reported_events": {
+    "interval": 53,
+    "measurement": 79,
+    "upper_limit": 8,
+    "lower_limit": 9
+  },
+  "archive_records": 502,
+  "vent_lonlat": [
+    7.266666667,
+    50.41666667
+  ],
+  "source_class_counts": {
+    "Primary": 335,
+    "Reworked": 174,
+    "Secondary": 5,
+    "Primary & secondary": 2,
+    "Primary & Reworked": 88,
+    "": 2,
+    "correlated visible bed": 1,
+    "Primary?": 7,
+    "-": 24,
+    "logged primary horizons": 3,
+    "mixed/open soil profile": 3,
+    "probable LST mineral horizon": 1,
+    "LST cryptotephra": 1,
+    "catalogued LST": 3
+  },
+  "sources": [
+    {
+      "file": "data/sources/laacher-see/LSTbase.xlsx",
+      "sha256": "64e3fb31de0cd21f05f649cfe62f9fdccd1961bfbd3b57afce38d75d328e6054"
+    },
+    {
+      "file": "data/sources/laacher-see/field-review.csv",
+      "sha256": "f8258f760e946f1d0689f81b2f932a8836c8a96f92bfc1da97f9423adc067040"
+    },
+    {
+      "file": "data/audits/Laacher-See/second-review/field-records.csv",
+      "sha256": "940c2c48d0da5a2db9ee4f3d09b34aa459af6e5ba42b2495ed06d133ca9c0c04"
+    },
+    {
+      "file": "data/audits/Laacher-See/second-review/reset.csv",
+      "sha256": "748fa730cd6e58ce943411bb2da867755c04c2202e6141cdd174a5559b533429"
+    }
+  ],
+  "principal_limits": [
+    {
+      "evidence_id": "LST-138",
+      "interpreted_upper_cm": 0.2,
+      "interpretation": "Named lake drives. Conditional ceiling assumes the associated mixed packet encloses the local primary deposit and added sediment offsets volume loss. Inwash can supply the lower endpoint. Test omission."
+    },
+    {
+      "evidence_id": "LST-145",
+      "interpreted_upper_cm": 0.2,
+      "interpretation": "Named lake drives. Conditional ceiling assumes the associated mixed packet encloses the local primary deposit and added sediment offsets volume loss. Inwash can supply the lower endpoint. Test omission."
+    },
+    {
+      "evidence_id": "LST-196",
+      "interpreted_upper_cm": 2.5,
+      "interpretation": "Three silt horizons span 2.5 cm on the second vertical scale. Use the outer ceiling if either log encloses original fallout. Alternative reported <1 cm. No addition across vertical scales."
+    },
+    {
+      "evidence_id": "LST-200",
+      "interpreted_upper_cm": 3.0,
+      "interpretation": "Allow the whole thicker packet given mixed facies and LLST/MLST correlation. Assumes complete containment and negligible net thinning. Test 2 cm and omission."
+    },
+    {
+      "evidence_id": "PLAN18-L1B",
+      "interpreted_upper_cm": 0.8,
+      "interpretation": "Rusty low-density band with EPMA mineral signature and altered glass. Peak at 7195 mm composite, 13007–13367 cal yr BP. 8 mm conditional on bulk capture within particle span and host volume offsetting alteration and compaction. No measured bed contacts."
+    }
+  ]
+}
