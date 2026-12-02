@@ -1,0 +1,3510 @@
+{
+  "protocol": "supported-isopachs-v1",
+  "resolution": 257,
+  "level_rule": "25 equally spaced log-thickness levels between exact-observation 5th and 95th percentiles.",
+  "levels": [
+    {
+      "level_cm": 2.0,
+      "status": "map_boundary_above_level",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "map_boundary_above_level"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "map_boundary_above_level"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "map_boundary_above_level"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 2.46874695690046,
+      "status": "closed",
+      "area_km2": 12168.754090835851,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9992998708966832,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9970046009565005,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9870195134695994,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.006706783205410917,
+      "deletion_shape_changes": [
+        null,
+        0.14955837873279568,
+        0.04595814806585822,
+        0.9122316975892892
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          64
+        ],
+        "below_outside": 3,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 3.0473557686026416,
+      "status": "closed",
+      "area_km2": 8032.649559521038,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9989393662916591,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9954622352071759,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9803357102289317,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.007659254695211538,
+      "deletion_shape_changes": [
+        0.30801475071244216,
+        0.1792300161195862,
+        0.04097134554242685,
+        0.8872553591074853
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          63
+        ],
+        "below_outside": 4,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 3.7615751401654167,
+      "status": "closed",
+      "area_km2": 4871.952996502337,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9982512764601335,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9925183444112767,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9742708366540339,
+          "unsupported_enclosed_area_fraction": 0.9690099634309528,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.01264857282091826,
+      "deletion_shape_changes": [
+        0.32026162794147256,
+        0.21032193686681272,
+        0.05717094242609272,
+        0.8435930990940406
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          63
+        ],
+        "below_outside": 5,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 4.643188590217898,
+      "status": "closed",
+      "area_km2": 2799.8759036280067,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9969571155353483,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9906293688590908,
+          "unsupported_enclosed_area_fraction": 0.9876455005619446,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9248480941959202,
+          "unsupported_enclosed_area_fraction": 0.9581477508813496,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.01659500322788191,
+      "deletion_shape_changes": [
+        0.22486079186208946,
+        0.16301723747374036,
+        0.10644344580922728,
+        0.7743996418438687
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          59
+        ],
+        "below_outside": 8,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 5.731428851207686,
+      "status": "closed",
+      "area_km2": 1846.349252734334,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9953856515079768,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.985066234780075,
+          "unsupported_enclosed_area_fraction": 0.9827806185934853,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9236518228219643,
+          "unsupported_enclosed_area_fraction": 0.9571610266896284,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.016815872328374275,
+      "deletion_shape_changes": [
+        0.14091731497434926,
+        0.08669399886502341,
+        0.10354922886556449,
+        0.7156448517064229
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          57
+        ],
+        "below_outside": 10,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 7.0747237675552395,
+      "status": "closed",
+      "area_km2": 1410.1135511469745,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9939581469285416,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9720716684354995,
+          "unsupported_enclosed_area_fraction": 0.9826609800064003,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9336795600736465,
+          "unsupported_enclosed_area_fraction": 0.9619912696256704,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.015505119887956935,
+      "deletion_shape_changes": [
+        0.1311801399811003,
+        0.07312338500957939,
+        0.06371621515461647,
+        0.691371202909866
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          55
+        ],
+        "below_outside": 10,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 8.732851386031676,
+      "status": "closed",
+      "area_km2": 1108.8961930039034,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9923169554157959,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.992633322600494,
+          "unsupported_enclosed_area_fraction": 0.9802964526994911,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9783164905674503,
+          "unsupported_enclosed_area_fraction": 0.9599223763060786,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.017726294038858018,
+      "deletion_shape_changes": [
+        0.1240756104385104,
+        0.07354074173389613,
+        0.05332786668032805,
+        0.6688756345331937
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          54
+        ],
+        "below_outside": 11,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 10.779600142164837,
+      "status": "closed",
+      "area_km2": 872.8960865963239,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9848900017980622,
+          "unsupported_enclosed_area_fraction": 0.9907350917560066,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.971556677974908,
+          "unsupported_enclosed_area_fraction": 0.9761295180043914,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9544958788414672,
+          "unsupported_enclosed_area_fraction": 0.9558313290130208,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.021560067123953235,
+      "deletion_shape_changes": [
+        0.12371640145572486,
+        0.07642548110985149,
+        0.052068373855087634,
+        0.6517250163848319
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          43
+        ],
+        "below_outside": 14,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 13.306052523786601,
+      "status": "closed",
+      "area_km2": 685.9281494925656,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9842649460676304,
+          "unsupported_enclosed_area_fraction": 0.9921277580042318,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9808918878613406,
+          "unsupported_enclosed_area_fraction": 0.9764512631535259,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9514767617238468,
+          "unsupported_enclosed_area_fraction": 0.9559375808828404,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.021090976877070042,
+      "deletion_shape_changes": [
+        0.10608427367875552,
+        0.0785738138893453,
+        0.04741079224215084,
+        0.6339480901566862
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          35
+        ],
+        "below_outside": 17,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 16.424638338227933,
+      "status": "closed",
+      "area_km2": 533.4921228279085,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9982137350230257,
+          "unsupported_enclosed_area_fraction": 0.991153002654134,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9982137350230257,
+          "unsupported_enclosed_area_fraction": 0.9711241446961894,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.993388539896341,
+          "unsupported_enclosed_area_fraction": 0.9484707620790407,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.030517306859742917,
+      "deletion_shape_changes": [
+        0.09431675763049321,
+        0.08669703444070928,
+        0.05168280649116832,
+        0.6149526541052527
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          22
+        ],
+        "below_outside": 29,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 20.27413795784542,
+      "status": "closed",
+      "area_km2": 403.3112018985462,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9996516478126759,
+          "unsupported_enclosed_area_fraction": 0.9908109325531668,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9996516478126759,
+          "unsupported_enclosed_area_fraction": 0.964317153308993,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9846502919225626,
+          "unsupported_enclosed_area_fraction": 0.9382728076277035,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.036228767966174524,
+      "deletion_shape_changes": [
+        0.07694845117148795,
+        0.09803169821796097,
+        0.0689474794923072,
+        0.5959022073381003
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          20
+        ],
+        "below_outside": 36,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 25.025858193605497,
+      "status": "closed",
+      "area_km2": 299.49870173838116,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9876484039203322,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9519713279003624,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9842659289817528,
+          "unsupported_enclosed_area_fraction": 0.9228844265785496,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.044746455412296306,
+      "deletion_shape_changes": [
+        0.0416676808847181,
+        0.11513442164631842,
+        0.10103774018060593,
+        0.5654391494314883
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          18
+        ],
+        "below_outside": 44,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 30.89125562964302,
+      "status": "closed",
+      "area_km2": 216.33346452236762,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9997870972076975,
+          "unsupported_enclosed_area_fraction": 0.9829467163099315,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9760857762201097,
+          "unsupported_enclosed_area_fraction": 0.9349322389318541,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9481508403878562,
+          "unsupported_enclosed_area_fraction": 0.9032395964706555,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.061049580503758874,
+      "deletion_shape_changes": [
+        0.04276792766934057,
+        0.11608342159866633,
+        0.10538796232713682,
+        0.5318732043589287
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          17
+        ],
+        "below_outside": 46,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 38.131346665257695,
+      "status": "closed",
+      "area_km2": 153.43293514342585,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9650336922592158,
+          "unsupported_enclosed_area_fraction": 0.9774092148452745,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9154960061181371,
+          "unsupported_enclosed_area_fraction": 0.9169707346131847,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.8830477647525551,
+          "unsupported_enclosed_area_fraction": 0.8862059268337832,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites"
+          ]
+        }
+      },
+      "grid_shape_change": 0.06838690919832813,
+      "deletion_shape_changes": [
+        0.1299666781070212,
+        0.12034516553712352,
+        0.169780172915864,
+        0.4854346960791454
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          15
+        ],
+        "below_outside": 48,
+        "below_inside_each_hole": [
+          0
+        ]
+      }
+    },
+    {
+      "level_cm": 47.06832302118572,
+      "status": "closed",
+      "area_km2": 97.698587674194,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9774267028247292,
+          "unsupported_enclosed_area_fraction": 0.9835844395315931,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.8498881055973085,
+          "unsupported_enclosed_area_fraction": 0.9211414027093673,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.8223973361911988,
+          "unsupported_enclosed_area_fraction": 0.8878740340216592,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved"
+          ]
+        }
+      },
+      "grid_shape_change": 0.14012067387174723,
+      "deletion_shape_changes": [
+        0.22039576789931511,
+        0.18879368976921718,
+        0.14090277670846252,
+        0.3910409288122977
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          11
+        ],
+        "below_outside": 55,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 58.09988961248007,
+      "status": "closed",
+      "area_km2": 61.14387178938303,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9739135871573392,
+          "unsupported_enclosed_area_fraction": 0.9790729660381683,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.8819773093337019,
+          "unsupported_enclosed_area_fraction": 0.9365230973563365,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.81091911864688,
+          "unsupported_enclosed_area_fraction": 0.9008018620691264,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved"
+          ]
+        }
+      },
+      "grid_shape_change": 0.1813589281517011,
+      "deletion_shape_changes": [
+        0.313362312042299,
+        0.2285099127841601,
+        0.16882867273249852,
+        0.2802166098652049
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          10
+        ],
+        "below_outside": 57,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 71.71696283853143,
+      "status": "closed",
+      "area_km2": 35.942822347689514,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9558108531808724,
+          "unsupported_enclosed_area_fraction": 0.9755716609795508,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.8766582180360135,
+          "unsupported_enclosed_area_fraction": 0.9516034358538905,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.8106264463747682,
+          "unsupported_enclosed_area_fraction": 0.9377671791219891,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.26172213021311547,
+      "deletion_shape_changes": [
+        0.539810486376415,
+        0.23766972148748136,
+        0.24769546722191968,
+        0.1760395855996058
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          8
+        ],
+        "below_outside": 59,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 88.52551688288388,
+      "status": "closed",
+      "area_km2": 15.953834109114213,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9646064183094579,
+          "unsupported_enclosed_area_fraction": 0.998577453026755,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9646064183094579,
+          "unsupported_enclosed_area_fraction": 0.998577453026755,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9646064183094579,
+          "unsupported_enclosed_area_fraction": 0.998577453026755,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.4885151302897488,
+      "deletion_shape_changes": [
+        0.888026641363858,
+        0.27664291669055224,
+        0.29421443846776674,
+        0.39800887755918746
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          2
+        ],
+        "below_outside": 61,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 109.27355020632997,
+      "status": "closed",
+      "area_km2": 4.206890161777665,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 1.0,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 1.0,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 1.0,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.9246599986312177,
+      "deletion_shape_changes": [
+        null,
+        0.426112241115138,
+        0.5077926900743075,
+        0.7771693610451204
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          0
+        ],
+        "below_outside": 63,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 134.88437227079342,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 166.49769178847507,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 205.52033496687417,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 253.68885076531697,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 313.1467891632257,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    }
+  ],
+  "policies": {
+    "strict": {
+      "contiguous_runs": [],
+      "selected_band": null,
+      "extension": {
+        "status": "no_supported_stable_band",
+        "preferred_global_km3": null
+      }
+    },
+    "standard": {
+      "contiguous_runs": [],
+      "selected_band": null,
+      "extension": {
+        "status": "no_supported_stable_band",
+        "preferred_global_km3": null
+      }
+    },
+    "permissive": {
+      "contiguous_runs": [],
+      "selected_band": null,
+      "extension": {
+        "status": "no_supported_stable_band",
+        "preferred_global_km3": null
+      }
+    }
+  },
+  "refined_levels": [
+    {
+      "level_cm": 2.0,
+      "status": "map_boundary_above_level",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "map_boundary_above_level"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "map_boundary_above_level"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "map_boundary_above_level"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 2.2220472348266855,
+      "status": "closed",
+      "area_km2": 14541.396256257807,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9994141072328985,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9974933442620008,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9891374703099866,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.00566916746438592,
+      "deletion_shape_changes": [
+        null,
+        0.16578983014483345,
+        0.06606085524453958,
+        0.9206891058247078
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          64
+        ],
+        "below_outside": 3,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 2.46874695690046,
+      "status": "closed",
+      "area_km2": 12168.754090835851,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9992998708966832,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9970046009565005,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9870195134695994,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.006706783205410917,
+      "deletion_shape_changes": [
+        null,
+        0.14955837873279568,
+        0.04595814806585822,
+        0.9122316975892892
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          64
+        ],
+        "below_outside": 3,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 2.7428361745337315,
+      "status": "closed",
+      "area_km2": 10021.572376515063,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9991498640562563,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9963628188277426,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9842383667319495,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.006724471058273687,
+      "deletion_shape_changes": [
+        0.2772413166771748,
+        0.15117853765588463,
+        0.03056324558198402,
+        0.9016646121558194
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          64
+        ],
+        "below_outside": 3,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 3.0473557686026416,
+      "status": "closed",
+      "area_km2": 8032.649559521038,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9989393662916591,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9954622352071759,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9803357102289317,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.007659254695211538,
+      "deletion_shape_changes": [
+        0.30801475071244216,
+        0.1792300161195862,
+        0.04097134554242685,
+        0.8872553591074853
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          63
+        ],
+        "below_outside": 4,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 3.3856842295783247,
+      "status": "closed",
+      "area_km2": 6348.674902066913,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9986580350984219,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9942586012157579,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9751197925544389,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.010157747162328427,
+      "deletion_shape_changes": [
+        0.3299671162880391,
+        0.20538739151169896,
+        0.04167829344716515,
+        0.8691619069870735
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          63
+        ],
+        "below_outside": 4,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 3.7615751401654167,
+      "status": "closed",
+      "area_km2": 4871.952996502337,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9982512764601335,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9925183444112767,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9742708366540339,
+          "unsupported_enclosed_area_fraction": 0.9690099634309528,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.01264857282091826,
+      "deletion_shape_changes": [
+        0.32026162794147256,
+        0.21032193686681272,
+        0.05717094242609272,
+        0.8435930990940406
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          63
+        ],
+        "below_outside": 5,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 4.1791988193986835,
+      "status": "closed",
+      "area_km2": 3623.909310982486,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9976490308782615,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9899417255686264,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9652630138073044,
+          "unsupported_enclosed_area_fraction": 0.9622193937808715,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.01685537240188814,
+      "deletion_shape_changes": [
+        0.2636133467479856,
+        0.1980699775886975,
+        0.1008768754615033,
+        0.8075291180340134
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          59
+        ],
+        "below_outside": 6,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 4.643188590217898,
+      "status": "closed",
+      "area_km2": 2799.8759036280067,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9969571155353483,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9906293688590908,
+          "unsupported_enclosed_area_fraction": 0.9876455005619446,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9248480941959202,
+          "unsupported_enclosed_area_fraction": 0.9581477508813496,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.01659500322788191,
+      "deletion_shape_changes": [
+        0.22486079186208946,
+        0.16301723747374036,
+        0.10644344580922728,
+        0.7743996418438687
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          59
+        ],
+        "below_outside": 8,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 5.158692183836249,
+      "status": "closed",
+      "area_km2": 2215.4374089058415,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9961543942266861,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.988585147842955,
+          "unsupported_enclosed_area_fraction": 0.985075187902473,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9213289617109176,
+          "unsupported_enclosed_area_fraction": 0.956937187568849,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.020451409963272507,
+      "deletion_shape_changes": [
+        0.16756394295412227,
+        0.1188845438705803,
+        0.12287977028967303,
+        0.7405093167457585
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          57
+        ],
+        "below_outside": 8,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 5.731428851207686,
+      "status": "closed",
+      "area_km2": 1846.349252734334,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9953856515079768,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.985066234780075,
+          "unsupported_enclosed_area_fraction": 0.9827806185934853,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9236518228219643,
+          "unsupported_enclosed_area_fraction": 0.9571610266896284,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.016815872328374275,
+      "deletion_shape_changes": [
+        0.14091731497434926,
+        0.08669399886502341,
+        0.10354922886556449,
+        0.7156448517064229
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          57
+        ],
+        "below_outside": 10,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 6.367752815215964,
+      "status": "closed",
+      "area_km2": 1601.2268575538342,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9946792680562963,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.979665188009898,
+          "unsupported_enclosed_area_fraction": 0.9820418203752413,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9273603055095124,
+          "unsupported_enclosed_area_fraction": 0.9592291861560315,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.01211556200377685,
+      "deletion_shape_changes": [
+        0.13602043540326292,
+        0.07706422436184159,
+        0.0772328976452207,
+        0.7011582728809952
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          57
+        ],
+        "below_outside": 10,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 7.0747237675552395,
+      "status": "closed",
+      "area_km2": 1410.1135511469745,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9939581469285416,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9720716684354995,
+          "unsupported_enclosed_area_fraction": 0.9826609800064003,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9336795600736465,
+          "unsupported_enclosed_area_fraction": 0.9619912696256704,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.015505119887956935,
+      "deletion_shape_changes": [
+        0.1311801399811003,
+        0.07312338500957939,
+        0.06371621515461647,
+        0.691371202909866
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          55
+        ],
+        "below_outside": 10,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 7.860185192429377,
+      "status": "closed",
+      "area_km2": 1248.311945074737,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9931750241406258,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9861417130359393,
+          "unsupported_enclosed_area_fraction": 0.9818337881315299,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9581442177048524,
+          "unsupported_enclosed_area_fraction": 0.9616761420689777,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.01978690502909883,
+      "deletion_shape_changes": [
+        0.1267031060724092,
+        0.07207836509970221,
+        0.05608950549617998,
+        0.6793570618428789
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          55
+        ],
+        "below_outside": 11,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 8.732851386031676,
+      "status": "closed",
+      "area_km2": 1108.8961930039034,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9923169554157959,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.992633322600494,
+          "unsupported_enclosed_area_fraction": 0.9802964526994911,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9783164905674503,
+          "unsupported_enclosed_area_fraction": 0.9599223763060786,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.017726294038858018,
+      "deletion_shape_changes": [
+        0.1240756104385104,
+        0.07354074173389613,
+        0.05332786668032805,
+        0.6688756345331937
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          54
+        ],
+        "below_outside": 11,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 9.70240413724204,
+      "status": "closed",
+      "area_km2": 986.831826343482,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9913666151996013,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9779578050038167,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9820750033275476,
+          "unsupported_enclosed_area_fraction": 0.9574896099896916,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.0185686672210382,
+      "deletion_shape_changes": [
+        0.12331311316146405,
+        0.07444499429357172,
+        0.05264767763367834,
+        0.6597242989356142
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          52
+        ],
+        "below_outside": 11,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 10.779600142164837,
+      "status": "closed",
+      "area_km2": 872.8960865963239,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9848900017980622,
+          "unsupported_enclosed_area_fraction": 0.9907350917560066,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.971556677974908,
+          "unsupported_enclosed_area_fraction": 0.9761295180043914,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9544958788414672,
+          "unsupported_enclosed_area_fraction": 0.9558313290130208,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.021560067123953235,
+      "deletion_shape_changes": [
+        0.12371640145572486,
+        0.07642548110985149,
+        0.052068373855087634,
+        0.6517250163848319
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          43
+        ],
+        "below_outside": 14,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 11.976390344217362,
+      "status": "closed",
+      "area_km2": 773.6745694857118,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9893142970476304,
+          "unsupported_enclosed_area_fraction": 0.9913288589503789,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9809494732440672,
+          "unsupported_enclosed_area_fraction": 0.9761700364590896,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9624762408463317,
+          "unsupported_enclosed_area_fraction": 0.95532194116286,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.01959844214115127,
+      "deletion_shape_changes": [
+        0.11647510792688513,
+        0.07630285036132618,
+        0.04698608824459905,
+        0.6435866010175548
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          42
+        ],
+        "below_outside": 15,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 13.306052523786601,
+      "status": "closed",
+      "area_km2": 685.9281494925656,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9842649460676304,
+          "unsupported_enclosed_area_fraction": 0.9921277580042318,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9808918878613406,
+          "unsupported_enclosed_area_fraction": 0.9764512631535259,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9514767617238468,
+          "unsupported_enclosed_area_fraction": 0.9559375808828404,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.021090976877070042,
+      "deletion_shape_changes": [
+        0.10608427367875552,
+        0.0785738138893453,
+        0.04741079224215084,
+        0.6339480901566862
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          35
+        ],
+        "below_outside": 17,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 14.783338608469332,
+      "status": "closed",
+      "area_km2": 606.1201549921769,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9992622215461295,
+          "unsupported_enclosed_area_fraction": 0.9921931655043515,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9978120303469976,
+          "unsupported_enclosed_area_fraction": 0.9745557833412862,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9915381583504606,
+          "unsupported_enclosed_area_fraction": 0.9541465013485714,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.021859582577706177,
+      "deletion_shape_changes": [
+        0.09840452786820302,
+        0.0817714865060052,
+        0.050800065536605106,
+        0.6256184430156557
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          28
+        ],
+        "below_outside": 20,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 16.424638338227933,
+      "status": "closed",
+      "area_km2": 533.4921228279085,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9982137350230257,
+          "unsupported_enclosed_area_fraction": 0.991153002654134,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9982137350230257,
+          "unsupported_enclosed_area_fraction": 0.9711241446961894,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.993388539896341,
+          "unsupported_enclosed_area_fraction": 0.9484707620790407,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.030517306859742917,
+      "deletion_shape_changes": [
+        0.09431675763049321,
+        0.08669703444070928,
+        0.05168280649116832,
+        0.6149526541052527
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          22
+        ],
+        "below_outside": 29,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 18.248161101243877,
+      "status": "closed",
+      "area_km2": 465.4474096816681,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9921544682953808,
+          "unsupported_enclosed_area_fraction": 0.9919572036214535,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9921544682953808,
+          "unsupported_enclosed_area_fraction": 0.9690002857666299,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9900185451783058,
+          "unsupported_enclosed_area_fraction": 0.9435592732912887,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.031059077320289896,
+      "deletion_shape_changes": [
+        0.08753322519526636,
+        0.0913060778423168,
+        0.05414065148121973,
+        0.6046992501783979
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          21
+        ],
+        "below_outside": 31,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 20.27413795784542,
+      "status": "closed",
+      "area_km2": 403.3112018985462,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9996516478126759,
+          "unsupported_enclosed_area_fraction": 0.9908109325531668,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9996516478126759,
+          "unsupported_enclosed_area_fraction": 0.964317153308993,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9846502919225626,
+          "unsupported_enclosed_area_fraction": 0.9382728076277035,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.036228767966174524,
+      "deletion_shape_changes": [
+        0.07694845117148795,
+        0.09803169821796097,
+        0.0689474794923072,
+        0.5959022073381003
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          20
+        ],
+        "below_outside": 36,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 22.52504609386258,
+      "status": "closed",
+      "area_km2": 350.18317686352077,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9894361373284946,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9589228555497787,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9848108489125164,
+          "unsupported_enclosed_area_fraction": 0.9316755363373015,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.03780231942188761,
+      "deletion_shape_changes": [
+        0.05433053016670633,
+        0.09973312386069819,
+        0.0826605318082329,
+        0.5839313051623459
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          20
+        ],
+        "below_outside": 41,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 25.025858193605497,
+      "status": "closed",
+      "area_km2": 299.49870173838116,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9876484039203322,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9519713279003624,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9842659289817528,
+          "unsupported_enclosed_area_fraction": 0.9228844265785496,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.044746455412296306,
+      "deletion_shape_changes": [
+        0.0416676808847181,
+        0.11513442164631842,
+        0.10103774018060593,
+        0.5654391494314883
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          18
+        ],
+        "below_outside": 44,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 27.80431949913293,
+      "status": "closed",
+      "area_km2": 254.8636173384068,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9997060457564091,
+          "unsupported_enclosed_area_fraction": 0.9855001638414851,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9937201309105634,
+          "unsupported_enclosed_area_fraction": 0.9436979512253484,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.972945404448388,
+          "unsupported_enclosed_area_fraction": 0.9128335391339355,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.054913411355954324,
+      "deletion_shape_changes": [
+        0.02982794476299307,
+        0.11649796902260202,
+        0.1086622015516438,
+        0.5474376730016925
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          17
+        ],
+        "below_outside": 46,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 30.89125562964302,
+      "status": "closed",
+      "area_km2": 216.33346452236762,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9997870972076975,
+          "unsupported_enclosed_area_fraction": 0.9829467163099315,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9760857762201097,
+          "unsupported_enclosed_area_fraction": 0.9349322389318541,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9481508403878562,
+          "unsupported_enclosed_area_fraction": 0.9032395964706555,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.061049580503758874,
+      "deletion_shape_changes": [
+        0.04276792766934057,
+        0.11608342159866633,
+        0.10538796232713682,
+        0.5318732043589287
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          17
+        ],
+        "below_outside": 46,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 34.32091457608627,
+      "status": "closed",
+      "area_km2": 182.57102789436343,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9798022681926039,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.958330313766847,
+          "unsupported_enclosed_area_fraction": 0.9256776951223669,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9189803226767621,
+          "unsupported_enclosed_area_fraction": 0.8938754576753121,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.06085849881362967,
+      "deletion_shape_changes": [
+        0.07247068433688929,
+        0.1200555506452372,
+        0.11761818241791512,
+        0.5107352546289479
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          16
+        ],
+        "below_outside": 47,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 38.131346665257695,
+      "status": "closed",
+      "area_km2": 153.43293514342585,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9650336922592158,
+          "unsupported_enclosed_area_fraction": 0.9774092148452745,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9154960061181371,
+          "unsupported_enclosed_area_fraction": 0.9169707346131847,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.8830477647525551,
+          "unsupported_enclosed_area_fraction": 0.8862059268337832,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites"
+          ]
+        }
+      },
+      "grid_shape_change": 0.06838690919832813,
+      "deletion_shape_changes": [
+        0.1299666781070212,
+        0.12034516553712352,
+        0.169780172915864,
+        0.4854346960791454
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          15
+        ],
+        "below_outside": 48,
+        "below_inside_each_hole": [
+          0
+        ]
+      }
+    },
+    {
+      "level_cm": 42.36482670887682,
+      "status": "closed",
+      "area_km2": 122.80184415137585,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9543808542986251,
+          "unsupported_enclosed_area_fraction": 0.9787154923318542,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.8878779840569467,
+          "unsupported_enclosed_area_fraction": 0.9112980188020953,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.8627781639999119,
+          "unsupported_enclosed_area_fraction": 0.8798105333980016,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved"
+          ]
+        }
+      },
+      "grid_shape_change": 0.10913494286290032,
+      "deletion_shape_changes": [
+        0.17401893326781204,
+        0.16052297402436583,
+        0.14834030995304961,
+        0.4401639430616954
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          13
+        ],
+        "below_outside": 50,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 47.06832302118572,
+      "status": "closed",
+      "area_km2": 97.698587674194,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9774267028247292,
+          "unsupported_enclosed_area_fraction": 0.9835844395315931,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.8498881055973085,
+          "unsupported_enclosed_area_fraction": 0.9211414027093673,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.8223973361911988,
+          "unsupported_enclosed_area_fraction": 0.8878740340216592,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved"
+          ]
+        }
+      },
+      "grid_shape_change": 0.14012067387174723,
+      "deletion_shape_changes": [
+        0.22039576789931511,
+        0.18879368976921718,
+        0.14090277670846252,
+        0.3910409288122977
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          11
+        ],
+        "below_outside": 55,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 52.29401850857749,
+      "status": "closed",
+      "area_km2": 77.00282014563743,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9803005098696703,
+          "unsupported_enclosed_area_fraction": 0.9812873812829439,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.8640359732294819,
+          "unsupported_enclosed_area_fraction": 0.9356758577762541,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.8185382596220764,
+          "unsupported_enclosed_area_fraction": 0.90060165857055,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved"
+          ]
+        }
+      },
+      "grid_shape_change": 0.16573277880252346,
+      "deletion_shape_changes": [
+        0.251896980773432,
+        0.21829158485594968,
+        0.14229464259479435,
+        0.3349904325801708
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          11
+        ],
+        "below_outside": 57,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 58.09988961248007,
+      "status": "closed",
+      "area_km2": 61.14387178938303,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9739135871573392,
+          "unsupported_enclosed_area_fraction": 0.9790729660381683,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.8819773093337019,
+          "unsupported_enclosed_area_fraction": 0.9365230973563365,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.81091911864688,
+          "unsupported_enclosed_area_fraction": 0.9008018620691264,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved"
+          ]
+        }
+      },
+      "grid_shape_change": 0.1813589281517011,
+      "deletion_shape_changes": [
+        0.313362312042299,
+        0.2285099127841601,
+        0.16882867273249852,
+        0.2802166098652049
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          10
+        ],
+        "below_outside": 57,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 64.55034952857352,
+      "status": "closed",
+      "area_km2": 47.527015136111025,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9658370914580615,
+          "unsupported_enclosed_area_fraction": 0.977027903889869,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.8672115053532008,
+          "unsupported_enclosed_area_fraction": 0.9415945105825522,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.7782722386619368,
+          "unsupported_enclosed_area_fraction": 0.9156061906226706,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved"
+          ]
+        }
+      },
+      "grid_shape_change": 0.21060278004559652,
+      "deletion_shape_changes": [
+        0.41118289953193926,
+        0.2338076807554844,
+        0.1982185227134095,
+        0.22547962810506678
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          8
+        ],
+        "below_outside": 58,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 71.71696283853143,
+      "status": "closed",
+      "area_km2": 35.942822347689514,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9558108531808724,
+          "unsupported_enclosed_area_fraction": 0.9755716609795508,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.8766582180360135,
+          "unsupported_enclosed_area_fraction": 0.9516034358538905,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.8106264463747682,
+          "unsupported_enclosed_area_fraction": 0.9377671791219891,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.26172213021311547,
+      "deletion_shape_changes": [
+        0.539810486376415,
+        0.23766972148748136,
+        0.24769546722191968,
+        0.1760395855996058
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          8
+        ],
+        "below_outside": 59,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 79.67923948276342,
+      "status": "closed",
+      "area_km2": 25.08344735078823,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9444446434608512,
+          "unsupported_enclosed_area_fraction": 0.9761639750363365,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.891695964960021,
+          "unsupported_enclosed_area_fraction": 0.966603498492436,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.8649182124415401,
+          "unsupported_enclosed_area_fraction": 0.9638851304463828,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.34477858253995497,
+      "deletion_shape_changes": [
+        0.6886571228350388,
+        0.25586733179086835,
+        0.3005113926946462,
+        0.1970150612576849
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          7
+        ],
+        "below_outside": 59,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 88.52551688288388,
+      "status": "closed",
+      "area_km2": 15.953834109114213,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 0.9646064183094579,
+          "unsupported_enclosed_area_fraction": 0.998577453026755,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 0.9646064183094579,
+          "unsupported_enclosed_area_fraction": 0.998577453026755,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "unstable_under_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 0.9646064183094579,
+          "unsupported_enclosed_area_fraction": 0.998577453026755,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "unstable_under_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.4885151302897488,
+      "deletion_shape_changes": [
+        0.888026641363858,
+        0.27664291669055224,
+        0.29421443846776674,
+        0.39800887755918746
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          2
+        ],
+        "below_outside": 61,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 98.35394000060762,
+      "status": "closed",
+      "area_km2": 9.367667630906755,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 1.0000000000000002,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 1.0000000000000002,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 1.0000000000000002,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.6877353649002028,
+      "deletion_shape_changes": [
+        null,
+        0.31444361773576895,
+        0.34983181758845,
+        0.5807707728748622
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          0
+        ],
+        "below_outside": 61,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 109.27355020632997,
+      "status": "closed",
+      "area_km2": 4.206890161777665,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 1.0,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 1.0,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 1.0,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": 0.9246599986312177,
+      "deletion_shape_changes": [
+        null,
+        0.426112241115138,
+        0.5077926900743075,
+        0.7771693610451204
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          0
+        ],
+        "below_outside": 63,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 121.40549503783528,
+      "status": "closed",
+      "area_km2": 0.8035329836891193,
+      "components": 1,
+      "policies": {
+        "strict": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9999999999999999,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "standard": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9999999999999999,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        },
+        "permissive": {
+          "unsupported_perimeter_fraction": 1.0,
+          "unsupported_enclosed_area_fraction": 0.9999999999999999,
+          "eligible": false,
+          "reasons": [
+            "perimeter_leaves_local_support",
+            "contour_not_grid_resolved",
+            "fewer_than_three_bracketing_sites",
+            "not_closed_after_every_geographic_deletion"
+          ]
+        }
+      },
+      "grid_shape_change": null,
+      "deletion_shape_changes": [
+        null,
+        0.6816228674705543,
+        0.8218639272620178,
+        0.949488753893214
+      ],
+      "bracketing": {
+        "above_inside_each_component": [
+          0
+        ],
+        "below_outside": 65,
+        "below_inside_each_hole": []
+      }
+    },
+    {
+      "level_cm": 134.88437227079342,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 149.85972321282492,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 166.49769178847507,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 184.98286782180344,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 205.52033496687417,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 228.3379460068985,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 253.68885076531697,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 281.8543046747162,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 313.1467891632257,
+      "status": "above_resolved_peak",
+      "area_km2": null,
+      "components": 0,
+      "policies": {
+        "strict": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "standard": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        },
+        "permissive": {
+          "eligible": false,
+          "reasons": [
+            "above_resolved_peak"
+          ]
+        }
+      }
+    }
+  ],
+  "level_density_sensitivity": {
+    "level_count": 49,
+    "bands": {
+      "strict": [],
+      "standard": [],
+      "permissive": []
+    }
+  },
+  "preferred_global_km3": null,
+  "scope": "Entire-contour geometric support, three-site bracketing, grid refinement and four fully retuned geographic deletions. Eligibility is a development screen, not a probability or guarantee that unsampled fallout is absent.",
+  "uncertainty": "No selection-adjusted band or global confidence interval is claimed. Interpolation-footprint uncertainty is reported separately from extrapolation scenarios.",
+  "status": "completed",
+  "posterior_fields_per_surface": 256,
+  "map_bounds_km": [
+    -33.759405764575455,
+    -31.20195677314683,
+    689.9631225452613,
+    489.2391663260651
+  ],
+  "deletion_fit_status": [
+    {
+      "fold": 0,
+      "status": "estimated",
+      "passed": true
+    },
+    {
+      "fold": 1,
+      "status": "estimated",
+      "passed": true
+    },
+    {
+      "fold": 2,
+      "status": "estimated",
+      "passed": true
+    },
+    {
+      "fold": 3,
+      "status": "estimated",
+      "passed": true
+    }
+  ],
+  "surface": "Pointwise posterior median of 64 deterministically spaced draws per independent chain. Eligibility requires four usable buffered geographic refits."
+}

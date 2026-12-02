@@ -4,6 +4,8 @@ The VEI 4 Bunmei eruption opened flank vents on Sakurajima. The P3 pumice-fall s
 
 Nishihara et al. report 0.53 km³ from the mapped pumice isopachs. That published comparison uses a different spatial reconstruction. [Field study, Table 3](https://doi.org/10.3389/feart.2022.988373)
 
+The nested footprint gives a median-map integral of 0.645 km³. The four buffered geographic fits passed. Independent posterior populations still disagreed on local thickness in the full-data fit after all four sampling attempts. The selected field and its numerical warnings are retained. [Nested footprint diagnostics](results/nested-isopachs/footprints/report.json)
+
 ## Volumes and geographic prediction
 
 Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
@@ -13,6 +15,7 @@ Each estimate integrates the median thickness on its map. The conditional range 
 | GP ensemble | observation hull | **0.367** | 0.252–0.539 | 3.690 | 74.3% |
 | Cubic spline | observation hull | **0.319** | 0.239–0.522 | 5.151 | 67.6% |
 | [Multiscale directional ensemble](results/directional/README.md) | whole Earth | **0.821** | 0.446–1.97 | 1.368 | 94.3% |
+| [Bayesian nested footprints](results/nested-isopachs/README.md) | whole Earth | **0.645** | 0.482–0.928 † | 1.505 | 87.6% |
 
 Lower scores indicate better geographic prediction. Coverage counts held-out measurements and reported minima fitted as points. A dagger marks a fit, integration or validation warning.
 
@@ -21,6 +24,8 @@ Lower scores indicate better geographic prediction. Coverage counts held-out mea
 Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
 
 ![Sakurajima Bunmei (1471–1476), P3 airfall · Multiscale directional ensemble. Full deposit, near-vent detail and thickness versus square root of area.](results/directional/deposit.png)
+
+![Sakurajima Bunmei (1471–1476), P3 airfall · Bayesian nested footprints. Full deposit, near-vent detail and thickness versus square root of area.](results/nested-isopachs/deposit.png)
 
 ## Inside the observation hull
 

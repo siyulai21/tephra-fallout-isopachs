@@ -4,6 +4,7 @@ The VEI 4 eruption began on 8 November 1779. Pumice-fall sections near Sakurajim
 
 Nishihara et al. report 0.22 km³ from the mapped pumice isopachs. That published comparison uses a different spatial reconstruction. [Field study, Table 3](https://doi.org/10.3389/feart.2022.988373)
 
+The nested footprint gives a median-map integral of 6.50 km³. Its full fit and four geographic deletions passed. One geographic deletion in the regional spline sensitivity produced an expected volume beyond numerical range. Its median-map estimate and logarithmic integral remain available. [Nested footprint diagnostics](results/nested-isopachs/footprints/report.json) · [Regional support checks](results/support/README.md)
 
 ## Volumes and geographic prediction
 
