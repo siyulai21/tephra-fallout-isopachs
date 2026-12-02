@@ -11,3 +11,5 @@
 - The supplied YTT workbook remains in [the YTT audit](../audits/YTT/README.md), alongside its original provenance. It has not been moved or rewritten.
 
 Source bytes and checksums are preserved. Derived selections live under `audits/`; accepted model CSVs live under `eruptions/`. A source file is not automatically an accepted training dataset. Follow its audit before using it.
+
+The European field collections include the original LSTbase workbook, the Campanian S2 file, the phase-resolved table and site-specific field reviews. [Laacher See](laacher-see/README.md) · [Campanian Ignimbrite](campanian-ignimbrite/README.md)

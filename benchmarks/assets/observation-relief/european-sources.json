@@ -1,0 +1,600 @@
+{
+  "sources": [
+    {
+      "file": "ETOPO_2022_v1_15s_N60E000_surface.tif",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E000_surface.tif",
+      "arcseconds": 15,
+      "sha256": "d69dbf93dcf2f11fb008a57223da41092921ea2f81ef6eeb1807d50609586557"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N47_00_E012_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N47_00_E012_00_DEM/Copernicus_DSM_COG_30_N47_00_E012_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "621d7ac02a22713cd4a63fa7693441831b428657e3f1d7e23badf48539a7423c"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N48_00_E012_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N48_00_E012_00_DEM/Copernicus_DSM_COG_30_N48_00_E012_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "d521add1f23832bb75da207bf357941a4ede0ab4242a447d714154a2a4ad0869"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N47_00_E013_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N47_00_E013_00_DEM/Copernicus_DSM_COG_30_N47_00_E013_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "a2f06dae73a11693abd71798a2fa131cd04434b0d6900c932df3a73d13dc8900"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N48_00_E013_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N48_00_E013_00_DEM/Copernicus_DSM_COG_30_N48_00_E013_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "471f5b1be97511fd53a19296a50b9f4635d1777f1f0c0604a676342acd9bb246"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N49_00_E005_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N49_00_E005_00_DEM/Copernicus_DSM_COG_30_N49_00_E005_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "24c547ea84cbe73fdb952cef3ef3d80502ff8c17a3b46f91d381bceea1393552"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N50_00_E006_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N50_00_E006_00_DEM/Copernicus_DSM_COG_30_N50_00_E006_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "70f5eedcea6c6cee2c4379ba2a32a0068b5618f327f7dd58158277ecaf3562c7"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N50_00_E007_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N50_00_E007_00_DEM/Copernicus_DSM_COG_30_N50_00_E007_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "d5c3547fbbe1679b8e2dbd4855690ea30012f07e09ddcc4ceb939f1b9412a1a5"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N50_00_E005_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N50_00_E005_00_DEM/Copernicus_DSM_COG_30_N50_00_E005_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "a6c18de320ba39b7d4c61aa224224fdab9879f16ba1fccd44a4cdd30841f6c9f"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N50_00_E012_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N50_00_E012_00_DEM/Copernicus_DSM_COG_30_N50_00_E012_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "00949867ea51d16f057fd9ca3ef3d240430bb1ba5bdec5b9ae29ed2a6d35dee4"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N50_00_E013_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N50_00_E013_00_DEM/Copernicus_DSM_COG_30_N50_00_E013_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "7f8b8256f8a40db420199fb91a9ac5e288acb6b33fdf62d2f6b5f5fe3f1ec2f9"
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N60E015_surface.tif",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E015_surface.tif",
+      "arcseconds": 15,
+      "sha256": "70f4cc2bb28724db6616182f449ac33b649cc137539d6913a78b8128b4c4eb9c"
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N45E000_surface.tif",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45E000_surface.tif",
+      "arcseconds": 15,
+      "sha256": "86f7ba59e904807fee7e035ada1ad8e761fd89d658574e91efa9e0e727f8d5d0"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N40_00_E014_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N40_00_E014_00_DEM/Copernicus_DSM_COG_30_N40_00_E014_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "784e40bcdd65c0934b8f80a911171d024253bebd28dc08bae27b3dbfc1126fe0"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N40_00_E015_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N40_00_E015_00_DEM/Copernicus_DSM_COG_30_N40_00_E015_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "94c439f1c47e9dd74f6f9ccd2960a9607b4b41023d2a3430989e876669ca038f"
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N45E015_surface.tif",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45E015_surface.tif",
+      "arcseconds": 15,
+      "sha256": "b4983c653eeb75a5a88d0dd5887192f3416aefa211e147e17a0298404cf2d5ea"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N41_00_E014_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N41_00_E014_00_DEM/Copernicus_DSM_COG_30_N41_00_E014_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "3bee2244a1b812d39b642862975bb903e1eed664acc78886351e79d336a5f185"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N41_00_E015_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N41_00_E015_00_DEM/Copernicus_DSM_COG_30_N41_00_E015_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "ff94a8336ee776cdc9a40b88378d4b163ba62543252b397e8955f3cb20ebf844"
+    }
+  ],
+  "tiles": [
+    {
+      "case": "laacher-see",
+      "view": "detail-01",
+      "key": "laacher_see_detail_01",
+      "bounds": [
+        5.5625,
+        45.7,
+        7.7875,
+        47.191666667
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-02",
+      "key": "laacher_see_detail_02",
+      "bounds": [
+        7.770833333,
+        46.804166667,
+        10.779166667,
+        48.1375
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-03",
+      "key": "laacher_see_detail_03",
+      "bounds": [
+        12.7125,
+        47.895833333,
+        13.069166667,
+        48.158333333
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif",
+        "Copernicus_DSM_COG_30_N47_00_E012_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N48_00_E012_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N47_00_E013_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N48_00_E013_00_DEM.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-04",
+      "key": "laacher_see_detail_04",
+      "bounds": [
+        5.490833333,
+        49.543333333,
+        5.843333333,
+        49.796666667
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif",
+        "Copernicus_DSM_COG_30_N49_00_E005_00_DEM.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-05",
+      "key": "laacher_see_detail_05",
+      "bounds": [
+        6.413333333,
+        50.011666667,
+        7.090833333,
+        50.384166667
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif",
+        "Copernicus_DSM_COG_30_N50_00_E006_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N50_00_E007_00_DEM.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-06",
+      "key": "laacher_see_detail_06",
+      "bounds": [
+        5.950833333,
+        50.459166667,
+        6.3075,
+        50.711666667
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif",
+        "Copernicus_DSM_COG_30_N50_00_E005_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N50_00_E006_00_DEM.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-07",
+      "key": "laacher_see_detail_07",
+      "bounds": [
+        7.160833333,
+        50.206666667,
+        7.705833333,
+        50.588333333
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif",
+        "Copernicus_DSM_COG_30_N50_00_E007_00_DEM.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-08",
+      "key": "laacher_see_detail_08",
+      "bounds": [
+        8.2125,
+        49.566666667,
+        8.616666667,
+        50.054166667
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-09",
+      "key": "laacher_see_detail_09",
+      "bounds": [
+        12.736666667,
+        50.356666667,
+        13.109166667,
+        50.619166667
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif",
+        "Copernicus_DSM_COG_30_N50_00_E012_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N50_00_E013_00_DEM.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-10",
+      "key": "laacher_see_detail_10",
+      "bounds": [
+        8.820833333,
+        51.0125,
+        12.945833333,
+        52.983333333
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-11",
+      "key": "laacher_see_detail_11",
+      "bounds": [
+        12.75,
+        51.75,
+        14.504166667,
+        52.85
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-12",
+      "key": "laacher_see_detail_12",
+      "bounds": [
+        11.9625,
+        52.729166667,
+        14.275,
+        53.6125
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-13",
+      "key": "laacher_see_detail_13",
+      "bounds": [
+        12.675,
+        53.395833333,
+        15.308333333,
+        55.4625
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif",
+        "ETOPO_2022_v1_15s_N60E015_surface.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-14",
+      "key": "laacher_see_detail_14",
+      "bounds": [
+        8.525,
+        50.204166667,
+        10.15,
+        51.004166667
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "detail-15",
+      "key": "laacher_see_detail_15",
+      "bounds": [
+        7.9375,
+        50.033333333,
+        8.241666667,
+        50.533333333
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "laacher-see",
+      "view": "near-vent",
+      "key": "laacher_see_near_vent",
+      "bounds": [
+        6.345833333,
+        49.979166667,
+        8.5125,
+        51.0125
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N60E000_surface.tif"
+      ],
+      "file": "laacher-see.npz",
+      "sha256": "59603e4795e95702a3bd330c980cd0941b2532385aacb09bef8a52cd25f5a71b"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "detail-01",
+      "key": "campanian_ignimbrite_detail_01",
+      "bounds": [
+        14.141666667,
+        38.458333333,
+        14.8625,
+        39.041666667
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E000_surface.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "detail-02",
+      "key": "campanian_ignimbrite_detail_02",
+      "bounds": [
+        12.941666667,
+        39.566666667,
+        13.675,
+        40.15
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E000_surface.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "detail-03",
+      "key": "campanian_ignimbrite_detail_03",
+      "bounds": [
+        14.4725,
+        39.95,
+        14.998333333,
+        40.3
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E000_surface.tif",
+        "Copernicus_DSM_COG_30_N40_00_E014_00_DEM.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "detail-04",
+      "key": "campanian_ignimbrite_detail_04",
+      "bounds": [
+        14.076666667,
+        40.493333333,
+        14.5775,
+        40.856666667
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E000_surface.tif",
+        "Copernicus_DSM_COG_30_N40_00_E014_00_DEM.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "detail-05",
+      "key": "campanian_ignimbrite_detail_05",
+      "bounds": [
+        14.573333333,
+        40.629166667,
+        14.710833333,
+        40.855833333
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E000_surface.tif",
+        "Copernicus_DSM_COG_30_N40_00_E014_00_DEM.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "detail-06",
+      "key": "campanian_ignimbrite_detail_06",
+      "bounds": [
+        14.639166667,
+        40.621666667,
+        15.015,
+        40.8375
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E000_surface.tif",
+        "ETOPO_2022_v1_15s_N45E015_surface.tif",
+        "Copernicus_DSM_COG_30_N40_00_E014_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N40_00_E015_00_DEM.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "detail-07",
+      "key": "campanian_ignimbrite_detail_07",
+      "bounds": [
+        14.115,
+        40.8,
+        14.285833333,
+        40.933333333
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E000_surface.tif",
+        "Copernicus_DSM_COG_30_N40_00_E014_00_DEM.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "detail-08",
+      "key": "campanian_ignimbrite_detail_08",
+      "bounds": [
+        14.586666667,
+        40.783333333,
+        14.954166667,
+        40.995833333
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E000_surface.tif",
+        "Copernicus_DSM_COG_30_N40_00_E014_00_DEM.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "detail-09",
+      "key": "campanian_ignimbrite_detail_09",
+      "bounds": [
+        14.6425,
+        40.9225,
+        15.0475,
+        41.129166667
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E000_surface.tif",
+        "ETOPO_2022_v1_15s_N45E015_surface.tif",
+        "Copernicus_DSM_COG_30_N40_00_E014_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N41_00_E014_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N40_00_E015_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N41_00_E015_00_DEM.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "detail-10",
+      "key": "campanian_ignimbrite_detail_10",
+      "bounds": [
+        15.254166667,
+        40.770833333,
+        15.9875,
+        41.225
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E015_surface.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    },
+    {
+      "case": "campanian-ignimbrite",
+      "view": "near-vent",
+      "key": "campanian_ignimbrite_near_vent",
+      "bounds": [
+        13.758333333,
+        40.4625,
+        15.2875,
+        41.345833333
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N45E000_surface.tif",
+        "ETOPO_2022_v1_15s_N45E015_surface.tif"
+      ],
+      "file": "campanian-ignimbrite.npz",
+      "sha256": "4ff107a1a3939dbe5c26b73ab63ef89f5576bb38723de575a8d817d5dc2de698"
+    }
+  ]
+}

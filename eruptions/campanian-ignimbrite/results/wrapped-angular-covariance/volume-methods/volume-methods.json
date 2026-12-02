@@ -1,0 +1,192 @@
+{
+  "protocol": "wrapped-regional-thickness-area-v1",
+  "algorithm_sha256": "9e877a18bd79035bc8b1dd21e2376fc318399032280cb0be2d723133c8eedd3b",
+  "input_sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+  "native_manifest_sha256": "18349addbe0bce4e3560f20dbc024500e4be8bca9477389b5f7d18691aad779a",
+  "native_median_grid_sha256": "272056f7fe1a799b91be9274440efd948c0ff6fbfd702db68e8df8812240738a",
+  "source": {
+    "event": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
+    "target_phase": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout.",
+    "source": "Mart\u00ed et al. (2016), Introduction, https://doi.org/10.1038/srep21220, citing Barberi et al. (1978) for the 13 km collapse crater. The source-local kernel is conditional on this caldera-centred envelope. Co-ignimbrite ash also lofted from currents beyond it.",
+    "basis": "event-dimensions",
+    "vent_lonlat": [
+      14.14,
+      40.83
+    ],
+    "input_sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+    "source_sha256": "8078fefaf5c595d047454c028c87459774ee9d4eb0bc6a45c6422be88fa4efb2",
+    "area_km2": 132.73228961416876,
+    "centroid_km": [
+      0.0,
+      0.0
+    ],
+    "covariance_km2": [
+      [
+        10.5625,
+        0.0
+      ],
+      [
+        0.0,
+        10.5625
+      ]
+    ],
+    "diameters_km": [
+      13.0,
+      13.0
+    ],
+    "major_azimuth_deg": null,
+    "slug": "campanian-ignimbrite"
+  },
+  "source_state": "locally conditioned",
+  "source_counts": {
+    "1.0": 0,
+    "1.5": 2,
+    "2.0": 2,
+    "3.0": 2
+  },
+  "source_local_rows": [
+    129,
+    127
+  ],
+  "whole_earth_area_km2": 510065621.7240883,
+  "direct_km3": 440.85746932479526,
+  "regional_km3": 436.8333089355261,
+  "local_excess_km3": 4.024160389269184,
+  "coarse_local_excess_km3": 4.020342182442334,
+  "principal_screen": "survey-majority",
+  "fits": {
+    "survey-majority": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.019746229746178273,
+        "2": 0.0031393888215707952
+      },
+      "identifiable_counts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            286.9597344663197,
+            583.9594543659143
+          ],
+          "log_thickness": [
+            2.7725887222397807,
+            2.5526932477472997
+          ],
+          "rates": [
+            0.0007403895012655904,
+            0.0011198537630360114
+          ],
+          "counts": [
+            2,
+            6
+          ]
+        },
+        "power law": {
+          "reference": 818.1454069951352,
+          "log_thickness": 2.1660849392498287,
+          "exponent": 0.7456438795522287
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 818.1454069951352,
+          "log_thickness": 2.2927937346184444,
+          "rate": 0.6122025315975304,
+          "shape": 1.801416418733904,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    },
+    "site-brackets-only": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.2373536731404915,
+        "2": 0.010944787125155479,
+        "3": 0.02547893622155389,
+        "4": 0.030558014717350937,
+        "5": 0.030534321917614345,
+        "6": 0.027353501777168762,
+        "7": 0.01034662117305367
+      },
+      "identifiable_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            63.211053979691755,
+            81.08548331892706,
+            109.88814821848543,
+            144.2727559960681,
+            200.23661165352223,
+            587.4440632246864,
+            2188.310380667446
+          ],
+          "log_thickness": [
+            4.501869981573626,
+            4.048090241107154,
+            3.557579095935373,
+            3.1838866784691184,
+            2.8367976118873424,
+            2.5501132799322463,
+            0.7517274481602945
+          ],
+          "rates": [
+            0.02538708967174698,
+            0.017030061172544575,
+            0.010868014545446879,
+            0.006202022046269521,
+            0.0007403895012655949,
+            0.0011233828909866202,
+            0.0010598593516578678
+          ],
+          "counts": [
+            3,
+            3,
+            2,
+            2,
+            2,
+            10,
+            4
+          ]
+        },
+        "power law": {
+          "reference": 494.82305969984,
+          "log_thickness": 2.339371734389814,
+          "exponent": 0.9399975589382127
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 494.82305969984,
+          "log_thickness": 2.6355611546924633,
+          "rate": 0.18945733849205967,
+          "shape": 1.3684879885356032,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "contour-selection.csv": "28bc5f16b652a668076619b0246855ae6f57da3e302b6004639894ab04c65ce8",
+    "profiles.csv": "8bc1c07b505a8923de17fea20905c65e4ba78102bbbcc2cd1bd27a3426937a2e",
+    "source-stations.csv": "de18bcc4f0c1b49eac79d1b4394810a4a09f13b0f45ded58cf83b75430b1126e",
+    "thickness-area.png": "d3951b2b0fc7b4788684df50ec359472ec39869bbe53a6377840fa8d8e59872c",
+    "volume-methods.csv": "0a11511ba070cab8893eb29d20c19e0347fdb56b688bd712573e8113d11cd435"
+  }
+}

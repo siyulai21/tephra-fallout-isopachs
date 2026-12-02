@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "protocol": "wrapped-angular-cumulative-thinning-v1",
+    "engine_sha256": "0489b534adc883bbdb6fc9969de583d61b1abb3dc8b0ab3ec9e153929d256d98",
+    "input_sha256": "e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22",
+    "name": "Laacher See (ca. 13 ka), primary airfall",
+    "source": {
+      "event": "Laacher See (ca. 13 ka), primary airfall",
+      "target_phase": "Laacher See eruption, primary airborne tephra from the lower, middle and upper eruptive sequence.",
+      "source": "Riede (2016), Changes in mid- and far-field human landscape use following the Laacher See eruption, https://doi.org/10.1016/j.quaint.2014.07.008. The lake filling the collapse crater measures 2.5 by 1.8 km. These mapped dimensions approximate the source region of the eruptive sequence. The ellipse orientation and relative vent contributions are unresolved.",
+      "basis": "event-dimensions",
+      "vent_lonlat": [
+        7.266666667,
+        50.41666667
+      ],
+      "input_sha256": "e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22",
+      "source_sha256": "304cfddc5cdf5dd3deea2a4f855a4838529c704a64f206dc36f210fda2614ad0",
+      "area_km2": 3.5342917352885164,
+      "centroid_km": [
+        0.0,
+        0.0
+      ],
+      "covariance_km2": [
+        [
+          0.28124999999999994,
+          0.0
+        ],
+        [
+          0.0,
+          0.28124999999999994
+        ]
+      ],
+      "diameters_km": [
+        2.5,
+        1.8
+      ],
+      "major_azimuth_deg": null,
+      "slug": "laacher-see"
+    },
+    "inventory_sha256": "267dfa79796e935a8d363726036e02337b945cbb2c3ecdf86e59fb12975aae2d"
+  },
+  "artifacts_sha256": {
+    "posterior.npz": "f6f5113890d1a2b84876664b8472092e91ab06f79ce599f4a7ffc27f5a31ae15",
+    "measured-sites.csv.gz": "5002d2d8d6dfa4a37533187eca52b171138eb45b5731e5850d39483607dc2a94",
+    "heldout.csv.gz": "acc1a44490d575a5a96961ca7e84e29c01e7daf84f43641f8ea0062c23baace7",
+    "support.json.gz": "32af4c21f7bed1cf82ab833d052a658f76adf38373cb1a0fca11cbdeb1c10b48",
+    "archive-probes.json": "e2a38d0d42eff88523b4fc50aa5e794fe9e9dcf91c9d7815629c7a1a4df0575e",
+    "earth-integrals.json": "b162c16e12d2c51f9fe99edfdd717ec86838ab9075012c145d7d412f7b814bef",
+    "partitions.json": "614f8b568750376b8247e54319b4acdc3bf15d6f48388f42ea4c282fd374c9e3",
+    "report.json": "8fc5d717fca90089d655cb267a397d7fb480785facd5aaffe8fb75584a129c63",
+    "deposit.json": "65f20e61592910fc128ba4b28b44865f96af3d62935627c8d4228bfe6b8d07c1",
+    "deposit.png": "12affc19312c0769c85a2669098e83073f2ede670ad217ac5e3709f7a82ec391",
+    "three-scales.png": "0cc7734740a0b159a3558fb26e53638b94781aa40efad1a4965dfd28bf5e731e",
+    "median-grid.npz": "958f8450d96e4024f7617fbd84510d4e5d4c15e26fd88332588adfce927a88f1",
+    "thickness-area.csv": "488872f3ea01631d26084f45ef751592d067c4a14fe07948594052801ecb10c2",
+    "README.md": "eb4afd034f28d5ae763a3aa7bf0aed9153abe775bdec4c71e3eb4f72167d959a"
+  }
+}

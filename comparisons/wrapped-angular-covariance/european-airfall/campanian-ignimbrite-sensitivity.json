@@ -1,0 +1,183 @@
+{
+  "case": "campanian-ignimbrite",
+  "principal_input_sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+  "engine_sha256": "0489b534adc883bbdb6fc9969de583d61b1abb3dc8b0ab3ec9e153929d256d98",
+  "source_sha256": "8078fefaf5c595d047454c028c87459774ee9d4eb0bc6a45c6422be88fa4efb2",
+  "probabilities": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "definition": "Native full-field quadrature on Earth. Every alternative uses the same eruption source geometry.",
+  "scenarios": [
+    {
+      "scenario": "principal",
+      "omitted": [],
+      "readings": {},
+      "observations": 128,
+      "fitting_sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+      "quartile_map_integrals_km3": [
+        326.85543714045974,
+        440.97567595962994,
+        627.8283560508473
+      ],
+      "relative_refinement": [
+        4.010323387914932e-05,
+        3.162819523992923e-05,
+        8.396075043566617e-06
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "omit-compiler-russian-plain",
+      "omitted": [
+        "S2-Russia01",
+        "S2-Russia02",
+        "S2-Russia03",
+        "S2-Russia04",
+        "S2-Russia05",
+        "S2-Russia06",
+        "S2-Russia07",
+        "S2-Russia08",
+        "S2-Russia09",
+        "S2-Russia10",
+        "S2-Russia11",
+        "S2-Russia12",
+        "S2-Russia13",
+        "S2-Russia14",
+        "S2-Russia15",
+        "S2-Russia16"
+      ],
+      "readings": {},
+      "observations": 112,
+      "fitting_sha256": "728060785f2a1d8782689e88c14c843eef6f724bc737b4ba46c2c4ba620bf710",
+      "quartile_map_integrals_km3": [
+        279.9313667238324,
+        451.9938364495489,
+        779.5138706290829
+      ],
+      "relative_refinement": [
+        9.47781206061637e-06,
+        3.461256303790782e-05,
+        5.918440771349171e-06
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "omit-historical-basal-pumice",
+      "omitted": [
+        "R03-SM",
+        "R03-TRE"
+      ],
+      "readings": {},
+      "observations": 126,
+      "fitting_sha256": "8d8b848433382b65d23d4d005083abf29df0508a2f7896655f8a5c6baad232b2",
+      "quartile_map_integrals_km3": [
+        315.248676971126,
+        425.8205171479602,
+        608.3726535333225
+      ],
+      "relative_refinement": [
+        2.2129433382869245e-05,
+        1.7399245303676034e-05,
+        3.5336772077324256e-05
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "omit-san-martino",
+      "omitted": [
+        "R03-SM"
+      ],
+      "readings": {},
+      "observations": 127,
+      "fitting_sha256": "0642d362bb408b0af13aa9796a74b3e3f703cf6c0ec912ab3dcd1333f5d277c7",
+      "quartile_map_integrals_km3": [
+        326.19620175622646,
+        440.32209313205766,
+        628.5644504762738
+      ],
+      "relative_refinement": [
+        6.807803757149974e-05,
+        3.8309893455434794e-05,
+        3.1327141075268946e-05
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "one-record-per-rounded-cell",
+      "omitted": [
+        "S2-Italia46",
+        "S2-Italia47",
+        "S2-Italia60"
+      ],
+      "readings": {},
+      "observations": 125,
+      "fitting_sha256": "04a92fea3a3de39e99e5c57d199eb8e3c1ae07f84bee422a86ff75fc70d1eb71",
+      "quartile_map_integrals_km3": [
+        321.1467554954755,
+        435.0617517031047,
+        631.7283863285247
+      ],
+      "relative_refinement": [
+        1.1419377726142079e-05,
+        5.406985914305825e-06,
+        9.432657820895559e-05
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "urluia-northwest-section",
+      "omitted": [],
+      "readings": {
+        "F13-URL": [
+          "measurement",
+          "50",
+          ""
+        ]
+      },
+      "observations": 128,
+      "fitting_sha256": "f782cf5c2054a68c44a299021ee94b845599819dbb0fb0f634176834975207ed",
+      "quartile_map_integrals_km3": [
+        331.5121426166129,
+        448.08831120296355,
+        639.0732742124513
+      ],
+      "relative_refinement": [
+        9.580726567638968e-06,
+        2.7544071081126295e-05,
+        2.7279125897646628e-05
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "s2-rudkino-and-monticchio",
+      "omitted": [],
+      "readings": {
+        "S2-Russia17": [
+          "measurement",
+          "3",
+          ""
+        ],
+        "T1-LGdM": [
+          "measurement",
+          "15",
+          ""
+        ]
+      },
+      "observations": 128,
+      "fitting_sha256": "36e9c87576691e3a34baa8ea23de38656952ae92f217b926ee0464b5303e79fb",
+      "quartile_map_integrals_km3": [
+        323.2342306548189,
+        433.72145602234065,
+        619.4979898199417
+      ],
+      "relative_refinement": [
+        2.3646493533797767e-05,
+        8.4873721379294e-06,
+        6.4024302299251e-05
+      ],
+      "quadrature_passed": true
+    }
+  ]
+}

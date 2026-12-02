@@ -1,0 +1,172 @@
+{
+  "case": "laacher-see",
+  "principal_input_sha256": "e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22",
+  "engine_sha256": "0489b534adc883bbdb6fc9969de583d61b1abb3dc8b0ab3ec9e153929d256d98",
+  "source_sha256": "304cfddc5cdf5dd3deea2a4f855a4838529c704a64f206dc36f210fda2614ad0",
+  "probabilities": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "definition": "Native full-field quadrature on Earth. Every alternative uses the same eruption source geometry.",
+  "scenarios": [
+    {
+      "scenario": "principal",
+      "omitted": [],
+      "readings": {},
+      "observations": 136,
+      "fitting_sha256": "e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22",
+      "quartile_map_integrals_km3": [
+        14.085842887213829,
+        19.86317488961812,
+        28.70137043574335
+      ],
+      "relative_refinement": [
+        7.357543818932129e-06,
+        8.88764593031865e-06,
+        5.0550750582685264e-06
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "omit-hamelsee",
+      "omitted": [
+        "LST-476"
+      ],
+      "readings": {},
+      "observations": 135,
+      "fitting_sha256": "7131114ee65995af1ef1822b012bcc7e93c58fd95e55db9f871c51a08e843509",
+      "quartile_map_integrals_km3": [
+        14.829485166481359,
+        20.77141881596362,
+        29.792645943239815
+      ],
+      "relative_refinement": [
+        3.365883920903473e-06,
+        1.2964891772755235e-06,
+        4.7870892817815826e-06
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "omit-recurring-eifel-range",
+      "omitted": [
+        "LST-505",
+        "LST-514",
+        "LST-524",
+        "LST-526",
+        "LST-539",
+        "LST-541",
+        "LST-554"
+      ],
+      "readings": {},
+      "observations": 129,
+      "fitting_sha256": "f71dcc1aca671587fb6d7197b9cccef29a8118b5d82f227cfe80ec470ef83989",
+      "quartile_map_integrals_km3": [
+        14.0550087883554,
+        19.87832909734358,
+        28.76531060368444
+      ],
+      "relative_refinement": [
+        1.5594898597445058e-06,
+        1.6099720195362905e-06,
+        6.953443200042109e-06
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "omit-separated-primary-beds",
+      "omitted": [
+        "LST-280",
+        "LST-327",
+        "LST-503"
+      ],
+      "readings": {},
+      "observations": 133,
+      "fitting_sha256": "774569db04924224a10e997864d33829914d606d5b241b6242da19718ce7cf6f",
+      "quartile_map_integrals_km3": [
+        14.590915016652657,
+        20.628443140036374,
+        29.846249396123916
+      ],
+      "relative_refinement": [
+        3.6016301922422974e-06,
+        7.709454963264938e-06,
+        1.1205270181115076e-05
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "netzen-catalogue-cap",
+      "omitted": [],
+      "readings": {
+        "LST-196": [
+          "upper_limit",
+          "1",
+          ""
+        ]
+      },
+      "observations": 137,
+      "fitting_sha256": "e7157043adfd28667a064266f1fd37d28294ba4320472ad464ad5d8316e2cf53",
+      "quartile_map_integrals_km3": [
+        14.032871105854348,
+        19.78957853086116,
+        28.59524338808434
+      ],
+      "relative_refinement": [
+        2.591283146660295e-06,
+        1.929932526758751e-06,
+        2.189586763955244e-06
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "netzen-all-three-silt-beds",
+      "omitted": [],
+      "readings": {
+        "LST-196": [
+          "measurement",
+          "2.5",
+          ""
+        ]
+      },
+      "observations": 137,
+      "fitting_sha256": "90916d3d4ac702043b8cd9180be1ca8264209dc9c0c7fb47d2d2a0ffc02d8ebf",
+      "quartile_map_integrals_km3": [
+        14.089086604914824,
+        19.867404123924935,
+        28.707464964719996
+      ],
+      "relative_refinement": [
+        4.825052605316209e-06,
+        7.251342945331784e-06,
+        9.026422220918855e-06
+      ],
+      "quadrature_passed": true
+    },
+    {
+      "scenario": "one-shelter-at-regional-coordinate",
+      "omitted": [],
+      "readings": {
+        "LST-483": [
+          "interval",
+          "10",
+          "20"
+        ]
+      },
+      "observations": 137,
+      "fitting_sha256": "5fb36b67863af3e9c1a8616d726a9569c0cd58c39b9c8704091fe205e1aab1de",
+      "quartile_map_integrals_km3": [
+        14.103146997456324,
+        19.874423657406872,
+        28.70066879421031
+      ],
+      "relative_refinement": [
+        1.7133241535531113e-06,
+        4.073791065473101e-06,
+        7.57025361862321e-06
+      ],
+      "quadrature_passed": true
+    }
+  ]
+}

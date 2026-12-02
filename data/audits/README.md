@@ -17,3 +17,5 @@ When a survey appears to publish its site data only on a map, document the searc
 The original eruption CSVs retain supplied flags. Aso-4 and B-Tm now have separately named reviewed inputs. Mazama uses its source-qualified selection; Tambora retains its supplied flags. An audit records evidence and unresolved qualifications. It does not imply that modeling removes preservation or measurement uncertainty.
 
 Source locations reflect their acquisition history: the supplied YTT workbook remains with its audit, while the downloaded Minoan workbook is under [sources/](../sources/README.md). Accepted model inputs are listed separately in [eruptions/](../eruptions/README.md).
+
+The Laacher See audit traces 643 localities to 136 accepted records. The Campanian Ignimbrite audit reconciles the unimodal and phase-resolved thickness tables with field sections and independent cores. [Laacher See](Laacher-See/README.md) · [Campanian Ignimbrite](Campanian-Ignimbrite/README.md)
