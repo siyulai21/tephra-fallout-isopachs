@@ -2,6 +2,8 @@
 
 The VEI 4 Bunmei eruption opened flank vents on Sakurajima. The P3 pumice-fall sections extend northeast onto Kyushu. The 113 observations include 104 measurements, one reported minimum, five ranges and three upper limits. The incomplete 250 cm section enters at its reported minimum. Northern proximal deposits locally include density-current interbeds, and the northern Kagoshima Bay core supplies a single 8 cm marine thickness. The directional estimate is 0.821 km³. Omitting the marine core gives 0.832 km³, while omitting mapped northern-ridge literature stations gives 1.045 km³. [Source audit](../../data/audits/Sakurajima-historical/README.md) · [Observation atlas](observations/README.md) · [Registered fitting data](../../data/eruptions/Sakurajima_Bunmei_fit.csv)
 
+Nishihara et al. report 0.53 km³ from the mapped pumice isopachs. That published comparison uses a different spatial reconstruction. [Field study, Table 3](https://doi.org/10.3389/feart.2022.988373)
+
 ## Volumes and geographic prediction
 
 Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.

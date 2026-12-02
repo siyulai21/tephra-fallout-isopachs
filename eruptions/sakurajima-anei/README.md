@@ -2,6 +2,8 @@
 
 The VEI 4 eruption began on 8 November 1779. Pumice-fall sections near Sakurajima define an easterly lobe. Five contemporary ash depths extend the quantitative field from Shikoku to central Honshu, including 0.4 mm at Akechi and about 6 mm at Tatsunokuchi. The input combines 72 point thicknesses and two local ranges. A 4 cm marine horizon has a less secure age assignment. The directional median-map integral is 17.5 km³ with the historical depths. Omitting those ten readings gives 0.182 km³. Treating them as upper limits gives 0.177 km³. [Source audit](../../data/audits/Sakurajima-historical/README.md) · [Observation atlas](observations/README.md) · [Registered fitting data](../../data/eruptions/Sakurajima_Anei.csv)
 
+Nishihara et al. report 0.22 km³ from the mapped pumice isopachs. That published comparison uses a different spatial reconstruction. [Field study, Table 3](https://doi.org/10.3389/feart.2022.988373)
+
 ## Volumes and geographic prediction
 
 Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
