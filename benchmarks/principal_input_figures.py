@@ -388,7 +388,11 @@ def figure(path, title, subtitle, bounds, vent, xy, rows, norm, kinds, *, boxes=
     size = (10.7, 11.2) if regional and bounds[3]-bounds[1] > bounds[2]-bounds[0] else (11.6, 8)
     fig = plt.figure(figsize=size if overview else (15, 9.5), facecolor="white", dpi=160)
     try:
-        fig.text(.073, .946, title, fontsize=21, weight="bold", color=INK)
+        heading = fig.text(.073, .946, title, fontsize=21, weight="bold", color=INK)
+        available = .90 * fig.bbox.width
+        width = heading.get_window_extent(fig.canvas.get_renderer()).width
+        if width > available:
+            heading.set_fontsize(heading.get_fontsize() * available / width)
         fig.text(.074, .902, subtitle, fontsize=11, color=MUTED)
         frame = [.095, .232, .81, .622] if overview else [.073, .323, .423, .544]
         if regional:

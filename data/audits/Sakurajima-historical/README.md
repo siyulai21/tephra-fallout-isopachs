@@ -43,4 +43,19 @@ In the 200 m deep Kg1 core, Kuwae et al. distinguish the target tephras from rew
 
 Tsukui traced the 8–9 November 1779 ashfall across Japan. Five separate Kyushu readings and five distal measurements enter the An-ei input. We use the article's historical-unit convention (1 bu ≈ 3 mm). At Akechi the source gave a volume per unit area, which Tsukui converted to 0.4 mm. Some accounts give depths substantially greater than later field sections. The eruption affected an extensive area, while representative settlement positions and the historical observer's surface are less precise than modern outcrop measurements. The record at Ishinomaki, about 1,240 km away, documents ash without a measured depth. Official replies from Tsuruoka and Sakata give no recognition threshold. Occurrence and non-recognition have no thickness likelihood. [All 42 documentary records](anei/historical-records.csv) · [Tsukui's Japanese text and appendix](https://www.jstage.jst.go.jp/article/kazan/56/2-3/56_KJ00007331765/_article/-char/en) · [Historical place-name gazetteer](https://geoshape.ex.nii.ac.jp/nrct/)
 
+## Sensitivity to deposit interpretation
+
+These refits use the principal directional model. Two independently scrambled whole-Earth integrations evaluate the median thickness in each scenario. Full precision, refinement histories, numerical flags and predictions at every original site accompany the estimates.
+
+| Assumption | Bunmei (km³) | An-ei (km³) |
+|---|---:|---:|
+| Principal observations | 0.822 | 17.55 |
+| Omit Kg1 | 0.832 | 18.43 |
+| Treat the marine bed thickness as a ceiling | 0.823 | 16.80 |
+| Omit mapped proximal northern-ridge literature stations | 1.045 | — |
+| Omit the ten documentary thicknesses | — | 0.182 |
+| Use the ten documentary readings as ceilings | — | 0.177 |
+
+The historical reports control the An-ei distal continuation. Each is a local observation at a named settlement, often on an unspecified surface. Only five measurements constrain the long northeastern extension beyond Kyushu. Much of the area integrated at low thickness lies between, across, or beyond those locations. In Bunmei the northern-ridge interpretation has a larger effect than the marine-bed interpretation. The ridge deletion uses a geographic box covering all mapped literature stations from 130.63–130.70° E and 31.5925–31.625° N. These alternatives quantify dependence on the assumptions and do not estimate their probabilities. The principal plates use the separately refined map integration. [Bunmei refinements](bunmei/sensitivity.json) · [An-ei refinements](anei/sensitivity.json) · [Bunmei site predictions](bunmei/sensitivity-sites.csv) · [An-ei site predictions](anei/sensitivity-sites.csv)
+
 Replay the tables with `python -m benchmarks.sakurajima_historical --verify`. Replay the independent position checks with `python -m benchmarks.sakurajima_map_registration` in an environment containing PyMuPDF. [Bunmei atlas](../../../eruptions/sakurajima-bunmei/observations/README.md) · [An-ei atlas](../../../eruptions/sakurajima-anei/observations/README.md)

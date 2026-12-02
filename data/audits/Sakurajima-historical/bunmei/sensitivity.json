@@ -1,0 +1,86 @@
+[
+  {
+    "scenario": "principal",
+    "source_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+    "scenario_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+    "sites": 113,
+    "posterior_checks_passed": true,
+    "integral": [
+      {
+        "points_per_scramble": 4096,
+        "km3": [
+          0.8251483021305921,
+          0.8179635084980785
+        ],
+        "half_grid_km3": [
+          0.8234241235883812,
+          0.8159959195291303
+        ],
+        "relative_change": 0.008745349629937347
+      }
+    ]
+  },
+  {
+    "scenario": "omit-core",
+    "source_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+    "scenario_sha256": "36c1c721d5ee7a94123b57f4ae836e0394e6b5ee3203aa8e656c79da5b3eb275",
+    "sites": 112,
+    "posterior_checks_passed": true,
+    "integral": [
+      {
+        "points_per_scramble": 4096,
+        "km3": [
+          0.8361581650842963,
+          0.8283035388939816
+        ],
+        "half_grid_km3": [
+          0.833822543988866,
+          0.8272377763760537
+        ],
+        "relative_change": 0.00943803774102002
+      }
+    ]
+  },
+  {
+    "scenario": "core-as-ceiling",
+    "source_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+    "scenario_sha256": "5c2646efb582f930e0b431a51853cf751a110396888c36646796340fa9cc9ea7",
+    "sites": 113,
+    "posterior_checks_passed": true,
+    "integral": [
+      {
+        "points_per_scramble": 4096,
+        "km3": [
+          0.8260855168504195,
+          0.8189760668129897
+        ],
+        "half_grid_km3": [
+          0.8246060901341906,
+          0.8167006213131345
+        ],
+        "relative_change": 0.008643384670861587
+      }
+    ]
+  },
+  {
+    "scenario": "omit-northern-ridge",
+    "source_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+    "scenario_sha256": "4e596ddbf34b13a77f42dd908dc97b3085f0b7c007abd5e49145a516e66f6899",
+    "sites": 97,
+    "posterior_checks_passed": true,
+    "integral": [
+      {
+        "points_per_scramble": 4096,
+        "km3": [
+          1.0463579074230904,
+          1.042752649521908
+        ],
+        "half_grid_km3": [
+          1.0480742350325325,
+          1.0333634804688938
+        ],
+        "relative_change": 0.0036727790293646922
+      }
+    ]
+  }
+]

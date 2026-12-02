@@ -11,3 +11,5 @@
 - The [supplied YTT workbook](../audits/YTT/YTT_thickness_audit.xlsx) records the first review. The [second field audit](../audits/YTT/second-review/README.md) reconciles those records with additional primary sources.
 
 Source bytes and checksums are preserved. Derived selections live under `audits/`; accepted model CSVs live under `eruptions/`. A source file is not automatically an accepted training dataset. Follow its audit before using it.
+
+[Sakurajima Bunmei and An-ei](sakurajima-historical/README.md) includes the original mapped field supplements, preserved vector positions and the published outcrop, marine-core and documentary readings.
