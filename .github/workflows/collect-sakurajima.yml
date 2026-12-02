@@ -1,0 +1,52 @@
+name: Collect Sakurajima posterior packets
+on:
+  push:
+    branches: [codex/collect-historical-sakurajima]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.read.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - id: read
+        run: echo "matrix=$(jq -c . .github/sakurajima-collection.json)" >> "$GITHUB_OUTPUT"
+  collect:
+    needs: inventory
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.inventory.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: packet
+      - name: Preserve the exact artifact with its checksum
+        env:
+          ARTIFACT: ${{ matrix.artifact }}
+          RUN: ${{ matrix.run }}
+        run: |
+          set -euo pipefail
+          branch="refs/heads/codex/sakurajima-packet-$RUN-$ARTIFACT"
+          if git ls-remote --exit-code origin "$branch" > /dev/null; then exit 0; fi
+          mkdir receipt
+          tar czf /tmp/packet.tgz -C packet .
+          (cd /tmp && sha256sum packet.tgz) > receipt/archive.sha256
+          split -b 48M -d /tmp/packet.tgz receipt/part-
+          git add -f --sparse receipt
+          tree=$(git write-tree --prefix=receipt/)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" -m "Preserve $ARTIFACT from Actions run $RUN [skip ci]")
+          git push origin "$commit:$branch"
