@@ -81,11 +81,12 @@ def test_event_likelihoods_and_positive_tail_inverse():
     )
 
 
-def test_four_kind_identity_draws_and_integral(tmp_path):
+@pytest.mark.parametrize("continuation", ["original", "upwind-continuation"])
+def test_four_kind_identity_draws_and_integral(tmp_path, continuation):
     d = four_kinds()
     second = replace(d, reported_minimum=np.zeros(len(d.xy), bool))
-    a, _, ev, _ = fit(d, 0.0, bound_power=7)
-    b, _, ev2, _ = fit(second, 0.0, bound_power=7)
+    a, _, ev, _ = fit(d, 0.0, bound_power=7, continuation=continuation)
+    b, _, ev2, _ = fit(second, 0.0, bound_power=7, continuation=continuation)
     xy = np.vstack(([0.0, 0.0], d.xy[:4]))
     np.testing.assert_array_equal(ev["log_score"], ev2["log_score"])
     np.testing.assert_array_equal(a.draws(xy), b.draws(xy))
@@ -96,6 +97,19 @@ def test_four_kind_identity_draws_and_integral(tmp_path):
     path = tmp_path / "posterior.npz"
     write(path, a, meta)
     np.testing.assert_allclose(MapView(read(path, meta), 0.0).central(xy), q[1] / np.log(10.0))
+    # The public map renderer must open both model editions and verify the
+    # agreement between the signed report and the posterior it draws.
+    import json
+    from src.empirical_isopach.visualization.deposit_field import digest, open_field
+    from src.empirical_isopach.models.wrapped_angular.packet import FAMILY, protocol
+    report = {"input_sha256": "same", "protocol": protocol(continuation),
+              "artifacts_sha256": {"posterior.npz": digest(path)}}
+    (tmp_path / "report.json").write_text(json.dumps(report))
+    view, _, _ = open_field(tmp_path, FAMILY, d, meta)
+    np.testing.assert_allclose(view.central(xy), q[1] / np.log(10.0))
+    (tmp_path / "report.json").write_text(json.dumps({**report, "protocol": "different"}))
+    with pytest.raises(ValueError, match="protocol"):
+        open_field(tmp_path, FAMILY, d, meta)
     with pytest.raises(ValueError, match="edition"):
         read(path, {**meta, "input_sha256": "different"})
     rules = ((12, 12, 0.5), (14, 16, 0.25))

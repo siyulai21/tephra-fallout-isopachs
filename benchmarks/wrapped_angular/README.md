@@ -44,3 +44,42 @@ python -m benchmarks.wrapped_angular.ytt_controls_map --work WORK --family neste
 python -m benchmarks.wrapped_angular.ytt_controls_map --work WORK --family spherical-mixture
 python -m benchmarks.wrapped_angular.ytt_controls_map --work WORK
 ```
+
+## Replaying the source-continuation comparison
+
+Use the registered rows for twelve eruptions and the signed 0.1 cm Lake Malawi edition in the study for YTT. Reuse the native packets for the four targeted or re-audited fits. The study command independently fits each other eruption and each buffered training fold. The map windows and levels come from the preceding publication.
+
+```sh
+work=/tmp/wrapped-source-replay
+study=comparisons/wrapped-angular-covariance/source-continuation
+for case in aso-4 b-tm campanian-ignimbrite ilopango-tbj laacher-see mazama minoan pinatubo-1991-layer-c sakurajima-anei sakurajima-bunmei sakurajima-satsuma tambora ytt; do
+  python -m benchmarks.wrapped_angular.source_continuation "$case" original --output "$work"
+  case "$case" in
+    pinatubo-1991-layer-c|sakurajima-bunmei|sakurajima-anei|ytt)
+      python -m benchmarks.wrapped_angular.source_continuation "$case" upwind-continuation --output "$work" --native "eruptions/$case/results/wrapped-source-continuation" ;;
+    *)
+      python -m benchmarks.wrapped_angular.source_continuation "$case" upwind-continuation --output "$work" ;;
+  esac
+done
+python -m benchmarks.wrapped_angular.continuation_scores --work "$work" --output "$work/evaluation"
+python -m benchmarks.wrapped_angular.continuation_atlas --work "$work" --output "$work/maps" --pdf "$work/thirteen-eruptions.pdf"
+python -m benchmarks.wrapped_angular.continuation_detail --work "$work" --output "$work/target-contours.png"
+python -m benchmarks.wrapped_angular.known --continuation upwind-continuation --output "$work/known-volume.csv"
+python -m benchmarks.wrapped_angular.continuation_numerics --output "$work/fold-numerics.csv"
+python -m benchmarks.wrapped_angular.verify_continuation
+```
+
+The four recent directional, spherical and nested controls are read from Git revision `de84842fbcd3ba473407c97f0c151c9409557097`. Fetch that revision first in a shallow clone. The unchanged eight surveys reuse the signed historical event scores. To reproduce the five-family comparison on the earlier 2 cm Malawi edition, export its 109-row file and refit the revised wrapped model on its four geographic deletions.
+
+```sh
+git show f4168ee6271659e5e0d8ee8651addf54fbabfe0a:data/eruptions/YTT_second_review_minimum_fit.csv > "$work/ytt-malawi-2cm.csv"
+python -m benchmarks.wrapped_angular.continuation_scores --preceding-ytt "$work/ytt-malawi-2cm.csv" --output "$work/evaluation"
+```
+
+For a fresh native packet, run the public command with a registered case or the signed study input. It writes the posterior, held-out site forecasts, contour decisions, whole-Earth integrals and thickness–√area curves together.
+
+```sh
+tephra-isopachs global sakurajima-anei --geometry wrapped-angular-covariance --wrapped-continuation upwind-continuation --output "$work/anei-native"
+tephra-isopachs global "$study/inputs/YTT_second_review_minimum_fit.csv" --geometry wrapped-angular-covariance --wrapped-continuation upwind-continuation --output "$work/ytt-native"
+python -m benchmarks.wrapped_angular.continuation_sections sakurajima-anei --label revised --posterior "$work/anei-native/posterior.npz" --output "$work/anei-sections.csv"
+```

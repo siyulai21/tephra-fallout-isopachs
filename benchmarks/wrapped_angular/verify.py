@@ -18,8 +18,11 @@ ROOT = Path("comparisons/wrapped-angular-covariance")
 
 
 def publication_engines():
-    predecessor = Path(__file__).resolve().parents[2] / "archive/2026-11-28-wrapped-volume-update/report.py"
-    return {engine_sha256(), engine_sha256(original_report=predecessor)}
+    # Signed original engines at the #69 and #77 publication revisions. These
+    # hashes identify historical calculations independently of the current code.
+    return {engine_sha256(),
+            "1107cb4239c1cda825a0913fff08f6575666a0594dca1e836a7654b551ac8fbb",
+            "0489b534adc883bbdb6fc9969de583d61b1abb3dc8b0ab3ec9e153929d256d98"}
 
 
 def verify(record, peers=None):
@@ -108,6 +111,8 @@ def main():
                 from benchmarks.wrapped_angular.current_validation import verify_current_controls
                 verify_current_controls(rec, update)
             verify_volumes(rec)
+    from benchmarks.wrapped_angular.verify_continuation import verify as verify_continuation
+    verify_continuation(args.case)
 
 
 if __name__ == "__main__":

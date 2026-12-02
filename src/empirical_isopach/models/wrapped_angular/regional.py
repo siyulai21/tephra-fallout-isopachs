@@ -10,7 +10,7 @@ from src.probabilistic_isopach.global_volume import EarthDomain
 from ...core.likelihood import normal_log_event
 from ..directional.multiscale.posterior import Marginals
 from .conditioning import BedConditioner, correction
-from .geometry import SCALES, NOISES, LOGPRIOR, transported_mean, local_kernel, basis
+from .geometry import SCALES, NOISES, LOGPRIOR, Continuation, transported_mean, local_kernel, basis
 
 GEOMETRIES = ((1.0, 1.0), (1.0, 2.0), (2.0, 1.0), (2.0, 2.0))
 ARCHIVES = ((0.0, 1.0, 0.5), (0.5, 3.0, 1 / 6), (0.5, 30.0, 1 / 6), (0.5, 300.0, 1 / 6))
@@ -51,7 +51,7 @@ def screen(data, mean, gram, noise):
 
 
 class SourceField:
-    def __init__(self, data, latitude, covariance):
+    def __init__(self, data, latitude, covariance, continuation):
         self.data = data.canonical()
         d = self.data
         self.axis = EarthDomain.wgs84(latitude).axis_scale
@@ -60,9 +60,9 @@ class SourceField:
         groups = []
         proposals = []
         for scale in SCALES:
-            mean = transported_mean(d.xy, self.axis, scale)
+            mean = transported_mean(d.xy, self.axis, scale, continuation)
             for amplitude, power in GEOMETRIES:
-                b = basis(d.xy, self.axis, scale, amplitude, power, covariance)
+                b = basis(d.xy, self.axis, scale, amplitude, power, covariance, continuation)
                 signal = b @ b.T
                 for n in NOISES:
                     for fraction, length, prior in ARCHIVES:
@@ -123,10 +123,11 @@ class Posterior:
     weights: np.ndarray
     detail: dict
     covariance: str
+    continuation: Continuation = Continuation()
 
     @classmethod
-    def fit(cls, data, latitude, power=12, covariance="wrapped"):
-        source = SourceField(data, latitude, covariance)
+    def fit(cls, data, latitude, power=12, covariance="wrapped", continuation=Continuation()):
+        source = SourceField(data, latitude, covariance, continuation)
         populations = []
         receipts = []
         seeds = (176989, 817849) if data.censored.any() else (176989,)
@@ -146,6 +147,7 @@ class Posterior:
             weights,
             dict(**source.detail, corrections=receipts),
             covariance,
+            continuation,
         )
         obj._prepare()
         return obj
@@ -174,10 +176,10 @@ class Posterior:
         for gid, (ix, j, chol, alpha, beta, cov) in self.geometry.items():
             g = self.groups[gid]
             if g.scale not in means:
-                means[g.scale] = transported_mean(xy, self.axis, g.scale)
+                means[g.scale] = transported_mean(xy, self.axis, g.scale, self.continuation)
             key = (g.scale, g.amplitude, g.power)
             if key not in bases:
-                bases[key] = basis(xy, self.axis, *key, self.covariance)
+                bases[key] = basis(xy, self.axis, *key, self.covariance, self.continuation)
             b = bases[key]
             if not noise or not g.fraction:
                 mus[ix] = means[g.scale][j] + beta @ b.T

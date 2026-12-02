@@ -1,6 +1,6 @@
 # Wrapped angular covariance
 
-[Three-scale isopach atlas](maps/nine-eruptions.pdf) · [Four global volume estimates and thickness–√area plots](global-volumes/README.md) · [Geographic prediction and limitations](evidence.md) · [Historical Sakurajima field evidence](historical-sakurajima.md) · [Laacher See and Campanian Ignimbrite field checks](european-airfall/README.md)
+[Source continuation across thirteen eruptions](source-continuation/README.md) · [Three-scale isopach atlas](maps/nine-eruptions.pdf) · [Four global volume estimates and thickness–√area plots](global-volumes/README.md) · [Geographic prediction and limitations](evidence.md) · [Historical Sakurajima field evidence](historical-sakurajima.md) · [Laacher See and Campanian Ignimbrite field checks](european-airfall/README.md)
 
 | Eruption | Localities | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|

@@ -21,10 +21,12 @@ def compare(argv=None):
     parser.add_argument("--global-geometry", choices=("displaced", "source-fans", "source-envelope"), help="Override the catalogued spherical-mixture geometry; source-envelope remains experimental")
     parser.add_argument("--archives", type=Path, help="Audited archive inspections and named visibility sensitivities")
     parser.add_argument("--source-geometry", type=Path, help="Phase-specific WGS84 source-evidence GeoJSON for wrapped angular covariance")
+    parser.add_argument("--wrapped-continuation", choices=("original", "sampling-gap", "upwind-continuation"),
+                        help="Wrapped regional/source continuation used for fitting, prediction and integration")
     args = parser.parse_args(argv)
     path = model_input(resolve_dataset(args.csv), args.output)
-    if args.regional_only and args.source_geometry:
-        parser.error("--source-geometry requires a wrapped angular covariance fit")
+    if args.regional_only and (args.source_geometry or args.wrapped_continuation):
+        parser.error("Wrapped continuation and source geometry require a wrapped angular covariance fit")
     if args.regional_only and args.archives:
         parser.error("Archive continuation requires a full comparison or directional run")
     compare_dataset(path, args.output, name=args.name,
@@ -39,7 +41,7 @@ def compare(argv=None):
         whole_area_dataset(path, args.output/"nested-whole-area", name=args.name, archives=args.archives)
         nested_dataset(path, args.output/"nested-isopachs", name=args.name, archives=args.archives)
         wrapped_with_volumes(path, args.output/"wrapped-angular-covariance", name=args.name,
-                             archives=args.archives, source_geometry=args.source_geometry)
+                             archives=args.archives, source_geometry=args.source_geometry, continuation=args.wrapped_continuation or "original")
         review_continuations(path, args.output)
         from .core.audit import audited_data
         from .visualization.deposit import align_near_views
@@ -66,13 +68,15 @@ def global_analysis(argv=None):
     parser.add_argument("--geometry", choices=("directional", "wrapped-angular-covariance", "nested-isopachs", "nested-reach", "nested-whole-area", "displaced", "source-fans", "source-envelope"), help="Select a complete-deposit method or a spherical mixture geometry")
     parser.add_argument("--archives", type=Path, help="Audited archive inventory for conditional global predictions")
     parser.add_argument("--source-geometry", type=Path, help="Phase-specific WGS84 source-evidence GeoJSON for wrapped angular covariance")
+    parser.add_argument("--wrapped-continuation", choices=("original", "sampling-gap", "upwind-continuation"),
+                        help="Wrapped regional/source continuation used for fitting, prediction and integration")
     args = parser.parse_args(argv)
     path = model_input(resolve_dataset(args.csv), args.output)
-    if args.source_geometry and args.geometry != "wrapped-angular-covariance":
-        parser.error("--source-geometry requires --geometry wrapped-angular-covariance")
+    if (args.source_geometry or args.wrapped_continuation) and args.geometry != "wrapped-angular-covariance":
+        parser.error("Wrapped continuation and source geometry require --geometry wrapped-angular-covariance")
     if args.geometry == "wrapped-angular-covariance":
         return wrapped_with_volumes(path, args.output, name=args.name, resume=args.resume,
-                                    archives=args.archives, source_geometry=args.source_geometry)
+                                    archives=args.archives, source_geometry=args.source_geometry, continuation=args.wrapped_continuation or "original")
     if args.geometry == "nested-whole-area":
         return whole_area_dataset(path, args.output, name=args.name, resume=args.resume, archives=args.archives)
     if args.geometry == "nested-reach":

@@ -52,6 +52,10 @@ def prepare(path, meta, data):
     result = dict(event=p["event"], target_phase=p["target_phase"], source=p["source"],
                   basis=basis, vent_lonlat=list(meta["vent_lonlat"]), input_sha256=meta["input_sha256"],
                   source_sha256=sha256(path.read_bytes()).hexdigest())
+    if "source_role" in p:
+        if p["source_role"] != "outlet-locations" or basis != "event-envelope":
+            raise ValueError("outlet-locations requires an event-envelope enclosing mapped outlets")
+        result["source_role"] = p["source_role"]
     if basis == "unresolved":
         if feature.get("geometry") is not None:
             raise ValueError("An unresolved source must have null geometry")

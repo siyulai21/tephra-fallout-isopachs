@@ -4,6 +4,8 @@ The November 2026 field audit accepts **109 observations** from 257 reviewed sit
 
 The new input includes at least 250 cm of fall at Haranggaol, new southern marine cores and site-specific archive bounds. The due-north sector still has no quantitative locality. The input audit gives the geographic effects of omitting or weakening the more conditional readings. [Field ledger](../../data/audits/YTT/second-review/sites.csv) · [Geographic coverage](../../data/audits/YTT/second-review/sensitivity-coverage.csv)
 
+[Revised wrapped contours at three scales](../../comparisons/wrapped-angular-covariance/source-continuation/maps/ytt.png) · [Source-continuation fit and four volume estimates](results/wrapped-source-continuation/README.md) · [Matched geographic tests](../../comparisons/wrapped-angular-covariance/source-continuation/README.md)
+
 ## Wrapped angular covariance on 109 localities
 
 The integrated median map gives **1,630 km³**. The source-local excess contributes 4.26 km³. Using regional contours from 2 to 22.6 cm gives **1,511 km³** with the segmented exponential, **2,229 km³** with the power law and **1,558 km³** with Weibull. The central 95% interval of integrated whole-deposit draws is **1,202–6,764 km³**. No quantitative station occupies the due-north sector. The 39 inspected piston-core negatives lack a site-specific thickness threshold and remain qualitative evidence.
