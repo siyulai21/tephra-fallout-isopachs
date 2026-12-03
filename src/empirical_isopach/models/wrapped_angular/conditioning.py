@@ -5,7 +5,7 @@ from scipy.linalg import solve_triangular
 from scipy.special import log_ndtr, ndtri, ndtri_exp, logsumexp
 from scipy.stats import qmc
 from ...core.likelihood import normal_log_event, censored_terms
-from ..directional.multiscale.conditioning import condition
+from ...core.conditioning import condition
 
 
 def single_event(design, offset, data, noise):

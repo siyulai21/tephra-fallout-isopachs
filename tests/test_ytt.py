@@ -7,7 +7,7 @@ import shutil
 import pytest
 
 from benchmarks.ytt import verify_inputs
-from src.probabilistic_isopach.catalog import dataset_record, resolve_dataset
+from src.empirical_isopach.core.catalog import dataset_record, resolve_dataset
 
 
 ROOT = Path(__file__).resolve().parents[1]

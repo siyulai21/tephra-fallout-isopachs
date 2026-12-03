@@ -1,4 +1,5 @@
-"""Read principal posterior packets and sample their median thickness over the WGS84 Earth."""
+"""The wrapped median evaluated on a portable equal-area polar grid."""
+
 from dataclasses import dataclass
 from hashlib import sha256
 import json
@@ -7,15 +8,8 @@ from pathlib import Path
 import numpy as np
 from scipy.interpolate import RegularGridInterpolator
 
-from src.probabilistic_isopach.global_volume import EarthDomain
+from ..core.earth import EarthDomain
 
-
-FAMILIES = {
-    "directional": "Directional ensemble",
-    "spherical-mixture": "Spherical mixture",
-    "nested-isopachs": "Bayesian nested corridors",
-    "wrapped-angular-covariance": "Wrapped angular covariance",
-}
 FIRST_CM = 0.5
 
 
@@ -23,122 +17,24 @@ def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
 
 
-def parent_view(folder, family, data, meta):
-    """Return the published median evaluator, support model and source identities."""
+def open_field(folder, meta):
+    """Verify the input, posterior bytes and protocol before evaluating a fit."""
+    from ..models.wrapped_angular.packet import MapView, protocol, read
+
     folder = Path(folder)
-    if family == "directional":
-        from ..models.directional.azimuth.primary import read_field
-        from ..models.directional.ensemble.maps import MapView
-        paths = ["azimuth/report.json", "azimuth/fields.npz"]
-    elif family == "spherical-mixture":
-        from ..models.mass_mixture.bearings.field import PROTOCOL
-        from ..models.mass_mixture.bearings.maps import BearingView
-        paths = ["report.json", "posterior.npz"]
-    elif family == "nested-isopachs":
-        from ..models.nested.reach import ReachDraws, PROTOCOL
-        from ..models.nested.report import MapView
-        paths = ["report.json", "full.npz"]
-    else:
-        raise ValueError(f"Unknown global family {family}")
-    report = json.loads((folder/paths[0]).read_text())
-    identity = {path:digest(folder/path) for path in paths}
-    source = report.get("input", report)
-    if source["input_sha256"] != meta["input_sha256"]:
-        raise ValueError(f"Accepted data differ from the {family} fit")
-    lat = meta["vent_lonlat"][1]
-    if family == "directional":
-        if report["protocol"] != "uncertain-azimuth-v1":
-            raise ValueError("Expected the quantitative uncertain-azimuth field")
-        model = read_field(folder/"azimuth", data, report)
-        packet = folder/"azimuth/interpolation-mesh.npz"
-        if not packet.is_file() and not (folder/"multiscale/report.json").is_file():
-            packet=folder/"median-grid.npz"
-        if packet.is_file():
-            restore_directional_mesh(packet,model,meta["input_sha256"],identity["azimuth/fields.npz"])
-        view = MapView(model, lat)
-    elif family == "spherical-mixture":
-        if report["protocol"] != PROTOCOL or identity[paths[1]] != report["fits"]["baseline"]["posterior_sha256"]:
-            raise ValueError("Expected the principal bearing-conditioned posterior")
-        with np.load(folder/paths[1]) as packet:
-            view = BearingView(dict(packet), data, lat, report["bearing"]["map_draw_check"]["draws_per_chain"])
-        model = None
-    else:
-        if report["protocol"] != PROTOCOL or identity[paths[1]] != report["full_packet_sha256"]:
-            raise ValueError("Expected the principal nested corridor posterior")
-        model = ReachDraws.load(folder/paths[1])
-        view = MapView(model.reduced(report["quadrature"][-1]["draws"]))
-    return view, model, identity
-
-
-def review_path(folder, family):
-    smooth = Path(folder)/"multiscale/report.json"
-    if family == "directional" and smooth.is_file():
-        return smooth
-    footprints = Path(folder)/"footprints/report.json"
-    if family == "nested-isopachs" and footprints.is_file():
-        return footprints
-    return Path(folder)/"extent/report.json"
-
-
-def display_name(family, sources):
-    if "multiscale/report.json" in sources:
-        return "Multiscale directional ensemble"
-    return "Bayesian nested footprints" if "footprints/report.json" in sources else FAMILIES[family]
-
-
-def open_field(folder, family, data, meta, *, review=None):
-    """Prefer the current complete-deposit model when a reviewed continuation exists."""
-    path = Path(review) if review is not None else review_path(folder,family)
-    if family == "wrapped-angular-covariance":
-        from ..models.wrapped_angular.packet import MapView, protocol, read
-        folder = Path(folder)
-        report = json.loads((folder/"report.json").read_text())
-        packet = folder/"posterior.npz"
-        if (report["input_sha256"] != meta["input_sha256"]
-                or digest(packet) != report["artifacts_sha256"]["posterior.npz"]):
-            raise ValueError("Wrapped angular posterior and observation identities differ")
-        posterior = read(packet, meta)
-        if report["protocol"] != protocol(posterior.regional.continuation.mode):
-            raise ValueError("Wrapped angular report and posterior protocols differ")
-        view = MapView(posterior, meta["vent_lonlat"][1])
-        return view, view, {"report.json":digest(folder/"report.json"), "posterior.npz":digest(packet)}
-
-    if family == "directional" and path.parent.name == "multiscale" and path.is_file():
-        from ..models.directional.multiscale.geometry import SCHEMA, LEGACY_SCHEMA
-        from ..models.directional.multiscale.posterior import DirectionalField
-        report=json.loads(path.read_text())
-        packet=path.parent/"posterior.npz"
-        if (report["protocol"] not in (SCHEMA, LEGACY_SCHEMA) or report["input_sha256"]!=meta["input_sha256"]
-                or digest(packet)!=report["artifacts_sha256"]["posterior.npz"]):
-            raise ValueError("Directional data or posterior identity differs")
-        model=DirectionalField.load(packet)
-        return model,model,{"multiscale/report.json":digest(path),"multiscale/posterior.npz":digest(packet)}
-    if family == "nested-isopachs" and path.parent.name == "footprints" and path.is_file():
-        from ..models.nested.footprints.posterior import FootprintField, PROTOCOL as FOOTPRINTS, LEGACY_PROTOCOL, GROWTH_PROTOCOL
-        from ..models.nested.footprints.continuous import FlowField, PROTOCOL as CONTINUOUS
-        from ..models.nested.report import MapView
-        report = json.loads(path.read_text())
-        packet = path.parent/"full-selected.npz"
-        key = "footprints/full-selected.npz"
-        if (report["protocol"] not in (FOOTPRINTS, LEGACY_PROTOCOL, GROWTH_PROTOCOL, CONTINUOUS) or report["input_sha256"] != meta["input_sha256"] or
-                digest(packet) != report["posterior_sha256"][packet.name]):
-            raise ValueError("Nested footprints belong to different data or posterior samples")
-        model = (FlowField if report["protocol"]==CONTINUOUS else FootprintField).load(packet)
-        return MapView(model.reduced(report["map_draws"])), model, {"footprints/report.json":digest(path), key:digest(packet)}
-    view, model, sources = parent_view(folder, family, data, meta)
-    if not path.is_file():
-        return view, model, sources
-    from ..models.extent_review import ExtentFields, ExtentView, PROTOCOL
-    report = json.loads(path.read_text())
-    if (report["protocol"]!=PROTOCOL or report["family"]!=family or report["input_sha256"]!=meta["input_sha256"]
-            or report["parent_sha256"]!=sources):
-        raise ValueError("Conditional continuation belongs to different input or posterior")
-    cal = report["calibration"]
-    if not report["exact_parent_identity"]:
-        parent = view.field if family=="spherical-mixture" else view.model
-        fields = ExtentFields(family,parent,data,meta["vent_lonlat"][1],cal["states"])
-        view = ExtentView(fields,view.domain,cal["weights"])
-    return view,model,{**sources,"extent/report.json":digest(path)}
+    report_path = folder / "report.json"
+    report = json.loads(report_path.read_text())
+    packet = folder / "posterior.npz"
+    packet_hash = digest(packet)
+    if (report["input_sha256"] != meta["input_sha256"]
+            or packet_hash != report["artifacts_sha256"]["posterior.npz"]):
+        raise ValueError("Wrapped angular posterior and observation identities differ")
+    posterior = read(packet, meta)
+    if report["protocol"] != protocol(posterior.regional.continuation.mode):
+        raise ValueError("Wrapped angular report and posterior protocols differ")
+    return MapView(posterior, meta["vent_lonlat"][1]), {
+        "report.json": digest(report_path), "posterior.npz": packet_hash
+    }
 
 
 @dataclass
@@ -197,38 +93,17 @@ class PolarField:
         return self.at_xy(*np.meshgrid(x, y))
 
 
-def write_map_grid(path,field,model,family,meta,sources):
-    """Preserve the actual chart and the directional mesh used to interpolate posterior nodes."""
-    arrays = dict(radii_km=field.radii, log10_cm=field.log10_cm, axis=field.axis,
-                  input_sha256=meta["input_sha256"], sources_json=json.dumps(sources,sort_keys=True))
-    if family=="directional" and "multiscale/report.json" not in sources:
-        g = model.members[0].geometry
-        arrays.update(triangles_km=g.triangles, local_vertex_ids=g.node_ids, vertices_km=g.vertices,
-                      inside_observation_mesh=g.inside)
-    np.savez_compressed(path,**arrays)
+
+def read_grid(path):
+    with np.load(path, allow_pickle=False) as packet:
+        return PolarField(packet["radii_km"], packet["log10_cm"], float(packet["axis"]))
 
 
-def restore_directional_mesh(path,model,input_hash,posterior_hash):
-    """Reuse the published triangle connectivity across GEOS and coordinate-library builds."""
-    import shapely
-    g = model.members[0].geometry
-    with np.load(path,allow_pickle=False) as packet:
-        if (str(packet["input_sha256"])!=input_hash or
-                json.loads(str(packet["sources_json"]))["azimuth/fields.npz"]!=posterior_hash):
-            raise ValueError("The saved interpolation mesh belongs to a different directional fit")
-        vertices = packet["vertices_km"]
-        np.testing.assert_allclose(vertices,g.vertices,rtol=0,atol=1e-7)
-        triangles = packet["triangles_km"]
-        ids = packet["local_vertex_ids"]
-        if ids.shape!=triangles.shape[:2] or np.any((ids < -1)|(ids>=len(vertices))):
-            raise ValueError("Invalid vertex index in the directional interpolation mesh")
-        np.testing.assert_allclose(triangles[ids>=0],vertices[ids[ids>=0]],rtol=0,atol=1e-9)
-        g.inside = packet["inside_observation_mesh"]
-    g.triangles,g.node_ids = triangles,ids
-    g.polygons = shapely.polygons(triangles)
-    g.tree = shapely.STRtree(g.polygons)
-    g.area = shapely.area(g.polygons)
-    g.inverse = np.linalg.inv(np.swapaxes(triangles[:,1:]-triangles[:,:1],1,2))
+def write_map_grid(path, field, meta, sources):
+    np.savez_compressed(
+        path, radii_km=field.radii, log10_cm=field.log10_cm, axis=field.axis,
+        input_sha256=meta["input_sha256"], sources_json=json.dumps(sources, sort_keys=True),
+    )
 
 
 def polar_nodes(data, latitude, n_radii, n_angles):

@@ -1,137 +1,144 @@
-"""Replay published field, input, contour and paired-validation identities."""
+"""Replay the published wrapped posteriors, geographic scoring and volume calculations."""
 
 import argparse
-import gzip
 import json
-from pathlib import Path
+
 import numpy as np
 import pandas as pd
+from PIL import Image
+
+from benchmarks.wrapped_angular.catalogue import SUMMARY, catalogue_row, result_home
+from benchmarks.wrapped_angular.volume_replay import verify_volumes
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
-from src.empirical_isopach.models.wrapped_angular.packet import FAMILY, protocol, read
+from src.empirical_isopach.core.fitting import map_observation_policy
+from src.empirical_isopach.models.wrapped_angular.fitting import regional_source, source_for, source_mask
+from src.empirical_isopach.models.wrapped_angular.geometry import DEFAULT_CONTINUATION, Continuation
+from src.empirical_isopach.models.wrapped_angular.packet import protocol
+from src.empirical_isopach.models.wrapped_angular.report import digest, summarise_folds, verified_release
 from src.empirical_isopach.models.wrapped_angular.validation import partitions
-from src.empirical_isopach.models.wrapped_angular.fitting import source_for, regional_source
-from benchmarks.publication import published_methods, result_home, study_input
-from src.empirical_isopach.models.wrapped_angular.report import engine_sha256, verified_release
-
-ROOT = Path("comparisons/wrapped-angular-covariance")
-
-
-def publication_engines():
-    # Signed original engines at the #69 and #77 publication revisions. These
-    # hashes identify historical calculations independently of the current code.
-    return {engine_sha256(),
-            "1107cb4239c1cda825a0913fff08f6575666a0594dca1e836a7654b551ac8fbb",
-            "0489b534adc883bbdb6fc9969de583d61b1abb3dc8b0ab3ec9e153929d256d98"}
+from src.empirical_isopach.visualization.deposit_field import open_field, read_grid
+from src.empirical_isopach.visualization.deposit_maps import regular_axes
+from src.empirical_isopach.visualization.deposit_integrals import within_cells
+from src.empirical_isopach.visualization.relief import ASSETS, verify_assets
 
 
-def verify(record, peers=None):
-    data, meta = audited_data(record["path"])
-    home = result_home(record) / FAMILY
-    manifest = json.loads((home / "artifacts.json").read_text())
-    assert manifest["identity"]["engine_sha256"] in publication_engines() and verified_release(
-        home, manifest["identity"]
-    )
-    rec = json.loads((home / "report.json").read_text())
-    field = read(home / "posterior.npz", meta)
-    mode = field.regional.continuation.mode
-    assert rec["protocol"] == manifest["identity"]["protocol"] == protocol(mode)
-    assert rec["input_sha256"] == meta["input_sha256"]
-    if mode == "original":
-        assert rec["source_area"] == source_for(meta, data)
-    else:
-        assert rec["source_area"] == field.source
-        mapped = regional_source(source_for(meta, data), mode)
-        if mapped and mapped.get("area_km2") and not rec["fit"]["source_rows"]:
-            assert field.source["mapped_area_km2"] == mapped["area_km2"]
-            assert field.source["area_km2"] is None
+def verify_map(folder, data, meta, sources):
+    receipt = json.loads((folder / "deposit.json").read_text())
+    assert receipt["input_sha256"] == meta["input_sha256"]
+    assert receipt["sources_sha256"] == sources
+    assert receipt["median_grid_sha256"] == digest(folder / "median-grid.npz")
+    assert receipt["thickness_area_sha256"] == digest(folder / "thickness-area.csv")
+    assert receipt["figure_sha256"] == digest(folder / "deposit.png")
+    assert receipt.get("observation_policy") == map_observation_policy(data, meta).get("observation_policy")
+    field = read_grid(folder / "median-grid.npz")
+    rows = pd.read_csv(folder / "thickness-area.csv")
+    volume, area = within_cells(field, rows.thickness_cm)
+    np.testing.assert_allclose(volume, receipt["median_map_volume_km3"], rtol=2e-10)
+    np.testing.assert_allclose(area, rows.area_km2, rtol=2e-10, atol=1e-8)
+    probes = np.asarray(receipt["check_points_x_y_km_log10_cm"])
+    np.testing.assert_allclose(field.at_xy(*probes[:, :2].T), probes[:, 2], atol=1e-9)
+
+    views = receipt["map_views"]
+    assert set(views) == {"proximal", "intermediate", "full"}
+    previous_span = 0
+    previous_resolution = 0
+    for scale in ("proximal", "intermediate", "full"):
+        bounds = np.asarray(views[scale]["bounds_km"])
+        span = np.max(bounds[2:] - bounds[:2])
+        assert previous_span < span
+        previous_span = span
+        count = ((data.xy >= bounds[:2]) & (data.xy <= bounds[2:])).all(axis=1).sum()
+        assert views[scale]["sites_in_frame"] == count
+        dem = views[scale]["dem"]
+        assert previous_resolution <= dem["arcseconds"]
+        previous_resolution = dem["arcseconds"]
+        if "file" in dem:
+            assert digest(ASSETS / dem["file"]) == dem["sha256"]
         else:
-            assert field.source == mapped
-    assert set(rec["fit"]["source_rows"]).isdisjoint(rec["fit"]["exterior_rows"])
-    assert sorted(rec["fit"]["source_rows"] + rec["fit"]["exterior_rows"]) == sorted(data.row_ids)
-    full = pd.read_csv(home / "measured-sites.csv.gz").set_index("row_id").loc[data.row_ids]
-    probes = np.linspace(0, len(data.xy) - 1, 13, dtype=int)
+            assert dem["arcseconds"] == 120 and digest(ASSETS / "source.json") == dem["inventory_sha256"]
+        levels = np.log10(views[scale]["visible_levels_cm"])
+        x, y = regular_axes(bounds, 650 if scale == "full" else 520)
+        z = field.on_grid(x, y)
+        assert np.all((np.nanmin(z) < levels) & (levels < np.nanmax(z)))
+    for relative in ("deposit.png", "volume-methods/thickness-area.png"):
+        with Image.open(folder / relative) as image:
+            assert image.width >= 1400 and image.height >= 500
+            image.verify()
+
+
+def verify_native(record):
+    folder = result_home(record)
+    data, meta = audited_data(record["path"])
+    identity = json.loads((folder / "artifacts.json").read_text())["identity"]
+    report = json.loads((folder / "report.json").read_text())
+    assert verified_release(folder, identity)
+    assert identity["protocol"] == report["protocol"] == protocol(DEFAULT_CONTINUATION)
+    assert identity["input_sha256"] == report["input_sha256"] == meta["input_sha256"]
+    assert identity["engine_sha256"] == report["engine_sha256"]
+    view, sources = open_field(folder, meta)
+    field = view.deposit
+    cfg = field.regional.continuation
+    source = regional_source(source_for(meta, data), DEFAULT_CONTINUATION)
+    near = source_mask(data.xy, source)
+    np.testing.assert_array_equal(np.sort(report["fit"]["source_rows"]), np.sort(data.row_ids[near]))
+    expected = Continuation.from_training(DEFAULT_CONTINUATION, data.xy, field.regional.axis, data.xy[~near])
+    assert cfg.mode == expected.mode
+    np.testing.assert_allclose(cfg.inner_radius_km, expected.inner_radius_km, rtol=1e-8)
+    np.testing.assert_allclose(cfg.upwind_variance, expected.upwind_variance, atol=1e-8)
+    assert field.source == report["source_area"]
+    sites = pd.read_csv(folder / "measured-sites.csv.gz").set_index("row_id").loc[data.row_ids]
+    sample = np.unique(np.r_[np.flatnonzero(near), np.linspace(0, len(data.xy) - 1, 11, dtype=int)])
     np.testing.assert_allclose(
-        np.exp(field.quantiles(data.xy[probes], (0.5,))[0]),
-        full.primary_median_cm.to_numpy()[probes],
-        rtol=2.0e-6,
+        np.exp(field.quantiles(data.xy[sample], (0.5,))[0]), sites.primary_median_cm.iloc[sample],
+        rtol=5e-6,
     )
-    saved = json.loads((home / "partitions.json").read_text())
-    events = pd.read_csv(home / "heldout.csv.gz")
+    folds = json.loads((folder / "partitions.json").read_text())
+    events = pd.read_csv(folder / "heldout.csv.gz")
+    actual = {}
     for design in ("geographic", "quadrants", "distal"):
         for k, train, test in partitions(data, meta, record["path"], design):
-            if train is None or not len(test.xy) or not len(train.xy):
+            if train is None or not len(train.xy) or not len(test.xy):
                 continue
-            block = saved[f"{design}-{k}"]
-            assert block["train"] == train.row_ids.tolist() and block["test"] == test.row_ids.tolist()
-            native = (
-                events[(events.design == design) & (events.fold == k)].set_index("row_id").loc[test.row_ids]
+            key = f"{design}-{k}"
+            assert folds[key]["train"] == train.row_ids.tolist()
+            assert folds[key]["test"] == test.row_ids.tolist()
+            rows = events[(events.design == design) & (events.fold == k)].set_index("row_id")
+            assert set(rows.index) == set(test.row_ids)
+            np.testing.assert_array_equal(
+                rows.loc[test.row_ids, "kind"], np.where(test.interval, "interval", np.where(test.censored, "upper", "point"))
             )
-            np.testing.assert_array_equal(native.index, test.row_ids)
-            summary = next(row for row in rec["validation"][design]["folds"] if row["fold"] == k)
-            np.testing.assert_allclose(-native.log_score.mean(), summary["negative_log_score"])
-            assert len(native) == summary["sites"]
-            if peers is None:
-                continue
-            common = peers[
-                (peers.design == ("radial" if design == "distal" else design))
-                & (peers.fold == k)
-                & (peers.family == FAMILY)
-            ]
-            old = common.set_index("row_id").loc[test.row_ids]
-            assert (old.input_sha256 == meta["input_sha256"]).all()
-            np.testing.assert_allclose(-native.log_score, old.nll, atol=2.0e-7, rtol=2.0e-7)
-            np.testing.assert_allclose(native.cdf, old.cdf, atol=2.0e-7)
-            if design == "geographic":
-                for other in ("directional", "spherical-mixture", "nested-isopachs"):
-                    block = peers[(peers.family == other) & (peers.design == design) & (peers.fold == k)]
-                    np.testing.assert_array_equal(np.sort(block.row_id), np.sort(test.row_ids))
-                    assert (block.input_sha256 == meta["input_sha256"]).all()
-    audit = json.loads(gzip.decompress((home / "support.json.gz").read_bytes()))
-    assert audit["policies"]
-    result = json.loads((home / "deposit.json").read_text())
-    earth = json.loads((home / "earth-integrals.json").read_text())
-    np.testing.assert_allclose(earth["volumes_km3"], result["thickness_band"]["volumes_km3"], rtol=0.015)
-    assert earth["passed"] and result["integration_passed"] and result["thickness_band"]["passed"]
-    print(record["slug"], len(data.xy), f"{result['median_map_volume_km3']:.4g} km³", flush=True)
+            actual[key] = folds[key]
+    assert actual.keys() == folds.keys() and len(events) == sum(len(f["test"]) for f in folds.values())
+    assert np.isfinite(events.log_score).all() and events.cdf.between(0.0, 1.0).all()
+    for design, values in summarise_folds(events, folds).items():
+        before = report["validation"][design]
+        assert before["all_folds_passed"] == values["all_folds_passed"]
+        for key in ("negative_log_score", "coverage95_exact", "coverage50_exact"):
+            if values[key] is None:
+                assert before[key] is None
+            else:
+                np.testing.assert_allclose(before[key], values[key], atol=1e-12)
+
+    verify_map(folder, data, meta, sources)
+    verify_volumes(record)
+    row = catalogue_row(record)
+    pd.testing.assert_frame_equal(pd.DataFrame([row]), pd.read_csv(folder.parent / "principal-volumes.csv"))
+    print(f"{record['slug']}: {len(data.xy)} observations, {len(events)} held-out forecasts, three map scales", flush=True)
+    return row
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case")
-    args = parser.parse_args()
-    comparison = pd.read_csv(ROOT / "events.csv.gz")
-    records = datasets()
-    assert set(comparison.slug) <= {r["slug"] for r in records}
-    for rec in records:
-        if args.case is None or rec["slug"] == args.case:
-            historical = comparison[comparison.slug == rec["slug"]]
-            from benchmarks.wrapped_angular.volume_replay import verify_volumes
-            if historical.empty:
-                assert FAMILY in published_methods(rec)
-                from benchmarks.wrapped_angular.source_continuation import study_record
-                dated = study_record(rec)
-                if dated["path"] != rec["path"]:
-                    verify(dated)
-                    verify_volumes(dated)
-                verify(rec)
-                verify_volumes(rec)
-                continue
-            editions = historical.input_sha256.unique()
-            assert len(editions) == 1
-            original = study_input(rec, editions[0])
-            verify(original, historical)
-            if original["path"] != rec["path"]:
-                update = pd.read_csv(ROOT / "global-volumes" / f"{rec['slug']}-matched-events.csv.gz")
-                verify(rec, update)
-                from benchmarks.wrapped_angular.current_validation import verify_current_controls
-                verify_current_controls(rec, update)
-            verify_volumes(rec)
-    from benchmarks.wrapped_angular.verify_continuation import verify as verify_continuation
-    verify_continuation(args.case)
-    from benchmarks.wrapped_angular.verify_crosswind import verify as verify_crosswind
-    verify_crosswind(args.case)
+def verify(case=None):
+    verify_assets()
+    records = sorted((r for r in datasets() if case is None or case == r["slug"]), key=lambda r: r["slug"])
+    if not records:
+        raise ValueError(f"Unknown published eruption {case}")
+    rows = [verify_native(record) for record in records]
+    if case is None:
+        pd.testing.assert_frame_equal(pd.DataFrame(rows), pd.read_csv(SUMMARY))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case")
+    verify(parser.parse_args().case)

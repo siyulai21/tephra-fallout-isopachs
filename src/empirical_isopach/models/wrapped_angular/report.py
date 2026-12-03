@@ -14,10 +14,11 @@ from ...core.fitting import model_input
 from ...core.geometry import survey_bounds
 from ...contour_support import audit_contours
 from ...visualization.deposit import render_deposit
-from ..directional.archive_readings import load_inventory, positions
+from ...core.archive import load_inventory, positions
 from .fitting import fit, source_for, SourceBeds, regional_source
 from .integrate import integrate, joint_volumes
-from .packet import FAMILY, PROTOCOL, protocol, write
+from .geometry import DEFAULT_CONTINUATION
+from .packet import FAMILY, protocol, write
 from .validation import partitions, ContourView
 
 
@@ -25,26 +26,22 @@ def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
 
 
-def engine_sha256(*, original_report=None):
+def engine_sha256():
     root = Path(__file__).parent
     empirical = root.parents[1]
     paths = [
         *root.glob("*.py"),
-        empirical / "core/likelihood.py",
+        *sorted((empirical / "core").glob("*.py")),
         empirical / "contour_support.py",
-        empirical / "models/directional/multiscale/conditioning.py",
-        empirical / "models/directional/multiscale/posterior.py",
-        empirical.parent / "probabilistic_isopach/global_volume.py",
+        *sorted((empirical / "visualization").glob("*.py")),
+        empirical / "assets/wrapped-source-areas.json",
+        *sorted((empirical / "assets/relief").glob("*.json")),
+        *sorted((empirical / "thickness_area").glob("*.py")),
     ]
-    if original_report is None:
-        paths.append(empirical / "thickness_area/source_geometry.py")
     digest = sha256()
     for path in sorted(paths):
         digest.update(path.relative_to(empirical.parent).as_posix().encode())
-        source = path
-        if original_report is not None and path.parent == root and path.name in {"report.py", "fitting.py"}:
-            source = original_report.with_name(path.name)
-        digest.update(source.read_bytes())
+        digest.update(path.read_bytes())
     return digest.hexdigest()
 
 
@@ -130,7 +127,7 @@ def archive_predictions(path, archives, data, meta, deposit, posterior):
     return result
 
 
-def sensitivity(data, meta, source, continuation="original"):
+def sensitivity(data, meta, source, continuation=DEFAULT_CONTINUATION):
     """Change only the angular spectrum while retaining the same marginal variance and derivative."""
     _, _, predict, diag = fit(data, meta["vent_lonlat"][1], source, covariance="three-harmonic", continuation=continuation)
     return dict(
@@ -185,9 +182,6 @@ def assemble(
     volume,
     prior,
     archive,
-    *,
-    sampled=None,
-    near_half=None,
 ):
     write_json(folder / "archive-probes.json", archive)
     write_json(folder / "partitions.json", folds)
@@ -232,23 +226,12 @@ def assemble(
         },
     )
     write_json(folder / "report.json", report)
-    if sampled is not None:
-        sampled = (
-            *sampled,
-            {
-                "report.json": digest(folder / "report.json"),
-                "posterior.npz": digest(folder / "posterior.npz"),
-            },
-        )
-    receipt = render_deposit(folder, FAMILY, data, meta, name, sampled=sampled, near_half=near_half)
-    from .maps import three_scales
-
-    three_scales(folder, data, meta, name, receipt)
+    receipt = render_deposit(folder, data, meta, name)
     return report, receipt
 
 
 def wrapped_dataset(path, output, name=None, resume=False, archives=None, source_geometry=None,
-                   continuation="original"):
+                   continuation=DEFAULT_CONTINUATION):
     folder = Path(output)
     folder.mkdir(parents=True, exist_ok=True)
     with publication_lock(folder):
@@ -256,6 +239,8 @@ def wrapped_dataset(path, output, name=None, resume=False, archives=None, source
 
 
 def _run_locked(path, folder, name, resume, archives, source_geometry, continuation):
+    from ...thickness_area.estimates import publish_estimates, verified_estimates, write_estimates
+
     path = model_input(path, folder)
     data, meta = audited_data(path)
     from ...thickness_area.source_geometry import prepare
@@ -277,15 +262,22 @@ def _run_locked(path, folder, name, resume, archives, source_geometry, continuat
     if continuation != "original":
         identity["continuation"] = continuation
     if resume and verified_release(folder, identity):
+        volumes = folder / "volume-methods"
+        if not verified_estimates(folder, volumes):
+            publish_estimates(folder, volumes, data, meta)
         return json.loads((folder / "report.json").read_text())
     with TemporaryDirectory(dir=folder, prefix=".wrapped-fit-") as tmp:
         stage = Path(tmp)
         report = _calculate(path, stage, name, archives, data, meta, source, continuation)
         write_manifest(stage, identity)
-        # Publish the checksummed receipt after every artifact is in place.
-        paths = sorted(stage.iterdir(), key=lambda p: p.name == "artifacts.json")
-        for p in paths:
-            os.replace(p, folder / p.name)
+        volumes = stage / "volume-methods"
+        volumes.mkdir()
+        write_estimates(stage, volumes, data, meta)
+        (folder / "volume-methods").mkdir(exist_ok=True)
+        for p in sorted(volumes.iterdir(), key=lambda item: item.name == "volume-methods.json"):
+            os.replace(p, folder / "volume-methods" / p.name)
+        for name in (*RELEASE_FILES, "artifacts.json"):
+            os.replace(stage / name, folder / name)
     return report
 
 
@@ -334,7 +326,6 @@ RELEASE_FILES = (
     "report.json",
     "deposit.json",
     "deposit.png",
-    "three-scales.png",
     "median-grid.npz",
     "thickness-area.csv",
     "README.md",

@@ -4,7 +4,7 @@ The current 168-locality all-phase input uses McNeil’s field position for Peta
 
 ## Original 56-locality Unit G workbook audit
 
-The following reconciliation underlies the original five-method Unit G comparison. A later review used 116 localities for the same phase. [116-site field audit](reaudit/README.md) · [Both Unit G result editions](../../../archive/2026-11-24-case-editions/README.md#ilopango)
+The following reconciliation underlies the original five-method Unit G comparison. A later review used 116 localities for the same phase. [116-site field audit](reaudit/README.md) · [Both Unit G result editions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ebd5dd13128f67dbec5b852d226a8e69efb05461/archive/2026-11-24-case-editions/README.md#ilopango)
 
 **52 measured thicknesses and four reported lower bounds** enter each fit. Each accepted row has a distinct published coordinate pair and an evidence ID. The primary observation is the widespread upper co-ignimbrite ash, Unit G. Earlier fallout units A and B have different dispersal axes. Other horizons include flow deposits. Keeping the unit identity fixed makes the thickness at different sites comparable. [Accepted observations](../../eruptions/Ilopango_TBJ_Unit_G.csv) · [Source material](../../sources/ilopango-tbj/README.md)
 

@@ -10,7 +10,7 @@ from matplotlib.ticker import MaxNLocator
 from matplotlib.transforms import Bbox
 import numpy as np
 
-from benchmarks.observation_relief import terrain_rgb
+from src.empirical_isopach.visualization.relief import terrain_rgb
 from src.Laea import make_laea_transform
 from src.empirical_isopach.visualization.deposit_maps import regular_axes
 from src.empirical_isopach.visualization.shorelines import ASSETS as SHORELINE_ASSETS

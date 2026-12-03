@@ -21,7 +21,7 @@ import numpy as np
 
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
-from benchmarks.observation_relief import (
+from src.empirical_isopach.visualization.relief import (
     COPERNICUS, COPERNICUS_CREDIT, DOI, SOURCE, atlas_terrain, relief_provenance, verify_assets,
 )
 from benchmarks.principal_input_geography import PLACES, base, graticule, locator, places, shoreline_provenance

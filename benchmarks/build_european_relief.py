@@ -8,7 +8,7 @@ import subprocess
 import numpy as np
 
 from benchmarks.build_observation_relief import digest, raster
-from benchmarks.observation_relief import ASSETS, european_inventory
+from src.empirical_isopach.visualization.relief import ASSETS, european_inventory
 
 
 def rebuild(source_dir):

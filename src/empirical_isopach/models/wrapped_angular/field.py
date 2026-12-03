@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 import numpy as np
-from ..directional.multiscale.posterior import Marginals
+from ...core.distributions import Marginals
 from .geometry import Continuation, basis, transported_mean
 from .source import coordinates, log_shape, taper
 from .source_prior import sample_prior, prior_quantile

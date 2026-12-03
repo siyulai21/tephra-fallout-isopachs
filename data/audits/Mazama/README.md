@@ -104,19 +104,17 @@ A trace, isolated patch, absence of visible ash, ash-rich soil, shard count, sha
 
 Chronologies retain their original meanings. Conventional radiocarbon years are not calendar years. Local age models are distinct from imported eruption ties, and old-carbon/reworking caveats remain attached. NGRIP's 7562±35 a b1.95k on GICC 05 is not silently averaged with GISP2's older 7627±150 estimate or later 7572±18 chronologies. All ice ages used here identify their 1950 datum. Unknown local ages remain unknown even where a Mazama correlation is reported.
 
-The five-family comparison uses the same principal input, regional hull and outer geographic folds. Regional performance remains separate from extrapolated whole-Earth volume. Every global family retains conditional intervals, fixed-prior sensitivities, numerical failures and the common support audit; a smooth or closed isopach does not establish observational support. [Current results](../../../eruptions/mazama/README.md).
-
 Felker Lake is now an occurrence record: the 2011 primary text reports microprobe-identified Mazama at 946 cm **core depth**, with no recovered bed thickness. Its 8 cm LOI and other sample spacings are not ash-thickness bounds.
 
 ## Reproduction and checks
 
-From the repository root, rebuild the underlying field inventory, reproduce its facies selection, and derive the current 300 observations and locality register in that order.
+From the repository root, rebuild the underlying field inventory, reproduce its facies selection, and derive the 300-observation edition and locality register in that order.
 
 ```sh
 python data/audits/Mazama/build_audit.py
 python -m benchmarks.mazama
 python -m benchmarks.mazama_primary_ranges
-python -m benchmarks.mazama_release_check
+python -m benchmarks.wrapped_angular.verify --case mazama
 ```
 
-The independent workbook checker reads 4,395 cells, replays the source decisions, and verifies the current input and map against their hashes. With a full Git history and `openpyxl` installed, run `python data/audits/Mazama/validate_audit.py --published`. It checks the preserved acquisition receipts for 222 payloads and rehashes the originals available in the checkout. [Field validation](validation.json) · [Source acquisition hashes](original-payload-verification.json) · [Current model checks](../../../eruptions/mazama/results/release.json)
+The independent workbook checker reads 4,395 cells, replays the source decisions, and verifies the current input and map against their hashes. With a full Git history and `openpyxl` installed, run `python data/audits/Mazama/validate_audit.py --published`. It checks the preserved acquisition receipts for 222 payloads and rehashes the originals available in the checkout. [Field validation](validation.json) · [Source acquisition hashes](original-payload-verification.json) · [Current model checks](../../../eruptions/mazama/results/wrapped-angular-covariance/report.json)

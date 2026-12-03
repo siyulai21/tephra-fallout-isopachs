@@ -57,13 +57,11 @@ def test_input_replays_from_original_readings_and_units():
 
 
 def test_visual_review_replays_the_field_labels_and_empty_sites():
-    from benchmarks.pinatubo import ROOT
-
-    history = ROOT / "archive/2026-11-22-pinatubo-intake"
-    before = {r["EvidenceID"]: r for r in rows(history / "koyaguchi-reviewed/input.csv")}
+    history = AUDIT / "history"
+    before = {r["EvidenceID"]: r for r in rows(history / "before-figure-7-review.csv")}
     after = {r["EvidenceID"]: r for r in rows(INPUT)}
     review = rows(AUDIT / "paladio-figure-7-review.csv")
-    original = {r["id"]: r for r in rows(history / "pre-visual-review/paladio-figure-7.csv")}
+    original = {r["id"]: r for r in rows(history / "original-figure-7-transcription.csv")}
     current = {r["id"]: r for r in rows(SOURCE / "paladio-figure-7.csv")}
     assert len(review) == len({r["evidence_id"] for r in review}) == 32
     assert before.keys() <= after.keys()
@@ -181,63 +179,21 @@ def test_other_fall_layers_and_cruise_chart_are_separately_traceable():
     assert {r["evidence_id"]: r["reported_or_candidate"] for r in index}["P6-068"] == "23"
 
 
-def test_paired_position_refit_changes_only_the_51_sublayer_coordinates(tmp_path):
-    from benchmarks.pinatubo_sensitivity import paired_coordinates
-
-    original, alternate = rows(INPUT), rows(paired_coordinates(tmp_path))
+def test_paired_plot_coordinates_preserve_the_51_sublayer_readings():
+    original = {r["EvidenceID"]: r for r in rows(INPUT)}
+    alternate = {r["EvidenceID"]: r for r in rows(AUDIT / "visual/c2-positions.csv")}
+    pairs = {r["evidence_id"]: r for r in rows(AUDIT / "visual/paired-coordinates.csv")}
+    assert original.keys() == alternate.keys()
     changed = set()
-    for before, after in zip(original, alternate, strict=True):
-        if any(before[k] != after[k] for k in ("Lon","Lat")):
-            changed.add(before["EvidenceID"])
-        assert all(before[k] == after[k] for k in before if k not in ("Lon","Lat"))
-    pairs = {r["evidence_id"]:r for r in rows(tmp_path/"paired-coordinates.csv")}
+    for key, before in original.items():
+        after = alternate[key]
+        if (before["Lon"], before["Lat"]) != (after["Lon"], after["Lat"]):
+            changed.add(key)
+        assert all(before[field] == after[field] for field in before if field not in ("Lon", "Lat"))
     assert len(pairs) == 51 and changed == set(pairs)
-    assert pairs["K-03"]["c2_x"] == "302" and pairs["K-03"]["c2_y"] == "458"
-    assert pairs["K-03"]["c2_lon"] == "120.580682" and pairs["K-03"]["c2_lat"] == "15.339644"
-
-def test_two_map_reviews_compare_the_same_families_and_only_new_sites(tmp_path):
-    from benchmarks.pinatubo import ROOT
-    from benchmarks.pinatubo_field_review import ARCHIVE, volume_changes
-
-    home = ROOT / "archive/2026-11-24-case-editions/pinatubo-layer-c-208"
-    release = home / "source-checks/figure7-review"
-    old_rows = {r["EvidenceID"]: r for r in rows(ARCHIVE / "input.csv")}
-    new_rows = {r["EvidenceID"]: r for r in rows(INPUT)}
-    predictions = rows(release / "previous-field-predictions.csv")
-    assert len(predictions) == 14
-    assert {r["EvidenceID"] for r in predictions} == new_rows.keys() - old_rows.keys()
-    for r in predictions:
-        observed = new_rows[r["EvidenceID"]]
-        assert r["nearest_earlier_id"] in old_rows
-        assert r["Kind"] == observed["Kind"]
-        assert float(r["reported_cm"]) == float(observed["Thickness"] or observed["Limit_cm"])
-        assert all(float(r[k + "_median_cm"]) > 0 for k in
-                   ("stacked", "spline", "directional", "spherical-mixture", "nested-isopachs"))
-    replay = tmp_path / "volumes.csv"
-    volume_changes(home, replay)
-    assert rows(replay) == rows(release / "volume-changes.csv")
-
-
-def test_reviewed_pinatubo_families_use_identical_geographic_holdouts():
-    from benchmarks.pinatubo import ROOT
-
-    home = ROOT / "archive/2026-11-24-case-editions/pinatubo-layer-c-208"
-
-    def read(relative):
-        return json.loads((home / relative).read_text())
-
-    def membership(folds, train_key, test_key):
-        return {f["fold"]: (set(f[train_key]), set(f[test_key])) for f in folds}
-
-    regional = read("report.json")["validation"]["methods"]
-    expected = membership(regional["stacked"]["selections"], "training_row_ids", "withheld_row_ids")
-    assert len(expected) == 4
-    withheld = [i for train, test in expected.values() for i in test]
-    assert len(withheld) == len(set(withheld)) == len(rows(INPUT))
-    assert all(train.isdisjoint(test) for train, test in expected.values())
-    assert membership(regional["spline"]["selections"], "training_row_ids", "withheld_row_ids") == expected
-    directional = read("directional/azimuth/report.json")["validation"]["geographic"]
-    spherical = read("spherical-mixture/report.json")["validation"]
-    assert membership(directional["folds"], "train", "test") == expected
-    assert membership(spherical["fits"], "training_row_ids", "withheld_row_ids") == expected
-    assert membership(read("nested-isopachs/report.json")["folds"], "training_rows", "test_rows") == expected
+    for key, pair in pairs.items():
+        assert (float(alternate[key]["Lon"]), float(alternate[key]["Lat"])) == (
+            float(pair["c2_lon"]), float(pair["c2_lat"])
+        )
+    assert (pairs["K-03"]["c2_x"], pairs["K-03"]["c2_y"]) == ("302", "458")
+    assert (pairs["K-03"]["c2_lon"], pairs["K-03"]["c2_lat"]) == ("120.580682", "15.339644")

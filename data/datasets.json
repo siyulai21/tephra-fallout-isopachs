@@ -57,19 +57,15 @@
           "audit": "audits/Mazama/principal-ranges/provenance.json",
           "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
           "audit_case": "principal",
-          "release_receipt": "release.json",
           "revision": "bf5e9accf61fe791926da219c4c7698c29d3045f",
-          "sha256": "18701d6d5ec08be3d90666af15bf4ede7d9bf4a67980f4c8b84ca48522215e7a",
-          "matched_results": "eruptions/mazama/results"
+          "sha256": "18701d6d5ec08be3d90666af15bf4ede7d9bf4a67980f4c8b84ca48522215e7a"
         },
         {
           "file": "eruptions/Mazama_primary_ranges_minimum_fit.csv",
           "audit": "audits/Mazama/principal-ranges/provenance.json",
           "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
           "audit_case": "principal",
-          "release_receipt": "release.json",
           "reported_file": "eruptions/Mazama_primary_ranges.csv",
-          "results_directory": "eruptions/mazama/results/minimum-fit-2026-11-25",
           "revision": "0869f7d7b3cb505944f6f104aea42ac068868938",
           "sha256": "1cd60d207a3ddbb7393775683664a92be06fada73479dabaa55351e0ec3f9bb1"
         },
@@ -79,51 +75,30 @@
           "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
           "audit_case": "principal",
           "reported_file": "eruptions/Mazama_bolan_lake.csv",
-          "results_directory": "eruptions/mazama/results/bolan-lake-2026-11-26",
-          "published_methods": [],
           "revision": "580afd31154844b33a211f2a9ccb22b4c74d7c2f",
           "sha256": "682cecf9ed4a237663d95e0285f602a2fa8ce78425450d67c7ac97091f2628f5"
         }
       ],
-      "reported_file": "eruptions/Mazama_young_centroids.csv",
-      "results_directory": "eruptions/mazama/results/young-centroids-2026-11-26",
-      "published_methods": [
-        "wrapped-angular-covariance"
-      ],
-      "release_receipt": "release.json"
+      "reported_file": "eruptions/Mazama_young_centroids.csv"
     },
     {
       "name": "Tambora",
       "slug": "tambora",
-      "file": "eruptions/Tambora_tephra.csv",
-      "published_methods": [
-        "stacked",
-        "spline",
-        "directional",
-        "spherical-mixture",
-        "nested-isopachs",
-        "wrapped-angular-covariance"
-      ]
+      "file": "eruptions/Tambora_tephra.csv"
     },
     {
       "name": "Aso-4",
       "slug": "aso-4",
-      "global_review_status": "questioned",
       "file": "eruptions/Aso-4_ulleung_minimum_fit.csv",
       "audit": "audits/Aso-4/ulleung/provenance.json",
       "audit_case": "principal",
-      "published_methods": [
-        "wrapped-angular-covariance"
-      ],
       "previous_inputs": [
         {
-          "global_review_status": "questioned",
           "file": "eruptions/Aso-4_reviewed.csv",
           "audit": "audits/Aso-4/provenance.json",
           "audit_case": "principal",
           "revision": "bf5e9accf61fe791926da219c4c7698c29d3045f",
-          "sha256": "20ff78ad97ea6c3c427d2866b4134a93cc39081897ea4afa8ec50ad1b6d864b9",
-          "matched_results": "eruptions/aso-4/results"
+          "sha256": "20ff78ad97ea6c3c427d2866b4134a93cc39081897ea4afa8ec50ad1b6d864b9"
         },
         {
           "file": "eruptions/Aso-4_reviewed_minimum_fit.csv",
@@ -131,37 +106,26 @@
           "audit": "audits/Aso-4/provenance.json",
           "audit_case": "principal",
           "revision": "d115f2a699870c826752fd26b0b4d86ff42130f8",
-          "sha256": "70359023574c18aec962366991cc913800e51252a0f16b9559c420ecd4b9a624",
-          "results_directory": "eruptions/aso-4/results/minimum-fit-2026-11-25",
-          "release_receipt": "release.json"
+          "sha256": "70359023574c18aec962366991cc913800e51252a0f16b9559c420ecd4b9a624"
         },
         {
-          "global_review_status": "questioned",
           "file": "eruptions/Aso-4_reviewed_u1429_minimum_fit.csv",
           "audit": "audits/Aso-4/u1429/provenance.json",
           "audit_case": "principal",
-          "published_methods": [],
           "reported_file": "eruptions/Aso-4_reviewed_u1429.csv",
-          "results_directory": "eruptions/aso-4/results/u1429-2026-11-25",
           "revision": "4e53210521f39135d133921a8b58ab9c3fc476c7",
           "sha256": "a46542ca6fc1edaee44596732eb5d04c1dcb268df5d531d5cec12851dae1a544"
         }
       ],
-      "reported_file": "eruptions/Aso-4_ulleung.csv",
-      "results_directory": "eruptions/aso-4/results/ulleung-2026-11-27",
-      "release_receipt": "release.json"
+      "reported_file": "eruptions/Aso-4_ulleung.csv"
     },
     {
       "name": "B-Tm",
       "slug": "b-tm",
-      "global_geometry": "source-fans",
       "file": "eruptions/B-Tm_two_phase_minimum_fit.csv",
       "audit": "audits/B-Tm/two-phase/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/B-Tm/two-phase/archive-evidence.json",
-      "published_methods": [
-        "wrapped-angular-covariance"
-      ],
       "previous_inputs": [
         {
           "file": "eruptions/B-Tm_reviewed.csv",
@@ -170,38 +134,24 @@
           "archive_evidence": "audits/B-Tm/archive-observations.json"
         },
         {
-          "global_geometry": "source-fans",
           "file": "eruptions/B-Tm_cryptotephra.csv",
           "audit": "audits/B-Tm/cryptotephra-principal.json",
           "audit_case": "principal",
           "archive_evidence": "audits/B-Tm/cryptotephra-probes.json",
-          "release_receipt": "cryptotephra/release.json",
           "revision": "bf5e9accf61fe791926da219c4c7698c29d3045f",
-          "sha256": "639871c9bc4e57109f8d0573e233dfb3113fa7c5be9de40d0c14a704e5d1bba0",
-          "matched_results": "eruptions/b-tm/results"
+          "sha256": "639871c9bc4e57109f8d0573e233dfb3113fa7c5be9de40d0c14a704e5d1bba0"
         },
         {
-          "global_geometry": "source-fans",
           "file": "eruptions/B-Tm_cryptotephra_minimum_fit.csv",
           "audit": "audits/B-Tm/cryptotephra-principal.json",
           "audit_case": "principal",
           "archive_evidence": "audits/B-Tm/cryptotephra-probes.json",
-          "published_methods": [
-            "stacked",
-            "spline",
-            "directional",
-            "nested-isopachs"
-          ],
           "reported_file": "eruptions/B-Tm_cryptotephra.csv",
-          "results_directory": "eruptions/b-tm/results/minimum-fit-2026-11-25",
-          "release_receipt": "release.json",
           "revision": "d115f2a699870c826752fd26b0b4d86ff42130f8",
           "sha256": "c7698d6b6ecbe7d0fe18b5ccc4a6cb180f78bcb61f168dce3bda8e1a51ba928a"
         }
       ],
-      "reported_file": "eruptions/B-Tm_two_phase.csv",
-      "results_directory": "eruptions/b-tm/results/two-phase-2026-11-26",
-      "release_receipt": "release.json"
+      "reported_file": "eruptions/B-Tm_two_phase.csv"
     },
     {
       "name": "YTT",
@@ -216,23 +166,9 @@
           "audit": "audits/YTT/provenance.json",
           "audit_case": "principal",
           "revision": "49aaaa448ec2e9ab8f017873a4aba62190ce71fa",
-          "sha256": "14f8c0367d8daf84c0a611cc1c3637e77ebee434509c1446e3f4962c4ce18427",
-          "matched_results": "eruptions/ytt/results",
-          "published_methods": [
-            "stacked",
-            "spline",
-            "directional",
-            "spherical-mixture",
-            "nested-isopachs",
-            "wrapped-angular-covariance"
-          ]
+          "sha256": "14f8c0367d8daf84c0a611cc1c3637e77ebee434509c1446e3f4962c4ce18427"
         }
-      ],
-      "published_methods": [
-        "wrapped-angular-covariance"
-      ],
-      "results_directory": "eruptions/ytt/results/second-review-2026-11-28",
-      "release_receipt": "release.json"
+      ]
     },
     {
       "name": "Minoan",
@@ -246,21 +182,10 @@
           "audit": "audits/Minoan/provenance.json",
           "audit_case": "combined",
           "revision": "bf5e9accf61fe791926da219c4c7698c29d3045f",
-          "sha256": "fe2a2e70cecbbfee8ea6a410ba282449e020c21598f6ecf7f9b6e51f15d7d1a1",
-          "matched_results": "eruptions/minoan/results"
+          "sha256": "fe2a2e70cecbbfee8ea6a410ba282449e020c21598f6ecf7f9b6e51f15d7d1a1"
         }
       ],
-      "reported_file": "eruptions/Minoan_tephra.csv",
-      "results_directory": "eruptions/minoan/results/minimum-fit-2026-11-25",
-      "release_receipt": "release.json",
-      "published_methods": [
-        "stacked",
-        "spline",
-        "directional",
-        "spherical-mixture",
-        "nested-isopachs",
-        "wrapped-angular-covariance"
-      ]
+      "reported_file": "eruptions/Minoan_tephra.csv"
     },
     {
       "name": "Ilopango TBJ (total primary airfall)",
@@ -273,28 +198,20 @@
           "file": "eruptions/Ilopango_TBJ_Unit_G.csv",
           "audit": "audits/Ilopango-TBJ/provenance.json",
           "audit_case": "principal",
-          "name": "Ilopango TBJ (Unit G)",
-          "matched_results": "archive/2026-11-24-case-editions/ilopango-unit-g-56"
+          "name": "Ilopango TBJ (Unit G)"
         },
         {
           "name": "Ilopango TBJ (Unit G)",
           "file": "eruptions/Ilopango_TBJ_Unit_G_reviewed.csv",
           "audit": "audits/Ilopango-TBJ/reaudit/provenance.json",
           "audit_case": "principal",
-          "archive_evidence": "audits/Ilopango-TBJ/reaudit/archive-probes.json",
-          "principal_nested_result": "archive/2026-11-24-case-editions/ilopango-unit-g-116"
+          "archive_evidence": "audits/Ilopango-TBJ/reaudit/archive-probes.json"
         },
         {
           "file": "eruptions/Ilopango_TBJ_total_airfall.csv",
           "audit": "audits/Ilopango-TBJ/field-logs/provenance.json",
           "audit_case": "principal",
           "archive_evidence": "audits/Ilopango-TBJ/field-logs/archive-probes.json",
-          "principal_global_results": "eruptions/ilopango-tbj/results",
-          "published_methods": [
-            "directional",
-            "spherical-mixture",
-            "nested-isopachs"
-          ],
           "revision": "bf5e9accf61fe791926da219c4c7698c29d3045f",
           "sha256": "fafffcdf423f6b258aebb9b2a953d8206f14a12db57acc5c342b9326b142f867"
         },
@@ -304,19 +221,12 @@
           "audit_case": "principal",
           "archive_evidence": "audits/Ilopango-TBJ/field-logs/archive-probes.json",
           "reported_file": "eruptions/Ilopango_TBJ_total_airfall.csv",
-          "results_directory": "eruptions/ilopango-tbj/results/minimum-fit-2026-11-25",
-          "release_receipt": "release.json",
           "revision": "4e53210521f39135d133921a8b58ab9c3fc476c7",
           "sha256": "5a7c65dd2db00796bbb1107aad165f077452c067e9a6ef3863bd5667aecd2665"
         }
       ],
       "archive_evidence": "audits/Ilopango-TBJ/field-logs/archive-probes.json",
-      "reported_file": "eruptions/Ilopango_TBJ_petapilla.csv",
-      "results_directory": "eruptions/ilopango-tbj/results/petapilla-2026-11-27",
-      "published_methods": [
-        "wrapped-angular-covariance"
-      ],
-      "release_receipt": "release.json"
+      "reported_file": "eruptions/Ilopango_TBJ_petapilla.csv"
     },
     {
       "name": "Sakurajima Satsuma (P14)",
@@ -332,21 +242,10 @@
           "audit_case": "principal",
           "archive_evidence": "audits/Sakurajima-Satsuma/archive-probes.json",
           "revision": "bf5e9accf61fe791926da219c4c7698c29d3045f",
-          "sha256": "fed3c4c04c5a39262da7c103a7f20a1399cad53ef1c39464db5af1e9d707a4d1",
-          "matched_results": "eruptions/sakurajima-satsuma/results"
+          "sha256": "fed3c4c04c5a39262da7c103a7f20a1399cad53ef1c39464db5af1e9d707a4d1"
         }
       ],
-      "reported_file": "eruptions/Sakurajima_Satsuma.csv",
-      "results_directory": "eruptions/sakurajima-satsuma/results/minimum-fit-2026-11-25",
-      "release_receipt": "release.json",
-      "published_methods": [
-        "stacked",
-        "spline",
-        "directional",
-        "spherical-mixture",
-        "nested-isopachs",
-        "wrapped-angular-covariance"
-      ]
+      "reported_file": "eruptions/Sakurajima_Satsuma.csv"
     },
     {
       "name": "Pinatubo 1991 (Layer C)",
@@ -360,38 +259,18 @@
           "file": "eruptions/Pinatubo_1991_layer_C.csv",
           "audit": "audits/Pinatubo-1991/provenance.json",
           "archive_evidence": "audits/Pinatubo-1991/archive-probes.json",
-          "audit_case": "principal",
-          "matched_results": "archive/2026-11-24-case-editions/pinatubo-layer-c-208"
+          "audit_case": "principal"
         },
         {
           "file": "eruptions/Pinatubo_1991_layer_C_reviewed.csv",
           "audit": "audits/Pinatubo-1991/reaudit/provenance.json",
           "audit_case": "principal",
           "archive_evidence": "audits/Pinatubo-1991/reaudit/archive-probes.json",
-          "principal_nested_result": "eruptions/pinatubo-1991-layer-c/results/nested-isopachs",
-          "principal_global_results": "eruptions/pinatubo-1991-layer-c/results",
-          "published_methods": [
-            "stacked",
-            "spline",
-            "directional",
-            "spherical-mixture",
-            "nested-isopachs"
-          ],
           "revision": "bf5e9accf61fe791926da219c4c7698c29d3045f",
           "sha256": "2f895e0a143a0097a651cd25458059eff7c1b4e939ac70193b2b64a53ef4e8e8"
         }
       ],
-      "reported_file": "eruptions/Pinatubo_1991_layer_C_reviewed.csv",
-      "results_directory": "eruptions/pinatubo-1991-layer-c/results/minimum-fit-2026-11-25",
-      "release_receipt": "release.json",
-      "published_methods": [
-        "stacked",
-        "spline",
-        "directional",
-        "spherical-mixture",
-        "nested-isopachs",
-        "wrapped-angular-covariance"
-      ]
+      "reported_file": "eruptions/Pinatubo_1991_layer_C_reviewed.csv"
     },
     {
       "name": "Sakurajima Bunmei (1471–1476), P3 airfall",
@@ -399,9 +278,6 @@
       "file": "eruptions/Sakurajima_Bunmei_fit.csv",
       "audit": "audits/Sakurajima-historical/bunmei/provenance.json",
       "audit_case": "principal",
-      "published_methods": [
-        "wrapped-angular-covariance"
-      ],
       "reported_file": "eruptions/Sakurajima_Bunmei.csv",
       "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json"
     },
@@ -411,9 +287,6 @@
       "file": "eruptions/Sakurajima_Anei.csv",
       "audit": "audits/Sakurajima-historical/anei/provenance.json",
       "audit_case": "principal",
-      "published_methods": [
-        "wrapped-angular-covariance"
-      ],
       "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json"
     },
     {
@@ -422,11 +295,6 @@
       "file": "eruptions/Laacher_See_second_review_fit.csv",
       "audit": "audits/Laacher-See/second-review/provenance.json",
       "audit_case": "principal",
-      "published_methods": [
-        "stacked",
-        "spline",
-        "wrapped-angular-covariance"
-      ],
       "reported_file": "eruptions/Laacher_See_second_review.csv",
       "archive_evidence": "audits/Laacher-See/second-review/archive-probes.json",
       "previous_inputs": [
@@ -437,25 +305,19 @@
           "revision": "de84842fbcd3ba473407c97f0c151c9409557097",
           "file": "eruptions/Laacher_See.csv",
           "sha256": "bf577090dd28c1973f42c66cf192dbe1ed93f3b21e76db8ca4d696dedeac2099",
-          "published_methods": [],
           "previous_inputs": []
         },
         {
           "file": "eruptions/Laacher_See_fit.csv",
           "audit": "audits/Laacher-See/provenance.json",
           "audit_case": "principal",
-          "published_methods": [
-            "wrapped-angular-covariance"
-          ],
           "reported_file": "eruptions/Laacher_See.csv",
           "archive_evidence": "audits/Laacher-See/archive-probes.json",
           "sha256": "e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22",
-          "revision": "acb0d3c169660d750a4da2ca7690778bbdd26b75",
-          "matched_results": "eruptions/laacher-see/results",
+          "revision": "de84842fbcd3ba473407c97f0c151c9409557097",
           "previous_inputs": []
         }
-      ],
-      "results_directory": "eruptions/laacher-see/results/second-review-2026-12-02"
+      ]
     },
     {
       "name": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
@@ -463,11 +325,6 @@
       "file": "eruptions/Campanian_Ignimbrite_second_review_fit.csv",
       "audit": "audits/Campanian-Ignimbrite/second-review/provenance.json",
       "audit_case": "principal",
-      "published_methods": [
-        "stacked",
-        "spline",
-        "wrapped-angular-covariance"
-      ],
       "reported_file": "eruptions/Campanian_Ignimbrite_second_review.csv",
       "archive_evidence": "audits/Campanian-Ignimbrite/second-review/archive-probes.json",
       "previous_inputs": [
@@ -478,25 +335,19 @@
           "revision": "de84842fbcd3ba473407c97f0c151c9409557097",
           "file": "eruptions/Campanian_Ignimbrite.csv",
           "sha256": "761b33bea1acf635145baea1b081a44836386c5730e7d16715ed180a5277b1b3",
-          "published_methods": [],
           "previous_inputs": []
         },
         {
           "file": "eruptions/Campanian_Ignimbrite_fit.csv",
           "audit": "audits/Campanian-Ignimbrite/provenance.json",
           "audit_case": "principal",
-          "published_methods": [
-            "wrapped-angular-covariance"
-          ],
           "reported_file": "eruptions/Campanian_Ignimbrite.csv",
           "archive_evidence": "audits/Campanian-Ignimbrite/archive-probes.json",
           "sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
-          "revision": "acb0d3c169660d750a4da2ca7690778bbdd26b75",
-          "matched_results": "eruptions/campanian-ignimbrite/results",
+          "revision": "de84842fbcd3ba473407c97f0c151c9409557097",
           "previous_inputs": []
         }
-      ],
-      "results_directory": "eruptions/campanian-ignimbrite/results/second-review-2026-12-02"
+      ]
     }
   ]
 }

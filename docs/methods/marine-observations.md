@@ -1,6 +1,6 @@
 # Marine cores as observations of fallout
 
-[Aso-4 audit](../../data/audits/Aso-4/README.md) · [Experiments](../../comparisons/aso-4-audit/README.md) · [Global field model](probabilistic-global.md)
+[Aso-4 audit](../../data/audits/Aso-4/README.md) · [Experiments](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ebd5dd13128f67dbec5b852d226a8e69efb05461/comparisons/aso-4-audit/README.md) · [Wrapped field model](wrapped-angular-covariance.md)
 
 A correlated ash layer can reliably identify an eruption without preserving its original atmospheric loading at that location. Treat source identification, thickness measurement and depositional preservation as distinct pieces of evidence. The Aso-4 review records documented bounds and coordinate corrections, retains uncertain records, and tests all explicitly marine records as a group.
 
@@ -14,15 +14,15 @@ Here `K` is a nonnegative transport kernel, `p` is the preserved fraction and `r
 
 This equation is a proposed framework, **not a transport model fitted in this release**. Converting `m(x)` to observed thickness additionally needs deposit bulk density, porosity and compaction assumptions. Conserving particle mass is not the same as conserving measured bulk thickness-volume when those quantities vary. A flexible fallout field plus an unknown flexible transport kernel is not identified by sparse thickness observations alone. Assigning a convenient current path, common marine inflation factor or arbitrary extra variance would replace missing evidence with assumptions.
 
-## What is implemented now
+## How to use marine stations
 
 1. Retain setting and primary-source evidence independently of the thickness residual. Do not classify a record as reworked merely because a model predicts it poorly.
 2. Review dispersed shards, patches or an incomplete horizon in the primary core description. A defensible bound on original local fallout enters the common likelihood. If transport or recovery prevents that inference, preserve any quantitative constraint on the recovered component and use the site to check the map. [Site review and conversion rules](sites-without-measured-thickness.md)
-3. Report the reference whole-deposit posterior with its geometry/prior sensitivities and explicit omission of unidentified transport uncertainty.
+3. Report the reference whole-deposit posterior and the uncertainties that its likelihood represents.
 4. Refit after removing every source-labelled submarine record. Compare both volume and predictions at the omitted records. This tests dependence on the marine subset without supplying a correction factor.
 5. Keep the standard buffered geographic validation separate. Setting removal confounds observation process with spatial coverage and is not a causal transport test or a replacement predictive ranking.
 
-The current robust observation mixture can absorb isolated discrepancies. It does not model coherent transport of several cores, preferential sampling, or preservation bias. Its conditional 95% volume interval is therefore not advertised as a 95% interval covering all marine-process uncertainty. The separate geometry and setting alternatives have no assigned probabilities; their extrema are not a calibrated confidence interval.
+The preserved-bed likelihood includes local section variability. Coherent marine transport, preferential sampling and preservation bias add uncertainty beyond the conditional interval. Report the changes under defensible setting or preservation alternatives separately.
 
 ## Evidence needed for a fitted extension
 

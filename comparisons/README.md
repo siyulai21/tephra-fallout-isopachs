@@ -1,21 +1,9 @@
-# How well do the methods predict fallout?
+# Wrapped angular covariance across thirteen eruptions
 
-The catalogue contains 44 locally published fits across the latest fitted editions of nine eruptions. Each available method uses the same accepted sites for its eruption, including the 168 all-phase airfall localities at Ilopango and the 235 Layer C localities at Pinatubo. B-Tm has four completed local packets and a separately linked spherical preview. Its model rows retain the 71-locality input used for those fits. The B-Tm second field audit registered 150 localities for the next calculation. The Mazama rows retain their 300-locality input. Its 304-locality field edition includes Bolan Lake and Young’s reviewed section positions. The Aso-4 rows use the 87-locality fit. The 92-site Aso-4 field input includes the four Ulleung Basin layers and the 27 cm U1429B bed. The published Ilopango fits use the previous Petapilla coordinates. Each row gives the input hash, map domain, median-map integral, integrated thickness quartiles and geographic validation. [Download the current results](principal-volumes.csv) · [Eruption maps and source audits](../eruptions/README.md)
+[Per-eruption maps, evidence and checks](../eruptions/README.md) · [Volume and geographic score table](principal-volumes.csv) · [Model and integration rules](../docs/methods/wrapped-angular-covariance.md)
 
-The figure uses the same inputs as the table. Lower scores indicate better prediction at geographically withheld sites. The percentages are coverage of 95% predictive intervals for fitted point thicknesses, including lower-only reports at their stated minima. A cross marks a geographic fit with a numerical warning. The earlier five-method comparisons use their own observations and folds. [Matched study editions](../archive/2026-11-24-case-editions/README.md)
+The current edition uses the all-bearing continuation and 1,772 accepted observations. Geographic holdouts give an equal-eruption mean negative log score of 1.476 and 92.9% coverage of point events for nominal 95% intervals. The paired geographic difference against the preceding wrapped continuation was −0.0031, with a 95% interval of −0.0074 to +0.0005. The known-volume intervals contain 9 of 14 synthetic truths. The underlying geographic replays, source-site omissions and earlier three-scale comparisons are available at the reviewed revision. [Validation study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7708ecae30f743a011a2cf5d2050f4c16df753eb/comparisons/wrapped-angular-covariance/crosswind/README.md) · [Known-volume outcomes](wrapped-angular-covariance/known-volume.csv)
 
-![Geographic prediction scores and fitted-point coverage for the methods fitted to each published edition](method-scores.png)
+Bunmei retains warnings on its full-data posterior and volume draws. Campanian Ignimbrite has the lowest geographic point coverage, 78.7%. Some thickness–√area extrapolations have a slowly decreasing tail and a large volume beyond the fitted band. Each case page reports these assumptions and links the published packet. [Volume rules](../docs/methods/wrapped-volume.md)
 
-[Reported lower limits across all distances, including the change in near-vent thickness](reported-minima/README.md)
-
-| Question | Evidence |
-|---|---|
-| How do the GP ensemble and cubic spline compare inside the same observation hull? | [Regional fits and known-deposit tests](regional/README.md) |
-| How do directional isopachs change from the vent to the distal deposit, and what happens when a region or campaign is withheld? | [Three-scale visual review, site agreement, volume and deletion tests](directional/geographic-regularity/README.md) |
-| How much does allowing a fan to turn change contour reach, volume and prediction across gaps? | [Directional ensemble, paired control and related studies](directional/README.md) |
-| How sensitive is whole-deposit volume to spherical fan geometry and priors? | [Spherical maps, prior sensitivity and known-volume tests](spherical-mixture/README.md) |
-| How do nested isopachs compare with the two other global volume estimates, and how much ash lies beyond the sampled range? | [Bulk volume, site scores, prior sensitivities and known-deposit tests](nested-isopachs/README.md) |
-| Which geographic changes follow from a wrapped angular covariance, and how well does its distal tail predict withheld beds? | [Nine eruptions, four global models and three classical thinning families](wrapped-angular-covariance/README.md) |
-| Where do measurements support a contour or a partial volume? | [Local footprints and geographic deletions](support/README.md) |
-
-The B-Tm worked comparison shows how the contours change when the three interpreted bounds are included, weakened or omitted. Earlier model-development experiments identify their own inputs. [B-Tm before and after](../eruptions/b-tm/results/cryptotephra/README.md) · [All eruption reports](../eruptions/README.md)
+Preceding case editions, methods and their original receipts are available in the repository history. [Previous default branch revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461) · [Wrapped development revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/7708ecae30f743a011a2cf5d2050f4c16df753eb)

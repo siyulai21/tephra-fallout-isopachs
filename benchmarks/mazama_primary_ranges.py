@@ -48,7 +48,7 @@ def write_register(records):
 
     included = sum(row["principal_kind"] != "omitted" for row in records)
     lines = ["# Mazama locality register", "",
-             f"All {len(records)} evidence records appear below. The five fits use {included} distinct localities. "
+             f"All {len(records)} evidence records appear below. This input edition uses {included} distinct localities. "
              "A range enters as one observation with both endpoints. The ledger records the original readings, preservation assumptions, coordinate precision and reasons for each decision. "
              "[Full locality decisions](principal-ranges/locality-decisions.csv) · [Model input](../../eruptions/Mazama_primary_ranges.csv) · [Field audit](principal-ranges/README.md)", ""]
     for start in range(0, len(records), 50):

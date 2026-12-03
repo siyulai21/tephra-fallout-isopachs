@@ -1,13 +1,23 @@
 # Sakurajima Bunmei (1471–1476), P3 airfall · Wrapped angular covariance
 
-The principal bulk volume is **0.614 km³**, the whole-Earth integral of the median-thickness map. The conditional thickness-band range is **0.378–1.16 km³**. Its endpoints integrate the pointwise 25th and 75th percentiles of latent thickness over Earth.
+The whole-Earth median thickness map integrates to **0.596 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **0.371–1.06 km³**. Coherent whole-deposit draws give a conditional 95% interval of **0.432–11.3 km³**.
 
-![Sakurajima Bunmei (1471–1476), P3 airfall, Wrapped angular covariance. Full deposit, near the vent and thickness versus square root of cumulative area](deposit.png)
+![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Circles show point thicknesses, including reported lower limits fitted at their stated values. Bounded sites take the colour of their stated limit. The curve counts every patch at or above each thickness. The 4 cm footprint includes 108 of 113 modeled locations. The thickest displayed line is 128 cm and encloses 9 fitted locations. The volume includes fallout beyond the displayed contours. [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral, resolution and source hashes](deposit.json)
+Solid isopachs show the fitted median. Circles include reported minima fitted at their stated thickness. The 4 cm outline encloses 108 of 113 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
-[Proximal, intermediate and full-deposit map](three-scales.png)
+[Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 
-The equal-block geographic negative log score is 1.499. The central 95% preserved-bed interval contains 90.8% of held-out point records.
+## Thickness–area extrapolations
 
-[Regional and source fit, fixed sensitivities and numerical checks](report.json) · [Held-out sites](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Contour support and deletion decisions](support.json.gz) · [Archive predictions](archive-probes.json)
+![Thickness versus square root of area and bulk fallout volumes](volume-methods/thickness-area.png)
+
+[Four bulk volume estimates](volume-methods/volume-methods.csv) · [Contour selection](volume-methods/contour-selection.csv) · [Volume calculation details](volume-methods/volume-methods.json)
+
+## Geographic validation
+
+The equal-block geographic negative log score is 1.481. The 95% preserved-bed interval covers 90.8% of held-out point records.
+
+The fit, map integration or at least one held-out fold carries a numerical warning. The linked records identify the affected calculation.
+
+[Fit and numerical checks](report.json) · [Held-out predictions](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Archive predictions](archive-probes.json) · [Artifact checksums](artifacts.json)

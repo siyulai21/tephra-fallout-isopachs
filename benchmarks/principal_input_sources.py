@@ -106,6 +106,8 @@ def provenance_reader(slug):
                 source = source or locator
             if family == "GSJ":
                 label = f'{citation}, site {identity.removeprefix("GSJ-")}'
+        elif slug == "sakurajima-anei" and identity.startswith("T11-01-"):
+            label = "Tsukui (2011), Appendix 1"
         elif slug == "tambora":
             source = source or "Supplied Tambora CSV (row citation unavailable)"
         return identity, source or "Row citation unavailable", label

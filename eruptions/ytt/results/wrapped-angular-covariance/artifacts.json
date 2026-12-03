@@ -1,9 +1,9 @@
 {
   "identity": {
-    "protocol": "wrapped-angular-cumulative-thinning-v1",
-    "engine_sha256": "1107cb4239c1cda825a0913fff08f6575666a0594dca1e836a7654b551ac8fbb",
-    "input_sha256": "14f8c0367d8daf84c0a611cc1c3637e77ebee434509c1446e3f4962c4ce18427",
-    "name": "YTT",
+    "protocol": "wrapped-angular-dilution-v3",
+    "engine_sha256": "fd672e61724c3f0b033191a6f31b1f80e6b0b0c1c91e1d42837275bfe89ee68a",
+    "input_sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
+    "name": "YTT_second_review_minimum_fit",
     "source": {
       "area_km2": 2841.826703319596,
       "centroid_km": [
@@ -34,26 +34,26 @@
         98.8417,
         2.6083
       ],
-      "input_sha256": "14f8c0367d8daf84c0a611cc1c3637e77ebee434509c1446e3f4962c4ce18427",
+      "input_sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
       "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
       "parent_geometry_sha256": "f17596cbde2454da5a281164721ebb8f3efeb4ac1e41788832463bc7c63b21ab"
     },
-    "inventory_sha256": null
+    "inventory_sha256": null,
+    "continuation": "crosswind-polar"
   },
   "artifacts_sha256": {
-    "posterior.npz": "3da9b24b5fa3cd43976d5c4f50f933731b13dfb33b04a7a1d62083b851630a21",
-    "measured-sites.csv.gz": "e61b2ff0433382bd12621734a540fcee754046111cadeba37f5b842033e20639",
-    "heldout.csv.gz": "82c1836126af72d516eae5d229f1fb64960b4a2653d2272c909c037137c2e968",
-    "support.json.gz": "3a37eaad6a17076f91a1ae910864c71997ec9d1000d4f1f7a00f5a9f2d407f4c",
+    "posterior.npz": "c925359268db764edd0c3594b06976dc4dd5cf5386d584cdb24249741d9e3eda",
+    "measured-sites.csv.gz": "ed486c7f618c017b21fa7ef08f32bb50cc423f6ff6e07bdd899a749ef9510271",
+    "heldout.csv.gz": "3769c85a7396ae783a725610c298c7575b483c1df35a2c10db075a5b99425a05",
+    "support.json.gz": "87ba3bd05e3774b87003a3c3af3a443df2d595a39b484df573a3668d33987db7",
     "archive-probes.json": "7ce2350f9c6a836fa27463d193bd635ee4386510099a4c2df7faf7bbfab625cd",
-    "earth-integrals.json": "627f4091dc436ad9e6a9df52b19b2bd6de158f61faae6c206d25a62a93d0590b",
-    "partitions.json": "b720a9c98c2d7ab31823be5fcf0b4a8bc4ad808f60bf6e33591fc4d301d5dc44",
-    "report.json": "1615332cce713b61ce62924141e59f7cca43acfd102ebfbdaf10adb0902c556d",
-    "deposit.json": "384f7d2302c9cf6ee251610c2fe2e8b788b6b9a38ce207c232b8c7afe5769c61",
-    "deposit.png": "b1e2e55ee6192a0fb9ea9b7c5dbdb88c9db763972e43ce71623fd13442b1f364",
-    "three-scales.png": "60169192aaa06cdbd9a00b81a0b6554894bc878cb2df729cc250c82b147866c8",
-    "median-grid.npz": "8870f8084e0ece82b14140fa6cbaf4b89210655b5bf23788cf0f8a004d0021b8",
-    "thickness-area.csv": "120602d78b0119862752f043864594d97abb2b994fb0d9bc83910eeef6c3c5c1",
-    "README.md": "b3cadd42ce290db9f1af9c6b5b4de4a6af82337cfe6dc0b136810c6b3ccbc0d0"
+    "earth-integrals.json": "a33c7c6fa470c9607a4255abb8e70deccb58766449f48982d8157993cbcb3d67",
+    "partitions.json": "d8fa5d92b2e14b3fab0bc15d7a5900ae3ed5356d329b80ab41e3d33d8fcac9f7",
+    "report.json": "df3b01245f1adab7a574726871b9bf0ebdc36d1d5001c464606c8e0d2888b9ed",
+    "deposit.json": "f117cf4d6d125c026b861ef6c6dedfa3aca3c33430cc3d92f1465842877b539e",
+    "deposit.png": "7dadbeac02626c24fdec91c82e50c342df97c21cc9450f7e0a2e14665f40fec1",
+    "median-grid.npz": "43247cb21ae91357990f68a5b5b2a668ccf39d86f72d5a6b9d5be6735c6c841c",
+    "thickness-area.csv": "94367438221147d74e2128e554b6df21d506497184b3ec38244b8ca01af0eb4e",
+    "README.md": "0c13c8d9b967490b08f5d41fa6ba9aec7c6208c3758cd1184bfe0a154bbfe393"
   }
 }

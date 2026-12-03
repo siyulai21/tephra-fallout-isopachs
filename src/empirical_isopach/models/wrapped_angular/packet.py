@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 import os
 import numpy as np
-from src.probabilistic_isopach.global_volume import EarthDomain
+from src.empirical_isopach.core.earth import EarthDomain
 from .geometry import ALL_BEARING, Continuation
 from .field import Coefficients, RegionalField, Deposit, CoherentFields
 

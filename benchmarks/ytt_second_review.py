@@ -3,10 +3,12 @@ from collections import Counter
 import csv
 from hashlib import sha256
 import json
+from math import ceil, isclose
 from pathlib import Path
 import numpy as np
 
 from src.empirical_isopach.core.audit import audited_data
+from src.empirical_isopach.core.catalog import dataset_record
 from src.empirical_isopach.core.fitting import fitting_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +22,54 @@ def rows(path):
 
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
+
+
+def verify_malawi_profile(ledger, scenarios):
+    wet = rows(AUDIT / "malawi-chorn-counts.csv")
+    samples = {r["sample_id"]: r for r in wet}
+    assert len(samples) == len(wet) == 32
+
+    def profile_index(sample_ids):
+        selected = [samples[i] for i in sample_ids]
+        ordered = sorted(selected, key=lambda r: float(r["top_mblf"]))
+        for previous, following in zip(ordered, ordered[1:]):
+            end = float(previous["top_mblf"]) + float(previous["bin_width_cm"]) / 100
+            assert isclose(end, float(following["top_mblf"]), abs_tol=1e-7)
+        return sum(float(r["reported_shards_per_g_wet"]) * float(r["bin_width_cm"]) for r in selected)
+
+    target = [r["sample_id"] for r in wet if r["parent_id"] == "M110"]
+    reference = [r["sample_id"] for r in wet if r["parent_id"] == "M121"]
+    assert len(target) == len(reference) == 10
+    assert isclose(profile_index(target), 5954.51)
+    assert isclose(profile_index(["M136", "M137"]) / profile_index(target), 0.95, abs_tol=0.0001)
+    assert isclose(profile_index(["M110"]), 5296.80)
+    extended = profile_index([*target, "M108", "M109", "M111", "M112"])
+    assert isclose(extended, 6182.11)
+    bed_cm = 0.1  # Chorn Table 4 and Fig. 26, M151
+    fine_response = profile_index(reference) / bed_cm
+    screen_response = profile_index(["M121"]) / bed_cm
+    assert isclose(fine_response, 162842) and isclose(screen_response, 102517)
+
+    site = ledger["T063"]
+    assert site["kind"] == "upper_limit" and site["lower_cm"] == site["measurement_cm"] == ""
+    ceiling = float(site["upper_cm"])
+    assert ceiling == bed_cm
+    required_response = extended / ceiling
+    assert isclose(required_response / screen_response, 0.6030, abs_tol=0.0001)
+    assert isclose(required_response / fine_response, 0.3796, abs_tol=0.0001)
+    cases = {r["scenario"]: (r["action"], r["replacement_cm"]) for r in scenarios if r["record_id"] == "T063"}
+    weaker_cm = ceil(100 * extended / (0.5 * screen_response)) / 100
+    assert cases["Malawi-half-screen-response"] == ("upper_limit", str(weaker_cm))
+    assert cases["Malawi-host-capacity"] == ("upper_limit", "2")
+    assert cases["omit-Malawi-1C"] == ("omit", "")
+
+    dry = rows(AUDIT / "malawi-yost-core-1c.csv")
+    assert [int(r["sample_number"]) for r in dry] == list(range(1, 46))
+    for depth, count, expected in [("28.0955", 2, 3349), ("28.0925", 11, 8642), ("28.1165", 5, 9849)]:
+        sample = next(r for r in dry if r["depth_mblf"] == depth)
+        assert int(sample["volcanic_glass_count"]) == count
+        concentration = count * 25000 / (int(sample["microspheres_counted"]) * float(sample["dry_sample_mass_g"]))
+        assert round(concentration) == expected
 
 
 def verify_second_review():
@@ -69,7 +119,10 @@ def verify_second_review():
     assert sum(fitted.censored & ~fitted.lower_censored) == principal["n_upper_limits"]
     old = receipt["previous_release"]
     assert digest(ROOT / "data" / old["file"]) == old["sha256"]
-    assert json.loads((ROOT / old["matched_results"] / "report.json").read_text())["input"]["input_sha256"] == old["sha256"]
+    assert any(
+        all(edition[key] == old[key] for key in ("file", "sha256", "revision"))
+        for edition in dataset_record(fitting)["previous_inputs"]
+    )
     for plate in ("haranggaol", "lakshadweep", "piston-core-survey"):
         registration = json.loads((AUDIT / "figures" / f"{plate}.json").read_text())
         matrix = np.asarray(registration["coefficients"])
@@ -86,7 +139,8 @@ def verify_second_review():
     assert [r["record_id"] for r in geography] == list(ledger)
     assert all(r["nearest_other_bed_id"] in accepted for r in geography if r["nearest_other_bed_id"])
     scenarios = rows(AUDIT / "sensitivity-cases.csv")
-    assert all(r["record_id"] in accepted and r["action"] in {"omit", "measurement", "interval"} for r in scenarios)
+    assert all(r["record_id"] in accepted and r["action"] in {"omit", "measurement", "interval", "upper_limit"} for r in scenarios)
+    verify_malawi_profile(ledger, scenarios)
     all_uppers = {r["record_id"] for r in records if r["kind"] == "upper_limit"}
     assert {r["record_id"] for r in scenarios if r["scenario"] == "omit-conditional-upper"} == all_uppers
     coverage = rows(AUDIT / "sensitivity-coverage.csv")

@@ -68,17 +68,16 @@ def test_field_registers_and_marker_positions():
             assert r["kind"] == "lower_limit" and r["value_cm"] == p["printed_cm"].lstrip(">")
 
 
-def test_previous_maps_resolve_to_original_inputs():
-    from benchmarks.publication import reported_edition, result_home
-    from benchmarks.wrapped_angular.source_continuation import study_record
+def test_previous_fitting_and_source_editions_remain_available():
+    from hashlib import sha256
+
     from src.empirical_isopach.core.catalog import dataset_record
-    for slug, count in ((CI, 128), (LST, 136)):
-        current = dataset_record(resolve_dataset(slug))
-        earlier = study_record(current)
-        source = reported_edition(earlier)
-        assert current["published_methods"] == ["stacked", "spline", "wrapped-angular-covariance"]
-        assert earlier["published_methods"] == ["wrapped-angular-covariance"]
-        assert result_home(current) != result_home(earlier)
-        assert not earlier["previous_inputs"] and source["file"] == earlier["reported_file"]
-        assert len(audited_data(earlier["path"])[0].xy) == count
-        assert len(audited_data(source["path"])[0].xy) == count
+
+    for case, count in ((CI, 128), (LST, 136)):
+        current = dataset_record(resolve_dataset(case))
+        earlier, = [entry for entry in current["previous_inputs"] if entry.get("reported_file")]
+        for path in (earlier["file"], earlier["reported_file"]):
+            edition = resolve_dataset(ROOT / "data" / path)
+            assert len(audited_data(edition)[0].xy) == count
+        fitting = ROOT / "data" / earlier["file"]
+        assert sha256(fitting.read_bytes()).hexdigest() == earlier["sha256"]

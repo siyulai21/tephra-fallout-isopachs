@@ -1,7 +1,7 @@
 """Positive quadrature of three pointwise thickness maps and joint fallout realizations."""
 
 import numpy as np
-from src.probabilistic_isopach.global_volume import EarthDomain, earth_cells
+from src.empirical_isopach.core.earth import EarthDomain, earth_cells
 from .source import excess_volume
 
 PROBABILITIES = (0.25, 0.5, 0.75)

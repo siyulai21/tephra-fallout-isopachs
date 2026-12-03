@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image
 
-from .observation_relief import ASSETS, RECEIPT
+from src.empirical_isopach.visualization.relief import ASSETS, RECEIPT
 
 
 def digest(path):

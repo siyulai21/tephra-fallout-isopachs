@@ -118,25 +118,25 @@
       87
     ],
     "fit": {
-      "proposed": 75264,
-      "refined": 16192,
-      "retained": 14872,
-      "screen_mass_retained": 0.9999900041277494,
-      "max_ep_residual": 2.9999920965244097e-06,
+      "proposed": 225792,
+      "refined": 35134,
+      "retained": 28067,
+      "screen_mass_retained": 0.9999900011700912,
+      "max_ep_residual": 2.999865519655451e-06,
       "corrections": [
         {
           "seed": 176989,
           "power": 12,
-          "relative_ess": 0.993254478206242,
-          "log_evidence_correction": -0.00015211652836555345,
-          "largest_weight": 0.0006034972835108913
+          "relative_ess": 0.9930248397457775,
+          "log_evidence_correction": 0.0005425210399536695,
+          "largest_weight": 0.0006967463661224071
         },
         {
           "seed": 817849,
           "power": 12,
-          "relative_ess": 0.9931345363128308,
-          "log_evidence_correction": 7.868972637048444e-05,
-          "largest_weight": 0.0005748932211123429
+          "relative_ess": 0.9939223408941457,
+          "log_evidence_correction": 0.00018394726846970855,
+          "largest_weight": 0.0004837878646858145
         }
       ],
       "covariance": "wrapped",
@@ -228,10 +228,27 @@
         34,
         53
       ],
-      "source_proposals_per_region": 2048,
-      "conditional_source_draws": 12,
-      "minimum_source_ess": 2048.0,
-      "median_source_ess": 2048.0
+      "continuation": "crosswind-polar",
+      "inner_radius_km": 4.472233988189375,
+      "local_status": null,
+      "upwind_variance_by_22_5_deg": [
+        0.3877216871993293,
+        0.5501422233864811,
+        0.6528374245023082,
+        0.6968866636689903,
+        0.6866310588066515,
+        0.6208872351787211,
+        0.49492619414088546,
+        0.31425660573479286,
+        0.12155195348002423,
+        0.008563951143255588,
+        9.871649573334196e-07,
+        1.970927754335605e-09,
+        0.00033891366109461973,
+        0.0007252685905611012,
+        0.0347532048108371,
+        0.19039941484972134
+      ]
     }
   },
   "geographic-1": {
@@ -352,25 +369,25 @@
       28
     ],
     "fit": {
-      "proposed": 75264,
-      "refined": 12544,
-      "retained": 11987,
-      "screen_mass_retained": 0.9999900068578773,
-      "max_ep_residual": 2.9836790956409913e-06,
+      "proposed": 225792,
+      "refined": 23005,
+      "retained": 19683,
+      "screen_mass_retained": 0.9999900014853779,
+      "max_ep_residual": 2.9972102131007046e-06,
       "corrections": [
         {
           "seed": 176989,
           "power": 12,
-          "relative_ess": 0.9904587417709819,
-          "log_evidence_correction": 0.00015327995526881466,
-          "largest_weight": 0.000723685948683963
+          "relative_ess": 0.9942233809758302,
+          "log_evidence_correction": -9.713117458076681e-05,
+          "largest_weight": 0.0004252450162434946
         },
         {
           "seed": 817849,
           "power": 12,
-          "relative_ess": 0.9908465238255751,
-          "log_evidence_correction": -0.00023193091901596574,
-          "largest_weight": 0.0005767548104867907
+          "relative_ess": 0.9935286004469187,
+          "log_evidence_correction": 0.00020329320132539408,
+          "largest_weight": 0.0005372136296732267
         }
       ],
       "covariance": "wrapped",
@@ -461,10 +478,27 @@
         34,
         53
       ],
-      "source_proposals_per_region": 2048,
-      "conditional_source_draws": 12,
-      "minimum_source_ess": 2048.0,
-      "median_source_ess": 2048.0
+      "continuation": "crosswind-polar",
+      "inner_radius_km": 2.408403194512542,
+      "local_status": null,
+      "upwind_variance_by_22_5_deg": [
+        0.5403407540695211,
+        0.539039969418835,
+        0.44995787679537325,
+        0.2879506036904024,
+        0.10625963842760455,
+        0.004969780820377578,
+        0.00024689556268864266,
+        4.3704655117160485e-08,
+        1.103871931351641e-05,
+        0.0001852904749790607,
+        0.0007558117539527842,
+        1.975456020986144e-09,
+        0.00710745355240594,
+        0.11217395931154661,
+        0.29384587474586477,
+        0.4538158870179191
+      ]
     }
   },
   "geographic-2": {
@@ -584,25 +618,25 @@
       22
     ],
     "fit": {
-      "proposed": 75264,
-      "refined": 6942,
-      "retained": 6879,
-      "screen_mass_retained": 0.9999900027815529,
-      "max_ep_residual": 2.9991580167584115e-06,
+      "proposed": 225792,
+      "refined": 13097,
+      "retained": 11795,
+      "screen_mass_retained": 0.9999900043385384,
+      "max_ep_residual": 2.999277782630133e-06,
       "corrections": [
         {
           "seed": 176989,
           "power": 12,
-          "relative_ess": 0.9878055432303471,
-          "log_evidence_correction": -7.907904164738966e-05,
-          "largest_weight": 0.0006905785802859075
+          "relative_ess": 0.9883554115653821,
+          "log_evidence_correction": -0.0002756107595605073,
+          "largest_weight": 0.000703336006788214
         },
         {
           "seed": 817849,
           "power": 12,
-          "relative_ess": 0.9880762905839433,
-          "log_evidence_correction": -0.0002021730599892635,
-          "largest_weight": 0.0005997227845561504
+          "relative_ess": 0.9884322136310227,
+          "log_evidence_correction": 0.00013724458474584367,
+          "largest_weight": 0.0006111446949973318
         }
       ],
       "covariance": "wrapped",
@@ -692,10 +726,27 @@
         34,
         53
       ],
-      "source_proposals_per_region": 2048,
-      "conditional_source_draws": 12,
-      "minimum_source_ess": 2048.0,
-      "median_source_ess": 2048.0
+      "continuation": "crosswind-polar",
+      "inner_radius_km": 2.408403194512542,
+      "local_status": null,
+      "upwind_variance_by_22_5_deg": [
+        0.33778759089638843,
+        0.4217494675877689,
+        0.39602264551720356,
+        0.27022182043560994,
+        0.10336388790631978,
+        0.004935198780929184,
+        0.0002468605482691677,
+        4.3704653340803645e-08,
+        1.1038719311740053e-05,
+        0.00018526323254541843,
+        9.851740691013688e-07,
+        2.032209733826562e-09,
+        0.00033891313953671176,
+        0.0007233351776891883,
+        0.03391804129977427,
+        0.17824911142886313
+      ]
     }
   },
   "geographic-3": {
@@ -816,25 +867,25 @@
       53
     ],
     "fit": {
-      "proposed": 75264,
-      "refined": 4848,
-      "retained": 4848,
-      "screen_mass_retained": 0.9999900067788307,
-      "max_ep_residual": 2.122571988581738e-06,
+      "proposed": 225792,
+      "refined": 9794,
+      "retained": 9220,
+      "screen_mass_retained": 0.9999900047987891,
+      "max_ep_residual": 2.4528319620358347e-06,
       "corrections": [
         {
           "seed": 176989,
           "power": 12,
-          "relative_ess": 0.99999999998252,
-          "log_evidence_correction": -2.0227918611226414e-05,
-          "largest_weight": 0.0002441512674838546
+          "relative_ess": 0.9999999999826938,
+          "log_evidence_correction": -2.0219374945895652e-05,
+          "largest_weight": 0.00024415100262382825
         },
         {
           "seed": 817849,
           "power": 12,
-          "relative_ess": 0.9999999999830844,
-          "log_evidence_correction": -2.0229272370997364e-05,
-          "largest_weight": 0.00024414904889994424
+          "relative_ess": 0.999999999983129,
+          "log_evidence_correction": -2.0218816471739842e-05,
+          "largest_weight": 0.0002441489200484883
         }
       ],
       "covariance": "wrapped",
@@ -924,10 +975,27 @@
         26,
         85
       ],
-      "source_proposals_per_region": 2048,
-      "conditional_source_draws": 12,
-      "minimum_source_ess": 2048.0,
-      "median_source_ess": 2048.0
+      "continuation": "crosswind-polar",
+      "inner_radius_km": 2.408403194512542,
+      "local_status": null,
+      "upwind_variance_by_22_5_deg": [
+        0.3377875908760919,
+        0.42174946756891074,
+        0.3960226455052216,
+        0.27022182043060794,
+        0.10336388790533135,
+        0.004935198780918193,
+        0.00024686054826994486,
+        4.370465445102667e-08,
+        1.1038719311740053e-05,
+        0.00018526323254552945,
+        9.851325494247831e-07,
+        8.530997713807054e-07,
+        0.00033891308552802535,
+        0.0007233351776045893,
+        0.03391804129747533,
+        0.1782491114162188
+      ]
     }
   },
   "quadrants-0": {
@@ -1048,10 +1116,10 @@
       53
     ],
     "fit": {
-      "proposed": 75264,
-      "refined": 27931,
-      "retained": 26432,
-      "screen_mass_retained": 0.9999900035028707,
+      "proposed": 225792,
+      "refined": 68005,
+      "retained": 57936,
+      "screen_mass_retained": 0.9999900002894706,
       "max_ep_residual": 0.0,
       "corrections": [
         {
@@ -1059,7 +1127,7 @@
           "power": 0,
           "relative_ess": 1.0,
           "log_evidence_correction": 0.0,
-          "largest_weight": 0.0027410971855323764
+          "largest_weight": 0.001821470424619511
         }
       ],
       "covariance": "wrapped",
@@ -1082,10 +1150,27 @@
         111,
         110
       ],
-      "source_proposals_per_region": 2048,
-      "conditional_source_draws": 12,
-      "minimum_source_ess": 2048.0,
-      "median_source_ess": 2048.0
+      "continuation": "crosswind-polar",
+      "inner_radius_km": 3.06899257083134,
+      "local_status": null,
+      "upwind_variance_by_22_5_deg": [
+        0.33788580185561157,
+        0.4218645715024615,
+        0.396116658466779,
+        0.27027336688150305,
+        0.10337757366828737,
+        0.004935456997687049,
+        0.0002468609226906615,
+        4.380174256635172e-08,
+        0.015079604467376773,
+        0.10186089296843703,
+        0.14623399242565394,
+        0.08145036778442138,
+        0.005692845975417193,
+        0.0007255477287962941,
+        0.033928967488948136,
+        0.1782998401256427
+      ]
     }
   },
   "quadrants-1": {
@@ -1207,25 +1292,25 @@
       110
     ],
     "fit": {
-      "proposed": 75264,
-      "refined": 5668,
-      "retained": 5668,
-      "screen_mass_retained": 0.9999900018758863,
-      "max_ep_residual": 2.9993664450401254e-06,
+      "proposed": 225792,
+      "refined": 11819,
+      "retained": 11320,
+      "screen_mass_retained": 0.9999900049904478,
+      "max_ep_residual": 2.999374495914803e-06,
       "corrections": [
         {
           "seed": 176989,
           "power": 12,
-          "relative_ess": 0.9881544368114473,
-          "log_evidence_correction": -0.00039569646265569247,
-          "largest_weight": 0.0006536150738239293
+          "relative_ess": 0.9893237878105899,
+          "log_evidence_correction": 0.000286237690547253,
+          "largest_weight": 0.0006884080659629663
         },
         {
           "seed": 817849,
           "power": 12,
-          "relative_ess": 0.9881520349208489,
-          "log_evidence_correction": -0.00018757404944658163,
-          "largest_weight": 0.0006579199762343609
+          "relative_ess": 0.9891485615887997,
+          "log_evidence_correction": 0.00034163967348632696,
+          "largest_weight": 0.0007003853467099449
         }
       ],
       "covariance": "wrapped",
@@ -1342,10 +1427,27 @@
         34,
         53
       ],
-      "source_proposals_per_region": 2048,
-      "conditional_source_draws": 12,
-      "minimum_source_ess": 2048.0,
-      "median_source_ess": 2048.0
+      "continuation": "crosswind-polar",
+      "inner_radius_km": 2.408403194512542,
+      "local_status": null,
+      "upwind_variance_by_22_5_deg": [
+        0.5161570328889213,
+        0.5259908955031092,
+        0.4441655824573808,
+        0.28607477686764393,
+        0.10595432177344333,
+        0.004966127320193081,
+        0.0002468918558792277,
+        4.370465411795976e-08,
+        1.1038719312850276e-05,
+        0.00018526323373313502,
+        9.851321890463893e-07,
+        1.9709276433133027e-09,
+        0.0010958800357838694,
+        0.0757535781063744,
+        0.24758426979060422,
+        0.4162033184592636
+      ]
     }
   },
   "quadrants-3": {
@@ -1464,25 +1566,25 @@
       99
     ],
     "fit": {
-      "proposed": 75264,
-      "refined": 8441,
-      "retained": 8121,
-      "screen_mass_retained": 0.9999900020536907,
-      "max_ep_residual": 2.9981101830118203e-06,
+      "proposed": 225792,
+      "refined": 17675,
+      "retained": 15327,
+      "screen_mass_retained": 0.9999900009573232,
+      "max_ep_residual": 2.9993617336280733e-06,
       "corrections": [
         {
           "seed": 176989,
           "power": 12,
-          "relative_ess": 0.9886913539178087,
-          "log_evidence_correction": 0.00020227240834636007,
-          "largest_weight": 0.0006969882356608095
+          "relative_ess": 0.9888301799224667,
+          "log_evidence_correction": -0.00023338660426297508,
+          "largest_weight": 0.0006928471131690637
         },
         {
           "seed": 817849,
           "power": 12,
-          "relative_ess": 0.9891390936853897,
-          "log_evidence_correction": -0.00027525022141716704,
-          "largest_weight": 0.0006732303677667504
+          "relative_ess": 0.9892293974128715,
+          "log_evidence_correction": -0.000247363986073168,
+          "largest_weight": 0.000599761891593183
         }
       ],
       "covariance": "wrapped",
@@ -1585,10 +1687,27 @@
         34,
         53
       ],
-      "source_proposals_per_region": 2048,
-      "conditional_source_draws": 12,
-      "minimum_source_ess": 2048.0,
-      "median_source_ess": 2048.0
+      "continuation": "crosswind-polar",
+      "inner_radius_km": 2.408403194512542,
+      "local_status": null,
+      "upwind_variance_by_22_5_deg": [
+        0.3799053180896581,
+        0.5298761687035275,
+        0.6103273594258485,
+        0.6178349199787816,
+        0.5525579909965128,
+        0.41626974301929454,
+        0.22966079239184167,
+        0.06013531014488471,
+        0.0001555577261358465,
+        0.00018535960461529832,
+        9.851321891574116e-07,
+        1.970927421268698e-09,
+        0.0003389136033180584,
+        0.0007249523766275079,
+        0.03461771862153151,
+        0.1884724031714068
+      ]
     }
   },
   "distal-0": {
@@ -1709,25 +1828,25 @@
       53
     ],
     "fit": {
-      "proposed": 75264,
-      "refined": 4848,
-      "retained": 4848,
-      "screen_mass_retained": 0.9999900067788307,
-      "max_ep_residual": 2.122571988581738e-06,
+      "proposed": 225792,
+      "refined": 9794,
+      "retained": 9220,
+      "screen_mass_retained": 0.9999900047987891,
+      "max_ep_residual": 2.4528319620358347e-06,
       "corrections": [
         {
           "seed": 176989,
           "power": 12,
-          "relative_ess": 0.99999999998252,
-          "log_evidence_correction": -2.0227918611226414e-05,
-          "largest_weight": 0.0002441512674838546
+          "relative_ess": 0.9999999999826938,
+          "log_evidence_correction": -2.0219374945895652e-05,
+          "largest_weight": 0.00024415100262382825
         },
         {
           "seed": 817849,
           "power": 12,
-          "relative_ess": 0.9999999999830844,
-          "log_evidence_correction": -2.0229272370997364e-05,
-          "largest_weight": 0.00024414904889994424
+          "relative_ess": 0.999999999983129,
+          "log_evidence_correction": -2.0218816471739842e-05,
+          "largest_weight": 0.0002441489200484883
         }
       ],
       "covariance": "wrapped",
@@ -1817,10 +1936,27 @@
         26,
         85
       ],
-      "source_proposals_per_region": 2048,
-      "conditional_source_draws": 12,
-      "minimum_source_ess": 2048.0,
-      "median_source_ess": 2048.0
+      "continuation": "crosswind-polar",
+      "inner_radius_km": 2.408403194512542,
+      "local_status": null,
+      "upwind_variance_by_22_5_deg": [
+        0.3377875908760919,
+        0.42174946756891074,
+        0.3960226455052216,
+        0.27022182043060794,
+        0.10336388790533135,
+        0.004935198780918193,
+        0.00024686054826994486,
+        4.370465445102667e-08,
+        1.1038719311740053e-05,
+        0.00018526323254552945,
+        9.851325494247831e-07,
+        8.530997713807054e-07,
+        0.00033891308552802535,
+        0.0007233351776045893,
+        0.03391804129747533,
+        0.1782491114162188
+      ]
     }
   }
 }

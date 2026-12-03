@@ -6,9 +6,9 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.linalg import cho_solve, solve_triangular
 from scipy.special import logsumexp
-from src.probabilistic_isopach.global_volume import EarthDomain
+from src.empirical_isopach.core.earth import EarthDomain
 from ...core.likelihood import normal_log_event
-from ..directional.multiscale.posterior import Marginals
+from ...core.distributions import Marginals
 from .conditioning import BedConditioner, correction
 from .geometry import SCALES, NOISES, Continuation, transported_mean, local_kernel, basis
 

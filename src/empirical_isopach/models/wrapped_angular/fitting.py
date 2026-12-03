@@ -5,8 +5,8 @@ from hashlib import sha256
 from importlib.resources import files
 import numpy as np
 from scipy.special import logsumexp, stdtr
-from src.probabilistic_isopach.global_volume import EarthDomain
-from .geometry import Continuation
+from src.empirical_isopach.core.earth import EarthDomain
+from .geometry import DEFAULT_CONTINUATION, Continuation
 from .field import RegionalField, Deposit
 from .regional import Posterior
 from .source import coordinates, proposals, log_shape, amplitude_proposal, conditional_weights, predictive
@@ -84,7 +84,7 @@ def source_mask(xy, source):
 
 def fit(
     data, latitude, source=None, target=None, *, covariance="wrapped", bound_power=12, refined_source=True,
-    continuation="original",
+    continuation=DEFAULT_CONTINUATION,
 ):
     """Each source-section update conditions on a whole realization and preserves its regional weight."""
     if np.any(data.lower_censored & ~data.interval):

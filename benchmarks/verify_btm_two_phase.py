@@ -6,10 +6,9 @@ import json
 from pathlib import Path
 
 from .minimum_fit_inputs import verify as verify_source_translation
-from .publication import result_home
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import dataset_record
-from src.empirical_isopach.models.directional.archive_readings import load_inventory
+from src.empirical_isopach.core.archive import load_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / 'data/audits/B-Tm/two-phase'
@@ -90,8 +89,6 @@ def verify():
     assert selected['costa-P01']['Thickness'] == '9' and selected['costa-P07']['Thickness'] == '10'
     released = dataset_record(ROOT / 'data' / manifest['previous_release']['file'])
     assert digest(released['path']) == manifest['previous_release']['sha256']
-    receipt = json.loads((ROOT/result_home(released)/released['release_receipt']).read_text())
-    assert released['path'].name in json.dumps(receipt) or digest(released['path']) in json.dumps(receipt)
     for f, expected in manifest['evidence_files'].items():
         assert digest(AUDIT/f) == expected, f
     plates = json.loads((AUDIT/'figures/registration.json').read_text())

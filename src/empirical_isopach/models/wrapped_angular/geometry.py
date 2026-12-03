@@ -26,6 +26,7 @@ BEARING_INDEX = np.rint(np.asarray(SHAPES)[:, 2] * 16 / (2 * np.pi)).astype(int)
 ALL_BEARING = ("unweighted-dilution-mixture", "finite-angular-mixture", "crosswind-continuation", "crosswind-scales", "crosswind-polar")
 ANGULAR_SUPPORT = ("upwind-continuation", "crosswind-continuation", "crosswind-scales", "crosswind-polar")
 CONTINUATIONS = ("original", "sampling-gap", "upwind-continuation", *ALL_BEARING)
+DEFAULT_CONTINUATION = "crosswind-polar"
 
 
 def upwind_variances(points):

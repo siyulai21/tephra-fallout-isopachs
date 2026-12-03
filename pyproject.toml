@@ -5,9 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tephra-fallout-isopachs"
 version = "0.15.0"
-description = "Reproducible empirical tephra isopachs and probabilistic global fallout volumes"
+description = "Wrapped angular covariance isopachs and whole-Earth tephra fallout volumes"
 requires-python = ">=3.10"
-dependencies = ["numpy>=2", "scipy>=1.12", "pandas>=2", "matplotlib>=3.8", "contourpy>=1.2", "pyproj>=3.6", "shapely>=2.1,<3", "numpyro>=0.19,<0.23", "arviz>=0.22,<0.23", "numba>=0.61,<0.65"]
+dependencies = ["numpy>=2", "scipy>=1.12", "pandas>=2", "matplotlib>=3.8", "contourpy>=1.2", "pyproj>=3.6", "shapely>=2.1,<3"]
 
 [project.optional-dependencies]
 test = ["pytest>=8", "xlrd==2.0.2"]
@@ -20,15 +20,16 @@ where = ["."]
 include = ["src*"]
 
 [tool.setuptools.package-data]
-"src.empirical_isopach" = ["assets/*.geojson.gz", "assets/*.csv.gz", "assets/*.json", "assets/shorelines/*"]
+"src.empirical_isopach" = ["assets/*.geojson.gz", "assets/*.csv.gz", "assets/*.json", "assets/shorelines/*", "assets/relief/*.npz", "assets/relief/*.json"]
 
 [tool.setuptools.data-files]
-"share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite" = ["data/audits/Campanian-Ignimbrite/*.json", "data/audits/Campanian-Ignimbrite/*.geojson", "data/audits/Campanian-Ignimbrite/*.csv", "data/audits/Campanian-Ignimbrite/README.md"]
-"share/tephra-fallout-isopachs/sources/campanian-ignimbrite" = ["data/sources/campanian-ignimbrite/*.csv", "data/sources/campanian-ignimbrite/README.md"]
-"share/tephra-fallout-isopachs/audits/Laacher-See" = ["data/audits/Laacher-See/*.json", "data/audits/Laacher-See/*.geojson", "data/audits/Laacher-See/*.csv", "data/audits/Laacher-See/README.md"]
+"share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite" = ["data/audits/Campanian-Ignimbrite/*.json", "data/audits/Campanian-Ignimbrite/*.csv", "data/audits/Campanian-Ignimbrite/README.md"]
 "share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite/second-review" = ["data/audits/Campanian-Ignimbrite/second-review/*.json", "data/audits/Campanian-Ignimbrite/second-review/*.csv", "data/audits/Campanian-Ignimbrite/second-review/README.md"]
+"share/tephra-fallout-isopachs/sources/campanian-ignimbrite" = ["data/sources/campanian-ignimbrite/*.csv", "data/sources/campanian-ignimbrite/README.md"]
+"share/tephra-fallout-isopachs/audits/Laacher-See" = ["data/audits/Laacher-See/*.json", "data/audits/Laacher-See/*.csv", "data/audits/Laacher-See/README.md"]
 "share/tephra-fallout-isopachs/audits/Laacher-See/second-review" = ["data/audits/Laacher-See/second-review/*.json", "data/audits/Laacher-See/second-review/*.csv", "data/audits/Laacher-See/second-review/README.md"]
 "share/tephra-fallout-isopachs/sources/laacher-see" = ["data/sources/laacher-see/*.csv", "data/sources/laacher-see/*.xlsx", "data/sources/laacher-see/README.md"]
+"share/tephra-fallout-isopachs/audits/Sakurajima-historical/wrapped-sources" = ["data/audits/Sakurajima-historical/wrapped-sources/*.geojson"]
 "share/tephra-fallout-isopachs/audits/Sakurajima-historical/anei" = ["data/audits/Sakurajima-historical/anei/*.json"]
 "share/tephra-fallout-isopachs/audits/Sakurajima-historical/bunmei" = ["data/audits/Sakurajima-historical/bunmei/*.json"]
 "share/tephra-fallout-isopachs" = ["data/datasets.json", "data/README.md"]

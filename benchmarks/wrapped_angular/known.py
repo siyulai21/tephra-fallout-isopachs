@@ -10,12 +10,12 @@ import pandas as pd
 
 from src.empirical_isopach.core.observations import Observations
 from src.empirical_isopach.models.wrapped_angular.regional import Posterior
-from src.empirical_isopach.models.wrapped_angular.geometry import CONTINUATIONS, Continuation
-from src.probabilistic_isopach.global_volume import EarthDomain
+from src.empirical_isopach.models.wrapped_angular.geometry import DEFAULT_CONTINUATION, Continuation
+from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.models.wrapped_angular.field import RegionalField
 
 
-def run(folder, continuation="original"):
+def run(folder, continuation=DEFAULT_CONTINUATION):
     meta = json.loads((folder / "identity.json").read_text())
     obs = folder / "observations.npz"
     if sha256(obs.read_bytes()).hexdigest() != meta["frozen_input_npz_sha256"]:
@@ -77,7 +77,6 @@ if __name__ == "__main__":
         "--inputs", type=Path, default=Path("comparisons/wrapped-angular-covariance/known-inputs")
     )
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--continuation", default="original", choices=CONTINUATIONS)
     args = parser.parse_args()
-    results = [run(path.parent, args.continuation) for path in sorted(args.inputs.glob("*/identity.json"))]
+    results = [run(path.parent) for path in sorted(args.inputs.glob("*/identity.json"))]
     pd.concat(results, ignore_index=True).to_csv(args.output, index=False)

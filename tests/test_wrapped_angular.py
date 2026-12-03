@@ -101,15 +101,15 @@ def test_four_kind_identity_draws_and_integral(tmp_path, continuation):
     # agreement between the signed report and the posterior it draws.
     import json
     from src.empirical_isopach.visualization.deposit_field import digest, open_field
-    from src.empirical_isopach.models.wrapped_angular.packet import FAMILY, protocol
+    from src.empirical_isopach.models.wrapped_angular.packet import protocol
     report = {"input_sha256": "same", "protocol": protocol(continuation),
               "artifacts_sha256": {"posterior.npz": digest(path)}}
     (tmp_path / "report.json").write_text(json.dumps(report))
-    view, _, _ = open_field(tmp_path, FAMILY, d, meta)
+    view, _ = open_field(tmp_path, meta)
     np.testing.assert_allclose(view.central(xy), q[1] / np.log(10.0))
     (tmp_path / "report.json").write_text(json.dumps({**report, "protocol": "different"}))
     with pytest.raises(ValueError, match="protocol"):
-        open_field(tmp_path, FAMILY, d, meta)
+        open_field(tmp_path, meta)
     with pytest.raises(ValueError, match="edition"):
         read(path, {**meta, "input_sha256": "different"})
     rules = ((12, 12, 0.5), (14, 16, 0.25))
@@ -149,7 +149,7 @@ def test_registered_geometry_is_invariant_to_minimum_provenance():
 
 
 def test_independent_volume_normalization_and_joint_fields():
-    from src.probabilistic_isopach.global_volume import EarthDomain
+    from src.empirical_isopach.core.earth import EarthDomain
     from src.empirical_isopach.models.wrapped_angular.integrate import joint_volumes
 
     class Constant:
@@ -203,13 +203,13 @@ def test_resume_requires_complete_matching_receipts(tmp_path):
     assert not verified_release(tmp_path, identity)
 
 
-def test_shared_frame_keeps_the_complete_release_replayable(tmp_path, monkeypatch):
+def test_redrawing_three_scales_keeps_the_complete_release_replayable(tmp_path):
     from pathlib import Path
     from shutil import copytree
     from src.empirical_isopach.core.audit import audited_data
     from src.empirical_isopach.core.catalog import resolve_dataset
     from src.empirical_isopach.models.wrapped_angular.packet import FAMILY
-    from src.empirical_isopach.models.wrapped_angular.report import verified_release
+    from src.empirical_isopach.models.wrapped_angular.report import verified_release, write_manifest
     from src.empirical_isopach.visualization import deposit
 
     data, meta = audited_data(resolve_dataset("tambora"))
@@ -218,11 +218,13 @@ def test_shared_frame_keeps_the_complete_release_replayable(tmp_path, monkeypatc
     original = deposit.read_json(folder / "artifacts.json")
     receipt = deposit.read_json(folder / "deposit.json")
     half = 2 * receipt["near_half_width_km"]
-    monkeypatch.setattr(deposit, "near_frame", lambda fields, sites: half)
-    deposit.align_near_views(tmp_path, data, meta)
+    receipt["near_bounds_km"] = [-half, -half, half, half]
+    updated = deposit.publish_plate(folder, data, meta, "Tambora", receipt)
+    write_manifest(folder, original["identity"])
     assert verified_release(folder, original["identity"])
     changed = deposit.read_json(folder / "artifacts.json")["artifacts_sha256"]
     assert {k for k, v in changed.items() if v != original["artifacts_sha256"][k]} == {
-        "deposit.json", "deposit.png", "three-scales.png"
+        "deposit.json", "deposit.png"
     }
-    assert deposit.read_json(folder / "deposit.json")["near_half_width_km"] == half
+    assert updated["near_half_width_km"] == half
+    assert updated["map_views"]["proximal"]["bounds_km"] == receipt["near_bounds_km"]

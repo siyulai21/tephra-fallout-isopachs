@@ -1,5 +1,4 @@
 """Audit arithmetic and right-censoring checks independent of the implementation."""
-import json
 from pathlib import Path
 
 import numpy as np
@@ -9,11 +8,10 @@ from scipy.optimize._numdiff import approx_derivative
 from scipy.special import log_ndtr
 
 from benchmarks.minoan import prepare_inputs, source_rows, classify
-from src.probabilistic_isopach.data import Observations, read_observations
-from src.probabilistic_isopach.model import SpatialModel, Candidate, censored_terms
-from src.probabilistic_isopach.distributions import LogMixture
-from src.probabilistic_isopach.validation import nested_validate, score_predictions
-from src.probabilistic_isopach.ensemble import point_log_scores
+from src.empirical_isopach.core.observations import Observations, read_observations
+from src.empirical_isopach.core.likelihood import censored_terms
+from src.empirical_isopach.core.distributions import LogMixture
+from src.empirical_isopach.core.audit import audited_data
 
 
 @pytest.mark.parametrize('z', [-30., -3., 0., 4.])
@@ -27,29 +25,12 @@ def test_lower_bound_likelihood_derivatives_and_survival_probability(z):
     np.testing.assert_allclose(hessian, numeric_h, rtol=2e-4, atol=1e-7)
 
 
-def test_lower_limit_pushes_prediction_up_and_loose_limit_has_no_effect():
-    rng = np.random.default_rng(5)
-    xy = rng.uniform(-100,100,(40,2))
-    values = 4-.02*np.linalg.norm(xy,axis=1)+rng.normal(0,.3,40)
-    data = Observations(xy,values,np.zeros(40,bool),np.zeros(40),np.arange(40))
-    query = np.array([[10.,20.]])
-    before = SpatialModel().fit(data).predict_log(query)[0][0]
-    augmented = Observations(np.vstack((xy,query)),np.r_[values,before+2],
-        np.r_[data.censored,True],np.zeros(41),np.arange(41),np.r_[data.lower_censored,True])
-    after = SpatialModel().fit(augmented)
-    assert after.predict_log(query)[0][0] > before
-    augmented.log_value[-1] = -40
-    np.testing.assert_allclose(SpatialModel().fit(augmented).predict_log(query)[0],before,atol=2e-5)
-
-
-def test_censor_scores_use_correct_tail_in_selection_stacking_and_mixture():
+def test_censor_scores_use_correct_tail_in_mixture():
     data = Observations([[0,0],[1,1],[2,2]],[2,2,2],[False,True,True],[0,0,0],[1,2,3],[False,False,True])
     mean, variance = np.zeros(3), np.ones(3)
     expected = np.array([-.5*(np.log(2*np.pi)+4),log_ndtr(2),log_ndtr(-2)])
     distribution = LogMixture([1],mean[None,:],variance[None,:])
     np.testing.assert_allclose(distribution.log_score(data.log_value,data.censored,data.lower_censored),expected)
-    np.testing.assert_allclose(point_log_scores(data,mean[:,None],variance[:,None])[:,0],expected)
-    assert score_predictions(data,mean,variance)['mean_log_score']==pytest.approx(-expected.mean())
     assert data.subset([2,0]).lower_censored.tolist()==[True,False]
     with pytest.raises(ValueError,match='also be marked censored'):
         Observations([[0,0]],[0],[False],[0],[1],[True])
@@ -76,34 +57,12 @@ def test_combined_audit_sums_fallout_removes_flow_and_keeps_bounds():
     assert data.lower_censored.sum()==9
 
 
-def test_nested_holdouts_score_bounds_but_cover_only_measured_values():
-    data,_=read_observations('data/eruptions/Minoan_tephra.csv')
-    report=nested_validate(data,(Candidate('exponential',.75,1.5),),outer_folds=4,inner_folds=3,buffer_km=10)
-    canonical=data.canonical();measured=~canonical.censored
-    covered=(canonical.log_value>=report['lower95_log'])&(canonical.log_value<=report['upper95_log'])
-    assert report['coverage95_observations']==pytest.approx(covered[measured].mean())
-    assert len(report['point_log_scores'])==101 and np.isfinite(report['point_log_scores']).all()
-
-
-def test_old_ytt_selected_fit_remains_numerically_unchanged():
-    data,_=read_observations('data/audits/YTT/history/2026-11-02/without_maninjau_43.csv')
-    previous=json.loads((Path(__file__).parent/'fixtures/ytt-selected-2026-11-02.json').read_text())['model']
-    model=SpatialModel(Candidate(**previous['candidate'])).fit(data).describe()
-    assert model.keys()==previous.keys()
-    for key in ('candidate','trend_on_constraint_boundary','uncertainty'):
-        assert model[key]==previous[key]
-    # BLAS/projection builds can differ in their last floating-point bits.
-    # Keep a strict relative tolerance, including for the tiny jitter term.
-    for key in ('beta','radius_scale_km','length_km','amplitude_log','noise_log','jitter'):
-        np.testing.assert_allclose(model[key],previous[key],rtol=1e-12,atol=0)
-
-
-def test_published_minoan_bounds_match_the_audited_rows():
-    home = Path(__file__).resolve().parents[1] / "eruptions/minoan/results"
-    data, _ = read_observations("data/eruptions/Minoan_tephra.csv")
-    observations = pd.read_csv(home / "accepted_observations.csv").set_index("row_id")
-    bounds = observations.loc[observations.lower_bound]
-    assert len(bounds) == 9 and bounds.censored.all()
-    expected = {row: value for row, value, lower in zip(data.row_ids, data.log_value, data.lower_censored) if lower}
-    assert set(bounds.index) == set(expected)
-    np.testing.assert_allclose(bounds.log_value, [expected[row] for row in bounds.index])
+def test_published_minoan_minima_are_point_events_at_the_audited_values():
+    home = Path(__file__).resolve().parents[1]
+    reported, _ = read_observations(home / "data/eruptions/Minoan_tephra.csv")
+    fitting, _ = audited_data(home / "data/eruptions/Minoan_tephra_minimum_fit.csv")
+    row_ids = reported.row_ids[reported.lower_censored]
+    np.testing.assert_array_equal(fitting.row_ids[fitting.reported_minimum], row_ids)
+    np.testing.assert_allclose(fitting.log_value[fitting.reported_minimum], reported.log_value[reported.lower_censored])
+    sites = pd.read_csv(home / "eruptions/minoan/results/wrapped-angular-covariance/measured-sites.csv.gz")
+    assert (sites.set_index("row_id").loc[row_ids, "kind"] == "point").all()

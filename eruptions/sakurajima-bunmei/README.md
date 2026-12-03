@@ -1,25 +1,42 @@
 # Sakurajima Bunmei (1471–1476), P3 airfall
 
-The 128 cm contour rounds the northeastern and southwestern sides of the historical vent area. [128 cm boundary transects](../../comparisons/wrapped-angular-covariance/crosswind/sakurajima-128.csv) [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/sakurajima-bunmei.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+The P3 pumice-fall sections extend northeast onto Kyushu. The incomplete 250 cm section enters at its reported minimum. Northern proximal deposits locally include density-current interbeds. A northern Kagoshima Bay core records 8 cm of fallout.
 
-The VEI 4 Bunmei eruption opened flank vents on Sakurajima. The P3 pumice-fall sections extend northeast onto Kyushu. The 113 observations include 104 measurements, one reported minimum, five ranges and three upper limits. The incomplete 250 cm section enters at its reported minimum. Northern proximal deposits locally include density-current interbeds, and the northern Kagoshima Bay core supplies a single 8 cm marine thickness.
+## Principal thickness dataset
 
-[Source audit](../../data/audits/Sakurajima-historical/README.md) · [Observation atlas](observations/README.md) · [Candidate-model comparison](../../comparisons/wrapped-angular-covariance/historical-sakurajima.md)
+The accepted input has **113 observations**, including 104 point thicknesses, 1 reported minima, 3 upper limits and 5 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Sakurajima_Bunmei.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Bunmei_fit.csv) · [Source audit](../../data/audits/Sakurajima-historical/bunmei/provenance.json)
 
-[Revised wrapped contours at three scales](../../comparisons/wrapped-angular-covariance/source-continuation/maps/sakurajima-bunmei.png) · [Source-continuation fit and four volume estimates](results/wrapped-source-continuation/README.md) · [Matched geographic tests](../../comparisons/wrapped-angular-covariance/source-continuation/README.md)
+[Principal input maps, numbered detail plates and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
-Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+|---|---:|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.596** | 0.371–1.06 | 0.432–11.3 | 1.481 | 90.8% |
 
-| Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
-|---|---|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | whole Earth | **0.614** | 0.378–1.16 | 1.499 | 90.8% |
-
-Lower scores indicate better geographic prediction. Coverage counts held-out measurements and reported minima fitted as points. A dagger marks a fit, integration or validation warning.
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Full deposits and near-vent detail
 
-Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
+![Sakurajima Bunmei (1471–1476), P3 airfall. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-![Sakurajima Bunmei (1471–1476), P3 airfall · Wrapped angular covariance. Full deposit, near-vent detail and thickness versus square root of area.](results/wrapped-angular-covariance/deposit.png)
+The full-deposit panel shows the 4 cm outline enclosing 108 of 113 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+
+## Thickness–√area extrapolations
+
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 0.596 |
+| Multi-segment exponential | 0.379 |
+| Power law | 9.4 |
+| Weibull | 0.8 |
+
+The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+
+![Sakurajima Bunmei (1471–1476), P3 airfall. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+
+## Evidence and checks
+
+The 128 cm contour rounds both flanks of the source and the regional contours elongate east-northeast. The full-data posterior and whole-deposit draw checks carry numerical warnings. The whole-Earth map integration and geographic folds pass their recorded checks. [Field study, Table 3](https://doi.org/10.3389/feart.2022.988373)
+
+[Accepted site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/sakurajima-bunmei)

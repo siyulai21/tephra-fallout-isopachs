@@ -23,6 +23,8 @@ from .source_geometry import station_partition
 PROTOCOL = "wrapped-regional-thickness-area-v1"
 FAMILIES = ("multi-segment exponential", "power law", "Weibull")
 DIRECT = "whole-Earth integration"
+ESTIMATE_FILES = ("source-stations.csv", "contour-selection.csv", "volume-methods.csv",
+                  "thickness-area.png", "profiles.csv")
 
 
 def algorithm_sha256():
@@ -110,15 +112,35 @@ def calculate(path, fit, output):
         identity = manifest["identity"]
         if identity["input_sha256"] != meta["input_sha256"] or not verified_release(fit, identity):
             raise ValueError("Observation edition or native deposit artifacts differ from their receipt")
-        tmp = stack.enter_context(TemporaryDirectory(dir=output))
+        return publish_estimates(fit, output, data, meta)
+
+
+def verified_estimates(fit, output):
+    try:
+        receipt = json.loads((output / "volume-methods.json").read_text())
+        hashes = receipt["artifacts_sha256"]
+        return (
+            receipt["protocol"] == PROTOCOL
+            and receipt["algorithm_sha256"] == algorithm_sha256()
+            and receipt["native_manifest_sha256"] == digest(fit / "artifacts.json")
+            and set(hashes) == set(ESTIMATE_FILES)
+            and all(digest(output / name) == hashes[name] for name in ESTIMATE_FILES)
+        )
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+def publish_estimates(fit, output, data, meta):
+    output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output) as tmp:
         stage = Path(tmp)
-        rows = write_estimates(fit, stage, data, meta, identity)
-        for item in sorted(stage.iterdir(), key=lambda f: f.name == "volume-methods.json"):
-            os.replace(item, output / item.name)
+        rows = write_estimates(fit, stage, data, meta)
+        for name in (*ESTIMATE_FILES, "volume-methods.json"):
+            os.replace(stage / name, output / name)
     return rows
 
 
-def write_estimates(fit, stage, data, meta, identity):
+def write_estimates(fit, stage, data, meta):
     from .plots import plate
 
     deposit = read(fit / "posterior.npz", meta)
@@ -196,7 +218,7 @@ def write_estimates(fit, stage, data, meta, identity):
     profile.to_csv(stage / "profiles.csv", index=False)
     totals = frame[frame.principal].set_index("method").volume_km3
     plate(
-        identity["name"],
+        native["eruption"],
         ranks,
         principal,
         curves.get(principal, {}),
