@@ -17,3 +17,5 @@ python -m benchmarks.wrapped_angular.known --output results/known-volume.csv
 ```
 
 [Published known-volume outcomes](../../comparisons/wrapped-angular-covariance/known-volume.csv) · [Scientific limitations](../../comparisons/README.md)
+
+The Campanian flank study crosses the earlier and current audits, compares two transport profiles on thirteen surveys and replays their spatial holdouts. `python -m benchmarks.wrapped_angular.verify_flank` checks the retained alternative and the paired comparison. [Campanian study, maps and rebuild commands](../../comparisons/wrapped-angular-covariance/campanian-flank/README.md)

@@ -23,8 +23,13 @@ PRIOR /= PRIOR.sum()
 LOGPRIOR = np.log(PRIOR)
 MIXTURE_LOGPRIOR = np.tile(LOGPRIOR, 2) - np.log(2.0)
 BEARING_INDEX = np.rint(np.asarray(SHAPES)[:, 2] * 16 / (2 * np.pi)).astype(int) % 16
-ALL_BEARING = ("unweighted-dilution-mixture", "finite-angular-mixture", "crosswind-continuation", "crosswind-scales", "crosswind-polar")
-ANGULAR_SUPPORT = ("upwind-continuation", "crosswind-continuation", "crosswind-scales", "crosswind-polar")
+TWO_REACH = "two-reach"
+# Integrate a uniform prior on the fraction of thickness contributed at the source.
+_fraction_nodes, _fraction_weights = np.polynomial.legendre.leggauss(3)
+SOURCE_FRACTIONS = (_fraction_nodes + 1.0) / 2.0
+FRACTION_WEIGHTS = _fraction_weights / 2.0
+ALL_BEARING = ("unweighted-dilution-mixture", "finite-angular-mixture", "crosswind-continuation", "crosswind-scales", "crosswind-polar", TWO_REACH)
+ANGULAR_SUPPORT = ("upwind-continuation", "crosswind-continuation", "crosswind-scales", "crosswind-polar", TWO_REACH)
 CONTINUATIONS = ("original", "sampling-gap", "upwind-continuation", *ALL_BEARING)
 DEFAULT_CONTINUATION = "crosswind-polar"
 
@@ -78,6 +83,9 @@ class Continuation:
 
     @property
     def log_shape_prior(self):
+        if self.mode == TWO_REACH:
+            parent = Continuation("crosswind-polar", self.inner_radius_km, self.upwind_variance)
+            return np.concatenate([parent.log_shape_prior + np.log(weight) for weight in FRACTION_WEIGHTS])
         if self.mode in ("crosswind-continuation", "crosswind-scales", "crosswind-polar"):
             # Allocate prior mass to the alternative geometry in proportion to
             # the unexplained fraction of angular variance on its opposing ray.
@@ -108,7 +116,26 @@ class Continuation:
         return cls(mode, float(radius.min()), variance)
 
 
+def two_reach_mean(xy, axis, scale, continuation):
+    """Add compact and advected thickness before applying the shared wrapped residual field."""
+    parent = Continuation("crosswind-polar", continuation.inner_radius_km, continuation.upwind_variance)
+    advected = transported_mean(xy, axis, scale, parent)
+    radius = np.linalg.norm(np.asarray(xy) * [1 / axis, axis], axis=1)
+    q = np.hypot(radius, scale)
+    reach = np.asarray(SHAPES)[:, 0, None]
+    # Use the midpoint in log distance between core and transport reach. When
+    # the core exceeds the reach the compact population shares the latter.
+    compact_length = np.minimum(reach, np.sqrt(scale * reach))
+    compact = (np.log(100.0) + np.log1p(q / compact_length) - np.log1p(scale / compact_length)
+               - 3.0 * np.log(q / scale) - (q - scale) / compact_length)
+    compact = np.tile(compact, (len(advected) // len(reach), 1))
+    return np.concatenate([np.logaddexp(advected + np.log1p(-f), compact + np.log(f))
+                           for f in SOURCE_FRACTIONS])
+
+
 def transported_mean(xy, axis, scale, continuation=Continuation()):
+    if continuation.mode == TWO_REACH:
+        return two_reach_mean(xy, axis, scale, continuation)
     p = np.asarray(xy) * [1 / axis, axis]
     r2 = np.sum(p * p, axis=1)
     q = np.sqrt(scale * scale + r2)

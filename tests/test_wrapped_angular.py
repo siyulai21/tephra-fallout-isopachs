@@ -56,6 +56,28 @@ def test_periodic_and_antipodal_covariance():
     np.testing.assert_allclose([w.sum(), w @ np.arange(9) ** 2], [ref.sum(), ref @ np.arange(4) ** 2])
 
 
+def test_two_reach_weights_and_spherical_limits():
+    from src.empirical_isopach.models.wrapped_angular.geometry import (
+        Continuation, FRACTION_WEIGHTS, SHAPES, SOURCE_FRACTIONS, transported_mean,
+    )
+    from src.empirical_isopach.core.earth import EarthDomain
+
+    axis = EarthDomain.wgs84(0.)
+    probes = np.array([[0., 0.], [0., axis.rho_max], [-axis.rho_max, 0.], [5., 10.]])
+    pts = probes * [axis.axis_scale, 1 / axis.axis_scale]
+    fit = Continuation.from_training("two-reach", pts, axis.axis_scale)
+    means = transported_mean(pts, axis.axis_scale, 192., fit)
+    assert means.shape == (len(fit.log_shape_prior), len(pts))
+    shape = (len(SOURCE_FRACTIONS), 3, len(SHAPES))
+    np.testing.assert_allclose(np.exp(fit.log_shape_prior).reshape(shape).sum(axis=(1, 2)), FRACTION_WEIGHTS)
+    np.testing.assert_allclose(means[:, 0], np.log(100.))
+    np.testing.assert_allclose(means[:, 1], means[:, 2], rtol=1.e-7, atol=1.e-5)
+    # An isotropic shape with reach shorter than its core gives the same
+    # transport for both components at every fraction and on all bearings.
+    short = means.reshape(*shape, len(pts))[:, :, 0]
+    np.testing.assert_allclose(short, np.broadcast_to(short[0, 0], short.shape))
+
+
 def test_event_likelihoods_and_positive_tail_inverse():
     dataset = four_kinds()
     for i in (5, 6):
@@ -81,7 +103,7 @@ def test_event_likelihoods_and_positive_tail_inverse():
     )
 
 
-@pytest.mark.parametrize("continuation", ["original", "upwind-continuation", "crosswind-scales", "crosswind-polar"])
+@pytest.mark.parametrize("continuation", ["original", "upwind-continuation", "crosswind-scales", "crosswind-polar", "two-reach"])
 def test_four_kind_identity_draws_and_integral(tmp_path, continuation):
     d = four_kinds()
     second = replace(d, reported_minimum=np.zeros(len(d.xy), bool))
