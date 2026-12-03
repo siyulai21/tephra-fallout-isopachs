@@ -400,11 +400,11 @@
         "target": "Plinian and co-ignimbrite airfall (Y-5)",
         "age_source": "https://doi.org/10.1038/srep45940"
       },
-      "file": "eruptions/Campanian_Ignimbrite_northern_flank_fit.csv",
-      "audit": "audits/Campanian-Ignimbrite/northern-flank/provenance.json",
+      "file": "eruptions/Campanian_Ignimbrite_northern_bounds_fit.csv",
+      "audit": "audits/Campanian-Ignimbrite/northern-bounds/provenance.json",
       "audit_case": "principal",
-      "reported_file": "eruptions/Campanian_Ignimbrite_northern_flank.csv",
-      "archive_evidence": "audits/Campanian-Ignimbrite/northern-flank/archive-probes.json",
+      "reported_file": "eruptions/Campanian_Ignimbrite_northern_bounds.csv",
+      "archive_evidence": "audits/Campanian-Ignimbrite/northern-bounds/archive-probes.json",
       "previous_inputs": [
         {
           "audit": "audits/Campanian-Ignimbrite/provenance.json",
@@ -442,6 +442,25 @@
           "archive_evidence": "audits/Campanian-Ignimbrite/second-review/archive-probes.json",
           "sha256": "419badf0558abe464dc36855f4f1e28ab0129ed5e9243e5137b2ac32acaaf54b",
           "revision": "75a2b0c875c756cbc102b57f2f63e39a53231abd",
+          "previous_inputs": []
+        },
+        {
+          "audit": "audits/Campanian-Ignimbrite/northern-flank/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Campanian-Ignimbrite/northern-flank/archive-probes.json",
+          "file": "eruptions/Campanian_Ignimbrite_northern_flank.csv",
+          "sha256": "6fa3b1e8f462148c755e0f176efc96125ad201fa6bcc3f34730f7f1c7a406175",
+          "revision": "20567e5ef342f4cc0ca82e82909f038589aecc70",
+          "previous_inputs": []
+        },
+        {
+          "audit": "audits/Campanian-Ignimbrite/northern-flank/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Campanian-Ignimbrite/northern-flank/archive-probes.json",
+          "file": "eruptions/Campanian_Ignimbrite_northern_flank_fit.csv",
+          "reported_file": "eruptions/Campanian_Ignimbrite_northern_flank.csv",
+          "sha256": "1cdebdc8169442440d6249c60720316163eb93cdfd3f42defdc05136ec99b160",
+          "revision": "20567e5ef342f4cc0ca82e82909f038589aecc70",
           "previous_inputs": []
         }
       ]

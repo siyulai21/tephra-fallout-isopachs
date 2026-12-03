@@ -9,7 +9,7 @@ AUDITS = ROOT / "data/audits"
 # the fitting table take precedence. The two older manifests expose their CSV row.
 LEDGERS = {
     "laacher-see": "Laacher-See/second-review/localities.csv",
-    "campanian-ignimbrite": "Campanian-Ignimbrite/northern-flank/localities.csv",
+    "campanian-ignimbrite": "Campanian-Ignimbrite/northern-bounds/localities.csv",
     "aso-4": "Aso-4/record-review.csv",
     "b-tm": "B-Tm/two-phase/sites.csv",
     "ilopango-tbj": "Ilopango-TBJ/petapilla/localities.csv",

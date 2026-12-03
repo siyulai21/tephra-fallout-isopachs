@@ -24,7 +24,7 @@ from .flank_maps import profiles, sector_metrics
 AUDIT = Path("data/audits/Campanian-Ignimbrite/northern-flank")
 REFERENCE = reference_folder(CASE)
 STATION = "PRAD-1653"
-PUBLISHED = Path("eruptions", CASE, "results/wrapped-angular-covariance")
+PUBLISHED = Path("eruptions", CASE, "results/wrapped-northern-flank-195")
 NEW = data_directory() / "eruptions/Campanian_Ignimbrite_northern_flank_fit.csv"
 STUDY = Path("comparisons/wrapped-angular-covariance/campanian-northern-evidence")
 SCENARIOS = ("omitted", "half-retention", "principal")

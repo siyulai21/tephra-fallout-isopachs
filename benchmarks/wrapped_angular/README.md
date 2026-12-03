@@ -21,3 +21,5 @@ python -m benchmarks.wrapped_angular.known --output results/known-volume.csv
 The original Campanian flank study crosses the 128- and 194-reading audits, compares two transport profiles on thirteen surveys and replays their spatial holdouts. `python -m benchmarks.wrapped_angular.verify_flank` checks those historical fields and their paired comparison. [Campanian transport study](../../comparisons/wrapped-angular-covariance/campanian-flank/README.md)
 
 The 195-reading edition uses the catalogue’s all-bearing transport profile and adds a field constraint from the central Adriatic. The preservation study compares this constraint, a weaker bound and omission on the same geographic folds. [Maps, validation and rebuild commands](../../comparisons/wrapped-angular-covariance/campanian-northern-evidence/README.md)
+
+The 200-reading Campanian edition replays the original shard counts, visible-bed calibration, group deletions, alternative archive transfers and identical geographic test events. [Field-bound sensitivity study and commands](../../comparisons/wrapped-angular-covariance/campanian-northern-bounds/README.md)

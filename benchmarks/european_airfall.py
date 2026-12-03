@@ -150,7 +150,9 @@ def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-def build(slug, revised=False, northern=False):
+def build(slug, revised=False, northern=False, refined=False):
+    if refined and not northern:
+        raise ValueError("The northern bounds review extends the preceding northern audit")
     if northern and (slug != CI or not revised):
         raise ValueError("The northern field review extends the second Campanian audit")
     audit, stem, vent, definition = CASES[slug]
@@ -168,7 +170,12 @@ def build(slug, revised=False, northern=False):
         if northern:
             audit = CASES[slug][0] + "/northern-flank"
             stem = CASES[slug][1] + "_northern_flank"
-            rows = decode_rows(slug, rows, ROOT / "data/audits" / audit)
+            northern_dir = ROOT / "data/audits" / audit
+            rows = decode_rows(slug, rows, northern_dir)
+            if refined:
+                audit = CASES[slug][0] + "/northern-bounds"
+                stem = CASES[slug][1] + "_northern_bounds"
+                rows = decode_rows(slug, rows, ROOT / "data/audits" / audit)
     fitted = [r for r in rows if r["kind"]]
     ids = {r["id"] for r in fitted}
     if len({r["id"] for r in rows}) != len(rows) or any(r["accepted_id"] and r["accepted_id"] not in ids for r in rows):
@@ -183,7 +190,8 @@ def build(slug, revised=False, northern=False):
                 v if kind == "measurement" else "", *vent, kind, v if kind.endswith("_limit") else "",
                 v if kind == "interval" else "", r["upper_cm"], r["reference"]), strict=True)))
         ceiling = r.get("review_group") == "conditional ceiling"
-        if ceiling or (r["reading"] and r["latitude"] and not r["accepted_id"]):
+        interval = refined and r.get("review_group") == "conditional interval"
+        if ceiling or interval or (r["reading"] and r["latitude"] and not r["accepted_id"]):
             probes.append(dict(id=r["id"], name=r["site"], latitude=float(r["latitude"]),
                                longitude=float(r["longitude"]), reading=r["reading"] or "unclear_thickness",
                                confidence=r["source_class"] or "see field review", archive=r["profile"] or r["site"],
@@ -191,6 +199,9 @@ def build(slug, revised=False, northern=False):
             if northern and ceiling:
                 probes[-1].update(in_principal_as="interpreted_upper_limit",
                                   interpreted_upper_cm=float(r["value_cm"]))
+            if interval:
+                probes[-1].update(in_principal_as="interpreted_interval", interpreted_lower_cm=float(r["value_cm"]),
+                                  interpreted_upper_cm=float(r["upper_cm"]))
     source_csv = csv_bytes(COLUMNS, stations)
     with TemporaryDirectory() as temp:
         p = Path(temp) / "reported.csv"
@@ -216,7 +227,12 @@ def build(slug, revised=False, northern=False):
             inputs += [SOURCE/"minoan/pangaea_937486.tsv", directory/"black-sea.csv", directory/"engwell.csv"]
             inputs += [directory/"figures"/n for n in ("fig1.jpg","fig4.png","ohrid.png","profiles.csv","lake.csv")]
         if northern:
-            inputs.extend(ROOT / base / name for name in ("field-records.csv", "prad-profile.csv"))
+            inputs.extend(northern_dir / name for name in ("field-records.csv", "prad-profile.csv"))
+        if refined:
+            inputs.extend(ROOT / base / name for name in ("field-records.csv", "adriatic-profiles.csv", "prad-controls.csv"))
+            provenance["principal_intervals_interpreted"] = [
+                dict(evidence_id=r["id"], lower_cm=float(r["value_cm"]), upper_cm=float(r["upper_cm"]),
+                     interpretation=r["decision"]) for r in fitted if r["review_group"] == "conditional interval"]
         provenance["sources"] += [dict(file=str(p.relative_to(ROOT)), sha256=sha256(p.read_bytes()).hexdigest())
                                   for p in inputs]
         provenance["principal_limits"] = [
@@ -236,6 +252,7 @@ def main():
         files = build(slug) | build(slug, revised=True)
         if slug == CI:
             files.update(build(slug, revised=True, northern=True))
+            files.update(build(slug, revised=True, northern=True, refined=True))
         for path, contents in files.items():
             if args.verify:
                 if (ROOT / path).read_bytes() != contents:
