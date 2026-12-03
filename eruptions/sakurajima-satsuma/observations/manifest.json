@@ -1,6 +1,12 @@
 {
   "input": "data/eruptions/Sakurajima_Satsuma_minimum_fit.csv",
   "input_sha256": "05995867ad4e2cc3478724eda7120afa776ad728e9a04e68c03ef7cc9456a293",
+  "presentation": {
+    "title": "Sakurajima Satsuma eruption",
+    "age": "12.8 cal ka BP",
+    "target": "Combined primary airfall of Satsuma Tephra (P14)",
+    "age_source": "https://doi.org/10.3389/feart.2022.988373"
+  },
   "projection": "+proj=laea +lat_0=31.592499999999998 +lon_0=130.65666666666667 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
   "vent_lonlat": [
     130.65666666666667,
@@ -15,9 +21,9 @@
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -183.1635158846871,
-    -135.05206391110158,
+    -135.05206391110164,
     88.13367007399457,
-    110.22216768907981
+    110.2221676890799
   ],
   "colour_limits_cm": [
     0.8,
@@ -49,9 +55,9 @@
       "file": "detail-01.png",
       "bounds_km": [
         -164.64173512127064,
-        4.2336169083460415,
+        4.233616908346168,
         -160.30098014593176,
-        8.574371883684949
+        8.574371883685075
       ],
       "input_rows": [
         57
@@ -60,10 +66,10 @@
     {
       "file": "detail-02.png",
       "bounds_km": [
-        27.349533897095334,
-        -115.41602490566372,
-        35.38203893027727,
-        -104.1201408000371
+        27.349533897095313,
+        -115.41602490566378,
+        35.3820389302773,
+        -104.12014080003694
       ],
       "input_rows": [
         45,
@@ -76,10 +82,10 @@
     {
       "file": "detail-03.png",
       "bounds_km": [
-        -43.36675766526405,
-        -46.57778191289616,
+        -43.36675766526406,
+        -46.57778191289607,
         62.413620319117,
-        -5.6251234852177046
+        -5.625123485217659
       ],
       "input_rows": [
         8,
@@ -110,9 +116,9 @@
       "file": "detail-04.png",
       "bounds_km": [
         -23.979414374925994,
-        -5.6251234852177046,
+        -5.625123485217659,
         19.075798366391883,
-        49.99522293554798
+        49.99522293554805
       ],
       "input_rows": [
         2,
@@ -135,9 +141,9 @@
       "file": "detail-05.png",
       "bounds_km": [
         19.075798366391883,
-        -5.6251234852177046,
+        -5.625123485217659,
         72.9312370092836,
-        37.34089196498261
+        37.340891964982525
       ],
       "input_rows": [
         4,
@@ -160,9 +166,9 @@
       "file": "detail-06.png",
       "bounds_km": [
         13.86474206923585,
-        87.35963195032447,
+        87.35963195032456,
         18.205497044574756,
-        91.70038692566338
+        91.70038692566347
       ],
       "input_rows": [
         56
@@ -176,14 +182,14 @@
   "audit": "data/audits/Sakurajima-Satsuma/provenance.json",
   "audit_sha256": "4de54347ec793fc2de6232a60e7b10b8cb1094d19bc5699398ab1b490dde9871",
   "files_sha256": {
-    "overview.png": "20f81831618c430b93bcac8afe5fbcdd59835dfcadb7a9f7db66a0a9ff1e87f5",
-    "detail-01.png": "1478ce7d079aa0726775774347396c94ec5d1126c3d3630fc33ce861b3cf23de",
-    "detail-02.png": "a85eacdb26159ada5e35f464ac76af75462a2783701b50c634416c8d0a6373af",
-    "detail-03.png": "a4af59cf0df09a87ebeffd0b3a21d595268c83769ce53ea00118a4f0fd53aef7",
-    "detail-04.png": "4ce364993a302a69f3ad671461295b41313af88e18b73644557ffc40cd61973b",
-    "detail-05.png": "3fd88b782abd8fa603719f2e1bea8883b5f70f40bb8fb2a14462383acaf8de5a",
-    "detail-06.png": "36554c557bcad2f8fb1fef3cfa840fd330c33080458659731c576b2ee7d8257d",
+    "overview.png": "0d2bb3800a70ad7785cf24e2bdb0dd19d4ce0bf111fad4e74231d7ee1b2e93ef",
+    "detail-01.png": "3542db6872c86157758e0a19c9ec8a1ee13b1d4a45b38336b35ad5063e7d6234",
+    "detail-02.png": "2d3f849f6288296126f34662807694033c233bb8d6ddf11ee2573a9fb83352cf",
+    "detail-03.png": "19cf633fd8d5d9ce1b2b4c34d6f3c9d681e20ce75bcf1c7f00e11de23aefd62c",
+    "detail-04.png": "14185f19f97c56320148614e7bba4a96290d4034a4199bc20764adbe80f261a5",
+    "detail-05.png": "840124f7efde22ed5c4d6f82354842f1535a948b6cfec5d1702bea32c751c9c0",
+    "detail-06.png": "99886b6b0655bb55e85db70f4dcfc3559f44ee63e06310e73ff671a242cd10e6",
     "sites.csv": "095f27db6b935c61c874fae8f6aa2ed3ab91c5e399fb825cb4281a97678081bd",
-    "README.md": "ff390cdbed54a3e7a71e482d36bf21cac9661d8574e2645ec26e94125da27510"
+    "README.md": "f1a3c4b237ecd63055e807809432c869487f4ce541639037ef5ea2d72e72f3fb"
   }
 }

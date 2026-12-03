@@ -1,12 +1,16 @@
-# Sakurajima An-ei (1779–1782), P2 airfall
+# Sakurajima An-ei eruption
+
+**Eruption age** 1779–1782 CE · **Mapped fallout** P2 airfall. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
 P2 pumice-fall stations constrain the main eastward field from Sakurajima. P2-L26 records 85 cm and is the only measured section west of the vent.
 
 ## Principal thickness dataset
 
-The accepted input has **74 observations**, including 72 point thicknesses, 0 reported minima, 0 upper limits and 2 ranges. Each minimum enters at its stated thickness. [Fitting CSV](../../data/eruptions/Sakurajima_Anei.csv) · [Source audit](../../data/audits/Sakurajima-historical/anei/provenance.json)
+| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 74 | 72 | 0 | 0 | 2 |
 
-[Principal input maps, numbered detail plates and site index](observations/README.md)
+[Fitting CSV](../../data/eruptions/Sakurajima_Anei.csv) · [Audit provenance](../../data/audits/Sakurajima-historical/anei/provenance.json) · [Field audit](../../data/audits/Sakurajima-historical/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -16,11 +20,11 @@ The accepted input has **74 observations**, including 72 point thicknesses, 0 re
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
-## Full deposits and near-vent detail
+## Isopachs at three scales
 
-![Sakurajima An-ei (1779–1782), P2 airfall. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Sakurajima An-ei eruption. Solid median isopachs for 1779–1782 CE at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 71 of 74 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The full-deposit panel shows the 1 cm outline enclosing 71 of 74 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -33,7 +37,7 @@ The full-deposit panel shows the 1 cm outline enclosing 71 of 74 accepted record
 
 The alternatives use the station-bracket screen. A contiguous band did not pass the stronger survey-coverage screen. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Sakurajima An-ei (1779–1782), P2 airfall. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Sakurajima An-ei eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 

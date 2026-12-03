@@ -1,12 +1,16 @@
-# 946 CE Millennium Eruption (B-Tm)
+# Changbaishan (Paektu) Millennium Eruption
+
+**Eruption age** 946 CE · **Mapped fallout** Combined airfall from both phases (B-Tm). [Dating reference](https://doi.org/10.1016/j.quascirev.2016.12.024)
 
 The principal dataset combines fallout from both phases, including the regional upper fallout that Sun et al. (2017) originally assigned to later eruptions. Two rim readings are lower bounds of 1,500 and 1,200 cm. Separate Tianwen exposures record about 150 cm and 385–475 cm. The southern Miy-X roadcut records 80–90 cm.
 
 ## Principal thickness dataset
 
-The accepted input has **150 observations**, including 75 point thicknesses, 34 reported minima, 13 upper limits and 28 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/B-Tm_two_phase.csv) · [Fitting CSV](../../data/eruptions/B-Tm_two_phase_minimum_fit.csv) · [Source audit](../../data/audits/B-Tm/two-phase/README.md)
+| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 150 | 75 | 34 | 13 | 28 |
 
-[Principal input maps, numbered detail plates and site index](observations/README.md)
+[Reported thicknesses and bounds](../../data/eruptions/B-Tm_two_phase.csv) · [Fitting CSV](../../data/eruptions/B-Tm_two_phase_minimum_fit.csv) · [Source audit](../../data/audits/B-Tm/two-phase/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -16,11 +20,11 @@ The accepted input has **150 observations**, including 75 point thicknesses, 34 
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
-## Full deposits and near-vent detail
+## Isopachs at three scales
 
-![946 CE Millennium Eruption (B-Tm). Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Changbaishan (Paektu) Millennium Eruption. Solid median isopachs for 946 CE at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 137 of 150 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The full-deposit panel shows the 1 cm outline enclosing 137 of 150 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -33,7 +37,7 @@ The full-deposit panel shows the 1 cm outline enclosing 137 of 150 accepted reco
 
 The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![946 CE Millennium Eruption (B-Tm). Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Changbaishan (Paektu) Millennium Eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 

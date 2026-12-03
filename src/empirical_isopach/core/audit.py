@@ -13,6 +13,10 @@ def audited_data(path, *, allow_intervals=True):
     data, meta = read_observations(path,allow_intervals=allow_intervals)
     record = dataset_record(path)
     meta["source"] = "data/"+record["file"] if record else Path(path).name
+    if record and (presentation := record.get("presentation")):
+        meta.update(presentation=presentation, catalogue_name=record["name"])
+    if record and "presentation" in record:
+        meta.update(presentation=record["presentation"], catalogue_name=record["name"])
     evidence_hash = meta["input_sha256"]
     if record and record.get("reported_file"):
         from .fitting import fitting_bytes

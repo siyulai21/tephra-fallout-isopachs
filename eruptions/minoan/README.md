@@ -1,12 +1,16 @@
-# Minoan
+# Minoan eruption of Santorini (Thera)
 
-The fitting target combines primary Plinian and co-ignimbrite fallout. The audit separates reported fallout intervals from flow material and records where a recovered core gives only a minimum.
+**Eruption age** 17th–16th century BCE · **Mapped fallout** Plinian and co-ignimbrite airfall. [Dating reference](https://doi.org/10.1371/journal.pone.0274835)
+
+The audit distinguishes primary fallout from flow deposits and uses recovered core thicknesses as lower limits where the bed is incomplete. Published age models span the late 17th and 16th centuries BCE. [Radiocarbon chronology](https://pubmed.ncbi.nlm.nih.gov/16645088/)
 
 ## Principal thickness dataset
 
-The accepted input has **101 observations**, including 92 point thicknesses, 9 reported minima, 0 upper limits and 0 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Minoan_tephra.csv) · [Fitting CSV](../../data/eruptions/Minoan_tephra_minimum_fit.csv) · [Source audit](../../data/audits/Minoan/README.md)
+| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 101 | 92 | 9 | 0 | 0 |
 
-[Principal input maps, numbered detail plates and site index](observations/README.md)
+[Reported thicknesses and bounds](../../data/eruptions/Minoan_tephra.csv) · [Fitting CSV](../../data/eruptions/Minoan_tephra_minimum_fit.csv) · [Source audit](../../data/audits/Minoan/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -16,11 +20,11 @@ The accepted input has **101 observations**, including 92 point thicknesses, 9 r
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
-## Full deposits and near-vent detail
+## Isopachs at three scales
 
-![Minoan. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Minoan eruption of Santorini (Thera). Solid median isopachs for 17th–16th century BCE at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 90 of 101 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The full-deposit panel shows the 1 cm outline enclosing 90 of 101 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -33,7 +37,7 @@ The full-deposit panel shows the 1 cm outline enclosing 90 of 101 accepted recor
 
 The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Minoan. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Minoan eruption of Santorini (Thera). Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 

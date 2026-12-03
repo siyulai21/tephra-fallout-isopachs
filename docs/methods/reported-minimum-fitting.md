@@ -6,8 +6,8 @@ Use this rule at every distance and bearing, for each principal model, geographi
 |---|---|---|
 | A measured thickness `t` | Point likelihood at `t`, including any documented observation error | Point symbol coloured at `t` |
 | Only a lower limit `>L` or `≥L` | Same point likelihood and score as a measurement of `L` | Same point symbol and thickness colour as a measurement at `L` |
-| Only an upper limit `<U` or `≤U` | Probability of thickness below `U` | Upper-limit symbol at the reporting threshold |
-| A range `[L,U]` | Probability between both endpoints, including both in every fold | Interval symbol, with the lower edge used for the colour scale and both endpoints in the data |
+| Only an upper limit `<U` or `≤U` | Probability of thickness below `U` | Downward triangle at the reporting threshold, including interpreted limits |
+| A range `[L,U]` | Probability between both endpoints, including both in every fold | Square, with the lower edge used for the colour scale and both endpoints in the data |
 | Occurrence without a defensible thickness | Retain its source record and evidence status | Identify separately in source or occurrence maps |
 
 ### Preparing and revising a dataset

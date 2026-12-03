@@ -1,6 +1,12 @@
 {
   "input": "data/eruptions/Tambora_tephra.csv",
   "input_sha256": "76a07a260bdc4b6430b5c0034075a3be91f7c7f762f6d1f46d985fc9ae7883cf",
+  "presentation": {
+    "title": "Mount Tambora eruption",
+    "age": "April 1815 CE",
+    "target": "Primary tephra fallout",
+    "age_source": "https://volcano.si.edu/volcano.cfm?vn=264040"
+  },
   "projection": "+proj=laea +lat_0=-8.25 +lon_0=118.0 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
   "vent_lonlat": [
     118.0,
@@ -65,7 +71,7 @@
         -575.946079417603,
         -327.9645684450186,
         -133.07446019058915,
-        182.60156498964758
+        182.60156498964756
       ],
       "input_rows": [
         7,
@@ -86,9 +92,9 @@
       "file": "detail-03.png",
       "bounds_km": [
         -394.01970121705773,
-        1381.5796585920284,
+        1381.5796585920286,
         -336.13349537714015,
-        1439.465864431946
+        1439.4658644319463
       ],
       "input_rows": [
         23
@@ -98,7 +104,7 @@
       "file": "detail-04.png",
       "bounds_km": [
         -101.40562954527434,
-        -260.77194380349823,
+        -260.7719438034982,
         1476.6348181130325,
         1142.3370516741436
       ],
@@ -118,12 +124,12 @@
     }
   ],
   "files_sha256": {
-    "overview.png": "cecde6be6625a967576c5da34f6c1eb02dfd5462ce37413cfe9bd45b0bd44511",
-    "detail-01.png": "d1ff85cd35440a4f39f34ec1411faf96194ee5c28e408ff2aaf5e31c8cba230f",
-    "detail-02.png": "5b5d2c340b31ce29f024452bb504c568c6c247878e066d23bcd5c4934f3981d6",
-    "detail-03.png": "c09467bfff07820a7ad49e7b41a178c5dc579a17e51618904e9f058471890340",
-    "detail-04.png": "484db2b3004c46389d06bca4bb9a07a072c6d3a4482a4b07b75a15e99f2e3d38",
+    "overview.png": "029c517c270c09e763de53a3d08137f16cc171602180db3c6681f24296ef75ec",
+    "detail-01.png": "2ee7ad6c04bb43bdb57754ee3a0333cdda5a302cbc58bea164e41f2a0ed5da20",
+    "detail-02.png": "d46eb4daa505266f69b135c02b8f6c80b634494b68ea0af9a6c2d7bcb677c287",
+    "detail-03.png": "56a29c821bbd6f447a0c6eaa3b0c2bda36d23da68cfbb2d0841bb4aaa6160bbf",
+    "detail-04.png": "d55fb2e39cc0d379a1f3f98e282cd985efc0040f4be97baa86f982ac4c0cfc53",
     "sites.csv": "3430851b455dca3e6260387d737c30f60aa69b822ba608334118a43f9eff4680",
-    "README.md": "ee2ae1f57586ba31085a45e419d2a32aa43524e64efee7bd2379cdaccdf82eea"
+    "README.md": "6b6ed54477fe54435a34471085ad8fc56d246e6aa9d3970ef62b3dfc727de48b"
   }
 }

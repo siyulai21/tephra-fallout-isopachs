@@ -14,6 +14,7 @@ from .contour_limits import local_half_width, near_levels
 from .maps import frame_bounds
 from .relief import COPERNICUS_CREDIT, isopach_terrain
 from .shorelines import detail, local_mask
+from .style import INTERPRETED_UPPER_EDGE, OBSERVATION_MARKERS, case_subtitle
 
 
 INK = "#203d47"
@@ -66,24 +67,29 @@ def colours(count):
 def plot_observations(ax, data, meta, levels, palette, bounds):
     ranks = np.searchsorted(np.log(levels),data.log_value,side="right")
     fill = np.array([UNDER,*palette])[ranks]
-    interpreted = np.isin(data.row_ids,[row["row_id"] for row in meta.get("interpreted_upper_limits",[])])
     upper = data.censored & ~data.lower_censored
-    interval = np.isfinite(getattr(data,"interval_log_upper",np.full(len(ranks),np.nan)))
-    point_label = "Point (includes reported minima)" if data.reported_minimum.any() else "Measurement"
-    kinds = [(~data.censored & ~interval,"o",point_label), (data.lower_censored & ~interval,"^","Lower limit"),
-             (upper & ~interpreted & ~interval,"v","Upper limit"), (interpreted,"D","Interpreted upper limit"),
-             (interval,"s","Interval (lower edge)")]
+    interpreted = upper & np.isin(data.row_ids, [row["row_id"] for row in meta.get("interpreted_upper_limits", [])])
+    point_label = "Point (includes reported minima)" if data.reported_minimum.any() else "Point thickness"
+    kinds = (
+        (~data.censored, "point", point_label, INK),
+        (data.lower_censored & ~data.interval, "lower_limit", "Lower limit", INK),
+        (upper & ~interpreted, "upper_limit", "Upper limit", INK),
+        (interpreted, "upper_limit", "Interpreted upper limit", INTERPRETED_UPPER_EDGE),
+        (data.interval, "interval", "Range (lower endpoint)", INK),
+    )
     handles = []
     visible = ((data.xy>=bounds[:2]) & (data.xy<=bounds[2:])).all(axis=1)
-    for mask,mark,label in kinds:
+    for mask, kind, label, edge in kinds:
         if not mask.any():
             continue
         select = mask & visible
-        ax.scatter(*data.xy[select].T,s=9 if mark=="o" else 15,c=fill[select],marker=mark,
-                   edgecolors=INK,linewidths=.42,zorder=7)
-        handles.append(Line2D([],[],ls="",marker=mark,mfc="white",mec=INK,ms=4.5,label=label))
-    ax.scatter(0,0,marker="*",s=72,c="white",edgecolors="#222b30",linewidths=.85,zorder=8)
-    handles.append(Line2D([],[],ls="",marker="*",mfc="white",mec=INK,ms=7.5,label="Vent"))
+        marker = OBSERVATION_MARKERS[kind]
+        ax.scatter(*data.xy[select].T, s=9 if kind == "point" else 15, c=fill[select], marker=marker,
+                   edgecolors=edge, linewidths=.42, zorder=7)
+        handles.append(Line2D([], [], ls="", marker=marker, mfc="white", mec=edge, ms=4.5, label=label))
+    vent_marker = OBSERVATION_MARKERS["vent"]
+    ax.scatter(0, 0, marker=vent_marker, s=72, c="white", edgecolors="#222b30", linewidths=.85, zorder=8)
+    handles.append(Line2D([], [], ls="", marker=vent_marker, mfc="white", mec=INK, ms=7.5, label="Vent"))
     return handles, int(visible.sum())
 
 
@@ -120,9 +126,7 @@ def panel(ax, field, data, meta, bounds, levels, palette, outer_cm, inner_cm, *,
     visible = tiers[(tiers > finite.min()) & (tiers < finite.max())] if len(finite) else np.array([])
     if len(visible):
         lines = ax.contour(
-            x, y, z, levels=visible, colors=INK,
-            linewidths=[1 if v == tiers[0] else .68 for v in visible],
-            linestyles="solid", zorder=3,
+            x, y, z, levels=visible, colors=INK, linewidths=.68, linestyles="solid", zorder=3,
         )
         chosen = visible[::max(1, int(np.ceil(len(visible) / 5)))]
         labels = ax.clabel(lines, levels=list(chosen), fmt=lambda v: f"{10**v:g}", fontsize=8,
@@ -180,11 +184,16 @@ def plate(path, field, data, meta, name, receipt):
         ax.set_title(label, loc="left", fontsize=10, fontweight="bold", color=INK, pad=8)
         ax.set_title(f"{view['dem']['arcseconds']}″ DEM", loc="right", fontsize=8, color="#4a6268", pad=9)
 
-    fig.suptitle(textwrap.fill(name, 62), x=.075, y=.981, ha="left",
+    presentation = receipt.get("presentation")
+    title = presentation["title"] if presentation else name
+    fig.suptitle(textwrap.fill(title, 62), x=.075, y=.981, ha="left",
                  fontsize=16, color=INK, fontweight="bold", linespacing=1.05)
+    if presentation:
+        fig.text(.075, .934, case_subtitle(presentation), color=INK, fontsize=10)
     volume = receipt["median_map_volume_km3"]
     volume_text = f"{volume:,.0f}" if volume >= 1000 else f"{volume:,.3g}"
-    fig.text(.075, .915, f"Median thickness (cm)  ·  {volume_text} km³ of bulk airfall", color=INK, fontsize=10)
+    caption = f"Median thickness (cm)  ·  {volume_text} km³ of bulk airfall"
+    fig.text(.075, .910 if presentation else .915, caption, color=INK, fontsize=10)
     fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(.071, .071),
                frameon=False, ncol=min(5, len(handles)), fontsize=8,
                columnspacing=1.3, handletextpad=.45)
@@ -195,6 +204,7 @@ def plate(path, field, data, meta, name, receipt):
     fig.text(.075, .035, credit, color="#4a6268", fontsize=6.5, va="center", linespacing=1.2)
     receipt["map_views"] = views
     try:
-        fig.savefig(path, dpi=170)
+        description = f"{case_subtitle(presentation)}  ·  {caption}" if presentation else caption
+        fig.savefig(path, dpi=170, metadata={"Title": title, "Description": description})
     finally:
         plt.close(fig)

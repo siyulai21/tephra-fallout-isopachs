@@ -1,12 +1,16 @@
-# Tambora fallout reconstruction
+# Mount Tambora eruption
 
-The accepted input contains 26 point measurements under the supplied inclusion flags. [Source and fitting inputs](../../data/eruptions/README.md)
+**Eruption age** April 1815 CE · **Mapped fallout** Primary tephra fallout. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=264040)
+
+The fitting table uses the inclusion flags supplied with the original thickness survey.
 
 ## Principal thickness dataset
 
-The accepted input has **26 observations**, including 26 point thicknesses, 0 reported minima, 0 upper limits and 0 ranges. Each minimum enters at its stated thickness. [Fitting CSV](../../data/eruptions/Tambora_tephra.csv)
+| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 26 | 26 | 0 | 0 | 0 |
 
-[Principal input maps, numbered detail plates and site index](observations/README.md)
+[Fitting CSV](../../data/eruptions/Tambora_tephra.csv) · [Source and inclusion flags](../../data/eruptions/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -16,11 +20,11 @@ The accepted input has **26 observations**, including 26 point thicknesses, 0 re
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
-## Full deposits and near-vent detail
+## Isopachs at three scales
 
-![Tambora fallout reconstruction. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Mount Tambora eruption. Solid median isopachs for April 1815 CE at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 21 of 26 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The full-deposit panel shows the 1 cm outline enclosing 21 of 26 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -33,7 +37,7 @@ The full-deposit panel shows the 1 cm outline enclosing 21 of 26 accepted record
 
 The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Tambora fallout reconstruction. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Mount Tambora eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 

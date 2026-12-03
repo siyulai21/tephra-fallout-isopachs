@@ -39,7 +39,7 @@ def dataset_record(path):
             if old_path.resolve() == resolved:
                 # Optional evidence and publication receipts belong to the edition that declares them.
                 edition_fields = {
-                    "archive_evidence", "reported_file",
+                    "archive_evidence", "reported_file", "presentation",
                 }
                 common = {k: v for k, v in row.items() if k not in edition_fields}
                 return {**common, **previous, "path": old_path}

@@ -226,6 +226,7 @@ def write_estimates(fit, stage, data, meta):
         profile,
         totals,
         stage / "thickness-area.png",
+        presentation=native.get("presentation"),
     )
     receipt = dict(
         protocol=PROTOCOL,

@@ -14,16 +14,19 @@ import matplotlib
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 from matplotlib.colors import LogNorm
+from matplotlib.font_manager import get_font_names
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 from matplotlib.ticker import MaxNLocator, NullLocator
 import numpy as np
+from PIL import Image
 
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.visualization.relief import (
     COPERNICUS, COPERNICUS_CREDIT, DOI, SOURCE, atlas_terrain, relief_provenance, verify_assets,
 )
+from src.empirical_isopach.visualization.style import OBSERVATION_MARKERS, case_subtitle, case_summary
 from benchmarks.principal_input_geography import PLACES, base, graticule, locator, places, shoreline_provenance
 from benchmarks.principal_input_sources import provenance_reader
 
@@ -33,6 +36,9 @@ INK, MUTED, ACCENT = "#192e39", "#4d6570", "#912c55"
 CMAP = "viridis_r"
 REGION_COLOR = "#155963"
 BOX_COLORS = ("#854315", "#72488c", "#126067", "#8b3650", "#385790", "#52611c")
+CITATION_FONTS = ["DejaVu Sans"]
+if "Noto Sans CJK JP" in get_font_names():
+    CITATION_FONTS.append("Noto Sans CJK JP")
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
@@ -46,10 +52,10 @@ NEAR_VENT = {
     "pinatubo-1991-layer-c": ("Mount Pinatubo area", (-42., -48., 52., 45.)),
 }
 STYLES = {
-    "Measured": ("o", ""),
-    "Lower limit": ("^", "≥"),
-    "Upper limit": ("v", "≤"),
-    "Range": ("s", ""),
+    "Measured": (OBSERVATION_MARKERS["point"], ""),
+    "Lower limit": (OBSERVATION_MARKERS["lower_limit"], "≥"),
+    "Upper limit": (OBSERVATION_MARKERS["upper_limit"], "≤"),
+    "Range": (OBSERVATION_MARKERS["interval"], ""),
 }
 TABLE_COLUMNS = (
     "panel", "map_key", "input_row", "evidence_id", "site", "longitude", "latitude",
@@ -239,7 +245,8 @@ def draw_points(ax, xy, rows, norm, *, overview, regional_colors=None):
     if shared.any():
         ax.scatter(*points[np.unique(groups[shared])].T, marker="D", s=size + 5,
                    facecolor="white", edgecolor=INK, linewidth=.8, zorder=5)
-    ax.scatter(0, 0, marker="*", s=143, facecolor="none", edgecolor=ACCENT, linewidth=1.25, zorder=6)
+    ax.scatter(0, 0, marker=OBSERVATION_MARKERS["vent"], s=143, facecolor="none",
+               edgecolor=ACCENT, linewidth=1.25, zorder=6)
 
 
 def label_positions(ax, anchors, labels, obstacles, *, colors=None, preferred_boxes=None):
@@ -379,23 +386,26 @@ def table(fig, rows):
                                               max_lines=2, placeholder="…"))
         labels = (key, row["evidence_id"] or "—", reading(row), row["fit_event"], citation)
         for (x, heading, align), label in zip(columns, labels, strict=True):
+            font = CITATION_FONTS if heading == "Source" else None
             ax.text(x, top - step / 2, label, va="center", ha=align, color=INK,
-                    fontsize=8.2 if heading == "Source" else 9, linespacing=1.07)
+                    fontsize=8.2 if heading == "Source" else 9, fontfamily=font, linespacing=1.07)
     fig.text(.532, .131, "Full citations and coordinates are in sites.csv.  —  Evidence ID unavailable.",
              fontsize=8.5, color=MUTED)
 
-def figure(path, title, subtitle, bounds, vent, xy, rows, norm, kinds, *, boxes=None,
+def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds, *, boxes=None,
            coincident=False, regional=False):
     overview = boxes is not None
     size = (10.7, 11.2) if regional and bounds[3]-bounds[1] > bounds[2]-bounds[0] else (11.6, 8)
     fig = plt.figure(figsize=size if overview else (15, 9.5), facecolor="white", dpi=160)
     try:
-        heading = fig.text(.073, .946, title, fontsize=21, weight="bold", color=INK)
+        title, subtitle = presentation["title"], case_subtitle(presentation)
+        heading = fig.text(.073, .951, title, fontsize=21, weight="bold", color=INK)
         available = .90 * fig.bbox.width
         width = heading.get_window_extent(fig.canvas.get_renderer()).width
         if width > available:
             heading.set_fontsize(heading.get_fontsize() * available / width)
-        fig.text(.074, .902, subtitle, fontsize=11, color=MUTED)
+        fig.text(.074, .913, subtitle, fontsize=11, color=INK)
+        fig.text(.074, .880, description, fontsize=10, color=MUTED)
         frame = [.095, .232, .81, .622] if overview else [.073, .323, .423, .544]
         if regional:
             frame = [.097, .217, .807, .651]
@@ -423,7 +433,8 @@ def figure(path, title, subtitle, bounds, vent, xy, rows, norm, kinds, *, boxes=
         if coincident:
             handles.append(Line2D([], [], marker="D", ls="", color=INK, markerfacecolor="white",
                                   label="Shared coordinates"))
-        handles.append(Line2D([], [], marker="*", markersize=10, color=ACCENT, markerfacecolor="none", ls="", label="Vent"))
+        handles.append(Line2D([], [], marker=OBSERVATION_MARKERS["vent"], markersize=10,
+                              color=ACCENT, markerfacecolor="none", ls="", label="Vent"))
         bar = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=CMAP),
                            cax=fig.add_axes([.096, .101, .48, .018] if overview else [.075, .045, .38, .013]), orientation="horizontal",
                            ticks=colour_ticks(norm))
@@ -436,13 +447,14 @@ def figure(path, title, subtitle, bounds, vent, xy, rows, norm, kinds, *, boxes=
             scale_label += " · lower endpoint for ranges"
         text_x, text_y = (.096, .133) if overview else (.075, .069)
         fig.text(text_x, text_y, scale_label, fontsize=9, color=MUTED)
-        legend_position = (.084, .014) if overview else (.52, .018)
+        legend_position = (.084, .028) if overview else (.52, .018)
         fig.legend(handles=handles, loc="lower left", bbox_to_anchor=legend_position, ncols=len(handles),
                    frameon=False, fontsize=9, labelcolor=INK, handletextpad=.27)
-        fig.text(.975, .022 if overview else .069, f"Relief · {SOURCE}   |   Shores · GSHHG",
+        fig.text(.975, .012 if overview else .069, f"Relief · {SOURCE}   |   Shores · GSHHG",
                  ha="right", fontsize=8, color=MUTED)
         fig.savefig(path, dpi=160, facecolor="white",
-                    metadata={"Copyright": COPERNICUS_CREDIT, "Elevation": SOURCE})
+                    metadata={"Title": title, "Description": f"{subtitle}  ·  {description}",
+                              "Copyright": COPERNICUS_CREDIT, "Elevation": SOURCE})
     finally:
         plt.close(fig)
 
@@ -477,6 +489,7 @@ def packet(record):
     manifest = {
         "input": f'data/{record["file"]}',
         "input_sha256": meta["input_sha256"],
+        "presentation": record["presentation"],
         "projection": meta["projection"],
         "vent_lonlat": meta["vent_lonlat"],
         "reported_counts": dict(sorted(counts.items())),
@@ -514,7 +527,7 @@ def packet(record):
 
 
 def case_page(record, manifest, directory):
-    title = record["name"]
+    presentation = record["presentation"]
     link = os.path.relpath(record["path"], directory)
     source_links = [f"[Accepted input CSV]({link})"]
     for field, label in (("reported_input", "Reported CSV"), ("audit", "Audit provenance"), ("row_sources", "Source ledger")):
@@ -531,7 +544,7 @@ def case_page(record, manifest, directory):
     box_description = ("Box A on the overview marks the area shown in the near-vent detail index. "
                        "Other numbered boxes lead directly to detail plates. "
                        if region else "The dashed boxes show the detail extents. ")
-    lines = [f"# {title} · principal input observations", "",
+    lines = [f"# {presentation['title']} · observations", "", case_summary(presentation), "",
              f'All {manifest["n_rows"]} accepted rows have a symbol at their registered coordinates on the overview '
              "and a labelled reading on one numbered detail plate. " + box_description +
              "A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. "
@@ -540,8 +553,9 @@ def case_page(record, manifest, directory):
              " · ".join(source_links), "",
              "The table shows the evidence ID and source citation alongside the reported or interpreted reading. "
              "A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. "
-             "A reported lower limit appears as ≥ on these evidence figures and as a point at that value "
-             "in the fit. Upper limits and ranges retain their respective events. Marker colour represents "
+             "Upward triangles show reported lower limits (≥), which enter the fit as points at those values. "
+             "Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. "
+             "Marker colour represents "
              "the displayed thickness or limit, using the lower endpoint for ranges. Where rows share "
              "coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.", "",
              "![Overview of accepted observation locations and numbered detail boxes](overview.png)", ""]
@@ -578,6 +592,12 @@ def _run_case(record, directory, *, verify):
         images.append(region["file"])
     if verify:
         expected = json.loads((directory / "manifest.json").read_text())
+        presentation = record["presentation"]
+        for name in images:
+            with Image.open(directory / name) as image:
+                if (image.info.get("Title") != presentation["title"]
+                        or not image.info.get("Description", "").startswith(case_subtitle(presentation))):
+                    raise ValueError(f"Eruption title or age is stale in {directory / name}.")
         # PROJ roundoff can differ across platforms. Compare coordinates before checking
         # the published display extents and their rounded captions.
         pairs = [(manifest, expected, "overview_bounds_km")]
@@ -590,7 +610,7 @@ def _run_case(record, directory, *, verify):
             raise ValueError(f"Published site index is stale for {record['slug']}.")
     else:
         directory.mkdir(parents=True, exist_ok=True)
-        title = record["name"]
+        presentation = record["presentation"]
         vent = tuple(manifest["vent_lonlat"])
         norm = LogNorm(*manifest["colour_limits_cm"])
         kinds = manifest["reported_counts"]
@@ -598,25 +618,24 @@ def _run_case(record, directory, *, verify):
         numbers = set(region["detail_numbers"]) if region else set()
         boxes = [IndexBox(f"{n:02}", panel.bounds) for n, panel in enumerate(panels, 1)
                  if n not in numbers]
-        subtitle = f"{len(rows)} accepted observations  |  dashed boxes mark numbered detail plates"
+        description = f"Observation overview  ·  {len(rows)} accepted observations"
         if region:
             boxes.append(IndexBox(region["label"], region["bounds_km"], REGION_COLOR))
-            subtitle = f"{len(rows)} accepted observations  |  box A marks the near-vent detail index"
-        figure(directory / "overview.png", title, subtitle,
+        figure(directory / "overview.png", presentation, description,
                manifest["overview_bounds_km"], vent, xy, rows, norm, kinds, boxes=boxes,
                coincident=coincident)
         if region:
             children = region["detail_numbers"]
             subset = np.sort(np.concatenate([panels[n-1].indices for n in children]))
             detail_boxes = regional_boxes(panels, children)
-            figure(directory / region["file"], f'{title} · A · {region["title"]}',
-                   f'{len(subset)} accepted observations  |  numbers match the detail plates below this map',
+            figure(directory / region["file"], presentation,
+                   f'Box A · {region["title"]}  ·  {len(subset)} accepted observations',
                    region["bounds_km"], vent, xy[subset], [rows[i] for i in subset], norm, kinds,
                    boxes=detail_boxes, coincident=coincident, regional=True)
         for number, (panel, detail) in enumerate(zip(panels, manifest["details"], strict=True), 1):
             group = [rows[i] for i in panel.indices]
-            figure(directory / detail["file"], title,
-                   f"Detail {number:02} of {len(panels):02}  |  {len(group)} accepted rows",
+            figure(directory / detail["file"], presentation,
+                   f"Detail {number:02} of {len(panels):02}  ·  {len(group)} accepted rows",
                    panel.bounds, vent, xy[panel.indices], group, norm, kinds, coincident=coincident)
         (directory / "sites.csv").write_bytes(index.encode())
         (directory / "README.md").write_text(case_page(record, manifest, directory), encoding="utf-8")

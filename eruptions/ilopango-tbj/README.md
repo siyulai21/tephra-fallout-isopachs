@@ -1,12 +1,16 @@
-# Ilopango TBJ (total primary airfall)
+# Ilopango Tierra Blanca Joven eruption (TBJ)
 
-This case combines all accepted primary TBJ fallout phases. Petapilla 2 uses McNeil’s field position for the pond, 5.19 km northwest of the workbook position, for the same 0.35 cm bed.
+**Eruption age** 431 ± 2 CE (Smith et al.) · **Mapped fallout** Total primary airfall. [Dating reference](https://doi.org/10.1073/pnas.2003008117)
+
+Petapilla 2 uses McNeil’s field position for the pond, 5.19 km northwest of the workbook position, for the same 0.35 cm bed. Dull et al. proposed an alternative eruption date of 539–540 CE. [Chronology discussion](../../data/audits/Ilopango-TBJ/reaudit/README.md)
 
 ## Principal thickness dataset
 
-The accepted input has **168 observations**, including 65 point thicknesses, 84 reported minima, 5 upper limits and 14 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Ilopango_TBJ_petapilla.csv) · [Fitting CSV](../../data/eruptions/Ilopango_TBJ_petapilla_minimum_fit.csv) · [Source audit](../../data/audits/Ilopango-TBJ/petapilla/README.md)
+| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 168 | 65 | 84 | 5 | 14 |
 
-[Principal input maps, numbered detail plates and site index](observations/README.md)
+[Reported thicknesses and bounds](../../data/eruptions/Ilopango_TBJ_petapilla.csv) · [Fitting CSV](../../data/eruptions/Ilopango_TBJ_petapilla_minimum_fit.csv) · [Source audit](../../data/audits/Ilopango-TBJ/petapilla/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -16,11 +20,11 @@ The accepted input has **168 observations**, including 65 point thicknesses, 84 
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
-## Full deposits and near-vent detail
+## Isopachs at three scales
 
-![Ilopango TBJ (total primary airfall). Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Ilopango Tierra Blanca Joven eruption (TBJ). Solid median isopachs for 431 ± 2 CE (Smith et al.) at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 2 cm outline enclosing 162 of 168 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The full-deposit panel shows the 2 cm outline enclosing 162 of 168 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -33,7 +37,7 @@ The full-deposit panel shows the 2 cm outline enclosing 162 of 168 accepted reco
 
 The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Ilopango TBJ (total primary airfall). Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Ilopango Tierra Blanca Joven eruption (TBJ). Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 

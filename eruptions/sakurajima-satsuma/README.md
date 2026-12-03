@@ -1,12 +1,16 @@
-# Sakurajima Satsuma (P14)
+# Sakurajima Satsuma eruption
+
+**Eruption age** 12.8 cal ka BP · **Mapped fallout** Combined primary airfall of Satsuma Tephra (P14). [Dating reference](https://doi.org/10.3389/feart.2022.988373)
 
 The P14 survey combines outcrop, excavation and core records. Five incomplete sections enter at their reported minima, including three beyond 25 km.
 
 ## Principal thickness dataset
 
-The accepted input has **57 observations**, including 50 point thicknesses, 5 reported minima, 2 upper limits and 0 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Sakurajima_Satsuma.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Satsuma_minimum_fit.csv) · [Source audit](../../data/audits/Sakurajima-Satsuma/README.md)
+| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 57 | 50 | 5 | 2 | 0 |
 
-[Principal input maps, numbered detail plates and site index](observations/README.md)
+[Reported thicknesses and bounds](../../data/eruptions/Sakurajima_Satsuma.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Satsuma_minimum_fit.csv) · [Source audit](../../data/audits/Sakurajima-Satsuma/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -16,11 +20,11 @@ The accepted input has **57 observations**, including 50 point thicknesses, 5 re
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
-## Full deposits and near-vent detail
+## Isopachs at three scales
 
-![Sakurajima Satsuma (P14). Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Sakurajima Satsuma eruption. Solid median isopachs for 12.8 cal ka BP at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 2 cm outline enclosing 56 of 57 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The full-deposit panel shows the 2 cm outline enclosing 56 of 57 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -33,7 +37,7 @@ The full-deposit panel shows the 2 cm outline enclosing 56 of 57 accepted record
 
 The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Sakurajima Satsuma (P14). Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Sakurajima Satsuma eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 

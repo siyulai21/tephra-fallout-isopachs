@@ -1,10 +1,12 @@
-# Tambora · Wrapped angular covariance
+# Mount Tambora eruption · Wrapped angular covariance
+
+**Eruption age** April 1815 CE · **Mapped fallout** Primary tephra fallout. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=264040)
 
 The whole-Earth median thickness map integrates to **119 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **88.2–163 km³**. Coherent whole-deposit draws give a conditional 95% interval of **82.5–225 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles include reported minima fitted at their stated thickness. The 1 cm outline encloses 21 of 26 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 21 of 26 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 

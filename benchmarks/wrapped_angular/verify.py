@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from benchmarks.wrapped_angular.catalogue import SUMMARY, catalogue_row, result_home
+from benchmarks.wrapped_angular.catalogue import CASE_INDEX, SUMMARY, catalogue_page, catalogue_row, result_home
 from benchmarks.wrapped_angular.volume_replay import verify_volumes
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
@@ -21,6 +21,7 @@ from src.empirical_isopach.visualization.deposit_field import open_field, read_g
 from src.empirical_isopach.visualization.deposit_maps import regular_axes
 from src.empirical_isopach.visualization.deposit_integrals import within_cells
 from src.empirical_isopach.visualization.relief import ASSETS, verify_assets
+from src.empirical_isopach.visualization.style import case_subtitle, case_summary
 
 
 def verify_map(folder, data, meta, sources):
@@ -31,6 +32,11 @@ def verify_map(folder, data, meta, sources):
     assert receipt["thickness_area_sha256"] == digest(folder / "thickness-area.csv")
     assert receipt["figure_sha256"] == digest(folder / "deposit.png")
     assert receipt.get("observation_policy") == map_observation_policy(data, meta).get("observation_policy")
+    presentation = meta["presentation"]
+    assert receipt["presentation"] == presentation
+    assert (folder / "README.md").read_text(encoding="utf-8").startswith(
+        f"# {presentation['title']} · Wrapped angular covariance\n\n{case_summary(presentation)}\n"
+    )
     field = read_grid(folder / "median-grid.npz")
     rows = pd.read_csv(folder / "thickness-area.csv")
     volume, area = within_cells(field, rows.thickness_cm)
@@ -64,14 +70,23 @@ def verify_map(folder, data, meta, sources):
     for relative in ("deposit.png", "volume-methods/thickness-area.png"):
         with Image.open(folder / relative) as image:
             assert image.width >= 1400 and image.height >= 500
+            assert image.info["Title"] == presentation["title"]
+            assert image.info["Description"].startswith(case_subtitle(presentation))
             image.verify()
 
 
 def verify_native(record):
     folder = result_home(record)
     data, meta = audited_data(record["path"])
+    presentation = record["presentation"]
+    case_page = (folder.parents[1] / "README.md").read_text(encoding="utf-8")
+    assert case_page.startswith(f"# {presentation['title']}\n\n{case_summary(presentation)}\n")
+    assert "(observations/README.md)" in case_page
     identity = json.loads((folder / "artifacts.json").read_text())["identity"]
     report = json.loads((folder / "report.json").read_text())
+    count_fields = ("sites", "measured", "at_reported_minimum", "upper", "interval")
+    counts = " | ".join(str(report["observations"][field]) for field in count_fields)
+    assert f"| {counts} |" in case_page.splitlines()
     assert verified_release(folder, identity)
     assert identity["protocol"] == report["protocol"] == protocol(DEFAULT_CONTINUATION)
     assert identity["input_sha256"] == report["input_sha256"] == meta["input_sha256"]
@@ -136,6 +151,7 @@ def verify(case=None):
     rows = [verify_native(record) for record in records]
     if case is None:
         pd.testing.assert_frame_equal(pd.DataFrame(rows), pd.read_csv(SUMMARY))
+        assert CASE_INDEX.read_text(encoding="utf-8") == catalogue_page(records, rows)
 
 
 if __name__ == "__main__":

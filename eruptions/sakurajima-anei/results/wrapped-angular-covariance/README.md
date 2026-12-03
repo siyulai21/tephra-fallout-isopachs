@@ -1,10 +1,12 @@
-# Sakurajima An-ei (1779–1782), P2 airfall · Wrapped angular covariance
+# Sakurajima An-ei eruption · Wrapped angular covariance
+
+**Eruption age** 1779–1782 CE · **Mapped fallout** P2 airfall. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
 The whole-Earth median thickness map integrates to **4.28 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **1.96–10.9 km³**. Coherent whole-deposit draws give a conditional 95% interval of **1.87–346 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles include reported minima fitted at their stated thickness. The 1 cm outline encloses 71 of 74 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 71 of 74 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 
