@@ -1,0 +1,39 @@
+name: Reconstruct two-reach sensitivity on thirteen audits
+on:
+  push:
+    branches: [codex/wrapped-two-reach-workers]
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  MPLBACKEND: Agg
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [campanian-ignimbrite, aso-4, b-tm, ilopango-tbj, laacher-see, mazama, minoan, pinatubo-1991-layer-c, sakurajima-anei, sakurajima-bunmei, sakurajima-satsuma, tambora, ytt]
+    env:
+      CASE: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -e .
+      - run: python -u -m src.empirical_isopach.cli fit "$CASE" --transport two-reach --output packet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-reach-${{ matrix.case }}
+          path: packet/
+          if-no-files-found: error
+          retention-days: 21
