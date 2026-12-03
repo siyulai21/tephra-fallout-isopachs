@@ -6,6 +6,8 @@ The eruption dispersed ash from the East Eifel about 13,000 years ago. The secon
 
 The accepted input has **149 observations**, including 79 point thicknesses, 9 reported minima, 8 upper limits and 53 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Laacher_See_second_review.csv) · [Fitting CSV](../../data/eruptions/Laacher_See_second_review_fit.csv) · [Source audit](../../data/audits/Laacher-See/second-review/README.md)
 
+![Laacher See primary fall thickness observations](observations/overview.png)
+
 [Principal input maps, numbered detail plates and site index](observations/README.md)
 
 ## Volumes and geographic prediction
