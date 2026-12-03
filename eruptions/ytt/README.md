@@ -1,12 +1,16 @@
-# Youngest Toba Tuff (YTT) fallout reconstruction
+# Youngest Toba Tuff eruption (YTT)
+
+**Eruption age** 73.88 ± 0.32 ka · **Mapped fallout** Primary YTT airfall. [Dating reference](https://doi.org/10.1073/pnas.1208178109)
 
 The second review retains 109 observations from 257 reviewed site, sample and comparison records. Haranggaol contributes a minimum of 250 cm. The central Lake Malawi core supplies a conditional 0.1 cm ceiling based on same-core shard counts. [Lake Malawi profile and transfer assumptions](../../data/audits/YTT/second-review/malawi-profile.md)
 
 ## Principal thickness dataset
 
-The accepted input has **109 observations**, including 71 point thicknesses, 3 reported minima, 19 upper limits and 16 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/YTT_second_review.csv) · [Fitting CSV](../../data/eruptions/YTT_second_review_minimum_fit.csv) · [Source audit](../../data/audits/YTT/second-review/README.md)
+| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 109 | 71 | 3 | 19 | 16 |
 
-[Principal input maps, numbered detail plates and site index](observations/README.md)
+[Reported thicknesses and bounds](../../data/eruptions/YTT_second_review.csv) · [Fitting CSV](../../data/eruptions/YTT_second_review_minimum_fit.csv) · [Source audit](../../data/audits/YTT/second-review/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -16,11 +20,11 @@ The accepted input has **109 observations**, including 71 point thicknesses, 3 r
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
-## Full deposits and near-vent detail
+## Isopachs at three scales
 
-![Youngest Toba Tuff (YTT) fallout reconstruction. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Youngest Toba Tuff eruption (YTT). Solid median isopachs for 73.88 ± 0.32 ka at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 98 of 109 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The full-deposit panel shows the 1 cm outline enclosing 98 of 109 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -33,7 +37,7 @@ The full-deposit panel shows the 1 cm outline enclosing 98 of 109 accepted recor
 
 The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Youngest Toba Tuff (YTT) fallout reconstruction. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Youngest Toba Tuff eruption (YTT). Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 

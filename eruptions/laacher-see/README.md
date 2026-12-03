@@ -1,14 +1,16 @@
-# Laacher See airfall
+# Laacher See eruption
 
-The eruption dispersed ash from the East Eifel about 13,000 years ago. The second review reconciles LSTbase entries with primary section and core logs across central and northern Europe.
+**Eruption age** 13,006 ± 9 cal yr BP · **Mapped fallout** Lower, middle and upper Laacher See Tephra airfall. [Dating reference](https://doi.org/10.1038/s41586-021-03608-x)
+
+The eruption dispersed ash from the East Eifel. The second review reconciles LSTbase entries with primary section and core logs across central and northern Europe.
 
 ## Principal thickness dataset
 
-The accepted input has **149 observations**, including 79 point thicknesses, 9 reported minima, 8 upper limits and 53 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Laacher_See_second_review.csv) · [Fitting CSV](../../data/eruptions/Laacher_See_second_review_fit.csv) · [Source audit](../../data/audits/Laacher-See/second-review/README.md)
+| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 149 | 79 | 9 | 8 | 53 |
 
-![Laacher See primary fall thickness observations](observations/overview.png)
-
-[Principal input maps, numbered detail plates and site index](observations/README.md)
+[Reported thicknesses and bounds](../../data/eruptions/Laacher_See_second_review.csv) · [Fitting CSV](../../data/eruptions/Laacher_See_second_review_fit.csv) · [Source audit](../../data/audits/Laacher-See/second-review/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -18,11 +20,11 @@ The accepted input has **149 observations**, including 79 point thicknesses, 9 r
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
-## Full deposits and near-vent detail
+## Isopachs at three scales
 
-![Laacher See airfall. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Laacher See eruption. Solid median isopachs for 13,006 ± 9 cal yr BP at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 85 of 149 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The full-deposit panel shows the 1 cm outline enclosing 85 of 149 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -35,7 +37,7 @@ The full-deposit panel shows the 1 cm outline enclosing 85 of 149 accepted recor
 
 The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Laacher See airfall. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Laacher See eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 

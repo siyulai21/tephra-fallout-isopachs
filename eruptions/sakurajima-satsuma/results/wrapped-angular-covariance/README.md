@@ -1,10 +1,12 @@
-# Sakurajima Satsuma (P14) · Wrapped angular covariance
+# Sakurajima Satsuma eruption · Wrapped angular covariance
+
+**Eruption age** 12.8 cal ka BP · **Mapped fallout** Combined primary airfall of Satsuma Tephra (P14). [Dating reference](https://doi.org/10.3389/feart.2022.988373)
 
 The whole-Earth median thickness map integrates to **7.21 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **5.06–11.1 km³**. Coherent whole-deposit draws give a conditional 95% interval of **5.39–42.3 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles include reported minima fitted at their stated thickness. The 2 cm outline encloses 56 of 57 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 2 cm outline encloses 56 of 57 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 

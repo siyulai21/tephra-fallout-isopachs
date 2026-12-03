@@ -228,3 +228,28 @@ def test_redrawing_three_scales_keeps_the_complete_release_replayable(tmp_path):
     }
     assert updated["near_half_width_km"] == half
     assert updated["map_views"]["proximal"]["bounds_km"] == receipt["near_bounds_km"]
+
+
+def test_outermost_isopach_uses_the_same_linewidth_as_inner_isopachs(monkeypatch):
+    from types import SimpleNamespace
+
+    from matplotlib import pyplot as plt
+    from matplotlib.contour import QuadContourSet
+
+    from src.empirical_isopach.visualization import deposit_maps
+
+    data, meta = audited_data(resolve_dataset("tambora"))
+    field = SimpleNamespace(on_grid=lambda x, y: np.add.outer(y, x))
+    bounds = np.array([-2., -2., 2., 2.])
+    levels = np.array([1., 10., 100.])
+    monkeypatch.setattr(deposit_maps, "draw_relief", lambda *_: ({}, {}))
+
+    fig, ax = plt.subplots()
+    try:
+        _, view = deposit_maps.panel(ax, field, data, meta, bounds, levels, deposit_maps.colours(len(levels)),
+                                     levels[0], levels[-1], full=True)
+        assert view["visible_levels_cm"] == levels.tolist()
+        contour, = [artist for artist in ax.collections if isinstance(artist, QuadContourSet)]
+        assert len(set(contour.get_linewidths())) == 1
+    finally:
+        plt.close(fig)

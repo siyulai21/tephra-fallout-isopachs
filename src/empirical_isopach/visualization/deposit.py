@@ -15,6 +15,7 @@ from .deposit_field import (
 from .deposit_integrals import within_cells
 from .deposit_maps import frames, plate
 from .maps import boundary_points
+from .style import case_summary
 from .thickness_band import checked_band, median_trials
 
 
@@ -97,6 +98,12 @@ def publish_plate(folder, data, meta, name, receipt, *, field=None):
     if field is None:
         field = read_grid(grid)
     receipt.update(eruption=name, **map_observation_policy(data, meta))
+    if presentation := meta.get("presentation"):
+        # Preserve explicit CLI titles while sourcing the age and fallout unit from the registry.
+        title = presentation["title"] if name == meta["catalogue_name"] else name
+        receipt["presentation"] = {**presentation, "title": title}
+    else:
+        receipt.pop("presentation", None)
     for key in ("land_sha256", "historical_input"):
         receipt.pop(key, None)
     half = receipt["near_bounds_km"][2]
@@ -121,17 +128,21 @@ def deposit_page(name, receipt, report):
     validation = report["validation"].get("geographic")
     support = "[Complete contour support audit](support.json.gz)"
     outer = receipt["outer_contour"]
-    lines = [
-        f"# {name} · Wrapped angular covariance",
-        "",
+    presentation = receipt.get("presentation")
+    title = presentation["title"] if presentation else name
+    lines = [f"# {title} · Wrapped angular covariance", ""]
+    if presentation:
+        lines.extend([case_summary(presentation), ""])
+    lines.extend([
         f"The whole-Earth median thickness map integrates to **{volume_label} km³** of bulk airfall. "
         f"The integrals of the pointwise 25th and 75th percentile maps are **{lo:,.3g}–{hi:,.3g} km³**. "
         f"Coherent whole-deposit draws give a conditional 95% interval of **{lower:,.3g}–{upper:,.3g} km³**.",
         "",
         "![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)",
         "",
-        "Solid isopachs show the fitted median. Circles include reported minima fitted at their stated "
-        f"thickness. The {outer['level_cm']:g} cm outline encloses {outer['inside']} of "
+        "Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. "
+        "Downward triangles show upper limits, and squares show ranges. "
+        f"The {outer['level_cm']:g} cm outline encloses {outer['inside']} of "
         f"{outer['accepted_rows']} accepted records. The volume integral includes thinner fallout beyond "
         f"the plotted footprint. {support}",
         "",
@@ -147,7 +158,7 @@ def deposit_page(name, receipt, report):
         "",
         "## Geographic validation",
         "",
-    ]
+    ])
     if validation:
         score = validation["negative_log_score"]
         coverage = validation["coverage95_exact"]

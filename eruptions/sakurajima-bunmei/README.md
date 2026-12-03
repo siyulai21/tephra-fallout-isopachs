@@ -1,12 +1,16 @@
-# Sakurajima Bunmei (1471–1476), P3 airfall
+# Sakurajima Bunmei eruption
+
+**Eruption age** 1471–1476 CE · **Mapped fallout** P3 Plinian airfall. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
 The P3 pumice-fall sections extend northeast onto Kyushu. The incomplete 250 cm section enters at its reported minimum. Northern proximal deposits locally include density-current interbeds. A northern Kagoshima Bay core records 8 cm of fallout.
 
 ## Principal thickness dataset
 
-The accepted input has **113 observations**, including 104 point thicknesses, 1 reported minima, 3 upper limits and 5 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Sakurajima_Bunmei.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Bunmei_fit.csv) · [Source audit](../../data/audits/Sakurajima-historical/bunmei/provenance.json)
+| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 113 | 104 | 1 | 3 | 5 |
 
-[Principal input maps, numbered detail plates and site index](observations/README.md)
+[Reported thicknesses and bounds](../../data/eruptions/Sakurajima_Bunmei.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Bunmei_fit.csv) · [Audit provenance](../../data/audits/Sakurajima-historical/bunmei/provenance.json) · [Field audit](../../data/audits/Sakurajima-historical/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -16,11 +20,11 @@ The accepted input has **113 observations**, including 104 point thicknesses, 1 
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
-## Full deposits and near-vent detail
+## Isopachs at three scales
 
-![Sakurajima Bunmei (1471–1476), P3 airfall. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Sakurajima Bunmei eruption. Solid median isopachs for 1471–1476 CE at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 4 cm outline enclosing 108 of 113 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The full-deposit panel shows the 4 cm outline enclosing 108 of 113 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -33,7 +37,7 @@ The full-deposit panel shows the 4 cm outline enclosing 108 of 113 accepted reco
 
 The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Sakurajima Bunmei (1471–1476), P3 airfall. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Sakurajima Bunmei eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 

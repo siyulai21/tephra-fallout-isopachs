@@ -15,6 +15,12 @@
     {
       "name": "Mazama",
       "slug": "mazama",
+      "presentation": {
+        "title": "Mount Mazama climactic eruption",
+        "age": "7,682–7,584 cal yr BP",
+        "target": "Primary climactic airfall",
+        "age_source": "https://doi.org/10.1177/0959683615576230"
+      },
       "file": "eruptions/Mazama_young_centroids_minimum_fit.csv",
       "audit": "audits/Mazama/young-marker-review/provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
@@ -84,11 +90,23 @@
     {
       "name": "Tambora",
       "slug": "tambora",
+      "presentation": {
+        "title": "Mount Tambora eruption",
+        "age": "April 1815 CE",
+        "target": "Primary tephra fallout",
+        "age_source": "https://volcano.si.edu/volcano.cfm?vn=264040"
+      },
       "file": "eruptions/Tambora_tephra.csv"
     },
     {
       "name": "Aso-4",
       "slug": "aso-4",
+      "presentation": {
+        "title": "Aso-4 caldera-forming eruption",
+        "age": "86.4 ± 1.1 ka",
+        "target": "Primary Aso-4 tephra fallout",
+        "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
+      },
       "file": "eruptions/Aso-4_ulleung_minimum_fit.csv",
       "audit": "audits/Aso-4/ulleung/provenance.json",
       "audit_case": "principal",
@@ -122,6 +140,12 @@
     {
       "name": "B-Tm",
       "slug": "b-tm",
+      "presentation": {
+        "title": "Changbaishan (Paektu) Millennium Eruption",
+        "age": "946 CE",
+        "target": "Combined airfall from both phases (B-Tm)",
+        "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
+      },
       "file": "eruptions/B-Tm_two_phase_minimum_fit.csv",
       "audit": "audits/B-Tm/two-phase/provenance.json",
       "audit_case": "principal",
@@ -156,6 +180,12 @@
     {
       "name": "YTT",
       "slug": "ytt",
+      "presentation": {
+        "title": "Youngest Toba Tuff eruption (YTT)",
+        "age": "73.88 ± 0.32 ka",
+        "target": "Primary YTT airfall",
+        "age_source": "https://doi.org/10.1073/pnas.1208178109"
+      },
       "file": "eruptions/YTT_second_review_minimum_fit.csv",
       "audit": "audits/YTT/second-review/provenance.json",
       "audit_case": "principal",
@@ -173,6 +203,12 @@
     {
       "name": "Minoan",
       "slug": "minoan",
+      "presentation": {
+        "title": "Minoan eruption of Santorini (Thera)",
+        "age": "17th–16th century BCE",
+        "target": "Plinian and co-ignimbrite airfall",
+        "age_source": "https://doi.org/10.1371/journal.pone.0274835"
+      },
       "file": "eruptions/Minoan_tephra_minimum_fit.csv",
       "audit": "audits/Minoan/provenance.json",
       "audit_case": "combined",
@@ -190,6 +226,12 @@
     {
       "name": "Ilopango TBJ (total primary airfall)",
       "slug": "ilopango-tbj",
+      "presentation": {
+        "title": "Ilopango Tierra Blanca Joven eruption (TBJ)",
+        "age": "431 ± 2 CE (Smith et al.)",
+        "target": "Total primary airfall",
+        "age_source": "https://doi.org/10.1073/pnas.2003008117"
+      },
       "file": "eruptions/Ilopango_TBJ_petapilla_minimum_fit.csv",
       "audit": "audits/Ilopango-TBJ/petapilla/provenance.json",
       "audit_case": "principal",
@@ -231,6 +273,12 @@
     {
       "name": "Sakurajima Satsuma (P14)",
       "slug": "sakurajima-satsuma",
+      "presentation": {
+        "title": "Sakurajima Satsuma eruption",
+        "age": "12.8 cal ka BP",
+        "target": "Combined primary airfall of Satsuma Tephra (P14)",
+        "age_source": "https://doi.org/10.3389/feart.2022.988373"
+      },
       "file": "eruptions/Sakurajima_Satsuma_minimum_fit.csv",
       "audit": "audits/Sakurajima-Satsuma/provenance.json",
       "audit_case": "principal",
@@ -250,6 +298,12 @@
     {
       "name": "Pinatubo 1991 (Layer C)",
       "slug": "pinatubo-1991-layer-c",
+      "presentation": {
+        "title": "Mount Pinatubo climactic eruption",
+        "age": "15 June 1991 CE",
+        "target": "Climactic Layer C airfall",
+        "age_source": "https://pubs.usgs.gov/pinatubo/paladio/index.html"
+      },
       "file": "eruptions/Pinatubo_1991_layer_C_reviewed_minimum_fit.csv",
       "audit": "audits/Pinatubo-1991/reaudit/provenance.json",
       "audit_case": "principal",
@@ -275,6 +329,12 @@
     {
       "name": "Sakurajima Bunmei (1471–1476), P3 airfall",
       "slug": "sakurajima-bunmei",
+      "presentation": {
+        "title": "Sakurajima Bunmei eruption",
+        "age": "1471–1476 CE",
+        "target": "P3 Plinian airfall",
+        "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+      },
       "file": "eruptions/Sakurajima_Bunmei_fit.csv",
       "audit": "audits/Sakurajima-historical/bunmei/provenance.json",
       "audit_case": "principal",
@@ -284,6 +344,12 @@
     {
       "name": "Sakurajima An-ei (1779–1782), P2 airfall",
       "slug": "sakurajima-anei",
+      "presentation": {
+        "title": "Sakurajima An-ei eruption",
+        "age": "1779–1782 CE",
+        "target": "P2 airfall",
+        "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+      },
       "file": "eruptions/Sakurajima_Anei.csv",
       "audit": "audits/Sakurajima-historical/anei/provenance.json",
       "audit_case": "principal",
@@ -292,6 +358,12 @@
     {
       "name": "Laacher See (ca. 13 ka), primary airfall",
       "slug": "laacher-see",
+      "presentation": {
+        "title": "Laacher See eruption",
+        "age": "13,006 ± 9 cal yr BP",
+        "target": "Lower, middle and upper Laacher See Tephra airfall",
+        "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
+      },
       "file": "eruptions/Laacher_See_second_review_fit.csv",
       "audit": "audits/Laacher-See/second-review/provenance.json",
       "audit_case": "principal",
@@ -322,6 +394,12 @@
     {
       "name": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
       "slug": "campanian-ignimbrite",
+      "presentation": {
+        "title": "Campanian Ignimbrite eruption (Campi Flegrei)",
+        "age": "39.85 ± 0.14 ka",
+        "target": "Plinian and co-ignimbrite airfall (Y-5)",
+        "age_source": "https://doi.org/10.1038/srep45940"
+      },
       "file": "eruptions/Campanian_Ignimbrite_second_review_fit.csv",
       "audit": "audits/Campanian-Ignimbrite/second-review/provenance.json",
       "audit_case": "principal",

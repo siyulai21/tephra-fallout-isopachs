@@ -1,10 +1,12 @@
-# Pinatubo 1991 (Layer C) · Wrapped angular covariance
+# Mount Pinatubo climactic eruption · Wrapped angular covariance
+
+**Eruption age** 15 June 1991 CE · **Mapped fallout** Climactic Layer C airfall. [Dating reference](https://pubs.usgs.gov/pinatubo/paladio/index.html)
 
 The whole-Earth median thickness map integrates to **5.42 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **4.32–6.94 km³**. Coherent whole-deposit draws give a conditional 95% interval of **4.49–8.39 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles include reported minima fitted at their stated thickness. The 1 cm outline encloses 207 of 235 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 207 of 235 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 

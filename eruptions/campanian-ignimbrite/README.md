@@ -1,14 +1,16 @@
-# Campanian Ignimbrite airfall
+# Campanian Ignimbrite eruption (Campi Flegrei)
 
-The eruption at Campi Flegrei about 39,900 years ago produced Plinian and co-ignimbrite fallout. The second review covers both processes and accepts 194 readings at 192 positions. The evidence includes phase-resolved sections and geographically correlated distal beds.
+**Eruption age** 39.85 ± 0.14 ka · **Mapped fallout** Plinian and co-ignimbrite airfall (Y-5). [Dating reference](https://doi.org/10.1038/srep45940)
+
+The second review accepts 194 readings at 192 positions, including phase-resolved sections and geographically correlated distal beds.
 
 ## Principal thickness dataset
 
-The accepted input has **194 observations**, including 135 point thicknesses, 53 reported minima, 1 upper limits and 5 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [Source audit](../../data/audits/Campanian-Ignimbrite/second-review/README.md)
+| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 194 | 135 | 53 | 1 | 5 |
 
-![Campanian Ignimbrite primary airfall observations](observations/overview.png)
-
-[Principal input maps, numbered detail plates and site index](observations/README.md)
+[Reported thicknesses and bounds](../../data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [Source audit](../../data/audits/Campanian-Ignimbrite/second-review/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -18,11 +20,11 @@ The accepted input has **194 observations**, including 135 point thicknesses, 53
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
-## Full deposits and near-vent detail
+## Isopachs at three scales
 
-![Campanian Ignimbrite airfall. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Campanian Ignimbrite eruption (Campi Flegrei). Solid median isopachs for 39.85 ± 0.14 ka at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 192 of 194 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The full-deposit panel shows the 1 cm outline enclosing 192 of 194 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -35,7 +37,7 @@ The full-deposit panel shows the 1 cm outline enclosing 192 of 194 accepted reco
 
 The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Campanian Ignimbrite airfall. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Campanian Ignimbrite eruption (Campi Flegrei). Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 

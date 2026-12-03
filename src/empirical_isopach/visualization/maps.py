@@ -10,6 +10,7 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.earth import EarthDomain
+from .style import INTERPRETED_UPPER_EDGE, OBSERVATION_MARKERS
 
 INK = "#183843"
 TEAL = "#087E8B"
@@ -105,30 +106,37 @@ def setup_map(ax, bounds, vent):
 
 def observations(ax, data, size=18, *, meta=None):
     interpreted = (meta or {}).get("interpreted_upper_limits", [])
-    marked = np.isin(data.row_ids, [s["row_id"] for s in interpreted])
-    for mask, marker in ((~data.censored, "o"), (data.lower_censored & ~data.interval, "^"), (data.interval, "s"),
-                         (data.censored & ~data.lower_censored & ~marked, "v")):
+    upper = data.censored & ~data.lower_censored
+    marked = upper & np.isin(data.row_ids, [s["row_id"] for s in interpreted])
+    for mask, kind in ((~data.censored, "point"), (data.lower_censored & ~data.interval, "lower_limit"),
+                       (data.interval, "interval"), (upper & ~marked, "upper_limit")):
         if mask.any():
-            ax.scatter(*data.xy[mask].T, s=size, marker=marker, facecolors="white",
+            ax.scatter(*data.xy[mask].T, s=size, marker=OBSERVATION_MARKERS[kind], facecolors="white",
                        edgecolors=INK, linewidths=.65, zorder=7)
     if marked.any():
-        ax.scatter(*data.xy[marked].T, s=max(32, size*1.5), marker="D", facecolors="#f5be45",
-                   edgecolors="#332807", linewidths=.8, zorder=8)
-    ax.scatter(0, 0, marker="*", s=105, c=SOURCE, edgecolors="white", lw=.7, zorder=8)
+        ax.scatter(*data.xy[marked].T, s=max(32, size*1.5), marker=OBSERVATION_MARKERS["upper_limit"],
+                   facecolors="#f5be45", edgecolors=INTERPRETED_UPPER_EDGE, linewidths=.8, zorder=8)
+    ax.scatter(0, 0, marker=OBSERVATION_MARKERS["vent"], s=105, c=SOURCE, edgecolors="white", lw=.7, zorder=8)
 
 
 def observation_legend(fig, data, extra=(), *, meta=None, columns=None):
     point_label = "Point thickness (includes reported minima)" if data.reported_minimum.any() else "Exact thickness"
-    handles = [Line2D([], [], marker="o", color=INK, markerfacecolor="white", ls="", label=point_label),
-               Line2D([], [], marker="*", color=SOURCE, ls="", markersize=9, label="Source")]
-    for present, marker, label in ((np.any(data.lower_censored & ~data.interval), "^", "Lower bound"),
-                                   (data.interval.any(), "s", "Thickness interval"),
-                                   (np.any(data.censored & ~data.lower_censored), "v", "Upper bound")):
+    upper = data.censored & ~data.lower_censored
+    interpreted = (meta or {}).get("interpreted_upper_limits", [])
+    marked = upper & np.isin(data.row_ids, [s["row_id"] for s in interpreted])
+    handles = [Line2D([], [], marker=OBSERVATION_MARKERS["point"], color=INK,
+                      markerfacecolor="white", ls="", label=point_label),
+               Line2D([], [], marker=OBSERVATION_MARKERS["vent"], color=SOURCE,
+                      ls="", markersize=9, label="Vent")]
+    for present, kind, label in ((np.any(data.lower_censored & ~data.interval), "lower_limit", "Lower limit"),
+                                 (data.interval.any(), "interval", "Range"),
+                                 (np.any(upper & ~marked), "upper_limit", "Upper limit")):
         if present:
-            handles.append(Line2D([], [], marker=marker, color=INK, markerfacecolor="white", ls="", label=label))
-    if (meta or {}).get("interpreted_upper_limits"):
-        handles.append(Line2D([], [], marker="D", color="#332807", markerfacecolor="#f5be45",
-                              ls="", label="Interpreted archive limit"))
+            handles.append(Line2D([], [], marker=OBSERVATION_MARKERS[kind], color=INK,
+                                  markerfacecolor="white", ls="", label=label))
+    if marked.any():
+        handles.append(Line2D([], [], marker=OBSERVATION_MARKERS["upper_limit"], color=INTERPRETED_UPPER_EDGE,
+                              markerfacecolor="#f5be45", ls="", label="Interpreted upper limit"))
     entries = [*handles, *extra]
     fig.legend(handles=entries, loc="outside lower center", ncols=columns or min(5,len(entries)),
                fontsize=8, frameon=False)

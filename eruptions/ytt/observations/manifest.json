@@ -1,6 +1,12 @@
 {
   "input": "data/eruptions/YTT_second_review_minimum_fit.csv",
   "input_sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
+  "presentation": {
+    "title": "Youngest Toba Tuff eruption (YTT)",
+    "age": "73.88 \u00b1 0.32 ka",
+    "target": "Primary YTT airfall",
+    "age_source": "https://doi.org/10.1073/pnas.1208178109"
+  },
   "projection": "+proj=laea +lat_0=2.6083 +lon_0=98.8417 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
   "vent_lonlat": [
     98.8417,
@@ -105,7 +111,7 @@
         -2580.1525506817147,
         -745.890884320068,
         -1313.1355567541186,
-        566.6575872830006
+        566.6575872830005
       ],
       "input_rows": [
         29,
@@ -129,8 +135,8 @@
       "bounds_km": [
         -1313.1355567541186,
         -780.7302937188342,
-        493.9305973412684,
-        566.6575872830006
+        493.93059734126837,
+        566.6575872830005
       ],
       "input_rows": [
         4,
@@ -161,7 +167,7 @@
         1381.9691193143833,
         438.3686319571026,
         1538.5663699289196,
-        566.6575872830006
+        566.6575872830005
       ],
       "input_rows": [
         8
@@ -199,7 +205,7 @@
       "file": "detail-08.png",
       "bounds_km": [
         -1618.1133502971284,
-        566.6575872830006,
+        566.6575872830005,
         -539.3669141824989,
         1493.5760959068184
       ],
@@ -227,7 +233,7 @@
       "file": "detail-09.png",
       "bounds_km": [
         -1564.8680445919656,
-        1575.2565877269872,
+        1575.2565877269874,
         -866.2480285566244,
         1987.6309469022888
       ],
@@ -284,19 +290,19 @@
   "audit": "data/audits/YTT/second-review/provenance.json",
   "audit_sha256": "f5d96cc18f2ca5b837d1322c4b04a03e59f28a632ab3a3f932ccd5eaf851fd0a",
   "files_sha256": {
-    "overview.png": "50c466c77e0257c37ed0d4ad0180c3ccb6d1fd41fb9cc4bc02396d38733b15c0",
-    "detail-01.png": "9d0b1a2d56af2e12716f1d7c19117d272ef5c83d42c2497351e1b6d633beeae2",
-    "detail-02.png": "89f22805f0d668b9c88204a7cb5cff4daaa5f397171f51c5e18e8ff9ba94ea9a",
-    "detail-03.png": "41127c51663dcb9c2350c29246ae59ded671adb9e9c54f0d4f12c1964fabdb92",
-    "detail-04.png": "6708f70fe9145b6b50512a5d5e431d925d7a36f76960683efafae328766e4ba1",
-    "detail-05.png": "09d5f27b71936d13fa13d4f75842893e4ce478b52a5f24c039e4984e5b2da19c",
-    "detail-06.png": "565a12208c288792e82c7e8b198453dac1cbbbebefa17632ba40b1834bc9e0c3",
-    "detail-07.png": "9c8ad53a4d69f727af09ce58b384dfdb43fdb7b3658f7a1483da2a0b6143810d",
-    "detail-08.png": "735d9398aca09e5f86fe41d5294d790143492cf2bcc29279463d8bf6d9570d11",
-    "detail-09.png": "a8973fb0bd5c2db9f6ab2e36f7ec07ef8b916e1721b8327fa58a8c9f02942b85",
-    "detail-10.png": "38e6c3ae3d1e8d383207a592261a926fefbe377edead20add0a0948f2b48ccec",
-    "detail-11.png": "37f81420c47f971ab06ff9f0426160a96445a6ece27dbb69626131397a0c93ce",
+    "overview.png": "51eff73e1a3bf699b7585e0a4c034c5d2aa4cfaed9615ced8852630b9e9f0d76",
+    "detail-01.png": "7737e24183ef220b6eb34b3b2fdc60b4a5016d7a22e2e8390de556062f7e557b",
+    "detail-02.png": "9be50f33f9102a05a73caac81fa198aff7eee613c401da9e16038982d1e68415",
+    "detail-03.png": "58f45947dc717285466d2c690317654f33cfd2aeabc1df394e9b2cb1144e3651",
+    "detail-04.png": "a4d5be50fc510fc47ebb3561530dfca150c7ba847273d4439a93a2fc6232a973",
+    "detail-05.png": "94a95246fd1021524827966c23c5b407d8265998de48118b30e855ce99e686fc",
+    "detail-06.png": "632949876197d0357d9a92a82d3653a2c755c5d4a4e7caccc87ff50b21ff636d",
+    "detail-07.png": "2e7dad4ca53c9bb88a56d1d1f0aa06fd44a43881656feb54142b031e606bfe16",
+    "detail-08.png": "99274f1f17739e62d56dd7dce88efd07e1bef613d2bba965203dff71d1037f5b",
+    "detail-09.png": "ac34581f3c123d9cf29c1736d479bcae3547ac5391e2c67f0c5dde8a233ae093",
+    "detail-10.png": "3e0ba2982276945d303a116c5936a335b9b471c07f04212d4e49196b7f766456",
+    "detail-11.png": "800b08f09e7d6e18f24bb2dd2078d0856c9e78efb8faa02da38a65808fd25e57",
     "sites.csv": "c292b4a6d59578caf6c7dc9302d45fc91e32d92eae455d38f48475908c8cdca8",
-    "README.md": "2fc0b821e18109e5a7960d7c13ea0a420dd29a07623c5ff54af05e6f49a4eb97"
+    "README.md": "4bd0be9404d2d71897aa14bb8ea32120a1a4ae7d0e0ce77bd1aae2f2967ed40a"
   }
 }

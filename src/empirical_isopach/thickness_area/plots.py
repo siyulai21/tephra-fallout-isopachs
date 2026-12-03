@@ -3,19 +3,22 @@
 import numpy as np
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
+from ..visualization.style import case_subtitle
 
 COLORS = ("#b34f16", "#685299", "#14786d")
 
 
-def plate(name, ranks, screen, curves, stop, profile, totals, path):
+def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentation=None):
     def volume_label(value):
         return f"{value:,.0f}" if value >= 1000 else f"{value:,.3g}"
 
     with plt.rc_context({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False}):
         fig, (local, global_) = plt.subplots(
-            1, 2, figsize=(10, 4.4), gridspec_kw={"width_ratios": [1.24, 1]}, layout="constrained"
+            1, 2, figsize=(10, 4.6), gridspec_kw={"width_ratios": [1.24, 1]}, layout="constrained"
         )
-        fig.suptitle(name + "  |  Regional thickness and isopach area", fontsize=14)
+        title = presentation["title"] if presentation else name
+        subtitle = case_subtitle(presentation) if presentation else "Regional thickness and isopach area"
+        fig.suptitle(f"{title}\n{subtitle}", fontsize=13, linespacing=1.35)
         finite = ranks[ranks.sqrt_area_km > 0]
         band = ranks[ranks[screen]] if screen else ranks.iloc[:0]
         for ax in (local, global_):
@@ -107,5 +110,5 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path):
         if not np.allclose(profile.direct_area_km2, profile.regional_area_km2):
             handles.append(Line2D([], [], color="#9a9255", ls=":", lw=1, label="Regional map alone"))
         global_.legend(handles=handles, fontsize=7.5, frameon=False, loc="upper right")
-        fig.savefig(path, dpi=150)
+        fig.savefig(path, dpi=150, metadata={"Title": title, "Description": subtitle})
         plt.close(fig)

@@ -1,6 +1,12 @@
 {
   "input": "data/eruptions/Aso-4_ulleung_minimum_fit.csv",
   "input_sha256": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea",
+  "presentation": {
+    "title": "Aso-4 caldera-forming eruption",
+    "age": "86.4 \u00b1 1.1 ka",
+    "target": "Primary Aso-4 tephra fallout",
+    "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
+  },
   "projection": "+proj=laea +lat_0=32.884444 +lon_0=131.103889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
   "vent_lonlat": [
     131.103889,
@@ -22,9 +28,9 @@
   ],
   "overview_bounds_km": [
     -462.409433752454,
-    -631.3045898260439,
+    -631.3045898260436,
     2980.0851387997395,
-    2058.3468534639806
+    2058.346853463981
   ],
   "colour_limits_cm": [
     0.6,
@@ -55,8 +61,8 @@
     {
       "file": "detail-01.png",
       "bounds_km": [
-        -275.90652706834396,
-        -214.5893955471911,
+        -275.9065270683439,
+        -214.58939554719092,
         330.9614716404002,
         598.9244616393266
       ],
@@ -90,9 +96,9 @@
       "file": "detail-02.png",
       "bounds_km": [
         578.1224157093735,
-        -396.281401042311,
+        -396.2814010423109,
         633.2023288702086,
-        -341.20148788147594
+        -341.2014878814758
       ],
       "input_rows": [
         37
@@ -102,9 +108,9 @@
       "file": "detail-03.png",
       "bounds_km": [
         330.9614716404002,
-        118.76770065093038,
+        118.76770065093048,
         568.3436340915059,
-        965.3621347059177
+        965.3621347059175
       ],
       "input_rows": [
         15,
@@ -123,9 +129,9 @@
       "file": "detail-04.png",
       "bounds_km": [
         597.6008525653001,
-        264.3476769935568,
+        264.34767699355695,
         745.594382632788,
-        505.72264994973943
+        505.7226499497394
       ],
       "input_rows": [
         9,
@@ -149,7 +155,7 @@
         657.7047690332809,
         968.3955812922051,
         676.4782157836514,
-        1024.7159215433169
+        1024.715921543317
       ],
       "input_rows": [
         7,
@@ -160,9 +166,9 @@
       "file": "detail-06.png",
       "bounds_km": [
         745.594382632788,
-        -221.80485964772953,
+        -221.80485964772947,
         2764.5567771753786,
-        790.1948067776166
+        790.1948067776162
       ],
       "input_rows": [
         2,
@@ -191,9 +197,9 @@
       "file": "detail-07.png",
       "bounds_km": [
         745.594382632788,
-        790.1948067776166,
-        1699.9220726116998,
-        1908.2276606678265
+        790.1948067776162,
+        1699.9220726117,
+        1908.227660667827
       ],
       "input_rows": [
         3,
@@ -224,9 +230,9 @@
       "file": "detail-08.png",
       "bounds_km": [
         2689.9820368551714,
-        941.5586739066748,
+        941.5586739066749,
         2745.061950016007,
-        996.6385870675099
+        996.63858706751
       ],
       "input_rows": [
         48
@@ -240,16 +246,16 @@
   "audit": "data/audits/Aso-4/ulleung/provenance.json",
   "audit_sha256": "22e6b340d2c7b08bff29cf0233ed7827e92aa458af8731fb26cbeb45185b2b90",
   "files_sha256": {
-    "overview.png": "069090e2b5f2e94434d9452b524a357211a12b4bd9d543ee1b0577702190c1f9",
-    "detail-01.png": "043779d436c1e3d00a4f4f9f6864a3aa7ca2155d5c76acbc82c91706eb8e558a",
-    "detail-02.png": "a9e3bf4420983420d2c1e449cfbc3484d6742a853c5df9112168b7298f39dff0",
-    "detail-03.png": "a5826f9d5ef9eebe2f6797bba77503d9f974b206c8a29dfdfc02d1be63fd886c",
-    "detail-04.png": "39f6b27cfe25afa8dee5f3d745f9cc1d96eb7e726c78ffe7991b2016fe251176",
-    "detail-05.png": "a63fe62761a83c0e4fa60d9cdae2910bef5e6b9478e49404f0f56afec88a0629",
-    "detail-06.png": "326744c0ef201388ba0768c857f613f03f2d53564f9e1b8586fde5fdd227f7f5",
-    "detail-07.png": "2739acbbc86640d6eafe6a3a7fcaed42aa55a774fa4aef265c73545fda815f4c",
-    "detail-08.png": "29bf2524690b9d98b3ee7da21e488bafb2d68bc1f45d9aa8f110bae427390b13",
+    "overview.png": "4bf7230b9d3d8cfa30720ac96f8b35230f61ceed13c7119a0f94e16cd3d3a66d",
+    "detail-01.png": "233f98906becb79d48dd516868369131cd1cebb7c8cb435ad2bb47e2a5a9dcbc",
+    "detail-02.png": "6c40f1ea825ca151797d1c9aaaf85ef9f34ead22ba01d6d7c1655e4e883e7bf5",
+    "detail-03.png": "98916ba569738e09571afa5aefa063e95732c2c5d96a8267367686c0f6ce9eed",
+    "detail-04.png": "0c96e1c0c8d8c8a079449ac7a8e4a530cfe30484fd2adba150a688f82cfb73a2",
+    "detail-05.png": "24e48b2351aea7931c70415163c5a56added668a2c91cf46781d1df53768937b",
+    "detail-06.png": "9532bf8530a10fb21dca46209d3c1b35cfbabf62e874244b9f68f116b624974f",
+    "detail-07.png": "5d51a32ed9e7bb59095f0b285c95873bedead542c7275d1ea1e3dbfef3f11822",
+    "detail-08.png": "ac8f57052630fe6f59d130f99c5a5ee1a65be589453f02604812b252bb3a0a29",
     "sites.csv": "76e3583386b91a163e83598cb4c96f646c12456cf2efb979caa275e36910ea97",
-    "README.md": "0392b4be4b685b3f80f6f34d854f9a996288fc09d08101fd3b3b2f2976cc8d4c"
+    "README.md": "63d7338513b77e562d8a86f78ea978450489055e91e9dd6aa0d7415dc6688084"
   }
 }
