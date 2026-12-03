@@ -56,3 +56,42 @@ def interval_metrics(data, median, lower, upper, log_scores):
             "coverage95_observations": float(np.mean((data.log_value[detected] >= lower[detected]) &
                                                      (data.log_value[detected] <= upper[detected]))) if detected.any() else None,
             "mean_interval_width_log": float(np.mean(upper[detected]-lower[detected])) if detected.any() else None}
+
+
+def valid_training(data):
+    points = data.xy[~data.censored]
+    return (len(points) >= 6 and len(np.unique(points, axis=0)) >= 4
+            and np.linalg.matrix_rank(points-points.mean(axis=0)) == 2)
+
+
+def automatic_buffer(data, outer_folds=4, inner_folds=3):
+    """Geometry-only buffer with a predeclared sample-size feasibility fallback."""
+    xy = np.unique(data.xy, axis=0)
+    distances = cdist(xy, xy)
+    np.fill_diagonal(distances, np.inf)
+    proposed = float(np.median(distances.min(axis=1)))
+    labels = spatial_folds(data.xy, outer_folds)
+    attempts = []
+    for fraction in (1., .5, .25, 0.):
+        buffer = proposed*fraction
+        feasible = True
+        for outer in range(outer_folds):
+            train, _ = training_mask(data, labels, outer, buffer)
+            subset = data.subset(train)
+            if not valid_training(subset):
+                feasible = False
+                break
+            inner_labels = spatial_folds(subset.xy, inner_folds)
+            for inner in range(inner_folds):
+                inner_train, _ = training_mask(subset, inner_labels, inner, buffer)
+                if not valid_training(subset.subset(inner_train)):
+                    feasible = False
+                    break
+            if not feasible:
+                break
+        attempts.append({"fraction": fraction, "buffer_km": buffer, "feasible": feasible})
+        if feasible:
+            return buffer, {"rule": "Median nearest-distinct-site distance; halve to 1/2, 1/4, then zero only if an inner training set lacks six exact values/four distinct non-collinear sites.",
+                            "proposed_km": proposed, "attempts": attempts,
+                            "uses": "Coordinates and observation kinds only; never thickness values."}
+    raise ValueError("Not enough measurements for four outer / three inner geographic folds.")

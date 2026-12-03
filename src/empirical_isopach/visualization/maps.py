@@ -9,7 +9,7 @@ from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter
 from src.Laea import make_laea_transform
-from src.probabilistic_isopach.global_volume import EarthDomain
+from src.empirical_isopach.core.earth import EarthDomain
 
 INK = "#183843"
 TEAL = "#087E8B"

@@ -69,6 +69,30 @@ class LogMixture:
         return logsumexp(np.log(self.weights)[:, None]+scores, axis=0)
 
 
+class Marginals(LogMixture):
+    def quantile(self, probability):
+        if not 0 < probability < 1:
+            raise ValueError("Expected an interior probability")
+        sd = np.sqrt(np.maximum(self.variances, 1e-16))
+        q = ndtri(probability)
+        single = self.means + q * sd
+        if len(single) == 1:
+            return single[0]
+        lo, hi = single.min(axis=0), single.max(axis=0)
+        x = np.clip(self.weights @ single, lo, hi)
+        for _ in range(48):
+            u = (x - self.means) / sd
+            residual = self.weights @ ndtr(u) - probability
+            if np.max(np.abs(residual)) < 2e-12:
+                break
+            lo = np.where(residual < 0, x, lo)
+            hi = np.where(residual > 0, x, hi)
+            pdf = self.weights @ (np.exp(-0.5 * u * u) / sd) / np.sqrt(2 * np.pi)
+            proposal = x - residual / np.maximum(pdf, 1e-14)
+            x = np.where((proposal >= lo) & (proposal <= hi), proposal, (lo + hi) / 2)
+        return x
+
+
 def predictive_distribution(model, xy, observation=False, log_sd=None, calibrated=False):
     if hasattr(model, "distribution"):
         return model.distribution(xy, observation, log_sd, calibrated)

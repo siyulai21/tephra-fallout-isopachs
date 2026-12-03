@@ -1,51 +1,42 @@
 # Sakurajima Satsuma (P14)
 
-[Principal input maps and numbered detail plates](observations/README.md)
+The P14 survey combines outcrop, excavation and core records. Five incomplete sections enter at their reported minima, including three beyond 25 km.
 
-The five reconstructions use the same 57 accepted fallout localities. Field reports give 50 measured thicknesses, 5 lower limits, 2 upper limits and 0 two-sided ranges. Each lower limit enters the fit as a point at its reported value, including the 3 beyond 25 km. Upper limits and ranges retain their respective one-sided and two-sided probabilities. [Source audit](../../data/audits/Sakurajima-Satsuma/README.md) · [Reported table](../../data/eruptions/Sakurajima_Satsuma.csv) · [Fitting table](../../data/eruptions/Sakurajima_Satsuma_minimum_fit.csv)
+## Principal thickness dataset
 
-The site table pairs each source classification with its fitting value, geographic fold, mapped thickness and held-out score. It includes the predictive median or cumulative probability at the site value where the method saves it. A fitted minimum can underestimate total fallout at an incomplete section. [Reported and fitted sites](results/minimum-fit-2026-11-25/reported-and-fitted-sites.csv) · [Changes by method and coverage by source type](results/minimum-fit-2026-11-25/minimum-fit-comparison.csv) · [Fitting convention](../../docs/methods/reported-minimum-fitting.md)
+The accepted input has **57 observations**, including 50 point thicknesses, 5 reported minima, 2 upper limits and 0 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Sakurajima_Satsuma.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Satsuma_minimum_fit.csv) · [Source audit](../../data/audits/Sakurajima-Satsuma/README.md)
+
+[Principal input maps, numbered detail plates and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
-Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+|---|---:|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **7.21** | 5.06–11.1 | 5.39–42.3 | 0.962 | 100.0% |
 
-| Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
-|---|---|---:|---:|---:|---:|
-| GP ensemble | observation hull | **3.03** | 2.43–3.81 | 1.097 | 96.4% |
-| Cubic spline | observation hull | **2.97** | 2.5–3.52 | 1.103 | 94.5% |
-| [Multiscale directional ensemble](results/minimum-fit-2026-11-25/directional/README.md) | whole Earth | **8.19** | 4.76–17.1 | 0.993 | 100.0% |
-| [Spherical mixture](results/minimum-fit-2026-11-25/spherical-mixture/README.md) | whole Earth | **6.32** | 3.95–11.7 † | 1.358 | 89.1% |
-| [Bayesian nested footprints](results/minimum-fit-2026-11-25/nested-isopachs/README.md) | whole Earth | **7.41** | 4.99–13.5 | 0.963 | 100.0% |
-
-Lower scores indicate better geographic prediction. Coverage counts held-out measurements and reported minima fitted as points. A dagger marks a fit, integration or validation warning.
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Full deposits and near-vent detail
 
-Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
+![Sakurajima Satsuma (P14). Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-![Sakurajima Satsuma (P14) · Multiscale directional ensemble. Full deposit, near-vent detail and thickness versus square root of area.](results/minimum-fit-2026-11-25/directional/deposit.png)
+The full-deposit panel shows the 2 cm outline enclosing 56 of 57 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
-![Sakurajima Satsuma (P14) · Spherical mixture. Full deposit, near-vent detail and thickness versus square root of area.](results/minimum-fit-2026-11-25/spherical-mixture/deposit.png)
+## Thickness–√area extrapolations
 
-![Sakurajima Satsuma (P14) · Bayesian nested footprints. Full deposit, near-vent detail and thickness versus square root of area.](results/minimum-fit-2026-11-25/nested-isopachs/deposit.png)
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 7.21 |
+| Multi-segment exponential | 5.56 |
+| Power law | 699 |
+| Weibull | 4.93 |
 
-## Inside the observation hull
+The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Sakurajima Satsuma (P14) · GP ensemble and cubic spline on a common scale and the full observation hull](results/minimum-fit-2026-11-25/isopachs.png)
-
-The GP and spline integrate over the dashed hull. Gaps inside it can still be poorly constrained. [Regional fits and numerical checks](results/minimum-fit-2026-11-25/README.md)
-
-## Nested geometry and field agreement
-
-The small 64 cm proximal contour becomes eccentric and aligns gradually with the larger northwestern–southeastern envelope. The 32, 16 and 8 cm contours have smooth, unequal spacing rather than one rigidly expanding oval. In the full picture the southern 1 cm reach contracts from roughly 500 to 350 km, while the northwestern reach expands. The near contours remain geometrically coherent within that full field; the method does not reproduce every east–west local thickness contrast.
-
-Northern GSJ-1F-02 and southeastern S2-T41 improve; northern GSJ-1B-03 and southwestern GSJ-1B-33 worsen. Both upper limits, GSJ-1B-31 and GSJ-1D-26, receive higher event probabilities. Measured log RMSE improves from 0.497 to 0.483, bounded negative log probability from 0.258 to 0.220, and geographic score from 1.092 to 0.963. Median absolute log error increases from 0.330 to 0.374. The final map check uses 4,096 draws.
-
-[Three-scale comparison, site identities and contour diagnostics](../../comparisons/nested-isopachs/adaptive-growth/visual-review.md#sakurajima-satsuma)
+![Sakurajima Satsuma (P14). Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 
-[Matched predictions by locality](results/minimum-fit-2026-11-25/geographic-site-validation.csv) · [Sampling attempts and diagnostics](results/minimum-fit-2026-11-25/sampling/attempts.csv) · [Numerical checks and file identities](results/minimum-fit-2026-11-25/release.json) · [Spherical fits and computing revisions](results/minimum-fit-2026-11-25/spherical-mixture/workflow-provenance.json) · [Regional support](results/minimum-fit-2026-11-25/support/README.md) · [Whole-area sensitivity](results/minimum-fit-2026-11-25/nested-whole-area/README.md)
+The proximal contours have a steeper northwest edge. The intermediate and outer curves open southeastwards. Offshore sectors between the measured and bounded stations depend on the fitted continuation.
 
-[Previous maps and geological assessment](previous-minimum-treatment.md) · [Change at all distances across eruptions](../../comparisons/reported-minima/README.md)
+[Accepted site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/sakurajima-satsuma)

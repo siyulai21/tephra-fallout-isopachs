@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from src.empirical_isopach.core.audit import audited_data
+from src.empirical_isopach.core.catalog import dataset_record
 from src.empirical_isopach.core.fitting import fitting_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,7 +119,10 @@ def verify_second_review():
     assert sum(fitted.censored & ~fitted.lower_censored) == principal["n_upper_limits"]
     old = receipt["previous_release"]
     assert digest(ROOT / "data" / old["file"]) == old["sha256"]
-    assert json.loads((ROOT / old["matched_results"] / "report.json").read_text())["input"]["input_sha256"] == old["sha256"]
+    assert any(
+        all(edition[key] == old[key] for key in ("file", "sha256", "revision"))
+        for edition in dataset_record(fitting)["previous_inputs"]
+    )
     for plate in ("haranggaol", "lakshadweep", "piston-core-survey"):
         registration = json.loads((AUDIT / "figures" / f"{plate}.json").read_text())
         matrix = np.asarray(registration["coefficients"])

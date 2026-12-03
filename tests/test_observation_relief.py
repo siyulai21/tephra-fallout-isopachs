@@ -2,7 +2,7 @@
 import numpy as np
 from matplotlib import pyplot as plt
 
-from benchmarks.observation_relief import elevation, grid, inventory, sample, terrain_rgb
+from src.empirical_isopach.visualization.relief import elevation, grid, inventory, sample, terrain_rgb
 from benchmarks.principal_input_figures import packet
 from benchmarks.principal_input_geography import base, shoreline_tier
 from src.empirical_isopach.core.catalog import datasets

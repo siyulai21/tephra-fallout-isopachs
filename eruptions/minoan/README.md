@@ -1,51 +1,42 @@
 # Minoan
 
-[Principal input maps and numbered detail plates](observations/README.md)
+The fitting target combines primary Plinian and co-ignimbrite fallout. The audit separates reported fallout intervals from flow material and records where a recovered core gives only a minimum.
 
-The five reconstructions use the same 101 accepted fallout localities. Field reports give 92 measured thicknesses, 9 lower limits, 0 upper limits and 0 two-sided ranges. Each lower limit enters the fit as a point at its reported value, including the 4 beyond 25 km. Upper limits and ranges retain their respective one-sided and two-sided probabilities. [Source audit](../../data/audits/Minoan/README.md) · [Reported table](../../data/eruptions/Minoan_tephra.csv) · [Fitting table](../../data/eruptions/Minoan_tephra_minimum_fit.csv)
+## Principal thickness dataset
 
-The site table pairs each source classification with its fitting value, geographic fold, mapped thickness and held-out score. It includes the predictive median or cumulative probability at the site value where the method saves it. A fitted minimum can underestimate total fallout at an incomplete section. [Reported and fitted sites](results/minimum-fit-2026-11-25/reported-and-fitted-sites.csv) · [Changes by method and coverage by source type](results/minimum-fit-2026-11-25/minimum-fit-comparison.csv) · [Fitting convention](../../docs/methods/reported-minimum-fitting.md)
+The accepted input has **101 observations**, including 92 point thicknesses, 9 reported minima, 0 upper limits and 0 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Minoan_tephra.csv) · [Fitting CSV](../../data/eruptions/Minoan_tephra_minimum_fit.csv) · [Source audit](../../data/audits/Minoan/README.md)
+
+[Principal input maps, numbered detail plates and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
-Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+|---|---:|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **29.2** | 22.2–39.6 | 21.5–58.2 | 1.526 | 94.0% |
 
-| Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
-|---|---|---:|---:|---:|---:|
-| GP ensemble | observation hull | **20.4** | 12.6–34.3 | 1.542 | 97.0% |
-| Cubic spline | observation hull | **24.1** | 23.1–25.1 | 1.928 | 92.1% |
-| [Multiscale directional ensemble](results/minimum-fit-2026-11-25/directional/README.md) | whole Earth | **33.2** | 20.9–60.9 | 1.597 | 95.0% |
-| [Spherical mixture](results/minimum-fit-2026-11-25/spherical-mixture/README.md) | whole Earth | **26.5** | 20.2–38.5 | 1.594 | 95.0% |
-| [Bayesian nested footprints](results/minimum-fit-2026-11-25/nested-isopachs/README.md) | whole Earth | **60.9** | 34.6–116 | 1.675 | 90.1% |
-
-Lower scores indicate better geographic prediction. Coverage counts held-out measurements and reported minima fitted as points. A dagger marks a fit, integration or validation warning.
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Full deposits and near-vent detail
 
-Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
+![Minoan. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-![Minoan · Multiscale directional ensemble. Full deposit, near-vent detail and thickness versus square root of area.](results/minimum-fit-2026-11-25/directional/deposit.png)
+The full-deposit panel shows the 1 cm outline enclosing 90 of 101 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
-![Minoan · Spherical mixture. Full deposit, near-vent detail and thickness versus square root of area.](results/minimum-fit-2026-11-25/spherical-mixture/deposit.png)
+## Thickness–√area extrapolations
 
-![Minoan · Bayesian nested footprints. Full deposit, near-vent detail and thickness versus square root of area.](results/minimum-fit-2026-11-25/nested-isopachs/deposit.png)
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 29.2 |
+| Multi-segment exponential | 26.2 |
+| Power law | 214 |
+| Weibull | 24.2 |
 
-## Inside the observation hull
+The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Minoan · GP ensemble and cubic spline on a common scale and the full observation hull](results/minimum-fit-2026-11-25/isopachs.png)
-
-The GP and spline integrate over the dashed hull. Gaps inside it can still be poorly constrained. [Regional fits and numerical checks](results/minimum-fit-2026-11-25/README.md)
-
-## Nested geometry and field agreement
-
-The 16 cm contour now tilts southeast near the vent before the lower contours turn toward an approximately eastward distal axis. The joint geometry remains connected, with orderly widening and no artificial lobe junction. The proximal contour is visibly part of that turning field in the full map. North–south spreading contracts, but the eastward 1 cm continuation becomes longer and the westward thin contours also extend. These unsampled margins remain conditional; this case does not demonstrate a universal reduction in upwind reach.
-
-The 2 cm northern locality at row 63 and the 0.2 cm southeastern locality at row 94 improve. Conversely, the 1 cm western observation at row 5 (104 km) is overpredicted more strongly, while the nearby 10 cm western observation at row 4 (82 km) improves. The field still misses that sharp local thickness contrast. Measured log RMSE changes from 0.989 to 0.984, median absolute log error worsens from 0.519 to 0.531, and geographic score improves from 1.711 to 1.675. The observations contain no upper limits or intervals.
-
-[Three-scale comparison, site identities and contour diagnostics](../../comparisons/nested-isopachs/adaptive-growth/visual-review.md#minoan)
+![Minoan. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 
-[Matched predictions by locality](results/minimum-fit-2026-11-25/geographic-site-validation.csv) · [Sampling attempts and diagnostics](results/minimum-fit-2026-11-25/sampling/attempts.csv) · [Numerical checks and file identities](results/minimum-fit-2026-11-25/release.json) · [Spherical fits and computing revisions](results/minimum-fit-2026-11-25/spherical-mixture/workflow-provenance.json) · [Regional support](results/minimum-fit-2026-11-25/support/README.md) · [Whole-area sensitivity](results/minimum-fit-2026-11-25/nested-whole-area/README.md)
+The proximal map draws on the marine measurements around Santorini. The broad eastern Mediterranean field averages across phases with different dispersal directions. The fitted thickness cannot distinguish their individual contributions.
 
-[Previous maps and geological assessment](previous-minimum-treatment.md) · [Change at all distances across eruptions](../../comparisons/reported-minima/README.md)
+[Accepted site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/minoan)

@@ -1,0 +1,55 @@
+{
+  "identity": {
+    "protocol": "wrapped-angular-dilution-v3",
+    "engine_sha256": "fd672e61724c3f0b033191a6f31b1f80e6b0b0c1c91e1d42837275bfe89ee68a",
+    "input_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+    "name": "Sakurajima An-ei (1779\u20131782), P2 airfall",
+    "source": {
+      "event": "Sakurajima An-ei (1779\u20131782), P2 airfall",
+      "target_phase": "Historical Plinian airfall",
+      "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html",
+      "basis": "event-envelope",
+      "vent_lonlat": [
+        130.6588888888889,
+        31.577222222222222
+      ],
+      "input_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+      "source_sha256": "9de5c9d5ff5841b8f64dc69007718bb26abcfe6ba2b157f4022da4f3d8c8e7c2",
+      "centroid_km": [
+        0.2499480011025536,
+        0.7144889251989387
+      ],
+      "covariance_km2": [
+        [
+          0.14164313867774916,
+          0.34084699655073386
+        ],
+        [
+          0.34084699655073386,
+          0.9810627512983986
+        ]
+      ],
+      "area_km2": null,
+      "slug": "sakurajima-anei",
+      "source_role": "outlet-locations",
+      "mapped_area_km2": 1.8074380879053198
+    },
+    "inventory_sha256": "b5c89f28b359c76f26a72944ec1e259a92f438971d68a1828365319d99fe74a5",
+    "continuation": "crosswind-polar"
+  },
+  "artifacts_sha256": {
+    "posterior.npz": "1e8cd7ac6397064c5804220c4e238eb9c6995e2540881b9afeae662ec5be3a1b",
+    "measured-sites.csv.gz": "7dc089d6a32ba538e9abf7ee99b3cdb97819d0580f7da65b8dbd02c0c2d788a6",
+    "heldout.csv.gz": "584a5ba56cec548b965bd5c2d90e63f39078c946b54e941ac887f92faf2ada2b",
+    "support.json.gz": "53e2a3f861351979d80ec0b89e839f3f85b349d13b391cdc691188dee8e5e886",
+    "archive-probes.json": "90c4f5336ad94b1415e514859264688021b417653b3cc3e48a01935d9213efed",
+    "earth-integrals.json": "f815b1dbea56660e1f90d3261f7d44cc6c937c911c13530207e5321095998ab6",
+    "partitions.json": "adab95bebafaf61c6aec2bc66d4c80ce733d27f88ea5e732ba64ed84a094e516",
+    "report.json": "adf5bc07812745b282debda7e63a807dd6294e333a23c5697f50ac10bff04906",
+    "deposit.json": "b4f8067354d2330c5504c387a21eab31fc6dbfd8556efa4aa62932b8d64e7f7f",
+    "deposit.png": "a2491f479de680d1c8da2ed3e49c128cc362fd362266a865a527b77a5b1422be",
+    "median-grid.npz": "77826624f5160f4e97d899697986319862392c97e7cf6f9305259a794d446dc2",
+    "thickness-area.csv": "2d858fa0cc2876431cca62b33f8e1e9f4a0c27b93054fe76d7889e4fc268a26f",
+    "README.md": "4170330064d84dca9a5ae6cbf61e8448384602bccf12cd9e7e1720abc77a0883"
+  }
+}

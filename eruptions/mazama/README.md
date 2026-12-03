@@ -1,57 +1,42 @@
 # Mazama
 
-[Principal input maps and numbered detail plates](observations/README.md)
+The accepted edition includes the 5 mm bed at Bolan Lake. The review of Young’s site positions registers 358 cm at section 95, 75 cm at 134 and a minimum of 2,000 cm at 150. Sections 97 and 116 retain their own readings at the reviewed positions. [Bolan Lake audit](../../data/audits/Mazama/principal-ranges/README.md#bolan-lake-addition)
 
-The principal dataset contains **304 fallout localities**, including the **5 mm** bed at Bolan Lake. Young’s corrected section positions add **358 cm** at 95, **75 cm** at 134 and **2,000+ cm** at 150. Sections 97 and 116 retain their own readings at the reviewed positions. The source table has 47 measurements, 132 geological lower limits, 96 upper limits and 29 ranges. [Marked sections and field tables](../../data/audits/Mazama/young-marker-review/README.md) · [Bolan Lake audit](../../data/audits/Mazama/principal-ranges/README.md#bolan-lake-addition) · [Reported table](../../data/eruptions/Mazama_young_centroids.csv) · [Fitting table](../../data/eruptions/Mazama_young_centroids_minimum_fit.csv)
+## Principal thickness dataset
 
-## Published reconstructions of the 300-locality edition
+The accepted input has **304 observations**, including 47 point thicknesses, 132 reported minima, 96 upper limits and 29 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Mazama_young_centroids.csv) · [Fitting CSV](../../data/eruptions/Mazama_young_centroids_minimum_fit.csv) · [Source audit](../../data/audits/Mazama/young-marker-review/README.md)
 
-The maps, volumes and validation below were fitted to the preceding 300-locality edition, whose fitting table has SHA-256 `1cd60d207a3ddbb7393775683664a92be06fada73479dabaa55351e0ec3f9bb1`. [Immutable case revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/0869f7d7b3cb505944f6f104aea42ac068868938/eruptions/mazama)
-
-The five reconstructions use the same 300 accepted fallout localities. Field reports give 46 measured thicknesses, 129 lower limits, 96 upper limits and 29 two-sided ranges. Each lower limit enters the fit as a point at its reported value, including the 121 beyond 25 km. Upper limits and ranges retain their respective one-sided and two-sided probabilities. [Source audit for the 300-locality edition](../../data/audits/Mazama/principal-ranges/README.md#preceding-300-locality-edition) · [Reported table](../../data/eruptions/Mazama_primary_ranges.csv) · [Fitting table](../../data/eruptions/Mazama_primary_ranges_minimum_fit.csv)
-
-The site table pairs each source classification with its fitting value, geographic fold, mapped thickness and held-out score. It includes the predictive median or cumulative probability at the site value where the method saves it. A fitted minimum can underestimate total fallout at an incomplete section. [Reported and fitted sites](results/minimum-fit-2026-11-25/reported-and-fitted-sites.csv) · [Changes by method and coverage by source type](results/minimum-fit-2026-11-25/minimum-fit-comparison.csv) · [Fitting convention](../../docs/methods/reported-minimum-fitting.md)
+[Principal input maps, numbered detail plates and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
-Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+|---|---:|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **102** | 75.3–143 | 82.5–206 | 1.211 | 93.1% |
 
-| Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
-|---|---|---:|---:|---:|---:|
-| GP ensemble | observation hull | **60.3** | 34.9–105 | 1.410 | 94.3% |
-| Cubic spline | observation hull | **98.7** | 52.6–263 | 1.776 | 92.0% |
-| [Multiscale directional ensemble](results/minimum-fit-2026-11-25/directional/README.md) | whole Earth | **100** | 73.3–140 | 1.380 | 85.1% |
-| [Spherical mixture](results/minimum-fit-2026-11-25/spherical-mixture/README.md) | whole Earth | **78.1** | 66–92.3 | 1.361 † | 90.3% |
-| [Bayesian nested footprints](results/minimum-fit-2026-11-25/nested-isopachs/README.md) | whole Earth | **144** | 124–172 | 1.380 | 85.1% |
-
-Lower scores indicate better geographic prediction. Coverage counts held-out measurements and reported minima fitted as points. A dagger marks a fit, integration or validation warning.
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Full deposits and near-vent detail
 
-Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
+![Mazama. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-![Mazama · Multiscale directional ensemble. Full deposit, near-vent detail and thickness versus square root of area.](results/minimum-fit-2026-11-25/directional/deposit.png)
+The full-deposit panel shows the 1 cm outline enclosing 279 of 304 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
-![Mazama · Spherical mixture. Full deposit, near-vent detail and thickness versus square root of area.](results/minimum-fit-2026-11-25/spherical-mixture/deposit.png)
+## Thickness–√area extrapolations
 
-![Mazama · Bayesian nested footprints. Full deposit, near-vent detail and thickness versus square root of area.](results/minimum-fit-2026-11-25/nested-isopachs/deposit.png)
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 102 |
+| Multi-segment exponential | 91.7 |
+| Power law | 470 |
+| Weibull | 104 |
 
-## Inside the observation hull
+The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Mazama · GP ensemble and cubic spline on a common scale and the full observation hull](results/minimum-fit-2026-11-25/isopachs.png)
-
-The GP and spline integrate over the dashed hull. Gaps inside it can still be poorly constrained. [Regional fits and numerical checks](results/minimum-fit-2026-11-25/README.md)
-
-## Nested geometry and field agreement
-
-The small circular summit contour gives way to a turning proximal structure, with a northeastern main lobe and a smaller southeastern shoulder already evident in the 256–128 cm geometry. The intermediate and full maps preserve this concavity and gradual change of spacing instead of replacing it with a smooth oval. The northeastern thin reach shortens, but the southwestern conditional extension grows farther into the Pacific. The observed southern branch remains connected to the main field. There are no crossing successive levels or detached rings in the displayed median contours.
-
-Southeastern Y1990-A082 and B2024-UKR improve, as does the two-sided FLV93-C7 interval. The very thick proximal Y1990-A118 is underestimated more strongly, and the northwestern P1999-BEAVER-OR upper bound and B2020-052 measurement worsen. The new geography therefore does not resolve every upwind conflict. Measured log RMSE improves slightly from 0.739 to 0.737, median absolute log error from 0.416 to 0.355, and bounded negative log probability from 0.779 to 0.756. Median upper-limit violations fall from 11 to 10 while interval violations rise from 21 to 24. Geographic score worsens from 1.182 to 1.380 despite passing numerical checks on all four folds; this is a predictive tradeoff, not a convergence warning.
-
-[Three-scale comparison, site identities and contour diagnostics](../../comparisons/nested-isopachs/adaptive-growth/visual-review.md#mazama)
+![Mazama. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 
-[Matched predictions by locality](results/minimum-fit-2026-11-25/geographic-site-validation.csv) · [Numerical checks and file identities](results/minimum-fit-2026-11-25/release.json) · [Spherical fits and computing revisions](results/minimum-fit-2026-11-25/spherical-mixture/workflow-provenance.json) · [Regional support](results/minimum-fit-2026-11-25/support/README.md) · [Whole-area sensitivity](results/minimum-fit-2026-11-25/nested-whole-area/README.md)
+The Crater Lake rim readings constrain the near-source field. The broader isopachs open north and east. Bolan Lake is a southwestern control. Sparse observations on the opposite flank limit how tightly the model can locate its outer boundary.
 
-[Previous maps and geological assessment](previous-minimum-treatment.md) · [Change at all distances across eruptions](../../comparisons/reported-minima/README.md)
+[Accepted site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/mazama)

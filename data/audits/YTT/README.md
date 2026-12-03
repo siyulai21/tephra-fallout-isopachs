@@ -1,6 +1,6 @@
 # YTT thickness audits
 
-The [second field review](second-review/README.md) registers 109 quantitative observations and accounts for 257 evidence records. The selection below documents the edition used by the published model results.
+The [second field review](second-review/README.md) registers 109 quantitative observations and accounts for 257 evidence records. The current wrapped angular covariance fit uses this audit. The selection below documents the earlier 46-site model comparison. [109-site reconstruction](../../../eruptions/ytt/README.md)
 
 ## Earlier 46-measurement input
 

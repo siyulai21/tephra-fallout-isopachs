@@ -3,14 +3,21 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import re
 
-from PIL import Image, ImageDraw
+from matplotlib import font_manager
+from PIL import Image, ImageDraw, ImageFont
 
 from .pinatubo import AUDIT, SOURCE, src
 from .pinatubo_evidence import write
-from .pinatubo_maps import BLUE, INK, font
 
 OUT = AUDIT/"other-phases"
 CONTEXT = SOURCE/"context"
+BLUE = "#006c85"
+INK = "#172b36"
+FONT_PATH = font_manager.findfont("DejaVu Sans")
+
+
+def font(size):
+    return ImageFont.truetype(FONT_PATH, size)
 
 
 def reading(raw, unit, figure):

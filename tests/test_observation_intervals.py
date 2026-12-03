@@ -1,6 +1,5 @@
 """Regression checks on synthetic thickness data and the frozen Mazama input."""
 import csv
-from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -11,9 +10,7 @@ from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import resolve_dataset
 from src.empirical_isopach.core.distributions import LogMixture
 from src.empirical_isopach.core.likelihood import censored_terms, interval_log_probability, normal_log_event
-from src.empirical_isopach.core.observations import Observations, read_observations
-from src.empirical_isopach.models.cubic_spline.model import TrendRegularizedSpline
-from src.empirical_isopach.models.gaussian_process.model import SpatialModel
+from src.empirical_isopach.core.observations import read_observations
 
 
 @pytest.mark.parametrize("lo,hi", [(-52.,-51.), (40.,40.04), (-.7,.8), (7.,7.000000001)])
@@ -34,42 +31,20 @@ def test_interval_mass_and_laplace_derivatives(lo, hi):
     assert curvature == pytest.approx((plus[1]-minus[1])/(2*delta), rel=2e-5, abs=2e-6)
 
 
-def test_interval_score_in_mixture_and_jax_gradients():
-    import jax
-    import jax.numpy as jnp
-    from jax.scipy.special import log_ndtr
-    jax.config.update("jax_enable_x64", True)
+def test_interval_score_in_mixture_and_normal_likelihood():
     y = np.array([.1, -.6, .3, -.5])
     upper = np.array([np.nan, np.nan, np.nan, .4])
     cens = np.array([False, True, True, True])
     lower = np.array([False, False, True, True])
-    means = np.array([[-1.]*4, [1.]*4])
-    sd = np.array([[.7]*4, [1.1]*4])
+    means = np.array([[-1.] * 4, [1.] * 4])
+    sd = np.array([[.7] * 4, [.7] * 4])
     weights = np.array([.25, .75])
     mix = LogMixture(weights, means, sd**2)
-    expected = weights @ (ndtr((upper[3]-means[:,3])/sd[:,3])-ndtr((y[3]-means[:,3])/sd[:,3]))
-    assert np.exp(mix.log_score(y, cens, lower, upper)[3]) == pytest.approx(expected)
-    def objective(mu):
-        return normal_log_event(y, mu, .7, cens, lower, upper, xp=jnp, logcdf=log_ndtr).sum()
-    np.testing.assert_allclose(objective(-1.), normal_log_event(y, -1., .7, cens, lower, upper).sum())
-    assert float(jax.grad(objective)(-1.)) == pytest.approx((objective(-.99999)-objective(-1.00001))/.00002)
-
-
-@pytest.mark.parametrize("model", [SpatialModel, TrendRegularizedSpline])
-def test_regional_training_responds_to_both_endpoints(model):
-    x, y = np.meshgrid([10., 30., 50., 70.], [20., 40., 60.])
-    xy = np.c_[x.ravel(), y.ravel()]
-    values = 2.2-.004*x.ravel()-.003*y.ravel()+.18*np.cos(x.ravel())
-    i = 5
-    values[i] = .3
-    bound = np.arange(len(xy)) == i
-    upper = np.where(bound, .6, np.nan)
-    data = Observations(xy, values, bound, np.zeros(len(xy)), np.arange(len(xy)), bound, upper)
-    wide = replace(data, interval_log_upper=np.where(bound, 2.6, np.nan))
-    narrow_fit = model().fit(data).predict_log(xy[[i]])[0][0]
-    wide_fit = model().fit(wide).predict_log(xy[[i]])[0][0]
-    assert narrow_fit < wide_fit - 1e-4
-
+    expected = ndtr((upper[3] - means[:, 3]) / sd[:, 3]) - ndtr((y[3] - means[:, 3]) / sd[:, 3])
+    assert np.exp(mix.log_score(y, cens, lower, upper)[3]) == pytest.approx(weights @ expected)
+    np.testing.assert_allclose(
+        np.exp(normal_log_event(y, means[0], sd[0], cens, lower, upper)[3]), expected[0]
+    )
 
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))

@@ -1,6 +1,6 @@
 # Aso-4 source audit · 8 November 2026
 
-[Eruption and current results](../../../eruptions/aso-4/README.md) · [Experiments and interpretation](../../../comparisons/aso-4-audit/README.md) · [Machine-readable provenance](provenance.json)
+[Eruption and current results](../../../eruptions/aso-4/README.md) · [Experiments and interpretation](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ebd5dd13128f67dbec5b852d226a8e69efb05461/comparisons/aso-4-audit/README.md) · [Machine-readable provenance](provenance.json)
 
 The current input includes four Ulleung Basin Aso-4 layers and the 27 cm IODP U1429B bed in the East China Sea. [Ulleung Basin core audit](ulleung/README.md) · [U1429 audit](u1429/README.md)
 

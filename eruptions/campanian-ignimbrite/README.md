@@ -1,47 +1,42 @@
 # Campanian Ignimbrite airfall
 
-The VEI 7 Campanian Ignimbrite eruption at Campi Flegrei about 39,900 years ago produced both Plinian and co-ignimbrite fallout. This case combines their airborne deposits across Italy, the Mediterranean and eastern Europe. The second review accepts 194 observations at 192 positions. [Source audit](../../data/audits/Campanian-Ignimbrite/second-review/README.md) · [Reported evidence](../../data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_second_review_fit.csv)
+The eruption at Campi Flegrei about 39,900 years ago produced Plinian and co-ignimbrite fallout. The second review covers both processes and accepts 194 readings at 192 positions. The evidence includes phase-resolved sections and geographically correlated distal beds.
 
-**The second review updates the input and observation maps only.** All model maps, integrals and scores below still use the [128-row prior input](../../data/eruptions/Campanian_Ignimbrite_fit.csv) at [revision de84842](https://github.com/siyulai21/tephra-fallout-isopachs/tree/de84842fbcd3ba473407c97f0c151c9409557097/eruptions/campanian-ignimbrite). Its SHA-256 is `81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f`. No method has been refitted to this edition.
+## Principal thickness dataset
 
-![Campanian Ignimbrite primary airfall observations](observations/overview.png)
+The accepted input has **194 observations**, including 135 point thicknesses, 53 reported minima, 1 upper limits and 5 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [Source audit](../../data/audits/Campanian-Ignimbrite/second-review/README.md)
 
-The evidence includes ten phase-resolved deposits, a logged proximal pumice sequence at Trefola and geochemically correlated distal layers at Urluia and Kostenki. The input includes 135 point measurements, 53 minima, five local ranges and one interpreted ceiling. Black Sea core BSC_721 records a 0.1 cm visible bed. The original bulk thickness is poorly constrained to the northwest, where three German maar cores contain microscopic ash. [Numbered maps, close-ups and site index](observations/README.md) · [Locality crosswalk](../../data/audits/Campanian-Ignimbrite/second-review/localities.csv)
-
-The wrapped angular covariance fit is under separate model review. [Wrapped results in draft PR #77](https://github.com/siyulai21/tephra-fallout-isopachs/pull/77) · [Candidate model](https://github.com/siyulai21/tephra-fallout-isopachs/pull/69)
+[Principal input maps, numbered detail plates and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
-Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+|---|---:|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **473** | 323–743 | 355–1,740 | 2.316 | 78.7% |
 
-| Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
-|---|---|---:|---:|---:|---:|
-| [Multiscale directional ensemble](results/directional/README.md) | whole Earth | **544** | 353–929 | 1.959 | 92.1% |
-| [Spherical mixture](results/spherical-mixture/README.md) | whole Earth | **674** | 385–1,313 † | 2.130 † | 82.7% |
-| [Bayesian nested footprints](results/nested-isopachs/README.md) | whole Earth | **1,075** | 646–2,058 | 2.731 | 73.2% |
-
-Lower scores indicate better geographic prediction. Coverage counts exact withheld measurements. A dagger marks a fit, integration or validation warning.
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Full deposits and near-vent detail
 
-Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
+![Campanian Ignimbrite airfall. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-![Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall · Multiscale directional ensemble. Full deposit, near-vent detail and thickness versus square root of area.](results/directional/deposit.png)
+The full-deposit panel shows the 1 cm outline enclosing 192 of 194 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
-![Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall · Spherical mixture. Full deposit, near-vent detail and thickness versus square root of area.](results/spherical-mixture/deposit.png)
+## Thickness–√area extrapolations
 
-![Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall · Bayesian nested footprints. Full deposit, near-vent detail and thickness versus square root of area.](results/nested-isopachs/deposit.png)
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 473 |
+| Multi-segment exponential | 482 |
+| Power law | 22,373 |
+| Weibull | 243 |
 
-## Contour support and validation
+The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-All three contour-support policies rejected a complete supported band for each model. The whole-Earth volumes depend on the fitted continuation.
+![Campanian Ignimbrite airfall. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
-The spherical fit retained chain-mixing warnings after three full-data attempts, with a maximum split R-hat of 1.137 and a minimum bulk effective sample size of 20. Two of its four geographic holdouts retained sampling warnings. The nested footprint fit covered 5 of 31 point readings in its weakest holdout. Its 1 cm contour extends thousands of kilometres beyond the sampled sites. The nested whole-area sensitivity integrates to 509 km³ and retains warnings in two geographic holdouts.
+## Evidence and checks
 
-Reported minima count as point measurements in the geographic coverage calculation.
+The northeastern field joins the Mediterranean and eastern European observations. With Black Sea core BSC_721 withheld, the fit predicts a preserved bed of 3.76 cm against 0.1 cm measured there. The power-law extrapolation puts 99.5% of its volume beyond the outer fitted contour. [Named archive holdouts](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7708ecae30f743a011a2cf5d2050f4c16df753eb/comparisons/wrapped-angular-covariance/crosswind/campanian-ignimbrite-audit-deletions.csv)
 
-[Volume table](results/principal-volumes.csv) · [Geographic validation by observation](results/geographic-site-validation.csv) · [Sampling attempts](results/sampling/attempts.csv) · [Fit provenance](results/workflow-provenance.json)
-
-[Directional fixed-direction control](results/directional/ensemble/README.md) · [Directional single-structure reference](results/directional/single-structure/README.md) · [Spherical continuation sensitivities](results/spherical-mixture/sensitivity-study/README.md) · [Nested whole-area sensitivity](results/nested-whole-area/README.md)
-
-[Directional archive predictions](results/directional/bearing/inspected-archive-predictions.json) · [Spherical archive predictions](results/spherical-mixture/archive-evidence/README.md) · [Nested archive predictions](results/nested-isopachs/footprints/archive-probes.json)
+[Accepted site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/campanian-ignimbrite)

@@ -4,7 +4,7 @@
 
 When a survey appears to publish its site data only on a map, document the search for the original tables before extracting values or coordinates. The audit protocol covers registration, bounds, duplicate surveys, numbered maps, visual review and reproducible fitting decisions. [Map digitization audit](../../docs/methods/map-digitization.md)
 
-- **Mazama.** The 304-locality audit includes Bolan Lake and resolves three overprinted Young sections. The 300-locality edition supplies the earlier five-method comparison. [Current field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md)
+- **Mazama.** The 304-locality audit includes Bolan Lake and resolves three overprinted Young sections. [Current field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md)
 - [Pinatubo 1991, Layer C](Pinatubo-1991/reaudit/README.md) links 235 accepted sites and 151 marine archive queries to field descriptions, source plates and original station records.
 - [Sakurajima Satsuma (P14)](Sakurajima-Satsuma/README.md) traces 57 accepted observations to field descriptions, native workbooks and a marine core, with measurement coverage by distance and bearing.
 - [Ilopango total TBJ airfall](Ilopango-TBJ/field-logs/README.md) reconciles the two Steen-McIntyre field reports, the modern unit workbook and the mapped fallout records at 168 fitted localities. The current edition uses the reviewed Petapilla field position. [Coordinate audit](Ilopango-TBJ/petapilla/README.md) · [Earlier 116-site Unit G audit](Ilopango-TBJ/reaudit/README.md)
@@ -19,4 +19,4 @@ Source locations reflect their acquisition history: the supplied YTT workbook re
 
 The [Bunmei and An-ei audit](Sakurajima-historical/README.md) reconciles historical Sakurajima field stations, excavation records, logged outcrops, a marine core and documentary observations.
 
-The [Laacher See review](Laacher-See/second-review/README.md) traces 649 records to 149 accepted observations. The [Campanian Ignimbrite review](Campanian-Ignimbrite/second-review/README.md) reconciles 236 records and accepts 194 observations, including a measured Black Sea bed. The published models still use the previous editions.
+The [Laacher See review](Laacher-See/second-review/README.md) traces 649 records to 149 accepted observations. The [Campanian Ignimbrite review](Campanian-Ignimbrite/second-review/README.md) reconciles 236 records and accepts 194 observations, including a measured Black Sea bed. Both accepted editions have wrapped results in the eruption catalogue.

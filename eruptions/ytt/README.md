@@ -1,51 +1,42 @@
-# Younger Toba Tuff (YTT) fallout reconstruction
+# Youngest Toba Tuff (YTT) fallout reconstruction
 
-The November 2026 field audit accepts **109 observations** from 257 reviewed site, sample and comparator records. The geological input contains 71 measured or reconstructed thicknesses, three preserved minima, 16 finite ranges and 19 conditional upper bounds. The fitting file uses 74 points, 16 intervals and 19 upper-censored readings. The numbered observation maps show the revised input. [Observation maps and site index](observations/README.md) · [Reported input](../../data/eruptions/YTT_second_review.csv) · [Fitting input](../../data/eruptions/YTT_second_review_minimum_fit.csv) · [Field audit](../../data/audits/YTT/second-review/README.md)
+The second review retains 109 observations from 257 reviewed site, sample and comparison records. Haranggaol contributes a minimum of 250 cm. The central Lake Malawi core supplies a conditional 0.1 cm ceiling based on same-core shard counts. [Lake Malawi profile and transfer assumptions](../../data/audits/YTT/second-review/malawi-profile.md)
 
-The new input includes at least 250 cm of fall at Haranggaol, new southern marine cores and site-specific archive bounds. The due-north sector still has no quantitative locality. The input audit gives the geographic effects of omitting or weakening the more conditional readings. [Field ledger](../../data/audits/YTT/second-review/sites.csv) · [Geographic coverage](../../data/audits/YTT/second-review/sensitivity-coverage.csv)
+## Principal thickness dataset
 
-The Lake Malawi central core (T063) contributes a conditional **≤0.1 cm** limit. The calibration uses wet-weight glass counts and a measured comparison bed in the same core. [T063 counts, assumptions and weaker limits](../../data/audits/YTT/second-review/malawi-profile.md)
+The accepted input has **109 observations**, including 71 point thicknesses, 3 reported minima, 19 upper limits and 16 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/YTT_second_review.csv) · [Fitting CSV](../../data/eruptions/YTT_second_review_minimum_fit.csv) · [Source audit](../../data/audits/YTT/second-review/README.md)
 
-## Published results for the preceding 46-measurement input
-
-All model results below were calculated on the 46-site edition. Its regional observation hull covers 17,719,965 km². The northern sector had no accepted site and contributed about 32% of the nested median-map volume in the published sector calculation. [Fitted 46-site input](../../data/eruptions/YTT_tephra.csv) · [Evidence by sector](results/nested-isopachs/footprints/sector-volumes.csv) · [Immutable result edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/49aaaa448ec2e9ab8f017873a4aba62190ce71fa/eruptions/ytt/results)
+[Principal input maps, numbered detail plates and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
-Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+|---|---:|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **1,619** | 1,081–2,511 | 1,187–6,647 | 1.629 | 90.5% |
 
-| Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
-|---|---|---:|---:|---:|---:|
-| GP ensemble | observation hull | **1,079** | 799–1,460 | 1.934 | 91.3% |
-| Cubic spline | observation hull | **944** | 686–1,357 | 2.153 | 82.6% |
-| [Multiscale directional ensemble](results/directional/README.md) | whole Earth | **1,423** | 946–2,204 | 1.515 | 93.5% |
-| [Spherical mixture](results/spherical-mixture/README.md) | whole Earth | **1,227** | 980–1,524 | 1.737 | 84.8% |
-| [Bayesian nested footprints](results/nested-isopachs/README.md) | whole Earth | **1,782** | 1,124–2,994 | 1.759 | 89.1% |
-
-Lower scores indicate better geographic prediction. Coverage counts exact withheld measurements. A dagger marks a fit, integration or validation warning.
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Full deposits and near-vent detail
 
-Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
+![Youngest Toba Tuff (YTT) fallout reconstruction. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-![YTT · Multiscale directional ensemble. Full deposit, near-vent detail and thickness versus square root of area.](results/directional/deposit.png)
+The full-deposit panel shows the 1 cm outline enclosing 98 of 109 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
-![YTT · Spherical mixture. Full deposit, near-vent detail and thickness versus square root of area.](results/spherical-mixture/deposit.png)
+## Thickness–√area extrapolations
 
-![YTT · Bayesian nested footprints. Full deposit, near-vent detail and thickness versus square root of area.](results/nested-isopachs/deposit.png)
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 1,619 |
+| Multi-segment exponential | 1,507 |
+| Power law | 2,218 |
+| Weibull | 1,550 |
 
-## Inside the observation hull
+The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![YTT · GP ensemble and cubic spline on a common scale and the full observation hull](results/isopachs.png)
+![Youngest Toba Tuff (YTT) fallout reconstruction. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
-The GP and spline integrate over the dashed hull. Gaps inside it can still be poorly constrained. [Regional fits and numerical checks](results/README.md)
+## Evidence and checks
 
-The published global fits used the same 46 audited rows. [What changed in the maps, volumes and validation](../../comparisons/global-extent/README.md) · [Continuation rules](../../docs/methods/finite-spread.md)
+The proximal contours follow the lake axis and the southwestern contours broaden around the marine sections. The due-north sector has no quantitative locality. The thin northern margin and integrated distal volume depend on extrapolation.
 
-## Evidence and limitations
-
-The fitted 46-site selection includes the two qualified Maninjau beds and core U1445B at 8 cm. The preceding audit records the source qualifications and alternative selections for those fits. The directional full fit, four buffered refits and four quadrant refits passed. The ±100 km vent window contains no fitted locality. Its core thickness and the whole-deposit estimate are conditional on the geographic model. [Contours at three scales](../../comparisons/directional/multiscale/ytt.png)
-
-The standard local-support footprint covers 1,196,058 km². No complete isopach band passed the support and deletion checks. [Support map, partial volumes and rejected contours](results/support/README.md)
-
-In the [earlier fitted comparison](../../archive/2026-11-22-global-extent/README.md), the corridor fit improves buffered predictions and fares worse on withheld quadrants. The full-data fit and volume population checks retained numerical warnings. [Whole-area continuation sensitivity](results/nested-whole-area/README.md)
+[Accepted site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/ytt)

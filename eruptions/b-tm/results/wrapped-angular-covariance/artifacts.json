@@ -1,0 +1,59 @@
+{
+  "identity": {
+    "protocol": "wrapped-angular-dilution-v3",
+    "engine_sha256": "fd672e61724c3f0b033191a6f31b1f80e6b0b0c1c91e1d42837275bfe89ee68a",
+    "input_sha256": "ae2ea833991bb36d030b8110667cc4ff2c2febec8c83b55e1e2b5af93e4ffacf",
+    "name": "B-Tm",
+    "source": {
+      "area_km2": 21.642728479871963,
+      "centroid_km": [
+        0.14902904964630542,
+        0.0023802002497600723
+      ],
+      "covariance_km2": [
+        [
+          1.6653211955787828,
+          -0.08543717752958994
+        ],
+        [
+          -0.08543717752958994,
+          1.949917680079506
+        ]
+      ],
+      "traced_vertices": 1157,
+      "closing_gaps_km": [
+        0.001074858909224296
+      ],
+      "event": "Changbai 946AD eruption",
+      "reference": "Wei et al. (2013)*; Horn and Schminke (2000); Machida et al. (1990)",
+      "scope": "Second moments of enclosed area. Straight joins across open ends of the mapped rim.",
+      "source": "Takarada 2019, GSJ Open-File Report 685",
+      "source_sha256": "3e34e556838b49fd1f055a96b0a3bdca35097cba0f1063da552103cc4c8433ec",
+      "slug": "b-tm",
+      "vent_lonlat": [
+        128.057,
+        42.006
+      ],
+      "input_sha256": "ae2ea833991bb36d030b8110667cc4ff2c2febec8c83b55e1e2b5af93e4ffacf",
+      "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
+      "parent_geometry_sha256": "8c04703d7bc3d4f9abe8c2d6d4e3a400f525381441edda986e47bc1471c281cd"
+    },
+    "inventory_sha256": "0b8fa4a91f2049c842d3a8b3b6e52f0ea3c818738e3b2fc104d4841bbf3d3fcb",
+    "continuation": "crosswind-polar"
+  },
+  "artifacts_sha256": {
+    "posterior.npz": "e4aa0df16cd8d4377efa6d213d19dbf5b403c0c5e714a87ecc3d8dc1e9684b69",
+    "measured-sites.csv.gz": "8f52c18e320ac10230a25979f718529f07a3abf245b4dd6e99eaa51514ea0b22",
+    "heldout.csv.gz": "20005f5be410a89123728beb5126d5970e89877c3df68a33c433deceaf6753d2",
+    "support.json.gz": "7f19eb1ba9b9fba3891a0f367fd51174d9170d626d06c8ad2b894c9dedc33356",
+    "archive-probes.json": "8f16cace85d5d7cf40930adc1e2109da39153013fabc37946f99f55a99436888",
+    "earth-integrals.json": "7a74efa80e842f7a5bc64bd4dbd87d24ada3334748bd51c97a6c8a1b565a33f5",
+    "partitions.json": "041f8ad66f2d5611d857ced324e6afc174c286ff66a895b97054b9bef845078b",
+    "report.json": "6e300b99f41f90a95459586ea745ec368808f24b2907f51d393ef6bc7e95bd8a",
+    "deposit.json": "6d2b363ba094bdefcc0093b7fdc991c5bd67d13babce4926b8afda7d639ec2fe",
+    "deposit.png": "896fcd5587dc462a6ee16187801adac907795e536d555fa53eec83835d27014e",
+    "median-grid.npz": "61d2559eea7eb5970ce398a5518a18d1cf93c12153af8d0649328c6a83bf8fba",
+    "thickness-area.csv": "fb9efd4ab2413df0ff95e3a1c69d53962ab8a65560ae05ffd4c4173c45d09a5b",
+    "README.md": "1c80d3a56d32d9253264d2877340ae156ddaf341c895a80ad176791b0d4ac53d"
+  }
+}

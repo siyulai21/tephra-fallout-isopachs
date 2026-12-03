@@ -1,52 +1,28 @@
-"""Principal global deposit plate. Distances and areas use the source-centred WGS84 equal-area chart."""
-from functools import lru_cache
-import gzip
-import json
-from pathlib import Path
+"""Render the wrapped posterior median at three scales on shaded relief."""
+
+import textwrap
 
 import matplotlib.pyplot as plt
 from matplotlib import colors, patheffects
-from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 import numpy as np
-import shapely
 
 from src.Laea import make_laea_transform
 from .deposit_field import FIRST_CM
-from .contour_limits import local_half_width, outer_contour as outer_contour, near_frame, near_levels, visible_levels
+from .contour_limits import local_half_width, near_levels
 from .maps import frame_bounds
+from .relief import COPERNICUS_CREDIT, isopach_terrain
 from .shorelines import detail, local_mask
 
-LAND = Path(__file__).parents[1]/"assets/ne_10m_land.geojson.gz"
+
 INK = "#203d47"
-WATER = "#d8eaf0"
-GROUND = "#ebe3ce"
 UNDER = "#9cabb1"
-# Fixed lower-edge colours, shared across all eruptions and families.
+# Fixed lower-edge colours, shared across eruptions.
 PALETTE = ("#137889", "#168f8c", "#40a488", "#77b477", "#b2b85f", "#d4ad46",
            "#e39541", "#dd7443", "#c8584a", "#ad4356", "#8b365c", "#70365f",
            "#563256", "#452945", "#38395c", "#2c4970", "#20577d", "#0c6681", "#08748b")
 FMT = FuncFormatter(lambda v, _: f"{v:,.0f}")
-
-
-@lru_cache(maxsize=1)
-def geography():
-    land, lakes = shapely.get_parts(shapely.from_geojson(gzip.decompress(LAND.read_bytes())))
-    shapely.prepare(land)
-    shapely.prepare(lakes)
-    return land, lakes
-
-
-def geography_mask(x, y, vent):
-    xx, yy = np.meshgrid(x,y)
-    _, inv, _ = make_laea_transform(*vent)
-    lon, lat = inv.transform(xx,yy)
-    ok = np.isfinite(lon) & np.isfinite(lat)
-    land, lakes = geography()
-    mask = np.full(xx.shape,-1,dtype=np.int8)
-    mask[ok] = (shapely.contains_xy(land,lon[ok],lat[ok]) & ~shapely.contains_xy(lakes,lon[ok],lat[ok]))
-    return mask
 
 
 def frames(field, data, outer_cm=FIRST_CM):
@@ -103,164 +79,122 @@ def plot_observations(ax, data, meta, levels, palette, bounds):
         if not mask.any():
             continue
         select = mask & visible
-        ax.scatter(*data.xy[select].T,s=23 if mark=="o" else 38,c=fill[select],marker=mark,
-                   edgecolors=INK,linewidths=.65,zorder=7)
-        handles.append(Line2D([],[],ls="",marker=mark,mfc="white",mec=INK,ms=6,label=label))
-    ax.scatter(0,0,marker="*",s=125,c="white",edgecolors="#222b30",linewidths=1.1,zorder=8)
-    handles.append(Line2D([],[],ls="",marker="*",mfc="white",mec=INK,ms=10,label="Vent"))
+        ax.scatter(*data.xy[select].T,s=9 if mark=="o" else 15,c=fill[select],marker=mark,
+                   edgecolors=INK,linewidths=.42,zorder=7)
+        handles.append(Line2D([],[],ls="",marker=mark,mfc="white",mec=INK,ms=4.5,label=label))
+    ax.scatter(0,0,marker="*",s=72,c="white",edgecolors="#222b30",linewidths=.85,zorder=8)
+    handles.append(Line2D([],[],ls="",marker="*",mfc="white",mec=INK,ms=7.5,label="Vent"))
     return handles, int(visible.sum())
 
 
-def support_lines(ax,family,data,model,x,y,z,levels):
-    from ..models.directional.multiscale.posterior import DirectionalField
-    if family=="directional" and not isinstance(model,DirectionalField):
-        from ..models.directional.azimuth.maps import supported_lines
-        supported_lines(ax,data,model,x,y,z,levels,[INK]*len(levels))
-    elif family=="nested-isopachs" or isinstance(model,DirectionalField):
-        import contourpy
-        from ..support import SupportMesh
-        from ..models.nested.reach_report import bracketed_regions, line_parts
-        regions,_ = bracketed_regions(data,SupportMesh(data),model,levels)
-        lines = contourpy.contour_generator(x=x,y=y,z=np.ma.masked_invalid(z))
-        pieces = [piece for level in levels for line in lines.lines(level) if len(line)>1
-                  for piece in line_parts(shapely.LineString(line).intersection(regions[level]))]
-        ax.add_collection(LineCollection(pieces,colors=INK,linewidths=1.65,zorder=5),autolim=False)
+def draw_relief(ax, bounds, vent):
+    shoreline = detail(bounds)
+    x, y = regular_axes(bounds, shoreline["raster_long_side"])
+    mask = local_mask(x, y, vent, shoreline["tier"])
+    _, inverse, _ = make_laea_transform(*vent)
+    longitude, latitude = inverse.transform(*np.meshgrid(x, y))
+    image, dem = isopach_terrain(longitude, latitude, mask, x, y)
+    dx, dy = (x[1] - x[0]) / 2, (y[1] - y[0]) / 2
+    ax.imshow(
+        image, origin="lower", interpolation="bilinear",
+        extent=[x[0] - dx, x[-1] + dx, y[0] - dy, y[-1] + dy], zorder=0,
+    )
+    if np.any(mask == 1) and np.any(mask == 0):
+        ax.contour(
+            x, y, np.ma.masked_less(mask, 0), levels=[.5],
+            colors="#758c8d", linewidths=.37, linestyles="solid", zorder=2,
+        )
+    return shoreline, dem
 
 
-def draw_land(ax,bounds,vent,resolution,*,shoreline=None):
-    bx,by = regular_axes(bounds,resolution)
-    mask = local_mask(bx,by,vent,shoreline["tier"]) if shoreline else geography_mask(bx,by,vent)
-    ax.pcolormesh(bx,by,mask,cmap=colors.ListedColormap(["white",WATER,GROUND]),
-                  vmin=-1,vmax=1,shading="nearest",rasterized=True,zorder=0)
-    if np.any(mask==1) and np.any(mask==0):
-        ax.contour(bx,by,np.ma.masked_less(mask,0),levels=[.5],colors="#829798",linewidths=.40,zorder=2)
-
-
-def panel(ax, field, data, meta, family, model, bounds, levels, palette, large, outer_cm=FIRST_CM, inner_cm=np.inf):
-    x,y = regular_axes(bounds,470 if large else 301)
-    z = field.on_grid(x,y)
-    from ..models.directional.multiscale.geometry import SCHEMA
-    if getattr(model, "protocol", None) == SCHEMA:
-        # A fixed physical local process can be finer than the whole-Earth
-        # polar integration mesh. Draw its actual median at display nodes;
-        # interpolation of the integration mesh is not a new fitted field.
-        xy = np.column_stack([v.ravel() for v in np.meshgrid(x,y)])
-        valid = model.domain.rho(xy) <= model.domain.rho_max
-        direct = np.full(len(xy), np.nan)
-        direct[valid] = model.central(xy[valid])
-        z = direct.reshape(len(y),len(x))
-    shoreline = None if large else detail(bounds)
-    draw_land(ax,bounds,meta["vent_lonlat"],shoreline["raster_long_side"] if shoreline else 890,shoreline=shoreline)
-    show = (levels >= outer_cm) & (levels <= inner_cm)
-    selected, band_colours = levels[show],np.asarray(palette)[show]
-    if not large and inner_cm<=FIRST_CM:
-        selected = near_levels(field,inner_cm)
-        band_colours = [UNDER if v<FIRST_CM else palette[0] for v in selected]
+def panel(ax, field, data, meta, bounds, levels, palette, outer_cm, inner_cm, *, full=False):
+    shoreline, dem = draw_relief(ax, bounds, meta["vent_lonlat"])
+    x, y = regular_axes(bounds, 650 if full else 520)
+    z = field.on_grid(x, y)
+    mask = (levels >= outer_cm) & (levels <= inner_cm)
+    selected = levels[mask]
+    if not full and inner_cm < FIRST_CM:
+        selected = near_levels(field, inner_cm)
     tiers = np.log10(selected)
     finite = z[np.isfinite(z)]
-    visible = tiers[(tiers>finite.min()) & (tiers<finite.max())] if len(finite) else []
-    if len(tiers) and len(finite) and finite.max()>=tiers[0]:
-        ax.contourf(x,y,z,levels=np.r_[tiers,max(tiers[-1]+.31,finite.max()+.01)],
-                    colors=band_colours,alpha=.30,antialiased=True,zorder=1)
+    visible = tiers[(tiers > finite.min()) & (tiers < finite.max())] if len(finite) else np.array([])
     if len(visible):
-        lines = ax.contour(x,y,z,levels=visible,colors=INK,linewidths=[1.05 if v==tiers[0] else .57 for v in visible],
-                           linestyles="dashed",zorder=3)
-        support_lines(ax,family,data,model,x,y,z,visible)
-        # Use at most four widely spaced labels; the shared colour key identifies intermediate bands.
-        chosen = visible[::max(1,int(np.ceil(len(visible)/4)))]
-        labels = ax.clabel(lines,levels=list(chosen),fmt=lambda v:f"{10**v:g}",fontsize=8 if large else 7,
-                           inline=True,inline_spacing=4)
+        lines = ax.contour(
+            x, y, z, levels=visible, colors=INK,
+            linewidths=[1 if v == tiers[0] else .68 for v in visible],
+            linestyles="solid", zorder=3,
+        )
+        chosen = visible[::max(1, int(np.ceil(len(visible) / 5)))]
+        labels = ax.clabel(lines, levels=list(chosen), fmt=lambda v: f"{10**v:g}", fontsize=8,
+                           inline=False)
         for label in labels:
-            label.set_path_effects([patheffects.withStroke(linewidth=2,foreground="#fcfcf5")])
-    handles, count = plot_observations(ax,data,meta,levels,palette,bounds)
-    ax.set(xlim=(bounds[0],bounds[2]),ylim=(bounds[1],bounds[3]),aspect="equal")
-    for axis in (ax.xaxis,ax.yaxis):
-        axis.set_major_locator(MaxNLocator(5 if large else 4))
+            label.set_path_effects([patheffects.withStroke(linewidth=2.6, foreground="#fffef7")])
+    handles, count = plot_observations(ax, data, meta, levels, palette, bounds)
+    ax.set(xlim=(bounds[0], bounds[2]), ylim=(bounds[1], bounds[3]), aspect="equal")
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_major_locator(MaxNLocator(6 if full else 4))
         axis.set_major_formatter(FMT)
-    ax.tick_params(colors=INK,labelsize=8,length=3)
-    ax.grid(alpha=.18,linewidth=.45,color="#62787a")
+    ax.tick_params(colors=INK, labelsize=8, length=3)
+    ax.grid(alpha=.17, linewidth=.45, color="#62787a")
     for spine in ax.spines.values():
         spine.set_color("#97aaad")
-    ax.set_xlabel("Easting from vent (km)",fontsize=8)
-    ax.set_ylabel("Northing (km)",fontsize=8)
-    return handles,count
+    ax.set_xlabel("Easting from vent (km)", fontsize=8)
+    ax.set_ylabel("Northing (km)", fontsize=8)
+    view = dict(bounds_km=bounds.tolist(), sites_in_frame=count, dem=dem, shoreline=shoreline,
+                visible_levels_cm=[float(v) for v in selected[np.isin(tiers, visible)]])
+    return handles, view
 
 
-def plate(path, name, family, field, data, meta, model, levels, rows, receipt, near_half=None):
-    from .deposit_field import display_name
-    from ..models.directional.multiscale.geometry import SCHEMA
-    if getattr(model, "protocol", None) == SCHEMA:
-        receipt["contour_evaluation"] = "direct posterior median at Cartesian display nodes"
-    selection = receipt["outer_contour"]
-    outer_cm = selection["level_cm"]
+def plate(path, field, data, meta, name, receipt):
+    full = np.asarray(receipt["full_bounds_km"])
+    near = np.asarray(receipt["near_bounds_km"])
+    far_half = max(abs(full))
+    mid_half = np.sqrt(near[2] * far_half)
+    mid = np.array([-mid_half, -mid_half, mid_half, mid_half])
+    levels = np.asarray(receipt["levels_cm"])
+    palette = colours(len(levels))
+    outer = receipt["outer_contour"]
     inner_cm = receipt["inner_contour"]["level_cm"]
-    near_half = near_frame([field],data) if near_half is None else near_half
-    bounds,_,rim=frames(field,data,outer_cm)
-    near = np.array([-near_half,-near_half,near_half,near_half])
-    height=np.clip(7.1*(bounds[3]-bounds[1])/(bounds[2]-bounds[0]),3.6,7.1)
-    palette=colours(len(levels))
-    fig=plt.figure(figsize=(8.25,height+5.65),layout="constrained")
-    grid=fig.add_gridspec(4,2,height_ratios=[height,.55,3.12,.44],width_ratios=[1.03,1.])
-    volume=receipt["median_map_volume_km3"]
-    volume_label=f"{volume:,.0f}" if volume>=1000 else f"{volume:,.3g}"
-    edition = f"   |   historical {len(data.xy)} sites" if receipt.get("historical_input") else ""
-    method = display_name(family, receipt["sources_sha256"])
-    volume_title = f"Median thickness   |   {volume_label} km³ over Earth{edition}"
-    title = fig.suptitle(f"{name}  ·  {method}\n{volume_title}", fontsize=15, color=INK, fontweight="bold")
-    if title.get_window_extent(fig.canvas.get_renderer()).width > .95 * fig.bbox.width:
-        title.set_text(f"{name}\n{method}\n{volume_title}")
-        title.set_wrap(True)
-    ax=fig.add_subplot(grid[0,:])
-    handles,count=panel(ax,field,data,meta,family,model,bounds,levels,palette,True,outer_cm,inner_cm)
-    covered = selection["inside"]
-    floor_note = "  ·  1 cm floor" if not selection["target_met"] else ""
-    full_scale = f"{outer_cm:g}–{inner_cm:g} cm" if inner_cm>outer_cm else f"{outer_cm:g} cm" if inner_cm==outer_cm else "no site-enclosing line at 1 cm"
-    ax.set_title(f"Full deposit  ·  {full_scale}  ·  {covered}/{len(data.xy)} at or above {outer_cm:g} cm "
-                 f"({covered/len(data.xy):.0%}){floor_note}",fontsize=10,loc="left")
-    local=fig.add_subplot(grid[2,0])
-    _,near_count=panel(local,field,data,meta,family,model,near,levels,palette,False,min(FIRST_CM,inner_cm),inner_cm)
-    local_levels = visible_levels(field,near_half,near_levels(field,inner_cm))
-    if not local_levels:
-        local.text(.03,.03,"No site-enclosing contour crosses this view",transform=local.transAxes,fontsize=8,
-                   bbox=dict(facecolor="white",alpha=.85,edgecolor="none"),zorder=10)
-    local.set_title(f"Near vent  ·  ±{near[2]:g} km  ·  {near_count} sites in view",fontsize=10,loc="left")
-    key=fig.add_subplot(grid[1,:]);key.set_axis_off()
-    n=len(palette)+1
-    for i,(colour,label) in enumerate(zip([UNDER,*palette],["<0.5",*[f"{v:g}" for v in levels]],strict=True)):
-        key.add_patch(plt.Rectangle((i/n,.50),1/n,.22,transform=key.transAxes,facecolor=colour,ec="white",lw=.8))
-        key.text((i+.5)/n,.43,label,ha="center",va="top",fontsize=9,color=INK)
-    key.text(0,.89,"Thickness bracket starts at (cm)",fontsize=9,color=INK)
-    curve=fig.add_subplot(grid[2,1])
-    active=[r for r in rows if r["area_km2"]>0 and r["thickness_cm"]<=inner_cm]
-    cm=np.array([r["thickness_cm"] for r in active])
-    if len(cm):
-        distance=[r["sqrt_area_km"] for r in active]
-        curve.plot(distance,cm,color=INK,lw=1.25)
-        curve.scatter(distance,cm,c=palette[:len(cm)],s=35,edgecolors=INK,linewidths=.7,zorder=3)
-        curve.set_yscale("log",base=2)
-        ticks=cm[::max(1,int(np.ceil(len(cm)/7)))]
-        curve.set_yticks(ticks,labels=[f"{v:g}" for v in ticks])
-        curve.set_ylim(cm.min()/1.45,cm.max()*1.45)
-    else:
-        curve.text(.5,.5,"No site-enclosing level from 0.5 cm",ha="center",transform=curve.transAxes)
-    curve.set_xlim(left=0)
-    curve.xaxis.set_major_formatter(FMT)
-    curve.xaxis.set_major_locator(MaxNLocator(4))
-    curve.set_xlabel("Square root of cumulative area (km)",fontsize=9)
-    curve.set_ylabel("Thickness (cm)",fontsize=9)
-    curve.set_title("Thickness versus √area",fontsize=11,loc="left")
-    curve.tick_params(labelsize=9)
-    curve.spines[["top","right"]].set_visible(False)
-    curve.grid(color="#b1bfbd",alpha=.5,linewidth=.5)
-    leg=fig.add_subplot(grid[3,:]);leg.set_axis_off()
-    leg.legend(handles=handles,loc="upper center",ncol=len(handles),frameon=False,fontsize=8,handletextpad=.3,columnspacing=1.1)
-    note="Dashed isopachs are conditional."
-    if family!="spherical-mixture":note+=" Solid fragments have local measurement brackets."
-    leg.text(.5,-.03,note,
-             ha="center",va="top",fontsize=8.5,color=INK)
-    receipt.update(full_bounds_km=bounds.tolist(),near_bounds_km=near.tolist(),full_sites=count,near_sites=near_count,
-                   near_half_width_km=near[2], near_visible_levels_cm=local_levels, near_shoreline=detail(near),
-                   full_levels_cm=levels[(levels>=outer_cm)&(levels<=inner_cm)].tolist(),
-                   reached_antipodal_rim=rim,levels_cm=levels.tolist())
-    fig.savefig(path,dpi=143,metadata={"Description":json.dumps(receipt,allow_nan=False)})
-    plt.close(fig)
+
+    height = 10.4 if np.ptp(full[[1, 3]]) >= .75 * np.ptp(full[[0, 2]]) else 9.6
+    fig = plt.figure(figsize=(10, height))
+    grid = fig.add_gridspec(2, 2, height_ratios=(1.25, 1), hspace=.32, wspace=.28,
+                           left=.075, right=.965, top=.865, bottom=.15)
+    views = {}
+    for key, bounds, ax in (
+        ("full", full, fig.add_subplot(grid[0, :])),
+        ("proximal", near, fig.add_subplot(grid[1, 0])),
+        ("intermediate", mid, fig.add_subplot(grid[1, 1])),
+    ):
+        main = key == "full"
+        handles, view = panel(
+            ax, field, data, meta, bounds, levels, palette,
+            outer["level_cm"] if main else FIRST_CM, inner_cm, full=main,
+        )
+        views[key] = view
+        if main:
+            label = "Full deposit"
+        else:
+            count = view["sites_in_frame"]
+            label = f"{key.title()}  ·  {count} {'site' if count == 1 else 'sites'}"
+        ax.set_title(label, loc="left", fontsize=10, fontweight="bold", color=INK, pad=8)
+        ax.set_title(f"{view['dem']['arcseconds']}″ DEM", loc="right", fontsize=8, color="#4a6268", pad=9)
+
+    fig.suptitle(textwrap.fill(name, 62), x=.075, y=.981, ha="left",
+                 fontsize=16, color=INK, fontweight="bold", linespacing=1.05)
+    volume = receipt["median_map_volume_km3"]
+    volume_text = f"{volume:,.0f}" if volume >= 1000 else f"{volume:,.3g}"
+    fig.text(.075, .915, f"Median thickness (cm)  ·  {volume_text} km³ of bulk airfall", color=INK, fontsize=10)
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(.071, .071),
+               frameon=False, ncol=min(5, len(handles)), fontsize=8,
+               columnspacing=1.3, handletextpad=.45)
+    credit = "NOAA ETOPO 2022 · GSHHG shorelines"
+    for resolution, metres in ((1, 30), (3, 90)):
+        if any(v["dem"]["arcseconds"] == resolution for v in views.values()):
+            credit += "\n" + textwrap.fill(COPERNICUS_CREDIT.replace("™-90", f"™-{metres}"), width=139)
+    fig.text(.075, .035, credit, color="#4a6268", fontsize=6.5, va="center", linespacing=1.2)
+    receipt["map_views"] = views
+    try:
+        fig.savefig(path, dpi=170)
+    finally:
+        plt.close(fig)

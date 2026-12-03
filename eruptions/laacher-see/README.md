@@ -1,47 +1,42 @@
 # Laacher See airfall
 
-The VEI 6 Laacher See eruption dispersed ash from the East Eifel across central and northern Europe about 13,000 years ago. This case combines primary fallout from the lower, middle and upper eruptive sequence. The second review accepts 149 observations and accounts for 649 evidence records. [Source audit](../../data/audits/Laacher-See/second-review/README.md) · [Reported evidence](../../data/eruptions/Laacher_See_second_review.csv) · [Fitting CSV](../../data/eruptions/Laacher_See_second_review_fit.csv)
+The eruption dispersed ash from the East Eifel about 13,000 years ago. The second review reconciles LSTbase entries with primary section and core logs across central and northern Europe.
 
-**The second review updates the input and observation maps only.** All model maps, integrals and scores below still use the [136-row prior input](../../data/eruptions/Laacher_See_fit.csv) at [revision de84842](https://github.com/siyulai21/tephra-fallout-isopachs/tree/de84842fbcd3ba473407c97f0c151c9409557097/eruptions/laacher-see). Its SHA-256 is `e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22`. No method has been refitted to this edition.
+## Principal thickness dataset
 
-![Laacher See primary fall thickness observations](observations/overview.png)
+The accepted input has **149 observations**, including 79 point thicknesses, 9 reported minima, 8 upper limits and 53 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Laacher_See_second_review.csv) · [Fitting CSV](../../data/eruptions/Laacher_See_second_review_fit.csv) · [Source audit](../../data/audits/Laacher-See/second-review/README.md)
 
-The 79 measurements, 9 reported minima, 53 ranges and 8 upper limits cover all eight compass sectors. Much of the measured record lies northeast of the vent. The full site ledger preserves reworked beds and distal cryptotephra occurrences, including the geochemically correlated Nahe and Körslättamossen cores. [Numbered maps, close-ups and site index](observations/README.md) · [649 locality decisions](../../data/audits/Laacher-See/second-review/localities.csv)
-
-The wrapped angular covariance fit is under separate model review. [Wrapped results in draft PR #77](https://github.com/siyulai21/tephra-fallout-isopachs/pull/77) · [Candidate model](https://github.com/siyulai21/tephra-fallout-isopachs/pull/69)
+[Principal input maps, numbered detail plates and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
-Each estimate integrates the median thickness on its map. The conditional range integrates the pointwise 25th and 75th percentiles of thickness over the same area. The 50% probability refers to thickness at each location. A single probability for total volume does not follow from these endpoints.
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+|---|---:|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **18.8** | 13.4–27.1 | 14.6–34.9 | 1.616 | 97.6% |
 
-| Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
-|---|---|---:|---:|---:|---:|
-| [Multiscale directional ensemble](results/directional/README.md) | whole Earth | **22.3** | 15.9–31.3 | 1.733 | 96.5% |
-| [Spherical mixture](results/spherical-mixture/README.md) | whole Earth | **27.8** | 18.7–42.1 | 1.864 | 94.2% |
-| [Bayesian nested footprints](results/nested-isopachs/README.md) | whole Earth | **73.9** | 43.9–169 | 2.201 | 83.7% |
-
-Lower scores indicate better geographic prediction. Coverage counts exact withheld measurements. A dagger marks a fit, integration or validation warning.
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Full deposits and near-vent detail
 
-Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
+![Laacher See airfall. Solid median isopachs at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-![Laacher See (ca. 13 ka), primary airfall · Multiscale directional ensemble. Full deposit, near-vent detail and thickness versus square root of area.](results/directional/deposit.png)
+The full-deposit panel shows the 1 cm outline enclosing 85 of 149 accepted records. The three panels use shaded relief at their respective scales. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
-![Laacher See (ca. 13 ka), primary airfall · Spherical mixture. Full deposit, near-vent detail and thickness versus square root of area.](results/spherical-mixture/deposit.png)
+## Thickness–√area extrapolations
 
-![Laacher See (ca. 13 ka), primary airfall · Bayesian nested footprints. Full deposit, near-vent detail and thickness versus square root of area.](results/nested-isopachs/deposit.png)
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 18.8 |
+| Multi-segment exponential | 17.7 |
+| Power law | 41.5 |
+| Weibull | 17.4 |
 
-## Contour support and validation
+The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-All three contour-support policies rejected a complete supported band for each model. The whole-Earth volumes depend on the fitted continuation.
+![Laacher See airfall. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
-At the 1 cm display floor, the directional, spherical-mixture and nested footprint contours enclose 67, 66 and 62 of the 136 fitted locations, respectively. The nested footprint model covered 17 of 28 point readings in its weakest geographic holdout. The spherical baseline passed its sampling checks. The diffuse-tail and Gaussian-error prior fits retained warnings. The nested whole-area sensitivity integrates to 53.9 km³ and retains numerical warnings in the full fit and all four holdouts.
+## Evidence and checks
 
-Reported minima count as point measurements in the geographic coverage calculation.
+Thick proximal contours open into a northeast-trending field. The southwestern extent remains weakly constrained. With Plansee held out, the preserved-bed median is 0.165 cm and the probability of satisfying its 0.8 cm ceiling is 95.4%. [Plansee and the other interpreted ceilings](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7708ecae30f743a011a2cf5d2050f4c16df753eb/comparisons/wrapped-angular-covariance/crosswind/laacher-see-audit-deletions.csv)
 
-[Volume table](results/principal-volumes.csv) · [Geographic validation by observation](results/geographic-site-validation.csv) · [Sampling attempts](results/sampling/attempts.csv) · [Fit provenance](results/workflow-provenance.json)
-
-[Directional fixed-direction control](results/directional/ensemble/README.md) · [Directional single-structure reference](results/directional/single-structure/README.md) · [Spherical continuation sensitivities](results/spherical-mixture/sensitivity-study/README.md) · [Nested whole-area sensitivity](results/nested-whole-area/README.md)
-
-[Directional archive predictions](results/directional/bearing/inspected-archive-predictions.json) · [Spherical archive predictions](results/spherical-mixture/archive-evidence/README.md) · [Nested archive predictions](results/nested-isopachs/footprints/archive-probes.json)
+[Accepted site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/laacher-see)

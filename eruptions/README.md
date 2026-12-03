@@ -1,23 +1,19 @@
-# Eruption results
+# Eruption catalogue
 
-Each case identifies its current audited input and the edition behind its published maps and geographic validation. The volumes below integrate whole-Earth median thickness, including the thin distal tail. A dash means that family has no published fit on that edition. The case pages also give regional GP and spline volumes wherever those fits are available.
+Each case page gives the accepted observations and field audit, wrapped isopachs at proximal, intermediate and full-deposit scales, geographic holdouts and four bulk-volume calculations. [Download the full volume catalogue](../comparisons/principal-volumes.csv) · [Accepted input tables](../data/eruptions/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)
 
-| Eruption | Directional (km³) | Spherical mixture (km³) | Nested footprints (km³) | Source-reported thickness evidence | Field or numerical qualification | Accepted observations |
-|---|---:|---:|---:|---|---|---|
-| [Aso-4](aso-4/README.md) | — | — | — | 92 localities, 88 measured or depth-derived thicknesses, 3 lower limits and 1 upper limit. | Four Ulleung Basin cores and IODP U1429B extend the published 87-site fit. | [Maps](aso-4/observations/README.md) |
-| [B-Tm](b-tm/README.md) | — | — | — | 150 localities, 75 measurements, 34 minima, 28 ranges, 13 upper bounds | The second audit combines both fallout phases. The case home retains the preceding 71-locality maps. | [Maps](b-tm/observations/README.md) |
-| [Campanian Ignimbrite (Y-5)](campanian-ignimbrite/README.md) | — | — | — | 194 observations at 192 positions | Combined airfall, including BSC_721. Previous 128-row results in the case. | [Maps](campanian-ignimbrite/observations/README.md) |
-| [Ilopango TBJ, total primary airfall](ilopango-tbj/README.md) | — | — | — | 168 localities, including 14 thickness ranges. | Petapilla now uses the field position. The case home gives the five fits using its earlier coordinates. | [Maps](ilopango-tbj/observations/README.md) |
-| [Laacher See](laacher-see/README.md) | — | — | — | 149 observations across the three phases | Five conditional ceilings. Previous 136-row results in the case. | [Maps](laacher-see/observations/README.md) |
-| [Mazama](mazama/README.md) | — | — | — | 304 localities with 47 measurements, 29 ranges, 132 lower and 96 upper limits. | Includes Bolan Lake and Young’s separated sections. The case home retains the 300-locality fits. | [Maps](mazama/observations/README.md) |
-| [Minoan](minoan/README.md) | 33.2 | 26.5 | 60.9 | 92 exact, 9 lower bounds | All accepted Plinian and co-ignimbrite fallout fans form one deposit. | [Maps](minoan/observations/README.md) |
-| [Pinatubo 1991, Layer C](pinatubo-1991-layer-c/README.md) | 5.66 | 6.04 | 5.42 | 235 sites, including 18 thickness ranges | Geographic fits passed in 4/4 directional, 3/4 spherical and 3/4 nested regions. The spherical baseline passed. Three alternative spherical priors and the full-data nested fit carry sampling warnings. | [Maps](pinatubo-1991-layer-c/observations/README.md) |
-| [Sakurajima An-ei (1779–1782)](sakurajima-anei/README.md) | 17.5 | 7.13 | 6.5 | 72 measurements and 2 ranges | Documentary thicknesses reach central Honshu. The historical observation surface and compaction are uncertain. | [Maps](sakurajima-anei/observations/README.md) |
-| [Sakurajima Bunmei (1471–1476)](sakurajima-bunmei/README.md) | 0.821 | 0.589 | 0.645 | 104 measurements, 1 reported minimum, 5 ranges and 3 upper limits | Northeastern sections constrain the pumice fan. Northern proximal sections locally contain PDC interbeds. | [Maps](sakurajima-bunmei/observations/README.md) |
-| [Sakurajima Satsuma](sakurajima-satsuma/README.md) | 8.19 | 6.32 | 7.41 | 50 measurements, 5 lower bounds, 2 upper bounds | All eight bearings are sampled. Both northwest sites are proximal. The single distal western core materially constrains the spherical upper tail. | [Maps](sakurajima-satsuma/observations/README.md) |
-| [Tambora](tambora/README.md) | 135 | 117 | 131 | 26 exact | Four of six full-data directional fits carry a numerical warning. | [Maps](tambora/observations/README.md) |
-| [Younger Toba Tuff (YTT)](ytt/README.md) | — | — | — | 109 (71 measured, 3 minima, 16 ranges, 19 upper) | The case page retains the five fits on the preceding 46-site input. | [Maps](ytt/observations/README.md) |
-
-The earlier Unit G, Layer C and Pinatubo intake editions retain their original evidence and fit identities. Calbuco supplies an independent survey in the nested-method validation. [Earlier case editions](../archive/2026-11-24-case-editions/README.md) · [Calbuco survey](../comparisons/nested-reach/field-surveys/README.md)
-
-The downloadable table gives each published fit’s input hash, median-map volume, integrated thickness quartiles, geographic score and warnings. It includes preceding fits where the current audit awaits new results. [Download the numerical comparison](../comparisons/principal-volumes.csv) · [Methods and validation](../comparisons/README.md)
+| Eruption | Observations | Whole-Earth median map (km³) | Q25–Q75 map integrals (km³) | Geographic score ↓ | 95% predictive coverage |
+|---|---:|---:|---:|---:|---:|
+| [Aso-4](aso-4/README.md) | 92 | 559 | 339–981 | 1.214 | 96.6% |
+| [946 CE Millennium Eruption (B-Tm)](b-tm/README.md) | 150 | 31 | 21–44.1 | 1.420 | 95.0% |
+| [Campanian Ignimbrite airfall](campanian-ignimbrite/README.md) | 194 | 473 | 323–743 | 2.316 | 78.7% |
+| [Ilopango TBJ (total primary airfall)](ilopango-tbj/README.md) | 168 | 37.4 | 21.5–67.4 | 1.708 | 92.5% |
+| [Laacher See airfall](laacher-see/README.md) | 149 | 18.8 | 13.4–27.1 | 1.616 | 97.6% |
+| [Mazama](mazama/README.md) | 304 | 102 | 75.3–143 | 1.211 | 93.1% |
+| [Minoan](minoan/README.md) | 101 | 29.2 | 22.2–39.6 | 1.526 | 94.0% |
+| [Pinatubo 1991 (Layer C)](pinatubo-1991-layer-c/README.md) | 235 | 5.42 | 4.32–6.94 | 0.968 | 94.9% |
+| [Sakurajima An-ei (1779–1782), P2 airfall](sakurajima-anei/README.md) | 74 | 4.28 | 1.96–10.9 | 1.789 | 87.5% |
+| [Sakurajima Bunmei (1471–1476), P3 airfall](sakurajima-bunmei/README.md) | 113 | 0.596 | 0.371–1.06 | 1.481 | 90.8% |
+| [Sakurajima Satsuma (P14)](sakurajima-satsuma/README.md) | 57 | 7.21 | 5.06–11.1 | 0.962 | 100.0% |
+| [Tambora fallout reconstruction](tambora/README.md) | 26 | 119 | 88.2–163 | 1.352 | 95.8% |
+| [Youngest Toba Tuff (YTT) fallout reconstruction](ytt/README.md) | 109 | 1,619 | 1,081–2,511 | 1.629 | 90.5% |
