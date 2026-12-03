@@ -1,0 +1,49 @@
+name: Evaluate polar crosswind thinning on thirteen surveys
+on:
+  push:
+    branches: [codex/wrapped-crosswind-polar-workers]
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MPLBACKEND: Agg
+jobs:
+  surface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [sakurajima-anei, b-tm, campanian-ignimbrite, laacher-see, sakurajima-bunmei, aso-4, ilopango-tbj, mazama, minoan, pinatubo-1991-layer-c, sakurajima-satsuma, tambora, ytt]
+        mode: [crosswind-polar]
+    env:
+      CASE: ${{ matrix.case }}
+      MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            benchmarks
+            data
+            comparisons/wrapped-angular-covariance/source-continuation/inputs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -e .
+      - run: |
+          INPUT="$CASE"
+          if [ "$CASE" = ytt ]; then INPUT=comparisons/wrapped-angular-covariance/source-continuation/inputs/YTT_second_review_minimum_fit.csv; fi
+          python -u -m src.empirical_isopach.cli global "$INPUT" --geometry wrapped-angular-covariance --wrapped-continuation "$MODE" --output packet
+          python -u -m benchmarks.wrapped_angular.crosswind "$CASE" "$MODE" --native packet --output study
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: polar-${{ matrix.case }}-${{ matrix.mode }}
+          path: |
+            packet/
+            study/
+          if-no-files-found: error
+          retention-days: 14

@@ -23,8 +23,8 @@ PRIOR /= PRIOR.sum()
 LOGPRIOR = np.log(PRIOR)
 MIXTURE_LOGPRIOR = np.tile(LOGPRIOR, 2) - np.log(2.0)
 BEARING_INDEX = np.rint(np.asarray(SHAPES)[:, 2] * 16 / (2 * np.pi)).astype(int) % 16
-ALL_BEARING = ("unweighted-dilution-mixture", "finite-angular-mixture", "crosswind-continuation", "crosswind-scales")
-ANGULAR_SUPPORT = ("upwind-continuation", "crosswind-continuation", "crosswind-scales")
+ALL_BEARING = ("unweighted-dilution-mixture", "finite-angular-mixture", "crosswind-continuation", "crosswind-scales", "crosswind-polar")
+ANGULAR_SUPPORT = ("upwind-continuation", "crosswind-continuation", "crosswind-scales", "crosswind-polar")
 CONTINUATIONS = ("original", "sampling-gap", "upwind-continuation", *ALL_BEARING)
 
 
@@ -77,14 +77,18 @@ class Continuation:
 
     @property
     def log_shape_prior(self):
-        if self.mode in ("crosswind-continuation", "crosswind-scales"):
+        if self.mode in ("crosswind-continuation", "crosswind-scales", "crosswind-polar"):
             # Allocate prior mass to the alternative geometry in proportion to
             # the unexplained fraction of angular variance on its opposing ray.
             unresolved = np.asarray(self.upwind_variance)[BEARING_INDEX]
+            if self.mode == "crosswind-polar":
+                # Equal prior odds at a wholly unresolved opposing bearing.
+                # Resolved angular variance discounts the odds of extra dilution.
+                unresolved = unresolved / (1.0 + unresolved)
             with np.errstate(divide="ignore"):
                 ordinary = LOGPRIOR + np.log1p(-unresolved)
                 alternate = LOGPRIOR + np.log(unresolved)
-                if self.mode == "crosswind-scales":
+                if self.mode in ("crosswind-scales", "crosswind-polar"):
                     return np.concatenate((ordinary, alternate - np.log(2.0), alternate - np.log(2.0)))
                 return np.concatenate((ordinary, alternate))
         if self.mode in ALL_BEARING:
@@ -122,14 +126,25 @@ def transported_mean(xy, axis, scale, continuation=Continuation()):
         # The directional part of geometric dilution opens continuously around
         # the transport axis. Both angular dependence and extra dilution vanish
         # at the source. The spherical directional moment vanishes at its antipode.
-        fraction = 1.0 - scale / q
-        stretch = (e / (1.0 - e))[:, None] * fraction * (1.0 - along / q)
+        core = scale / q
+        fraction = 1.0 - core
+        deflection = 1.0 - along / q
+        elongation = (e / (1.0 - e))[:, None]
+        stretch = elongation * fraction * deflection
+        if continuation.mode == "crosswind-polar":
+            # Continue the opposing-ray cubic around both sides of the plume.
+            # Its normalized angular factor is one upwind and zero downwind
+            # in the far-field tangent plane. The radial coefficient vanishes
+            # at the centre and at long range relative to the source scale.
+            unresolved = np.asarray(continuation.upwind_variance)[BEARING_INDEX, None]
+            spread = unresolved * elongation * core * fraction * (deflection / 2.0) ** 3
+            mean = mean - 3.0 * np.log1p(spread)
         # Mixture entries are whole spatial means. Indices within each block
         # keep the same reach, eccentricity and azimuth in posterior packets.
         if continuation.mode == "unweighted-dilution-mixture":
             return np.concatenate((mean, mean - 3.0 * np.log1p(stretch)))
         finite = mean - 3.0 * np.log1p(stretch * (scale / q))
-        if continuation.mode == "crosswind-scales":
+        if continuation.mode in ("crosswind-scales", "crosswind-polar"):
             return np.concatenate((mean, finite, mean - 3.0 * np.log1p(stretch)))
         return np.concatenate((mean, finite))
     if continuation.mode not in ("finite-source", "upwind-continuation"):
