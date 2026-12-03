@@ -114,6 +114,22 @@ def verify(case=None):
                 assert len(roots) == 60
                 replay = field.quantiles(roots[["east_km", "north_km"]].values, (0.5,))[0]
                 np.testing.assert_allclose(np.exp(replay), roots.level_cm, rtol=8.0e-5)
+                omission = pd.read_csv(STUDY / "anei-western-omission.csv")
+                western = data.row_ids[data.xy[:, 0] < 0].tolist()
+                assert len(western) == 1
+                # This geographic quadrant contains exactly the one western
+                # station. Its independently published predictions replay the refit.
+                fold, = [key for key, v in actual.items() if key.startswith("quadrants-") and v["test"] == western]
+                assert omission.row_id.unique().tolist() == western
+                assert (omission.training_sites == len(data.xy) - 1).all()
+                assert (omission.input_sha256 == meta["input_sha256"]).all() and omission.fit_passed.all()
+                deletion = events[(events.case == slug) & (events.design == "quadrants")
+                                  & (events.fold == int(fold.split("-")[1]))]
+                for name, measured in omission.groupby("mode"):
+                    independent = deletion[deletion.family == name]
+                    assert len(independent) == 1
+                    np.testing.assert_allclose(measured.log_score, independent.log_score.item(), atol=1.0e-7)
+                    np.testing.assert_allclose(measured.cdf, independent.cdf.item(), atol=1.0e-7)
         print(slug, len(data.xy), len(selected), flush=True)
     if case is None:
         pd.testing.assert_frame_equal(

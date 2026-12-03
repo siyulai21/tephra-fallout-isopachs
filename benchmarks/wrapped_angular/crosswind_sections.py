@@ -11,7 +11,9 @@ from scipy.optimize import brentq
 from benchmarks.wrapped_angular.crosswind import STUDY
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import resolve_dataset
+from src.empirical_isopach.models.wrapped_angular.fitting import fit, source_for
 from src.empirical_isopach.models.wrapped_angular.packet import read
+from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
 from src.empirical_isopach.visualization.deposit_field import PolarField
 
 LEVELS = (2, 4, 8, 16, 32, 128)
@@ -74,6 +76,31 @@ def measurements(deposit, mode):
     return rows, sides
 
 
+def omit_western_section(path):
+    """Refit both continuations with the only station west of the vent meridian withheld."""
+    data, meta = audited_data(path)
+    stations = pd.read_csv(path).iloc[data.row_ids - 2]
+    omitted = stations.EvidenceID.to_numpy() == "P2-L26"
+    if omitted.sum() != 1 or not np.array_equal(omitted, data.xy[:, 0] < 0):
+        raise ValueError("The signed An-ei survey's western station set has changed")
+    train, test = data.subset(~omitted), data.subset(omitted)
+    source = source_for(meta, data)
+    results = []
+    for mode in ("upwind-continuation", "crosswind-polar"):
+        field, _, forecast, diagnostics = fit(
+            train, meta["vent_lonlat"][1], source, target=test, continuation=mode
+        )
+        records, _ = measurements(field, mode)
+        results.append(pd.DataFrame(records).assign(
+            input_sha256=meta["input_sha256"], heldout_id="P2-L26", row_id=int(test.row_ids[0]),
+            training_sites=len(train.xy), heldout_cm=float(np.exp(test.log_value[0])),
+            primary_median_cm=forecast["primary_median_cm"][0], bed_median_cm=forecast["bed_median_cm"][0],
+            cdf=forecast["cdf"][0], log_score=forecast["log_score"][0],
+            fit_passed=numerical_checks(diagnostics)["passed"],
+        ))
+    return pd.concat(results, ignore_index=True)
+
+
 def plate(deposits, data, levels, output):
     fig, axes = plt.subplots(2, len(deposits), figsize=(4.1 * len(deposits), 7.6), layout="constrained")
     for column, (label, dep) in enumerate(deposits.items()):
@@ -114,6 +141,8 @@ def main():
     p.add_argument("--reference", type=Path, required=True)
     p.add_argument("--candidate", type=Path, required=True)
     p.add_argument("--output", type=Path, default=STUDY)
+    p.add_argument("--omit-western-section", action="store_true",
+                   help="Also refit each compared continuation without the P2-L26 section.")
     args = p.parse_args()
     data, meta = audited_data(resolve_dataset("sakurajima-anei"))
     deposits = {
@@ -132,6 +161,9 @@ def main():
         sides.extend(segments)
     pd.DataFrame(rows).to_csv(args.output / "anei-turns.csv", index=False)
     pd.DataFrame(sides).to_csv(args.output / "anei-crossings.csv", index=False)
+    if args.omit_western_section:
+        check = omit_western_section(resolve_dataset("sakurajima-anei"))
+        check.to_csv(args.output / "anei-western-omission.csv", index=False)
     plate(
         deposits,
         data,
