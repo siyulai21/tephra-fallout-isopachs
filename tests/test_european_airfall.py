@@ -10,10 +10,11 @@ def test_raw_sources_reproduce_every_registered_row():
         editions = build(slug) | build(slug, revised=True)
         if slug == CI:
             editions.update(build(slug, revised=True, northern=True))
+            editions.update(build(slug, revised=True, northern=True, refined=True))
         for path, expected in editions.items():
             assert (ROOT / path).read_bytes() == expected
         observations, _ = audited_data(resolve_dataset(slug))
-        assert len(observations.xy) == {LST: 149, CI: 195}[slug]
+        assert len(observations.xy) == {LST: 149, CI: 200}[slug]
 
 
 def test_core_contacts_components_and_table_overlap():
@@ -25,12 +26,17 @@ def test_core_contacts_components_and_table_overlap():
     assert campanian["T1-LGdM"]["Thickness"] == "29.5" and "S2-Italia41" not in campanian
     assert campanian["S16-TRF"]["Reported_lower_limit_cm"] == "885"
     assert (campanian["S2-Russia17"]["Lower_cm"], campanian["S2-Russia17"]["Upper_cm"]) == ("1", "2")
-    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 193
+    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 198
     core = campanian["PRAD-1653"]
     profile = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/northern-flank/prad-profile.csv")
     width = sum(int(bin_["bin_width_cm"]) for bin_ in profile if bin_["role"] != "background")
     assert core["Kind"] == "upper_limit" and core["Thickness"] == ""
-    assert float(core["Limit_cm"]) == width == 20
+    assert width == 20 and float(core["Limit_cm"]) == 10
+    assert (campanian["SA03-03-413"]["Lower_cm"], campanian["SA03-03-413"]["Upper_cm"]) == ("7", "32")
+    assert (campanian["ENG-11"]["Lower_cm"], campanian["ENG-11"]["Upper_cm"]) == ("20", "60")
+    for key, bound in {"BAK1-Y5": "4", "VER-LUN": "10", "ENG-10": "75"}.items():
+        assert (campanian[key]["Kind"], campanian[key]["Limit_cm"]) == ("upper_limit", bound)
+    assert "VER-DAN" not in campanian
     assert not {"FUC-S6-T9B", "FUC-TF5a", "DSDDP-5017-1A", "RF93-77-372"} & campanian.keys()
 
     assert campanian["BSC_721"]["Thickness"] == "0.1" and "M72-24-GC3" not in campanian
@@ -82,7 +88,7 @@ def test_previous_fitting_and_source_editions_remain_available():
 
     from src.empirical_isopach.core.catalog import dataset_record
 
-    for case, counts in ((CI, (128, 194)), (LST, (136,))):
+    for case, counts in ((CI, (128, 194, 195)), (LST, (136,))):
         current = dataset_record(resolve_dataset(case))
         editions = [entry for entry in current["previous_inputs"] if entry.get("reported_file")]
         for earlier, count in zip(editions, counts, strict=True):
@@ -98,3 +104,9 @@ def test_campanian_preservation_sensitivity_uses_matched_geographic_holdouts():
     from benchmarks.wrapped_angular.northern_evidence import verify
 
     verify()
+
+
+def test_campanian_northern_counts_bounds_and_matched_geography():
+    from benchmarks.wrapped_angular.northern_bounds import PUBLISHED, STUDY, verify
+
+    verify(STUDY, PUBLISHED)
