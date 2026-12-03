@@ -8,7 +8,7 @@ import pandas as pd
 from scipy.special import logsumexp
 
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import datasets
+from .flank import study_records
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.models.wrapped_angular.conditioning import correction
 from src.empirical_isopach.models.wrapped_angular.fitting import source_for, source_mask, regional_source
@@ -71,8 +71,8 @@ def compare(record):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("slug", choices=[d["slug"] for d in datasets()])
+    parser.add_argument("slug", choices=[d["slug"] for d in study_records()])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    record = next(d for d in datasets() if d["slug"] == args.slug)
+    record = next(d for d in study_records() if d["slug"] == args.slug)
     compare(record).to_csv(args.output, index=False)

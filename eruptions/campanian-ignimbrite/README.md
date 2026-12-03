@@ -2,63 +2,45 @@
 
 **Eruption age** 39.85 ± 0.14 ka · **Mapped fallout** Plinian and co-ignimbrite airfall (Y-5). [Dating reference](https://doi.org/10.1038/srep45940)
 
-The second review accepts 194 readings at 192 positions, including phase-resolved sections and geographically correlated distal beds.
-
-The northern flank has two defensible reconstructions on this audit. Allowing compact and wind-transported fallout reduces the area above 1 cm in the northwestern and northern sectors from 1.36 to 0.72 million km². The 1 cm line still encloses 192 of 194 readings. Auel and Dehner establish fallout in the Eifel, with no measured bulk-bed thickness there. [Compare the maps and geographic holdouts](../../comparisons/wrapped-angular-covariance/campanian-flank/README.md) · [Tighter two-reach map and four volume estimates](results/wrapped-two-reach/README.md)
+A central Adriatic core 212 km north-northeast of the vent constrains the western side of the distal fan. Adding its conditional upper limit to the common wrapped model moves the 1 cm crossing due north from 1,634 to 1,237 km. The northeast crossing moves from 2,928 to 2,903 km. The location of the boundary across central Europe is still uncertain. [Matched maps and preservation sensitivity](../../comparisons/wrapped-angular-covariance/campanian-northern-evidence/README.md)
 
 ## Principal thickness dataset
 
 | Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
 |---:|---:|---:|---:|---:|
-| 194 | 135 | 53 | 1 | 5 |
+| 195 | 135 | 53 | 2 | 5 |
 
-[Reported thicknesses and bounds](../../data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [Source audit](../../data/audits/Campanian-Ignimbrite/second-review/README.md) · [Observation maps and site index](observations/README.md)
+The 195 observations occupy 193 positions. At PRAD1-2, the two peak samples and their two shoulders span 20 cm of recovered marine mud. That yields an upper limit if this package retained the local fallout in comparable bulk volume. Fucino and the Eifel maars independently confirm ash arrival northwest of the vent. [Reported CSV](../../data/eruptions/Campanian_Ignimbrite_northern_flank.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_northern_flank_fit.csv) · [Field audit and Figure 1 localities](../../data/audits/Campanian-Ignimbrite/northern-flank/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **473** | 323–743 | 355–1,740 | 2.316 | 78.7% |
-| [Wrapped, two transport reaches](results/wrapped-two-reach/README.md) | **392** | 251–637 | 259–1,390 | 2.307 | 77.6% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **428** | 302–640 | 343–1,217 | 2.382 | 67.6% |
 
-The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
+The quartile maps and coherent whole-deposit draws both extend across Earth. Nominal 95% observation intervals cover 67.6% of held-out point readings. On identical geographic folds, omitting PRAD1-2 gives 79.0% coverage. Most of the loss comes from the fold withholding eastern European deposits. [Case summary](results/principal-volumes.csv) · [Numerical diagnostics](results/wrapped-angular-covariance/report.json) · [Native held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Paired geographic forecasts](../../comparisons/wrapped-angular-covariance/campanian-northern-evidence/matched-geographic.csv)
 
 ## Isopachs at three scales
 
-![Campanian Ignimbrite eruption (Campi Flegrei). Two-reach median isopachs for 39.85 ± 0.14 ka at full-deposit, proximal and intermediate scales.](results/wrapped-two-reach/deposit.png)
+![Campanian Ignimbrite. Median isopachs at full, proximal and intermediate scales from the catalogue's wrapped reconstruction.](results/wrapped-angular-covariance/deposit.png)
 
-The two-reach 1 cm outline encloses 192 of 194 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Two-reach median grid](results/wrapped-two-reach/median-grid.npz) · [Map and DEM record](results/wrapped-two-reach/deposit.json)
-
-<details>
-<summary>Released catalogue fit at the same three scales</summary>
-
-![Campanian Ignimbrite. Released wrapped median isopachs on the current audit.](results/wrapped-angular-covariance/deposit.png)
-
-[Released median grid](results/wrapped-angular-covariance/median-grid.npz) · [Released map and DEM record](results/wrapped-angular-covariance/deposit.json)
-
-</details>
-
-### The northwestern boundary
-
-![Matched maps of the earlier audit, the released fit on the revised audit, and the two-reach field on the same revised audit.](../../comparisons/wrapped-angular-covariance/campanian-flank/campanian-flank.png)
-
-A newly accepted 0.1 cm bed in the Black Sea shifts the preferred thinning scale across bearings. The new audit also includes a 12 cm bed west of the vent in the Tyrrhenian Sea. The two-reach fit preserves that bed and pulls the 1 cm contour due north from 1,634 to 1,069 km. In the central Baltic its median is 0.60 cm and its conditional probability of exceeding 1 cm is 41%. [Point and sector uncertainty](../../comparisons/wrapped-angular-covariance/campanian-flank/README.md#how-much-the-flank-moves)
+The 1 cm outline encloses 193 of 195 accepted records. The proximal source loops remain nested. At intermediate scale the 16 cm northern arc retreats past PRAD1-2 with a continuous bend. At full scale the fan still reaches the Russian observations, and its northwestern side crosses northern Italy and central Europe. At 56° N, 18° E the median is now 0.84 cm, with a conditional 95% latent interval of 0.04–7.90 cm. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map record](results/wrapped-angular-covariance/deposit.json) · [Contour support](results/wrapped-angular-covariance/support.json.gz)
 
 ## Thickness–√area extrapolations
 
-| Bulk volume calculation | Released, km³ | Two reaches, km³ |
-|---|---:|---:|
-| Whole-Earth integration | 473 | 392 |
-| Multi-segment exponential | 482 | 370 |
-| Power law | 22,373 | 12,267 |
-| Weibull | 243 | 273 |
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 428 |
+| Multi-segment exponential | 376 |
+| Power law | 14,742 |
+| Weibull | 257 |
 
-The alternatives use the shared contour-band rule with majority survey coverage. [Two-reach contour ranks](results/wrapped-two-reach/volume-methods/contour-selection.csv) · [Released laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Released thickness–√area curves](results/wrapped-angular-covariance/volume-methods/thickness-area.png) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three fitted laws use the same seven eligible thickness ranks and source-local contribution. The finite-Earth power-law calculation puts 14,614 km³ beyond the fitted band. Its infinite-plane tail diverges. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fits and distal contributions](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Volume rules](../../docs/methods/wrapped-volume.md)
 
-![Campanian Ignimbrite eruption (Campi Flegrei). Two-reach thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-two-reach/volume-methods/thickness-area.png)
+![Campanian Ignimbrite. Thickness versus square root of area for the four volume calculations.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 
-The northeastern field joins the Mediterranean and eastern European observations. With Black Sea core BSC_721 withheld, the released fit predicts a preserved bed of 3.76 cm and the two-reach fit predicts 3.66 cm, against 0.1 cm measured. In the power-law extrapolation, the distal tail supplies 99.5% of the released volume and 98.6% of the two-reach volume. [Paired named-site holdouts](../../comparisons/wrapped-angular-covariance/campanian-flank/omitted-predictions.csv) · [Two-reach site fits](results/wrapped-two-reach/measured-sites.csv.gz)
+All thirteen case maps use the same all-bearing continuation. The earlier two-reach experiment expanded An-ei’s western 1 cm reach from 16.7 to 55.3 km. It remains available on its original 194-reading Campanian audit. [Thirteen-eruption comparison](../../comparisons/wrapped-angular-covariance/campanian-flank/README.md) · [Historical two-reach packet](results/wrapped-two-reach/README.md) · [Previous principal edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/75a2b0c875c756cbc102b57f2f63e39a53231abd/eruptions/campanian-ignimbrite/results/wrapped-angular-covariance)
 
-[Released site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/campanian-ignimbrite)
+[Site predictions](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Additional archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Eruption catalogue](../README.md)

@@ -150,7 +150,9 @@ def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-def build(slug, revised=False):
+def build(slug, revised=False, northern=False):
+    if northern and (slug != CI or not revised):
+        raise ValueError("The northern field review extends the second Campanian audit")
     audit, stem, vent, definition = CASES[slug]
     folder = SOURCE / slug
     for name, expected in SOURCES[slug].items():
@@ -163,6 +165,10 @@ def build(slug, revised=False):
         stem += "_second_review"
         directory = ROOT / "data/audits" / audit
         rows = decode_rows(slug, rows, directory)
+        if northern:
+            audit = CASES[slug][0] + "/northern-flank"
+            stem = CASES[slug][1] + "_northern_flank"
+            rows = decode_rows(slug, rows, ROOT / "data/audits" / audit)
     fitted = [r for r in rows if r["kind"]]
     ids = {r["id"] for r in fitted}
     if len({r["id"] for r in rows}) != len(rows) or any(r["accepted_id"] and r["accepted_id"] not in ids for r in rows):
@@ -182,6 +188,9 @@ def build(slug, revised=False):
                                longitude=float(r["longitude"]), reading=r["reading"] or "unclear_thickness",
                                confidence=r["source_class"] or "see field review", archive=r["profile"] or r["site"],
                                reference=r["reference"], inspection=r["decision"], reported_fallout_limit_cm=None))
+            if northern and ceiling:
+                probes[-1].update(in_principal_as="interpreted_upper_limit",
+                                  interpreted_upper_cm=float(r["value_cm"]))
     source_csv = csv_bytes(COLUMNS, stations)
     with TemporaryDirectory() as temp:
         p = Path(temp) / "reported.csv"
@@ -206,6 +215,8 @@ def build(slug, revised=False):
         if slug == CI:
             inputs += [SOURCE/"minoan/pangaea_937486.tsv", directory/"black-sea.csv", directory/"engwell.csv"]
             inputs += [directory/"figures"/n for n in ("fig1.jpg","fig4.png","ohrid.png","profiles.csv","lake.csv")]
+        if northern:
+            inputs.extend(ROOT / base / name for name in ("field-records.csv", "prad-profile.csv"))
         provenance["sources"] += [dict(file=str(p.relative_to(ROOT)), sha256=sha256(p.read_bytes()).hexdigest())
                                   for p in inputs]
         provenance["principal_limits"] = [
@@ -222,7 +233,10 @@ def main():
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     for slug in CASES:
-        for path, contents in (build(slug) | build(slug, revised=True)).items():
+        files = build(slug) | build(slug, revised=True)
+        if slug == CI:
+            files.update(build(slug, revised=True, northern=True))
+        for path, contents in files.items():
             if args.verify:
                 if (ROOT / path).read_bytes() != contents:
                     raise ValueError(f"Published audit differs: {path}")

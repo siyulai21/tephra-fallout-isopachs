@@ -2,9 +2,9 @@
 
 **Eruption age** 39.85 ± 0.14 ka · **Mapped fallout** Plinian and co-ignimbrite airfall (Y-5). [Dating reference](https://doi.org/10.1038/srep45940)
 
-All 194 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
+All 195 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
 
-[Go to the near-vent map](#near-vent-detail-index) · [Accepted input CSV](../../../data/eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [Reported CSV](../../../data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Audit provenance](../../../data/audits/Campanian-Ignimbrite/second-review/provenance.json) · [Source ledger](../../../data/audits/Campanian-Ignimbrite/second-review/localities.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Go to the near-vent map](#near-vent-detail-index) · [Accepted input CSV](../../../data/eruptions/Campanian_Ignimbrite_northern_flank_fit.csv) · [Reported CSV](../../../data/eruptions/Campanian_Ignimbrite_northern_flank.csv) · [Audit provenance](../../../data/audits/Campanian-Ignimbrite/northern-flank/provenance.json) · [Source ledger](../../../data/audits/Campanian-Ignimbrite/northern-flank/localities.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 
@@ -31,11 +31,12 @@ The table shows the evidence ID and source citation alongside the reported or in
 | [09](detail-09.png) · A | 16 | 26.1 × 15 km |
 | [10](detail-10.png) | 1 | 56.1 × 15 km |
 | [11](detail-11.png) · A | 19 | 56.2 × 24.4 km |
-| [12](detail-12.png) | 14 | 476 × 418 km |
-| [13](detail-13.png) | 12 | 405 × 624 km |
-| [14](detail-14.png) | 18 | 326 × 754 km |
-| [15](detail-15.png) | 10 | 293 × 731 km |
-| [16](detail-16.png) | 17 | 485 × 266 km |
-| [17](detail-17.png) | 17 | 347 × 151 km |
-| [18](detail-18.png) | 1 | 56.1 × 56.1 km |
-| [19](detail-19.png) | 23 | 1.36e+03 × 2.1e+03 km |
+| [12](detail-12.png) | 1 | 56.1 × 56.1 km |
+| [13](detail-13.png) | 14 | 476 × 418 km |
+| [14](detail-14.png) | 12 | 405 × 624 km |
+| [15](detail-15.png) | 18 | 326 × 754 km |
+| [16](detail-16.png) | 10 | 293 × 731 km |
+| [17](detail-17.png) | 17 | 485 × 266 km |
+| [18](detail-18.png) | 17 | 347 × 151 km |
+| [19](detail-19.png) | 1 | 56.1 × 56.1 km |
+| [20](detail-20.png) | 23 | 1.36e+03 × 2.1e+03 km |

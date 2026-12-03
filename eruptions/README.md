@@ -6,7 +6,7 @@ Each case links the accepted observations and field audit, wrapped isopachs at t
 |---|---|---:|---|---:|---:|---:|---:|
 | [Aso-4 caldera-forming eruption](aso-4/README.md) | 86.4 ± 1.1 ka | 92 | [Maps](aso-4/observations/README.md) | 559 | 339–981 | 1.214 | 96.6% |
 | [Changbaishan (Paektu) Millennium Eruption](b-tm/README.md) | 946 CE | 150 | [Maps](b-tm/observations/README.md) | 31 | 21–44.1 | 1.420 | 95.0% |
-| [Campanian Ignimbrite eruption (Campi Flegrei)](campanian-ignimbrite/README.md) | 39.85 ± 0.14 ka | 194 | [Maps](campanian-ignimbrite/observations/README.md) | 473 | 323–743 | 2.316 | 78.7% |
+| [Campanian Ignimbrite eruption (Campi Flegrei)](campanian-ignimbrite/README.md) | 39.85 ± 0.14 ka | 195 | [Maps](campanian-ignimbrite/observations/README.md) | 428 | 302–640 | 2.382 | 67.6% |
 | [Ilopango Tierra Blanca Joven eruption (TBJ)](ilopango-tbj/README.md) | 431 ± 2 CE (Smith et al.) | 168 | [Maps](ilopango-tbj/observations/README.md) | 37.4 | 21.5–67.4 | 1.708 | 92.5% |
 | [Laacher See eruption](laacher-see/README.md) | 13,006 ± 9 cal yr BP | 149 | [Maps](laacher-see/observations/README.md) | 18.8 | 13.4–27.1 | 1.616 | 97.6% |
 | [Mount Mazama climactic eruption](mazama/README.md) | 7,682–7,584 cal yr BP | 304 | [Maps](mazama/observations/README.md) | 102 | 75.3–143 | 1.211 | 93.1% |

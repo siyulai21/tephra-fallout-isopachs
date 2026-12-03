@@ -8,10 +8,9 @@ import pandas as pd
 
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import resolve_dataset
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.visualization.deposit_field import open_field
-from .flank import CASE, HERE, RELEASED, probes
+from .flank import CASE, HERE, RELEASED, STUDY_INPUT, probes, reference_folder
 
 
 def areas(deposit, domain, count, nrad, nangle):
@@ -42,7 +41,7 @@ def areas(deposit, domain, count, nrad, nangle):
 
 
 def run(output):
-    _, meta = audited_data(resolve_dataset(CASE))
+    _, meta = audited_data(STUDY_INPUT)
     domain = EarthDomain.wgs84(meta["vent_lonlat"][1])
     ledger = pd.read_csv("data/audits/Campanian-Ignimbrite/second-review/localities.csv").set_index("id")
     places = probes(ledger)
@@ -50,7 +49,7 @@ def run(output):
     xy = np.column_stack(transform.transform(places.lon.to_numpy(), places.lat.to_numpy()))
     all_probes, results = [], []
     for mode, sub in [(RELEASED, "wrapped-angular-covariance"), ("two-reach", "wrapped-two-reach")]:
-        folder = Path("eruptions", CASE, "results", sub)
+        folder = reference_folder(CASE) if mode == RELEASED else Path("eruptions", CASE, "results", sub)
         view, hashes = open_field(folder, meta)
         dep = view.deposit
         law = dep.regional.distribution(xy)
