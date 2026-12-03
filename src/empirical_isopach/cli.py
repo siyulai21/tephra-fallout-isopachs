@@ -1,6 +1,7 @@
 """Regional isopachs and probabilistic whole-Earth fallout from accepted data."""
 import argparse
 from pathlib import Path
+from .models.wrapped_angular.geometry import CONTINUATIONS
 import sys
 
 from .core.catalog import resolve_dataset
@@ -21,7 +22,7 @@ def compare(argv=None):
     parser.add_argument("--global-geometry", choices=("displaced", "source-fans", "source-envelope"), help="Override the catalogued spherical-mixture geometry; source-envelope remains experimental")
     parser.add_argument("--archives", type=Path, help="Audited archive inspections and named visibility sensitivities")
     parser.add_argument("--source-geometry", type=Path, help="Phase-specific WGS84 source-evidence GeoJSON for wrapped angular covariance")
-    parser.add_argument("--wrapped-continuation", choices=("original", "sampling-gap", "upwind-continuation"),
+    parser.add_argument("--wrapped-continuation", choices=CONTINUATIONS,
                         help="Wrapped regional/source continuation used for fitting, prediction and integration")
     args = parser.parse_args(argv)
     path = model_input(resolve_dataset(args.csv), args.output)
@@ -68,7 +69,7 @@ def global_analysis(argv=None):
     parser.add_argument("--geometry", choices=("directional", "wrapped-angular-covariance", "nested-isopachs", "nested-reach", "nested-whole-area", "displaced", "source-fans", "source-envelope"), help="Select a complete-deposit method or a spherical mixture geometry")
     parser.add_argument("--archives", type=Path, help="Audited archive inventory for conditional global predictions")
     parser.add_argument("--source-geometry", type=Path, help="Phase-specific WGS84 source-evidence GeoJSON for wrapped angular covariance")
-    parser.add_argument("--wrapped-continuation", choices=("original", "sampling-gap", "upwind-continuation"),
+    parser.add_argument("--wrapped-continuation", choices=CONTINUATIONS,
                         help="Wrapped regional/source continuation used for fitting, prediction and integration")
     args = parser.parse_args(argv)
     path = model_input(resolve_dataset(args.csv), args.output)

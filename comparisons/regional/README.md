@@ -8,8 +8,12 @@ Each pair uses the same accepted sites, geographic holdouts and integration area
 | [Aso-4](../../eruptions/aso-4/results/minimum-fit-2026-11-25/README.md) | Trend-regularized cubic spline | 198.18 | 1.694 | 90.7% |
 | [B-Tm](../../eruptions/b-tm/results/minimum-fit-2026-11-25/README.md) | GP ensemble | 24.43 | 1.485 | 89.6% |
 | [B-Tm](../../eruptions/b-tm/results/minimum-fit-2026-11-25/README.md) | Trend-regularized cubic spline | 51.55 | 4.184 | 82.1% |
+| [Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall](../../eruptions/campanian-ignimbrite/results/second-review-2026-12-02/README.md) | GP ensemble | 221.82 | 2.122 | 86.7% |
+| [Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall](../../eruptions/campanian-ignimbrite/results/second-review-2026-12-02/README.md) | Trend-regularized cubic spline | 259.75 | 2.076 | 91.5% |
 | [Ilopango TBJ (total primary airfall)](../../eruptions/ilopango-tbj/results/minimum-fit-2026-11-25/README.md) | GP ensemble | 17.26 | 1.799 | 97.3% |
 | [Ilopango TBJ (total primary airfall)](../../eruptions/ilopango-tbj/results/minimum-fit-2026-11-25/README.md) | Trend-regularized cubic spline | 27.62 | 1.757 | 98.7% |
+| [Laacher See (ca. 13 ka), primary airfall](../../eruptions/laacher-see/results/second-review-2026-12-02/README.md) | GP ensemble | 20.00 | 7.832 | 67.0% |
+| [Laacher See (ca. 13 ka), primary airfall](../../eruptions/laacher-see/results/second-review-2026-12-02/README.md) | Trend-regularized cubic spline | 22.62 | 3.544 | 59.1% |
 | [Mazama](../../eruptions/mazama/results/minimum-fit-2026-11-25/README.md) | GP ensemble | 60.28 | 1.410 | 94.3% |
 | [Mazama](../../eruptions/mazama/results/minimum-fit-2026-11-25/README.md) | Trend-regularized cubic spline | 98.71 | 1.776 | 92.0% |
 | [Minoan](../../eruptions/minoan/results/minimum-fit-2026-11-25/README.md) | GP ensemble | 20.38 | 1.542 | 97.0% |

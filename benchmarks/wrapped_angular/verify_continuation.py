@@ -13,11 +13,14 @@ from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.models.wrapped_angular.geometry import Continuation
 from src.empirical_isopach.models.wrapped_angular.packet import read, protocol
 from src.empirical_isopach.models.wrapped_angular.report import (
-    engine_sha256,
     numerical_checks,
     verified_release,
 )
 from src.empirical_isopach.models.wrapped_angular.validation import partitions
+
+
+# Engine used for every native source-continuation packet at f84c217a.
+SOURCE_CONTINUATION_ENGINE = "253be26a7aa85e2d0bbdc65491ebeb2f2c0668339b96ed4358d4b3410a672ca9"
 
 
 def verify(case=None):
@@ -83,7 +86,7 @@ def verify(case=None):
         regional = field.regional
         assert regional.continuation.mode == "upwind-continuation"
         assert identification["protocol"] == report["protocol"] == protocol(regional.continuation.mode)
-        assert identification["engine_sha256"] == report["engine_sha256"] == engine_sha256()
+        assert identification["engine_sha256"] == report["engine_sha256"] == SOURCE_CONTINUATION_ENGINE
         assert field.source == report["source_area"]
         earth = json.loads((folder / "earth-integrals.json").read_text())
         mapped = json.loads((folder / "deposit.json").read_text())

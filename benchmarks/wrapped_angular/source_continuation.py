@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from benchmarks.publication import result_home
+from benchmarks.publication import result_home, study_input as matched_input
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.models.wrapped_angular.fitting import fit, source_for
@@ -21,17 +21,31 @@ NATIVE_CASES = {"pinatubo-1991-layer-c", "sakurajima-bunmei", "sakurajima-anei",
 MALAWI = "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c"
 
 
+EUROPEAN_INPUTS = {
+    "campanian-ignimbrite": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+    "laacher-see": "e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22",
+}
+
+
+def study_record(record):
+    if record["slug"] in EUROPEAN_INPUTS:
+        return matched_input(record, EUROPEAN_INPUTS[record["slug"]])
+    return record
+
+
 def study_input(record):
     if record["slug"] == "ytt":
         path = STUDY / "inputs/YTT_second_review_minimum_fit.csv"
         if digest(path) != MALAWI:
             raise ValueError("The signed Lake Malawi edition changed")
         return path
-    return record["path"]
+    return study_record(record)["path"]
 
 
-def calculate(record, output, mode, *, native=None):
-    path = study_input(record)
+def calculate(record, output, mode, *, native=None, path=None):
+    if path is None:
+        record = study_record(record)
+        path = study_input(record)
     data, meta = audited_data(path)
     source = source_for(meta, data)
     destination = output / record["slug"] / mode
@@ -51,6 +65,7 @@ def calculate(record, output, mode, *, native=None):
         detail = json.loads((native / "report.json").read_text())["fit"]
         source_packet = json.loads((native / "partitions.json").read_text())
         folds = {k: {l: v[l] for l in ("train", "test")} for k, v in source_packet.items()}
+        checks = {k: numerical_checks(v["fit"]) for k, v in source_packet.items()}
         with np.load(native / "median-grid.npz") as g:
             radii, thickness, axis = g["radii_km"], g["log10_cm"], float(g["axis"])
     else:
@@ -59,7 +74,7 @@ def calculate(record, output, mode, *, native=None):
             MapView(dep, meta["vent_lonlat"][1]), data, meta["vent_lonlat"][1], n_radii=113, n_angles=120
         )
         radii, thickness, axis = field.radii, field.log10_cm, field.axis
-        held, folds = [], {}
+        held, folds, checks = [], {}, {}
         for design in ("geographic", "quadrants", "distal"):
             for k, train, test in partitions(data, meta, path, design):
                 if train is None or not len(test.xy) or not len(train.xy):
@@ -72,6 +87,7 @@ def calculate(record, output, mode, *, native=None):
                     continuation=mode,
                     refined_source=False,
                 )
+                checks[f"{design}-{k}"] = numerical_checks(diagnostic)
                 held.append(pd.DataFrame(values).assign(design=design, fold=k))
                 folds[f"{design}-{k}"] = dict(train=train.row_ids.tolist(), test=test.row_ids.tolist())
         held = pd.concat(held, ignore_index=True)
@@ -89,6 +105,7 @@ def calculate(record, output, mode, *, native=None):
         conditional_source=(dep.source or {}).get("local_status"),
         numerics=numerical_checks(detail),
         folds=folds,
+        fold_checks=checks,
     )
     (destination / "fit.json").write_text(json.dumps(info, indent=2, allow_nan=False) + "\n")
     print(record["slug"], mode, len(data.xy), len(held), flush=True)

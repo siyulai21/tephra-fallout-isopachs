@@ -1,5 +1,7 @@
 # Mazama
 
+The all-bearing wrapped study evaluates this survey at proximal, intermediate and distal scales. [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/mazama.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+
 [Principal input maps and numbered detail plates](observations/README.md)
 
 The principal dataset contains **304 fallout localities**, including the **5 mm** bed at Bolan Lake. Young’s corrected section positions add **358 cm** at 95, **75 cm** at 134 and **2,000+ cm** at 150. Sections 97 and 116 retain their own readings at the reviewed positions. The source table has 47 measurements, 132 geological lower limits, 96 upper limits and 29 ranges. [Marked sections and field tables](../../data/audits/Mazama/young-marker-review/README.md) · [Bolan Lake audit](../../data/audits/Mazama/principal-ranges/README.md#bolan-lake-addition) · [Reported table](../../data/eruptions/Mazama_young_centroids.csv) · [Fitting table](../../data/eruptions/Mazama_young_centroids_minimum_fit.csv)

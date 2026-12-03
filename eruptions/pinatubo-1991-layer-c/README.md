@@ -1,5 +1,7 @@
 # Pinatubo 1991 (Layer C)
 
+The 13 cm line stays outside the inner 6 km west of the vent, where the central sampling gap previously generated an indentation. [Source transect](../../comparisons/wrapped-angular-covariance/crosswind/source-transects.csv) [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/pinatubo-1991-layer-c.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+
 [Principal input maps and numbered detail plates](observations/README.md)
 
 The five reconstructions use the same 235 accepted fallout localities. Field reports give 147 measured thicknesses, 31 lower limits, 39 upper limits and 18 two-sided ranges. Each lower limit enters the fit as a point at its reported value, including the 14 beyond 25 km. Upper limits and ranges retain their respective one-sided and two-sided probabilities. [Source audit](../../data/audits/Pinatubo-1991/reaudit/README.md) · [Reported table](../../data/eruptions/Pinatubo_1991_layer_C_reviewed.csv) · [Fitting table](../../data/eruptions/Pinatubo_1991_layer_C_reviewed_minimum_fit.csv)

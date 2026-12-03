@@ -9,7 +9,7 @@ from matplotlib.backends.backend_pdf import PdfPages
 import numpy as np
 
 from benchmarks.publication import result_home
-from benchmarks.wrapped_angular.source_continuation import NATIVE_CASES, STUDY, study_input
+from benchmarks.wrapped_angular.source_continuation import NATIVE_CASES, STUDY, study_input, study_record
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.models.wrapped_angular.packet import FAMILY
@@ -23,6 +23,7 @@ def load_grid(path):
 
 
 def grid_for(record, work, mode):
+    record = study_record(record)
     slug = record["slug"]
     if work is not None:
         return work / slug / mode / "grid.npz"
@@ -34,8 +35,15 @@ def grid_for(record, work, mode):
 
 
 def render(record, work, out, candidate):
+    record = study_record(record)
     full = json.loads((result_home(record) / FAMILY / "deposit.json").read_text())
-    data, meta = audited_data(study_input(record))
+    fields = [(label, grid_for(record, work, mode)) for mode, label in (("original", "Original"), (candidate, "Revised"))]
+    render_pair(record, study_input(record), full, fields, out)
+
+
+def render_pair(record, path, full, fields, out, site_labels=None):
+    """Use identical windows, geographic evidence, levels and colors for both fields."""
+    data, meta = audited_data(path)
     near = np.asarray(full["near_bounds_km"])
     far = np.asarray(full["full_bounds_km"])
     half = np.sqrt(near[2] * np.max(np.abs(far)))
@@ -44,8 +52,8 @@ def render(record, work, out, candidate):
     palette = colours(len(levels))
     fig, axes = plt.subplots(2, 3, figsize=(12.2, 7.2))
     handles = []
-    for row, (mode, label) in enumerate([("original", "Original"), (candidate, "Revised")]):
-        field = load_grid(grid_for(record, work, mode))
+    for row, (label, grid) in enumerate(fields):
+        field = load_grid(grid)
         for j, (ax, win, scale) in enumerate(
             zip(axes[row], windows, ["Proximal", "Intermediate", "Full deposit"])
         ):
@@ -63,6 +71,18 @@ def render(record, work, out, candidate):
                 full["outer_contour"]["level_cm"] if j == 2 else 0.5,
                 full["inner_contour"]["level_cm"],
             )
+            for row_id, text in (site_labels or {}).items():
+                x, y = data.xy[np.flatnonzero(data.row_ids == row_id).item()]
+                # Label a section in its smallest visible window, leaving the matching
+                # overview free of labels that would overlap at lower resolution.
+                first = next((k for k, box in enumerate(windows)
+                              if box[0] < x < box[2] and box[1] < y < box[3]), None)
+                if j == first:
+                    left = x > (win[0] + win[2]) / 2
+                    ax.annotate(text, (x, y), xytext=(-5 if left else 5, 4),
+                                textcoords="offset points", ha="right" if left else "left",
+                                fontsize=6.5, color="#342e27", bbox=dict(facecolor="white", alpha=0.87,
+                                edgecolor="none", pad=0.7), zorder=8, clip_on=True)
             ax.set_title(f"{label} · {scale} · {n} sites", loc="left", fontsize=9)
     fig.suptitle(record["name"], fontsize=14, fontweight="bold")
     fig.legend(handles=handles, loc="lower center", ncol=len(handles), frameon=False, fontsize=8)
@@ -72,9 +92,9 @@ def render(record, work, out, candidate):
     plt.close(fig)
 
 
-def booklet(records, maps, path):
+def booklet(records, maps, path, title="Wrapped angular source continuation across eruptions"):
     """Bind the exact reviewed PNG plates, one case per page, at their native resolution."""
-    with PdfPages(path, metadata={"Title": "Wrapped angular source continuation across eruptions"}) as pdf:
+    with PdfPages(path, metadata={"Title": title}) as pdf:
         for record in sorted(records, key=lambda r: r["slug"]):
             raster = plt.imread(maps / f"{record['slug']}.png")
             height, width = raster.shape[:2]

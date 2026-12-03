@@ -1,5 +1,7 @@
 # Minoan
 
+The all-bearing wrapped study evaluates this survey at proximal, intermediate and distal scales. [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/minoan.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+
 [Principal input maps and numbered detail plates](observations/README.md)
 
 The five reconstructions use the same 101 accepted fallout localities. Field reports give 92 measured thicknesses, 9 lower limits, 0 upper limits and 0 two-sided ranges. Each lower limit enters the fit as a point at its reported value, including the 4 beyond 25 km. Upper limits and ranges retain their respective one-sided and two-sided probabilities. [Source audit](../../data/audits/Minoan/README.md) · [Reported table](../../data/eruptions/Minoan_tephra.csv) · [Fitting table](../../data/eruptions/Minoan_tephra_minimum_fit.csv)

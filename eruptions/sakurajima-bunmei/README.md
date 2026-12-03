@@ -1,5 +1,7 @@
 # Sakurajima Bunmei (1471–1476), P3 airfall
 
+The 128 cm contour rounds the northeastern and southwestern sides of the historical vent area. [128 cm boundary transects](../../comparisons/wrapped-angular-covariance/crosswind/sakurajima-128.csv) [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/sakurajima-bunmei.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+
 The VEI 4 Bunmei eruption opened flank vents on Sakurajima. The P3 pumice-fall sections extend northeast onto Kyushu. The 113 observations include 104 measurements, one reported minimum, five ranges and three upper limits. The incomplete 250 cm section enters at its reported minimum. Northern proximal deposits locally include density-current interbeds, and the northern Kagoshima Bay core supplies a single 8 cm marine thickness.
 
 [Source audit](../../data/audits/Sakurajima-historical/README.md) · [Observation atlas](observations/README.md) · [Candidate-model comparison](../../comparisons/wrapped-angular-covariance/historical-sakurajima.md)

@@ -69,14 +69,16 @@ def test_field_registers_and_marker_positions():
 
 
 def test_previous_maps_resolve_to_original_inputs():
-    from benchmarks.publication import released_edition, reported_edition
+    from benchmarks.publication import reported_edition, result_home
+    from benchmarks.wrapped_angular.source_continuation import study_record
     from src.empirical_isopach.core.catalog import dataset_record
-    for case, count in ((CI, 128), (LST, 136)):
-        current = dataset_record(resolve_dataset(case))
-        earlier = released_edition(current)
-        source = reported_edition(current)
-        assert current["published_methods"] == []
-        assert len(earlier["published_methods"]) == 3 and not earlier["previous_inputs"]
-        assert source["file"] == earlier["reported_file"]
+    for slug, count in ((CI, 128), (LST, 136)):
+        current = dataset_record(resolve_dataset(slug))
+        earlier = study_record(current)
+        source = reported_edition(earlier)
+        assert current["published_methods"] == ["stacked", "spline", "wrapped-angular-covariance"]
+        assert earlier["published_methods"] == ["wrapped-angular-covariance"]
+        assert result_home(current) != result_home(earlier)
+        assert not earlier["previous_inputs"] and source["file"] == earlier["reported_file"]
         assert len(audited_data(earlier["path"])[0].xy) == count
         assert len(audited_data(source["path"])[0].xy) == count

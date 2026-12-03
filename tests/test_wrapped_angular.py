@@ -81,7 +81,7 @@ def test_event_likelihoods_and_positive_tail_inverse():
     )
 
 
-@pytest.mark.parametrize("continuation", ["original", "upwind-continuation"])
+@pytest.mark.parametrize("continuation", ["original", "upwind-continuation", "crosswind-scales", "crosswind-polar"])
 def test_four_kind_identity_draws_and_integral(tmp_path, continuation):
     d = four_kinds()
     second = replace(d, reported_minimum=np.zeros(len(d.xy), bool))

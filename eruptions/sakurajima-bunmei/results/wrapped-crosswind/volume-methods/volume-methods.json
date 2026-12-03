@@ -1,0 +1,198 @@
+{
+  "protocol": "wrapped-regional-thickness-area-v1",
+  "algorithm_sha256": "f435834132fcc74359f216c35581eb965290322a8c8731bdc936695aad4331ac",
+  "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+  "native_manifest_sha256": "05c1c85e2fbf5de417ce0da3be557431efcbbbecfaced1447c4b60603f6c74b2",
+  "native_median_grid_sha256": "076db2a2208547069066ae4aa4e2b989161acd5b7a127d49e779a895a019baaf",
+  "source": {
+    "event": "Sakurajima Bunmei (1471\u20131476), P3 airfall",
+    "target_phase": "Historical Plinian airfall",
+    "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html GSJ historical eruption account locates the Plinian episode on the NE and SW flanks (https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html). Include the four event-assigned GSJ representative vent points in the broad geographic envelope.",
+    "basis": "event-envelope",
+    "vent_lonlat": [
+      130.6588888888889,
+      31.577222222222222
+    ],
+    "input_sha256": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+    "source_sha256": "da953c5d55264d3b9e76850f8a5712d7b31a6a5eb0b44c40fbf663727c0890f4",
+    "centroid_km": [
+      -0.3246471040251489,
+      0.5360783461870902
+    ],
+    "covariance_km2": [
+      [
+        0.9779073437515866,
+        1.121983271207944
+      ],
+      [
+        1.121983271207944,
+        1.351307916276821
+      ]
+    ],
+    "area_km2": null,
+    "slug": "sakurajima-bunmei",
+    "source_role": "outlet-locations",
+    "mapped_area_km2": 2.7983528778227553
+  },
+  "source_state": "unresolved",
+  "source_counts": {
+    "1.0": 0,
+    "1.5": 0,
+    "2.0": 0,
+    "3.0": 0
+  },
+  "source_local_rows": [],
+  "whole_earth_area_km2": 510065621.7240883,
+  "direct_km3": 0.5957520528668226,
+  "regional_km3": 0.5957520528668226,
+  "local_excess_km3": 0.0,
+  "coarse_local_excess_km3": 0.0,
+  "principal_screen": "survey-majority",
+  "fits": {
+    "survey-majority": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.18965961166048487,
+        "2": 0.08283671705920148,
+        "3": 0.0613003187158813,
+        "4": 0.04186168668223241
+      },
+      "identifiable_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            4.584710409081513,
+            6.890026134834759,
+            9.961966806833853,
+            15.436224733392352
+          ],
+          "log_thickness": [
+            5.1914218698519345,
+            4.588776000109879,
+            4.032712030788494,
+            3.3731094439748612
+          ],
+          "rates": [
+            0.2614157631467788,
+            0.18101390251118432,
+            0.12049168958838309,
+            0.08518918101379494
+          ],
+          "counts": [
+            4,
+            3,
+            4,
+            4
+          ]
+        },
+        "power law": {
+          "reference": 10.36218635406068,
+          "log_thickness": 3.9855962882196865,
+          "exponent": 1.5169063165090906
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 10.36218635406068,
+          "log_thickness": 4.000056623091463,
+          "rate": 0.17681949698258154,
+          "shape": 0.6642880844098288,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    },
+    "site-brackets-only": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.3534420037520443,
+        "2": 0.16621269763914195,
+        "3": 0.11252224021124323,
+        "4": 0.09149321568904718,
+        "5": 0.07580379226655921,
+        "6": 0.06587020571543555,
+        "7": 0.05682196395999056
+      },
+      "identifiable_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            4.584710409081513,
+            6.259625950749308,
+            8.744651411896415,
+            12.323839220048859,
+            17.592428073648264,
+            26.04089794146226,
+            37.49497239104096
+          ],
+          "log_thickness": [
+            5.196443510630506,
+            4.739010216345927,
+            4.231832387828296,
+            3.7233275630261806,
+            3.1718787247789595,
+            2.5036386215755084,
+            1.8121542279087648
+          ],
+          "rates": [
+            0.2731082749576079,
+            0.20409361451110197,
+            0.14207268577633067,
+            0.10466727497069364,
+            0.07909599177825505,
+            0.060370167551353535,
+            0.04746174257839553
+          ],
+          "counts": [
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4
+          ]
+        },
+        "power law": {
+          "reference": 16.486930444862317,
+          "log_thickness": 3.205805710089748,
+          "exponent": 1.6433750878697446
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 16.486930444862317,
+          "log_thickness": 3.2877062062703404,
+          "rate": 0.3940889181348504,
+          "shape": 0.7699473886227761,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "contour-selection.csv": "8557783744353fc57e98359ea264ab05fdf97f4144f86d57d5e17f45a5afd91d",
+    "profiles.csv": "d6f4646ebbcdc13ae01eb6c7abe157e080a9f0842695f2a8983ddfd9904e6f95",
+    "source-stations.csv": "96704fafeb1a7dabd20c6cf01258b4e63c73bf4d9025b34e44e121d495d7dbd2",
+    "thickness-area.png": "faa2294d8674ab934d4b6db00a554cbe8591dd08f27815d573fb0a6945e8f451",
+    "volume-methods.csv": "304fbd66fa04951a99d06edb0198e43ff2773a3342ef887cd62923421d5b14cf"
+  }
+}

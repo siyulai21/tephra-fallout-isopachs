@@ -83,3 +83,5 @@ tephra-isopachs global sakurajima-anei --geometry wrapped-angular-covariance --w
 tephra-isopachs global "$study/inputs/YTT_second_review_minimum_fit.csv" --geometry wrapped-angular-covariance --wrapped-continuation upwind-continuation --output "$work/ytt-native"
 python -m benchmarks.wrapped_angular.continuation_sections sakurajima-anei --label revised --posterior "$work/anei-native/posterior.npz" --output "$work/anei-sections.csv"
 ```
+
+The [all-bearing continuation study](../../comparisons/wrapped-angular-covariance/crosswind/README.md) includes the An-ei meridian test, all thirteen paired survey fields, the current European and YTT peer deletions and both European archive omission tests. Rebuild its geographic scores with `python -m benchmarks.wrapped_angular.crosswind_evaluation` and replay the deposited records with `python -m benchmarks.wrapped_angular.verify_crosswind`.

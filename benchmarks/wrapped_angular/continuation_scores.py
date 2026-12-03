@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from benchmarks.publication import result_home
-from benchmarks.wrapped_angular.source_continuation import STUDY, study_input
+from benchmarks.wrapped_angular.source_continuation import STUDY, study_input, study_record
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.models.wrapped_angular.validation import partitions
@@ -125,7 +125,8 @@ def peer_scores(record, events, input_hash, expected):
 def summarise(work, out, candidate):
     out.mkdir(parents=True, exist_ok=True)
     results, published, receipts, observations, peer_events = [], [], [], [], []
-    for record in datasets():
+    for current in datasets():
+        record = study_record(current)
         slug = record["slug"]
         path = study_input(record)
         data, meta = audited_data(path)

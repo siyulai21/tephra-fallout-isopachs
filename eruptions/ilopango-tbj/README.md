@@ -1,5 +1,7 @@
 # Ilopango TBJ (total primary airfall)
 
+The all-bearing wrapped study evaluates this survey at proximal, intermediate and distal scales. [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/ilopango-tbj.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+
 [Principal input maps and numbered detail plates](observations/README.md)
 
 The principal input contains **168 localities** with 65 measured thicknesses, 84 reported minima, five upper limits and 14 thickness ranges. Petapilla 2 now uses McNeil’s field position for the pond, 5.19 km northwest of the workbook position, for the same 0.35 cm TBJ bed. The fitting table uses each lower-only minimum as a point and preserves the upper limits and ranges. [Petapilla field audit](../../data/audits/Ilopango-TBJ/petapilla/README.md) · [Reported table](../../data/eruptions/Ilopango_TBJ_petapilla.csv) · [Fitting table](../../data/eruptions/Ilopango_TBJ_petapilla_minimum_fit.csv)

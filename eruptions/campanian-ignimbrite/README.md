@@ -2,7 +2,7 @@
 
 The VEI 7 Campanian Ignimbrite eruption at Campi Flegrei about 39,900 years ago produced both Plinian and co-ignimbrite fallout. This case combines their airborne deposits across Italy, the Mediterranean and eastern Europe. The second review accepts 194 observations at 192 positions. [Source audit](../../data/audits/Campanian-Ignimbrite/second-review/README.md) · [Reported evidence](../../data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_second_review_fit.csv)
 
-**The second review updates the input and observation maps only.** All model maps, integrals and scores below still use the [128-row prior input](../../data/eruptions/Campanian_Ignimbrite_fit.csv) at [revision de84842](https://github.com/siyulai21/tephra-fallout-isopachs/tree/de84842fbcd3ba473407c97f0c151c9409557097/eruptions/campanian-ignimbrite). Its SHA-256 is `81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f`. No method has been refitted to this edition.
+The audited 194-row edition now has two regional refits, a whole-Earth wrapped fit and same-edition geographic deletions for the directional, spherical-mixture and nested methods. [Matched geographic results](../../comparisons/wrapped-angular-covariance/crosswind/README.md) · [Regional fits](results/second-review-2026-12-02/README.md)
 
 ![Campanian Ignimbrite primary airfall observations](observations/overview.png)
 
@@ -14,7 +14,9 @@ Each estimate integrates the median thickness on its map. The conditional range 
 
 | Method | Integration area | Median map (km³) | Q25–Q75 thickness maps (km³) | Held-out score ↓ | 95% predictive coverage |
 |---|---|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | whole Earth | **441** | 327–628 | 3.754 | 70.2% |
+| GP ensemble | observation hull | **222** | 175–282 | 2.122 | 86.7% |
+| Cubic spline | observation hull | **260** | 233–290 | 2.076 | 91.5% |
+| [Wrapped angular covariance](results/second-review-2026-12-02/wrapped-angular-covariance/README.md) | whole Earth | **473** | 323–743 | 2.316 | 78.7% |
 
 Lower scores indicate better geographic prediction. Coverage counts held-out measurements and reported minima fitted as points. A dagger marks a fit, integration or validation warning.
 
@@ -22,10 +24,23 @@ Lower scores indicate better geographic prediction. Coverage counts held-out mea
 
 Each full map follows the thickest power-of-two contour enclosing at least 95% of the fitted locations, with a 1 cm minimum. The title gives the actual count, including when that minimum prevents 95% coverage. Global volumes include the thinner tail. The innermost line is the thickest doubling level enclosing an accepted location. The near-vent window expands from the proximal sites until eligible contours are visible. The curve sums all patches at each displayed thickness.
 
-![Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall · Wrapped angular covariance. Full deposit, near-vent detail and thickness versus square root of area.](results/wrapped-angular-covariance/deposit.png)
+![Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall · Wrapped angular covariance. Full deposit, near-vent detail and thickness versus square root of area.](results/second-review-2026-12-02/wrapped-angular-covariance/deposit.png)
 
+## Inside the observation hull
 
-## Field interpretation
+![Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall · GP ensemble and cubic spline on a common scale and the full observation hull](results/second-review-2026-12-02/isopachs.png)
+
+The GP and spline integrate over the dashed hull. Gaps inside it can still be poorly constrained. [Regional fits and numerical checks](results/second-review-2026-12-02/README.md)
+
+## Field constraints and distal volume
+
+4 sections constrain a local excess inside the caldera neighborhood. The regional fit uses the other 190 rows. Black Sea core BSC_721 records a 0.1 cm visible bed. The fitted preserved-bed median is 0.51 cm. With the core withheld it is 3.76 cm, and the probability of a bed below 0.1 cm is 0.0068%. The model overpredicts deposition there. The power law assigns 22,264 km³ beyond its outer fitted contour. Its very slow decay makes the volume sensitive to the final cutoff. [Omission predictions](../../comparisons/wrapped-angular-covariance/crosswind/campanian-ignimbrite-audit-deletions.csv) · [Contour support](results/second-review-2026-12-02/wrapped-angular-covariance/support.json.gz)
+
+[Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/campanian-ignimbrite.png) · [Fit and held-out predictions](results/second-review-2026-12-02/wrapped-angular-covariance/README.md) · [Four volume estimates](results/second-review-2026-12-02/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Thickness–area plot](results/second-review-2026-12-02/wrapped-angular-covariance/volume-methods/thickness-area.png)
+
+## Earlier 128-row fit
+
+These results describe the preceding fitting edition in [revision acb0d3c](https://github.com/siyulai21/tephra-fallout-isopachs/tree/acb0d3c169660d750a4da2ca7690778bbdd26b75/eruptions/campanian-ignimbrite).
 
 San Martino and Trefola condition the near-source component within the caldera-based envelope. The plume that lofted co-ignimbrite ash also drew material from currents beyond the caldera, and distal continuation has sparse control to the west and northwest. [Native fit and median map](results/wrapped-angular-covariance/README.md) · [Source dimensions and phase assumption](../../data/audits/Campanian-Ignimbrite/wrapped-source.geojson)
 

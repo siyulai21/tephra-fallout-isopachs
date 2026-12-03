@@ -1,0 +1,127 @@
+{
+  "protocol": "regional-thickness-band-v1",
+  "domain": "observation hull",
+  "input_sha256": "419badf0558abe464dc36855f4f1e28ab0129ed5e9243e5137b2ac32acaaf54b",
+  "regional_report_sha256": "fa7d9332a275e3b890349c499de3c8d178906260b35d257002587e0a2dcbaebf",
+  "methods": {
+    "stacked": {
+      "definition": "Integral of each pointwise latent-thickness quantile on the median-map domain",
+      "probabilities": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "volumes_km3": [
+        175.37873648560839,
+        221.82163649584598,
+        282.4700503908544
+      ],
+      "tolerance": 0.001,
+      "refinement": [
+        {
+          "order": 8,
+          "km3": [
+            174.9558279764407,
+            221.36041093858856,
+            281.9673902897102
+          ],
+          "relative_change": null
+        },
+        {
+          "order": 12,
+          "km3": [
+            175.25786201300446,
+            221.68810009141953,
+            282.3227033491379
+          ],
+          "relative_change": [
+            0.001726344529685564,
+            0.0014803421779059356,
+            0.0012601211050067285
+          ]
+        },
+        {
+          "order": 20,
+          "km3": [
+            175.3546218822211,
+            221.7948421063894,
+            282.440287219217
+          ],
+          "relative_change": [
+            0.0005521000205368498,
+            0.0004814963677610695,
+            0.00041648747580058654
+          ]
+        },
+        {
+          "order": 32,
+          "km3": [
+            175.37873648560839,
+            221.82163649584598,
+            282.4700503908544
+          ],
+          "relative_change": [
+            0.00013751906353220988,
+            0.00012080709002115775,
+            0.00010537863394222136
+          ]
+        }
+      ],
+      "passed": true,
+      "median_map_volume_km3": 221.82163649584598
+    },
+    "spline": {
+      "definition": "Integral of each pointwise latent-thickness quantile on the median-map domain",
+      "probabilities": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "volumes_km3": [
+        233.0158448829395,
+        259.7511330032273,
+        289.8251642620984
+      ],
+      "tolerance": 0.001,
+      "refinement": [
+        {
+          "order": 8,
+          "km3": [
+            233.01584481627447,
+            259.7511330032283,
+            289.82516432875997
+          ],
+          "relative_change": null
+        },
+        {
+          "order": 12,
+          "km3": [
+            233.01584488420028,
+            259.7511330032283,
+            289.82516426083805
+          ],
+          "relative_change": [
+            2.915072627729387e-10,
+            0.0,
+            2.3435475782207504e-10
+          ]
+        },
+        {
+          "order": 20,
+          "km3": [
+            233.0158448829395,
+            259.7511330032273,
+            289.8251642620984
+          ],
+          "relative_change": [
+            5.410782932813163e-12,
+            3.774758283725532e-15,
+            4.348521542851813e-12
+          ]
+        }
+      ],
+      "passed": true,
+      "median_map_volume_km3": 259.7511330032273
+    }
+  }
+}

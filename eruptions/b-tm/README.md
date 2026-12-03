@@ -1,5 +1,7 @@
 # 946 CE Millennium Eruption (B-Tm)
 
+The all-bearing wrapped study evaluates this survey at proximal, intermediate and distal scales. [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/b-tm.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+
 [Principal input maps and numbered detail plates](observations/README.md)
 
 The current principal dataset contains **150 localities** for total fallout from both phases. It includes the widespread upper fallout that Sun et al. (2017) originally assigned to later eruptions. The source classifications are 75 measurements, 34 lower-only bounds, 28 intervals and 13 upper bounds. The fitting input uses every reported minimum as a point, and preserves paired interval endpoints and upper censoring. [Second field audit](../../data/audits/B-Tm/two-phase/README.md) · [Reported observations](../../data/eruptions/B-Tm_two_phase.csv) · [Fitting input](../../data/eruptions/B-Tm_two_phase_minimum_fit.csv)

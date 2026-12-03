@@ -1,5 +1,7 @@
 # Younger Toba Tuff (YTT) fallout reconstruction
 
+The all-bearing wrapped study evaluates this survey at proximal, intermediate and distal scales. [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/ytt.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+
 The November 2026 field audit accepts **109 observations** from 257 reviewed site, sample and comparator records. The geological input contains 71 measured or reconstructed thicknesses, three preserved minima, 16 finite ranges and 19 conditional upper bounds. The fitting file uses 74 points, 16 intervals and 19 upper-censored readings. The numbered observation maps show the revised input. [Observation maps and site index](observations/README.md) · [Reported input](../../data/eruptions/YTT_second_review.csv) · [Fitting input](../../data/eruptions/YTT_second_review_minimum_fit.csv) · [Field audit](../../data/audits/YTT/second-review/README.md)
 
 The new input includes at least 250 cm of fall at Haranggaol, new southern marine cores and site-specific archive bounds. The due-north sector still has no quantitative locality. The input audit gives the geographic effects of omitting or weakening the more conditional readings. [Field ledger](../../data/audits/YTT/second-review/sites.csv) · [Geographic coverage](../../data/audits/YTT/second-review/sensitivity-coverage.csv)

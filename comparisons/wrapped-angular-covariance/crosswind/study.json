@@ -1,0 +1,68 @@
+{
+  "candidate": "crosswind-polar",
+  "section_label": "All-bearing continuation",
+  "native_cases": [
+    "aso-4",
+    "b-tm",
+    "campanian-ignimbrite",
+    "ilopango-tbj",
+    "laacher-see",
+    "mazama",
+    "minoan",
+    "pinatubo-1991-layer-c",
+    "sakurajima-anei",
+    "sakurajima-bunmei",
+    "sakurajima-satsuma",
+    "tambora",
+    "ytt"
+  ],
+  "current_audits": "ebd5dd13128f67dbec5b852d226a8e69efb05461",
+  "previous": "acb0d3c169660d750a4da2ca7690778bbdd26b75",
+  "workers": {
+    "european_geography": {
+      "commit": "d96aec8909c88035e862931d4a55d0440d2d9fc8",
+      "run": 46993820498
+    },
+    "ytt_and_campanian_retry": {
+      "commit": "90ef0a196ad14164272eb3db55bf9b1b4cfae11d",
+      "run": 46995170453
+    },
+    "matched_fields": {
+      "commit": "d3287c144f2d5925d0df7130409553ecee1182f7",
+      "run": 46995667256
+    },
+    "native_packets": {
+      "commit": "e50c4f916ef6a4acaed483ff1ebabb4c8d77ea29",
+      "run": 46996089210
+    },
+    "remaining_volumes": {
+      "commit": "16cbea362cee6d16d57410cfc29fb2e115d1ebf4",
+      "run": 47000714596
+    },
+    "polar_fields": {
+      "commit": "f572d0c3062c02b95da08db4c4e50fe39921bf30",
+      "run": 47001225544
+    }
+  },
+  "inputs": {
+    "mazama": "56c32a5cd1e8324822a28c388d7bdb219a3ccaf4cc24b71436cc3c37fe657586",
+    "tambora": "76a07a260bdc4b6430b5c0034075a3be91f7c7f762f6d1f46d985fc9ae7883cf",
+    "aso-4": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea",
+    "b-tm": "ae2ea833991bb36d030b8110667cc4ff2c2febec8c83b55e1e2b5af93e4ffacf",
+    "ytt": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
+    "minoan": "df65ec634a0edac60510853a5ca3f9e0fe9a3a35820714210874744413709bd1",
+    "ilopango-tbj": "1d3b95d5ac6fcb1551754c25519674ec4aa4eded572b03fbacda22d688f56356",
+    "sakurajima-satsuma": "05995867ad4e2cc3478724eda7120afa776ad728e9a04e68c03ef7cc9456a293",
+    "pinatubo-1991-layer-c": "f2726bad82f67bfc76cb74c83e6fa2499b36d9a25cfcc04e7cb9626a1d292aed",
+    "sakurajima-bunmei": "1316b4c7d38c1d05722a76aefe67b3e43dcc5a42882ae4283ad1ba9d9b31b820",
+    "sakurajima-anei": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+    "laacher-see": "70f22d9e64eaedb9073c98888842c2ffe3935e58ec5bf512ba4c9fceeb3fff73",
+    "campanian-ignimbrite": "419badf0558abe464dc36855f4f1e28ab0129ed5e9243e5137b2ac32acaaf54b"
+  },
+  "development_cases": [
+    "sakurajima-anei",
+    "b-tm"
+  ],
+  "engine_sha256": "fd672e61724c3f0b033191a6f31b1f80e6b0b0c1c91e1d42837275bfe89ee68a",
+  "regional_controls": "regional-receipts.zip"
+}
