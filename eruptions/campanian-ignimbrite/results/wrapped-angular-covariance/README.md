@@ -2,11 +2,11 @@
 
 **Eruption age** 39.85 ± 0.14 ka · **Mapped fallout** Plinian and co-ignimbrite airfall (Y-5). [Dating reference](https://doi.org/10.1038/srep45940)
 
-The whole-Earth median thickness map integrates to **473 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **323–743 km³**. Coherent whole-deposit draws give a conditional 95% interval of **355–1.74e+03 km³**.
+The whole-Earth median thickness map integrates to **428 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **302–640 km³**. Coherent whole-deposit draws give a conditional 95% interval of **343–1.22e+03 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 192 of 194 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 193 of 195 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 
@@ -18,6 +18,6 @@ Solid isopachs show the fitted median. Circles show point thicknesses, including
 
 ## Geographic validation
 
-The equal-block geographic negative log score is 2.316. The 95% preserved-bed interval covers 78.7% of held-out point records.
+The equal-block geographic negative log score is 2.382. The 95% preserved-bed interval covers 67.6% of held-out point records.
 
 [Fit and numerical checks](report.json) · [Held-out predictions](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Archive predictions](archive-probes.json) · [Artifact checksums](artifacts.json)

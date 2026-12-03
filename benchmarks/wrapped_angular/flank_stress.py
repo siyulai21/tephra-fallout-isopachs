@@ -10,11 +10,10 @@ import pandas as pd
 
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import resolve_dataset
 from src.empirical_isopach.models.wrapped_angular import geometry
 from src.empirical_isopach.models.wrapped_angular.fitting import fit, source_for
 from src.empirical_isopach.models.wrapped_angular.validation import partitions
-from .flank import CASE, HERE, LANDMARKS, RELEASED
+from .flank import HERE, LANDMARKS, RELEASED, STUDY_INPUT
 
 NATIVE_HEAT = geometry.heat_weights
 NATIVE_MEAN = geometry.transported_mean
@@ -80,7 +79,7 @@ def specification(rule):
 
 
 def compare(rule):
-    path = resolve_dataset(CASE)
+    path = STUDY_INPUT
     data, meta = audited_data(path)
     lat = meta["vent_lonlat"][1]
     source = source_for(meta, data)

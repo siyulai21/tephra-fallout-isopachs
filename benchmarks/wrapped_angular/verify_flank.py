@@ -1,4 +1,4 @@
-"""Replay the retained Campanian alternative and the paired comparison against all current inputs."""
+"""Replay the two-reach comparison on its original thirteen surveyed inputs."""
 
 import json
 from pathlib import Path
@@ -7,7 +7,6 @@ import numpy as np
 import pandas as pd
 
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import datasets, resolve_dataset
 from src.empirical_isopach.models.wrapped_angular.geometry import TWO_REACH
 from src.empirical_isopach.models.wrapped_angular.packet import protocol
 from src.empirical_isopach.models.wrapped_angular.report import (
@@ -17,7 +16,7 @@ from src.empirical_isopach.models.wrapped_angular.report import (
 )
 from src.empirical_isopach.thickness_area.estimates import verified_estimates
 from src.empirical_isopach.visualization.deposit_field import open_field, read_grid
-from .flank import CASE, HERE, RELEASED
+from .flank import CASE, HERE, RELEASED, STUDY_INPUT, reference_folder, study_records
 from .flank_maps import sector_metrics
 from .flank_validation import campanian_components
 
@@ -63,7 +62,7 @@ def verify_transport_evidence(native, events, evidence, scores):
 
 def verify():
     folder = Path("eruptions", CASE, "results/wrapped-two-reach")
-    data, meta = audited_data(resolve_dataset(CASE))
+    data, meta = audited_data(STUDY_INPUT)
     identity = json.loads((folder / "artifacts.json").read_text())["identity"]
     assert identity["protocol"] == protocol(TWO_REACH) and identity["continuation"] == TWO_REACH
     assert meta["input_sha256"] == identity["input_sha256"] and verified_release(folder, identity)
@@ -94,7 +93,7 @@ def verify():
     components = pd.read_csv(HERE / "campanian-transport-components.csv")
     for mode, base in [
         (TWO_REACH, folder),
-        (RELEASED, folder.parent / "wrapped-angular-covariance"),
+        (RELEASED, reference_folder(CASE)),
     ]:
         grid = read_grid(base / "median-grid.npz")
         pd.testing.assert_frame_equal(
@@ -111,10 +110,10 @@ def verify():
         ["eruption", "design", "fold", "method"]
     )
     receipts = json.loads((HERE / "survey-receipts.json").read_text())
-    registry = {r["slug"]: r for r in datasets()}
+    registry = {r["slug"]: r for r in study_records()}
     assert set(receipts) == set(registry) == set(paired.eruption)
     for slug, group in paired.groupby("eruption"):
-        native = Path("eruptions", slug, "results/wrapped-angular-covariance")
+        native = reference_folder(slug)
         assert digest(native / "artifacts.json") == receipts[slug][RELEASED]["manifest_sha256"]
         accepted = digest(registry[slug]["path"])
         assert {v["input_sha256"] for v in receipts[slug].values()} == {accepted}

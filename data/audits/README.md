@@ -19,4 +19,4 @@ Source locations reflect their acquisition history: the supplied YTT workbook re
 
 The [Bunmei and An-ei audit](Sakurajima-historical/README.md) reconciles historical Sakurajima field stations, excavation records, logged outcrops, a marine core and documentary observations.
 
-The [Laacher See review](Laacher-See/second-review/README.md) traces 649 records to 149 accepted observations. The [Campanian Ignimbrite review](Campanian-Ignimbrite/second-review/README.md) reconciles 236 records and accepts 194 observations, including a measured Black Sea bed. Both accepted editions have wrapped results in the eruption catalogue.
+The [Laacher See review](Laacher-See/second-review/README.md) traces 649 records to 149 accepted observations. The [Campanian Ignimbrite northern-flank review](Campanian-Ignimbrite/northern-flank/README.md) traces the central Adriatic core and the Figure 1 localities. Its 244 locality decisions yield 195 fitted observations, including the Black Sea bed and the PRAD1-2 upper limit. Both accepted editions have wrapped results in the eruption catalogue.

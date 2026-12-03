@@ -7,10 +7,13 @@ from src.empirical_isopach.core.catalog import resolve_dataset
 
 def test_raw_sources_reproduce_every_registered_row():
     for slug in CASES:
-        for path, expected in (build(slug) | build(slug, revised=True)).items():
+        editions = build(slug) | build(slug, revised=True)
+        if slug == CI:
+            editions.update(build(slug, revised=True, northern=True))
+        for path, expected in editions.items():
             assert (ROOT / path).read_bytes() == expected
         observations, _ = audited_data(resolve_dataset(slug))
-        assert len(observations.xy) == {LST: 149, CI: 194}[slug]
+        assert len(observations.xy) == {LST: 149, CI: 195}[slug]
 
 
 def test_core_contacts_components_and_table_overlap():
@@ -22,7 +25,13 @@ def test_core_contacts_components_and_table_overlap():
     assert campanian["T1-LGdM"]["Thickness"] == "29.5" and "S2-Italia41" not in campanian
     assert campanian["S16-TRF"]["Reported_lower_limit_cm"] == "885"
     assert (campanian["S2-Russia17"]["Lower_cm"], campanian["S2-Russia17"]["Upper_cm"]) == ("1", "2")
-    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 192
+    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 193
+    core = campanian["PRAD-1653"]
+    profile = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/northern-flank/prad-profile.csv")
+    width = sum(int(bin_["bin_width_cm"]) for bin_ in profile if bin_["role"] != "background")
+    assert core["Kind"] == "upper_limit" and core["Thickness"] == ""
+    assert float(core["Limit_cm"]) == width == 20
+    assert not {"FUC-S6-T9B", "FUC-TF5a", "DSDDP-5017-1A", "RF93-77-372"} & campanian.keys()
 
     assert campanian["BSC_721"]["Thickness"] == "0.1" and "M72-24-GC3" not in campanian
     assert rows["LST-254"]["Thickness"] == rows["LST-254"]["Reported_lower_limit_cm"] == "35"
@@ -73,11 +82,19 @@ def test_previous_fitting_and_source_editions_remain_available():
 
     from src.empirical_isopach.core.catalog import dataset_record
 
-    for case, count in ((CI, 128), (LST, 136)):
+    for case, counts in ((CI, (128, 194)), (LST, (136,))):
         current = dataset_record(resolve_dataset(case))
-        earlier, = [entry for entry in current["previous_inputs"] if entry.get("reported_file")]
-        for path in (earlier["file"], earlier["reported_file"]):
-            edition = resolve_dataset(ROOT / "data" / path)
-            assert len(audited_data(edition)[0].xy) == count
-        fitting = ROOT / "data" / earlier["file"]
-        assert sha256(fitting.read_bytes()).hexdigest() == earlier["sha256"]
+        editions = [entry for entry in current["previous_inputs"] if entry.get("reported_file")]
+        for earlier, count in zip(editions, counts, strict=True):
+            for path in (earlier["file"], earlier["reported_file"]):
+                edition = resolve_dataset(ROOT / "data" / path)
+                assert dataset_record(edition)["audit"] == earlier["audit"]
+                assert len(audited_data(edition)[0].xy) == count
+            fitting = ROOT / "data" / earlier["file"]
+            assert sha256(fitting.read_bytes()).hexdigest() == earlier["sha256"]
+
+
+def test_campanian_preservation_sensitivity_uses_matched_geographic_holdouts():
+    from benchmarks.wrapped_angular.northern_evidence import verify
+
+    verify()

@@ -13,7 +13,6 @@ import pandas as pd
 
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.visualization.deposit_field import PolarField, read_grid
 from src.empirical_isopach.visualization.deposit_maps import (
@@ -25,7 +24,7 @@ from src.empirical_isopach.visualization.deposit_maps import (
 )
 from src.empirical_isopach.visualization.relief import COPERNICUS_CREDIT
 from src.empirical_isopach.visualization.style import case_subtitle
-from .flank import CASE, HERE, RELEASED
+from .flank import CASE, HERE, RELEASED, reference_folder, study_records
 
 INK = "#183c46"
 RELEASE_INK = "#805273"
@@ -110,7 +109,7 @@ def archive_marks(ax, meta):
 
 
 def campanian(grids, output):
-    record = next(d for d in datasets() if d["slug"] == CASE)
+    record = next(d for d in study_records() if d["slug"] == CASE)
     old = Path("data/eruptions/Campanian_Ignimbrite_fit.csv")
     plt.rcParams["font.size"] = 9
     panels = [
@@ -245,13 +244,13 @@ def proximal_detail(packets, output):
     fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.8))
     resolutions = set()
     for ax, (slug, cm, half) in zip(axes, cases, strict=True):
-        record = next(r for r in datasets() if r["slug"] == slug)
+        record = next(r for r in study_records() if r["slug"] == slug)
         data, meta = audited_data(record["path"])
         bounds = np.array([-half, -half, half, half], dtype=float)
         fields = [
             read_grid(p / "median-grid.npz")
             for p in (
-                Path("eruptions", slug, "results/wrapped-angular-covariance"),
+                reference_folder(slug),
                 packets / f"two-reach-{slug}",
             )
         ]
@@ -287,7 +286,7 @@ if __name__ == "__main__":
     parser.add_argument("--grids", type=Path, help="Five crossed-audit grids written by flank.py")
     parser.add_argument("--packets", type=Path, help="Directory containing two-reach-<slug> packets")
     parser.add_argument("--detail", action="store_true", help="Draw the three source-area contour checks")
-    parser.add_argument("--case", action="append", choices=[d["slug"] for d in datasets()])
+    parser.add_argument("--case", action="append", choices=[d["slug"] for d in study_records()])
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     if args.grids:
@@ -299,14 +298,14 @@ if __name__ == "__main__":
     if args.packets:
         dest = args.output / "atlas"
         dest.mkdir(exist_ok=True)
-        for record in datasets():
+        for record in study_records():
             slug = record["slug"]
             if args.case and slug not in args.case:
                 continue
             folder = args.packets / f"two-reach-{slug}"
             survey_plate(
                 record,
-                Path("eruptions") / slug / "results/wrapped-angular-covariance",
+                reference_folder(slug),
                 folder,
                 dest / f"{slug}.png",
             )

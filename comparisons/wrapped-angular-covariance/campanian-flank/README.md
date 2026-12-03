@@ -1,6 +1,8 @@
 # The northwestern flank of the Campanian Ignimbrite
 
-The field audit explains most of the change from the earlier wrapped map. The revised audit adds real ash beds west and east of Campi Flegrei, but its northern and northwestern sectors have quantitative readings only within 9 km of the vent. On the 194 accepted readings, allowing compact fallout and a wind-transported population to coexist reduces the area above 1 cm in those two sectors by **47%**. The northeastern reach at 1 cm changes by **3%**. Both fits enclose 192 of 194 accepted records at that level. [Two-reach map, predictions and four volumes](../../../eruptions/campanian-ignimbrite/results/wrapped-two-reach/README.md) · [Released fit](../../../eruptions/campanian-ignimbrite/results/wrapped-angular-covariance/README.md)
+This experiment uses the 194-reading Campanian edition. The subsequent field review applies the common catalogue method to 195 readings. [Current evidence and matched maps](../campanian-northern-evidence/README.md)
+
+The field audit explains most of the change from the earlier wrapped map. The revised audit adds real ash beds west and east of Campi Flegrei, but its northern and northwestern sectors have quantitative readings only within 9 km of the vent. On the 194 accepted readings, allowing compact fallout and a wind-transported population to coexist reduces the area above 1 cm in those two sectors by **47%**. The northeastern reach at 1 cm changes by **3%**. Both fits enclose 192 of 194 accepted records at that level. [Two-reach map, predictions and four volumes](../../../eruptions/campanian-ignimbrite/results/wrapped-two-reach/README.md) · [Released fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/75a2b0c875c756cbc102b57f2f63e39a53231abd/eruptions/campanian-ignimbrite/results/wrapped-angular-covariance/README.md)
 
 ![Campanian Ignimbrite at matched scales. The old field has the narrowest northwestern flank. The current audit broadens it and the two-reach fit pulls it partway back.](campanian-flank.png)
 
@@ -109,7 +111,7 @@ All native full-data median maps and geographic fold numerical checks pass for t
 
 On the frozen synthetic surveys, the mean contour-area overlap with known truth increases from 0.778 to 0.813, averaging the two quadratures and four contour levels within each of 14 survey/truth pairs. Conditional volume coverage increases from 9 to 11 pairs. Both narrow eastern fans improve. One multi-lobe replicate worsens in shape, and both methods miss the diffuse distal volume under local-only sampling and the concealed sector in both invisible-sector surveys. Those hidden truths give identical observations. [Two-reach synthetic results](known-volume.csv) · [Released synthetic results](../known-volume.csv)
 
-The comparison uses the thirteen audits and reference packets in the December 2026 catalogue snapshot. The 128-reading input is also present there. The commands below use the repository root and a fresh output directory. The source study uses the archived 128-reading input for the earlier map and the registered input for the revised map. [Frozen catalogue and audits](https://github.com/siyulai21/tephra-fallout-isopachs/tree/271a7f4c305150329b9c609451fbc91e513cadf4) · [Thirteen full fits](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/47071589395) · [Training-fold evidence](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/47077092680)
+The comparison uses the thirteen audits and reference packets in the December 2026 catalogue snapshot. The 128-reading input is also present there. Run the generation commands below at the frozen study revision in a fresh output directory. The verifier also runs in the current checkout using the archived reference files. The source study uses the archived 128-reading input for the earlier map and the registered input for the revised map. [Frozen catalogue and audits](https://github.com/siyulai21/tephra-fallout-isopachs/tree/271a7f4c305150329b9c609451fbc91e513cadf4) · [Thirteen full fits](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/47071589395) · [Training-fold evidence](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/47077092680)
 
 ```sh
 python -m benchmarks.wrapped_angular.verify_flank
@@ -121,7 +123,9 @@ python -m benchmarks.wrapped_angular.flank --output "$out" --grids "$out/grids"
 for folder in eruptions/*/
 do
     slug=$(basename "$folder")
-    tephra-isopachs fit "$slug" --transport two-reach --output "$packets/two-reach-$slug"
+    input="$slug"
+    if [ "$slug" = campanian-ignimbrite ]; then input=data/eruptions/Campanian_Ignimbrite_second_review_fit.csv; fi
+    tephra-isopachs fit "$input" --transport two-reach --output "$packets/two-reach-$slug"
     mkdir -p "$packets/regional-evidence-$slug"
     python -m benchmarks.wrapped_angular.transport_evidence "$slug" --output "$packets/regional-evidence-$slug/evidence.csv"
 done

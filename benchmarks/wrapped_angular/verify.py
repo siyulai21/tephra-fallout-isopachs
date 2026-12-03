@@ -82,6 +82,11 @@ def verify_native(record):
     case_page = (folder.parents[1] / "README.md").read_text(encoding="utf-8")
     assert case_page.startswith(f"# {presentation['title']}\n\n{case_summary(presentation)}\n")
     assert "(observations/README.md)" in case_page
+    for section, image in [("Isopachs at three scales", "deposit.png"),
+                           ("Thickness–√area extrapolations", "volume-methods/thickness-area.png")]:
+        body = case_page.split(f"\n## {section}\n", 1)[1].split("\n## ", 1)[0]
+        first_plate = next(line for line in body.splitlines() if line.startswith("!["))
+        assert first_plate.endswith(f"(results/{folder.name}/{image})"), (record["slug"], section)
     identity = json.loads((folder / "artifacts.json").read_text())["identity"]
     report = json.loads((folder / "report.json").read_text())
     count_fields = ("sites", "measured", "at_reported_minimum", "upper", "interval")

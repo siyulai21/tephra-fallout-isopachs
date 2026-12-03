@@ -1,5 +1,7 @@
 # Campanian Ignimbrite airfall · second field review
 
+The subsequent northern-flank review preserves these 194 observations and adds the PRAD1-2 constraint. [Current audit and field records](../northern-flank/README.md)
+
 **194 accepted observations at 192 positions**, up from 128 at 125. The target is primary Plinian and co-ignimbrite fallout from Campi Flegrei, including the distal Y-5 horizon. The reference age, 39.85 ± 0.14 ka, dates the eruption. A local glass match, a stratigraphic correlation and an independent local age carry different evidential weight. The [age study](https://doi.org/10.1038/srep45940) and the [first audit](../README.md) give the chronology and original compilation.
 
 [Reported evidence](../../../eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting input](../../../eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [236 locality and source decisions](localities.csv) · [Numbered observation atlas](../../../../eruptions/campanian-ignimbrite/observations/README.md) · [Original field maps and marker checks](figures/README.md)

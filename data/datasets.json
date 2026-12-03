@@ -400,11 +400,11 @@
         "target": "Plinian and co-ignimbrite airfall (Y-5)",
         "age_source": "https://doi.org/10.1038/srep45940"
       },
-      "file": "eruptions/Campanian_Ignimbrite_second_review_fit.csv",
-      "audit": "audits/Campanian-Ignimbrite/second-review/provenance.json",
+      "file": "eruptions/Campanian_Ignimbrite_northern_flank_fit.csv",
+      "audit": "audits/Campanian-Ignimbrite/northern-flank/provenance.json",
       "audit_case": "principal",
-      "reported_file": "eruptions/Campanian_Ignimbrite_second_review.csv",
-      "archive_evidence": "audits/Campanian-Ignimbrite/second-review/archive-probes.json",
+      "reported_file": "eruptions/Campanian_Ignimbrite_northern_flank.csv",
+      "archive_evidence": "audits/Campanian-Ignimbrite/northern-flank/archive-probes.json",
       "previous_inputs": [
         {
           "audit": "audits/Campanian-Ignimbrite/provenance.json",
@@ -423,6 +423,25 @@
           "archive_evidence": "audits/Campanian-Ignimbrite/archive-probes.json",
           "sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
           "revision": "de84842fbcd3ba473407c97f0c151c9409557097",
+          "previous_inputs": []
+        },
+        {
+          "file": "eruptions/Campanian_Ignimbrite_second_review.csv",
+          "audit": "audits/Campanian-Ignimbrite/second-review/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Campanian-Ignimbrite/second-review/archive-probes.json",
+          "sha256": "6183f4f1f6f9d3cb692aa437ae56bf8d6db6b7722417b43dd30c5a02284006ad",
+          "revision": "75a2b0c875c756cbc102b57f2f63e39a53231abd",
+          "previous_inputs": []
+        },
+        {
+          "file": "eruptions/Campanian_Ignimbrite_second_review_fit.csv",
+          "audit": "audits/Campanian-Ignimbrite/second-review/provenance.json",
+          "audit_case": "principal",
+          "reported_file": "eruptions/Campanian_Ignimbrite_second_review.csv",
+          "archive_evidence": "audits/Campanian-Ignimbrite/second-review/archive-probes.json",
+          "sha256": "419badf0558abe464dc36855f4f1e28ab0129ed5e9243e5137b2ac32acaaf54b",
+          "revision": "75a2b0c875c756cbc102b57f2f63e39a53231abd",
           "previous_inputs": []
         }
       ]

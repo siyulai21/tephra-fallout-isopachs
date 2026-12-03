@@ -8,7 +8,7 @@ import pandas as pd
 
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import data_directory, resolve_dataset
+from src.empirical_isopach.core.catalog import data_directory, datasets
 from src.empirical_isopach.models.wrapped_angular.fitting import fit, source_for
 from src.empirical_isopach.models.wrapped_angular.geometry import SCALES
 from src.empirical_isopach.models.wrapped_angular.packet import MapView
@@ -29,6 +29,20 @@ LANDMARKS = {
     "Central Baltic": (18.0, 56.0),
 }
 ARCHIVES = ("E24-AU3", "E24-AU4", "E24-DE3", "RESET-RF93-75", "ENG-KET-8022", "BSC_721")
+
+
+STUDY_INPUT = data_directory() / "eruptions/Campanian_Ignimbrite_second_review_fit.csv"
+
+
+def study_records():
+    """Use the 194-reading Campanian audit throughout the original transfer study."""
+    return [{**r, "path": STUDY_INPUT} if r["slug"] == CASE else r for r in datasets()]
+
+
+def reference_folder(slug):
+    if slug == CASE:
+        return HERE / "reference"
+    return Path("eruptions", slug, "results/wrapped-angular-covariance")
 
 
 def experiments(old_ids, ids, groups):
@@ -74,7 +88,7 @@ def attribution(output, grid_dir):
     output.mkdir(parents=True, exist_ok=True)
     grid_dir.mkdir(parents=True, exist_ok=True)
     earlier = data_directory() / "eruptions/Campanian_Ignimbrite_fit.csv"
-    latest = resolve_dataset(CASE)
+    latest = STUDY_INPUT
     ledger = pd.read_csv(Path("data/audits/Campanian-Ignimbrite/second-review/localities.csv")).set_index(
         "id"
     )

@@ -7,12 +7,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.models.wrapped_angular.geometry import Continuation, SHAPES, SOURCE_FRACTIONS
 from src.empirical_isopach.models.wrapped_angular.report import digest, verified_release
 from src.empirical_isopach.visualization.deposit_field import read_grid
-from .flank import CASE, HERE, RELEASED
+from .flank import CASE, HERE, RELEASED, reference_folder, study_records
 
 
 def radial_intervals(field, level):
@@ -89,10 +88,10 @@ def campanian_components(folder, transport):
 
 def compare(packets, output):
     summaries, events, contours, volumes, identities, components = [], [], [], [], {}, []
-    for record in sorted(datasets(), key=lambda r: r["slug"]):
+    for record in sorted(study_records(), key=lambda r: r["slug"]):
         slug = record["slug"]
         folders = [
-            Path("eruptions", slug, "results/wrapped-angular-covariance"),
+            reference_folder(slug),
             packets / f"two-reach-{slug}",
         ]
         fits, maps, folds, tests, receipts = [], [], [], [], []
@@ -192,7 +191,7 @@ def compare(packets, output):
 def compare_evidence(folders, output):
     """Score conditional selection and model averaging using only outer-training evidence."""
     ledgers = []
-    for record in datasets():
+    for record in study_records():
         slug = record["slug"]
         ledger = pd.read_csv(folders / f"regional-evidence-{slug}" / "evidence.csv")
         if set(ledger.eruption) != {slug} or set(ledger.input_sha256) != {digest(record["path"])}:
