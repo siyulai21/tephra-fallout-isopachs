@@ -8,9 +8,9 @@ import numpy as np
 import pandas as pd
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
-from src.empirical_isopach.models.wrapped_angular.packet import FAMILY, PROTOCOL, read
+from src.empirical_isopach.models.wrapped_angular.packet import FAMILY, protocol, read
 from src.empirical_isopach.models.wrapped_angular.validation import partitions
-from src.empirical_isopach.models.wrapped_angular.fitting import source_for
+from src.empirical_isopach.models.wrapped_angular.fitting import source_for, regional_source
 from benchmarks.publication import published_methods, result_home, study_input
 from src.empirical_isopach.models.wrapped_angular.report import engine_sha256, verified_release
 
@@ -18,8 +18,11 @@ ROOT = Path("comparisons/wrapped-angular-covariance")
 
 
 def publication_engines():
-    predecessor = Path(__file__).resolve().parents[2] / "archive/2026-11-28-wrapped-volume-update/report.py"
-    return {engine_sha256(), engine_sha256(original_report=predecessor)}
+    # Signed original engines at the #69 and #77 publication revisions. These
+    # hashes identify historical calculations independently of the current code.
+    return {engine_sha256(),
+            "1107cb4239c1cda825a0913fff08f6575666a0594dca1e836a7654b551ac8fbb",
+            "0489b534adc883bbdb6fc9969de583d61b1abb3dc8b0ab3ec9e153929d256d98"}
 
 
 def verify(record, peers=None):
@@ -30,9 +33,20 @@ def verify(record, peers=None):
         home, manifest["identity"]
     )
     rec = json.loads((home / "report.json").read_text())
-    assert rec["protocol"] == PROTOCOL and rec["input_sha256"] == meta["input_sha256"]
     field = read(home / "posterior.npz", meta)
-    assert rec["source_area"] == source_for(meta, data)
+    mode = field.regional.continuation.mode
+    assert rec["protocol"] == manifest["identity"]["protocol"] == protocol(mode)
+    assert rec["input_sha256"] == meta["input_sha256"]
+    if mode == "original":
+        assert rec["source_area"] == source_for(meta, data)
+    else:
+        assert rec["source_area"] == field.source
+        mapped = regional_source(source_for(meta, data), mode)
+        if mapped and mapped.get("area_km2") and not rec["fit"]["source_rows"]:
+            assert field.source["mapped_area_km2"] == mapped["area_km2"]
+            assert field.source["area_km2"] is None
+        else:
+            assert field.source == mapped
     assert set(rec["fit"]["source_rows"]).isdisjoint(rec["fit"]["exterior_rows"])
     assert sorted(rec["fit"]["source_rows"] + rec["fit"]["exterior_rows"]) == sorted(data.row_ids)
     full = pd.read_csv(home / "measured-sites.csv.gz").set_index("row_id").loc[data.row_ids]
@@ -95,6 +109,11 @@ def main():
             from benchmarks.wrapped_angular.volume_replay import verify_volumes
             if historical.empty:
                 assert FAMILY in published_methods(rec)
+                from benchmarks.wrapped_angular.source_continuation import study_record
+                dated = study_record(rec)
+                if dated["path"] != rec["path"]:
+                    verify(dated)
+                    verify_volumes(dated)
                 verify(rec)
                 verify_volumes(rec)
                 continue
@@ -108,6 +127,10 @@ def main():
                 from benchmarks.wrapped_angular.current_validation import verify_current_controls
                 verify_current_controls(rec, update)
             verify_volumes(rec)
+    from benchmarks.wrapped_angular.verify_continuation import verify as verify_continuation
+    verify_continuation(args.case)
+    from benchmarks.wrapped_angular.verify_crosswind import verify as verify_crosswind
+    verify_crosswind(args.case)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # Aso-4
 
+The all-bearing wrapped study evaluates this survey at proximal, intermediate and distal scales. [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/aso-4.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+
 [Principal input maps and numbered detail plates](observations/README.md)
 
 [Four global volume estimates](results/ulleung-2026-11-27/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Thickness–√area plot](results/ulleung-2026-11-27/wrapped-angular-covariance/volume-methods/thickness-area.png) · [Contour and source rules](../../docs/methods/wrapped-volume.md) · [Three-scale isopach atlas](../../comparisons/wrapped-angular-covariance/maps/nine-eruptions.pdf)

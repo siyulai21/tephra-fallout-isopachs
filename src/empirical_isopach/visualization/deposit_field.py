@@ -90,14 +90,17 @@ def open_field(folder, family, data, meta, *, review=None):
     """Prefer the current complete-deposit model when a reviewed continuation exists."""
     path = Path(review) if review is not None else review_path(folder,family)
     if family == "wrapped-angular-covariance":
-        from ..models.wrapped_angular.packet import MapView, PROTOCOL, read
+        from ..models.wrapped_angular.packet import MapView, protocol, read
         folder = Path(folder)
         report = json.loads((folder/"report.json").read_text())
         packet = folder/"posterior.npz"
-        if (report["protocol"] != PROTOCOL or report["input_sha256"] != meta["input_sha256"]
+        if (report["input_sha256"] != meta["input_sha256"]
                 or digest(packet) != report["artifacts_sha256"]["posterior.npz"]):
             raise ValueError("Wrapped angular posterior and observation identities differ")
-        view = MapView(read(packet,meta),meta["vent_lonlat"][1])
+        posterior = read(packet, meta)
+        if report["protocol"] != protocol(posterior.regional.continuation.mode):
+            raise ValueError("Wrapped angular report and posterior protocols differ")
+        view = MapView(posterior, meta["vent_lonlat"][1])
         return view, view, {"report.json":digest(folder/"report.json"), "posterior.npz":digest(packet)}
 
     if family == "directional" and path.parent.name == "multiscale" and path.is_file():

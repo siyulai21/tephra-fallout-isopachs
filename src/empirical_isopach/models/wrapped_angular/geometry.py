@@ -1,8 +1,10 @@
 """Vent-centred transport mean and wrapped angular covariance on an equal-area Earth."""
 
+from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
+from scipy.linalg import solve_triangular
 from scipy.optimize import brentq
 from scipy.spatial.distance import cdist
 
@@ -19,9 +21,93 @@ SHAPES = [
 PRIOR = np.array([1 / (16 if e else 1) for reach, e, a in SHAPES])
 PRIOR /= PRIOR.sum()
 LOGPRIOR = np.log(PRIOR)
+MIXTURE_LOGPRIOR = np.tile(LOGPRIOR, 2) - np.log(2.0)
+BEARING_INDEX = np.rint(np.asarray(SHAPES)[:, 2] * 16 / (2 * np.pi)).astype(int) % 16
+ALL_BEARING = ("unweighted-dilution-mixture", "finite-angular-mixture", "crosswind-continuation", "crosswind-scales", "crosswind-polar")
+ANGULAR_SUPPORT = ("upwind-continuation", "crosswind-continuation", "crosswind-scales", "crosswind-polar")
+CONTINUATIONS = ("original", "sampling-gap", "upwind-continuation", *ALL_BEARING)
 
 
-def transported_mean(xy, axis, scale):
+def upwind_variances(points):
+    """Angular interpolation variance at the sixteen possible opposing transport bearings."""
+    points = points[np.any(points != 0.0, axis=1)]
+    if not len(points):
+        return (1.0,) * 16
+    angles = np.unique(np.arctan2(points[:, 0], points[:, 1]) % (2.0 * np.pi))
+    directions = np.column_stack((np.sin(angles), np.cos(angles)))
+    opposed = np.arange(16) * (2.0 * np.pi / 16) + np.pi
+    targets = np.column_stack((np.sin(opposed), np.cos(opposed)))
+    orders = REFERENCE_ORDERS.astype(float)
+    curvature = np.mean([np.sum(orders**(2-2*p)) / (1 + np.sum(orders**(-2*p))) for p in (1, 2)])
+
+    def correlation(a, b):
+        # Matérn-3/2 correlation of unit vectors in the bearing plane. Match
+        # the directional derivative variance of the two existing angular priors.
+        z = np.sqrt(curvature) * cdist(a, b)
+        return (1.0 + z) * np.exp(-z)
+
+    gram = correlation(directions, directions)
+    chol = np.linalg.cholesky(gram + 1.e-12 * np.eye(len(gram)))
+    projection = solve_triangular(chol, correlation(directions, targets), lower=True)
+    return tuple(np.clip(1.0 - np.sum(projection**2, axis=0), 0.0, 1.0))
+
+
+@dataclass(frozen=True)
+class Continuation:
+    """Regional continuation fitted on training coordinates and shared by every field draw."""
+
+    mode: str = "original"
+    inner_radius_km: float = 0.0
+    upwind_variance: tuple = ()
+
+    def __post_init__(self):
+        if self.mode not in (*CONTINUATIONS, "finite-source"):
+            raise ValueError(f"Unknown wrapped continuation {self.mode}")
+        if not np.isfinite(self.inner_radius_km) or self.inner_radius_km < 0:
+            raise ValueError("Invalid radius of the unsampled central disk")
+        if self.mode == "original" and self.inner_radius_km != 0:
+            raise ValueError("The original continuation has no sampling-radius parameter")
+
+        values = np.asarray(self.upwind_variance)
+        if self.mode in ANGULAR_SUPPORT:
+            if values.shape != (16,) or not np.all((values >= 0) & (values <= 1)):
+                raise ValueError("This continuation requires sixteen angular variances")
+        elif values.size:
+            raise ValueError("This continuation has no angular variance parameter")
+
+    @property
+    def log_shape_prior(self):
+        if self.mode in ("crosswind-continuation", "crosswind-scales", "crosswind-polar"):
+            # Allocate prior mass to the alternative geometry in proportion to
+            # the unexplained fraction of angular variance on its opposing ray.
+            unresolved = np.asarray(self.upwind_variance)[BEARING_INDEX]
+            if self.mode == "crosswind-polar":
+                # Equal prior odds at a wholly unresolved opposing bearing.
+                # Resolved angular variance discounts the odds of extra dilution.
+                unresolved = unresolved / (1.0 + unresolved)
+            with np.errstate(divide="ignore"):
+                ordinary = LOGPRIOR + np.log1p(-unresolved)
+                alternate = LOGPRIOR + np.log(unresolved)
+                if self.mode in ("crosswind-scales", "crosswind-polar"):
+                    return np.concatenate((ordinary, alternate - np.log(2.0), alternate - np.log(2.0)))
+                return np.concatenate((ordinary, alternate))
+        if self.mode in ALL_BEARING:
+            return MIXTURE_LOGPRIOR
+        return LOGPRIOR
+
+    @classmethod
+    def from_training(cls, mode, xy, axis, exterior=None):
+        if mode == "original":
+            return cls()
+        radius = np.linalg.norm(np.asarray(xy) * [1.0 / axis, axis], axis=1)
+        variance = ()
+        if mode in ANGULAR_SUPPORT:
+            regional = np.asarray(xy if exterior is None else exterior) * [1.0 / axis, axis]
+            variance = upwind_variances(regional)
+        return cls(mode, float(radius.min()), variance)
+
+
+def transported_mean(xy, axis, scale, continuation=Continuation()):
     p = np.asarray(xy) * [1 / axis, axis]
     r2 = np.sum(p * p, axis=1)
     q = np.sqrt(scale * scale + r2)
@@ -29,13 +115,49 @@ def transported_mean(xy, axis, scale):
     reach, e, a = np.array(SHAPES).T
     alpha = 1 / (reach * (1 - e))
     along = (np.sin(a)[:, None] * p[:, 0] + np.cos(a)[:, None] * p[:, 1]) * rim
-    return (
+    mean = (
         np.log(100.0)
         + np.log1p(alpha[:, None] * q)
         - np.log1p(alpha[:, None] * scale)
         - 3 * np.log(q / scale)
         - alpha[:, None] * ((q - scale) - e[:, None] * along)
     )
+    if continuation.mode in ALL_BEARING:
+        # The directional part of geometric dilution opens continuously around
+        # the transport axis. Both angular dependence and extra dilution vanish
+        # at the source. The spherical directional moment vanishes at its antipode.
+        core = scale / q
+        fraction = 1.0 - core
+        deflection = 1.0 - along / q
+        elongation = (e / (1.0 - e))[:, None]
+        stretch = elongation * fraction * deflection
+        if continuation.mode == "crosswind-polar":
+            # Continue the opposing-ray cubic around both sides of the plume.
+            # Its normalized angular factor is one upwind and zero downwind
+            # in the far-field tangent plane. The radial coefficient vanishes
+            # at the centre and at long range relative to the source scale.
+            unresolved = np.asarray(continuation.upwind_variance)[BEARING_INDEX, None]
+            spread = unresolved * elongation * core * fraction * (deflection / 2.0) ** 3
+            mean = mean - 3.0 * np.log1p(spread)
+        # Mixture entries are whole spatial means. Indices within each block
+        # keep the same reach, eccentricity and azimuth in posterior packets.
+        if continuation.mode == "unweighted-dilution-mixture":
+            return np.concatenate((mean, mean - 3.0 * np.log1p(stretch)))
+        finite = mean - 3.0 * np.log1p(stretch * (scale / q))
+        if continuation.mode in ("crosswind-scales", "crosswind-polar"):
+            return np.concatenate((mean, finite, mean - 3.0 * np.log1p(stretch)))
+        return np.concatenate((mean, finite))
+    if continuation.mode not in ("finite-source", "upwind-continuation"):
+        return mean
+    # Opposing transport can increase geometric dilution. The one-sided cubic
+    # matches the value and first two derivatives across the crosswind axis.
+    upstream = np.maximum(-along / q, 0.0)
+    core_fraction = scale / q
+    stretch = (e / (1.0 - e))[:, None] * core_fraction * (1.0 - core_fraction) * upstream**3
+    if continuation.mode == "upwind-continuation":
+        bearing = np.rint(a * (16.0 / (2.0 * np.pi))).astype(int) % 16
+        stretch *= np.asarray(continuation.upwind_variance)[bearing, None]
+    return mean - 3.0 * np.log1p(stretch)
 
 
 def local_kernel(a, b, scale):
@@ -69,7 +191,7 @@ def heat_weights(power):
     return np.sqrt(variance * v / v.sum())
 
 
-def basis(xy, axis, scale, amplitude, power, covariance="wrapped"):
+def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=Continuation()):
     """Seven cumulative radial transitions with a periodic angular covariance.
 
     The taper removes the bearing singularity at both poles of the equal-area disk.
@@ -92,7 +214,19 @@ def basis(xy, axis, scale, amplitude, power, covariance="wrapped"):
         match = np.ones_like(h)
     else:
         raise ValueError(f"Unknown angular covariance {covariance}")
-    columns = [np.full((len(points), 1), 4.0), step * (match * amplitudes[0])[:, None]]
+    radial = step
+    inside = radius < continuation.inner_radius_km
+    if inside.any():
+        # Quadratic continuation in squared radius matches value and two derivatives
+        # at the first observed radius. The directional harmonics retain their taper.
+        radial = step.copy()
+        boundary = continuation.inner_radius_km**2
+        u = square[inside]
+        radial[inside] += (
+            amplitude / np.sqrt(3.0) * BANDS**2 / (u + BANDS**2)
+            * ((boundary - u) / (boundary + BANDS**2)) ** 3
+        )
+    columns = [np.full((len(points), 1), 4.0), radial * (match * amplitudes[0])[:, None]]
     for m, a in enumerate(amplitudes[1:], 1):
         angular = step * (match * a * h**m)[:, None]
         columns.extend((angular * np.cos(m * theta)[:, None], angular * np.sin(m * theta)[:, None]))

@@ -26,3 +26,5 @@ python -m benchmarks.principal_input_figures --verify
 ```
 
 For a new frame outside the packaged crops, project its perimeter back to WGS84 and round the bounding box outward to the target grid with interpolation padding. Add the source GeoTIFF filenames, URLs and digests to `geotiffs` in the receipt. NOAA’s 15-arc-second filenames identify the tile’s **northwest** corner. Add the new window to `tiles` using the desired arc-second spacing, a unique array key and the affected plate names. Rebuild from the pinned sources, then check the actual output against the coastline, insets and site symbols. Keep the global fallback for frames that extend beyond the regional crops.
+
+For the Laacher See and Campanian atlases, additional 3- and 15-arc-second windows cover the close-ups and regional maps. Each window lists its source rasters and WGS84 bounds. The 15-arc-second background fills the missing offshore Copernicus tile N39E014. Use the GeoTIFFs named in the supplement with `python -m benchmarks.build_european_relief /path/to/geotiffs`. [European crop definitions and checksums](european-sources.json)

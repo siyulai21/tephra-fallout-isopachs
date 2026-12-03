@@ -24,7 +24,17 @@ def field_quantiles(view, xy):
 
     from ..models.directional.multiscale.posterior import DirectionalField
     from ..models.wrapped_angular.packet import MapView as WrappedView
-    if isinstance(view, (DirectionalView,DirectionalField,WrappedView)):
+    if isinstance(view, WrappedView):
+        values = view.values(xy, PROBABILITIES)
+        crossed = np.any(np.diff(values, axis=0) < 0, axis=0)
+        if crossed.any() and view.deposit.params is not None and not view.deposit.prior_only:
+            # Finite-draw corrections are estimated separately at each source percentile.
+            # Project crossed quartiles onto their ordered range with the native median fixed.
+            local = crossed & view.deposit.local(xy)
+            values[0, local] = np.minimum(values[0, local], values[1, local])
+            values[2, local] = np.maximum(values[2, local], values[1, local])
+        return values
+    if isinstance(view, (DirectionalView,DirectionalField)):
         return view.values(xy, PROBABILITIES)
     values = np.full((3, len(xy)), np.nan)
     inside = np.flatnonzero(view.domain.rho(xy) < view.domain.rho_max)

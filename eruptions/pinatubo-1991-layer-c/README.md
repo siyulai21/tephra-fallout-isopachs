@@ -1,5 +1,7 @@
 # Pinatubo 1991 (Layer C)
 
+The 13 cm line stays outside the inner 6 km west of the vent, where the central sampling gap previously generated an indentation. [Source transect](../../comparisons/wrapped-angular-covariance/crosswind/source-transects.csv) [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/pinatubo-1991-layer-c.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+
 [Principal input maps and numbered detail plates](observations/README.md)
 
 The five reconstructions use the same 235 accepted fallout localities. Field reports give 147 measured thicknesses, 31 lower limits, 39 upper limits and 18 two-sided ranges. Each lower limit enters the fit as a point at its reported value, including the 14 beyond 25 km. Upper limits and ranges retain their respective one-sided and two-sided probabilities. [Source audit](../../data/audits/Pinatubo-1991/reaudit/README.md) · [Reported table](../../data/eruptions/Pinatubo_1991_layer_C_reviewed.csv) · [Fitting table](../../data/eruptions/Pinatubo_1991_layer_C_reviewed_minimum_fit.csv)
@@ -7,6 +9,8 @@ The five reconstructions use the same 235 accepted fallout localities. Field rep
 The site table pairs each source classification with its fitting value, geographic fold, mapped thickness and held-out score. It includes the predictive median or cumulative probability at the site value where the method saves it. A fitted minimum can underestimate total fallout at an incomplete section. [Reported and fitted sites](results/minimum-fit-2026-11-25/reported-and-fitted-sites.csv) · [Changes by method and coverage by source type](results/minimum-fit-2026-11-25/minimum-fit-comparison.csv) · [Fitting convention](../../docs/methods/reported-minimum-fitting.md)
 
 [Four global volume estimates](results/minimum-fit-2026-11-25/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Thickness–√area plot](results/minimum-fit-2026-11-25/wrapped-angular-covariance/volume-methods/thickness-area.png) · [Contour and source rules](../../docs/methods/wrapped-volume.md) · [Three-scale isopach atlas](../../comparisons/wrapped-angular-covariance/maps/nine-eruptions.pdf)
+
+[Revised wrapped contours at three scales](../../comparisons/wrapped-angular-covariance/source-continuation/maps/pinatubo-1991-layer-c.png) · [Source-continuation fit and four volume estimates](results/wrapped-source-continuation/README.md) · [Matched geographic tests](../../comparisons/wrapped-angular-covariance/source-continuation/README.md)
 
 ## Volumes and geographic prediction
 

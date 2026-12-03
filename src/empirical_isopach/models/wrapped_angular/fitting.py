@@ -5,6 +5,8 @@ from hashlib import sha256
 from importlib.resources import files
 import numpy as np
 from scipy.special import logsumexp, stdtr
+from src.probabilistic_isopach.global_volume import EarthDomain
+from .geometry import Continuation
 from .field import RegionalField, Deposit
 from .regional import Posterior
 from .source import coordinates, proposals, log_shape, amplitude_proposal, conditional_weights, predictive
@@ -31,7 +33,7 @@ def source_for(meta, data=None):
     ledger = files("src.empirical_isopach").joinpath("assets/wrapped-source-areas.json")
     candidates = [r for r in json.loads(ledger.read_text()) if np.array_equal(r["vent_lonlat"], meta["vent_lonlat"])]
     def geometry(row):
-        return {key: value for key, value in row.items() if key != "numeric_evidence_sha256"}
+        return {key: value for key, value in row.items() if key not in {"numeric_evidence_sha256", "source_role"}}
     for row in candidates:
         if row["input_sha256"] == meta["input_sha256"]:
             return geometry(row)
@@ -60,6 +62,20 @@ def source_for(meta, data=None):
     return None
 
 
+def regional_source(source, continuation):
+    """A convex hull of possible outlets locates emissions without defining a deposit footprint."""
+    if not source or continuation == "original" or source.get("area_km2") is None:
+        return source
+    role = source.get("source_role")
+    if role is None and source.get("basis") == "event-envelope" and source.get("source_sha256"):
+        ledger = files("src.empirical_isopach").joinpath("assets/wrapped-source-areas.json")
+        role = next((r.get("source_role") for r in json.loads(ledger.read_text())
+                     if r.get("source_sha256") == source["source_sha256"]), None)
+    if role == "outlet-locations":
+        return {**source, "source_role": role, "mapped_area_km2": source["area_km2"], "area_km2": None}
+    return source
+
+
 def source_mask(xy, source):
     if source is None or source["area_km2"] is None:
         return np.zeros(len(xy), bool)
@@ -67,17 +83,25 @@ def source_mask(xy, source):
 
 
 def fit(
-    data, latitude, source=None, target=None, *, covariance="wrapped", bound_power=12, refined_source=True
+    data, latitude, source=None, target=None, *, covariance="wrapped", bound_power=12, refined_source=True,
+    continuation="original",
 ):
     """Each source-section update conditions on a whole realization and preserves its regional weight."""
     if np.any(data.lower_censored & ~data.interval):
         raise ValueError("Lower-only records must first use the public reported-minimum fitting policy")
     target = data if target is None else target
+    source = regional_source(source, continuation)
     inner = source_mask(data.xy, source)
     if inner.all():
         raise ValueError("The source partition leaves no exterior stations to identify the regional field")
+    # With no local thickness the amplitude of a spatially coherent excess is
+    # unidentified. The reference surface is conditional on regional fallout.
+    if continuation != "original" and not inner.any() and source and source.get("area_km2") is not None:
+        source = {**source, "mapped_area_km2": source["area_km2"], "area_km2": None,
+                  "local_status": "no training section in the source neighborhood"}
     outer = data.subset(~inner)
-    posterior = Posterior.fit(outer, latitude, power=bound_power, covariance=covariance)
+    geometry = Continuation.from_training(continuation, data.xy, EarthDomain.wgs84(latitude).axis_scale, outer.xy)
+    posterior = Posterior.fit(outer, latitude, power=bound_power, covariance=covariance, continuation=geometry)
     regional = RegionalField.from_fit(posterior)
     bank = regional.coherent()
     bed = posterior.distribution(target.xy, True, target.log_sd)
@@ -97,6 +121,11 @@ def fit(
         source_rows=data.row_ids[inner].tolist(),
         exterior_rows=outer.row_ids.tolist(),
     )
+    if geometry.mode != "original":
+        diagnostics.update(continuation=geometry.mode, inner_radius_km=geometry.inner_radius_km,
+                           local_status=(source or {}).get("local_status"))
+        if geometry.upwind_variance:
+            diagnostics["upwind_variance_by_22_5_deg"] = list(geometry.upwind_variance)
     deposit = Deposit(regional, source, bank)
     if source is None or source["area_km2"] is None:
         return deposit, posterior, scores, diagnostics

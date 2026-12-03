@@ -1,5 +1,7 @@
 # Sakurajima Satsuma (P14)
 
+The all-bearing wrapped study evaluates this survey at proximal, intermediate and distal scales. [Three-scale comparison](../../comparisons/wrapped-angular-covariance/crosswind/maps/sakurajima-satsuma.png) · [Fit and held-out predictions](results/wrapped-crosswind/README.md) · [Four volume estimates](results/wrapped-crosswind/volume-methods/volume-methods.csv) · [Thickness–area plot](results/wrapped-crosswind/volume-methods/thickness-area.png)
+
 [Principal input maps and numbered detail plates](observations/README.md)
 
 The five reconstructions use the same 57 accepted fallout localities. Field reports give 50 measured thicknesses, 5 lower limits, 2 upper limits and 0 two-sided ranges. Each lower limit enters the fit as a point at its reported value, including the 3 beyond 25 km. Upper limits and ranges retain their respective one-sided and two-sided probabilities. [Source audit](../../data/audits/Sakurajima-Satsuma/README.md) · [Reported table](../../data/eruptions/Sakurajima_Satsuma.csv) · [Fitting table](../../data/eruptions/Sakurajima_Satsuma_minimum_fit.csv)

@@ -1,0 +1,604 @@
+{
+  "protocol": "wrapped-angular-dilution-v3",
+  "family": "wrapped-angular-covariance",
+  "engine_sha256": "fd672e61724c3f0b033191a6f31b1f80e6b0b0c1c91e1d42837275bfe89ee68a",
+  "dataset": "Sakurajima Satsuma (P14)",
+  "input_sha256": "05995867ad4e2cc3478724eda7120afa776ad728e9a04e68c03ef7cc9456a293",
+  "vent_lonlat": [
+    130.65666666666667,
+    31.592499999999998
+  ],
+  "source_area": {
+    "area_km2": null,
+    "centroid_km": [
+      0.0,
+      0.0
+    ],
+    "covariance_km2": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "scope": "No event-matched caldera input. Aira collapse predates the Satsuma P14 eruption.",
+    "slug": "sakurajima-satsuma",
+    "vent_lonlat": [
+      130.65666666666667,
+      31.592499999999998
+    ],
+    "input_sha256": "05995867ad4e2cc3478724eda7120afa776ad728e9a04e68c03ef7cc9456a293",
+    "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
+    "parent_geometry_sha256": "f438e532074efa51d3eaad1282fd54be9e43e98cdb21fb6774c45d3a080bccd8"
+  },
+  "observations": {
+    "sites": 57,
+    "measured": 50,
+    "at_reported_minimum": 5,
+    "upper": 2,
+    "interval": 0
+  },
+  "fit": {
+    "proposed": 225792,
+    "refined": 16368,
+    "retained": 14297,
+    "screen_mass_retained": 0.9999900030024529,
+    "max_ep_residual": 2.9990180477599706e-06,
+    "corrections": [
+      {
+        "seed": 176989,
+        "power": 12,
+        "relative_ess": 0.9979007649387351,
+        "log_evidence_correction": -9.579777633383912e-05,
+        "largest_weight": 0.0005074374445966525
+      },
+      {
+        "seed": 817849,
+        "power": 12,
+        "relative_ess": 0.9984846872231816,
+        "log_evidence_correction": 0.0005461981678198669,
+        "largest_weight": 0.0004310703875878669
+      }
+    ],
+    "covariance": "wrapped",
+    "source_rows": [],
+    "exterior_rows": [
+      57,
+      41,
+      38,
+      37,
+      40,
+      39,
+      36,
+      42,
+      2,
+      43,
+      44,
+      3,
+      35,
+      33,
+      32,
+      8,
+      9,
+      34,
+      30,
+      10,
+      11,
+      12,
+      13,
+      7,
+      14,
+      56,
+      15,
+      5,
+      16,
+      17,
+      6,
+      21,
+      20,
+      22,
+      18,
+      4,
+      24,
+      31,
+      19,
+      25,
+      26,
+      23,
+      47,
+      46,
+      58,
+      45,
+      29,
+      48,
+      52,
+      51,
+      28,
+      54,
+      27,
+      50,
+      55,
+      53,
+      49
+    ],
+    "continuation": "crosswind-polar",
+    "inner_radius_km": 9.086310388871205,
+    "local_status": null,
+    "upwind_variance_by_22_5_deg": [
+      0.001201499029556241,
+      0.0010839322116097394,
+      1.8636114017533956e-05,
+      1.7640324415424402e-05,
+      4.894982755287991e-05,
+      0.008558932871272296,
+      0.00023291752960585832,
+      0.005681747702842355,
+      0.0022251461983952003,
+      0.0004589743546483671,
+      0.001257963274813645,
+      2.666503768899986e-07,
+      2.1992231735712409e-07,
+      4.574253962053021e-06,
+      6.935333376767439e-05,
+      0.0003281048118670693
+    ]
+  },
+  "regional_numerics": {
+    "screen_retained": 0.9999900030024529,
+    "max_ep_residual": 2.9990180477599706e-06,
+    "min_relative_ess": 0.9979007649387351,
+    "log_evidence_scramble_range": 0.000641995944153706,
+    "passed": true
+  },
+  "prior_sensitivity": {
+    "covariance": "three-harmonic",
+    "check": {
+      "screen_retained": 0.9999900020857911,
+      "max_ep_residual": 2.956408638810294e-06,
+      "min_relative_ess": 0.9980230176376635,
+      "log_evidence_scramble_range": 0.000341966482391598,
+      "passed": true
+    },
+    "rows": [
+      57,
+      41,
+      38,
+      37,
+      40,
+      39,
+      36,
+      42,
+      2,
+      43,
+      44,
+      3,
+      35,
+      33,
+      32,
+      8,
+      9,
+      34,
+      30,
+      10,
+      11,
+      12,
+      13,
+      7,
+      14,
+      56,
+      15,
+      5,
+      16,
+      17,
+      6,
+      21,
+      20,
+      22,
+      18,
+      4,
+      24,
+      31,
+      19,
+      25,
+      26,
+      23,
+      47,
+      46,
+      58,
+      45,
+      29,
+      48,
+      52,
+      51,
+      28,
+      54,
+      27,
+      50,
+      55,
+      53,
+      49
+    ],
+    "primary_median_cm": [
+      0.907817613493293,
+      18.453538172079547,
+      21.98189716506599,
+      23.767304279982284,
+      22.815323152241007,
+      25.67732307013805,
+      33.852446666137475,
+      29.220461082550315,
+      44.01677255122701,
+      28.014028138054783,
+      27.91939503275502,
+      48.49834436293264,
+      29.422892829803256,
+      15.10444999203292,
+      9.377768831944486,
+      44.27618493336532,
+      40.84423306634901,
+      23.547493972272274,
+      32.212278328404615,
+      34.95497173225044,
+      33.27494724193558,
+      32.172789932929874,
+      34.362511581446036,
+      34.5155983988521,
+      31.54148294484783,
+      2.4490740294699775,
+      24.997945345153543,
+      25.102775998109998,
+      30.185548431054467,
+      28.826506318321275,
+      28.13079746390711,
+      24.29155468684251,
+      23.47285148263402,
+      24.058574244490487,
+      28.34985704576283,
+      17.995698108309735,
+      25.75410705364128,
+      25.67751832217819,
+      22.382302103107495,
+      24.27875430455609,
+      24.368241006284233,
+      22.172467866703933,
+      8.778070874539461,
+      9.124930664831098,
+      9.692386752228057,
+      9.123989729160542,
+      19.628759951281285,
+      8.426325044190328,
+      11.588453609962183,
+      10.75297262950524,
+      18.337335473922685,
+      13.469393637447451,
+      15.605774854810155,
+      7.371014747428042,
+      11.57387616796921,
+      5.625243730729958,
+      3.6457662493595793
+    ],
+    "bed_log_score": [
+      -0.5582262705313976,
+      -0.36511727786719206,
+      -0.36431472363253903,
+      -0.6081626173925887,
+      -0.3509309938231784,
+      -0.07216956839612187,
+      -0.9459151431645259,
+      -0.9217318186085812,
+      -0.5409727027112528,
+      -0.9492121580232311,
+      -0.504234063547182,
+      -0.8396178222451205,
+      -1.7087342391763336,
+      -1.187974428119479,
+      -0.5989512864614763,
+      -1.0432170932721743,
+      -0.35062841328406513,
+      -0.3324582977772881,
+      -0.32591961514290446,
+      -0.5221824392679526,
+      -0.5879441123707796,
+      -1.247163251523272,
+      -0.35904637804097206,
+      -1.484523958575915,
+      -0.4752659828063166,
+      -0.683065237526943,
+      -0.3468139690958374,
+      -0.33154236155959005,
+      -0.30196849338337195,
+      -0.8664715549223327,
+      -0.6469269462373006,
+      -0.6098687505883156,
+      -0.49941760981625727,
+      -1.23548764763268,
+      -0.7905188963863967,
+      -0.31403792082347337,
+      -1.5490530244204885,
+      -0.378978130476888,
+      -0.4594160652751196,
+      -0.28805372257785855,
+      -0.29033967723966825,
+      -0.7974528569672614,
+      -0.6886936744205343,
+      -0.35517147503427715,
+      -0.3511522670700433,
+      -0.5870041464803339,
+      -0.3805386223342122,
+      -0.39539344357294226,
+      -0.4482241498624884,
+      -0.6937090179070786,
+      -0.3184924137556635,
+      -0.5367011538097763,
+      -0.8472379241138608,
+      -0.3099342068319082,
+      -0.37447454781638356,
+      -0.5004274229451955,
+      -0.4423395481673609
+    ]
+  },
+  "validation": {
+    "geographic": {
+      "folds": [
+        {
+          "fold": 0,
+          "sites": 14,
+          "negative_log_score": 1.0953647551858157,
+          "coverage50_exact": 0.38461538461538464,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900015212867,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 0.9991220306566382,
+            "log_evidence_scramble_range": 0.0002526912859330821,
+            "passed": true
+          }
+        },
+        {
+          "fold": 1,
+          "sites": 14,
+          "negative_log_score": 0.7418091600594188,
+          "coverage50_exact": 0.5714285714285714,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900019848994,
+            "max_ep_residual": 2.999900048714397e-06,
+            "min_relative_ess": 0.9979802662638537,
+            "log_evidence_scramble_range": 0.000293337017678752,
+            "passed": true
+          }
+        },
+        {
+          "fold": 2,
+          "sites": 14,
+          "negative_log_score": 1.0206565693766836,
+          "coverage50_exact": 0.42857142857142855,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900005169696,
+            "max_ep_residual": 2.9998871008895583e-06,
+            "min_relative_ess": 0.9986259278742747,
+            "log_evidence_scramble_range": 0.0011490853427744696,
+            "passed": true
+          }
+        },
+        {
+          "fold": 3,
+          "sites": 15,
+          "negative_log_score": 0.9891297143509422,
+          "coverage50_exact": 0.35714285714285715,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900002502534,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 0.9996206082726933,
+            "log_evidence_scramble_range": 0.0006654379770001384,
+            "passed": true
+          }
+        }
+      ],
+      "negative_log_score": 0.961740049743215,
+      "coverage50_exact": 0.43543956043956045,
+      "coverage95_exact": 1.0,
+      "all_folds_passed": true
+    },
+    "quadrants": {
+      "folds": [
+        {
+          "fold": 0,
+          "sites": 20,
+          "negative_log_score": 1.2476791961543179,
+          "coverage50_exact": 0.3157894736842105,
+          "coverage95_exact": 0.8947368421052632,
+          "checks": {
+            "screen_retained": 0.999990000936198,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 0.9994284014547279,
+            "log_evidence_scramble_range": 0.00036117387115908173,
+            "passed": true
+          }
+        },
+        {
+          "fold": 1,
+          "sites": 25,
+          "negative_log_score": 1.1136961688108256,
+          "coverage50_exact": 0.32,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900009334762,
+            "max_ep_residual": 2.9999807141397543e-06,
+            "min_relative_ess": 0.9979067753762003,
+            "log_evidence_scramble_range": 0.0008301217898054603,
+            "passed": true
+          }
+        },
+        {
+          "fold": 2,
+          "sites": 8,
+          "negative_log_score": 0.9906301815392258,
+          "coverage50_exact": 0.42857142857142855,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900000238661,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 0.9980400261358473,
+            "log_evidence_scramble_range": 0.0005090320895302369,
+            "passed": true
+          }
+        },
+        {
+          "fold": 3,
+          "sites": 4,
+          "negative_log_score": 1.5196623711412478,
+          "coverage50_exact": 0.25,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900028141973,
+            "max_ep_residual": 2.9996690211093964e-06,
+            "min_relative_ess": 0.998889295896339,
+            "log_evidence_scramble_range": 0.00010719197452147,
+            "passed": true
+          }
+        }
+      ],
+      "negative_log_score": 1.2179169794114042,
+      "coverage50_exact": 0.32859022556390977,
+      "coverage95_exact": 0.9736842105263158,
+      "all_folds_passed": true
+    },
+    "distal": {
+      "folds": [
+        {
+          "fold": 0,
+          "sites": 15,
+          "negative_log_score": 1.1662840524109137,
+          "coverage50_exact": 0.5714285714285714,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900022591218,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 0.9990982288259153,
+            "log_evidence_scramble_range": 5.7770306174376174e-05,
+            "passed": true
+          }
+        }
+      ],
+      "negative_log_score": 1.1662840524109137,
+      "coverage50_exact": 0.5714285714285714,
+      "coverage95_exact": 1.0,
+      "all_folds_passed": true
+    }
+  },
+  "independent_draw_integration": "Positive annular Earth quadrature plus independent angular integration of the local Gaussian excess",
+  "conditional_interval95_km3": [
+    5.386638556178592,
+    42.328091223991926
+  ],
+  "joint_volume_refinement": [
+    {
+      "regional_draws_per_population": 256,
+      "quantiles_km3": [
+        5.430982176446884,
+        8.297500888500576,
+        43.130619403050304
+      ],
+      "population_quantiles_km3": [
+        [
+          5.170618981195013,
+          7.998067182930133,
+          32.85619559764868
+        ],
+        [
+          5.506275033210674,
+          8.721173287633595,
+          43.49564497194878
+        ]
+      ],
+      "split_relative_difference": [
+        0.061803931795492824,
+        0.08714745733930658,
+        0.24667972594772547
+      ],
+      "sample_refinement": null,
+      "maximum_field_quadrature_relative_difference": 0.0002103979970080605,
+      "maximum_source_refinement_km3": 0.0
+    },
+    {
+      "regional_draws_per_population": 1024,
+      "quantiles_km3": [
+        5.299490685694309,
+        8.448168441982542,
+        42.89044090374185
+      ],
+      "population_quantiles_km3": [
+        [
+          5.265826485666963,
+          8.441635877665366,
+          50.74557676944331
+        ],
+        [
+          5.363279467227021,
+          8.451126617420599,
+          35.2701347093174
+        ]
+      ],
+      "split_relative_difference": [
+        0.018389122151516724,
+        0.0011234079694800003,
+        0.36081331257137544
+      ],
+      "sample_refinement": [
+        0.02421136481037045,
+        0.018158184675915567,
+        0.005568630885265491
+      ],
+      "maximum_field_quadrature_relative_difference": 0.00034588866021934006,
+      "maximum_source_refinement_km3": 0.0
+    },
+    {
+      "regional_draws_per_population": 4096,
+      "quantiles_km3": [
+        5.386638556178592,
+        8.549671064287498,
+        42.328091223991926
+      ],
+      "population_quantiles_km3": [
+        [
+          5.355032459155522,
+          8.519856683526283,
+          43.535921152879865
+        ],
+        [
+          5.403225835690003,
+          8.589900613747183,
+          39.95689149568133
+        ]
+      ],
+      "split_relative_difference": [
+        0.008946836887580372,
+        0.008192587725798868,
+        0.08455447797678879
+      ],
+      "sample_refinement": [
+        0.016444574705930526,
+        0.01201474887746623,
+        0.013111305640620241
+      ],
+      "maximum_field_quadrature_relative_difference": 0.0007324674899954475,
+      "maximum_source_refinement_km3": 0.0
+    }
+  ],
+  "draw_checks_passed": true,
+  "artifacts_sha256": {
+    "posterior.npz": "7649ac0b36bee48e331e40954749136d6a99379e0283627e6744fefe4bbca3a4",
+    "measured-sites.csv.gz": "28c473feac2f1349cd95cf2fc08c198be8c19f888d9688e835ef1ef5b37ec852",
+    "heldout.csv.gz": "2873f63f825020eba58b21e41e1fc2e6c01dc9d156bf636384184b900ad9abf4",
+    "support.json.gz": "2f405a894acc61d2e13584b8c043a2e81dae3325cdc544c7ad27a79882b9ddec",
+    "archive-probes.json": "31c4fe5aa4886cceb5783f00adb446be91532ffa7d9867213b8430b77bf0aace",
+    "earth-integrals.json": "cca67e650230a0244ff90989e94d30f71262a60e6c9681a268f473c7ae41d6c0",
+    "partitions.json": "d1d101faab21e766ad4a5369761783375904f511c998955900d7820422e2e32e"
+  }
+}

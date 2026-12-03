@@ -22,7 +22,7 @@ import numpy as np
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from benchmarks.observation_relief import (
-    COPERNICUS, COPERNICUS_CREDIT, DOI, SOURCE, relief_provenance, verify_assets,
+    COPERNICUS, COPERNICUS_CREDIT, DOI, SOURCE, atlas_terrain, relief_provenance, verify_assets,
 )
 from benchmarks.principal_input_geography import PLACES, base, graticule, locator, places, shoreline_provenance
 from benchmarks.principal_input_sources import provenance_reader
@@ -36,6 +36,8 @@ BOX_COLORS = ("#854315", "#72488c", "#126067", "#8b3650", "#385790", "#52611c")
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "laacher-see": ("East Eifel and Middle Rhine", (-62., -44., 85., 62.)),
+    "campanian-ignimbrite": ("Campi Flegrei and the Campanian Plain", (-29., -36., 93., 53.)),
     "sakurajima-bunmei": ("Sakurajima and the eastern bay", (-14., -17., 23., 23.)),
     "sakurajima-anei": ("Sakurajima and eastern Kyushu", (-16., -25., 62., 35.)),
     "mazama": ("Crater Lake area", (-27., -202., 186., 125.)),
@@ -388,7 +390,11 @@ def figure(path, title, subtitle, bounds, vent, xy, rows, norm, kinds, *, boxes=
     size = (10.7, 11.2) if regional and bounds[3]-bounds[1] > bounds[2]-bounds[0] else (11.6, 8)
     fig = plt.figure(figsize=size if overview else (15, 9.5), facecolor="white", dpi=160)
     try:
-        fig.text(.073, .946, title, fontsize=21, weight="bold", color=INK)
+        heading = fig.text(.073, .946, title, fontsize=21, weight="bold", color=INK)
+        available = .90 * fig.bbox.width
+        width = heading.get_window_extent(fig.canvas.get_renderer()).width
+        if width > available:
+            heading.set_fontsize(heading.get_fontsize() * available / width)
         fig.text(.074, .902, subtitle, fontsize=11, color=MUTED)
         frame = [.095, .232, .81, .622] if overview else [.073, .323, .423, .544]
         if regional:
@@ -560,6 +566,11 @@ def case_page(record, manifest, directory):
 
 
 def run_case(record, directory, *, verify):
+    with atlas_terrain(record["slug"]):
+        return _run_case(record, directory, verify=verify)
+
+
+def _run_case(record, directory, *, verify):
     xy, rows, panels, manifest, index = packet(record)
     region = manifest.get("regional_index")
     images = ["overview.png", *(detail["file"] for detail in manifest["details"])]

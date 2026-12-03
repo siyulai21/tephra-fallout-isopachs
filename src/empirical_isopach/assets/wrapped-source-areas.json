@@ -349,10 +349,46 @@
     "numeric_evidence_sha256": "feb9b1a9c7798e06958671cf09a7942cad065ba4cea5f0ec8fb06045e36c508e"
   },
   {
+    "area_km2": 2841.826703319596,
+    "centroid_km": [
+      2.112881617407936,
+      -4.425082648040553
+    ],
+    "covariance_km2": [
+      [
+        409.15332409834053,
+        -263.9034376892796
+      ],
+      [
+        -263.9034376892796,
+        308.6814362985059
+      ]
+    ],
+    "traced_vertices": 5671,
+    "closing_gaps_km": [
+      0.002880471942741259
+    ],
+    "event": "Toba 74ka eruption",
+    "reference": "Aldiss et al. (1982)*; Clark et al. (1982)*; Cameron et al. (1981, 1982)*; Aspden et al. (1982)*; Chesner and Rose (1991); Knight et al. (1986); Aldiss et al. (1983); Acharyya and Basu (1993); Ninkovich et al. (1978)",
+    "scope": "Second moments of enclosed area. Straight joins across open ends of the mapped rim.",
+    "source": "Takarada 2019, GSJ Open-File Report 685",
+    "source_sha256": "3e34e556838b49fd1f055a96b0a3bdca35097cba0f1063da552103cc4c8433ec",
+    "slug": "ytt",
+    "vent_lonlat": [
+      98.8417,
+      2.6083
+    ],
+    "input_sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
+    "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
+    "parent_geometry_sha256": "f17596cbde2454da5a281164721ebb8f3efeb4ac1e41788832463bc7c63b21ab",
+    "numeric_evidence_sha256": "c0605e6a265a5feba9c5439ee29431dddb8426e7be2709754ce1a466d582bf73"
+  },
+  {
     "event": "Sakurajima Bunmei (1471–1476), P3 airfall",
     "target_phase": "Historical Plinian airfall",
     "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html GSJ historical eruption account locates the Plinian episode on the NE and SW flanks (https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html). Include the four event-assigned GSJ representative vent points in the broad geographic envelope.",
     "basis": "event-envelope",
+    "source_role": "outlet-locations",
     "vent_lonlat": [
       130.6588888888889,
       31.577222222222222
@@ -382,6 +418,7 @@
     "target_phase": "Historical Plinian airfall",
     "source": "Nishihara et al., GSJ Open-File Report 776, Sakurajima_craters/12_sakurajima_line.shp and eruption catalogue. Convex envelope of event-assigned, certain mapped subaerial crater rims. https://www.gsj.jp/publications/pub/openfile/openfile0776.html",
     "basis": "event-envelope",
+    "source_role": "outlet-locations",
     "vent_lonlat": [
       130.6588888888889,
       31.577222222222222
@@ -405,5 +442,141 @@
     "area_km2": 1.8074380879053198,
     "slug": "sakurajima-anei",
     "numeric_evidence_sha256": "5231bbb79f8a021b5fdf1b005d37fac391138339a95b660bbaa7ec670d66b1ff"
+  },
+  {
+    "event": "Laacher See (ca. 13 ka), primary airfall",
+    "target_phase": "Laacher See eruption, primary airborne tephra from the lower, middle and upper eruptive sequence.",
+    "source": "Riede (2016), Changes in mid- and far-field human landscape use following the Laacher See eruption, https://doi.org/10.1016/j.quaint.2014.07.008. The lake filling the collapse crater measures 2.5 by 1.8 km. These mapped dimensions approximate the source region of the eruptive sequence. The ellipse orientation and relative vent contributions are unresolved.",
+    "basis": "event-dimensions",
+    "vent_lonlat": [
+      7.266666667,
+      50.41666667
+    ],
+    "input_sha256": "e4cce6c568b83acf1a9ae65287ea97b11ee3dceddfea47ecfd158467d2eaad22",
+    "source_sha256": "304cfddc5cdf5dd3deea2a4f855a4838529c704a64f206dc36f210fda2614ad0",
+    "area_km2": 3.5342917352885164,
+    "centroid_km": [
+      0.0,
+      0.0
+    ],
+    "covariance_km2": [
+      [
+        0.28124999999999994,
+        0.0
+      ],
+      [
+        0.0,
+        0.28124999999999994
+      ]
+    ],
+    "diameters_km": [
+      2.5,
+      1.8
+    ],
+    "major_azimuth_deg": null,
+    "slug": "laacher-see",
+    "numeric_evidence_sha256": "95edf84399611cfc07a751c447e048daa181a747b2f845a2a0146216498796ec"
+  },
+  {
+    "event": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
+    "target_phase": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout.",
+    "source": "Martí et al. (2016), Introduction, https://doi.org/10.1038/srep21220, citing Barberi et al. (1978) for the 13 km collapse crater. The source-local kernel is conditional on this caldera-centred envelope. Co-ignimbrite ash also lofted from currents beyond it.",
+    "basis": "event-dimensions",
+    "vent_lonlat": [
+      14.14,
+      40.83
+    ],
+    "input_sha256": "81122c4ec260a3ac3f169ac02274244216416293453e079a2cc5700dcd4a488f",
+    "source_sha256": "8078fefaf5c595d047454c028c87459774ee9d4eb0bc6a45c6422be88fa4efb2",
+    "area_km2": 132.73228961416876,
+    "centroid_km": [
+      0.0,
+      0.0
+    ],
+    "covariance_km2": [
+      [
+        10.5625,
+        0.0
+      ],
+      [
+        0.0,
+        10.5625
+      ]
+    ],
+    "diameters_km": [
+      13.0,
+      13.0
+    ],
+    "major_azimuth_deg": null,
+    "slug": "campanian-ignimbrite",
+    "numeric_evidence_sha256": "d16e7a8c2531b756a37163f4762dbce0510451f3babba0fc5cbfaadf52b6794a"
+  },
+  {
+    "event": "Laacher See (ca. 13 ka), primary airfall",
+    "target_phase": "Laacher See eruption, primary airborne tephra from the lower, middle and upper eruptive sequence.",
+    "source": "Riede (2016), Changes in mid- and far-field human landscape use following the Laacher See eruption, https://doi.org/10.1016/j.quaint.2014.07.008. The lake filling the collapse crater measures 2.5 by 1.8 km. These mapped dimensions approximate the source region of the eruptive sequence. The ellipse orientation and relative vent contributions are unresolved.",
+    "basis": "event-dimensions",
+    "vent_lonlat": [
+      7.266666667,
+      50.41666667
+    ],
+    "input_sha256": "70f22d9e64eaedb9073c98888842c2ffe3935e58ec5bf512ba4c9fceeb3fff73",
+    "source_sha256": "304cfddc5cdf5dd3deea2a4f855a4838529c704a64f206dc36f210fda2614ad0",
+    "area_km2": 3.5342917352885164,
+    "centroid_km": [
+      0.0,
+      0.0
+    ],
+    "covariance_km2": [
+      [
+        0.28124999999999994,
+        0.0
+      ],
+      [
+        0.0,
+        0.28124999999999994
+      ]
+    ],
+    "diameters_km": [
+      2.5,
+      1.8
+    ],
+    "major_azimuth_deg": null,
+    "slug": "laacher-see",
+    "numeric_evidence_sha256": "6eac793ebbb1959a1a22143ab49cb393ce161d83db4aa09913aa4b15a08098e1"
+  },
+  {
+    "event": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
+    "target_phase": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout.",
+    "source": "Martí et al. (2016), Introduction, https://doi.org/10.1038/srep21220, citing Barberi et al. (1978) for the 13 km collapse crater. The source-local kernel is conditional on this caldera-centred envelope. Co-ignimbrite ash also lofted from currents beyond it.",
+    "basis": "event-dimensions",
+    "vent_lonlat": [
+      14.14,
+      40.83
+    ],
+    "input_sha256": "419badf0558abe464dc36855f4f1e28ab0129ed5e9243e5137b2ac32acaaf54b",
+    "source_sha256": "8078fefaf5c595d047454c028c87459774ee9d4eb0bc6a45c6422be88fa4efb2",
+    "area_km2": 132.73228961416876,
+    "centroid_km": [
+      0.0,
+      0.0
+    ],
+    "covariance_km2": [
+      [
+        10.5625,
+        0.0
+      ],
+      [
+        0.0,
+        10.5625
+      ]
+    ],
+    "diameters_km": [
+      13.0,
+      13.0
+    ],
+    "major_azimuth_deg": null,
+    "slug": "campanian-ignimbrite",
+    "numeric_evidence_sha256": "07ae88058f240a5292405ed11ad2f41de26a6a38220c4f6c128408a688c6aecf"
   }
 ]

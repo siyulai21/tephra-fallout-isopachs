@@ -1,4 +1,6 @@
 """Offline NOAA ETOPO terrain for the observation atlas."""
+from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import lru_cache
 from hashlib import sha256
 import json
@@ -28,18 +30,41 @@ def inventory():
     return json.loads(RECEIPT.read_text())
 
 
+EUROPEAN_RECEIPT = ASSETS / "european-sources.json"
+ATLAS_CASE = ContextVar("observation_relief_case", default=None)
+EUROPEAN_CASES = {"laacher-see", "campanian-ignimbrite"}
+
+
+@lru_cache(maxsize=1)
+def european_inventory():
+    return json.loads(EUROPEAN_RECEIPT.read_text())
+
+
+@contextmanager
+def atlas_terrain(slug):
+    token = ATLAS_CASE.set(slug)
+    try:
+        yield
+    finally:
+        ATLAS_CASE.reset(token)
+
+
 def relief_provenance():
-    return {
+    source = {
         "source": SOURCE,
         "doi": DOI,
         "copernicus": COPERNICUS,
         "style": "hypsometric tint and northwest hillshade",
         "assets_sha256": sha256(RECEIPT.read_bytes()).hexdigest(),
     }
+    if ATLAS_CASE.get() in EUROPEAN_CASES:
+        source["regional_assets_sha256"] = sha256(EUROPEAN_RECEIPT.read_bytes()).hexdigest()
+    return source
 
 
 def verify_assets():
-    hashes = {tile["file"]: tile["sha256"] for tile in inventory()["tiles"]}
+    tiles = inventory()["tiles"] + european_inventory()["tiles"]
+    hashes = {tile["file"]: tile["sha256"] for tile in tiles}
     for name, expected in hashes.items():
         path = ASSETS / name
         if sha256(path.read_bytes()).hexdigest() != expected:
@@ -64,6 +89,9 @@ def sample(tile, lon, lat):
 def elevation(lon, lat, valid, span):
     """Sample the fine crop if it covers the frame, else use the global grid."""
     tiles = inventory()["tiles"]
+    slug = ATLAS_CASE.get()
+    if slug in EUROPEAN_CASES:
+        tiles = [t for t in european_inventory()["tiles"] if t["case"] == slug] + tiles
     lon = (lon + 180) % 360 - 180
     z = np.zeros(lon.shape, dtype=np.float32)
     if not valid.any():

@@ -10,17 +10,20 @@ import pandas as pd
 
 from src.empirical_isopach.core.observations import Observations
 from src.empirical_isopach.models.wrapped_angular.regional import Posterior
+from src.empirical_isopach.models.wrapped_angular.geometry import CONTINUATIONS, Continuation
+from src.probabilistic_isopach.global_volume import EarthDomain
 from src.empirical_isopach.models.wrapped_angular.field import RegionalField
 
 
-def run(folder):
+def run(folder, continuation="original"):
     meta = json.loads((folder / "identity.json").read_text())
     obs = folder / "observations.npz"
     if sha256(obs.read_bytes()).hexdigest() != meta["frozen_input_npz_sha256"]:
         raise ValueError("Frozen synthetic input changed")
     with np.load(obs) as f:
         data = Observations(**dict(f))
-    fit = Posterior.fit(data, 0.0)
+    geometry = Continuation.from_training(continuation, data.xy, EarthDomain.wgs84(0.).axis_scale)
+    fit = Posterior.fit(data, 0.0, continuation=geometry)
     evaluate = RegionalField.from_fit(fit).coherent(128, 86243)
     rows = []
     for scramble in (51071, 68389):
@@ -45,6 +48,7 @@ def run(folder):
                 rows.append(
                     dict(
                         family="wrapped-angular-covariance",
+                        continuation=continuation,
                         network=folder.name,
                         truth=label,
                         input_sha256=meta["frozen_input_npz_sha256"],
@@ -73,6 +77,7 @@ if __name__ == "__main__":
         "--inputs", type=Path, default=Path("comparisons/wrapped-angular-covariance/known-inputs")
     )
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--continuation", default="original", choices=CONTINUATIONS)
     args = parser.parse_args()
-    results = [run(path.parent) for path in sorted(args.inputs.glob("*/identity.json"))]
+    results = [run(path.parent, args.continuation) for path in sorted(args.inputs.glob("*/identity.json"))]
     pd.concat(results, ignore_index=True).to_csv(args.output, index=False)
