@@ -6,6 +6,8 @@ The eruption at Campi Flegrei about 39,900 years ago produced Plinian and co-ign
 
 The accepted input has **194 observations**, including 135 point thicknesses, 53 reported minima, 1 upper limits and 5 ranges. Each minimum enters at its stated thickness. [Reported thicknesses and bounds](../../data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_second_review_fit.csv) · [Source audit](../../data/audits/Campanian-Ignimbrite/second-review/README.md)
 
+![Campanian Ignimbrite primary airfall observations](observations/overview.png)
+
 [Principal input maps, numbered detail plates and site index](observations/README.md)
 
 ## Volumes and geographic prediction
