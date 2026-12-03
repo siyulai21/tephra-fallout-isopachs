@@ -6,4 +6,6 @@ The current edition uses the all-bearing continuation and 1,772 accepted observa
 
 Bunmei retains warnings on its full-data posterior and volume draws. Campanian Ignimbrite has the lowest geographic point coverage, 78.7%. Some thickness–√area extrapolations have a slowly decreasing tail and a large volume beyond the fitted band. Each case page reports these assumptions and links the published packet. [Volume rules](../docs/methods/wrapped-volume.md)
 
+The Campanian flank experiment crosses both audit editions with both wrapped fits and evaluates a two-reach transport mean on all thirteen surveys. The matched maps show how much thickness and area in the unsampled north depend on transport assumptions. [Campanian flank and thirteen-eruption atlas](wrapped-angular-covariance/campanian-flank/README.md)
+
 Preceding case editions, methods and their original receipts are available in the repository history. [Previous default branch revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461) · [Wrapped development revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/7708ecae30f743a011a2cf5d2050f4c16df753eb)
