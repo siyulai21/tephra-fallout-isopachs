@@ -1,4 +1,4 @@
-name: Reconstruct two-reach sensitivity on thirteen audits
+name: Measure transport evidence inside spatial training folds
 on:
   push:
     branches: [codex/wrapped-two-reach-workers]
@@ -24,16 +24,17 @@ jobs:
         with:
           sparse-checkout: |
             src
+            benchmarks
             data
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -e .
-      - run: python -u -m src.empirical_isopach.cli fit "$CASE" --transport two-reach --output packet
+      - run: python -u -m benchmarks.wrapped_angular.transport_evidence "$CASE" --output evidence.csv
       - uses: actions/upload-artifact@v4
         with:
-          name: two-reach-${{ matrix.case }}
-          path: packet/
+          name: regional-evidence-${{ matrix.case }}
+          path: evidence.csv
           if-no-files-found: error
           retention-days: 21
