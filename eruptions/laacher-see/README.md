@@ -2,7 +2,7 @@
 
 The VEI 6 Laacher See eruption dispersed ash from the East Eifel across central and northern Europe about 13,000 years ago. This case combines primary fallout from the lower, middle and upper eruptive sequence. The second review accepts 149 observations and accounts for 649 evidence records. [Source audit](../../data/audits/Laacher-See/second-review/README.md) · [Reported evidence](../../data/eruptions/Laacher_See_second_review.csv) · [Fitting CSV](../../data/eruptions/Laacher_See_second_review_fit.csv)
 
-The audited 149-row edition now has two regional refits, a whole-Earth wrapped fit and same-edition geographic deletions for the directional, spherical-mixture and nested methods. [Matched geographic results](../../comparisons/wrapped-angular-covariance/crosswind/README.md) · [Regional fits](results/second-review-2026-12-02/README.md)
+The audited 149-row edition now has two regional refits, a whole-Earth wrapped fit and same-edition geographic deletions for the directional, spherical-mixture and nested methods. [Matched geographic results](../../comparisons/wrapped-angular-covariance/crosswind/README.md) · [Regional fits](results/second-review-2026-12-02/README.md) · [Reported values, fitted values and held-out predictions by site](results/second-review-2026-12-02/reported-and-fitted-sites.csv)
 
 ![Laacher See primary fall thickness observations](observations/overview.png)
 

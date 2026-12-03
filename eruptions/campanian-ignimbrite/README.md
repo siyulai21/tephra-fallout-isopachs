@@ -2,7 +2,7 @@
 
 The VEI 7 Campanian Ignimbrite eruption at Campi Flegrei about 39,900 years ago produced both Plinian and co-ignimbrite fallout. This case combines their airborne deposits across Italy, the Mediterranean and eastern Europe. The second review accepts 194 observations at 192 positions. [Source audit](../../data/audits/Campanian-Ignimbrite/second-review/README.md) · [Reported evidence](../../data/eruptions/Campanian_Ignimbrite_second_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_second_review_fit.csv)
 
-The audited 194-row edition now has two regional refits, a whole-Earth wrapped fit and same-edition geographic deletions for the directional, spherical-mixture and nested methods. [Matched geographic results](../../comparisons/wrapped-angular-covariance/crosswind/README.md) · [Regional fits](results/second-review-2026-12-02/README.md)
+The audited 194-row edition now has two regional refits, a whole-Earth wrapped fit and same-edition geographic deletions for the directional, spherical-mixture and nested methods. [Matched geographic results](../../comparisons/wrapped-angular-covariance/crosswind/README.md) · [Regional fits](results/second-review-2026-12-02/README.md) · [Reported values, fitted values and held-out predictions by site](results/second-review-2026-12-02/reported-and-fitted-sites.csv)
 
 ![Campanian Ignimbrite primary airfall observations](observations/overview.png)
 
