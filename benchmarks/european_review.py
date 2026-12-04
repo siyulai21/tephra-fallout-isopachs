@@ -83,6 +83,7 @@ def coverage(slug, rows):
         for sector in SECTORS:
             sites = [r for r in rows if r["kind"] and r["sector"] == sector and
                      r["review_group"] != drop and
+                     not (drop == "Black Sea" and r["id"] == "M72-24-GC3") and
                      not (drop=="proximal subtraction" and r["id"] in ("SP16-P1","SP16-P2")) and not (drop=="all minima" and r["kind"]=="lower_limit")]
             positive = [r for r in sites if r["kind"] != "upper_limit"]
             outer = max(positive, key=lambda r:r["vent_km"], default={})

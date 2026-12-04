@@ -6,7 +6,9 @@ The current edition uses the all-bearing continuation and 1,773 accepted observa
 
 Bunmei retains warnings on its full-data posterior and volume draws. Campanian Ignimbrite has the lowest geographic point coverage, 67.6%. Some thickness–√area extrapolations have a slowly decreasing tail and a large volume beyond the fitted band. Each case page reports these assumptions and links the published packet. [Volume rules](../docs/methods/wrapped-volume.md)
 
-Six field bounds constrain the Campanian northern flank. The current study compares the 200-observation fit with the preceding input, omission, weaker glass recovery and alternate visible-bed recognition. [Northern bounds, reaches and matched holdouts](wrapped-angular-covariance/campanian-northern-bounds/README.md)
+The Black Sea field study tests the 1 mm BSC_721 bed and the shell-bracketed ceiling at 24-GC3. Omitting both extends the 1 cm crossing on the BSC_721 bearing by 454 km. [Black Sea profiles and geographic predictions](wrapped-angular-covariance/campanian-black-sea/README.md)
+
+Six field bounds constrain the Campanian northern flank. The northern study compares the 200-observation fit with the preceding input, omission, weaker glass recovery and alternate visible-bed recognition. [Northern bounds, reaches and matched holdouts](wrapped-angular-covariance/campanian-northern-bounds/README.md)
 
 A [central Adriatic field constraint](wrapped-angular-covariance/campanian-northern-evidence/README.md) tightens the northern flank using the catalogue continuation. The historical Campanian flank experiment crosses two earlier audit editions with both wrapped fits and evaluates a two-reach transport mean on all thirteen surveys. The matched maps show how much thickness and area in the unsampled north depend on transport assumptions. [Campanian flank and thirteen-eruption atlas](wrapped-angular-covariance/campanian-flank/README.md)
 
