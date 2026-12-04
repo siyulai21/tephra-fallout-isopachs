@@ -150,7 +150,9 @@ def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
 
 
-def build(slug, revised=False, northern=False, refined=False, black_sea=False):
+def build(slug, revised=False, northern=False, refined=False, black_sea=False, occurrences=False):
+    if occurrences and not black_sea:
+        raise ValueError("The occurrence review extends the Black Sea edition")
     if black_sea and not refined:
         raise ValueError("The Black Sea review extends the northern bounds edition")
     if refined and not northern:
@@ -182,7 +184,12 @@ def build(slug, revised=False, northern=False, refined=False, black_sea=False):
                 if black_sea:
                     audit = CASES[slug][0] + "/black-sea"
                     stem = CASES[slug][1] + "_black_sea"
-                    rows = decode_rows(slug, rows, ROOT / "data/audits" / audit)
+                    black_dir = ROOT / "data/audits" / audit
+                    rows = decode_rows(slug, rows, black_dir)
+    if occurrences:
+        audit = CASES[slug][0] + "/occurrence-review"
+        stem = CASES[slug][1] + "_occurrence_review"
+        rows = decode_rows(slug, rows, ROOT / "data/audits" / audit, allow_unlocated=True)
     fitted = [r for r in rows if r["kind"]]
     ids = {r["id"] for r in fitted}
     if len({r["id"] for r in rows}) != len(rows) or any(r["accepted_id"] and r["accepted_id"] not in ids for r in rows):
@@ -241,9 +248,12 @@ def build(slug, revised=False, northern=False, refined=False, black_sea=False):
                 dict(evidence_id=r["id"], lower_cm=float(r["value_cm"]), upper_cm=float(r["upper_cm"]),
                      interpretation=r["decision"]) for r in fitted if r["review_group"] == "conditional interval"]
         if black_sea:
-            inputs.extend(sorted((ROOT / base).glob("field-*.csv")))
-            inputs.extend(sorted((ROOT / base / "profiles").glob("*")))
+            inputs.extend(sorted(black_dir.glob("field-*.csv")))
+            inputs.extend(sorted((black_dir / "profiles").glob("*")))
             inputs.extend(sorted((SOURCE / CI / "black-sea").glob("*.tsv")))
+        if occurrences:
+            inputs.extend(sorted((ROOT / base).glob("field-*.csv")))
+            inputs.extend((ROOT / base / "aegean" / name) for name in ("figure3.jpg", "selections.csv"))
         provenance["sources"] += [dict(file=str(p.relative_to(ROOT)), sha256=sha256(p.read_bytes()).hexdigest())
                                   for p in inputs]
         provenance["principal_limits"] = [
@@ -265,6 +275,7 @@ def main():
             files.update(build(slug, revised=True, northern=True))
             files.update(build(slug, revised=True, northern=True, refined=True))
             files.update(build(slug, revised=True, northern=True, refined=True, black_sea=True))
+            files.update(build(slug, revised=True, northern=True, refined=True, black_sea=True, occurrences=True))
         for path, contents in files.items():
             if args.verify:
                 if (ROOT / path).read_bytes() != contents:

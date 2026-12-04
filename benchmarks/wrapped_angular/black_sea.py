@@ -140,7 +140,7 @@ def verify(principal):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scenario", choices=(*SCENARIOS, "verify"))
-    parser.add_argument("--principal", type=Path, default=CASE / "wrapped-angular-covariance")
+    parser.add_argument("--principal", type=Path, default=CASE / "wrapped-black-sea-201")
     args = parser.parse_args()
     if args.scenario == "verify":
         verify(args.principal)

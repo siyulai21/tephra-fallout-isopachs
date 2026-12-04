@@ -13,7 +13,7 @@ def position(row):
     return float(row["longitude"]), float(row["latitude"])
 
 
-def decode_rows(slug, rows, directory):
+def decode_rows(slug, rows, directory, *, allow_unlocated=False):
     original = {r["id"]: deepcopy(r) for r in rows}
     current = {r["id"]: r for r in rows}
     if slug == LST:
@@ -29,8 +29,10 @@ def decode_rows(slug, rows, directory):
             raise ValueError(k)
         seen.add(k)
         if k not in current:
-            if not all(p[field] for field in ("site", "latitude", "longitude")):
-                raise ValueError(k)
+            located = bool(p["latitude"]) and bool(p["longitude"])
+            unlocated = allow_unlocated and not (p["kind"] or p["latitude"] or p["longitude"])
+            if not p["site"] or not (located or unlocated):
+                raise ValueError(f"Incomplete site or coordinates: {k}")
             current[k] = record(k, p["site"], p["longitude"], p["latitude"], "", "", "")
             rows.append(current[k])
         row = current[k]

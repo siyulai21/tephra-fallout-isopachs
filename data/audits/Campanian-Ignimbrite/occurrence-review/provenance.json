@@ -1,0 +1,415 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout.",
+      "sha256": "5fcd4f67ea86ac18a00fed93f5292928ceeea61b5725df0fc10792d32a938f91"
+    }
+  },
+  "fitting_sha256": "ee05d686ae8f320b5f6becf8412bf205b7c1c3cdf3ab5fbd19651d34053aaf1b",
+  "rows_reviewed": 280,
+  "rows_fitted": 220,
+  "distinct_fitted_coordinates": 218,
+  "reported_events": {
+    "measurement": 142,
+    "lower_limit": 55,
+    "interval": 11,
+    "upper_limit": 12
+  },
+  "archive_records": 60,
+  "vent_lonlat": [
+    14.14,
+    40.83
+  ],
+  "source_class_counts": {
+    "vent origin": 1,
+    "unimodal thickness": 83,
+    "Plinian component": 52,
+    "Y-5 correlated bed": 59,
+    "compiler only": 1,
+    "laterally variable, glass-correlated loess ash": 1,
+    "excavation mean": 1,
+    "geochemically matched and locally continuous ash with frost disturbance": 1,
+    "geochemically correlated loess section": 1,
+    "tentative correlation": 1,
+    "mapped basal fall": 1,
+    "borehole basal fall": 1,
+    "correlation and section location qualified": 1,
+    "logged proximal beds": 1,
+    "maar core": 3,
+    "field sample": 4,
+    "conflicting published location": 1,
+    "visible CI bed with redistributed shoulders": 1,
+    "glass-correlated visible bed near core end": 1,
+    "previously sampled, independently dated offshore CI bed": 1,
+    "displaced shards": 1,
+    "laterally variable ash bed": 1,
+    "basal fall with mixed cap": 1,
+    "mixed eruptions": 3,
+    "CI cryptotephra": 7,
+    "CI glass": 2,
+    "CI/C-13 marker resolved by revised correlation": 3,
+    "RESET catalogue": 2,
+    "source-local core thickness ranges inferred from the published logs": 5,
+    "mixed cryptotephra": 1,
+    "reworked CI-bearing horizon": 1,
+    "visible CI component with dispersed tails": 1,
+    "CI-bearing loess": 1,
+    "CI glass at mass-transport boundary": 1,
+    "mixed-top CI bed": 1,
+    "lens-shaped CI in loess": 1,
+    "author-labelled stratigraphic marker": 1,
+    "hypothesized erosion on ash": 1,
+    "visible glass-correlated lacustrine fallout": 3,
+    "visible bed with chronological CI assignment": 1,
+    "visible glass-correlated offshore fallout": 1,
+    "visible geochemical two-unit bed": 1,
+    "dated primary Plinian component": 1,
+    "CI glass in sample-depleted core": 1,
+    "syn-eruptive volcaniclastic turbidite with reworked upper laminae": 1,
+    "cryptotephra immediately above a basal erosion surface": 1,
+    "CI cryptotephra in disturbed offshore succession": 1,
+    "glass-correlated CI mixed with carbonate mud": 1,
+    "core truncated within mixed volcaniclastic bed": 1,
+    "PDC-derived submarine gravity flows": 1,
+    "CI cryptotephra in aeolian and sandy host": 1,
+    "primary CI glass in a variably eroded cave layer": 1,
+    "CI fall-derived material with cave redistribution": 1,
+    "CI cave deposit with redeposition and erosion": 1,
+    "geochemically identified shards in two cave units": 1,
+    "correlated cave ash": 1,
+    "geochemical cave occurrence": 1,
+    "multi-core identification pending horizon-by-horizon attribution": 1,
+    "geochemical CI redeposited by wind and slope processes": 1,
+    "correlated visible bed cut by core top": 1,
+    "visible fall bed with recovered contacts": 1,
+    "excavated Middle Don site": 5
+  },
+  "sources": [
+    {
+      "file": "data/sources/campanian-ignimbrite/Marti-S2.csv",
+      "sha256": "284666b8d82fa1dd88d1004fc70cfd6bc0bd6c49e013216a336f7767d582b0fe"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/Marti-Table1.csv",
+      "sha256": "db9ec755a35c362739fc2a5ff8c126a456a893198d81ba7f6234aa5e6a520a3e"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/field-review.csv",
+      "sha256": "ecc252428a7f84cee2eb616e3040e20fe7d5ab7846cadeb8cc207254ada03043"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/field-records.csv",
+      "sha256": "1b59ac7621b0cc165e5498a57771b4f8bc1d908e2fe38b5b130fce5bd01a93ea"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/reset.csv",
+      "sha256": "4fc5e862548502cd92f919cf7784c1ecd06be362bb4139368842c403b5989a09"
+    },
+    {
+      "file": "data/sources/minoan/pangaea_937486.tsv",
+      "sha256": "ec840d2ff061d370f21dad6b6f8f7b1122f5dd3528b86a316f47aa9377feb326"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/black-sea.csv",
+      "sha256": "1a0549a1c5fdb2555aa6075f8e6415efff77bc87fcec5d04fa3897f347128db5"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/engwell.csv",
+      "sha256": "5f575a0b75d86e4a0287d609595aa70690232985313ab63083c480975f753f36"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/figures/fig1.jpg",
+      "sha256": "8c0c01d8392bf526e908fd8a5d6da82a9a4ff9f0d6cbe7a69baff6877028f800"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/figures/fig4.png",
+      "sha256": "358b14aef232c91d10c13c8d360ab36ee5670494a10ba69ba64ce99d6b79d613"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/figures/ohrid.png",
+      "sha256": "c481564cd25eb0e1bbe3966859f177a020bd1f061636bd71fd723873cc3a091a"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/figures/profiles.csv",
+      "sha256": "d78c528fdf1be97b930113c6a3425230849183fdd8512892d64f1a93f4619750"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/second-review/figures/lake.csv",
+      "sha256": "07783b6f1ed4704b48f00cd6137fd05e075f3390377d5eac9657cd543f777039"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/northern-flank/field-records.csv",
+      "sha256": "da046b84acac956570baec7fe807881c82f85d0a75bae53eebe900596506e9bf"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/northern-flank/prad-profile.csv",
+      "sha256": "d4eedd994c491d9e204c05e8835d14401e0e8de5e02f48382e2828efb90876f6"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/northern-bounds/field-records.csv",
+      "sha256": "611d7cde2266298d7fddee3eceec0bbefbed0e0a0fdf67360eed306764c8c041"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/northern-bounds/adriatic-profiles.csv",
+      "sha256": "cb06fb6435e4a3216b5ccd9fb4146c9de33fba7f1ba40580e760788ad1970055"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/northern-bounds/prad-controls.csv",
+      "sha256": "460596cfe9c93f4c6071fdc25ac3152efa37de416fc37078d3327f440d43773e"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/black-sea/field-records.csv",
+      "sha256": "a73d57a1cb4e02d23dc3b42c171c6149c8bc2094a674710624f736322d106c41"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/black-sea/field-shells.csv",
+      "sha256": "57cfb30928914a5800b859cad7588b89fecc62fd81463299887fce59e6bfc5f0"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/black-sea/field-sources.csv",
+      "sha256": "4535c9af4e49fc020359e6a59748920f64d5f15e7021a6f63e8037939b024fa8"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/black-sea/field-stations.csv",
+      "sha256": "40fd6ffcb1433f1b6fc4d4e1ab0ad1cb22a8e310e3d2497ef66298d829c532f4"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/black-sea/profiles/README.md",
+      "sha256": "922e83fed0d34fdad8e06736cf87a4ef5758e5e93a6cebd55bcb157b6b245dc0"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/black-sea/profiles/bounds.json",
+      "sha256": "0562b544d2dcc5c1af865754ee7140ab43556c94ac4b434f0730646fcd5aa12b"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/black-sea/profiles/cullen-fig7-2-scale.png",
+      "sha256": "25b8d4b742491d815e7ebe79e50a9feb390f632b73c71837a98e48577d910ed8"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/black-sea/profiles/cullen-fig7-2-window.png",
+      "sha256": "f6954078675b27fc74ce31ffb4b7ba2d2ecb5c985d39dbf9b2e897b8db204b08"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/black-sea/profiles/nowaczyk-fig7-marker.png",
+      "sha256": "6604729f24d0b76da50939224ec719677aa95db8b69a899e2f1055093d7829d7"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/black-sea/profiles/scanlines.csv",
+      "sha256": "78516cc88013a2bc7680cdfb40308ecf7496f570bf73bc5100487656450d33c0"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/853656.tsv",
+      "sha256": "cfa377639b13b9110ad195cd4643278dfde3c72bfd9b0ab46375c36b9c692e0d"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919402.tsv",
+      "sha256": "3574f477d14ac7aec56b2d3ee286bab1b6c3b4ed4cfdc9b0e00d0e6759e0edf5"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919403.tsv",
+      "sha256": "bc087d0cf9fdd4e91fbc7dca7285bb021e5ac6556fc56eddf84eb345df7e23ad"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919404.tsv",
+      "sha256": "c7afc96e2de49944ae7d8c983415abd63a7fbc56485b514c0ca34e87de5e78c2"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919405.tsv",
+      "sha256": "e90a4d4240d170b62b53140b69bcb27cb1e157f060f1049630a84477b7863054"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919406.tsv",
+      "sha256": "3d74d4033d8f0dbd78a60b9b1b8a79e9f43b318de6f9dee651b7f0221d4b7aaa"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919407.tsv",
+      "sha256": "36d7516eecd80848baf58f5fcc07366459e4bd398765cbca0a54b430aa20594e"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919408.tsv",
+      "sha256": "5f168f9bb6cca953db6361c202cdd0fe591bf82ddbfdd7e78ab583f6a191a7e4"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919414.tsv",
+      "sha256": "bcc11cea525826af6a0fe44100488c43bb5a16938dc6059645163a2a548fe749"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919416.tsv",
+      "sha256": "134e9b0dc50008ae447b7900c6aa28398818e291ab4b3eaaa55d21c10fc287a5"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919417.tsv",
+      "sha256": "302723c29926d06247e98e01375ab30f85f83b31e6730ffaa329e7c039339f18"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919419.tsv",
+      "sha256": "e27a4a9c5223ee3e62146a21e12e375438c515ae800fd0cf3a1d82949db9cdfa"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919420.tsv",
+      "sha256": "19def071833ea50a0dc4bf13713489a0ba1a649e4718adc26c9f877922104d15"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919423.tsv",
+      "sha256": "98f6e77d70a2e83c9941295798ef000deff3b428900570224cad160c59eec0e1"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919424.tsv",
+      "sha256": "ab3e6babbca313e4216dea143d6f32448322a3e18c05369a34c54bbe244f95ea"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919425.tsv",
+      "sha256": "2eff25dd1fad026f2191e8283ce3922d7473ffc808107575e8a391e96f147bc1"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/919426.tsv",
+      "sha256": "3c8dc2828badb5f9945f65895869b09a157d3daafb0b1d1cf671260f31fc0804"
+    },
+    {
+      "file": "data/sources/campanian-ignimbrite/black-sea/925390.tsv",
+      "sha256": "55c55220751413762769deff0b77a6d38d1cf1a0a0f36eb6792a2f6d857faad7"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/occurrence-review/field-aegean-bounds.csv",
+      "sha256": "87ed2443eeb2b89d491cdebf6a16901d63f76407a39071ee0bb4238c7c493bae"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/occurrence-review/field-aksu-stations.csv",
+      "sha256": "6ed49ba8b11954a642c5a004b51b07b948e4e674af99ba29b27333b9b19f5a8f"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/occurrence-review/field-borshchevo-parcel.csv",
+      "sha256": "cb0217ca96315b21b8c0c598a1be1680e7817ffa0c210dad0dca51eec1c8287f"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/occurrence-review/field-crosswalk.csv",
+      "sha256": "0cd7890b0654edd548723b2a5f14073b423889cebd5d4c2cb9032d4ca7880510"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/occurrence-review/field-records.csv",
+      "sha256": "4da343d33bab3e3df1482ebbd3936f95dd065b82f8eca56c0f251bb363051cdb"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/occurrence-review/field-search.csv",
+      "sha256": "323794a7f252b5d247655f50b46ecaffd61af4e6fe8e3ca6f3852a9ffbc75010"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/occurrence-review/field-sources.csv",
+      "sha256": "a2441a1014a2ae1f3efad3add9746e3a3c1f9b37da86c2fcc4ef164f8b57a914"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/occurrence-review/aegean/figure3.jpg",
+      "sha256": "32f74c35983494f37c49093bb4ea456d24631ae11c7d9c8dcb49dc49d913b8e7"
+    },
+    {
+      "file": "data/audits/Campanian-Ignimbrite/occurrence-review/aegean/selections.csv",
+      "sha256": "171ebded0b2c63e56ffb851e6f02964c4a194cd5f1ad6319f5032d44bc145589"
+    }
+  ],
+  "principal_intervals_interpreted": [
+    {
+      "evidence_id": "ENG-11",
+      "lower_cm": 20.0,
+      "upper_cm": 60.0,
+      "interpretation": "At the Jiu terrace the basal fall seals the sand. Both components have matching glass. Use the least intact base as a floor and the maximum observed whole package as a conditional ceiling if the local fall is retained. The mixed top has no separate ash fraction. Component extrema vary laterally."
+    },
+    {
+      "evidence_id": "OH-DEEP",
+      "lower_cm": 2.0,
+      "upper_cm": 15.0,
+      "interpretation": "Sharp 2 cm basal unit and 13 cm upper portion with uneven mixed top. Allow zero to full upper contribution assuming primary base, no net loss and limited coring deformation."
+    },
+    {
+      "evidence_id": "RESET-MAR03-2",
+      "lower_cm": 6.0,
+      "upper_cm": 19.0,
+      "interpretation": "Original supplement identifies N1 in the geochemically linked γ group. The indexed sample depths use different core-top datums. Read the grey band's two edges on the common 0–11 m scale. Allow one original pixel on each edge plus outward centimetre rounding. Test double the edge allowance and omission."
+    },
+    {
+      "evidence_id": "RESET-MAR03-28",
+      "lower_cm": 3.0,
+      "upper_cm": 16.0,
+      "interpretation": "Original supplement identifies A2 in the geochemically linked γ group. The indexed sample depths use different core-top datums. Read the grey band's two edges on the common 0–11 m scale. Allow one original pixel on each edge plus outward centimetre rounding. Test double the edge allowance and omission."
+    },
+    {
+      "evidence_id": "SA03-03-413",
+      "lower_cm": 7.0,
+      "upper_cm": 32.0,
+      "interpretation": "The logged 7 cm bed falls within the six CI peaks and supplies a conditional indigenous minimum. For a local recovery reference count only complete 1 cm bins inside this bed. Give boundary bins full capacity. At half the conservative bed yield, the resolved shoulders permit 29.41 cm at the logged contacts. Across alternative 7 cm placements covering the discrepant 405 cm label the greatest ceiling is 31.73 cm. Round outward to 32. Requires comparable retained bulk, event containment and a sufficient response in each flank. Test weaker bounds, the whole host and omission."
+    },
+    {
+      "evidence_id": "ITA-CAVALLO",
+      "lower_cm": 5.0,
+      "upper_cm": 20.0,
+      "interpretation": "Fit the independently logged 5–20 cm CII envelope conditional on the surviving exposures bracketing local fallout. Upper erosional pockets could reduce the preserved maximum. The reddish overlying archaeological layer named CI is a different unit. Test weakened capture and omission."
+    },
+    {
+      "evidence_id": "MAR03-25-N4",
+      "lower_cm": 3.0,
+      "upper_cm": 16.0,
+      "interpretation": "Original supplement identifies N4 in the geochemically linked γ group. The indexed sample depths use different core-top datums. Read the grey band's two edges on the common 0–11 m scale. Allow one original pixel on each edge plus outward centimetre rounding. Test double the edge allowance and omission."
+    }
+  ],
+  "principal_limits": [
+    {
+      "evidence_id": "S2-Romania1",
+      "interpreted_upper_cm": 30.0,
+      "interpretation": "The 30 cm S2 point matches the rounded field locality and maximum. Sharp basal contact, diffuse loess-rich upper boundary and 21 analyzed shards. Replace the point with the reported maximum conditional on an intact local deposit."
+    },
+    {
+      "evidence_id": "M72-24-GC3",
+      "interpreted_upper_cm": 44.0,
+      "interpretation": "Nominal host bracket 885 − 842 = 43 cm. Allow 0.5 cm rounding at each shell depth for a 44 cm ceiling. Requires both shells to mark enclosing ordinary sediment, complete recovery across the basal contact and comparable original bulk volume. The deepest shell is at the recovery limit. Test half retention and omission. No local bed contacts or shard-count series were found."
+    },
+    {
+      "evidence_id": "ENG-10",
+      "interpreted_upper_cm": 75.0,
+      "interpretation": "The original investigators sampled the homogeneous thick end and saw no reworking there. Use the explicitly measured maximum as a conditional upper only for the tapered exposure, given possible preferential accumulation and complete retention. The two published maxima disagree."
+    },
+    {
+      "evidence_id": "I08T-30.14",
+      "interpreted_upper_cm": 25.0,
+      "interpretation": "Allocate all 7 cm missing during extraction to the 18 cm apparent layer. An ash dropstone and possible secondary upper portion prevent a positive primary floor. Requires containment outside the known extraction gap and comparable bulk volume."
+    },
+    {
+      "evidence_id": "RESET-MAR03-3",
+      "interpreted_upper_cm": 13.0,
+      "interpretation": "Original supplement identifies G5 in the geochemically linked γ group. The indexed sample depths use different core-top datums. Read the grey band's two edges on the common 0–11 m scale. Allow one original pixel on each edge plus outward centimetre rounding. Test double the edge allowance and omission."
+    },
+    {
+      "evidence_id": "PRAD-1653",
+      "interpreted_upper_cm": 10.0,
+      "interpretation": "Allow the censored peak its full 5 cm. In each uncapped sample use the smaller of its host width and its clear-shard index divided by an assumed yield. Five full counted reference peaks in the same core plus a spore-count control yield at least 27,778 index units/cm even at the weakest visible bed. At one fifth of this minimum the four CI bins allow 9.871 cm, rounded up to 10. Requires containment, comparable bulk and recovery. Test weaker yields, the 20 cm host and omission."
+    },
+    {
+      "evidence_id": "BAK1-Y5",
+      "interpreted_upper_cm": 4.0,
+      "interpretation": "Field logging traces the patches laterally as a distinct 4 cm horizon. Allow the entire package for local fallout conditional on vertical containment, comparable bulk and retention. Soil burrowing or wind removal can invalidate the ceiling. Score at 8 cm under half retention and with the horizon omitted."
+    },
+    {
+      "evidence_id": "VER-LUN",
+      "interpreted_upper_cm": 10.0,
+      "interpretation": "Glass and luminescence support CI. Allow all 10 cm at the measured outcrop to be local fallout if mixing retained the fallout within the described bed. The ash fraction of the gradational top is unknown."
+    },
+    {
+      "evidence_id": "TYR-CET1",
+      "interpreted_upper_cm": 4.0,
+      "interpretation": "The tables and geochemistry distinguish CI from Codola at CET1-7. Use the largest published local host span, 4 cm, conditional on settling after erosion, complete retention and comparable bulk volume. The erosional surface at 292 cm makes this assumption vulnerable. Test double the cap and omission."
+    },
+    {
+      "evidence_id": "TYR-CT85-5",
+      "interpreted_upper_cm": 44.0,
+      "interpretation": "A 44 cm conditional upper limit encloses both reported basal contacts. Requires retention of fallen material and comparable original and mixed bulk volumes. Shallow-water material, reworking and erosion weaken transfer. The overlying 10 cm unit has a separate turbidite interpretation. Test doubled capacity and omission."
+    },
+    {
+      "evidence_id": "SER-STALAC",
+      "interpreted_upper_cm": 70.0,
+      "interpretation": "Well-preserved CI glass in the L1 interstadial sequence. The 70 cm is the enclosing host unit. Use as a conditional maximum assuming full local retention between palaeosols and comparable bulk volume. Magnetic or sand peaks alone cannot isolate shard mass. Distinct visible L2 tephra is older."
+    },
+    {
+      "evidence_id": "MAR03-27-A5",
+      "interpreted_upper_cm": 10.0,
+      "interpretation": "Original supplement identifies A5 in the geochemically linked γ group. The indexed sample depths use different core-top datums. Read the grey band's two edges on the common 0–11 m scale. Allow one original pixel on each edge plus outward centimetre rounding. Test double the edge allowance and omission."
+    }
+  ]
+}

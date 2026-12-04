@@ -400,11 +400,11 @@
         "target": "Plinian and co-ignimbrite airfall (Y-5)",
         "age_source": "https://doi.org/10.1038/srep45940"
       },
-      "file": "eruptions/Campanian_Ignimbrite_black_sea_fit.csv",
-      "audit": "audits/Campanian-Ignimbrite/black-sea/provenance.json",
+      "file": "eruptions/Campanian_Ignimbrite_occurrence_review_fit.csv",
+      "audit": "audits/Campanian-Ignimbrite/occurrence-review/provenance.json",
       "audit_case": "principal",
-      "reported_file": "eruptions/Campanian_Ignimbrite_black_sea.csv",
-      "archive_evidence": "audits/Campanian-Ignimbrite/black-sea/archive-probes.json",
+      "reported_file": "eruptions/Campanian_Ignimbrite_occurrence_review.csv",
+      "archive_evidence": "audits/Campanian-Ignimbrite/occurrence-review/archive-probes.json",
       "previous_inputs": [
         {
           "audit": "audits/Campanian-Ignimbrite/provenance.json",
@@ -480,6 +480,25 @@
           "reported_file": "eruptions/Campanian_Ignimbrite_northern_bounds.csv",
           "sha256": "e04a2e6a33168b8390dc888da496b8140e2abeeefefe0b5195f734c9d17ddae4",
           "revision": "eb4cabb2fe6af8989fdb00f2f2874c6a21793971",
+          "previous_inputs": []
+        },
+        {
+          "audit": "audits/Campanian-Ignimbrite/black-sea/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Campanian-Ignimbrite/black-sea/archive-probes.json",
+          "file": "eruptions/Campanian_Ignimbrite_black_sea.csv",
+          "sha256": "19a0980849c439bec1a96ab3ea055db584ba4a0c59bab9143ced46ebdc08c029",
+          "revision": "d15c2be997d63a4a334879a00ab74d65ab1967d4",
+          "previous_inputs": []
+        },
+        {
+          "audit": "audits/Campanian-Ignimbrite/black-sea/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Campanian-Ignimbrite/black-sea/archive-probes.json",
+          "file": "eruptions/Campanian_Ignimbrite_black_sea_fit.csv",
+          "reported_file": "eruptions/Campanian_Ignimbrite_black_sea.csv",
+          "sha256": "098994c32f89df81a00af3f664c6be035b88cab6b42334ac42e579ae47ca048c",
+          "revision": "d15c2be997d63a4a334879a00ab74d65ab1967d4",
           "previous_inputs": []
         }
       ]

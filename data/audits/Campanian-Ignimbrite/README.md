@@ -1,8 +1,8 @@
 # Campanian Ignimbrite airfall
 
-The Black Sea review retains the 1 mm BSC_721 bed, adds a conditional host ceiling at 24-GC3, and reconciles the 17 Meteor and Merian core records. [Current field audit](black-sea/README.md) · [Refitted case](../../../eruptions/campanian-ignimbrite/README.md)
+The worldwide review registers 220 observations at 218 positions. It revisits Mediterranean cores, lake and cave archives, loess and eastern excavation logs across 280 site and source decisions. [Current field audit](occurrence-review/README.md) · [Previous Black Sea field evidence](black-sea/README.md) · [Refitted case](../../../eruptions/campanian-ignimbrite/README.md)
 
-This first edition documents 128 readings. Later reviews incorporated the revised marine and terrestrial records and the central Adriatic constraint. [194-reading review](second-review/README.md) · [Current 195-reading audit](northern-flank/README.md)
+This first edition documents 128 readings. Later reviews incorporated the revised marine and terrestrial records and the central Adriatic constraint. [194-reading review](second-review/README.md) · [195-reading audit](northern-flank/README.md)
 
 This VEI 7 Campi Flegrei eruption occurred about 39.9 ka. The target combines airborne Plinian pumice and ash with fallout from co-ignimbrite plumes. Field thicknesses of welded ignimbrite, flow units and surge interbeds are excluded. The reference vent is the S2 caldera origin at 40.83° N, 14.14° E. The 128 observations run from Trefola quarry at 6.9 km to S2 Russia02 at 3,010 km. [Eruption age and VEI](https://doi.org/10.1038/s43247-025-01998-8) · [Martí et al. (2016)](https://doi.org/10.1038/srep21220) · [Numbered site atlas](../../../eruptions/campanian-ignimbrite/observations/README.md)
 
