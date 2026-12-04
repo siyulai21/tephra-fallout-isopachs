@@ -11,3 +11,6 @@ data/audits/Mazama/*.csv -text -whitespace
 
 # Preserve the publisher’s original S2 line endings and checksum.
 data/sources/campanian-ignimbrite/Marti-S2.csv -text -whitespace
+
+# Preserve native PANGAEA headers, line endings and download checksums.
+data/sources/campanian-ignimbrite/black-sea/*.tsv -text -whitespace

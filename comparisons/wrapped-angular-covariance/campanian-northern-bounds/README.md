@@ -24,7 +24,7 @@ The combined sector spans 292.5° clockwise through 22.5°. Crossings follow the
 
 ## Geographic holdouts
 
-Each training alternative is scored against the same 200 actual test events, using the principal four buffered geographic folds. Source-site qualifiers in the test set stay fixed. Scores and coverage below give each fold equal weight. The preceding edition's original folds are preserved with that fit. [Matched event predictions, training sizes and membership](geographic.csv) · [Native fit and validation](../../../eruptions/campanian-ignimbrite/results/wrapped-angular-covariance/report.json)
+Each training alternative is scored against the same 200 actual test events, using the principal four buffered geographic folds. Source-site qualifiers in the test set stay fixed. Scores and coverage below give each fold equal weight. The preceding edition's original folds are preserved with that fit. [Matched event predictions, training sizes and membership](geographic.csv) · [Native fit and validation](../../../eruptions/campanian-ignimbrite/results/wrapped-northern-bounds-200/report.json)
 
 | Training observations | Mean negative log score ↓ | Coverage of nominal 95% point predictions |
 |---|---:|---:|
@@ -33,7 +33,7 @@ Each training alternative is scored against the same 200 actual test events, usi
 | Loss of retention and interval floors | 2.260 | 68.6% |
 | Omit all six reviewed bounds | 2.215 | 74.6% |
 
-The revised input contracts the northern footprint. Geographic predictive coverage is 66.8%, and the omitted case scores better on the matched folds. All three native validation designs pass their numerical checks. The northern location remains conditional on preservation. [Per-site posterior predictions](sites.csv) · [Native test events](../../../eruptions/campanian-ignimbrite/results/wrapped-angular-covariance/heldout.csv.gz)
+The revised input contracts the northern footprint. Geographic predictive coverage is 66.8%, and the omitted case scores better on the matched folds. All three native validation designs pass their numerical checks. The northern location remains conditional on preservation. [Per-site posterior predictions](sites.csv) · [Native test events](../../../eruptions/campanian-ignimbrite/results/wrapped-northern-bounds-200/heldout.csv.gz)
 
 ## Archive predictions
 

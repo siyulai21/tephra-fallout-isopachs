@@ -26,7 +26,7 @@ from .northern_evidence import NEW as PREVIOUS_INPUT, PUBLISHED as PREVIOUS, REF
 
 AUDIT = Path("data/audits/Campanian-Ignimbrite/northern-bounds")
 INPUT = Path("data/eruptions/Campanian_Ignimbrite_northern_bounds_fit.csv")
-PUBLISHED = Path("eruptions/campanian-ignimbrite/results/wrapped-angular-covariance")
+PUBLISHED = Path("eruptions/campanian-ignimbrite/results/wrapped-northern-bounds-200")
 STUDY = Path("comparisons/wrapped-angular-covariance/campanian-northern-bounds")
 ADRIATIC = ("PRAD-1653", "SA03-03-413")
 LOESS = ("ENG-10", "ENG-11", "VER-LUN", "BAK1-Y5")

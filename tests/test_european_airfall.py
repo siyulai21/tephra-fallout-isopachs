@@ -11,10 +11,11 @@ def test_raw_sources_reproduce_every_registered_row():
         if slug == CI:
             editions.update(build(slug, revised=True, northern=True))
             editions.update(build(slug, revised=True, northern=True, refined=True))
+            editions.update(build(slug, revised=True, northern=True, refined=True, black_sea=True))
         for path, expected in editions.items():
             assert (ROOT / path).read_bytes() == expected
         observations, _ = audited_data(resolve_dataset(slug))
-        assert len(observations.xy) == {LST: 149, CI: 200}[slug]
+        assert len(observations.xy) == {LST: 149, CI: 201}[slug]
 
 
 def test_core_contacts_components_and_table_overlap():
@@ -26,7 +27,7 @@ def test_core_contacts_components_and_table_overlap():
     assert campanian["T1-LGdM"]["Thickness"] == "29.5" and "S2-Italia41" not in campanian
     assert campanian["S16-TRF"]["Reported_lower_limit_cm"] == "885"
     assert (campanian["S2-Russia17"]["Lower_cm"], campanian["S2-Russia17"]["Upper_cm"]) == ("1", "2")
-    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 198
+    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 199
     core = campanian["PRAD-1653"]
     profile = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/northern-flank/prad-profile.csv")
     width = sum(int(bin_["bin_width_cm"]) for bin_ in profile if bin_["role"] != "background")
@@ -39,7 +40,9 @@ def test_core_contacts_components_and_table_overlap():
     assert "VER-DAN" not in campanian
     assert not {"FUC-S6-T9B", "FUC-TF5a", "DSDDP-5017-1A", "RF93-77-372"} & campanian.keys()
 
-    assert campanian["BSC_721"]["Thickness"] == "0.1" and "M72-24-GC3" not in campanian
+    assert campanian["BSC_721"]["Thickness"] == "0.1"
+    assert (campanian["M72-24-GC3"]["Kind"], campanian["M72-24-GC3"]["Limit_cm"]) == ("upper_limit", "44")
+    assert not {"MSM33-53-1", "M72-22-GC4"} & campanian.keys()
     assert rows["LST-254"]["Thickness"] == rows["LST-254"]["Reported_lower_limit_cm"] == "35"
     assert rows["PLAN18-L1B"]["Kind"] == "upper_limit"
     assert (rows["LST-616"]["Lower_cm"], rows["LST-616"]["Upper_cm"]) == ("0.6","0.8")
@@ -88,7 +91,7 @@ def test_previous_fitting_and_source_editions_remain_available():
 
     from src.empirical_isopach.core.catalog import dataset_record
 
-    for case, counts in ((CI, (128, 194, 195)), (LST, (136,))):
+    for case, counts in ((CI, (128, 194, 195, 200)), (LST, (136,))):
         current = dataset_record(resolve_dataset(case))
         editions = [entry for entry in current["previous_inputs"] if entry.get("reported_file")]
         for earlier, count in zip(editions, counts, strict=True):
@@ -110,3 +113,27 @@ def test_campanian_northern_counts_bounds_and_matched_geography():
     from benchmarks.wrapped_angular.northern_bounds import PUBLISHED, STUDY, verify
 
     verify(STUDY, PUBLISHED)
+
+
+def test_black_sea_independent_holes_and_subsample_limits():
+    import json
+    from hashlib import sha256
+
+    from benchmarks.campanian_black_sea_profiles import AUDIT, calculate
+    from benchmarks.wrapped_angular.black_sea import CASE, verify
+
+    calculated = calculate()
+    assert json.loads((AUDIT / "profiles/bounds.json").read_text()) == calculated
+    assert calculated["flanks_index_upper_shard_cm_g"] == 900
+    assert [r["outward_cm"] for r in calculated["alternatives"] if r["relative_yield"] == .5] == [.11, 1.03]
+    stations = read_csv(AUDIT / "field-stations.csv")
+    assert len({r["event"] for r in stations}) == 17
+    raw = ROOT / "data/sources/campanian-ignimbrite/black-sea"
+    for r in stations:
+        file = raw / (r["doi"].rsplit(".", 1)[1] + ".tsv")
+        assert sha256(file.read_bytes()).hexdigest() == r["tsv_sha256"]
+    shells = (raw / "853656.tsv").read_text().split("*/", 1)[1].splitlines()
+    for shell in read_csv(AUDIT / "field-shells.csv"):
+        found = next(line.split("\t") for line in shells if line.startswith(shell["lab_id"]))
+        assert float(found[1]) * 100 == float(shell["depth_cm"])
+    verify(CASE / "wrapped-angular-covariance")

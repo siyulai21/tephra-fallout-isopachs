@@ -1,6 +1,6 @@
 {
-  "input": "data/eruptions/Campanian_Ignimbrite_northern_bounds_fit.csv",
-  "input_sha256": "e04a2e6a33168b8390dc888da496b8140e2abeeefefe0b5195f734c9d17ddae4",
+  "input": "data/eruptions/Campanian_Ignimbrite_black_sea_fit.csv",
+  "input_sha256": "098994c32f89df81a00af3f664c6be035b88cab6b42334ac42e579ae47ca048c",
   "presentation": {
     "title": "Campanian Ignimbrite eruption (Campi Flegrei)",
     "age": "39.85 \u00b1 0.14 ka",
@@ -16,9 +16,9 @@
     "Lower limit": 53,
     "Measured": 135,
     "Range": 7,
-    "Upper limit": 5
+    "Upper limit": 6
   },
-  "n_rows": 200,
+  "n_rows": 201,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -473.77477007152584,
@@ -62,7 +62,7 @@
         3.127953622199545
       ],
       "input_rows": [
-        138
+        139
       ]
     },
     {
@@ -88,7 +88,7 @@
       "input_rows": [
         54,
         111,
-        139
+        140
       ]
     },
     {
@@ -111,7 +111,6 @@
         33,
         123,
         124,
-        180,
         181,
         182,
         183,
@@ -119,7 +118,8 @@
         185,
         186,
         187,
-        197
+        188,
+        198
       ]
     },
     {
@@ -132,8 +132,8 @@
       ],
       "input_rows": [
         125,
-        195,
-        196
+        196,
+        197
       ]
     },
     {
@@ -157,11 +157,11 @@
         44,
         45,
         48,
-        178,
         179,
-        189,
-        191,
-        193
+        180,
+        190,
+        192,
+        194
       ]
     },
     {
@@ -176,8 +176,8 @@
         87,
         114,
         115,
-        147,
-        169
+        148,
+        170
       ]
     },
     {
@@ -216,7 +216,7 @@
         51,
         52,
         53,
-        188
+        189
       ]
     },
     {
@@ -228,7 +228,7 @@
         -2.5736478161870373
       ],
       "input_rows": [
-        164
+        165
       ]
     },
     {
@@ -242,8 +242,8 @@
       "input_rows": [
         56,
         113,
-        198,
-        199
+        199,
+        200
       ]
     },
     {
@@ -267,9 +267,9 @@
         118,
         119,
         120,
-        128,
-        148,
-        165
+        129,
+        149,
+        166
       ]
     },
     {
@@ -287,15 +287,15 @@
         80,
         81,
         82,
-        140,
         141,
-        149,
+        142,
         150,
         151,
         152,
         153,
         154,
-        163
+        155,
+        164
       ]
     },
     {
@@ -313,13 +313,12 @@
         75,
         76,
         77,
-        127,
-        129,
+        128,
         130,
-        142,
-        144,
+        131,
+        143,
         145,
-        155,
+        146,
         156,
         157,
         158,
@@ -327,7 +326,8 @@
         160,
         161,
         162,
-        171
+        163,
+        172
       ]
     },
     {
@@ -340,14 +340,14 @@
       ],
       "input_rows": [
         72,
-        131,
         132,
         133,
         134,
         135,
         136,
         137,
-        146
+        138,
+        147
       ]
     },
     {
@@ -368,15 +368,15 @@
         63,
         64,
         116,
-        143,
-        166,
-        170,
-        172,
+        144,
+        167,
+        171,
         173,
         174,
         175,
         176,
-        177
+        177,
+        178
       ]
     },
     {
@@ -394,19 +394,19 @@
         109,
         110,
         122,
-        167,
         168,
-        200,
-        201
+        169,
+        201,
+        202
       ]
     },
     {
       "file": "detail-18.png",
       "bounds_km": [
-        1447.4192923510002,
-        183.93673149977522,
-        2383.116937775729,
-        2282.8623333876685
+        1441.026122226936,
+        121.95077768819522,
+        2389.5101078997936,
+        2289.255503511733
       ],
       "input_rows": [
         89,
@@ -429,7 +429,8 @@
         106,
         107,
         121,
-        126
+        126,
+        127
       ]
     },
     {
@@ -468,9 +469,9 @@
         41,
         46,
         47,
-        190,
-        192,
-        194
+        191,
+        193,
+        195
       ]
     }
   ],
@@ -499,36 +500,36 @@
       }
     ]
   },
-  "row_sources": "data/audits/Campanian-Ignimbrite/northern-bounds/localities.csv",
-  "row_sources_sha256": "a483f12a03cb1b811a5df09ebf7bf9d091aea72c9145e1dda3ce8a0f8d82554f",
-  "reported_input": "data/eruptions/Campanian_Ignimbrite_northern_bounds.csv",
-  "reported_input_sha256": "7c3dfa12041e2f547b2c8ca8c716d810a0f9820a2a0e0ca72221eec8a8e9b93a",
-  "audit": "data/audits/Campanian-Ignimbrite/northern-bounds/provenance.json",
-  "audit_sha256": "97ddb5517cd481d44b0c96b0a9c4a152c7dfccc9c539737812f3211deba72ea6",
+  "row_sources": "data/audits/Campanian-Ignimbrite/black-sea/localities.csv",
+  "row_sources_sha256": "67c81e77a4bde391839e083c1a1f9002a0b29becc97dca555afd9f0b8bbb7c1c",
+  "reported_input": "data/eruptions/Campanian_Ignimbrite_black_sea.csv",
+  "reported_input_sha256": "19a0980849c439bec1a96ab3ea055db584ba4a0c59bab9143ced46ebdc08c029",
+  "audit": "data/audits/Campanian-Ignimbrite/black-sea/provenance.json",
+  "audit_sha256": "75e5ce7080c63d1b4af9e095029ca7b018abb2b7b2dca18bd6e4350c6d821a76",
   "files_sha256": {
-    "overview.png": "207518d84ca2102e8c5014c8d86a87d5ee7154ca24b2555de52c784968966853",
-    "detail-01.png": "4e71aaf176f8abe010b5b434e755f8fa54e42f61bfcfdfbb3465565aab39b49c",
+    "overview.png": "19ff0013cce750ef319f4576ae1c290616eb37609ed59c3cfc1036424913c692",
+    "detail-01.png": "a91f9baac8e6702d2f456257d50e74c5039bca36b28b33fec1d55708c7621013",
     "detail-02.png": "ce337902953b6c473da98e50af252820804d9281e1076806f69a601daa2a1dd6",
-    "detail-03.png": "fd8daa9347df7f600d36d6dc61bb55a295b21a9b1761c5d025d699ff94185741",
-    "detail-04.png": "b0e858d8a60a9ef1d5274ed46747b67aa7d92084262bf3ae433c580a2eaaa15b",
-    "detail-05.png": "32db130b5fa41a50bc355c211277c12afa86019d1719e26c69b31b2fb4db92c2",
-    "detail-06.png": "259fc25eaf96d21ffc4fc9392bad46895be8bdbdcce1647a053e0f8dfc6e482f",
-    "detail-07.png": "bbcbab1005c47882072984377758634ef473fb94536613f897eaa81f3833e815",
+    "detail-03.png": "c628fe308c041c6b8e9a1b849116b410deb45b43595ec2ab7f081a56a3c5f7e6",
+    "detail-04.png": "3a8c1789aa8b2c73190ca69d83a97e7d4c3b1bbe1eff1bebcf79fa558651e5cc",
+    "detail-05.png": "6031f7c13440ef0f73ff1ab0f773e282cbed9bd95e6311ee1711f7a606f46170",
+    "detail-06.png": "d12279d805432743b556be753a55652125095b4a13494faccb0354803b6bf8b6",
+    "detail-07.png": "0894e2a70db018250641952a739f9b6974a4fd39b38f2010928b3f8ff18c1fbd",
     "detail-08.png": "a6f22a7fa9ea4a0aa7a29ac18178748ed67c9b23920fa99500e9b25360baba9d",
-    "detail-09.png": "8a1b380a9cf8cf1d8aa6770a212d63de8f2185c3eebc0dc11ea2212f45d643f0",
-    "detail-10.png": "990d5bd5cb60816133a2eae93a3b4b70419f117a020463b82bef995a60bcf879",
-    "detail-11.png": "4ee35db4c684696ea3b98c1d6aa4f0ad58a399f36e5e3f8bcf892aea2f307092",
-    "detail-12.png": "b7c61f2ab15bf51400aea8d9fcad8bb480091573e1ebdb98dbcf60b5632391df",
-    "detail-13.png": "7f94a30e1c0713a481954fea1857a4ecaead5e6868969e8fee271927cf9e9c1f",
-    "detail-14.png": "be8c7650209d8e61d7fed2cc9f326bb0d7ab85111ff0ebf80ac026b95a97152d",
-    "detail-15.png": "ade425265e007658e59808890360649cee4a21906699f21e287fcdc5e696ab2f",
-    "detail-16.png": "943996575a17dd48ce6d1bd235b7dd7068dd9ce6d5e6e11ac087a627da04fd1a",
-    "detail-17.png": "e9cf885c02f3b553cb22d95a67161ca3a4190afa9103209a3c77ebad37394f97",
-    "detail-18.png": "4f894f06f06e0cd49a4ecb5e6bf15f1352fe9e1047c95e87f1beb443737177dd",
+    "detail-09.png": "127638b574a44e4bfb40c017cd2726831b3b212bc2169e01b7f808f76f7e9b63",
+    "detail-10.png": "1c3c5b63317618d034bf3e4740b8fdee39aaa7497c7183a4145156281c5b0cea",
+    "detail-11.png": "67bae369847fc797e863520a11ce3ccf7960ed814f913cb7b64b24b12842694c",
+    "detail-12.png": "b1f84b3431019ca1b7fb0ed1ea0d4963227e1c55b521cbbf025f009aecbcf71d",
+    "detail-13.png": "de8019ad69869e5fcad013bb10cc351da999074fb940d22cb566b7aad2e3be3d",
+    "detail-14.png": "d9edeeca79e694efac1940c3b59c7859d19858cd36fa34ddc93223e70519befa",
+    "detail-15.png": "614e29ca371ff444eff7cff6257d03c7d01ba9ca6ed61088f9672dbed85d04b8",
+    "detail-16.png": "dd00610c8b26356b7839583400b8b65a8609f02befc62a12f31efda13600e4e6",
+    "detail-17.png": "b3dd4ee8b259db51d68b3bb00f6cb63154aba9b0067e580bb48dc8d523920bd0",
+    "detail-18.png": "844918ac7867ed5e885a8cfa538692a9e109992d0dd00d22984d7ecfcf4accf1",
     "detail-19.png": "5b7b9cf2fb21144752a429a19863e42256a1541ea4dd0bedfe570ab89cccf443",
-    "detail-20.png": "b371691b7d19fb3131b95d75b69d3f65092c8240133cfeb3fc8ff7ea87278065",
+    "detail-20.png": "b07ac3ad086c16c441d1c530a420c2c6c49aa61f4b0a9e905a332a52a89e977a",
     "near-vent.png": "0ae306826f795c4d16a1406a320eecb15f9a61c8944f80d21299abf1ecf95d86",
-    "sites.csv": "8086124ca42a5f5a6c4b0e893f90272c3472a6ac93e1498f162bdfe74c07a2ee",
-    "README.md": "4c6b6e45d054d071cee5d83edf85977f1102b0e00904aeb9d5b95db1410b99b9"
+    "sites.csv": "92f4dd0c8f4be89c26df201efb175646c990a1ac17c12e40be20379abf5d7f4b",
+    "README.md": "a914a6278232cc9f5d2891bf1140bbb42b5d0aaf771bce601a85445f37cd5379"
   }
 }
