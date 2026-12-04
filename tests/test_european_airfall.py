@@ -12,10 +12,11 @@ def test_raw_sources_reproduce_every_registered_row():
             editions.update(build(slug, revised=True, northern=True))
             editions.update(build(slug, revised=True, northern=True, refined=True))
             editions.update(build(slug, revised=True, northern=True, refined=True, black_sea=True))
+            editions.update(build(slug, revised=True, northern=True, refined=True, black_sea=True, occurrences=True))
         for path, expected in editions.items():
             assert (ROOT / path).read_bytes() == expected
         observations, _ = audited_data(resolve_dataset(slug))
-        assert len(observations.xy) == {LST: 149, CI: 201}[slug]
+        assert len(observations.xy) == {LST: 149, CI: 220}[slug]
 
 
 def test_core_contacts_components_and_table_overlap():
@@ -27,7 +28,7 @@ def test_core_contacts_components_and_table_overlap():
     assert campanian["T1-LGdM"]["Thickness"] == "29.5" and "S2-Italia41" not in campanian
     assert campanian["S16-TRF"]["Reported_lower_limit_cm"] == "885"
     assert (campanian["S2-Russia17"]["Lower_cm"], campanian["S2-Russia17"]["Upper_cm"]) == ("1", "2")
-    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 199
+    assert len({(r["Lat"], r["Lon"]) for r in campanian.values()}) == 218
     core = campanian["PRAD-1653"]
     profile = read_csv(ROOT / "data/audits/Campanian-Ignimbrite/northern-flank/prad-profile.csv")
     width = sum(int(bin_["bin_width_cm"]) for bin_ in profile if bin_["role"] != "background")
@@ -91,7 +92,7 @@ def test_previous_fitting_and_source_editions_remain_available():
 
     from src.empirical_isopach.core.catalog import dataset_record
 
-    for case, counts in ((CI, (128, 194, 195, 200)), (LST, (136,))):
+    for case, counts in ((CI, (128, 194, 195, 200, 201)), (LST, (136,))):
         current = dataset_record(resolve_dataset(case))
         editions = [entry for entry in current["previous_inputs"] if entry.get("reported_file")]
         for earlier, count in zip(editions, counts, strict=True):
@@ -136,4 +137,31 @@ def test_black_sea_independent_holes_and_subsample_limits():
     for shell in read_csv(AUDIT / "field-shells.csv"):
         found = next(line.split("\t") for line in shells if line.startswith(shell["lab_id"]))
         assert float(found[1]) * 100 == float(shell["depth_cm"])
-    verify(CASE / "wrapped-angular-covariance")
+    verify(CASE / "wrapped-black-sea-201")
+
+
+def test_world_occurrence_review_keeps_bed_contacts_and_secondary_facies_distinct():
+    from benchmarks.campanian_aegean import AUDIT, envelope, limits
+    from benchmarks.wrapped_angular.campanian_occurrences import verify
+
+    raw = {r["id"]: r for r in read_csv(AUDIT / "localities.csv")}
+    assert len(raw) == 280
+    assert [raw[k]["value_cm"] for k in ("MD01-2430", "MRS-CS18", "MRS-CS27")] == ["14", "8", "4.5"]
+    assert [raw[k]["value_cm"] for k in ("OH-JO2004", "ION-M25-4-12", "P06-B5")] == ["11", "2.5", "12"]
+    assert raw["ENG-DED-8708"]["value_cm"] == "35"
+    for k in ("KET80-04", "DED87-07", "RESET-KET-80-03", "RESET-KET-80-11", "RESET-KET-82-18",
+              "TYR-CET2", "GR-SYRNA", "BG-MAGURA", "MK-TRESKA", "RU-K6"):
+        assert raw[k]["reading"] and not raw[k]["kind"]
+    assert raw["GR-SYRNA"]["latitude"] == raw["GR-SYRNA"]["longitude"] == ""
+    assert raw["S2-Romania1"]["kind"] == "upper_limit"
+    assert (raw["ITA-CAVALLO"]["value_cm"], raw["ITA-CAVALLO"]["upper_cm"]) == ("5", "20")
+    for band in limits():
+        if band["action"] == "control":
+            assert band["lower_cm"] <= float(raw[band["id"]]["value_cm"]) <= band["upper_cm"]
+        else:
+            assert raw[band["id"]]["kind"] == band["action"]
+            lo, hi = envelope(band["top_y"], band["base_y"], 1)
+            r = raw[band["id"]]
+            assert hi == int(r["upper_cm"] if lo else r["value_cm"])
+            assert not lo or lo == int(r["value_cm"])
+    verify()

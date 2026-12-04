@@ -1,5 +1,7 @@
 # Campanian Ignimbrite in the Black Sea
 
+The [worldwide occurrence review](../occurrence-review/README.md) carries this 201-observation edition into the subsequent principal dataset. Its [original fit packet](../../../../eruptions/campanian-ignimbrite/results/wrapped-black-sea-201/README.md) remains available for the Black Sea tests.
+
 Two Meteor cores contain glass attributed to the Campanian Ignimbrite (CI or Y‑5). A third, independently recovered Merian core carries an author's Y‑5 marker. The principal dataset uses one physical bed measurement and one weak upper limit. It contains **201 observations at 199 positions** for combined Plinian and co-ignimbrite airborne fallout, dated to **39.85 ± 0.14 ka**. [Field decisions](field-records.csv) · [All 17 Black Sea stations](field-stations.csv) · [Reported CSV](../../../eruptions/Campanian_Ignimbrite_black_sea.csv) · [Fitting CSV](../../../eruptions/Campanian_Ignimbrite_black_sea_fit.csv) · [Refitted map](../../../../eruptions/campanian-ignimbrite/README.md) · [Eruption age](https://doi.org/10.1038/srep45940)
 
 | Core and field position | CI evidence | Use for original local fallout |
