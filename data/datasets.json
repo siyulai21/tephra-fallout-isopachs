@@ -218,9 +218,9 @@
         "target": "Plinian and co-ignimbrite airfall",
         "age_source": "https://doi.org/10.1371/journal.pone.0274835"
       },
-      "file": "eruptions/Minoan_tephra_minimum_fit.csv",
-      "audit": "audits/Minoan/provenance.json",
-      "audit_case": "combined",
+      "file": "eruptions/Minoan_occurrence_review_fit.csv",
+      "audit": "audits/Minoan/occurrence-review/provenance.json",
+      "audit_case": "principal",
       "previous_inputs": [
         {
           "file": "eruptions/Minoan_tephra.csv",
@@ -228,9 +228,19 @@
           "audit_case": "combined",
           "revision": "bf5e9accf61fe791926da219c4c7698c29d3045f",
           "sha256": "fe2a2e70cecbbfee8ea6a410ba282449e020c21598f6ecf7f9b6e51f15d7d1a1"
+        },
+        {
+          "file": "eruptions/Minoan_tephra_minimum_fit.csv",
+          "reported_file": "eruptions/Minoan_tephra.csv",
+          "audit": "audits/Minoan/provenance.json",
+          "audit_case": "combined",
+          "revision": "b36654ef2b57606e706f572c291f545ba75ade28",
+          "sha256": "df65ec634a0edac60510853a5ca3f9e0fe9a3a35820714210874744413709bd1",
+          "reported_sha256": "fe2a2e70cecbbfee8ea6a410ba282449e020c21598f6ecf7f9b6e51f15d7d1a1"
         }
       ],
-      "reported_file": "eruptions/Minoan_tephra.csv"
+      "reported_file": "eruptions/Minoan_occurrence_review.csv",
+      "archive_evidence": "audits/Minoan/occurrence-review/archive-sites.json"
     },
     {
       "name": "Ilopango TBJ (total primary airfall)",

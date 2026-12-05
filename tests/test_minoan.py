@@ -59,10 +59,15 @@ def test_combined_audit_sums_fallout_removes_flow_and_keeps_bounds():
 
 def test_published_minoan_minima_are_point_events_at_the_audited_values():
     home = Path(__file__).resolve().parents[1]
-    reported, _ = read_observations(home / "data/eruptions/Minoan_tephra.csv")
-    fitting, _ = audited_data(home / "data/eruptions/Minoan_tephra_minimum_fit.csv")
-    row_ids = reported.row_ids[reported.lower_censored]
+    from src.empirical_isopach.core.catalog import datasets
+
+    record = next(r for r in datasets() if r["slug"] == "minoan")
+    reported, _ = read_observations(home / "data" / record["reported_file"])
+    fitting, _ = audited_data(record["path"])
+    minima = reported.lower_censored & ~reported.interval
+    row_ids = reported.row_ids[minima]
+    assert len(row_ids) == 63 and reported.interval.sum() == 12
     np.testing.assert_array_equal(fitting.row_ids[fitting.reported_minimum], row_ids)
-    np.testing.assert_allclose(fitting.log_value[fitting.reported_minimum], reported.log_value[reported.lower_censored])
+    np.testing.assert_allclose(fitting.log_value[fitting.reported_minimum], reported.log_value[minima])
     sites = pd.read_csv(home / "eruptions/minoan/results/wrapped-angular-covariance/measured-sites.csv.gz")
     assert (sites.set_index("row_id").loc[row_ids, "kind"] == "point").all()

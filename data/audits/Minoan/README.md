@@ -1,5 +1,7 @@
 # Minoan combined-fallout audit
 
+This is the historical 101-observation Karstens reconstruction. The [current field audit](occurrence-review/README.md) revisits its source assumptions, adds the 1976 onshore survey and reconciles the subsequent compilations, field logs and excavations. The table and arithmetic below describe the preceding input.
+
 [Source workbook and attribution](../../sources/minoan/README.md) · [Full 105-row manifest](selection_manifest.csv) · [Provenance](provenance.json) · [Calculation report](../../../eruptions/minoan/README.md)
 
 The target is **total primary fallout from all fans together**, including Plinian and co-ignimbrite/dispersed fallout. A site contributes one total observation, not one training row per phase. Identified turbidites are removed. No separate fan fit, hand-drawn isopach, pseudo-point or invented non-detection enters the model.

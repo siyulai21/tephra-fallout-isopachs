@@ -10,7 +10,7 @@ Each case links the accepted observations and field audit, wrapped isopachs at t
 | [Ilopango Tierra Blanca Joven eruption (TBJ)](ilopango-tbj/README.md) | 431 ± 2 CE (Smith et al.) | 168 | [Maps](ilopango-tbj/observations/README.md) | 37.4 | 21.5–67.4 | 1.708 | 92.5% |
 | [Laacher See eruption](laacher-see/README.md) | 13,006 ± 9 cal yr BP | 149 | [Maps](laacher-see/observations/README.md) | 18.8 | 13.4–27.1 | 1.616 | 97.6% |
 | [Mount Mazama climactic eruption](mazama/README.md) | 7,682–7,584 cal yr BP | 304 | [Maps](mazama/observations/README.md) | 102 | 75.3–143 | 1.211 | 93.1% |
-| [Minoan eruption of Santorini (Thera)](minoan/README.md) | 17th–16th century BCE | 101 | [Maps](minoan/observations/README.md) | 29.2 | 22.2–39.6 | 1.526 | 94.0% |
+| [Minoan eruption of Santorini (Thera)](minoan/README.md) | 17th–16th century BCE | 168 | [Maps](minoan/observations/README.md) | 31.4 | 24.3–42 | 2.190 | 78.2% |
 | [Mount Pinatubo climactic eruption](pinatubo-1991-layer-c/README.md) | 15 June 1991 CE | 235 | [Maps](pinatubo-1991-layer-c/observations/README.md) | 5.42 | 4.32–6.94 | 0.968 | 94.9% |
 | [Sakurajima An-ei eruption](sakurajima-anei/README.md) | 1779–1782 CE | 74 | [Maps](sakurajima-anei/observations/README.md) | 4.28 | 1.96–10.9 | 1.789 | 87.5% |
 | [Sakurajima Bunmei eruption](sakurajima-bunmei/README.md) | 1471–1476 CE | 113 | [Maps](sakurajima-bunmei/observations/README.md) | 0.596 | 0.371–1.06 | 1.481 | 90.8% |

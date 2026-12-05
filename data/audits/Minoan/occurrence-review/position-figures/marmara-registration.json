@@ -1,0 +1,55 @@
+{
+  "source": "Vardar (2018) Fig. 5, rendered at 2500 px page height. Crop left/top/right/bottom 214,1058,1550,1803 then resize to 1002 × 559. Coordinates below are pixels of marmara-source.png. Positive x right and y down.",
+  "reference": "Esri World Imagery service in EPSG:4326; fixed request extent and returned affine geocoding. Controls are landmarks, never ash observations.",
+  "reference_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=27.89,38.56,28.16,38.71&bboxSR=4326&imageSR=4326&size=1080,720&format=jpg&f=image",
+  "returned_extent": {
+    "xmin": 27.89,
+    "ymin": 38.545,
+    "xmax": 28.16,
+    "ymax": 38.725,
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    }
+  },
+  "image_sha256": "f57754f9b593fb86c764270e7f2575e8ad92614a300d03b348fe1cdce1d4d039",
+  "control_columns": [
+    "source_x",
+    "source_y",
+    "reference_x",
+    "reference_y"
+  ],
+  "controls": [
+    [
+      468,
+      290,
+      638,
+      535
+    ],
+    [
+      512,
+      186,
+      783,
+      363
+    ],
+    [
+      211,
+      263,
+      229,
+      426
+    ],
+    [
+      377,
+      281,
+      475,
+      483
+    ],
+    [
+      439,
+      174,
+      659,
+      346
+    ]
+  ],
+  "model": "Least-squares affine to reference pixels, longitude = 27.89 + 0.00025*x, latitude = 38.725 − 0.00025*y. Use at ~0.5 km precision: shoreline level, generalized symbols and cross-image controls limit accuracy."
+}
