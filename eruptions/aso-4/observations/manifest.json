@@ -1,6 +1,6 @@
 {
-  "input": "data/eruptions/Aso-4_ulleung_minimum_fit.csv",
-  "input_sha256": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea",
+  "input": "data/eruptions/Aso-4_occurrence_review_fit.csv",
+  "input_sha256": "c1798ac5b0c4719ada0eaf296a64692af438a75125177be8aba3b30dbc06042d",
   "presentation": {
     "title": "Aso-4 caldera-forming eruption",
     "age": "86.4 \u00b1 1.1 ka",
@@ -14,26 +14,27 @@
   ],
   "reported_counts": {
     "Lower limit": 3,
-    "Measured": 88,
-    "Upper limit": 1
+    "Measured": 90,
+    "Range": 15,
+    "Upper limit": 9
   },
-  "n_rows": 92,
+  "n_rows": 117,
   "pseudo_rows_omitted": [
+    87,
+    88,
     89,
     90,
     91,
-    92,
-    93,
-    94
+    92
   ],
   "overview_bounds_km": [
-    -462.409433752454,
-    -631.3045898260436,
-    2980.0851387997395,
-    2058.346853463981
+    -503.4955609942657,
+    -645.4403232076272,
+    3124.3341825609104,
+    2072.482586845564
   ],
   "colour_limits_cm": [
-    0.6,
+    0.1,
     75.0
   ],
   "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
@@ -56,206 +57,267 @@
       "high": 1.5
     }
   },
-  "observations_without_evidence_id": 36,
+  "observations_without_evidence_id": 0,
   "details": [
     {
       "file": "detail-01.png",
       "bounds_km": [
-        -275.9065270683439,
-        -214.58939554719092,
-        330.9614716404002,
-        598.9244616393266
+        -282.5063070413399,
+        -236.83061581547187,
+        313.3444624817363,
+        225.06213375859357
       ],
       "input_rows": [
         4,
         6,
         14,
-        20,
-        24,
-        25,
-        26,
-        32,
-        49,
-        62,
-        65,
-        66,
-        79,
-        80,
+        60,
+        63,
+        64,
+        77,
+        78,
+        83,
+        84,
         85,
         86,
-        87,
-        88,
-        95,
-        96,
-        97,
-        98,
-        99
+        93,
+        109
       ]
     },
     {
       "file": "detail-02.png",
       "bounds_km": [
-        578.1224157093735,
-        -396.2814010423109,
-        633.2023288702086,
-        -341.2014878814758
+        -25.77244157888977,
+        400.7158000785085,
+        333.94546483511846,
+        772.0466904977546
       ],
       "input_rows": [
-        37
+        23,
+        24,
+        25,
+        31,
+        48,
+        94,
+        95,
+        96,
+        97,
+        98,
+        110
       ]
     },
     {
       "file": "detail-03.png",
       "bounds_km": [
-        330.9614716404002,
-        118.76770065093048,
-        568.3436340915059,
-        965.3621347059175
+        576.6397343413496,
+        -397.7640824103349,
+        634.6850102382325,
+        -339.7188065134521
       ],
       "input_rows": [
-        15,
-        21,
-        45,
-        53,
-        64,
-        67,
-        68,
-        74,
-        83,
-        84
+        36
       ]
     },
     {
       "file": "detail-04.png",
       "bounds_km": [
-        597.6008525653001,
-        264.34767699355695,
-        745.594382632788,
-        505.7226499497394
+        340.2030682834338,
+        150.38867206283624,
+        689.2033951366228,
+        657.351328576781
       ],
       "input_rows": [
-        9,
-        27,
-        28,
-        34,
+        15,
+        20,
+        51,
         52,
         59,
-        60,
         61,
-        63,
-        69,
-        76,
-        78,
-        81
+        62,
+        65,
+        66,
+        72,
+        74,
+        79,
+        81,
+        82,
+        105,
+        106,
+        107,
+        112,
+        114,
+        121,
+        122
       ]
     },
     {
       "file": "detail-05.png",
       "bounds_km": [
-        657.7047690332809,
-        968.3955812922051,
-        676.4782157836514,
-        1024.715921543317
+        439.71098919413146,
+        755.5081351851971,
+        689.2033951366228,
+        1328.187067167636
       ],
       "input_rows": [
         7,
-        16
+        16,
+        44,
+        99,
+        100,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
       ]
     },
     {
       "file": "detail-06.png",
       "bounds_km": [
-        745.594382632788,
-        -221.80485964772947,
-        2764.5567771753786,
-        790.1948067776162
+        689.2033951366228,
+        -105.51815594250544,
+        1144.083251223347,
+        790.1792043654073
       ],
       "input_rows": [
-        2,
-        5,
-        17,
+        9,
         18,
-        19,
-        22,
-        30,
-        31,
+        26,
+        27,
+        29,
         33,
-        35,
-        42,
-        46,
-        47,
-        54,
+        34,
+        41,
+        53,
+        58,
+        67,
+        68,
+        69,
         70,
         71,
-        72,
-        73,
-        77,
-        82
+        75,
+        76,
+        80,
+        111,
+        113
       ]
     },
     {
       "file": "detail-07.png",
       "bounds_km": [
-        745.594382632788,
-        790.1948067776162,
-        1699.9220726117,
-        1908.227660667827
+        1144.083251223347,
+        -27.725817922846673,
+        2711.90677461752,
+        790.1792043654073
+      ],
+      "input_rows": [
+        2,
+        5,
+        17,
+        19,
+        21,
+        30,
+        32,
+        45,
+        46
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        689.2033951366228,
+        790.1792043654073,
+        1684.0972258784939,
+        1158.6533939129167
       ],
       "input_rows": [
         3,
         8,
         10,
         11,
-        12,
         13,
-        23,
-        29,
-        36,
-        38,
-        39,
-        40,
-        41,
+        28,
+        35,
+        42,
         43,
-        44,
+        49,
         50,
-        51,
-        55,
-        56,
-        57,
-        58,
-        75
+        101,
+        102
       ]
     },
     {
-      "file": "detail-08.png",
+      "file": "detail-09.png",
       "bounds_km": [
-        2689.9820368551714,
-        941.5586739066749,
-        2745.061950016007,
-        996.63858706751
+        811.2439542542076,
+        1160.6399434185385,
+        1135.2519114226764,
+        1460.7167331938513
       ],
       "input_rows": [
-        48
+        12,
+        22,
+        37,
+        38,
+        39,
+        40,
+        54,
+        73,
+        103,
+        104,
+        123,
+        124
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        1112.7516346923157,
+        1744.5423656571852,
+        1138.0231746005452,
+        1801.0686896073678
+      ],
+      "input_rows": [
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        2702.5589627419367,
+        954.1355997934398,
+        2862.598334508829,
+        1060.6560985387232
+      ],
+      "input_rows": [
+        47,
+        108
       ]
     }
   ],
-  "row_sources": "data/audits/Aso-4/record-review.csv",
-  "row_sources_sha256": "3be4218155ad378a0b4861dfd8a35b311d6db0f4a131972aa7771b6e67b7db1a",
-  "reported_input": "data/eruptions/Aso-4_ulleung.csv",
-  "reported_input_sha256": "9f48f4ea0f7ebb3f774e2c42baa6e48fa3d5a9d137cb2accbd090459da0505e2",
-  "audit": "data/audits/Aso-4/ulleung/provenance.json",
-  "audit_sha256": "22e6b340d2c7b08bff29cf0233ed7827e92aa458af8731fb26cbeb45185b2b90",
+  "row_sources": "data/audits/Aso-4/occurrence-review/localities.csv",
+  "row_sources_sha256": "9491949b1dd874c93773e8e1560bdc27fd37e5ea05b4e40743ccaed4c21f40c9",
+  "reported_input": "data/eruptions/Aso-4_occurrence_review.csv",
+  "reported_input_sha256": "b6787e64bd50a1212851261ad52d403a5c3c9ae3da8a31272603feed70e0af4e",
+  "audit": "data/audits/Aso-4/occurrence-review/provenance.json",
+  "audit_sha256": "dccbd5f6e429f90be87eb253148921846004688bbcdb8788dc80fada8cc821d6",
   "files_sha256": {
-    "overview.png": "4bf7230b9d3d8cfa30720ac96f8b35230f61ceed13c7119a0f94e16cd3d3a66d",
-    "detail-01.png": "233f98906becb79d48dd516868369131cd1cebb7c8cb435ad2bb47e2a5a9dcbc",
-    "detail-02.png": "6c40f1ea825ca151797d1c9aaaf85ef9f34ead22ba01d6d7c1655e4e883e7bf5",
-    "detail-03.png": "98916ba569738e09571afa5aefa063e95732c2c5d96a8267367686c0f6ce9eed",
-    "detail-04.png": "0c96e1c0c8d8c8a079449ac7a8e4a530cfe30484fd2adba150a688f82cfb73a2",
-    "detail-05.png": "24e48b2351aea7931c70415163c5a56added668a2c91cf46781d1df53768937b",
-    "detail-06.png": "9532bf8530a10fb21dca46209d3c1b35cfbabf62e874244b9f68f116b624974f",
-    "detail-07.png": "5d51a32ed9e7bb59095f0b285c95873bedead542c7275d1ea1e3dbfef3f11822",
-    "detail-08.png": "ac8f57052630fe6f59d130f99c5a5ee1a65be589453f02604812b252bb3a0a29",
-    "sites.csv": "76e3583386b91a163e83598cb4c96f646c12456cf2efb979caa275e36910ea97",
-    "README.md": "63d7338513b77e562d8a86f78ea978450489055e91e9dd6aa0d7415dc6688084"
+    "overview.png": "0b53c01de3ae7c54ec24e59685f1d9841e01ef9b271c7db5981b311b4b5a1975",
+    "detail-01.png": "230b4cb3f2dfdccda99f695441ba22f1a9e30b5484a33c79c15375e53742b4a2",
+    "detail-02.png": "53f5e79a1c58c0493f012be8b5019167c38e5d083a4a7ffe235d1ff44672bc35",
+    "detail-03.png": "4390aa45730f758090f6b6fa77df7741eae07dac8893bb7958152805ed71d917",
+    "detail-04.png": "dba6478f30785ceaa01464bd1ae8299518246d0fe1d8da8190317703d665fc92",
+    "detail-05.png": "cce65b2d47de6a313874c9c9f3eba554eb70435fd04f170215f3ade8581bc6e7",
+    "detail-06.png": "8754b433cedb41a810170ade35c88a0e82e110951fe3cca80cdb61dcdfc35e14",
+    "detail-07.png": "a45b91283b2fab5bf690216aea85f5a8f315d37912bd0a289d99afda5261576c",
+    "detail-08.png": "4a5b92ec004d39014b5e83536e001c72e1bd4f23db7c68cc8df855583d27ebd5",
+    "detail-09.png": "dde9c5de609392a3b918ec0f22fde989e2a2450cbce9fe1a5d6b822223d666df",
+    "detail-10.png": "eee66cf93df9941b046948fa6314843bca4fbcead4c386ad8311db22e47b3fab",
+    "detail-11.png": "3feb0e990ce02863e49266f30b6fbd6a0e45a0c4508191ce75a2c1a893a9d8ba",
+    "sites.csv": "553a945d45dc04267d8d6948915c9f225ae1068d7a568cc6f73affe8bdcd89ba",
+    "README.md": "57252132e727f87218077c38cdb5903d2af383e1a0176557a025fe294b16b9d7"
   }
 }

@@ -22,6 +22,8 @@ Establish what was actually recovered and how the horizon was assigned to the er
 
 For correlated core networks, identify the hole in which investigators recovered ash or marked a local horizon. Trace a shared age tie back to that hole. Preserve age jumps and core ends when screening the other holes. Dated specimens on either side of a positive sample can supply a conditional host ceiling if they belong to enclosing sediment and recovery spans the bed. Record reworking, depth precision and any basal truncation. [Black Sea station reconciliation and shell bracket](../../data/audits/Campanian-Ignimbrite/black-sea/README.md)
 
+For spliced or reoccupied drill sites, record the analyzed sample's hole and section, both bed contacts, and the depth scale used for the correlation. A composite depth can fall in a different hole from the physical sample. A core catcher can recover the same bed as the next core top. Where the recoveries document one local deposit, retain their individual measurements and enter a single supported observation. Check the expedition’s plotting threshold against the narrative and core image before deriving an upper limit from an unplotted bed. [Aso-4 ODP and IODP examples](../../data/audits/Aso-4/occurrence-review/README.md)
+
 ## Calculate what the source can bound
 
 An ambiguous claimed thickness also belongs in this review. Separate a recovered primary component from a mixed total, a preserved bed from an assumed upland equivalent, and a reported range from a statistical error. A defensible endpoint can enter the principal input even when the total remains unresolved. Do not require an exact thickness before admitting a conditional bound; state the physical transfer and test it.

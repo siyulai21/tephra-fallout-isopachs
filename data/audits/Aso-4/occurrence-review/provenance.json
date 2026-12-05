@@ -1,0 +1,72 @@
+{
+  "audit_date": "2026-12-04",
+  "scope": "Audit ODP 797B and Anden and reconcile Japanese, Korean, Chinese, Russian and English source inventories for Aso-4.",
+  "preceding_release": {
+    "file": "eruptions/Aso-4_ulleung_minimum_fit.csv",
+    "reported_file": "eruptions/Aso-4_ulleung.csv",
+    "audit": "audits/Aso-4/ulleung/provenance.json",
+    "audit_case": "principal",
+    "revision": "dfcedb606663e2f961c167b5b075405484459ace",
+    "sha256": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea",
+    "reported_sha256": "9f48f4ea0f7ebb3f774e2c42baa6e48fa3d5a9d137cb2accbd090459da0505e2",
+    "results": "eruptions/aso-4/results/wrapped-angular-covariance"
+  },
+  "cases": {
+    "principal": {
+      "file": "data/eruptions/Aso-4_occurrence_review.csv",
+      "sha256": "b6787e64bd50a1212851261ad52d403a5c3c9ae3da8a31272603feed70e0af4e",
+      "fitting_file": "data/eruptions/Aso-4_occurrence_review_fit.csv",
+      "fitting_sha256": "c1798ac5b0c4719ada0eaf296a64692af438a75125177be8aba3b30dbc06042d",
+      "n_measurements": 90,
+      "n_lower_limits": 3,
+      "n_upper_limits": 9,
+      "n_intervals": 15,
+      "definition": "Source-qualified Aso-4 fallout observations, 86.4 ± 1.1 ka. Lower-only recoveries enter at the documented minimum. Upper-only and interval records retain their censoring. Original section identities, correlated recoveries, field archive and alternate interpretations accompany the input."
+    }
+  },
+  "n_accepted": 117,
+  "input_policy": "lower-only-at-reported-minimum-v1",
+  "crosswalks": {
+    "GSJ LVI 03, fall-only point features": 105,
+    "Rougier Aso_Tephra": 98,
+    "Rougier DEFNO": 11,
+    "Takarada Table S2": 71,
+    "Japanese field guide, sections mentioning or illustrating Aso-4": 51
+  },
+  "files": {
+    "archive-sites.json": "858f02ed4f87e2e2fa7987a03dc1135c005ea3a1a41fa1d4615b93531a036faa",
+    "compiler-metadata.json": "6a67a540c604b2050cf22af8a0f31195d0fca2a85348d78a908443c6214e76c1",
+    "core-images/U1426D.png": "0b6481120f082beaed3bd5dea453ab79d525b4935f26df61320f1964e0ffe3ab",
+    "core-images/U1427B.png": "93cf9051333f832afd8e4633b9478ed0407e87faba4b219ca457bc03621430f6",
+    "core-images/source.json": "6e273c627a3550b48703e0d2ff3d8026abfe2d95acfb6afa3863b4220d4956dc",
+    "gsj-crosswalk.csv": "59f45968e98a688272f83af4e3fb0eaae48847588de0e905531bbb5509553b9a",
+    "gsj-fall-points.zip": "7fa1c604972c70e9ff2d3da371d5919de56fd55a7abe3d1e550410faae3c30cd",
+    "iodp-346-log-cells.csv": "44a449d1515f7c53a16ed5c972bb53e74ec2a4712dd12671826e7844720bc9be",
+    "jaqua-field-guide.csv": "6ffc18476379a2173dabfbe4586333084685901e876914be96f0fdc38e476538",
+    "localities.csv": "9491949b1dd874c93773e8e1560bdc27fd37e5ea05b4e40743ccaed4c21f40c9",
+    "mijiro/boreholes.png": "296c5137e2ade3dfbb8d6af443f20fdbc622575da23c6252a0e959ac09550877",
+    "mijiro/close-up.png": "a61bfd938e34444e4f17632c3a537efcbdb0160d65b4a4a5e44c56bc730d046f",
+    "mijiro/field-map.png": "fb206a6ba11e2d3da35a1e6728a63316fff23589465810fc4e6faa2a70a43df0",
+    "mijiro/locator.png": "1c25f0250bac91f755fe5dc088f079322de3701c2d9410574163ec512cc2b715",
+    "mijiro/numbered-boreholes.png": "028f096c829d2635c5b46a2a535a15952a7cee7c58065477f7e57c37753436a0",
+    "mijiro/registration.json": "fe400edcad4a900db73959005e7332cd22cd4ba9356101d5042b31a01c938aa0",
+    "other-evidence.csv": "399b0d088343321ce9a555ffe3c84dc0bdcc8b81641fbec0ff224b56b9cd22b3",
+    "ponyanbetsu/close-up.png": "c96ce3dd1ba5f4f00a0129c35449392b5eb3ce5b5466d7f29e7f4249f99eef17",
+    "ponyanbetsu/numbered-panel.png": "b02a4e30ccc70ea67de5daadb717b8d3da213e4232dff034d1fe8574a9d374f3",
+    "ponyanbetsu/registration.json": "20e5858c7f1997bdf41526d4997e9eadaeff69bdb663d7b92f947ce21765fa35",
+    "ponyanbetsu/source-panel.png": "8f51de32cb0ab868efe9a8dc275fbaeb3001a0cfff3879e2a4d300e481e63df9",
+    "previous-input-crosswalk.csv": "281c2d4db2eb8234bfacdb3a4b3af5def9cc3a84d92c603bb64ec74bea7486bc",
+    "rougier-crosswalk.csv": "0394c1c214716510a51c6b0c10d290dae41c8bfd2f69d4d13ba797b6c6bbea80",
+    "rougier-nondetections.csv": "0acafb23c6ba1ec042981e97fbb4fcab9391476ac2e3f5e7bd5e701613acad8e",
+    "search-register.csv": "49a23480e9613eb3e62567006c5242a23fb19fc7a82476916eb79d7029611b6c",
+    "sources.json": "681ca1893fbfa0c0733385201042a5e37749e1ac18588915fef4dcf6d784747b",
+    "takarada-crosswalk.csv": "483176d9f55f5b58587de790ad53bb6320bc4f6765e66971d502c9cafcfe0435",
+    "yasuda/numbered-map.png": "026e58edb04ab722c53e8a939db9841a288840850cc09e5a51a04c86a4a3d842",
+    "yasuda/registration.json": "56a304bf84bba345a147d2dc6ac8ac000fa783042d1e1b48af9c237671d66c09",
+    "yasuda/section-1.png": "f9e6ee85a97dc85eccfed9c2c69c3f70d12fd7e91a675519ff2f3e625e264b8b",
+    "yasuda/section-2.png": "b7b8f99e82928d31f656ce4476a89cbe91c3bf57ebb7ee0b551c9d26ad4c28c5",
+    "yasuda/section-3.png": "3feff0ed0ce2989572329d941180a4321f0c0527341d765e780c60c6255a9965",
+    "yasuda/source-panel.png": "1dbe4ad10bc764c5d08a0c6d66c0d7015b9c43902e475a6c22fb5a96dd895718"
+  },
+  "archive_only_positions": 32
+}

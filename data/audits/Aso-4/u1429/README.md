@@ -1,5 +1,7 @@
 # Aso-4 at IODP Site U1429 · 25 November 2026
 
+**4 December source correction.** Sagawa et al., Table S2, identify the actual NK224 sample as U1429A-6H-1W, 55–56 cm. The 27 cm measured thickness in Hole B is the splice-correlated counterpart. The discussion below documents the preceding edition’s use of the composite depth. [Current audit](../occurrence-review/README.md) · [Original section descriptions](../occurrence-review/iodp-346-log-cells.csv) · [Sagawa et al.](https://doi.org/10.1186/s40645-018-0168-7)
+
 The principal Aso-4 input includes **27 cm** of recovered vitric tephra in Hole U1429B, core 6H, section 3. Row 95 is a point measurement in centimetres. Hole B lies at **31.61744833° N, 128.99752000° E**, in 731.64 m of water, about 243 km southwest of the project's Aso vent. The coordinates come from the shipboard Hole B entry, 31°37.0469′ N and 128°59.8512′ E. [Reported CSV](../../../eruptions/Aso-4_reviewed_u1429.csv#L95) · [Fitting CSV](../../../eruptions/Aso-4_reviewed_u1429_minimum_fit.csv#L95) · [Coring summary](https://publications.iodp.org/proceedings/346/109/109_t2.htm)
 
 ## Bed thickness and identity

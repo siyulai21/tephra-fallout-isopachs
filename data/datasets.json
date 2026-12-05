@@ -107,8 +107,8 @@
         "target": "Primary Aso-4 tephra fallout",
         "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
       },
-      "file": "eruptions/Aso-4_ulleung_minimum_fit.csv",
-      "audit": "audits/Aso-4/ulleung/provenance.json",
+      "file": "eruptions/Aso-4_occurrence_review_fit.csv",
+      "audit": "audits/Aso-4/occurrence-review/provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
         {
@@ -133,9 +133,18 @@
           "reported_file": "eruptions/Aso-4_reviewed_u1429.csv",
           "revision": "4e53210521f39135d133921a8b58ab9c3fc476c7",
           "sha256": "a46542ca6fc1edaee44596732eb5d04c1dcb268df5d531d5cec12851dae1a544"
+        },
+        {
+          "file": "eruptions/Aso-4_ulleung_minimum_fit.csv",
+          "reported_file": "eruptions/Aso-4_ulleung.csv",
+          "audit": "audits/Aso-4/ulleung/provenance.json",
+          "audit_case": "principal",
+          "revision": "dfcedb606663e2f961c167b5b075405484459ace",
+          "sha256": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea"
         }
       ],
-      "reported_file": "eruptions/Aso-4_ulleung.csv"
+      "reported_file": "eruptions/Aso-4_occurrence_review.csv",
+      "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json"
     },
     {
       "name": "B-Tm",
