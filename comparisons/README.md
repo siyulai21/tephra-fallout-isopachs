@@ -6,7 +6,7 @@ The current edition uses the all-bearing continuation and 1,823 accepted observa
 
 Bunmei retains warnings on its full-data posterior and volume draws. Campanian Ignimbrite has the lowest geographic point coverage, 81.2%. Some thickness–√area extrapolations have a slowly decreasing tail and a large volume beyond the fitted band. Each case page reports these assumptions and links the published packet. [Volume rules](../docs/methods/wrapped-volume.md)
 
-The Aso-4 field review includes 117 localities. The revised median-map integral is 605 km³. Omitting the Shatsky or northern Okinawa Trough bed gives 577 and 573 km³, respectively. [Field evidence sensitivities](wrapped-angular-covariance/aso-occurrences/README.md)
+The Aso-4 field review includes 117 localities. Moving Hole 795A to its archived position changes the median-map integral from 604.59 to 605.04 km³. Omitting the Shatsky or northern Okinawa Trough bed gives 577 and 573 km³, respectively. [Field evidence sensitivities](wrapped-angular-covariance/aso-occurrences/README.md)
 
 The 220-observation Campanian review adds Marmara and Aegean cores and eastern field evidence. Omission and weaker-bound fits give median-map volumes of 396–402 km³. [Occurrence review and interpretation tests](wrapped-angular-covariance/campanian-occurrences/README.md)
 

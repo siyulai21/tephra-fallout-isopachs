@@ -1,9 +1,9 @@
 {
   "protocol": "wrapped-regional-thickness-area-v1",
   "algorithm_sha256": "75734d18c8c04c4b00df33ecb559d7af20c551aba57b2f0078becf04e40fee8d",
-  "input_sha256": "c1798ac5b0c4719ada0eaf296a64692af438a75125177be8aba3b30dbc06042d",
-  "native_manifest_sha256": "a7c6b5e8a79776a15ca978bedd8d6a9947bc7844bb56e02b95fc381534336541",
-  "native_median_grid_sha256": "191e51f78ac08003eb91ccb21c65142d8d74cc7ef11970bc3257f39bc154456b",
+  "input_sha256": "e443b95726de385f2b23fb985abf89661d52423240d3b85fa9c993441a7376c7",
+  "native_manifest_sha256": "63a2ea4bd05150907e040c7db154d98a61f135769e98ea9277bb79a3b1556668",
+  "native_median_grid_sha256": "6413151bd5f75e6a45d5fed2ee549e5f99a775a6f75e1e58078e798280727685",
   "source": {
     "area_km2": null,
     "centroid_km": [
@@ -35,7 +35,7 @@
       131.103889,
       32.884444
     ],
-    "input_sha256": "c1798ac5b0c4719ada0eaf296a64692af438a75125177be8aba3b30dbc06042d",
+    "input_sha256": "e443b95726de385f2b23fb985abf89661d52423240d3b85fa9c993441a7376c7",
     "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
     "parent_geometry_sha256": "46eb6c6aea6ea79fd2547663c037b4f7782904566993bfb8a223cc134a7e6ea3",
     "mapped_area_km2": 370.9989871718926,
@@ -50,19 +50,19 @@
   },
   "source_local_rows": [],
   "whole_earth_area_km2": 510065621.7240883,
-  "direct_km3": 604.5921046095948,
-  "regional_km3": 604.5921046095948,
+  "direct_km3": 605.03873424786,
+  "regional_km3": 605.03873424786,
   "local_excess_km3": 0.0,
   "coarse_local_excess_km3": 0.0,
   "principal_screen": "site-brackets-only",
   "fits": {
     "site-brackets-only": {
       "segment_forecast_mae_log_cm": {
-        "1": 0.24953553918431004,
-        "2": 0.10546418187457877,
-        "3": 0.06387751849374786,
-        "4": 0.04775325969729005,
-        "5": 0.045174809848725406
+        "1": 0.25291890433134007,
+        "2": 0.10708665043995731,
+        "3": 0.06472197917865831,
+        "4": 0.048260955122244674,
+        "5": 0.045695490896220936
       },
       "identifiable_counts": [
         1,
@@ -78,25 +78,25 @@
       "parameters": {
         "multi-segment exponential": {
           "starts": [
-            418.2335544772425,
-            615.4020547584068,
-            853.4620067060661,
-            1214.8557463886957,
-            1832.7049098472096
+            417.15945310730353,
+            613.7872909630978,
+            851.2031518278707,
+            1211.6059249608331,
+            1831.7923296444967
           ],
           "log_thickness": [
-            3.4596559224544134,
-            2.8487530353638237,
-            2.3255745313131673,
-            1.7987433390177254,
-            1.1412887324154797
+            3.459683277539259,
+            2.8487287608801966,
+            2.3246573414573035,
+            1.7985896939246768,
+            1.1426680215534128
           ],
           "rates": [
-            0.0030983797422987724,
-            0.002197675416508884,
-            0.0014577761993279043,
-            0.0010641021231169656,
-            0.0008679008583515809
+            0.0031071618511471053,
+            0.00220739851800126,
+            0.001459665925873845,
+            0.0010576202048573245,
+            0.0008635910169827183
           ],
           "counts": [
             4,
@@ -107,16 +107,16 @@
           ]
         },
         "power law": {
-          "reference": 1066.6206564497675,
-          "log_thickness": 1.9927981441098401,
-          "exponent": 1.599032089660611
+          "reference": 1064.9674826990451,
+          "log_thickness": 1.992798144109843,
+          "exponent": 1.5950674210874014
         },
         "Weibull": {
           "family": "weibull",
-          "reference": 1066.6206564497675,
-          "log_thickness": 2.0190104235569293,
-          "rate": 0.2494067174380594,
-          "shape": 0.6575733603342225,
+          "reference": 1064.9674826990451,
+          "log_thickness": 2.0174301649894826,
+          "rate": 0.23651886020846202,
+          "shape": 0.6482658484363223,
           "breakpoint": 0.0,
           "inner_rate": 0.0
         }
@@ -124,10 +124,10 @@
     }
   },
   "artifacts_sha256": {
-    "contour-selection.csv": "d49f9a26159d753fefbe2600eb94f58185c7f037468adce48ce6f28a2b12c00f",
-    "profiles.csv": "4e371dd6cbd2b1dc62bf179655a0545ca58c8fd38f839c3ade6faf69699cfa4a",
-    "source-stations.csv": "707e268b36a34520003959cdd3301a222b241420806b77afbe9cb7228b83f08f",
-    "thickness-area.png": "f90b92282f22eef6b81bd6a17f8a89844854413594671b2221f594f6c888c295",
-    "volume-methods.csv": "40c0bf698658c36b95d9ee4afc8f37c2a157ddc122fcdf4690662e768347e871"
+    "contour-selection.csv": "b419edaf4b0741f91670238cec738cb8977f9d38c5327974e18d6d481acb0c09",
+    "profiles.csv": "ffa4c8c283dd0eca638d9476a3f93b66bc89d3d68fcfae694ad12e797a53b8ea",
+    "source-stations.csv": "026d25f30bba986965d35edeeb017b33d94d974cbfc6fba6cd02e2e8a21c7919",
+    "thickness-area.png": "81cabb31889c76ef35356c1b31420789bfaf33e710514bb47be26b3497605b9a",
+    "volume-methods.csv": "7c1b2e6fe2d2118c04ed1e188df1a131c2a2db200bcf4d75c43c57bc41955458"
   }
 }

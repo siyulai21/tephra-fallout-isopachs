@@ -5,7 +5,7 @@ The case home is the reading copy. It shows input provenance, the three-scale pl
 ## Cleanup with every change
 
 1. Identify the accepted input, its checksum, source and fitting tables, audit and prior editions. Match every published result to the reviewed observational edition and phase definition.
-2. Keep sources with their attribution and checksums. Keep the locality ledger, rejected observations and digitization with the audit, inputs in the registry and reviewed model artifacts under the case. Use a fresh ignored `results/` directory for trials.
+2. Keep sources with their attribution and checksums. Keep the locality ledger, rejected observations and digitization with the audit, inputs in the registry and reviewed model artifacts under the case. When an audit adds a subdirectory, check its package-data entry and open the registered inputs and archive inventory from an installation outside the checkout. Use a fresh ignored `results/` directory for trials.
 3. Trace consumers before removing or moving a file. Check scripts, manifests, input history, active studies and open pull requests. Confirm historical targets at a full Git revision before retiring a copy. Retain the exact historical files locally when an active check needs them.
 4. Update links from the case, data and audit indexes. Generate the case and repository volume tables from the reviewed packets with `python -m benchmarks.wrapped_angular.catalogue`.
 5. Run the tests, numerical replay, audit checks and Markdown navigation. Inspect figures and record the affected scale, findings, remaining warnings and the immutable location of earlier results. [Verification commands](../../benchmarks/README.md)
