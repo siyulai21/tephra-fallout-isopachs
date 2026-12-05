@@ -1,10 +1,16 @@
 """Check that terrain sampling and water masking match the cartography."""
+import json
+from itertools import combinations
+
 import numpy as np
+import pytest
 from matplotlib import pyplot as plt
 
+from src.Laea import make_laea_transform
 from src.empirical_isopach.visualization.relief import elevation, grid, inventory, sample, terrain_rgb
 from benchmarks.principal_input_figures import packet
 from benchmarks.principal_input_geography import base, shoreline_tier
+from benchmarks.wrapped_angular.catalogue import result_home
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.visualization.deposit_maps import regular_axes
 from src.empirical_isopach.visualization.shorelines import local_mask
@@ -33,6 +39,36 @@ def test_pinatubo_box_a_groups_the_near_vent_detail_plates():
     children = np.concatenate([panels[i-1].indices for i in region["detail_numbers"]])
     assert 100 < region["observations"] < manifest["n_rows"]
     np.testing.assert_array_equal(np.sort(children), np.flatnonzero(inside))
+
+
+@pytest.mark.parametrize("slug", ["minoan", "campanian-ignimbrite"])
+def test_crowded_atlases_have_a_separate_near_vent_index(slug):
+    record = next(item for item in datasets() if item["slug"] == slug)
+    xy, _, panels, manifest, _ = packet(record)
+    region = manifest["regional_index"]
+    near = region["near_vent"]
+    assert (region["label"], region["file"]) == ("A", "regional-index.png")
+    assert (near["label"], near["file"]) == ("B", "near-vent.png")
+    assert set(near["detail_numbers"]) < set(region["detail_numbers"])
+    for view in (region, near):
+        low, high = np.reshape(view["bounds_km"], (2, 2))
+        visible = np.flatnonzero(((xy >= low) & (xy <= high)).all(axis=1))
+        children = np.concatenate([panels[n - 1].indices for n in view["detail_numbers"]])
+        np.testing.assert_array_equal(np.sort(children), visible)
+    frames = [np.reshape(panels[n - 1].bounds, (2, 2)) for n in near["detail_numbers"]]
+    for (low, high), (other_low, other_high) in combinations(frames, 2):
+        assert (np.maximum(low, other_low) > np.minimum(high, other_high)).any()
+
+
+def test_published_minoan_proximal_map_includes_the_caldera_rim():
+    record = next(item for item in datasets() if item["slug"] == "minoan")
+    receipt = json.loads((result_home(record) / "deposit.json").read_text())
+    vent = json.loads((result_home(record).parents[1] / "observations/manifest.json").read_text())["vent_lonlat"]
+    forward, _, _ = make_laea_transform(*vent)
+    x, y = forward.transform([25.32, 25.32, 25.50, 25.50], [36.32, 36.51, 36.32, 36.51])
+    left, bottom, right, top = receipt["map_views"]["proximal"]["bounds_km"]
+    assert left < min(x) - 2 and right > max(x) + 2
+    assert bottom < min(y) - 2 and top > max(y) + 2
 
 
 def test_etopo_crops_capture_land_in_the_source_tiles():

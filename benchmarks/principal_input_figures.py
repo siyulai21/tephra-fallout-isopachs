@@ -52,6 +52,12 @@ NEAR_VENT = {
     "ilopango-tbj": ("Lake Ilopango area", (-109., -48., 99., 80.)),
     "pinatubo-1991-layer-c": ("Mount Pinatubo area", (-42., -48., 52., 45.)),
 }
+# Give the nearby offshore and inland plates their own index when their numbers
+# crowd the vent on the overview.
+CONTEXT_INDEX = {
+    "campanian-ignimbrite": ("Southern Italy and adjacent seas", (-96., -270., 150., 53.)),
+    "minoan": ("Santorini and nearby Aegean cores", (-116., -33., 64.5, 54.)),
+}
 STYLES = {
     "Measured": (OBSERVATION_MARKERS["point"], ""),
     "Lower limit": (OBSERVATION_MARKERS["lower_limit"], "≥"),
@@ -121,22 +127,51 @@ def align_detail_panels(slug, xy, panels):
     return revised, splits
 
 
-def regional_view(slug, xy, panels):
+def contains_bounds(outer, inner):
+    lower, upper = np.reshape(inner, (2, 2))
+    return (lower >= outer[:2]).all() and (upper <= outer[2:]).all()
+
+
+def separate_near_vent_frames(xy, panels, frame):
+    """Leave visible gaps between close-up boxes while retaining every assigned site."""
+    gap = .01 * min(frame[2] - frame[0], frame[3] - frame[1])
+    for i, panel in enumerate(panels):
+        if not contains_bounds(frame, panel.bounds):
+            continue
+        low, high = np.reshape(panel.bounds, (2, 2))
+        points = xy[panel.indices]
+        low = np.minimum(low + gap, (low + points.min(axis=0)) / 2)
+        high = np.maximum(high - gap, (high + points.max(axis=0)) / 2)
+        panels[i] = Panel(tuple(np.r_[low, high]), panel.indices)
+
+
+def index_view(xy, panels, title, bounds, *, label, filename):
     """Place every visible observation in one of the regional map's child boxes."""
-    if slug not in NEAR_VENT:
-        return None
-    title, bounds = NEAR_VENT[slug]
-    children = [i for i, panel in enumerate(panels, 1)
-                if (np.array(panel.bounds[:2]) >= bounds[:2]).all()
-                and (np.array(panel.bounds[2:]) <= bounds[2:]).all()]
+    children = [i for i, panel in enumerate(panels, 1) if contains_bounds(bounds, panel.bounds)]
     if not children:
-        raise ValueError(f"No detail bounds fit inside the regional index for {slug}.")
+        raise ValueError(f"No detail bounds fit inside the index for {title}.")
     visible = ((xy >= bounds[:2]) & (xy <= bounds[2:])).all(axis=1)
     covered = np.concatenate([panels[i-1].indices for i in children])
     if not np.array_equal(np.sort(covered), np.flatnonzero(visible)):
-        raise ValueError(f"Review the regional index frame for {slug} against the new panel layout.")
-    return {"label": "A", "title": title, "file": "near-vent.png", "bounds_km": list(bounds),
+        raise ValueError(f"Review the index frame for {title} against the new panel layout.")
+    return {"label": label, "title": title, "file": filename, "bounds_km": list(bounds),
             "detail_numbers": children, "observations": int(visible.sum())}
+
+
+def regional_view(slug, xy, panels):
+    if slug not in NEAR_VENT:
+        return None
+    title, bounds = NEAR_VENT[slug]
+    if slug not in CONTEXT_INDEX:
+        return index_view(xy, panels, title, bounds, label="A", filename="near-vent.png")
+    # Leave a margin around the labeled Campanian Plain boxes on their index.
+    if slug == "campanian-ignimbrite":
+        bounds = (-26., -33., 90., 48.)
+    context = index_view(xy, panels, *CONTEXT_INDEX[slug], label="A", filename="regional-index.png")
+    if not contains_bounds(context["bounds_km"], bounds):
+        raise ValueError(f"The near-vent index must fit inside the regional index for {slug}.")
+    context["near_vent"] = index_view(xy, panels, title, bounds, label="B", filename="near-vent.png")
+    return context
 
 
 def digest(path):
@@ -233,7 +268,7 @@ def axis_map(ax, bounds, vent, *, detail):
         ax.grid(color="#c8d8db", alpha=.65, linewidth=.55)
 
 def draw_points(ax, xy, rows, norm, *, overview, regional_colors=None):
-    points, groups = np.unique(xy, axis=0, return_inverse=True)
+    points, first, groups = np.unique(xy, axis=0, return_index=True, return_inverse=True)
     shared = np.bincount(groups)[groups] > 1
     size = 31 if regional_colors else 21 if overview else 44
     edges = np.array([regional_colors[r["panel"]] if regional_colors else INK for r in rows])
@@ -244,8 +279,9 @@ def draw_points(ax, xy, rows, norm, *, overview, regional_colors=None):
             ax.scatter(*xy[mask].T, c=values, norm=norm, cmap=CMAP, marker=marker,
                        s=size, edgecolor=edges[mask], linewidth=1.04 if regional_colors else .62, zorder=5)
     if shared.any():
-        ax.scatter(*points[np.unique(groups[shared])].T, marker="D", s=size + 5,
-                   facecolor="white", edgecolor=INK, linewidth=.8, zorder=5)
+        repeated = np.unique(groups[shared])
+        ax.scatter(*points[repeated].T, marker="D", s=size + 5, facecolor="white",
+                   edgecolor=edges[first[repeated]], linewidth=1.04 if regional_colors else .8, zorder=5)
     ax.scatter(0, 0, marker=OBSERVATION_MARKERS["vent"], s=143, facecolor="none",
                edgecolor=ACCENT, linewidth=1.25, zorder=6)
 
@@ -394,8 +430,9 @@ def table(fig, rows):
              fontsize=8.5, color=MUTED)
 
 def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds, *, boxes=None,
-           coincident=False, regional=False):
+           coincident=False, regional_colors=None):
     overview = boxes is not None
+    regional = regional_colors is not None
     size = (10.7, 11.2) if regional and bounds[3]-bounds[1] > bounds[2]-bounds[0] else (11.6, 8)
     fig = plt.figure(figsize=size if overview else (15, 9.5), facecolor="white", dpi=160)
     try:
@@ -412,15 +449,13 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
             frame = [.097, .217, .807, .651]
         ax = fig.add_axes(frame)
         axis_map(ax, bounds, vent, detail=regional or not overview)
-        regional_colors = {box.label: box.color for box in boxes} if regional else None
         draw_points(ax, xy, rows, norm, overview=overview, regional_colors=regional_colors)
         if overview:
             obstacles = np.vstack((xy, [0, 0]))
             draw_index_boxes(ax, boxes, obstacles, regional=regional)
             if regional:
                 places(ax, bounds, vent, obstacles=obstacles)
-                fig.text(.096, .162, "Marker outlines match the numbered detail boxes.",
-                         fontsize=9, color=MUTED)
+                fig.text(.096, .162, "Marker outlines match their boxes.", fontsize=9, color=MUTED)
         else:
             _, first = np.unique([r["map_key"] for r in rows], return_index=True)
             label_positions(ax, xy[first], [str(rows[i]["map_key"]) for i in first],
@@ -470,7 +505,10 @@ def colour_ticks(norm):
 def packet(record):
     xy, rows, meta, ledger = audited_rows(record)
     bounds = padded_bounds(np.vstack((xy, [0, 0])), .09)
-    panels, splits = align_detail_panels(record["slug"], xy, detail_panels(xy, bounds))
+    slug = record["slug"]
+    panels, splits = align_detail_panels(slug, xy, detail_panels(xy, bounds))
+    if slug in CONTEXT_INDEX:
+        separate_near_vent_frames(xy, panels, NEAR_VENT[slug][1])
     assigned = np.zeros(len(xy), dtype=int)
     for number, panel in enumerate(panels, 1):
         for i, key in panel_keys(panel, xy, rows):
@@ -506,10 +544,10 @@ def packet(record):
                      "input_rows": [rows[i]["input_row"] for i in panel.indices]}
                     for number, panel in enumerate(panels, 1)],
     }
-    region = regional_view(record["slug"], xy, panels)
+    region = regional_view(slug, xy, panels)
     if region:
         if splits:
-            region["split_details"] = splits
+            region.get("near_vent", region)["split_details"] = splits
         manifest["regional_index"] = region
     if ledger:
         manifest["row_sources"] = ledger.relative_to(ROOT).as_posix()
@@ -540,11 +578,16 @@ def case_page(record, manifest, directory):
     source_links += ["[Site index with coordinates and full input precision](sites.csv)",
                      "[Input hashes and panel bounds](manifest.json)"]
     region = manifest.get("regional_index")
+    near = region.get("near_vent") if region else None
     if region:
-        source_links.insert(0, "[Go to the near-vent map](#near-vent-detail-index)")
+        anchor = "near-vent-detail-plates" if near else "near-vent-detail-index"
+        source_links.insert(0, f"[Go to the near-vent map](#{anchor})")
     box_description = ("Box A on the overview marks the area shown in the near-vent detail index. "
                        "Other numbered boxes lead directly to detail plates. "
                        if region else "The dashed boxes show the detail extents. ")
+    if near:
+        box_description = ("Box A groups the regional detail plates. Box B in that index enlarges "
+                           "the field sites near the vent. ")
     lines = [f"# {presentation['title']} · observations", "", case_summary(presentation), "",
              f'All {manifest["n_rows"]} accepted rows have a symbol at their registered coordinates on the overview '
              "and a labelled reading on one numbered detail plate. " + box_description +
@@ -561,20 +604,31 @@ def case_page(record, manifest, directory):
              "coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.", "",
              "![Overview of accepted observation locations and numbered detail boxes](overview.png)", ""]
     if region:
-        links = ", ".join(f'[{n:02}](detail-{n:02}.png)' for n in region["detail_numbers"])
-        lines += ["## Near-vent detail index", "",
-                  f'**Box A · {region["title"]}** contains {region["observations"]} accepted observations. '
-                  f'Match a numbered box to the links below for its site locations and readings. {links}', "",
-                  f'![Enlarged box A with numbered boundaries for the near-vent detail plates]({region["file"]})', ""]
-        for split in region.get("split_details", []):
+        lines += ["## Near-vent detail index", ""]
+        for view in (region, near) if near else (region,):
+            label = view["label"]
+            numbers = view["detail_numbers"]
+            caption = f'**Box {label} · {view["title"]}** contains {view["observations"]} accepted observations. '
+            if near and view is region:
+                numbers = [n for n in numbers if n not in near["detail_numbers"]]
+                caption += "Box B is enlarged below. "
+            if view is near:
+                lines += ["### Near-vent detail plates", ""]
+            links = ", ".join(f'[{n:02}](detail-{n:02}.png)' for n in numbers)
+            lines += [caption + f"Match a numbered box to the links below for its site locations and readings. {links}", "",
+                      f'![Enlarged box {label} with numbered boundaries for the near-vent detail plates]({view["file"]})', ""]
+        field_index = near or region
+        for split in field_index.get("split_details", []):
             prior, local = split["original_detail"], split["regional_detail"]
             lines += [f'Sites previously grouped in [Detail {prior:02}](detail-{prior:02}.png) '
-                      f'now have a separate [Detail {local:02}](detail-{local:02}.png) inside Box A.', ""]
+                      f'now have a separate [Detail {local:02}](detail-{local:02}.png) inside Box {field_index["label"]}.', ""]
         lines += ["## All detail plates", ""]
     lines += ["| Detail plate | Input rows | Easting × northing span |", "|---|---:|---:|"]
     for number, detail in enumerate(manifest["details"], 1):
         x0, y0, x1, y1 = detail["bounds_km"]
         group = " · A" if region and number in region["detail_numbers"] else ""
+        if near and number in near["detail_numbers"]:
+            group = " · B"
         lines.append(f'| [{number:02}]({detail["file"]}){group} | {len(detail["input_rows"])} | '
                      f'{x1 - x0:.3g} × {y1 - y0:.3g} km |')
     return "\n".join(lines) + "\n"
@@ -588,9 +642,10 @@ def run_case(record, directory, *, verify):
 def _run_case(record, directory, *, verify):
     xy, rows, panels, manifest, index = packet(record)
     region = manifest.get("regional_index")
+    near = region.get("near_vent") if region else None
+    views = [view for view in (region, near) if view]
     images = ["overview.png", *(detail["file"] for detail in manifest["details"])]
-    if region:
-        images.append(region["file"])
+    images.extend(view["file"] for view in views)
     if verify:
         expected = json.loads((directory / "manifest.json").read_text())
         presentation = record["presentation"]
@@ -622,17 +677,26 @@ def _run_case(record, directory, *, verify):
         description = f"Observation overview  ·  {len(rows)} accepted observations"
         if region:
             boxes.append(IndexBox(region["label"], region["bounds_km"], REGION_COLOR))
+        if near:
+            description += "  ·  Box A marks the regional index"
         figure(directory / "overview.png", presentation, description,
                manifest["overview_bounds_km"], vent, xy, rows, norm, kinds, boxes=boxes,
                coincident=coincident)
-        if region:
-            children = region["detail_numbers"]
+        for view in views:
+            children = view["detail_numbers"]
             subset = np.sort(np.concatenate([panels[n-1].indices for n in children]))
-            detail_boxes = regional_boxes(panels, children)
-            figure(directory / region["file"], presentation,
-                   f'Box A · {region["title"]}  ·  {len(subset)} accepted observations',
-                   region["bounds_km"], vent, xy[subset], [rows[i] for i in subset], norm, kinds,
-                   boxes=detail_boxes, coincident=coincident, regional=True)
+            subindex = view.get("near_vent")
+            nested = set(subindex["detail_numbers"]) if subindex else set()
+            detail_boxes = regional_boxes(panels, [number for number in children if number not in nested])
+            colors = {box.label: box.color for box in detail_boxes}
+            description = f'Box {view["label"]} · {view["title"]}  ·  {len(subset)} accepted observations'
+            if subindex:
+                detail_boxes.append(IndexBox(subindex["label"], subindex["bounds_km"], REGION_COLOR))
+                colors.update({f"{number:02}": REGION_COLOR for number in nested})
+                description += "  ·  Box B has its own close-up"
+            figure(directory / view["file"], presentation, description,
+                   view["bounds_km"], vent, xy[subset], [rows[i] for i in subset], norm, kinds,
+                   boxes=detail_boxes, coincident=coincident, regional_colors=colors)
         for number, (panel, detail) in enumerate(zip(panels, manifest["details"], strict=True), 1):
             group = [rows[i] for i in panel.indices]
             figure(directory / detail["file"], presentation,
@@ -645,7 +709,7 @@ def _run_case(record, directory, *, verify):
         if (directory / "README.md").read_text(encoding="utf-8") != case_page(record, manifest, directory) or expected != manifest:
             raise ValueError(f"Published observation figures are stale for {record['slug']}.")
     else:
-        old_maps = set(directory.glob("detail-*.png")) | {directory / "near-vent.png"}
+        old_maps = set(directory.glob("detail-*.png")) | {directory / "near-vent.png", directory / "regional-index.png"}
         for old in old_maps - {directory / name for name in images}:
             old.unlink(missing_ok=True)
         (directory / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
