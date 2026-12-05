@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from benchmarks.wrapped_angular.field_validation import REPORT as FIELD_VALIDATION, render as field_validation
+
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.models.wrapped_angular.packet import FAMILY
 from src.empirical_isopach.thickness_area.estimates import FAMILIES
@@ -122,6 +124,7 @@ def write_tables():
         pd.DataFrame([row]).to_csv(result_home(record).parent / "principal-volumes.csv", index=False)
     pd.DataFrame(all_rows).to_csv(SUMMARY, index=False)
     CASE_INDEX.write_text(catalogue_page(records, all_rows), encoding="utf-8")
+    (ROOT / FIELD_VALIDATION).write_text(field_validation(ROOT), encoding="utf-8", newline="\n")
     write_atlas(records)
 
 
