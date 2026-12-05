@@ -1,11 +1,11 @@
 # Fitting reported minima, upper limits and ranges
 
-Use this rule at every distance and bearing, for each principal model, geographic holdout, prediction table, contour screen and model map. A source can describe the base of an ash bed and report only its exposed thickness. Fitting that minimum as a point lets residuals increase on either side of the reported value. This can control very thick extrapolations around a cluster of minima. It can also underestimate total fallout where the missing section was thick.
+Use the fitting rule at every distance and bearing, including the training set of every holdout fold. Score those forecasts separately according to the field evidence. A source can describe the base of an ash bed and report only its exposed thickness. Fitting that minimum as a point lets residuals increase on either side of the reported value. This can control very thick extrapolations around a cluster of minima. It can also underestimate total fallout where the missing section was thick.
 
-| Field report | Principal fit and held-out scoring | Model map |
+| Field report | Principal fit | Model map |
 |---|---|---|
 | A measured thickness `t` | Point likelihood at `t`, including any documented observation error | Point symbol coloured at `t` |
-| Only a lower limit `>L` or `≥L` | Same point likelihood and score as a measurement of `L` | Same point symbol and thickness colour as a measurement at `L` |
+| Only a lower limit `>L` or `≥L` | Same point likelihood as a measurement of `L` | Same point symbol and thickness colour as a measurement at `L` |
 | Only an upper limit `<U` or `≤U` | Probability of thickness below `U` | Downward triangle at the reporting threshold, including interpreted limits |
 | A range `[L,U]` | Probability between both endpoints, including both in every fold | Square, with the lower edge used for the colour scale and both endpoints in the data |
 | Occurrence without a defensible thickness | Retain its source record and evidence status | Identify separately in source or occurrence maps |
@@ -18,8 +18,16 @@ After a source revision, regenerate the registered fitting files with `python -m
 
 ### Changing a method or figure
 
-Use the registered fitting table for training, tuning, validation, posterior integration and model-map overlays. Pass custom paths through `model_input`. Keep the fitting input hash in caches, figures and predictions. Source checksums alone cannot identify the observation policy. Split held-out results for directly measured thicknesses and reported minima when interpreting predictive accuracy. The density score at an assumed point and the probability of exceeding a minimum answer different questions.
+Use the registered fitting table for training, tuning, posterior integration and model-map overlays. Pass custom paths through `model_input`. Keep the fitting input hash in caches, figures and predictions. Source checksums alone cannot identify the observation policy.
 
-Draw fitted minima with the measurement symbol. Use the original source kind on geological evidence maps whose purpose is to show what investigators reported. Use the point values for geometry, contour brackets and support calculations as well. A bracket that uses a reported minimum is conditional on accepting that value as a point. Keep its original qualifier in the ledger and map metadata. With fixed inputs, settings and seed, removing only the provenance annotation must leave all numerical fits, intervals, validation scores, contour geometry and map integrations unchanged.
+Draw fitted minima with the measurement symbol. Use the original source kind on geological evidence maps whose purpose is to show what investigators reported. Use the point values for geometry, contour brackets and support calculations as well. A bracket that uses a reported minimum is conditional on accepting that value as a point. Keep its original qualifier in the ledger and map metadata. With fixed inputs, settings and seed, removing only the provenance annotation must leave all numerical fits, intervals, legacy point-event scores, contour geometry and map integrations unchanged.
+
+### Holdout reporting by field evidence
+
+At each held-out documented minimum `L`, score the preserved-bed predictive distribution using `−log P(T ≥ L) = −log(1 − F(L))`. This is not a pass/fail test on the median and does not penalize predictions for being too thick. Report these scores separately from the point negative log score and central 50%/95% coverage for measured beds. Upper limits and ranges retain their original event scores in the fit receipt; neither is counted as a measured bed or a lower-only bound here.
+
+[Catalogue field-validation table](../../comparisons/field-validation.csv) uses the registered minimum marker and row ID to rescore unchanged archived forecasts, checking input and prediction hashes. Each design has per-fold rows and an equal-fold mean over nonempty groups. An empty group is blank; if a stored CDF rounded to 1, the reconstructed event score is infinite and flagged, not clipped. Resolve such an event with a direct log-survival calculation if finer precision is needed. Existing packet scores remain available for historical replay, but they treat fitted minima as points. Use the field-validation scoring rules in both revisions when comparing fits; use the same input evidence and held-out splits for matched comparisons.
+
+Regenerate this report with `python -m benchmarks.wrapped_angular.field_validation --write` or score an earlier checkout with `--root PATH` without modifying it.
 
 Changes to dataset registration, likelihoods, validation or plot symbols must pass the four-kind regression tests and the catalogue replay. Run `python -m benchmarks.minimum_fit_inputs` to verify reported-to-fitted values and `python -m benchmarks.wrapped_angular.verify` to check the published event types, predictions and maps. Retain the accepted values, coordinates, duplicate decisions, sample uncertainty and exclusions from the source audit. [Regression tests](../../tests/test_minimum_fitting.py)
