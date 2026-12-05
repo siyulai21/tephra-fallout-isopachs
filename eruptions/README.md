@@ -4,7 +4,7 @@ Each case links the accepted observations and field audit, wrapped isopachs at t
 
 | Eruption | Age | Observations | Observation maps | Whole-Earth median map (km³) | Q25–Q75 map integrals (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---|---:|---|---:|---:|---:|---:|
-| [Aso-4 caldera-forming eruption](aso-4/README.md) | 86.4 ± 1.1 ka | 117 | [Maps](aso-4/observations/README.md) | 605 | 357–1,093 | 1.326 | 91.9% |
+| [Aso-4 caldera-forming eruption](aso-4/README.md) | 86.4 ± 1.1 ka | 117 | [Maps](aso-4/observations/README.md) | 605 | 357–1,094 | 1.325 | 93.0% |
 | [Changbaishan (Paektu) Millennium Eruption](b-tm/README.md) | 946 CE | 150 | [Maps](b-tm/observations/README.md) | 31 | 21–44.1 | 1.420 | 95.0% |
 | [Campanian Ignimbrite eruption (Campi Flegrei)](campanian-ignimbrite/README.md) | 39.85 ± 0.14 ka | 220 | [Maps](campanian-ignimbrite/observations/README.md) | 400 | 290–584 | 1.969 | 81.2% |
 | [Ilopango Tierra Blanca Joven eruption (TBJ)](ilopango-tbj/README.md) | 431 ± 2 CE (Smith et al.) | 168 | [Maps](ilopango-tbj/observations/README.md) | 37.4 | 21.5–67.4 | 1.708 | 92.5% |

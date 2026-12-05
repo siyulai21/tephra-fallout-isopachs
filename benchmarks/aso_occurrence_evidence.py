@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
+from pyproj import Geod
 
 from src.empirical_isopach.core.archive import load_inventory
 from src.empirical_isopach.core.audit import audited_data
@@ -49,6 +50,33 @@ def verify_gis(rows):
     assert offset == len(shp)
 
 
+def verify_leg_127_positions(case):
+    stations = {r["hole"]: r for r in read_csv(AUDIT / "odp-leg127-stations.csv")}
+    assert set(stations) == {"794A", "795A", "795B", "797B"}
+    a, b = stations["795A"], stations["795B"]
+    for row in (a, b):
+        for axis in ("latitude", "longitude"):
+            assert float(row[f"odp_{axis}"]) == float(row[f"event_{axis}"])
+    position = float(a["odp_latitude"]), float(a["odp_longitude"])
+    assert position == (43.987, 138.967)
+    for hole in ("794A", "795A", "797B"):
+        station, site = stations[hole], case[f"ODP-{hole}"]
+        for axis in ("latitude", "longitude"):
+            # The master resolves these stations to 0.001 degrees.
+            assert abs(float(site[axis]) - float(station[f"odp_{axis}"])) <= 0.0005, hole
+    assert float(b["odp_longitude"]) < position[1]
+    geod = Geod(ellps="WGS84")
+    _, _, offset = geod.inv(position[1], position[0], float(b["odp_longitude"]), float(b["odp_latitude"]))
+    assert abs(offset - 185) < 100  # Shipboard offset (m), allowing for coordinate rounding.
+    site = case["ODP-795A"]
+    assert (float(site["latitude"]), float(site["longitude"])) == position
+    assert (site["source_kind"], site["limit_cm"]) == ("upper_limit", "5")
+    atlas = read_csv(ROOT / "eruptions/aso-4/observations/sites.csv")
+    plotted, = [r for r in atlas if r["evidence_id"] == site["id"]]
+    assert (float(plotted["latitude"]), float(plotted["longitude"])) == position
+    assert (plotted["fit_event"], float(plotted["reported_value_cm"])) == ("Upper limit", 5)
+
+
 def verify():
     info = json.loads((AUDIT / "provenance.json").read_text())
     for name, expected in info["files"].items():
@@ -60,6 +88,7 @@ def verify():
     accepted = read_csv(AUDIT / "localities.csv")
     raw = read_csv(source)
     case = {r["id"]: r for r in accepted}
+    verify_leg_127_positions(case)
     assert len(case) == len(accepted) == len(data.xy) == 117
     assert Counter(r["source_kind"] for r in accepted) == dict(measurement=90, lower_limit=3, upper_limit=9, interval=15)
     for item in accepted:
@@ -83,6 +112,9 @@ def verify():
     archive_ids = {r["id"] for r in other}
     assert len(archive_ids) == len(other) and not archive_ids.intersection(case)
     assert {"ASO-LEGACY-020", "ROUGIER-73", "C9001A-T17"} <= archive_ids
+    candidate, = [r for r in other if r["id"] == "ROUGIER-87"]
+    assert (candidate["represented_by"], candidate["status"]) == ("ODP-795A", "misidentified sample")
+    assert "1H-2" in candidate["site"] and "1H-4" in case["ODP-795A"]["site"]
     all_ids = archive_ids | set(case)
     for filename, key, start, n in [("gsj-crosswalk.csv", "gsj_id", 1, 105),
                                     ("takarada-crosswalk.csv", "s2_number", 1, 71),
