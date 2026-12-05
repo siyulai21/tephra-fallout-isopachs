@@ -1,0 +1,299 @@
+"""Rebuild the Ōsumi and Spfa-1 inputs from native GSJ features and field records."""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import struct
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+import numpy as np
+from pyproj import Geod, Transformer
+
+from benchmarks.european_airfall import COLUMNS, ROOT, SOURCE, accept, hold, json_bytes, read_csv, record
+from benchmarks.sakurajima_satsuma import csv_bytes, sheet
+from src.empirical_isopach.core.fitting import fitting_bytes
+
+K83 = "Kobayashi, Hayakawa and Aramaki (1983), Fig. 3 (p. 134)"
+WORKBOOK = "Osumi thickness_table.xlsx"
+WORKBOOK_HASH = "32806eb6734a0a6e0d246b5b4f32b12e451b3ab57e051f1a1c4e028cdd7dc8d5"
+GEOD = Geod(ellps="WGS84")
+CASES = {
+    "aira-osumi": ("Aira_Osumi", (130 + 39/60 + 32/3600, 31 + 34/60 + 38/3600),
+                   "Opening Ōsumi Plinian pumice fall of the Aira caldera-forming eruption."),
+    "shikotsu-1": ("Shikotsu_1", (141.33339, 42.74822),
+                   "Spfa-1 pumice and ash fallout of the Shikotsu caldera-forming eruption, including attributed distal ash."),
+}
+
+
+def features(slug, layer):
+    """Read the actual coordinates, stable one-based record number and original DBF text."""
+    folder = SOURCE / slug
+    members = json.loads((folder / "upstream.json").read_text())["members"]
+    with ZipFile(folder / "fall-points.zip") as archive:
+        if set(archive.namelist()) != set(members):
+            raise ValueError("GIS archive differs from the selected upstream members")
+        parts = {}
+        for name in members:
+            if Path(name).stem == layer:
+                data = archive.read(name)
+                if sha256(data).hexdigest() != members[name]:
+                    raise ValueError(f"Published GIS member changed: {name}")
+                parts[Path(name).suffix.lower()] = data
+    dbf, shp = parts[".dbf"], parts[".shp"]
+    if b"JGD_2000" not in parts[".prj"].upper():
+        raise ValueError("Unexpected source CRS")
+    to_wgs = Transformer.from_crs(4612, 4326, always_xy=True)
+    count, start, width = struct.unpack_from("<IHH", dbf, 4)
+    fields = [(dbf[k:k+11].split(b"\0")[0].decode(), dbf[k+16]) for k in range(32, start - 1, 32)]
+    offset = 100
+    for i in range(count):
+        number, words = struct.unpack_from(">ii", shp, offset)
+        shape, x, y = struct.unpack_from("<idd", shp, offset + 8)
+        if number != i + 1 or shape not in (1, 11) or dbf[start+i*width] != 32:
+            raise ValueError(f"Unexpected point record in {layer}: {number}")
+        offset += 8 + words * 2
+        cursor = start + i * width + 1
+        row = {}
+        for name, length in fields:
+            row[name] = dbf[cursor:cursor+length].decode(parts[".cpg"].decode().strip()).strip()
+            cursor += length
+        lon, lat = to_wgs.transform(x, y)
+        yield number, f"{lon:.9f}", f"{lat:.9f}", row
+    if offset != len(shp):
+        raise ValueError(f"Unreviewed geometries in {layer}")
+
+
+def field_records(slug, rows):
+    by_id = {r["id"]: r for r in rows}
+    for d in read_csv(SOURCE / slug / "field-records.csv"):
+        key = d["id"]
+        if key in by_id:
+            r = by_id[key]
+            if d["printed"] != r["source_value_cm"]:
+                raise ValueError(f"Field decision does not match source at {key}")
+            if d["site"]:
+                r["site"] = d["site"]
+            r["reference"] += " / " + d["reference"]
+            r.update(kind="", accepted_id="", reading="", value_cm="", upper_cm="")
+        else:
+            r = record(key, d["site"], d["lon"], d["lat"], d["printed"], d["source_class"], d["reference"])
+            rows.append(r)
+        if d["kind"]:
+            accept(r, d["kind"], d["cm"], d["decision"], d["upper_cm"])
+        else:
+            hold(r, d["reading"], d["decision"], d["same_as"])
+
+
+def osumi_map(rows):
+    folder = SOURCE / "aira-osumi"
+    by_id = {r["id"]: r for r in rows}
+    selections = read_csv(folder / "map-readings.csv")
+    def pixels(r):
+        return [float(r["x_px"]), float(r["y_px"]), 1.]
+    def coordinates(r):
+        g = by_id[r["gsj_match"]]
+        return [float(g["longitude"]), float(g["latitude"])]
+    controls = [r for r in selections if r["control"] == "anchor"]
+    affine = np.linalg.lstsq([pixels(r) for r in controls], [coordinates(r) for r in controls], rcond=None)[0]
+    ticks = read_csv(folder / "map-controls.csv")
+    graticule = []
+    for axis in ("lon", "lat"):
+        group = [r for r in ticks if r["axis"] == axis]
+        graticule.append(np.linalg.lstsq([pixels(r) for r in group], [float(r["degrees"]) for r in group], rcond=None)[0])
+    registration = []
+    for s in selections:
+        lon, lat = pixels(s) @ affine
+        x, y = np.asarray(graticule) @ pixels(s)
+        key, raw, match = s["id"], s["printed_cm"], s["gsj_match"]
+        ref = f"{K83}, {key}, {s['observer']}"
+        name = {"K83-69": "Igurusu (SA65011505)", "K83-21": "Shibushi profile", "K83-08": "West of Miyazaki profile"}.get(key, f"Ōsumi field site {key}")
+        r = record(key, name, f"{lon:.4f}", f"{lat:.4f}", raw, "printed field symbol", ref)
+        offset = None
+        if match:
+            offset = GEOD.inv(lon, lat, *coordinates(s))[2] / 1000
+            if match.startswith("R") and offset > 0.65:
+                raise ValueError(f"Registration no longer reconciles {key} to {match}")
+            reason = "Same mapped literature station in the GSJ compilation. Use the native point once."
+            if match.startswith("G"):
+                reason = "Possible repeat of a nearby later GSJ exposure. Retain the surveyed locality once; the older symbol cannot establish an independent section."
+            if key == "K83-42":
+                reason = "Original label 17 cm corrects the compiled 15 cm at R007. Use the native coordinate once."
+            hold(r, "", reason, match)
+        else:
+            accept(r, "lower_limit" if raw.endswith("+") else "measurement", raw.rstrip("+"),
+                   "Labeled field point absent from the GIS master. Register its marker center against corresponding GSJ literature points.")
+        rows.append(r)
+        registration.append(dict(id=key, role=s["control"] or "candidate", native_match=match,
+                                 longitude=f"{lon:.5f}", latitude=f"{lat:.5f}", native_offset_km="" if offset is None else f"{offset:.3f}",
+                                 graticule_offset_km=f"{GEOD.inv(lon, lat, x, y)[2]/1000:.3f}"))
+    return registration
+
+
+def osumi():
+    rows = []
+    workbook = dict(sheet(SOURCE / "aira-osumi" / WORKBOOK, 1, expected_sha256=WORKBOOK_HASH))
+    for prefix, suffix in (("G", "GSJ"), ("R", "Reference")):
+        for n, lon, lat, f in features("aira-osumi", "Osumi_Pumice_Fall_points_" + suffix):
+            key, raw = f"{prefix}{n:03d}", f["thickness"]
+            name = f"Ōsumi {suffix} site {n}"
+            ref = f"GSJ LVI 1 (2022), Osumi_Pumice_Fall_points_{suffix}, feature {n}"
+            source_class = "GSJ field survey" if prefix == "G" else "GSJ literature compilation"
+            detail = ""
+            if prefix == "G" and n <= 33:
+                c = workbook[n+2]
+                value = c["C"].strip()
+                if (int(c["A"]) != n or abs(float(value.rstrip("+"))*100 - int(raw)) > 1e-8
+                        or abs(float(c["D"])-float(lat)) > 1e-7 or abs(float(c["E"])-float(lon)) > 1e-7):
+                    raise ValueError(f"Open-file 721 join failed at {key}")
+                name = c["B"] + " · " + c["G"].strip()
+                ref += f"; Geshi and Nishihara (2021), OFR 721, {c['B']}, workbook row {n+2}, outcrop {n}"
+                detail = f"{value} m | {c.get('H', '')} | {c.get('I', '')}"
+            r = record(key, name, lon, lat, raw, source_class, ref, detail)
+            if raw != "0":
+                accept(r, "measurement", raw, "Published local Ōsumi fall thickness in centimetres.")
+            rows.append(r)
+    field_records("aira-osumi", rows)
+    registration = osumi_map(rows)
+    return rows, registration
+
+
+def check_cruise_positions(rows):
+    folder = SOURCE / "shikotsu-1"
+    controls = read_csv(folder / "md179-controls.csv")
+    transforms = {}
+    for axis in ("lon", "lat"):
+        group = [r for r in controls if r["axis"] == axis]
+        transforms[axis] = np.polyfit([float(r["pixel"]) for r in group],
+                                      [float(r["degrees"]) for r in group], 1)
+    for site in read_csv(folder / "md179-position.csv"):
+        mapped = [np.polyval(transforms[a], float(site[c])) for a, c in (("lon", "x_px"), ("lat", "y_px"))]
+        if site["ship_longitude"]:
+            position = [float(site[k]) for k in ("ship_longitude", "ship_latitude")]
+            if GEOD.inv(*mapped, *position)[2] > 150:
+                raise ValueError("Cruise map and navigated core positions disagree")
+        else:
+            position = np.round(mapped, 4)
+        horizons = [r for r in rows if r["id"].startswith(site["site"] + "-")]
+        if not horizons:
+            raise ValueError(f"Missing horizons for {site['site']}")
+        for r in horizons:
+            np.testing.assert_allclose(position, [float(r["longitude"]), float(r["latitude"])], rtol=0, atol=1e-7)
+
+
+def shikotsu():
+    rows = []
+    for n, lon, lat, f in features("shikotsu-1", "Shikotsu_Pumice_Fall_Deposit_thickness"):
+        key, raw = f"S{n:03d}", f["Thickness1"]
+        r = record(key, f"Spfa-1 site {n}", lon, lat, raw, "GSJ Spfa-1 point", f"GSJ LVI 2 (2022), Shikotsu_Pumice_Fall_Deposit_thickness, feature {n}",
+                   f"Thickness1={raw}; numeric display field Thickness={f['Thickness']}")
+        if raw in ("?", "Tr"):
+            hold(r, "unclear_thickness" if raw == "?" else "occurrence_only",
+                 "Unquantified thickness." if raw == "?" else "Trace reported. No continuous thickness or site-specific recognition threshold is documented.")
+        else:
+            literal = raw.rstrip("?")
+            m = re.fullmatch(r"([<>]?)(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?", literal)
+            if not m:
+                raise ValueError(f"Unreviewed field notation {raw}")
+            sign, value, end = m.groups()
+            kind = {"<":"upper_limit", ">":"lower_limit"}.get(sign, "interval" if end else "measurement")
+            reason = "Use the literal GSJ thickness in cm."
+            if raw.endswith("?"):
+                reason += " The release legend marks this numerical reading as estimated."
+            if sign and end:
+                reason += " The greater-than sign establishes only the smaller endpoint as a secure minimum."
+            accept(r, kind, value, reason, end if kind == "interval" else "")
+        rows.append(r)
+    field_records("shikotsu-1", rows)
+    check_cruise_positions(rows)
+    return rows, []
+
+
+def survey_coverage(rows, vent):
+    """Count independent accepted sites and unfitted archive probes in fixed geodesic bins."""
+    sectors = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+    edges = (0, 25, 50, 100, 250, 500)
+    kinds = ("measurement", "lower_limit", "upper_limit", "interval", "archive_probe")
+    counts = Counter()
+    for row in rows:
+        kind = row["kind"]
+        if not kind:
+            if not (row["reading"] and not row["accepted_id"] and row["longitude"] and row["latitude"]):
+                continue
+            kind = "archive_probe"
+        bearing, _, metres = GEOD.inv(*vent, float(row["longitude"]), float(row["latitude"]))
+        sector = sectors[int(((bearing + 22.5) % 360) // 45)]
+        band = max(edge for edge in edges if edge <= metres / 1000)
+        counts[sector, band, kind] += 1
+    for sector in sectors:
+        for i, lower in enumerate(edges):
+            yield {"sector": sector, "from_km": lower, "to_km_exclusive": (edges[i + 1] if i + 1 < len(edges) else ""),
+                   **{kind: counts[sector, lower, kind] for kind in kinds}}
+
+
+def build(slug):
+    rows, registration = osumi() if slug == "aira-osumi" else shikotsu()
+    stem, vent, definition = CASES[slug]
+    vent_lon, vent_lat = (f"{value:.9f}" for value in vent)
+    ids = {r["id"] for r in rows if r["kind"]}
+    if len(set(r["id"] for r in rows)) != len(rows) or any(r["accepted_id"] and r["accepted_id"] not in ids for r in rows):
+        raise ValueError("Duplicate evidence ID or unresolved site cross-reference")
+    fitted, probes = [], []
+    for r in rows:
+        kind, value = r["kind"], r["value_cm"]
+        if kind:
+            fitted.append({
+                "EvidenceID": r["id"], "Site": r["site"],
+                "Lon": r["longitude"], "Lat": r["latitude"],
+                "Vent Lon": vent_lon, "Vent Lat": vent_lat, "Kind": kind,
+                "Thickness": value if kind == "measurement" else "",
+                "Limit_cm": value if kind in ("lower_limit", "upper_limit") else "",
+                "Lower_cm": value if kind == "interval" else "",
+                "Upper_cm": r["upper_cm"], "Reference": r["reference"],
+            })
+        elif r["reading"] and not r["accepted_id"] and r["longitude"] and r["latitude"]:
+            probes.append(dict(id=r["id"], name=r["site"], longitude=float(r["longitude"]), latitude=float(r["latitude"]),
+                               reading=r["reading"], confidence=r["source_class"], reference=r["reference"], inspection=r["decision"]))
+    reported = csv_bytes(COLUMNS, fitted)
+    with TemporaryDirectory() as temp:
+        path = Path(temp) / "reported.csv"
+        path.write_bytes(reported)
+        effective = fitting_bytes(path)
+    audit = ROOT / "data/audits" / slug
+    data = ROOT / "data/eruptions"
+    files = {data / f"{stem}.csv": reported, data / f"{stem}_fit.csv": effective,
+             audit / "localities.csv": csv_bytes(list(rows[0]), rows),
+             audit / "archive-sites.json": json_bytes(dict(schema="tephra-archive-evidence-v1", sites=probes, scenarios=[]))}
+    coverage = list(survey_coverage(rows, vent))
+    files[audit / "coverage.csv"] = csv_bytes(list(coverage[0]), coverage)
+    if registration:
+        files[audit / "map-registration.csv"] = csv_bytes(list(registration[0]), registration)
+    sources = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted((SOURCE/slug).iterdir()) if p.is_file() and p.suffix != ".md"}
+    files[audit / "provenance.json"] = json_bytes(dict(cases={"principal":dict(definition=definition, sha256=sha256(reported).hexdigest())},
+        fitting_sha256=sha256(effective).hexdigest(), rows_reviewed=len(rows), rows_fitted=len(fitted), vent_lonlat=vent,
+        distinct_fitted_coordinates=len({(r["Lon"],r["Lat"]) for r in fitted}), reported_events=dict(Counter(r["Kind"] for r in fitted)),
+        archive_records=len(probes), source_sha256=sources))
+    return files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cases", nargs="*")
+    parser.add_argument("--verify", action="store_true")
+    args = parser.parse_args()
+    unknown = set(args.cases) - CASES.keys()
+    if unknown:
+        parser.error(f"Unknown case(s): {', '.join(sorted(unknown))}")
+    for slug in args.cases or CASES:
+        for path, content in build(slug).items():
+            if args.verify:
+                if path.read_bytes() != content:
+                    raise ValueError(f"Source replay disagrees with {path}")
+            else:
+                path.write_bytes(content)
+
+
+if __name__ == "__main__":
+    main()

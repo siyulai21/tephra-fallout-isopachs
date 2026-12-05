@@ -4,6 +4,7 @@ Each case links the accepted observations and field audit, all-site wrapped isop
 
 | Eruption | Age | Observations | Observation maps | Whole-Earth median map (km³) | Q25–Q75 map integrals (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---|---:|---|---:|---:|---:|---:|
+| [Aira caldera-forming eruption](aira-osumi/README.md) | ca. 30 ka | 113 | [Maps](aira-osumi/observations/README.md) | 52 | 38.7–75.3 | 0.975 | 91.1% |
 | [Aso-4 caldera-forming eruption](aso-4/README.md) | 86.4 ± 1.1 ka | 117 | [Maps](aso-4/observations/README.md) | 605 | 357–1,094 | 1.325 | 93.0% |
 | [Changbaishan (Paektu) Millennium Eruption](b-tm/README.md) | 946 CE | 150 | [Maps](b-tm/observations/README.md) | 31.3 | 22.1–44.2 | 1.420 | 95.0% |
 | [Campanian Ignimbrite eruption (Campi Flegrei)](campanian-ignimbrite/README.md) | 39.85 ± 0.14 ka | 220 | [Maps](campanian-ignimbrite/observations/README.md) | 386 | 276–574 | 2.237 | 72.5% |
@@ -15,6 +16,7 @@ Each case links the accepted observations and field audit, all-site wrapped isop
 | [Sakurajima An-ei eruption](sakurajima-anei/README.md) | 1779–1782 CE | 74 | [Maps](sakurajima-anei/observations/README.md) | 4.28 | 1.96–10.9 | 1.789 | 87.5% |
 | [Sakurajima Bunmei eruption](sakurajima-bunmei/README.md) | 1471–1476 CE | 113 | [Maps](sakurajima-bunmei/observations/README.md) | 0.596 | 0.371–1.06 | 1.481 | 90.8% |
 | [Sakurajima Satsuma eruption](sakurajima-satsuma/README.md) | 12.8 cal ka BP | 57 | [Maps](sakurajima-satsuma/observations/README.md) | 7.21 | 5.06–11.1 | 0.962 | 100.0% |
+| [Shikotsu caldera-forming eruption](shikotsu-1/README.md) | ca. 45–46 ka | 222 | [Maps](shikotsu-1/observations/README.md) | 324 | 210–527 | 1.257 | 91.2% |
 | [Mount Tambora eruption](tambora/README.md) | April 1815 CE | 26 | [Maps](tambora/observations/README.md) | 119 | 88.2–163 | 1.352 | 95.8% |
 | [Youngest Toba Tuff eruption (YTT)](ytt/README.md) | 73.88 ± 0.32 ka | 109 | [Maps](ytt/observations/README.md) | 1,703 | 1,150–2,531 | 1.619 | 90.5% |
 

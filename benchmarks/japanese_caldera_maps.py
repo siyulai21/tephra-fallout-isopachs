@@ -1,0 +1,76 @@
+"""Publish the numbered map readings beside their unmarked source pixels."""
+from math import ceil
+
+from PIL import Image, ImageDraw, ImageFont
+
+from benchmarks.japanese_caldera_airfall import ROOT, SOURCE, read_csv
+
+INK = "#173340"
+MARK = "#a72855"
+FONT = "DejaVuSans.ttf"
+
+
+def mark(draw, x, y, radius=10):
+    draw.ellipse((x-radius, y-radius, x+radius, y+radius), outline=MARK, width=2)
+
+
+def review(slug, image_name, candidates, crop, prefix):
+    home = ROOT / "data/audits" / slug / "figures"
+    home.mkdir(exist_ok=True)
+    with Image.open(SOURCE / slug / image_name) as original:
+        original = original.convert("RGB")
+    view = original.crop(crop)
+    view = view.resize((view.width*2, view.height*2))
+    pen = ImageDraw.Draw(view)
+    font = ImageFont.truetype(FONT, 16)
+    placed = []
+    for number, (key, x, y, label, decision) in enumerate(candidates, 1):
+        cx, cy = round((x-crop[0])*2), round((y-crop[1])*2)
+        mark(pen, cx, cy, 11)
+        offsets = [(10,-21),(12,5),(-30,-20),(-32,8),(4,-42),(5,25),(-55,-5),(29,-4),(0,43),(10,-59)]
+        for dx, dy in offsets:
+            box = pen.textbbox((cx+dx,cy+dy), str(number), font=font, stroke_width=2)
+            if not any(box[0]<b[2]+2 and box[2]>b[0]-2 and box[1]<b[3]+2 and box[3]>b[1]-2 for b in placed):
+                break
+        placed.append(box)
+        pen.line((cx+2,cy-9,(box[0]+box[2])/2,box[3]), fill=MARK,width=2)
+        pen.text((cx+dx,cy+dy),str(number),font=font,fill=MARK,stroke_width=2,stroke_fill="white")
+    view.save(home / f"{prefix}-numbered.png", optimize=True)
+    lines = ["# Field-map readings", "", f"[Original pixels](../../../sources/{slug}/{image_name}) · "
+             f"[Numbered full map]({prefix}-numbered.png)", "",
+             "| Number | Source ID | Reading or station | Decision | Close-up |",
+             "|---:|---|---|---|---|"]
+    card_w, card_h = 360, 256
+    for first in range(0, len(candidates), 12):
+        group = candidates[first:first+12]
+        name = f"{prefix}-{first+1:02d}-{first+len(group):02d}.png"
+        page = Image.new("RGB", (card_w*3, card_h*ceil(len(group)/3)), "white")
+        draw = ImageDraw.Draw(page)
+        for j, (key, x, y, label, decision) in enumerate(group):
+            col, row = j%3*card_w, j//3*card_h
+            cut = original.crop((round(x)-68, round(y)-40, round(x)+68, round(y)+40))
+            cut = cut.resize((340,200),Image.Resampling.LANCZOS)
+            page.paste(cut,(col+10,row+42))
+            mark(draw, col+180, row+142, 14)
+            draw.text((col+10,row+8),f"{first+j+1:02d}  {key}   {label}",font=font,fill=INK)
+            lines.append(f"| {first+j+1} | {key} | {label} | {decision} | [View]({name}) |")
+        page.save(home/name, optimize=True)
+    (home/"README.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+
+
+def main():
+    slug = "aira-osumi"
+    candidates = []
+    for r in read_csv(SOURCE/slug/"map-readings.csv"):
+        decision = "Use field point" if not r["gsj_match"] else f"Represented at {r['gsj_match']}"
+        candidates.append((r["id"],int(r["x_px"]),int(r["y_px"]),r["printed_cm"]+" cm",decision))
+    review(slug, "kobayashi-fig3.png", candidates, (133,180,970,894), "kobayashi")
+    slug = "shikotsu-1"
+    candidates = []
+    for r in read_csv(SOURCE/slug/"md179-position.csv"):
+        candidates.append((r["site"],float(r["x_px"]),float(r["y_px"]),r["site"][-4:],r["role"]))
+    review(slug, "kakuwa-fig1b.png", candidates, (0,0,490,630), "md179")
+
+
+if __name__ == "__main__":
+    main()

@@ -12,7 +12,7 @@ from benchmarks.build_observation_relief import digest, raster
 from src.empirical_isopach.visualization.relief import ASSETS
 
 
-def rebuild(source_dir, manifest):
+def rebuild(source_dir, manifest, output=None):
     receipt = json.loads(manifest.read_text())
     for source in receipt["sources"]:
         path = source_dir / source["file"]
@@ -37,12 +37,13 @@ def rebuild(source_dir, manifest):
             path = ASSETS / tile["file"]
             np.savez_compressed(path, **{tile["key"]: elevation})
             tile["sha256"] = digest(path)
-    (ASSETS / "isopach-sources.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    (output or ASSETS / "isopach-sources.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source_dir", type=Path)
     parser.add_argument("--manifest", type=Path, default=ASSETS / "isopach-sources.json")
+    parser.add_argument("--output", type=Path, help="Write a regional source inventory to this path")
     args = parser.parse_args()
-    rebuild(args.source_dir, args.manifest)
+    rebuild(args.source_dir, args.manifest, args.output)

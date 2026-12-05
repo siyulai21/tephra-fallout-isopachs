@@ -1,0 +1,574 @@
+{
+  "input": "data/eruptions/Shikotsu_1_fit.csv",
+  "input_sha256": "b8c3349d02de468903bb9c666918d2f5e0062c3cb9288ef60c49424358afe13d",
+  "presentation": {
+    "title": "Shikotsu caldera-forming eruption",
+    "age": "ca. 45\u201346 ka",
+    "target": "Spfa-1 pumice and ash fallout",
+    "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+  },
+  "projection": "+proj=laea +lat_0=42.74822 +lon_0=141.33339 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    141.33339,
+    42.74822
+  ],
+  "reported_counts": {
+    "Lower limit": 39,
+    "Measured": 175,
+    "Range": 7,
+    "Upper limit": 1
+  },
+  "n_rows": 222,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -406.6131188739576,
+    -698.452994249392,
+    1060.6157304216317,
+    394.50555451613207
+  ],
+  "colour_limits_cm": [
+    0.1,
+    1100.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "9248ec1f9ec2cc5029f863e9ff65ea59da7546915ebe1086e279c2c45a05fd49"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -316.0295297873886,
+        -622.9742669095298,
+        -87.95869399685485,
+        -546.9506549793518
+      ],
+      "input_rows": [
+        192,
+        221,
+        222,
+        223
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -32.997238423183624,
+        6.661844376445604,
+        -32.99313842318363,
+        6.665944376445603
+      ],
+      "input_rows": [
+        71
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        33.39754769119707,
+        -5.414596052483629,
+        41.14421107522257,
+        4.444558174917098
+      ],
+      "input_rows": [
+        2,
+        10,
+        22,
+        25,
+        26,
+        27,
+        52,
+        53,
+        68,
+        78,
+        85,
+        93,
+        94,
+        99,
+        107,
+        133,
+        134,
+        135,
+        136,
+        214
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        34.429861038305695,
+        4.83677669361645,
+        40.81172705537698,
+        10.508034227386327
+      ],
+      "input_rows": [
+        84,
+        98,
+        108,
+        129,
+        130,
+        131,
+        132,
+        137,
+        175
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        -14.963689014815456,
+        10.729672483480293,
+        29.75418610521721,
+        41.59003211660556
+      ],
+      "input_rows": [
+        16,
+        17,
+        20,
+        21,
+        76,
+        77,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        121,
+        161,
+        162,
+        163,
+        164,
+        167,
+        168,
+        172
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        29.75418610521721,
+        10.729672483480293,
+        34.02995044774954,
+        30.95780095981152
+      ],
+      "input_rows": [
+        15,
+        123,
+        126,
+        140,
+        141,
+        142,
+        143,
+        144,
+        169,
+        170,
+        171
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        34.02995044774954,
+        11.618276156578565,
+        41.14421107522257,
+        24.374591044543084
+      ],
+      "input_rows": [
+        38,
+        39,
+        46,
+        47,
+        96,
+        97,
+        145,
+        146,
+        147,
+        148,
+        149,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        34.02995044774954,
+        26.996621187285058,
+        41.14421107522257,
+        38.95713938066043
+      ],
+      "input_rows": [
+        95
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        29.75418610521721,
+        38.95713938066043,
+        41.14421107522257,
+        58.84079463857243
+      ],
+      "input_rows": [
+        138
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        -123.6259174477992,
+        249.6243449178616,
+        6.714986605237384,
+        294.78461408825234
+      ],
+      "input_rows": [
+        36,
+        200
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        72.63571824628939,
+        -174.27683629116854,
+        72.95568637232455,
+        -173.31693191306306
+      ],
+      "input_rows": [
+        196,
+        197,
+        198
+      ]
+    },
+    {
+      "file": "detail-12.png",
+      "bounds_km": [
+        41.14421107522257,
+        -24.603369610815466,
+        55.866894311892025,
+        0.3837475489549884
+      ],
+      "input_rows": [
+        11,
+        42,
+        43,
+        54,
+        55,
+        56,
+        69,
+        72,
+        79,
+        80,
+        81,
+        82,
+        83,
+        86,
+        87,
+        88,
+        101,
+        102,
+        103,
+        125,
+        218
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        56.46679000449783,
+        -51.83744562822504,
+        91.46789743200911,
+        0.3837475489549884
+      ],
+      "input_rows": [
+        44,
+        57,
+        122,
+        179,
+        180,
+        210,
+        211,
+        212,
+        220
+      ]
+    },
+    {
+      "file": "detail-14.png",
+      "bounds_km": [
+        41.14421107522257,
+        0.3837475489549884,
+        48.63316297701911,
+        25.3340613401433
+      ],
+      "input_rows": [
+        3,
+        12,
+        40,
+        41,
+        48,
+        49,
+        50,
+        51,
+        75,
+        90,
+        92,
+        100,
+        139,
+        150,
+        151,
+        159,
+        160,
+        215
+      ]
+    },
+    {
+      "file": "detail-15.png",
+      "bounds_km": [
+        41.14421107522257,
+        47.623803567432475,
+        54.09890626509396,
+        71.0994651561619
+      ],
+      "input_rows": [
+        89
+      ]
+    },
+    {
+      "file": "detail-16.png",
+      "bounds_km": [
+        76.82899557531519,
+        15.84534290127368,
+        102.9455204363552,
+        73.40772089668229
+      ],
+      "input_rows": [
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        213
+      ]
+    },
+    {
+      "file": "detail-17.png",
+      "bounds_km": [
+        105.29085472961583,
+        -556.6940521108565,
+        259.3311735158386,
+        -38.566750171702736
+      ],
+      "input_rows": [
+        7,
+        32,
+        33,
+        67,
+        176,
+        177,
+        178,
+        187,
+        191,
+        194,
+        216,
+        219
+      ]
+    },
+    {
+      "file": "detail-18.png",
+      "bounds_km": [
+        143.92085006765072,
+        -38.566750171702736,
+        182.96254474775748,
+        -12.584019928636435
+      ],
+      "input_rows": [
+        6,
+        8,
+        66,
+        91,
+        118,
+        119,
+        120,
+        128,
+        181,
+        182,
+        183,
+        184,
+        185
+      ]
+    },
+    {
+      "file": "detail-19.png",
+      "bounds_km": [
+        105.29085472961583,
+        -12.584019928636435,
+        341.0438555075626,
+        228.86534241702645
+      ],
+      "input_rows": [
+        4,
+        5,
+        18,
+        28,
+        29,
+        30,
+        31,
+        34,
+        35,
+        59,
+        61,
+        62,
+        63,
+        64,
+        65,
+        124,
+        127,
+        186,
+        193,
+        195,
+        199,
+        201,
+        208,
+        209
+      ]
+    },
+    {
+      "file": "detail-20.png",
+      "bounds_km": [
+        691.9675189435699,
+        -557.6689319994057,
+        981.7373685652251,
+        -204.4030571384383
+      ],
+      "input_rows": [
+        188,
+        189,
+        190
+      ]
+    },
+    {
+      "file": "detail-21.png",
+      "bounds_km": [
+        -18.727381464763717,
+        -39.74114903252944,
+        33.18815751849099,
+        10.729672483480293
+      ],
+      "input_rows": [
+        9,
+        13,
+        14,
+        19,
+        23,
+        24,
+        37,
+        45,
+        58,
+        60,
+        70,
+        73,
+        74,
+        104,
+        105,
+        106,
+        165,
+        166,
+        173,
+        174,
+        217
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Lake Shikotsu and the Ishikari Lowland",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -21.0,
+      -53.0,
+      107.0,
+      75.0
+    ],
+    "detail_numbers": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      21
+    ],
+    "observations": 160,
+    "split_details": [
+      {
+        "original_detail": 2,
+        "regional_detail": 21
+      }
+    ]
+  },
+  "reported_input": "data/eruptions/Shikotsu_1.csv",
+  "reported_input_sha256": "1c73b4999d4c29d2388f97f1490fc5b469cb0b9c1c1ca9fde67e3dbd3f472f85",
+  "audit": "data/audits/shikotsu-1/provenance.json",
+  "audit_sha256": "5ef129ca15255eb6bbdb12ab4cc4ac10bb513669313a3fee405f100074e53be4",
+  "files_sha256": {
+    "overview.png": "d953a22a704ebbd727c72062aecf0ca45781e01e97f2897e8152f8d279102f4b",
+    "detail-01.png": "21577cda64575d306998aca20fee4432155db3f4540d5dd47795dc19e25d8719",
+    "detail-02.png": "e28c566f632b30426d8944954dcea31122a267cfeee62faf452342ef74b0d21a",
+    "detail-03.png": "987c6b44919ea20a571a86823a7ee72726647c2b94e5e5defb669d1699b20b2a",
+    "detail-04.png": "9aa130bd290c98690cd7140370ec72155bd02df4fa2ae7530c734c189ca77493",
+    "detail-05.png": "ca92a817f5b89d2581aac0e761adc959a929d7405c77fbcf17403f2cc3c26693",
+    "detail-06.png": "dccf084804a69a5e5e99e21f403c392bc5e744f7f22740c1e1b34d8699b528c0",
+    "detail-07.png": "959ca51fd4a159857c921701ae341515896a9ea5ee5df48ec76d347841504ede",
+    "detail-08.png": "e7284c79189579e8eab185c9f2592ec293a384802e7414c0695c9673a9fb326b",
+    "detail-09.png": "95b457d6e13ea0f2b3735755579349f9614917368f5668deae0e40327c50797c",
+    "detail-10.png": "db240aed0a06c4c7f395271733019fe61ddb06c62e20b3f715f1ca91c6df88ea",
+    "detail-11.png": "80a7fb1d27b0513c712df2b5ba98d63984a06389685d03ceb2aa39d2c31696cc",
+    "detail-12.png": "d6944d463fbf3a03e102bf579b810289a2818478f5abce9583fa34413979da06",
+    "detail-13.png": "c251ab53d02d77acd1c475659b0f52795ec1ff7266b0ce6b5b514e87a9d10503",
+    "detail-14.png": "006c57d85e5b9ddc25462e648d3302af1c02bbcc11f4d211b31a3c82ea70bbd0",
+    "detail-15.png": "0ffad547bff8252e860a509ecd98bea9664e8bfcb1720d8cbd5492516e5350fa",
+    "detail-16.png": "d3d13d0a13bfa5d5603a6d0e02db780cad6860913d9987be28a39ec0d8b65edb",
+    "detail-17.png": "84d94d1d7a24f938b1a1dc7a502782ba9dd458acd48bf0dcac81f9be4949570a",
+    "detail-18.png": "d75307088ac9b6ebf5341c02ce72db6951df616fdd4fe572742134cc0b06a8d3",
+    "detail-19.png": "7857a5887fe24ab5cd0e0d11d038118fe4b38cc925df835902225f018d122598",
+    "detail-20.png": "38e9002026990d924ec6861014b69b59fd9e79362f2ef66122778f758ef90b12",
+    "detail-21.png": "1e8be2bcf499661131b3420b1fb85ab303f3f7fafe0f46f109876d4e5341ff51",
+    "near-vent.png": "789293cdb4486f86c322bffdfa18fa7d8ecd15d726f878478a93077ea03500d6",
+    "sites.csv": "aaf87ec0925b3ae84d021399b64dbd7ea8fdb41527e5e35ef8ad00f309f55af5",
+    "README.md": "92ae9272eab5304dba3466a798a791ea9ee3682848cf588c43aab056b2272891"
+  }
+}
