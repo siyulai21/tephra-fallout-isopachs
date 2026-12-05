@@ -139,6 +139,9 @@ def verify(publisher_workbook=None):
             assert 0 < float(r["lower_cm"]) <= float(r["upper_cm"]) <= 4.9
     for r in rows(AUDIT / "iodp398-field-units.csv"):
         assert "IODP-" + r["hole"][1:] in excluded
+    for code, minute in [("K23-088", 53.00), ("K23-089", 53.09)]:
+        assert abs(float(ledger[code]["longitude"]) - (30 + minute / 60)) < 1e-7
+        assert ledger[code]["thickness_cm"] == "0.1"
     assert ledger["BEV-269"]["thickness_cm"] == "3" and ledger["BEV-375"]["thickness_cm"] == "7"
     assert ledger["K23-008"]["lower_cm"] == "2" and ledger["K23-008"]["upper_cm"] == "4"
     assert ledger["K23-087"]["limit_cm"] == "1" and ledger["AKR-CITY"]["limit_cm"] == "120"
