@@ -42,6 +42,8 @@ if "Noto Sans CJK JP" in get_font_names():
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "aira-osumi": ("Kagoshima Bay and the Ōsumi Peninsula", (-49., -56., 84., 74.)),
+    "shikotsu-1": ("Lake Shikotsu and the Ishikari Lowland", (-21., -53., 107., 75.)),
     "laacher-see": ("East Eifel and Middle Rhine", (-62., -44., 85., 62.)),
     "campanian-ignimbrite": ("Campi Flegrei and the Campanian Plain", (-29., -36., 93., 53.)),
     "sakurajima-bunmei": ("Sakurajima and the eastern bay", (-14., -17., 23., 23.)),

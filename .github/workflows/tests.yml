@@ -20,6 +20,9 @@ jobs:
           python -m benchmarks.principal_input_figures --verify
           python -m benchmarks.verify_btm_two_phase
           python -m benchmarks.european_airfall --verify
+          python -m benchmarks.japanese_caldera_airfall --verify
+          python -m benchmarks.wrapped_angular.japanese_caldera_sensitivity aira-osumi --verify
+          python -m benchmarks.wrapped_angular.japanese_caldera_sensitivity shikotsu-1 --verify
           python -m benchmarks.pinatubo
           python -m benchmarks.ilopango
           python -m benchmarks.ilopango_total_airfall
@@ -48,7 +51,7 @@ jobs:
           from src.empirical_isopach.visualization.relief import verify_assets
 
           records = datasets()
-          assert len({record["slug"] for record in records}) == 13
+          assert len({record["slug"] for record in records}) == 15
           for record in records:
               data, meta = audited_data(record["path"])
               assert len(data.xy)

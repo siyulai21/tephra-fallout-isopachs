@@ -4,6 +4,8 @@
 
 When a survey appears to publish its site data only on a map, document the search for the original tables before extracting values or coordinates. The audit protocol covers registration, bounds, duplicate surveys, numbered maps, visual review and reproducible fitting decisions. [Map digitization audit](../../docs/methods/map-digitization.md)
 
+- [Aira Ōsumi](aira-osumi/README.md) reconciles the two GSJ point layers, field workbook and numbered 1983 map.
+- [Shikotsu-1](shikotsu-1/README.md) preserves the literal GSJ thickness qualifiers and cross-checks proximal logs and offshore core horizons.
 - **Mazama.** The 304-locality audit includes Bolan Lake and resolves three overprinted Young sections. [Current field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md)
 - [Pinatubo 1991, Layer C](Pinatubo-1991/reaudit/README.md) links 235 accepted sites and 151 marine archive queries to field descriptions, source plates and original station records.
 - [Sakurajima Satsuma (P14)](Sakurajima-Satsuma/README.md) traces 57 accepted observations to field descriptions, native workbooks and a marine core, with measurement coverage by distance and bearing.

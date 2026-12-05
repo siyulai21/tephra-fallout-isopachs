@@ -17,3 +17,5 @@ Source bytes and checksums are preserved. Derived selections live under `audits/
 The European field collections include the original LSTbase workbook, the Campanian S2 file, the phase-resolved table and site-specific field reviews. [Laacher See](laacher-see/README.md) · [Campanian Ignimbrite](campanian-ignimbrite/README.md)
 
 The [Calbuco 2015 field collection](calbuco-2015/README.md) preserves independent survey observations and their published figure.
+
+[Ōsumi pumice fall](aira-osumi/README.md) and [Shikotsu-1 fallout](shikotsu-1/README.md) include the original GSJ point layers and field-record crosswalks.

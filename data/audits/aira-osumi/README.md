@@ -1,0 +1,35 @@
+# Aira caldera-forming eruption · Ōsumi field audit
+
+The target is the opening Ōsumi Plinian pumice fall in southern Kyushu, about 30,000 years ago. The GSJ classifies the complete Ito eruption at Aira as VEI 7. Its later Aira-Tn ash and its Tarumizu, Tsumaya and Ito pyroclastic-current deposits are separate units. Kobayashi et al. place the opening vent at or near present Sakurajima. The reconstruction uses JMA’s Minamidake summit coordinate, 31°34′38″ N, 130°39′32″ E, as a proxy for that buried vent. [GSJ hazard map, Table 7](https://www.gsj.jp/data/ASIA/PDF/GSJ_MAP_ASIA-E_HZD02_2016_D.pdf#page=7) · [Eruption chronology](https://doi.org/10.1029/2019GC008874) · [Field paper](../../sources/aira-osumi/figures/kobayashi1983.pdf) · [JMA summit coordinates](https://www.data.jma.go.jp/vois/data/fukuoka/506_Sakurajima/506_index.html)
+
+## Locality reconciliation
+
+| Source | Records | Independent fitted sites | Decisions on other records |
+|---|---:|---:|---|
+| GSJ survey layer | 39 | 38 | One conflicting location |
+| GSJ literature layer | 41 | 40 | One zero with undocumented field meaning |
+| Kobayashi et al., Figure 3 | 76 | 35 | 34 identified literature stations and 7 possible repeats of later field exposures |
+| Additional GSJ photographs and Hanaoka mineral-sampling section | 3 | 0 | Two occurrences and one geographically unresolved section |
+| **Total** | **159** | **113** | **106 thicknesses and 7 reported minima at distinct coordinates** |
+
+The ledger preserves the release feature number, original thickness, descriptions, decisions and accepted site IDs. The workbook and outcrop log cover the first 33 of the 39 GSJ stations. The remaining native readings retain the compiler’s attribution. The 3 located archive records have predictions only. [All 159 records](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Accepted points and bounds](../../eruptions/Aira_Osumi.csv)
+
+## Field sections
+
+The workbook retains the “40+ m” qualifier at G016 and G017 that the integer GIS field loses. At G013, the workbook gives 3 m, the text gives 4 m and the overlying Tsumaya flow cut the upper contact. The 3 m preserved interval supplies a floor. G002, G006 and G024 specify the pumice thickness within interbedded successions. G003, G014, G015 and G030 have conflicting published thicknesses between tables, written descriptions or captions. The principal input uses the tabulated readings of 11, 7.5, 4 and 1.8 m. [Workbook and outcrop log](../../sources/aira-osumi/README.md) · [Site decisions](../../sources/aira-osumi/field-records.csv)
+
+G025 at Eguchihama gives 2 cm on the west coast. G026 assigns the identical coordinates to 150 cm on the Ibusuki–Imaizumi coast. The latter exposure needs an independent position. R041’s zero lacks an identified horizon or detection threshold. A2 and A7 document pumice among current deposits but give no complete fall thickness. A Hanaoka-chō mineral-sampling paper gives 4–5 m at an exposure near Kanoya. Its regional arrow and locality description do not locate the sampled face. These records retain their original readings. [Field decisions](../../sources/aira-osumi/field-records.csv) · [Hanaoka sampling description and location map](https://doi.org/10.2465/jmps.240729)
+
+## Original map and registration
+
+The December 5, 2026 search followed 大隅降下軽石, 姶良入戸, the 1983 dispersal study and its cited surveys through the GSJ LVI release, Open-File 721, original paper tables, sections, figures and archive listings. The modern workbook covers its own survey. The 1983 tables give grain information and other eruptive quantities. Figure 3 gives individual thicknesses and some positions missing from both native station layers. Filled circles represent the authors’ field points, open circles Sugawara’s survey and a half-filled circle the Okada–Yokoyama site. Arrows identify the two Figure 2 profiles. The labelled contours, towns and inset supplied no observations. [Source files and render settings](../../sources/aira-osumi/README.md) · [Numbered inventory and 76 close-ups](figures/README.md)
+
+On the 1,075 × 1,520 pixel page, x increases rightward and y downward from the upper left. The 24 corresponding GSJ literature points marked `anchor` define an affine model. Longitude is 129.94119382 + 0.0016137992x + 0.0000055688y and latitude is 32.38927373 + 0.0000166521x − 0.0014996689y. For Igurusu, the 1,000 cm field symbol at (602, 638) gives 130.91625° E, 31.44251° N. Figure 1 independently identifies that profile. One pixel spans about 150–170 m, and the printed dots span several pixels. Extra digits allow the registration to be replayed. [Pixel selections](../../sources/aira-osumi/map-readings.csv) · [Original graticule controls](../../sources/aira-osumi/map-controls.csv) · [Distances and positions](map-registration.csv)
+
+Anchor residuals span 0.052–0.417 km. Eight separate check stations differ by 0.147–0.426 km, largest at K83-06 in the northeast. A fit to the printed border ticks alone displaces the marks by 0.088–2.743 km relative to the station registration. K83-01, -02, -18 and -24 fall outside the anchor convex hull. Map registration and the unknown original map datum limit their positions. Labels at adjacent K83-42 and -43 read 17 and 15 cm. R007 therefore uses 17 cm at its original GIS position. Seven close but unconfirmed old/modern pairs receive one fitting weight each. The older 30+ m minimum near G017 supplies a weaker alternative. [Station crosswalk](localities.csv) · [K83-42 and adjoining symbols](figures/kobayashi-37-48.png)
+
+## Spatial support and sensitivity
+
+Accepted sites span 7.2–127.3 km from the adopted vent. The northeast, east and southeast sectors contain 77 of the 113 sites. Only one is due west and three lie in the northwest sector. The offshore extension of the main southeast lobe and fallout beyond the onshore survey depend on model continuation. The 45° bearing sectors and distance bands include archive-only points in their own column. [Coverage counts](coverage.csv) · [Observation atlas](../../../eruptions/aira-osumi/observations/README.md)
+
+The principal median-map integral is 52.0 km³. Withholding the 35 newly recovered map observations yields 49.2 km³. Using all four alternative written outcrop values gives 44.8 km³, omitting the eroded/interbedded group gives 51.4 km³, and omitting the two 40 m minima gives 44.5 km³. Substituting the nearby 30 m minimum at G017 gives 52.2 km³. Each is a separate all-site wrapped fit on its stated evidence. [All five refits](wrapped-sensitivity.csv) · [Case results](../../../eruptions/aira-osumi/README.md)

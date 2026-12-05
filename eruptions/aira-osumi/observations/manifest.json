@@ -1,0 +1,321 @@
+{
+  "input": "data/eruptions/Aira_Osumi_fit.csv",
+  "input_sha256": "771d0315968ce99b48b4ae116f9e26e54f8df62e41a80bc243dfb2945a0be03e",
+  "presentation": {
+    "title": "Aira caldera-forming eruption",
+    "age": "ca. 30 ka",
+    "target": "\u014csumi Plinian pumice fall",
+    "age_source": "https://doi.org/10.1029/2019GC008874"
+  },
+  "projection": "+proj=laea +lat_0=31.577222222 +lon_0=130.658888889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    130.658888889,
+    31.577222222
+  ],
+  "reported_counts": {
+    "Lower limit": 7,
+    "Measured": 106
+  },
+  "n_rows": 113,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -52.56397589113371,
+    -142.79098392710338,
+    92.92592619911056,
+    82.87289338779192
+  ],
+  "colour_limits_cm": [
+    2.0,
+    4000.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "9248ec1f9ec2cc5029f863e9ff65ea59da7546915ebe1086e279c2c45a05fd49"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -4.170193563411455,
+        -133.29869294126786,
+        47.30122271386922,
+        -53.565923138132646
+      ],
+      "input_rows": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        36,
+        78,
+        79
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -43.70482329145575,
+        -53.565923138132646,
+        45.630601436520095,
+        -25.35647384951791
+      ],
+      "input_rows": [
+        8,
+        31,
+        33,
+        35,
+        40,
+        41,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -31.370205704824357,
+        -25.35647384951791,
+        -10.711968562128305,
+        -10.6882639816552
+      ],
+      "input_rows": [
+        9,
+        10,
+        11,
+        42,
+        43,
+        44,
+        92
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        7.399794551391156,
+        -25.35647384951791,
+        14.727571187998562,
+        -6.393758189615518
+      ],
+      "input_rows": [
+        3,
+        4,
+        5,
+        25,
+        109,
+        110,
+        111,
+        112
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        15.079439977927432,
+        -22.916962942022597,
+        47.2598574689914,
+        -7.340771987493568
+      ],
+      "input_rows": [
+        2,
+        13,
+        15,
+        32,
+        38,
+        85,
+        106,
+        107,
+        108,
+        113,
+        114
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -33.26202177593326,
+        4.832597945443641,
+        -29.65139973889494,
+        8.443219982481967
+      ],
+      "input_rows": [
+        26
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        -17.611778419168335,
+        -6.393758189615518,
+        9.249403333131955,
+        34.04207506825554
+      ],
+      "input_rows": [
+        17,
+        18,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        93,
+        94,
+        95,
+        96,
+        105
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        9.249403333131955,
+        -6.393758189615518,
+        29.33537777916988,
+        56.63726149290807
+      ],
+      "input_rows": [
+        6,
+        7,
+        12,
+        14,
+        24,
+        27,
+        30,
+        39,
+        52,
+        80,
+        81,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        29.33537777916988,
+        -6.393758189615518,
+        71.88440585116871,
+        36.839015352123354
+      ],
+      "input_rows": [
+        16,
+        28,
+        34,
+        37,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        83,
+        84
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        32.011763376812965,
+        36.839015352123354,
+        80.22170842623444,
+        70.1686756149158
+      ],
+      "input_rows": [
+        29,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        82
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Kagoshima Bay and the \u014csumi Peninsula",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -49.0,
+      -56.0,
+      84.0,
+      74.0
+    ],
+    "detail_numbers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "observations": 105
+  },
+  "reported_input": "data/eruptions/Aira_Osumi.csv",
+  "reported_input_sha256": "caf0f993d807af3d6c7e0a04b795ef4ed2e615a09bc2402c601ea5f23e50b933",
+  "audit": "data/audits/aira-osumi/provenance.json",
+  "audit_sha256": "9058a3c9974e2e9b85d635ce89c05bf129becc478f098974a9603126a275e720",
+  "files_sha256": {
+    "overview.png": "24a522b5a5c1dbdf8dc8fe06ef67611fc074adc4856a2e53312a575e86e9d621",
+    "detail-01.png": "df01554752826262209572650502f862f79f669f1071b29bc9d3be0fcf5809c1",
+    "detail-02.png": "762c94879a9ab94ce5948dd30e8a3f98b6193b06a3bfa64102e7167054600e86",
+    "detail-03.png": "3b4e96570d661f1d1e2eefd2171ca7a6f47689d96b526cb2da62020ed4a23bc1",
+    "detail-04.png": "f965340b5f0f7cf287bfd36feddd26fc6d10a29377d364b5cb6c6f1bb61866ea",
+    "detail-05.png": "7cfcc1cd31702e30cec6e3368ad3b30a5743ebe853784fadff083047c0fd3321",
+    "detail-06.png": "f163c84b094036d05bf37aeae4ab562947300b524f73c007073a593e75f14b22",
+    "detail-07.png": "31b7c7514fca9593745b68480a2980db5e873d662da8102cd8b02510b14a57a1",
+    "detail-08.png": "b50bc92d0cbb0513d7cbfadf9174f6fb232b3de53be7a82d1dcf4a0a40227cda",
+    "detail-09.png": "dba48169a3602528a229c532d384de0ce4e214aab942ccef7a4435e30c7b8b93",
+    "detail-10.png": "5949c3abcaee5702a577cde361bd969a663b3e53d9cc5221bee5bf19f8ea6851",
+    "near-vent.png": "d69d01ded012444c0c41e43f9fff565c982289d49090007d5f8f9124291e515d",
+    "sites.csv": "94db9cfcf9ebe3690255846943d5f53f1fd796d512a831bf47de2a1cc4549f05",
+    "README.md": "d3a8022585add11e779c2c3b769af9411f5c37a120f9051a085b4d1d57360a0d"
+  }
+}

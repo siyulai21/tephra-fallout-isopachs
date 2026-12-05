@@ -36,3 +36,5 @@ The three-scale isopach renderer selects the finest packaged crop that covers th
 Produced using Copernicus WorldDEM™-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
 Run `python -m benchmarks.build_isopach_relief /path/to/geotiffs` with GDAL and the pinned source files to regenerate the isopach crops.
+
+Eight additional crops cover southern Kyushu and Hokkaido for the Ōsumi and Spfa-1 maps. Download the signed GeoTIFFs listed in the regional inventory to one directory. To reproduce those crops, pass the inventory path to both `--manifest` and `--output` in the same command. [Japanese caldera crop bounds, source URLs and hashes](caldera-sources.json)
