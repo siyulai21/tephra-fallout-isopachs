@@ -10,7 +10,7 @@ import numpy as np
 
 from src.Laea import make_laea_transform
 from .deposit_field import FIRST_CM
-from .contour_limits import local_half_width, near_levels
+from .contour_limits import local_half_width
 from .maps import frame_bounds
 from .relief import COPERNICUS_CREDIT, isopach_terrain
 from .shorelines import detail, local_mask
@@ -117,10 +117,7 @@ def panel(ax, field, data, meta, bounds, levels, palette, outer_cm, inner_cm, *,
     shoreline, dem = draw_relief(ax, bounds, meta["vent_lonlat"])
     x, y = regular_axes(bounds, 650 if full else 520)
     z = field.on_grid(x, y)
-    mask = (levels >= outer_cm) & (levels <= inner_cm)
-    selected = levels[mask]
-    if not full and inner_cm < FIRST_CM:
-        selected = near_levels(field, inner_cm)
+    selected = levels[(levels >= outer_cm) & (levels <= inner_cm)] if inner_cm is not None else levels[:0]
     tiers = np.log10(selected)
     finite = z[np.isfinite(z)]
     visible = tiers[(tiers > finite.min()) & (tiers < finite.max())] if len(finite) else np.array([])
@@ -173,7 +170,7 @@ def plate(path, field, data, meta, name, receipt):
         main = key == "full"
         handles, view = panel(
             ax, field, data, meta, bounds, levels, palette,
-            outer["level_cm"] if main else FIRST_CM, inner_cm, full=main,
+            outer["level_cm"], inner_cm, full=main,
         )
         views[key] = view
         if main:

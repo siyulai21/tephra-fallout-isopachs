@@ -16,7 +16,7 @@ P2 pumice-fall stations constrain the main eastward field from Sakurajima. P2-L2
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **4.28** | 1.96–10.9 | 1.87–346 | 1.789 | 87.5% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **4.28** | 1.96–10.9 | 1.82–275 | 1.789 | 87.5% |
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
@@ -24,7 +24,7 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 ![Sakurajima An-ei eruption. Solid median isopachs for 1779–1782 CE at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 71 of 74 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The 4 cm outer isopach encloses 67 of 74 modeled records. The 128 cm innermost level encloses the vent and 7 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -35,12 +35,12 @@ The full-deposit panel shows the 1 cm outline enclosing 71 of 74 accepted record
 | Power law | 43.3 |
 | Weibull | 43.3 |
 
-The alternatives use the station-bracket screen. A contiguous band did not pass the stronger survey-coverage screen. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three continuations use 24 shared contour ranks selected using the site-bracket screen. The finite-Earth power law assigns 42.6 km³ beyond the outer anchor. Its infinite-plane tail diverges. The data leave the Weibull scale unidentified. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
 ![Sakurajima An-ei eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 
-The 4 cm line reaches 11.54 km west. Removing P2-L26 moves that edge by about 50 m. The preserved-bed forecast at the omitted site is still high at 203 cm against 85 cm measured. The thin eastern closure is farther from the measured network. The Weibull scale is unidentified, and its principal volume equals the power-law estimate on this input. [Western deletion and crossings](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7708ecae30f743a011a2cf5d2050f4c16df753eb/comparisons/wrapped-angular-covariance/crosswind/anei-western-omission.csv)
+The 4 cm line reaches 11.54 km west. In the archived omission study, removing P2-L26 moved that edge by about 50 m and gave a preserved-bed forecast of 203 cm at the omitted site, where 85 cm was measured. The thin eastern closure is farther from the measured network. [Western deletion and crossings](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7708ecae30f743a011a2cf5d2050f4c16df753eb/comparisons/wrapped-angular-covariance/crosswind/anei-western-omission.csv)
 
 [Accepted site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/sakurajima-anei)

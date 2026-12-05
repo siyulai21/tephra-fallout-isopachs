@@ -9,7 +9,7 @@ from src.empirical_isopach.core.catalog import resolve_dataset
 from src.empirical_isopach.models.wrapped_angular.conditioning import single_event, bounded_normal
 from src.empirical_isopach.models.wrapped_angular.geometry import basis, heat_weights
 from src.empirical_isopach.models.wrapped_angular.packet import MapView, read, write
-from src.empirical_isopach.models.wrapped_angular.fitting import fit, source_for
+from src.empirical_isopach.models.wrapped_angular.fitting import fit, fit_historical, source_for
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate
 from src.empirical_isopach.models.wrapped_angular.source import student_events
 from src.empirical_isopach.models.wrapped_angular.validation import partitions
@@ -151,8 +151,8 @@ def test_source_sections_cannot_move_exterior():
     assert source_for(record, d) is None
     value = d.log_value.copy()
     value[:2] += np.log(1000.0)
-    before, *_ = fit(d, 0.0, source, bound_power=6, refined_source=False)
-    after, *_ = fit(replace(d, log_value=value), 0.0, source, bound_power=6, refined_source=False)
+    before, *_ = fit_historical(d, 0.0, source, bound_power=6, refined_source=False)
+    after, *_ = fit_historical(replace(d, log_value=value), 0.0, source, bound_power=6, refined_source=False)
     np.testing.assert_array_equal(before.quantiles(xy[2:]), after.quantiles(xy[2:]))
     assert after.quantiles(xy[:1], (0.5,))[0, 0] > before.quantiles(xy[:1], (0.5,))[0, 0]
 
@@ -263,14 +263,14 @@ def test_outermost_isopach_uses_the_same_linewidth_as_inner_isopachs(monkeypatch
     data, meta = audited_data(resolve_dataset("tambora"))
     field = SimpleNamespace(on_grid=lambda x, y: np.add.outer(y, x))
     bounds = np.array([-2., -2., 2., 2.])
-    levels = np.array([1., 10., 100.])
+    levels = np.array([0.5, 1., 10., 100.])
     monkeypatch.setattr(deposit_maps, "draw_relief", lambda *_: ({}, {}))
 
     fig, ax = plt.subplots()
     try:
         _, view = deposit_maps.panel(ax, field, data, meta, bounds, levels, deposit_maps.colours(len(levels)),
-                                     levels[0], levels[-1], full=True)
-        assert view["visible_levels_cm"] == levels.tolist()
+                                     levels[1], levels[-1], full=True)
+        assert view["visible_levels_cm"] == levels[1:].tolist()
         contour, = [artist for artist in ax.collections if isinstance(artist, QuadContourSet)]
         assert len(set(contour.get_linewidths())) == 1
     finally:

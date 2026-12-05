@@ -16,7 +16,7 @@ Petapilla 2 uses McNeil’s field position for the pond, 5.19 km northwest of th
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **37.4** | 21.5–67.4 | 16.6–208 | 1.708 | 92.5% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **37.5** | 22.2–65.6 | 16.4–215 | 1.696 | 92.5% |
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
@@ -24,18 +24,18 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 ![Ilopango Tierra Blanca Joven eruption (TBJ). Solid median isopachs for 431 ± 2 CE (Smith et al.) at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 2 cm outline enclosing 162 of 168 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The 8 cm outer isopach encloses 152 of 168 modeled records. The 128 cm innermost level encloses the vent and 6 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |
 |---|---:|
-| Whole-Earth integration | 37.4 |
-| Multi-segment exponential | 31.8 |
-| Power law | 737 |
-| Weibull | 35.7 |
+| Whole-Earth integration | 37.5 |
+| Multi-segment exponential | 32 |
+| Power law | 760 |
+| Weibull | 38.7 |
 
-The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three continuations use 22 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 737 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
 ![Ilopango Tierra Blanca Joven eruption (TBJ). Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 

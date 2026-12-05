@@ -12,10 +12,10 @@ from benchmarks.wrapped_angular.flank_maps import profiles
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.earth import EarthDomain
-from src.empirical_isopach.models.wrapped_angular.fitting import fit, source_for
+from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate
 from src.empirical_isopach.models.wrapped_angular.packet import MapView, read
-from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
+from src.empirical_isopach.models.wrapped_angular.report import OBSERVATION_MODEL, numerical_checks
 from src.empirical_isopach.visualization.deposit_field import read_grid, sample_field
 
 INPUT = Path("data/eruptions/Campanian_Ignimbrite_occurrence_review_fit.csv")
@@ -66,11 +66,10 @@ def evaluate(scenario, principal):
         integrals = json.loads((principal / "earth-integrals.json").read_text())
         report = json.loads((principal / "report.json").read_text())
         assert report["input_sha256"] == meta["input_sha256"]
+        assert report["observation_model"] == OBSERVATION_MODEL
         passed = report["draw_checks_passed"]
     else:
-        source = source_for(meta, data)
-        assert source["diameters_km"] == [13, 13]
-        posterior, _, _, diagnostics = fit(train, lat, source)
+        posterior, _, _, diagnostics = fit(train, lat)
         grid = sample_field(MapView(posterior, lat), train, lat)
         integrals = integrate(posterior, train.xy, lat)
         passed = numerical_checks(diagnostics)["passed"]
@@ -80,7 +79,8 @@ def evaluate(scenario, principal):
     medians = np.exp(posterior.quantiles(xy, (.5,)))[0]
     bearings = sites.bearing_deg.to_numpy()
     reaches = EarthDomain.wgs84(lat).arc_km(profiles(grid, bearings).outer_crossings(1))
-    return dict(scenario=scenario, training_n=len(train.xy), input_sha256=meta["input_sha256"],
+    return dict(scenario=scenario, observation_model=OBSERVATION_MODEL,
+                training_n=len(train.xy), input_sha256=meta["input_sha256"],
                 quartile_map_volumes_km3=integrals["volumes_km3"],
                 numerical_checks_passed=bool(passed and integrals["passed"]),
                 sites={key: dict(bearing_deg=float(b), latent_median_cm=float(m), one_cm_outer_km=float(d))
@@ -93,6 +93,7 @@ def verify():
     for scenario in SCENARIOS:
         row = json.loads((STUDY / (scenario + ".json")).read_text())
         assert row["scenario"] == scenario and row["input_sha256"] == meta["input_sha256"]
+        assert row["observation_model"] == OBSERVATION_MODEL
         assert row["training_n"] == len(training(data, ids, scenario).xy)
         assert row["numerical_checks_passed"]
         assert np.isfinite([s["latent_median_cm"] for s in row["sites"].values()]).all()

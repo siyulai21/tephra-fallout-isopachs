@@ -1,6 +1,6 @@
 # Working on tephra-fallout-isopachs
 
-Users submit eruption data in chat. Follow the intake workflow and publish one readable case page on GitHub. The production reconstruction is wrapped angular covariance with the all-bearing continuation. The three thickness–area laws estimate volumes from the fitted field. [Intake workflow](docs/NEW_ERUPTION.md) · [Reconstruction](docs/methods/wrapped-angular-covariance.md) · [Volume rules](docs/methods/wrapped-volume.md)
+Users submit eruption data in chat. Follow the intake workflow and publish one readable case page on GitHub. The production reconstruction is wrapped angular covariance with the all-bearing continuation. Fit every accepted observation, including near-vent observations, in the same wrapped likelihood. The three thickness–area laws estimate volumes from that fitted field. [Intake workflow](docs/NEW_ERUPTION.md) · [Reconstruction](docs/methods/wrapped-angular-covariance.md) · [Volume rules](docs/methods/wrapped-volume.md)
 
 ## Sources of truth
 
@@ -21,7 +21,7 @@ tephra-isopachs fit ERUPTION_OR_CSV --output results/new-case
 
 Publish the reviewed packet under `eruptions/<slug>/results/wrapped-angular-covariance/`. The case home links the fitting and reported CSVs, audit and observation atlas. Include the median map and both pointwise thickness-quartile integrals over Earth, the conditional interval from coherent volume draws, held-out predictions, fit diagnostics and material geological qualifications. Refresh `eruptions/README.md` and `comparisons/principal-volumes.csv` from the registered case reports.
 
-Draw solid median isopachs at one line weight, including the outermost line. Use downward triangles for all upper limits and scale-matched DEM relief as the background. Label the full eruption name, age and mapped fallout from the registry. Inspect the proximal, intermediate and full-deposit views and record the outer contour's coverage. Flag extrapolation in unsampled sectors and retain the contour support record. Show thickness versus square root of area with whole-Earth integration and the multi-segment exponential, power-law and Weibull alternatives. Preserve contour eligibility, failed extrapolations and identifiable tail warnings. [Map and volume rules](docs/OUTPUTS.md)
+Draw solid median isopachs at one line weight. The outermost level is the thickest power-of-two level in centimetres enclosing at least 90% of the modeled records, with a 1 cm minimum. The innermost is the thickest doubling level whose connected footprint contains the vent coordinate and at least one modeled observation. Use these limits at all three scales and record the actual outer coverage and innermost support. Use downward triangles for all upper limits and scale-matched DEM relief as the background. Label the full eruption name, age and mapped fallout from the registry. Inspect all three views and retain the contour support record, including extrapolation in unsampled sectors. Show thickness versus square root of area with whole-Earth integration and the multi-segment exponential, power-law and Weibull alternatives. Preserve contour eligibility, failed extrapolations and identifiable tail warnings. [Map and volume rules](docs/OUTPUTS.md)
 
 ## Verify and preserve
 

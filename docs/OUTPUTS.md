@@ -4,22 +4,24 @@ The eruption catalogue, case pages and figures use the registered full eruption 
 
 ## Read the map and its volume
 
-`deposit.png` shows solid median isopachs of equal line weight at proximal, intermediate and full-deposit scales on shaded DEM relief. The outer line in the full panel is the thickest doubling level enclosing at least 95% of accepted sites, with a 1 cm minimum. The caption gives the actual count. `deposit.json` records all three frames, DEM resolution, the displayed levels and the median-map volume. The contours continue through unsurveyed areas according to the fitted model. Use `support.json.gz` to inspect station bracketing, support gaps and alternative screens. [Contour support](methods/supported-isopachs.md)
+`deposit.png` shows solid median isopachs of equal line weight at proximal, intermediate and full-deposit scales on shaded DEM relief. Each view uses the same doubling levels in centimetres. The outermost level is the thickest power of two enclosing at least 90% of modeled observation records, with a 1 cm minimum. When coverage falls short at 1 cm, the caption gives the count at that floor. The innermost level is the thickest doubling level whose connected median footprint contains both the vent coordinate and at least one modeled observation.
+
+`deposit.json` records both contour limits, the observation count at the outer level, the observations in the innermost vent-connected footprint, all three frames and their visible levels, DEM resolution and the median-map volume. The contours continue through unsurveyed areas according to the fitted model. Use `support.json.gz` to inspect station bracketing, support gaps and alternative screens. [Contour support](methods/supported-isopachs.md)
 
 Upper limits use downward triangles on both the isopach and observation maps. An ochre outline identifies an interpreted upper limit on the isopach maps. Ranges use squares and the vent uses a star. Circles show measured thicknesses and the numerical values of fitted minima on isopach maps. The observation atlas shows reported minima with upward triangles and retains their ≥ qualifiers in the site tables. [Observation and fitting policy](methods/reported-minimum-fitting.md)
 
-The median volume integrates the median primary thickness over Earth, including thinner fallout beyond the plotted footprint. The pointwise quartile integrals use the same domain. The conditional 95% whole-deposit interval follows coherent draws from the fitted field. All values are bulk volume. [Source geometry and whole-deposit calculation](methods/wrapped-volume.md)
+The median volume integrates the median primary thickness over Earth, including thinner fallout beyond the plotted footprint. The pointwise quartile integrals use the same domain. The conditional 95% whole-deposit interval follows coherent draws from the fitted field. All values are bulk volume. [Whole-deposit calculation](methods/wrapped-volume.md)
 
 ## Thickness–√area extrapolations
 
-`volume-methods/thickness-area.png` shows the directly integrated field, the accepted contour ranks and the three continuations. `volume-methods/volume-methods.csv` reports the four estimates, fitting screen and distal contributions. `contour-selection.csv` includes rejected ranks and their numeric and support checks. If a source-local component is present, each continuation counts its integrated excess once. [Selection rules and equations](methods/wrapped-volume.md)
+`volume-methods/thickness-area.png` shows the all-site median field, the accepted contour ranks and the three continuations. `volume-methods/volume-methods.csv` reports the four estimates, fitting screen and distal contributions. `contour-selection.csv` includes rejected ranks and their numeric and support checks. The volume screen uses the full modeled survey and its own contour ranks. [Selection rules and equations](methods/wrapped-volume.md)
 
 ## Trace the fit back to the observations
 
 | File | Contents |
 |---|---|
-| `report.json` | Input and geometry identity, fit diagnostics, draw checks and grouped scores |
-| `posterior.npz` | Portable model field and any source contribution |
+| `report.json` | Input identity, training row IDs, fit diagnostics, draw checks and grouped scores |
+| `posterior.npz` | Portable all-site wrapped field |
 | `median-grid.npz` | Polar grid for map reproduction and area integration |
 | `partitions.json`, `heldout.csv.gz` | Training and held-out row IDs and predictive events |
 | `measured-sites.csv.gz`, `archive-probes.json` | Site fits and location-specific archive predictions |

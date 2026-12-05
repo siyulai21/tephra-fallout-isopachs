@@ -1,4 +1,4 @@
-"""Whole-Earth fallout volume from a verified deposit and its evidence-supported regional isopachs."""
+"""Whole-Earth fallout volume from a verified deposit and its evidence-supported isopachs."""
 
 import json
 from hashlib import sha256
@@ -13,18 +13,15 @@ import pandas as pd
 
 from ..core.audit import audited_data
 from ..core.fitting import model_input
-from ..models.wrapped_angular.packet import read
-from ..models.wrapped_angular.report import digest, publication_lock, verified_release
-from ..visualization.deposit_field import PolarField
+from ..models.wrapped_angular.report import OBSERVATION_MODEL, digest, publication_lock, verified_release
+from ..visualization.deposit_field import read_grid
 from .classical_thinning import choose_count, exponential_segments, ordered_ranks, outward_weibull, Power
-from .contours import SCREENS, rank_table, regional_grid, select_ranks, superlevels
-from .source_geometry import station_partition
+from .contours import SCREENS, rank_table, select_ranks, superlevels
 
-PROTOCOL = "wrapped-regional-thickness-area-v1"
+PROTOCOL = "wrapped-all-site-thickness-area-v2"
 FAMILIES = ("multi-segment exponential", "power law", "Weibull")
 DIRECT = "whole-Earth integration"
-ESTIMATE_FILES = ("source-stations.csv", "contour-selection.csv", "volume-methods.csv",
-                  "thickness-area.png", "profiles.csv")
+ESTIMATE_FILES = ("contour-selection.csv", "volume-methods.csv", "thickness-area.png", "profiles.csv")
 
 
 def algorithm_sha256():
@@ -35,12 +32,11 @@ def algorithm_sha256():
         "contours.py",
         "estimates.py",
         "plots.py",
-        "source_geometry.py",
     )
     return sha256(b"".join(name.encode() + (root / name).read_bytes() for name in files)).hexdigest()
 
 
-def fit_band(band, stop, local):
+def fit_band(band, stop):
     """Calibrate each curve on the same ranks and continue from the same outer anchor."""
     x, logt = ordered_ranks(band.sqrt_area_km, band.thickness_cm)
     t = np.exp(logt)
@@ -62,10 +58,10 @@ def fit_band(band, stop, local):
         rows.append(
             dict(
                 method=family,
-                volume_km3=local + outer.enclosed_regional_km3 + tail,
-                mapped_regional_core_km3=outer.enclosed_regional_km3,
+                volume_km3=outer.enclosed_km3 + tail,
+                mapped_core_km3=outer.enclosed_km3,
                 distal_km3=tail,
-                whole_profile_km3=local + inner.enclosed_regional_km3 + inner_tail,
+                whole_profile_km3=inner.enclosed_km3 + inner_tail,
                 infinite_plane_tail_km3=infinite if np.isfinite(infinite) else None,
                 infinite_plane_tail_diverges=not np.isfinite(infinite),
                 distal_shape_status=(
@@ -135,47 +131,37 @@ def publish_estimates(fit, output, data, meta):
     with TemporaryDirectory(dir=output) as tmp:
         stage = Path(tmp)
         rows = write_estimates(fit, stage, data, meta)
-        for name in (*ESTIMATE_FILES, "volume-methods.json"):
-            os.replace(stage / name, output / name)
+        replace_estimates(stage, output)
     return rows
+
+
+def replace_estimates(stage, output):
+    """Install the new receipt last and remove a verified obsolete generated table."""
+    receipt = output / "volume-methods.json"
+    obsolete = output / "source-stations.csv"
+    if receipt.is_file() and obsolete.is_file():
+        try:
+            old_hash = json.loads(receipt.read_text())["artifacts_sha256"].get(obsolete.name)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            old_hash = None
+        if old_hash is not None and old_hash == digest(obsolete):
+            obsolete.unlink()
+    for name in (*ESTIMATE_FILES, receipt.name):
+        os.replace(stage / name, output / name)
 
 
 def write_estimates(fit, stage, data, meta):
     from .plots import plate
 
-    deposit = read(fit / "posterior.npz", meta)
+    manifest = json.loads((fit / "artifacts.json").read_text())
+    if manifest["identity"].get("observation_model") != OBSERVATION_MODEL:
+        raise ValueError("Volume estimates require a current all-site wrapped fit")
     native = json.loads((fit / "deposit.json").read_text())
-    with np.load(fit / "median-grid.npz", allow_pickle=False) as grid:
-        field = PolarField(grid["radii_km"], grid["log10_cm"], float(grid["axis"]))
-    broad = regional_grid(field, deposit)
-    rho, near = station_partition(data, deposit.source)
-    station = pd.DataFrame(
-        dict(
-            row_id=data.row_ids,
-            normalized_source_radius=rho,
-            source_local=near,
-            x_km=data.xy[:, 0],
-            y_km=data.xy[:, 1],
-        )
-    )
-    station.to_csv(stage / "source-stations.csv", index=False)
-    ranks, broad_volume, broad_coarse = rank_table(broad, data.subset(~near))
-    combined_area, _, direct = superlevels(field, ranks.thickness_cm)
+    field = read_grid(fit / "median-grid.npz")
+    ranks, direct, _ = rank_table(field, data)
     np.testing.assert_allclose(direct, native["median_map_volume_km3"], rtol=1.0e-9)
-    local = direct - broad_volume
-    if local < -direct * 1.0e-10:
-        raise ValueError("Negative integrated source excess")
-    local = max(0.0, local)
-    ranks["combined_area_km2"] = combined_area
     stop = np.sqrt(np.pi) * field.radii[-1]
-    source_state = (
-        "unresolved"
-        if deposit.source is None or deposit.source["area_km2"] is None
-        else "locally conditioned"
-        if near.any()
-        else "mapped, prior only"
-    )
-    shared = dict(input_sha256=meta["input_sha256"], source_state=source_state, local_excess_km3=local)
+    shared = dict(input_sha256=meta["input_sha256"])
     direct_row = dict(method=DIRECT, volume_km3=direct, **shared)
     rows, details, curves = [direct_row], {}, {}
     bands = {s: select_ranks(ranks, coverage) for s, coverage in SCREENS.items()}
@@ -184,7 +170,7 @@ def write_estimates(fit, stage, data, meta):
         ranks[screen] = False
         ranks.loc[indices, screen] = True
         if len(indices):
-            values, laws, detail = fit_band(ranks.iloc[indices], stop, local)
+            values, laws, detail = fit_band(ranks.iloc[indices], stop)
             curves[screen], details[screen] = laws, detail
             rows.extend(dict(**q, screen=screen, principal=screen == principal, **shared) for q in values)
     direct_row.update(principal=True, screen="entire Earth", distal_km3=None)
@@ -198,8 +184,7 @@ def write_estimates(fit, stage, data, meta):
     ranks.to_csv(stage / "contour-selection.csv", index=False)
     # Sample the complete direct profile separately from the observation-defined fit candidates.
     # The most distal map can be many orders of magnitude thinner than the displayed panel.
-    highest = max(field.log10_cm.max(), broad.log10_cm.max())
-    lowest = min(field.log10_cm.min(), broad.log10_cm.min())
+    highest, lowest = field.log10_cm.max(), field.log10_cm.min()
     display_floor = max(lowest, -12.0)
     log_levels = np.unique(
         np.r_[
@@ -211,10 +196,7 @@ def write_estimates(fit, stage, data, meta):
     )
     levels = np.power(10.0, np.maximum(log_levels, -300.0))
     direct_area = superlevels(field, levels)[0]
-    regional_area = direct_area if broad is field else superlevels(broad, levels)[0]
-    profile = pd.DataFrame(
-        dict(thickness_cm=levels, direct_area_km2=direct_area, regional_area_km2=regional_area)
-    )
+    profile = pd.DataFrame(dict(thickness_cm=levels, direct_area_km2=direct_area))
     profile.to_csv(stage / "profiles.csv", index=False)
     totals = frame[frame.principal].set_index("method").volume_km3
     plate(
@@ -234,15 +216,10 @@ def write_estimates(fit, stage, data, meta):
         input_sha256=meta["input_sha256"],
         native_manifest_sha256=digest(fit / "artifacts.json"),
         native_median_grid_sha256=digest(fit / "median-grid.npz"),
-        source=deposit.source,
-        source_state=source_state,
-        source_counts={str(v): int((rho < v).sum()) for v in (1.0, 1.5, 2.0, 3.0)},
-        source_local_rows=data.row_ids[near],
+        observation_model=OBSERVATION_MODEL,
+        training_rows=data.row_ids,
         whole_earth_area_km2=stop**2,
         direct_km3=direct,
-        regional_km3=broad_volume,
-        local_excess_km3=local,
-        coarse_local_excess_km3=max(0.0, native["coarse_grid_volume_km3"] - broad_coarse),
         principal_screen=principal,
         fits=details,
         artifacts_sha256={p.name: digest(p) for p in sorted(stage.iterdir())},

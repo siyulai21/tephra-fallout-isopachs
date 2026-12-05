@@ -16,7 +16,7 @@ The accepted edition includes the 5 mm bed at Bolan Lake. The review of Young’
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **102** | 75.3–143 | 82.5–206 | 1.211 | 93.1% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **105** | 77.2–148 | 84–213 | 1.211 | 93.1% |
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
@@ -24,18 +24,18 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 ![Mount Mazama climactic eruption. Solid median isopachs for 7,682–7,584 cal yr BP at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 279 of 304 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The 1 cm outer isopach encloses 278 of 304 modeled records. The 1024 cm innermost level encloses the vent and 2 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |
 |---|---:|
-| Whole-Earth integration | 102 |
-| Multi-segment exponential | 91.7 |
-| Power law | 470 |
-| Weibull | 104 |
+| Whole-Earth integration | 105 |
+| Multi-segment exponential | 94.8 |
+| Power law | 395 |
+| Weibull | 372 |
 
-The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three continuations use 37 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 321 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
 ![Mount Mazama climactic eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 

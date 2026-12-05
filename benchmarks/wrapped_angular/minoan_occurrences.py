@@ -9,10 +9,10 @@ import pandas as pd
 
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import resolve_dataset
-from src.empirical_isopach.models.wrapped_angular.fitting import fit, source_for
+from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate
 from src.empirical_isopach.models.wrapped_angular.packet import read
-from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
+from src.empirical_isopach.models.wrapped_angular.report import OBSERVATION_MODEL, numerical_checks
 
 OUT = Path("comparisons/wrapped-angular-covariance/minoan-occurrences")
 PACKET = Path("eruptions/minoan/results/wrapped-angular-covariance")
@@ -72,16 +72,18 @@ def evaluate(scenario, packet):
     if scenario == "principal":
         report = json.loads((packet / "report.json").read_text())
         assert report["input_sha256"] == meta["input_sha256"]
+        assert report["observation_model"] == OBSERVATION_MODEL
         checks = report["draw_checks_passed"]
         post = read(packet / "posterior.npz", meta)
         totals = json.loads((packet / "earth-integrals.json").read_text())
     else:
-        post, _, _, diag = fit(train, lat, source_for(meta, data))
+        post, _, _, diag = fit(train, lat)
         totals = integrate(post, train.xy, lat)
         checks = numerical_checks(diag)["passed"]
     xy = data.xy[[list(ids).index(site) for site in PROBES]]
     predictions = np.exp(post.quantiles(xy, (.5,)))[0]
-    return dict(scenario=scenario, input_sha256=meta["input_sha256"], observations=len(train.xy),
+    return dict(scenario=scenario, observation_model=OBSERVATION_MODEL,
+                input_sha256=meta["input_sha256"], observations=len(train.xy),
                 map_volumes_km3=totals["volumes_km3"], numerical_checks_passed=bool(checks),
                 integration_passed=bool(totals["passed"]),
                 median_cm_at_sites=dict(zip(PROBES, predictions.tolist(), strict=True)))
@@ -92,6 +94,7 @@ def verify():
     for s in SCENARIOS:
         record = json.loads((OUT / f"{s}.json").read_text())
         assert record["scenario"] == s and record["input_sha256"] == meta["input_sha256"]
+        assert record["observation_model"] == OBSERVATION_MODEL
         assert record["observations"] == len(training(data, ids, s).xy)
         assert set(record["median_cm_at_sites"]) == set(PROBES)
         assert np.all(np.isfinite(list(record["median_cm_at_sites"].values())))

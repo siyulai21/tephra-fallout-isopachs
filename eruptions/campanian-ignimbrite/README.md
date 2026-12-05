@@ -2,7 +2,7 @@
 
 **Eruption age** 39.85 ± 0.14 ka · **Mapped fallout** Plinian and co-ignimbrite airfall (Y-5). [Dating reference](https://doi.org/10.1038/srep45940)
 
-The principal median map integrates to **400 km³** of bulk fallout. Nineteen additional observations constrain the revised fit, including three measured Marmara beds, two Edremit Bay cores, the Ionian Y-5 type core and a field-logged exposure on the Don. Local mismatches persist even where independent studies identify primary ash. The 12 cm Borshchevo 5 wall has a fitted latent median of 2.21 cm. [Worldwide occurrence review](../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md) · [Interpretation tests](../../comparisons/wrapped-angular-covariance/campanian-occurrences/README.md)
+Nineteen observations added in the worldwide review constrain the fit, including three measured Marmara beds, two Edremit Bay cores, the Ionian Y-5 type core and a field-logged exposure on the Don. Local mismatches persist even where independent studies identify primary ash. The 12 cm Borshchevo 5 wall has a fitted latent median of 2.17 cm. [Worldwide occurrence review](../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md) · [Interpretation tests](../../comparisons/wrapped-angular-covariance/campanian-occurrences/README.md)
 
 ## Principal thickness dataset
 
@@ -16,26 +16,26 @@ The 220 observations occupy 218 positions. The reported minima enter the likelih
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **400** | 290–584 | 321–1,044 | 1.969 | 81.2% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **386** | 276–574 | 319–1,080 | 2.237 | 72.5% |
 
-Geographic holdouts cover 81.2% of point readings with nominal 95% preserved-bed intervals. On the preceding 201-row input the score was 2.191 and coverage was 73.1%. The two editions use different observations and folds. Full-data sensitivity fits on the new edition put the median integral between 396 and 402 km³ across the published field interpretations. [Case summary](results/principal-volumes.csv) · [Fit and validation](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Prior 201-observation packet](results/wrapped-black-sea-201/README.md)
+In the weakest geographic holdout, the nominal 95% preserved-bed intervals cover 45.5% of point readings. Across the current field-interpretation fits the median integral spans 382–388 km³. The preceding 201-record source-separated study scored 2.191 with 73.1% point coverage on its own geographic folds. [Case summary](results/principal-volumes.csv) · [Fit and validation](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Prior 201-observation packet](results/wrapped-black-sea-201/README.md)
 
 ## Isopachs at three scales
 
 ![Principal Campanian Ignimbrite isopachs at full-deposit, proximal and intermediate scales](results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outline encloses 218 of 220 accepted records. At the western Marmara high the 14 cm measured bed lies on a modeled median of 6.8 cm. Omitting the three independent Marmara readings moves the outer 1 cm crossing inward by 23 km on that bearing. The geometry across the western Mediterranean and wide unsampled sectors of eastern Europe depends on continuation. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and coverage](results/wrapped-angular-covariance/deposit.json) · [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Core and field sensitivities](../../comparisons/wrapped-angular-covariance/campanian-occurrences/README.md)
+The 2 cm outer isopach encloses 201 of 220 modeled records. The 512 cm innermost level encloses the vent and 2 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |
 |---|---:|
-| Whole-Earth integration | 400 |
-| Multi-segment exponential | 345 |
-| Power law | 7,483 |
-| Weibull | 278 |
+| Whole-Earth integration | 386 |
+| Multi-segment exponential | 334 |
+| Power law | 2,786 |
+| Weibull | 2,786 |
 
-The three extrapolations use 11 eligible thickness ranks. On the finite Earth the principal power-law fit assigns 7,307 km³ beyond the fitted band. Its infinite-plane tail diverges. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fits and distal contributions](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Volume rules](../../docs/methods/wrapped-volume.md)
+The three continuations use 29 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 2,590 km³ beyond the outer anchor. Its infinite-plane tail diverges. The data leave the Weibull scale unidentified. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
 ![Thickness versus square root of area and the four volume calculations](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 

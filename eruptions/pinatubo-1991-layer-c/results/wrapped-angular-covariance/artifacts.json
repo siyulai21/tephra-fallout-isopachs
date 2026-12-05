@@ -1,59 +1,26 @@
 {
   "identity": {
     "protocol": "wrapped-angular-dilution-v3",
-    "engine_sha256": "fd672e61724c3f0b033191a6f31b1f80e6b0b0c1c91e1d42837275bfe89ee68a",
+    "engine_sha256": "71397d82c99ed0e6de4766097745cf63617071fd3bca8d798c04aa1f9db056d2",
     "input_sha256": "f2726bad82f67bfc76cb74c83e6fa2499b36d9a25cfcc04e7cb9626a1d292aed",
     "name": "Pinatubo 1991 (Layer C)",
-    "source": {
-      "area_km2": 5.449172141822067,
-      "centroid_km": [
-        0.6417849165535998,
-        -0.09400155158905349
-      ],
-      "covariance_km2": [
-        [
-          0.4214837033955799,
-          0.028494299879601212
-        ],
-        [
-          0.028494299879601212,
-          0.45867577952565064
-        ]
-      ],
-      "traced_vertices": 452,
-      "closing_gaps_km": [
-        0.0
-      ],
-      "event": "Pinatubo 1991AD eruption",
-      "reference": "Wolfe and Hoblitt (1996)*; Scott et al. (1996)*; Torres et al. (1996)*; Paladio-Melosantos et al. (1996); Catane et al. (2005)",
-      "scope": "Second moments of enclosed area. Straight joins across open ends of the mapped rim.",
-      "source": "Takarada 2019, GSJ Open-File Report 685",
-      "source_sha256": "3e34e556838b49fd1f055a96b0a3bdca35097cba0f1063da552103cc4c8433ec",
-      "slug": "pinatubo-1991-layer-c",
-      "vent_lonlat": [
-        120.345455,
-        15.142857
-      ],
-      "input_sha256": "f2726bad82f67bfc76cb74c83e6fa2499b36d9a25cfcc04e7cb9626a1d292aed",
-      "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
-      "parent_geometry_sha256": "e86d78c02fbe679b030b41c14156662186f21f18422191cc073c9cf3680022e6"
-    },
+    "observation_model": "all-site",
     "inventory_sha256": "e2fe3de36df60df0f4390c8c711372688a0e70111157d262daaed1f225ea4890",
     "continuation": "crosswind-polar"
   },
   "artifacts_sha256": {
-    "posterior.npz": "59693c174c2ba942052ab44a5525114371c743da4228b4c5674271552bfb09ff",
-    "measured-sites.csv.gz": "c51f0205ce379fb0d46b5b999eb743666f93c3ea6e10cf4fbe6c70b29e479e86",
-    "heldout.csv.gz": "98d6e9af0ceecdbb2081f743baaa1e99cf028b8895c816c72b76843c85493e70",
-    "support.json.gz": "261223f331f88c1f41cd3d07246e5311572adf0e29c73b1544d5aa6ea18f192e",
-    "archive-probes.json": "aec1ef1683663efde71fef94ec26863483f6e103c125da5bfbd3286f65233b32",
-    "earth-integrals.json": "f3a7f2bc29f998a0d2c8bd8a86523184bcbc421eeccbb4bb6716a180ddbd078a",
-    "partitions.json": "5d1129d83eb9fa30cfe62015b26ae39327c209174b233cafeecb9dbdb8abfd1a",
-    "report.json": "196351a32da6b47d2bfa2e2a61bb8c489d79d1a74f5852505042d68f3fcded37",
-    "deposit.json": "342939b1f17c979da6e07a54e2f4b761c4ddfca093ea9ecb3aa2f3661cb4c68c",
-    "deposit.png": "1dba6d94dc0c10c47faadfde4be1d12c10e43d64990f202abfecaeb94d7399dc",
-    "median-grid.npz": "7186829aaaa028165c2cb458a617488598c4a99dfd8f8f263df39d16b4c1b204",
-    "thickness-area.csv": "3806f70d25170495ac63f1731455c31814a7c25d0607c3389b852f6cada63c37",
-    "README.md": "3eba821f93fca5c0002b7d04c18997ac977a34c03853a5a22254ba877f5e7ca1"
+    "posterior.npz": "2a361ff85d91ed1cff9d71a8a8ce16249914347a1a75902741b08018c84de022",
+    "measured-sites.csv.gz": "2eff2181cb514e405083c5bce2bb5ed02fcf906938bbab1f8a95dde2bb16b7b2",
+    "heldout.csv.gz": "f5637297539faf7149519e1564675578c064e159da610a6c9625904e07df5cc7",
+    "support.json.gz": "8e315c9bc71822c93667da2d9cdd87d4d25710024ea2007cd69954e0751f013c",
+    "archive-probes.json": "4e8989070fcdc3066c10451d0835417d50e023232b62161809cb34b90d1121aa",
+    "earth-integrals.json": "0daaaa4867cd0657294421f2a31b7fd45270f0c648a4b584b7bf8de7ae3bd1a6",
+    "partitions.json": "fd736623c33fc86ed867234601c64f91d7476a30b39886fd2871b3ac1f595e4d",
+    "report.json": "19b5708a6b56cb5009e14ddc8db18c688673f38d0bb004fc3ecc752b7833a27f",
+    "deposit.json": "1bf75a9216b7902a4350169f5c84c8afa7f5c1cd371be2eebf4877df7a74679d",
+    "deposit.png": "102a1f0184f47b8d2e6cd405e73aa09d5bc23b45a40e97ec9ee34763757b68db",
+    "median-grid.npz": "63c512600ad2edf4f12d27ea174ff1321723e4e65d059356aaf6e67832a2286d",
+    "thickness-area.csv": "184c52581d5aaddba180516189f153a0f434609b12276615f09d5e48c8464b2b",
+    "README.md": "a0486ed9d463761f5b0ab6edd616d27dbce5f13e1ff134c36818d75806bb627a"
   }
 }

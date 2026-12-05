@@ -2,11 +2,11 @@
 
 **Eruption age** 1471–1476 CE · **Mapped fallout** P3 Plinian airfall. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
-The whole-Earth median thickness map integrates to **0.596 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **0.371–1.06 km³**. Coherent whole-deposit draws give a conditional 95% interval of **0.432–11.3 km³**.
+The whole-Earth median thickness map integrates to **0.596 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **0.371–1.06 km³**. Coherent whole-deposit draws give a conditional 95% interval of **0.432–10.7 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 4 cm outline encloses 108 of 113 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 4 cm outline encloses 108 of 113 accepted records. The 128 cm innermost level encloses the vent and 15 modeled records in the same footprint. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 
@@ -19,7 +19,5 @@ Solid isopachs show the fitted median. Circles show point thicknesses, including
 ## Geographic validation
 
 The equal-block geographic negative log score is 1.481. The 95% preserved-bed interval covers 90.8% of held-out point records.
-
-The fit, map integration or at least one held-out fold carries a numerical warning. The linked records identify the affected calculation.
 
 [Fit and numerical checks](report.json) · [Held-out predictions](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Archive predictions](archive-probes.json) · [Artifact checksums](artifacts.json)

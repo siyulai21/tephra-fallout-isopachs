@@ -1,59 +1,26 @@
 {
   "identity": {
     "protocol": "wrapped-angular-dilution-v3",
-    "engine_sha256": "fd672e61724c3f0b033191a6f31b1f80e6b0b0c1c91e1d42837275bfe89ee68a",
+    "engine_sha256": "71397d82c99ed0e6de4766097745cf63617071fd3bca8d798c04aa1f9db056d2",
     "input_sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
-    "name": "YTT_second_review_minimum_fit",
-    "source": {
-      "area_km2": 2841.826703319596,
-      "centroid_km": [
-        2.112881617407936,
-        -4.425082648040553
-      ],
-      "covariance_km2": [
-        [
-          409.15332409834053,
-          -263.9034376892796
-        ],
-        [
-          -263.9034376892796,
-          308.6814362985059
-        ]
-      ],
-      "traced_vertices": 5671,
-      "closing_gaps_km": [
-        0.002880471942741259
-      ],
-      "event": "Toba 74ka eruption",
-      "reference": "Aldiss et al. (1982)*; Clark et al. (1982)*; Cameron et al. (1981, 1982)*; Aspden et al. (1982)*; Chesner and Rose (1991); Knight et al. (1986); Aldiss et al. (1983); Acharyya and Basu (1993); Ninkovich et al. (1978)",
-      "scope": "Second moments of enclosed area. Straight joins across open ends of the mapped rim.",
-      "source": "Takarada 2019, GSJ Open-File Report 685",
-      "source_sha256": "3e34e556838b49fd1f055a96b0a3bdca35097cba0f1063da552103cc4c8433ec",
-      "slug": "ytt",
-      "vent_lonlat": [
-        98.8417,
-        2.6083
-      ],
-      "input_sha256": "20608bece707007345b0c498cd64be1ff8b2cfef604643c9e1c8389bd4d11a2c",
-      "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
-      "parent_geometry_sha256": "f17596cbde2454da5a281164721ebb8f3efeb4ac1e41788832463bc7c63b21ab"
-    },
+    "name": "YTT",
+    "observation_model": "all-site",
     "inventory_sha256": null,
     "continuation": "crosswind-polar"
   },
   "artifacts_sha256": {
-    "posterior.npz": "c925359268db764edd0c3594b06976dc4dd5cf5386d584cdb24249741d9e3eda",
-    "measured-sites.csv.gz": "ed486c7f618c017b21fa7ef08f32bb50cc423f6ff6e07bdd899a749ef9510271",
-    "heldout.csv.gz": "3769c85a7396ae783a725610c298c7575b483c1df35a2c10db075a5b99425a05",
-    "support.json.gz": "87ba3bd05e3774b87003a3c3af3a443df2d595a39b484df573a3668d33987db7",
+    "posterior.npz": "1088b896820cb85d431391b066fc195ea253efcef8e61e814498b235f7443c4b",
+    "measured-sites.csv.gz": "4937e4973374efbd68cff7f70391dfb31ffbd3235520646413594d3a012ee7b5",
+    "heldout.csv.gz": "bf98a4051ab7bbe7e7a7b3ff7c50319bc28f1652e6f5975ca75c3d3ce9eb4d6d",
+    "support.json.gz": "c17d9b45c9bcd6207c2b2d3a41d5d583d7eef05d2abf1035fc36c7fcb898dd4f",
     "archive-probes.json": "7ce2350f9c6a836fa27463d193bd635ee4386510099a4c2df7faf7bbfab625cd",
-    "earth-integrals.json": "a33c7c6fa470c9607a4255abb8e70deccb58766449f48982d8157993cbcb3d67",
-    "partitions.json": "d8fa5d92b2e14b3fab0bc15d7a5900ae3ed5356d329b80ab41e3d33d8fcac9f7",
-    "report.json": "df3b01245f1adab7a574726871b9bf0ebdc36d1d5001c464606c8e0d2888b9ed",
-    "deposit.json": "ccba086123e30144a788a3819a737c31a60a626f279a675d4394336c55e5673b",
-    "deposit.png": "7fe1af85c8d53ac03d7b48f17430027c5be7bfb13a4867ab748b26859443e462",
-    "median-grid.npz": "43247cb21ae91357990f68a5b5b2a668ccf39d86f72d5a6b9d5be6735c6c841c",
-    "thickness-area.csv": "94367438221147d74e2128e554b6df21d506497184b3ec38244b8ca01af0eb4e",
-    "README.md": "6e099cad93841b90db77e5bbd331dd74fe5eb614bd307a37dbfa53e9c3bbda20"
+    "earth-integrals.json": "149be0f743f4f67c1f99e5e7fe9642b36e3a12e1cf7721ee2143ee2b85313ed4",
+    "partitions.json": "f0d3c4dda8961727bb8a834b665e077d0bf2751597a8eef233bca59b2348dc45",
+    "report.json": "d3465b40c11f17f184790cc3b6afe602ba64a478af2b4f5c48bab11f337ab8ef",
+    "deposit.json": "8c7c1fb154f67929366a31baa0cfae37f4b3322f43d7ab075a0d73ecaf911b20",
+    "deposit.png": "089f8d87a880ca114122134d361ae4fff003c65c1d4fb7a6329122dfb4234e46",
+    "median-grid.npz": "ee0b2f8adbbd0c96dad06fadc600329bb66456cae44609b5f5a4abd99873b3fc",
+    "thickness-area.csv": "d1202bc159993bdfb41bedaf6c056e209cce571957fc75493679e7cc5240206e",
+    "README.md": "3255139d2d856160c644e24823e29cc57bec0c5425322bdc330f5f7affc897f9"
   }
 }

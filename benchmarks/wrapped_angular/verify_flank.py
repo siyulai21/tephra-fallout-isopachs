@@ -14,7 +14,6 @@ from src.empirical_isopach.models.wrapped_angular.report import (
     summarise_folds,
     verified_release,
 )
-from src.empirical_isopach.thickness_area.estimates import verified_estimates
 from src.empirical_isopach.visualization.deposit_field import open_field, read_grid
 from .flank import CASE, HERE, RELEASED, STUDY_INPUT, reference_folder, study_records
 from .flank_maps import sector_metrics
@@ -66,7 +65,11 @@ def verify():
     identity = json.loads((folder / "artifacts.json").read_text())["identity"]
     assert identity["protocol"] == protocol(TWO_REACH) and identity["continuation"] == TWO_REACH
     assert meta["input_sha256"] == identity["input_sha256"] and verified_release(folder, identity)
-    assert verified_estimates(folder, folder / "volume-methods")
+    volumes = folder / "volume-methods"
+    legacy = json.loads((volumes / "volume-methods.json").read_text())
+    assert legacy["protocol"] == "wrapped-regional-thickness-area-v1"
+    assert legacy["native_manifest_sha256"] == digest(folder / "artifacts.json")
+    assert all(digest(volumes / name) == sha for name, sha in legacy["artifacts_sha256"].items())
     field, sources = open_field(folder, meta)
     sample = data.xy[np.linspace(0, len(data.xy) - 1, 13, dtype=int)]
     reference = pd.read_csv(folder / "measured-sites.csv.gz").set_index("row_id").loc[data.row_ids]

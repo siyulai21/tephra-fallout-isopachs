@@ -1,4 +1,4 @@
-"""Separate the mapped source-local process from broad regional thinning."""
+"""Fit the shared wrapped field and replay historical source-area experiments."""
 
 import json
 from hashlib import sha256
@@ -82,11 +82,46 @@ def source_mask(xy, source):
     return np.linalg.norm(coordinates(xy, source), axis=1) < 2.0
 
 
+def _fit_regional(data, latitude, target, survey_xy, covariance, bound_power, continuation):
+    geometry = Continuation.from_training(continuation, survey_xy, EarthDomain.wgs84(latitude).axis_scale, data.xy)
+    posterior = Posterior.fit(data, latitude, power=bound_power, covariance=covariance, continuation=geometry)
+    regional = RegionalField.from_fit(posterior)
+    bed = posterior.distribution(target.xy, True, target.log_sd)
+    scores = dict(
+        row_id=target.row_ids,
+        kind=np.where(target.interval, "interval", np.where(target.censored, "upper", "point")),
+        log_score=bed.score(target),
+        cdf=bed.cdf(target.log_value),
+        primary_median_cm=np.exp(regional.distribution(target.xy).quantile(0.5)),
+        bed_median_cm=np.exp(bed.quantile(0.5)),
+    )
+    diagnostics = dict(**posterior.detail, covariance=covariance)
+    if geometry.mode != "original":
+        diagnostics.update(continuation=geometry.mode, inner_radius_km=geometry.inner_radius_km)
+        if geometry.upwind_variance:
+            diagnostics["upwind_variance_by_22_5_deg"] = list(geometry.upwind_variance)
+    return Deposit(regional, None, regional.coherent()), posterior, scores, diagnostics
+
+
 def fit(
+    data, latitude, *, target=None, covariance="wrapped", bound_power=12, continuation=DEFAULT_CONTINUATION,
+):
+    """Condition the same wrapped likelihood and thickness field on every accepted row."""
+    if np.any(data.lower_censored & ~data.interval):
+        raise ValueError("Lower-only records must first use the public reported-minimum fitting policy")
+    target = data if target is None else target
+    deposit, posterior, scores, diagnostics = _fit_regional(
+        data, latitude, target, data.xy, covariance, bound_power, continuation,
+    )
+    diagnostics["training_rows"] = data.row_ids.tolist()
+    return deposit, posterior, scores, diagnostics
+
+
+def fit_historical(
     data, latitude, source=None, target=None, *, covariance="wrapped", bound_power=12, refined_source=True,
     continuation=DEFAULT_CONTINUATION,
 ):
-    """Each source-section update conditions on a whole realization and preserves its regional weight."""
+    """Replay the archived fit with its separate, conditionally paired source excess."""
     if np.any(data.lower_censored & ~data.interval):
         raise ValueError("Lower-only records must first use the public reported-minimum fitting policy")
     target = data if target is None else target
@@ -100,32 +135,15 @@ def fit(
         source = {**source, "mapped_area_km2": source["area_km2"], "area_km2": None,
                   "local_status": "no training section in the source neighborhood"}
     outer = data.subset(~inner)
-    geometry = Continuation.from_training(continuation, data.xy, EarthDomain.wgs84(latitude).axis_scale, outer.xy)
-    posterior = Posterior.fit(outer, latitude, power=bound_power, covariance=covariance, continuation=geometry)
-    regional = RegionalField.from_fit(posterior)
-    bank = regional.coherent()
-    bed = posterior.distribution(target.xy, True, target.log_sd)
+    shared, posterior, scores, diagnostics = _fit_regional(
+        outer, latitude, target, data.xy, covariance, bound_power, continuation,
+    )
+    regional, bank = shared.regional, shared.bank
     local = source_mask(target.xy, source)
-    scores = dict(
-        row_id=target.row_ids,
-        kind=np.where(target.interval, "interval", np.where(target.censored, "upper", "point")),
-        source_neighborhood=local,
-        log_score=bed.score(target),
-        cdf=bed.cdf(target.log_value),
-        primary_median_cm=np.exp(regional.distribution(target.xy).quantile(0.5)),
-        bed_median_cm=np.exp(bed.quantile(0.5)),
-    )
-    diagnostics = dict(
-        **posterior.detail,
-        covariance=covariance,
-        source_rows=data.row_ids[inner].tolist(),
-        exterior_rows=outer.row_ids.tolist(),
-    )
-    if geometry.mode != "original":
-        diagnostics.update(continuation=geometry.mode, inner_radius_km=geometry.inner_radius_km,
-                           local_status=(source or {}).get("local_status"))
-        if geometry.upwind_variance:
-            diagnostics["upwind_variance_by_22_5_deg"] = list(geometry.upwind_variance)
+    scores["source_neighborhood"] = local
+    diagnostics.update(source_rows=data.row_ids[inner].tolist(), exterior_rows=outer.row_ids.tolist())
+    if continuation != "original":
+        diagnostics["local_status"] = (source or {}).get("local_status")
     deposit = Deposit(regional, source, bank)
     if source is None or source["area_km2"] is None:
         return deposit, posterior, scores, diagnostics

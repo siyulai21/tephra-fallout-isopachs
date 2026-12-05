@@ -1,4 +1,4 @@
-"""Physical area, source provenance and tail accounting in the public volume workflow."""
+"""Physical area, archived source provenance and public tail accounting."""
 
 import json
 
@@ -30,20 +30,18 @@ def test_complete_superlevel_counts_disconnected_ring_and_central_patch():
     np.testing.assert_allclose(total, np.pi * 100 * 10e-5)
 
 
-def test_all_laws_add_the_same_source_excess_once_and_recover_exponential_tail():
+def test_all_laws_add_the_shared_mapped_core_once_and_recover_exponential_tail():
     x = np.linspace(20, 110, 12)
     t = 100 * np.exp(-0.025 * x)
     core = 2e-5 * 100 / 0.025**2 * (1 - np.exp(-0.025 * x) * (1 + 0.025 * x))
-    band = pd.DataFrame(dict(sqrt_area_km=x, thickness_cm=t, enclosed_regional_km3=core)).iloc[::-1]
-    zero, _, diag = fit_band(band, 800.0, 0.0)
-    rows, _, _ = fit_band(band, 800.0, 4.25)
+    band = pd.DataFrame(dict(sqrt_area_km=x, thickness_cm=t, enclosed_km3=core)).iloc[::-1]
+    rows, _, diag = fit_band(band, 800.0)
     truth = 2e-5 * 100 / 0.025**2 * (1 - np.exp(-20.0) * 21)
-    assert zero[0]["segments"] == 1 and len(diag["identifiable_counts"]) == 6
-    assert zero[0]["volume_km3"] == pytest.approx(truth, rel=1.0e-12)
-    for a, b in zip(zero, rows, strict=True):
-        for key in ("volume_km3", "whole_profile_km3"):
-            assert b[key] - a[key] == pytest.approx(4.25)
-        assert b["distal_km3"] == a["distal_km3"]
+    assert rows[0]["segments"] == 1 and len(diag["identifiable_counts"]) == 6
+    assert rows[0]["volume_km3"] == pytest.approx(truth, rel=1.0e-12)
+    for row in rows:
+        assert row["mapped_core_km3"] == core[-1]
+        assert row["volume_km3"] == pytest.approx(core[-1] + row["distal_km3"])
     assert Power(2.0, 0.0, 2.0).integral(2.0, 64.0) == pytest.approx(2e-5 * 4 * np.log(32))
     assert np.isinf(Power(2.0, 0.0, 2.0).integral(2.0))
 

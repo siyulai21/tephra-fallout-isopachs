@@ -2,11 +2,11 @@
 
 **Eruption age** 7,682–7,584 cal yr BP · **Mapped fallout** Primary climactic airfall. [Dating reference](https://doi.org/10.1177/0959683615576230)
 
-The whole-Earth median thickness map integrates to **102 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **75.3–143 km³**. Coherent whole-deposit draws give a conditional 95% interval of **82.5–206 km³**.
+The whole-Earth median thickness map integrates to **105 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **77.2–148 km³**. Coherent whole-deposit draws give a conditional 95% interval of **84–213 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 279 of 304 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 278 of 304 accepted records. The 1024 cm innermost level encloses the vent and 2 modeled records in the same footprint. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 

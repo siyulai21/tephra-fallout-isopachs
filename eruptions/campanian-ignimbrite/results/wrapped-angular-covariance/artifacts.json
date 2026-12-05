@@ -1,58 +1,26 @@
 {
   "identity": {
     "protocol": "wrapped-angular-dilution-v3",
-    "engine_sha256": "af5f3bc2a1175f8dd7a3cd17adf3b5964a861224bacfd0c3313331542dc0840b",
+    "engine_sha256": "71397d82c99ed0e6de4766097745cf63617071fd3bca8d798c04aa1f9db056d2",
     "input_sha256": "ee05d686ae8f320b5f6becf8412bf205b7c1c3cdf3ab5fbd19651d34053aaf1b",
     "name": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
-    "source": {
-      "event": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
-      "target_phase": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout.",
-      "source": "Mart\u00ed et al. (2016), Introduction, https://doi.org/10.1038/srep21220, citing Barberi et al. (1978) for the 13 km collapse crater. The source-local kernel is conditional on this caldera-centred envelope. Co-ignimbrite ash also lofted from currents beyond it.",
-      "basis": "event-dimensions",
-      "vent_lonlat": [
-        14.14,
-        40.83
-      ],
-      "input_sha256": "ee05d686ae8f320b5f6becf8412bf205b7c1c3cdf3ab5fbd19651d34053aaf1b",
-      "source_sha256": "8078fefaf5c595d047454c028c87459774ee9d4eb0bc6a45c6422be88fa4efb2",
-      "area_km2": 132.73228961416876,
-      "centroid_km": [
-        0.0,
-        0.0
-      ],
-      "covariance_km2": [
-        [
-          10.5625,
-          0.0
-        ],
-        [
-          0.0,
-          10.5625
-        ]
-      ],
-      "diameters_km": [
-        13.0,
-        13.0
-      ],
-      "major_azimuth_deg": null,
-      "slug": "campanian-ignimbrite"
-    },
+    "observation_model": "all-site",
     "inventory_sha256": "46b9e4c1fdeb1578d653de4d36a05c5aa13bb1b78e88f62fa771837542eac99e",
     "continuation": "crosswind-polar"
   },
   "artifacts_sha256": {
-    "posterior.npz": "995f608582cf19cf0bb43f2c2ab0a7c7e934025c2bd5ba597cceae20b849f668",
-    "measured-sites.csv.gz": "d7c49b010ca9146fd0c47af11ce63728fa56c7ed4add4b36595fbd7ba28216b7",
-    "heldout.csv.gz": "80d7376edd0b10b7373d874171922901c08a750e8d3a399324ea164d1463bc51",
-    "support.json.gz": "48cff251b63324aee126c5c70f5a680638cde87045b168706b3ee8b0d0248670",
-    "archive-probes.json": "30389e4435b1d61c8042ff7c1f2bf7797a4c8a141d712d050d588c5347359d12",
-    "earth-integrals.json": "f15b2ae4c8f4eaa5f53191ef4ed9aba69ae62a3aa3ba119b612df25293009784",
-    "partitions.json": "6ec6fcc92aba3d84a4206bd26ce6f27cab5c5bb058b84be26f248eb3463536e9",
-    "report.json": "26d98c34b3e564d11f41fbd8b19c82a5116f87ea7f9730ad1eef707dce699d3b",
-    "deposit.json": "42c80ebd52c80798c2866b38a74406ebb7df78b6f704966b538c799ea64e6b9d",
-    "deposit.png": "2f134b23adf9d63e12fa8cf8a5530cf9edd230d7553fca6015129880e4aa91ea",
-    "median-grid.npz": "c5a7a291e4a6de4e8413c597ba5aeacbf2214965f7aadb866cd5f5c8fc73e2f2",
-    "thickness-area.csv": "6d817249a349df97958dd7f0667a51b2b22554195221406faf4c3d51d98323c8",
-    "README.md": "c7a676f69050a89bbf849b6e47bcf2542aafdb4c67dd592f88f22a68b316383a"
+    "posterior.npz": "1a03164658b144560fbdc2ba8768d6a38fe521bea191a122c99adc8ad3d9e1b9",
+    "measured-sites.csv.gz": "6ee8ae06ea87d5f7078578ba8ef356c68fcb2aade7a7a092bcdc30b94e4e134a",
+    "heldout.csv.gz": "4df2bdc193fe3574a13e29efac8ad3609e1c3ba64c4db7c3d1f7927d95900fc3",
+    "support.json.gz": "9285846f151ad043f2b26754e1f9239acc050346293baab44517903c205158b3",
+    "archive-probes.json": "4dc8d93e7bef3267daf6529ffdaf42eadc420bbaa3dededfbb053d07aa751fee",
+    "earth-integrals.json": "c8b9110238f86089ca53f0074d063087e24387cd4f4e6c3cf92cdd0eab1e2311",
+    "partitions.json": "db2c00f1a1885b0e6c83d8367c9be79127acab319293bac7415c69cdaba92aa3",
+    "report.json": "b31b9a9a0a67abe7a31ff4da186226efedd0fdaa2b88416d68bce6eaba06d41e",
+    "deposit.json": "03ea2d31782f1a6b53e89ae1a9ea84e915f222bbad2ba2daf944b7c80af8a4f6",
+    "deposit.png": "970f0f59faddd95f590bb245c9f33a03e6c5f654a082f5ed019584035372afed",
+    "median-grid.npz": "b393bed5ca1e6297347c75d2120b5efd45ba087ea4b2ae31a93a9c0fed45f950",
+    "thickness-area.csv": "6014bf0edfe02c3796d35ce2c16d25d4ac9b1c77d9fc917afffe7fdd3b66dc0b",
+    "README.md": "09c85f14ea6c370d9d1646a4908c794edf0e127bbc5a7e51a8a29345da971f89"
   }
 }

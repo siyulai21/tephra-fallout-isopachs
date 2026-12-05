@@ -2,11 +2,11 @@
 
 **Eruption age** 431 ± 2 CE (Smith et al.) · **Mapped fallout** Total primary airfall. [Dating reference](https://doi.org/10.1073/pnas.2003008117)
 
-The whole-Earth median thickness map integrates to **37.4 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **21.5–67.4 km³**. Coherent whole-deposit draws give a conditional 95% interval of **16.6–208 km³**.
+The whole-Earth median thickness map integrates to **37.5 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **22.2–65.6 km³**. Coherent whole-deposit draws give a conditional 95% interval of **16.4–215 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 2 cm outline encloses 162 of 168 accepted records. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 8 cm outline encloses 152 of 168 accepted records. The 128 cm innermost level encloses the vent and 6 modeled records in the same footprint. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 
@@ -18,6 +18,6 @@ Solid isopachs show the fitted median. Circles show point thicknesses, including
 
 ## Geographic validation
 
-The equal-block geographic negative log score is 1.708. The 95% preserved-bed interval covers 92.5% of held-out point records.
+The equal-block geographic negative log score is 1.696. The 95% preserved-bed interval covers 92.5% of held-out point records.
 
 [Fit and numerical checks](report.json) · [Held-out predictions](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Archive predictions](archive-probes.json) · [Artifact checksums](artifacts.json)
