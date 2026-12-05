@@ -96,10 +96,10 @@
     {
       "file": "detail-04.png",
       "bounds_km": [
-        3.8684974168044013,
-        -28.66694780752042,
-        49.71943923783408,
-        3.563201392437848
+        4.758497416804401,
+        -27.77694780752039,
+        49.361606401803655,
+        2.673201392437981
       ],
       "input_rows": [
         4,
@@ -127,10 +127,10 @@
     {
       "file": "detail-05.png",
       "bounds_km": [
-        -11.950222983823014,
-        3.563201392437848,
-        49.71943923783408,
-        39.49214839325055
+        -11.060222983823015,
+        4.453201392437981,
+        49.28086137162656,
+        38.60214839325042
       ],
       "input_rows": [
         20,
@@ -188,10 +188,10 @@
     {
       "file": "detail-08.png",
       "bounds_km": [
-        49.71943923783408,
-        -25.320128426293067,
-        73.23928559090956,
-        -3.1116442266824627
+        50.60943923783408,
+        -24.430128426293017,
+        72.34928559090956,
+        -4.001644226682303
       ],
       "input_rows": [
         8,
@@ -467,10 +467,10 @@
     {
       "file": "detail-20.png",
       "bounds_km": [
-        49.71943923783408,
-        -2.5736478161870373,
-        80.33341786295316,
-        29.61197395149312
+        50.077272073864506,
+        -1.683647816186944,
+        79.44341786295315,
+        28.721973951493215
       ],
       "input_rows": [
         2,
@@ -496,27 +496,50 @@
   ],
   "regional_index": {
     "label": "A",
-    "title": "Campi Flegrei and the Campanian Plain",
-    "file": "near-vent.png",
+    "title": "Southern Italy and adjacent seas",
+    "file": "regional-index.png",
     "bounds_km": [
-      -29.0,
-      -36.0,
-      93.0,
+      -96.0,
+      -270.0,
+      150.0,
       53.0
     ],
     "detail_numbers": [
+      2,
+      3,
       4,
       5,
+      7,
       8,
+      9,
+      19,
       20
     ],
-    "observations": 75,
-    "split_details": [
-      {
-        "original_detail": 11,
-        "regional_detail": 20
-      }
-    ]
+    "observations": 83,
+    "near_vent": {
+      "label": "B",
+      "title": "Campi Flegrei and the Campanian Plain",
+      "file": "near-vent.png",
+      "bounds_km": [
+        -26.0,
+        -33.0,
+        90.0,
+        48.0
+      ],
+      "detail_numbers": [
+        4,
+        5,
+        8,
+        20
+      ],
+      "observations": 75,
+      "split_details": [
+        {
+          "original_detail": 11,
+          "regional_detail": 20
+        }
+      ]
+    }
   },
   "row_sources": "data/audits/Campanian-Ignimbrite/occurrence-review/localities.csv",
   "row_sources_sha256": "3f4035bf7831c6e085b1acc249f56989a46d8cfcacab9eebc0870ed674cd32c7",
@@ -525,15 +548,15 @@
   "audit": "data/audits/Campanian-Ignimbrite/occurrence-review/provenance.json",
   "audit_sha256": "61d676fece8a5b74cbb8b732a202e32c65a8aff516487355156adca782221209",
   "files_sha256": {
-    "overview.png": "05501ff89db806781d729345503bb974bc2aaf5bd027bcb119edbb22ff008523",
+    "overview.png": "81feb017dffc511468f9828e1b5ef7e8d05197b0bfec3a5e2137f74ba1c82368",
     "detail-01.png": "eaf09cf705aca3e45e725daaf869ce275c17fae56895c6cc11e55363adb0be52",
     "detail-02.png": "ce337902953b6c473da98e50af252820804d9281e1076806f69a601daa2a1dd6",
     "detail-03.png": "9aea4354c88a1761fcee36bd4a60331cf71dd21889ad2204535037df71c6f087",
-    "detail-04.png": "191d988da4d4ebb4d27e8bdf7192df96fad27095167b7c1aee11a945cc0ba076",
-    "detail-05.png": "317dac46e5b5a6d72cb6ef567abda3e55f07d9826d0905705bc90d7e13090f4e",
+    "detail-04.png": "9604815ccd8ae0b70fb49a27557bb522ae251c1f3ea1bdd803075cee5d8023f4",
+    "detail-05.png": "a4219f843693e81bd10c4e57d79786f3a27a4cdf2bcf4b9bb7919d8f559e1a58",
     "detail-06.png": "02eecf555082cfd624655817e21d57558052db4853eff2d4bdf79a4286f85f68",
     "detail-07.png": "5237504e633884d04d424bda817c7889a06cda8192b4bab79b931ba382e3781e",
-    "detail-08.png": "af62ceff0e96f8973963d9f8e95564febbe1572ee40186d9bb6d14d9550e9233",
+    "detail-08.png": "194cff80feda17d774d546f5af12a5d4f7422bf676e3efb55a9b7d1ddd9b0111",
     "detail-09.png": "5bc10b73fa3b70bf89808ba3ec7f89a4c6f7a6a5971a4bf8010d62552b71b159",
     "detail-10.png": "9a09e4dea35b874c2cd95a1db87623b65930a16fa771fc5124d83e7dcce12be4",
     "detail-11.png": "ee4af3c96a2d584c3d81f3dd6726f6f0fb7d724e16f39bb2a994fc432123ae70",
@@ -545,9 +568,10 @@
     "detail-17.png": "03f2fa9676990fd077007971dfd3bd1f5c1ededdfa75bf5292f1d176d61d9f1c",
     "detail-18.png": "8a63a8247fe6be106016ccd0e7295cdd06b4e7bce57f12546c68cbd1f31b7046",
     "detail-19.png": "5b7b9cf2fb21144752a429a19863e42256a1541ea4dd0bedfe570ab89cccf443",
-    "detail-20.png": "599b3bcc274827f65c76ba066322436697a3610ae0b707b981045e0f3e49ca44",
-    "near-vent.png": "3ec04d4ac49d57bee629c592a0bb89b39fb932e6cf3500078352f1b59662e30d",
+    "detail-20.png": "9ee1fd295f9271aa67b5f28f3244768ccd202950eb86132d2539f6d1ac2ea554",
+    "regional-index.png": "d963e1594d7d55d2c4f29940bfa27ef6452be77d458f6f31aaf920437e5ea85f",
+    "near-vent.png": "54f557f5696f83395bbe1071f8d66f1145e45ca2b3adcd8b4c656d90a741ff69",
     "sites.csv": "3c2be304bfa65554f5540aeb74826dd42c07f39a5e5068ce03012ae0a5a2f98b",
-    "README.md": "5c39138f3245eb2e70d301642eb86a43066158b8fec85d4a5598e0bf351834d9"
+    "README.md": "13597ad2a123cc5dab60d2527008f6e2ec56941bb4afc47e82e3f228f7f2e420"
   }
 }

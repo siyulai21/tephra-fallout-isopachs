@@ -310,10 +310,10 @@
     {
       "file": "detail-14.png",
       "bounds_km": [
-        -3.8166118712353043,
-        -6.693616643932481,
-        2.764501387921996,
-        -3.0910538968579084
+        -3.576611871235304,
+        -6.453616643932635,
+        2.587698919272518,
+        -3.1904347890328504
       ],
       "input_rows": [
         119,
@@ -345,10 +345,10 @@
     {
       "file": "detail-16.png",
       "bounds_km": [
-        2.764501387921996,
-        -7.962523231060376,
-        6.9862696815956955,
-        -3.0910538968579084
+        2.941303856571473,
+        -7.722523231060559,
+        6.746269681595727,
+        -3.179404536518374
       ],
       "input_rows": [
         122,
@@ -378,10 +378,10 @@
     {
       "file": "detail-18.png",
       "bounds_km": [
-        -6.040207530937439,
-        0.12368210523675705,
-        -1.5053070587396098,
-        8.307513464693583
+        -5.8002075309374455,
+        0.3636821052366952,
+        -1.7453070587396027,
+        8.067513464693603
       ],
       "input_rows": [
         91,
@@ -415,10 +415,10 @@
     {
       "file": "detail-20.png",
       "bounds_km": [
-        0.04770481555389683,
-        -3.0910538968579084,
-        5.70213236100747,
-        8.804707893422052
+        0.28770481555390615,
+        -3.00270325719725,
+        5.462132361007461,
+        8.56470789342203
       ],
       "input_rows": [
         103,
@@ -443,39 +443,66 @@
   ],
   "regional_index": {
     "label": "A",
-    "title": "Santorini and Therasia field sections",
-    "file": "near-vent.png",
+    "title": "Santorini and nearby Aegean cores",
+    "file": "regional-index.png",
     "bounds_km": [
-      -12.0,
-      -12.0,
-      13.0,
-      12.0
+      -116.0,
+      -33.0,
+      64.5,
+      54.0
     ],
     "detail_numbers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      13,
       14,
+      15,
       16,
+      17,
       18,
+      19,
       20
     ],
-    "observations": 49,
-    "split_details": [
-      {
-        "original_detail": 2,
-        "regional_detail": 14
-      },
-      {
-        "original_detail": 3,
-        "regional_detail": 16
-      },
-      {
-        "original_detail": 5,
-        "regional_detail": 18
-      },
-      {
-        "original_detail": 6,
-        "regional_detail": 20
-      }
-    ]
+    "observations": 69,
+    "near_vent": {
+      "label": "B",
+      "title": "Santorini and Therasia field sections",
+      "file": "near-vent.png",
+      "bounds_km": [
+        -12.0,
+        -12.0,
+        13.0,
+        12.0
+      ],
+      "detail_numbers": [
+        14,
+        16,
+        18,
+        20
+      ],
+      "observations": 49,
+      "split_details": [
+        {
+          "original_detail": 2,
+          "regional_detail": 14
+        },
+        {
+          "original_detail": 3,
+          "regional_detail": 16
+        },
+        {
+          "original_detail": 5,
+          "regional_detail": 18
+        },
+        {
+          "original_detail": 6,
+          "regional_detail": 20
+        }
+      ]
+    }
   },
   "row_sources": "data/audits/Minoan/occurrence-review/localities.csv",
   "row_sources_sha256": "bd9f29bc0c2dca44cb2379cc1494d2a0a39b661bed64521f83ff88a50b0243b1",
@@ -484,7 +511,7 @@
   "audit": "data/audits/Minoan/occurrence-review/provenance.json",
   "audit_sha256": "151f1a7646d46d1e7842a6c246b9ad8b3aeb88f67357b0d9d512578f55e4d8e6",
   "files_sha256": {
-    "overview.png": "d5a6a465ca0f5e544ccda6e50f8ce5dae7b67687ea323e389cfdeffcbd78a245",
+    "overview.png": "bbf4b074ec91c01403b0999a945591bda637e883b307861afbdbee95d6947561",
     "detail-01.png": "fc13f2649e645273cec4fb87c5f684cf03afa3593be43a38e0d6a865680ccf59",
     "detail-02.png": "a7918ce297e34bc2d176c02858f715b1ea59ccb195b9519eee5c0807b05f51f9",
     "detail-03.png": "4f4a23a5658a42b3ac88ae3daf4691263fa24fb92872495523a2234f642e1b71",
@@ -498,15 +525,16 @@
     "detail-11.png": "0ba12850319d428d6ed47d03366ec01eb741dbc084c987b70da0b9235c4047e7",
     "detail-12.png": "5759fd5b231e133e8a0fd203b6368a7fb54e3dbb883be7cf5f9d8a57312654c2",
     "detail-13.png": "e520b792eab8fc00964e1fd9f45e128d72b2e9aee42d539a4d67fe77e9711ae0",
-    "detail-14.png": "a89f38b58badd47140d395bd7d4f571bdf72ea268e7b9de53d190bcff1692681",
+    "detail-14.png": "b23daab29abcc656bdd757233bf027bd23946a95e8dc948b16f21cecf13cbabe",
     "detail-15.png": "98fdf0f0f52afd6174be3fb54cefbab50f26f89cff9eddac2b97ff755dce9348",
-    "detail-16.png": "862d7aabe619367fa64ec9062b0e15af3d8664bde9effd0ca481658ba91f4455",
+    "detail-16.png": "920f3105542c04106ea1af4a99c961c99e14c76b9e992a2d1a2c98b72a34acff",
     "detail-17.png": "2b9578056faaf0ddfbe33f876a890fb00d79274c09c2bd1a55415f7fd2330e86",
-    "detail-18.png": "0a935b45c193cc255c0275dabdc33dc54719c6bd6b8a7f0890f918ace8462114",
+    "detail-18.png": "ec1d5a163930495d7ca817e38ff3f6e7d257a07c09d7fcb420ce50f15922fdf9",
     "detail-19.png": "a82116134820fbfe46c7d7d4c5e2773108311e696b2cf8b154cabb48a9bd88de",
-    "detail-20.png": "b232b5621174d90e6f079e2a54663e9ec793f2b927bf2f05c9b57b2fd4b14599",
-    "near-vent.png": "97fbbbd2668e295575a68c6a4b5d3f3b92a4df268385e4c16de3556fbc1d7e89",
+    "detail-20.png": "8c86428b5079a4580b4f45e6112fe26061c01d412ef06fccf57079e71145ff86",
+    "regional-index.png": "2c469863649c4385ff7678dd9e6f04636050adaec798ae45b335da7878aa965e",
+    "near-vent.png": "47ae8f6f281ffaa10d004538c0a6914bf75445501b104a5a453a92a25f5267d2",
     "sites.csv": "29b18c56b1638855909e888c65942f3b40a97da5de861401610f060048229cf5",
-    "README.md": "bfdd32eae613a845e65cab1120023b590cc4fc6c6e0695f765f2599ad264b0da"
+    "README.md": "08576903122f025d5508864f0a10d33aaac8e44aea89916a05c2af2546d20436"
   }
 }

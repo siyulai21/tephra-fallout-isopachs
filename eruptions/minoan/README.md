@@ -26,7 +26,7 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 ![Combined Minoan fallout at full-deposit, proximal and intermediate scales](results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm contour contains 160 of 168 accepted observations. The default proximal panel shows 28 sites within 5 km on either axis. The [Santorini and Therasia atlas](observations/near-vent.png) shows all 49 local records together. Circles show points, including the 63 reported minima fitted at their thresholds. Downward triangles mark upper limits and squares mark intervals. The whole-Earth integral includes the thinner deposit beyond this outline. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map recipe and contour support](results/wrapped-angular-covariance/deposit.json)
+The 1 cm contour contains 160 of 168 accepted observations. The proximal panel extends 15 km in each direction from the vent and shows the full Santorini caldera, Therasia and the Kameni islands. Circles show points, including the 63 reported minima fitted at their thresholds. Downward triangles mark upper limits and squares mark intervals. The whole-Earth integral includes the thinner deposit beyond this outline. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map recipe and contour support](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
