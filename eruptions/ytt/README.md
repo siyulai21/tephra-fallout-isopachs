@@ -16,7 +16,7 @@ The second review retains 109 observations from 257 reviewed site, sample and co
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **1,619** | 1,081–2,511 | 1,187–6,647 | 1.629 | 90.5% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **1,703** | 1,150–2,531 | 1,249–3,364 | 1.619 | 90.5% |
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
@@ -24,18 +24,18 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 ![Youngest Toba Tuff eruption (YTT). Solid median isopachs for 73.88 ± 0.32 ka at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 98 of 109 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The 1 cm outer isopach encloses 98 of 109 modeled records. At the 1 cm minimum, coverage is below the 90% target. The 256 cm innermost level encloses the vent and 1 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |
 |---|---:|
-| Whole-Earth integration | 1,619 |
-| Multi-segment exponential | 1,507 |
-| Power law | 2,218 |
-| Weibull | 1,550 |
+| Whole-Earth integration | 1,703 |
+| Multi-segment exponential | 1,585 |
+| Power law | 2,331 |
+| Weibull | 1,647 |
 
-The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three continuations use 18 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 983 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
 ![Youngest Toba Tuff eruption (YTT). Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 

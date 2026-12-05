@@ -12,6 +12,7 @@ from src.empirical_isopach.thickness_area.estimates import FAMILIES
 ROOT = Path(__file__).resolve().parents[2]
 SUMMARY = ROOT / "comparisons/principal-volumes.csv"
 CASE_INDEX = ROOT / "eruptions/README.md"
+ATLAS = ROOT / "comparisons/wrapped-angular-covariance/three-scale-atlas.pdf"
 
 
 def result_home(record):
@@ -43,6 +44,11 @@ def catalogue_row(record):
         "map_numerics_passed": deposit["integration_passed"] and deposit["thickness_band"]["passed"],
         "draw_numerics_passed": report["draw_checks_passed"],
         "all_geographic_folds_passed": validation["all_folds_passed"],
+        "outer_contour_cm": deposit["outer_contour"]["level_cm"],
+        "outer_records_inside": deposit["outer_contour"]["inside"],
+        "outer_target_met": deposit["outer_contour"]["target_met"],
+        "innermost_contour_cm": deposit["inner_contour"]["level_cm"],
+        "inner_records_in_vent_footprint": deposit["inner_contour"]["inside"],
     }
 
 
@@ -52,8 +58,9 @@ def catalogue_page(records, rows):
 
     lines = [
         "# Eruption catalogue", "",
-        "Each case links the accepted observations and field audit, wrapped isopachs at three scales, "
+        "Each case links the accepted observations and field audit, all-site wrapped isopachs at three scales, "
         "geographic holdouts and four bulk-volume calculations. "
+        "[Three-scale isopach atlas](../comparisons/wrapped-angular-covariance/three-scale-atlas.pdf) · "
         "[Download the full volume catalogue](../comparisons/principal-volumes.csv) · "
         "[Accepted input tables](../data/eruptions/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)", "",
         "| Eruption | Age | Observations | Observation maps | Whole-Earth median map (km³) | "
@@ -76,6 +83,36 @@ def catalogue_page(records, rows):
     return "\n".join(lines) + "\n"
 
 
+def write_atlas(records):
+    from matplotlib import pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+
+    title = "All-site wrapped angular covariance isopach atlas"
+    with PdfPages(ATLAS, metadata={"Title": title, "CreationDate": None, "ModDate": None}) as pdf:
+        for record in records:
+            folder = result_home(record)
+            receipt = json.loads((folder / "deposit.json").read_text())
+            outer, inner = receipt["outer_contour"], receipt["inner_contour"]
+            caption = f"{outer['level_cm']:g} cm outer level covers {outer['inside']} of {outer['accepted_rows']} modeled records"
+            if not outer["target_met"]:
+                caption += " below the 90% target"
+            if inner["level_cm"] is not None:
+                caption += f"  ·  {inner['level_cm']:g} cm inner level contains the vent and {inner['inside']} modeled records"
+            raster = plt.imread(folder / "deposit.png")
+            height, width = raster.shape[:2]
+            page_height = height / 170 + 0.30
+            margin = 0.30 / page_height
+            fig = plt.figure(figsize=(width / 170, page_height))
+            try:
+                ax = fig.add_axes((0, margin, 1, 1 - margin))
+                ax.imshow(raster, interpolation="none")
+                ax.set_axis_off()
+                fig.text(0.075, margin * 0.62, caption, fontsize=8, color="#203d47", va="center")
+                pdf.savefig(fig)
+            finally:
+                plt.close(fig)
+
+
 def write_tables():
     all_rows = []
     records = sorted(datasets(), key=lambda r: r["slug"])
@@ -85,6 +122,7 @@ def write_tables():
         pd.DataFrame([row]).to_csv(result_home(record).parent / "principal-volumes.csv", index=False)
     pd.DataFrame(all_rows).to_csv(SUMMARY, index=False)
     CASE_INDEX.write_text(catalogue_page(records, all_rows), encoding="utf-8")
+    write_atlas(records)
 
 
 if __name__ == "__main__":

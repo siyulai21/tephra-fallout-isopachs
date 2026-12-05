@@ -15,11 +15,13 @@ from ...core.geometry import survey_bounds
 from ...contour_support import audit_contours
 from ...visualization.deposit import render_deposit
 from ...core.archive import load_inventory, positions
-from .fitting import fit, source_for, SourceBeds, regional_source
+from .fitting import fit
 from .integrate import integrate, joint_volumes
 from .geometry import DEFAULT_CONTINUATION
 from .packet import FAMILY, protocol, write
 from .validation import partitions, ContourView
+
+OBSERVATION_MODEL = "all-site"
 
 
 def digest(path):
@@ -114,9 +116,6 @@ def archive_predictions(path, archives, data, meta, deposit, posterior):
         if len(pts):
             log_limit = np.log(list(limits.values()))
             probability = posterior.distribution(pts, True).cdf(log_limit)
-            near = deposit.local(pts)
-            if near.any():
-                probability[near] = SourceBeds(deposit, pts[near]).cdf(log_limit[near])
         else:
             probability = np.array([])
         result["scenarios"][scenario["id"]] = dict(
@@ -127,9 +126,9 @@ def archive_predictions(path, archives, data, meta, deposit, posterior):
     return result
 
 
-def sensitivity(data, meta, source, continuation=DEFAULT_CONTINUATION):
+def sensitivity(data, meta, continuation=DEFAULT_CONTINUATION):
     """Change only the angular spectrum while retaining the same marginal variance and derivative."""
-    _, _, predict, diag = fit(data, meta["vent_lonlat"][1], source, covariance="three-harmonic", continuation=continuation)
+    _, _, predict, diag = fit(data, meta["vent_lonlat"][1], covariance="three-harmonic", continuation=continuation)
     return dict(
         covariance="three-harmonic",
         check=numerical_checks(diag),
@@ -176,7 +175,6 @@ def assemble(
     data,
     meta,
     name,
-    source,
     diagnostics,
     folds,
     volume,
@@ -196,7 +194,7 @@ def assemble(
         dataset=name,
         input_sha256=meta["input_sha256"],
         vent_lonlat=meta["vent_lonlat"],
-        source_area=source,
+        observation_model=OBSERVATION_MODEL,
         observations=dict(
             sites=len(data.xy),
             measured=int((~data.censored & ~data.reported_minimum).sum()),
@@ -208,7 +206,7 @@ def assemble(
         regional_numerics=checks,
         prior_sensitivity=prior,
         validation=summarise_folds(events, folds),
-        independent_draw_integration="Positive annular Earth quadrature plus independent angular integration of the local Gaussian excess",
+        independent_draw_integration="Positive annular quadrature over physical Earth",
         conditional_interval95_km3=[joint["quantiles_km3"][0], joint["quantiles_km3"][-1]],
         joint_volume_refinement=joint["refinement"],
         draw_checks_passed=bool(checks["passed"] and volume["passed"] and joint["passed"]),
@@ -230,22 +228,19 @@ def assemble(
     return report, receipt
 
 
-def wrapped_dataset(path, output, name=None, resume=False, archives=None, source_geometry=None,
+def wrapped_dataset(path, output, name=None, resume=False, archives=None,
                    continuation=DEFAULT_CONTINUATION):
     folder = Path(output)
     folder.mkdir(parents=True, exist_ok=True)
     with publication_lock(folder):
-        return _run_locked(path, folder, name, resume, archives, source_geometry, continuation)
+        return _run_locked(path, folder, name, resume, archives, continuation)
 
 
-def _run_locked(path, folder, name, resume, archives, source_geometry, continuation):
-    from ...thickness_area.estimates import publish_estimates, verified_estimates, write_estimates
+def _run_locked(path, folder, name, resume, archives, continuation):
+    from ...thickness_area.estimates import publish_estimates, replace_estimates, verified_estimates, write_estimates
 
     path = model_input(path, folder)
     data, meta = audited_data(path)
-    from ...thickness_area.source_geometry import prepare
-    source = prepare(source_geometry, meta, data) if source_geometry else source_for(meta, data)
-    source = regional_source(source, continuation)
     _, inventory_path = load_inventory(path, archives)
     from ...core.catalog import dataset_record
 
@@ -256,7 +251,7 @@ def _run_locked(path, folder, name, resume, archives, source_geometry, continuat
         engine_sha256=engine_sha256(),
         input_sha256=meta["input_sha256"],
         name=name,
-        source=source,
+        observation_model=OBSERVATION_MODEL,
         inventory_sha256=digest(inventory_path) if inventory_path else None,
     )
     if continuation != "original":
@@ -268,22 +263,21 @@ def _run_locked(path, folder, name, resume, archives, source_geometry, continuat
         return json.loads((folder / "report.json").read_text())
     with TemporaryDirectory(dir=folder, prefix=".wrapped-fit-") as tmp:
         stage = Path(tmp)
-        report = _calculate(path, stage, name, archives, data, meta, source, continuation)
+        report = _calculate(path, stage, name, archives, data, meta, continuation)
         write_manifest(stage, identity)
         volumes = stage / "volume-methods"
         volumes.mkdir()
         write_estimates(stage, volumes, data, meta)
         (folder / "volume-methods").mkdir(exist_ok=True)
-        for p in sorted(volumes.iterdir(), key=lambda item: item.name == "volume-methods.json"):
-            os.replace(p, folder / "volume-methods" / p.name)
+        replace_estimates(volumes, folder / "volume-methods")
         for name in (*RELEASE_FILES, "artifacts.json"):
             os.replace(stage / name, folder / name)
     return report
 
 
-def _calculate(path, folder, name, archives, data, meta, source, continuation):
+def _calculate(path, folder, name, archives, data, meta, continuation):
     lat = meta["vent_lonlat"][1]
-    deposit, posterior, rows, diag = fit(data, lat, source, continuation=continuation)
+    deposit, posterior, rows, diag = fit(data, lat, continuation=continuation)
     write(folder / "posterior.npz", deposit, meta)
     pd.DataFrame(rows).to_csv(folder / "measured-sites.csv.gz", index=False)
     archive = archive_predictions(path, archives, data, meta, deposit, posterior)
@@ -296,7 +290,7 @@ def _calculate(path, folder, name, archives, data, meta, source, continuation):
         for k, train, test in partitions(data, meta, path, design):
             if train is None or not len(train.xy) or not len(test.xy):
                 continue
-            deleted, _, pred, detail = fit(train, lat, source, target=test, refined_source=False, continuation=continuation)
+            deleted, _, pred, detail = fit(train, lat, target=test, continuation=continuation)
             folds[f"{design}-{k}"] = dict(
                 train=train.row_ids.tolist(), test=test.row_ids.tolist(), fit=detail
             )
@@ -310,8 +304,8 @@ def _calculate(path, folder, name, archives, data, meta, source, continuation):
     (folder / "support.json.gz").write_bytes(
         gzip.compress((json.dumps(support, allow_nan=False) + "\n").encode(), mtime=0)
     )
-    prior = sensitivity(data, meta, source, continuation)
-    report, _ = assemble(folder, data, meta, name, deposit.source, diag, folds, volume, prior, archive)
+    prior = sensitivity(data, meta, continuation)
+    report, _ = assemble(folder, data, meta, name, diag, folds, volume, prior, archive)
     return report
 
 

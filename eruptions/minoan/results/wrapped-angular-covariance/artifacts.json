@@ -1,61 +1,26 @@
 {
   "identity": {
     "protocol": "wrapped-angular-dilution-v3",
-    "engine_sha256": "3c4a9381f6f81056c8a0c2d73ebfad00d2f162f4ef5fad864823945e8ee02132",
+    "engine_sha256": "71397d82c99ed0e6de4766097745cf63617071fd3bca8d798c04aa1f9db056d2",
     "input_sha256": "3100861f8169922f7de997f1a235c9fc76dcda0a4ade3a1d39daf0bdfe98e41c",
     "name": "Minoan",
-    "source": {
-      "area_km2": 54.97787143782138,
-      "centroid_km": [
-        0.0,
-        0.0
-      ],
-      "covariance_km2": [
-        [
-          4.65625,
-          0.0
-        ],
-        [
-          0.0,
-          4.65625
-        ]
-      ],
-      "diameters_km": [
-        10.0,
-        7.0
-      ],
-      "record": "0102-04",
-      "place": "Santorini",
-      "age": "3.6 ka",
-      "deposit": "Minoan Ignimbrite",
-      "source_sha256": "39e9a4da5f274f9ec1205db3fcfedd2bcf3a8381670094cecbdafe0117758ec2",
-      "source": "Geyer, Mart\u00ed and Pedrazzi, CCDB 4.0, doi:10.5281/zenodo.10636011",
-      "scope": "Reported dimensions with unresolved azimuth, centered at the registered source.",
-      "slug": "minoan",
-      "vent_lonlat": [
-        25.396,
-        36.404
-      ],
-      "input_sha256": "3100861f8169922f7de997f1a235c9fc76dcda0a4ade3a1d39daf0bdfe98e41c",
-      "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
-      "parent_geometry_sha256": "9ad67642be773953d45837976738755ee4559af44d250c10a8c5e567f1e00a10"
-    },
+    "observation_model": "all-site",
     "inventory_sha256": "e377f2f6c9228bd322831382dc29f0fd467bd23438ed0c39b3f654c72bc68fb7",
     "continuation": "crosswind-polar"
   },
   "artifacts_sha256": {
-    "posterior.npz": "1cd226757732b2a0b8689eccaca8c5539d0ab864aa4d470f25b71398b9d834c0",
-    "measured-sites.csv.gz": "fc0dcda54e0a687338eccf6bef3d479c562b975a498562be9b971794c0e98cd5",
-    "heldout.csv.gz": "979c6e97cd97f29b94f03e58edf77401d17a38cf1bb9a4d7d66c5b6c155e199e",
-    "support.json.gz": "f984945b8f6b3c63af1cbe9da1f3ea93472abd6c73f00e80d52985394f5256ad",
-    "archive-probes.json": "500d53e643b7de96b723c2c9fa46f3eee64ff1a7ec49097950cf7c2829a75fc3",
-    "earth-integrals.json": "a8a168e320bbd5d9d49f0840203d0a833587f9bc9ed670b177f1eb93d51a2ddc",
-    "partitions.json": "5d18feb4ee4c4ae4bf9e2f3108aec8ec8ebb1c3749bf77e5472fb8dd0f108cc1",
-    "report.json": "e774bc25190251e455b77835dd80c1e3e958fc701b16148682eb94e17393a9a2",
-    "deposit.json": "f388b946d6b7b937f0f4cc615b53ac5a4b6e62b46dbbb4ee5094a80c7ff1428b",
-    "deposit.png": "360831d22977f446b5ee9e957d17a8f8bbe52ae1352527c5bee4c9d6946f7de5",
-    "median-grid.npz": "debf3b110d62a7acf2a6ef6644df15613532d22c0623f46afb44aae919ab0d9f",
-    "thickness-area.csv": "cba26c82749c5730abad39101244bf8f633369839b148179836ced2b35dc01fb",
-    "README.md": "dd8dce50359d204522ca45b85924b7a0c4840e59c64af9dbb3e3ba78d6e03cfb"
+    "posterior.npz": "9274668ad8f21db4c1ec1ab05f9deb0bf6db604145ed9ccd6cacd0a9141674b1",
+    "measured-sites.csv.gz": "c0468bdf4e0e6ea979b37053951d3d83799c378a9957ec73ed557b93fc9de52d",
+    "heldout.csv.gz": "f041e52f93cc852ffd1e3a2d8c4055779791cc095f19d81c5da4fc6e86683086",
+    "support.json.gz": "25cc9a8409a34c5a7d5edbb9b079ae77add059c6c3d5a98e0bc3bed26298ee40",
+    "archive-probes.json": "544192714ff3499db01280ad3d019d6a97cd673ef844eab632e10e260df8204b",
+    "earth-integrals.json": "87dfba60dfd6de63893d4acb82238bc42b18ba1e2029618213ea19ecb4788cc9",
+    "partitions.json": "54cf4815cf9c662c1573ce936b79fab70b0dbbe9f7296d7dff67732e711f19c6",
+    "report.json": "33fd5651ef6b2be675d0c59b7299591b5cc9d6581b259973f6654f8b0ab0bfa8",
+    "deposit.json": "4016df9a61ca704d9dfb81ee07811405d88dcf72458f3e795137fdd36dd0da14",
+    "deposit.png": "745ee3572eb36545d0b8d3245b05a55a2651db6e4113d44390fdb723946f70af",
+    "median-grid.npz": "7181935e12ab208978c5a83589620145d7c2ff28c3817aa563ed00fc2ac63749",
+    "thickness-area.csv": "271eea08d832f4876bd812902e36eb2bc6d3d7224f91af2a2229e7abd687fb69",
+    "README.md": "b5e74526098bd662b12f941f9094a6fb410428aae36665b9636eba8546417645"
   }
 }

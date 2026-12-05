@@ -16,7 +16,7 @@ The P14 survey combines outcrop, excavation and core records. Five incomplete se
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **7.21** | 5.06–11.1 | 5.39–42.3 | 0.962 | 100.0% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **7.21** | 5.06–11.1 | 5.29–44.1 | 0.962 | 100.0% |
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
@@ -24,7 +24,7 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 ![Sakurajima Satsuma eruption. Solid median isopachs for 12.8 cal ka BP at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 2 cm outline enclosing 56 of 57 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The 8 cm outer isopach encloses 52 of 57 modeled records. The 32 cm innermost level encloses the vent and 10 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -35,7 +35,7 @@ The full-deposit panel shows the 2 cm outline enclosing 56 of 57 accepted record
 | Power law | 699 |
 | Weibull | 4.93 |
 
-The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three continuations use 9 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 696 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
 ![Sakurajima Satsuma eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 

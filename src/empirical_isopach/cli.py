@@ -15,7 +15,6 @@ def fit_arguments(parser):
     parser.add_argument("--name", help="Report and figure title")
     parser.add_argument("--resume", action="store_true", help="Reuse a verified matching fit and volume receipt")
     parser.add_argument("--archives", type=Path, help="Audited archive inventory for conditional predictions")
-    parser.add_argument("--source-geometry", type=Path, help="Phase-specific WGS84 source-evidence GeoJSON")
     parser.add_argument("--geometry", choices=(FAMILY,), help=argparse.SUPPRESS)
     parser.add_argument("--transport", "--wrapped-continuation", choices=(DEFAULT_CONTINUATION, TWO_REACH),
                         default=DEFAULT_CONTINUATION, help="Regional transport continuation")
@@ -41,7 +40,7 @@ def main(argv=None):
         output = args.output / FAMILY if args.command == "compare" else args.output
         wrapped_dataset(
             resolve_dataset(args.csv), output, name=args.name, resume=args.resume,
-            archives=args.archives, source_geometry=args.source_geometry, continuation=args.transport,
+            archives=args.archives, continuation=args.transport,
         )
     elif args.command == "volumes":
         from .thickness_area.estimates import calculate
@@ -50,7 +49,7 @@ def main(argv=None):
         rows = calculate(resolve_dataset(args.csv), args.fit, output)
         print(rows.loc[rows.principal, ["method", "volume_km3", "screen"]].to_string(index=False))
     elif args.command == "methods":
-        print(f"{FAMILY}  ·  Wrapped angular covariance with all-bearing continuation")
+        print(f"{FAMILY}  ·  All-site wrapped angular covariance with all-bearing continuation")
     else:
         parser.print_help()
 

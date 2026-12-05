@@ -17,10 +17,11 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentat
             1, 2, figsize=(10, 4.6), gridspec_kw={"width_ratios": [1.24, 1]}, layout="constrained"
         )
         title = presentation["title"] if presentation else name
-        subtitle = case_subtitle(presentation) if presentation else "Regional thickness and isopach area"
+        subtitle = case_subtitle(presentation) if presentation else "Median thickness and isopach area"
         fig.suptitle(f"{title}\n{subtitle}", fontsize=13, linespacing=1.35)
         finite = ranks[ranks.sqrt_area_km > 0]
         band = ranks[ranks[screen]] if screen else ranks.iloc[:0]
+        valid = (profile.direct_area_km2 > 0) & (profile.thickness_cm > 0)
         for ax in (local, global_):
             ax.set_yscale("log")
             ax.set_xlabel("Square root of area (km)")
@@ -37,24 +38,8 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentat
             )
             if len(band):
                 ax.scatter(band.sqrt_area_km, band.thickness_cm, s=16, color="#253947", zorder=5)
-            for column, color, style in (
-                ("direct_area_km2", "#1b3b4d", "-"),
-                ("regional_area_km2", "#9a9255", ":"),
-            ):
-                if column == "regional_area_km2" and np.allclose(
-                    profile.direct_area_km2, profile.regional_area_km2
-                ):
-                    continue
-                area = profile[column].to_numpy()
-                valid = (area > 0) & (profile.thickness_cm > 0)
-                ax.plot(
-                    np.sqrt(area[valid]),
-                    profile.thickness_cm[valid],
-                    color=color,
-                    ls=style,
-                    lw=1.25,
-                    zorder=1,
-                )
+            ax.plot(np.sqrt(profile.direct_area_km2[valid]), profile.thickness_cm[valid],
+                    color="#1b3b4d", lw=1.25, zorder=1)
         local.set_ylabel("Deposit thickness (cm)")
         local.set_title("Contour selection")
         global_.set_title("Continuation to the area of Earth")
@@ -94,7 +79,7 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentat
                 [], [], color="#1b3b4d", lw=1.25, label=f"Direct map  {volume_label(totals.iloc[0])} km³"
             ),
             Line2D(
-                [], [], marker="o", ls="", color="#253947", markersize=4, label="Selected regional contour"
+                [], [], marker="o", ls="", color="#253947", markersize=4, label="Selected contour"
             ),
             Line2D(
                 [],
@@ -104,11 +89,9 @@ def plate(name, ranks, screen, curves, stop, profile, totals, path, *, presentat
                 color="#929ca5",
                 mfc="none",
                 markersize=4,
-                label="Other regional contour",
+                label="Other contour",
             ),
         ]
-        if not np.allclose(profile.direct_area_km2, profile.regional_area_km2):
-            handles.append(Line2D([], [], color="#9a9255", ls=":", lw=1, label="Regional map alone"))
         global_.legend(handles=handles, fontsize=7.5, frameon=False, loc="upper right")
         fig.savefig(path, dpi=150, metadata={"Title": title, "Description": subtitle})
         plt.close(fig)

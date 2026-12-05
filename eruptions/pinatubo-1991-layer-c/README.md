@@ -16,7 +16,7 @@ This case follows the climactic Layer C fall, from measured sections in Luzon to
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **5.42** | 4.32–6.94 | 4.49–8.39 | 0.968 | 94.9% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **5.42** | 4.32–6.94 | 4.52–8.41 | 0.968 | 94.9% |
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
@@ -24,7 +24,7 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 ![Mount Pinatubo climactic eruption. Solid median isopachs for 15 June 1991 CE at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The full-deposit panel shows the 1 cm outline enclosing 207 of 235 accepted records. Circles show point thicknesses, downward triangles show upper limits, and squares show ranges. The whole-Earth volume includes the thinner field outside the plotted isopachs. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The 1 cm outer isopach encloses 207 of 235 modeled records. At the 1 cm minimum, coverage is below the 90% target. The 8 cm innermost level encloses the vent and 78 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -35,7 +35,7 @@ The full-deposit panel shows the 1 cm outline enclosing 207 of 235 accepted reco
 | Power law | 40.4 |
 | Weibull | 5.08 |
 
-The alternatives use the shared contour band with majority survey coverage. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three continuations use 23 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 35.8 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
 ![Mount Pinatubo climactic eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 

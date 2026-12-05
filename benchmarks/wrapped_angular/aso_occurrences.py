@@ -10,10 +10,10 @@ import pandas as pd
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import resolve_dataset
-from src.empirical_isopach.models.wrapped_angular.fitting import fit, source_for
+from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate
 from src.empirical_isopach.models.wrapped_angular.packet import read
-from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
+from src.empirical_isopach.models.wrapped_angular.report import OBSERVATION_MODEL, numerical_checks
 
 AUDIT = Path("data/audits/Aso-4/occurrence-review")
 CASE = Path("eruptions/aso-4/results/wrapped-angular-covariance")
@@ -81,18 +81,17 @@ def evaluate(scenario, packet):
         totals = json.loads((packet / "earth-integrals.json").read_text())
         report = json.loads((packet / "report.json").read_text())
         assert report["input_sha256"] == meta["input_sha256"]
+        assert report["observation_model"] == OBSERVATION_MODEL
         checks = report["draw_checks_passed"]
     else:
-        source = source_for(meta, data)
-        if source is None:
-            raise ValueError("Registered Aso source geometry is missing")
-        post, _, _, diagnostics = fit(train, lat, source)
+        post, _, _, diagnostics = fit(train, lat)
         totals = integrate(post, train.xy, lat)
         checks = numerical_checks(diagnostics)["passed"]
     sites = pd.read_csv(AUDIT / "localities.csv").set_index("id").loc[list(PROBES)]
     xy = np.column_stack(make_laea_transform(lon, lat)[0].transform(sites.longitude, sites.latitude))
     predictions = np.exp(post.quantiles(xy, (.5,)))[0]
-    return dict(scenario=scenario, input_sha256=meta["input_sha256"], observations=len(train.xy),
+    return dict(scenario=scenario, observation_model=OBSERVATION_MODEL,
+                input_sha256=meta["input_sha256"], observations=len(train.xy),
                 map_volumes_km3=totals["volumes_km3"], numerical_checks_passed=bool(checks),
                 integration_passed=bool(totals["passed"]),
                 median_cm_at_sites=dict(zip(PROBES, predictions.tolist(), strict=True)))
@@ -106,6 +105,7 @@ def verify():
     for name in SCENARIOS:
         record = json.loads((OUTPUT / f"{name}.json").read_text())
         assert record["scenario"] == name and record["input_sha256"] == meta["input_sha256"]
+        assert record["observation_model"] == OBSERVATION_MODEL
         assert record["observations"] == len(training(data, ids, name).xy)
         assert np.all(np.isfinite(list(record["median_cm_at_sites"].values())))
     principal = json.loads((OUTPUT / "principal.json").read_text())

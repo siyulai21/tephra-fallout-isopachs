@@ -1,8 +1,8 @@
 # Tephra fallout reconstruction
 
-Fit isopachs to measured and bounded ash thicknesses and estimate bulk airborne fallout with wrapped angular covariance. Each eruption page links its accepted data and field audit and shows proximal, intermediate and full-deposit isopachs over shaded terrain.
+Fit isopachs to measured and bounded ash thicknesses and estimate bulk airborne fallout with wrapped angular covariance. Near-vent and distal observations condition the same thickness field. Each eruption page links its accepted data and field audit and shows proximal, intermediate and full-deposit isopachs over shaded terrain.
 
-[Explore the 13 eruptions](eruptions/README.md) · [Download all volumes and validation scores](comparisons/principal-volumes.csv) · [Submit eruption observations](docs/NEW_ERUPTION.md)
+[Explore the 13 eruptions](eruptions/README.md) · [Three-scale isopach atlas](comparisons/wrapped-angular-covariance/three-scale-atlas.pdf) · [Download all volumes and validation scores](comparisons/principal-volumes.csv) · [Submit eruption observations](docs/NEW_ERUPTION.md)
 
 The principal volume integrates the median-thickness field over Earth. Each case also plots thickness against the square root of contour area and reports multi-segment exponential, power-law and Weibull continuations on the accepted band. The geographic holdouts and contour audit show where the data constrain the fit. [Model and evidence](docs/methods/wrapped-angular-covariance.md) · [Read the maps and volumes](docs/OUTPUTS.md) · [Validation results](comparisons/README.md)
 

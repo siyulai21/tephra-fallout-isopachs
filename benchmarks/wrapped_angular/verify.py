@@ -12,11 +12,11 @@ from benchmarks.wrapped_angular.volume_replay import verify_volumes
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.fitting import map_observation_policy
-from src.empirical_isopach.models.wrapped_angular.fitting import regional_source, source_for, source_mask
 from src.empirical_isopach.models.wrapped_angular.geometry import DEFAULT_CONTINUATION, Continuation
 from src.empirical_isopach.models.wrapped_angular.packet import protocol
-from src.empirical_isopach.models.wrapped_angular.report import digest, summarise_folds, verified_release
+from src.empirical_isopach.models.wrapped_angular.report import OBSERVATION_MODEL, digest, summarise_folds, verified_release
 from src.empirical_isopach.models.wrapped_angular.validation import partitions
+from src.empirical_isopach.visualization.contour_limits import inner_contour, outer_contour
 from src.empirical_isopach.visualization.deposit_field import open_field, read_grid
 from src.empirical_isopach.visualization.deposit_maps import regular_axes
 from src.empirical_isopach.visualization.deposit_integrals import within_cells
@@ -38,6 +38,12 @@ def verify_map(folder, data, meta, sources):
         f"# {presentation['title']} · Wrapped angular covariance\n\n{case_summary(presentation)}\n"
     )
     field = read_grid(folder / "median-grid.npz")
+    outer = outer_contour(field, data)
+    inner = inner_contour(field, data, outer)
+    for key in ("level_cm", "target_fraction", "inside", "accepted_rows", "target_met", "minimum_enclosed"):
+        assert receipt["outer_contour"][key] == outer[key]
+    assert outer["target_fraction"] == 0.9 and outer["level_cm"] >= 1.0
+    assert receipt["inner_contour"] == inner
     rows = pd.read_csv(folder / "thickness-area.csv")
     volume, area = within_cells(field, rows.thickness_cm)
     np.testing.assert_allclose(volume, receipt["median_map_volume_km3"], rtol=2e-10)
@@ -63,7 +69,12 @@ def verify_map(folder, data, meta, sources):
             assert digest(ASSETS / dem["file"]) == dem["sha256"]
         else:
             assert dem["arcseconds"] == 120 and digest(ASSETS / "source.json") == dem["inventory_sha256"]
-        levels = np.log10(views[scale]["visible_levels_cm"])
+        visible = np.asarray(views[scale]["visible_levels_cm"])
+        if inner["level_cm"] is None:
+            assert not len(visible)
+        else:
+            assert np.all((outer["level_cm"] <= visible) & (visible <= inner["level_cm"]))
+        levels = np.log10(visible)
         x, y = regular_axes(bounds, 650 if scale == "full" else 520)
         z = field.on_grid(x, y)
         assert np.all((np.nanmin(z) < levels) & (levels < np.nanmax(z)))
@@ -96,19 +107,19 @@ def verify_native(record):
     assert identity["protocol"] == report["protocol"] == protocol(DEFAULT_CONTINUATION)
     assert identity["input_sha256"] == report["input_sha256"] == meta["input_sha256"]
     assert identity["engine_sha256"] == report["engine_sha256"]
+    assert identity["observation_model"] == report["observation_model"] == OBSERVATION_MODEL
     view, sources = open_field(folder, meta)
     field = view.deposit
     cfg = field.regional.continuation
-    source = regional_source(source_for(meta, data), DEFAULT_CONTINUATION)
-    near = source_mask(data.xy, source)
-    np.testing.assert_array_equal(np.sort(report["fit"]["source_rows"]), np.sort(data.row_ids[near]))
-    expected = Continuation.from_training(DEFAULT_CONTINUATION, data.xy, field.regional.axis, data.xy[~near])
+    assert report["fit"]["training_rows"] == data.row_ids.tolist()
+    expected = Continuation.from_training(DEFAULT_CONTINUATION, data.xy, field.regional.axis, data.xy)
     assert cfg.mode == expected.mode
     np.testing.assert_allclose(cfg.inner_radius_km, expected.inner_radius_km, rtol=1e-8)
     np.testing.assert_allclose(cfg.upwind_variance, expected.upwind_variance, atol=1e-8)
-    assert field.source == report["source_area"]
+    assert field.source is None and field.params is None
     sites = pd.read_csv(folder / "measured-sites.csv.gz").set_index("row_id").loc[data.row_ids]
-    sample = np.unique(np.r_[np.flatnonzero(near), np.linspace(0, len(data.xy) - 1, 11, dtype=int)])
+    nearest = np.argsort(np.linalg.norm(data.xy, axis=1))[:6]
+    sample = np.unique(np.r_[nearest, np.linspace(0, len(data.xy) - 1, 11, dtype=int)])
     np.testing.assert_allclose(
         np.exp(field.quantiles(data.xy[sample], (0.5,))[0]), sites.primary_median_cm.iloc[sample],
         rtol=5e-6,
@@ -123,6 +134,7 @@ def verify_native(record):
             key = f"{design}-{k}"
             assert folds[key]["train"] == train.row_ids.tolist()
             assert folds[key]["test"] == test.row_ids.tolist()
+            assert folds[key]["fit"]["training_rows"] == train.row_ids.tolist()
             rows = events[(events.design == design) & (events.fold == k)].set_index("row_id")
             assert set(rows.index) == set(test.row_ids)
             np.testing.assert_array_equal(

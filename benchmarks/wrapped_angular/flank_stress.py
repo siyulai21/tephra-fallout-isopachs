@@ -11,7 +11,7 @@ import pandas as pd
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.models.wrapped_angular import geometry
-from src.empirical_isopach.models.wrapped_angular.fitting import fit, source_for
+from src.empirical_isopach.models.wrapped_angular.fitting import fit_historical as fit, source_for
 from src.empirical_isopach.models.wrapped_angular.validation import partitions
 from .flank import HERE, LANDMARKS, RELEASED, STUDY_INPUT
 

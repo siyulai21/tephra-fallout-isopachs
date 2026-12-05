@@ -58,8 +58,10 @@ def render_deposit(folder, data, meta, name):
     field, band = checked_band(view, data, latitude)
     levels = doubling_levels(10.**max(field.log10_cm.max(), data.log_value.max() / np.log(10.)))
     border = outer_contour(field, data)
+    inner = inner_contour(field, data, border)
     bounds, _, rim = frames(field, data, border["level_cm"])
-    near = near_frame([field], data)
+    near = max(near_frame([field], data, limits=[(border["level_cm"], inner["level_cm"])]),
+               meta.get("presentation", {}).get("proximal_min_half_width_km", 0))
     volume, area, coarse_area, checks = describe_surface(
         field, levels, median_trials(band), bounds, border["level_cm"]
     )
@@ -68,7 +70,7 @@ def render_deposit(folder, data, meta, name):
     receipt = dict(
         protocol="median-thickness-deposit-v2", family=FAMILY, eruption=name, domain="WGS84 whole Earth",
         input_sha256=meta["input_sha256"], sources_sha256=sources, median_map_volume_km3=volume,
-        thickness_band=band, outer_contour=border, inner_contour=inner_contour(border),
+        thickness_band=band, outer_contour=border, inner_contour=inner,
         posterior_checks_passed=report["draw_checks_passed"], full_bounds_km=bounds.tolist(),
         near_bounds_km=[-near, -near, near, near], reached_antipodal_rim=rim,
         levels_cm=levels.tolist(), **checks,
@@ -109,7 +111,8 @@ def publish_plate(folder, data, meta, name, receipt, *, field=None):
     half = receipt["near_bounds_km"][2]
     inner_cm = receipt["inner_contour"]["level_cm"]
     receipt["near_half_width_km"] = half
-    receipt["near_visible_levels_cm"] = visible_levels(field, half, near_levels(field, inner_cm))
+    outer_cm = receipt["outer_contour"]["level_cm"]
+    receipt["near_visible_levels_cm"] = visible_levels(field, half, near_levels(field, outer_cm, inner_cm))
     plate(folder / "deposit.png", field, data, meta, name, receipt)
     views = receipt["map_views"]
     receipt.update(full_sites=views["full"]["sites_in_frame"], near_sites=views["proximal"]["sites_in_frame"],
@@ -128,6 +131,17 @@ def deposit_page(name, receipt, report):
     validation = report["validation"].get("geographic")
     support = "[Complete contour support audit](support.json.gz)"
     outer = receipt["outer_contour"]
+    inner = receipt["inner_contour"]
+    if inner["level_cm"] is None:
+        contour_note = "The vent and a modeled observation share no contour within the map's thickness limits."
+    else:
+        contour_note = (
+            f"The {outer['level_cm']:g} cm outline encloses {outer['inside']} of "
+            f"{outer['accepted_rows']} accepted records. The {inner['level_cm']:g} cm innermost level "
+            f"encloses the vent and {inner['inside']} modeled records in the same footprint."
+        )
+        if not outer["target_met"]:
+            contour_note += " At the 1 cm minimum, coverage is below the 90% target."
     presentation = receipt.get("presentation")
     title = presentation["title"] if presentation else name
     lines = [f"# {title} · Wrapped angular covariance", ""]
@@ -142,9 +156,7 @@ def deposit_page(name, receipt, report):
         "",
         "Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. "
         "Downward triangles show upper limits, and squares show ranges. "
-        f"The {outer['level_cm']:g} cm outline encloses {outer['inside']} of "
-        f"{outer['accepted_rows']} accepted records. The volume integral includes thinner fallout beyond "
-        f"the plotted footprint. {support}",
+        f"{contour_note} The volume integral includes thinner fallout beyond the plotted footprint. {support}",
         "",
         "[Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · "
         "[Map integral and rendering record](deposit.json)",

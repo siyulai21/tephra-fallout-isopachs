@@ -1,51 +1,26 @@
 {
   "identity": {
     "protocol": "wrapped-angular-dilution-v3",
-    "engine_sha256": "fd672e61724c3f0b033191a6f31b1f80e6b0b0c1c91e1d42837275bfe89ee68a",
+    "engine_sha256": "71397d82c99ed0e6de4766097745cf63617071fd3bca8d798c04aa1f9db056d2",
     "input_sha256": "05995867ad4e2cc3478724eda7120afa776ad728e9a04e68c03ef7cc9456a293",
     "name": "Sakurajima Satsuma (P14)",
-    "source": {
-      "area_km2": null,
-      "centroid_km": [
-        0.0,
-        0.0
-      ],
-      "covariance_km2": [
-        [
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "scope": "No event-matched caldera input. Aira collapse predates the Satsuma P14 eruption.",
-      "slug": "sakurajima-satsuma",
-      "vent_lonlat": [
-        130.65666666666667,
-        31.592499999999998
-      ],
-      "input_sha256": "05995867ad4e2cc3478724eda7120afa776ad728e9a04e68c03ef7cc9456a293",
-      "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
-      "parent_geometry_sha256": "f438e532074efa51d3eaad1282fd54be9e43e98cdb21fb6774c45d3a080bccd8"
-    },
+    "observation_model": "all-site",
     "inventory_sha256": "20f1e5272559fe7183d96e7d6adefc413dd03508116953c1343d41861e9b230d",
     "continuation": "crosswind-polar"
   },
   "artifacts_sha256": {
-    "posterior.npz": "7649ac0b36bee48e331e40954749136d6a99379e0283627e6744fefe4bbca3a4",
-    "measured-sites.csv.gz": "28c473feac2f1349cd95cf2fc08c198be8c19f888d9688e835ef1ef5b37ec852",
-    "heldout.csv.gz": "2873f63f825020eba58b21e41e1fc2e6c01dc9d156bf636384184b900ad9abf4",
-    "support.json.gz": "2f405a894acc61d2e13584b8c043a2e81dae3325cdc544c7ad27a79882b9ddec",
-    "archive-probes.json": "31c4fe5aa4886cceb5783f00adb446be91532ffa7d9867213b8430b77bf0aace",
-    "earth-integrals.json": "cca67e650230a0244ff90989e94d30f71262a60e6c9681a268f473c7ae41d6c0",
-    "partitions.json": "d1d101faab21e766ad4a5369761783375904f511c998955900d7820422e2e32e",
-    "report.json": "098f644d62fb18fe55d3cde3f9c9a2d846ae49d226f2718082ad50aae52bc1a5",
-    "deposit.json": "12d696efd3d0bb24b8980b4053ae4b3cf0b7bec30d3308d1e0717d6e8e7f9d05",
-    "deposit.png": "d3fa1765e11c2e25ef12b38ffdd194ca85231f2908f7cb6cbc7fc1cf9388f5c3",
-    "median-grid.npz": "104c0f323aaf7be344cf7754d792522e38c30717bd39c3f740a582b1143c78e1",
-    "thickness-area.csv": "e9261feed56bb650fde3f170bfc7770cc454ce343ea6c2ba16ccef82c3a12329",
-    "README.md": "d0b29a9d655587226258a2c24f8782c5cbd9e0cceb889fb5db421a8974dcd4a2"
+    "posterior.npz": "ea9027d627487cf8a30dae0fa6d1dc3559445d44de4873185ddbb01be2b0f3f5",
+    "measured-sites.csv.gz": "f7f72795f2ef0719cb2b1e741e8fc69743afa6060073458d05bd5f254a9e337c",
+    "heldout.csv.gz": "ad710369452e254dc7f50db9d846c9ca8c053b549d7e40c694026684e51d15da",
+    "support.json.gz": "1b29834eec956a52a755d96066cb8fa950ea3ba9dc03de5f15051a5aebe3068d",
+    "archive-probes.json": "9eae66d258454b8da08b4565d1a6bb8fc4d10bd36860f5510e938205656a2b11",
+    "earth-integrals.json": "fea1a4ebfb053ace90fcb864e6e23f01ad64bd5eaec03406fee4d9d405e74d0c",
+    "partitions.json": "e93c9ed11b3fd823b7feb2ed32439eae078e577d12b660ccae887a7f21ad89fa",
+    "report.json": "2c6ec5c24d9ef0b5b7a994b649168c72cb718e9c255bfbe5ba2ee9256487a94e",
+    "deposit.json": "ac21a4ab15c2ecd1bda8d8e45caac49703370bca2bc3729636059efcd2e58bec",
+    "deposit.png": "14de3b85f428bd16b7c2d10b46822a1193403322337d233792269f8a1067062b",
+    "median-grid.npz": "fd2cb64bbdbd5cf86e1e5c859803f2fdbf5f16231a6062c6c0d6060ab61ad28e",
+    "thickness-area.csv": "bae9849ed2a7e8ec5baa35c9efc4011834076b655bd04432f6fdf0f656ecf41d",
+    "README.md": "246f39e0d3da31e3305f7e7a1e509b6880fb7330c85e329c76a248977a88f6ba"
   }
 }

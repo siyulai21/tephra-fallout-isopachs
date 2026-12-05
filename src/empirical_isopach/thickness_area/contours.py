@@ -1,4 +1,4 @@
-"""Regional isopach areas, enclosed column volumes and evidence for fitting each rank."""
+"""Isopach areas, enclosed column volumes and evidence for fitting each rank."""
 
 import contourpy
 import numpy as np
@@ -7,23 +7,6 @@ from scipy.special import roots_legendre
 from shapely.geometry import LineString, MultiPoint
 
 from ..visualization.deposit_field import PolarField
-
-
-def regional_grid(field, deposit):
-    """Remove only the source-local median-map increment on the published polar mesh."""
-    if deposit.source is None or deposit.source["area_km2"] is None:
-        return field
-    x = field.radii[:, None] * np.sin(field.angles) * field.axis
-    y = field.radii[:, None] * np.cos(field.angles) / field.axis
-    xy = np.column_stack((x.ravel(), y.ravel()))
-    local = np.flatnonzero(deposit.local(xy))
-    z = field.log10_cm.flatten()
-    for start in range(0, len(local), 96):
-        indices = local[start : start + 96]
-        z[indices] = deposit.regional.distribution(xy[indices]).quantile(0.5) / np.log(10.0)
-    if np.min(field.log10_cm.ravel() - z) < -2e-7:
-        raise ValueError("Local excess decreased the median thickness")
-    return PolarField(field.radii, z.reshape(field.log10_cm.shape), field.axis)
 
 
 def superlevels(field, levels, order=4):
@@ -68,7 +51,7 @@ def superlevels(field, levels, order=4):
 
 
 def perimeter_coverage(field, levels, survey):
-    """Length fraction of each complete contour inside the exterior-site hull in the equal-area chart."""
+    """Length fraction of each complete contour inside the survey hull in the equal-area chart."""
     hull = MultiPoint(survey).convex_hull
     angle = np.r_[field.angles, 2 * np.pi]
     closed = np.column_stack((field.log10_cm, field.log10_cm[:, 0]))
@@ -113,7 +96,7 @@ def rank_table(field, data):
                 thickness_cm=level,
                 area_km2=area[i],
                 sqrt_area_km=np.sqrt(area[i]),
-                enclosed_regional_km3=inside[i],
+                enclosed_km3=inside[i],
                 coarse_area_km2=area2[i],
                 coarse_enclosed_km3=inside2[i],
                 area_refinement=abs(area2[i] - area[i]) / area[i] if area[i] > 0 else np.nan,

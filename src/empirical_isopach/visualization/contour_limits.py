@@ -1,19 +1,22 @@
 """Data-enclosing isopachs and matched, contour-bearing near-vent windows."""
 import contourpy
 import numpy as np
+from shapely import covers, points
+from shapely.affinity import translate
+from shapely.geometry import Polygon
 
 
 def outer_contour(field, data):
-    """Select the thickest doubling level enclosing at least 95% of accepted rows."""
+    """Select the thickest doubling level enclosing at least 90% of accepted rows."""
     predicted = field.central(data.xy) if hasattr(field, "central") else field.at_xy(*data.xy.T)
     if not len(predicted) or not np.isfinite(predicted).all():
         raise ValueError("Every modeled observation must have a finite median on the map")
-    required = (95*len(predicted)+99)//100
+    required = (9 * len(predicted) + 9) // 10
     cutoff = np.sort(predicted)[-required]
     exponent = int(np.floor(cutoff/np.log10(2.) + 1e-12))
     chosen = 2.**max(0, exponent)
     inside = predicted >= np.log10(chosen)-1e-12
-    return dict(level_cm=chosen, target_fraction=.95, minimum_enclosed=required,
+    return dict(level_cm=chosen, target_fraction=.90, minimum_enclosed=required,
                 accepted_rows=len(inside), inside=int(inside.sum()), target_met=bool(inside.sum()>=required),
                 next_level_inside=int((predicted >= np.log10(2*chosen)-1e-12).sum()),
                 row_ids=data.row_ids.tolist(), mapped_log10_cm=predicted.tolist())
@@ -31,20 +34,54 @@ def local_half_width(data):
     return float(tick*np.ceil(width/tick))
 
 
-def inner_contour(outer):
-    predicted = np.array(outer["mapped_log10_cm"])
-    exponent = np.floor(predicted.max()/np.log10(2.)+1e-12)
-    level = float(2.**exponent)
-    inside = predicted>=np.log10(level)-1e-12
-    return dict(level_cm=level, inside=int(inside.sum()),
-                row_ids=np.asarray(outer["row_ids"])[inside].tolist(),
-                next_level_inside=int((predicted>=np.log10(level*2)-1e-12).sum()))
+def vent_component(contours, level):
+    """Find the filled pieces connected to radius zero across the periodic bearing seam."""
+    turn = 2 * np.pi
+    rings, offsets = contours.filled(np.log10(level) - 1e-12, np.inf)
+    polygons = []
+    for xy, cuts in zip(rings, offsets, strict=True):
+        outline, *holes = (xy[a:b] for a, b in zip(cuts[:-1], cuts[1:], strict=True))
+        polygons.append(Polygon(outline, holes))
+    connected = {i for i, p in enumerate(polygons) if p.bounds[1] == 0.0}
+    if not connected:
+        return []
+    west = [(i, p) for i, p in enumerate(polygons) if p.bounds[0] == 0.0]
+    east = [(i, translate(p, xoff=-turn)) for i, p in enumerate(polygons) if p.bounds[2] == turn]
+    seams = [{i, j} for i, p in west for j, q in east if p.intersects(q)]
+    while True:
+        joined = connected.union(*(pair for pair in seams if pair & connected))
+        if joined == connected:
+            return [polygons[i] for i in sorted(connected)]
+        connected = joined
 
 
-def near_levels(field,inner_cm):
-    # The supported upper limit can fall below the normal half-centimetre colour scale.
-    upper = int(np.rint(np.log2(inner_cm)))
-    lower = -1 if upper>=0 else upper-1
+def inner_contour(field, data, outer):
+    """Find the thickest doubling level sharing a connected vent and observation footprint."""
+    maximum = min(field.log10_cm[0, 0], max(outer["mapped_log10_cm"]))
+    top = int(np.floor(maximum / np.log10(2.) + 1e-12))
+    bottom = int(round(np.log2(outer["level_cm"])))
+    angles = np.r_[field.angles, 2 * np.pi]
+    z = np.column_stack((field.log10_cm, field.log10_cm[:, 0]))
+    contours = contourpy.contour_generator(x=angles, y=field.radii, z=z, fill_type="OuterOffset")
+    x, y = data.xy[:, 0] / field.axis, data.xy[:, 1] * field.axis
+    stations = points(np.arctan2(x, y) % (2 * np.pi), np.hypot(x, y))
+    primary = np.asarray(outer["mapped_log10_cm"])
+    for rank in range(top, bottom - 1, -1):
+        level = 2.0**rank
+        eligible = primary >= np.log10(level) - 1e-12
+        inside = np.zeros(len(stations), dtype=bool)
+        for part in vent_component(contours, level):
+            inside[eligible] |= covers(part, stations[eligible])
+        if inside.any():
+            return dict(level_cm=level, inside=int(inside.sum()), row_ids=data.row_ids[inside].tolist())
+    return dict(level_cm=None, inside=0, row_ids=[])
+
+
+def near_levels(field, outer_cm, inner_cm):
+    if inner_cm is None:
+        return np.array([])
+    upper = int(round(np.log2(inner_cm)))
+    lower = int(round(np.log2(outer_cm)))
     levels = 2.**np.arange(lower,upper+1)
     zmin,zmax = float(field.log10_cm.min()),float(field.log10_cm.max())
     return levels[(np.log10(levels)>zmin) & (np.log10(levels)<zmax)]
@@ -68,12 +105,16 @@ def visible_levels(field,half,levels):
     return visible
 
 
-def near_frame(fields,data):
+def near_frame(fields, data, *, limits=None):
     """Choose the smallest tested square giving each fit two identifiable contours when available."""
     base = local_half_width(data)
-    limits = [(field,near_levels(field,inner_contour(outer_contour(field,data))["level_cm"])) for field in fields]
-    if not limits:
+    if not fields:
         raise ValueError("A near-vent frame requires a fitted field")
+    if limits is None:
+        borders = [outer_contour(field, data) for field in fields]
+        limits = [(outer["level_cm"], inner_contour(field, data, outer)["level_cm"])
+                  for field, outer in zip(fields, borders, strict=True)]
+    contours = [(field, near_levels(field, lo, hi)) for field, (lo, hi) in zip(fields, limits, strict=True)]
     cap = max(max(f.axis,1/f.axis)*f.radii[-1] for f in fields)
     # Nested 1–2–5 scale with intermediate sizes limits jumps between viewports.
     candidates = {base, max(base,cap)}
@@ -81,10 +122,10 @@ def near_frame(fields,data):
         candidates.update(v for n in (1,1.25,1.5,2,2.5,3,4,5,6,8)
                           if base<(v:=n*10.**decade)<cap)
     best, best_score = base, (-1,-1)
-    goals = [min(2,len(levels)) for _,levels in limits]
+    goals = [min(2,len(levels)) for _,levels in contours]
     for half in sorted(candidates):
         counts = [min(goal,len(visible_levels(f,half,levels))) if goal else 0
-                  for (f,levels),goal in zip(limits,goals,strict=True)]
+                  for (f,levels),goal in zip(contours,goals,strict=True)]
         score = (sum(count>=goal for count,goal in zip(counts,goals,strict=True)),sum(counts))
         if score>best_score:
             best,best_score = half,score

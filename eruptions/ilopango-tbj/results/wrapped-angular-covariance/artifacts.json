@@ -1,61 +1,26 @@
 {
   "identity": {
     "protocol": "wrapped-angular-dilution-v3",
-    "engine_sha256": "fd672e61724c3f0b033191a6f31b1f80e6b0b0c1c91e1d42837275bfe89ee68a",
+    "engine_sha256": "71397d82c99ed0e6de4766097745cf63617071fd3bca8d798c04aa1f9db056d2",
     "input_sha256": "1d3b95d5ac6fcb1551754c25519674ec4aa4eded572b03fbacda22d688f56356",
     "name": "Ilopango TBJ (total primary airfall)",
-    "source": {
-      "area_km2": 69.11503837897544,
-      "centroid_km": [
-        0.0,
-        0.0
-      ],
-      "covariance_km2": [
-        [
-          5.78125,
-          0.0
-        ],
-        [
-          0.0,
-          5.78125
-        ]
-      ],
-      "diameters_km": [
-        11.0,
-        8.0
-      ],
-      "record": "1403-06",
-      "place": "Ilopango",
-      "age": "A.D. 260",
-      "deposit": "TBJ",
-      "source_sha256": "39e9a4da5f274f9ec1205db3fcfedd2bcf3a8381670094cecbdafe0117758ec2",
-      "source": "Geyer, Mart\u00ed and Pedrazzi, CCDB 4.0, doi:10.5281/zenodo.10636011",
-      "scope": "Reported dimensions with unresolved azimuth, centered at the registered source.",
-      "slug": "ilopango-tbj",
-      "vent_lonlat": [
-        -89.053,
-        13.672
-      ],
-      "input_sha256": "1d3b95d5ac6fcb1551754c25519674ec4aa4eded572b03fbacda22d688f56356",
-      "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
-      "parent_geometry_sha256": "cefd645e7e800ae96bd6fdc7b573da2114da989e2c44305a8ce080b95a045f1a"
-    },
+    "observation_model": "all-site",
     "inventory_sha256": "beeffe901f00474a91b42f47c2e08b15da8cb1f980cd7a91a12dd2fd3e07d7d4",
     "continuation": "crosswind-polar"
   },
   "artifacts_sha256": {
-    "posterior.npz": "4d72dc6fc03ca7c0473f05a2f3bd59bccde02afdcaea1c966f76186ca8061968",
-    "measured-sites.csv.gz": "d9b1249339c54a1c3a8fb0997ee3984de9c55e5c57bb6a90d795dca7d1d87dc2",
-    "heldout.csv.gz": "e2511c39e3ffc6f1cced3aaabff1154ef8cd70befca54cb73d0f7b220faf896c",
-    "support.json.gz": "ab2d3506a8b9fc1e48cbf9c397d3e60a0b53ceae77082c7c8d4291c30a1cc44d",
-    "archive-probes.json": "c4540eef9ce8c9c2529ec1317158af6be4ded63ff594602a5543161d64beb491",
-    "earth-integrals.json": "5bfad42541b1156235358e3b758e2490e49c8516ef0448cc7e0e6e95d6b34193",
-    "partitions.json": "a0083ecae1b2a4176206e6c0645b19d33e19f4f2c94aab3d80b592435a6a17c7",
-    "report.json": "867c5648e422cd19604cefb0cdeb39665dfd921b362ebfb7dd461a3f79789ecd",
-    "deposit.json": "865eb95568e72faea68238ab01a86d9d9cfb96ceb82b4325e829bb8694a8c4e3",
-    "deposit.png": "3b533d3eb4f42e1e230bc8123bcacdc98abc0b4311ae59feef9fd859a0b5369d",
-    "median-grid.npz": "60aee709643479e268dec790dfe068e89acb8fa8252d1c79864e886dfdd57da6",
-    "thickness-area.csv": "f42cc0561084556e2b78490452a242a177c175d935f957650b4d0f798a84ba88",
-    "README.md": "822e023c843932f3f202618a98626a595789b18f4e8b7b00768cc43f686622b1"
+    "posterior.npz": "b61790c7bac26b6b4402d31a4a6d44c4b44cba3d22b1abdf9ce46dd045004a66",
+    "measured-sites.csv.gz": "62981be10ad6f40bbd7622313083af78433d00f82d57544c85aa4c2c2c812ce2",
+    "heldout.csv.gz": "e7cb9a345c16262f07281c8726376aa689c1f60b75486fe2a71d82032e8198f5",
+    "support.json.gz": "7b288c9f8db5c169df5bdd00080ca569a8e05002dd4cda2c4dc5e4dc7d2b4838",
+    "archive-probes.json": "70f591b644f5dea6e92db40db89ee68e4d1f6a2ed89c78a4d61d54e6a812e08e",
+    "earth-integrals.json": "bf7c514ad2e8cbcf83a1c89180e07e02496fc332ae742fdd83f7e78c2b9e501a",
+    "partitions.json": "f109522a95f24b72115b0981eee4f2d720724ddbe9b88f1ad5a5d59fd0b2f8fd",
+    "report.json": "4ca57e72fdf322a6ea556baa68aa583fe52ead458224e72f092456edf5155ee9",
+    "deposit.json": "0bdcee16a63a39d37a6150590463ed1d611bf09badd6b7abe9def7128c427ca9",
+    "deposit.png": "78ea19e2353bc6ca3dcedd88a7acd3ce9c8214241bbe9b6e7d09a7968c9ebb91",
+    "median-grid.npz": "5bddb11008f4e712155218ad07ed2e5485614e8cf61996289316ebf0eeeee09a",
+    "thickness-area.csv": "90ccaabac280f23302c7336c30235e03dbf3ce8398e631ac0685a72119ff9bbf",
+    "README.md": "a4ca530d3c63fab9f97b2252b9891b14a30e41a2f12685be9358f9b1d370bf25"
   }
 }

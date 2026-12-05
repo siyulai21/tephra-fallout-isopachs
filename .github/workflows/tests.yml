@@ -28,6 +28,7 @@ jobs:
           python -m benchmarks.ytt
           python -m benchmarks.minoan_occurrences
           python -m benchmarks.wrapped_angular.minoan_occurrences verify
+          python -m benchmarks.wrapped_angular.campanian_occurrences verify
           python -m benchmarks.aso_occurrence_evidence
           python -m benchmarks.wrapped_angular.aso_occurrences verify
       - name: Replay wrapped fits, geographic predictions and volume calculations
@@ -44,7 +45,6 @@ jobs:
           from src.empirical_isopach.core.archive import load_inventory
           from src.empirical_isopach.core.audit import audited_data
           from src.empirical_isopach.core.catalog import datasets
-          from src.empirical_isopach.models.wrapped_angular.fitting import source_for
           from src.empirical_isopach.visualization.relief import verify_assets
 
           records = datasets()
@@ -53,7 +53,6 @@ jobs:
               data, meta = audited_data(record["path"])
               assert len(data.xy)
               load_inventory(record["path"])
-              source_for(meta, data)
           verify_assets()
           PY
       - run: python -m pytest -q

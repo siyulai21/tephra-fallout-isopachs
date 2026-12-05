@@ -1,61 +1,26 @@
 {
   "identity": {
     "protocol": "wrapped-angular-dilution-v3",
-    "engine_sha256": "fd672e61724c3f0b033191a6f31b1f80e6b0b0c1c91e1d42837275bfe89ee68a",
+    "engine_sha256": "71397d82c99ed0e6de4766097745cf63617071fd3bca8d798c04aa1f9db056d2",
     "input_sha256": "56c32a5cd1e8324822a28c388d7bdb219a3ccaf4cc24b71436cc3c37fe657586",
     "name": "Mazama",
-    "source": {
-      "area_km2": 62.83185307179586,
-      "centroid_km": [
-        0.0,
-        0.0
-      ],
-      "covariance_km2": [
-        [
-          5.125,
-          0.0
-        ],
-        [
-          0.0,
-          5.125
-        ]
-      ],
-      "diameters_km": [
-        10.0,
-        8.0
-      ],
-      "record": "1202-16",
-      "place": "Crater Lake",
-      "age": "7.7 ka",
-      "deposit": "",
-      "source_sha256": "39e9a4da5f274f9ec1205db3fcfedd2bcf3a8381670094cecbdafe0117758ec2",
-      "source": "Geyer, Mart\u00ed and Pedrazzi, CCDB 4.0, doi:10.5281/zenodo.10636011",
-      "scope": "Reported dimensions with unresolved azimuth, centered at the registered source.",
-      "slug": "mazama",
-      "vent_lonlat": [
-        -122.1,
-        42.95
-      ],
-      "input_sha256": "56c32a5cd1e8324822a28c388d7bdb219a3ccaf4cc24b71436cc3c37fe657586",
-      "interpretation": "Potential source region. A mapped collapse boundary does not locate every eruptive vent.",
-      "parent_geometry_sha256": "af4950c05bc14648b1a1d41b0d63f229ff8a2ff662ca28b2e7c19aaf54304a8e"
-    },
+    "observation_model": "all-site",
     "inventory_sha256": "a5bf8c55a9bf36fe9679ef95d6e2976dadaf54829c3a6ad716928257315e4a1d",
     "continuation": "crosswind-polar"
   },
   "artifacts_sha256": {
-    "posterior.npz": "df21a9bc3987e58d362557c20bb719eeb92db03ca5254d614cc57ab64b2270e2",
-    "measured-sites.csv.gz": "be99ea8bc12e384f150f1d62785da46179b291bd3ae1d695dce6dd4e8886363b",
-    "heldout.csv.gz": "07c5249ecf3ca05b1c9cb830b111485587ba84aaa6c22e3272ee52de2e95c556",
-    "support.json.gz": "c68f1aaf9552f225a763dfb36fb34442bd2e6d6103a25338e911aec07649a900",
-    "archive-probes.json": "6f599fb769964737727763202f6c10d3237e0be3356908c3c7c383ac15b34f17",
-    "earth-integrals.json": "ba4cab1bb95395c649ab5adf6732dbd2349661c03b692b9c49ff5a72c57e7854",
-    "partitions.json": "ab6f3c3a320fd308611f494c24bf912d8176176fc23169ea2c53ea150904db5f",
-    "report.json": "0f03702f67afbc2d121ed7316a06e54f62cf37716e9b0cbf86df52e7b7e310ef",
-    "deposit.json": "df9da37af4f51635be1b7f1b8cda79028a1b33087e5301c13ffa23ccc57bcc42",
-    "deposit.png": "fc7c1169c9a69bc72cae31c0aada5765671d0553625426af8a886e9c2c28c6cf",
-    "median-grid.npz": "a29e0f865c445e85ccab47425026c8f68aaaa4a5740c8bab5b4dc7253aeddb7e",
-    "thickness-area.csv": "93a19333710c299a2eae7171ccc657c8ebaa88733c5478d4e57fe49bd22bb011",
-    "README.md": "ca1a8d63def1df10fdcdf5a3a954508b9b7d82511fed495acc767bf12e49e328"
+    "posterior.npz": "4cb441f5ecd578d95d557d0ef683f4c8ef45e8fb33db0c68532d131e72a58723",
+    "measured-sites.csv.gz": "218566fc505c2b1f3d33339fe181eb703d0cf6d4e93024609761ab0b65874d67",
+    "heldout.csv.gz": "7345bd38c62e9452734c7aecf27c52858ebc16c3f147642dc3dc6e2c46ca4b18",
+    "support.json.gz": "e3e05d20a1114a99476ada2855ebccfec2b7955cd7bad080470944ccff6ac1f8",
+    "archive-probes.json": "e17d3ed1a3da72e58a91bba55a6df27ed034e5c67c473a2a89d2f9f453085bb3",
+    "earth-integrals.json": "5701c9c0020c8928febb1dc1d3ca5f799330e72bd0c3d196ba50f86a5d7a6e58",
+    "partitions.json": "e0fd004039a8acbe1dfc7a02e99cb54cbdca5420e25244550cb6b65b775a1bd8",
+    "report.json": "7def19dd1374e1162b75f658377f3179a52b3eb24f65ef0efcf5f6681a7a55f0",
+    "deposit.json": "3f3bffc3cc6c62a58ea93b8142b416b950bdc8e1299650e07c31cc3647e6fe1c",
+    "deposit.png": "2f8f1ce50cbd499b874e5c50fa59dc703f5cc70eff3670ad1ad61cb7cc905de0",
+    "median-grid.npz": "3fad02113c8e05a40d6a1ea50522187945c0b7c5bc3d1a00a1c40abf4787f5fd",
+    "thickness-area.csv": "9fa2a0600d3298b5fb41a9ea400db9e2abeeba9072f43ca48e3d4146ae64e2f0",
+    "README.md": "4e05bc23d00109c1a08eee4ad738354a0436858a3b72f13ff37744317a24aba9"
   }
 }

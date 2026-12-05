@@ -12,7 +12,7 @@ from benchmarks.wrapped_angular.flank_maps import profiles
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.earth import EarthDomain
-from src.empirical_isopach.models.wrapped_angular.fitting import fit, source_for
+from src.empirical_isopach.models.wrapped_angular.fitting import fit_historical as fit, source_for
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate, joint_volumes
 from src.empirical_isopach.models.wrapped_angular.packet import MapView, read
 from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
