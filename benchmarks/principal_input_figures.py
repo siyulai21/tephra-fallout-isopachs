@@ -47,6 +47,7 @@ NEAR_VENT = {
     "sakurajima-bunmei": ("Sakurajima and the eastern bay", (-14., -17., 23., 23.)),
     "sakurajima-anei": ("Sakurajima and eastern Kyushu", (-16., -25., 62., 35.)),
     "mazama": ("Crater Lake area", (-27., -202., 186., 125.)),
+    "minoan": ("Santorini and Therasia field sections", (-12., -12., 13., 12.)),
     "b-tm": ("Changbaishan–Tianchi area", (-47., -21., 71., 62.)),
     "ilopango-tbj": ("Lake Ilopango area", (-109., -48., 99., 80.)),
     "pinatubo-1991-layer-c": ("Mount Pinatubo area", (-42., -48., 52., 45.)),

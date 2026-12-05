@@ -1,0 +1,33 @@
+{
+  "source": "Bond & Sparks (1976), printed p. 3, Figure 1b",
+  "doi": "10.1144/gsjgs.132.1.0001",
+  "pdf_sha256": "e0d19ee563c1e4c7e07666a3ffc43a454c96372b8448921fdaf5301b5c07c0c6",
+  "source_image": "600 dpi one-bit scan, PDF page 3, embedded image 56 0, 4080 x 5850",
+  "crop_xyxy": [
+    2040,
+    1030,
+    3615,
+    2760
+  ],
+  "pixel_convention": "Upper-left origin of the unscaled source panel. x increases right and y downward. Point choices locate the measurement dot, including dots touching the printed shore.",
+  "reference": "GSHHG 2.3.7 full-resolution WGS84. f/20/12/1. Thera 39, Therasia 93, Nea 128, Palea 250, Aspronisi 627. The coastline is generalized in the 1976 figure.",
+  "reference_url": "https://doi.org/10.5281/zenodo.7007502",
+  "model": "Affine from [source x, source y, 1] to UTM 35N EPSG:32635, then inverse projection. The author compilation supplies published positions. Registration is an independent check on row assignment and positional accuracy.",
+  "coefficients": [
+    [
+      10.238268303215738,
+      0.9648740975497043
+    ],
+    [
+      0.7462231930448979,
+      -10.344290969233569
+    ],
+    [
+      348352.2538467011,
+      4038325.3150763195
+    ]
+  ],
+  "fit_rms_m": 130.0,
+  "heldout_rms_m": 178.5,
+  "heldout_max_m": 257.4
+}

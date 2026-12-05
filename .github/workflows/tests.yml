@@ -26,6 +26,8 @@ jobs:
           python -m benchmarks.sakurajima_historical --verify
           python -m benchmarks.sakurajima_satsuma
           python -m benchmarks.ytt
+          python -m benchmarks.minoan_occurrences
+          python -m benchmarks.wrapped_angular.minoan_occurrences verify
           python -m benchmarks.aso_occurrence_evidence
           python -m benchmarks.wrapped_angular.aso_occurrences verify
       - name: Replay wrapped fits, geographic predictions and volume calculations

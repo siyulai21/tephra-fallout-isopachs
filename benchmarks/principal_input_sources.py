@@ -13,7 +13,7 @@ LEDGERS = {
     "aso-4": "Aso-4/occurrence-review/localities.csv",
     "b-tm": "B-Tm/two-phase/sites.csv",
     "ilopango-tbj": "Ilopango-TBJ/petapilla/localities.csv",
-    "minoan": "Minoan/selection_manifest.csv",
+    "minoan": "Minoan/occurrence-review/localities.csv",
     "pinatubo-1991-layer-c": "Pinatubo-1991/reaudit/localities.csv",
     "sakurajima-satsuma": "Sakurajima-Satsuma/selection.csv",
     "ytt": "YTT/second-review/sites.csv",
@@ -66,10 +66,8 @@ def provenance_reader(slug):
     if ledger:
         with ledger.open(newline="", encoding="utf-8-sig") as stream:
             rows = list(csv.DictReader(stream))
-    if slug == "aso-4":
+    if slug in {"aso-4", "minoan"}:
         keyed = lookup(rows, "id")
-    elif slug == "minoan":
-        keyed = lookup(rows, "combined_csv_row")
     elif slug == "ytt":
         keyed = lookup(rows, "record_id")
     elif slug == "sakurajima-satsuma":
@@ -91,12 +89,13 @@ def provenance_reader(slug):
             if source.startswith("Hoshizumi et al. (2023)"):
                 label = "Hoshizumi et al. (2023), GSJ fallout map"
         elif slug == "minoan":
-            row = keyed[str(number)]
+            row = keyed[identity]
             check_position(raw, row, "latitude", "longitude")
-            identity = identity or row["core_id"] or f'Tabelle1 row {row["xlsx_row"]}'
-            source = source or f'Karstens et al. (2023), Supplementary Data 2, row {row["xlsx_row"]}'
-            if row["reference"]:
-                source += f' (workbook cites {row["reference"]})'
+            if int(row["accepted_csv_row"]) != number:
+                raise ValueError(f"Fitting row differs from the Minoan field ledger: {identity}")
+            source = row["primary_reference"]
+            if identity.startswith("BS76-"):
+                label = "Bond & Sparks (1976), Fig. 1b"
         elif slug == "ytt":
             row = keyed[identity]
             check_position(raw, row, "latitude", "longitude")
