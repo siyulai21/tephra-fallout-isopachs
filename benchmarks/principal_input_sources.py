@@ -10,7 +10,7 @@ AUDITS = ROOT / "data/audits"
 LEDGERS = {
     "laacher-see": "Laacher-See/second-review/localities.csv",
     "campanian-ignimbrite": "Campanian-Ignimbrite/occurrence-review/localities.csv",
-    "aso-4": "Aso-4/record-review.csv",
+    "aso-4": "Aso-4/occurrence-review/localities.csv",
     "b-tm": "B-Tm/two-phase/sites.csv",
     "ilopango-tbj": "Ilopango-TBJ/petapilla/localities.csv",
     "minoan": "Minoan/selection_manifest.csv",
@@ -27,6 +27,17 @@ PINATUBO_SOURCES = {
     "H01": "Hess et al. (2001), Table 1",
     "AIR": "Casadevall et al., airfield observations",
     "S99": "SÜDMEER (1999), section 3.4",
+}
+ASO_ATLAS_LABELS = {
+    "叶内敦子1990": "Kanauchi (1990)",
+    "入谷2005": "Iriya et al. (2005)",
+    "公文富士夫1990": "Kumon (1990)",
+    "森江孝志2001": "Morie et al. (2001)",
+    "長橋良隆2022": "Nagahashi et al. (2022)",
+    "中島正志1998": "Nakajima and Fujii (1998)",
+    "中島正志1999": "Nakajima (1999)",
+    "大嶋秀明1997": "Oshima et al. (1997)",
+    "山元孝広2012": "Yamamoto (2012)",
 }
 
 
@@ -56,7 +67,7 @@ def provenance_reader(slug):
         with ledger.open(newline="", encoding="utf-8-sig") as stream:
             rows = list(csv.DictReader(stream))
     if slug == "aso-4":
-        keyed = lookup(rows, "csv_row")
+        keyed = lookup(rows, "id")
     elif slug == "minoan":
         keyed = lookup(rows, "combined_csv_row")
     elif slug == "ytt":
@@ -71,11 +82,14 @@ def provenance_reader(slug):
         label = ""
         source = raw.get("Reference") or raw.get("Refs") or raw.get("Source", "")
         if slug == "aso-4":
-            row = keyed.get(str(number))
-            if row:
-                check_position(raw, row, "reviewed_latitude", "reviewed_longitude")
-                if row["s2_number"]:
-                    identity = f'S2 #{float(row["s2_number"]):g}'
+            row = keyed[identity]
+            check_position(raw, row, "latitude", "longitude")
+            if int(row["accepted_csv_row"]) != number:
+                raise ValueError(f"Fitting row differs from the Aso-4 field ledger: {identity}")
+            source = row["primary_reference"]
+            label = ASO_ATLAS_LABELS.get(source, "")
+            if source.startswith("Hoshizumi et al. (2023)"):
+                label = "Hoshizumi et al. (2023), GSJ fallout map"
         elif slug == "minoan":
             row = keyed[str(number)]
             check_position(raw, row, "latitude", "longitude")

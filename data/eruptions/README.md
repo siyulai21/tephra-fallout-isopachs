@@ -6,7 +6,7 @@ These are the CSVs read by the named dataset profiles in [datasets.json](../data
 
 | Eruption | Accepted CSV | Source decisions |
 |---|---|---|
-| [Aso-4 caldera-forming eruption](../../eruptions/aso-4/README.md) | [Fitting CSV](Aso-4_ulleung_minimum_fit.csv) · [Reported values](Aso-4_ulleung.csv) | [Four Ulleung Basin cores](../audits/Aso-4/ulleung/README.md) · [U1429 measurement](../audits/Aso-4/u1429/README.md) · [Earlier cruise coordinates and bounds](../audits/Aso-4/README.md) |
+| [Aso-4 caldera-forming eruption](../../eruptions/aso-4/README.md) | [Fitting CSV](Aso-4_occurrence_review_fit.csv) · [Reported values](Aso-4_occurrence_review.csv) | [Field review and source crosswalks](../audits/Aso-4/occurrence-review/README.md) · [Ulleung Basin](../audits/Aso-4/ulleung/README.md) · [U1429](../audits/Aso-4/u1429/README.md) |
 | [Changbaishan (Paektu) Millennium Eruption](../../eruptions/b-tm/README.md) | [Fitting CSV](B-Tm_two_phase_minimum_fit.csv) · [Reported values](B-Tm_two_phase.csv) | [Two-phase field audit, 150 localities](../audits/B-Tm/two-phase/README.md) |
 | [Campanian Ignimbrite eruption (Campi Flegrei)](../../eruptions/campanian-ignimbrite/README.md) | [Fitting CSV](Campanian_Ignimbrite_occurrence_review_fit.csv) · [Reported values](Campanian_Ignimbrite_occurrence_review.csv) | [Plinian and co-ignimbrite airfall](../audits/Campanian-Ignimbrite/occurrence-review/README.md) |
 | [Ilopango Tierra Blanca Joven eruption (TBJ)](../../eruptions/ilopango-tbj/README.md) | [Fitting CSV](Ilopango_TBJ_petapilla_minimum_fit.csv) · [Reported values](Ilopango_TBJ_petapilla.csv) | [Petapilla field coordinates](../audits/Ilopango-TBJ/petapilla/README.md) · [Field logs, phase totals and bounds](../audits/Ilopango-TBJ/field-logs/README.md) |

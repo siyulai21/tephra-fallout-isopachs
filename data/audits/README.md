@@ -11,7 +11,7 @@ When a survey appears to publish its site data only on a map, document the searc
 - [B-Tm](B-Tm/README.md) combines two phases of 946 CE fallout in a 150-locality principal dataset. The field audit traces the Sun and Miyamoto sections, both compiler tables, peatland and marine archives, and earlier exclusions. The earlier 71-locality release includes the three calibrated cryptotephra bounds.
 - [Minoan](Minoan/README.md): the complete published table, combined-fallout arithmetic, incomplete-core bounds and conflicting-row sensitivities.
 - **Younger Toba Tuff.** The second review accepts 109 localities from 257 evidence records and documents the influence of conditional archive bounds. [Current field audit](YTT/second-review/README.md) · [Earlier 46-site selection](YTT/README.md)
-- **Aso-4.** The 92-locality input includes the four Ulleung Basin cores and the U1429B bed. [Ulleung audit](Aso-4/ulleung/README.md) · [U1429B measurement](Aso-4/u1429/README.md) · [Table S2 and cruise coordinates](Aso-4/README.md)
+- **Aso-4.** The 117-locality input includes the 797B and Yasuda beds, Japanese field sections, Lake Biwa and marine cores extending to Shatsky Rise. [Current field audit and source crosswalks](Aso-4/occurrence-review/README.md) · [Ulleung audit](Aso-4/ulleung/README.md) · [U1429B measurement](Aso-4/u1429/README.md)
 
 Tambora uses the inclusion flags in the supplied table. [Registered inputs for every eruption](../eruptions/README.md)
 

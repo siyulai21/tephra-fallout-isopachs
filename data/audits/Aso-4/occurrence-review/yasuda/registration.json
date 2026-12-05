@@ -1,0 +1,63 @@
+{
+  "source": "Shiraishi et al. 1992, p. 22 Fig. 2 (Funakawa / Ugo-Hamada 1:50,000 base).",
+  "source_url": "https://www.jstage.jst.go.jp/article/jaqua1957/31/1/31_1_21/_pdf",
+  "source_pdf_sha256": "91c3c850885cbcf47b5bf4bf0bb9534c4157302a102384661663239573dfc9c7",
+  "pixel_origin": "top left; pixels in source-panel.png",
+  "panel_sha256": "1dbe4ad10bc764c5d08a0c6d66c0d7015b9c43902e475a6c22fb5a96dd895718",
+  "scale_bar_px": [
+    [
+      750,
+      448
+    ],
+    [
+      904,
+      448
+    ]
+  ],
+  "distance_m": 1000,
+  "north_arrow": "up, Fig. 2A",
+  "anchor": {
+    "pixel": [
+      138,
+      227
+    ],
+    "latitude": 39.96922222222222,
+    "longitude": 139.85097222222223,
+    "source": "Fujii et al. (2001), Table 1 AS13, same coast and ca. 15 cm bed. Treated as the Loc. 1 position proxy; historic datum unstated."
+  },
+  "registration": "Single ground anchor plus the printed graphic scale and north arrow. East and north offsets in metres are divided by 111320 cos(latitude) and 111050 m/degree respectively. Rounded output is approximate; no independent affine residual can be estimated.",
+  "accuracy": "About 0.5 km absolute including datum and section correspondence. Relative separation about 0.60 km.",
+  "decisions": [
+    {
+      "map_section": 1,
+      "pixel": [
+        138,
+        227
+      ],
+      "evidence_id": "YASUDA-1",
+      "detail": "section-1.png",
+      "decision": "Original 15 cm coastal ash; drift cobble excluded."
+    },
+    {
+      "map_section": 2,
+      "pixel": [
+        229,
+        238
+      ],
+      "evidence_id": "YASUDA-2",
+      "detail": "section-2.png",
+      "decision": "Position only digitized. The text supplies the 7 cm host thickness."
+    },
+    {
+      "map_section": 3,
+      "pixel": [
+        776,
+        185
+      ],
+      "evidence_id": "FUKUMEZAWA",
+      "detail": "section-3.png",
+      "decision": "Panel B is separate. Sanbe-Kisuki drift pumice only, no Aso-4 fall position digitized."
+    }
+  ],
+  "independent_check": "Shiraishi & Matoba, WS-13-4, pp. 52–53, publish N39°58′10″ E139°51′0″ for the 15 cm cliff. Distance to the retained AS13 anchor is about 0.09 km."
+}

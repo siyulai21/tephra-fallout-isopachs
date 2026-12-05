@@ -1,8 +1,10 @@
 # Aso-4 source audit · 8 November 2026
 
+The 4 December field review supersedes the input and results described on this historical page. It reconciles the Japan Sea holes, the Japanese field guide, the original GIS and the graded compilation. [Current site audit](occurrence-review/README.md) · [Current reconstruction](../../../eruptions/aso-4/README.md)
+
 [Eruption and current results](../../../eruptions/aso-4/README.md) · [Experiments and interpretation](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ebd5dd13128f67dbec5b852d226a8e69efb05461/comparisons/aso-4-audit/README.md) · [Machine-readable provenance](provenance.json)
 
-The current input includes four Ulleung Basin Aso-4 layers and the 27 cm IODP U1429B bed in the East China Sea. [Ulleung Basin core audit](ulleung/README.md) · [U1429 audit](u1429/README.md)
+Subsequent editions added four Ulleung Basin Aso-4 layers and the 27 cm IODP U1429B bed in the East China Sea. [Ulleung Basin core audit](ulleung/README.md) · [U1429 audit](u1429/README.md)
 
 The 8 November audit established a **source-qualified reference scenario**, with two corrected cruise coordinates and four reported bounds. It is not a claim that every thickness is pristine atmospheric fallout. The [original CSV](../../eruptions/Aso-4_tephra.csv) remains unchanged; the [reviewed CSV](../../eruptions/Aso-4_reviewed.csv) preserves its order and row identities. All six legacy pseudo rows remain excluded from fitting.
 
