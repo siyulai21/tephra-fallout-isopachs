@@ -8,7 +8,7 @@ from benchmarks.japanese_caldera_airfall import CASES, ROOT, SOURCE, build, read
 
 def test_caldera_inputs_replay_and_spatial_coverage():
     for slug, (reviewed, accepted, probes) in {
-        "aira-osumi": (159, 113, 3), "shikotsu-1": (246, 222, 15)
+        "aira-osumi": (211, 139, 3), "shikotsu-1": (389, 286, 15)
     }.items():
         for path, content in build(slug).items():
             assert path.read_bytes() == content
@@ -61,3 +61,27 @@ def test_shikotsu_holes_and_preserved_minima():
     archive = json.loads((ROOT / "data/audits/shikotsu-1/archive-sites.json").read_text())
     patches = [site for site in archive["sites"] if site["id"].startswith("MD179-3301")]
     assert len(patches) == 1 and patches[0]["reading"] == "unclear_thickness"
+
+
+def test_second_review_field_semantics_and_station_identity():
+    rows = accepted("shikotsu-1")
+    assert (rows["NP02"]["Thickness"], rows["NP02"]["Lon"], rows["NP02"]["Lat"]) == ("7", "150.10", "40.48")
+    for key, ceiling in (("ODP1150A", "7"), ("HEPCO-3", "2")):
+        assert rows[key]["Kind"] == "upper_limit" and rows[key]["Limit_cm"] == ceiling
+        assert not rows[key]["Thickness"]
+    for key, cm in (("KIM-MINA", "41"), ("OKA-KHD1", "110"), ("OKA-NGA2", "30"), ("OKA-L1", "30")):
+        assert rows[key]["Thickness"] == cm
+    assert abs(float(rows["KIM-MINA"]["Lat"]) - 42.95884) < 0.00002
+    assert rows["S190"]["Site"] == "MR98-03 PC1"
+    register = read_csv(ROOT / "data/audits/shikotsu-1/map-registration.csv")
+    assert len(register) == len({r["id"] for r in register}) == 128
+    assert "Y00-045" not in rows and rows["S060"]["Thickness"] == "600"
+    selected = [r for r in register if r["id"] in rows]
+    assert len(selected) == 57
+    assert all(r["raw_cm"] == rows[r["id"]]["Thickness"] and float(r["nearest_km"]) >= 3.5 for r in selected)
+    osumi = accepted("aira-osumi")
+    for key, cm in (("KPM-V2-19", "1000"), ("KPM-V2-32", "120"), ("SH65-MIN", "200")):
+        assert osumi[key]["Reported_lower_limit_cm"] == osumi[key]["Thickness"] == cm
+    assert "KPM-V1-USH" not in osumi and osumi["SH65-KIT"]["Thickness"] == "300"
+    assert len([k for k in osumi if k.startswith("FK00-")]) == 12
+    assert osumi["FK00-06"]["Thickness"] == "75" and osumi["FK00-08"]["Reported_lower_limit_cm"] == "200"

@@ -14,3 +14,18 @@ python -c "from PIL import Image; Image.open('/tmp/kakuwa-page.png').crop((570, 
 ```
 
 [Field-record decisions](field-records.csv) · [Figure pixels](kakuwa-fig1b.png) · [Axis control coordinates](md179-controls.csv) · [Station cross-checks](md179-position.csv) · [Numbered cruise map and close-ups](../../audits/shikotsu-1/figures/README.md) · [Reconciled audit](../../audits/shikotsu-1/README.md)
+
+## Second review
+
+All pixel coordinates use the upper-left corner of the retained source crop. The pixel and control CSVs retain the original axes and station labels. Source PDFs can be recovered from the following records.
+
+| Source | PDF SHA-256 | Source rendering and field |
+|---|---|---|
+| [Yamagata (2000)](https://juen.repo.nii.ac.jp/records/4757) | c888dcad260aa5e258764e9fa9e5ea190caa54473f39f7966315533399acc809 | Figure 4, printed p. 448. Render PDF p. 4 at 1,850 px on the long edge and crop (144, 882, 1110, 1570). Individual symbols provide thickness and location. |
+| [Oka et al. (2023)](https://hrcg.jp/general_geology/archive/071/03_Oka2023_H.pdf) | a1c7391010d7be4312971f7dece3cf424e31456cffd344de1c4bd79cad07592d | Full issue PDF p. 33, printed p. 31, Figure 3. Render at 1,750 px and crop (160, 112, 1060, 752). The green L1 triangle gives the location. Logs supply thickness. |
+| [Kimura et al. (2014), GSJ OFR 590](https://www.gsj.jp/publications/pub/openfile/openfile0590.html) | cb19e0e1125fd23258a34c54e7e38f698c661819d22ddbaaef565bdc1c61f5aa | Report body Figure 1, printed p. 8. The field map checks the printed DMS. The 920 × 1,300 px original page was cropped at (229, 245, 721, 981). The core point is (237, 443) in this crop. |
+| [HEPCO Tomari survey](https://www.hepco.co.jp/energy/atomic/safety_improve/info/pdf/examination_meeting_1228_8.pdf) | 785be88ef953951b10630fb7f983ea46c332b1b8d29272008966c5c1ede75416 | Operator PDF p. 28, printed p. 268. Render at 1,500 px and crop (895, 275, 1490, 965). Only the core positions come from the chart. |
+
+Yamagata’s register uses 53 sea-coast and 13 lake-shore vertices, two capes and Lake Shikotsu. The GSHHG high-resolution sea and lake outlines were sampled at at most 0.0008° intervals in tiles h/31/13 and h/32/13, then projected to UTM 54N. Starting from a three-landmark affine fit, robust least squares matched the drawn shoreline vertices to the nearest projected shoreline. The archived correspondences replay the fitted transform with a 0.35 km soft-L1 scale and twice the weight on the three named landmarks. The independent Bibi station has zero fitting weight in the registration. [Registration controls](yamagata-controls.csv) · [All 128 original readings](yamagata-pixels.csv) · [Numbered figure and detailed crops](../../audits/shikotsu-1/figures/yamagata.md)
+
+For the Minami-Naganuma road check, assemble the nine GSI standard 256 px tiles at zoom 14, x = 14640–14642 and y = 6021–6023, in increasing x and y. Crop (136, 245, 573, 659) from the resulting north-up mosaic. The historical road geometry and corrected DMS agree near the point (212, 229) in this crop. [Official reference tile](https://cyberjapandata.gsi.go.jp/xyz/std/14/14641/6022.png) · [Saved road comparison](kimura-gsi.png) · [Field interpretation](../../audits/shikotsu-1/second-review.md)

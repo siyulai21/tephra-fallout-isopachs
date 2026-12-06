@@ -8,23 +8,23 @@ The opening fall of Aira’s VEI 7 eruption left at least 40 m of pumice at two 
 
 | Accepted sites | Thicknesses | Reported minima | Upper bounds | Ranges |
 |---:|---:|---:|---:|---:|
-| 113 | 106 | 7 | 0 | 0 |
+| 139 | 125 | 14 | 0 | 0 |
 
-Of 159 reviewed records, 113 give independent quantitative sites. The 1983 field map contributes 35 readings absent from the two GSJ point layers. Three located sites with unquantified thickness have predictions archived separately. [Reported CSV](../../data/eruptions/Aira_Osumi.csv) · [Fitting CSV](../../data/eruptions/Aira_Osumi_fit.csv) · [Locality audit](../../data/audits/aira-osumi/README.md) · [Observation maps and site index](observations/README.md)
+Of 211 reviewed records, 139 supply site-level quantities. The second review adds twelve Kagoshima museum sections, twelve sums of fallout layers between Tarumizu currents, and two historical Shibushi localities. The Enokizaki excavation supplies a minimum of 10 m. Three other located archive records have predictions only. [Reported CSV](../../data/eruptions/Aira_Osumi.csv) · [Fitting CSV](../../data/eruptions/Aira_Osumi_fit.csv) · [Field audit](../../data/audits/aira-osumi/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
 | Whole-Earth median map | Q25–Q75 map integrals | Conditional 95% volume interval |
 |---:|---:|---:|
-| **52.0 km³** | 38.7–75.3 km³ | 33.7–206 km³ |
+| **32.0 km³** | 24.9–44.7 km³ | 23.8–128 km³ |
 
-These are bulk pumice-fall volumes. The middle column integrates the two pointwise thickness-quartile maps. The conditional interval uses coherent whole-deposit draws. Geographic holdouts give a measured-bed negative log score of 0.926 and 92.3% coverage of nominal 95% intervals. The seven reported minima have a separate one-sided negative log score of 2.522. Fit, integration, volume-draw and fold diagnostics passed their numerical checks. [Wrapped reconstruction](results/wrapped-angular-covariance/README.md) · [Field-evidence validation](../../comparisons/field-validation.csv) · [Held-out forecasts](results/wrapped-angular-covariance/heldout.csv.gz) · [Fit diagnostics](results/wrapped-angular-covariance/report.json)
+The quartile maps and median integrate over Earth. The conditional interval uses coherent draws of bulk pumice-fall volume. Geographic holdouts give a measured-bed negative log score of 1.131 and 92.8% coverage of nominal 95% intervals. The 14 field minima have a one-sided negative log score of 1.075. [Wrapped reconstruction](results/wrapped-angular-covariance/README.md) · [Held-out observations](results/wrapped-angular-covariance/heldout.csv.gz) · [Fit diagnostics](results/wrapped-angular-covariance/report.json)
 
 ## Isopachs at three scales
 
 ![Ōsumi pumice fall at full-deposit, proximal and intermediate scales](results/wrapped-angular-covariance/deposit.png)
 
-The 8 cm contour encloses 108 of 113 observations (95.6%). The 2,048 cm contour encloses the vent and two observations in one footprint. The inferred offshore southeast lobe extends beyond the onshore outcrops, which reach 127 km from the vent. The northwest and west have just four fitted sites between them. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/aira-osumi/coverage.csv)
+The outer 16 cm contour encloses 128 of 139 observations (92.1%). The 512 cm contour encloses the vent and 34 observations in one footprint. The southeast lobe continues beyond the onshore exposures. Only four sites sample the west and northwest sectors combined. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Coverage](../../data/audits/aira-osumi/coverage.csv)
 
 ## Thickness–√area extrapolations
 
@@ -32,13 +32,13 @@ The 8 cm contour encloses 108 of 113 observations (95.6%). The 2,048 cm contour 
 
 | Bulk volume calculation | km³ |
 |---|---:|
-| Whole-Earth integration | 52.0 |
-| Multi-segment exponential | 43.3 |
-| Power law | 628 |
-| Weibull | 54.5 |
+| Whole-Earth integration | 32.0 |
+| Multi-segment exponential | 26.5 |
+| Power law | 314 |
+| Weibull | 25.1 |
 
-The three extrapolations share 17 contour ranks. The power law assigns 596 km³ beyond the outer fitted rank and has a divergent infinite-plane tail. For comparison, GSJ reports an earlier field estimate of 98 km³ for the Ōsumi fall. The later Ito ignimbrite is outside both fall estimates. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volumes and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [GSJ Ito deposit map and explanation](https://gbank.gsj.jp/volcano/lvi/aira/)
+The three extrapolations use 17 contour ranks. The power law assigns 294 km³ beyond its outer fitted rank and diverges on an infinite plane. GSJ reports an earlier field estimate of 98 km³ for Ōsumi fallout. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volumes and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [GSJ field estimate](https://gbank.gsj.jp/volcano/lvi/aira/)
 
 ## Sensitivity to field decisions
 
-Omitting the two 40 m minima gives 44.5 km³. Dropping all 35 additional 1983 map sites gives 49.2 km³. Substituting four alternative written outcrop thicknesses gives 44.8 km³. The field audit documents the omitted coordinate conflict, exposure limits and registration errors at independent map controls. [Five evidence refits](../../data/audits/aira-osumi/wrapped-sensitivity.csv) · [Numbered original field map](../../data/audits/aira-osumi/figures/README.md) · [Archive-site predictions](results/wrapped-angular-covariance/archive-probes.json)
+Removing all 26 additions reproduces the previous 52.0 km³ median-map integral. Omitting only the twelve Tarumizu sums gives 35.8 km³. The two 40 m minima together move the estimate from 29.8 to 32.0 km³. [Evidence refits](../../data/audits/aira-osumi/wrapped-sensitivity.csv) · [Second field review](../../data/audits/aira-osumi/second-review.md) · [Archive-site predictions](results/wrapped-angular-covariance/archive-probes.json)
