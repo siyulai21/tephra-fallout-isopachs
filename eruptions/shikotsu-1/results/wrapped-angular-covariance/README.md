@@ -2,11 +2,11 @@
 
 **Eruption age** ca. 45–46 ka · **Mapped fallout** Spfa-1 pumice and ash fallout. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
 
-The whole-Earth median thickness map integrates to **238 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **154–385 km³**. Coherent whole-deposit draws give a conditional 95% interval of **139–808 km³**.
+The whole-Earth median thickness map integrates to **238 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **154–385 km³**. Coherent whole-deposit draws give a conditional 95% interval of **138–807 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 8 cm outline encloses 273 of 286 accepted records. The 256 cm innermost level encloses the vent and 28 modeled records in the same footprint. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 8 cm outline encloses 277 of 290 accepted records. The 256 cm innermost level encloses the vent and 29 modeled records in the same footprint. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 
@@ -18,6 +18,6 @@ Solid isopachs show the fitted median. Circles show point thicknesses, including
 
 ## Geographic validation
 
-The equal-block geographic negative log score is 1.259. The 95% preserved-bed interval covers 94.9% of held-out point records.
+The equal-block geographic negative log score is 1.238. The 95% preserved-bed interval covers 95.7% of held-out point records.
 
 [Fit and numerical checks](report.json) · [Held-out predictions](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Archive predictions](archive-probes.json) · [Artifact checksums](artifacts.json)

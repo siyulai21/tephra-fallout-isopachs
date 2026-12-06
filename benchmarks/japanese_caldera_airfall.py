@@ -1,6 +1,7 @@
 """Rebuild the Ōsumi and Spfa-1 inputs from native GSJ features and field records."""
 import argparse
 from collections import Counter
+from decimal import Decimal
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ from pyproj import Geod, Transformer
 
 from benchmarks.european_airfall import COLUMNS, ROOT, SOURCE, accept, hold, json_bytes, read_csv, record
 from benchmarks.sakurajima_satsuma import csv_bytes, sheet
-from benchmarks.japanese_caldera_field_maps import check_local_charts, fukushima, yamagata
+from benchmarks.japanese_caldera_field_maps import check_local_charts, fukushima, nagaoka, yamagata
 from src.empirical_isopach.core.fitting import fitting_bytes
 
 K83 = "Kobayashi, Hayakawa and Aramaki (1983), Fig. 3 (p. 134)"
@@ -160,7 +161,60 @@ def osumi():
     verify_osumi_positions(rows)
     registration = osumi_map(rows)
     fukushima(rows)
+    nagaoka(rows)
+    kasanohara(rows)
     return rows, registration
+
+
+def kasanohara(rows):
+    """Audit Kubota et al.'s contact elevations without using reconstructed bases as field thicknesses."""
+    folder = SOURCE / "aira-osumi"
+    transform = Transformer.from_crs(30162, 4326, always_xy=True)
+    category = {"ボ": "borehole", "露頭": "outcrop", "電探": "electrical sounding",
+                "井戸": "well", "湧水": "spring"}
+    for source in read_csv(folder / "kubota-appendix3.csv"):
+        site, method = source["id"], category[source["type"]]
+        lon = lat = ""
+        if source["x_m"] and source["y_m"]:
+            east, north = transform.transform(float(source["x_m"]), float(source["y_m"]))
+            lon, lat = f"{east:.6f}", f"{north:.6f}"
+        roof, base = source["os_top_m"], source["os_base_m"]
+        raw = f"A-Os roof {roof or 'blank'}, base {base or 'blank'} m T.P."
+        ref = (f"Kubota et al. (2005), Appendix III, ID {site}, p. {source['page']}, "
+               "https://www.naro.go.jp/publicity_report/publication/archive/files/203-8.pdf")
+        r = record("K05-" + site, f"Kasanohara {method} {site}", lon, lat, raw, method, ref)
+        underlying = [Decimal(source[key]) for key in ("gravel_top_m", "rock_top_m") if source[key]]
+        if site == "2001":
+            # W3 is independently surveyed and both contacts are printed in the primary core log.
+            w3 = (130 + 53/60 + 15/3600, 31 + 24/60 + 35/3600)
+            if GEOD.inv(east, north, *w3)[2] > 35 or (roof, base) != ("26.5", "16.3"):
+                raise ValueError("W3 appendix coordinate/contact cross-check failed")
+            r.update(site="W3, Asahibaru Park, Kanoya", longitude=f"{w3[0]:.7f}", latitude=f"{w3[1]:.7f}")
+            r["reference"] += ", §II.2 and Appendix I, p. 97"
+            accept(r, "measurement", "1025", "Recovered primary pumice from 54.45 to 64.70 m below ground, between Ito ignimbrite and Haraigawa clay. Its logged 10.25 m agrees with the rounded 10.2 m appendix difference. Use the wellhead coordinate once.")
+        elif method == "borehole" and base and underlying and site != "5217":
+            # The clay, gravel or basement can be far below the pumice. Only the interval it encloses is secure.
+            floor = max(underlying)
+            top = Decimal(roof or source["ground_m"])
+            if floor > Decimal(base) or floor >= top:
+                raise ValueError(f"Recheck underlying marker at {site}")
+            ceiling = int((top - floor) * 100)
+            start = "the published pumice roof" if roof else "the surveyed ground surface"
+            accept(r, "upper_limit", str(ceiling),
+                   f"Conditional preserved-inventory ceiling from {start} ({top} m T.P.) to the separately tabulated underlying gravel or bedrock ({floor} m T.P.). The paper used regional thicknesses to estimate some unobserved bases. Use the enclosing interval once and test omission for erosion or uncertain lithologic contacts.")
+        elif not (roof or base):
+            hold(r, "", "The published fields concern water, ground, gravel or basement. No A-Os contact or calibrated absence is reported.")
+        elif method == "spring":
+            hold(r, "", "All 17 spring rows put the base at the springhead and the roof exactly 5 m above it. The standardized thickness is an aquifer reconstruction.")
+        elif method == "electrical sounding":
+            hold(r, "", "The electrical interpretation lacks a local bed log or resolution that separates the pumice from the overlying permeable Ito unit.")
+        elif roof and base and Decimal(base) > Decimal(roof):
+            hold(r, "", "The printed contact elevations are inverted. Swapping the entries would invent the original thickness.")
+        elif site == "5217":
+            hold(r, "", "The roof is at the present surface. Overburden loss and the unflagged basal reconstruction prevent bounding the original deposit from the preserved package.")
+        else:
+            hold(r, "", "Target horizon in the compilation. The authors estimated some unseen bases using regional thickness and neighbours. The printed row lacks an independently enclosing deeper marker or original log identifying both contacts. The candidate roof–base difference is preserved in the source table.")
+        rows.append(r)
 
 
 def verify_osumi_positions(rows):
@@ -181,6 +235,9 @@ def verify_osumi_positions(rows):
         lon, lat = to_wgs.transform(degrees(station["adopted_longitude_dms_e"]),
                                     degrees(station["latitude_dms_n"]))
         check(station, lon, lat, 5)
+    for station in read_csv(folder / "kawai-miyake-table1.csv"):
+        lon, lat = to_wgs.transform(degrees(station["lon_dms"]), degrees(station["lat_dms"]))
+        check({"id": f"KM99-{int(station['n']):02d}"}, lon, lat, 5)
     for station in read_csv(folder / "historical-positions.csv"):
         n = 2 ** int(station["zoom"])
         x = (int(station["tile_x"]) + float(station["x_px"]) / 256) / n

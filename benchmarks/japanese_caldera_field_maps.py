@@ -55,6 +55,32 @@ def lonlat(row):
     return [float(row["longitude"]), float(row["latitude"])]
 
 
+def nagaoka(rows):
+    """Locate the actual field symbols in the rotated regional Ōsumi map."""
+    folder = SOURCE / "aira-osumi"
+    controls = read_csv(folder / "nagaoka-controls.csv")
+    forward = Transformer.from_crs(4326, 32652, always_xy=True)
+    inverse = Transformer.from_crs(32652, 4326, always_xy=True)
+    projected = np.asarray([forward.transform(*lonlat(r)) for r in controls])
+    pixels = np.asarray([xy(r) for r in controls])
+    for i in range(len(controls)):
+        keep = np.arange(len(controls)) != i
+        check = np.linalg.lstsq(pixels[keep], projected[keep], rcond=None)[0]
+        if np.linalg.norm(pixels[i] @ check - projected[i]) > 1200:
+            raise ValueError("Nagaoka graticule check exceeds 1.2 km")
+    affine = np.linalg.lstsq(pixels, projected, rcond=None)[0]
+    for field in read_csv(folder / "nagaoka-pixels.csv"):
+        lon, lat = inverse.transform(*(xy(field) @ affine))
+        row = record(field["id"], field["site"], f"{lon:.4f}", f"{lat:.4f}",
+                     field["printed_cm"], "regional map field symbol",
+                     "Nagaoka (1988), Fig. 17, p. 69, Geographical Reports of Tokyo Metropolitan University 23, 49–122")
+        if field["decision"] == "use":
+            accept(row, "measurement", field["printed_cm"], field["reason"])
+        else:
+            hold(row, "", field["reason"], field["accepted_id"])
+        rows.append(row)
+
+
 def yamagata(rows):
     controls = read_csv(FOLDER / "yamagata-controls.csv")
     anchors = [r for r in controls if r["role"] != "field-check"]
@@ -102,6 +128,13 @@ def yamagata(rows):
 def check_local_charts(rows):
     controls = read_csv(FOLDER / "local-map-controls.csv")
     sites = {r["id"]: r for r in rows}
+    for section in read_csv(FOLDER / "guide-scaled-sections.csv"):
+        height = int(section["base_y_px"]) - int(section["top_y_px"])
+        bar = int(section["bar_bottom_y_px"]) - int(section["bar_top_y_px"])
+        # Allow a pixel of ambiguity in both measured spans, then round the ceiling up to 10 cm.
+        ceiling = 10 * int(np.ceil((height + 1) * int(section["bar_cm"]) / (bar - 1) / 10))
+        if not str(ceiling) == section["ceiling_cm"] == sites[section["id"]]["value_cm"]:
+            raise ValueError(f"Printed section disagrees with the archived ceiling at {section['id']}")
     oka = [r for r in controls if r["map"] == "Oka Fig. 3"]
     anchors = [r for r in oka if r["role"] == "anchor"]
 

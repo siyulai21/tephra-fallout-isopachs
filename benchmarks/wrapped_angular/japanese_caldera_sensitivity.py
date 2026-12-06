@@ -16,6 +16,21 @@ from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
 def alternatives(slug, ids, records):
     if slug == "aira-osumi":
         return {
+            "principal": ([], {}),
+            "without-Uwa-basal-bed": (["UWA-UT"], {}),
+            "without-Wakasa-lens": (["WAK-WB3"], {}),
+            "without-Suigetsu-composite": (["SG06-AOS"], {}),
+            "Suigetsu-gross-package-ceiling": ([], {"SG06-AOS": 35.1}),
+            "without-provisional-Hikone-bed": (["SER-HOSB"], {}),
+            "without-Kawai-pinchout-ceilings": ([k for k in ids if k.startswith("KM99-") and records[k]["kind"] == "upper_limit"], {}),
+            "without-Nagaoka-regional-symbols": ([k for k in ids if k.startswith("N88-")], {}),
+            "without-Kawahara-near-repeat": (["KM99-03"], {}),
+            "without-Sakurajima-exposure-minimum": (["KM99-01"], {}),
+            "Nitta-older-35cm-reading": ([], {"KM99-09": 35}),
+            "without-Kasanohara-contact-ceilings": ([k for k in ids if k.startswith("K05-") and k != "K05-2001"], {}),
+            "without-Kasanohara-boreholes": ([k for k in ids if k.startswith("K05-")], {}),
+            "without-Uchinoura-road-proxies": (["UC67-NAG", "UC67-EBI"], {}),
+            "without-new-distal-archive-interpretations": (["UWA-UT", "WAK-WB3", "SG06-AOS", "SER-HOSB"], {}),
             "without-1983-map-additions": ([k for k in ids if k.startswith("K83-")], {}),
             "use-alternative-outcrop-descriptions": ([], {"G003": 1200, "G014": 300, "G015": 550, "G030": 120}),
             "omit-eroded-and-interbedded-sections": (["G002", "G006", "G013", "G024"], {}),
@@ -29,6 +44,16 @@ def alternatives(slug, ids, records):
             "without-second-review-additions": ([k for k in ids if k.startswith(("FK00-", "KPM-", "SH65-"))], {}),
         }
     return {
+        "principal": ([], {}),
+        "without-Kagawa-paleodune-bed": (["S129"], {}),
+        "Kagawa-compiled-50cm-measurement": ([], {"S129": 50}),
+        "without-Hamaatsuma-near-repeat": (["HAM-3"], {}),
+        "Misawa-earlier-4m-minimum": ([], {"150513-1": 400}),
+        "Tomikawa-sampled-320cm": ([], {"S057": 320}),
+        "without-Shin-Yoshino-proxy": (["CHI-SY"], {}),
+        "without-scaled-exposure-ceilings": (["GUIDE-4", "GUIDE-5"], {}),
+        "without-Opoppu-reach-minimum": (["OPP-B1"], {}),
+        "Opoppu-nearby-260cm-reading": ([], {"OPP-B1": 260}),
         "without-GSJ-numeric-estimates": ([k for k in ids if records[k]["source_value_cm"].endswith("?")], {}),
         "without-Joetsu-core-beds": ([k for k in ids if k.startswith("MD179-")], {}),
         "without-far-Pacific-cores": (["S189", "S190", "S191", "NP02"], {}),
@@ -51,6 +76,10 @@ def run(slug, verify):
     records = {r["id"]: r for r in read_csv(audit / "localities.csv")}
     scenarios = alternatives(slug, ids, records)
     output = audit / "wrapped-sensitivity.csv"
+    sentinels = (["UWA-UT", "WAK-WB3", "SG06-AOS", "SER-HOSB", "KM99-11"]
+                 if slug == "aira-osumi" else ["S129", "150513-1", "HAM-3", "GUIDE-4", "GUIDE-5", "OPP-B1", "CHI-SY"])
+    positions = [np.flatnonzero(ids == key).item() for key in sentinels]
+    prediction_columns = [key + "_median_cm" for key in sentinels]
     if verify:
         saved = pd.read_csv(output).set_index("scenario")
         if not saved.index.is_unique or set(saved.index) != set(scenarios):
@@ -66,18 +95,29 @@ def run(slug, verify):
             assert row.regional_numerics_passed and row.integration_passed
             volumes = row[["q25_map_km3", "median_map_km3", "q75_map_km3"]].to_numpy(dtype=float)
             assert np.all(np.isfinite(volumes)) and np.all(np.diff(volumes) > 0)
+            predictions = row[prediction_columns].to_numpy(dtype=float)
+            assert np.all(np.isfinite(predictions)) and np.all(predictions > 0)
             continue
         values = data.log_value.copy()
+        censored, lower = data.censored.copy(), data.lower_censored.copy()
+        upper, minima = data.interval_log_upper.copy(), data.reported_minimum.copy()
         for site, cm in updates.items():
-            values[ids == site] = np.log(cm)
-        train = replace(data, log_value=values).subset(mask)
+            at = ids == site
+            values[at] = np.log(cm)
+            if slug == "shikotsu-1" and site in ("S129", "OPP-B1"):
+                # Both alternatives are original compiled point readings.
+                censored[at] = lower[at] = minima[at] = False
+                upper[at] = np.nan
+        train = replace(data, log_value=values, censored=censored, lower_censored=lower,
+                        interval_log_upper=upper, reported_minimum=minima).subset(mask)
         post, _, _, diag = fit(train, meta["vent_lonlat"][1])
         volume = integrate(post, train.xy, meta["vent_lonlat"][1])
         q25, median, q75 = volume["volumes_km3"]
+        predictions = np.exp(post.quantiles(data.xy[positions], [0.5])[0])
         results.append(dict(scenario=label, input_sha256=meta["input_sha256"], observations=len(train.xy),
                             q25_map_km3=q25, median_map_km3=median, q75_map_km3=q75,
                             regional_numerics_passed=numerical_checks(diag)["passed"],
-                            integration_passed=volume["passed"]))
+                            integration_passed=volume["passed"], **dict(zip(prediction_columns, predictions, strict=True))))
         print(slug, label, len(train.xy), f"{median:.3f} km³", flush=True)
     if not verify:
         pd.DataFrame(results).to_csv(output, index=False)

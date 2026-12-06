@@ -1,5 +1,7 @@
 # Spfa-1 field and core review
 
+This page records the preceding release. The [6 December field review](distal-review.md) and [current locality ledger](localities.csv) give the revised decisions.
+
 The reconstructed deposit includes pumice and ash assigned to the Shikotsu caldera-forming eruption, including fallout attributed to a co-ignimbrite plume. The working age is ca. 45–46 ka. The new field sites inherit that age through correlation. An individual radiometric age is recorded only where the publication dates that station. Older papers sometimes use 32 or 40 ka for the same marker. [Eruption chronology](https://doi.org/10.1186/s40623-025-02255-0) · [All locality decisions](localities.csv)
 
 ## Pacific and Sea of Japan cores
