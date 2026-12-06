@@ -1,5 +1,7 @@
 # Ōsumi field review
 
+This page records the preceding release. The [6 December field review](distal-review.md) and [current locality ledger](localities.csv) give the revised decisions.
+
 This audit follows the opening Plinian pumice fall of the Aira caldera-forming eruption, ca. 30 ka. It includes fallout layers deposited between Tarumizu currents. The recorded thickness excludes the current deposits, later Ito ignimbrite and distal Aira-Tn ash. Age assignments for the field stations follow the correlated eruptive unit. Some historical sources use 22–25 ka. [Eruption chronology](https://doi.org/10.1029/2019GC008874) · [Complete locality ledger](localities.csv)
 
 ## Kagoshima Prefectural Museum survey

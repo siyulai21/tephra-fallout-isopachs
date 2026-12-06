@@ -8,7 +8,7 @@ from benchmarks.japanese_caldera_airfall import CASES, ROOT, SOURCE, build, read
 
 def test_caldera_inputs_replay_and_spatial_coverage():
     for slug, (reviewed, accepted, probes) in {
-        "aira-osumi": (211, 139, 3), "shikotsu-1": (389, 286, 15)
+        "aira-osumi": (499, 178, 4), "shikotsu-1": (397, 290, 13)
     }.items():
         for path, content in build(slug).items():
             assert path.read_bytes() == content
@@ -85,3 +85,44 @@ def test_second_review_field_semantics_and_station_identity():
     assert "KPM-V1-USH" not in osumi and osumi["SH65-KIT"]["Thickness"] == "300"
     assert len([k for k in osumi if k.startswith("FK00-")]) == 12
     assert osumi["FK00-06"]["Thickness"] == "75" and osumi["FK00-08"]["Reported_lower_limit_cm"] == "200"
+
+
+def test_osumi_basal_phases_and_independent_subsurface_contacts():
+    sites = accepted("aira-osumi")
+    assert sites["UWA-UT"]["Thickness"] == "2"
+    assert sites["K05-2001"]["Thickness"] == "1025"
+    np.testing.assert_allclose([float(sites["SG06-AOS"][k]) for k in ("Lon", "Lat")],
+                               [135 + 52/60 + 57/3600, 35 + 35/60 + 8/3600], atol=1e-7, rtol=0)
+    probes = json.loads((ROOT / "data/audits/aira-osumi/archive-sites.json").read_text())["sites"]
+    sg93 = next(site for site in probes if site["id"] == "SG93-AOS")
+    np.testing.assert_allclose([sg93["longitude"], sg93["latitude"]],
+                               [135 + 53/60 + 7.5/3600, 35 + 34/60 + 51/3600], atol=1e-7, rtol=0)
+    for key, value in (("WAK-WB3", "0.5"), ("SG06-AOS", "27.2"), ("K05-1011", "6500"),
+                       ("K05-3009", "1000"), ("K05-3012", "9200")):
+        assert (sites[key]["Kind"], sites[key]["Limit_cm"], sites[key]["Thickness"]) == ("upper_limit", value, "")
+    for key, low, high in (("SER-HOSB", "0.3", "0.5"), ("MIZ-I", "10", "19")):
+        assert (sites[key]["Kind"], sites[key]["Lower_cm"], sites[key]["Upper_cm"]) == ("interval", low, high)
+    assert {k: r["Limit_cm"] for k, r in sites.items() if k.startswith("KM99-") and r["Kind"] == "upper_limit"} == {
+        "KM99-08": "5", "KM99-13": "2", "KM99-14": "1", "KM99-16": "1", "KM99-17": "1", "KM99-18": "2",
+    }
+    assert sites["KM99-09"]["Thickness"] == "5"
+    assert len([k for k in sites if k.startswith("K05-")]) == 16
+    assert len(read_csv(SOURCE / "aira-osumi/kubota-appendix3.csv")) == 225
+    assert {k: r["Thickness"] for k, r in sites.items() if k.startswith("N88-")} == {
+        "N88-01": "1.5", "N88-02": "4", "N88-03": "4", "N88-04": "1",
+    }
+    assert {k: sites[k]["Reported_lower_limit_cm"] for k in ("UC67-NAG", "UC67-EBI")} == {
+        "UC67-NAG": "300", "UC67-EBI": "100",
+    }
+    assert not {"K05-5204", "K05-5217", "K05-3301", "R021", "SG93-AOS", "KM99-07", "KM99-20"} & sites.keys()
+
+
+def test_shikotsu_excavation_ranges_and_exposed_packages():
+    sites = accepted("shikotsu-1")
+    assert (sites["S129"]["Kind"], sites["S129"]["Lower_cm"], sites["S129"]["Upper_cm"]) == ("interval", "10", "40")
+    for key, cm in (("150513-1", "450"), ("HAM-3", "200"), ("OPP-B1", "300")):
+        assert sites[key]["Reported_lower_limit_cm"] == sites[key]["Thickness"] == cm
+    for key, cap in (("GUIDE-4", "320"), ("GUIDE-5", "250")):
+        assert (sites[key]["Kind"], sites[key]["Limit_cm"]) == ("upper_limit", cap)
+    assert sites["CHI-SY"]["Thickness"] == "35"
+    assert not {"KOI-2", "CHI-SHI", "GUIDE-3", "S014", "OBI-04", "NUK-DUN"} & sites.keys()

@@ -217,12 +217,13 @@ def padded_bounds(points, fraction):
     return np.r_[low - margin, high + margin]
 
 
-def detail_panels(xy, overview):
+def detail_panels(xy, overview, *, split_narrow=False):
     """Split at coordinate gaps and keep identical site positions on the same plate."""
     def partition(indices, clip, first=False):
         points = xy[indices]
         splits = []
-        length = max(np.ptp(points, axis=0).max(), .01)
+        span = np.ptp(points, axis=0)
+        length = max(span.max(), .01)
         for axis in range(2):
             order = np.argsort(points[:, axis], kind="stable")
             values = points[order, axis]
@@ -235,7 +236,8 @@ def detail_panels(xy, overview):
                     splits.append((score, gap, axis, middle, order, offset))
         if splits:
             _, gap, axis, middle, order, offset = max(splits, key=lambda item: item[0])
-            if first or len(indices) > PANEL_ROWS or (len(indices) >= 13 and gap >= .41):
+            narrow = split_narrow and len(indices) >= 7 and span.min() * 4 < span.max()
+            if first or len(indices) > PANEL_ROWS or (len(indices) >= 13 and gap >= .41) or narrow:
                 ordered = indices[order]
                 left, right = clip.copy(), clip.copy()
                 left[axis + 2], right[axis] = middle, middle
@@ -510,7 +512,7 @@ def packet(record):
     xy, rows, meta, ledger = audited_rows(record)
     bounds = padded_bounds(np.vstack((xy, [0, 0])), .09)
     slug = record["slug"]
-    panels, splits = align_detail_panels(slug, xy, detail_panels(xy, bounds))
+    panels, splits = align_detail_panels(slug, xy, detail_panels(xy, bounds, split_narrow=slug == "aira-osumi"))
     if slug in CONTEXT_INDEX:
         separate_near_vent_frames(xy, panels, NEAR_VENT[slug][1])
     assigned = np.zeros(len(xy), dtype=int)

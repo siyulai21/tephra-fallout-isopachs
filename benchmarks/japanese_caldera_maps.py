@@ -83,6 +83,9 @@ def second_review():
     picks = [(r["id"], float(r["x_px"]), float(r["y_px"]), r["printed_cm"] + " cm",
               r["reason"] or "Use separately identified Ōsumi fall layers.") for r in points]
     review(slug, "fukushima-fig8.png", picks, (0,0,776,1041), "fukushima", "fukushima.md")
+    picks = [(r["id"], float(r["x_px"]), float(r["y_px"]), r["printed_cm"] + " cm", r["reason"])
+             for r in read_csv(SOURCE / slug / "nagaoka-pixels.csv")]
+    review(slug, "nagaoka-fig17.png", picks, (0,0,1080,1050), "nagaoka", "nagaoka.md")
     for r in read_csv(SOURCE / slug / "historical-positions.csv"):
         prefix = r["id"].lower()
         picks = [(r["id"], float(r["x_px"]), float(r["y_px"]), "locality proxy", r["description"])]

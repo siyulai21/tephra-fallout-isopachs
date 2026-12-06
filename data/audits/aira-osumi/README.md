@@ -7,18 +7,27 @@ The target is the opening Ōsumi Plinian pumice fall in southern Kyushu, about 3
 | Source | Records | Independent fitted sites | Decisions on other records |
 |---|---:|---:|---|
 | GSJ survey layer | 39 | 38 | One conflicting location |
-| GSJ literature layer | 41 | 40 | One zero with undocumented field meaning |
+| GSJ literature layer | 41 | 39 | One undocumented zero and one potential Nitta repeat |
 | Kobayashi et al., Figure 3 | 76 | 35 | 34 identified literature stations and 7 possible repeats of later field exposures |
 | Additional GSJ photographs and Hanaoka mineral-sampling section | 3 | 0 | Two occurrences and one geographically unresolved section |
 | Kagoshima prefectural museum | 19 | 12 | Field cards, revisits and provisional or unlocated sections |
 | Fukushima and Kobayashi, Fig. 8 | 19 | 12 | Seven external comparisons or possible repeats |
 | Historical Kanoya, Shibushi and Ibusuki sheets | 12 | 2 | Five Shibushi, four Kanoya and three Ibusuki stations reviewed |
 | Later Shinjō and Aira New Town descriptions | 2 | 0 | Existing coastal exposures and an unquantified locality |
-| **Total** | **211** | **139** | **125 measurements and 14 reported minima** |
+| Kawai and Miyake, Table 1 | 24 | 13 | One equivalent, seven nonrecognitions and three unknowns |
+| Nagaoka, Figure 17 | 13 | 4 | Seven earlier candidate repeats, a zero and an obscured mark |
+| Uwa, Wakasa Bay and Suigetsu | 10 | 3 | Companion holes, regional descriptions and unseparated AT |
+| Hikone and Mizusako | 3 | 2 | Two adjacent Hos exposures contribute one observation |
+| Kasanohara hydrogeological Appendix III | 225 | 16 | One measured W3 core and 15 conditional enclosing intervals |
+| Uchinoura road cuts and the Nojiri sheet | 8 | 2 | Two identified minima, grouped exposures, a revisit and a regional range |
+| Mikata, Kurota and Takashima-oki AT cores | 5 | 0 | Individually logged AT horizons with unresolved opening-phase content |
+| **Total** | **499** | **178** | **136 measurements, 17 reported minima, 23 upper bounds and 2 ranges** |
 
-The ledger preserves the release feature number, original thickness, descriptions, decisions and accepted site IDs. The workbook and outcrop log cover the first 33 of the 39 GSJ stations. The remaining native readings retain the compiler’s attribution. The 3 located archive records have predictions only. [All 211 records](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Accepted points and bounds](../../eruptions/Aira_Osumi.csv)
+The ledger preserves the release feature number, original thickness, descriptions, decisions and accepted site IDs. The workbook and outcrop log cover the first 33 of the 39 GSJ stations. The remaining native readings retain the compiler’s attribution. The 4 located archive records have predictions only. [All 499 records](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Accepted points and bounds](../../eruptions/Aira_Osumi.csv)
 
 The second review recovered twelve prefectural museum sections, twelve fall-layer sums from the Tarumizu field survey and two independent Shibushi sheet localities. The audit traces source values, positional proxies and unresolved exposures individually. [Second field review](second-review.md) · [Tarumizu Figure 8 inventory](figures/fukushima.md)
+
+The latest field review extends coverage onto Shikoku and Honshu. The 2 cm Uwa bed, ≤0.5 cm Wakasa lens, ≤27.2 cm Suigetsu package ceiling and provisional 0.3–0.5 cm Hikone bed have different field meanings. The review also recovers 10.25 m directly from the W3 core and distinguishes measured contacts from reconstructed ones in the full hydrogeological appendix. [Distal and buried field review](distal-review.md) · [Nagaoka field symbols](figures/nagaoka.md)
 
 ## Field sections
 
@@ -36,6 +45,6 @@ Anchor residuals span 0.052–0.417 km. Eight separate check stations differ by 
 
 ## Spatial support and sensitivity
 
-Accepted sites span 7.2–127.3 km from the adopted vent. The northeast, east and southeast sectors contain 96 of 139 sites. One site is due west and three lie in the northwest sector. Marine continuation beyond the sampled southeast lobe remains weakly constrained. [Coverage counts](coverage.csv) · [Observation atlas](../../../eruptions/aira-osumi/observations/README.md)
+Accepted sites span 4.2–672.7 km from the adopted vent. The northeast, east and southeast sectors contain 129 of 178 sites, with one due west and four northwest. Several of the most distal sites constrain a few millimetres of ash outside the plotted 4 cm footprint. Marine continuation beyond the southeast lobe remains poorly bracketed. [Coverage by radius and bearing](coverage.csv) · [Observation atlas](../../../eruptions/aira-osumi/observations/README.md)
 
-The principal median-map integral is 32.0 km³. Withholding all 26 newly accepted observations recovers 52.0 km³. Omitting the twelve Tarumizu fall-layer sums alone gives 35.8 km³, and omitting the two 40 m minima gives 29.8 km³. The effects of separate groups depend on the other observations included. [All eleven evidence refits](wrapped-sensitivity.csv) · [Case results](../../../eruptions/aira-osumi/README.md)
+The principal median map integrates to 30.6 km³. Omitting the tentative Hikone range gives 28.8 km³, and omitting the Wakasa lens gives 30.9 km³. The Suigetsu ceiling identifies the lake's preserved opening component but is loose relative to the fitted field. Substituting the full 35.1 cm package has negligible numerical effect. The sensitivity table includes predictions at the individual distal sites. [Evidence refits](wrapped-sensitivity.csv) · [Current case](../../../eruptions/aira-osumi/README.md)
