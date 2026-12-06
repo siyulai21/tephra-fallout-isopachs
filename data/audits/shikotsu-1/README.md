@@ -11,9 +11,15 @@ Spfa-1 records the pumice and ash fallout of the VEI 7 Shikotsu caldera-forming 
 | Yamamoto sampling table | 5 | 4 | One unlocated 320 cm exposure |
 | Nakagawa et al. field guide | 4 | 0 | One probable repeat and three sections with unresolved target thickness |
 | MD179 original horizon table | 6 | 3 | Three patch horizons at the same core |
-| **Total** | **246** | **222** | **175 thicknesses, 39 reported minima, 7 ranges and 1 upper bound** |
+| Yamagata, Fig. 4 | 128 | 57 | Includes two uncalibrated zeros, obscured marks and possible repeats |
+| NP02 and ODP Leg 186 | 3 | 2 | Visible NP02 bed, conditional 1150A ceiling and an unresolved 1151C correlation |
+| Oka and Kimura onshore logs | 6 | 4 | Three boreholes and one road cut fit independently |
+| Tomari marine and land survey | 6 | 1 | Offshore No. 3 supplies a conditional ceiling |
+| **Total** | **389** | **286** | **237 measurements, 39 reported minima, 7 ranges and 3 upper bounds** |
 
 The native text field `Thickness1` preserves values that the numeric GIS display field rounds or substitutes. The 81 accepted numerical estimates marked “?” retain the authors’ estimates and qualifiers. Seven bare traces and two bare question marks establish no numeric thickness. S031 supplies the published upper bound <10 cm. For S148, “>30-200” establishes a minimum of 30 cm. Fifteen located records with unresolved field thickness have predictions only, counting the ambiguous 3301 bed once. [Complete locality ledger](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Reported CSV](../../eruptions/Shikotsu_1.csv)
+
+The second review adds the visible NP02 bed, two conditional offshore upper bounds, four logged onshore sections and 57 mapped field points. [Second field review and source qualifications](second-review.md) · [Yamagata’s numbered map and individual readings](figures/yamagata.md)
 
 ## Onshore sections
 
@@ -39,6 +45,6 @@ The December 5, 2026 search followed 支笏第1テフラ, 支笏降下軽石, Sp
 
 ## Spatial support and sensitivity
 
-The survey spans 10–1,079 km from the vent. Of 222 fitted sites, 128 lie in the east sector and 63 in the northeast. One lies west and none northwest. Three western Sea of Japan beds constrain thin fallout, while a small group of Pacific cores controls the far southeast extension. The original land logs for many compiled estimated readings are unresolved. [Counts by 45° sector and distance](coverage.csv) · [Observation atlas](../../../eruptions/shikotsu-1/observations/README.md)
+The survey spans 10–1,079 km. Of 286 fitted sites, 168 lie east and 73 northeast. One site lies west and the new upper bound at HEPCO No. 3 lies northwest. Pacific cores control the far southeast extension. Individual field logs for many estimated GSJ readings remain unresolved. [Counts by 45° sector and distance](coverage.csv) · [Observation atlas](../../../eruptions/shikotsu-1/observations/README.md)
 
-The principal wrapped median-map integral is 324 km³. Omitting three far-Pacific cores (S189–S191) gives 116 km³, omitting the three Joetsu beds gives 329 km³, and omitting the 81 numerical estimates gives 373 km³. Omitting both the Misawa and S148 minima gives 349 km³. Substituting the weaker 3 m Misawa exposure alone gives 316 km³. [All five wrapped refits](wrapped-sensitivity.csv) · [Case results](../../../eruptions/shikotsu-1/README.md)
+The principal median-map integral is 238 km³. Withholding NP02 alone gives 261 km³. Withholding NP02 and the three far-Pacific Mirai stations together gives 95.2 km³. Withholding all 57 added Yamagata stations gives 271 km³. Dropping the two conditional marine ceilings gives 240 km³, and doubling those ceilings gives 239 km³. Removing all 64 new observations recovers the preceding 324 km³ estimate. [All eleven evidence refits](wrapped-sensitivity.csv) · [Case results](../../../eruptions/shikotsu-1/README.md)

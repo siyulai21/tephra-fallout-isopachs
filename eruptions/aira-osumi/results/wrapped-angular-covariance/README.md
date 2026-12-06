@@ -2,11 +2,11 @@
 
 **Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi Plinian pumice fall. [Dating reference](https://doi.org/10.1029/2019GC008874)
 
-The whole-Earth median thickness map integrates to **52 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **38.7–75.3 km³**. Coherent whole-deposit draws give a conditional 95% interval of **33.7–206 km³**.
+The whole-Earth median thickness map integrates to **32 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **24.9–44.7 km³**. Coherent whole-deposit draws give a conditional 95% interval of **23.8–128 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 8 cm outline encloses 108 of 113 accepted records. The 2048 cm innermost level encloses the vent and 2 modeled records in the same footprint. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 16 cm outline encloses 128 of 139 accepted records. The 512 cm innermost level encloses the vent and 34 modeled records in the same footprint. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 
@@ -18,6 +18,6 @@ Solid isopachs show the fitted median. Circles show point thicknesses, including
 
 ## Geographic validation
 
-The equal-block geographic negative log score is 0.975. The 95% preserved-bed interval covers 91.1% of held-out point records.
+The equal-block geographic negative log score is 1.203. The 95% preserved-bed interval covers 90.7% of held-out point records.
 
 [Fit and numerical checks](report.json) · [Held-out predictions](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Archive predictions](archive-probes.json) · [Artifact checksums](artifacts.json)

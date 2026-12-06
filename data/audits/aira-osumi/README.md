@@ -10,9 +10,15 @@ The target is the opening Ōsumi Plinian pumice fall in southern Kyushu, about 3
 | GSJ literature layer | 41 | 40 | One zero with undocumented field meaning |
 | Kobayashi et al., Figure 3 | 76 | 35 | 34 identified literature stations and 7 possible repeats of later field exposures |
 | Additional GSJ photographs and Hanaoka mineral-sampling section | 3 | 0 | Two occurrences and one geographically unresolved section |
-| **Total** | **159** | **113** | **106 thicknesses and 7 reported minima at distinct coordinates** |
+| Kagoshima prefectural museum | 19 | 12 | Field cards, revisits and provisional or unlocated sections |
+| Fukushima and Kobayashi, Fig. 8 | 19 | 12 | Seven external comparisons or possible repeats |
+| Historical Kanoya, Shibushi and Ibusuki sheets | 12 | 2 | Five Shibushi, four Kanoya and three Ibusuki stations reviewed |
+| Later Shinjō and Aira New Town descriptions | 2 | 0 | Existing coastal exposures and an unquantified locality |
+| **Total** | **211** | **139** | **125 measurements and 14 reported minima** |
 
-The ledger preserves the release feature number, original thickness, descriptions, decisions and accepted site IDs. The workbook and outcrop log cover the first 33 of the 39 GSJ stations. The remaining native readings retain the compiler’s attribution. The 3 located archive records have predictions only. [All 159 records](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Accepted points and bounds](../../eruptions/Aira_Osumi.csv)
+The ledger preserves the release feature number, original thickness, descriptions, decisions and accepted site IDs. The workbook and outcrop log cover the first 33 of the 39 GSJ stations. The remaining native readings retain the compiler’s attribution. The 3 located archive records have predictions only. [All 211 records](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Accepted points and bounds](../../eruptions/Aira_Osumi.csv)
+
+The second review recovered twelve prefectural museum sections, twelve fall-layer sums from the Tarumizu field survey and two independent Shibushi sheet localities. The audit traces source values, positional proxies and unresolved exposures individually. [Second field review](second-review.md) · [Tarumizu Figure 8 inventory](figures/fukushima.md)
 
 ## Field sections
 
@@ -30,6 +36,6 @@ Anchor residuals span 0.052–0.417 km. Eight separate check stations differ by 
 
 ## Spatial support and sensitivity
 
-Accepted sites span 7.2–127.3 km from the adopted vent. The northeast, east and southeast sectors contain 77 of the 113 sites. Only one is due west and three lie in the northwest sector. The offshore extension of the main southeast lobe and fallout beyond the onshore survey depend on model continuation. The 45° bearing sectors and distance bands include archive-only points in their own column. [Coverage counts](coverage.csv) · [Observation atlas](../../../eruptions/aira-osumi/observations/README.md)
+Accepted sites span 7.2–127.3 km from the adopted vent. The northeast, east and southeast sectors contain 96 of 139 sites. One site is due west and three lie in the northwest sector. Marine continuation beyond the sampled southeast lobe remains weakly constrained. [Coverage counts](coverage.csv) · [Observation atlas](../../../eruptions/aira-osumi/observations/README.md)
 
-The principal median-map integral is 52.0 km³. Withholding the 35 newly recovered map observations yields 49.2 km³. Using all four alternative written outcrop values gives 44.8 km³, omitting the eroded/interbedded group gives 51.4 km³, and omitting the two 40 m minima gives 44.5 km³. Substituting the nearby 30 m minimum at G017 gives 52.2 km³. Each is a separate all-site wrapped fit on its stated evidence. [All five refits](wrapped-sensitivity.csv) · [Case results](../../../eruptions/aira-osumi/README.md)
+The principal median-map integral is 32.0 km³. Withholding all 26 newly accepted observations recovers 52.0 km³. Omitting the twelve Tarumizu fall-layer sums alone gives 35.8 km³, and omitting the two 40 m minima gives 29.8 km³. The effects of separate groups depend on the other observations included. [All eleven evidence refits](wrapped-sensitivity.csv) · [Case results](../../../eruptions/aira-osumi/README.md)

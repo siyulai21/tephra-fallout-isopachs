@@ -14,6 +14,7 @@ from pyproj import Geod, Transformer
 
 from benchmarks.european_airfall import COLUMNS, ROOT, SOURCE, accept, hold, json_bytes, read_csv, record
 from benchmarks.sakurajima_satsuma import csv_bytes, sheet
+from benchmarks.japanese_caldera_field_maps import check_local_charts, fukushima, yamagata
 from src.empirical_isopach.core.fitting import fitting_bytes
 
 K83 = "Kobayashi, Hayakawa and Aramaki (1983), Fig. 3 (p. 134)"
@@ -156,8 +157,35 @@ def osumi():
                 accept(r, "measurement", raw, "Published local Ōsumi fall thickness in centimetres.")
             rows.append(r)
     field_records("aira-osumi", rows)
+    verify_osumi_positions(rows)
     registration = osumi_map(rows)
+    fukushima(rows)
     return rows, registration
+
+
+def verify_osumi_positions(rows):
+    folder = SOURCE / "aira-osumi"
+    by_id = {r["id"]: r for r in rows}
+    to_wgs = Transformer.from_crs(4301, 4326, always_xy=True)
+
+    def degrees(dms):
+        deg, minutes, seconds = map(float, dms.split())
+        return deg + minutes / 60 + seconds / 3600
+
+    def check(station, lon, lat, tolerance):
+        row = by_id[station["id"]]
+        if GEOD.inv(lon, lat, float(row["longitude"]), float(row["latitude"]))[2] > tolerance:
+            raise ValueError(f"Field position mismatch for {row['id']}")
+
+    for station in read_csv(folder / "museum-stations.csv"):
+        lon, lat = to_wgs.transform(degrees(station["adopted_longitude_dms_e"]),
+                                    degrees(station["latitude_dms_n"]))
+        check(station, lon, lat, 5)
+    for station in read_csv(folder / "historical-positions.csv"):
+        n = 2 ** int(station["zoom"])
+        x = (int(station["tile_x"]) + float(station["x_px"]) / 256) / n
+        y = (int(station["tile_y"]) + float(station["y_px"]) / 256) / n
+        check(station, x * 360 - 180, np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * y)))), 10)
 
 
 def check_cruise_positions(rows):
@@ -208,7 +236,8 @@ def shikotsu():
         rows.append(r)
     field_records("shikotsu-1", rows)
     check_cruise_positions(rows)
-    return rows, []
+    check_local_charts(rows)
+    return rows, yamagata(rows)
 
 
 def survey_coverage(rows, vent):

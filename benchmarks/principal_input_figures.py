@@ -39,11 +39,13 @@ BOX_COLORS = ("#854315", "#72488c", "#126067", "#8b3650", "#385790", "#52611c")
 CITATION_FONTS = ["DejaVu Sans"]
 if "Noto Sans CJK JP" in get_font_names():
     CITATION_FONTS.append("Noto Sans CJK JP")
+elif "Hiragino Sans W3" in get_font_names():
+    CITATION_FONTS.append("Hiragino Sans W3")
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
     "aira-osumi": ("Kagoshima Bay and the Ōsumi Peninsula", (-49., -56., 84., 74.)),
-    "shikotsu-1": ("Lake Shikotsu and the Ishikari Lowland", (-21., -53., 107., 75.)),
+    "shikotsu-1": ("Lake Shikotsu and the Ishikari Lowland", (-26., -53., 107., 75.)),
     "laacher-see": ("East Eifel and Middle Rhine", (-62., -44., 85., 62.)),
     "campanian-ignimbrite": ("Campi Flegrei and the Campanian Plain", (-29., -36., 93., 53.)),
     "sakurajima-bunmei": ("Sakurajima and the eastern bay", (-14., -17., 23., 23.)),

@@ -2,19 +2,20 @@
 from math import ceil
 
 from PIL import Image, ImageDraw, ImageFont
+from matplotlib.font_manager import findfont
 
 from benchmarks.japanese_caldera_airfall import ROOT, SOURCE, read_csv
 
 INK = "#173340"
 MARK = "#a72855"
-FONT = "DejaVuSans.ttf"
+FONT = findfont("DejaVu Sans")
 
 
 def mark(draw, x, y, radius=10):
     draw.ellipse((x-radius, y-radius, x+radius, y+radius), outline=MARK, width=2)
 
 
-def review(slug, image_name, candidates, crop, prefix):
+def review(slug, image_name, candidates, crop, prefix, index="README.md"):
     home = ROOT / "data/audits" / slug / "figures"
     home.mkdir(exist_ok=True)
     with Image.open(SOURCE / slug / image_name) as original:
@@ -55,7 +56,37 @@ def review(slug, image_name, candidates, crop, prefix):
             draw.text((col+10,row+8),f"{first+j+1:02d}  {key}   {label}",font=font,fill=INK)
             lines.append(f"| {first+j+1} | {key} | {label} | {decision} | [View]({name}) |")
         page.save(home/name, optimize=True)
-    (home/"README.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    (home/index).write_text("\n".join(lines)+"\n",encoding="utf-8")
+
+
+def second_review():
+    slug = "shikotsu-1"
+    folder = SOURCE / slug
+    audit = ROOT / "data/audits" / slug
+    stations = {r["id"]: r for r in read_csv(audit / "localities.csv")}
+    selections = read_csv(folder / "yamagata-pixels.csv")
+    candidates = [(r["id"], float(r["x_px"]), float(r["y_px"]),
+                   (r["printed_cm"] or r["candidate_reading"]) + " cm", stations[r["id"]]["decision"])
+                  for r in selections]
+    review(slug, "yamagata-fig4.png", candidates, (0,0,966,688), "yamagata", "yamagata.md")
+    local = read_csv(folder / "local-map-stations.csv")
+    for name, filename, bounds, prefix in [
+            ("Oka Fig. 3", "oka-fig3.png", (0,0,900,640), "oka"),
+            ("HEPCO p. 268", "tomari-p268.png", (0,0,595,690), "tomari")]:
+        picks = [(r["id"], float(r["x_px"]), float(r["y_px"]), r["id"], stations[r["id"]]["decision"])
+                 for r in local if r["map"] == name]
+        review(slug, filename, picks, bounds, prefix, prefix + ".md")
+    pick = [("KIM-MINA", 237, 443, "v-12 core", stations["KIM-MINA"]["decision"])]
+    review(slug, "kimura-fig1.png", pick, (0,0,492,736), "kimura", "kimura.md")
+    slug = "aira-osumi"
+    points = read_csv(SOURCE / slug / "fukushima-pixels.csv")
+    picks = [(r["id"], float(r["x_px"]), float(r["y_px"]), r["printed_cm"] + " cm",
+              r["reason"] or "Use separately identified Ōsumi fall layers.") for r in points]
+    review(slug, "fukushima-fig8.png", picks, (0,0,776,1041), "fukushima", "fukushima.md")
+    for r in read_csv(SOURCE / slug / "historical-positions.csv"):
+        prefix = r["id"].lower()
+        picks = [(r["id"], float(r["x_px"]), float(r["y_px"]), "locality proxy", r["description"])]
+        review(slug, r["image"], picks, (0,0,256,256), prefix, prefix + ".md")
 
 
 def main():
@@ -70,6 +101,7 @@ def main():
     for r in read_csv(SOURCE/slug/"md179-position.csv"):
         candidates.append((r["site"],float(r["x_px"]),float(r["y_px"]),r["site"][-4:],r["role"]))
     review(slug, "kakuwa-fig1b.png", candidates, (0,0,490,630), "md179")
+    second_review()
 
 
 if __name__ == "__main__":
