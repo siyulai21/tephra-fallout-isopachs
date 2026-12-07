@@ -1,24 +1,20 @@
-# Source audits and selection decisions
+# Field audits
 
-[Data guide](../README.md) · [Accepted CSVs](../eruptions/README.md) · [Reports](../../eruptions/README.md)
+An audit traces a published measurement or bound to a site, records its units and explains why it enters the eruption dataset. The accepted dataset index links each fitting table to its audit. [Accepted datasets](../inputs/README.md) · [Source collections](../sources/README.md) · [Map digitization protocol](../../docs/methods/map-digitization.md)
 
-When a survey appears to publish its site data only on a map, document the search for the original tables before extracting values or coordinates. The audit protocol covers registration, bounds, duplicate surveys, numbered maps, visual review and reproducible fitting decisions. [Map digitization audit](../../docs/methods/map-digitization.md)
-
-- [Aira Ōsumi](aira-osumi/README.md) reconciles the two GSJ point layers, field workbook and numbered 1983 map.
-- [Shikotsu-1](shikotsu-1/README.md) preserves the literal GSJ thickness qualifiers and cross-checks proximal logs and offshore core horizons.
-- **Mazama.** The 304-locality audit includes Bolan Lake and resolves three overprinted Young sections. [Current field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md)
-- [Pinatubo 1991, Layer C](Pinatubo-1991/reaudit/README.md) links 235 accepted sites and 151 marine archive queries to field descriptions, source plates and original station records.
-- [Sakurajima Satsuma (P14)](Sakurajima-Satsuma/README.md) traces 57 accepted observations to field descriptions, native workbooks and a marine core, with measurement coverage by distance and bearing.
-- [Ilopango total TBJ airfall](Ilopango-TBJ/field-logs/README.md) reconciles the two Steen-McIntyre field reports, the modern unit workbook and the mapped fallout records at 168 fitted localities. The current edition uses the reviewed Petapilla field position. [Coordinate audit](Ilopango-TBJ/petapilla/README.md) · [Earlier 116-site Unit G audit](Ilopango-TBJ/reaudit/README.md)
-- [B-Tm](B-Tm/README.md) combines two phases of 946 CE fallout in a 150-locality principal dataset. The field audit traces the Sun and Miyamoto sections, both compiler tables, peatland and marine archives, and earlier exclusions. The earlier 71-locality release includes the three calibrated cryptotephra bounds.
-- [Minoan](Minoan/README.md): the complete published table, combined-fallout arithmetic, incomplete-core bounds and conflicting-row sensitivities.
-- **Younger Toba Tuff.** The second review accepts 109 localities from 257 evidence records and documents the influence of conditional archive bounds. [Current field audit](YTT/second-review/README.md) · [Earlier 46-site selection](YTT/README.md)
-- **Aso-4.** The 117-locality input includes the 797B and Yasuda beds, Japanese field sections, Lake Biwa and marine cores extending to Shatsky Rise. [Current field audit and source crosswalks](Aso-4/occurrence-review/README.md) · [Ulleung audit](Aso-4/ulleung/README.md) · [U1429B measurement](Aso-4/u1429/README.md)
-
-Tambora uses the inclusion flags in the supplied table. [Registered inputs for every eruption](../eruptions/README.md)
-
-Source locations reflect their acquisition history: the supplied YTT workbook remains with its audit, while the downloaded Minoan workbook is under [sources/](../sources/README.md). Accepted model inputs are listed separately in [eruptions/](../eruptions/README.md).
-
-The [Bunmei and An-ei audit](Sakurajima-historical/README.md) reconciles historical Sakurajima field stations, excavation records, logged outcrops, a marine core and documentary observations.
-
-The Laacher See review traces 649 records to 149 accepted observations. The current Campanian review traces 280 locality and source decisions to 220 observations. It includes new Mediterranean beds, eastern field logs and a multilingual search register. [Laacher See field review](Laacher-See/second-review/README.md) · [Campanian field evidence and source crosswalk](Campanian-Ignimbrite/occurrence-review/README.md) · [Earlier Campanian map-symbol audit](Campanian-Ignimbrite/northern-flank/README.md)
+| Eruption | Field decisions and evidence |
+|---|---|
+| Aira | GSJ point layers, field workbook, numbered Ōsumi map and proximal records. [Field audit](aira-osumi/README.md) |
+| Aso-4 | Japanese field sections, Lake Biwa and marine cores extending to Shatsky Rise. [Field audit](Aso-4/occurrence-review/README.md) · [Ulleung Basin](Aso-4/ulleung/README.md) · [U1429B](Aso-4/u1429/README.md) |
+| Changbaishan (B-Tm) | The two phases of the Millennium Eruption, compiler tables, Sun and Miyamoto sections, peat and marine archives. [Two-phase field audit](B-Tm/two-phase/README.md) · [Earlier selections](B-Tm/README.md) |
+| Campanian Ignimbrite | Mediterranean and eastern beds, multilingual source searches and mapped symbols. [Field audit](Campanian-Ignimbrite/occurrence-review/README.md) · [Earlier map-symbol audit](Campanian-Ignimbrite/northern-flank/README.md) |
+| Ilopango TBJ | Field logs, phase totals and the reviewed Petapilla position. [Coordinate audit](Ilopango-TBJ/petapilla/README.md) · [Field logs](Ilopango-TBJ/field-logs/README.md) · [Earlier Unit G selection](Ilopango-TBJ/reaudit/README.md) |
+| Laacher See | LSTbase records traced to their primary sections and core logs. [Field audit](Laacher-See/second-review/README.md) |
+| Mazama | Climactic fallout, Bolan Lake and three overprinted Young sections. [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
+| Minoan | Combined fallout, incomplete marine cores, near-vent readings and conflicting rows. [Field audit](Minoan/occurrence-review/README.md) · [Original table reconciliation](Minoan/README.md) |
+| Pinatubo | Layer C field records, source plates, marine stations and archive searches. [Field audit](Pinatubo-1991/reaudit/README.md) |
+| Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) |
+| Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
+| Shikotsu | GSJ thickness qualifiers, near-vent logs, distal records and offshore horizons. [Field audit](shikotsu-1/README.md) |
+| Tambora | The supplied observation table records inclusion at each site. [Dataset and inclusion flags](../../eruptions/tambora/README.md#principal-thickness-dataset) |
+| Youngest Toba Tuff | Site readings and conditional archive bounds across the full survey. [Field audit](YTT/second-review/README.md) · [Earlier selection](YTT/README.md) |

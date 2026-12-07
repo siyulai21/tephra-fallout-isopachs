@@ -51,7 +51,11 @@ def model_input(path, output):
     if record:
         from .catalog import datasets
         current = next(r for r in datasets() if r["slug"] == record["slug"])
-        if current.get("reported_file") and (data_directory() / current["reported_file"]).resolve() == path.resolve():
+        if current.get("reported_file") and (
+            record["file"] == current["reported_file"]
+            or record["file"] == current.get("published_paths", {}).get("reported_file")
+            or (data_directory() / current["reported_file"]).resolve() == path.resolve()
+        ):
             if current["path"].read_bytes() != effective:
                 raise ValueError("Registered fitting input differs from the reported limits.")
             return current["path"]

@@ -7,7 +7,10 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from benchmarks.wrapped_angular.catalogue import CASE_INDEX, SUMMARY, catalogue_page, catalogue_row, result_home
+from benchmarks.wrapped_angular.catalogue import (
+    CASE_INDEX, COMPARISONS, INPUTS, SUMMARY, catalogue_page, catalogue_row, comparison_summary,
+    input_page, result_home,
+)
 from benchmarks.wrapped_angular.volume_replay import verify_volumes
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
@@ -70,6 +73,11 @@ def verify_map(folder, data, meta, sources):
         else:
             assert dem["arcseconds"] == 120 and digest(ASSETS / "source.json") == dem["inventory_sha256"]
         visible = np.asarray(views[scale]["visible_levels_cm"])
+        for label in views[scale]["contour_labels"]:
+            xy = np.array(label["xy_km"])
+            assert label["thickness_cm"] in visible and -90 <= label["angle_deg"] <= 90
+            assert np.all(bounds[:2] <= xy) and np.all(xy <= bounds[2:])
+            np.testing.assert_allclose(field.at_xy(*xy), np.log10(label["thickness_cm"]), atol=.02)
         if inner["level_cm"] is None:
             assert not len(visible)
         else:
@@ -169,6 +177,8 @@ def verify(case=None):
     if case is None:
         pd.testing.assert_frame_equal(pd.DataFrame(rows), pd.read_csv(SUMMARY))
         assert CASE_INDEX.read_text(encoding="utf-8") == catalogue_page(records, rows)
+        assert INPUTS.read_text(encoding="utf-8") == input_page(records)
+        assert comparison_summary(rows) in COMPARISONS.read_text(encoding="utf-8")
 
 
 if __name__ == "__main__":

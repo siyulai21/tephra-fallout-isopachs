@@ -18,7 +18,7 @@ INLINE_LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+\"[^\"]*\")
 def check_input_index():
     """The accepted CSV column must name the fitting and reported tables together."""
     data = ROOT / "data"
-    index = data / "eruptions/README.md"
+    index = data / "inputs/README.md"
     expected = Counter()
     for record in json.loads((data / "datasets.json").read_text())["datasets"]:
         paths = {record["file"], record.get("reported_file") or record["file"]}
@@ -38,7 +38,7 @@ def check_input_index():
     for reason, difference in [("missing", expected - listed), ("unexpected", listed - expected)]:
         for paths, count in difference.items():
             names = ", ".join(sorted(path.name for path in paths))
-            failures.append(f"data/eruptions/README.md: {reason} accepted CSV row ({count}): {names}")
+            failures.append(f"{index.relative_to(ROOT)}: {reason} accepted CSV row ({count}): {names}")
     return failures
 
 

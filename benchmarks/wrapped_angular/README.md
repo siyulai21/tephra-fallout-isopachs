@@ -7,6 +7,8 @@ python -m benchmarks.wrapped_angular.verify --case b-tm
 
 The replay verifies the saved run and input checksums, all-site training rows, both contour limits, the signed map grid, scale-specific terrain, conditional event types, geographic scoring, volume calculations and catalogue rows. `python -m benchmarks.wrapped_angular.catalogue` updates the eruption catalogue, three-scale atlas and case and repository volume tables from the registry and published packets.
 
+For changes to the isopach figure, `python -m benchmarks.wrapped_angular.redraw` reads the saved grids one case at a time, updates the map and dependent receipts and rebuilds the atlas. Use `--case SLUG` for one case. [Map review](../../docs/maintenance/README.md#checking-a-map)
+
 To refit from accepted data, run `tephra-isopachs fit b-tm --output results/btm`. To recalculate the volume estimates on the signed field, run `tephra-isopachs volumes b-tm --fit results/btm`. The solver saves fit, integration and prediction diagnostics with each result. [Case catalogue](../../eruptions/README.md) · [Model](../../docs/methods/wrapped-angular-covariance.md)
 
 The known-volume check evaluates the frozen truth fields and simulates posteriors with the current continuation.

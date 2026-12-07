@@ -3,12 +3,13 @@
 import textwrap
 
 import matplotlib.pyplot as plt
-from matplotlib import colors, patheffects
+from matplotlib import colors
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 import numpy as np
 
 from src.Laea import make_laea_transform
+from .contour_labels import place_contour_labels
 from .deposit_field import FIRST_CM
 from .contour_limits import local_half_width
 from .maps import frame_bounds
@@ -125,13 +126,10 @@ def panel(ax, field, data, meta, bounds, levels, palette, outer_cm, inner_cm, *,
         lines = ax.contour(
             x, y, z, levels=visible, colors=INK, linewidths=.68, linestyles="solid", zorder=3,
         )
-        chosen = visible[::max(1, int(np.ceil(len(visible) / 5)))]
-        labels = ax.clabel(lines, levels=list(chosen), fmt=lambda v: f"{10**v:g}", fontsize=8,
-                           inline=False)
-        for label in labels:
-            label.set_path_effects([patheffects.withStroke(linewidth=2.6, foreground="#fffef7")])
     handles, count = plot_observations(ax, data, meta, levels, palette, bounds)
     ax.set(xlim=(bounds[0], bounds[2]), ylim=(bounds[1], bounds[3]), aspect="equal")
+    visible_cm = selected[np.isin(tiers, visible)].tolist()
+    labels = place_contour_labels(ax, lines, visible_cm, color=INK) if len(visible) else []
     for axis in (ax.xaxis, ax.yaxis):
         axis.set_major_locator(MaxNLocator(6 if full else 4))
         axis.set_major_formatter(FMT)
@@ -142,7 +140,7 @@ def panel(ax, field, data, meta, bounds, levels, palette, outer_cm, inner_cm, *,
     ax.set_xlabel("Easting from vent (km)", fontsize=8)
     ax.set_ylabel("Northing (km)", fontsize=8)
     view = dict(bounds_km=bounds.tolist(), sites_in_frame=count, dem=dem, shoreline=shoreline,
-                visible_levels_cm=[float(v) for v in selected[np.isin(tiers, visible)]])
+                visible_levels_cm=visible_cm, contour_labels=labels)
     return handles, view
 
 
@@ -158,7 +156,7 @@ def plate(path, field, data, meta, name, receipt):
     inner_cm = receipt["inner_contour"]["level_cm"]
 
     height = 10.4 if np.ptp(full[[1, 3]]) >= .75 * np.ptp(full[[0, 2]]) else 9.6
-    fig = plt.figure(figsize=(10, height))
+    fig = plt.figure(figsize=(10, height), dpi=170)
     grid = fig.add_gridspec(2, 2, height_ratios=(1.25, 1), hspace=.32, wspace=.28,
                            left=.075, right=.965, top=.865, bottom=.15)
     views = {}

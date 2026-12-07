@@ -1,6 +1,6 @@
 # Eruption data and sources
 
-The dataset catalogue pairs each accepted CSV with its source audit and model settings. Use the case home for observation counts and results. [Dataset catalogue](datasets.json) · [Accepted CSVs](eruptions/README.md) · [Eruption results](../eruptions/README.md)
+The dataset catalogue pairs each accepted CSV with its source audit and model settings. Use the case home for observation counts and results. [Dataset catalogue](datasets.json) · [Accepted datasets](inputs/README.md) · [Eruption results](../eruptions/README.md)
 
 The source audits explain how published observations became model inputs. An evidence ID identifies a source row, its reported units, any conversion and its use as a thickness measurement, a bound or a contextual record. Use the registered CSV for a new fit. A case can have a newer field audit than its last published fits. The accepted-input index links each current source selection to the table used for fitting. [Source audits](audits/README.md) · [Source material](sources/README.md)
 
@@ -17,9 +17,9 @@ The required columns are `Lon`, `Lat`, `Thickness`, `Vent Lon` and `Vent Lat`.
 - Upper limits and lower bounds require documented, positive `Limit_cm`. A lower bound records minimum recovered thickness in the source table. The registered fitting table uses that value as a measurement and preserves its origin in `Reported_lower_limit_cm`. [Fitting and plotting contract](../docs/methods/reported-minimum-fitting.md)
 - Optional `LogSD`: known additional standard deviation of natural-log thickness. The fitted residual nugget is separate.
 
-In the reported source table, for a one-sided bound leave `Thickness` blank and put the positive limit in `Limit_cm`. For a two-sided interval, leave both of those fields blank and enter positive, ordered `Lower_cm` and `Upper_cm` on one row. All five families fit and score the probability between a range’s two endpoints. A lower-only row enters the fit as a point at its reported limit at every distance. An upper-only row contributes the probability of a thickness at or below that limit. Preserve the source range, units and transfer assumptions in the ledger, including for partial or mixed packages. [Sites without measured thickness](../docs/methods/sites-without-measured-thickness.md)
+In the reported source table, for a one-sided bound leave `Thickness` blank and put the positive limit in `Limit_cm`. For a two-sided interval, leave both of those fields blank and enter positive, ordered `Lower_cm` and `Upper_cm` on one row. The wrapped angular covariance model fits and scores the probability between a range’s two endpoints. A lower-only row enters the fit as a point at its reported limit at every distance. An upper-only row contributes the probability of a thickness at or below that limit. Preserve the source range, units and transfer assumptions in the ledger, including for partial or mixed packages. [Sites without measured thickness](../docs/methods/sites-without-measured-thickness.md)
 
-Illustrative schema only:
+An example row set follows.
 
 ```csv
 Lon,Lat,Thickness,Vent Lon,Vent Lat,Pseudo,Kind,Limit_cm,LogSD

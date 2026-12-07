@@ -1,10 +1,10 @@
-# Sakurajima Satsuma eruption · observations
+# Sakurajima Satsuma eruption · Observation atlas
 
 **Eruption age** 12.8 cal ka BP · **Mapped fallout** Combined primary airfall of Satsuma Tephra (P14). [Dating reference](https://doi.org/10.3389/feart.2022.988373)
 
 All 57 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. The dashed boxes show the detail extents. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
 
-[Accepted input CSV](../../../data/eruptions/Sakurajima_Satsuma_minimum_fit.csv) · [Reported CSV](../../../data/eruptions/Sakurajima_Satsuma.csv) · [Audit provenance](../../../data/audits/Sakurajima-Satsuma/provenance.json) · [Source ledger](../../../data/audits/Sakurajima-Satsuma/selection.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Eruption report](../README.md) · [Reported CSV](../../../data/inputs/sakurajima-satsuma-p14-reported.csv) · [Fitting CSV](../../../data/inputs/sakurajima-satsuma-p14-fitting.csv) · [Audit provenance](../../../data/audits/Sakurajima-Satsuma/provenance.json) · [Source ledger](../../../data/audits/Sakurajima-Satsuma/selection.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 

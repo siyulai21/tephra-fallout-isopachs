@@ -13,6 +13,8 @@ Users submit eruption data in chat. Follow the intake workflow and publish one r
 
 ## Run and publish
 
+Use the registry slug in case directories and the audited edition and table role in dataset filenames. Link current data and results from their catalogues using the shared publication conventions. For figure-only changes, redraw from the signed grids and check the contour labels at all three scales. [Cleanup and map review](docs/maintenance/README.md)
+
 Run a registered eruption or an accepted CSV in a fresh ignored destination.
 
 ```sh
