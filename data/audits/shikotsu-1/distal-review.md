@@ -1,6 +1,6 @@
 # Spfa-1 excavations, field-guide stops and eastern Hokkaido
 
-The 6 December 2026 review revisits the 45–46 ka Shikotsu caldera-forming eruption and its attributed pumice and ash fallout. The principal input now contains 290 independent observations from 397 reviewed records. Thirteen additional located records have predictions only. Most ages are stratigraphic correlations to the eruption. The field ledger preserves each original thickness and the evidence for primary deposition, preservation and position. [Complete ledger](localities.csv) · [Quantitative input](../../eruptions/Shikotsu_1.csv) · [Preceding 286-site release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dbcefb894f5fc99bbbd240be39680266323a619d/data/audits/shikotsu-1)
+The 6 December 2026 review revisits the 45–46 ka Shikotsu caldera-forming eruption and its attributed pumice and ash fallout. That edition contained 290 independent observations from 397 reviewed records. The [7 December Yamagata review](yamagata-review.md) brings the current input to 292. Thirteen additional located records have predictions only. Most ages are stratigraphic correlations to the eruption. The field ledger preserves each original thickness and the evidence for primary deposition, preservation and position. [Complete ledger](localities.csv) · [Quantitative input](../../eruptions/Shikotsu_1.csv) · [Preceding 286-site release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dbcefb894f5fc99bbbd240be39680266323a619d/data/audits/shikotsu-1)
 
 ## Excavation and exposure evidence
 

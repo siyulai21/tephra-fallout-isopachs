@@ -2,13 +2,16 @@ import json
 from hashlib import sha256
 
 import numpy as np
+from PIL import Image
+from scipy.ndimage import map_coordinates
+from scipy.optimize import least_squares
 
 from benchmarks.japanese_caldera_airfall import CASES, ROOT, SOURCE, build, read_csv
 
 
 def test_caldera_inputs_replay_and_spatial_coverage():
     for slug, (reviewed, accepted, probes) in {
-        "aira-osumi": (499, 178, 4), "shikotsu-1": (397, 290, 13)
+        "aira-osumi": (499, 178, 4), "shikotsu-1": (398, 292, 13)
     }.items():
         for path, content in build(slug).items():
             assert path.read_bytes() == content
@@ -74,10 +77,10 @@ def test_second_review_field_semantics_and_station_identity():
     assert abs(float(rows["KIM-MINA"]["Lat"]) - 42.95884) < 0.00002
     assert rows["S190"]["Site"] == "MR98-03 PC1"
     register = read_csv(ROOT / "data/audits/shikotsu-1/map-registration.csv")
-    assert len(register) == len({r["id"] for r in register}) == 128
+    assert len(register) == len({r["id"] for r in register}) == 129
     assert "Y00-045" not in rows and rows["S060"]["Thickness"] == "600"
     selected = [r for r in register if r["id"] in rows]
-    assert len(selected) == 57
+    assert len(selected) == 59
     assert all(r["raw_cm"] == rows[r["id"]]["Thickness"] and float(r["nearest_km"]) >= 3.5 for r in selected)
     osumi = accepted("aira-osumi")
     for key, cm in (("KPM-V2-19", "1000"), ("KPM-V2-32", "120"), ("SH65-MIN", "200")):
@@ -126,3 +129,45 @@ def test_shikotsu_excavation_ranges_and_exposed_packages():
         assert (sites[key]["Kind"], sites[key]["Limit_cm"]) == ("upper_limit", cap)
     assert sites["CHI-SY"]["Thickness"] == "35"
     assert not {"KOI-2", "CHI-SHI", "GUIDE-3", "S014", "OBI-04", "NUK-DUN"} & sites.keys()
+
+
+def test_yamagata_reviewed_readings_and_overlooked_marker():
+    folder = SOURCE / "shikotsu-1"
+    receipt = json.loads((folder / "yamagata-review/registration.json").read_text())
+    for filename, expected in receipt["sha256"].items():
+        assert sha256((folder / filename).read_bytes()).hexdigest() == expected
+    register = {r["id"]: r for r in read_csv(ROOT / "data/audits/shikotsu-1/map-registration.csv")}
+    assert [register[k]["raw_cm"] for k in receipt["reviewed_ids"]] == ["50", "300", "80", "10", "53", "45", "35"]
+    sites = accepted("shikotsu-1")
+    for key in ("Y00-068", "Y00-100", "Y00-119"):
+        assert sites[key]["Thickness"] == register[key]["raw_cm"]
+    for key, nearby in [("Y00-024", "S145"), ("Y00-047", "S079"), ("Y00-118", "S092"), ("Y00-129", "S077")]:
+        assert key not in sites and nearby in sites and register[key]["nearest_record"] == nearby
+
+    with Image.open(folder / "yamagata-review/reviewer-crop.png") as image:
+        pix = np.asarray(image.convert("RGB"), dtype=float)
+        grey = np.asarray(image.convert("L"), dtype=float) / 255
+    x0, y0, x1, y1 = receipt["green_dot_box"]
+    box = pix[y0:y1, x0:x1]
+    y, x = np.where(box[:, :, 1] - np.maximum(box[:, :, 0], box[:, :, 2]) > 80)
+    centre = np.array([x.mean() + x0, y.mean() + y0])
+    np.testing.assert_allclose(centre, receipt["green_dot_centroid"])
+    scale = np.array(receipt["screenshot_to_map"]["scale_xy"])
+    offset = np.array(receipt["screenshot_to_map"]["offset_xy"])
+    new = register[receipt["new_id"]]
+    np.testing.assert_allclose(centre * scale + offset, [float(new["x_px"]), float(new["y_px"])], atol=0.05)
+    # Independently align the printed lines in each withheld window of the submitted crop.
+    with Image.open(folder / "yamagata-fig4.png") as image:
+        source = image.convert("RGB").resize((image.width*2, image.height*2)).convert("L")
+        ink = np.asarray(source, dtype=float) / 255
+    for x0, y0, x1, y1 in receipt["check_boxes"]:
+        y, x = np.mgrid[y0:y1, x0:x1]
+        sx = 2 * (offset[0] + x * scale[0]) + 0.5
+        sy = 2 * (offset[1] + y * scale[1]) + 0.5
+
+        def residual(shift):
+            sampled = map_coordinates(ink, [sy + 2*shift[1], sx + 2*shift[0]], order=1)
+            return (sampled - grey[y, x]).ravel()
+
+        shift = least_squares(residual, [0., 0.], loss="soft_l1", f_scale=0.1).x
+        assert np.linalg.norm(shift) < 0.05

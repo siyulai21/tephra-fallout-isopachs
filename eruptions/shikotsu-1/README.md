@@ -8,23 +8,23 @@ Shikotsu’s VEI 7 eruption left metres of pumice in eastern Hokkaido and identi
 
 | Accepted sites | Thicknesses | Reported minima | Upper bounds | Ranges |
 |---:|---:|---:|---:|---:|
-| 290 | 236 | 41 | 5 | 8 |
+| 292 | 238 | 41 | 5 | 8 |
 
-The 397 source records include Gai et al.'s 7 cm NW Pacific NP02 bed at 220–227 cm below seafloor. The new field review recovers 10–40 cm at Kagawa, ≥2 m at Hamaatsuma, a 35 cm distal terrace bed at Shin-Yoshino and conditional ceilings from two scaled field-guide logs. Component thicknesses strengthen the Misawa and Opoppu minima. Thirteen further located records have archive predictions only. [Excavation and field-guide audit](../../data/audits/shikotsu-1/distal-review.md) · [Reported CSV](../../data/eruptions/Shikotsu_1.csv) · [Fitting CSV](../../data/eruptions/Shikotsu_1_fit.csv) · [Source audit](../../data/audits/shikotsu-1/README.md) · [Observation maps and site index](observations/README.md)
+The 398 source records include Gai et al.'s 7 cm NW Pacific NP02 bed at 220–227 cm below seafloor. The excavation and field-guide review recovers 10–40 cm at Kagawa, ≥2 m at Hamaatsuma, a 35 cm distal terrace bed at Shin-Yoshino and conditional ceilings from two scaled field-guide logs. Component thicknesses strengthen the Misawa and Opoppu minima. The seven Yamagata map corrections add two independently fitted sites and revise one fitted thickness. Thirteen further located records have archive predictions only. [Corrected map readings](../../data/audits/shikotsu-1/yamagata-review.md) [Excavation and field-guide audit](../../data/audits/shikotsu-1/distal-review.md) · [Reported CSV](../../data/eruptions/Shikotsu_1.csv) · [Fitting CSV](../../data/eruptions/Shikotsu_1_fit.csv) · [Source audit](../../data/audits/shikotsu-1/README.md) · [Observation maps and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
 | Whole-Earth median map | Q25–Q75 map integrals | Conditional 95% volume interval |
 |---:|---:|---:|
-| **238 km³** | 154–385 km³ | 138–807 km³ |
+| **238 km³** | 154–385 km³ | 140–849 km³ |
 
-The pointwise quartile and median thicknesses each integrate over Earth. The conditional interval uses coherent bulk-fallout volume draws. Geographic holdouts give a measured-bed negative log score of 1.238 and 96.1% coverage of nominal 95% intervals. The 41 field minima have a separate one-sided negative log score of 1.734. [Wrapped reconstruction](results/wrapped-angular-covariance/README.md) · [Held-out observations](results/wrapped-angular-covariance/heldout.csv.gz) · [Fit diagnostics](results/wrapped-angular-covariance/report.json)
+The pointwise quartile and median thicknesses each integrate over Earth. The conditional interval uses coherent bulk-fallout volume draws. Geographic holdouts give a measured-bed negative log score of 1.269 and 95.8% coverage of nominal 95% intervals. The 41 field minima have a separate one-sided negative log score of 1.772. [Wrapped reconstruction](results/wrapped-angular-covariance/README.md) · [Held-out observations](results/wrapped-angular-covariance/heldout.csv.gz) · [Fit diagnostics](results/wrapped-angular-covariance/report.json)
 
 ## Isopachs at three scales
 
 ![Spfa-1 fallout at full-deposit, proximal and intermediate scales](results/wrapped-angular-covariance/deposit.png)
 
-The 8 cm contour encloses 277 of 290 observations (95.5%). The 256 cm contour encloses the vent and 29 observations in one connected footprint. The northeast and east sectors contain 245 sites. One site lies west and one northwest. Offshore thickness between the Pacific cores still depends on continuation. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/shikotsu-1/coverage.csv)
+The 8 cm contour encloses 279 of 292 observations (95.5%). The 256 cm contour encloses the vent and 29 observations in one connected footprint. The northeast and east sectors contain 246 sites. One site lies west and one northwest. Offshore thickness between the Pacific cores still depends on continuation. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/shikotsu-1/coverage.csv)
 
 ## Thickness–√area extrapolations
 
@@ -34,13 +34,13 @@ The 8 cm contour encloses 277 of 290 observations (95.5%). The 256 cm contour en
 |---|---:|
 | Whole-Earth integration | 238 |
 | Multi-segment exponential | 181 |
-| Power law | 1,943 |
-| Weibull | 1,943 |
+| Power law | 1,961 |
+| Weibull | 1,961 |
 
-The three extrapolations share 24 contour ranks. The Weibull scale is unidentified and the fit follows the power-law limit. Each assigns 1,847 km³ beyond the outer fitted rank and diverges on the infinite plane. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The three extrapolations share 24 contour ranks. The Weibull scale is unidentified and the fit follows the power-law limit. Each assigns 1,866 km³ beyond the outer fitted rank and diverges on the infinite plane. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 Yamamoto’s dispersal simulations estimated 200–240 km³ of bulk fall deposit from the field thicknesses and grain sizes, using a bulk density of 500 kg/m³. That published range gives an independent method comparison with the 238 km³ wrapped estimate. [GSJ Open-File 632, Table 3.9 and discussion](https://www.gsj.jp/data/openfile/no0632/gsj_openfile_632.pdf)
 
 ## Sensitivity to field decisions
 
-The principal median map integrates to 237.6 km³. Withholding NP02 alone gives 261.9 km³, while dropping NP02 and the three far-Pacific Mirai stations together gives 96.1 km³. Omitting all 57 Yamagata map additions gives 269.1 km³. Removing both field-guide ceilings gives 237.5 km³. The sensitivities also report local predictions at Kagawa, Hamaatsuma, Misawa, Opoppu and Shin-Yoshino. [NP02 core study](https://doi.org/10.1029/2021JB022068) · [Evidence refits](../../data/audits/shikotsu-1/wrapped-sensitivity.csv) · [Archive-site predictions](results/wrapped-angular-covariance/archive-probes.json)
+The principal median map integrates to 237.6 km³. Withholding NP02 alone gives 261.8 km³, while dropping NP02 and the three far-Pacific Mirai stations together gives 96.0 km³. Omitting all 59 Yamagata map additions gives 269.1 km³. Removing both field-guide ceilings gives 237.3 km³. Substituting the newly identified 35 cm map point for the nearby GSJ reading gives 237.7 km³. The sensitivity table includes predictions at all seven reviewed map positions. [NP02 core study](https://doi.org/10.1029/2021JB022068) · [Evidence refits](../../data/audits/shikotsu-1/wrapped-sensitivity.csv) · [Archive-site predictions](results/wrapped-angular-covariance/archive-probes.json)
