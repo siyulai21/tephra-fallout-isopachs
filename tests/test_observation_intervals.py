@@ -51,7 +51,10 @@ def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
             meta["n_lower_limits"], meta["n_upper_limits"]) == (304,179,29,0,96)
     assert meta["n_reported_measurements"] == 47 and data.reported_minimum.sum() == 132
-    previous, old = audited_data(resolve_dataset("Mazama").with_name("Mazama_reviewed.csv"))
+    from src.empirical_isopach.core.catalog import data_directory, dataset_record
+    record = dataset_record(resolve_dataset("Mazama"))
+    edition = next(item for item in record["previous_inputs"] if item["file"] == "eruptions/Mazama_reviewed.csv")
+    previous, old = audited_data(data_directory() / edition["file"])
     assert len(previous.xy) == 271 and old["input_sha256"] != meta["input_sha256"]
     assert old["input_sha256"] == "1554141b67af566055595624bb7295c40c6da4500f95bc78c912e9d8b07a1b29"
 

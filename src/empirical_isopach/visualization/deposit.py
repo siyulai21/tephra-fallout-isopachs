@@ -135,10 +135,11 @@ def deposit_page(name, receipt, report):
     if inner["level_cm"] is None:
         contour_note = "The vent and a modeled observation share no contour within the map's thickness limits."
     else:
+        records = "record" if inner["inside"] == 1 else "records"
         contour_note = (
             f"The {outer['level_cm']:g} cm outline encloses {outer['inside']} of "
             f"{outer['accepted_rows']} accepted records. The {inner['level_cm']:g} cm innermost level "
-            f"encloses the vent and {inner['inside']} modeled records in the same footprint."
+            f"encloses the vent and {inner['inside']} modeled {records} in the same footprint."
         )
         if not outer["target_met"]:
             contour_note += " At the 1 cm minimum, coverage is below the 90% target."
@@ -154,7 +155,8 @@ def deposit_page(name, receipt, report):
         "",
         "![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)",
         "",
-        "Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. "
+        "Solid isopachs show median thickness in centimetres. Contours carry numbers where there is room "
+        "between observation symbols and neighboring lines. Circles show point thicknesses, including fitted minima. "
         "Downward triangles show upper limits, and squares show ranges. "
         f"{contour_note} The volume integral includes thinner fallout beyond the plotted footprint. {support}",
         "",

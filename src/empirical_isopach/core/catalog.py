@@ -31,22 +31,34 @@ def resolve_dataset(value):
 def dataset_record(path):
     """Match only the actual catalogued file, never a same-named external CSV."""
     resolved = Path(path).resolve()
+    root = data_directory()
     for row in datasets():
-        if row["path"].resolve() == resolved:
+        edition_paths = {resolved}
+        # Old audit receipts and raw download URLs name the original CSVs.
+        # Both published names address the same bytes, including in a wheel.
+        for role, published in row.get("published_paths", {}).items():
+            original = (root / published).resolve()
+            current = (root / row[role]).resolve()
+            if resolved in (current, original):
+                if original.read_bytes() != current.read_bytes():
+                    raise ValueError(f"Published input differs from its registered edition: {original}")
+                edition_paths.update((current, original))
+                break
+        if row["path"].resolve() in edition_paths:
             return row
         for previous in row.get("previous_inputs", []):
-            old_path = data_directory() / previous["file"]
-            if old_path.resolve() == resolved:
+            old_path = root / previous["file"]
+            if old_path.resolve() in edition_paths:
                 # Optional evidence and publication receipts belong to the edition that declares them.
                 edition_fields = {
-                    "archive_evidence", "reported_file", "presentation",
+                    "archive_evidence", "reported_file", "presentation", "published_paths",
                 }
                 common = {k: v for k, v in row.items() if k not in edition_fields}
                 return {**common, **previous, "path": old_path}
         # A newly registered source table may have no previous *modelled* edition.
         if row.get("reported_file"):
-            source = data_directory() / row["reported_file"]
-            if source.resolve() == resolved:
+            source = root / row["reported_file"]
+            if source.resolve() in edition_paths:
                 source_record = {k:v for k,v in row.items() if k not in
                                  ("reported_file", "archive_evidence")}
                 return {**source_record, "path": source, "file": row["reported_file"]}

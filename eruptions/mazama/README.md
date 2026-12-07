@@ -10,7 +10,7 @@ The accepted edition includes the 5 mm bed at Bolan Lake. The review of Young’
 |---:|---:|---:|---:|---:|
 | 304 | 47 | 132 | 96 | 29 |
 
-[Reported thicknesses and bounds](../../data/eruptions/Mazama_young_centroids.csv) · [Fitting CSV](../../data/eruptions/Mazama_young_centroids_minimum_fit.csv) · [Source audit](../../data/audits/Mazama/young-marker-review/README.md) · [Observation maps and site index](observations/README.md)
+[Reported CSV](../../data/inputs/mazama-young-sections-reported.csv) · [Fitting CSV](../../data/inputs/mazama-young-sections-fitting.csv) · [Field audit](../../data/audits/Mazama/young-marker-review/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -18,13 +18,13 @@ The accepted edition includes the 5 mm bed at Bolan Lake. The review of Young’
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **105** | 77.2–148 | 84–213 | 1.211 | 93.1% |
 
-The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Isopachs at three scales
 
 ![Mount Mazama climactic eruption. Solid median isopachs for 7,682–7,584 cal yr BP at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outer isopach encloses 278 of 304 modeled records. The 1024 cm innermost level encloses the vent and 2 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The 1 cm outer isopach encloses 278 of 304 modeled records. The 1024 cm innermost level encloses the vent and 2 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -35,7 +35,7 @@ The 1 cm outer isopach encloses 278 of 304 modeled records. The 1024 cm innermos
 | Power law | 395 |
 | Weibull | 372 |
 
-The three continuations use 37 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 321 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three continuations use 37 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 321 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
 ![Mount Mazama climactic eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
@@ -43,4 +43,4 @@ The three continuations use 37 shared contour ranks selected using majority cove
 
 The Crater Lake rim readings constrain the near-source field. The broader isopachs open north and east. Bolan Lake is a southwestern control. Sparse observations on the opposite flank limit how tightly the model can locate its outer boundary.
 
-[Accepted site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/mazama)
+[Site predictions](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/mazama)

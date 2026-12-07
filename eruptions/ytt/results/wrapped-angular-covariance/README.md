@@ -6,7 +6,7 @@ The whole-Earth median thickness map integrates to **1,703 km³** of bulk airfal
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show the fitted median. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 98 of 109 accepted records. The 256 cm innermost level encloses the vent and 1 modeled records in the same footprint. At the 1 cm minimum, coverage is below the 90% target. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show median thickness in centimetres. Contours carry numbers where there is room between observation symbols and neighboring lines. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 98 of 109 accepted records. The 256 cm innermost level encloses the vent and 1 modeled record in the same footprint. At the 1 cm minimum, coverage is below the 90% target. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 

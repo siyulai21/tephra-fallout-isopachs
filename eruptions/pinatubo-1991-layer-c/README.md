@@ -10,7 +10,7 @@ This case follows the climactic Layer C fall, from measured sections in Luzon to
 |---:|---:|---:|---:|---:|
 | 235 | 147 | 31 | 39 | 18 |
 
-[Reported thicknesses and bounds](../../data/eruptions/Pinatubo_1991_layer_C_reviewed.csv) · [Fitting CSV](../../data/eruptions/Pinatubo_1991_layer_C_reviewed_minimum_fit.csv) · [Source audit](../../data/audits/Pinatubo-1991/reaudit/README.md) · [Observation maps and site index](observations/README.md)
+[Reported CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-reported.csv) · [Fitting CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-fitting.csv) · [Field audit](../../data/audits/Pinatubo-1991/reaudit/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
@@ -18,13 +18,13 @@ This case follows the climactic Layer C fall, from measured sections in Luzon to
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **5.42** | 4.32–6.94 | 4.52–8.41 | 0.968 | 94.9% |
 
-The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Case volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Isopachs at three scales
 
 ![Mount Pinatubo climactic eruption. Solid median isopachs for 15 June 1991 CE at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outer isopach encloses 207 of 235 modeled records. At the 1 cm minimum, coverage is below the 90% target. The 8 cm innermost level encloses the vent and 78 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and DEM record](results/wrapped-angular-covariance/deposit.json)
+The 1 cm outer isopach encloses 207 of 235 modeled records. At the 1 cm minimum, coverage is below the 90% target. The 8 cm innermost level encloses the vent and 78 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -35,7 +35,7 @@ The 1 cm outer isopach encloses 207 of 235 modeled records. At the 1 cm minimum,
 | Power law | 40.4 |
 | Weibull | 5.08 |
 
-The three continuations use 23 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 35.8 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Fitted laws and tail volumes](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three continuations use 23 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 35.8 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
 ![Mount Pinatubo climactic eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
@@ -43,4 +43,4 @@ The three continuations use 23 shared contour ranks selected using majority cove
 
 The revised median stays above 13 cm along the first 6 km due west of the vent. The proximal shape there is conditional on the extrapolation across the gap in observations. [Sampled westward transect](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7708ecae30f743a011a2cf5d2050f4c16df753eb/comparisons/wrapped-angular-covariance/crosswind/source-transects.csv)
 
-[Accepted site fits](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/pinatubo-1991-layer-c)
+[Site predictions](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/pinatubo-1991-layer-c)

@@ -29,7 +29,7 @@ def verify():
     case = manifest['cases']['principal']
     raw_path = ROOT / case['file']
     assert case['sha256'] == digest(raw_path)
-    assert record['path'] == ROOT / manifest['fitting_table']['file']
+    assert digest(ROOT / manifest['fitting_table']['file']) == digest(record['path'])
     assert digest(record['path']) == manifest['fitting_table']['sha256']
     evidence = rows(AUDIT/'sites.csv')
     sites = {s['id']: s for s in evidence}

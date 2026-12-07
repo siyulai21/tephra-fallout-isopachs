@@ -574,8 +574,13 @@ def packet(record):
 def case_page(record, manifest, directory):
     presentation = record["presentation"]
     link = os.path.relpath(record["path"], directory)
-    source_links = [f"[Accepted input CSV]({link})"]
-    for field, label in (("reported_input", "Reported CSV"), ("audit", "Audit provenance"), ("row_sources", "Source ledger")):
+    source_links = ["[Eruption report](../README.md)"]
+    if "reported_input" in manifest:
+        source_links += [f"[Reported CSV]({os.path.relpath(ROOT / manifest['reported_input'], directory)})",
+                         f"[Fitting CSV]({link})"]
+    else:
+        source_links.append(f"[Reported and fitting CSV]({link})")
+    for field, label in (("audit", "Audit provenance"), ("row_sources", "Source ledger")):
         if field in manifest:
             source_links.append(f"[{label}]({os.path.relpath(ROOT / manifest[field], directory)})")
     if record["slug"] == "b-tm":
@@ -594,7 +599,7 @@ def case_page(record, manifest, directory):
     if near:
         box_description = ("Box A groups the regional detail plates. Box B in that index enlarges "
                            "the field sites near the vent. ")
-    lines = [f"# {presentation['title']} · observations", "", case_summary(presentation), "",
+    lines = [f"# {presentation['title']} · Observation atlas", "", case_summary(presentation), "",
              f'All {manifest["n_rows"]} accepted rows have a symbol at their registered coordinates on the overview '
              "and a labelled reading on one numbered detail plate. " + box_description +
              "A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. "

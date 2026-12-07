@@ -1,7 +1,9 @@
 """Refresh the per-eruption and repository volume tables from the reviewed packets."""
 
 import json
+import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 
@@ -15,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SUMMARY = ROOT / "comparisons/principal-volumes.csv"
 CASE_INDEX = ROOT / "eruptions/README.md"
 ATLAS = ROOT / "comparisons/wrapped-angular-covariance/three-scale-atlas.pdf"
+INPUTS = ROOT / "data/inputs/README.md"
+COMPARISONS = ROOT / "comparisons/README.md"
 
 
 def result_home(record):
@@ -63,9 +67,9 @@ def catalogue_page(records, rows):
         "Each case links the accepted observations and field audit, all-site wrapped isopachs at three scales, "
         "geographic holdouts and four bulk-volume calculations. "
         "[Three-scale isopach atlas](../comparisons/wrapped-angular-covariance/three-scale-atlas.pdf) · "
-        "[Download the full volume catalogue](../comparisons/principal-volumes.csv) · "
-        "[Accepted input tables](../data/eruptions/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)", "",
-        "| Eruption | Age | Observations | Observation maps | Whole-Earth median map (km³) | "
+        "[Volume and validation table](../comparisons/principal-volumes.csv) · "
+        "[Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)", "",
+        "| Eruption | Age | Observations | Maps | Whole-Earth median map (km³) | "
         "Q25–Q75 map integrals (km³) | Geographic score ↓ | 95% predictive coverage |",
         "|---|---|---:|---|---:|---:|---:|---:|",
     ]
@@ -76,7 +80,8 @@ def catalogue_page(records, rows):
         coverage_label = f"{coverage:.1%}" if coverage is not None else "—"
         lines.append(
             f"| [{info['title']}]({slug}/README.md) | {info['age']} | {row['observations']} | "
-            f"[Maps]({slug}/observations/README.md) | {volume(row['median_map_km3'])} | "
+            f"[Isopachs]({slug}/results/{FAMILY}/deposit.png) · "
+            f"[Observation atlas]({slug}/observations/README.md) | {volume(row['median_map_km3'])} | "
             f"{volume(row['q25_map_km3'])}–{volume(row['q75_map_km3'])} | "
             f"{row['geographic_negative_log_score']:.3f} | {coverage_label} |"
         )
@@ -85,21 +90,75 @@ def catalogue_page(records, rows):
     return "\n".join(lines) + "\n"
 
 
+def input_page(records):
+    lines = [
+        "# Accepted datasets", "",
+        "Download the observations as reported in the field or as used in the fit. "
+        "The fitting table treats a reported minimum as a point at that value. "
+        "The two tables share the same site order. Where one table serves both roles, it appears once.", "",
+        "| Eruption | Download | Field evidence |", "|---|---|---|",
+    ]
+    for record in records:
+        slug = record["slug"]
+        fitting = os.path.relpath(ROOT / "data" / record["file"], INPUTS.parent)
+        if source := record.get("reported_file"):
+            reported = os.path.relpath(ROOT / "data" / source, INPUTS.parent)
+            files = f"[Reported CSV]({Path(reported).as_posix()}) · [Fitting CSV]({Path(fitting).as_posix()})"
+        else:
+            files = f"[Reported and fitting CSV]({Path(fitting).as_posix()})"
+        case = f"../../eruptions/{slug}/README.md"
+        if audit := record.get("audit"):
+            folder = (ROOT / "data" / audit).parent
+            audits = ROOT / "data/audits"
+            page = next((p / "README.md" for p in (folder, *folder.parents)
+                         if p != audits and p.is_relative_to(audits) and (p / "README.md").is_file()),
+                        ROOT / "data" / audit)
+            evidence = f"[Field audit](../{page.relative_to(ROOT / 'data').as_posix()})"
+        else:
+            evidence = f"[Inclusion flags]({case}#principal-thickness-dataset)"
+        lines.append(f"| [{record['presentation']['title']}]({case}) | {files} | {evidence} |")
+    lines.extend(["", "[CSV format](../README.md#csv-schema) · [Dataset registry](../datasets.json) · "
+                  "[Field audits](../audits/README.md) · [Earlier editions](../eruptions/README.md)"])
+    return "\n".join(lines) + "\n"
+
+
+def comparison_summary(rows):
+    frame = pd.DataFrame(rows)
+    count = len(frame)
+    passed = frame[["map_numerics_passed", "draw_numerics_passed", "all_geographic_folds_passed"]].all(axis=1)
+    return (
+        f"Across **{count} eruptions and {frame.observations.sum():,} accepted observations**, "
+        f"the mean geographic negative log score is {frame.geographic_negative_log_score.mean():.3f}. "
+        f"Mean coverage of nominal 95% intervals is {frame.geographic_point_coverage95.mean():.1%}. "
+        "Each eruption receives equal weight. The original packet scores count fitted minima as point events. "
+        f"{passed.sum()} of {count} fits pass their map-integration, volume-draw and geographic-fold checks. "
+        "[Volume and validation table](principal-volumes.csv)\n"
+    )
+
+
 def write_atlas(records):
+    with TemporaryDirectory(dir=ATLAS.parent) as tmp:
+        staged = Path(tmp) / ATLAS.name
+        render_atlas(records, staged)
+        staged.replace(ATLAS)
+
+
+def render_atlas(records, destination):
     from matplotlib import pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
 
     title = "All-site wrapped angular covariance isopach atlas"
-    with PdfPages(ATLAS, metadata={"Title": title, "CreationDate": None, "ModDate": None}) as pdf:
+    with PdfPages(destination, metadata={"Title": title, "CreationDate": None, "ModDate": None}) as pdf:
         for record in records:
             folder = result_home(record)
             receipt = json.loads((folder / "deposit.json").read_text())
             outer, inner = receipt["outer_contour"], receipt["inner_contour"]
             caption = f"{outer['level_cm']:g} cm outer level covers {outer['inside']} of {outer['accepted_rows']} modeled records"
             if not outer["target_met"]:
-                caption += " below the 90% target"
+                caption += " (below the 90% target)"
             if inner["level_cm"] is not None:
-                caption += f"  ·  {inner['level_cm']:g} cm inner level contains the vent and {inner['inside']} modeled records"
+                noun = "record" if inner["inside"] == 1 else "records"
+                caption += f"  ·  {inner['level_cm']:g} cm inner level contains the vent and {inner['inside']} modeled {noun}"
             raster = plt.imread(folder / "deposit.png")
             height, width = raster.shape[:2]
             page_height = height / 170 + 0.30
@@ -124,6 +183,11 @@ def write_tables():
         pd.DataFrame([row]).to_csv(result_home(record).parent / "principal-volumes.csv", index=False)
     pd.DataFrame(all_rows).to_csv(SUMMARY, index=False)
     CASE_INDEX.write_text(catalogue_page(records, all_rows), encoding="utf-8")
+    INPUTS.write_text(input_page(records), encoding="utf-8")
+    before, section = COMPARISONS.read_text(encoding="utf-8").split("## Catalogue results\n\n", 1)
+    _, after = section.split("\n\n", 1)
+    COMPARISONS.write_text(before + "## Catalogue results\n\n" + comparison_summary(all_rows) + "\n" + after,
+                           encoding="utf-8")
     (ROOT / FIELD_VALIDATION).write_text(field_validation(ROOT), encoding="utf-8", newline="\n")
     write_atlas(records)
 

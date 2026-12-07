@@ -21,7 +21,7 @@
         "target": "Primary climactic airfall",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
-      "file": "eruptions/Mazama_young_centroids_minimum_fit.csv",
+      "file": "inputs/mazama-young-sections-fitting.csv",
       "audit": "audits/Mazama/young-marker-review/provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
@@ -85,7 +85,11 @@
           "sha256": "682cecf9ed4a237663d95e0285f602a2fa8ce78425450d67c7ac97091f2628f5"
         }
       ],
-      "reported_file": "eruptions/Mazama_young_centroids.csv"
+      "reported_file": "inputs/mazama-young-sections-reported.csv",
+      "published_paths": {
+        "file": "eruptions/Mazama_young_centroids_minimum_fit.csv",
+        "reported_file": "eruptions/Mazama_young_centroids.csv"
+      }
     },
     {
       "name": "Tambora",
@@ -96,7 +100,10 @@
         "target": "Primary tephra fallout",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=264040"
       },
-      "file": "eruptions/Tambora_tephra.csv"
+      "file": "inputs/tambora-supplied-observations.csv",
+      "published_paths": {
+        "file": "eruptions/Tambora_tephra.csv"
+      }
     },
     {
       "name": "Aso-4",
@@ -107,7 +114,7 @@
         "target": "Primary Aso-4 tephra fallout",
         "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
       },
-      "file": "eruptions/Aso-4_occurrence_review_fit.csv",
+      "file": "inputs/aso-4-occurrence-review-fitting.csv",
       "audit": "audits/Aso-4/occurrence-review/provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
@@ -143,8 +150,12 @@
           "sha256": "b93d648b41b50b57e2e8d71f08e7739cd4bfe4d48dbc0bf0cf916b626b5829ea"
         }
       ],
-      "reported_file": "eruptions/Aso-4_occurrence_review.csv",
-      "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json"
+      "reported_file": "inputs/aso-4-occurrence-review-reported.csv",
+      "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json",
+      "published_paths": {
+        "file": "eruptions/Aso-4_occurrence_review_fit.csv",
+        "reported_file": "eruptions/Aso-4_occurrence_review.csv"
+      }
     },
     {
       "name": "B-Tm",
@@ -155,7 +166,7 @@
         "target": "Combined airfall from both phases (B-Tm)",
         "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
       },
-      "file": "eruptions/B-Tm_two_phase_minimum_fit.csv",
+      "file": "inputs/b-tm-two-phase-fitting.csv",
       "audit": "audits/B-Tm/two-phase/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/B-Tm/two-phase/archive-evidence.json",
@@ -184,7 +195,11 @@
           "sha256": "c7698d6b6ecbe7d0fe18b5ccc4a6cb180f78bcb61f168dce3bda8e1a51ba928a"
         }
       ],
-      "reported_file": "eruptions/B-Tm_two_phase.csv"
+      "reported_file": "inputs/b-tm-two-phase-reported.csv",
+      "published_paths": {
+        "file": "eruptions/B-Tm_two_phase_minimum_fit.csv",
+        "reported_file": "eruptions/B-Tm_two_phase.csv"
+      }
     },
     {
       "name": "YTT",
@@ -195,10 +210,10 @@
         "target": "Primary YTT airfall",
         "age_source": "https://doi.org/10.1073/pnas.1208178109"
       },
-      "file": "eruptions/YTT_second_review_minimum_fit.csv",
+      "file": "inputs/ytt-second-review-fitting.csv",
       "audit": "audits/YTT/second-review/provenance.json",
       "audit_case": "principal",
-      "reported_file": "eruptions/YTT_second_review.csv",
+      "reported_file": "inputs/ytt-second-review-reported.csv",
       "previous_inputs": [
         {
           "file": "eruptions/YTT_tephra.csv",
@@ -207,7 +222,11 @@
           "revision": "49aaaa448ec2e9ab8f017873a4aba62190ce71fa",
           "sha256": "14f8c0367d8daf84c0a611cc1c3637e77ebee434509c1446e3f4962c4ce18427"
         }
-      ]
+      ],
+      "published_paths": {
+        "file": "eruptions/YTT_second_review_minimum_fit.csv",
+        "reported_file": "eruptions/YTT_second_review.csv"
+      }
     },
     {
       "name": "Minoan",
@@ -219,7 +238,7 @@
         "age_source": "https://doi.org/10.1371/journal.pone.0274835",
         "proximal_min_half_width_km": 15
       },
-      "file": "eruptions/Minoan_occurrence_review_fit.csv",
+      "file": "inputs/minoan-occurrence-review-fitting.csv",
       "audit": "audits/Minoan/occurrence-review/provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
@@ -240,8 +259,12 @@
           "reported_sha256": "fe2a2e70cecbbfee8ea6a410ba282449e020c21598f6ecf7f9b6e51f15d7d1a1"
         }
       ],
-      "reported_file": "eruptions/Minoan_occurrence_review.csv",
-      "archive_evidence": "audits/Minoan/occurrence-review/archive-sites.json"
+      "reported_file": "inputs/minoan-occurrence-review-reported.csv",
+      "archive_evidence": "audits/Minoan/occurrence-review/archive-sites.json",
+      "published_paths": {
+        "file": "eruptions/Minoan_occurrence_review_fit.csv",
+        "reported_file": "eruptions/Minoan_occurrence_review.csv"
+      }
     },
     {
       "name": "Ilopango TBJ (total primary airfall)",
@@ -252,7 +275,7 @@
         "target": "Total primary airfall",
         "age_source": "https://doi.org/10.1073/pnas.2003008117"
       },
-      "file": "eruptions/Ilopango_TBJ_petapilla_minimum_fit.csv",
+      "file": "inputs/ilopango-tbj-petapilla-fitting.csv",
       "audit": "audits/Ilopango-TBJ/petapilla/provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
@@ -288,7 +311,11 @@
         }
       ],
       "archive_evidence": "audits/Ilopango-TBJ/field-logs/archive-probes.json",
-      "reported_file": "eruptions/Ilopango_TBJ_petapilla.csv"
+      "reported_file": "inputs/ilopango-tbj-petapilla-reported.csv",
+      "published_paths": {
+        "file": "eruptions/Ilopango_TBJ_petapilla_minimum_fit.csv",
+        "reported_file": "eruptions/Ilopango_TBJ_petapilla.csv"
+      }
     },
     {
       "name": "Sakurajima Satsuma (P14)",
@@ -299,7 +326,7 @@
         "target": "Combined primary airfall of Satsuma Tephra (P14)",
         "age_source": "https://doi.org/10.3389/feart.2022.988373"
       },
-      "file": "eruptions/Sakurajima_Satsuma_minimum_fit.csv",
+      "file": "inputs/sakurajima-satsuma-p14-fitting.csv",
       "audit": "audits/Sakurajima-Satsuma/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/Sakurajima-Satsuma/archive-probes.json",
@@ -313,7 +340,11 @@
           "sha256": "fed3c4c04c5a39262da7c103a7f20a1399cad53ef1c39464db5af1e9d707a4d1"
         }
       ],
-      "reported_file": "eruptions/Sakurajima_Satsuma.csv"
+      "reported_file": "inputs/sakurajima-satsuma-p14-reported.csv",
+      "published_paths": {
+        "file": "eruptions/Sakurajima_Satsuma_minimum_fit.csv",
+        "reported_file": "eruptions/Sakurajima_Satsuma.csv"
+      }
     },
     {
       "name": "Pinatubo 1991 (Layer C)",
@@ -324,7 +355,7 @@
         "target": "Climactic Layer C airfall",
         "age_source": "https://pubs.usgs.gov/pinatubo/paladio/index.html"
       },
-      "file": "eruptions/Pinatubo_1991_layer_C_reviewed_minimum_fit.csv",
+      "file": "inputs/pinatubo-1991-layer-c-field-review-fitting.csv",
       "audit": "audits/Pinatubo-1991/reaudit/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/Pinatubo-1991/reaudit/archive-probes.json",
@@ -344,7 +375,11 @@
           "sha256": "2f895e0a143a0097a651cd25458059eff7c1b4e939ac70193b2b64a53ef4e8e8"
         }
       ],
-      "reported_file": "eruptions/Pinatubo_1991_layer_C_reviewed.csv"
+      "reported_file": "inputs/pinatubo-1991-layer-c-field-review-reported.csv",
+      "published_paths": {
+        "file": "eruptions/Pinatubo_1991_layer_C_reviewed_minimum_fit.csv",
+        "reported_file": "eruptions/Pinatubo_1991_layer_C_reviewed.csv"
+      }
     },
     {
       "name": "Sakurajima Bunmei (1471–1476), P3 airfall",
@@ -355,11 +390,15 @@
         "target": "P3 Plinian airfall",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
-      "file": "eruptions/Sakurajima_Bunmei_fit.csv",
+      "file": "inputs/sakurajima-bunmei-p3-fitting.csv",
       "audit": "audits/Sakurajima-historical/bunmei/provenance.json",
       "audit_case": "principal",
-      "reported_file": "eruptions/Sakurajima_Bunmei.csv",
-      "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json"
+      "reported_file": "inputs/sakurajima-bunmei-p3-reported.csv",
+      "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
+      "published_paths": {
+        "file": "eruptions/Sakurajima_Bunmei_fit.csv",
+        "reported_file": "eruptions/Sakurajima_Bunmei.csv"
+      }
     },
     {
       "name": "Sakurajima An-ei (1779–1782), P2 airfall",
@@ -370,10 +409,13 @@
         "target": "P2 airfall",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
-      "file": "eruptions/Sakurajima_Anei.csv",
+      "file": "inputs/sakurajima-anei-p2-observations.csv",
       "audit": "audits/Sakurajima-historical/anei/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json"
+      "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json",
+      "published_paths": {
+        "file": "eruptions/Sakurajima_Anei.csv"
+      }
     },
     {
       "name": "Laacher See (ca. 13 ka), primary airfall",
@@ -384,10 +426,10 @@
         "target": "Lower, middle and upper Laacher See Tephra airfall",
         "age_source": "https://doi.org/10.1038/s41586-021-03608-x"
       },
-      "file": "eruptions/Laacher_See_second_review_fit.csv",
+      "file": "inputs/laacher-see-second-review-fitting.csv",
       "audit": "audits/Laacher-See/second-review/provenance.json",
       "audit_case": "principal",
-      "reported_file": "eruptions/Laacher_See_second_review.csv",
+      "reported_file": "inputs/laacher-see-second-review-reported.csv",
       "archive_evidence": "audits/Laacher-See/second-review/archive-probes.json",
       "previous_inputs": [
         {
@@ -409,7 +451,11 @@
           "revision": "de84842fbcd3ba473407c97f0c151c9409557097",
           "previous_inputs": []
         }
-      ]
+      ],
+      "published_paths": {
+        "file": "eruptions/Laacher_See_second_review_fit.csv",
+        "reported_file": "eruptions/Laacher_See_second_review.csv"
+      }
     },
     {
       "name": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
@@ -420,10 +466,10 @@
         "target": "Plinian and co-ignimbrite airfall (Y-5)",
         "age_source": "https://doi.org/10.1038/srep45940"
       },
-      "file": "eruptions/Campanian_Ignimbrite_occurrence_review_fit.csv",
+      "file": "inputs/campanian-ignimbrite-occurrence-review-fitting.csv",
       "audit": "audits/Campanian-Ignimbrite/occurrence-review/provenance.json",
       "audit_case": "principal",
-      "reported_file": "eruptions/Campanian_Ignimbrite_occurrence_review.csv",
+      "reported_file": "inputs/campanian-ignimbrite-occurrence-review-reported.csv",
       "archive_evidence": "audits/Campanian-Ignimbrite/occurrence-review/archive-probes.json",
       "previous_inputs": [
         {
@@ -521,7 +567,11 @@
           "revision": "d15c2be997d63a4a334879a00ab74d65ab1967d4",
           "previous_inputs": []
         }
-      ]
+      ],
+      "published_paths": {
+        "file": "eruptions/Campanian_Ignimbrite_occurrence_review_fit.csv",
+        "reported_file": "eruptions/Campanian_Ignimbrite_occurrence_review.csv"
+      }
     },
     {
       "name": "Aira caldera-forming eruption",
@@ -532,11 +582,15 @@
         "target": "Ōsumi Plinian pumice fall",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
-      "file": "eruptions/Aira_Osumi_fit.csv",
-      "reported_file": "eruptions/Aira_Osumi.csv",
+      "file": "inputs/aira-osumi-field-review-fitting.csv",
+      "reported_file": "inputs/aira-osumi-field-review-reported.csv",
       "audit": "audits/aira-osumi/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/aira-osumi/archive-sites.json"
+      "archive_evidence": "audits/aira-osumi/archive-sites.json",
+      "published_paths": {
+        "file": "eruptions/Aira_Osumi_fit.csv",
+        "reported_file": "eruptions/Aira_Osumi.csv"
+      }
     },
     {
       "name": "Shikotsu caldera-forming eruption",
@@ -547,11 +601,15 @@
         "target": "Spfa-1 pumice and ash fallout",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
-      "file": "eruptions/Shikotsu_1_fit.csv",
-      "reported_file": "eruptions/Shikotsu_1.csv",
+      "file": "inputs/shikotsu-1-field-review-fitting.csv",
+      "reported_file": "inputs/shikotsu-1-field-review-reported.csv",
       "audit": "audits/shikotsu-1/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/shikotsu-1/archive-sites.json"
+      "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+      "published_paths": {
+        "file": "eruptions/Shikotsu_1_fit.csv",
+        "reported_file": "eruptions/Shikotsu_1.csv"
+      }
     }
   ]
 }
