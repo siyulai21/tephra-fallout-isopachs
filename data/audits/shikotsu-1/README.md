@@ -11,20 +11,22 @@ Spfa-1 records the pumice and ash fallout of the VEI 7 Shikotsu caldera-forming 
 | Yamamoto sampling table | 5 | 4 | One 320 cm exposure geolocated only to the Tomikawa-higashi district |
 | Nakagawa et al. field guide | 4 | 2 | Two conditional upper bounds, Misawa repeat and composite Stop 3 |
 | MD179 original horizon table | 6 | 3 | Three patch horizons at the same core |
-| Yamagata, Fig. 4 | 128 | 57 | Includes two uncalibrated zeros, obscured marks and possible repeats |
+| Yamagata, Fig. 4 | 129 | 59 | Includes two uncalibrated zeros, obscured marks and possible repeats |
 | NP02 and ODP Leg 186 | 3 | 2 | Visible NP02 bed, conditional 1150A ceiling and an unresolved 1151C correlation |
 | Oka and Kimura onshore logs | 6 | 4 | Three boreholes and one road cut fit independently |
 | Tomari marine and land survey | 6 | 1 | Offshore No. 3 supplies a conditional ceiling |
 | Hamaatsuma and Koinuma excavations | 2 | 1 | Discrete minimum and a disturbed occurrence |
 | Opoppu five-face survey | 1 | 1 | One reach-level B1 minimum |
 | Tokachi terrace and geological sheet localities | 5 | 1 | Shin-Yoshino 35 cm, unlocated thickness and redistributed or unmeasured occurrences |
-| **Total** | **397** | **290** | **236 measurements, 41 reported minima, 8 ranges and 5 upper bounds** |
+| **Total** | **398** | **292** | **238 measurements, 41 reported minima, 8 ranges and 5 upper bounds** |
 
 The native text field `Thickness1` preserves values that the numeric GIS display field rounds or substitutes. The 80 accepted numerical estimates marked “?” retain the authors’ estimates and qualifiers. Seven bare traces and two bare question marks establish no numeric thickness. S031 supplies the published upper bound <10 cm. For S148, “>30-200” establishes a minimum of 30 cm. Thirteen located records with unresolved field thickness have predictions only, counting the ambiguous 3301 bed once. [Complete locality ledger](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Reported CSV](../../eruptions/Shikotsu_1.csv)
 
 The second review adds the visible NP02 bed, two conditional offshore upper bounds, four logged onshore sections and 57 mapped field points. [Second field review and source qualifications](second-review.md) · [Yamagata’s numbered map and individual readings](figures/yamagata.md)
 
-The latest review recovers Hamaatsuma's primary basal ≥2 m, the 10–40 cm field range at Kagawa, the 35 cm Shin-Yoshino bed and the two scaled field-guide columns. It also reconciles the Opoppu and Misawa component thicknesses. [Excavation, section and terrace review](distal-review.md)
+The 6 December review recovers Hamaatsuma's primary basal ≥2 m, the 10–40 cm field range at Kagawa, the 35 cm Shin-Yoshino bed and the two scaled field-guide columns. It also reconciles the Opoppu and Misawa component thicknesses. [Excavation, section and terrace review](distal-review.md)
+
+The 7 December review corrects six readings and locates a 35 cm field marker, Y00-129. Two resolved values enter the fit, one existing measurement changes to 10 cm, and four map readings have possible native counterparts. [All seven decisions and original pixels](yamagata-review.md)
 
 ## Onshore sections
 
@@ -50,6 +52,6 @@ The December 5, 2026 search followed 支笏第1テフラ, 支笏降下軽石, Sp
 
 ## Spatial support and sensitivity
 
-The survey spans 9.9–1,078.6 km. Of 290 fitted sites, 172 lie east and 73 northeast. One site lies west and one northwest. The Pacific cores constrain the far southeast extension. Individual field logs for many estimated GSJ readings remain unresolved. [Counts by bearing and distance](coverage.csv) · [Observation atlas](../../../eruptions/shikotsu-1/observations/README.md)
+The survey spans 9.9–1,078.6 km. Of 292 fitted sites, 173 lie east and 73 northeast. One site lies west and one northwest. The Pacific cores constrain the far southeast extension. Individual field logs for many estimated GSJ readings remain unresolved. [Counts by bearing and distance](coverage.csv) · [Observation atlas](../../../eruptions/shikotsu-1/observations/README.md)
 
-The principal median map integrates to 237.6 km³. Omitting the Kagawa paleodune section, using the older Misawa minimum or removing both guide-stop ceilings changes the direct integral by less than 0.1 km³ in each test. Removing the Opoppu reach gives 238.4 km³. Offshore leverage is much larger. Omitting NP02 alone gives 261.9 km³ and removing the four far-Pacific cores together gives 96.1 km³. [All evidence refits](wrapped-sensitivity.csv) · [Current case](../../../eruptions/shikotsu-1/README.md)
+The principal median map integrates to 237.6 km³. Omitting the Kagawa paleodune section gives 237.5 km³, using the older Misawa minimum gives 237.5 km³ and removing both guide-stop ceilings gives 237.3 km³. Removing the Opoppu reach gives 238.5 km³. Offshore leverage is much larger. Omitting NP02 alone gives 261.8 km³ and removing the four far-Pacific cores together gives 96.0 km³. [All evidence refits](wrapped-sensitivity.csv) · [Current case](../../../eruptions/shikotsu-1/README.md)

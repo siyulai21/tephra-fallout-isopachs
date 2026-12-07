@@ -1,6 +1,6 @@
 # Field-map readings
 
-[Original pixels](../../../sources/shikotsu-1/yamagata-fig4.png) · [Numbered full map](yamagata-numbered.png)
+[Original pixels](../../../sources/shikotsu-1/yamagata-fig4.png) · [Numbered full map](yamagata-numbered.png) · [Seven reviewed readings and site decisions](../yamagata-review.md)
 
 | Number | Source ID | Reading or station | Decision | Close-up |
 |---:|---|---|---|---|
@@ -27,7 +27,7 @@
 | 21 | Y00-021 | 30 cm | Within the registration uncertainty of KIM-MINA (2.37 km). An independent historical exposure cannot be established. | [View](yamagata-13-24.png) |
 | 22 | Y00-022 | 20 cm | Within the registration uncertainty of S038 (0.68 km). An independent historical exposure cannot be established. | [View](yamagata-13-24.png) |
 | 23 | Y00-023 | 50 cm | Within the registration uncertainty of S076 (0.54 km). An independent historical exposure cannot be established. | [View](yamagata-13-24.png) |
-| 24 | Y00-024 | 90 cm | Within the registration uncertainty of S145 (0.29 km). An independent historical exposure cannot be established. | [View](yamagata-13-24.png) |
+| 24 | Y00-024 | 50 cm | Within the registration uncertainty of S145 (0.29 km). An independent historical exposure cannot be established. | [View](yamagata-13-24.png) |
 | 25 | Y00-025 | 100 cm | Within the registration uncertainty of S148 (0.53 km). An independent historical exposure cannot be established. | [View](yamagata-25-36.png) |
 | 26 | Y00-026 | 210 cm | Within the registration uncertainty of S097 (0.35 km). An independent historical exposure cannot be established. | [View](yamagata-25-36.png) |
 | 27 | Y00-027 | 210 cm | Within the registration uncertainty of S002 (1.11 km). An independent historical exposure cannot be established. | [View](yamagata-25-36.png) |
@@ -50,7 +50,7 @@
 | 44 | Y00-044 | 450 cm | Within the registration uncertainty of S100 (0.55 km). An independent historical exposure cannot be established. | [View](yamagata-37-48.png) |
 | 45 | Y00-045 | 600 cm | Bibi is independently named and described in the text. Use the native field position once. | [View](yamagata-37-48.png) |
 | 46 | Y00-046 | 350 cm | Within the registration uncertainty of S094 (0.33 km). An independent historical exposure cannot be established. | [View](yamagata-37-48.png) |
-| 47 | Y00-047 | 500 cm | Within the registration uncertainty of S079 (1.22 km). An independent historical exposure cannot be established. | [View](yamagata-37-48.png) |
+| 47 | Y00-047 | 300 cm | Within the registration uncertainty of S079 (1.22 km). An independent historical exposure cannot be established. | [View](yamagata-37-48.png) |
 | 48 | Y00-048 | 435 cm | Within the registration uncertainty of S069 (0.54 km). An independent historical exposure cannot be established. | [View](yamagata-37-48.png) |
 | 49 | Y00-049 | 400 cm | Within the registration uncertainty of S084 (1.01 km). An independent historical exposure cannot be established. | [View](yamagata-49-60.png) |
 | 50 | Y00-050 | 300 cm | Within the registration uncertainty of S081 (2.21 km). An independent historical exposure cannot be established. | [View](yamagata-49-60.png) |
@@ -71,7 +71,7 @@
 | 65 | Y00-065 | 200 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-61-72.png) |
 | 66 | Y00-066 | 200 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-61-72.png) |
 | 67 | Y00-067 | 260 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-61-72.png) |
-| 68 | Y00-068 | 88? cm | Symbol and value overlap other ink. The possible reading is retained for review. | [View](yamagata-61-72.png) |
+| 68 | Y00-068 | 80 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-61-72.png) |
 | 69 | Y00-069 | 85 cm | Within the registration uncertainty of 150605-2 (0.37 km). An independent historical exposure cannot be established. | [View](yamagata-61-72.png) |
 | 70 | Y00-070 | 142 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-61-72.png) |
 | 71 | Y00-071 | 60 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-61-72.png) |
@@ -103,7 +103,7 @@
 | 97 | Y00-097 | 14 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-97-108.png) |
 | 98 | Y00-098 | 13 cm | Within the registration uncertainty of S221 (0.95 km). An independent historical exposure cannot be established. | [View](yamagata-97-108.png) |
 | 99 | Y00-099 | 6 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-97-108.png) |
-| 100 | Y00-100 | 15 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-97-108.png) |
+| 100 | Y00-100 | 10 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-97-108.png) |
 | 101 | Y00-101 | 35 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-97-108.png) |
 | 102 | Y00-102 | 32? cm | Symbol and value overlap other ink. The possible reading is retained for review. | [View](yamagata-97-108.png) |
 | 103 | Y00-103 | 37 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-97-108.png) |
@@ -121,14 +121,15 @@
 | 115 | Y00-115 | 50 cm | Within the registration uncertainty of S185 (1.50 km). An independent historical exposure cannot be established. | [View](yamagata-109-120.png) |
 | 116 | Y00-116 | 13 cm | Within the registration uncertainty of S185 (2.38 km). An independent historical exposure cannot be established. | [View](yamagata-109-120.png) |
 | 117 | Y00-117 | 38 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-109-120.png) |
-| 118 | Y00-118 | 33? cm | Symbol and value overlap other ink. The possible reading is retained for review. | [View](yamagata-109-120.png) |
-| 119 | Y00-119 | 43? cm | Symbol and value overlap other ink. The possible reading is retained for review. | [View](yamagata-109-120.png) |
+| 118 | Y00-118 | 53 cm | Within the registration uncertainty of S092 (2.18 km). An independent historical exposure cannot be established. | [View](yamagata-109-120.png) |
+| 119 | Y00-119 | 45 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-109-120.png) |
 | 120 | Y00-120 | 20 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-109-120.png) |
-| 121 | Y00-121 | 30 cm | Within the registration uncertainty of S120 (0.25 km). An independent historical exposure cannot be established. | [View](yamagata-121-128.png) |
-| 122 | Y00-122 | 44 cm | Within the registration uncertainty of S007 (1.14 km). An independent historical exposure cannot be established. | [View](yamagata-121-128.png) |
-| 123 | Y00-123 | 55 cm | Within the registration uncertainty of S183 (2.78 km). An independent historical exposure cannot be established. | [View](yamagata-121-128.png) |
-| 124 | Y00-124 | 50 cm | Within the registration uncertainty of S068 (2.34 km). An independent historical exposure cannot be established. | [View](yamagata-121-128.png) |
-| 125 | Y00-125 | 20 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-121-128.png) |
-| 126 | Y00-126 | 55 cm | Within the registration uncertainty of S179 (2.00 km). An independent historical exposure cannot be established. | [View](yamagata-121-128.png) |
-| 127 | Y00-127 | 60 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-121-128.png) |
-| 128 | Y00-128 | 28 cm | Within the registration uncertainty of S177 (1.42 km). An independent historical exposure cannot be established. | [View](yamagata-121-128.png) |
+| 121 | Y00-121 | 30 cm | Within the registration uncertainty of S120 (0.25 km). An independent historical exposure cannot be established. | [View](yamagata-121-129.png) |
+| 122 | Y00-122 | 44 cm | Within the registration uncertainty of S007 (1.14 km). An independent historical exposure cannot be established. | [View](yamagata-121-129.png) |
+| 123 | Y00-123 | 55 cm | Within the registration uncertainty of S183 (2.78 km). An independent historical exposure cannot be established. | [View](yamagata-121-129.png) |
+| 124 | Y00-124 | 50 cm | Within the registration uncertainty of S068 (2.34 km). An independent historical exposure cannot be established. | [View](yamagata-121-129.png) |
+| 125 | Y00-125 | 20 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-121-129.png) |
+| 126 | Y00-126 | 55 cm | Within the registration uncertainty of S179 (2.00 km). An independent historical exposure cannot be established. | [View](yamagata-121-129.png) |
+| 127 | Y00-127 | 60 cm | Individually labeled station on the author's fallout-thickness map. No located earlier station falls within the 3.5 km registration screen. | [View](yamagata-121-129.png) |
+| 128 | Y00-128 | 28 cm | Within the registration uncertainty of S177 (1.42 km). An independent historical exposure cannot be established. | [View](yamagata-121-129.png) |
+| 129 | Y00-129 | 35 cm | Within the registration uncertainty of S077 (0.95 km). An independent historical exposure cannot be established. | [View](yamagata-121-129.png) |

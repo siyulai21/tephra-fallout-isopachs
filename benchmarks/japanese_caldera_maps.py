@@ -1,4 +1,5 @@
 """Publish the numbered map readings beside their unmarked source pixels."""
+import json
 from math import ceil
 
 from PIL import Image, ImageDraw, ImageFont
@@ -15,7 +16,7 @@ def mark(draw, x, y, radius=10):
     draw.ellipse((x-radius, y-radius, x+radius, y+radius), outline=MARK, width=2)
 
 
-def review(slug, image_name, candidates, crop, prefix, index="README.md"):
+def review(slug, image_name, candidates, crop, prefix, index="README.md", review_link=""):
     home = ROOT / "data/audits" / slug / "figures"
     home.mkdir(exist_ok=True)
     with Image.open(SOURCE / slug / image_name) as original:
@@ -38,7 +39,7 @@ def review(slug, image_name, candidates, crop, prefix, index="README.md"):
         pen.text((cx+dx,cy+dy),str(number),font=font,fill=MARK,stroke_width=2,stroke_fill="white")
     view.save(home / f"{prefix}-numbered.png", optimize=True)
     lines = ["# Field-map readings", "", f"[Original pixels](../../../sources/{slug}/{image_name}) · "
-             f"[Numbered full map]({prefix}-numbered.png)", "",
+             f"[Numbered full map]({prefix}-numbered.png){review_link}", "",
              "| Number | Source ID | Reading or station | Decision | Close-up |",
              "|---:|---|---|---|---|"]
     card_w, card_h = 360, 256
@@ -59,7 +60,7 @@ def review(slug, image_name, candidates, crop, prefix, index="README.md"):
     (home/index).write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 
-def second_review():
+def yamagata_maps():
     slug = "shikotsu-1"
     folder = SOURCE / slug
     audit = ROOT / "data/audits" / slug
@@ -68,7 +69,57 @@ def second_review():
     candidates = [(r["id"], float(r["x_px"]), float(r["y_px"]),
                    (r["printed_cm"] or r["candidate_reading"]) + " cm", stations[r["id"]]["decision"])
                   for r in selections]
-    review(slug, "yamagata-fig4.png", candidates, (0,0,966,688), "yamagata", "yamagata.md")
+    review(slug, "yamagata-fig4.png", candidates, (0,0,966,688), "yamagata", "yamagata.md",
+           " · [Seven reviewed readings and site decisions](../yamagata-review.md)")
+
+    evidence = folder / "yamagata-review"
+    receipt = json.loads((evidence / "registration.json").read_text())
+    native = Image.open(evidence / "fig4-native.png").convert("RGB")
+    screenshot = Image.open(evidence / "reviewer-crop.png").convert("RGB")
+    original = Image.open(folder / "yamagata-fig4.png").convert("RGB")
+    plates = audit / "figures"
+    font = ImageFont.truetype(FONT, 18)
+    cards = Image.new("RGB", (760, 4 * 190), "white")
+    draw = ImageDraw.Draw(cards)
+    lookup = {row["id"]: row for row in selections}
+    for index, key in enumerate(receipt["reviewed_ids"]):
+        row = lookup[key]
+        ox, oy = receipt["map_to_native_crop"]["offset_xy"]
+        sx, sy = receipt["map_to_native_crop"]["scale_xy"]
+        x, y = round(ox + sx*float(row["x_px"])), round(oy + sy*float(row["y_px"]))
+        tile = native.crop((x-40, y-16, x+46, y+17)).resize((344, 132), Image.Resampling.NEAREST)
+        left, top = (index % 2) * 380 + 17, (index // 2) * 190 + 6
+        draw.text((left, top), f"{key}   {row['printed_cm']} cm", font=font, fill=INK)
+        cards.paste(tile, (left, top+36))
+        # The two margin ticks identify the marker without covering ink.
+        draw.line((left+162, top+27, left+162, top+34), fill=MARK, width=2)
+        draw.line((left-9, top+102, left-2, top+102), fill=MARK, width=2)
+    draw.text((397, 576), "Submitted 35 cm pick", font=font, fill=INK)
+    cards.paste(screenshot.crop((110, 120, 325, 260)), (425, 605))
+    cards.save(plates / "yamagata-reviewed-readings.png", optimize=True)
+
+    sx, sy = receipt["screenshot_to_map"]["scale_xy"]
+    ox, oy = receipt["screenshot_to_map"]["offset_xy"]
+    transform = (sx, 0, ox + (1-sx)/2, 0, sy, oy + (1-sy)/2)
+    aligned = original.transform(screenshot.size, Image.Transform.AFFINE, transform, Image.Resampling.BICUBIC)
+    overlay = aligned.copy()
+    x, y = receipt["green_dot_centroid"]
+    ImageDraw.Draw(overlay).ellipse((x-13, y-13, x+13, y+13), outline=MARK, width=2)
+    comparison = Image.new("RGB", (3*screenshot.width, screenshot.height+34), "white")
+    titles = ImageDraw.Draw(comparison)
+    for i, (label, panel) in enumerate((("Submitted crop", screenshot), ("Original figure", aligned),
+                                        ("Reviewed marker", overlay))):
+        titles.text((i*screenshot.width+9, 5), label, font=font, fill=INK)
+        comparison.paste(panel, (i*screenshot.width, 34))
+    comparison.save(plates / "yamagata-129-registration.png", optimize=True)
+
+
+def second_review():
+    yamagata_maps()
+    slug = "shikotsu-1"
+    folder = SOURCE / slug
+    audit = ROOT / "data/audits" / slug
+    stations = {r["id"]: r for r in read_csv(audit / "localities.csv")}
     local = read_csv(folder / "local-map-stations.csv")
     for name, filename, bounds, prefix in [
             ("Oka Fig. 3", "oka-fig3.png", (0,0,900,640), "oka"),

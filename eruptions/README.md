@@ -16,7 +16,7 @@ Each case links the accepted observations and field audit, all-site wrapped isop
 | [Sakurajima An-ei eruption](sakurajima-anei/README.md) | 1779–1782 CE | 74 | [Maps](sakurajima-anei/observations/README.md) | 4.28 | 1.96–10.9 | 1.789 | 87.5% |
 | [Sakurajima Bunmei eruption](sakurajima-bunmei/README.md) | 1471–1476 CE | 113 | [Maps](sakurajima-bunmei/observations/README.md) | 0.596 | 0.371–1.06 | 1.481 | 90.8% |
 | [Sakurajima Satsuma eruption](sakurajima-satsuma/README.md) | 12.8 cal ka BP | 57 | [Maps](sakurajima-satsuma/observations/README.md) | 7.21 | 5.06–11.1 | 0.962 | 100.0% |
-| [Shikotsu caldera-forming eruption](shikotsu-1/README.md) | ca. 45–46 ka | 290 | [Maps](shikotsu-1/observations/README.md) | 238 | 154–385 | 1.238 | 95.7% |
+| [Shikotsu caldera-forming eruption](shikotsu-1/README.md) | ca. 45–46 ka | 292 | [Maps](shikotsu-1/observations/README.md) | 238 | 154–385 | 1.266 | 95.0% |
 | [Mount Tambora eruption](tambora/README.md) | April 1815 CE | 26 | [Maps](tambora/observations/README.md) | 119 | 88.2–163 | 1.352 | 95.8% |
 | [Youngest Toba Tuff eruption (YTT)](ytt/README.md) | 73.88 ± 0.32 ka | 109 | [Maps](ytt/observations/README.md) | 1,703 | 1,150–2,531 | 1.619 | 90.5% |
 

@@ -5,6 +5,7 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 
+from src.Laea import make_laea_transform
 from benchmarks.japanese_caldera_airfall import CASES, ROOT, read_csv
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import resolve_dataset
@@ -59,6 +60,11 @@ def alternatives(slug, ids, records):
         "without-far-Pacific-cores": (["S189", "S190", "S191", "NP02"], {}),
         "without-NP02": (["NP02"], {}),
         "without-Yamagata-map-additions": ([k for k in ids if k.startswith("Y00-")], {}),
+        "preceding-Yamagata-readings": (["Y00-068", "Y00-119"], {"Y00-100": 15}),
+        "without-Yamagata-119": (["Y00-119"], {}),
+        "Yamagata-35cm-in-place-of-S077": ([], {"S077": "Y00-129"}),
+        "Yamagata-points-in-place-of-four-nearby-GSJ-sites": (
+            [], {"S145": "Y00-024", "S079": "Y00-047", "S092": "Y00-118", "S077": "Y00-129"}),
         "without-disturbed-marine-ceilings": (["ODP1150A", "HEPCO-3"], {}),
         "weaker-disturbed-marine-ceilings": ([], {"ODP1150A": 14, "HEPCO-3": 4}),
         "without-new-onshore-sections": (["KIM-MINA", "OKA-KHD1", "OKA-NGA2", "OKA-L1"], {}),
@@ -77,8 +83,15 @@ def run(slug, verify):
     scenarios = alternatives(slug, ids, records)
     output = audit / "wrapped-sensitivity.csv"
     sentinels = (["UWA-UT", "WAK-WB3", "SG06-AOS", "SER-HOSB", "KM99-11"]
-                 if slug == "aira-osumi" else ["S129", "150513-1", "HAM-3", "GUIDE-4", "GUIDE-5", "OPP-B1", "CHI-SY"])
-    positions = [np.flatnonzero(ids == key).item() for key in sentinels]
+                 if slug == "aira-osumi" else ["S129", "150513-1", "HAM-3", "GUIDE-4", "GUIDE-5", "OPP-B1", "CHI-SY",
+                                              "Y00-024", "Y00-047", "Y00-068", "Y00-100", "Y00-118", "Y00-119", "Y00-129"])
+    forward, _, _ = make_laea_transform(*meta["vent_lonlat"])
+
+    def location(key):
+        row = records[key]
+        return forward.transform(float(row["longitude"]), float(row["latitude"]))
+
+    positions = np.array([location(key) for key in sentinels])
     prediction_columns = [key + "_median_cm" for key in sentinels]
     if verify:
         saved = pd.read_csv(output).set_index("scenario")
@@ -98,22 +111,31 @@ def run(slug, verify):
             predictions = row[prediction_columns].to_numpy(dtype=float)
             assert np.all(np.isfinite(predictions)) and np.all(predictions > 0)
             continue
-        values = data.log_value.copy()
+        values, xy = data.log_value.copy(), data.xy.copy()
         censored, lower = data.censored.copy(), data.lower_censored.copy()
         upper, minima = data.interval_log_upper.copy(), data.reported_minimum.copy()
         for site, cm in updates.items():
             at = ids == site
+            if isinstance(cm, str):
+                # Replace the native record with the author's measured point at its own map position.
+                source = records[cm]
+                if cm in ids or source["source_class"] != "labeled field symbol" or source["kind"]:
+                    raise ValueError(f"Expected an unfitted field symbol for {cm}")
+                xy[at] = location(cm)
+                cm = float(source["source_value_cm"])
+                censored[at] = lower[at] = minima[at] = False
+                upper[at] = np.nan
             values[at] = np.log(cm)
             if slug == "shikotsu-1" and site in ("S129", "OPP-B1"):
                 # Both alternatives are original compiled point readings.
                 censored[at] = lower[at] = minima[at] = False
                 upper[at] = np.nan
-        train = replace(data, log_value=values, censored=censored, lower_censored=lower,
-                        interval_log_upper=upper, reported_minimum=minima).subset(mask)
+        train = replace(data, xy=xy, log_value=values, censored=censored, lower_censored=lower,
+                        interval_log_upper=upper, reported_minimum=minima).subset(mask).canonical()
         post, _, _, diag = fit(train, meta["vent_lonlat"][1])
         volume = integrate(post, train.xy, meta["vent_lonlat"][1])
         q25, median, q75 = volume["volumes_km3"]
-        predictions = np.exp(post.quantiles(data.xy[positions], [0.5])[0])
+        predictions = np.exp(post.quantiles(positions, [0.5])[0])
         results.append(dict(scenario=label, input_sha256=meta["input_sha256"], observations=len(train.xy),
                             q25_map_km3=q25, median_map_km3=median, q75_map_km3=q75,
                             regional_numerics_passed=numerical_checks(diag)["passed"],
