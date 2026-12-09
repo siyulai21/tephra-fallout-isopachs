@@ -1,0 +1,272 @@
+{
+  "input": "data/inputs/toya-field-review-fitting.csv",
+  "input_sha256": "a0e474c7e1cc58ed2febf487b18ac36315ef7d0478d2147473c93dc79a8b1c9e",
+  "presentation": {
+    "title": "T\u014dya caldera-forming eruption",
+    "age": "109 \u00b1 3 ka",
+    "target": "T\u014dya co-ignimbrite ash fallout",
+    "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+  },
+  "projection": "+proj=laea +lat_0=42.60514803 +lon_0=140.845617191 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    140.845617191,
+    42.60514803
+  ],
+  "reported_counts": {
+    "Lower limit": 3,
+    "Measured": 43,
+    "Range": 6,
+    "Upper limit": 5
+  },
+  "n_rows": 57,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -314.55669935530403,
+    -634.4572795107242,
+    311.45229521890434,
+    351.1973309738638
+  ],
+  "colour_limits_cm": [
+    1.0,
+    80.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "9b26b35bd1cfeb26c6812f11aa90e01a456a1395a494a9cd6b7b06a24d44fb3e"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -277.91024693824306,
+        -597.8108270936633,
+        134.1995860943407,
+        -254.89762901457442
+      ],
+      "input_rows": [
+        30,
+        31,
+        32,
+        39,
+        40,
+        41,
+        42,
+        48,
+        49,
+        51,
+        52,
+        53,
+        58
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -89.4758905701929,
+        -265.9459866814707,
+        134.71946385792052,
+        -136.7278773301499
+      ],
+      "input_rows": [
+        26,
+        27,
+        28,
+        29,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        50
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -170.6470158718159,
+        -149.13397126404573,
+        30.081436147798726,
+        -110.0
+      ],
+      "input_rows": [
+        13,
+        24,
+        43
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        37.91735625901882,
+        -145.57871092214233,
+        47.91735625901882,
+        -135.57871092214233
+      ],
+      "input_rows": [
+        25
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        6.14307240085252,
+        -236.74641180700308,
+        11.762882482212706,
+        -230.3020215544683
+      ],
+      "input_rows": [
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -121.59468519250551,
+        -63.294617822356344,
+        -111.59468519250551,
+        -53.294617822356344
+      ],
+      "input_rows": [
+        12
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        -90.43592095187549,
+        -110.0,
+        30.081436147798726,
+        59.223081276442784
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        30.081436147798726,
+        175.7176311071793,
+        82.84849810254649,
+        286.3654011199953
+      ],
+      "input_rows": [
+        20,
+        21,
+        54,
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        183.32595172769112,
+        -34.78437884210167,
+        241.7840349068878,
+        24.135682792261367
+      ],
+      "input_rows": [
+        18,
+        19,
+        22,
+        23
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        39.787985623646556,
+        -7.356895319035919,
+        98.1819912323559,
+        79.35911090446787
+      ],
+      "input_rows": [
+        14,
+        15,
+        16,
+        17
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "T\u014dya caldera and southern Hokkaido",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -94.0,
+      -110.0,
+      105.0,
+      82.0
+    ],
+    "detail_numbers": [
+      7,
+      10
+    ],
+    "observations": 14,
+    "split_details": [
+      {
+        "original_detail": 3,
+        "regional_detail": 7
+      },
+      {
+        "original_detail": 4,
+        "regional_detail": 10
+      }
+    ]
+  },
+  "row_sources": "data/audits/toya/localities.csv",
+  "row_sources_sha256": "b54ee0e673311c16ddaefa63d507576cf230136d676e483dc537b7d1bcf55b0d",
+  "reported_input": "data/inputs/toya-field-review-reported.csv",
+  "reported_input_sha256": "efdc3652815848066c7f45596c1d47b376e9dbde430224c24573ad596bbd2a66",
+  "audit": "data/audits/toya/provenance.json",
+  "audit_sha256": "e929fe5866a5ccd31fef1ea8acd7f8c847896cda1b11b9855314a05179ac7cad",
+  "files_sha256": {
+    "overview.png": "18538beda65c4b4978b2b71cd99e41f0db34d87a2fcce9e507c0af17cc1f310a",
+    "detail-01.png": "2d58dd3a42ceaa3fe65754a31a06fdd426c30e8e7b342de1a1f6774a70702cde",
+    "detail-02.png": "9b5c830ee113146560ffe962f3d8740cc366625a9a25bd8e58b5ab1ae829bcfa",
+    "detail-03.png": "fec39ca6a21fe3e862688da7814e80301c382346a7772dd5a5538cc91ecc6b56",
+    "detail-04.png": "f0d7b86d1596a6799e7238e00fde7a00593d2cfb38a32ca813f568200a208115",
+    "detail-05.png": "d4b360e9a1de1d6793ddfd01c92f441ae2b5a8217b32f3bd72344404a6ce349c",
+    "detail-06.png": "d452cd515756865cf1085dabbd3e8bc5c6e844bc2f30171354621f09e0d90cf3",
+    "detail-07.png": "1152b8e3c1e43cc8da6bf9e3d6230bf76094f74e446185bf79d0b9a041ab690f",
+    "detail-08.png": "ead9c4bd75612f027e3c01c6f11c82d9409503a2f879cd6bcb4b1e4559d581e6",
+    "detail-09.png": "71e4db1b114e7805bfd06c633c6e858592fb85d5b835a1f52c223c3dca66b57d",
+    "detail-10.png": "96e12211bd56c56eaa796fbdfafdfdd8e5f5a87584b2937188308dd8e9414827",
+    "near-vent.png": "098f6762290e35403b9dda64035bb43e487f88158010454019cbad7ad3b30f8c",
+    "sites.csv": "7820b83ca88759d7bf8b2be871eabdef8dd108a22bdc0b3b153c549e397f1304",
+    "README.md": "5f67a6ad3db7383e8d8cf2ff418e81b72cb4ab5e6e1aad5b38014f20115a1825"
+  }
+}

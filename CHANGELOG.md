@@ -1,5 +1,9 @@
 # Release history
 
+## Cordón Caulle and Tōya airfall
+
+The catalogue adds the opening 4–5 June 2011 Cordón Caulle fallout with 76 fitted sections and the 109 ± 3 ka Tōya ash with 57 fitted localities. Each case includes source decisions, the wrapped reconstruction and sensitivity to field interpretations. [Cordón Caulle](eruptions/cordon-caulle-2011/README.md) · [Tōya](eruptions/toya/README.md)
+
 ## All-site wrapped angular covariance
 
 All accepted observations condition the same wrapped thickness field, including near-vent data. The thirteen case packets, validation results and four bulk-volume estimates use that field. The maps use 90% outer enclosure with a 1 cm floor and a vent-connected innermost contour supported by at least one observation. [Eruption catalogue](eruptions/README.md) · [Map rules](docs/OUTPUTS.md)
