@@ -322,6 +322,16 @@ def survey_coverage(rows, vent):
 def build(slug):
     rows, registration = osumi() if slug == "aira-osumi" else shikotsu()
     stem, vent, definition = CASES[slug]
+    data = ROOT / "data/eruptions"
+    files = publication_files(slug, vent, definition, rows, data / f"{stem}.csv", data / f"{stem}_fit.csv")
+    if registration:
+        audit = ROOT / "data/audits" / slug
+        files[audit / "map-registration.csv"] = csv_bytes(list(registration[0]), registration)
+    return files
+
+
+def publication_files(slug, vent, definition, rows, reported_file, fitting_file):
+    """Serialize reviewed evidence, accepted tables, archive probes and their receipt."""
     vent_lon, vent_lat = (f"{value:.9f}" for value in vent)
     ids = {r["id"] for r in rows if r["kind"]}
     if len(set(r["id"] for r in rows)) != len(rows) or any(r["accepted_id"] and r["accepted_id"] not in ids for r in rows):
@@ -348,14 +358,11 @@ def build(slug):
         path.write_bytes(reported)
         effective = fitting_bytes(path)
     audit = ROOT / "data/audits" / slug
-    data = ROOT / "data/eruptions"
-    files = {data / f"{stem}.csv": reported, data / f"{stem}_fit.csv": effective,
+    files = {reported_file: reported, fitting_file: effective,
              audit / "localities.csv": csv_bytes(list(rows[0]), rows),
              audit / "archive-sites.json": json_bytes(dict(schema="tephra-archive-evidence-v1", sites=probes, scenarios=[]))}
     coverage = list(survey_coverage(rows, vent))
     files[audit / "coverage.csv"] = csv_bytes(list(coverage[0]), coverage)
-    if registration:
-        files[audit / "map-registration.csv"] = csv_bytes(list(registration[0]), registration)
     sources = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted((SOURCE/slug).iterdir()) if p.is_file() and p.suffix != ".md"}
     files[audit / "provenance.json"] = json_bytes(dict(cases={"principal":dict(definition=definition, sha256=sha256(reported).hexdigest())},
         fitting_sha256=sha256(effective).hexdigest(), rows_reviewed=len(rows), rows_fitted=len(fitted), vent_lonlat=vent,

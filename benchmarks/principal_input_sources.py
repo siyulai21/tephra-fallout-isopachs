@@ -8,6 +8,8 @@ AUDITS = ROOT / "data/audits"
 # These are the row-level ledgers for the registered editions. Source IDs already in
 # the fitting table take precedence. The two older manifests expose their CSV row.
 LEDGERS = {
+    "cordon-caulle-2011": "cordon-caulle-2011/localities.csv",
+    "toya": "toya/localities.csv",
     "laacher-see": "Laacher-See/second-review/localities.csv",
     "campanian-ignimbrite": "Campanian-Ignimbrite/occurrence-review/localities.csv",
     "aso-4": "Aso-4/occurrence-review/localities.csv",
@@ -66,7 +68,7 @@ def provenance_reader(slug):
     if ledger:
         with ledger.open(newline="", encoding="utf-8-sig") as stream:
             rows = list(csv.DictReader(stream))
-    if slug in {"aso-4", "minoan"}:
+    if slug in {"aso-4", "minoan", "cordon-caulle-2011", "toya"}:
         keyed = lookup(rows, "id")
     elif slug == "ytt":
         keyed = lookup(rows, "record_id")
@@ -79,7 +81,24 @@ def provenance_reader(slug):
         identity = raw.get("EvidenceID", "")
         label = ""
         source = raw.get("Reference") or raw.get("Refs") or raw.get("Source", "")
-        if slug == "aso-4":
+        if slug in {"cordon-caulle-2011", "toya"}:
+            row = keyed[identity]
+            check_position(raw, row, "latitude", "longitude")
+            source = row["reference"]
+            if slug == "cordon-caulle-2011":
+                label = "Pistolesi et al. (2015), ESM1"
+                source += ". Position from metre-resolution WGS84 UTM entries, field accuracy unreported."
+            elif identity.startswith("T") and identity[1:].isdigit() and int(identity[1:]) <= 46:
+                label = "Machida et al. (1987), Table 1"
+                source += (". Named district position, exact face uncertain." if identity == "T041" else
+                           ". Original station coordinates printed to 0.1 arcminute.")
+            else:
+                label = source.split(" / ")[-1].split(", ")[0]
+                precision = {"T054": "Shimokita drill-site register", "T055": "hole register to 0.01 arcminute",
+                             "T058": "cruise map rounded to 0.0001 degree, navigation checks within 150 m",
+                             "TH7": "field guide to one arcsecond, original datum unspecified"}
+                source += ". Position from " + precision.get(identity, "GSJ GIS, field accuracy unreported") + "."
+        elif slug == "aso-4":
             row = keyed[identity]
             check_position(raw, row, "latitude", "longitude")
             if int(row["accepted_csv_row"]) != number:

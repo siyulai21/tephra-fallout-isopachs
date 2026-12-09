@@ -38,3 +38,5 @@ Produced using Copernicus WorldDEM™-30 © DLR e.V. 2010-2014 and © Airbus Def
 Run `python -m benchmarks.build_isopach_relief /path/to/geotiffs` with GDAL and the pinned source files to regenerate the isopach crops.
 
 Eight additional crops cover southern Kyushu and Hokkaido for the Ōsumi and Spfa-1 maps. Download the signed GeoTIFFs listed in the regional inventory to one directory. To reproduce those crops, pass the inventory path to both `--manifest` and `--output` in the same command. [Japanese caldera crop bounds, source URLs and hashes](caldera-sources.json)
+
+The Cordón Caulle and Tōya inventories include Copernicus GLO-90 for Andean sections, the Towada road cuts and individual Shimokita and Okushiri stations, and NOAA ETOPO for larger frames. Source tile URLs, hashes, crop bounds and output hashes are in the regional receipt. Run the shared rebuild with that receipt as both the manifest and output. [Regional receipt](toya-caulle-sources.json) · [Rebuild script](../../../../benchmarks/build_isopach_relief.py)

@@ -31,6 +31,7 @@ def inventory():
 
 
 EUROPEAN_RECEIPT = ASSETS / "european-sources.json"
+TOYA_CAULLE_RECEIPT = ASSETS / "toya-caulle-sources.json"
 JAPAN_RECEIPT = ASSETS / "caldera-sources.json"
 ISOPACH_RECEIPT = ASSETS / "isopach-sources.json"
 ATLAS_CASE = ContextVar("observation_relief_case", default=None)
@@ -40,6 +41,11 @@ EUROPEAN_CASES = {"laacher-see", "campanian-ignimbrite"}
 @lru_cache(maxsize=1)
 def european_inventory():
     return json.loads(EUROPEAN_RECEIPT.read_text())
+
+
+@lru_cache(maxsize=1)
+def toya_caulle_inventory():
+    return json.loads(TOYA_CAULLE_RECEIPT.read_text())
 
 
 @lru_cache(maxsize=1)
@@ -73,11 +79,13 @@ def relief_provenance():
         source["regional_assets_sha256"] = sha256(EUROPEAN_RECEIPT.read_bytes()).hexdigest()
     if ATLAS_CASE.get() in {"aira-osumi", "shikotsu-1"}:
         source["regional_assets_sha256"] = sha256(JAPAN_RECEIPT.read_bytes()).hexdigest()
+    if ATLAS_CASE.get() in {"toya", "cordon-caulle-2011"}:
+        source["regional_assets_sha256"] = sha256(TOYA_CAULLE_RECEIPT.read_bytes()).hexdigest()
     return source
 
 
 def verify_assets():
-    tiles = inventory()["tiles"] + european_inventory()["tiles"] + isopach_inventory()["tiles"] + caldera_inventory()["tiles"]
+    tiles = inventory()["tiles"] + european_inventory()["tiles"] + isopach_inventory()["tiles"] + caldera_inventory()["tiles"] + toya_caulle_inventory()["tiles"]
     hashes = {tile["file"]: tile["sha256"] for tile in tiles}
     for name, expected in hashes.items():
         path = ASSETS / name
@@ -105,6 +113,7 @@ def elevation(lon, lat, valid, span):
     slug = ATLAS_CASE.get()
     european = [t for t in european_inventory()["tiles"] if t["case"] == slug] if slug in EUROPEAN_CASES else []
     regional = [t for t in caldera_inventory()["tiles"] if t["case"] == slug]
+    regional += [t for t in toya_caulle_inventory()["tiles"] if t["case"] == slug]
     tiers = ((3, 45), (15, 365), (60, 1450))
     return sample_relief(lon, lat, valid, span, regional + european + inventory()["tiles"], tiers)[0]
 
@@ -153,7 +162,7 @@ def terrain_rgb(lon, lat, mask, x, y):
 def isopach_terrain(lon, lat, mask, x, y):
     """Choose a DEM with pixel spacing appropriate to the whole map frame."""
     tiers = ((1, 25), (3, 90), (15, 650), (60, 2450))
-    tiles = isopach_inventory()["tiles"] + european_inventory()["tiles"] + caldera_inventory()["tiles"] + inventory()["tiles"]
+    tiles = isopach_inventory()["tiles"] + european_inventory()["tiles"] + caldera_inventory()["tiles"] + toya_caulle_inventory()["tiles"] + inventory()["tiles"]
     z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)), tiles, tiers)
     resolution = tile["arcseconds"] if tile else 120
     source = {1: "Copernicus GLO-30", 3: "Copernicus GLO-90"}.get(resolution, "NOAA ETOPO 2022")

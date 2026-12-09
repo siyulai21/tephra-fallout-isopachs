@@ -44,6 +44,8 @@ elif "Hiragino Sans W3" in get_font_names():
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "toya": ("Tōya caldera and southern Hokkaido", (-94., -110., 105., 82.)),
+    "cordon-caulle-2011": ("Cordón Caulle and the Andean passes", (-13., -34., 81., 21.)),
     "aira-osumi": ("Kagoshima Bay and the Ōsumi Peninsula", (-49., -56., 84., 74.)),
     "shikotsu-1": ("Lake Shikotsu and the Ishikari Lowland", (-26., -53., 107., 75.)),
     "laacher-see": ("East Eifel and Middle Rhine", (-62., -44., 85., 62.)),
@@ -89,6 +91,19 @@ class IndexBox:
 
 def align_detail_panels(slug, xy, panels):
     """Separate rows that span a regional frame while retaining existing plate numbers."""
+    if slug == "toya":
+        # The four Towada road cuts are only a few kilometres apart on a regional plate.
+        towada = ((xy >= (5., -240.)) & (xy <= (14., -227.))).all(axis=1)
+        retained = []
+        for panel in panels:
+            indices = panel.indices[~towada[panel.indices]]
+            if len(indices):
+                retained.append(Panel(tuple(padded_bounds(xy[indices], .115)), indices)
+                                if len(indices) < len(panel.indices) else panel)
+        if towada.any():
+            indices = np.flatnonzero(towada)
+            retained.append(Panel(tuple(padded_bounds(xy[indices], .18)), indices))
+        panels = retained
     if slug not in NEAR_VENT:
         return panels, []
     _, frame = NEAR_VENT[slug]
@@ -97,6 +112,9 @@ def align_detail_panels(slug, xy, panels):
 
     def framed(indices, limit):
         bounds = padded_bounds(xy[indices], .115)
+        if slug == "toya" and len(indices) == 1:
+            # A single historical station needs its coastal surroundings on the plate.
+            bounds = np.tile(xy[indices[0]], 2) + np.array([-5., -5., 5., 5.])
         bounds[:2] = np.maximum(bounds[:2], limit[:2])
         bounds[2:] = np.minimum(bounds[2:], limit[2:])
         return Panel(tuple(map(float, bounds)), indices)

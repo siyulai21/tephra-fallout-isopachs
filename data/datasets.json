@@ -610,6 +610,36 @@
         "file": "eruptions/Shikotsu_1_fit.csv",
         "reported_file": "eruptions/Shikotsu_1.csv"
       }
+    },
+    {
+      "name": "Cordón Caulle 2011 eruption",
+      "slug": "cordon-caulle-2011",
+      "presentation": {
+        "title": "Cordón Caulle 2011 eruption",
+        "age": "4–5 June 2011",
+        "target": "Unit I pumice and ash fallout (layers A–F)",
+        "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
+      },
+      "file": "inputs/cordon-caulle-2011-unit-i-fitting.csv",
+      "reported_file": "inputs/cordon-caulle-2011-unit-i-reported.csv",
+      "audit": "audits/cordon-caulle-2011/provenance.json",
+      "audit_case": "principal",
+      "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json"
+    },
+    {
+      "name": "Tōya caldera-forming eruption",
+      "slug": "toya",
+      "presentation": {
+        "title": "Tōya caldera-forming eruption",
+        "age": "109 ± 3 ka",
+        "target": "Tōya co-ignimbrite ash fallout",
+        "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+      },
+      "file": "inputs/toya-field-review-fitting.csv",
+      "reported_file": "inputs/toya-field-review-reported.csv",
+      "audit": "audits/toya/provenance.json",
+      "audit_case": "principal",
+      "archive_evidence": "audits/toya/archive-sites.json"
     }
   ]
 }
