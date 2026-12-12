@@ -14,17 +14,17 @@
   "cases": {
     "principal": {
       "file": "data/eruptions/Aso-4_occurrence_review.csv",
-      "sha256": "952bbdf13925d7a02f94110f0a023f4691180fac1fccdd905e57ddbd0e1927dc",
+      "sha256": "de08829d665ae20a8efe6e99d1da1074e4b7155bb8f24e7edab35c0685c47f83",
       "fitting_file": "data/eruptions/Aso-4_occurrence_review_fit.csv",
-      "fitting_sha256": "e443b95726de385f2b23fb985abf89661d52423240d3b85fa9c993441a7376c7",
-      "n_measurements": 90,
+      "fitting_sha256": "069484533df3fe924424f3f862f113b39d22fdd62bfb0e3e464a02114f596e40",
+      "n_measurements": 89,
       "n_lower_limits": 3,
       "n_upper_limits": 9,
       "n_intervals": 15,
       "definition": "Source-qualified Aso-4 fallout observations, 86.4 ± 1.1 ka. Lower-only recoveries enter at the documented minimum. Upper-only and interval records retain their censoring. Original section identities, correlated recoveries, field archive and alternate interpretations accompany the input."
     }
   },
-  "n_accepted": 117,
+  "n_accepted": 116,
   "input_policy": "lower-only-at-reported-minimum-v1",
   "crosswalks": {
     "GSJ LVI 03, fall-only point features": 105,
@@ -34,16 +34,16 @@
     "Japanese field guide, sections mentioning or illustrating Aso-4": 51
   },
   "files": {
-    "archive-sites.json": "858f02ed4f87e2e2fa7987a03dc1135c005ea3a1a41fa1d4615b93531a036faa",
+    "archive-sites.json": "d2337d560c4e763efa3e3b2a9638d3dacb4a50091155ff3d85c58b73ea44b9f8",
     "compiler-metadata.json": "6a67a540c604b2050cf22af8a0f31195d0fca2a85348d78a908443c6214e76c1",
     "core-images/U1426D.png": "0b6481120f082beaed3bd5dea453ab79d525b4935f26df61320f1964e0ffe3ab",
     "core-images/U1427B.png": "93cf9051333f832afd8e4633b9478ed0407e87faba4b219ca457bc03621430f6",
     "core-images/source.json": "6e273c627a3550b48703e0d2ff3d8026abfe2d95acfb6afa3863b4220d4956dc",
-    "gsj-crosswalk.csv": "22957d59c523e3998f05aaeead3d9f1f7579960fcdf1d2b2267161ef78e0be79",
+    "gsj-crosswalk.csv": "5b661e2eaad9cc07a8ae2368501335939b854543738f31f3a95b2270bf3f7220",
     "gsj-fall-points.zip": "7fa1c604972c70e9ff2d3da371d5919de56fd55a7abe3d1e550410faae3c30cd",
     "iodp-346-log-cells.csv": "44a449d1515f7c53a16ed5c972bb53e74ec2a4712dd12671826e7844720bc9be",
     "jaqua-field-guide.csv": "6ffc18476379a2173dabfbe4586333084685901e876914be96f0fdc38e476538",
-    "localities.csv": "af638be037ed5f2d9d4b4ecd9101908e301f01c95adfd2420a9d507447456f16",
+    "localities.csv": "b88e90ded862da653a9b00b4edc362d3b7257d76d7b0ab38c5f444a7557642cc",
     "mijiro/boreholes.png": "296c5137e2ade3dfbb8d6af443f20fdbc622575da23c6252a0e959ac09550877",
     "mijiro/close-up.png": "a61bfd938e34444e4f17632c3a537efcbdb0160d65b4a4a5e44c56bc730d046f",
     "mijiro/field-map.png": "fb206a6ba11e2d3da35a1e6728a63316fff23589465810fc4e6faa2a70a43df0",
@@ -51,16 +51,16 @@
     "mijiro/numbered-boreholes.png": "028f096c829d2635c5b46a2a535a15952a7cee7c58065477f7e57c37753436a0",
     "mijiro/registration.json": "fe400edcad4a900db73959005e7332cd22cd4ba9356101d5042b31a01c938aa0",
     "odp-leg127-stations.csv": "7d6a701157485e1a442135147f202795054021be4ab5802a79bbf2b3f50748dd",
-    "other-evidence.csv": "188d089dc42276f35f0a9a9e673a37b7f5a372402494311ae8a36daa33b011ea",
+    "other-evidence.csv": "d128979d488be9471ed0239d5406635ca28dd43f4437c0e42a546de24cb95e16",
     "ponyanbetsu/close-up.png": "c96ce3dd1ba5f4f00a0129c35449392b5eb3ce5b5466d7f29e7f4249f99eef17",
     "ponyanbetsu/numbered-panel.png": "b02a4e30ccc70ea67de5daadb717b8d3da213e4232dff034d1fe8574a9d374f3",
     "ponyanbetsu/registration.json": "20e5858c7f1997bdf41526d4997e9eadaeff69bdb663d7b92f947ce21765fa35",
     "ponyanbetsu/source-panel.png": "8f51de32cb0ab868efe9a8dc275fbaeb3001a0cfff3879e2a4d300e481e63df9",
-    "previous-input-crosswalk.csv": "281c2d4db2eb8234bfacdb3a4b3af5def9cc3a84d92c603bb64ec74bea7486bc",
+    "previous-input-crosswalk.csv": "3116a9ba03d1de54b9d3730700a5b9ae24f2d30aadeb0f24a4cbc96c617fa3ad",
     "rougier-crosswalk.csv": "1fc1dc724818df3f83c2aa65980e078150edcdd3fc08efb6569270d95998bdd5",
     "rougier-nondetections.csv": "0acafb23c6ba1ec042981e97fbb4fcab9391476ac2e3f5e7bd5e701613acad8e",
-    "search-register.csv": "49a23480e9613eb3e62567006c5242a23fb19fc7a82476916eb79d7029611b6c",
-    "sources.json": "9d51c7732d1eda6aeda5d4e86473f6dc151cdb93e7c7948b2dedcdf78b291322",
+    "search-register.csv": "a67955cb2ddb6a237954b1274e5d5fd349529cd7cdba20c6b56f4b86ea3f9e40",
+    "sources.json": "f65e8e38138e0a8f16d67bb5be0866ccbf10b19f0aae0518fb0a58f12c12817d",
     "takarada-crosswalk.csv": "bdb393db9110acd6ff52b54186e0af64874e62aef9ff3dd9f13fdafa7d061bbf",
     "yasuda/numbered-map.png": "026e58edb04ab722c53e8a939db9841a288840850cc09e5a51a04c86a4a3d842",
     "yasuda/registration.json": "56a304bf84bba345a147d2dc6ac8ac000fa783042d1e1b48af9c237671d66c09",
@@ -69,7 +69,7 @@
     "yasuda/section-3.png": "3feff0ed0ce2989572329d941180a4321f0c0527341d765e780c60c6255a9965",
     "yasuda/source-panel.png": "1dbe4ad10bc764c5d08a0c6d66c0d7015b9c43902e475a6c22fb5a96dd895718"
   },
-  "archive_only_positions": 32,
+  "archive_only_positions": 33,
   "coordinate_revision": {
     "evidence_id": "ODP-795A",
     "station_receipt": "odp-leg127-stations.csv",
@@ -87,5 +87,13 @@
       "results": "eruptions/aso-4/results/wrapped-angular-covariance"
     },
     "basis": "ODP Leg 127 archived drillhole master and Murray et al. individual hole events. Site 795 operations and Figure 9 place the adjacent drillings near 44 degrees N. The 92-site preceding_release remains the source for the historical Tonokori sensitivity."
+  },
+  "core_review": {
+    "date": "2026-12-11",
+    "evidence_id": "ASO-LEGACY-067",
+    "preceding_revision": "fce3d34f8b41bc1d48ac0fcd7ed1f74971797b8c",
+    "preceding_reported_sha256": "952bbdf13925d7a02f94110f0a023f4691180fac1fccdd905e57ddbd0e1927dc",
+    "preceding_fitting_sha256": "e443b95726de385f2b23fb985abf89661d52423240d3b85fa9c993441a7376c7",
+    "decision": "PC05 L53 is a patch-bearing sample interval. Preserve as an unbounded positive occurrence."
   }
 }

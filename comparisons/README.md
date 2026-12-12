@@ -4,7 +4,7 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 ## Catalogue results
 
-Across **17 eruptions and 2,493 accepted observations**, the mean geographic negative log score is 1.474. Mean coverage of nominal 95% intervals is 91.1%. Each eruption receives equal weight. The original packet scores count fitted minima as point events. 17 of 17 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+Across **17 eruptions and 2,495 accepted observations**, the mean geographic negative log score is 1.488. Mean coverage of nominal 95% intervals is 90.9%. Each eruption receives equal weight. The original packet scores count fitted minima as point events. 17 of 17 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
 
 Geographic holdouts test prediction away from the training sites. The field-evidence table also scores measured beds separately and evaluates reported minima as one-sided evidence. [Validation by field evidence](field-validation.csv) · [Scoring rules](../docs/methods/reported-minimum-fitting.md#holdout-reporting-by-field-evidence)
 
@@ -16,6 +16,7 @@ The isopach atlas gives the count of records inside the outer contour and identi
 |---|---|
 | Aira and Shikotsu | How alternative field readings, distal cores and geographic coverage affect their respective fits. [Aira field decisions](../eruptions/aira-osumi/README.md#sensitivity-to-field-decisions) · [Shikotsu field decisions](../eruptions/shikotsu-1/README.md#sensitivity-to-field-decisions) |
 | Aso-4 | Moving Hole 795A to its archived position and withholding the Shatsky or northern Okinawa Trough bed. [Core positions and omission tests](wrapped-angular-covariance/aso-occurrences/README.md) |
+| Tōya and Aso-4 | How a continuous bed, a patch-bearing sample, a peat-hosted ceiling and two independent beds change local thickness and contour reach. [Five core records and matched refits](wrapped-angular-covariance/core-reinspection/README.md) |
 | Campanian Ignimbrite | How Mediterranean core correlations, eastern field evidence and weaker site bounds affect the 220-observation fit. [Occurrence review](wrapped-angular-covariance/campanian-occurrences/README.md) |
 | Minoan | The influence of the near-vent survey, disputed marine readings and site-specific bounds. [Field-interpretation study](wrapped-angular-covariance/minoan-occurrences/README.md) |
 

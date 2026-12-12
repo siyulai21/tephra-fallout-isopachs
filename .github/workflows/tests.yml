@@ -36,6 +36,8 @@ jobs:
           python -m benchmarks.wrapped_angular.campanian_occurrences verify
           python -m benchmarks.aso_occurrence_evidence
           python -m benchmarks.wrapped_angular.aso_occurrences verify
+          python -m benchmarks.wrapped_angular.core_reinspection toya --verify
+          python -m benchmarks.wrapped_angular.core_reinspection aso-4 --verify
       - name: Replay wrapped fits, geographic predictions and volume calculations
         run: python -m benchmarks.wrapped_angular.verify
       - name: Verify case, evidence and documentation links

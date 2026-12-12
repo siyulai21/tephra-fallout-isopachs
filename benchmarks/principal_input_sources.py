@@ -95,9 +95,14 @@ def provenance_reader(slug):
             else:
                 label = source.split(" / ")[-1].split(", ")[0]
                 precision = {"T054": "Shimokita drill-site register", "T055": "hole register to 0.01 arcminute",
+                             "GH99-1246": "the GH99 station in the Rougier workbook, checked against Khim et al. to one arcminute",
+                             "BT1": "the BT1 borehole register, quoted to 0.01 arcsecond",
+                             "NGA-1": "the NGA-1 borehole register, quoted to 0.001 arcsecond",
                              "T058": "cruise map rounded to 0.0001 degree, navigation checks within 150 m",
                              "TH7": "field guide to one arcsecond, original datum unspecified"}
                 source += ". Position from " + precision.get(identity, "GSJ GIS, field accuracy unreported") + "."
+                label = {"NGA-1": "Oka et al. (2023), Fig. 14",
+                         "GH99-1246": "Khim et al. (2012), Fig. 3"}.get(identity, label)
         elif slug == "aso-4":
             row = keyed[identity]
             check_position(raw, row, "latitude", "longitude")

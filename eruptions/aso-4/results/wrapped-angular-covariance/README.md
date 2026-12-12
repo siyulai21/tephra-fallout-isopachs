@@ -2,11 +2,11 @@
 
 **Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Primary Aso-4 tephra fallout. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
 
-The whole-Earth median thickness map integrates to **605 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **357–1.09e+03 km³**. Coherent whole-deposit draws give a conditional 95% interval of **384–3.44e+03 km³**.
+The whole-Earth median thickness map integrates to **605 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **357–1.09e+03 km³**. Coherent whole-deposit draws give a conditional 95% interval of **380–3.48e+03 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
-Solid isopachs show median thickness in centimetres. Contours carry numbers where there is room between observation symbols and neighboring lines. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 117 of 117 accepted records. The 64 cm innermost level encloses the vent and 2 modeled records in the same footprint. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+Solid isopachs show median thickness in centimetres. Contours carry numbers where there is room between observation symbols and neighboring lines. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 116 of 116 accepted records. The 64 cm innermost level encloses the vent and 2 modeled records in the same footprint. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
 
 [Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
 
@@ -18,6 +18,6 @@ Solid isopachs show median thickness in centimetres. Contours carry numbers wher
 
 ## Geographic validation
 
-The equal-block geographic negative log score is 1.325. The 95% preserved-bed interval covers 93.0% of held-out point records.
+The equal-block geographic negative log score is 1.345. The 95% preserved-bed interval covers 92.9% of held-out point records.
 
 [Fit and numerical checks](report.json) · [Held-out predictions](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Archive predictions](archive-probes.json) · [Artifact checksums](artifacts.json)

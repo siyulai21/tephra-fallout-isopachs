@@ -1,6 +1,6 @@
 {
   "input": "data/inputs/toya-field-review-fitting.csv",
-  "input_sha256": "a0e474c7e1cc58ed2febf487b18ac36315ef7d0478d2147473c93dc79a8b1c9e",
+  "input_sha256": "8751a5f5b3e24d16a829c97db45e2cb75336a68bb46cf23fe7016953b9b1a874",
   "presentation": {
     "title": "T\u014dya caldera-forming eruption",
     "age": "109 \u00b1 3 ka",
@@ -14,17 +14,17 @@
   ],
   "reported_counts": {
     "Lower limit": 3,
-    "Measured": 43,
+    "Measured": 45,
     "Range": 6,
-    "Upper limit": 5
+    "Upper limit": 6
   },
-  "n_rows": 57,
+  "n_rows": 60,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -314.55669935530403,
-    -634.4572795107242,
-    311.45229521890434,
-    351.1973309738638
+    -314.5566993553041,
+    -634.4572795107251,
+    311.4522952189044,
+    351.19733097386313
   ],
   "colour_limits_cm": [
     1.0,
@@ -56,82 +56,101 @@
     {
       "file": "detail-01.png",
       "bounds_km": [
-        -277.91024693824306,
-        -597.8108270936633,
-        134.1995860943407,
-        -254.89762901457442
+        -291.3791376936952,
+        -593.1442377907007,
+        -170.64659869050092,
+        -230.94662078111784
       ],
       "input_rows": [
+        51,
+        53
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -105.96817520136258,
+        -441.37687238291295,
+        117.55533523525007,
+        -207.28815723451598
+      ],
+      "input_rows": [
+        29,
         30,
         31,
         32,
+        38,
         39,
         40,
         41,
         42,
         48,
         49,
-        51,
         52,
-        53,
         58
-      ]
-    },
-    {
-      "file": "detail-02.png",
-      "bounds_km": [
-        -89.4758905701929,
-        -265.9459866814707,
-        134.71946385792052,
-        -136.7278773301499
-      ],
-      "input_rows": [
-        26,
-        27,
-        28,
-        29,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        50
       ]
     },
     {
       "file": "detail-03.png",
       "bounds_km": [
-        -170.6470158718159,
-        -149.13397126404573,
-        30.081436147798726,
-        -110.0
+        -181.20490159760845,
+        -217.3674044398444,
+        144.1803035602997,
+        -115.15440797549618
       ],
       "input_rows": [
         13,
         24,
-        43
+        25,
+        26,
+        27,
+        28,
+        33,
+        34,
+        35,
+        36,
+        37,
+        43,
+        50
       ]
     },
     {
       "file": "detail-04.png",
       "bounds_km": [
-        37.91735625901882,
-        -145.57871092214233,
-        47.91735625901882,
-        -135.57871092214233
+        -121.59468519250551,
+        -63.29461782235708,
+        -111.59468519250551,
+        -53.29461782235708
       ],
       "input_rows": [
-        25
+        12
       ]
     },
     {
       "file": "detail-05.png",
       "bounds_km": [
-        6.14307240085252,
-        -236.74641180700308,
-        11.762882482212706,
-        -230.3020215544683
+        -189.19103695717962,
+        104.33196110186383,
+        99.49428552890942,
+        303.0111885463575
+      ],
+      "input_rows": [
+        20,
+        21,
+        54,
+        55,
+        56,
+        57,
+        59
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        6.1430724008526685,
+        -236.74641180700297,
+        11.762882482212557,
+        -230.3020215544693
       ],
       "input_rows": [
         44,
@@ -141,62 +160,12 @@
       ]
     },
     {
-      "file": "detail-06.png",
-      "bounds_km": [
-        -121.59468519250551,
-        -63.294617822356344,
-        -111.59468519250551,
-        -53.294617822356344
-      ],
-      "input_rows": [
-        12
-      ]
-    },
-    {
       "file": "detail-07.png",
       "bounds_km": [
-        -90.43592095187549,
-        -110.0,
-        30.081436147798726,
-        59.223081276442784
-      ],
-      "input_rows": [
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11
-      ]
-    },
-    {
-      "file": "detail-08.png",
-      "bounds_km": [
-        30.081436147798726,
-        175.7176311071793,
-        82.84849810254649,
-        286.3654011199953
-      ],
-      "input_rows": [
-        20,
-        21,
-        54,
-        55,
-        56,
-        57
-      ]
-    },
-    {
-      "file": "detail-09.png",
-      "bounds_km": [
         183.32595172769112,
-        -34.78437884210167,
+        -34.78437884210229,
         241.7840349068878,
-        24.135682792261367
+        24.135682792260827
       ],
       "input_rows": [
         18,
@@ -206,18 +175,41 @@
       ]
     },
     {
-      "file": "detail-10.png",
+      "file": "detail-08.png",
       "bounds_km": [
-        39.787985623646556,
-        -7.356895319035919,
-        98.1819912323559,
-        79.35911090446787
+        -92.46931656115149,
+        -110.0,
+        105.0,
+        30.527997441471456
       ],
       "input_rows": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
         14,
         15,
+        60
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        -35.39365074892826,
+        32.50513870788049,
+        70.74956967539968,
+        81.1754764598288
+      ],
+      "input_rows": [
+        2,
         16,
-        17
+        17,
+        61
       ]
     }
   ],
@@ -232,41 +224,40 @@
       82.0
     ],
     "detail_numbers": [
-      7,
-      10
+      8,
+      9
     ],
-    "observations": 14,
+    "observations": 16,
     "split_details": [
       {
-        "original_detail": 3,
-        "regional_detail": 7
+        "original_detail": 4,
+        "regional_detail": 8
       },
       {
-        "original_detail": 4,
-        "regional_detail": 10
+        "original_detail": 5,
+        "regional_detail": 9
       }
     ]
   },
   "row_sources": "data/audits/toya/localities.csv",
-  "row_sources_sha256": "b54ee0e673311c16ddaefa63d507576cf230136d676e483dc537b7d1bcf55b0d",
+  "row_sources_sha256": "6903209c1bbc942313e510ceebdb7dbcaff886c9fdbdffe42fd6473ba2792b98",
   "reported_input": "data/inputs/toya-field-review-reported.csv",
-  "reported_input_sha256": "efdc3652815848066c7f45596c1d47b376e9dbde430224c24573ad596bbd2a66",
+  "reported_input_sha256": "f1c3badd1f4fb3577db08e6a53ff460e4c91b73fb104cfd98ae2704a4b2f741f",
   "audit": "data/audits/toya/provenance.json",
-  "audit_sha256": "e929fe5866a5ccd31fef1ea8acd7f8c847896cda1b11b9855314a05179ac7cad",
+  "audit_sha256": "8b19186c61fa8c55215231ff4653db0b0bbff0c76e015bf77650e43270247969",
   "files_sha256": {
-    "overview.png": "18538beda65c4b4978b2b71cd99e41f0db34d87a2fcce9e507c0af17cc1f310a",
-    "detail-01.png": "2d58dd3a42ceaa3fe65754a31a06fdd426c30e8e7b342de1a1f6774a70702cde",
-    "detail-02.png": "9b5c830ee113146560ffe962f3d8740cc366625a9a25bd8e58b5ab1ae829bcfa",
-    "detail-03.png": "fec39ca6a21fe3e862688da7814e80301c382346a7772dd5a5538cc91ecc6b56",
-    "detail-04.png": "f0d7b86d1596a6799e7238e00fde7a00593d2cfb38a32ca813f568200a208115",
-    "detail-05.png": "d4b360e9a1de1d6793ddfd01c92f441ae2b5a8217b32f3bd72344404a6ce349c",
-    "detail-06.png": "d452cd515756865cf1085dabbd3e8bc5c6e844bc2f30171354621f09e0d90cf3",
-    "detail-07.png": "1152b8e3c1e43cc8da6bf9e3d6230bf76094f74e446185bf79d0b9a041ab690f",
-    "detail-08.png": "ead9c4bd75612f027e3c01c6f11c82d9409503a2f879cd6bcb4b1e4559d581e6",
-    "detail-09.png": "71e4db1b114e7805bfd06c633c6e858592fb85d5b835a1f52c223c3dca66b57d",
-    "detail-10.png": "96e12211bd56c56eaa796fbdfafdfdd8e5f5a87584b2937188308dd8e9414827",
-    "near-vent.png": "098f6762290e35403b9dda64035bb43e487f88158010454019cbad7ad3b30f8c",
-    "sites.csv": "7820b83ca88759d7bf8b2be871eabdef8dd108a22bdc0b3b153c549e397f1304",
-    "README.md": "5f67a6ad3db7383e8d8cf2ff418e81b72cb4ab5e6e1aad5b38014f20115a1825"
+    "overview.png": "5bac77eda9229c861271d574c9e9c4f4f7528a0b738f8f1c9903e872100e0a5d",
+    "detail-01.png": "0f2e7f0829f0626e59912f9ac121714acf5c077bb1c32f374eaae18ba86c9b71",
+    "detail-02.png": "b8ed522cae13c6fc53af2e3a9aa03480781c2ca6ad5b3b612bb52adc937b096d",
+    "detail-03.png": "3fc7c5802d8a5d0c76d23cfa0bb8298e3c06c5c225d6593d5fb2853e91ab2788",
+    "detail-04.png": "5ceb28f2309529605b5af407a700ee186fbd978e7a8614d17acc27c1d8f2d91d",
+    "detail-05.png": "2dec34629d75cd395c37cb42bb5667a1eecfa76175ed4ccf038653b54e41b9d3",
+    "detail-06.png": "b9084e9abfc62da8cb62020257d31c67dc04e4ce81253083c3abe287b3459f5f",
+    "detail-07.png": "f36cc6835535112fb92157fc4d49f1603ed9ecc0d824a61a4dad3c87ee976b72",
+    "detail-08.png": "06662bf088e290632284ed159bfa47b40cfff333ef158c94c8cce9d3efb51e25",
+    "detail-09.png": "b2906980ed45854f30f2387b864dc69c09070903f1de7e4a2f3f08a3ddb80911",
+    "near-vent.png": "2d9d0c025af143f9195df572a123dc9804bee3ece73d5698716cceb58c729a8d",
+    "sites.csv": "10fcdc27b3fd61a99e9a6cfd68ec579bd02a4a5e526a692860204fc1385f6b21",
+    "README.md": "4a7268508cecc9853f148f1b147a7bf97b6dc115863ed2818890dee04c22de5b"
   }
 }

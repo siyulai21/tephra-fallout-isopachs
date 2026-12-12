@@ -2,7 +2,7 @@
 
 **Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Primary Aso-4 tephra fallout. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
 
-All 117 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. The dashed boxes show the detail extents. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
+All 116 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. The dashed boxes show the detail extents. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
 
 [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/aso-4-occurrence-review-reported.csv) · [Fitting CSV](../../../data/inputs/aso-4-occurrence-review-fitting.csv) · [Audit provenance](../../../data/audits/Aso-4/occurrence-review/provenance.json) · [Source ledger](../../../data/audits/Aso-4/occurrence-review/localities.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
@@ -15,7 +15,7 @@ The table shows the evidence ID and source citation alongside the reported or in
 | [01](detail-01.png) | 14 | 596 × 462 km |
 | [02](detail-02.png) | 11 | 360 × 371 km |
 | [03](detail-03.png) | 1 | 58 × 58 km |
-| [04](detail-04.png) | 21 | 349 × 507 km |
+| [04](detail-04.png) | 20 | 349 × 507 km |
 | [05](detail-05.png) | 11 | 249 × 573 km |
 | [06](detail-06.png) | 20 | 455 × 896 km |
 | [07](detail-07.png) | 9 | 1.57e+03 × 818 km |

@@ -89,8 +89,8 @@ def verify():
     raw = read_csv(source)
     case = {r["id"]: r for r in accepted}
     verify_leg_127_positions(case)
-    assert len(case) == len(accepted) == len(data.xy) == 117
-    assert Counter(r["source_kind"] for r in accepted) == dict(measurement=90, lower_limit=3, upper_limit=9, interval=15)
+    assert len(case) == len(accepted) == len(data.xy) == 116
+    assert Counter(r["source_kind"] for r in accepted) == dict(measurement=89, lower_limit=3, upper_limit=9, interval=15)
     for item in accepted:
         row = raw[int(item["accepted_csv_row"]) - 2]
         assert row["EvidenceID"] == item["id"] and row["Kind"] == item["source_kind"]
@@ -111,7 +111,7 @@ def verify():
     other = read_csv(AUDIT / "other-evidence.csv")
     archive_ids = {r["id"] for r in other}
     assert len(archive_ids) == len(other) and not archive_ids.intersection(case)
-    assert {"ASO-LEGACY-020", "ROUGIER-73", "C9001A-T17"} <= archive_ids
+    assert {"ASO-LEGACY-020", "ROUGIER-73", "C9001A-T17", "ASO-LEGACY-067"} <= archive_ids
     candidate, = [r for r in other if r["id"] == "ROUGIER-87"]
     assert (candidate["represented_by"], candidate["status"]) == ("ODP-795A", "misidentified sample")
     assert "1H-2" in candidate["site"] and "1H-4" in case["ODP-795A"]["site"]
@@ -131,7 +131,11 @@ def verify():
     assert len(negatives) == 11 and all(float(r["literal_workbook_cm"]) == 0 for r in negatives)
     assert len(read_csv(AUDIT / "jaqua-field-guide.csv")) == 51
     inventory, _ = load_inventory(path)
-    assert len(inventory["sites"]) == info["archive_only_positions"] == 32
+    assert len(inventory["sites"]) == info["archive_only_positions"] == 33
+    wb6, = [r for r in inventory["sites"] if r["id"] == "ASO-LEGACY-067"]
+    assert wb6["reading"] == "occurrence_only" and wb6["reported_fallout_limit_cm"] is None
+    np.testing.assert_allclose([wb6["latitude"], wb6["longitude"]],
+                               [36 + 29.3015 / 60, 135 + 25.6223 / 60], rtol=0, atol=1e-6)
     assert {r["id"] for r in inventory["sites"]} <= archive_ids
 
 

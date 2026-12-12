@@ -169,8 +169,13 @@ def build(slug):
         data["principal_limits"] = [
             dict(evidence_id=r["id"], interpreted_upper_cm=float(r["value_cm"]),
                  derivation=r["decision"], qualifications="Conditional on local retention within the reported host or spot.")
-            for r in rows if r["id"] in {"T021", "T022", "T058"}
+            for r in rows if r["id"] in {"T021", "T022", "T058", "NGA-1"}
         ]
+        data["preceding_release"] = {
+            "revision": "fce3d34f8b41bc1d48ac0fcd7ed1f74971797b8c",
+            "reported_sha256": "efdc3652815848066c7f45596c1d47b376e9dbde430224c24573ad596bbd2a66",
+            "fitting_sha256": "a0e474c7e1cc58ed2febf487b18ac36315ef7d0478d2147473c93dc79a8b1c9e",
+        }
         files[receipt] = json_bytes(data)
     return files
 
