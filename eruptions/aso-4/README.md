@@ -8,7 +8,7 @@ ODP Hole 797B in the Yamato Basin contains a 3 cm Aso-4 bed. At Yasuda on the Og
 
 | Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
 |---:|---:|---:|---:|---:|
-| 117 | 90 | 3 | 9 | 15 |
+| 116 | 89 | 3 | 9 | 15 |
 
 [Reported CSV](../../data/inputs/aso-4-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-occurrence-review-fitting.csv) · [Field audit](../../data/audits/Aso-4/occurrence-review/README.md) · [Observation atlas and site index](observations/README.md)
 
@@ -16,7 +16,7 @@ ODP Hole 797B in the Yamato Basin contains a 3 cm Aso-4 bed. At Yasuda on the Og
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **605** | 357–1,094 | 384–3,442 | 1.325 | 93.0% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **605** | 357–1,094 | 380–3,482 | 1.345 | 92.9% |
 
 The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
@@ -24,7 +24,7 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 ![Aso-4 caldera-forming eruption. Solid median isopachs for 86.4 ± 1.1 ka at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outer isopach encloses 117 of 117 modeled records. The 64 cm innermost level encloses the vent and 2 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
+The 1 cm outer isopach encloses 116 of 116 modeled records. The 64 cm innermost level encloses the vent and 2 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
 
 ## Thickness–√area extrapolations
 
@@ -33,7 +33,7 @@ The 1 cm outer isopach encloses 117 of 117 modeled records. The 64 cm innermost 
 | Whole-Earth integration | 605 |
 | Multi-segment exponential | 545 |
 | Power law | 1,169 |
-| Weibull | 856 |
+| Weibull | 860 |
 
 The three continuations use 18 shared contour ranks selected using the site-bracket screen. The finite-Earth power law assigns 769 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
@@ -41,6 +41,8 @@ The three continuations use 18 shared contour ranks selected using the site-brac
 
 ## Evidence and checks
 
-The 2.5 cm Shatsky bed and 32 cm CSH1 bed influence opposite margins of the observed field. Removing either lowers the whole-Earth median integral to 577 or 573 km³, respectively. Yasuda Loc. 1 has 15 cm of preserved ash where the regional field predicts 3.64 cm. At the corrected Hole 795A position the fitted median is 1.61 cm. Moving this bound north by 333 km changes the whole-Earth median-map integral from 604.59 to 605.04 km³. The outer contour crosses unsampled sectors, and the near-source thickness remains unresolved. [Field interpretation refits](../../comparisons/wrapped-angular-covariance/aso-occurrences/README.md)
+The 2.5 cm Shatsky bed and 32 cm CSH1 bed influence opposite margins of the observed field. Removing either lowers the whole-Earth median integral to 578 or 574 km³, respectively. Yasuda Loc. 1 has 15 cm of preserved ash where the regional field predicts 3.60 cm. At the corrected Hole 795A position the fitted median is 1.61 cm. In the preceding 117-site edition, moving this bound north by 333 km changed the whole-Earth median-map integral from 604.59 to 605.04 km³. The outer contour crosses unsampled sectors, and the near-source thickness remains unresolved. [Field interpretation refits](../../comparisons/wrapped-angular-covariance/aso-occurrences/README.md)
 
-[Site predictions](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/1ae25e75ffdf7e7a483931c09d17b9d7995f9d2d/eruptions/aso-4)
+At Wakasa Bay WB6, glassy ash patches occupy part of a sample spanning 6 cm. Retaining WB6 as an occurrence changes the regional median there from 6.61 to 6.50 cm. The 8 cm contour moves 7.4 km toward the vent along that bearing. [Wakasa Bay source audit](../../data/audits/Aso-4/occurrence-review/README.md#wakasa-bay-wb6) · [Matched contour comparisons](../../comparisons/wrapped-angular-covariance/core-reinspection/README.md)
+
+[Site predictions](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/fce3d34f8b41bc1d48ac0fcd7ed1f74971797b8c/eruptions/aso-4)

@@ -5,7 +5,7 @@ Each case links the accepted observations and field audit, all-site wrapped isop
 | Eruption | Age | Observations | Maps | Whole-Earth median map (km³) | Q25–Q75 map integrals (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---|---:|---|---:|---:|---:|---:|
 | [Aira caldera-forming eruption](aira-osumi/README.md) | ca. 30 ka | 178 | [Isopachs](aira-osumi/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](aira-osumi/observations/README.md) | 30.6 | 24.7–40.3 | 1.151 | 90.2% |
-| [Aso-4 caldera-forming eruption](aso-4/README.md) | 86.4 ± 1.1 ka | 117 | [Isopachs](aso-4/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](aso-4/observations/README.md) | 605 | 357–1,094 | 1.325 | 93.0% |
+| [Aso-4 caldera-forming eruption](aso-4/README.md) | 86.4 ± 1.1 ka | 116 | [Isopachs](aso-4/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](aso-4/observations/README.md) | 605 | 357–1,094 | 1.345 | 92.9% |
 | [Changbaishan (Paektu) Millennium Eruption](b-tm/README.md) | 946 CE | 150 | [Isopachs](b-tm/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](b-tm/observations/README.md) | 31.3 | 22.1–44.2 | 1.420 | 95.0% |
 | [Campanian Ignimbrite eruption (Campi Flegrei)](campanian-ignimbrite/README.md) | 39.85 ± 0.14 ka | 220 | [Isopachs](campanian-ignimbrite/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](campanian-ignimbrite/observations/README.md) | 386 | 276–574 | 2.237 | 72.5% |
 | [Cordón Caulle 2011 eruption](cordon-caulle-2011/README.md) | 4–5 June 2011 | 76 | [Isopachs](cordon-caulle-2011/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](cordon-caulle-2011/observations/README.md) | 0.632 | 0.391–1.17 | 1.672 | 84.2% |
@@ -19,7 +19,7 @@ Each case links the accepted observations and field audit, all-site wrapped isop
 | [Sakurajima Satsuma eruption](sakurajima-satsuma/README.md) | 12.8 cal ka BP | 57 | [Isopachs](sakurajima-satsuma/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](sakurajima-satsuma/observations/README.md) | 7.21 | 5.06–11.1 | 0.962 | 100.0% |
 | [Shikotsu caldera-forming eruption](shikotsu-1/README.md) | ca. 45–46 ka | 292 | [Isopachs](shikotsu-1/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](shikotsu-1/observations/README.md) | 238 | 154–385 | 1.266 | 95.0% |
 | [Mount Tambora eruption](tambora/README.md) | April 1815 CE | 26 | [Isopachs](tambora/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](tambora/observations/README.md) | 119 | 88.2–163 | 1.352 | 95.8% |
-| [Tōya caldera-forming eruption](toya/README.md) | 109 ± 3 ka | 57 | [Isopachs](toya/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](toya/observations/README.md) | 48 | 35.6–67.2 | 1.100 | 98.1% |
+| [Tōya caldera-forming eruption](toya/README.md) | 109 ± 3 ka | 60 | [Isopachs](toya/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](toya/observations/README.md) | 41.1 | 27.5–63 | 1.318 | 94.1% |
 | [Youngest Toba Tuff eruption (YTT)](ytt/README.md) | 73.88 ± 0.32 ka | 109 | [Isopachs](ytt/results/wrapped-angular-covariance/deposit.png) · [Observation atlas](ytt/observations/README.md) | 1,703 | 1,150–2,531 | 1.619 | 90.5% |
 
 Ages in ka are in thousands of years. Calibrated BP ages use 1950 as their reference year. Each case links its dating reference.
