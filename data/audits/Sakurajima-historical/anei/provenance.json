@@ -2,15 +2,17 @@
   "cases": {
     "principal": {
       "definition": "Anei (P2) Plinian airfall, from field sections, archaeological horizons, published stations and site accounts.",
-      "sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10"
+      "sha256": "5bd525df2539a4a5a1849a9c82b99fdd47d3915b28fa4953e54299e1d3633735"
     }
   },
-  "fitting_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
-  "rows_reviewed": 246,
-  "rows_fitted": 74,
+  "fitting_sha256": "0b0a7960ed36f021bcbff911407137af0f9b3654519e306e4996587defaa1f3b",
+  "rows_reviewed": 306,
+  "rows_fitted": 97,
   "reported_events": {
-    "measurement": 72,
-    "interval": 2
+    "measurement": 84,
+    "interval": 7,
+    "lower_limit": 5,
+    "upper_limit": 1
   },
   "vent": "JMA Minamidake summit reference, 31°34′38″ N 130°39′32″ E. Both events erupted from flank vents.",
   "sources": [
@@ -57,6 +59,40 @@
     {
       "file": "data/sources/sakurajima-historical/field-accounts.csv",
       "sha256": "921a12b3d5a4d927b8769e9067b839dfe9d5d62e5a0adf0f70218790482b2883"
+    },
+    {
+      "file": "data/sources/sakurajima-historical/anei-review/field-records.csv",
+      "sha256": "4bdc7d5b8e2b6c1d5dfad3fdb5943a6105bd30931972be764901f5d279429844"
+    },
+    {
+      "file": "data/sources/sakurajima-historical/anei-review/other-records.csv",
+      "sha256": "55951e3ea1b85bd59006e85b035610f61164a1062e34d1de56d36c9f0ef88f6a"
+    },
+    {
+      "file": "data/sources/sakurajima-historical/anei-review/position-review/numbered-map.jpg",
+      "sha256": "36475079646cf300e385d93252284cb779245e1507af3a1acd9b7fe8b979b851"
+    },
+    {
+      "file": "data/sources/sakurajima-historical/anei-review/position-review/pit-50.png",
+      "sha256": "3de02cdd007b78eae20f6bbc2dabed91242fc7557dbaf8a240df3c6089039718"
+    },
+    {
+      "file": "data/sources/sakurajima-historical/anei-review/position-review/registration.json",
+      "sha256": "82465f63619525b25ca21717fd0b909edbb5e6e955b97f1077a9c0fdf3f8549e"
+    },
+    {
+      "file": "data/sources/sakurajima-historical/anei-review/position-review/source-pixels.png",
+      "sha256": "50064c3138f6165f06e39af09c15a063540d679d0b2c722c8c66454798fb6b88"
+    },
+    {
+      "file": "data/sources/sakurajima-historical/anei-review/source-receipts.json",
+      "sha256": "a73881d795de500ce991f68e92430c8552b099cdfacf5cb064872c3c578ddc38"
     }
-  ]
+  ],
+  "preceding_release": {
+    "revision": "8bcef9e98d0277b867ced47ff5a393808e1f64be",
+    "input": "data/inputs/sakurajima-anei-p2-observations.csv",
+    "sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+    "observations": 74
+  }
 }

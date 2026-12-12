@@ -4,7 +4,7 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 ## Catalogue results
 
-Across **17 eruptions and 2,495 accepted observations**, the mean geographic negative log score is 1.488. Mean coverage of nominal 95% intervals is 90.9%. Each eruption receives equal weight. The original packet scores count fitted minima as point events. 17 of 17 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+Across **17 eruptions and 2,518 accepted observations**, the mean geographic negative log score is 1.487. Mean coverage of nominal 95% intervals is 90.9%. Each eruption receives equal weight. The original packet scores count fitted minima as point events. 16 of 17 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
 
 Geographic holdouts test prediction away from the training sites. The field-evidence table also scores measured beds separately and evaluates reported minima as one-sided evidence. [Validation by field evidence](field-validation.csv) · [Scoring rules](../docs/methods/reported-minimum-fitting.md#holdout-reporting-by-field-evidence)
 

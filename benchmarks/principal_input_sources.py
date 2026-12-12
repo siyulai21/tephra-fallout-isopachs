@@ -8,6 +8,7 @@ AUDITS = ROOT / "data/audits"
 # These are the row-level ledgers for the registered editions. Source IDs already in
 # the fitting table take precedence. The two older manifests expose their CSV row.
 LEDGERS = {
+    "sakurajima-anei": "Sakurajima-historical/anei/localities.csv",
     "cordon-caulle-2011": "cordon-caulle-2011/localities.csv",
     "toya": "toya/localities.csv",
     "laacher-see": "Laacher-See/second-review/localities.csv",
@@ -74,6 +75,8 @@ def provenance_reader(slug):
         keyed = lookup(rows, "record_id")
     elif slug == "sakurajima-satsuma":
         keyed = lookup(rows, "evidence_id", accepted="accepted_csv_row")
+    elif slug == "sakurajima-anei":
+        keyed = lookup(rows, "EvidenceID", accepted="accepted_csv_row")
     elif slug in {"b-tm", "ilopango-tbj", "pinatubo-1991-layer-c"}:
         keyed = lookup(rows, "EvidenceID" if slug == "pinatubo-1991-layer-c" else "id")
 
@@ -143,8 +146,20 @@ def provenance_reader(slug):
                 source = source or locator
             if family == "GSJ":
                 label = f'{citation}, site {identity.removeprefix("GSJ-")}'
-        elif slug == "sakurajima-anei" and identity.startswith("T11-01-"):
-            label = "Tsukui (2011), Appendix 1"
+        elif slug == "sakurajima-anei":
+            row = keyed[identity]
+            check_position(raw, row, "Lat", "Lon")
+            if int(row["accepted_csv_row"]) != number:
+                raise ValueError(f"An-ei row differs from its field ledger: {identity}")
+            if identity.startswith("T11-01-"):
+                label = "Tsukui (2011), Appendix 1"
+            group = identity.split("-")[0]
+            if group in {"KURP", "KS64", "K68", "I16", "KAT", "IJI", "MAT", "SHI"}:
+                source += ". " + row["location"]
+                label = {"KURP": "Tsutsui et al. (2025), KURP", "KS64": "Kobayashi & Shinagawa (1964), Table 3",
+                         "K68": "Kobayashi (1968), Table 1", "I16": "Ikuta et al. (2016), Figs. 1 & 3",
+                         "KAT": "Katsume, village inquiry", "IJI": "Ijichi, Tarumizu transect",
+                         "MAT": "Matsuyama official report", "SHI": "Shii, Miyakonojō account"}[group]
         elif slug == "tambora":
             source = source or "Supplied Tambora CSV (row citation unavailable)"
         return identity, source or "Row citation unavailable", label

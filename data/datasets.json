@@ -409,12 +409,14 @@
         "target": "P2 airfall",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
-      "file": "inputs/sakurajima-anei-p2-observations.csv",
+      "file": "inputs/sakurajima-anei-second-review-fitting.csv",
+      "reported_file": "inputs/sakurajima-anei-second-review-reported.csv",
       "audit": "audits/Sakurajima-historical/anei/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json",
       "published_paths": {
-        "file": "eruptions/Sakurajima_Anei.csv"
+        "file": "eruptions/Sakurajima_Anei_fit.csv",
+        "reported_file": "eruptions/Sakurajima_Anei.csv"
       }
     },
     {

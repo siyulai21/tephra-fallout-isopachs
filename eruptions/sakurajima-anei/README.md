@@ -2,45 +2,45 @@
 
 **Eruption age** 1779–1782 CE · **Mapped fallout** P2 airfall. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
-P2 pumice-fall stations constrain the main eastward field from Sakurajima. P2-L26 records 85 cm and is the only measured section west of the vent.
+The November 1779 P2 fall is recorded in pumice sections on Sakurajima, archaeological sites in Kyushu, a Kagoshima Bay core and contemporary ashfall accounts across Japan. The 97 observations include 23 added in the second review. A 45 cm soil pit provides a second measured section west of the vent. Only five quantitative accounts beyond Kyushu constrain the northeastern reach. [Field audit and original sources](../../data/audits/Sakurajima-historical/anei/README.md)
 
 ## Principal thickness dataset
 
 | Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
 |---:|---:|---:|---:|---:|
-| 74 | 72 | 0 | 0 | 2 |
+| 97 | 84 | 5 | 1 | 7 |
 
-[Reported and fitting CSV](../../data/inputs/sakurajima-anei-p2-observations.csv) · [Audit provenance](../../data/audits/Sakurajima-historical/anei/provenance.json) · [Field audit](../../data/audits/Sakurajima-historical/README.md) · [Observation atlas and site index](observations/README.md)
+Five minima enter the fit as point observations at the reported depth. Seven ranges retain both endpoints. A western section with older and younger marker beds supplies one conditional ceiling of 150 cm. The inferred ceiling depends on retention of the deposit in the intervening soil. [Reported CSV](../../data/inputs/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-second-review-fitting.csv) · [Field decisions](../../data/audits/Sakurajima-historical/anei/localities.csv) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **4.28** | 1.96–10.9 | 1.82–275 | 1.789 | 87.5% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **3.67** | 1.5–10.4 | 1.46–300 | 1.775 | 87.3% |
 
-The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
+The preceding 74-observation median map integrated to 4.28 km³. The revised median map and both pointwise quartile integrals passed the integration checks. The 95% range uses coherent whole-deposit draws. Its upper endpoint differed by 16.9% between two populations of 16,384 draws, above the 15% tolerance. Treat that endpoint as approximate. The geographic score and coverage are the original packet metrics and include fitted minima as points. The field-validation table scores the five minima separately as exceedances. Coverage for measured beds alone is 86.4% across the geographic folds. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out forecasts](results/wrapped-angular-covariance/heldout.csv.gz) · [Field validation](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Sakurajima An-ei eruption. Solid median isopachs for 1779–1782 CE at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Median P2 fallout in centimetres at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
 
-The 4 cm outer isopach encloses 67 of 74 modeled records. The 128 cm innermost level encloses the vent and 7 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
+The 4 cm outline encloses 88 of 97 fitted sites. The 128 cm inner contour encloses the vent and 9 sites in the same footprint. The observation atlas shows the five distal measurements beyond Kyushu. The field between those accounts and Kyushu lies mainly below the plotted 4 cm level. Circles mark point thicknesses and fitted minima, squares mark ranges and the downward triangle marks the conditional ceiling. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map record](results/wrapped-angular-covariance/deposit.json) · [Contour support](results/wrapped-angular-covariance/support.json.gz)
 
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |
 |---|---:|
-| Whole-Earth integration | 4.28 |
-| Multi-segment exponential | 6.53 |
-| Power law | 43.3 |
-| Weibull | 43.3 |
+| Whole-Earth integration | 3.67 |
+| Multi-segment exponential | 0.196 |
+| Power law | 2.26 |
+| Weibull | 0.249 |
 
-The three continuations use 24 shared contour ranks selected using the site-bracket screen. The finite-Earth power law assigns 42.6 km³ beyond the outer anchor. Its infinite-plane tail diverges. The data leave the Weibull scale unidentified. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three fitted laws use 13 shared contour ranks spanning 19–152 cm under the survey-majority screen. The power law assigns 2.13 km³ outside its outer anchor on the finite Earth. Its infinite-plane integral diverges. The choice of contour screen has a large effect on the extrapolations. Both screens and their tail diagnostics are archived. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Integration rules](../../docs/methods/wrapped-volume.md)
 
-![Sakurajima An-ei eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Thickness versus square root of area and the estimated P2 bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 
-The 4 cm line reaches 11.54 km west. In the archived omission study, removing P2-L26 moved that edge by about 50 m and gave a preserved-bed forecast of 203 cm at the omitted site, where 85 cm was measured. The thin eastern closure is farther from the measured network. [Western deletion and crossings](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7708ecae30f743a011a2cf5d2050f4c16df753eb/comparisons/wrapped-angular-covariance/crosswind/anei-western-omission.csv)
+The Kurokami observatory excavation exposes about 100 cm of P2. Seven sections in a 1964 grain-size survey preserve 20–300 cm, including local contrasts across rugged lava. The village inquiry gives Sudaki 18–21 cm. Ijichi gives two local depth bands at Kohama, represented once by 90–180 cm. The 45 cm western pit has a tabulated section and a separately registered position. The second western section has a bracketed soil interval. Independent dates or new glass analyses would strengthen the correlations there. [Source and site decisions](../../data/audits/Sakurajima-historical/anei/README.md) · [Western pit map](../../data/sources/sakurajima-historical/anei-review/position-review/README.md)
 
-[Site predictions](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/sakurajima-anei)
+The 4 cm contour moved from 11.5 to 13.1 km due west and from 37.2 to 39.5 km east-northeast. Omitting three historical minima tied to the same 0.9 cm account extends the east-northeast reach to 60.3 km. Omitting the seven 1964 sections brings it back to 29.7 km. At Kohama the regional median of 47 cm falls below the 90–180 cm local historical range. Eighteen non-fitted sites document the reach of the ash or the limits of local preservation. [Field interpretations and sensitivity table](../../data/audits/Sakurajima-historical/anei/README.md#how-the-interpretations-affect-the-map) · [All 16 refits](../../data/audits/Sakurajima-historical/anei/interpretation-refits.csv) · [Non-fitted site predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding 74-observation case](https://github.com/siyulai21/tephra-fallout-isopachs/tree/8bcef9e98d0277b867ced47ff5a393808e1f64be/eruptions/sakurajima-anei)

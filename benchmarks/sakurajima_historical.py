@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 import unicodedata
 
+from pyproj import Geod
+
 from benchmarks.sakurajima_satsuma import BOOKS, SRC as WORKBOOKS, csv_bytes, sheet
 from src.empirical_isopach.core.fitting import fitting_bytes
 
@@ -82,6 +84,13 @@ def source_rows(unit):
             if row["unit"] == unit:
                 add(row["id"], row["site"], row["lon"], row["lat"], row["raw"], row["cm"],
                     row["reference"], row["location_source"], row["decision"])
+    if unit == "P2":
+        review = SOURCES / "anei-review"
+        for filename in ("field-records.csv", "other-records.csv"):
+            with (review / filename).open() as stream:
+                for row in csv.DictReader(stream):
+                    add(row["id"], row["site"], row["lon"], row["lat"], row["raw"], row["cm"],
+                        row["reference"], row["location_source"], row["decision"], row["source_url"])
     return rows
 
 
@@ -110,11 +119,38 @@ def build(unit, verify):
     columns = [*FIELDS, "raw", "location", "decision", "original", "accepted_csv_row"]
     publish(case_dir / "localities.csv", csv_bytes(columns, rows))
     sources = [*sorted(WORKBOOKS / f for f in BOOKS), *sorted(p for p in SOURCES.iterdir() if p.is_file() and p.suffix != ".md")]
+    if unit == "P2":
+        review = SOURCES / "anei-review"
+        sources.extend(sorted(p for p in review.rglob("*") if p.is_file() and p.suffix != ".md"))
+        canonical = ROOT / "data/inputs"
+        publish(canonical / "sakurajima-anei-second-review-reported.csv", reported.read_bytes())
+        publish(canonical / "sakurajima-anei-second-review-fitting.csv", accepted.read_bytes())
     provenance = dict(cases={"principal": dict(definition=f"{name} ({unit}) Plinian airfall, from field sections, archaeological horizons, published stations and site accounts.",
             sha256=sha256(reported.read_bytes()).hexdigest())}, fitting_sha256=sha256(accepted.read_bytes()).hexdigest(),
             rows_reviewed=len(rows), rows_fitted=len(selected), reported_events=dict(Counter(r["Kind"] for r in selected)),
             vent="JMA Minamidake summit reference, 31°34′38″ N 130°39′32″ E. Both events erupted from flank vents.",
             sources=[dict(file=str(p.relative_to(ROOT)),sha256=sha256(p.read_bytes()).hexdigest()) for p in sources])
+    if unit == "P2":
+        provenance["preceding_release"] = {
+            "revision": "8bcef9e98d0277b867ced47ff5a393808e1f64be",
+            "input": "data/inputs/sakurajima-anei-p2-observations.csv",
+            "sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+            "observations": 74,
+        }
+        with (ROOT / provenance["preceding_release"]["input"]).open() as stream:
+            previous = list(csv.DictReader(stream))
+        previous_ids = {r["EvidenceID"] for r in previous}
+        geod = Geod(ellps="WGS84")
+        neighbors = []
+        for row in selected:
+            if row["EvidenceID"] in previous_ids:
+                continue
+            def distance(old):
+                return geod.inv(float(row["Lon"]), float(row["Lat"]), float(old["Lon"]), float(old["Lat"]))[2]
+            nearest = min(previous, key=distance)
+            neighbors.append(dict(EvidenceID=row["EvidenceID"], preceding_id=nearest["EvidenceID"],
+                                  distance_km=round(distance(nearest) / 1000, 2)))
+        publish(case_dir / "nearest-preceding-stations.csv", csv_bytes(["EvidenceID", "preceding_id", "distance_km"], neighbors))
     publish(case_dir / "provenance.json", (json.dumps(provenance, indent=2, ensure_ascii=False)+"\n").encode())
     print(unit, len(rows), len(selected), provenance["reported_events"])
 
