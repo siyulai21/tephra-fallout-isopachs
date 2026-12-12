@@ -74,7 +74,7 @@ def integrate(deposit, xy, latitude, *, rules=RULES, prior_power=12):
     )
 
 
-def joint_volumes(deposit, data, latitude, counts=(256, 1024, 4096, 16384)):
+def joint_volumes(deposit, data, latitude, counts=(256, 1024, 4096, 16384, 65536)):
     """Independently refine the interval of whole-field integrals, including conditional local peaks."""
     from .source import coordinates, proposals, log_shape, amplitude_proposal, conditional_weights
 
@@ -113,11 +113,14 @@ def joint_volumes(deposit, data, latitude, counts=(256, 1024, 4096, 16384)):
                 low = excess_volume(selected, fields[:, 0], source, 2.0, 24)
                 extra_error = max(extra_error, float(np.max(abs(low - extra[pop]))))
         values = []
+        # A last fourfold refinement is reserved for unstable tails. Keep
+        # peak field allocation at most as large as the 16,384-draw step.
+        batch = min(256, max(1, 4194304 // count))
         for order, angles, phase in RULES:
             volume = extra.copy()
             for xy, area in earth_cells(domain, edges, order, angles, 8.0, phase):
-                for i in range(0, len(xy), 256):
-                    sl = slice(i, i + 256)
+                for i in range(0, len(xy), batch):
+                    sl = slice(i, i + batch)
                     volume += np.exp(bank(xy[sl])) @ area[sl] * 1.0e-5
             values.append(volume)
         quantiles = np.quantile(values[-1], probabilities)
