@@ -1,0 +1,152 @@
+{
+  "crosswind-polar": {
+    "probabilities": [
+      0.025,
+      0.5,
+      0.975
+    ],
+    "quantiles_km3": [
+      1.4671192349713542,
+      8.17795331076832,
+      305.20738766766715
+    ],
+    "passed": true,
+    "refinement": [
+      {
+        "regional_draws_per_population": 16384,
+        "quantiles_km3": [
+          1.442868049888059,
+          8.15018307821866,
+          305.22515810596843
+        ],
+        "population_quantiles_km3": [
+          [
+            1.434078320937487,
+            8.144791840911122,
+            259.58281769774464
+          ],
+          [
+            1.4529843653902499,
+            8.154658290591058,
+            340.06006705250303
+          ]
+        ],
+        "split_relative_difference": [
+          0.013103100075041282,
+          0.0012105801287218452,
+          0.26366519016370926
+        ],
+        "sample_refinement": null,
+        "maximum_field_quadrature_relative_difference": 0.0002745218169748487,
+        "maximum_source_refinement_km3": 0.0
+      },
+      {
+        "regional_draws_per_population": 65536,
+        "quantiles_km3": [
+          1.4671192349713542,
+          8.17795331076832,
+          305.20738766766715
+        ],
+        "population_quantiles_km3": [
+          [
+            1.475141206820621,
+            8.158087939943119,
+            306.4721911781272
+          ],
+          [
+            1.459176453819502,
+            8.197040240472127,
+            303.1032456899868
+          ]
+        ],
+        "split_relative_difference": [
+          0.010881701105521132,
+          0.0047630866854812635,
+          0.011038217370441812
+        ],
+        "sample_refinement": [
+          0.016807624983571134,
+          0.0034073139564037014,
+          5.8220752219617644e-05
+        ],
+        "maximum_field_quadrature_relative_difference": 0.00042011607536152074,
+        "maximum_source_refinement_km3": 0.0
+      }
+    ]
+  },
+  "local-direction": {
+    "probabilities": [
+      0.025,
+      0.5,
+      0.975
+    ],
+    "quantiles_km3": [
+      1.3990212709013647,
+      7.216999912743853,
+      216.41649392953065
+    ],
+    "passed": true,
+    "refinement": [
+      {
+        "regional_draws_per_population": 16384,
+        "quantiles_km3": [
+          1.389884164825459,
+          7.2570951859753166,
+          228.9616262016293
+        ],
+        "population_quantiles_km3": [
+          [
+            1.408066720449983,
+            7.3162772190519,
+            235.50884208171914
+          ],
+          [
+            1.3774040373283911,
+            7.197419907516986,
+            224.28253769197715
+          ]
+        ],
+        "split_relative_difference": [
+          0.0220613227329218,
+          0.01637808358427089,
+          0.04903137951970965
+        ],
+        "sample_refinement": null,
+        "maximum_field_quadrature_relative_difference": 0.000566103544258123,
+        "maximum_source_refinement_km3": 0.0
+      },
+      {
+        "regional_draws_per_population": 65536,
+        "quantiles_km3": [
+          1.3990212709013647,
+          7.216999912743853,
+          216.41649392953065
+        ],
+        "population_quantiles_km3": [
+          [
+            1.4148018657374095,
+            7.198146638763312,
+            208.53911885757503
+          ],
+          [
+            1.3829135089244904,
+            7.236971613046251,
+            222.82593936934347
+          ]
+        ],
+        "split_relative_difference": [
+          0.022793332364685222,
+          0.005379655639787552,
+          0.06601539583401855
+        ],
+        "sample_refinement": [
+          0.006574005451060794,
+          0.0055249755176077775,
+          0.054791418458266405
+        ],
+        "maximum_field_quadrature_relative_difference": 0.00040817853070895804,
+        "maximum_source_refinement_km3": 0.0
+      }
+    ]
+  }
+}
