@@ -82,11 +82,19 @@ def registration():
         c["error_m"] = f"{abs(pred-actual):.1f}"
         c["projected_x_px"] = f"{(origins['regional']+actual/slope).real:.2f}"
         c["projected_y_px"] = f"{-(origins['regional']+actual/slope).imag:.2f}"
-    receipt = dict(lake_e_m=centre.real, lake_n_m=centre.imag, angle_degrees=degrees(np.angle(unit)),
-                   panels={k: dict(origin_x_px=origins[k].real, origin_y_px=-origins[k].imag,
-                                   bar_m_per_pixel=bars[k], fitted_m_per_pixel=abs(factors[k]),
-                                   east_coefficient=factors[k].real, north_coefficient=factors[k].imag)
-                           for k in factors})
+    # BLAS reductions vary in the last bits across CPUs. Round the receipt
+    # below micrometre precision across the scan, retaining full precision
+    # for site coordinates and residuals.
+    receipt = dict(
+        lake_e_m=round(centre.real, 7), lake_n_m=round(centre.imag, 7),
+        angle_degrees=round(degrees(np.angle(unit)), 10),
+        panels={
+            k: dict(origin_x_px=origins[k].real, origin_y_px=-origins[k].imag,
+                    bar_m_per_pixel=round(bars[k], 10), fitted_m_per_pixel=round(abs(factor), 10),
+                    east_coefficient=round(factor.real, 10), north_coefficient=round(factor.imag, 10))
+            for k, factor in factors.items()
+        },
+    )
 
     def locate(p, printed_scale=False):
         panel = p["panel"]
