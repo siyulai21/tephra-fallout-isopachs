@@ -10,11 +10,20 @@ from src.empirical_isopach.core.earth import EarthDomain
 from ...core.likelihood import normal_log_event
 from ...core.distributions import Marginals
 from .conditioning import BedConditioner, correction
-from .geometry import SCALES, NOISES, Continuation, transported_mean, local_kernel, basis
+from .geometry import SCALES, NOISES, SOURCE_GRADIENT, Continuation, transported_mean, local_kernel, basis, source_window
 
 GEOMETRIES = ((1.0, 1.0), (1.0, 2.0), (2.0, 1.0), (2.0, 2.0))
 ARCHIVES = ((0.0, 1.0, 0.5), (0.5, 3.0, 1 / 6), (0.5, 30.0, 1 / 6), (0.5, 300.0, 1 / 6))
 Group = namedtuple("Group", "scale amplitude power noise fraction length mean basis gram prior independent")
+
+
+def extra_bed_variance(physical):
+    """Additional independent bed variance in units of the inferred scatter squared.
+
+    The total bed SD can double at the source and rejoins the regional SD
+    at the second band. Keep this out of the primary field and input errors.
+    """
+    return 3.0 * source_window(physical)**2
 
 
 def screen(data, mean, gram, noise):
@@ -56,6 +65,7 @@ class SourceField:
         d = self.data
         self.axis = EarthDomain.wgs84(latitude).axis_scale
         physical = d.xy * [1 / self.axis, self.axis]
+        extra = extra_bed_variance(physical) if continuation.mode == SOURCE_GRADIENT else None
         distances = {l: local_kernel(physical, physical, l) for f, l, _ in ARCHIVES if f}
         log_prior = continuation.log_shape_prior
         groups = []
@@ -68,6 +78,8 @@ class SourceField:
                 for n in NOISES:
                     for fraction, length, prior in ARCHIVES:
                         gram = signal + fraction * n * n * distances[length] if fraction else signal
+                        if extra is not None:
+                            gram = gram + np.diag(n * n * extra)
                         independent = n * np.sqrt(1.0 - fraction)
                         evidence = screen(d, mean, gram, independent)
                         proposals.append(evidence + log_prior + np.log(prior))
@@ -174,6 +186,9 @@ class Posterior:
         means = {}
         bases = {}
         local = {}
+        extra = None
+        if noise and self.continuation.mode == SOURCE_GRADIENT:
+            extra = extra_bed_variance(xy * [1 / self.axis, self.axis])
         for gid, (ix, j, chol, alpha, beta, cov) in self.geometry.items():
             g = self.groups[gid]
             if g.scale not in means:
@@ -195,5 +210,7 @@ class Posterior:
                 mus[ix] = means[g.scale][j] + alpha @ h.T
                 t = solve_triangular(chol, h.T, lower=True)
                 v = np.sum(b * b, axis=1) + g.noise**2 - (t * t).sum(axis=0) + np.asarray(log_sd) ** 2
+            if extra is not None:
+                v = v + g.noise**2 * extra
             variance[ix] = np.maximum(v, 1.0e-12)
         return Marginals(self.weights, mus, variance)

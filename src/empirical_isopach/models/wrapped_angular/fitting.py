@@ -6,7 +6,7 @@ from importlib.resources import files
 import numpy as np
 from scipy.special import logsumexp, stdtr
 from src.empirical_isopach.core.earth import EarthDomain
-from .geometry import DEFAULT_CONTINUATION, Continuation
+from .geometry import DEFAULT_CONTINUATION, WITH_GRADIENT, Continuation
 from .field import RegionalField, Deposit
 from .regional import Posterior
 from .source import coordinates, proposals, log_shape, amplitude_proposal, conditional_weights, predictive
@@ -100,6 +100,8 @@ def _fit_regional(data, latitude, target, survey_xy, covariance, bound_power, co
         diagnostics.update(continuation=geometry.mode, inner_radius_km=geometry.inner_radius_km)
         if geometry.upwind_variance:
             diagnostics["upwind_variance_by_22_5_deg"] = list(geometry.upwind_variance)
+        if geometry.mode in WITH_GRADIENT:
+            diagnostics["gradient_support"] = geometry.gradient
     return Deposit(regional, None, regional.coherent()), posterior, scores, diagnostics
 
 

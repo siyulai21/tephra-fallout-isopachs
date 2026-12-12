@@ -6,7 +6,7 @@ from tempfile import NamedTemporaryFile
 import os
 import numpy as np
 from src.empirical_isopach.core.earth import EarthDomain
-from .geometry import ALL_BEARING, TWO_REACH, Continuation
+from .geometry import ALL_BEARING, TWO_REACH, WITH_GRADIENT, Continuation
 from .field import Coefficients, RegionalField, Deposit, CoherentFields
 
 FAMILY = "wrapped-angular-covariance"
@@ -20,9 +20,12 @@ PROTOCOL_V3 = "wrapped-angular-dilution-v3"
 
 
 PROTOCOL_V4 = "wrapped-angular-two-reach-v4"
+PROTOCOL_V5 = "wrapped-angular-source-gradient-v5"
 
 
 def protocol(mode):
+    if mode in WITH_GRADIENT:
+        return PROTOCOL_V5
     if mode == TWO_REACH:
         return PROTOCOL_V4
     if mode in ALL_BEARING:
@@ -46,6 +49,8 @@ def write(path, deposit, meta):
         source=json.dumps(deposit.source),
         prior_only=deposit.prior_only,
     )
+    if reg.continuation.mode in WITH_GRADIENT:
+        arrays["gradient_support"] = reg.continuation.gradient
     # Source parameters were updated conditional on these exact regional realizations.
     # Retain their coefficients across changes in eigenvector signs or BLAS implementations.
     bank = deposit.bank
@@ -72,8 +77,11 @@ def write(path, deposit, meta):
 def read(path, meta):
     with np.load(path, allow_pickle=False) as f:
         version = str(f["protocol"])
-        if version in (PROTOCOL_V2, PROTOCOL_V3, PROTOCOL_V4):
-            continuation = Continuation(str(f["continuation"]), float(f["inner_radius_km"]), tuple(f.get("upwind_variance", ())))
+        if version in (PROTOCOL_V2, PROTOCOL_V3, PROTOCOL_V4, PROTOCOL_V5):
+            continuation = Continuation(
+                str(f["continuation"]), float(f["inner_radius_km"]), tuple(f.get("upwind_variance", ())),
+                float(f["gradient_support"]) if version == PROTOCOL_V5 else 0.0,
+            )
         else:
             continuation = Continuation()
         if (
