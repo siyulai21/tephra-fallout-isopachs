@@ -26,6 +26,8 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 The 1 cm outer isopach encloses 207 of 235 modeled records. At the 1 cm minimum, coverage is below the 90% target. The 8 cm innermost level encloses the vent and 78 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
 
+The nearest station lies outside the high contours around the vent. The local direction rule retains the existing field here. The closest 13 cm crossing is 4.25 km away, compared with 2.61 km for the experimental tilt. These diagnostic levels exceed the 8 cm publication limit. [Compare the 12–14 cm contours](../../comparisons/wrapped-angular-covariance/local-direction/README.md#pinatubo)
+
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |

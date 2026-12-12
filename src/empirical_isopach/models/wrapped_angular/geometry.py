@@ -24,14 +24,36 @@ LOGPRIOR = np.log(PRIOR)
 MIXTURE_LOGPRIOR = np.tile(LOGPRIOR, 2) - np.log(2.0)
 BEARING_INDEX = np.rint(np.asarray(SHAPES)[:, 2] * 16 / (2 * np.pi)).astype(int) % 16
 TWO_REACH = "two-reach"
+CROSSWIND_POLAR = "crosswind-polar"
+LOCAL_DIRECTION = "local-direction"
 # Integrate a uniform prior on the fraction of thickness contributed at the source.
 _fraction_nodes, _fraction_weights = np.polynomial.legendre.leggauss(3)
 SOURCE_FRACTIONS = (_fraction_nodes + 1.0) / 2.0
 FRACTION_WEIGHTS = _fraction_weights / 2.0
-ALL_BEARING = ("unweighted-dilution-mixture", "finite-angular-mixture", "crosswind-continuation", "crosswind-scales", "crosswind-polar", TWO_REACH)
-ANGULAR_SUPPORT = ("upwind-continuation", "crosswind-continuation", "crosswind-scales", "crosswind-polar", TWO_REACH)
+POLAR = (CROSSWIND_POLAR, LOCAL_DIRECTION)
+CROSSWIND = ("crosswind-continuation", "crosswind-scales", *POLAR)
+ALL_BEARING = ("unweighted-dilution-mixture", "finite-angular-mixture", *CROSSWIND, TWO_REACH)
+ANGULAR_SUPPORT = ("upwind-continuation", *CROSSWIND, TWO_REACH)
 CONTINUATIONS = ("original", "sampling-gap", "upwind-continuation", *ALL_BEARING)
-DEFAULT_CONTINUATION = "crosswind-polar"
+DEFAULT_CONTINUATION = LOCAL_DIRECTION
+
+
+def directional_support(points):
+    """Effective slope dimensions beyond a single transect, in physical kilometres."""
+    # Coincident measurements do not add independent directions. Taper the
+    # design continuously at the second band and centre out the local level.
+    sites = np.unique(points, axis=0)
+    radius = np.linalg.norm(sites, axis=1)
+    weights = np.maximum(0., 1. - (radius / BANDS[1])**2)**2
+    if np.count_nonzero(weights) < 3:
+        return 0.0
+    z = sites / np.hypot(BANDS[0], radius)[:, None]
+    design = (z - np.average(z, axis=0, weights=weights)) * np.sqrt(weights[:, None])
+    # Ridge reference information of two unit observations (an opposed
+    # pair). The trace is monotone under adding sites, including after
+    # centring. An inactive full survey has no active subsets.
+    info = np.linalg.svd(design, compute_uv=False)**2
+    return max(0.0, float(np.sum(info / (info + 2.0)) - 1.0))
 
 
 def upwind_variances(points):
@@ -65,6 +87,7 @@ class Continuation:
     mode: str = "original"
     inner_radius_km: float = 0.0
     upwind_variance: tuple = ()
+    support: float = 0.0
 
     def __post_init__(self):
         if self.mode not in (*CONTINUATIONS, "finite-source"):
@@ -73,6 +96,8 @@ class Continuation:
             raise ValueError("Invalid radius of the unsampled central disk")
         if self.mode == "original" and self.inner_radius_km != 0:
             raise ValueError("The original continuation has no sampling-radius parameter")
+        if not 0 <= self.support <= 1 or ((self.mode == LOCAL_DIRECTION) != (self.support > 0)):
+            raise ValueError("Invalid local directional support")
 
         values = np.asarray(self.upwind_variance)
         if self.mode in ANGULAR_SUPPORT:
@@ -86,18 +111,18 @@ class Continuation:
         if self.mode == TWO_REACH:
             parent = Continuation("crosswind-polar", self.inner_radius_km, self.upwind_variance)
             return np.concatenate([parent.log_shape_prior + np.log(weight) for weight in FRACTION_WEIGHTS])
-        if self.mode in ("crosswind-continuation", "crosswind-scales", "crosswind-polar"):
+        if self.mode in CROSSWIND:
             # Allocate prior mass to the alternative geometry in proportion to
             # the unexplained fraction of angular variance on its opposing ray.
             unresolved = np.asarray(self.upwind_variance)[BEARING_INDEX]
-            if self.mode == "crosswind-polar":
+            if self.mode in POLAR:
                 # Equal prior odds at a wholly unresolved opposing bearing.
                 # Resolved angular variance discounts the odds of extra dilution.
                 unresolved = unresolved / (1.0 + unresolved)
             with np.errstate(divide="ignore"):
                 ordinary = LOGPRIOR + np.log1p(-unresolved)
                 alternate = LOGPRIOR + np.log(unresolved)
-                if self.mode in ("crosswind-scales", "crosswind-polar"):
+                if self.mode == "crosswind-scales" or self.mode in POLAR:
                     return np.concatenate((ordinary, alternate - np.log(2.0), alternate - np.log(2.0)))
                 return np.concatenate((ordinary, alternate))
         if self.mode in ALL_BEARING:
@@ -110,10 +135,15 @@ class Continuation:
             return cls()
         radius = np.linalg.norm(np.asarray(xy) * [1.0 / axis, axis], axis=1)
         variance = ()
+        support = 0.0
         if mode in ANGULAR_SUPPORT:
             regional = np.asarray(xy if exterior is None else exterior) * [1.0 / axis, axis]
             variance = upwind_variances(regional)
-        return cls(mode, float(radius.min()), variance)
+            if mode == LOCAL_DIRECTION:
+                support = directional_support(regional)
+                if not support:
+                    mode = CROSSWIND_POLAR
+        return cls(mode, float(radius.min()), variance, support)
 
 
 def two_reach_mean(xy, axis, scale, continuation):
@@ -159,7 +189,7 @@ def transported_mean(xy, axis, scale, continuation=Continuation()):
         deflection = 1.0 - along / q
         elongation = (e / (1.0 - e))[:, None]
         stretch = elongation * fraction * deflection
-        if continuation.mode == "crosswind-polar":
+        if continuation.mode in POLAR:
             # Continue the opposing-ray cubic around both sides of the plume.
             # Its normalized angular factor is one upwind and zero downwind
             # in the far-field tangent plane. The radial coefficient vanishes
@@ -172,7 +202,7 @@ def transported_mean(xy, axis, scale, continuation=Continuation()):
         if continuation.mode == "unweighted-dilution-mixture":
             return np.concatenate((mean, mean - 3.0 * np.log1p(stretch)))
         finite = mean - 3.0 * np.log1p(stretch * (scale / q))
-        if continuation.mode in ("crosswind-scales", "crosswind-polar"):
+        if continuation.mode == "crosswind-scales" or continuation.mode in POLAR:
             return np.concatenate((mean, finite, mean - 3.0 * np.log1p(stretch)))
         return np.concatenate((mean, finite))
     if continuation.mode not in ("finite-source", "upwind-continuation"):
@@ -258,4 +288,14 @@ def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=
     for m, a in enumerate(amplitudes[1:], 1):
         angular = step * (match * a * h**m)[:, None]
         columns.extend((angular * np.cos(m * theta)[:, None], angular * np.sin(m * theta)[:, None]))
+    if continuation.support:
+        # Restore only the directional contrast lost by using a long
+        # transport scale. The dipole fades over the next band. Higher
+        # harmonics decay on the same band used to assess local support.
+        local = radius / np.hypot(radius, BANDS[0]) * rim
+        for m in REFERENCE_ORDERS:
+            length = BANDS[2] if m == 1 else BANDS[1]
+            envelope = (length / np.hypot(radius, length))**m
+            weight = continuation.support * (local**m - h**m) * envelope / m
+            columns.extend((weight * np.cos(m * theta), weight * np.sin(m * theta)))
     return np.column_stack(columns)

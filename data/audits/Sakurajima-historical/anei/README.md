@@ -39,20 +39,20 @@ At Tsubakiyama, Nogata Maedan A and Haramura, erosion, deliberate pumice removal
 
 ## How the interpretations affect the map
 
-The 4 cm contour now reaches 13.1 km due west and 39.5 km east-northeast (67.5°). The same bearings on the preceding fit gave 11.5 and 37.2 km. The table uses the outermost crossing along each WGS84 geodesic. Distances are rounded to 0.1 km for comparing runs. The 16 fits include the preceding and revised inputs, change one interpretation or related group at a time, and evaluate the regional median thickness at six sites. The adaptive integral used in this comparison and the independently integrated published median map both round to 3.67 km³. [All fitted comparisons and effective input hashes](interpretation-refits.csv)
+The two input editions were fitted again with the same local direction rule. The 4 cm contour reaches 12.2 km due west and 41.2 km east-northeast (67.5°) on the revised survey, compared with 11.5 and 37.1 km on the preceding survey. The table uses the outermost crossing along each WGS84 geodesic, rounded to 0.1 km. The 16 fits change one interpretation or related group at a time and evaluate the regional median thickness at six sites. The preceding model on these same 97 sites gave 13.1 and 39.5 km. [All fitted comparisons and effective input hashes](interpretation-refits.csv) · [Previous model and tests](https://github.com/siyulai21/tephra-fallout-isopachs/tree/4466be6befe44652a3c1661bf16e89b79f32297e/data/audits/Sakurajima-historical/anei)
 
 | Interpretation | Sites | Median-map integral (km³) | 4 cm due west (km) | 4 cm east-northeast (km) |
 |---|---:|---:|---:|---:|
-| Preceding published input | 74 | 4.28 | 11.5 | 37.2 |
-| Revised principal input | 97 | 3.67 | 13.1 | 39.5 |
-| Omit the three relative depths above 0.9 cm | 94 | 4.03 | 12.9 | 60.3 |
-| Omit the four Tarumizu coast readings | 93 | 4.64 | 17.3 | 42.6 |
-| Omit the seven 1964 sections | 90 | 4.04 | 10.8 | 29.7 |
-| Omit the 45 cm western pit | 96 | 3.62 | 13.1 | 40.6 |
-| Omit the 150 cm soil ceiling | 96 | 3.70 | 13.6 | 39.5 |
-| Allow 300 cm at the same western soil section | 97 | 3.69 | 13.6 | 39.9 |
+| Preceding published input | 74 | 4.27 | 11.5 | 37.1 |
+| Revised principal input | 97 | 3.46 | 12.2 | 41.2 |
+| Omit the three relative depths above 0.9 cm | 94 | 3.86 | 12.1 | 58.3 |
+| Omit the four Tarumizu coast readings | 93 | 4.18 | 15.2 | 42.8 |
+| Omit the seven 1964 sections | 90 | 4.01 | 10.4 | 29.5 |
+| Omit the 45 cm western pit | 96 | 3.49 | 12.4 | 41.8 |
+| Omit the 150 cm soil ceiling | 96 | 3.55 | 13.0 | 40.6 |
+| Allow 300 cm at the same western soil section | 97 | 3.49 | 12.8 | 41.6 |
 
-The east-northeast contour is particularly sensitive to the three historically related minima. Each shares the Miyakonojō anchor and enters the principal fit at its threshold under the repository's lower-limit convention. At Kohama the regional median is 47 cm against the documented local envelope of 90–180 cm. Omitting Kohama alone gives 44 cm there and a 3.73 km³ integral. The account constrains local deposition but does not establish its spatial extent. Omitting either Fukuyama reading gives 3.65 km³ after rounding. The inferred ceiling at Yokoichi gives 3.65 km³ in the alternative fit; the lens remains a non-fitted occurrence in the principal dataset. [Site predictions](../../../../eruptions/sakurajima-anei/results/wrapped-angular-covariance/measured-sites.csv.gz) · [Archive predictions](../../../../eruptions/sakurajima-anei/results/wrapped-angular-covariance/archive-probes.json)
+The east-northeast contour is particularly sensitive to the three historically related minima. Each shares the Miyakonojō anchor and enters the principal fit at its threshold under the repository's lower-limit convention. At Kohama the regional median is 52 cm against the documented local envelope of 90–180 cm. Omitting Kohama alone gives 48 cm there and a 3.53 km³ integral. The account constrains local deposition but does not establish its spatial extent. Omitting the compiled or new Fukuyama reading gives 3.46 or 3.47 km³ respectively. The inferred ceiling at Yokoichi gives 3.46 km³ in the alternative fit. The lens remains a non-fitted occurrence in the principal dataset. [Site predictions](../../../../eruptions/sakurajima-anei/results/wrapped-angular-covariance/measured-sites.csv.gz) · [Archive predictions](../../../../eruptions/sakurajima-anei/results/wrapped-angular-covariance/archive-probes.json)
 
 ## Search and reproducibility
 

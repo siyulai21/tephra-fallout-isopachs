@@ -11,6 +11,8 @@ For changes to the isopach figure, `python -m benchmarks.wrapped_angular.redraw`
 
 To refit from accepted data, run `tephra-isopachs fit b-tm --output results/btm`. To recalculate the volume estimates on the signed field, run `tephra-isopachs volumes b-tm --fit results/btm`. The solver saves fit, integration and prediction diagnostics with each result. [Case catalogue](../../eruptions/README.md) · [Model](../../docs/methods/wrapped-angular-covariance.md)
 
+The [local direction comparison](../../comparisons/wrapped-angular-covariance/local-direction/README.md#reproduction) reproduces the paired maps, held-out scores, local sector tests and the independent check of grid medians.
+
 The known-volume check evaluates the frozen truth fields and simulates posteriors with the current continuation.
 
 ```sh
