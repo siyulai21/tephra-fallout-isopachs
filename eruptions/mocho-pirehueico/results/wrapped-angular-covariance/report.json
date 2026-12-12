@@ -1,0 +1,441 @@
+{
+  "protocol": "wrapped-angular-dilution-v3",
+  "family": "wrapped-angular-covariance",
+  "engine_sha256": "bd6834b887dcc764e5275f6ceea84a28b5d2f3c078622811d924f1f99080fe81",
+  "dataset": "Mocho-Choshuenco, Pirehueico eruption",
+  "input_sha256": "a10cf3001625487a3dab491529de915a306113fa60100ba98009aede76554ce4",
+  "vent_lonlat": [
+    -72.027,
+    -39.927
+  ],
+  "observation_model": "all-site",
+  "observations": {
+    "sites": 30,
+    "measured": 26,
+    "at_reported_minimum": 1,
+    "upper": 0,
+    "interval": 3
+  },
+  "fit": {
+    "proposed": 225792,
+    "refined": 49850,
+    "retained": 37249,
+    "screen_mass_retained": 0.9999900008239355,
+    "max_ep_residual": 2.9590890040835095e-06,
+    "corrections": [
+      {
+        "seed": 176989,
+        "power": 12,
+        "relative_ess": 0.9999965041073411,
+        "log_evidence_correction": -2.8859301147932115e-05,
+        "largest_weight": 0.00024745850215252506
+      },
+      {
+        "seed": 817849,
+        "power": 12,
+        "relative_ess": 0.9999985389276593,
+        "log_evidence_correction": 3.582604577445636e-07,
+        "largest_weight": 0.00024681479485504353
+      }
+    ],
+    "covariance": "wrapped",
+    "continuation": "crosswind-polar",
+    "inner_radius_km": 10.644420629504106,
+    "upwind_variance_by_22_5_deg": [
+      0.2450626923592787,
+      0.43810133385542593,
+      0.5860307372427069,
+      0.6741656643021083,
+      0.7064038626981988,
+      0.6864793901473545,
+      0.611924348323952,
+      0.47770688075252654,
+      0.29167991724486964,
+      0.10233118155266652,
+      0.003976780113634004,
+      3.24627779102471e-06,
+      2.8064615134160142e-05,
+      3.063332726815915e-06,
+      0.00027673146456330677,
+      0.06817140897509588
+    ],
+    "training_rows": [
+      10,
+      22,
+      7,
+      20,
+      16,
+      19,
+      11,
+      18,
+      8,
+      21,
+      17,
+      15,
+      12,
+      14,
+      24,
+      25,
+      2,
+      26,
+      27,
+      3,
+      13,
+      28,
+      6,
+      9,
+      29,
+      4,
+      5,
+      31,
+      30,
+      23
+    ]
+  },
+  "regional_numerics": {
+    "screen_retained": 0.9999900008239355,
+    "max_ep_residual": 2.9590890040835095e-06,
+    "min_relative_ess": 0.9999965041073411,
+    "log_evidence_scramble_range": 2.921756160567668e-05,
+    "passed": true
+  },
+  "prior_sensitivity": {
+    "covariance": "three-harmonic",
+    "check": {
+      "screen_retained": 0.9999900012698594,
+      "max_ep_residual": 2.951244015662517e-06,
+      "min_relative_ess": 0.9999971624792645,
+      "log_evidence_scramble_range": 2.9064125826039344e-05,
+      "passed": true
+    },
+    "rows": [
+      10,
+      22,
+      7,
+      20,
+      16,
+      19,
+      11,
+      18,
+      8,
+      21,
+      17,
+      15,
+      12,
+      14,
+      24,
+      25,
+      2,
+      26,
+      27,
+      3,
+      13,
+      28,
+      6,
+      9,
+      29,
+      4,
+      5,
+      31,
+      30,
+      23
+    ],
+    "primary_median_cm": [
+      58.10134344879321,
+      95.69837356253228,
+      100.4283252375477,
+      162.14355060115273,
+      152.27641160860674,
+      155.7364917080688,
+      162.63989841009786,
+      111.54839151857139,
+      146.92384882651484,
+      132.5645526601427,
+      132.6056227268125,
+      76.16847329887328,
+      76.22640776678948,
+      47.21279152900712,
+      11.889486998717503,
+      15.278129572050311,
+      19.46240291426671,
+      22.167702677205288,
+      24.07800228225824,
+      24.04216577430886,
+      21.496654984781095,
+      20.917265424032255,
+      20.66718458211474,
+      27.94984396960488,
+      29.215142731102148,
+      31.632770279046635,
+      35.38083480655359,
+      1.0029315961828913,
+      34.31898804848036,
+      30.979150719632404
+    ],
+    "bed_log_score": [
+      -0.41557497331647575,
+      -0.18714525349174949,
+      -0.31949997818559694,
+      -0.5397990372681178,
+      -0.20927944821866973,
+      -0.6838811973915675,
+      -2.7966236380393195,
+      -0.2529859344619343,
+      -0.6305897704688181,
+      -0.3978544617273734,
+      -0.2382261121310112,
+      -0.2654277261841589,
+      -0.42315861557695733,
+      -0.3161740842280576,
+      -0.26197502405588224,
+      -0.2718506038205888,
+      -0.22380371211054317,
+      -1.4260412264107476,
+      -1.9617824305271228,
+      -0.24814012600687363,
+      -0.2546846724115124,
+      -0.715581672741088,
+      -0.18344784097197753,
+      -0.2159780733808816,
+      -0.26950183627581836,
+      -0.1971723114626105,
+      -0.6227374348537857,
+      -1.32890347776255,
+      -0.5858751143164795,
+      -0.3328476457703786
+    ]
+  },
+  "validation": {
+    "geographic": {
+      "folds": [
+        {
+          "fold": 0,
+          "sites": 7,
+          "negative_log_score": 1.7664493233351795,
+          "coverage50_exact": 0.14285714285714285,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900014785585,
+            "max_ep_residual": 2.789283692773194e-06,
+            "min_relative_ess": 0.9999975780016707,
+            "log_evidence_scramble_range": 1.2541334047710961e-05,
+            "passed": true
+          }
+        },
+        {
+          "fold": 1,
+          "sites": 8,
+          "negative_log_score": 2.0562157125007494,
+          "coverage50_exact": 0.2857142857142857,
+          "coverage95_exact": 0.7142857142857143,
+          "checks": {
+            "screen_retained": 0.9999900013160588,
+            "max_ep_residual": 2.908503576065474e-06,
+            "min_relative_ess": 0.9999988819252241,
+            "log_evidence_scramble_range": 1.984319753844943e-05,
+            "passed": true
+          }
+        },
+        {
+          "fold": 2,
+          "sites": 7,
+          "negative_log_score": 4.210717479799592,
+          "coverage50_exact": 0.0,
+          "coverage95_exact": 0.14285714285714285,
+          "checks": {
+            "screen_retained": 0.9999900007695218,
+            "max_ep_residual": 2.9995491225613464e-06,
+            "min_relative_ess": 0.9999940322139499,
+            "log_evidence_scramble_range": 2.6024530939139368e-05,
+            "passed": true
+          }
+        },
+        {
+          "fold": 3,
+          "sites": 8,
+          "negative_log_score": 1.4963198844627827,
+          "coverage50_exact": 0.16666666666666666,
+          "coverage95_exact": 0.8333333333333334,
+          "checks": {
+            "screen_retained": 0.9999900009752133,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 0.9999999999982101,
+            "log_evidence_scramble_range": 1.0961009877519245e-08,
+            "passed": true
+          }
+        }
+      ],
+      "negative_log_score": 2.3824256000245754,
+      "coverage50_exact": 0.1488095238095238,
+      "coverage95_exact": 0.6726190476190477,
+      "all_folds_passed": true
+    },
+    "quadrants": {
+      "folds": [
+        {
+          "fold": 0,
+          "sites": 17,
+          "negative_log_score": 2.516263756891208,
+          "coverage50_exact": 0.26666666666666666,
+          "coverage95_exact": 0.8,
+          "checks": {
+            "screen_retained": 0.9999900007481611,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 0.9999999999882658,
+            "log_evidence_scramble_range": 2.6706954869837318e-08,
+            "passed": true
+          }
+        },
+        {
+          "fold": 1,
+          "sites": 13,
+          "negative_log_score": 2.3124113406353826,
+          "coverage50_exact": 0.16666666666666666,
+          "coverage95_exact": 0.75,
+          "checks": {
+            "screen_retained": 0.9999900012187551,
+            "max_ep_residual": 2.8400946741919725e-06,
+            "min_relative_ess": 0.9999970868728754,
+            "log_evidence_scramble_range": 1.7815378747343402e-05,
+            "passed": true
+          }
+        }
+      ],
+      "negative_log_score": 2.414337548763295,
+      "coverage50_exact": 0.21666666666666667,
+      "coverage95_exact": 0.775,
+      "all_folds_passed": true
+    },
+    "distal": {
+      "folds": [
+        {
+          "fold": 0,
+          "sites": 8,
+          "negative_log_score": 3.4473972247112084,
+          "coverage50_exact": 0.0,
+          "coverage95_exact": 0.2857142857142857,
+          "checks": {
+            "screen_retained": 0.999990000963938,
+            "max_ep_residual": 2.7042935704927744e-06,
+            "min_relative_ess": 0.9999999224197338,
+            "log_evidence_scramble_range": 3.9455455258519123e-07,
+            "passed": true
+          }
+        }
+      ],
+      "negative_log_score": 3.4473972247112084,
+      "coverage50_exact": 0.0,
+      "coverage95_exact": 0.2857142857142857,
+      "all_folds_passed": true
+    }
+  },
+  "independent_draw_integration": "Positive annular quadrature over physical Earth",
+  "conditional_interval95_km3": [
+    1.7142681830143403,
+    141.7827764843268
+  ],
+  "joint_volume_refinement": [
+    {
+      "regional_draws_per_population": 256,
+      "quantiles_km3": [
+        1.5511030217905855,
+        4.516103970118996,
+        95.30487892301892
+      ],
+      "population_quantiles_km3": [
+        [
+          1.6222756895544137,
+          4.516103970118996,
+          102.29954034154868
+        ],
+        [
+          1.5750917421258985,
+          4.521562702849076,
+          83.0469234619798
+        ]
+      ],
+      "split_relative_difference": [
+        0.030419608991571857,
+        0.0012087260980256608,
+        0.20201082145143784
+      ],
+      "sample_refinement": null,
+      "maximum_field_quadrature_relative_difference": 0.00014107697060583568,
+      "maximum_source_refinement_km3": 0.0
+    },
+    {
+      "regional_draws_per_population": 1024,
+      "quantiles_km3": [
+        1.6438463756266535,
+        4.696245982103407,
+        145.89099422494314
+      ],
+      "population_quantiles_km3": [
+        [
+          1.630589865715102,
+          4.6810153169811155,
+          203.6067228348809
+        ],
+        [
+          1.6442322177735813,
+          4.702822081645443,
+          111.03249750807841
+        ]
+      ],
+      "split_relative_difference": [
+        0.00829904318356926,
+        0.004643446009308083,
+        0.6345437963365047
+      ],
+      "sample_refinement": [
+        0.05979187232128891,
+        0.039888809729875296,
+        0.530782011094987
+      ],
+      "maximum_field_quadrature_relative_difference": 0.0004966695549877276,
+      "maximum_source_refinement_km3": 0.0
+    },
+    {
+      "regional_draws_per_population": 4096,
+      "quantiles_km3": [
+        1.7142681830143403,
+        4.682897205089381,
+        141.7827764843268
+      ],
+      "population_quantiles_km3": [
+        [
+          1.687236108320406,
+          4.6597196387349,
+          138.60469485840076
+        ],
+        [
+          1.7278874957748864,
+          4.699485155930885,
+          144.2231060786148
+        ]
+      ],
+      "split_relative_difference": [
+        0.02371355185686278,
+        0.008491648536032013,
+        0.039626895166883044
+      ],
+      "sample_refinement": [
+        0.04283965243457821,
+        0.002842435652837594,
+        0.02815950197914241
+      ],
+      "maximum_field_quadrature_relative_difference": 0.0006979922319454435,
+      "maximum_source_refinement_km3": 0.0
+    }
+  ],
+  "draw_checks_passed": true,
+  "artifacts_sha256": {
+    "posterior.npz": "6ba3d9676d52de9bc8d1f5992b3f05e84c3b376710746268bd2aa2b7eaf1309f",
+    "measured-sites.csv.gz": "786df0bbdc883d44dd76bccf9daf4400b552f9044baeeadefd76ddbddd9cc53e",
+    "heldout.csv.gz": "a2a0363aa2a26bebd15a844b591db376ee5e2cfbfcddad70cafc8c269c65657b",
+    "support.json.gz": "de4713a98340f1be7bbaeea8baf4144bea4b26e4b583b56d807b212552512121",
+    "archive-probes.json": "fa5dd09fc2f136d9627cd1b0c83b484c9f8160d7ec1161fb0d58cadfdcaf1842",
+    "earth-integrals.json": "20e8e16f88f777c10c640cdaa36f1caff0d3b26bc10bbd8d9c3025852a9edd59",
+    "partitions.json": "c09541b07fe54748209bc4deb47524a38d044a034c0c3b481f59b1ad87db3e53"
+  }
+}

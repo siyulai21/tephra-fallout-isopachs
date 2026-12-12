@@ -44,6 +44,18 @@ elif "Hiragino Sans W3" in get_font_names():
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "askja-1875": ("Öskjuvatn and the eastern caldera rim", (-5., -6., 8., 5.)),
+    "el-chichon-1982": ("El Chichón and the northern flank", (-17., -12., 7., 26.)),
+    "mocho-neltume": ("Neltume and the northern flank", (-16., -10., 15., 24.)),
+    "mocho-pirehueico": ("Huilo-Huilo reserve and the eastern flank", (-2., -12.5, 24., 5.)),
+    "mocho-huilo": ("Mocho-Choshuenco and the eastern flank", (-10.5, -12.7, 25., 3.1)),
+    "mocho-enco": ("Puerto Fuy and the upper Río Fuy", (4., 5.5, 13.5, 10.)),
+    "hudson-1991": ("Hudson and the upper Ibáñez valley", (-2., -39., 46., 3.)),
+    "mount-st-helens-1980": ("Mount St. Helens and the Cascades", (-31., -26., 60., 49.)),
+    "taupo-232": ("Eastern shore of Lake Taupō", (-7.5, -17.5, 11.65, 4.)),
+    "kikai-akahoya": ("Kikai caldera and the northern rim islands", (-6., -5., 16., 6.)),
+    "vesuvius-pollena-472": ("Vesuvius and the Campanian Plain", (-7.5, -5.5, 24., 20.)),
+    "fuji-1707": ("Hōei craters and the eastern flank", (-4., -6., 13.4, 10.)),
     "toya": ("Tōya caldera and southern Hokkaido", (-94., -110., 105., 82.)),
     "cordon-caulle-2011": ("Cordón Caulle and the Andean passes", (-13., -34., 81., 21.)),
     "aira-osumi": ("Kagoshima Bay and the Ōsumi Peninsula", (-49., -56., 84., 74.)),
@@ -63,6 +75,14 @@ NEAR_VENT = {
 CONTEXT_INDEX = {
     "campanian-ignimbrite": ("Southern Italy and adjacent seas", (-96., -270., 150., 53.)),
     "minoan": ("Santorini and nearby Aegean cores", (-116., -33., 64.5, 54.)),
+}
+# Field transects tens of metres apart cannot be indexed individually on
+# the same overview as sites in another drainage more than 100 km away.
+CATCHMENTS = {
+    "hudson-1991": [
+        ("B", "Northern lake transects", (67.35, -38.8, 68.25, -37.1)),
+        ("C", "Chile Chico lake transects", (85.95, -70.5, 87.65, -68.45)),
+    ]
 }
 STYLES = {
     "Measured": (OBSERVATION_MARKERS["point"], ""),
@@ -104,6 +124,19 @@ def align_detail_panels(slug, xy, panels):
             indices = np.flatnonzero(towada)
             retained.append(Panel(tuple(padded_bounds(xy[indices], .18)), indices))
         panels = retained
+    if slug in CATCHMENTS:
+        for _, _, bounds in CATCHMENTS[slug]:
+            # Regroup the catchment's land sections and cores before partitioning.
+            inside = ((xy >= bounds[:2]) & (xy <= bounds[2:])).all(axis=1)
+            kept = []
+            for panel in panels:
+                indices = panel.indices[~inside[panel.indices]]
+                if len(indices):
+                    kept.append(Panel(panel.bounds, indices))
+            local = np.flatnonzero(inside)
+            for panel in detail_panels(xy[local], np.asarray(bounds)):
+                kept.append(Panel(panel.bounds, local[panel.indices]))
+            panels = kept
     if slug not in NEAR_VENT:
         return panels, []
     _, frame = NEAR_VENT[slug]
@@ -112,7 +145,7 @@ def align_detail_panels(slug, xy, panels):
 
     def framed(indices, limit):
         bounds = padded_bounds(xy[indices], .115)
-        if slug == "toya" and len(indices) == 1:
+        if len(indices) == 1 and slug in {"toya", "taupo-232", "mocho-huilo"}:
             # A single historical station needs its coastal surroundings on the plate.
             bounds = np.tile(xy[indices[0]], 2) + np.array([-5., -5., 5., 5.])
         bounds[:2] = np.maximum(bounds[:2], limit[:2])
@@ -448,8 +481,11 @@ def table(fig, rows):
         labels = (key, row["evidence_id"] or "—", reading(row), row["fit_event"], citation)
         for (x, heading, align), label in zip(columns, labels, strict=True):
             font = CITATION_FONTS if heading == "Source" else None
+            size = 8.2 if heading == "Source" else 9
+            if heading == "EvidenceID" and len(label) > 10:
+                size = min(size, 102 / len(label))
             ax.text(x, top - step / 2, label, va="center", ha=align, color=INK,
-                    fontsize=8.2 if heading == "Source" else 9, fontfamily=font, linespacing=1.07)
+                    fontsize=size, fontfamily=font, linespacing=1.07)
     fig.text(.532, .131, "Full citations and coordinates are in sites.csv.  —  Evidence ID unavailable.",
              fontsize=8.5, color=MUTED)
 
@@ -530,7 +566,7 @@ def packet(record):
     xy, rows, meta, ledger = audited_rows(record)
     bounds = padded_bounds(np.vstack((xy, [0, 0])), .09)
     slug = record["slug"]
-    panels, splits = align_detail_panels(slug, xy, detail_panels(xy, bounds, split_narrow=slug == "aira-osumi"))
+    panels, splits = align_detail_panels(slug, xy, detail_panels(xy, bounds, split_narrow=slug in {"aira-osumi", "kikai-akahoya"}))
     if slug in CONTEXT_INDEX:
         separate_near_vent_frames(xy, panels, NEAR_VENT[slug][1])
     assigned = np.zeros(len(xy), dtype=int)
@@ -573,6 +609,10 @@ def packet(record):
         if splits:
             region.get("near_vent", region)["split_details"] = splits
         manifest["regional_index"] = region
+    if slug in CATCHMENTS:
+        manifest["catchment_indexes"] = [
+            index_view(xy, panels, title, box, label=letter, filename=f"catchment-{letter.lower()}.png")
+            for letter, title, box in CATCHMENTS[slug]]
     if ledger:
         manifest["row_sources"] = ledger.relative_to(ROOT).as_posix()
         manifest["row_sources_sha256"] = digest(ledger)
@@ -651,11 +691,19 @@ def case_page(record, manifest, directory):
             prior, local = split["original_detail"], split["regional_detail"]
             lines += [f'Sites previously grouped in [Detail {prior:02}](detail-{prior:02}.png) '
                       f'now have a separate [Detail {local:02}](detail-{local:02}.png) inside Box {field_index["label"]}.', ""]
+        for view in manifest.get("catchment_indexes", []):
+            links = ", ".join(f'[{n:02}](detail-{n:02}.png)' for n in view["detail_numbers"])
+            lines += [f'### Box {view["label"]} · {view["title"]}', "",
+                      f'{view["observations"]} observations on plates {links}', "",
+                      f'![{view["title"]}]({view["file"]})', ""]
         lines += ["## All detail plates", ""]
     lines += ["| Detail plate | Input rows | Easting × northing span |", "|---|---:|---:|"]
     for number, detail in enumerate(manifest["details"], 1):
         x0, y0, x1, y1 = detail["bounds_km"]
         group = " · A" if region and number in region["detail_numbers"] else ""
+        for view in manifest.get("catchment_indexes", []):
+            if number in view["detail_numbers"]:
+                group = f' · {view["label"]}'
         if near and number in near["detail_numbers"]:
             group = " · B"
         lines.append(f'| [{number:02}]({detail["file"]}){group} | {len(detail["input_rows"])} | '
@@ -672,7 +720,8 @@ def _run_case(record, directory, *, verify):
     xy, rows, panels, manifest, index = packet(record)
     region = manifest.get("regional_index")
     near = region.get("near_vent") if region else None
-    views = [view for view in (region, near) if view]
+    catchments = manifest.get("catchment_indexes", [])
+    views = [view for view in (region, near) if view] + catchments
     images = ["overview.png", *(detail["file"] for detail in manifest["details"])]
     images.extend(view["file"] for view in views)
     if verify:
@@ -701,11 +750,15 @@ def _run_case(record, directory, *, verify):
         kinds = manifest["reported_counts"]
         coincident = len(np.unique(xy, axis=0)) != len(xy)
         numbers = set(region["detail_numbers"]) if region else set()
+        for view in catchments:
+            numbers.update(view["detail_numbers"])
         boxes = [IndexBox(f"{n:02}", panel.bounds) for n, panel in enumerate(panels, 1)
                  if n not in numbers]
         description = f"Observation overview  ·  {len(rows)} accepted observations"
         if region:
             boxes.append(IndexBox(region["label"], region["bounds_km"], REGION_COLOR))
+        for view in catchments:
+            boxes.append(IndexBox(view["label"], view["bounds_km"], REGION_COLOR))
         if near:
             description += "  ·  Box A marks the regional index"
         figure(directory / "overview.png", presentation, description,

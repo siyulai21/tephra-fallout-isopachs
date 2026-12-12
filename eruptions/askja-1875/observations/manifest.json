@@ -1,0 +1,331 @@
+{
+  "input": "data/inputs/askja-1875-sparks-layer-d-fitting.csv",
+  "input_sha256": "46e097ad7570bf8e678e99100277964f081d03f22e0fdb2c16f7c9e60249fc95",
+  "presentation": {
+    "title": "Askja eruption",
+    "age": "29 March 1875",
+    "target": "Plinian pumice fall, layer D",
+    "age_source": "https://doi.org/10.1098/rsta.1981.0023"
+  },
+  "projection": "+proj=laea +lat_0=65.037097927 +lon_0=-16.74173182 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -16.74173182,
+    65.037097927
+  ],
+  "reported_counts": {
+    "Lower limit": 1,
+    "Measured": 133
+  },
+  "n_rows": 134,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -15.662996222772552,
+    -23.616848194546932,
+    157.25562643667175,
+    65.83168150108405
+  ],
+  "colour_limits_cm": [
+    0.2,
+    480.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "d29630255f21cdbe0172a61c6f92c9c2bb87aa01065bdb64ed465430936912c9"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -3.0205638375055477,
+        -2.569049347829085,
+        2.8222155613445232,
+        2.909843993073314
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        8.0,
+        -4.267427605722119,
+        9.892644427220146,
+        5.0
+      ],
+      "input_rows": [
+        36,
+        48,
+        57,
+        60,
+        62,
+        66
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        9.892644427220146,
+        -5.160752119882396,
+        17.16009135418961,
+        8.178322199683745
+      ],
+      "input_rows": [
+        29,
+        31,
+        33,
+        34,
+        35,
+        39,
+        42,
+        46,
+        47,
+        49,
+        52,
+        54,
+        55,
+        58,
+        59,
+        61,
+        63,
+        64,
+        65,
+        67
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        17.162752548540936,
+        -5.742782088373082,
+        31.278788677052788,
+        14.836111577644514
+      ],
+      "input_rows": [
+        25,
+        26,
+        27,
+        28,
+        30,
+        32,
+        37,
+        45,
+        50,
+        53,
+        108,
+        116,
+        119,
+        124,
+        128
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        31.278788677052788,
+        -11.978252618231142,
+        47.05309694278528,
+        20.97758286389333
+      ],
+      "input_rows": [
+        89,
+        94,
+        99,
+        107,
+        112,
+        118,
+        121,
+        126,
+        130,
+        134
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        47.05309694278528,
+        -15.347954208157429,
+        81.10072893642504,
+        37.272670674338954
+      ],
+      "input_rows": [
+        77,
+        81,
+        85,
+        87,
+        91,
+        93,
+        97,
+        98,
+        101,
+        103,
+        105,
+        106,
+        109,
+        111,
+        115,
+        122,
+        125,
+        127,
+        129,
+        131,
+        133,
+        135
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        81.10072893642504,
+        -15.205208287597,
+        151.0880908027311,
+        20.130590041446773
+      ],
+      "input_rows": [
+        88,
+        90,
+        92,
+        95,
+        96,
+        100,
+        102,
+        104,
+        110,
+        113,
+        114,
+        117,
+        120,
+        123,
+        132
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        81.10072893642504,
+        20.130590041446773,
+        139.19907235211377,
+        58.09522090369671
+      ],
+      "input_rows": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        78,
+        79,
+        80,
+        82,
+        83,
+        84,
+        86
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        3.199655089400944,
+        0.21380721415788145,
+        7.5083730138820055,
+        4.212024885229494
+      ],
+      "input_rows": [
+        38,
+        40,
+        41,
+        43,
+        44,
+        51,
+        56
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "\u00d6skjuvatn and the eastern caldera rim",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -5.0,
+      -6.0,
+      8.0,
+      5.0
+    ],
+    "detail_numbers": [
+      1,
+      9
+    ],
+    "observations": 30,
+    "split_details": [
+      {
+        "original_detail": 2,
+        "regional_detail": 9
+      }
+    ]
+  },
+  "row_sources": "data/audits/askja-1875/localities.csv",
+  "row_sources_sha256": "4f12874fe2698acd7c4c037c4444ed8601aca49df9bbd82573493fa002a86ec6",
+  "reported_input": "data/inputs/askja-1875-sparks-layer-d-reported.csv",
+  "reported_input_sha256": "8e22ab66d1a1f432bd9c601d5796b2881f94a34b3f9c75bbadbb23709b21246a",
+  "audit": "data/audits/askja-1875/provenance.json",
+  "audit_sha256": "27f40fdebb83c6344ae5eeb5f4cc281fd722a23242bcca670c9d96e79469a5d9",
+  "files_sha256": {
+    "overview.png": "aacb912a4698e753a19945311ad271d7e2ebe8d7ccc144294331011626432ab6",
+    "detail-01.png": "0804c092c390a2004440891800faae76762053975c8a4bce76cbf3a917053f36",
+    "detail-02.png": "f3795e0236dfbf489aac42dec5707f7863cc0d440637d8a1a0610baa5fececd1",
+    "detail-03.png": "f64d031bbf31c3f5b301629fe148ecbbe1e72a395cdc45d12fc108a8963c3183",
+    "detail-04.png": "cb30ed948c403b004c2aab1367e02c2fd7af5e5840011d493e8833e99d540f3f",
+    "detail-05.png": "31e15e3d126f169c28872aa9f4f0a3828188abb9e5a9c86a7a2c798469bcd7dc",
+    "detail-06.png": "6335e8a09cb4b4beb62e3950a71a79b2ae6b2325b323ac6ec6e65eef571064ff",
+    "detail-07.png": "65f129274c6bf880b2d19253f35dcaad24e3db654b0cf522c8aa5956a988b9f0",
+    "detail-08.png": "d4c298804c8d30c5b2932c21d8864c68bc2c6d3efc7e963132efd351a24c4f12",
+    "detail-09.png": "a0525fb42b0f6639d9dd3517c732bce2ad987ebaef4e084c26a20eef5ad5846d",
+    "near-vent.png": "272473e5e564e1a1ca9902da5cc187c539cf10970bceaee4872c4eb1477fb67b",
+    "sites.csv": "e98e33dc7be60bc04aa8552aeb734fd6eaf9a893b4bd7aaff1bda9cac1b8b71e",
+    "README.md": "61f1b26475bc06447d2eb4e9e0a3057f93d176640c3c2b842903fd7e0601621b"
+  }
+}

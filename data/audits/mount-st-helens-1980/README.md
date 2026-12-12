@@ -1,0 +1,68 @@
+# Mount St. Helens field audit, 18 May 1980
+
+[Source files and retrieval](../../sources/mount-st-helens-1980/README.md) · [Station ledger](localities.csv) · [Preservation survey](cutler-review.csv) · [Coverage](coverage.csv) · [Archive checks](archive-sites.json) · [Checksums](provenance.json)
+
+The [Smithsonian Global Volcanism Program, volcano 321050](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions) assigns **VEI 5 to 18 May** and records subsequent explosions separately. The target is the **1980 survey of 18 May airborne fallout**, including the blast cloud, sustained column and co-ignimbrite plumes. Ground-hugging blast, flow and lahar deposits and the separate May 25, June and later tephras are outside that definition. The source assigns thickness to the combined fall. It cannot resolve each airborne phase at each station. Date of sampling and date of fallout differ.
+
+## Reconciliation
+
+[Engwell et al. (2015)](https://doi.org/10.1007/s00445-015-0942-y) describe 235 records from IAVCEI. The original flat file has **235 distinct sites**, one separate vent and trailing empty lines. Two stations have no thickness, leaving 233 numerical entries, consistent with the count in [Cutler et al. (2018), Online Resource 1](https://doi.org/10.1007/s00445-018-1251-z). The numerical entries comprise 180 positive values, five transect zeros and 48 other zeros. We use the actual entries throughout. Engwell's narrative mentions 47 zero values and Cutler et al. (2020) tabulate 55. Neither count supersedes the station fields.
+
+| Lines, original group | Candidates | Fitted | Resolution |
+| --- | ---: | ---: | --- |
+| 6–32 ASW | 27 | 25 | June Burnt Peak–Greenhorn Buttes profile. Blank MM at ASW6_24_7 and ASW6_24_9. |
+| 33–54 RBW | 22 | 22 | Two Waitt profiles. The 22 identical RBW labels have distinct coordinates. Line number disambiguates them. |
+| 55–70 DZ20 | 16 | 15 | One zero. DZ20_2_DZ20_1 is a single position with one measurement. |
+| 71–90 and 148 WH | 21 | 21 | Twenty summer Hays entries and WH_UNKNOWN in Montana. The latter lies outside the Hays routes and its collector is unresolved. |
+| 91–102 DZ21 | 12 | 12 | Second Dzurisin profile. |
+| 103–129 JD | 27 | 26 | Davis transect, including two very thin positive measurements and one explicit zero. |
+| 130–147 SW | 18 | 15 | Wood transect. Three explicit zeros. |
+| 149–181 TB | 33 | 33 | Missoula traverse, mainly loading-derived local thickness estimates. |
+| 182–190 CAREY | 9 | 9 | Local thickness series without loading columns. |
+| 191–192 MORTON and MOSSYROCK | 2 | 2 | Western localities, independently plausible blast-cloud fallout. |
+| 193–240 ZERO1–ZERO48 | 48 | 0 | Uncertain field provenance. Preserved in the ledger. |
+| **Total** | **235** | **180** | **180 distinct fitted coordinates.** |
+
+The [reported](../../inputs/mount-st-helens-1980-durant-2009-reported.csv) and [fitting](../../inputs/mount-st-helens-1980-durant-2009-fitting.csv) tables coincide. Each numerical entry receives one point likelihood, including the published loading equivalents. The ledger preserves MM verbatim. Division by ten converts millimetres to centimetres. For all 174 nonblank fixed-density loading entries, the MM value multiplied by 0.45 g/cm³ agrees with the printed kg/m² to within 0.05 kg/m². The variable-density column has rounded densities. Back-calculating thickness from either loading would discard information. The two loadings and the thickness describe the same deposit.
+
+### Positions and spatial support
+
+The MSH vent in line 5 is 46.19919064° N, 122.1889974° W. The separate IAVCEI volcano reference and GVP give 46.20° N, 122.18° W, about 0.7 km away. Use the location in the station file to maintain that survey's origin. Read the LAT and LONG values in decimal degrees. The source leaves the original map datum unspecified. A WGS84 northern UTM zone 10–12 check against the accompanying eastings and northings agrees within 9.8 m throughout. This tests transcription and axis order. [Durant et al. (2009), §3.1 and Table 5](https://doi.org/10.1029/2008JB005756) describe reconstructing locations from field maps, often road maps, so coordinate digits overstate field precision. The closest fitted pair, RBW lines 35 and 37, differs by 358 m and has distinct thicknesses of 34 and 65 mm. No source identifies a duplicate measurement.
+
+CAREY1 at 10.38 km is the nearest point and the largest value, 200 mm. The June profile also reaches 180 mm at ASW6_25_3. Neither comes from a contour. At the far end, TBUNKNOWN lies 746 km east at a resolved position. Its label and location are consistent with the southern extension toward Butte in Durant's Table 5, beyond the main Missoula profile. It is a single 1 mm equivalent with limited support. The eight-sector tally gives 87 sites NE, 85 E, six SE, one N and one NW. Empty bearings and the gap inside 10 km have no measured boundary. The all-bearing field can extrapolate far beyond the sampled lobe.
+
+## Reading the field evidence
+
+The [original USGS field report](../../sources/mount-st-helens-1980/USGS-OFR-80-1078.pdf), introduction and sections on the isopach and isomass maps, describes measurements of uncompacted ash, measured-area collections on relatively clean surfaces and replicates at selected sites. Most fieldwork occurred on May 19–21. The ash at previously occupied Waitt sites showed little change when rechecked in June. The field account gives no guarantee of this for every late sample. The June ASW labels include both 24 and 25 whereas Durant Table 5 summarizes the traverse under June 24. We retain the literal labels. Later exposure, compaction and separation of other eruptions remain qualifications for ASW and the summer WH profiles.
+
+- **Ritzville.** JD11 reports 70 mm at 312 km. The adjacent Davis stations JD10 and JD12 give 26.7 and 44.4 mm. JD11's fixed-density loading is 31.5 kg/m². The USGS report explicitly describes the secondary maximum near Moses Lake and Ritzville, along with lower thicknesses on parts of the Davis traverse sampled after rain. Keep the local high and the thinner observations as reported. No station-specific decompaction factor is available.
+- **The Montana tail.** The USGS account explains that most of the easternmost traverse was too thin for direct readings. The investigators related three uncompacted Missoula thicknesses averaging 3.2 mm to their corresponding mean mass per area, then scaled the other sites by local loading. TB1 at Missoula carries 3.2 mm. Treat the remaining TB entries conservatively as published equivalents. Variations in bulk density and collection efficiency can bias the entire transect together. The tabulated variable loadings round to zero at several of the thinnest sites. Retain the original numerical MM entries, without imposing extra precision or manufacturing independent errors. Omitting the whole transect tests sensitivity to this shared calibration and removes much of the far field at the same time.
+- **Western towns.** [Ayris et al. (2015)](https://doi.org/10.1007/s00445-015-0945-8), discussion of proximal compositions, attribute fine tephra in the Mossyrock area to the co-ignimbrite phase of the lateral blast. MORTON and MOSSYROCK are 40 and 44 km from the vent, beyond the immediate blast deposits. The explicit event-file entries of 11 and 3 mm are retained. Local street or property, observer, timing, and independent bed descriptions remain unresolved. Their placement strongly affects sparsely sampled western bearings.
+
+### Zeros, missing values and detection
+
+The [seven archive probes](archive-sites.json) have coordinates but no admissible numerical thickness. The two blank ASW rows have a density shared with adjacent samples and no mass. There is no recovered amount from which to calculate a bound. DZ20_UNKNOWN2, JD_UNKNOWN2, SW230, SW242 and SW264 have explicit 0.0 mm and 0.0 kg/m² fields. A survey zero could mean a visual absence or a value below reporting precision. Neither the notebook evidence available here nor the field account establishes the inspected area, recognition scale, recovery or guaranteed rounding rule for any of these five. Thus even 0.05 mm, half of one displayed decimal, would be an unsupported ceiling. The published 0.5 mm contour is a map level. No hard limit or probabilistic visibility term is assigned.
+
+The 48 ZERO labels are different. Engwell Fig. 5 uses red markers for reported absences, but [Cutler et al. (2020), Table A.1](https://doi.org/10.1016/j.jvolgeores.2020.106883) explicitly flag unclear provenance for these 48 locations with USGS*. Many positions form regular peripheral sequences. Without evidence that anyone inspected those horizons, they remain ledger entries only. The nearest pair across these groups, SW230 and ZERO25, is 455 m apart. They do not corroborate one another.
+
+### Comparing the preserved layer
+
+The [workbook crosswalk](cutler-review.csv) follows the field teams, year, MM and standard error in the [archived workbook](../../sources/mount-st-helens-1980/Cutler-thickness.xlsx). All 141 rows agree by station order with the [manuscript Table A.1](https://nora.nerc.ac.uk/id/eprint/527558/1/1-s2.0-S0377027319305773-main.pdf) at the table's printed precision. All 55 reused 1980 records match within 0.1 m, including the shortened DZ20_U02 and JD_U02 aliases.
+
+**Two later zeros replace positive source entries.** JD1 has 0.03 mm in line 103 and JD21 has 0.01 mm in line 122. Their fixed-density equivalents are 0.0135 and 0.0045 kg/m², both printed as 0.0. Cutler lists both as zero. The more precise field column governs, with values of 0.003 and 0.001 cm respectively. The exact cause of the discrepancy is unresolved. Cutler's other 53 borrowed zeros agree.
+
+The remaining 86 rows comprise 27 positive 2015 NAC observations, 40 positive and three null 2018 NAC observations and 12 positive and four null 2018 MSB observations. The sites were selected for preservation 35–38 years later. [Cutler et al. (2018), Online Resource 4](https://doi.org/10.1007/s00445-018-1251-z) describes forest sections away from roadside exposures and unmanaged strips near Ritzville. For example, GP01 yields 182 mm only 68 m from ASW6_24_13 at 87.5 mm. Those are different spatial supports and different dates. The nearest-station columns are comparisons only. The seven later zeros at LTM004, QUI001, QUI002, UA 3170, UA 3185, UA 3188 and UA 3189 do not bound initial fallout. Cutler §4.1 describes preservation below about 5–8 mm as unlikely, with variable loss even above that scale. Site-specific recovery and detection are unknown.
+
+The [glass chemistry](../../sources/mount-st-helens-1980/Cutler-geochemistry.csv) contains 427 plotting rows and 227 distinct sample-and-composition records once the Legend column is ignored. The combined legend repeats 200 records. UA 3180 has blast glass alone, consistent with airborne blast ash. UA 3168 is a genuine 0.25 mm preserved entry in both the sheet and Table A.1. UA 3174 appears in the chemistry without an independently located thickness here. The authors rejected older or mixed samples, including UA 3177 and UA 3178, before layer modelling (§3.2). No shard concentration, sample frequency or component fraction supplies a new local thickness.
+
+## Search record and remaining gaps
+
+Queries by event, “Sarna-Wojcicki”, “Davis”, “JD1”, “JD21”, “Missoula”, “Ritzville”, “Mossyrock”, “Morton”, “blast ashfall”, “tephra transformations” and the IAVCEI filename covered USGS publications, Smithsonian, institutional repositories, OpenAlex, Crossref, DataCite, Mendeley and the Internet Archive. The USGS paper, station file and named transects establish the field basis. The 2018 supplements recovered the original URL. The 2020 deposit resolved the later zero list. The [USGS Professional Paper 1250](https://doi.org/10.3133/pp1250) chapter, the original Menlo Park field notebooks, Durant's separate AGU auxiliary files and the [Carey and Sigurdsson (1982)](https://doi.org/10.1029/JB087iB08p07061) logs were not recovered independently. A later correlation or a separate log could change a town assignment, identify additional samples or resolve an ambiguous reporting threshold. The compilation cannot establish whole-event completeness beyond the documented rows.
+
+Rebuild offline with `python -m benchmarks.helens_airfall`. Check bytes with `python -m benchmarks.helens_airfall --verify`.
+
+## Influence of the evidence
+
+Omitting Morton and Mossyrock reduces the median integral from 3.820 to 1.291 km³. Both readings have source support. Removing the 33 Montana records together yields 3.746 km³. The alternative without JD1 and JD21 gives 2.242 km³ and the alternative without the June ASW profile gives 2.662 km³. These tests address distinct sources of uncertainty and should not be added together.
+
+The [sensitivity results](wrapped-sensitivity.csv) include point predictions, sampled contour reach and independent whole-Earth quadrature. The [case page](../../../eruptions/mount-st-helens-1980/README.md) uses the map grid integral for the principal volume. Verify the scenario inputs with `python -m benchmarks.wrapped_angular.survey_sensitivity mount-st-helens-1980 --verify`.

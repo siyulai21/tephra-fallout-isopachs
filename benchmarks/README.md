@@ -8,6 +8,7 @@ python scripts/check_repository_navigation.py
 python -m benchmarks.minimum_fit_inputs
 python -m benchmarks.principal_input_figures --verify
 python -m benchmarks.wrapped_angular.verify
+python -m benchmarks.wrapped_angular.field_validation --verify
 ```
 
 The source replay checks cover the reported inputs, bounds, observation atlases and field decisions. The wrapped replay checks portable fits, maps, partitions, recorded forecasts and volume estimates. [Wrapped checks and rebuild commands](wrapped_angular/README.md) · [Publication workflow](../docs/maintenance/README.md)
@@ -17,3 +18,31 @@ Source-specific checks include `benchmarks.verify_btm_two_phase`, `benchmarks.eu
 For the Aira and Shikotsu additions, replay the native GIS points, field records, map registration and spatial coverage with `python -m benchmarks.japanese_caldera_airfall --verify`. Rebuild the numbered source plates with `python -m benchmarks.japanese_caldera_maps`. Run `python -m benchmarks.wrapped_angular.japanese_caldera_sensitivity SLUG` to repeat the five field-interpretation fits for either eruption. [Ōsumi decisions](../data/audits/aira-osumi/README.md) · [Spfa-1 decisions](../data/audits/shikotsu-1/README.md)
 
 For Cordón Caulle and Tōya, replay the published section and GIS tables, original observations, station positions and accepted inputs with `python -m benchmarks.toya_caulle_airfall --verify`. The optional `--station-maps` flag redraws the MD179 station evidence. Refit the field alternatives with `python -m benchmarks.wrapped_angular.toya_caulle_sensitivity` or check the saved scenario identities and numerical diagnostics with `--verify`. [Cordón Caulle field audit](../data/audits/cordon-caulle-2011/README.md) · [Tōya field audit](../data/audits/toya/README.md)
+
+## Replaying the twelve additional surveys
+
+Use the local sources and registrations to reconstruct the decisions before checking the sensitivity inputs.
+
+```sh
+python -m benchmarks.askja_airfall --verify
+python -m benchmarks.chichon_airfall --verify
+python -m benchmarks.fuji_airfall --verify
+python -m benchmarks.helens_airfall --verify
+python -m benchmarks.hudson_airfall --verify
+python -m benchmarks.kikai_airfall --verify
+python -m benchmarks.mediterranean_airfall --verify
+python -m benchmarks.nz_airfall --verify
+python -m benchmarks.fontijn_airfall --verify
+python -m benchmarks.liquine_registration --verify
+python -m benchmarks.mocho_airfall --verify
+python -m benchmarks.wrapped_angular.survey_sensitivity --verify
+```
+
+The [sensitivity definitions](wrapped_angular/survey_sensitivity.py) identify the exact rows, alternative interpretations and fixed prediction sites. Verification reconstructs every variant input and checks its hash and numerical diagnostics. To repeat the fits, omit `--verify` and provide a case slug. For an existing signed reference fit, the following command reuses the checked posterior and its whole-Earth quadrature and refits each alternative.
+
+```sh
+python -m benchmarks.wrapped_angular.survey_sensitivity askja-1875 \
+    --principal eruptions/askja-1875/results/wrapped-angular-covariance
+```
+
+These CSVs contain integrals of the pointwise 25th, 50th and 75th percentiles from the independent quadrature in `earth-integrals.json`. The case tables use the published grid integrals in `deposit.json`. Small differences reflect the integration rules. The last location in each list defines a fixed geodesic. Reach is the farthest 5 km sample at or above the stated thickness, with zero when no positive-distance sample qualifies. The observation plates retain field qualifiers. A reported minimum enters the fit and the modeled map at its endpoint and is scored as a one-sided event on held-out folds.

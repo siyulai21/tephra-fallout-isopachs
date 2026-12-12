@@ -5,16 +5,28 @@ An audit traces a published measurement or bound to a site, records its units an
 | Eruption | Field decisions and evidence |
 |---|---|
 | Aira | GSJ point layers, field workbook, numbered Ōsumi map and proximal records. [Field audit](aira-osumi/README.md) |
+| Askja | 136 layer D map readings, position checks and ambiguous proximal labels. [Field audit](askja-1875/README.md) |
 | Aso-4 | Japanese field sections, Lake Biwa and marine cores extending to Shatsky Rise. [Field audit](Aso-4/occurrence-review/README.md) · [Ulleung Basin](Aso-4/ulleung/README.md) · [U1429B](Aso-4/u1429/README.md) |
 | Changbaishan (B-Tm) | The two phases of the Millennium Eruption, compiler tables, Sun and Miyamoto sections, peat and marine archives. [Two-phase field audit](B-Tm/two-phase/README.md) · [Earlier selections](B-Tm/README.md) |
 | Campanian Ignimbrite | Mediterranean and eastern beds, multilingual source searches and mapped symbols. [Field audit](Campanian-Ignimbrite/occurrence-review/README.md) · [Earlier map-symbol audit](Campanian-Ignimbrite/northern-flank/README.md) |
+| El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) |
+| Fuji | Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Field audit](fuji-1707/README.md) |
+| Hudson | Phase II, mapped observations, overlapping campaigns, core preservation and town reports. [Field audit](hudson-1991/README.md) |
 | Ilopango TBJ | Field logs, phase totals and the reviewed Petapilla position. [Coordinate audit](Ilopango-TBJ/petapilla/README.md) · [Field logs](Ilopango-TBJ/field-logs/README.md) · [Earlier Unit G selection](Ilopango-TBJ/reaudit/README.md) |
+| Kikai–Akahoya | Unit A component sums, mixed A2 beds, partial sections and additional excavation. [Field audit](kikai-akahoya/README.md) |
 | Laacher See | LSTbase records traced to their primary sections and core logs. [Field audit](Laacher-See/second-review/README.md) |
 | Mazama | Climactic fallout, Bolan Lake and three overprinted Young sections. [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |
 | Minoan | Combined fallout, incomplete marine cores, near-vent readings and conflicting rows. [Field audit](Minoan/occurrence-review/README.md) · [Original table reconciliation](Minoan/README.md) |
+| Mocho-Choshuenco, Enco | MC15C scoria fall separated from later currents, erosion and mixed lake tephra. [Field audit](mocho-enco/README.md) |
+| Mocho-Choshuenco, Huilo | MC9A high-flank beds, western ceiling and Liquiñe position. [Field audit](mocho-huilo/README.md) |
+| Mocho-Choshuenco, Neltume | MC4C main pumice fall, basal core recovery and Palguín contacts. [Field audit](mocho-neltume/README.md) |
+| Mocho-Choshuenco, Pirehueico | MC5 column E pumice sum, repaired locations and Argentine exposures. [Field audit](mocho-pirehueico/README.md) |
+| Mount St. Helens | 18 May airborne fallout, Montana loading equivalents, town reports and later surveys. [Field audit](mount-st-helens-1980/README.md) |
 | Pinatubo | Layer C field records, source plates, marine stations and archive searches. [Field audit](Pinatubo-1991/reaudit/README.md) |
 | Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
 | Shikotsu | GSJ thickness qualifiers, near-vent logs, distal records and offshore horizons. [Field audit](shikotsu-1/README.md) |
 | Tambora | The supplied observation table records inclusion at each site. [Dataset and inclusion flags](../../eruptions/tambora/README.md#principal-thickness-dataset) |
+| Taupō | Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |
+| Vesuvius, Pollena | Partial sums, inferred spreadsheet units, distal controls and conflicting VEI assessments. [Field audit](vesuvius-pollena-472/README.md) |
 | Youngest Toba Tuff | Site readings and conditional archive bounds across the full survey. [Field audit](YTT/second-review/README.md) · [Earlier selection](YTT/README.md) |

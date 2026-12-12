@@ -7,7 +7,22 @@ AUDITS = ROOT / "data/audits"
 
 # These are the row-level ledgers for the registered editions. Source IDs already in
 # the fitting table take precedence. The two older manifests expose their CSV row.
+SURVEY_LABELS = {
+    "askja-1875": "Sparks et al. (1981), Fig. 10a",
+    "el-chichon-1982": "Carey and Sigurdsson (1986)",
+    "vesuvius-pollena-472": "Di Vito et al. (2024)",
+    "fuji-1707": "Miyaji et al. (2011)",
+    "mount-st-helens-1980": "Durant et al. (2009)",
+    "taupo-232": "Smith (1998), App. 1",
+    "kikai-akahoya": "Haruta et al. (2026)",
+    "hudson-1991": "",
+    "mocho-neltume": "",
+    "mocho-pirehueico": "",
+    "mocho-huilo": "",
+    "mocho-enco": "",
+}
 LEDGERS = {
+    **{slug: f"{slug}/localities.csv" for slug in SURVEY_LABELS},
     "sakurajima-anei": "Sakurajima-historical/anei/localities.csv",
     "cordon-caulle-2011": "cordon-caulle-2011/localities.csv",
     "toya": "toya/localities.csv",
@@ -69,7 +84,7 @@ def provenance_reader(slug):
     if ledger:
         with ledger.open(newline="", encoding="utf-8-sig") as stream:
             rows = list(csv.DictReader(stream))
-    if slug in {"aso-4", "minoan", "cordon-caulle-2011", "toya"}:
+    if slug in SURVEY_LABELS or slug in {"aso-4", "minoan", "cordon-caulle-2011", "toya"}:
         keyed = lookup(rows, "id")
     elif slug == "ytt":
         keyed = lookup(rows, "record_id")
@@ -84,7 +99,18 @@ def provenance_reader(slug):
         identity = raw.get("EvidenceID", "")
         label = ""
         source = raw.get("Reference") or raw.get("Refs") or raw.get("Source", "")
-        if slug in {"cordon-caulle-2011", "toya"}:
+        if slug in SURVEY_LABELS:
+            row = keyed[identity]
+            check_position(raw, row, "latitude", "longitude")
+            source = row["reference"]
+            label = SURVEY_LABELS[slug] or source.split(", ")[0]
+            if identity == "HO-A-072":
+                label = "Miyaji (2011) / Magill (2015)"
+            if identity == "KA-MIY88":
+                label = "Miyawaki excavation report (2020)"
+            if identity == "RNC-165":
+                label = "Smith (1998), Fig. 4.14"
+        elif slug in {"cordon-caulle-2011", "toya"}:
             row = keyed[identity]
             check_position(raw, row, "latitude", "longitude")
             source = row["reference"]

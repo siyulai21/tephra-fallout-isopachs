@@ -1,0 +1,94 @@
+"""Cross-check the survey registers, preserved field events and corrected sections."""
+from collections import Counter
+from hashlib import sha256
+import json
+
+import pytest
+
+from benchmarks.european_airfall import ROOT, read_csv
+from benchmarks.mocho_airfall import CASES as MOCHO, survey
+from src.empirical_isopach.core.catalog import datasets
+
+SURVEYS = {
+    # Reviewed, measurements, minima, intervals, ceilings, located archive probes
+    "askja-1875": (136, 133, 1, 0, 0, 2),
+    "el-chichon-1982": (69, 63, 0, 0, 0, 6),
+    "fuji-1707": (96, 69, 0, 0, 0, 27),
+    "hudson-1991": (255, 121, 0, 0, 0, 52),
+    "kikai-akahoya": (372, 159, 18, 10, 0, 184),
+    "mocho-enco": (63, 41, 1, 0, 0, 18),
+    "mocho-huilo": (49, 35, 0, 1, 1, 12),
+    "mocho-neltume": (105, 57, 3, 3, 0, 39),
+    "mocho-pirehueico": (45, 26, 1, 3, 0, 14),
+    "mount-st-helens-1980": (235, 180, 0, 0, 0, 7),
+    "taupo-232": (198, 137, 0, 6, 4, 51),
+    "vesuvius-pollena-472": (573, 37, 86, 0, 0, 60),
+}
+
+
+@pytest.mark.parametrize("slug", SURVEYS)
+def test_complete_register_and_fitting_events(slug):
+    record = next(r for r in datasets() if r["slug"] == slug)
+    data = ROOT / "data"
+    audit = data / "audits" / slug
+    ledger = read_csv(audit / "localities.csv")
+    reported = read_csv(data / record["reported_file"])
+    fitting = read_csv(data / record["file"])
+    receipt = json.loads((data / record["audit"]).read_text())
+    events = Counter(r["Kind"] for r in reported)
+    sites = json.loads((data / record["archive_evidence"]).read_text())["sites"]
+    assert (len(ledger), events["measurement"], events["lower_limit"], events["interval"],
+            events["upper_limit"], len(sites)) == SURVEYS[slug]
+    assert receipt["reported_events"] == events
+    assert receipt["fitting_sha256"] == sha256((data / record["file"]).read_bytes()).hexdigest()
+    assert receipt["cases"]["principal"]["sha256"] == sha256((data / record["reported_file"]).read_bytes()).hexdigest()
+    assert len({r["id"] for r in ledger}) == len(ledger)
+    assert len({(float(r["Lon"]), float(r["Lat"])) for r in reported}) == len(reported)
+    assert [r["id"] for r in ledger if r["kind"]] == [r["EvidenceID"] for r in reported]
+    assert {r["id"] for r in sites} <= {r["id"] for r in ledger if not r["kind"]}
+    for entry, model in zip(reported, fitting, strict=True):
+        for key in ("EvidenceID", "Site", "Lon", "Lat", "Reference", "Lower_cm", "Upper_cm"):
+            assert model[key] == entry[key]
+        if entry["Kind"] == "lower_limit":
+            assert model["Kind"] == "measurement"
+            assert model["Thickness"] == model["Reported_lower_limit_cm"] == entry["Limit_cm"]
+        else:
+            for key in ("Kind", "Thickness", "Limit_cm"):
+                assert model[key] == entry[key]
+
+
+def test_mocho_appendix_and_duplicate_outcrops():
+    rows = [row for unit, start, end, count, _ in MOCHO.values() for row in survey(unit, start, end, count)]
+    assert len(rows) == 214
+    assert sum(bool(row["thesis_outcrop"]) for row in rows) == 204
+    outcrops = {row["id"]: row for row in rows}
+    for other, same in [("110", "145"), ("121", "169"), ("147", "127")]:
+        a, b = outcrops["SD6-" + other], outcrops["SD6-" + same]
+        assert a["site"] == b["site"]
+        assert a["longitude"] == b["longitude"] and a["latitude"] == b["latitude"]
+    assert not outcrops["SD6-107"]["kind"]
+    assert outcrops["SD6-107"]["source_value_cm"] == "1400"
+    section = outcrops["SD6-109"]
+    assert section["source_value_cm"] == "145"
+    assert (section["kind"], int(section["value_cm"]), int(section["upper_cm"])) == (
+        "interval", 60 + 62 + 80 + 18, 60 + 62 + 80 + 18 + 10 + 9
+    )
+
+
+def test_field_correlations_limits_and_units():
+    sites = {r["id"]: r for s in SURVEYS for r in read_csv(ROOT / "data/audits" / s / "localities.csv")}
+    assert (sites["ASK-D-008"]["kind"], sites["ASK-D-008"]["value_cm"]) == ("lower_limit", "216")
+    assert not sites["ASK-D-009"]["kind"] and not sites["ASK-D-010"]["kind"]
+    assert sites["ECB-009"]["value_cm"] == "0.15"
+    assert sites["HO-A-072"]["value_cm"] == "0.2"
+    assert sites["MSH-CAREY1"]["value_cm"] == "20.0"
+    assert sites["H91-LJe14B-E1"]["value_cm"] == "0.5"
+    assert sites["DV472-028"]["kind"] == "lower_limit"
+    assert sites["DV472-307"]["value_cm"] == "12"
+    assert sites["RNC-123"]["kind"] == "upper_limit"
+    assert sites["RNC-165"]["upper_cm"] == "2"
+    assert sites["KA-2022102602"]["value_cm"] == "14"
+    assert sites["KA-2022102201"]["upper_cm"] == "232"
+    assert sites["MC4-CT1"]["kind"] == "lower_limit"
+    assert sites["MC5-CT13"]["value_cm"] == "10.2"
+    assert not sites["MC9-CT17"]["kind"] and not sites["MC15-CT53"]["kind"]

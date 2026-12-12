@@ -1,0 +1,279 @@
+"""Replay the Kikai–Akahoya Unit A outcrop and fallout audit offline."""
+import argparse
+from collections import defaultdict
+from datetime import date, timedelta
+from decimal import Decimal
+from hashlib import sha256
+import re
+
+from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, read_csv, record
+from benchmarks.japanese_caldera_airfall import GEOD, publication_files
+from benchmarks.sakurajima_satsuma import csv_bytes, sheet
+
+
+SLUG = "kikai-akahoya"
+BOOK = SOURCE / SLUG / "1-s2.0-S0377027326000144-mmc2.xlsx"
+DIGEST = "d3809e9338720dbeb88d20ae4291f05b3e5b0d0b168429b341ecb7a90c16602b"
+CITE = "Haruta, Maeno & Suzuki (2026), Supplement 2"
+VENT = (130.305, 30.793)
+DEFINITION = ("Primary Plinian Unit A fallout of the 7.3 ka Kikai–Akahoya eruption. "
+              "Exclude Unit B and the later climactic deposits. Bracket the uncertain fall share of A2.")
+TABS = {3: "A0", 4: "A1_proximal", 5: "A1(tk1)", 6: "A2", 7: "A3", 8: "A4a_proximal",
+        9: "A4a(tk2-9)", 10: "tk8", 11: "A4b(tk10-12)", 12: "A total", 13: "none_UnitAB"}
+# Figure 3, linked to the authors' outcrop codes through worksheet 2.
+NAMES = {1: "Heikenojo 1", 2: "Heikenojo 2", 3: "Sakamoto", 4: "Nagahama 1",
+         5: "Nagahama 2", 6: "Oura", 8: "Akasaki", 9: "Komoriko", 10: "Utsunzaki",
+         11: "Takeshima Harbor", 12: "Koabi", 13: "Sataura 1", 14: "Sataura 2",
+         15: "Takenoura", 16: "Kachiji", 17: "Mobiki", 18: "Himekado", 19: "Minamikata",
+         20: "Sowada"}
+
+
+def number(raw):
+    """Remove OOXML binary roundoff, retaining the literal cell separately."""
+    return format(float(raw), ".12g")
+
+
+def source_rows():
+    """Use observation dates, never derive dates from outcrop identifiers."""
+    for index, title in TABS.items():
+        for line, cells in sheet(BOOK, index, expected_sha256=DIGEST):
+            if line == 1:
+                if cells["D"] != ("date of observation" if index == 13 else "thickness(cm)"):
+                    raise ValueError(f"Unexpected column in {title}")
+                continue
+            if line == 2 and index in (4, 5, 8, 10, 11):
+                continue  # clast axis subheadings
+            if index == 5 and cells == {"T": "0"}:
+                continue  # unused rows with zero in a clast-axis column only
+            key = cells["A"]
+            if not re.fullmatch(r"\d{10}", key):
+                raise ValueError(f"Unknown station {key} in {title}")
+            day = int(cells["D" if index == 13 else "E"])
+            yield dict(outcrop=key, sheet=title, row=line, longitude=cells["B"], latitude=cells["C"],
+                       raw_cm=cells["D"] if index != 13 else "", date=(date(1899, 12, 30) +
+                       timedelta(days=day)).isoformat(), note=cells.get("X" if index != 13 else "E", ""))
+
+
+def decide(r, key, units):
+    """Read one site total, then check subunits, contact notes and the measured sections."""
+    raw = r["source_value_cm"]
+    note = r["field_note"]
+    if key == "2022050304":
+        accept(r, "lower_limit", 16, "Total and A4b marked rew. A1(tk1) alone preserves 16 cm of fallout.")
+    elif raw == "rew.":
+        hold(r, "unclear_thickness", "Reworked total and A4b. No separately quantified primary component.")
+    elif raw == "triv.":
+        hold(r, "occurrence_only", "Qualitative entry in both A total and A4b. No numeric scale or preservation calibration.")
+    elif note == "patch":
+        hold(r, "unclear_thickness", "Local A4b patch height alone cannot recover original continuous bed thickness. "
+             + ("Also listed on none_UnitAB at this position and date." if key == "2023051012" else
+                "Neither continuity nor fraction preserved is specified."))
+    elif key == "2022102602":
+        accept(r, "lower_limit", 14, "Nagahama 2 includes a reworked A1. Retain A0 + A3 + A4a = 1 + 3 + 10 cm.")
+    elif key == "2022102301":
+        accept(r, "lower_limit", 165, "Sataura 1 has uncertain basal A1 and reworking in Fig. 3b. "
+               "Retain the identified A4a component alone.")
+    elif key in ("2022050404", "2022050409", "2022050410", "2023010711"):
+        accept(r, "lower_limit", number(raw), "Reported sum accounts only for quantified beds. "
+               "An additional A1 or A4a entry is qualitative (triv. or obs.).")
+    elif raw.startswith(">"):
+        accept(r, "lower_limit", raw[1:], "Published minimum of Unit A. " +
+               (note.capitalize() + "." if note else "Proximal incomplete thickness. Preserve the inequality."))
+    elif "A2" in units:
+        # A2 can be current or co-current fallout. Do not assign all of it to either process.
+        # Where subunit arithmetic fails, allow the less restrictive lower endpoint.
+        a2 = Decimal(units["A2"]["raw_cm"])
+        total = Decimal(raw)
+        secure = Decimal(r["component_cm"]) - a2
+        low = min(total - a2, secure)
+        accept(r, "interval", low, "A2 may be PDC or co-PDC fall. Use the lesser of total minus A2 "
+               "and independently summed non-A2 components as the floor, with the measured package as ceiling.", total)
+    elif raw.startswith("c.a."):
+        accept(r, "measurement", raw[4:], "Approximate Unit A thickness as reported. No numerical error supplied.")
+    elif key == "2023020301":
+        accept(r, "measurement", 119, "Koabi total measured with A4a on 2023-02-03. The 25 cm A1 is "
+               "from a different visit. Do not replace the direct reading with a cross-visit sum.")
+    else:
+        accept(r, "measurement", number(raw), "Authors' field thickness of the whole Unit A package. "
+               "Component entries describe the same section.")
+
+
+def miyawaki():
+    """The site register and layer table locate a single excavated-area average."""
+    source = SOURCE / SLUG / "miyawaki.csv"
+    if sha256(source.read_bytes()).hexdigest() != "b893f785c4cabf443a7fa4b3bb9e16b8d55c8dea2dd341f26af8051e8e8ad61c":
+        raise ValueError("Miyawaki field transcription changed")
+    unit, = [s for s in read_csv(source) if s["unit"] == "Ⅴc"]
+
+    def decimal_dms(field):
+        deg, minutes, seconds = map(int, re.findall(r"\d+", unit[field]))
+        return f"{deg + minutes/60 + seconds/3600:.9f}"
+
+    row = record("KA-MIY88", "Miyawaki, Ōsaki", decimal_dms("longitude_dms_E"), decimal_dms("latitude_dms_N"),
+                 unit["average_cm"], "Excavation area mean",
+                 "Miyawaki excavation report 28 (2020), site 88, p. 15 and pp. 116–117, layer Vc",
+                 " / ".join(unit[k] for k in ("site", "unit", "description", "latitude_dms_N", "longitude_dms_E")))
+    accept(row, "measurement", unit["average_cm"], "Field mean of Kōya pumice fall (Vc). Sand units Vb and Vd "
+           "and later Akahoya ash Va are logged separately. The excavation register locates the 9,000 m² exposure.")
+    return row
+
+
+def comparison_profiles(groups):
+    """Check the four cross-referenced outcrops against Nishihara et al. (2022), Table S2."""
+    linked = {}
+    for key, units in groups.items():
+        for source in units.values():
+            match = re.search(r"(Loc[.]\d+(?:-\d+)?) of Nishihara", source["note"])
+            if match:
+                linked[match[1]] = key
+    if set(linked) != {"Loc.4", "Loc.5", "Loc.7-2", "Loc.8-1"}:
+        raise ValueError("Check the field aliases again")
+    book = SOURCE / "sakurajima-satsuma" / "nishihara-2022-tables.xlsx"
+    for line, c in sheet(book, 2):
+        if line == 5 and c["AA"] != "K-Ah":
+            raise ValueError("Unexpected exotic tephra column")
+        if line < 7:
+            continue
+        name = c.get("C") or c["B"]
+        key = linked.pop(name, None)
+        distance = ""
+        if key:
+            pair = groups[key]
+            loc = pair.get("A total") or pair["none_UnitAB"]
+            metres = GEOD.inv(float(c["E"]), float(c["D"]), float(loc["longitude"]), float(loc["latitude"]))[2]
+            distance = f"{metres:.1f}"
+        raw = c.get("AA", "")
+        yield dict(table_s2_row=line, locality=name, longitude=c["E"], latitude=c["D"], K_Ah_raw_cm=raw,
+                   haruta_id="KA-" + key if key else "", separation_m=distance,
+                   decision=("K-Ah without a separated Unit A thickness." if raw else
+                             "No K-Ah entry. Column AA gives no Unit A evidence."))
+    if linked:
+        raise ValueError(f"Unmatched field aliases: {linked}")
+
+
+def nearby_sites(rows):
+    """Locate the three nearest accepted outcrops for each non-quantitative station."""
+    accepted = [r for r in rows if r["kind"]]
+    for r in rows:
+        if not r["reading"] or r["accepted_id"]:
+            continue
+        origin = (float(r["longitude"]), float(r["latitude"]))
+        az, _, distance = GEOD.inv(*VENT, *origin)
+        near = sorted((GEOD.inv(*origin, float(s["longitude"]), float(s["latitude"]))[2], s["id"], s)
+                      for s in accepted)
+        for rank, (metres, identifier, site) in enumerate(near[:3], 1):
+            yield dict(id=r["id"], bearing_deg=f"{az % 360:.2f}", vent_km=f"{distance / 1000:.3f}",
+                       rank=rank, neighbour=identifier, separation_km=f"{metres / 1000:.3f}",
+                       kind=site["kind"], value_cm=site["value_cm"], upper_cm=site["upper_cm"])
+
+
+def build():
+    audit = ROOT / "data/audits" / SLUG
+    inputs = ROOT / "data/inputs"
+    rows, crosswalk, components = [], [], []
+    aliases = {}
+    for line, cells in sheet(BOOK, 2, expected_sha256=DIGEST):
+        if line == 1:
+            continue
+        loc, value = int(cells["A"]), cells["B"]
+        identifier = f"KA-{value}"
+        if loc in (1, 7):
+            lat, lm, ls, lon, om, os = map(float, re.findall(r"[\d.]+", value))
+            identifier = f"KA-L{loc:02d}"
+            site = record(identifier, NAMES.get(loc, "Satsuma Iwojima") + f" (Loc. {loc})",
+                          f"{lon + om/60 + os/3600:.8f}", f"{lat + lm/60 + ls/3600:.8f}",
+                          "", "Text location only", f"{CITE}, comparison row {line}", value)
+            hold(site, "unclear_thickness" if loc == 1 else "unresolved_horizon",
+                 ("Fig. 3a shows reworking and section breaks. No tabulated in-place A measurement."
+                  if loc == 1 else "Fig. 9b documents Unit B. No measured A at this text location."))
+            rows.append(site)
+        else:
+            aliases[value] = loc
+        crosswalk.append(dict(location=loc, row=line, workbook_entry=value, evidence_id=identifier))
+
+    # Reconcile even those outcrops present only in subunits or the non-detection survey.
+    groups = defaultdict(dict)
+    for source in source_rows():
+        key, tab = source["outcrop"], source["sheet"]
+        if tab in groups[key]:
+            raise ValueError(f"Repeated {tab} at {key}")
+        groups[key][tab] = source
+    totals = {k for k, units in groups.items() if "A total" in units}
+    absent = {k for k, units in groups.items() if "none_UnitAB" in units}
+    if (len(totals), len(absent), totals & absent, groups.keys() - totals - absent) != (
+            227, 142, {"2023051012"}, {"2022102202"}) or aliases.keys() - totals:
+        raise ValueError("Unexpected section or comparison lists")
+
+    for key in sorted(groups):
+        units = groups[key]
+        target = units.get("A total") or units.get("none_UnitAB") or units["A1_proximal"]
+        tab = target["sheet"]
+        loc = aliases.get(key)
+        title = NAMES.get(loc, "Kikai") + f" {key}" + (f" (Loc. {loc})" if loc else "")
+        total = tab == "A total"
+        raw = target["raw_cm"] if total else ""
+        classification = {"A total": "Unit A field section", "none_UnitAB": "No A/B reported",
+                          "A1_proximal": "Co-located component profile"}[tab]
+        ref = f"{CITE}, {tab} row {target['row']}, {key} ({target['date']})"
+        if loc:
+            ref += f", Loc. {loc}"
+        profile = " / ".join(f"{t} r{s['row']} {s['raw_cm']}" for t, s in units.items())
+        r = record("KA-" + key, title, number(target["longitude"]), number(target["latitude"]),
+                   raw, classification, ref, profile.strip())
+        quantities = []
+        for t, source in units.items():
+            offset = GEOD.inv(float(target["longitude"]), float(target["latitude"]),
+                              float(source["longitude"]), float(source["latitude"]))[2]
+            if offset > 6:
+                raise ValueError(f"Component coordinates need review at {key}")
+            role = {"A total": "reported total", "tk8": "nested within A4a(tk2-9)",
+                    "none_UnitAB": "survey check"}.get(t, "component")
+            if role == "component" and re.fullmatch(r">?[\d.]+", source["raw_cm"]):
+                quantities.append(Decimal(number(source["raw_cm"].lstrip(">"))))
+            components.append(dict(**source, id=r["id"], role=role, separation_m=f"{offset:.3f}"))
+        r.update(component_cm=str(sum(quantities)) if quantities else "",
+                 field_note=units.get("A4b(tk10-12)", {}).get("note", ""),
+                 survey_note=units.get("none_UnitAB", {}).get("note", ""))
+        if total:
+            decide(r, key, units)
+        elif key == "2022102202":
+            for t, s in units.items():
+                other = groups["2022102201"][t]
+                if any(other[k] != s[k] for k in ("date", "longitude", "latitude")):
+                    raise ValueError("Takeshima Harbor profiles no longer coincide")
+            hold(r, "", "A1, A2 and A4a share the coordinates and date of 2022102201. "
+                 "Use its explicit A total once. The alternate section has no independent position.", "KA-2022102201")
+        else:
+            hold(r, "inspected_no_bed", "No Unit A or B recorded. " + r["survey_note"].rstrip(".") +
+                 ". No demonstrated detection limit or minimum preservation of earlier fallout.")
+        rows.append(r)
+
+    rows.append(miyawaki())
+    for r in rows:
+        for field in ("component_cm", "field_note", "survey_note"):
+            r.setdefault(field, "")
+    files = publication_files(SLUG, VENT, DEFINITION, rows,
+                              inputs / f"{SLUG}-unit-a-reported.csv", inputs / f"{SLUG}-unit-a-fitting.csv")
+    files[audit / "sections.csv"] = csv_bytes(list(components[0]), components)
+    files[audit / "numbered-locations.csv"] = csv_bytes(list(crosswalk[0]), crosswalk)
+    for filename, records in (("neighbours.csv", nearby_sites(rows)),
+                              ("nishihara.csv", comparison_profiles(groups))):
+        data = list(records)
+        files[audit / filename] = csv_bytes(list(data[0]), data)
+    return files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify", action="store_true")
+    args = parser.parse_args()
+    for path, data in build().items():
+        if args.verify:
+            if path.read_bytes() != data:
+                raise ValueError(f"Kikai source replay disagrees with {path}")
+        else:
+            path.write_bytes(data)
+
+
+if __name__ == "__main__":
+    main()

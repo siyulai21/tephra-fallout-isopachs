@@ -1,0 +1,30 @@
+# Kikai–Akahoya sources for Plinian Unit A
+
+[Field decisions](../../audits/kikai-akahoya/README.md) · [Field and input hashes](../../audits/kikai-akahoya/provenance.json) · [Offline replay](../../../benchmarks/kikai_airfall.py)
+
+## Reproduction inputs
+
+- Haruta, Y., Maeno, F. and Suzuki, Y. J. (2026), *Reconstruction of the plinian phase of the 7.3 ka “Akahoya” caldera-forming eruption at the Kikai caldera, Japan*, Journal of Volcanology and Geothermal Research 472, 108541. [Paper, CC BY](https://doi.org/10.1016/j.jvolgeores.2026.108541) · [Original Supplement 2](https://ars.els-cdn.com/content/image/1-s2.0-S0377027326000144-mmc2.xlsx) · [Workbook preserved unchanged](1-s2.0-S0377027326000144-mmc2.xlsx). The investigators provide the coordinates, dates and thicknesses. The reconciliation, decisions on ambiguous components and derived tables are this project's interpretation.
+- 抜水茂樹 and 上床真 (2020), [宮脇遺跡, Miyawaki site](https://doi.org/10.24484/sitereports.72332), Kagoshima Prefectural Foundation for Cultural Promotion, Buried Cultural Properties Research Center, excavation report 28. [Full field report at the prefectural archive](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0028.pdf) · [Register transcription and four layer entries](miyawaki.csv). The site register on PDF p. 7 locates the excavation. Printed p. 15 lists average thicknesses, Figs. 3–6 show the survey and sections on pp. 16–19, and 成尾英仁 describes the fall and adjacent sands on pp. 116–117. The English roles in the CSV are interpretations. The site coordinate and thickness come directly from text.
+- Nishihara, A., Geshi, N. and Naruo, H. (2022), [Table S2](https://doi.org/10.3389/feart.2022.988373.s004), [workbook already archived in the repository](../sakurajima-satsuma/nishihara-2022-tables.xlsx) and [original file identity](../sakurajima-satsuma/source-files.json). Column AA describes K-Ah at Sakurajima survey sites. It checks four named exposures in Haruta's dataset and supplies no separate Unit A reading.
+
+## Supporting material
+
+The article landing page and SSRN delivery links did not return the full manuscript in this environment. The [indexed published abstract](https://api.openalex.org/works/https://doi.org/10.1016/j.jvolgeores.2026.108541), author supplements and publisher's figures were accessible. The abstract distinguishes A2 from the unambiguous fallout. Supplement 1 identifies Unit B as intraplinian current deposits. We read the original photographs, sections, legend and comparisons for phase and preservation evidence. No figure supplies a numeric observation or position. The publisher's images and report PDFs can be checked against these SHA-256 hashes.
+
+| Evidence | SHA-256 |
+|---|---|
+| [Haruta et al., Supplement 1](https://ars.els-cdn.com/content/image/1-s2.0-S0377027326000144-mmc1.docx) | `0dcdadc631503fc655dd17045f7dabe3ccbf58e682ae2cd16d87a99eea3cf3cc` |
+| [Fig. 3, measured sections](https://ars.els-cdn.com/content/image/1-s2.0-S0377027326000144-gr3_lrg.jpg) | `2a2c9406806836753b45407e4a72433825c500c22b49635fa420892a283fbbf5` |
+| [Fig. 4a–g, proximal exposures](https://ars.els-cdn.com/content/image/1-s2.0-S0377027326000144-gr4a_lrg.jpg) | `a0822b848891768779ba57861123aebd3a785ccd12db8fa9a6b7992bad9a445c` |
+| [Fig. 4h–k, A4 and distal sections](https://ars.els-cdn.com/content/image/1-s2.0-S0377027326000144-gr4b_lrg.jpg) | `4d4963d2c7f331d1b8e06f5684938fa059745c6dcace3cb773f3465e2116814e` |
+| [Fig. 7, survey and legacy data legend](https://ars.els-cdn.com/content/image/1-s2.0-S0377027326000144-gr7_lrg.jpg) | `2fae094b7cec8e37256764dffd54cbeb7f41270c8e243dba3a6b1f611ed91146` |
+| [Fig. 9, welded Unit B](https://ars.els-cdn.com/content/image/1-s2.0-S0377027326000144-gr9_lrg.jpg) | `3a2f81e5134442015a9ecd2a6481c0ba7cc0fa3a33b951a4bf6b4f11afa9623f` |
+| [Fig. 10, erosion and contacts](https://ars.els-cdn.com/content/image/1-s2.0-S0377027326000144-gr10_lrg.jpg) | `997c5dfdcb79da03b5248aff8c06c22c6dc308afcfd4deccb4481b2b4d7869eb` |
+| [Miyawaki report 28](https://www.jomon-no-mori.jp/wp-content/uploads/2020/04/H46001-3-0028.pdf) | `7fce9fa42ccc340b6221e7ecfeba2604a630a819c5a87edaf01e38342942b554` |
+| [Kuwahata 2013, age review](https://www.jstage.jst.go.jp/article/jaqua/52/4/52_111/_pdf/-char/ja) | `c7ed2b3bbe3023b8f45d8fef471cce9ad6624ad93ea216768b0c48306f2e60a3` |
+| [Ui 1973, stages I–IV](https://www.jstage.jst.go.jp/article/kazanc/18/3/18_KJ00003452861/_pdf/-char/ja) | `c1fa768bf19164572e75566b8614bac24bacad5075fc01896cbd3504bbeb00e5` |
+| [Machida and Arai 1978, regional sections](https://www.jstage.jst.go.jp/article/jaqua1957/17/3/17_3_143/_pdf/-char/ja) | `247be2a490a0eeb312b9f8bb737186806c6dd6e5afd3eb9cc0657eadb435ff4d` |
+| [Haruta and Maeno 2024, climactic ash](https://www.jstage.jst.go.jp/article/vsj/2024/0/2024_215/_pdf/-char/ja) | `94b613f2567d76ddc5b3dc44ed94677641a1e8425b9547a2bf5b9687328ba684` |
+
+To check the local evidence, run `python -m benchmarks.kikai_airfall --verify` at the repository root. Without the flag, the program regenerates the reported and fitting files, the section, locality, alias, neighbour and comparison tables, and the archive and provenance records. The human-reviewed source transcription and narrative are retained separately.

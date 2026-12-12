@@ -1,0 +1,62 @@
+# Mocho-Choshuenco, Pirehueico eruption
+
+**Eruption age** 11,549–8,828 cal yr BP · **Mapped fallout** Plinian fallout sequence, MC5. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
+
+## Principal thickness dataset
+
+| Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 30 | 26 | 1 | 0 | 3 |
+
+The MC5 audit reconciles 31 workbook entries and 14 further section checks. At type column E the four pumice beds sum to 220 cm. Two possible fall interbeds bring the upper endpoint to 239 cm.
+
+[Reported CSV](../../data/inputs/mocho-pirehueico-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-pirehueico-field-sections-fitting.csv) · [Field audit](../../data/audits/mocho-pirehueico/README.md) · [Sources](../../data/sources/mocho-choshuenco/README.md) · [Observation atlas and site index](observations/README.md)
+
+## Volumes and geographic prediction
+
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+|---|---:|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **2.91** | 1.65–6.25 | 1.71–142 | 2.382 | 67.3% |
+
+The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 17 of 26 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The single held-out minimum has a one-sided negative log score of 0.108. The measured-bed score is 2.157.
+
+[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+
+## Isopachs at three scales
+
+![Median thickness isopachs of Mocho-Choshuenco, Pirehueico eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+
+The 16 cm outer contour encloses 27 of 30 sites (90.0%). The 128 cm innermost contour encloses the vent and 7 sites in one footprint. All fitted sites lie east of the complex reference point, which approximates the prehistoric vent. The western field depends on extrapolation. The broad volume interval reflects a long upper tail in the conditional draws. Argentine outcrops and the Carirriñe core extend the survey across the Andes. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-pirehueico/coverage.csv)
+
+## Thickness–√area extrapolations
+
+![Bulk airfall volume alternatives for Mocho-Choshuenco, Pirehueico eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 2.91 |
+| Multi-segment exponential | 2.09 |
+| Power law | 49 |
+| Weibull | 4.06 |
+
+The site-brackets-only screen retains 12 contour ranks. The power law assigns 47.6 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+
+Rawson et al. (2015), Table 6, estimate 2.0 km³. The logged thicknesses at E conflict with the 145 cm workbook entry. At SD6-107 the longitude repeats the latitude. The appendix suggests a location for the 14 m report far downrange of the published 3 m maximum. That unconfirmed reading appears only in the last sensitivity test.
+
+## Sensitivity to field decisions
+
+Each refit uses the same wrapped model. The table integrates the median field by independent quadrature. Small differences from the mapped grid integral reflect the two numerical rules. The last column gives the farthest 4 cm crossing sampled every 5 km on bearing 94.1°.
+
+| Survey choice | Sites | Median integral (km³) | Median at SD6-109 (cm) | 4 cm reach (km) |
+|---|---:|---:|---:|---:|
+| Accepted sites | 30 | 2.91 | 160 | 180 |
+| Omit type column E | 29 | 2.89 | 149 | 180 |
+| Use 145 cm from SD6 | 30 | 2.91 | 146 | 180 |
+| Use only the 220 cm minimum | 30 | 2.91 | 159 | 180 |
+| Omit both repaired coordinates | 28 | 2.86 | 164 | 175 |
+| Omit the Cottet sections | 22 | 1.95 | 172 | 140 |
+| Omit the LT-1A0 section | 29 | 2.35 | 157 | 170 |
+| Use only a 1.5 cm ceiling at LT-1A0 | 30 | 2.35 | 160 | 165 |
+| Add the disputed 14 m reading | 31 | 3.3 | 130 | 190 |
+
+[All sensitivity refits](../../data/audits/mocho-pirehueico/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/audits/mocho-pirehueico/localities.csv) · [Omitted site inventory](../../data/audits/mocho-pirehueico/archive-sites.json)

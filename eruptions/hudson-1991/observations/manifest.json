@@ -1,0 +1,421 @@
+{
+  "input": "data/inputs/hudson-1991-phase-ii-fitting.csv",
+  "input_sha256": "58a8a15ed50456f584d3aa22acc11f35025276bdad94184e3b2d53843f37fb7b",
+  "presentation": {
+    "title": "Cerro Hudson eruption",
+    "age": "12\u201315 August 1991",
+    "target": "Phase II Plinian fallout to the southeast",
+    "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
+  },
+  "projection": "+proj=laea +lat_0=-45.9 +lon_0=-72.97 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -72.97,
+    -45.9
+  ],
+  "reported_counts": {
+    "Measured": 121
+  },
+  "n_rows": 121,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -13.569652030761311,
+    -164.34356348366478,
+    113.02447220530715,
+    13.569652030761311
+  ],
+  "colour_limits_cm": [
+    0.5,
+    84.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "289cdc71f319bbb94c03040c0c331715ae60c684866804285d6982c2fef1c2e7"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        28.894260143438334,
+        -152.19721717701887,
+        31.74087159166915,
+        -149.35060572878805
+      ],
+      "input_rows": [
+        106
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        11.20808422550403,
+        -114.58247086428442,
+        108.5565014607699,
+        -70.00238482537353
+      ],
+      "input_rows": [
+        107,
+        111,
+        112,
+        113,
+        114,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        21.36684863498141,
+        -63.13706810473827,
+        24.213460083212226,
+        -60.29045665650745
+      ],
+      "input_rows": [
+        110
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        15.522504184085818,
+        -33.34722228991565,
+        40.36274446483576,
+        -22.13436060981138
+      ],
+      "input_rows": [
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        64.23338775189252,
+        -48.387698957988015,
+        67.07999920012334,
+        -45.5410875097572
+      ],
+      "input_rows": [
+        116
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        77.93938644715865,
+        -45.54991773435385,
+        80.78599789538947,
+        -42.70330628612303
+      ],
+      "input_rows": [
+        108
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        70.07608284030715,
+        -32.859814289338765,
+        72.92269428853797,
+        -30.013202841107944
+      ],
+      "input_rows": [
+        115
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        61.63303723943159,
+        -25.869165717343925,
+        64.4796486876624,
+        -23.022554269113108
+      ],
+      "input_rows": [
+        109
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        67.54728042351695,
+        -38.653699266598416,
+        67.81089944461236,
+        -38.529474209379934
+      ],
+      "input_rows": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        66,
+        67,
+        68,
+        69
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        67.59424091389089,
+        -37.58450590753101,
+        67.73210351801934,
+        -37.301289525294365
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        67.83259907303265,
+        -37.864399035704665,
+        67.9999108359019,
+        -37.58025355722567
+      ],
+      "input_rows": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        76,
+        77,
+        78,
+        79
+      ]
+    },
+    {
+      "file": "detail-12.png",
+      "bounds_km": [
+        86.18438830821003,
+        -70.08433444883254,
+        86.57551230239427,
+        -69.76934404047917
+      ],
+      "input_rows": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        86.43886871178677,
+        -69.37587353061029,
+        86.63493754693044,
+        -69.16145845688416
+      ],
+      "input_rows": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ]
+    },
+    {
+      "file": "detail-14.png",
+      "bounds_km": [
+        86.79344775899386,
+        -69.32257207830996,
+        86.8212867930429,
+        -69.29073993170711
+      ],
+      "input_rows": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "file": "detail-15.png",
+      "bounds_km": [
+        86.8737981699748,
+        -69.01553937890914,
+        87.44306861634006,
+        -68.70267600395321
+      ],
+      "input_rows": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Hudson and the upper Ib\u00e1\u00f1ez valley",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -2.0,
+      -39.0,
+      46.0,
+      3.0
+    ],
+    "detail_numbers": [
+      4
+    ],
+    "observations": 8
+  },
+  "catchment_indexes": [
+    {
+      "label": "B",
+      "title": "Northern lake transects",
+      "file": "catchment-b.png",
+      "bounds_km": [
+        67.35,
+        -38.8,
+        68.25,
+        -37.1
+      ],
+      "detail_numbers": [
+        9,
+        10,
+        11
+      ],
+      "observations": 42
+    },
+    {
+      "label": "C",
+      "title": "Chile Chico lake transects",
+      "file": "catchment-c.png",
+      "bounds_km": [
+        85.95,
+        -70.5,
+        87.65,
+        -68.45
+      ],
+      "detail_numbers": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "observations": 54
+    }
+  ],
+  "row_sources": "data/audits/hudson-1991/localities.csv",
+  "row_sources_sha256": "186d248f8dda6638da87d4fdf94c7a971493ad6b9dfea3b6c15ba646587d0502",
+  "reported_input": "data/inputs/hudson-1991-phase-ii-reported.csv",
+  "reported_input_sha256": "58a8a15ed50456f584d3aa22acc11f35025276bdad94184e3b2d53843f37fb7b",
+  "audit": "data/audits/hudson-1991/provenance.json",
+  "audit_sha256": "bc994ad0a2dd50757c5c7b9507a9d627f103e46c552286dd199a39a0046c907a",
+  "files_sha256": {
+    "overview.png": "f927e01af1faf32f095c8a6aa5944171e117e7da2ffed856221fc5cb6e8bd8c6",
+    "detail-01.png": "d2322e6f1610d1401758de5c65ed04ee3eb5ca6afcfe4c04f9a0799277a67879",
+    "detail-02.png": "1f4230a7e719dc3fc648389a872340e66a4bbaafa7e649814393b924ef6ddc50",
+    "detail-03.png": "e02719d1644d8cf582035a009b871c28207dcf97a972b3e5df8b9c65a4071e3f",
+    "detail-04.png": "ad1f5d292540496d5cf7cc2b90a4ea27ebe99bd22235d413d93befaba4f4d697",
+    "detail-05.png": "d4b29c1cbfcb0d9f0c804fa1e245045cec938fe17bc8e9b1674edebd9e480467",
+    "detail-06.png": "e13918f2812c6ba0db595fa7ffed4c24b5a6af4426b766129d551fb1c9a10eab",
+    "detail-07.png": "97aa8b3b0bb735cdb683902a2ccf7bc93c422e1712bd4b94fb0a29b252d1aec9",
+    "detail-08.png": "82e564352369eb58ce0905b9f7367ff593fbe879629d316b4adff6a029e9d791",
+    "detail-09.png": "44638972672d993dee3630e51f37f346e3232e9437eaf27bbca9bb67e2e2f99b",
+    "detail-10.png": "8658af82942387a9baf659c163b684b317ed25a4512108da07ebc84dcc6166eb",
+    "detail-11.png": "4147a80c48cc6633559b9c5becb8bb6150e0afcd0edf540350bb3c3ffe9d4f6c",
+    "detail-12.png": "49360dfd3dce57659f3a3b1e0f48121be851d9a8700c2b4f4504f726b8c34f58",
+    "detail-13.png": "6b6731908325e0b8eaa8105e3ae131eef9d9b97614f16183e12fccb4efb2e3fa",
+    "detail-14.png": "4f608f5b854ca71037f9fcb1dcd32f4ed0ee7c89bb5baef4086c6d7129588ded",
+    "detail-15.png": "c72414bbf5859df9f35de88f3bc1c4314fa5a45e795f9bb1eb753754c1c706d8",
+    "near-vent.png": "2d16d44b97251f4dca05cebce280af6a1de604faa9bbaa9b5740d731b2680cf6",
+    "catchment-b.png": "b6ca31de2c74a1a9bbca170b2a11b7da56dbc54f498dcbfdfa122f2706aaf0d0",
+    "catchment-c.png": "c0464168a0b9fe55bbdc018036c3b9823e80794ee550c60450405b170c6fb133",
+    "sites.csv": "705d80864b9099b5d4c533776a3144e87860368434030328fc484a6b64554607",
+    "README.md": "8681b8ce16fa1b55575a672f0da1a04233b03140b8607a7ecc8acb6f59437c56"
+  }
+}

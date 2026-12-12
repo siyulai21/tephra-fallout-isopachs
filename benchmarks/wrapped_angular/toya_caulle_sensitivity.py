@@ -53,6 +53,9 @@ def scenario_table(original, ledger, omitted, changes):
     for key in omitted:
         del revised[key]
     for key, (kind, value, upper) in changes.items():
+        if kind == "position":
+            revised[key].update(Lon=value, Lat=upper)
+            continue
         if key not in revised:
             r = ledger[key]
             revised[key] = dict(original[0], EvidenceID=key, Site=r["site"], Lon=r["longitude"],
@@ -65,6 +68,11 @@ def scenario_table(original, ledger, omitted, changes):
 
 
 def run(slug, verify):
+    run_scenarios(slug, verify, SCENARIOS[slug], SENTINELS[slug], 1 if slug == CAULLE else 4)
+
+
+def run_scenarios(slug, verify, scenarios, keys, threshold, *, principal=None):
+    """Rebuild each field interpretation, retaining common locations and a fixed bearing."""
     path = resolve_dataset(slug)
     _, meta = audited_data(path)
     original = read_csv(ROOT / meta["reported_source"])
@@ -72,23 +80,21 @@ def run(slug, verify):
     ledger = {r["id"]: r for r in read_csv(folder / "localities.csv")}
     vent = meta["vent_lonlat"]
     forward, _, _ = make_laea_transform(*vent)
-    keys = SENTINELS[slug]
     points = [forward.transform(float(ledger[k]["longitude"]), float(ledger[k]["latitude"])) for k in keys]
     # Fixed geodesic toward the most distal sentinel. The reach is sampled every 5 km.
     azimuth, _, _ = GEOD.inv(*vent, float(ledger[keys[-1]]["longitude"]), float(ledger[keys[-1]]["latitude"]))
     radius = np.arange(0, 1501, 5)
     ray = [forward.transform(*GEOD.fwd(*vent, azimuth, float(r) * 1000)[:2]) for r in radius]
-    threshold = 1 if slug == CAULLE else 4
     reach = f"distal_bearing_{threshold}cm_reach_km"
     output = folder / "wrapped-sensitivity.csv"
     if verify:
         saved = pd.read_csv(output).set_index("scenario")
-        if list(saved.index) != list(SCENARIOS[slug]):
+        if list(saved.index) != list(scenarios):
             raise ValueError(f"Unexpected scenarios at {slug}")
     results = []
     with TemporaryDirectory() as folder_name:
         reported, fitting = (Path(folder_name) / name for name in ("reported.csv", "fitting.csv"))
-        for name, (omitted, changes) in SCENARIOS[slug].items():
+        for name, (omitted, changes) in scenarios.items():
             rows = scenario_table(original, ledger, omitted, changes)
             reported.write_bytes(csv_bytes(COLUMNS, rows))
             fitting.write_bytes(fitting_bytes(reported))
@@ -104,9 +110,12 @@ def run(slug, verify):
                 assert (np.diff(row[columns].to_numpy(dtype=float)) > 0).all()
                 assert all(row[k + "_median_cm"] > 0 for k in keys)
                 continue
-            train = data.canonical()
-            posterior, _, _, diagnostics = fit(train, vent[1])
-            volume = integrate(posterior, train.xy, vent[1])
+            if name == "principal" and principal is not None:
+                posterior, diagnostics, volume = principal
+            else:
+                train = data.canonical()
+                posterior, _, _, diagnostics = fit(train, vent[1])
+                volume = integrate(posterior, train.xy, vent[1])
             q25, median, q75 = volume["volumes_km3"]
             values = np.exp(posterior.quantiles(np.asarray(points + ray), [.5])[0])
             above = radius[values[len(keys):] >= threshold]
