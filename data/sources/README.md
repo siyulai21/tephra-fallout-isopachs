@@ -5,16 +5,25 @@ These are the original publications, station tables, workbooks and figures used 
 | Eruption or survey | Preserved material |
 |---|---|
 | Aira | GSJ point layers, field records and numbered Ōsumi sections. [Source collection](aira-osumi/README.md) |
+| Askja | Three scales of the 1875 layer D map, station readings, coastal controls and original volume table. [Source collection](askja-1875/README.md) |
 | Changbaishan (B-Tm) | Yang compilation, Costa phase table, Hokkaido sections, Greenland particle series and Sihailongwan chronology. [Source collection](b-tm/README.md) |
 | Campanian Ignimbrite | Original S2 file, phase-resolved table, marine stations and field records. [Source collection](campanian-ignimbrite/README.md) |
+| El Chichón | Carey’s 1982 B-fall thickness file, vent, wind record and cross-checks on other reports. [Source collection](el-chichon-1982/README.md) |
+| Fuji | Hōei survey, multilayer point files, inversion supplement and unit checks. [Source collection](fuji-1707/README.md) |
+| Hudson | 1991 survey and town reports, measured columns, map controls, terrestrial sections and lake cores. [Source collection](hudson-1991/README.md) |
 | Ilopango TBJ | Field-stop table, appendices, modern unit workbook, fallout maps and distal cores. [Source collection](ilopango-tbj/README.md) |
+| Kikai–Akahoya | Component sheets for the opening Plinian fall and Miyawaki excavation. [Source collection](kikai-akahoya/README.md) |
 | Laacher See | LSTbase workbook, sections and field reviews. [Source collection](laacher-see/README.md) |
 | Mazama | Buckland supplements, Young sections and lake, outcrop and cryptotephra records. The inventory identifies 163 files by checksum and includes 58 public originals. [Source collection](mazama/README.md) |
 | Minoan | Published workbook and catalogue with their distinct roles in the audit. [Source collection](minoan/README.md) |
+| Mocho-Choshuenco | SD6 workbook, thesis register, Argentine logs, regional crosswalk and Liquiñe terrace registration. [Source collection](mocho-choshuenco/README.md) |
+| Mount St. Helens | Survey of the 18 May 1980 fallout, USGS measurements and subsequent preservation studies. [Source collection](mount-st-helens-1980/README.md) |
 | Pinatubo | Luzon maps, named marine beds, cruise positions and evidence of preservation. [Source collection](pinatubo-1991/README.md) |
 | Sakurajima An-ei and Bunmei | Mapped supplements, vector positions, outcrop, marine-core and documentary readings. [Source collection](sakurajima-historical/README.md) |
 | Sakurajima Satsuma | Archaeological and field records and the drawings used for individual readings. [Source collection](sakurajima-satsuma/README.md) |
 | Shikotsu | GSJ point layers, field crosswalks and distal core records. [Source collection](shikotsu-1/README.md) |
+| Taupō | Smith’s original log register and cross-check against the mapped Rn-C bed. [Source collection](taupo-232/README.md) |
+| Vesuvius, Pollena | Di Vito et al. locality compilation with separate columns for primary ash, main fallout and lahars. [Source collection](vesuvius-pollena-472/README.md) |
 | Youngest Toba Tuff | The first-review workbook is preserved with the audit. [Source workbook](../audits/YTT/YTT_thickness_audit.xlsx) · [Second field audit](../audits/YTT/second-review/README.md) |
 
 The Calbuco 2015 collection preserves an independent survey and its published figure. [Calbuco survey](calbuco-2015/README.md)

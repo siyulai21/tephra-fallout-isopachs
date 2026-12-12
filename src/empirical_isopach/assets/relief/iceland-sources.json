@@ -1,0 +1,95 @@
+{
+  "sources": [
+    {
+      "file": "ETOPO_2022_v1_15s_N75W030_surface.tif",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N75W030_surface.tif",
+      "arcseconds": 15,
+      "sha256": "67073530d6b27e136e89e5d66ba885cd90a839e1d9c63144ae35699ed3d2e87d"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N64_00_W018_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N64_00_W018_00_DEM/Copernicus_DSM_COG_30_N64_00_W018_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "f56d50f2100743ccc3c542f5d421f7362fe3b8e3718d4e8e750b3e79aa4b5c07"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N65_00_W018_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N65_00_W018_00_DEM/Copernicus_DSM_COG_30_N65_00_W018_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "05b7bc614ef8717d5fb89e661ecc2f090fe004ce1f1c2b51da644211505a75c2"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N64_00_W017_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N64_00_W017_00_DEM/Copernicus_DSM_COG_30_N64_00_W017_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "a7769c37314e6237475e37f1a8a988b6dc091c4edb0891f7dd93bc0b8bca2c68"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N65_00_W017_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N65_00_W017_00_DEM/Copernicus_DSM_COG_30_N65_00_W017_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "54183e42e7d0fd5f5fe193fb441c0452fbe93c8d6ee226b42e211a3ed8e2289f"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N64_00_W016_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N64_00_W016_00_DEM/Copernicus_DSM_COG_30_N64_00_W016_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "501be86e24618da64b707d3a2881380ad763eb18a23329048daf7e405a473440"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N65_00_W016_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N65_00_W016_00_DEM/Copernicus_DSM_COG_30_N65_00_W016_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "f987360e45cb0d7c300ec133b96b7296b9d8698d882af56c679fa606b42fd350"
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N75W015_surface.tif",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N75W015_surface.tif",
+      "arcseconds": 15,
+      "sha256": "0dc9885aaea2bb63a50ec26bbb9f14f8fb7081b5ef8d9a831450f818f667cfce"
+    }
+  ],
+  "tiles": [
+    {
+      "case": "askja",
+      "view": "dyngjufjoll",
+      "file": "askja-dyngjufjoll.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        -17.75,
+        64.45,
+        -15.0,
+        65.92
+      ],
+      "sources": [
+        "ETOPO_2022_v1_15s_N75W030_surface.tif",
+        "Copernicus_DSM_COG_30_N64_00_W018_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N65_00_W018_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N64_00_W017_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N65_00_W017_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N64_00_W016_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N65_00_W016_00_DEM.tif"
+      ],
+      "sha256": "f435d31ca3226066ab63cf6306cde4137afc85dd3c4c7209ee147076ca763c12"
+    },
+    {
+      "case": "askja",
+      "view": "iceland",
+      "file": "askja-iceland.npz",
+      "key": "elevation",
+      "arcseconds": 15,
+      "bounds": [
+        -22.5,
+        62.4,
+        -9.5,
+        68.1
+      ],
+      "sources": [
+        "ETOPO_2022_v1_15s_N75W030_surface.tif",
+        "ETOPO_2022_v1_15s_N75W015_surface.tif"
+      ],
+      "sha256": "adff7cccaf4ec7dd26fd235893ea5ca87e3dd0397f88b8f984c156b094e07c5d"
+    }
+  ]
+}

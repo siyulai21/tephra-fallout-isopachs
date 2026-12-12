@@ -1,0 +1,245 @@
+{
+  "input": "data/inputs/mocho-neltume-field-sections-fitting.csv",
+  "input_sha256": "053d9e1e4991cce8e68c01e65d7b910262b9f7786b80648e58b1a91ee9ecbb4f",
+  "presentation": {
+    "title": "Mocho-Choshuenco, Neltume eruption",
+    "age": "12,393\u201310,389 cal yr BP",
+    "target": "Main pumice fall, MC4C",
+    "age_source": "https://doi.org/10.1016/j.jvolgeores.2015.04.003"
+  },
+  "projection": "+proj=laea +lat_0=-39.927 +lon_0=-72.027 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -72.027,
+    -39.927
+  ],
+  "reported_counts": {
+    "Lower limit": 3,
+    "Measured": 57,
+    "Range": 3
+  },
+  "n_rows": 63,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -18.58968640935612,
+    -13.835981724333722,
+    49.194679601525486,
+    70.4004651830937
+  ],
+  "colour_limits_cm": [
+    1.2,
+    800.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "289cdc71f319bbb94c03040c0c331715ae60c684866804285d6982c2fef1c2e7",
+    "andes_assets_sha256": "9b26b35bd1cfeb26c6812f11aa90e01a456a1395a494a9cd6b7b06a24d44fb3e"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -14.557360922161074,
+        -3.38143232811351,
+        -3.503532421335241,
+        22.207789930820358
+      ],
+      "input_rows": [
+        3,
+        6,
+        13,
+        29,
+        32,
+        33,
+        34,
+        35,
+        53,
+        54,
+        59,
+        60
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        7.357122462224113,
+        -8.085059552416475,
+        8.704905612742952,
+        -6.7372764018976365
+      ],
+      "input_rows": [
+        27
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -2.6996268849638643,
+        2.0599706387070587,
+        12.702533828662927,
+        15.58629905642468
+      ],
+      "input_rows": [
+        4,
+        5,
+        7,
+        9,
+        14,
+        15,
+        28,
+        30,
+        31,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        55,
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        29.46182602950286,
+        12.081135764831377,
+        32.97637010073818,
+        15.557478973913074
+      ],
+      "input_rows": [
+        8,
+        62,
+        63
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        -13.129021971391952,
+        31.369036781878116,
+        2.1006965696250948,
+        49.70546687303871
+      ],
+      "input_rows": [
+        10,
+        11,
+        12,
+        24,
+        25,
+        26,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        8.796588820146821,
+        30.02432970600834,
+        10.040712751406538,
+        33.75670149978749
+      ],
+      "input_rows": [
+        2,
+        42
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        3.6152756111663176,
+        63.137076062654785,
+        4.963058761685156,
+        64.48485921317362
+      ],
+      "input_rows": [
+        21
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        15.351867578132572,
+        37.91139661829718,
+        45.59773114741149,
+        66.80351672897969
+      ],
+      "input_rows": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        61,
+        64
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Neltume and the northern flank",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -16.0,
+      -10.0,
+      15.0,
+      24.0
+    ],
+    "detail_numbers": [
+      1,
+      2,
+      3
+    ],
+    "observations": 32
+  },
+  "row_sources": "data/audits/mocho-neltume/localities.csv",
+  "row_sources_sha256": "28d73798face172c72c63b563e29a4555e5e444f889394112c4cc812d1394dee",
+  "reported_input": "data/inputs/mocho-neltume-field-sections-reported.csv",
+  "reported_input_sha256": "abe147c5af77904fce2cdf1d49045a7ccb077b71d2add1b7dda2f866c5ad0f90",
+  "audit": "data/audits/mocho-neltume/provenance.json",
+  "audit_sha256": "6970231cac6025bc39ecedfc7446ee274171177934ba217b1d97abe254cc35b7",
+  "files_sha256": {
+    "overview.png": "163cf4245cc8b903c4dede736e13ef761c9325930f8303ee18ca5237bbc00a43",
+    "detail-01.png": "3309004fc47d9d376da8778e71f13ee46d0a2dcd0e45bb93bb810d3ce1aa79b2",
+    "detail-02.png": "80d9293913d8c17f316ae085c54acf98660837a61defaaf7293454f7aacb830e",
+    "detail-03.png": "b3c1468e8308cfceef1ba97d03e4a66ab7adf1f78b02e2d3a345b1854e42cdaf",
+    "detail-04.png": "6832ee42ab44d28c9f4df2a4e6ba29b9cd4e32e827552392488bfd888e62a33a",
+    "detail-05.png": "4e80efe6671d2ef74b6a0245a103488cbaf5fc8f2a499aa7b39b2b81ecee3280",
+    "detail-06.png": "d7acf7193b9e8ce3aeb2c29b315a755095f8d0727e723aafd56d34012123c0f4",
+    "detail-07.png": "7f419b76974bcdf2c0a2908d32138053528697aa4e0773baa93dd02dbf2fc8e7",
+    "detail-08.png": "0294cae019dec0df7104ed3c2c18e66b787a5579303d9541d8f527e101575595",
+    "near-vent.png": "f7929e6407900657b6dc8ee3bd86ce6d229b7e8ad99825eb80710b91c69689d6",
+    "sites.csv": "f8f261e784eaaf77ee13feac8a3357a6bb17b901212fd74234a8280d7f6416a3",
+    "README.md": "c50a4f70c2bb1bb573eeb96d46b849b61be02e878b96b97c5242dc0a8382591c"
+  }
+}

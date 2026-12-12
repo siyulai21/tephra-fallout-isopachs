@@ -16,3 +16,10 @@ data/sources/campanian-ignimbrite/Marti-S2.csv -text -whitespace
 
 # Preserve native PANGAEA headers, line endings and download checksums.
 data/sources/campanian-ignimbrite/black-sea/*.tsv -text -whitespace
+
+# Keep the original survey files byte-for-byte.
+data/sources/mount-st-helens-1980/*.txt -text -whitespace
+data/sources/hudson-1991/*.txt -text -whitespace
+data/sources/hudson-1991/*.csv -text -whitespace
+data/sources/el-chichon-1982/*.txt -text -whitespace
+data/sources/mount-st-helens-1980/Cutler-geochemistry.csv -text -whitespace

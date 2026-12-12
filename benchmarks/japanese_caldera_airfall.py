@@ -330,7 +330,7 @@ def build(slug):
     return files
 
 
-def publication_files(slug, vent, definition, rows, reported_file, fitting_file):
+def publication_files(slug, vent, definition, rows, reported_file, fitting_file, *, source_dir=None):
     """Serialize reviewed evidence, accepted tables, archive probes and their receipt."""
     vent_lon, vent_lat = (f"{value:.9f}" for value in vent)
     ids = {r["id"] for r in rows if r["kind"]}
@@ -363,7 +363,7 @@ def publication_files(slug, vent, definition, rows, reported_file, fitting_file)
              audit / "archive-sites.json": json_bytes(dict(schema="tephra-archive-evidence-v1", sites=probes, scenarios=[]))}
     coverage = list(survey_coverage(rows, vent))
     files[audit / "coverage.csv"] = csv_bytes(list(coverage[0]), coverage)
-    sources = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted((SOURCE/slug).iterdir()) if p.is_file() and p.suffix != ".md"}
+    sources = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted((source_dir or SOURCE / slug).iterdir()) if p.is_file() and p.suffix != ".md"}
     files[audit / "provenance.json"] = json_bytes(dict(cases={"principal":dict(definition=definition, sha256=sha256(reported).hexdigest())},
         fitting_sha256=sha256(effective).hexdigest(), rows_reviewed=len(rows), rows_fitted=len(fitted), vent_lonlat=vent,
         distinct_fitted_coordinates=len({(r["Lon"],r["Lat"]) for r in fitted}), reported_events=dict(Counter(r["Kind"] for r in fitted)),

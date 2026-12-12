@@ -1,0 +1,206 @@
+{
+  "input": "data/inputs/mocho-enco-field-sections-fitting.csv",
+  "input_sha256": "57d3bf731a7a881109fd04a0f81baf782ba8d7a2ff51bbe83cbccb267c7fddac",
+  "presentation": {
+    "title": "Mocho-Choshuenco, Enco eruption",
+    "age": "1,695\u20131,465 cal yr BP",
+    "target": "Sub-Plinian scoria fall, MC15C",
+    "age_source": "https://doi.org/10.1016/j.jvolgeores.2015.04.003"
+  },
+  "projection": "+proj=laea +lat_0=-39.927 +lon_0=-72.027 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -72.027,
+    -39.927
+  ],
+  "reported_counts": {
+    "Lower limit": 1,
+    "Measured": 41
+  },
+  "n_rows": 42,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -2.304711217138917,
+    -13.877182540087368,
+    23.789341693513414,
+    16.3401423068451
+  ],
+  "colour_limits_cm": [
+    3.0,
+    210.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "289cdc71f319bbb94c03040c0c331715ae60c684866804285d6982c2fef1c2e7",
+    "andes_assets_sha256": "9b26b35bd1cfeb26c6812f11aa90e01a456a1395a494a9cd6b7b06a24d44fb3e"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        3.1093790670143906,
+        -13.535180026211728,
+        23.447339179637776,
+        5.5
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        13,
+        16,
+        20,
+        21,
+        22,
+        24,
+        30,
+        31,
+        33,
+        34,
+        35,
+        37,
+        41
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        5.32708367574841,
+        5.696464465612103,
+        6.463659091113419,
+        8.971013842559138
+      ],
+      "input_rows": [
+        39,
+        40,
+        42
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        8.996886598485894,
+        5.760297762021106,
+        12.35513513021648,
+        7.010352318600232
+      ],
+      "input_rows": [
+        6,
+        11,
+        12,
+        15,
+        18,
+        19,
+        23,
+        28,
+        36,
+        38
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        10.002448966490514,
+        7.704498097598864,
+        12.220977142094858,
+        8.960439413929844
+      ],
+      "input_rows": [
+        14,
+        27,
+        29,
+        32,
+        43
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        14.10726296466793,
+        13.695243165112307,
+        14.29068718883869,
+        14.07051773663739
+      ],
+      "input_rows": [
+        25,
+        26
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        9.710889015011908,
+        5.51079579142601,
+        9.71498901501191,
+        5.514895791426009
+      ],
+      "input_rows": [
+        17
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Puerto Fuy and the upper R\u00edo Fuy",
+    "file": "near-vent.png",
+    "bounds_km": [
+      4.0,
+      5.5,
+      13.5,
+      10.0
+    ],
+    "detail_numbers": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "observations": 19,
+    "split_details": [
+      {
+        "original_detail": 1,
+        "regional_detail": 6
+      }
+    ]
+  },
+  "row_sources": "data/audits/mocho-enco/localities.csv",
+  "row_sources_sha256": "6b62d5b54d8d6f744f106db93b264e1c7640cab9d8fc4897c321ea5ca8168aac",
+  "reported_input": "data/inputs/mocho-enco-field-sections-reported.csv",
+  "reported_input_sha256": "a965d3d5be1a85fc87e28ee0dfd9a32d8311cecfd9187b7667e06b9d98bc22a2",
+  "audit": "data/audits/mocho-enco/provenance.json",
+  "audit_sha256": "08aa819ef87b59986ce20b0c00679dc6410c9437e6445f4d896ff74f97e6fe3a",
+  "files_sha256": {
+    "overview.png": "fe8b77cd0767b06841d815ab7bb144f861bdc0b2479e92e46c0e36eda42b5503",
+    "detail-01.png": "7defbd822d3c7342d831e55ae8d54f3e9a31084cc7797d0a72d65baf98fca9f2",
+    "detail-02.png": "79cbab323e0fbdaf5aa50b8ba2c66a0806bf6836d3787432cfafd0d912ff7a6f",
+    "detail-03.png": "7021af8c8c3b6305bf1e352928715a5e861481cb8021a0243880c70eb6c07a8c",
+    "detail-04.png": "865bdbc598e476ee307171009c5aed51087087bf1f07f9e6025fe8dccc1b8745",
+    "detail-05.png": "50b8392eb6bf81764c982ec6000630c0bddc54731870c185716397b30293f215",
+    "detail-06.png": "970c9364aee6b4871bf28bee60a024ba164f37bbade8935e0cbc153fbee200d2",
+    "near-vent.png": "0273c8f688286991739a67888a0dd6ee34bf7eb24429fc636dcb53c5bf8f5c9a",
+    "sites.csv": "fb07e2bbaf368f43cb475f049d9d9d5513e5563a8685059ab1179d2782e5f9ab",
+    "README.md": "d194bfd10f31c0750dc801f2ac0491d6306f2105b8d6ef1af08a1333462e85e2"
+  }
+}

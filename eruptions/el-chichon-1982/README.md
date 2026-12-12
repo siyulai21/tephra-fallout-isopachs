@@ -1,0 +1,58 @@
+# El Chichón eruption
+
+**Eruption age** 4 April 1982 · 01:35 UTC · **Mapped fallout** Plinian airfall, unit B. [Dating reference](https://doi.org/10.1007/BF01046547)
+
+## Principal thickness dataset
+
+| Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 63 | 63 | 0 | 0 | 0 |
+
+The survey has 69 B-fall stations, including six zero entries without a quantified recognition threshold. The 63 positive readings are distinct. [Carey and Sigurdsson (1986)](https://doi.org/10.1007/BF01046547) give the B-phase timing in UTC.
+
+[Reported CSV](../../data/inputs/el-chichon-1982-carey-1986-reported.csv) · [Fitting CSV](../../data/inputs/el-chichon-1982-carey-1986-fitting.csv) · [Field audit](../../data/audits/el-chichon-1982/README.md) · [Sources](../../data/sources/el-chichon-1982/README.md) · [Observation atlas and site index](observations/README.md)
+
+## Volumes and geographic prediction
+
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+|---|---:|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.274** | 0.151–0.608 | 0.148–9.5 | 1.087 | 96.9% |
+
+The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 61 of 63 fall inside their 95% predictive intervals.
+
+[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+
+## Isopachs at three scales
+
+![Median thickness isopachs of El Chichón eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+
+The 1 cm outer contour encloses 47 of 63 sites (74.6%). The 1 cm display floor prevents 90% coverage. The 4 cm innermost contour encloses the vent and 14 sites in one footprint. Thirteen sites lie within 6 km of the vent. ECB-074 supplies an isolated west-southwest measurement. The northwestern sector is unsampled. The field east of the volcano is better constrained. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/el-chichon-1982/coverage.csv)
+
+## Thickness–√area extrapolations
+
+![Bulk airfall volume alternatives for El Chichón eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 0.274 |
+| Multi-segment exponential | 0.163 |
+| Power law | 130 |
+| Weibull | 0.138 |
+
+The survey-majority screen retains 10 contour ranks. The power law assigns 130 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+
+The VEI 5 rating covers the 1982 eruption. The model isolates the B fall and excludes A and C, surges and other currents. Aggregate town and soil totals cannot be allocated to B without local stratigraphy. Published aggregate volumes encompass additional deposits.
+
+## Sensitivity to field decisions
+
+Each refit uses the same wrapped model. The table integrates the median field by independent quadrature. Small differences from the mapped grid integral reflect the two numerical rules. The last column gives the farthest 1 cm crossing sampled every 5 km on bearing 244.2°.
+
+| Survey choice | Sites | Median integral (km³) | Median at ECB-049 (cm) | 1 cm reach (km) |
+|---|---:|---:|---:|---:|
+| Accepted sites | 63 | 0.274 | 5.52 | 15 |
+| Omit the isolated western site | 62 | 0.129 | 6.07 | 5 |
+| Omit ECB-048 | 62 | 0.273 | 5.48 | 15 |
+| Use the projected position for ECB-048 | 63 | 0.274 | 5.5 | 15 |
+| Omit the 14 and 20 cm proximal readings | 61 | 0.307 | 4.09 | 25 |
+
+[All sensitivity refits](../../data/audits/el-chichon-1982/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/audits/el-chichon-1982/localities.csv) · [Omitted site inventory](../../data/audits/el-chichon-1982/archive-sites.json)

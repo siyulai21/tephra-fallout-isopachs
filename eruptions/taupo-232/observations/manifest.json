@@ -1,0 +1,363 @@
+{
+  "input": "data/inputs/taupo-232-smith-rnc-fitting.csv",
+  "input_sha256": "e87891ca23fb6267a3990dec8bbf67323286b2b249897a1fc5c4aea0fcead20a",
+  "presentation": {
+    "title": "Taup\u014d eruption",
+    "age": "232 CE",
+    "target": "Rotongaio ash fall, subunit Rn-C",
+    "age_source": "https://doi.org/10.1177/0959683611425551"
+  },
+  "projection": "+proj=laea +lat_0=-38.789611041 +lon_0=176.034004381 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    176.034004381,
+    -38.789611041
+  ],
+  "reported_counts": {
+    "Measured": 137,
+    "Range": 6,
+    "Upper limit": 4
+  },
+  "n_rows": 147,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -9.041862713534623,
+    -26.897982862509604,
+    47.886618289736845,
+    27.05945453394496
+  ],
+  "colour_limits_cm": [
+    0.1,
+    12.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "289cdc71f319bbb94c03040c0c331715ae60c684866804285d6982c2fef1c2e7"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -5.3832371082746295,
+        -23.489472409855058,
+        4.601072221713177,
+        -17.5
+      ],
+      "input_rows": [
+        83,
+        84,
+        85,
+        86,
+        89,
+        91,
+        92,
+        93,
+        108,
+        109,
+        134
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -5.885700475074786,
+        -16.454991958715382,
+        5.924821315702713,
+        -7.976408435134063
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        14,
+        19,
+        22,
+        23,
+        24,
+        69,
+        71,
+        94,
+        95,
+        96,
+        97,
+        105,
+        110,
+        113,
+        127,
+        132,
+        133,
+        135
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        5.924821315702713,
+        -16.699261195659133,
+        11.639816519102482,
+        -8.261833849356446
+      ],
+      "input_rows": [
+        10,
+        12,
+        15,
+        16,
+        17,
+        18,
+        20,
+        26,
+        37,
+        38,
+        63,
+        64,
+        103,
+        104,
+        107,
+        125,
+        126,
+        144
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        11.639816519102482,
+        -21.988291311207266,
+        44.091757805822944,
+        -7.976408435134063
+      ],
+      "input_rows": [
+        28,
+        29,
+        39,
+        40,
+        41,
+        42,
+        43,
+        65,
+        66,
+        67,
+        68,
+        87,
+        88,
+        106,
+        142,
+        143,
+        145,
+        146,
+        147
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        11.65,
+        -7.976408435134063,
+        12.299252351998515,
+        -0.7983887518906627
+      ],
+      "input_rows": [
+        32
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -5.586408483110558,
+        6.046900424744379,
+        11.201504425377571,
+        24.436835962504944
+      ],
+      "input_rows": [
+        44,
+        45,
+        46,
+        47,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        72,
+        73,
+        75,
+        81,
+        82,
+        136,
+        137,
+        138,
+        148
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        12.299252351998515,
+        -7.976408435134063,
+        20.10396504230966,
+        8.704359002279578
+      ],
+      "input_rows": [
+        5,
+        33,
+        34,
+        35,
+        36,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        55,
+        79,
+        99,
+        100,
+        117,
+        118,
+        131
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        20.10396504230966,
+        -7.820767449771244,
+        46.19685882458721,
+        12.637214639024169
+      ],
+      "input_rows": [
+        74,
+        76,
+        77,
+        78,
+        80,
+        101,
+        102,
+        114,
+        115,
+        116,
+        119,
+        120,
+        121,
+        122,
+        123,
+        139,
+        140,
+        141
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        -5.054262564110141,
+        -17.5,
+        2.929237409234874,
+        -16.454991958715382
+      ],
+      "input_rows": [
+        70,
+        90,
+        98,
+        111,
+        112
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        2.053572449006215,
+        -7.976408435134063,
+        11.65,
+        2.372654009327249
+      ],
+      "input_rows": [
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        21,
+        25,
+        27,
+        30,
+        31,
+        53,
+        124,
+        128,
+        129,
+        130
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Eastern shore of Lake Taup\u014d",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -7.5,
+      -17.5,
+      11.65,
+      4.0
+    ],
+    "detail_numbers": [
+      2,
+      3,
+      9,
+      10
+    ],
+    "observations": 60,
+    "split_details": [
+      {
+        "original_detail": 1,
+        "regional_detail": 9
+      },
+      {
+        "original_detail": 5,
+        "regional_detail": 10
+      }
+    ]
+  },
+  "row_sources": "data/audits/taupo-232/localities.csv",
+  "row_sources_sha256": "776eac2726e2a81b1232cbe6db873586db4a9263c3c5832004481e9140670d1e",
+  "reported_input": "data/inputs/taupo-232-smith-rnc-reported.csv",
+  "reported_input_sha256": "e87891ca23fb6267a3990dec8bbf67323286b2b249897a1fc5c4aea0fcead20a",
+  "audit": "data/audits/taupo-232/provenance.json",
+  "audit_sha256": "b9978597b53230aa9d545ee0c811a2694d73e7cb29af20ba77624f6464d44ff1",
+  "files_sha256": {
+    "overview.png": "27b60332147846ec69f43627df81bbeec446420f4c24e3e09ebf3d4824a1f354",
+    "detail-01.png": "39df35533fbf7ffaecafe93ca4f6f7df31b4d6599e4b51f8b3808c5844f20ce3",
+    "detail-02.png": "e7b7c158b9beb9c588edc202a9c5454f895829559b4da495a17356b74615133e",
+    "detail-03.png": "09e6246c5cc04a856b8b161934408905134b0d54312b1c18738e6a8bbbef4509",
+    "detail-04.png": "36e223699b573d90f15dc1c56783b3c9821917df6d426162eefa49121563962b",
+    "detail-05.png": "bf8adf7f50611d40b1d97300d79e53946ebe7f3921f76fc9da8db5670a033f96",
+    "detail-06.png": "27ebf8a8bb1a3a5c58bc87d52cb044a2f46706b4e8e19fdba289e157bb75d649",
+    "detail-07.png": "a92c24916987405c14870068067b5cd4eedf92313bf89f08006741b3b802da47",
+    "detail-08.png": "8753fd7d7cec7a54562e993716eae45a9b00c7c17ad7252d11fb3c0d5c07a073",
+    "detail-09.png": "edaa5b55b51acdce7ba86c5fa0aff6431ad4479abff7b596a6a16cefac9e2054",
+    "detail-10.png": "178cd6f5057751c6b5c54fd8db951690ea712bbcdfea920e1e97a178033be9c7",
+    "near-vent.png": "5d77a5ae036bdfe1ed81daa485292b01d350ad2c6067d9de5083d24b74f78687",
+    "sites.csv": "22ab764385e715863ea008a7431ef760679ed64f592acc9f7ffd1a23e6ec905c",
+    "README.md": "e1ab252c3e2571c1a7fa8bf8658c787aae030a6ff9b27b3d743ee5f11e217b3e"
+  }
+}

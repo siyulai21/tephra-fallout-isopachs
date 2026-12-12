@@ -1,0 +1,372 @@
+{
+  "input": "data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv",
+  "input_sha256": "8f4a996ee32fca3b9fbf7804c5f63ddecc0799256e8052d067d6e14590e72535",
+  "presentation": {
+    "title": "Somma\u2013Vesuvius, Pollena eruption",
+    "age": "5 November 472 CE",
+    "target": "Main fallout sequence and late ash",
+    "age_source": "https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions"
+  },
+  "projection": "+proj=laea +lat_0=40.821 +lon_0=14.426 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    14.426,
+    40.821
+  ],
+  "reported_counts": {
+    "Lower limit": 86,
+    "Measured": 37
+  },
+  "n_rows": 123,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -10.327825610685114,
+    -7.946598047520272,
+    60.99938925925871,
+    35.116605231712725
+  ],
+  "colour_limits_cm": [
+    1.0,
+    380.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "289cdc71f319bbb94c03040c0c331715ae60c684866804285d6982c2fef1c2e7"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -5.329519957714949,
+        -2.1769649581597816,
+        4.022330643698672,
+        11.08258337986506
+      ],
+      "input_rows": [
+        8,
+        13,
+        15,
+        32,
+        38,
+        66,
+        91,
+        95,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        121
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -5.809405222368341,
+        11.215580568186382,
+        4.022330643698672,
+        17.87092324302779
+      ],
+      "input_rows": [
+        18,
+        26,
+        67,
+        69,
+        70,
+        71,
+        72,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        4.623728526206624,
+        5.581109665847062,
+        6.568368945482547,
+        7.260130909070151
+      ],
+      "input_rows": [
+        12,
+        40,
+        90
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        4.704334345737555,
+        9.7928543579915,
+        5.845569783656657,
+        10.9340897959106
+      ],
+      "input_rows": [
+        93
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        4.347876637182802,
+        11.353917206591847,
+        7.080748286067198,
+        12.81344707067367
+      ],
+      "input_rows": [
+        11,
+        37,
+        42,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        94
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        7.080748286067198,
+        4.277168108978572,
+        7.706333528992809,
+        5.4184035468976735
+      ],
+      "input_rows": [
+        14
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        7.080748286067198,
+        8.33739685341187,
+        7.706333528992809,
+        9.47863229133097
+      ],
+      "input_rows": [
+        92
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        7.080748286067198,
+        11.542683751887829,
+        7.624263177043546,
+        12.453998426979116
+      ],
+      "input_rows": [
+        46,
+        52,
+        53,
+        60,
+        61,
+        62,
+        63,
+        64,
+        73,
+        83,
+        85,
+        88,
+        116
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        7.706333528992809,
+        -4.063014121398767,
+        11.14721279941682,
+        11.291404983338346
+      ],
+      "input_rows": [
+        9,
+        10,
+        16,
+        17,
+        28,
+        33,
+        34,
+        35,
+        68,
+        74,
+        82,
+        86,
+        89,
+        97,
+        118,
+        122
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        7.706333528992809,
+        11.331831701471353,
+        9.774208705030452,
+        13.700648804511662
+      ],
+      "input_rows": [
+        19,
+        20,
+        29,
+        30,
+        31,
+        41,
+        55,
+        56,
+        57,
+        58,
+        59,
+        65,
+        84,
+        96,
+        114,
+        115,
+        117,
+        119,
+        120,
+        123,
+        124
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        10.10732559146425,
+        16.07178157333578,
+        11.14721279941682,
+        17.21301701125488
+      ],
+      "input_rows": [
+        5
+      ]
+    },
+    {
+      "file": "detail-12.png",
+      "bounds_km": [
+        11.14721279941682,
+        -4.206347376801357,
+        23.01031648110883,
+        18.81714341225606
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        36,
+        39,
+        54,
+        98,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        54.988560236659374,
+        29.10577620911339,
+        56.12979567457848,
+        30.24701164703249
+      ],
+      "input_rows": [
+        87
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Vesuvius and the Campanian Plain",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -7.5,
+      -5.5,
+      24.0,
+      20.0
+    ],
+    "detail_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "observations": 122
+  },
+  "row_sources": "data/audits/vesuvius-pollena-472/localities.csv",
+  "row_sources_sha256": "a7d394b82ff301501e431b150ae7cb1d32eb2901d5351c95dddeb523d98ec7dc",
+  "reported_input": "data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv",
+  "reported_input_sha256": "0ac8319c9adb39379ac6d9669fc2912f81f50b666bb0a6dc8283a67c0ce93234",
+  "audit": "data/audits/vesuvius-pollena-472/provenance.json",
+  "audit_sha256": "d8a5bab1cc411f17b68f0c4c375cc35a8946b7847908e467ebe47480095f5416",
+  "files_sha256": {
+    "overview.png": "62912117414609883e9844ee66e3f6105bb75e5616557bb21abe96ba6cd6b65c",
+    "detail-01.png": "1950d782e113c5b510bd0536c4817d6146080b28210d0fab57a09506fa90a21c",
+    "detail-02.png": "a4b1391e66896ef3c9add12b63143e94b28ab0feac094b72a78f7e7b9dce4970",
+    "detail-03.png": "21fa41abcd270c72766a67aabb2ab137d35ef43edbb83fed913bbcba3fc6a609",
+    "detail-04.png": "d4291c269c9f785c59521666c57eaede446a82be7ae8e1510a7f5ca0fe44f1b4",
+    "detail-05.png": "7cb7d51045b6ebeb47d29b3ab634f0a1a75bafc077c0d16b2e7792a443ab52c4",
+    "detail-06.png": "35d33f06ae51d3aba67a19d3749cd7480934c2051200edb8e0539bab30d4f14a",
+    "detail-07.png": "f3e7a07a26b91d6fb9755de6477fe277271bad61eae97927782cd5b0d8c72be3",
+    "detail-08.png": "83637d15252d398a5705357e0fdbf951a8ef174f1a51c072c503998380df7568",
+    "detail-09.png": "a8dbefbd30fbd3b3b5130ab2a75d6de6feb952afe0c3819bd93bd6b9803ac58a",
+    "detail-10.png": "6aa5f59a149ef1cfa2eef8902568e1cfd59004ff529f5d26faf67d0e0cc7b011",
+    "detail-11.png": "4f901d0cc3c670229b62fed54a87b92baaeb3cf03aa0aa07d95926c2c5692dae",
+    "detail-12.png": "d435ef2e353638a42c97429dd33ffcbc0df59bed8fe19325178468ebfecc9df2",
+    "detail-13.png": "e6e2a7c8f9ff9fd12677ae6266558c3c25f6b2ec8a4ac9718519dd11f54e6f1b",
+    "near-vent.png": "e1d536ce133b4ce62a9a19e7c7c1a6d67686a7ab4e0a936b9eeae04cbf799cc7",
+    "sites.csv": "73915cdb4e3817cadbc0038c1bcf7b0722ce3faafc93214cbd4cf2323a8c01e4",
+    "README.md": "73f1888e5eb6389ca11cf7f942e70cc3c9f449681441eab89b3e3985e5f256c5"
+  }
+}

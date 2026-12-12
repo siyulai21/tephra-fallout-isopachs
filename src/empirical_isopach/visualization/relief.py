@@ -34,6 +34,21 @@ EUROPEAN_RECEIPT = ASSETS / "european-sources.json"
 TOYA_CAULLE_RECEIPT = ASSETS / "toya-caulle-sources.json"
 JAPAN_RECEIPT = ASSETS / "caldera-sources.json"
 ISOPACH_RECEIPT = ASSETS / "isopach-sources.json"
+ICELAND_RECEIPT = ASSETS / "iceland-sources.json"
+MEXICO_RECEIPT = ASSETS / "mexico-sources.json"
+SURVEY_RECEIPT = ASSETS / "surveys-sources.json"
+SURVEY_REGIONS = {
+    "vesuvius-pollena-472": "vesuvius",
+    "fuji-1707": "fuji",
+    "mount-st-helens-1980": "mount-st-helens",
+    "taupo-232": "taupo",
+    "kikai-akahoya": "kikai",
+    "hudson-1991": "hudson",
+    "mocho-neltume": "mocho",
+    "mocho-pirehueico": "mocho",
+    "mocho-huilo": "mocho",
+    "mocho-enco": "mocho",
+}
 ATLAS_CASE = ContextVar("observation_relief_case", default=None)
 EUROPEAN_CASES = {"laacher-see", "campanian-ignimbrite"}
 
@@ -51,6 +66,21 @@ def toya_caulle_inventory():
 @lru_cache(maxsize=1)
 def caldera_inventory():
     return json.loads(JAPAN_RECEIPT.read_text())
+
+
+@lru_cache(maxsize=1)
+def iceland_inventory():
+    return json.loads(ICELAND_RECEIPT.read_text())
+
+
+@lru_cache(maxsize=1)
+def mexico_inventory():
+    return json.loads(MEXICO_RECEIPT.read_text())
+
+
+@lru_cache(maxsize=1)
+def survey_inventory():
+    return json.loads(SURVEY_RECEIPT.read_text())
 
 
 @lru_cache(maxsize=1)
@@ -81,11 +111,20 @@ def relief_provenance():
         source["regional_assets_sha256"] = sha256(JAPAN_RECEIPT.read_bytes()).hexdigest()
     if ATLAS_CASE.get() in {"toya", "cordon-caulle-2011"}:
         source["regional_assets_sha256"] = sha256(TOYA_CAULLE_RECEIPT.read_bytes()).hexdigest()
+    if ATLAS_CASE.get() == "askja-1875":
+        source["regional_assets_sha256"] = sha256(ICELAND_RECEIPT.read_bytes()).hexdigest()
+    if ATLAS_CASE.get() == "el-chichon-1982":
+        source["regional_assets_sha256"] = sha256(MEXICO_RECEIPT.read_bytes()).hexdigest()
+    if ATLAS_CASE.get() in SURVEY_REGIONS:
+        source["regional_assets_sha256"] = sha256(SURVEY_RECEIPT.read_bytes()).hexdigest()
+        if SURVEY_REGIONS[ATLAS_CASE.get()] == "mocho":
+            source["andes_assets_sha256"] = sha256(TOYA_CAULLE_RECEIPT.read_bytes()).hexdigest()
     return source
 
 
 def verify_assets():
     tiles = inventory()["tiles"] + european_inventory()["tiles"] + isopach_inventory()["tiles"] + caldera_inventory()["tiles"] + toya_caulle_inventory()["tiles"]
+    tiles += survey_inventory()["tiles"] + mexico_inventory()["tiles"] + iceland_inventory()["tiles"]
     hashes = {tile["file"]: tile["sha256"] for tile in tiles}
     for name, expected in hashes.items():
         path = ASSETS / name
@@ -114,6 +153,15 @@ def elevation(lon, lat, valid, span):
     european = [t for t in european_inventory()["tiles"] if t["case"] == slug] if slug in EUROPEAN_CASES else []
     regional = [t for t in caldera_inventory()["tiles"] if t["case"] == slug]
     regional += [t for t in toya_caulle_inventory()["tiles"] if t["case"] == slug]
+    if slug == "askja-1875":
+        regional += iceland_inventory()["tiles"]
+    if slug == "el-chichon-1982":
+        regional += mexico_inventory()["tiles"]
+    region = SURVEY_REGIONS.get(slug)
+    if region:
+        regional += [t for t in survey_inventory()["tiles"] if t["case"] == region]
+        if region == "mocho":
+            regional += [t for t in toya_caulle_inventory()["tiles"] if t["case"] == "cordon-caulle-2011"]
     tiers = ((3, 45), (15, 365), (60, 1450))
     return sample_relief(lon, lat, valid, span, regional + european + inventory()["tiles"], tiers)[0]
 
@@ -163,6 +211,7 @@ def isopach_terrain(lon, lat, mask, x, y):
     """Choose a DEM with pixel spacing appropriate to the whole map frame."""
     tiers = ((1, 25), (3, 90), (15, 650), (60, 2450))
     tiles = isopach_inventory()["tiles"] + european_inventory()["tiles"] + caldera_inventory()["tiles"] + toya_caulle_inventory()["tiles"] + inventory()["tiles"]
+    tiles += survey_inventory()["tiles"] + mexico_inventory()["tiles"] + iceland_inventory()["tiles"]
     z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)), tiles, tiers)
     resolution = tile["arcseconds"] if tile else 120
     source = {1: "Copernicus GLO-30", 3: "Copernicus GLO-90"}.get(resolution, "NOAA ETOPO 2022")

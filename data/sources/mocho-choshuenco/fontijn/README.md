@@ -1,0 +1,19 @@
+# Neltume and Enco field checks
+
+[Station crosswalk](crosswalk.csv) · [Palguín and Chinay section readings](sections.md) · [Source URLs and checksums](upstream.json) · [Replay](../../../../benchmarks/fontijn_airfall.py)
+
+## Chilean Lake District survey
+
+Fontijn et al. (2016), [Synchronisation of sedimentary records using tephra](https://doi.org/10.1016/j.quascirev.2016.02.015), *Quaternary Science Reviews* 137, 234–254. [Article](https://biblio.ugent.be/publication/7144061/file/8518317.pdf) · [S1 outcrop table](1-s2.0-S0277379116300476-mmc1.xlsx) · [S2 original KML archive](1-s2.0-S0277379116300476-mmc2.kmz) · [S3 glass chemistry](1-s2.0-S0277379116300476-mmc3.xlsx) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The crosswalk reconciles all 68 MC4 and 54 MC15 placemarks with [Rawson et al. SD6](../Supplementary_material_Rawson.xlsx). Eight additional S1 entries mention Neltume or Enco. Each unit's volcano icon is inventoried separately. S1 uses positive degrees south and west. Its signs are restored for WGS84. S2 coordinates come from each Point, never the Camera. For CLD005, row 10 of the two S1 entries matches the S2 point. The comparison columns locate the same code or the nearest SD6 position. Proximity alone does not transfer a thickness.
+
+**Neltume MC4.** Of 71 rows, 55 share SD6 codes and ten more have coincident coordinates. The S2 longitude at 130120-06 is 8.56 km from the primary position. Keep SD6 row 63 at 71.952951° W, also used at that section in row 153 and consistent with the [Rawson appendix](../table-a6.csv). CLD013 and CLD014 are respectively 109 m and 6 m from SD6 rows 10 and 14. These possible repeat exposures have no new thickness. CLD158 is distinct from CLD160 by 1.34 km. Sample CLD158A has nine MC4 analyses and no quantitative bed record.
+
+**Enco MC15.** All 52 terrestrial S2 points match SD6 by name or by coordinates. Station 080114-2 at 71.9567° W, 39.873° S is 2.79 m from SD6 row 228. The >150 cm field reading also appears at 080114-02 in Rawson's Appendix A6. The photo of MC18 at the same named station concerns a different horizon. S1 stations CLD008–010 and CLD150–151 describe the Enco sequence or a combination of fall and density-current deposits. None gives a distinct MC15C measurement.
+
+**Lake evidence.** The S3 workbook's first sheet contains 206 MC4 analyses and 49 MC15 analyses. Its repeated sampling positions do not measure bed contacts. Table 2 and S2 agree on the two MC4 cores, Laguna Las Ranas LR0901B and Lago Villarrica VILLAR1. RIN2 in Lago Riñihue records MC15 without a separate MC15C thickness. The Calafquén samples in the Mocho suite belong to MC23. The Puyehue discussion concerns other tephras. Neither lake supplies an MC4 station in S2 or S3. Figure 3 is a schematic correlation diagram. Section 3.2 explicitly excludes lake thicknesses from deposit volumes. Section 4.2 discusses coarse primary ash, possible river influx and sediment redistribution. Las Ranas has a small catchment, but no calibrated local transfer from glass sampling depths to a complete primary thickness. The three cores remain occurrences.
+
+The [Wiemer et al. Villarrica core study](https://doi.org/10.1007/s00531-015-1144-8) required authentication. Fontijn et al. identify the Las Ranas dates as unpublished Abarzúa data. Searches on 12 December 2026 for LR0901B, VILLAR1, Calafquén, Puyehue, MC4 and Neltume turned up no additional site-specific thickness in those cores. The [later Villarrica field study](https://doi.org/10.1007/s00445-026-02043-y) does supply an independent terrestrial section at Palguín. [Contact review and reading cards](sections.md)
+
+Run `python -m benchmarks.fontijn_airfall --verify` to compare the archived tables, profile readings, source hashes and image receipt. Omit `--verify` to rebuild the crosswalk, checks and plates.
