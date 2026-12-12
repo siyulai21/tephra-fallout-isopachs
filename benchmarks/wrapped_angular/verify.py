@@ -112,7 +112,6 @@ def verify_native(record):
     counts = " | ".join(str(report["observations"][field]) for field in count_fields)
     assert f"| {counts} |" in case_page.splitlines()
     assert verified_release(folder, identity)
-    assert identity["protocol"] == report["protocol"] == protocol(DEFAULT_CONTINUATION)
     assert identity["input_sha256"] == report["input_sha256"] == meta["input_sha256"]
     assert identity["engine_sha256"] == report["engine_sha256"]
     assert identity["observation_model"] == report["observation_model"] == OBSERVATION_MODEL
@@ -121,6 +120,10 @@ def verify_native(record):
     cfg = field.regional.continuation
     assert report["fit"]["training_rows"] == data.row_ids.tolist()
     expected = Continuation.from_training(DEFAULT_CONTINUATION, data.xy, field.regional.axis, data.xy)
+    assert identity["protocol"] == report["protocol"] == protocol(expected.mode)
+    assert identity["continuation"] == report["fit"]["continuation"] == expected.mode
+    np.testing.assert_allclose(cfg.support, expected.support, atol=1e-12)
+    np.testing.assert_allclose(report["fit"].get("directional_support", 0.), expected.support, atol=1e-12)
     assert cfg.mode == expected.mode
     np.testing.assert_allclose(cfg.inner_radius_km, expected.inner_radius_km, rtol=1e-8)
     np.testing.assert_allclose(cfg.upwind_variance, expected.upwind_variance, atol=1e-8)
@@ -143,6 +146,11 @@ def verify_native(record):
             assert folds[key]["train"] == train.row_ids.tolist()
             assert folds[key]["test"] == test.row_ids.tolist()
             assert folds[key]["fit"]["training_rows"] == train.row_ids.tolist()
+            prior = Continuation.from_training(DEFAULT_CONTINUATION, train.xy, field.regional.axis)
+            assert folds[key]["fit"]["continuation"] == prior.mode
+            np.testing.assert_allclose(
+                folds[key]["fit"].get("directional_support", 0.), prior.support, atol=1e-12
+            )
             rows = events[(events.design == design) & (events.fold == k)].set_index("row_id")
             assert set(rows.index) == set(test.row_ids)
             np.testing.assert_array_equal(
