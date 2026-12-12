@@ -1,6 +1,6 @@
 {
-  "input": "data/inputs/sakurajima-anei-p2-observations.csv",
-  "input_sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
+  "input": "data/inputs/sakurajima-anei-second-review-fitting.csv",
+  "input_sha256": "0b0a7960ed36f021bcbff911407137af0f9b3654519e306e4996587defaa1f3b",
   "presentation": {
     "title": "Sakurajima An-ei eruption",
     "age": "1779\u20131782 CE",
@@ -13,16 +13,18 @@
     31.577222222222222
   ],
   "reported_counts": {
-    "Measured": 72,
-    "Range": 2
+    "Lower limit": 5,
+    "Measured": 84,
+    "Range": 7,
+    "Upper limit": 1
   },
-  "n_rows": 74,
+  "n_rows": 97,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -60.076588612205875,
-    -66.75920349398852,
-    716.2803053928917,
-    524.7964130469064
+    -62.12439901166083,
+    -68.58743438067441,
+    716.4493906552319,
+    524.9654983092468
   ],
   "colour_limits_cm": [
     0.04,
@@ -54,9 +56,9 @@
       "file": "detail-01.png",
       "bounds_km": [
         -2.2173736783114593,
-        -8.059386764478187,
+        -10.559134184439676,
         11.910517612235282,
-        -0.2574581113966097
+        -0.25745811139667024
       ],
       "input_rows": [
         3,
@@ -74,124 +76,158 @@
         61,
         62,
         64,
-        70
+        70,
+        83,
+        89,
+        90,
+        91,
+        92
       ]
     },
     {
       "file": "detail-02.png",
       "bounds_km": [
-        -0.2872654063187338,
-        -0.14171844776930687,
-        5.956068196821023,
-        5.183098855146943
+        -2.8617857269154157,
+        2.172190327086361,
+        -2.478930440453974,
+        3.320756186470687
       ],
       "input_rows": [
-        5,
-        8,
-        32,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        42,
-        43,
-        44,
-        46,
-        47,
-        48,
-        49
+        84,
+        98
       ]
     },
     {
       "file": "detail-03.png",
       "bounds_km": [
-        3.362218186303319,
-        7.177529728850049,
+        -0.20644421868775414,
+        0.16016501471207967,
+        3.051984002131603,
+        5.539063306668314
+      ],
+      "input_rows": [
+        5,
+        32,
+        36,
+        37,
+        38,
+        43,
+        44,
+        46,
+        47,
+        48,
+        82
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        3.051984002131603,
+        0.021433834503593374,
+        5.792915914548125,
+        4.519747375072353
+      ],
+      "input_rows": [
+        8,
+        34,
+        35,
+        39,
+        42,
+        49,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        3.3444830210089584,
+        7.395922548426231,
         11.910517612235282,
-        15.966542067082614
+        15.984277232376986
       ],
       "input_rows": [
         65
       ]
     },
     {
-      "file": "detail-04.png",
+      "file": "detail-06.png",
       "bounds_km": [
-        11.910517612235282,
-        -9.452355437719296,
-        31.69666993401889,
-        0.26386666817088306
+        11.980183595266151,
+        -4.46754088169034,
+        17.47705623091673,
+        5.436455638267201
       ],
       "input_rows": [
         2,
         14,
-        16,
-        20,
-        26,
-        27,
-        50,
-        51,
-        52,
-        55,
-        56,
-        57,
-        58,
-        59,
-        63
-      ]
-    },
-    {
-      "file": "detail-05.png",
-      "bounds_km": [
-        12.02647343192391,
-        0.26386666817088306,
-        21.43536995980282,
-        8.692359115978633
-      ],
-      "input_rows": [
         15,
+        16,
         17,
         18,
         19,
+        20,
         21,
         22,
         23,
         24,
-        25,
-        30,
-        31,
         33,
         40,
         45,
-        68,
-        69
-      ]
-    },
-    {
-      "file": "detail-06.png",
-      "bounds_km": [
-        31.29676872028063,
-        0.8276164292911523,
-        39.6999120441911,
-        17.406918135447903
-      ],
-      "input_rows": [
-        28,
-        29,
-        41,
-        66,
-        67
+        51,
+        52,
+        56,
+        57,
+        58,
+        59,
+        69,
+        97
       ]
     },
     {
       "file": "detail-07.png",
       "bounds_km": [
+        17.47705623091673,
+        -10.799525551690872,
+        49.320887182170104,
+        21.13496025330079
+      ],
+      "input_rows": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        41,
+        50,
+        55,
+        63,
+        66,
+        67,
+        68,
+        85,
+        86,
+        87,
+        88,
+        93,
+        94,
+        95,
+        96
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
         288.09963640503594,
         160.68355523580908,
         695.1215371442694,
-        503.6376447982842
+        503.63764479828427
       ],
       "input_rows": [
         71,
@@ -218,23 +254,29 @@
       3,
       4,
       5,
-      6
+      6,
+      7
     ],
-    "observations": 69
+    "observations": 92
   },
+  "row_sources": "data/audits/Sakurajima-historical/anei/localities.csv",
+  "row_sources_sha256": "e7284c9b3d44b7a2040c8f7d6cada25d383b53513ab140398cdd020fa087ba60",
+  "reported_input": "data/inputs/sakurajima-anei-second-review-reported.csv",
+  "reported_input_sha256": "5bd525df2539a4a5a1849a9c82b99fdd47d3915b28fa4953e54299e1d3633735",
   "audit": "data/audits/Sakurajima-historical/anei/provenance.json",
-  "audit_sha256": "7e4cee4018e594cb239356e0478a18db2815a69ed2f58e7870cbd97ba5e21bd4",
+  "audit_sha256": "2aaf1e383336a2795203a46841ea262e76d81fef31a0d1bf2f9798a08bab0be9",
   "files_sha256": {
-    "overview.png": "be07f5c461fc499b18477c883a1eb9ecfd86f67053bbd9aadd01f3b4054447c5",
-    "detail-01.png": "a167090c9b25ce11a5583d7faf5d9854c71527a266184b1d24be781c8375fa9b",
-    "detail-02.png": "44e31367a50ba854480f83603cc0a57da49f434d99cfb2c3bafc4a488215d704",
-    "detail-03.png": "6bd4cd7a6f3d09d42c501c46497b69e74a3fc05e845f410ff889f9b63c8dbc09",
-    "detail-04.png": "5fd1c3161329c8ca10bb78879ca340ff80d30913125c4843001e9293162aa96b",
-    "detail-05.png": "cb6a5d02f2a41fc287da9c45666e3493c7b102edfdba0fdd66b02173f9324d5a",
-    "detail-06.png": "03ca8ede7d95785a08bde706ebc9fb26f0887c143ea6ab91239bc0a3b077994c",
-    "detail-07.png": "c8eab0a6ae420c8ba8e26831b8114a0b83999637ad19d015bc5c459d5eadf070",
-    "near-vent.png": "ca3c2960e040fb54da3e9a969942c8c8453027893b43c04b3fe35c4b0e81653b",
-    "sites.csv": "7321214e07327d7a7511c252357b16ef6ed26e90c65d6d9c99a0c0c23c77d284",
-    "README.md": "ec746db948d76752987d4d8eea69e34c282ae26b006345f66b4a0d9a1175751c"
+    "overview.png": "47822da1e780ffff856e098fabcd9ac4e8f1f2ca31f38968ff51133c0b7bc374",
+    "detail-01.png": "8a86ed8c11d1644b05650fae475018764801b4597b3b4853f0a00af08e7647be",
+    "detail-02.png": "0d21b3f8272c8fcbab871a3f803eeccaac4d9fff1de0c038bdeb34ad514a6dc7",
+    "detail-03.png": "44d8c357d4a571ac5af8eb252497d61cfe74cc9be6ee464b7dfa6c5908c586ad",
+    "detail-04.png": "9598cde5ea89e29011a46c7de3b26f82fd6aed51bc19cba39444c3c478cc731c",
+    "detail-05.png": "adf13a6ec969bba296d724600e164b42a23dc480c2db4af8d56fc5f52cd732df",
+    "detail-06.png": "202f43ccacdc460d60a76fb2987bc3dd92bbfdaeee109da9b6f0aad241e53146",
+    "detail-07.png": "5046c52ce214051088d6b5c5329d438cbf3e3c35c8cc3678c7631c20e1005346",
+    "detail-08.png": "f47cdda82e8a108abd368874ea0c81ac3eb1fabd5fec71020faf27a8b21f0b15",
+    "near-vent.png": "a21c99d33625eac75e5ddaf447fdd7d2f8477cafa0261265c6f7c2be3360dee5",
+    "sites.csv": "44eacdbe84775a5bba73d459b72a68f1070cf336b1272d8ab623e945e0e2efb9",
+    "README.md": "3fb2753ba6aecdc9d51ae1bc734df491081f107db887bec51787f3c3e227442b"
   }
 }
