@@ -4,11 +4,15 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 ## Catalogue results
 
-Across **17 eruptions and 2,518 accepted observations**, the mean geographic negative log score is 1.487. Mean coverage of nominal 95% intervals is 90.9%. Each eruption receives equal weight. The original packet scores count fitted minima as point events. 16 of 17 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+Across **17 eruptions and 2,518 accepted observations**, the mean geographic negative log score is 1.488. Mean coverage of nominal 95% intervals is 90.9%. Each eruption receives equal weight. The original packet scores count fitted minima as point events. 17 of 17 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
 
 Geographic holdouts test prediction away from the training sites. The field-evidence table also scores measured beds separately and evaluates reported minima as one-sided evidence. [Validation by field evidence](field-validation.csv) · [Scoring rules](../docs/methods/reported-minimum-fitting.md#holdout-reporting-by-field-evidence)
 
 The isopach atlas gives the count of records inside the outer contour and identifies cases where the 1 cm floor encloses fewer than 90%. Thickness–area extrapolations can assign substantial volume beyond the observed range. In the published synthetic tests, the conditional intervals contain 9 of 14 known volumes. [Map conventions](../docs/OUTPUTS.md) · [Volume calculation](../docs/methods/wrapped-volume.md) · [Known-volume tests](wrapped-angular-covariance/known-volume.csv)
+
+## Proximal direction
+
+The [matched comparison on 17 eruptions](wrapped-angular-covariance/local-direction/README.md) shows where a dense inner survey resolves a local direction. It includes the 12–14 cm Pinatubo contours, the Minoan inner sector tests, the 23 new An-ei localities and the checks on the distal volume tail.
 
 ## Field evidence and sensitivity
 
