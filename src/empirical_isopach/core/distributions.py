@@ -90,6 +90,20 @@ class Marginals(LogMixture):
             pdf = self.weights @ (np.exp(-0.5 * u * u) / sd) / np.sqrt(2 * np.pi)
             proposal = x - residual / np.maximum(pdf, 1e-14)
             x = np.where((proposal >= lo) & (proposal <= hi), proposal, (lo + hi) / 2)
+        else:
+            # In a separated mixture Newton steps can alternate between the
+            # same bracket endpoints. Never return a stalled iterate as a
+            # quantile. Bisect just the unresolved locations independently.
+            pending = np.abs(self.cdf(x) - probability) >= 2e-12
+            if pending.any():
+                left, right = lo[pending], hi[pending]
+                mu, sigma = self.means[:, pending], sd[:, pending]
+                for _ in range(60):
+                    mid = (left + right) / 2
+                    below = self.weights @ ndtr((mid - mu) / sigma) < probability
+                    left = np.where(below, mid, left)
+                    right = np.where(below, right, mid)
+                x[pending] = (left + right) / 2
         return x
 
 
