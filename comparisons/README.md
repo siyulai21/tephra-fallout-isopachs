@@ -20,6 +20,10 @@ The isopach atlas gives the count of records inside the outer contour and identi
 | Campanian Ignimbrite | How Mediterranean core correlations, eastern field evidence and weaker site bounds affect the 220-observation fit. [Occurrence review](wrapped-angular-covariance/campanian-occurrences/README.md) |
 | Minoan | The influence of the near-vent survey, disputed marine readings and site-specific bounds. [Field-interpretation study](wrapped-angular-covariance/minoan-occurrences/README.md) |
 
+### Method under review
+
+The [source-gradient comparison](wrapped-angular-covariance/source-gradient/README.md) tests a local slope with and without extra bed variability. It includes [matched three-scale maps](wrapped-angular-covariance/source-gradient/README.md#three-scale-atlas), geographic predictions, omission tests and the four volume calculations. The catalogue continues to use the released all-bearing fit.
+
 ### Earlier Campanian editions
 
 The 201-observation Black Sea study tests the BSC_721 bed and the ceiling at 24-GC3. The 200-observation northern-flank study varies six archive bounds. An earlier Adriatic study tests a central core, and the transport study compares two continuations across thirteen surveys. Each study retains its matched inputs and predictions. [Black Sea](wrapped-angular-covariance/campanian-black-sea/README.md) · [Northern bounds](wrapped-angular-covariance/campanian-northern-bounds/README.md) · [Adriatic constraint](wrapped-angular-covariance/campanian-northern-evidence/README.md) · [Transport comparison](wrapped-angular-covariance/campanian-flank/README.md)

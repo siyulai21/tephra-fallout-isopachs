@@ -1,5 +1,7 @@
 # Reproduce and publish wrapped results
 
+For the optional local gradient, see the [paired review and reproduction commands](../../comparisons/wrapped-angular-covariance/source-gradient/README.md#reproduction). Its trial packets belong in a separate scratch directory. The existing catalogue checks continue to use the released fit.
+
 ```sh
 python -m benchmarks.wrapped_angular.verify
 python -m benchmarks.wrapped_angular.verify --case b-tm
