@@ -11,10 +11,10 @@ from src.empirical_isopach.core.catalog import datasets
 
 SURVEYS = {
     # Reviewed, measurements, minima, intervals, ceilings, located archive probes
-    "askja-1875": (136, 133, 1, 0, 0, 2),
+    "askja-1875": (153, 134, 1, 1, 0, 2),
     "el-chichon-1982": (69, 63, 0, 0, 0, 6),
     "fuji-1707": (96, 69, 0, 0, 0, 27),
-    "hudson-1991": (255, 121, 0, 0, 0, 52),
+    "hudson-1991": (289, 122, 0, 0, 0, 79),
     "kikai-akahoya": (372, 159, 18, 10, 0, 184),
     "mocho-enco": (63, 41, 1, 0, 0, 18),
     "mocho-huilo": (49, 35, 0, 1, 1, 12),
@@ -92,3 +92,31 @@ def test_field_correlations_limits_and_units():
     assert sites["MC4-CT1"]["kind"] == "lower_limit"
     assert sites["MC5-CT13"]["value_cm"] == "10.2"
     assert not sites["MC9-CT17"]["kind"] and not sites["MC15-CT53"]["kind"]
+
+
+def test_askja_rim_sections_and_atlas_credits():
+    from benchmarks.principal_input_sources import provenance_reader
+
+    rows = read_csv(ROOT / "data/inputs/askja-1875-sparks-layer-d-reported.csv")
+    entries = {r["EvidenceID"]: r for r in rows}
+    _, lookup = provenance_reader("askja-1875")
+    x1, meara = entries["ASK-X1"], entries["ASK-0761"]
+    assert (x1["Kind"], x1["Lower_cm"], x1["Upper_cm"]) == ("interval", "179", "200")
+    assert (meara["Kind"], meara["Thickness"]) == ("measurement", "290")
+    for row, author in ((x1, "Carey"), (meara, "Meara"), (entries["ASK-D-011"], "Sparks")):
+        assert -16.74 < float(row["Lon"]) < -16.69 and 65.03 < float(row["Lat"]) < 65.06
+        assert author in lookup(row, rows.index(row)+2)[2]
+
+
+def test_hudson_pooled_range_and_late_non_recovery_are_not_fit_events():
+    entries = {r["id"]: r for r in read_csv(ROOT / "data/audits/hudson-1991/localities.csv")}
+    marks = [entries[f"H91-S{i:02d}"] for i in range(1, 23)]
+    assert {r["id"] for r in marks if r["reading"] == "unclear_thickness"} == {
+        "H91-S01", "H91-S07", "H91-S11"}
+    assert all(r["longitude"] and r["latitude"] and not r["kind"] and not r["source_value_cm"]
+               for r in marks)
+    assert entries["H91-G01"]["source_value_cm"] == "2.2–6"
+    assert entries["H91-LA91"]["value_cm"] == "8"
+    assert entries["H91-LA20"]["accepted_id"] == "H91-LA91"
+    for code in ("G01", "LA20", "R01", "R02", "CV2", "CV3", "FR1", "FR2", "FR3", "FR4"):
+        assert not entries["H91-"+code]["kind"]

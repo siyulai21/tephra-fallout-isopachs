@@ -144,11 +144,21 @@ def panel(ax, field, data, meta, bounds, levels, palette, outer_cm, inner_cm, *,
     return handles, view
 
 
+def intermediate_half_width(near_half, full):
+    """Keep a vent-centred middle view between the two published map scales."""
+    far_half = max(abs(full))
+    span = max(full[2:] - full[:2])
+    # An off-centre vent can make the longest vent-to-edge distance too large
+    # for the geometric mean. In that case interpolate the two panel widths.
+    if 2 * np.sqrt(near_half * far_half) >= span:
+        far_half = span / 2
+    return np.sqrt(near_half * far_half)
+
+
 def plate(path, field, data, meta, name, receipt):
     full = np.asarray(receipt["full_bounds_km"])
     near = np.asarray(receipt["near_bounds_km"])
-    far_half = max(abs(full))
-    mid_half = np.sqrt(near[2] * far_half)
+    mid_half = intermediate_half_width(near[2], full)
     mid = np.array([-mid_half, -mid_half, mid_half, mid_half])
     levels = np.asarray(receipt["levels_cm"])
     palette = colours(len(levels))

@@ -54,8 +54,16 @@ def review(slug):
     if slug == "askja-1875":
         positions = {r["id"]: ("position", r["scale_lon"], r["scale_lat"])
                      for r in records if r["panel"] == "regional"}
-        return 1, ["ASK-D-017", "ASK-D-026", "ASK-D-069", "ASK-D-093"], {
-            "without-proximal-inset": ([r["id"] for r in records if int(r["id"][-3:]) <= 25], {}),
+        sections = ("ASK-X1", "ASK-0761")
+        alternative = {r["id"]: ("position", r["scale_lon"], r["scale_lat"])
+                       for r in records if r["id"] in sections}
+        return 1, ["ASK-D-017", "ASK-D-026", "ASK-D-069", *sections, "ASK-D-093"], {
+            "without-new-sections": (list(sections), {}),
+            "without-X1": (["ASK-X1"], {}),
+            "without-0761": (["ASK-0761"], {}),
+            "without-nearby-Sparks": (["ASK-D-011", "ASK-D-016"], {}),
+            "alternate-rim-registration": ([], alternative),
+            "without-proximal-inset": ([r["id"] for r in records if r["panel"] == "proximal"], {}),
             "without-distal-2mm": (["ASK-D-069", "ASK-D-070"], {}),
             "without-coastal-sites": (["ASK-D-080", "ASK-D-093", "ASK-D-111"], {}),
             "without-216cm-minimum": (["ASK-D-008"], {}),
@@ -100,7 +108,9 @@ def review(slug):
     if slug == "hudson-1991":
         alternate = read_csv(ROOT / "data/audits" / slug / "map-alternative.csv")
         positions = {r["id"]: ("position", r["Lon"], r["Lat"]) for r in alternate}
-        return 1, ["H91-K27", "H91-B09", "H91-LJe14B-E1", "H91-N02"], {
+        return 1, ["H91-K27", "H91-B09", "H91-LJe14B-E1", "H91-LA91", "H91-N02"], {
+            "without-los-antiguos": (["H91-LA91"], {}),
+            "los-antiguos-village-report": ([], {"H91-LA91": ("measurement", 20, "")}),
             "without-lake-cores": (group("H91-C-", "H91-LJe14B-E1"), {}),
             "without-2020-survey": (group("H91-C-", "H91-T-"), {}),
             "without-map": (group("H91-B"), {}),

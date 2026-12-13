@@ -6,6 +6,14 @@ import numpy as np
 
 from src.empirical_isopach.visualization.contour_limits import inner_contour, outer_contour
 from src.empirical_isopach.visualization.deposit_field import PolarField
+from src.empirical_isopach.visualization.deposit_maps import intermediate_half_width
+
+
+def test_off_centre_full_frame_keeps_three_distinct_scales():
+    full = np.array([-47.9, -90.4, 110.1, 39.4])
+    mid = intermediate_half_width(60, full)
+    assert 120 < 2 * mid < 158
+    assert intermediate_half_width(10, full) == np.sqrt(10 * 110.1)
 
 
 def observations(xy):

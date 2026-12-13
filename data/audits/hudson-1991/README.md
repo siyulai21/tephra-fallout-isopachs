@@ -2,11 +2,11 @@
 
 [Source inventory](../../sources/hudson-1991/README.md) · [Locality ledger](localities.csv) · [Figure readings](figures/README.md) · [Reported observations](../../inputs/hudson-1991-phase-ii-reported.csv) · [Fitting input](../../inputs/hudson-1991-phase-ii-fitting.csv) · [Checksums](provenance.json)
 
-This reconstruction uses **121 measured thicknesses at distinct locations**. It covers the southeast Plinian fall, phase II of the August eruption. The [Smithsonian event history](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions) assigns VEI 5 to the event beginning 12 August and VEI 3 to 8 August. BGVN 16(7–9), [Naranjo et al.](https://bibliotecadigital.ciren.cl/handle/20.500.13082/15896) and [Kratzmann et al.](https://doi.org/10.1016/j.jvolgeores.2009.11.021) describe the principal phase through 15 August. The separate northeasterly basaltic fall, later activity, lava, lahars and known redistributed material are outside this target. The registered origin at 72.97° W, 45.90° S is the volcano reference used by Kratzmann et al. and GVP. Vent migration within the caldera remains unresolved.
+This reconstruction uses **122 measured thicknesses at distinct locations**. It covers the southeast Plinian fall, phase II of the August eruption. The [Smithsonian event history](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions) assigns VEI 5 to the event beginning 12 August and VEI 3 to 8 August. BGVN 16(7–9), [Naranjo et al.](https://bibliotecadigital.ciren.cl/handle/20.500.13082/15896) and [Kratzmann et al.](https://doi.org/10.1016/j.jvolgeores.2009.11.021) describe the principal phase through 15 August. The separate northeasterly basaltic fall, later activity, lava, lahars and known redistributed material are outside this target. The registered origin at 72.97° W, 45.90° S is the volcano reference used by Kratzmann et al. and GVP. Vent migration within the caldera remains unresolved.
 
-**The main limitation is geographic coverage.** Measured beds span 0.5–84 cm and 35.8–153.8 km at bearings 111–169°. Of these, 96 lie in two clusters only 1.3 and 1.7 km across. The other 25 sites constrain much of the regional pattern. No fitted observation samples the ice-covered inner 35 km or the reported secondary maximum in Argentina around 500 km. Long-range contours, other bearings, the central maximum and integrated volumes rely on extrapolation. [Sector and distance counts](coverage.csv) distinguish the 52 [unfitted probes](archive-sites.json) from the measurements.
+**The main limitation is geographic coverage.** Measured beds span 0.5–84 cm and 35.8–153.8 km at bearings 111–169°. Of these, 96 lie in two clusters only 1.3 and 1.7 km across. The other 26 sites constrain much of the regional pattern. No fitted observation samples the ice-covered inner 35 km or the reported secondary maximum in Argentina around 500 km. Long-range contours, other bearings, the central maximum and integrated volumes rely on extrapolation. [Sector and distance counts](coverage.csv) distinguish the 79 [unfitted probes](archive-sites.json) from the measurements.
 
-The [probe comparisons](probe-support.csv) give each unfitted location's bearing and range and identify its nearest fitted neighbour, both overall and outside its own campaign. The two 2020 field tables count as one campaign. Distances to town proxies remain approximate. [Threshold support](outer-evidence.csv) stops at 124.1 km for a measured bed of at least 1 cm, 120.8 km at 8 cm and 39.1 km at 64 cm. Conversely the Commission traced fall to Puerto Deseado at about 577 km and Puerto San Julián at 546 km. Those reports provide no numerical thickness. The more distant dust report at Río Gallegos remains ambiguous.
+The [probe comparisons](probe-support.csv) give each unfitted location's bearing and range and identify its nearest fitted neighbour, both overall and outside its own campaign. The two 2020 field tables count as one campaign. Distances to town proxies remain approximate. [Threshold support](outer-evidence.csv) stops at 126.0 km for both the 1 and 8 cm thresholds at Los Antiguos and 39.1 km at 64 cm. Conversely the Commission traced fall to Puerto Deseado at about 577 km and Puerto San Julián at 546 km. Those reports provide no numerical thickness. The more distant dust report at Río Gallegos remains ambiguous.
 
 ## What went into the fit
 
@@ -20,9 +20,18 @@ The [probe comparisons](probe-support.csv) give each unfitted location's bearing
 | Lake Jeinimeni core | 2 | 1 | 0 | E2 is the 1971 eruption |
 | Craig farm and Wilson roof interviews | 34 | 0 | 0 | No unique position for a farm or building |
 | Other contemporary reports | 16 | 0 | 3 | Six linked earlier or summary readings, one redeposit and six regional accounts |
-| **Total** | **255** | **121** | **52** | **82 additional records** |
+| Argentine preservation survey, Fig. 8 and shared range | 23 | 0 | 22 | Three beds share a preserved range, no per-pit values |
+| Los Antiguos village | 2 | 1 | 0 | Prefer the stratigraphic report and test the alternative |
+| Argentine soil samples | 2 | 0 | 1 | CV2 linked to the same settlement |
+| Santa Cruz rock shelters | 4 | 0 | 4 | Interior spans retained |
+| Additional regional reports | 3 | 0 | 0 | No unique field position |
+| **Total** | **289** | **122** | **79** | **88 additional records** |
 
 The register retains native units and literals in the [source files](../../sources/hudson-1991/README.md). Decimal degrees refer to WGS84 for reconstruction. No transformation is inferred for tabular DMS or GPS sources lacking a named datum. DMS is converted with the west or south sign applied to the whole angle. Extra decimals preserve joins. They imply no gain in accuracy.
+
+### Argentine field records
+
+The [Argentine review](argentina/README.md) recovers a nine-layer, 8 cm section at Los Antiguos. The [22 mapped stops](argentina/readings.md) include three preserved beds east of the town. The 2.2–6 cm range belongs to this group. Their separate thicknesses, original preservation and the Atlantic station logs remain open. [Regional reports, samples and shelters](../../sources/hudson-1991/Argentina-records.csv) preserve the field constraints independently of the fit.
 
 ### August 1991 reports
 
@@ -61,7 +70,7 @@ The same reader checked the numbered marks and fresh original-pixel crops on 12 
 
 ## Search record and replay
 
-See [searches and open leads](SEARCH.md) for the additional sources checked on 12 December 2026. The [builder](../../../benchmarks/hudson_airfall.py) joins the original station IDs and regenerates the ledger, observation tables, sampling crosswalk, coverage, archive, controls and checksums. The [visual receipt](figures/checksums.json) checks the numbered plates, all 17 reading cards and their index. The two observation tables have identical hashes because all accepted rows are measurements.
+See [searches and open leads](SEARCH.md) for the additional sources checked on 12–13 December 2026. The [builder](../../../benchmarks/hudson_airfall.py) joins the original station IDs and regenerates the ledger, observation tables, sampling crosswalk, coverage, archive, controls and checksums. The [visual receipt](figures/checksums.json) checks the numbered plates, all 17 reading cards and their index. The two observation tables have identical hashes because all accepted rows are measurements.
 
 ```sh
 python -m benchmarks.hudson_airfall --figures
@@ -70,6 +79,6 @@ python -m benchmarks.hudson_airfall --verify
 
 ## Influence of the evidence
 
-Seven Banks and Iven measurements have unusually high influence. Omitting them raises the median integral from 3.678 to 7.473 km³, whereas changing registration to the town controls gives 3.688 km³. Omitting the 2020 survey yields 5.123 km³, and omitting all lake cores yields 2.910 km³. Those groups overlap. The original field readings remain in the fit. The regional survey is concentrated in one quadrant, so holding out that entire quadrant would leave no training sample.
+The seven Banks and Iven measurements remain influential. Omitting them raises the median integral from 3.796 to 6.268 km³. Using the alternative registration gives 3.819 km³. Omitting the 2020 survey gives 5.086 km³ and omitting the lake cores gives 2.968 km³. Those groups overlap. The new Los Antiguos tests separately omit the section and substitute the village estimate. The regional survey is concentrated in one quadrant, so holding out that entire quadrant would leave no training sample.
 
 The [sensitivity results](wrapped-sensitivity.csv) include point predictions, sampled contour reach and independent whole-Earth quadrature. The [case page](../../../eruptions/hudson-1991/README.md) uses the map grid integral for the principal volume. Verify the scenario inputs with `python -m benchmarks.wrapped_angular.survey_sensitivity hudson-1991 --verify`.

@@ -1,4 +1,4 @@
-# Sites without a measured fallout thickness
+# Extracting thickness constraints from tephra occurrences
 
 A blank thickness cell often points to a measurement elsewhere. Two contacts in a field log can give a bed thickness. A shard profile and a reference bed can yield an upper limit. Patches in a sampled interval can establish where ash occurred and how much sediment was examined. For each locality, recover the strongest statement the field evidence supports about **original local bulk fallout thickness**, and preserve whatever else the investigators established. A defensible measurement, range, minimum or ceiling belongs in the principal dataset, even when broad or conditional. [Site evidence worksheet](../../templates/SITE_EVIDENCE.md)
 

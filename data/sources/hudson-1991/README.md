@@ -43,3 +43,7 @@ pdftoppm -f 23 -l 23 -scale-to 1700 -singlefile -png chilee35NARANJOETAL1993-Bol
 ```
 
 The Naranjo table check is the unrotated crop of `pt23.png` from (50, 205) up to (1060, 710), with the right and bottom edges excluded. The image of the page number confirms 22 where the OCR reads 21.
+
+## Argentine observations
+
+[Streeter, Cutler and Lawson, 11 March 2020, p. 12](https://presentations.copernicus.org/EGU21/EGU21-209_presentation.pdf#page=12) supplies [Fig. 8](Streeter-2020-F8.jpg). The source PDF SHA-256 is `5676b68e0515867713bfe2546339b3c9d8c0e3aae5afadb166078308fa96a95c`. Use `pdfimages -j -f 12 -l 12 report.pdf field` to recover object 87, a 1378 × 628 JPEG. [Symbols](Streeter-2020-F8.csv) · [Controls](Argentina-controls.csv) · [Additional field reports](Argentina-records.csv) · [Original citations, decisions and visual checks](../../audits/hudson-1991/argentina/README.md). The [replay receipt](../../audits/hudson-1991/provenance.json) includes the additional files.

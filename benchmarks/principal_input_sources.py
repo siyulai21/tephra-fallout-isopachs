@@ -8,7 +8,7 @@ AUDITS = ROOT / "data/audits"
 # These are the row-level ledgers for the registered editions. Source IDs already in
 # the fitting table take precedence. The two older manifests expose their CSV row.
 SURVEY_LABELS = {
-    "askja-1875": "Sparks et al. (1981), Fig. 10a",
+    "askja-1875": "",
     "el-chichon-1982": "Carey and Sigurdsson (1986)",
     "vesuvius-pollena-472": "Di Vito et al. (2024)",
     "fuji-1707": "Miyaji et al. (2011)",
@@ -104,6 +104,10 @@ def provenance_reader(slug):
             check_position(raw, row, "latitude", "longitude")
             source = row["reference"]
             label = SURVEY_LABELS[slug] or source.split(", ")[0]
+            if identity.startswith("ASK-D-"):
+                label = "Sparks et al. (1981), Fig. 10a"
+            if identity == "ASK-0761":
+                label = "Meara (2011), Fig. 5.15"
             if identity == "HO-A-072":
                 label = "Miyaji (2011) / Magill (2015)"
             if identity == "KA-MIY88":
