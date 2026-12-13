@@ -1,6 +1,18 @@
 # Site evidence worksheet
 
-Copy one record per physical site and eruption horizon into the case audit, or use equivalent columns in the existing ledger. An agent can complete it from the supplied sources and the literature. A contributor can supply a site name or citation and leave the remaining fields open. [Review protocol](../docs/methods/sites-without-measured-thickness.md)
+Use the existing case ledger or equivalent notes. A contributor can supply a site name or citation. The person auditing the eruption follows the leads and records the strongest conclusion for each site. [Site interpretation protocol](../docs/methods/sites-without-measured-thickness.md)
+
+## Once per eruption or re-audit
+
+| Search coverage | What to record |
+|---|---|
+| Region, archive and route | Geographic sector or basin, type of record, source or catalogue, date and representative queries in the original language. Include eruption-led and place- or station-led searches. |
+| Findings and follow-up | Primary reports and site IDs discovered, aliases, duplicates or exclusions with their ledger IDs, and promising leads from neighbouring stations or citations. Record previously missing sites and changes to existing ones separately. |
+| Remaining gaps | Last search using newly discovered names, sectors and archive types still weakly covered, inaccessible sources and the specific field they could resolve. A search with no leads belongs here. |
+
+Reconcile source rows with unique physical sites and fitted observations. Link the ledger to the search notes so a later reviewer can pursue a gap or recognize a repeated report. [Discovery and stopping guidance](../docs/NEW_ERUPTION.md#search-beyond-the-submitted-table)
+
+## Once per physical site and target horizon
 
 | Record | Details to enter |
 |---|---|
@@ -9,9 +21,9 @@ Copy one record per physical site and eruption horizon into the case audit, or u
 | Position and geometry | Coordinates, what they locate, datum, precision and source. For expedition holes, give the operator’s hole-specific pair and the independent survey or offset check. For a correction, give the previous position, displacement and reason on the same evidence ID. Distance and bearing from vent, affected contour levels or sectors, nearby independent measurements and their IDs. Record the evidence for low influence if that is the basis for omission. |
 | Sources inspected | Primary paper, supplement or log, version/hash if available, page/figure/table and depth. For an unresolved lead, record the additional sources or searches tried, the access limitation and what would resolve it. |
 | Actual observation | What the investigators found or explicitly looked for, host material, recovery, disturbance, samples and controls. For cores, identify each bed contact and analytical sample by hole, section and depth scale where reported. Keep original values and codes, units, detection method, grain sizes and window. |
-| Calculation | Target of the bound, formula, measured and digitized inputs, calibration, density and retention assumptions as applicable. Link extracted data or arithmetic that reproduces the limit. Record both endpoints independently, outward rounding and uncertainty. |
+| Calculation | Record the recovered quantity even when conversion is incomplete. Give its units, the direct reading or arithmetic, separate evidence for each endpoint on original fallout, calibration, retention or density assumptions, uncertainty and outward rounding. Link the source bins, contact picks or local reference used. |
 | Decision | Principal point, two-sided interval or one-sided limit (reported or interpreted), duplicate with accepted ID, sensitivity only, occurrence or component check, unresolved, or low-influence omission. Record why, any remaining missing quantity, and the accepted CSV row/ID if fitted. Leave unknown endpoints empty. |
 | Dependence | Other names for the same core, overlapping samples, shared calibration, competing sources and sites to omit or vary together. |
 | Result and history | Link principal, omission, weaker-response or geographic holdout results as applicable. Record changes in local contour reach/area and volume, footprint used, numerical warnings and the preceding decision for a recalculation. |
 
-For a calculated limit, a reader should be able to start with the cited observation, recover the unrounded endpoint in cm and locate the single likelihood row. For an omitted site, a reader should be able to identify the physical quantity still missing or the documented evidence for low geometric influence.
+For a fitted bound, a reader should be able to recover each unrounded endpoint in cm from the cited record and find the single likelihood row. For an unfitted occurrence, record the strongest observation that survives, where it applies, and the specific information a future reviewer could use to establish original thickness. If a shorter review was justified by low geometric influence, give the local comparison and affected contour levels.
