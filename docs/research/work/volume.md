@@ -1,6 +1,6 @@
 # Does an independent volume prior suppress real broad deposits as well as impossible extremes?
 
-Reviewed 2026-12-14 UTC at `fd4284df04141592c7265fb8e98e38ece2470ab7`.
+Reviewed 2026-12-14 UTC at `3030e914503f2390e39cbe04b4ad8d46ce2fbe51`.
 
 ## Evidence
 
@@ -14,11 +14,13 @@ In a [paired synthetic comparison](../../../comparisons/wrapped-angular-covarian
 
 In [196,608 new paired surveys](../../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/README.md) the 2 mm limit raised the eight-ring miss rate by 6.27–7.18 points for that broad truth and prior. It remained below one third on each layout. Adding the last 24 sites cut the error by 34.89–41.33 points under the limit. A modelled non-detection at a known location is usable information. The reported sites do not represent a database restricted to positive findings.
 
+[Detection and measured depth](../../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/README.md) separate the same two exposed fields in different ways. At fixed scale the outer 24 sites provide 96.8–98.3% of expected reported information. Detection alone accounts for 53–66% on those rings. If the competing field can adjust its scale, only one layout retains that majority outside. A common scale must fit the inner stations too. Detection alone then provides 22–29% across the full design. Expected log likelihood ratios answer a different question from the previous error rates.
+
 ## Next test
 
-Determine how much discrimination comes from knowing which stations detected ash and how much comes from their exact readings.
+Determine what is lost when searched sites without detected ash are missing from the record.
 
-Start with the two possible fields at known amplitude. Split expected log evidence by the chain rule into the binary detection indicator and the conditional thickness above the limit. Resolve both truth directions, each ring and each layout. Verify the result by direct integration with the exact Gaussian likelihood, including the probability mass at a non-detection. Register the comparison before calculating entries. Treat vanished stations or unknown survey effort as a separate sampling model. Larger prior-weighted fits can test whether shape discrimination survives integrating over amplitude.
+Separate a verified sampling frame, incomplete retention of non-detections and a catalogue conditioned on detected sites. Fix a reporting model, selection mechanism and checks before computing. A row absent from an unverified frame cannot supply an upper bound. Ask whether the ordering of survey designs survives optimizing one rival amplitude. Use the known 576 means as development data. Seek field notes that explicitly record both visits and non-detections.
 
 ## Decision
 
@@ -26,4 +28,4 @@ If similarly supported fields get very different posterior weights, quantify how
 
 ## Recovery
 
-Follow the [short replay](../../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/REPLAY.md) for the 192 reporting batches, including the independent quadrature sample. Run `python -IS benchmarks/wrapped_angular/volume_diffuse_figure.py` for the 216 paired contrasts. Run `python -IS benchmarks/wrapped_angular/volume_records.py`. Expect 24 new streams, 27 models and 189 numerical intervals. Two models clear the threshold from above, 24 from below and one remains unresolved. Never extend or pool the fixed studies. For a short analytical alternative, run `python -IS benchmarks/wrapped_angular/volume_order.py --verify` and examine which changes to the observation process preserve a common likelihood. For a separate spatial check, inspect [the ordered probabilities](../../../comparisons/wrapped-angular-covariance/enco-interpolation/ordering.csv) and the registered disjoint-sector study before repeating a bound.
+Follow the [short replay](../../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/REPLAY.md) for the 192 reporting batches, including the independent quadrature sample. Run `python -IS benchmarks/wrapped_angular/volume_diffuse_figure.py` for the 216 paired contrasts. Run `python -IS benchmarks/wrapped_angular/volume_records.py`. Expect 24 new streams, 27 models and 189 numerical intervals. Two models clear the threshold from above, 24 from below and one remains unresolved. Never extend or pool the fixed studies. For a short analytical alternative, run `python -IS benchmarks/wrapped_angular/volume_order.py --verify` and examine which changes to the observation process preserve a common likelihood. For a separate spatial check, inspect [the ordered probabilities](../../../comparisons/wrapped-angular-covariance/enco-interpolation/ordering.csv) and the registered disjoint-sector study before repeating a bound. For the information calculation use `python -IS benchmarks/wrapped_angular/volume_detection.py` from a checkout with the exact field, receipt and six tables. It should account for 576 station directions and 54 shifts without any scientific packages.

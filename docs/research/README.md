@@ -11,7 +11,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 | Investigation | Why it is here |
 |---|---|
 | [Tambora 1815](work/tambora.md) | The supplied survey mixes qualitative evidence and measured depths. A deep-basin core has substantial leverage. Recover primary records and test a source-based revision. |
-| [Enco and physically possible volumes](work/volume.md) | A prior that reduces impossible volumes can penalize a real broad deposit. Do the distant detections or the measured depths better distinguish the two fields? |
+| [Enco and physically possible volumes](work/volume.md) | The measured depths constrain the scale of a broad deposit. What remains identifiable when a survey omits sites where no ash was detected? |
 | [Reporting limits and transport](work/trials.md) | A one-metre reporting ceiling exposed large volume errors in the completed synthetic trial. Test the observation rule and finish the paired historical comparison on its own inputs. |
 | [Chaitén and Calbuco](work/andes.md) | One coastal report tests a severe prediction failure. Contradictory trace conventions or redistributed ash can alter the inferred reach. |
 | [Incomplete sections](work/exposure.md) | A component, an eroded bed and an instrument limit imply different information. Can paired forecasts distinguish the effects of modelling them differently? |
