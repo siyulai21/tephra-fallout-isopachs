@@ -28,6 +28,8 @@ Read top to bottom for a starting order. First address new evidence that threate
 
 ## Inspect the current edition
 
+A [partial copy](SHORT.md) can support a field cross-check or an independent calculation with only the standard library. Use `--partial` to display missing evidence while reading the handovers in a limited export.
+
 From the root run `python scripts/research_brief.py` for the next action on every topic or `python scripts/research_brief.py --topic tambora` for one complete handover. Add `--changes` to compare the local links in each Evidence section at its recorded revision with committed HEAD. This is a cue to investigate. It cannot detect new studies elsewhere, changed external sources, uncommitted edits or unseen reviews.
 
 Run `python -m benchmarks.research_status --verify` to check current packet identities and file hashes. Add `--json` for exact input and engine digests. The [status command](../../benchmarks/research_status.py) reports integrity errors and scientific warnings separately. It cannot certify geology or recompute a posterior. Check [survey extent](../../comparisons/survey-extent.md), [observations](../../data/inputs/README.md), [case reports](../../eruptions/README.md) and the [full checks](../../benchmarks/README.md). Historical trials use their own frozen rosters.
