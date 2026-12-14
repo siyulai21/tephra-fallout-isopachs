@@ -70,6 +70,8 @@ def test_gaussian_tail_uses_opposite_extremes_for_opposite_margins():
     diff = np.array([-3., -1., 1., 3., 0.])
     prob = tail_floor(diff, np.array([0., .5, .5, 1., 0.]), np.array([3., 3., 2., 2., 0.]))
     np.testing.assert_allclose(prob, [0., ndtr(-2.), ndtr(.5), ndtr(1.5), 0.])
+    ties = tail_floor(np.zeros(2), np.array([0., 1.]), np.array([2., 2.]))
+    np.testing.assert_array_equal(ties, [0., .5])
     for args in [(0, 2, 30), (1, 2, 90), (1, 1, 10), (50, 13000, 10)]:
         with pytest.raises(ValueError):
             Sector(*args)
