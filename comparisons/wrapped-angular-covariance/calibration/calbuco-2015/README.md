@@ -4,6 +4,25 @@
 
 [Source locations, licence and hashes](sources/) · [Field audit](../../../../data/audits/calbuco-2015/README.md) · [Fixed numerical test](qualifiers/PLAN.md) · [Independent source check](../../../../benchmarks/calbuco_thresholds.py)
 
+## Four different samples
+
+| Purpose | Observations and interpretation |
+|---|---|
+| [Archived principal](../../../../data/audits/calbuco-2015/) | 205 numerical stations. Ranges remain ranges. Eight readings entered at face value have single thresholds in the original table. |
+| [Six qualifier comparisons](qualifiers/REPLAY.md) | Hold the survey fixed at 205 to isolate upper and lower bounds, then add two excluded upper bounds for 207. The [independent controls](qualifiers/CONTROLS.md) test the event law and the small change of prior from adding sites. |
+| [Companion workbook](ledger/) | 183 candidate stations after additional judgments on preservation and ambiguous entries. This is one exclusion scenario. It combines several choices and cannot isolate a sign effect. |
+| [Mingari et al. validation](compiler/) | The second software release forms 204 midpoints from its own feeds and exclusions. Its input and purpose differ from all three above. |
+
+For an unsampled site a thickness measurement is usually unknown. Holding coordinates fixed, could changing its thickness change which *other* stations train a predictor? Under the [published selection rule](compiler/PLAN.md) at 50%, the answer is yes for at least **21 of 102** validation stations, even when those stations must remain in validation. This rules out interpreting this selection as based only on location. It gives no estimate of the size or sign of a change in forecast error.
+
+A [second calculation](../../../../benchmarks/calbuco_membership.py) uses the original public station feeds, spherical chord geometry and the two order statistics bracketing the split. It compares all 408 half/double cases and the 22 individual examples including forced station exchanges. From a full checkout run
+
+~~~sh
+python -IS benchmarks/calbuco_membership.py
+~~~
+
+The calculation shares the mathematical selection rule and station bytes. The [full replay](compiler/REPLAY.md) also tests the original greedy procedure, scores near ties and other split sizes. These replays reconstruct the mathematical rule. They do not establish the exact historical ordering of ties or rerun atmospheric forecasts.
+
 ## A reproducible source comparison
 
 [Van Eaton et al. (2016)](https://doi.org/10.1002/2016GL068076) measured the deposit from the two main pulses on 22–23 April. Their Table S3 and the companion locations and grain-size workbook are preserved under [UKRI accession 114389](sources/manifest.json). **Contains data supplied by UKRI.** The [Mingari et al. feed](https://doi.org/10.5281/zenodo.7259531) is available under CC BY 4.0. We inspected Table S3 column D, reported in centimetres. Columns D–F of the companion map worksheet use millimetres as their headings and contain notes with explicit units. Read the note before converting.

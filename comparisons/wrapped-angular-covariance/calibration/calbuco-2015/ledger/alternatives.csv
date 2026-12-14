@@ -1,0 +1,31 @@
+evidence_id,scenario,kind,point_cm,lower_cm,upper_cm,basis
+V-CAL028,inherited_unsigned,interval,,0.1,0.3,feed endpoints with sign lost
+V-CAL028,weak_lower,lower,,0.1,,if the sign implies at least the first value
+V-CAL029,inherited_unsigned,interval,,0.1,0.4,feed endpoints with sign lost
+V-CAL029,weak_lower,lower,,0.1,,if the sign implies at least the first value
+V-CAL030,inherited_unsigned,interval,,0.1,0.5,feed endpoints with sign lost
+V-CAL030,weak_lower,lower,,0.1,,if the sign implies at least the first value
+V-CAL034,principal,interval,,0.5,1,S3 and main F
+V-CAL034,with_extreme,interval,,0.5,2.5,if F parenthesis denotes a comparable maximum
+V-CAL035,principal,interval,,0.5,0.6,S3 and main F
+V-CAL035,with_extreme,interval,,0.5,0.9,if F parenthesis denotes a comparable maximum
+V-CAL052,s3_nominal,measurement,0.1,,,S3 and tentative F
+V-CAL052,inherited_range,interval,,0.1,0.2,feed only
+V-CAL073,nominal,measurement,0.05,,,S3 and location E
+V-CAL073,uncertain_upper,upper,,,0.1,tentative wording in F
+V-CAL074,nominal,measurement,0.05,,,S3 and location E
+V-CAL074,uncertain_upper,upper,,,0.1,tentative wording in F
+V-CAL075,nominal,measurement,0.05,,,S3 and location E
+V-CAL075,uncertain_upper,upper,,,0.1,tentative wording in F
+V-CAL076,nominal,measurement,0.05,,,S3 and location E
+V-CAL076,uncertain_upper,upper,,,0.1,tentative wording in F
+V-CAL077,nominal,measurement,0.05,,,S3 and location E
+V-CAL077,uncertain_upper,upper,,,0.1,tentative wording in F
+V-CAL078,nominal,measurement,0.05,,,S3 and location E
+V-CAL078,uncertain_upper,upper,,,0.1,tentative wording in F
+V-CAL079,nominal,measurement,0.05,,,S3 and location E
+V-CAL079,uncertain_upper,upper,,,0.1,tentative wording in F
+V-CAL093,s3_small,interval,,0.11,0.12,"S3, feed"
+V-CAL093,location_large,interval,,1.1,1.2,"location F and repeated grain F, mm to cm"
+V-CAL112,preserved,interval,,7,8,S3 and location F
+V-CAL112,estimated_original,measurement,10,,,location D and parenthesis in F
