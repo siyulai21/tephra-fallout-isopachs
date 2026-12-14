@@ -97,3 +97,14 @@ python -m benchmarks.wrapped_angular.calibration_footprints \
 The historical footprint check includes the historical volume check. Both studies rebuild the final quantiles from the two archived populations, check the recorded refinement decisions, and recompute the tables. A replay checks saved predictions and numerical decisions. A fresh fit is needed to reproduce the original likelihood or regenerate the spatial integrations. Differences in eigensolvers, floating-point libraries or versions can affect conditional draws in a fresh calculation.
 
 The [prospective summary](../../../benchmarks/wrapped_angular/calibration_summary.py) retains all paired contrasts and separately reports pairs for which both fits passed the numerical requirements. The integral of the pointwise median map remains the primary point estimate. As an exploratory diagnostic, both studies also record absolute log error of the median of the coherent volume draws. The two medians have different targets and need not coincide.
+
+## Conditional simulation precision
+
+Only after the prospective archive and score tables are complete, run the [supplemental check](monte-carlo/PROSPECTIVE.md). It revalidates every receipt before reading scores, retains the registered comparisons, and propagates conditional Monte Carlo limits through them. The [driver](../../../benchmarks/wrapped_angular/calibration_prospective_precision.py) writes to a separate directory.
+
+```sh
+python -m benchmarks.wrapped_angular.calibration_prospective_precision \
+  --release "$work/archive/synthetic" --output "$work/archive/numerical-limits"
+python -m benchmarks.wrapped_angular.calibration_prospective_precision \
+  --release "$work/archive/synthetic" --output "$work/archive/numerical-limits" --verify
+```
