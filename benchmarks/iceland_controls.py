@@ -184,7 +184,10 @@ def ordered(rows):
 
 def length(lonlat, a, b, nominal, role):
     metres = GEOD.inv(*lonlat[a], *lonlat[b])[2]
-    return dict(first=a, second=b, role=role, nominal_m=nominal, observed_m=metres, minus_nominal_m=metres-nominal)
+    # Sub-nanometre platform differences in Geod should not determine
+    # the saved bytes. Calculate the discrepancy before rounding.
+    return dict(first=a, second=b, role=role, nominal_m=nominal,
+                observed_m=round(metres, 3), minus_nominal_m=round(metres-nominal, 3))
 
 
 def coordinate_audit(lonlat):

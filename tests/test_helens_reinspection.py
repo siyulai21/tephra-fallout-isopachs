@@ -161,6 +161,21 @@ def test_ritzville_field_provenance_and_overlap():
         tuple(r[k] for k in ("Lon", "Lat")) for r in read_csv(h.FITTING)}
 
 
+def test_inverse_projection_stencil_cancels_curvature():
+    from benchmarks.helens_ritzville import derivative_stencil
+
+    for step in (4., 16., 64.):
+        delta, weight = derivative_stencil(step)
+        x = delta / delta[-1]
+        # Reproduce an affine derivative in the presence of nonzero
+        # constant, quadratic, cubic and quartic terms.
+        def f(x):
+            return 2. + 0.7*x - 3*x**2 + 0.8*x**3 + 1.2*x**4
+        assert (weight @ (f(x)-f(-x))) * delta[-1] == pytest.approx(.7, abs=2.e-14)
+    with pytest.raises(ValueError, match="spacing"):
+        derivative_stencil(np.nan)
+
+
 def test_registration_stability_across_stencils_and_control_orders():
     from benchmarks import helens_ritzville as r
 

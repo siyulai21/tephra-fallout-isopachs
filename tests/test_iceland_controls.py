@@ -169,6 +169,11 @@ def test_morison_sites_subsamples_and_grid_spacing():
     assert sum(not r["longitude"] for r in sites.values()) == 70
     lengths = {(r["first"], r["second"]): r for r in table("morison-distances")}
     assert len(lengths) == 16
+    for (a, b), row in lengths.items():
+        coords = [(float(sites[i]["longitude"]), float(sites[i]["latitude"])) for i in (a, b)]
+        d = ctrl.GEOD.inv(*coords[0], *coords[1])[2]
+        assert abs(d - float(row["observed_m"])) <= .0005
+        assert abs(d - float(row["nominal_m"]) - float(row["minus_nominal_m"])) <= .0005
     assert float(lengths["FDB00", "FDB04"]["observed_m"]) < 3
     far = [r for r in lengths.values() if float(r["observed_m"]) > 50]
     assert len(far) == 3 and all("FDM04" in (r["first"], r["second"]) for r in far)

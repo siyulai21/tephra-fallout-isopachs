@@ -42,26 +42,45 @@ def errors(beta, controls):
     return residuals
 
 
+def derivative_stencil(step_m):
+    """Least-squares odd cubic on symmetric displacements, in metres.
+
+    Constant and even terms cancel in the paired differences. Regress the
+    differences on d and d^3, scaled to condition the two columns. The
+    coefficient on d is twice the derivative. This avoids amplifying a
+    single last-bit change in one projected longitude or latitude.
+    """
+    if not (np.isfinite(step_m) and step_m > 0):
+        raise ValueError("Invalid derivative spacing")
+    d = step_m * np.arange(1., 13.)
+    design = np.column_stack((d, d * (d / d[-1])**2))
+    return d, np.linalg.pinv(design)[0] / 2
+
+
 def solve(controls, step_m=16.0):
     """Fit the same six affine terms on a metre-scaled Gauss–Newton grid.
 
     A relative numerical derivative in a near-zero translation can ask
     PROJ to resolve micrometres. Instead differentiate the inverse projection
-    at a fixed distance on each axis. Chain rule gives all six columns.
+    on a symmetric metric stencil. Chain rule gives all six columns.
     """
     beta = np.array([0., 82., 0., 0., 0., -85.])
     rows = np.array([[1., x - 1303, y - 822] for r in controls
                      for x, y in [xy(r)] for axis in ("longitude", "latitude") if r[axis]])
     if not len(rows) or not step_m > 0:
         raise ValueError("Missing Fig. 447 controls or invalid stencil")
+    steps, weights = derivative_stencil(step_m)
     for _ in range(8):
         jac = []
         for offset in (0, 3):
             shift = np.zeros_like(beta)
-            shift[offset] = step_m
-            plus = np.asarray(errors(beta + shift, controls))
-            minus = np.asarray(errors(beta - shift, controls))
-            jac.append(rows * ((plus - minus) / (2 * step_m))[:, None])
+            derivative = np.zeros(len(rows))
+            for delta, weight in zip(steps, weights, strict=True):
+                shift[offset] = delta
+                plus = np.asarray(errors(beta + shift, controls))
+                minus = np.asarray(errors(beta - shift, controls))
+                derivative += weight * (plus - minus)
+            jac.append(rows * derivative[:, None])
         correction, _, rank, _ = np.linalg.lstsq(np.hstack(jac), errors(beta, controls), rcond=None)
         if rank != 6:
             raise ArithmeticError("Fig. 447 registration is underdetermined")
