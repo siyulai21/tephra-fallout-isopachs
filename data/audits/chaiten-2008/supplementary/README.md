@@ -33,6 +33,10 @@ The [candidate ledger](candidates.csv) names each position and its reference, in
 
 The comparison table gives the exact input hash of each experiment. The two archived comparison locations appear at the same coordinates as the additional β minima in the direct alternative. They must never be counted as additional observations on top of those minima.
 
+## Field comparison
+
+[Read the results and historical replay instructions](SENSITIVITY.md). These contrasts use the archived 328 observations before Chumildén and Lago Teo. The 330 rows in the β alternative add two inferred components and identify a different survey.
+
 ## Reproduce
 
 From the repository root use the project interpreter. The first command regenerates just the inputs, checks both underlying studies and compares all stored bytes. Omitting `--verify` writes the inputs. [Checksums](SHA256SUMS) cover both CSVs, the candidate ledger and the comparison identities.
@@ -42,13 +46,13 @@ python -m benchmarks.andes_chaiten_supplementary --verify
 python -m pytest -q tests/test_andes_chaiten_supplementary.py
 ```
 
-For a field comparison, use the same implementation and accelerated numerical backend that produced the signed 328-observation packet. Supply its directory, including `artifacts.json` and the fitted posterior. Cached results require matching survey, implementation, scorer and probe positions. The principal row additionally checks the signed packet. The other rows refit all sites, integrate the three pointwise quartiles over Earth and inspect the local quartiles at the same ten positions. Neither maps nor cross-validation folds nor coherent volume draws are regenerated for the alternatives.
+For a field comparison, use the [pinned replay environment](SENSITIVITY.md#reproduce) with the same implementation and accelerated numerical backend that produced the signed 328-observation packet. Supply its directory, including `artifacts.json` and the fitted posterior. Cached results require matching survey, implementation, scorer and probe positions. The principal row additionally checks the signed packet. The other rows refit all sites, integrate the three pointwise quartiles over Earth and inspect the local quartiles at the same ten positions. Neither maps nor cross-validation folds nor coherent volume draws are regenerated for the alternatives.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-python -m benchmarks.andes_chaiten_supplementary --fields \
-  --principal eruptions/chaiten-2008/results/wrapped-angular-covariance \
+python -P -m benchmarks.andes_chaiten_supplementary --fields \
+  --principal comparisons/wrapped-angular-covariance/chaiten-west/before \
   --output results/andes/chaiten-supplementary.csv
-python -m benchmarks.andes_chaiten_supplementary --fields --verify \
+python -P -m benchmarks.andes_chaiten_supplementary --fields --verify \
   --output results/andes/chaiten-supplementary.csv
 ```
