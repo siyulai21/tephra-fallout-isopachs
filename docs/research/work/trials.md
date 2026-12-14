@@ -1,10 +1,12 @@
 # Do revised transport laws generalize to new fields and survey gaps?
 
-Reviewed 2026-12-14 UTC at `ee5e76778a2fe51e9dabe6d964133971a890eab8`.
+Reviewed 2026-12-14 UTC at `c17cf359e13ba87e1d447c71f1b09b47b601cd4f`.
 
 ## Evidence
 
-[Design](../../../comparisons/wrapped-angular-covariance/calibration/DESIGN.md) · [Frozen trials and checkpoint procedure](../../../comparisons/wrapped-angular-covariance/calibration/RUNS.md) · [Offline verified handoff](../../../comparisons/wrapped-angular-covariance/calibration/HANDOFF.md) · [Simulation precision](../../../comparisons/wrapped-angular-covariance/calibration/monte-carlo/PROSPECTIVE.md) · [Fixed transport comparison](../../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) · [Historical packet recovery](../../../comparisons/wrapped-angular-covariance/transport-normalization/RECOVERY.md)
+[Design](../../../comparisons/wrapped-angular-covariance/calibration/DESIGN.md) · [Frozen trials and checkpoint procedure](../../../comparisons/wrapped-angular-covariance/calibration/RUNS.md) · [Offline verified handoff](../../../comparisons/wrapped-angular-covariance/calibration/HANDOFF.md) · [Second score implementation](../../../comparisons/wrapped-angular-covariance/calibration/SCORECHECK.md) · [Simulation precision](../../../comparisons/wrapped-angular-covariance/calibration/monte-carlo/PROSPECTIVE.md) · [Fixed transport comparison](../../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) · [Historical packet recovery](../../../comparisons/wrapped-angular-covariance/transport-normalization/RECOVERY.md)
+
+The [template for a new volume challenge](../../../comparisons/wrapped-angular-covariance/calibration/BLIND.md) requires separate registration. It has no access to sealed outcomes.
 
 Two different experiments use the same candidate engine. The prospective test has 84 synthetic surveys × three requested modes. The paired real-data study has 29 historical reference packets plus 58 alternatives. Current case revisions, including Mount St Helens with 206 instead of 180 observations, do not replace any historical input.
 
