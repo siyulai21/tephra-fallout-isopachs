@@ -1,0 +1,40 @@
+# Research priorities and recovery
+
+The catalogue estimates the bulk volume and distribution of particular fallout units. A stable integral can still depend on the wrong phase, a misidentified site or an implausible prediction in an unsampled sector. Start with the question most likely to change the scientific interpretation.
+
+## Recover the current state
+
+Check the branch and uncommitted work with `git status --short --branch`. Read [the project instructions](../../AGENTS.md), open reviews and the latest case audit before taking over a task. From a clean checkout on CPython 3.12, the reference environment and initial checks are
+
+```sh
+python -m pip install -c requirements-tested.txt '.[test]'
+python -m benchmarks.research_status
+python -m benchmarks.verify_sources --list
+```
+
+The [status command](../../benchmarks/research_status.py) connects the registry to field and map receipts. Use `--json` for exact engine and input digests and `--verify` to hash the listed artifacts. An inconsistent packet is a repair task. An intact packet may still have scientific warnings. Preserve these in the case and report them even if the reproducibility checks pass. The status command does not recompute the model or certify the evidence. Run the [full checks](../../benchmarks/README.md) before release.
+
+For a case, run `python -m benchmarks.verify_sources --case SLUG` and `python -m benchmarks.wrapped_angular.verify --case SLUG`. In a fresh experiment directory, `tephra-isopachs fit SLUG --output results/STUDY/SLUG --resume` can reuse a complete compatible packet. An interruption during one fit may require repeating that fit. Keep other studies and earlier editions in separate locations. A checkout on a different machine needs the recorded inputs, code and run settings. Treat a local scratch directory as expendable.
+
+## Investigations to resolve
+
+These questions arose from the [29-case edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4). Update this list when a result changes the next experiment. Put detailed evidence and results with the case or comparison.
+
+| Priority | Why it matters | Next discriminating test |
+|---|---|---|
+| [Enco volume uncertainty](../../eruptions/mocho-enco/README.md) | Conditional draws can exceed Earth's volume. Changes in the upper quantile also exceed the numerical tolerance. | Separate draw allocation and quadrature error from the far-field prior. Evaluate [two transport alternatives](../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) on the same partitions, including other cases where the released fit passed its numerical checks. |
+| [Tambora 1815](../../eruptions/tambora/README.md) | The supplied points lack a registered field audit. The source compilation includes historical accounts and sediment cores with different measurement conventions. | Crosswalk every location to [Kandlbauer and Sparks, Table 1](https://doi.org/10.1016/j.jvolgeores.2014.08.020), original accounts, cruise positions and stratigraphy. Separate qualitative ash reports, measurements, equivalent depths and minimum recoveries. |
+| [Mount St. Helens 1980](../../eruptions/mount-st-helens-1980/README.md) | Two western records strongly affect the total. The eastern traverse reaches far beyond most sites. | Read the near-source logs in [USGS Professional Paper 1250](https://doi.org/10.3133/pp1250). Check matched profiles, phase contacts, road stations and compaction dates before changing the fit. |
+| [Forecast calibration](../../comparisons/wrapped-angular-covariance/calibration/DESIGN.md) | Related surveys, directional sampling and unobserved lobes can all compromise predictive checks. | Keep the prospective challenge fixed. Compare exact conditional predictions, clustered field holdouts and known truths by survey design. Keep the development examples identifiable. |
+| Independent surveys | Repeated publications of one field network do little to test transfer. | Reconcile the station networks for Calbuco 2015 and La Palma 2021, then pursue individual Fuji units in Japanese field records. Check units, coordinates and overlap before counting new sites. |
+
+Use [survey extent](../../comparisons/survey-extent.md) to choose directions for additional searches. A high fraction beyond the hull motivates a field question. It cannot identify a bad estimate by itself. In the reference edition, the difference between material outside the hull and beyond the last site is particularly large at Hudson and Mount St. Helens. Search flanks and neighbouring basins as well as the dispersal axis.
+
+## Leave a testable record
+
+- **Field research** owns the source ledger and coverage review. Preserve citations, native units, page or cell locators, stable site identifiers, duplicates, conversions, explicit exclusions, search dates and the unresolved observation that would change a decision. [Field checklist](../NEW_ERUPTION.md)
+- **Inference** owns model assumptions, numerical tests and alternative fits. Record the immutable development edition, proposed changes and intended comparisons before fitting. Document any later change to that plan.
+- **Validation** independently checks disputed readings, survey overlap, fitted versus reported event types, held-out sites and physical plausibility. Save counterexamples and null results. An analyst who knows a benchmark's outcomes should label it as development evidence.
+- **Publication** reconciles these records and owns shared files. Review the figures and package, run the [publication checks](../maintenance/README.md), preserve the previous revision and link the decision to its evidence. Record the next scientific question and any incomplete runs before changing scope.
+
+When access to a source fails, preserve its public catalogue entry, what is missing and why it could change the result. Continue independent work. Record recoverable evidence in version control. Do not depend on a chat transcript, a particular computer, credentials or an unattended process for the next review.

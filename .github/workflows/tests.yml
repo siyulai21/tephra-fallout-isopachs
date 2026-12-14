@@ -15,43 +15,13 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install '.[test]'
       - name: Verify accepted source tables, bounds and atlas receipts
-        run: |
-          python -m benchmarks.minimum_fit_inputs
-          python -m benchmarks.principal_input_figures --verify
-          python -m benchmarks.verify_btm_two_phase
-          python -m benchmarks.european_airfall --verify
-          python -m benchmarks.toya_caulle_airfall --verify
-          python -m benchmarks.wrapped_angular.toya_caulle_sensitivity --verify
-          python -m benchmarks.japanese_caldera_airfall --verify
-          python -m benchmarks.askja_airfall --verify
-          python -m benchmarks.chichon_airfall --verify
-          python -m benchmarks.fuji_airfall --verify
-          python -m benchmarks.helens_airfall --verify
-          python -m benchmarks.hudson_airfall --verify
-          python -m benchmarks.kikai_airfall --verify
-          python -m benchmarks.mediterranean_airfall --verify
-          python -m benchmarks.nz_airfall --verify
-          python -m benchmarks.fontijn_airfall --verify
-          python -m benchmarks.liquine_registration --verify
-          python -m benchmarks.mocho_airfall --verify
-          python -m benchmarks.wrapped_angular.survey_sensitivity --verify
-          python -m benchmarks.wrapped_angular.japanese_caldera_sensitivity aira-osumi --verify
-          python -m benchmarks.wrapped_angular.japanese_caldera_sensitivity shikotsu-1 --verify
-          python -m benchmarks.pinatubo
-          python -m benchmarks.ilopango
-          python -m benchmarks.ilopango_total_airfall
-          python -m benchmarks.sakurajima_historical --verify
-          python -m benchmarks.sakurajima_satsuma
-          python -m benchmarks.ytt
-          python -m benchmarks.minoan_occurrences
-          python -m benchmarks.wrapped_angular.minoan_occurrences verify
-          python -m benchmarks.wrapped_angular.campanian_occurrences verify
-          python -m benchmarks.aso_occurrence_evidence
-          python -m benchmarks.wrapped_angular.aso_occurrences verify
-          python -m benchmarks.wrapped_angular.core_reinspection toya --verify
-          python -m benchmarks.wrapped_angular.core_reinspection aso-4 --verify
+        run: python -m benchmarks.verify_sources
       - name: Replay wrapped fits, geographic predictions and volume calculations
-        run: python -m benchmarks.wrapped_angular.verify
+        run: |
+          python -m benchmarks.wrapped_angular.verify
+          python -m benchmarks.wrapped_angular.field_validation --verify
+          python -m benchmarks.wrapped_angular.survey_extent --verify
+          python -m benchmarks.research_status --verify
       - name: Verify case, evidence and documentation links
         run: python scripts/check_repository_navigation.py
       - name: Verify the installed command, eruption data and DEM assets
@@ -61,14 +31,23 @@ jobs:
           tephra-isopachs fit --help
           tephra-isopachs volumes --help
           python - <<'PY'
+          import json, os
+          from pathlib import Path
           from src.empirical_isopach.core.archive import load_inventory
           from src.empirical_isopach.core.audit import audited_data
-          from src.empirical_isopach.core.catalog import datasets
+          from src.empirical_isopach.core.catalog import data_directory, datasets
           from src.empirical_isopach.visualization.relief import verify_assets
 
           records = datasets()
-          assert len({record["slug"] for record in records}) == 29
+          source = Path(os.environ["GITHUB_WORKSPACE"]) / "data"
+          expected = json.loads((source / "datasets.json").read_bytes())["datasets"]
+          assert expected and [{k: v for k, v in r.items() if k != "path"} for r in records] == expected
+          assert len({r["slug"] for r in records}) == len(expected)
           for record in records:
+              assert source not in record["path"].resolve().parents
+              for key in ("file", "reported_file", "audit", "archive_evidence"):
+                  if key in record:
+                      assert (source / record[key]).read_bytes() == (data_directory() / record[key]).read_bytes()
               data, meta = audited_data(record["path"])
               assert len(data.xy)
               load_inventory(record["path"])

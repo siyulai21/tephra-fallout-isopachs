@@ -10,6 +10,7 @@ How thick was the fallout, how far did it spread, and how much material fell? Ea
 | Compare volumes, geographic prediction and field sensitivities | [Cross-eruption results](comparisons/README.md) |
 | See which volume estimates depend most on extrapolation | [Survey extent and unsampled fallout](comparisons/survey-extent.md) |
 | Fit a new eruption | [Intake and publication workflow](docs/NEW_ERUPTION.md) |
+| Reproduce the work or continue an investigation | [Research priorities and recovery](docs/research/README.md) |
 
 The wrapped angular covariance model fits a single thickness field to proximal and distal observations. Its principal volume integrates the median thickness over Earth. Three additional calculations extrapolate thinning with the square root of enclosed area using multi-segment exponential, power-law and Weibull fits. Each case shows the four volumes alongside the observation coverage and geological limitations. [Model](docs/methods/wrapped-angular-covariance.md) · [Reading the maps and volumes](docs/OUTPUTS.md)
 

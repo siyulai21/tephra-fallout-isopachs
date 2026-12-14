@@ -1,9 +1,11 @@
 """Replay Young's reviewed marker positions and their joining to the Mazama field tables."""
+import argparse
 import csv
 from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from benchmarks.mazama import write_csv
 from benchmarks.mazama_young_maps import displacement, km, offset
@@ -37,7 +39,7 @@ def reviewed_marks():
     return marks
 
 
-def run():
+def run(*, verify=False):
     parts = defaultdict(dict)
     for row in read_csv(AUDIT / "young1990-appendix1.csv"):
         parts[int(row["site"])][row["appendix_table"]] = row
@@ -128,10 +130,22 @@ def run():
     assert {r["site"] for r in ledger if r["decision"] == "relocated"} == {97, 116}
     assert len(accepted) == len(source_rows) == 304
     assert Counter(r["Kind"] for r in source_rows) == dict(measurement=47, interval=29, lower_limit=132, upper_limit=96)
-    write_csv(REVIEW / "section-register.csv", ledger)
-    write_csv(REPORTED, source_rows)
-    FITTED.write_bytes(fitting_bytes(REPORTED))
+    with TemporaryDirectory() as directory:
+        scratch = Path(directory)
+        register = REVIEW / "section-register.csv"
+        write_csv(scratch / register.name, ledger)
+        write_csv(scratch / REPORTED.name, source_rows)
+        (scratch / FITTED.name).write_bytes(fitting_bytes(scratch / REPORTED.name))
+        for target in (register, REPORTED, FITTED):
+            generated = (scratch / target.name).read_bytes()
+            if verify:
+                if target.read_bytes() != generated:
+                    raise ValueError(f"Mazama replay differs at {target.name}")
+            else:
+                target.write_bytes(generated)
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify", action="store_true", help="Compare regenerated tables without writing to the archive")
+    run(verify=parser.parse_args().verify)

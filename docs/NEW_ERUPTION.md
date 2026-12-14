@@ -1,6 +1,6 @@
-# Submit or recalculate an eruption through chat
+# Add or recalculate an eruption
 
-Upload the thickness measurements and available source material with the eruption name. A spreadsheet, CSV or published table is enough to start. Include coordinates, thickness units, a vent location and any evidence for incomplete deposits, detection limits or redeposition. For multiple fallout fans, say which deposit the result should represent. Minoan combines its accepted Plinian and co-ignimbrite fallout in a single field.
+Start with the eruption name and an identifiable survey. A submitted spreadsheet, a published table or an archive of field sections can start a case. Recover coordinates, thickness units, a vent location and any evidence for incomplete deposits, detection limits or redeposition. For multiple fallout fans, state which deposit the result should represent. Minoan combines its accepted Plinian and co-ignimbrite fallout in a single field.
 
 Include the site list even where thickness cells are blank. A site name, core ID or field description can lead to a usable constraint. The person submitting the case searches beyond the supplied material. For a re-audit, begin with both the accepted input and the preceding ledger of omissions and proxy values. [Locality search](#search-beyond-the-submitted-table) · [Extracting thickness constraints from tephra occurrences](methods/sites-without-measured-thickness.md)
 
