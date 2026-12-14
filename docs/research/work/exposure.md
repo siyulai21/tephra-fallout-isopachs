@@ -1,6 +1,6 @@
 # How much can an incomplete section tell us about the whole fall?
 
-Reviewed 2026-12-14 UTC at `c75a47275909515aab8a308f276a56d8b2b143ba`.
+Reviewed 2026-12-14 UTC at `898c7a39d7ce29c06bd403db2d92abb02cfd7f9e`.
 
 ## Evidence
 
@@ -12,11 +12,13 @@ At 37 complete Pollena sections, revealing the main sequence favoured a compleme
 
 The [four training populations](../../../comparisons/wrapped-angular-covariance/partial-exposure/exchange/README.md) confirm a reversal on adding JD21 with or without JD1. Only the fits with JD21 favour threshold over point on log score. When adding JD1 after JD21, both log scores worsen. [Historical maps and sample IDs](../../../data/audits/mount-st-helens-1980/reinspection/davis/README.md) support some ash at both stations. They cannot validate the reported depths or explain the zeros in a later compilation. Preserve the positive reports and avoid inferring a detection threshold from predictive performance.
 
+[The synthetic study](../../../comparisons/wrapped-angular-covariance/calibration/instrument/PLAN.md) fixes the reporting process. The paired test is shared with the [trials topic](trials.md). Keep one set of calculations and verify the [specific experimental inputs](../../../comparisons/wrapped-angular-covariance/calibration/instrument/RECOVERY.md) before using it.
+
 ## Next test
 
 Test the reporting likelihood where the missing information is known, using the fixed 100 cm ceiling in the synthetic surveys.
 
-Use the [registered design](../STUDIES.md) for true instrument saturation. Verify release of the original trials separately and require exact masks before reading any fit. Keep each model's predictions apart from the field tests. In parallel seek matched partial and final collections, recording duration, catch area and date. Check whether any total was itself inferred from the partial reading.
+Use the [registered design](../../../comparisons/wrapped-angular-covariance/calibration/instrument/PLAN.md) for true instrument saturation. Verify release of the original trials separately and require exact masks before reading any fit. Keep each model's predictions apart from the field tests. In parallel seek matched partial and final collections, recording duration, catch area and date. Check whether any total was itself inferred from the partial reading.
 
 ## Decision
 
