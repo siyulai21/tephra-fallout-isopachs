@@ -2,14 +2,14 @@
 
 [Session brief](SESSION.md) · [Agenda](README.md) · [File list](short-session.paths) · [Continuity](CONTINUITY.md)
 
-Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and three independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
+Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and four independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
 
 ## Obtain one coherent edition
 
 Identify the upstream repository and a full commit ID through an authorized repository tool or existing checkout. Keep the chosen revision with your work. If the current revision cannot be checked, state the provenance and currency limit. Never mix files from moving branch tips.
 
 * To read the agenda, obtain `AGENTS.md`, `scripts/research_brief.py` and all of `docs/research/`, preserving relative paths. A repository connector can supply individual files. If only a few documents are accessible, read [the agenda](README.md) and an available handover directly.
-* For the field crosswalk and three executable examples below also obtain the remaining paths in [the list](short-session.paths). Each entry is a literal path from the repository root. No entry expands a directory. Include the [third-party notices](../../THIRD_PARTY_NOTICES.md). Use separate original sources according to their access and reuse terms.
+* For the field crosswalk and four executable examples below also obtain the remaining paths in [the list](short-session.paths). Each entry is a literal path from the repository root. No entry expands a directory. Include the [third-party notices](../../THIRD_PARTY_NOTICES.md). Use separate original sources according to their access and reuse terms.
 * From an existing trusted checkout with the chosen revision locally available, the following Bash commands create a fresh directory. Review the list before use. They take only committed copies. Uncommitted drafts, private receipts and current workers stay in the original workspace.
 
 ~~~bash
@@ -101,6 +101,14 @@ python -IS benchmarks/wrapped_angular/enco_coupling.py
 ~~~
 
 Use [the four Enco thresholds](../../comparisons/wrapped-angular-covariance/enco-convex-volume/decisions.csv) to check the 100-fold contrast by hand. Take the smaller original floor at 1,000,000 km³ and subtract the larger normalized ceiling at 10,000 km³ across the two numerical settings. The forced probability exceeds 0.86519%. Then try the [strict inequality](../../comparisons/wrapped-angular-covariance/enco-convex-volume/COUPLINGS.md) just above that ratio. Equality of threshold ratios matters. This test takes the numerical inputs as given.
+
+### Check whether two reported volume summaries can coexist
+
+~~~sh
+python -IS benchmarks/wrapped_angular/enco_quantile_share.py
+~~~
+
+The [sharp bounds](../../comparisons/wrapped-angular-covariance/enco-quantile-share/README.md) assume the same volume distribution for both numbers and a known lower bound on an independent Gaussian log-amplitude. Reproduce the rejection at a hypothetical mean of 0.50 km³ and a 97.5th percentile of 10 km³. A tangent bounds ψ below 0.48 everywhere, while that pair requires at least 0.50. As a counterexample set the independent log standard deviation to zero. Give probability 0.95 to zero volume and the rest to 10 km³. Check the lower generalized inverse and the mean by hand. The apparent contradiction depends on the amplitude premise. In a real application check it separately for every mixture component.
 
 ### Test how the source of information changes with a free parameter
 
