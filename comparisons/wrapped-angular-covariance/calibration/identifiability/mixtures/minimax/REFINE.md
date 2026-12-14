@@ -1,0 +1,26 @@
+# Rechecking interrupted numerical searches
+
+The [original design](../MINIMAX.md) fixes the physical model, layouts, reports, tolerances and numerical targets. Two searches in the first 16 conditions stopped before refinement with the message that a proposed continuous dual ratio was nonpositive. Their original records retain the failure but contain no first-round coefficients. A positive lower bound is required for rescaling a dual proposal. It is unnecessary for adding locations that falsify the current proposal, or for checking the two proposed fields independently. This distinction motivates a separate computational follow-up.
+
+## Scope
+
+Keep the [first 80 records](certificates.zip) and the original program unchanged. Select **every** original case lacking an estimator because the search raised the nonpositive-proposal error, regardless of its layout or likelihood of recovery. Report any other unresolved cases separately. Do not replace any successful certificate, adjust a mass limit or change a site. Register the follow-up before re-solving. A stronger numerical check on known inputs is development evidence.
+
+The two eligible first-round interruptions are `inner-Linf-e0.005-a0` and `inner-Linf-e0.005-a0.005`. Their first histories are empty, so a repeated failure verifies the stopping condition. It cannot recover or verify the unarchived original coefficients. Pin the complete initial archive by these SHA-256 digests.
+
+~~~text
+1151351c6569109e76348bf5b0bdca27bf6c5f234647dc4cc08536f2f3dcc5e7  certificates.zip
+ece8d42b0a3c81592d24183d3eb372038aef4afd3006865d4be5779c22da5e7a  conditions.csv
+df02cf941f3ca004aba71698dbe35e246163a3d2eb3c59d3d0f6d654f6eda3bb  receipt.json
+~~~
+
+## Fixed procedure
+
+1. Verify the original archive and source digests. Restart each affected case at the same 256-interval rate grid, using the original floating-point LP, scaling, controls, solver tolerances, extrema search and at most 40 rounds. Reproduce the original logged prefix and the first nonpositive proposal. Save each new grid, dual coefficients, primal proposal, solver status, discrete objective, detected extrema and added rates. Record any disagreement and withhold an attribution if the original failure cannot be reproduced.
+2. For each rejected majorant with sampled $G(\beta)\le0$, record the adverse rate as an exact decimal or endpoint ratio. Interpret the recovered floating-point coefficients via 17 significant decimal digits. Use the [rational arithmetic](../TANGENTS.md) to test $F(G-1)$ at the recorded rate, including the unscaled LP coefficients. A provably negative value demonstrates that this finite-grid solution cannot certify its claimed bound. It would not prove the absence of another valid solution. Under the registered coefficient conventions $H\ge G$, so a positive lower bound for $G$ implies a positive upper bound for $H$.
+3. Check whether the original method would divide by a nonpositive $G$ minimum **after** retaining the grid information. When the proposed rescaling is inadmissible, skip that division and refine with the detected violations at the original threshold. Keep any feasible pair as separate evidence. Once a positive proposal is available, use the existing rescaling. Stop at a grid with no new candidate rates, a search failure or the 40-round limit. Use the final available pair and final available positive proposal. Save the reason for any incomplete result.
+4. Check the selected measures, common reports and volume lower limit with the original rational verifier. Check the full dual interval at the same 100,000-segment, depth-80 limits and the $1.0001$ target. Require every completed comparison to preserve all nesting implications with the unchanged original records. Recompute any supplemented table separately. Identify the source of each claim. Preserve the original failure counts and withhold unsupported comparisons.
+
+For each such rejected first-round solution, also check the sign of $G$ itself at the adverse rate and on every node of its rate grid. Bound $G$ by dividing an outward sum for $(x-\rho z)\cdot e^{-r\beta}$ by strictly positive $F$. Likewise enclose $H$. For exact lower $g>0$ on the sampled grid and exact upper $h$ on $H$ there, $(x/g,z/g,\max(\rho,h/g))$ satisfies both inequalities on that grid. If the adverse $G$ is rigorously negative, no positive scaling of the same coefficients can satisfy the majorant everywhere. This diagnosis needs the adverse rate to be strictly between grid nodes. It uses decimal coefficient and interior rate strings, preserving exact rational endpoints. It makes no assertion about exact optimality of a floating-point LP or about equality of its rounded rates and the continuous support. Retain undecided signs and move on if the test is inconclusive.
+
+Use a manufactured interior violation with both endpoint constraints satisfied, negative and positive lower-ratio examples, a solver interruption, and a non-overlapping interval comparison that would falsify nesting as controls. Report code, protocol, effort and data digests and provide an offline arithmetic replay. The numerical follow-up changes no scientific assumption and cannot validate the availability of the assumed angular means.
