@@ -1,0 +1,46 @@
+# How discriminating is the compositional resemblance?
+
+**Decision.** Keep Granular / Sacaroso SE out of the western Sacarosa set. The strongest positive evidence is a first-place match for the eastern 038C on a prespecified seven-trace panel. It survives omitting each of six Harpel study field groups. There is counterevidence both in the controls below and in the [stratigraphy](../README.md#a-southeastern-name-change-with-no-confirmed-western-link). An interesting broad affinity does not resolve eruption identity. Cross-laboratory differences and real clast variation also prevent a chemical rejection of common origin.
+
+Read the [primary plan](../../../../sources/misti-sacarosa/c100/PLAN.md), [availability rules](../../../../sources/misti-sacarosa/c100/SCOPE.md) and [follow-up controls](../../../../sources/misti-sacarosa/c100/CONTROLS.md) for which values were known at each step. The comparison is exploratory. The eastern name and silica similarity motivated it. It was never a blind classifier test.
+
+## Data and diagnostics
+
+- SW = MIS-VR21-021D of Charcani V, SE = 33t-MST-R22-038C of Laguna Salinas II. Retain all 64 C100 whole-rock analyses, separately identifying 61 pumice falls after excluding two flows and one bulk ash. [List and sample types](../laboratory.csv). SW is the only securely attached western Sacarosa assay. SE is one of the two eastern sections.
+- H23 = Harpel et al. (2023) [Table 3](../../../../sources/misti-sacarosa/c100/table3.csv). Average the two clast types within each of MIS-16-08, MIS-17-18 and MIS-17-41 in centred log ratios. Weight these and three other IDs equally. Nine columns thus represent six groups. These field IDs keep paired measurements together. They do not establish independence of outcrops. Exclude the two older Legros columns from this reference. All comparisons use whole rock. No electron probe data enter.
+- [Analytical checks](mass-check.csv) give totals compatible with printed rounding for all 75 columns including Legros. The recalculated C100 dry oxides all agree within 0.005 wt.%. This checks arithmetic, not assay accuracy. Convert any total FeO to Fe₂O₃ by molar mass ratio 1.111345 (approximately) before composition comparisons. Omit iron in a separate stress. The dry normalization used here differs from the convention that best recovers [the TAS figure](../harker/README.md).
+- For two positive compositions use the RMS of log ratios after subtracting their mean. This is the Aitchison distance divided by the square root of the component count. Keep [signed SW/SE component contrasts](components.csv), [all exclusions](excluded.csv) and [pairwise RMS](pairwise.csv). Major oxides are Si, Ti, Al, Fe, Mn, Mg, Ca, Na, K and P in their table oxide forms. The trace panel uses Rb, Sr, Y, Zr, Nb, Ba, La, Ce, Nd and Th. The seven retained as relatively immobile remove Rb, Sr and Ba. No detection limit is inserted as a measurement.
+
+## Two different questions
+
+First, can simple analytical tolerance reconcile **the two anchors**? Let D be the range of their log ratios. The least symmetric relative component change permitting an exact proportional match is tanh(D/4), since both samples can move in opposite directions. For printed rounding take each ratio interval, replace D by the nonnegative gap from the smallest upper to the largest lower endpoint in log space and repeat. The [tolerance table](tolerance.csv) also checks the 2% major and 5% trace thresholds of C100 p. 87 by component inequalities. These thresholds are diagnostic, with no joint coverage interpretation.
+
+| Panel | SW/SE RMS | Same-field H23 pairs, range | Other-field H23 pairs, range | Minimum change, printed | Allow rounding |
+|---|---:|---:|---:|---:|---:|
+| Major | 0.123 | 0.058–0.099 | 0.024–0.106 | 10.81% | 8.90% |
+| Ten traces | 0.270 | 0.118–0.171 | 0.059–0.182 | 24.13% | 23.47% |
+| Seven traces | 0.164 | 0.124–0.164 | 0.038–0.202 | 13.15% | 11.17% |
+
+The seven-trace pair is inside the observed H23 range. Its spread is still too large for equality at the quoted relative changes, driven by Y against Nb. Real eruption products need not be identical. The three within-group pairs and 33 between-group pairs share measurements and should not be treated as independent trials.
+
+Second, which C100 clasts are closest to **the H23 centre**? A small distance to a centre does not imply that a sample is distinguishable from unrelated units.
+
+| Panel | Eligible | Closest | SW rank | SE rank | SW, SE ranks for pumice falls only |
+|---|---:|---|---:|---:|---|
+| Major | 64 | 038B, eastern unit below Granular | 20 | 14 | 19, 13 |
+| Major excluding Na, K, Mn and P | 64 | 020D, Conchito | 2 | 12 | 2, 11 |
+| Ten traces | 53 | 026R, Autopista | 18 | 14 | 16, 12 |
+| Seven traces | 64 | 038C, Granular | 22 | 1 | 19, 1 |
+
+The [reference results](reference.csv) preserve all 31 component and instrument choices, including single-component removals. The [rankings](ranking.csv) preserve individual distances. The seven-trace SE result is robust to leaving one H23 field out. Using one field alone in table order gives ranks 2, 1, 1, 1, 2 and 12. Using only paired type 1 columns gives second place and only type 2 gives first. The ≤3 wt.% measured loss-on-ignition screen on H23 leaves five and gives first. Applied to **both** sides, that screen would remove both SW and SE, as well as other potentially informative material. Loss on ignition has several causes.
+
+ICP measurements do not independently replicate six complete groups. On either trace list only WSU MI16-01 is complete. The seven-trace match for SE changes from 12th on this one field's XRF to first on its ICP, with XRF/ICP RMS 0.0482. On eight traces without Sr or Zr, four ICP analyses of three groups are available. SE ranks 27th versus 26th using those same XRF columns, and 21st using all nine XRF columns. [Paired instrument differences](instruments.csv).
+
+## Controls after seeing the initial ranks
+
+1. **Component selection.** [All subsets](../controls/subsets.csv) and [summaries](../controls/subset-summary.csv) enumerate all 120 ways to take seven of ten components. SE wins 17 trace panels with available-case membership, all excluding Rb, and 19 when fixed to the same 53 complete columns. Its available-case trace rank ranges from 1 to 31, median 18. Seventeen different columns win at least once. SW wins one major panel, SE none, and 038B wins 84. These are strongly dependent choices. The fractions have no probability interpretation.
+2. **Distinct beds and repeated names.** [Within-log comparisons](../controls/local.csv) test the two anchors against other units in their own logs. The three other analysed log 12 units are all missing measurable Rb, so no ten-trace comparison there is possible. In [cross-log comparisons](../controls/named.csv) block other columns at the query's location and in its log. Among repeated names excluding the disputed pair the nearest available neighbour shares the name in 7/24 major, 2/12 ten-trace and 6/24 seven-trace queries. Twelve ten-trace queries cannot be tested. Repeated names include broad groupings such as Las Franjas. The assignments and the anomalous 029 locations limit their value as controls. SW selects SE first among 54 by majors, while SE selects SW sixth among 60. Their ten-trace ranks are 17 and 20 and seven-trace ranks 12 and 15. This comparison is less favourable than using the external centre.
+3. **Analytical series.** All eleven Rb <2 values belong to the 43-column R22 series, compared with none of 21 VR21. [Ratios and strict upper limits](../controls/traces.csv) retain the unusual contrasts. For 038B versus 038C the Rb/Th ratio is <0.378 versus 5.96, and La/Ce is 0.156 versus 0.441, while Ce/Nd is 2.42 versus 2.38. These suggest checking the underlying laboratory sheets. They do not identify a transcription error or justify replacing Rb.
+4. **Mixtures.** Allow any convex mixture of the nine H23 dry clast compositions. For each [target](../controls/targets.csv) minimize the maximum absolute component discrepancy relative to that target, on ten oxides. The [certificates](../controls/mixture.csv) give a feasible mixture and a separating linear contrast bounded by unit L1 norm, in integer numerators over the printed denominator. For the matrix A of endmember fractions divided by target fractions, weights w give upper bound ‖Aw − 1‖∞. A signed vector v with ‖v‖₁ ≤ 1 gives lower bound minⱼ vᵀ(Aⱼ − 1). For the all-field tests, exact rational replay verifies the two bounds differ by at most 10⁻¹⁰. For field-omission variants the largest bracket is 2 × 10⁻¹⁰. The all-field optima are 33.99% (SW), 23.07% (SE), 7.93% (038B) and 26.90% (020D). Omitting a field cannot expand the feasible set. P₂O₅ alone forces the SW and SE optima, with target dry values 0.407 and 0.349 wt.% above the reference maximum 0.269. [Post hoc variants](../controls/posthoc.csv) allowing both older Legros columns reduce them to 9.78% and 16.08%. Dropping P and retaining the nine gives 8.69% and 14.14%. A genuine sample may be outside these particular endmembers. These are exact arithmetic checks of printed compositions, with no physical error distribution implied.
+
+All raw-assay verification commands are in the [source guide](../../../../sources/misti-sacarosa/c100/README.md#replay).
