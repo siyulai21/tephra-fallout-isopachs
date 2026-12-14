@@ -55,4 +55,14 @@ The archive's integral of the pointwise median is 1.069 km³. The corresponding 
 
 **Why the likelihood matters.** The [point-data identity](methods.md#what-planar-normalization-changes-after-fitting) shows how the fitted intercept can offset the imposed amplitude reduction. Holding all normalized conditional laws fixed, the [mesh-independent bounds](normalization.json) prove that substituting their own posterior weights for the archived weights cuts expectation by more than $10^{19}$ before screening. This is a diagnostic exchange of component weights. It isolates a mechanism and cannot supply a geological volume.
 
+[Crossing all three fits](enco-exchange.csv) separates the change in the shape probabilities from changes in each shape's predicted field. The entries are expected integrals in km³ using all 225,792 components on the 20 × 144 grid. Rows specify the conditional fields and columns their weights. Only the diagonal combinations correspond to actual fitted models. Magnitudes above $10^{40}$ are rounded to orders of magnitude because large changes persist between the grids.
+
+| Conditional fields | Archived weights | Normalized weights | Tapered weights |
+|---|---:|---:|---:|
+| Archived | $\sim10^{61}$ | 2,091 | $\sim10^{116}$ |
+| Normalized | $\sim10^{62}$ | 2,095 | $\sim10^{117}$ |
+| Tapered | 39.79 | 28.10 | 12.55 |
+
+Using normalized weights makes the two rows with a common spatial gradient agree to within 0.21% on each grid. Tapered fields suppress the most extreme integrals even with archived weights. In the reverse exchange, assigning the tapered weights to the archived fields increases the expectation by many orders of magnitude. Weight changes can move either way when combined with unlike fields. These calculations diagnose sensitivity to the fitted model and exclude geological interpretation of the exchanged combinations.
+
 Planar normalization rescales each transport mean while retaining spatial gradients. Tapering reduces the near-vent slope and suppresses off-vent maxima in the transport mean. Both still allow unbounded Gaussian residuals. Model choice also requires held-out prediction, known-volume tests, contour geometry and the scientific consequences of changing proximal slopes. This study uses the archive that revealed the problem, which limits its value as independent validation.
