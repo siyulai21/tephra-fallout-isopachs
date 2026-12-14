@@ -2,7 +2,7 @@
 
 **Eighteen of 20 high misses are anonymous entries in a compilation.** The other two are named archaeological records, both from the same citation group. Only one is a reading at a particular excavation wall. All 21 distal measurements, including the single observation inside the forecast interval, come from one geographic fold.
 
-[Prior findings and protocol](PLAN.md) · [Source classifications](SOURCES.md) · [Decisions by evidence ID](records.csv) · [Historical survey comparison](../distal/)
+[Prior findings and protocol](PLAN.md) · [Source classifications](SOURCES.md) · [Decisions by evidence ID](records.csv) · [Historical survey comparison](../distal/) · [Shared component correction](../component-fraction/)
 
 We knew the 20 high misses before designing this follow-up. Even a large arbitrary subset of the 21 measurements would necessarily preserve that direction. The question was how many misses could be traced to identifiable records, and what those records represent. We [fixed the source decisions](https://github.com/siyulai21/tephra-fallout-isopachs/commit/2a53a8e2040a3a58758c5167fcb807b1fffaa514) before joining them to individual validation outcomes. This is a retrospective audit of an existing historical edition.
 

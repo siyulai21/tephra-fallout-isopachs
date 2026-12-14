@@ -1,6 +1,6 @@
-# How often are distal deposits thicker than their forecasts?
+# Where and why do forecasts miss thick deposits?
 
-Reviewed 2026-12-14 UTC at `be15d679e5d40198ab56d6d54b71de697b55f562`.
+Reviewed 2026-12-14 UTC at `c93b8f5284674c148d1832cd3173f5df2a8b7f92`.
 
 ## Evidence
 
@@ -20,11 +20,13 @@ At [Kostenki 14](../../../comparisons/wrapped-angular-covariance/calibration/kos
 
 Only the archived forecast was checked for separated sections. [One of twelve cases](../../../comparisons/wrapped-angular-covariance/calibration/kostenki/spacing/README.md) was initially unresolved. A [post hoc derivative bound](../../../comparisons/wrapped-angular-covariance/calibration/kostenki/derivative/README.md) places even the 1.35 cm case within 1 km below 2.5%. These checks cannot tell us what was averaged or how large an area the sections spanned.
 
+[Scaling 25 Campanian pumice thicknesses](../../../comparisons/wrapped-angular-covariance/calibration/component-fraction/README.md) by two still leaves 20 of 21 distal reports above the interval. Across **every** shared multiplier from one to four, 17 stay high under the registered rule. A mathematical upper bound alone gives an eighteenth at Borshchevo. Neither of the other two shows a demonstrated reversal. A shared fraction for the missing fallout cannot explain the pattern over that range. The test says little about differences among sites. The same 21 reports were reused throughout.
+
 ## Next test
 
-Test whether a shared correction to Campanian component depths in training could explain the distal misses.
+Separate the source location from the forecasting failure at five upwind Cordón Caulle sections.
 
-Use the [registered designs](../STUDIES.md) for the 130 training, 55 test and 35 buffered rows. Check independent estimates at the endpoints and midpoint. Distinguish tests at individual nodes from conclusions about the entire range of corrections. Seek the excavation table in parallel. Recover the quantity, weights and geometry before assigning a physical interpretation to the sensitivity bounds.
+Follow the [two independent designs](../STUDIES.md) for Cordón Caulle. Check the [June 2011 section identities](../../../data/audits/cordon-caulle-2011/README.md) and opening vent before proposing a relocation. Separately test all posterior components with the registered origin fixed and compare restoring two upwind neighbours. A repeated holdout with the same training and test rows is one line of evidence. If those studies are under way, recover the excavation table at Kostenki and identify the quantity, weights and geometry before interpreting averaging bounds.
 
 ## Decision
 
@@ -32,4 +34,4 @@ Persistent misses across independent settings motivate a challenge to the observ
 
 ## Recovery
 
-Use `python -S -m benchmarks.wrapped_angular.coverage_weights --verify` to check the denominators in a source export. Run `python -m pytest -q tests/test_calibration_extrapolation.py tests/test_idw_balance.py`. For the historical set use `python -S -m benchmarks.wrapped_angular.calibration_distal_report --verify --output comparisons/wrapped-angular-covariance/calibration/distal`. Use the [balance fold inventory](../../../comparisons/wrapped-angular-covariance/idw-control/balance/slots.csv) and retained predictions. Do not refit a model merely to rescore it. The historical results are development evidence.
+Use `python -S -m benchmarks.wrapped_angular.coverage_weights --verify` to check the denominators in a source export. Run `python -m pytest -q tests/test_calibration_extrapolation.py tests/test_idw_balance.py`. For the historical set use `python -S -m benchmarks.wrapped_angular.calibration_distal_report --verify --output comparisons/wrapped-angular-covariance/calibration/distal`. Use the [balance fold inventory](../../../comparisons/wrapped-angular-covariance/idw-control/balance/slots.csv) and retained predictions. Do not refit a model merely to rescore it. The historical results are development evidence. For the Campanian comparison use `python -m benchmarks.wrapped_angular.calibration_component_report --verify --output comparisons/wrapped-angular-covariance/calibration/component-fraction`. Follow the [historical source checks](../../../comparisons/wrapped-angular-covariance/calibration/component-fraction/REPLAY.md) before regenerating any Monte Carlo samples.
