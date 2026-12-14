@@ -4,6 +4,8 @@
 
 This is an [idealized identifiability experiment](PLAN.md). It assumes the true mean thickness around each complete circle is within a deterministic tolerance of its report. It allows any nonnegative mixture of exponential thinning laws for those means. No observer sees individual station values, directional anomalies or maps. These calculations study information and assumptions under unusually complete spatial coverage. They provide no eruption-specific uncertainties or probabilities of alternative deposits.
 
+The [second verification](tangents/) checks every bound with separate elementary arithmetic. The [survey design comparison](minimax/) examines what can be guaranteed before seeing any reports. It keeps two initial numerical failures and their [separate resolution](minimax/refined/). The [slope-only comparison](slopes/) shows which rankings rely on exponential mixing. For individual sites see the [allocation study](bearings/) and the [interval test for fixed reports](POINTS.md).
+
 ## Where the volume can hide
 
 Take the diffuse field in layout 191411. Its two contributions have characteristic lengths of 28 and 1,250 km and each accounts for 25 km³. The first six circles span 4.29–122.10 km. The last two at 238.49 and 511.13 km have mean thicknesses of 0.312 and 0.169 cm, respectively. Even the longer survey ends well inside the larger thinning length.
