@@ -1,5 +1,7 @@
 # Mount St. Helens field audit, 18 May 1980
 
+**First edition, 180 sites.** The [reinspection](reinspection/README.md) keeps these sites, adds 26 and revises the interpretation of some locations and loading conversions. Use the [current case](../../../eruptions/mount-st-helens-1980/README.md) for the 206-site fit. The [former case and results](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dc63116f248062a16c2d2e50f12a6cb13efd79ff/eruptions/mount-st-helens-1980) retain the earlier fit.
+
 [Source files and retrieval](../../sources/mount-st-helens-1980/README.md) · [Station ledger](localities.csv) · [Preservation survey](cutler-review.csv) · [Coverage](coverage.csv) · [Archive checks](archive-sites.json) · [Checksums](provenance.json)
 
 The [Smithsonian Global Volcanism Program, volcano 321050](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions) assigns **VEI 5 to 18 May** and records subsequent explosions separately. The target is the **1980 survey of 18 May airborne fallout**, including the blast cloud, sustained column and co-ignimbrite plumes. Ground-hugging blast, flow and lahar deposits and the separate May 25, June and later tephras are outside that definition. The source assigns thickness to the combined fall. It cannot resolve each airborne phase at each station. Date of sampling and date of fallout differ.

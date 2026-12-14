@@ -23,6 +23,7 @@ SURVEY_LABELS = {
 }
 LEDGERS = {
     **{slug: f"{slug}/localities.csv" for slug in SURVEY_LABELS},
+    "mount-st-helens-1980": "mount-st-helens-1980/reinspection/localities.csv",
     "sakurajima-anei": "Sakurajima-historical/anei/localities.csv",
     "cordon-caulle-2011": "cordon-caulle-2011/localities.csv",
     "toya": "toya/localities.csv",
@@ -104,6 +105,8 @@ def provenance_reader(slug):
             check_position(raw, row, "latitude", "longitude")
             source = row["reference"]
             label = SURVEY_LABELS[slug] or source.split(", ")[0]
+            if identity.startswith("MSH-USGS-"):
+                label = f"USGS (1981), Fig. {identity.split('-')[2]}"
             if identity.startswith("ASK-D-"):
                 label = "Sparks et al. (1981), Fig. 10a"
             if identity == "ASK-0761":

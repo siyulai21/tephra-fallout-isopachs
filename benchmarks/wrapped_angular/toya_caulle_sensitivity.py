@@ -1,5 +1,7 @@
 """Replay field interpretations and check their influence on the wrapped posterior."""
 import argparse
+from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -16,7 +18,7 @@ from src.empirical_isopach.core.catalog import resolve_dataset
 from src.empirical_isopach.core.fitting import fitting_bytes
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate
-from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
+from src.empirical_isopach.models.wrapped_angular.report import engine_sha256, numerical_checks
 
 # An omitted site and the competing published reading answer different field questions.
 # Events are (Kind, first endpoint, upper endpoint for a range).
@@ -71,12 +73,12 @@ def run(slug, verify):
     run_scenarios(slug, verify, SCENARIOS[slug], SENTINELS[slug], 1 if slug == CAULLE else 4)
 
 
-def run_scenarios(slug, verify, scenarios, keys, threshold, *, principal=None):
+def run_scenarios(slug, verify, scenarios, keys, threshold, *, principal=None, checkpoints=None, output=None):
     """Rebuild each field interpretation, retaining common locations and a fixed bearing."""
     path = resolve_dataset(slug)
     _, meta = audited_data(path)
     original = read_csv(ROOT / meta["reported_source"])
-    folder = ROOT / "data/audits" / slug
+    folder = (ROOT / "data" / meta["audit"]["file"]).parent
     ledger = {r["id"]: r for r in read_csv(folder / "localities.csv")}
     vent = meta["vent_lonlat"]
     forward, _, _ = make_laea_transform(*vent)
@@ -86,7 +88,12 @@ def run_scenarios(slug, verify, scenarios, keys, threshold, *, principal=None):
     radius = np.arange(0, 1501, 5)
     ray = [forward.transform(*GEOD.fwd(*vent, azimuth, float(r) * 1000)[:2]) for r in radius]
     reach = f"distal_bearing_{threshold}cm_reach_km"
-    output = folder / "wrapped-sensitivity.csv"
+    output = folder / "wrapped-sensitivity.csv" if output is None else Path(output)
+    if checkpoints is not None:
+        checkpoints = Path(checkpoints) / slug
+        checkpoints.mkdir(parents=True, exist_ok=True)
+        engine = engine_sha256()
+        scorer = sha256(Path(__file__).read_bytes()).hexdigest()
     if verify:
         saved = pd.read_csv(output).set_index("scenario")
         if list(saved.index) != list(scenarios):
@@ -110,6 +117,22 @@ def run_scenarios(slug, verify, scenarios, keys, threshold, *, principal=None):
                 assert (np.diff(row[columns].to_numpy(dtype=float)) > 0).all()
                 assert all(row[k + "_median_cm"] > 0 for k in keys)
                 continue
+            cache = None
+            if checkpoints is not None and name != "principal":
+                identity = dict(scenario=name, sha256=scenario["input_sha256"], engine=engine, scorer=scorer,
+                                keys=keys, threshold=threshold, locations=points, ray=ray)
+                fingerprint = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+                cache = checkpoints / (fingerprint + ".json")
+                if cache.exists():
+                    entry = json.loads(cache.read_bytes())
+                    payload = json.dumps(entry["result"], sort_keys=True, allow_nan=False)
+                    if (entry["fingerprint"] != fingerprint
+                            or entry["result"]["input_sha256"] != scenario["input_sha256"]
+                            or entry["sha256"] != sha256(payload.encode()).hexdigest()):
+                        raise ValueError(f"Damaged sensitivity checkpoint at {cache}")
+                    results.append(entry["result"])
+                    print(slug, name, "resumed", flush=True)
+                    continue
             if name == "principal" and principal is not None:
                 posterior, diagnostics, volume = principal
             else:
@@ -128,6 +151,13 @@ def run_scenarios(slug, verify, scenarios, keys, threshold, *, principal=None):
                                 **{reach: int(above[-1]) if len(above) else 0},
                                 **{k + "_median_cm": v for k, v in zip(keys, values[:len(keys)], strict=True)}))
             print(slug, name, len(rows), f"{median:.3f} km³", flush=True)
+            if cache is not None:
+                results[-1] = {k: v.item() if isinstance(v, np.generic) else v for k, v in results[-1].items()}
+                payload = json.dumps(results[-1], sort_keys=True, allow_nan=False)
+                entry = dict(fingerprint=fingerprint, sha256=sha256(payload.encode()).hexdigest(), result=results[-1])
+                temporary = cache.with_suffix(".tmp")
+                temporary.write_text(json.dumps(entry, allow_nan=False) + "\n")
+                temporary.replace(cache)
     if not verify:
         pd.DataFrame(results).to_csv(output, index=False)
 

@@ -6,27 +6,35 @@
 
 | Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
 |---:|---:|---:|---:|---:|
-| 180 | 180 | 0 | 0 | 0 |
+| 206 | 180 | 20 | 0 | 6 |
 
-The May 18 survey contains 235 separate locations. The accepted series includes 33 Montana records, mostly thickness equivalents inferred from loading. The audit retains the conversion, dates and later preservation evidence.
+The 1980 survey combines local depths and some thickness equivalents inferred from loading. The revision adds 26 sites from [USGS Professional Paper 1250](https://doi.org/10.3133/pp1250), including the first section within 10 km. We screened 294 records and checked 561 map symbols for station links. A section through just one airborne component supplies a minimum for the combined fall. The six ranges bracket readings of illustrated stacks. The audit separates fallout from the material emplaced directly by the blast, flows and mudflows.
 
-[Reported CSV](../../data/inputs/mount-st-helens-1980-durant-2009-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-durant-2009-fitting.csv) · [Field audit](../../data/audits/mount-st-helens-1980/README.md) · [Sources](../../data/sources/mount-st-helens-1980/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/inputs/mount-st-helens-1980-reinspection-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-reinspection-fitting.csv) · [Field audit](../../data/audits/mount-st-helens-1980/reinspection/README.md) · [Sources](../../data/sources/mount-st-helens-1980/reinspection/README.md) · [Observation atlas and site index](observations/README.md) · [Marked logs](../../data/audits/mount-st-helens-1980/reinspection/VISUAL-CHECK.md)
 
 ## Volumes and geographic prediction
 
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+**The survey revision removes a large unsupported peak at the vent. The new map still misses thick airborne beds on the dispersal axis and the distant maximum near Ritzville.** Use the integral to describe this fitted field. Recovering the initial bulk fallout volume remains an open problem.
+
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Measured negative log score ↓ | Measured 95% coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **3.8** | 2.15–6.87 | 1.21–21 | 2.213 | 80.6% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.579** | 0.452–0.752 | 0.444–0.943 | 2.500 | 72.7% |
 
-The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 145 of 180 fall inside their 95% predictive intervals.
+The median and quartile maps integrate over Earth. Coherent whole-deposit draws give the conditional interval. Both depend on what was preserved when each locality was measured. The interval omits uncertainties about phase assignment, location, compaction and the choice of statistical model.
 
-[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+The [profile influence study](../../comparisons/wrapped-angular-covariance/field-identity/helens/README.md) isolates two sources of the change. The nearest illustrated section alone reduces the median-map integral from 3.820 to 0.654 km³ by quadrature. The 20 partial sections together give 0.585 km³ without that log. When all additions are present, the regional map still predicts only 4.83 cm at the nearest section, where the illustration shows 17.7–18.0 cm.
+
+The last two columns give equal weight to each geographic fold, using only the 180 measurements. Pooling sites gives 129 of 180 inside the predictive intervals. The fit report also scores the 20 minima as points and the six intervals as events, giving 2.709 across event types and 70.4% coverage among all fitted points. Scoring minima separately as exceedances gives a mean negative log score of 1.725. In the distal test only **18 of 52** measurements fall in their 95% predictive intervals. At 48 of 52 sites the median bed prediction is below half the measured thickness.
+
+[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Survey extent](../../comparisons/survey-extent.md)
 
 ## Isopachs at three scales
 
 ![Median thickness isopachs of Mount St. Helens eruption at three scales](results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outer contour encloses 67 of 180 sites (37.2%). The 1 cm display floor prevents 90% coverage. The 32 cm innermost contour encloses the vent and 1 site in one footprint. The overview is framed on the deposit contours. The observation atlas shows the much longer distal transect. The western edge is especially sensitive to the reports at Morton and Mossyrock. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mount-st-helens-1980/coverage.csv)
+The 1 cm contour encloses 78 of 206 sites (37.9%). The display floor prevents 90% coverage. The upper panel frames that contour. The survey extends eastward to Montana, far beyond the panel. The 4 cm innermost contour encloses the vent and one illustrated section, A1 in Fig. 359. There the regional median is 4.83 cm against an illustrated 17.7–18.0 cm. Nine existing records 10–25 km from the vent within 10° of bearing 058° have a median of 14.0 cm. The fitted regional medians at those sites have a median of just 3.01 cm. These are in-sample checks.
+
+[Contour support](results/wrapped-angular-covariance/support.json.gz) · [Physical comparisons and Ritzville transect](../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md)
 
 ## Thickness–√area extrapolations
 
@@ -34,25 +42,28 @@ The 1 cm outer contour encloses 67 of 180 sites (37.2%). The 1 cm display floor 
 
 | Bulk volume calculation | km³ |
 |---|---:|
-| Whole-Earth integration | 3.8 |
-| Multi-segment exponential | 3.68 |
-| Power law | 6.54 |
-| Weibull | 3.76 |
+| Whole-Earth integration | 0.579 |
+| Multi-segment exponential | 0.562 |
+| Power law | 5.04 |
+| Weibull | 0.535 |
 
-The survey-majority screen retains 28 contour ranks. The power law assigns 3.04 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The survey-majority screen retains 22 contour ranks. The power law assigns 4.60 km³ beyond the outer fitted rank. Its tail diverges on an infinite plane and depends strongly on the finite Earth cutoff. All three extrapolations share the fitted thickness field. Their agreement or disagreement cannot independently verify the vent peak or the distal deposit.
 
-The target includes fallout from the blast cloud, sustained column and co-ignimbrite plumes. It excludes ground-hugging deposits and later eruptions. The western reports and possible changes before the June survey make this volume highly sensitive to site selection. The conditional interval does not include that uncertainty.
+[Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 ## Sensitivity to field decisions
 
-Each refit uses the same wrapped model. The table integrates the median field by independent quadrature. Small differences from the mapped grid integral reflect the two numerical rules. The last column gives the farthest 1 cm crossing sampled every 5 km on bearing 88.3°.
+Of the change from 3.804 to 0.579 km³ between published grids, **75% comes from the first 3 km**. The earlier fit had no site inside 10 km and reached 333 m at the vent. It predicted about 39 m at A1. The revised fit underestimates the same section. The old and revised posterior intervals describe different conditioned models.
 
-| Survey choice | Sites | Median integral (km³) | Median at MSH-CAREY1 (cm) | 1 cm reach (km) |
+The matched refits below use one engine and direct numerical integration of the median field. This accounts for the small differences from the gridded totals. Thickness at CAREY1, measured at 20 cm, is particularly sensitive to fitting partial beds at their minima.
+
+| Survey choice | Sites | Median integral (km³) | Median at A1 (cm) | Median at CAREY1 (cm) |
 |---|---:|---:|---:|---:|
-| Accepted sites | 180 | 3.82 | 38.4 | 40 |
-| Omit Morton and Mossyrock | 178 | 1.29 | 22.6 | 35 |
-| Omit the Montana traverse | 147 | 3.75 | 38.4 | 40 |
-| Omit JD1 and JD21 | 178 | 2.24 | 28.9 | 30 |
-| Omit the June ASW transect | 155 | 2.66 | 30 | 35 |
+| Revised survey | 206 | 0.580 | 4.83 | 2.60 |
+| Earlier edition | 180 | 3.820 | 3,926 | 38.37 |
+| Earlier edition plus six illustrated ranges | 186 | 0.654 | 38.07 | 19.79 |
+| Omit the Montana traverse | 173 | 0.495 | 5.49 | 4.14 |
+| Omit the June ASW transect | 181 | 0.546 | 12.03 | 3.17 |
+| Omit Morton and Mossyrock | 204 | 0.573 | 4.38 | 2.42 |
 
-[All sensitivity refits](../../data/audits/mount-st-helens-1980/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/audits/mount-st-helens-1980/localities.csv) · [Omitted site inventory](../../data/audits/mount-st-helens-1980/archive-sites.json)
+[All eleven matched refits](../../data/audits/mount-st-helens-1980/reinspection/SENSITIVITY.md) · [Wood traverse linkage test](../../data/audits/mount-st-helens-1980/reinspection/wood/README.md) · [Montana loadings](../../data/audits/mount-st-helens-1980/reinspection/loading/README.md) · [Survey dates](../../data/audits/mount-st-helens-1980/reinspection/TIMING.md) · [Previous 180-site edition and packet](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dc63116f248062a16c2d2e50f12a6cb13efd79ff/eruptions/mount-st-helens-1980)

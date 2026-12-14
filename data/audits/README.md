@@ -21,7 +21,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Mocho-Choshuenco, Huilo | MC9A high-flank beds, western ceiling and Liquiñe position. [Field audit](mocho-huilo/README.md) |
 | Mocho-Choshuenco, Neltume | MC4C main pumice fall, basal core recovery and Palguín contacts. [Field audit](mocho-neltume/README.md) |
 | Mocho-Choshuenco, Pirehueico | MC5 column E pumice sum, repaired locations and Argentine exposures. [Field audit](mocho-pirehueico/README.md) |
-| Mount St. Helens | 18 May airborne fallout, Montana loading equivalents, town reports and later surveys. [Field audit](mount-st-helens-1980/README.md) |
+| Mount St. Helens | 18 May airborne fallout, USGS measured sections, observation dates, Montana loadings and the Ritzville transect. [Field audit](mount-st-helens-1980/reinspection/README.md) · [First edition](mount-st-helens-1980/README.md) |
 | Pinatubo | Layer C field records, source plates, marine stations and archive searches. [Field audit](Pinatubo-1991/reaudit/README.md) |
 | Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |

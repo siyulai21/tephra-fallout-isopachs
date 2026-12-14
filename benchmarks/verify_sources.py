@@ -39,6 +39,10 @@ CHECKS = (
     Check("chichon_airfall --verify", ("el-chichon-1982",)),
     Check("fuji_airfall --verify", ("fuji-1707",)),
     Check("helens_airfall --verify", ("mount-st-helens-1980",)),
+    Check("helens_reinspection --verify", ("mount-st-helens-1980",)),
+    Check("helens_loading --verify", ("mount-st-helens-1980",)),
+    Check("helens_montana --verify", ("mount-st-helens-1980",)),
+    Check("helens_wood --verify", ("mount-st-helens-1980",)),
     Check("hudson_airfall --verify", ("hudson-1991",)),
     Check("kikai_airfall --verify", ("kikai-akahoya",)),
     Check("mediterranean_airfall --verify", ("vesuvius-pollena-472",)),
@@ -56,6 +60,7 @@ CHECKS = (
     Check("aso_occurrence_evidence", ("aso-4",)),
 )
 SENSITIVITY = (
+    Check("helens_wood --verify --fit", ("mount-st-helens-1980",)),
     Check("wrapped_angular.toya_caulle_sensitivity --verify", TOYA_CAULLE),
     Check("wrapped_angular.survey_sensitivity --verify", SURVEYS),
     *(Check(f"wrapped_angular.japanese_caldera_sensitivity {s} --verify", (s,)) for s in JAPAN),

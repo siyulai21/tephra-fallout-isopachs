@@ -2,9 +2,9 @@
 
 **Eruption age** 18 May 1980 · **Mapped fallout** Blast-cloud, sustained column and co-ignimbrite fallout. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
 
-All 180 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
+All 206 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
 
-[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/mount-st-helens-1980-durant-2009-reported.csv) · [Fitting CSV](../../../data/inputs/mount-st-helens-1980-durant-2009-fitting.csv) · [Audit provenance](../../../data/audits/mount-st-helens-1980/provenance.json) · [Source ledger](../../../data/audits/mount-st-helens-1980/localities.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/mount-st-helens-1980-reinspection-reported.csv) · [Fitting CSV](../../../data/inputs/mount-st-helens-1980-reinspection-fitting.csv) · [Audit provenance](../../../data/audits/mount-st-helens-1980/reinspection/provenance.json) · [Source ledger](../../../data/audits/mount-st-helens-1980/reinspection/localities.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 
@@ -12,7 +12,7 @@ The table shows the evidence ID and source citation alongside the reported or in
 
 ## Near-vent detail index
 
-**Box A · Mount St. Helens and the Cascades** contains 51 accepted observations. Match a numbered box to the links below for its site locations and readings. [01](detail-01.png), [02](detail-02.png), [03](detail-03.png), [04](detail-04.png), [05](detail-05.png)
+**Box A · Mount St. Helens and the Cascades** contains 77 accepted observations. Match a numbered box to the links below for its site locations and readings. [01](detail-01.png), [02](detail-02.png), [03](detail-03.png), [04](detail-04.png), [05](detail-05.png), [06](detail-06.png)
 
 ![Enlarged box A with numbered boundaries for the near-vent detail plates](near-vent.png)
 
@@ -20,16 +20,17 @@ The table shows the evidence ID and source citation alongside the reported or in
 
 | Detail plate | Input rows | Easting × northing span |
 |---|---:|---:|
-| [01](detail-01.png) · A | 13 | 12.8 × 25.8 km |
-| [02](detail-02.png) · A | 2 | 19.8 × 6.61 km |
-| [03](detail-03.png) · A | 11 | 4.97 × 14.6 km |
+| [01](detail-01.png) · A | 23 | 40.5 × 46.6 km |
+| [02](detail-02.png) · A | 12 | 6 × 25.8 km |
+| [03](detail-03.png) · A | 13 | 6 × 31.9 km |
 | [04](detail-04.png) · A | 2 | 2 × 5.2 km |
-| [05](detail-05.png) · A | 23 | 33.7 × 38.3 km |
-| [06](detail-06.png) | 18 | 81.8 × 116 km |
-| [07](detail-07.png) | 23 | 72.1 × 161 km |
-| [08](detail-08.png) | 16 | 51.3 × 207 km |
-| [09](detail-09.png) | 21 | 65.8 × 238 km |
-| [10](detail-10.png) | 18 | 173 × 278 km |
-| [11](detail-11.png) | 17 | 56.1 × 158 km |
-| [12](detail-12.png) | 15 | 56 × 139 km |
-| [13](detail-13.png) | 1 | 14.5 × 14.5 km |
+| [05](detail-05.png) · A | 14 | 19.1 × 29.1 km |
+| [06](detail-06.png) · A | 13 | 15 × 44.6 km |
+| [07](detail-07.png) | 18 | 81.8 × 116 km |
+| [08](detail-08.png) | 23 | 72.1 × 161 km |
+| [09](detail-09.png) | 16 | 51.3 × 207 km |
+| [10](detail-10.png) | 21 | 65.8 × 238 km |
+| [11](detail-11.png) | 18 | 173 × 278 km |
+| [12](detail-12.png) | 17 | 56.1 × 158 km |
+| [13](detail-13.png) | 15 | 56 × 139 km |
+| [14](detail-14.png) | 1 | 14.5 × 14.5 km |

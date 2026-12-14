@@ -8,17 +8,21 @@ from benchmarks.european_airfall import ROOT, read_csv
 from benchmarks.wrapped_angular.toya_caulle_sensitivity import run_scenarios
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import resolve_dataset
+from src.empirical_isopach.models.wrapped_angular.packet import effective_mode, protocol
 from src.empirical_isopach.visualization.deposit_field import open_field
 
 
 def signed_principal(slug, folder):
     """Use the original conditioning and quadrature for an already completed reference run."""
-    _, meta = audited_data(resolve_dataset(slug))
+    data, meta = audited_data(resolve_dataset(slug))
     view, _ = open_field(folder, meta)
     report = json.loads((folder / "report.json").read_text())
     integral = (folder / "earth-integrals.json").read_bytes()
     if sha256(integral).hexdigest() != report["artifacts_sha256"]["earth-integrals.json"]:
         raise ValueError(f"Earth integration differs from the original fit for {slug}")
+    mode = effective_mode(data.xy, meta["vent_lonlat"][1])
+    if report.get("observation_model") != "all-site" or report["protocol"] != protocol(mode):
+        raise ValueError(f"Reference packet has a different survey model for {slug}")
     return view.deposit, report["fit"], json.loads(integral)
 
 
@@ -31,6 +35,10 @@ def select(slug, field, value):
 
 
 def review(slug):
+    if slug == "mount-st-helens-1980" and resolve_dataset(slug).name.endswith("reinspection-fitting.csv"):
+        from benchmarks.helens_reinspection import sensitivity
+
+        return sensitivity()
     if slug == "vesuvius-pollena-472":
         return 4, ["DV472-028", "DV472-120", "DV472-387", "DV472-307"], {
             "measured-beds-only": (select(slug, "kind", "lower_limit"), {}),
@@ -170,11 +178,14 @@ if __name__ == "__main__":
     parser.add_argument("cases", nargs="*", metavar="SLUG")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--principal", type=Path, help="Read the reference fit from this signed results directory")
+    parser.add_argument("--checkpoints", type=Path, help="Resume individual scenarios from a scratch folder")
     args = parser.parse_args()
     if args.principal and (args.verify or len(args.cases) != 1):
         parser.error("--principal requires one case and a fresh sensitivity run")
+    if args.checkpoints and args.verify:
+        parser.error("--verify reads the published table only")
     for case in args.cases or CASES:
         threshold, stations, variants = review(case)
         original = signed_principal(case, args.principal) if args.principal else None
         run_scenarios(case, args.verify, {"principal": ([], {}), **variants}, stations, threshold,
-                      principal=original)
+                      principal=original, checkpoints=args.checkpoints)

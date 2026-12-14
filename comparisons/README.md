@@ -4,7 +4,7 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 ## Catalogue results
 
-Across **29 eruptions and 3,718 accepted observations**, the geographic tests include 2,622 measured beds and 597 reported minima. At measured beds, the mean negative log score is 1.398 and nominal 95% intervals cover 90.6%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 28 of 29 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+Across **29 eruptions and 3,744 accepted observations**, the geographic tests include 2,622 measured beds and 617 reported minima. At measured beds, the mean negative log score is 1.408 and nominal 95% intervals cover 90.3%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 28 of 29 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
 
 **[Enco’s conditional interval](../eruptions/mocho-enco/README.md#volumes-and-geographic-prediction) is unstable.** Its upper endpoint changed by 26.2% on the last refinement. The largest difference between the two integration rules for individual draws was 1.84%. The separate integrals of the pointwise median and quartile maps passed. When comparing cases, use the mapped component named on each page. Several reconstructions cover only a single fall bed.
 

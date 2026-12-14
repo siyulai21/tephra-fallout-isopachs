@@ -697,11 +697,23 @@
         "target": "Blast-cloud, sustained column and co-ignimbrite fallout",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
       },
-      "file": "inputs/mount-st-helens-1980-durant-2009-fitting.csv",
-      "reported_file": "inputs/mount-st-helens-1980-durant-2009-reported.csv",
-      "audit": "audits/mount-st-helens-1980/provenance.json",
+      "file": "inputs/mount-st-helens-1980-reinspection-fitting.csv",
+      "reported_file": "inputs/mount-st-helens-1980-reinspection-reported.csv",
+      "audit": "audits/mount-st-helens-1980/reinspection/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/mount-st-helens-1980/archive-sites.json"
+      "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
+      "previous_inputs": [
+        {
+          "file": "inputs/mount-st-helens-1980-durant-2009-fitting.csv",
+          "reported_file": "inputs/mount-st-helens-1980-durant-2009-reported.csv",
+          "audit": "audits/mount-st-helens-1980/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/mount-st-helens-1980/archive-sites.json",
+          "revision": "0b01123b6012d84069d6b41f193b294de0761e90",
+          "sha256": "1ef2870a1110a0263d50587f681fba3b5b056bec16fd182a613bf0fbd6a0d445",
+          "reported_sha256": "1ef2870a1110a0263d50587f681fba3b5b056bec16fd182a613bf0fbd6a0d445"
+        }
+      ]
     },
     {
       "name": "Taupō eruption",

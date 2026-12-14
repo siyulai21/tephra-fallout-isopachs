@@ -20,7 +20,7 @@ SURVEYS = {
     "mocho-huilo": (49, 35, 0, 1, 1, 12),
     "mocho-neltume": (105, 57, 3, 3, 0, 39),
     "mocho-pirehueico": (45, 26, 1, 3, 0, 14),
-    "mount-st-helens-1980": (235, 180, 0, 0, 0, 7),
+    "mount-st-helens-1980": (294, 180, 20, 6, 0, 7),
     "taupo-232": (198, 137, 0, 6, 4, 51),
     "vesuvius-pollena-472": (573, 37, 86, 0, 0, 60),
 }
@@ -30,7 +30,7 @@ SURVEYS = {
 def test_complete_register_and_fitting_events(slug):
     record = next(r for r in datasets() if r["slug"] == slug)
     data = ROOT / "data"
-    audit = data / "audits" / slug
+    audit = (data / record["audit"]).parent
     ledger = read_csv(audit / "localities.csv")
     reported = read_csv(data / record["reported_file"])
     fitting = read_csv(data / record["file"])
@@ -76,7 +76,8 @@ def test_mocho_appendix_and_duplicate_outcrops():
 
 
 def test_field_correlations_limits_and_units():
-    sites = {r["id"]: r for s in SURVEYS for r in read_csv(ROOT / "data/audits" / s / "localities.csv")}
+    sites = {r["id"]: r for entry in datasets() if entry["slug"] in SURVEYS
+             for r in read_csv((ROOT / "data" / entry["audit"]).parent / "localities.csv")}
     assert (sites["ASK-D-008"]["kind"], sites["ASK-D-008"]["value_cm"]) == ("lower_limit", "216")
     assert not sites["ASK-D-009"]["kind"] and not sites["ASK-D-010"]["kind"]
     assert sites["ECB-009"]["value_cm"] == "0.15"
