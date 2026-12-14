@@ -1,6 +1,6 @@
 # Do revised transport laws generalize to new fields and survey gaps?
 
-Reviewed 2026-12-14 UTC at `1ad87f76423b9281cb0d7a802a2ed783f52d56f0`.
+Reviewed 2026-12-14 UTC at `af17cccdfe102cd1334574bb4252740e1a346fd9`.
 
 ## Evidence
 
