@@ -108,11 +108,17 @@ def tables(release, source=None):
     return outputs
 
 
-if __name__ == "__main__":
+def main():
+    from .calibration_private_cli import private_call
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release", type=Path, default=STUDY / "synthetic")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--bundle", type=Path, help="Directory of completed synthetic trials")
     action.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    tables(args.release, args.bundle)
+    private_call(parser, tables, args.release, args.bundle)
+
+
+if __name__ == "__main__":
+    main()

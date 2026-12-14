@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 import numpy as np
 
-from .calibration_design import ARMS, LATITUDE, MODES
+from .calibration_design import ARMS, FIELDS, LATITUDE, MODES, SEEDS
 from .calibration_inputs import read
 from .calibration_receipts import check_receipt, replay, require
 from .calibration_runs import STUDY, digest
@@ -50,7 +50,17 @@ def check_forecasts(log_cm):
             "Invalid thickness quantiles at checkpoint")
 
 
+def require_restored(root):
+    """A failed installation can leave valid-looking mode folders. Reject even a broken link."""
+    try:
+        (root / ".INCOMPLETE").lstat()
+    except FileNotFoundError:
+        return
+    raise ValueError("Interrupted restore. Use a fresh destination.")
+
+
 def progress(root, release=False):
+    require_restored(root)
     trials, xy, _ = read((root if release else STUDY / "synthetic") / "inputs.npz")
     expected = {name: arm for name, _, _, arm, _ in trials}
     runtime = None
@@ -106,16 +116,59 @@ def show(groups):
     return done == totals.total()
 
 
-if __name__ == "__main__":
+def pending_choice(root, groups):
+    """One missing identity in the trial order. This does not reserve work or detect live fits."""
+    choice = None
+    states = {(mode, arm): Counter() for mode in MODES for arm in ARMS}
+    for arm in ARMS:
+        for seed in SEEDS:
+            for shape in FIELDS:
+                name = f"{shape}-{seed}-{arm}"
+                for mode in MODES:
+                    folder = root / mode
+                    array, receipt = (folder / f"{name}.{ext}" for ext in ("npz", "json"))
+                    if receipt.exists():
+                        states[mode, arm]["done"] += 1
+                    elif array.exists():
+                        states[mode, arm]["partial"] += 1
+                    else:
+                        states[mode, arm]["pending"] += 1
+                        if choice is None:
+                            choice = f"--arms {arm} --surveys {name} --modes {mode}"
+    for key, count in states.items():
+        original = groups[key]
+        require(count == Counter(done=original["passed"] + original["warning"],
+                                 pending=original["pending"], partial=original["partial"]),
+                "Checkpoint changed during the missing-identity check")
+    return choice
+
+
+def main():
+    from .calibration_private_cli import private_call
+
     parser = argparse.ArgumentParser(description=__doc__)
     status = parser.add_mutually_exclusive_group(required=True)
     status.add_argument("--run", type=Path, help="Prospective scratch folder, possibly incomplete")
     status.add_argument("--release", type=Path, help="Finished archive with inputs.npz and all three ZIP files")
     parser.add_argument("--complete", action="store_true", help="Require every fit, including provisional fits")
+    parser.add_argument("--next", action="store_true", help="Suggest one missing identity on a quiet --run tree")
     args = parser.parse_args()
     root = args.release or args.run
+    if args.next and args.release:
+        parser.error("--next requires --run")
     if not root.is_dir():
-        parser.error(f"Missing study folder {root}")
-    complete = show(progress(root, release=bool(args.release)))
+        parser.error("Missing study folder")
+    groups = private_call(parser, progress, root, release=bool(args.release))
+    complete = show(groups)
+    if args.next:
+        choice = private_call(parser, pending_choice, root, groups)
+        if choice is not None:
+            print("Missing identity only. Check for other workers before assigning:", choice)
+        else:
+            print("No pending identity without an array or receipt.")
     if args.complete and not complete:
         parser.error("Prospective checkpoint is incomplete")
+
+
+if __name__ == "__main__":
+    main()
