@@ -1,6 +1,6 @@
 # Production replay of the historical known deposits
 
-**Ten of fourteen reference volumes fall inside the baseline production intervals.** The original short simulation included nine. The two alternatives include ten and eleven. A [fresh Monte Carlo check](../monte-carlo/conditional/) shows the apparent additional inclusion is sensitive to simulation error. All models miss a broad diffuse tail when supplied only local observations. All miss both versions of a compact lobe added entirely between the observations.
+**Ten of fourteen reference volumes fall inside the baseline production intervals.** The original short simulation included nine. The two alternatives include ten and eleven. A [fresh Monte Carlo check](../monte-carlo/conditional/) shows the apparent additional inclusion is sensitive to simulation error. All models miss a broad diffuse tail when supplied only local observations. On both survey layouts every interval excludes the larger reference total created by adding a compact lobe entirely between the observations.
 
 The historical suite was used in model development. The [reconstruction](REFERENCE.md) traces its generators and independently checks all station arrays, field values and totals. It has **twelve station networks**. Each of two networks supports two different reference volumes at exactly the same measured sites. Two spatial grids and four contour levels turn the fourteen targets into 112 rows in the [old score file](../../known-volume.csv). Counting those rows separately as volume tests would inflate the evidence. The new [analytic designs](../DESIGN.md) address different questions.
 
@@ -57,6 +57,10 @@ $$
 
 The 0.5 and 2 cm footprints are therefore **identical** for both deposits. Their intersection-over-union scores against any one predicted footprint must also agree. Adding the lobe nevertheless increases the true volume by a factor of 2.170.
 
+![Two deposits with identical low contours and identical thicknesses at 54 stations. A lobe in an unsampled disk raises the second volume from 33.57 to 72.84 cubic kilometres.](hidden.png)
+
+The [two maps](../../../../benchmarks/wrapped_angular/calibration_hidden.py) show analytic reference thickness on the layout with seed 90, with black lines at 0.5 and 2 cm. White space outside the larger contour indicates less than 0.5 cm. The dashed circle encloses the extra lobe on the right. All stations lie outside that circle.
+
 Write $V_0=33.57$ and $V_1=72.84$ km³ for the two totals. With identical records, a common point estimate $v$ must satisfy
 
 $$
@@ -70,3 +74,9 @@ This follows by the triangle inequality. Even the best compromise for this pair,
 Follow the [snapshot, refitting and verification commands](../RUNS.md#historical-replay) using the [historical runner](../../../../benchmarks/wrapped_angular/calibration_replay.py). Each network in a compressed archive has its draw populations, source signature, inference checks, map summaries and whole-volume refinement history.
 
 [Local-direction](local-direction.zip) · [Normalized transport](normalized-transport.zip) · [Tapered advection](tapered-advection.zip)
+
+To regenerate the two reference maps directly from the archived survey and analytic fields, run the following from the repository root.
+
+~~~sh
+python -m benchmarks.wrapped_angular.calibration_hidden "$work/hidden.png"
+~~~

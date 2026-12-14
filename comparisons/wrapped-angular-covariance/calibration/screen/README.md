@@ -2,6 +2,8 @@
 
 The first screen ranks 225,792 components by their point likelihood times a **product of marginal event probabilities**. Its reported retention fraction describes that ranking. Correlation between events can change the probability retained under the joint likelihood. In a synthetic stress test one selection removed 61% of the joint probability while reporting a loss below 0.001%. All eight tests on archived surveys with one or two bounded readings stayed below 0.001%.
 
+The [full 29-survey audit](field/) extends the calculation to the original high-dimensional cases. The simultaneous ranges put three losses above 0.002%. They are Mazama, Laacher See and B-Tm, with no repeated coordinates in those surveys.
+
 Interpret these results at the first selection step. The study uses the [frozen conditional Gaussian calculation](PLAN.md) before subsequent approximations and sampling. A small omitted probability bounds errors in probabilities of events at this step. It cannot control errors in a mean of an unbounded quantity like volume. The [tail calculations](../../enco-tail/) address a different question. This study leaves every survey, fit and held-out prediction unchanged.
 
 ## Four archived surveys
@@ -52,7 +54,7 @@ The [constructed 97-component example](PLAN.md#a-stress-test-of-correlated-upper
 
 Across 157 cases, 108 used closed forms, 22 stopped at order 128 and 27 at order 256. All met the [registered criteria](PLAN.md). The largest final changes were $4.88\cdot10^{-8}$ in log evidence, $2.05\cdot10^{-10}$ in loss and $2.13\cdot10^{-8}$ in total variation. Relative tail truncation bounds for the clusters stayed below $3\cdot10^{-30}$. Twelve adaptive checks at the largest included and omitted weights agreed within $3.5\cdot10^{-12}$ in log probability. Convergence checks measure stability. Differences of a few parts in a billion near a threshold deserve less interpretive weight than the large stress-test failures.
 
-Report the current diagnostic explicitly as **product-screen mass retained**. For two bounded observations, direct bivariate integration is practical and has a measurable accuracy check. For larger sets of correlated events, establish a bound on omitted mass or check joint probabilities directly before using the screen statistic as a convergence claim. Independent follow-ups examine [finite boxes and monotone integral brackets](CHECKS.md) and [selection at distinct sites](tilt/). In the latter study all four synthetic networks exceeded 10 ppm, including three above 20 ppm.
+Report the current diagnostic explicitly as **product-screen mass retained**. For two bounded observations, direct bivariate integration is practical and has a measurable accuracy check. For larger sets of correlated events, establish a bound on omitted mass or check joint probabilities directly before using the screen statistic as a convergence claim. Independent follow-ups examine [finite boxes and monotone integral brackets](BRACKETS.md) and [selection at distinct sites](tilt/). The monotone bounds resolve all 48 conditional cases at 20 ppm. In the distinct-site study all four synthetic networks exceeded 10 ppm, including three above 20 ppm.
 
 [Case table](results.csv) · [Quadrature history](refinement.csv) · [Independent adaptive integrals](adaptive.csv) · [Grouped contributions](groups.npz) · [Column names, source hashes and runtime](receipt.json)
 

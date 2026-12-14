@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .calibration_checkpoint import require_complete
 from .calibration_design import CONTRASTS, LATITUDE, MODES
 from .calibration_inputs import freeze, read
 from .calibration_metrics import COMPARISONS, deltas, score
@@ -80,6 +81,10 @@ def summaries(table, paired=False):
 
 
 def tables(release, source=None):
+    if source is None:
+        require_complete(release, release=True)
+    else:
+        require_complete(source)
     if source is not None:
         release.mkdir(parents=True, exist_ok=True)
         if not (release / "inputs.npz").exists():

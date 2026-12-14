@@ -16,9 +16,13 @@ model="$work/model"
 mkdir -p "$base" "$model"
 git archive 61df518fd05b28c0ea04cea0beaa04af0586c3d4 -- 'src/*.py' | tar -xf - -C "$base"
 git archive 8d94fc059fb97d7c1b5330801848731edc29dcab -- 'src/*.py' | tar -xf - -C "$model"
+python -m benchmarks.wrapped_angular.calibration_snapshots base --root "$base"
+python -m benchmarks.wrapped_angular.calibration_snapshots candidate --root "$model"
 ```
 
 The first snapshot is the original 29-case model. The second includes the [two candidate continuations](../transport-normalization/design.md). Every prospective mode, including local-direction, uses the same candidate-enabled revision. The historical volume replay uses the original revision for the baseline and the candidate-enabled revision for the two alternatives. Histories record the *requested* mode separately from the *effective* mode. Local-direction falls back to crosswind-polar where the training locations give zero local directional support.
+
+The original per-fit signatures include the wrapped conditioner but omit the [core conditioning solver](../../../src/empirical_isopach/core/conditioning.py) it calls. The [additional snapshot check](../../../benchmarks/wrapped_angular/calibration_snapshots.py) compares the full set of 51 Python files in each source tree. It hashes lines containing each file's SHA-256 digest, two spaces, its archive-relative path and a newline, ordered by path. The reference trees used for the runs matched every Python file in the two Git revisions when checked during the prospective experiment. The extra check was added after the first 30 prospective fits, with no change to the model or stored receipts. This review cannot retroactively establish which file contents were loaded in a past process. Keep the two extracted trees unchanged.
 
 ## Prospective trials
 
@@ -26,12 +30,15 @@ The first snapshot is the original 29-case model. The second includes the [two c
 (
   cd "$model" || exit 1
   export PYTHONPATH="$model:$root"
+  python -m benchmarks.wrapped_angular.calibration_snapshots candidate
   python -m benchmarks.wrapped_angular.calibration_trial \
     --output "$work/prospective" --inputs "$study/synthetic/inputs.npz"
 )
 ```
 
 The [runner](../../../benchmarks/wrapped_angular/calibration_trial.py) processes one fit at a time. This is the longest experiment. Use `--arms inspected` or `--modes local-direction` to run a subset. Disjoint arms may be run separately using the same model, environment and output folder. Avoid concurrent writers for the same fit. Omit `--inputs` for an exact, byte-for-byte regeneration check on the current platform before fitting.
+
+To recover selected surveys in a private output folder, use names from the `surveys` object in [the frozen design](design.json), for example `--surveys fork-72437-random diffuse-333667-random`. This filter selects complete surveys in the original order within their arms. The runner rejects names outside the selected arms. All study inputs are still validated, and the scoring step still requires all 252 fits.
 
 The [portable inputs](synthetic/inputs.npz) store the 84 survey arrays, spatial nodes and weights used by the experiment. They match the original [design hashes](design.json). The [reader](../../../benchmarks/wrapped_angular/calibration_inputs.py) verifies those hashes and regenerates the experiment numerically, allowing small platform differences only on the latter comparison. The primary spatial diagnostics use both fixed Sobol grids. The later [numerical study](resolution/PLAN.md) preserves the original design.
 
@@ -41,6 +48,7 @@ The [portable inputs](synthetic/inputs.npz) store the 84 survey arrays, spatial 
 (
   cd "$base" || exit 1
   export PYTHONPATH="$base:$root"
+  python -m benchmarks.wrapped_angular.calibration_snapshots base
   python -m benchmarks.wrapped_angular.calibration_replay \
     --output "$work/historical" --modes local-direction
   python -m benchmarks.wrapped_angular.calibration_footprints \
@@ -49,6 +57,7 @@ The [portable inputs](synthetic/inputs.npz) store the 84 survey arrays, spatial 
 (
   cd "$model" || exit 1
   export PYTHONPATH="$model:$root"
+  python -m benchmarks.wrapped_angular.calibration_snapshots candidate
   python -m benchmarks.wrapped_angular.calibration_replay \
     --output "$work/historical" --modes normalized-transport tapered-advection --repeat-screen
   python -m benchmarks.wrapped_angular.calibration_footprints \
@@ -101,6 +110,10 @@ The [prospective summary](../../../benchmarks/wrapped_angular/calibration_summar
 ## Conditional simulation precision
 
 Only after the prospective archive and score tables are complete, run the [supplemental check](monte-carlo/PROSPECTIVE.md). It revalidates every receipt before reading scores, retains the registered comparisons, and propagates conditional Monte Carlo limits through them. The [driver](../../../benchmarks/wrapped_angular/calibration_prospective_precision.py) writes to a separate directory.
+
+The 95% simultaneous guarantee conditions on the fitted laws and integration grids. It covers all five possible draw budgets jointly and therefore applies to the selected results over repetitions of the stopping procedure. It does not promise 95% conditional coverage given a particular observed stopping budget or pattern of warnings. The [fixed fitter](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8d94fc059fb97d7c1b5330801848731edc29dcab/src/empirical_isopach/models/wrapped_angular/fitting.py) returns the regional field without a separate source excess. A zero source refinement in the record is a consistency check on that implementation.
+
+The calculation treats the random inputs for one survey and fitted model at one budget as independent. It allows shared seeds across surveys, models and budgets. Each field's volume is a fixed function of its selected mixture component and coefficients. The [integrator](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8d94fc059fb97d7c1b5330801848731edc29dcab/src/empirical_isopach/models/wrapped_angular/integrate.py) processes 256 grid locations per batch, reduced to 64 at 65,536 draws per population. The number of fields processed together also varies by covariance group. These choices give the same mathematical integral on a fixed grid. Rounding differences from batch size, cumulative weights or linear algebra fall outside the sampling guarantee.
 
 ```sh
 python -m benchmarks.wrapped_angular.calibration_prospective_precision \
