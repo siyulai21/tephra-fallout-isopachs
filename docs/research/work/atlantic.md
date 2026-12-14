@@ -1,0 +1,23 @@
+# What can island observations establish about offshore fallout?
+
+Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
+
+## Evidence
+
+[Tajogaite audit](../../../data/audits/tajogaite-2021/README.md) · [Matched La Palma areas](../../../data/audits/tajogaite-2021/SENSITIVITY.md) · [St Vincent prefit evidence and replay](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ab29923e17c3ef5d21330605ce0870de5b1c858c/data/sources/soufriere-st-vincent-2021/README.md)
+
+On La Palma, 262 total thicknesses and 20 minima constrain the island far better than the distal ocean. The separate St Vincent revision contains the prefit record. It has no posterior or sensitivity receipts. There the field team separated U1 and U2, with 59 and 71 fitted sites in the study inputs. Several sources share samples. Barbados catches include loading-only observations. Overlapping citations are weak corroboration.
+
+## Next test
+
+Independently repeat the St Vincent station 28 U1 reading against Table S1 and Cole et al. Figs. 10a, 10e and 2.
+
+For a blind second read, give the reviewer only those source locators. Contrast the 4 cm printed value, the proposed 0.4 cm reading and exclusion. Recheck station 73 positions separately. Follow collection windows for Barbados with a separate field reader before considering any mass-to-volume comparison. Check which of the 14 U1 and 18 U2 alternatives have complete receipts.
+
+## Decision
+
+Accept a unit correction from direct source reconciliation. Better agreement with a smooth map cannot decide a source conflict. Do not infer a negative observation from an absent symbol. If these cases are already resolved, search for independent deposits offshore at La Palma and compare predictions on the same footprint and date.
+
+## Recovery
+
+At the St Vincent evidence revision run `python -m benchmarks.st_vincent_airfall`, `python -m benchmarks.st_vincent_scenarios` and `python -m pytest -q tests/test_st_vincent_airfall.py`. These check the source inputs without running the field fits. On the reviewed base run `python -m pytest -q tests/test_tajogaite_airfall.py`.

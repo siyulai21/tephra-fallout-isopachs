@@ -4,7 +4,7 @@ The repository holds the field evidence, decisions, immutable experiments and re
 
 ## First review
 
-1. Record the commit and the state of the working tree. Read [the project instructions](../../AGENTS.md), [current priorities](README.md), open reviews and experiment designs. Inspect relevant local changes and coordinate ownership before touching shared files.
+1. Use [the session brief](SESSION.md) to establish the revision, resources and scope. Read [the project instructions](../../AGENTS.md), [current priorities](README.md), open reviews and experiment designs. Inspect relevant local changes and coordinate ownership before touching shared files.
 2. Use `python -m benchmarks.research_status --verify` in the [tested environment](../../requirements-tested.txt) to distinguish released packets from work in progress. Resolve mechanical failures first. Keep scientific warnings visible.
 3. Check current workers, publication locks and verified receipts **before** restarting a fit. Terminals and research sessions can disconnect while the underlying operating-system processes keep running. A process id can be reused. Match its command, working directory, source and target. An old progress line or an unlocked file on disk cannot establish that a job is active. A worker may also be between cases.
 4. Rejoin a live investigation by its question, immutable revision, data digest, target directory and next check. Give each worker one disjoint set of outputs. Designate one owner for the registry, release, packaging and merges. When session context has been lost, independently recheck interpretations against primary sources and recent commits.
@@ -12,7 +12,7 @@ The repository holds the field evidence, decisions, immutable experiments and re
 
 ## Checkpoints during active work
 
-For a multi-day calculation a sensible review interval is about **six hours**, with an additional check after an interruption, a change in evidence or a completed stage. This is a review convention. There is no timer or external scheduling service in the repository.
+During an already authorized multi-day calculation, review at each completed stage or about every six hours if still active. This is distinct from [the interval between research sessions](SESSION.md#session-cadence). An interrupted session may have lost all scratch. Budget a recoverable unit accordingly.
 
 | Check | Record |
 |---|---|
@@ -22,9 +22,19 @@ For a multi-day calculation a sensible review interval is about **six hours**, w
 | Scientific status | Design fixed, running, evidence under review, verified development finding or released. Keep prospective accuracy hidden until its registered checks permit access. |
 | Handover | Public evidence path, next discriminating test and reproducible commands. Keep local paths and restricted documents in private working notes. |
 
-A future director can use the following brief in the same research conversation.
+## Recover without the original workspace
 
-> Resume the tephra airfall programme in this repository. Start with the handover and run checks. Rejoin surviving work, verify the latest releases, choose the highest-impact unresolved scientific question and organize independent checks. Preserve source provenance, conflicting interpretations and held-out tests. Review and merge verified changes within the existing authority. Leave a recoverable checkpoint and continue independent research when another investigation is blocked.
+Read the [handover](README.md), relevant study design and most recent reviewed evidence at their recorded revisions. Check for a newer branch or review. A named commit may be absent from a shallow clone. Check with `git cat-file -e 'REVISION^{commit}'` using the recorded hash. Where permitted, obtain that exact history from the canonical remote. If unavailable, record the gap and work on a different test. Do not substitute today's catalogue or solver in a locked comparison.
+
+| State at intake | Safe next action |
+|---|---|
+| Only the design survives | Recreate the exact inputs in a fresh ignored location. Verify their identities before attempting one feasible unit. |
+| A durable partial record survives | Check membership, input hashes, code, versions, statuses and existing writers. Resume only compatible, unclaimed units using the study reader. Keep invalid and conflicting copies for diagnosis. |
+| A result survives in private scratch | Treat it as unverified until its receipts and origin have been checked. Publish only permitted evidence after review. If preservation is restricted, give a lawful reacquisition path or describe the unresolved gap. |
+| A previous worker may have finished elsewhere | Reconcile reviews, remote revisions and available receipts. Coordinate ownership or switch topics if a conflicting writer cannot be excluded. |
+| Rights, time or compute prevent completion | Save the smallest defensible result, failure condition, next command and decision rule. Preserve protected tests. Choose a different tractable question. |
+
+Scratch paths, worker names, session identifiers and an old progress count are poor recovery keys. Only count results available to this session that pass the study's checks. Keep unpublished or blinded material in appropriately restricted storage when authorized. Never put private outcomes into public Git history for convenience.
 
 ## Which calculation is being recovered?
 
