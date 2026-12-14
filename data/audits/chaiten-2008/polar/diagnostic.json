@@ -1,0 +1,83 @@
+{
+  "source_sha256": "b52ba01752f23631f3432de836e2771c1f078b8e57c1e495eb7494cc818dcd52",
+  "fits": {
+    "all": {
+      "rows": 69,
+      "grid_origin_m": [
+        692047.303,
+        5254931.886
+      ],
+      "scale": 1.1493391,
+      "rotation_ccw_deg": -0.05086,
+      "literal_median_m": 1178.27,
+      "adjusted_median_m": 38.21,
+      "other_table_median_m": null,
+      "worst": "RM02"
+    },
+    "southeast": {
+      "rows": 30,
+      "grid_origin_m": [
+        692149.068,
+        5254939.093
+      ],
+      "scale": 1.1465886,
+      "rotation_ccw_deg": -0.21374,
+      "literal_median_m": 599.87,
+      "adjusted_median_m": 32.69,
+      "other_table_median_m": 127.76,
+      "worst": "RM02"
+    },
+    "north": {
+      "rows": 39,
+      "grid_origin_m": [
+        692037.148,
+        5254937.198
+      ],
+      "scale": 1.1500921,
+      "rotation_ccw_deg": -0.0917,
+      "literal_median_m": 445.96,
+      "adjusted_median_m": 34.37,
+      "other_table_median_m": 44.13,
+      "worst": "F11"
+    }
+  },
+  "median_withheld_error_m": 39.4,
+  "max_unflagged_withheld_m": 114.67,
+  "max_map_distance_m": 169.52,
+  "flagged": [
+    "RA09",
+    "RA08",
+    "RM02",
+    "F11"
+  ],
+  "rounding_only": {
+    "all": {
+      "pairs": 2346,
+      "incompatible_unit_scale": 2289,
+      "max_lower": 2.5118878,
+      "max_lower_pair": [
+        "RA08",
+        "RA11"
+      ],
+      "min_upper": 0.529174,
+      "min_upper_pair": [
+        "RM08",
+        "RM02"
+      ]
+    },
+    "excluding_flagged": {
+      "pairs": 2080,
+      "incompatible_unit_scale": 2028,
+      "max_lower": 1.152133,
+      "max_lower_pair": [
+        "F20",
+        "F27"
+      ],
+      "min_upper": 1.1383702,
+      "min_upper_pair": [
+        "D19",
+        "F20"
+      ]
+    }
+  }
+}
