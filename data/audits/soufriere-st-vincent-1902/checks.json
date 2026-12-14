@@ -1,0 +1,87 @@
+{
+  "context_only": {
+    "MW_267_75W_to_B15_local_mean_solar": {
+      "1902-05-07 14:15": "1902-05-07 15:16:32",
+      "1902-05-07 15:40": "1902-05-07 16:41:32",
+      "1902-05-07 16:00": "1902-05-07 17:01:32",
+      "1902-05-08 05:10": "1902-05-08 06:11:32"
+    },
+    "V05_V06_km": "9.812",
+    "V08_V09_km": "647.335",
+    "offset_seconds_75W_to_B15_local_mean_solar": 3692
+  },
+  "conversion_hypotheses_only": {
+    "C02_if_500g_lb_then_2240lb_ton_ac": "3.949569643",
+    "C12_derived_long_ton_ac": "1.316171516",
+    "C12_if_round_long_ton_to_tenths_then_lb_ac": "2912.000000000"
+  },
+  "grain_sizes": {
+    "AN1": {
+      "first_five_last_cut_mm": "0.100000000",
+      "first_five_sum_percent": "77.370000000",
+      "later_comparison": "coarser than 1 millimeter",
+      "later_may_percent": "77.370000000",
+      "strictly_descending_bins": true
+    },
+    "WB3": {
+      "first_five_last_cut_mm": "0.100000000",
+      "first_five_sum_percent": "77.370000000",
+      "later_comparison": "coarser than one millimeter",
+      "later_may_percent": "77.370000000",
+      "strictly_descending_bins": false
+    },
+    "WB4": {
+      "last_bin_as_given": "0·002 —",
+      "sum_five_reported_percent": 100
+    }
+  },
+  "input_sha256": {
+    "catches.csv": "898444fb3f80a45f0a1abb16385bb41b2c7f38becb2124d93d5dfd1c533ae493",
+    "chronology.csv": "5d6beaf0cf42df1d4bf559d2d8c9031162c2de45cf091b7c5499120f9bf9fea2",
+    "published.csv": "ae92e4f9bd2996f00b8f05925adb7c1981fe1f32f95fdf8be93974813ab357c2",
+    "readings.csv": "ef980b85d541e60f9ef169366bca74e292ca057ff0b79bc81bd85ccb9e1e4bb0",
+    "series.csv": "d5964df0f1069f1f9763e643375a0240c583a1e54d0f1808527452e2329bcf6a",
+    "sieves.csv": "830c1f9501542e6b4f98cd85e2a210b8cfe22882a34785438cc9c5f11d686e1f",
+    "upstream.csv": "31eddd64e5eeba22f76fa25639138420678d5fe0cd9af67cb1c27f1a85c44c0e"
+  },
+  "records": {
+    "catches": 37,
+    "chronology": 33,
+    "published": 19,
+    "readings": 171,
+    "series": 7,
+    "sieves": 21
+  },
+  "scaling": {
+    "B03_times_640_ton_mi2": "10368.000000000",
+    "B04_divided_by_640_ton_ac": "16.000000000",
+    "B04_times_166_ton": "1699840.000000000",
+    "B10_times_640_ton_mi2": "11251.200000000",
+    "B11_times_166_ton": "1867666.000000000",
+    "B17_times_640_times_166_ton": "2337280.000000000",
+    "R24_times_640_times_166_ton": "318720.000000000",
+    "common_assumption_area_mi2": 166
+  },
+  "source_bytes": 102948416,
+  "source_files": 66,
+  "ton_comparisons": {
+    "long": {
+      "B01_minus_B03_ton_ac": "-0.399776786",
+      "B01_ton_ac": "15.800223214",
+      "R19_ton_ac": "2.678571429",
+      "R21_lb_ac": "5600.000000000"
+    },
+    "metric": {
+      "B01_minus_B03_ton_ac": "-0.146232045",
+      "B01_ton_ac": "16.053767955",
+      "R19_ton_ac": "2.721554220",
+      "R21_lb_ac": "5511.556554622"
+    },
+    "short": {
+      "B01_minus_B03_ton_ac": "1.496250000",
+      "B01_ton_ac": "17.696250000",
+      "R19_ton_ac": "3.000000000",
+      "R21_lb_ac": "5000.000000000"
+    }
+  }
+}
