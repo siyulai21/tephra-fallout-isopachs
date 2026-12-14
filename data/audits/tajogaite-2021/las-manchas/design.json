@@ -1,0 +1,235 @@
+{
+  "published_edition": {
+    "tajogaite-2021-field-surveys-reported.csv": "85148368a638336622c55dca2629c65912dfcc04dca484872da517ba69fbaa58",
+    "tajogaite-2021-field-surveys-fitting.csv": "8a8cecf35cfec06baba2ceb60fc9f4d50d2214a2974dbc24b6c8d74705c48cfe",
+    "localities.csv": "6e5a717064a42bea2c373db8a7b85e7f0545622e96c9e033a166bfe2aae4a0d5",
+    "emsr546-areas.zip": "ca443d518152f21a9d39078765385ab980096dce0095bf85799a9ba0ee9850e4",
+    "la-palma-ign-2026.geojson.gz": "887bcfb7127c6eaf73d86d4f757b7fa215fec2095d60a7b62bafd9b4e796b3e0"
+  },
+  "sources": {
+    "dayton-aws-paper.pdf": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9908012.1/PMC9908012.1.pdf",
+      "sha256": "8f7db0f26b4a173305c7bb5f4bfb2ff04389b5e9dfba138b656f7290c10b7451"
+    },
+    "dayton-aws-sm.pdf": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9908012.1/sciadv.ade7641_sm.pdf",
+      "sha256": "8d31eabce6ce88440c6484db2f87a6f2c417ccf4239b0a212f2e6e505fe96071"
+    },
+    "dayton-gc-paper.pdf": {
+      "url": "https://uu.diva-portal.org/smash/get/diva2:1880597/FULLTEXT01.pdf",
+      "sha256": "072138e3369fab10bbc565b364b9f812f6eba87ef2bb218846bab1331b0d71da"
+    },
+    "lm-fs-meta.json": {
+      "url": "https://www.arcgis.com/sharing/rest/content/items/3d35f03a09054a6b8daf446d8ba5d353?f=json",
+      "sha256": "11bcb5cfc46ff164c866a4f7e333c947004e6c427547486bb854c5f2d2b9348c"
+    },
+    "lm-red-info.json": {
+      "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/carreteras/FeatureServer/2?f=json",
+      "sha256": "330116968ac2a907cec6c0ce1f5b5500a56d67b7a19af2a0e1cb24eaebcc1495"
+    },
+    "lm-red.json": {
+      "url": "https://services.arcgis.com/hkQNLKNeDVYBjvFE/arcgis/rest/services/carreteras/FeatureServer/2/query?where=1%3D1&geometry=218050%2C3167283%2C219050%2C3168283&geometryType=esriGeometryEnvelope&inSR=32628&outSR=32628&outFields=%2A&f=json",
+      "sha256": "826bae065def6dee5ff7615e15b599999d60bd3dbbdc9c9f7cdc75a48cae65f0"
+    },
+    "lm-ortho21.jpg": {
+      "url": "https://www.ign.es/wms/pnoa-historico?service=WMS&request=GetMap&version=1.3.0&crs=EPSG:32628&layers=PNOA2021&styles=&bbox=218490,3167723,218610,3167843&format=image/jpeg&width=800&height=800",
+      "sha256": "ba4b75cceb6658f55fb33abf6bc713f75a94645cc8a978ffb78238cb6853bcd5"
+    },
+    "lm-ortho24.jpg": {
+      "url": "https://www.ign.es/wms/pnoa-historico?service=WMS&request=GetMap&version=1.3.0&crs=EPSG:32628&layers=PNOA2024&styles=&bbox=218490,3167723,218610,3167843&format=image/jpeg&width=800&height=800",
+      "sha256": "b8f08510368f2d0f13ada62768b9984dc7a3cbe6ab1eb5b5b5b5399d7d596f76"
+    }
+  },
+  "site": {
+    "EvidenceID": "LM",
+    "Site": "Las Manchas LP-212",
+    "Lon": "-17.878136",
+    "Lat": "28.606552",
+    "Thickness": "100",
+    "Vent Lon": "-17.864700000",
+    "Vent Lat": "28.612600000",
+    "Kind": "measurement",
+    "Limit_cm": "",
+    "Lower_cm": "",
+    "Upper_cm": "",
+    "Reference": "Dayton et al. (2023), https://doi.org/10.1126/sciadv.ade7641, supplement pp. 2 and 9, Las Manchas section. Dayton et al. (2024), https://doi.org/10.1029/2024GC011491, Fig. 1d and section 2. One section, 17 January 2022."
+  },
+  "date": "2022-01-17",
+  "placement": {
+    "epsg": 32628,
+    "easting_m": 218550.23,
+    "northing_m": 3167782.65,
+    "offset_from_road_m": 1.55,
+    "road_chainage_m": 510.33,
+    "road_length_m": 5764.21,
+    "flows": {
+      "MONIT13": {
+        "nearest_edge_m": 290.55,
+        "along_road_inside_intervals_m": [
+          [
+            549.62,
+            1461.15
+          ]
+        ]
+      },
+      "MONIT18": {
+        "nearest_edge_m": 290.55,
+        "along_road_inside_intervals_m": [
+          [
+            549.62,
+            985.26
+          ],
+          [
+            1152.31,
+            1739.37
+          ]
+        ]
+      },
+      "MONIT63": {
+        "nearest_edge_m": 153.9,
+        "along_road_inside_intervals_m": [
+          [
+            274.55,
+            296.62
+          ],
+          [
+            314.48,
+            521.23
+          ],
+          [
+            549.62,
+            1942.82
+          ]
+        ]
+      }
+    },
+    "ign_land": true,
+    "overhead_pixel_xy_from_upper_left": [
+      401.51,
+      402.35
+    ],
+    "geodesic_vent_distance_m": 1475.2,
+    "geodesic_bearing_deg": 242.98
+  },
+  "tape": {
+    "source": "Dayton et al. 2024 Fig. 1d, PDF page 3, JPEG object 267, native 828 x 1051",
+    "jpeg_sha256": "d77a7f37706c6eadd0b4a9d890f58db7dc9c5ef727c8c281350931cac4a0e480",
+    "unit_assumed": "cm",
+    "labels": [
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90
+    ],
+    "label_centre_y_px": [
+      362,
+      459,
+      551,
+      631,
+      707,
+      779,
+      844
+    ],
+    "successive_pixel_spacings": [
+      97,
+      92,
+      80,
+      76,
+      72,
+      65
+    ],
+    "residual_max_px": 1.77,
+    "deletion_residual_max_px": 2.51,
+    "implied_frame_top_reading": -0.61,
+    "extrapolated_casing_end_y_px": 894,
+    "implied_casing_end_reading": 98.13,
+    "perturbations": 256,
+    "perturbed_readings": [
+      96.32,
+      100.14
+    ],
+    "native_2023_S1": {
+      "jpeg_object": 29,
+      "width_px": 520,
+      "height_px": 653,
+      "jpeg_sha256": "72e36380bef1f93790343cec82c64ec1f3559d7185576644b0d5d2c8dfc08946",
+      "horizontal_20cm_x_px": [
+        300,
+        425
+      ],
+      "vertical_transitions_y_px": [
+        7,
+        68,
+        129,
+        190,
+        251,
+        312,
+        373,
+        435,
+        496,
+        557
+      ]
+    }
+  },
+  "adjacent_radius_m": 100,
+  "probes": [
+    "LM",
+    "R13",
+    "LP67",
+    "LP39",
+    "LP64",
+    "LP35",
+    "S004",
+    "S415",
+    "R18",
+    "R14",
+    "LP34",
+    "R12",
+    "S268"
+  ],
+  "scenarios": {
+    "omit": {
+      "n": 282,
+      "n_measured": 262,
+      "n_minima_fitted_as_points": 20,
+      "n_lower_likelihood": 0,
+      "reported_sha256": "85148368a638336622c55dca2629c65912dfcc04dca484872da517ba69fbaa58",
+      "fit_sha256": "8a8cecf35cfec06baba2ceb60fc9f4d50d2214a2974dbc24b6c8d74705c48cfe",
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6"
+    },
+    "section": {
+      "n": 283,
+      "n_measured": 263,
+      "n_minima_fitted_as_points": 20,
+      "n_lower_likelihood": 0,
+      "reported_sha256": "77e3216c3114e9bd27c079f271165f28c748b186651dc3ed77e855ebff81e345",
+      "fit_sha256": "6a8d9628508534c2c227a9634a3a1d0f9e39688757725c4fe075859be5570c8a",
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6"
+    },
+    "bound": {
+      "n": 283,
+      "n_measured": 262,
+      "n_minima_fitted_as_points": 20,
+      "n_lower_likelihood": 1,
+      "reported_sha256": "bf5bb5d61f516a191cc75a7596686b215c230aaa27e2a30c8ed21ba80d62c6fe",
+      "fit_sha256": "3909b93ae2713e49877944edd883cb16324d8789da9edc945eff27c28ccc0925",
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6"
+    },
+    "section-omit-R13": {
+      "n": 282,
+      "n_measured": 263,
+      "n_minima_fitted_as_points": 19,
+      "n_lower_likelihood": 0,
+      "reported_sha256": "e55541382414559a2d27a50f18915d28a1e0697ad1ce453c934266d7abef82bf",
+      "fit_sha256": "74e3ff2c78d1558b50e84e236f3ca4830d92e85a2431b84e7c0823a11fbf2d45",
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6"
+    }
+  }
+}
