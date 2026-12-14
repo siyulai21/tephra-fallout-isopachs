@@ -4,6 +4,8 @@
 
 This is an [idealized identifiability experiment](PLAN.md). It assumes the true mean thickness around each complete circle is within a deterministic tolerance of its report. It allows any nonnegative mixture of exponential thinning laws for those means. No observer sees individual station values, directional anomalies or maps. These calculations study information and assumptions under unusually complete spatial coverage. They provide no eruption-specific uncertainties or probabilities of alternative deposits.
 
+The [second verification](tangents/) checks every bound with separate elementary arithmetic. The [survey design comparison](minimax/) examines what can be guaranteed before seeing any reports. It keeps two initial numerical failures and their [separate resolution](minimax/refined/). The [slope-only comparison](slopes/) shows which rankings rely on exponential mixing. For individual sites see the [allocation study](bearings/) and the [interval test for fixed reports](POINTS.md).
+
 ## Where the volume can hide
 
 Take the diffuse field in layout 191411. Its two contributions have characteristic lengths of 28 and 1,250 km and each accounts for 25 km³. The first six circles span 4.29–122.10 km. The last two at 238.49 and 511.13 km have mean thicknesses of 0.312 and 0.169 cm, respectively. Even the longer survey ends well inside the larger thinning length.
@@ -49,6 +51,8 @@ For each feasible condition, positive mixtures give the inward limits. Signed li
 * All [1,872 nesting comparisons](nested.csv) passed. Increasing the tolerance or admitting longer thinning lengths cannot narrow the permitted range. Requiring additional means cannot widen it. The [full certificate archive](certificates.zip) includes intermediate proposals, final feasible measures or separating witnesses and numerical checks. The [receipt](receipt.json) records the registration, environment, source and table digests. The checked mathematical implications remain subject to implementation errors.
 
 ## Reproduce
+
+**Run each search command in a fresh process.** In the pinned SciPy environment, HiGHS retains its initial worker pool. If an earlier default linear program set up several workers, the explicit single-thread request in the mixture search can return status 4 (`HiGHS Status 0: Not Set`). This happened in [the first combined test run](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/49280925489). Treat it as a failed numerical proposal. It says nothing about the existence of compatible fields. Inspect the recorded status and rerun in a fresh interpreter before comparing solutions. The [test environment](../../../../../tests/conftest.py) starts with a one-worker control so the order of numerical tests cannot introduce this conflict. The archived scripts and tolerances are unchanged.
 
 The [registered calculation](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a31aedbb88b2bc0497cf79e8cadfad9219c115c7) uses the analytical shapes and reference projection from the [candidate source snapshot](../../RUNS.md#model-snapshots). Prepare the environment and variables in those instructions first. Use the current benchmark drivers with that frozen source. The first command below replays the archived certificates. The rest rebuild the analytical inputs, search and plots in scratch.
 

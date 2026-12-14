@@ -1,18 +1,18 @@
 # Which observations can bound the missing volume?
 
-Reviewed 2026-12-14 UTC at `c0d750b0dff775b7c6aa477f5872203424334327`.
+Reviewed 2026-12-14 UTC at `23e953dd228d9b593849f18d40af1481b965ce8f`.
 
 ## Evidence
 
-[Historical footprints](../../../comparisons/wrapped-angular-covariance/calibration/historical/README.md) · [Unseen lobes](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/README.md) · [Complete circular means](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/README.md) · [Independent checks](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/TANGENTS.md) · [Survey design](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/MINIMAX.md) · [Radial conditioning](../../../comparisons/wrapped-angular-covariance/calibration/representation/RADIAL-RESULTS.md) · [Continuous angular error](../../../comparisons/wrapped-angular-covariance/calibration/representation/CONTINUUM-RESULTS.md)
+[Historical footprints](../../../comparisons/wrapped-angular-covariance/calibration/historical/README.md) · [Unseen lobes](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/README.md) · [Complete circular means](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/README.md) · [Independent checks](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/tangents/README.md) · [Complete-ring design](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/minimax/README.md) · [Isolated sites](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/POINTS.md) · [Radial conditioning](../../../comparisons/wrapped-angular-covariance/calibration/representation/RADIAL-RESULTS.md) · [Continuous angular error](../../../comparisons/wrapped-angular-covariance/calibration/representation/CONTINUUM-RESULTS.md)
 
 The local diffuse survey recovers the 0.5 cm footprint with overlap 0.941 while the volume interval misses 120 km³. A different synthetic example has 50 km³. Its six inner circular means at ±5% admit 24–40 km³ under a 300 km limit on exponential lengths. Two more distant means refute that assumption. Allowing lengths to 10,000 km leaves at least 34.56–454.07 km³ compatible with all eight. These are compatible totals under stated assumptions, without probabilities. Sparse point readings contain less information about each circle. Separately, a finite angular basis misses some forked shapes even with free radial coefficients. That lower bound alone cannot explain a survey's volume error.
 
+Under the [log-slope alternative](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/slopes/README.md), the best worst-case volume factor rises from 1.0715 to 2.0521 at twelve complete circles, 5% relative error and 3–10,000 km thinning lengths. Two of twelve eight-circle comparisons reverse. The [96-site allocation](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/bearings/README.md) depends on an independently justified upper bound on angular variation. Keep the two [original numerical failures and their separate resolution](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/minimax/refined/README.md).
+
 ## Next test
 
-Check which gains from extending the survey persist with a reporting limit and incomplete bearings.
-
-Look for completed checks or follow-ups to the registered survey design first. Retain pairs of admissible fields that agree on every report. Compare the same sampling budget, reporting rule, minimum total and admissible thinning lengths. Distinguish exact circular means, point readings, positive-width samples and integrated mass. Have an independent implementation verify both reported extremes or a counterexample before using a guarantee.
+Check whether the controls can be justified for an actual field report. Trace one bounded reading to the original publication and contemporaneous detection procedure. Separate genuine nondetections from unvisited ground, later erosion and reporting conventions. If a finite deterministic interval is supported, examine its compatibility with a nearby observation using the [two envelopes](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/POINTS.md). Treat a conflict as a reason to audit the assumptions and observation history. If the report gives no deterministic bound on fallout, preserve that limitation. Do not convert local preserved thickness to a regional mean without a measurement model.
 
 ## Decision
 
@@ -21,3 +21,5 @@ A guarantee depends on a physically supported shape class and measurement rule. 
 ## Recovery
 
 From the repository root run `python -S -m benchmarks.wrapped_angular.calibration_footprint_summary --output comparisons/wrapped-angular-covariance/calibration/historical --verify`. To replay all 288 mixture problems, use the [frozen environment and verification command](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/README.md#reproduce). The stored examples and bounds can be checked without repeating the search or fitting a field.
+
+For a short field-independent check use `python -m pytest -q tests/test_calibration_point_intervals.py`. To replay a full slope comparison with the standard library use `python -S -m benchmarks.wrapped_angular.calibration_slope_report --verify`.
