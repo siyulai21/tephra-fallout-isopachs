@@ -1,6 +1,6 @@
 # When does a small probability loss cause a large volume error?
 
-Reviewed 2026-12-14 UTC at `a1ce7a59ad882cd9ac86af92f21c0752c0b6a719`.
+Reviewed 2026-12-14 UTC at `dabd385ba7a860d20d7f244614392174f89af0f8`.
 
 ## Evidence
 
@@ -10,11 +10,13 @@ At Huilo the full expectation exceeds 26,121 km³, while the expectation restric
 
 The stored laws require median 95% interval factors of 3.18 at recorded sites and 14.65 at the vent, taking one summary per survey. Paired bearings settle 28 of 32 ambiguous outward-thickening comparisons at probability one half. Four remain open for Enco, Tambora and Minoan. These constraints apply to the stipulated coefficient models. The numerical calculation passes through several filters. A bound on lost mixture probability can control a bounded CDF difference and still leave a large expected-volume error. Separately, sampling noise and spatial integration can hide a structural inability to represent a secondary peak.
 
+[Components missing from stored fits](../../../comparisons/wrapped-angular-covariance/calibration/screen/occupancy/README.md) carry more than 2.5% of full posterior probability in 11 of 22 historical surveys with bounded reports. Grouping by regional prior reduces the count to seven. Grouping by transport reduces it to zero. [Rebuilding the geometry](../../../comparisons/wrapped-angular-covariance/calibration/screen/geometry/README.md) leaves those decisions unchanged. An [ideal observer](../../../comparisons/wrapped-angular-covariance/calibration/screen/PROBES.md) can recover details from exact coherent field evaluations that noisy bed measurements cannot resolve.
+
 ## Next test
 
 Test whether selection changes an observable prediction enough to matter across the 29 historical surveys.
 
-Start with `python -m pytest -q tests/test_enco_huilo_covariance.py tests/test_enco_huilo_study.py tests/test_enco_convex_study.py`. Locate any published results for the [fixed five-probe comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e7c6814177eb9546d69ec623ad8009a30ce723e6/comparisons/wrapped-angular-covariance/calibration/screen/MARGINALS.md). Compare like-for-like stored and reconstructed geometry before attributing a discrepancy to filtering. Challenge one apparently small effect at the edge of a survey. A difference in unobserved model labels need not imply an equal difference in physical fields.
+Start with `python -m pytest -q tests/test_enco_huilo_covariance.py tests/test_enco_huilo_study.py tests/test_enco_convex_study.py`. Locate any published results for the [fixed five-probe comparison](../../../comparisons/wrapped-angular-covariance/calibration/screen/MARGINALS.md). Compare like-for-like stored and reconstructed geometry before attributing a discrepancy to filtering. Challenge one apparently small effect at the edge of a survey. A difference in unobserved model labels need not imply an equal difference in physical fields.
 
 ## Decision
 
@@ -22,4 +24,4 @@ Use a one-sided comparison only if the controlled margins justify it. State the 
 
 ## Recovery
 
-Run `python -m pytest -q tests/test_calibration_brackets.py tests/test_enco_filters.py tests/test_enco_backend.py`. Use the stated engine, full-precision geometry and case hashes in the registered experiment. For an alternative bounded test inspect [the volume integration protocol](../../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md).
+Run `python -m pytest -q tests/test_calibration_occupancy_archive.py tests/test_calibration_brackets.py tests/test_enco_filters.py tests/test_enco_backend.py`. Use the stated engine, full-precision geometry and case hashes in the registered experiment. For an alternative bounded test inspect [the volume integration protocol](../../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md).
