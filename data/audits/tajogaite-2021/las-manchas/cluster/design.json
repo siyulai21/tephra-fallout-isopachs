@@ -1,0 +1,111 @@
+{
+  "source_design_sha256": "5eb24a8ec13cba57a59b48f6d7d77f9104da33291c9eb4391c6d3fe0ebcae212",
+  "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+  "membership_sha256": "a72a52b1a6641fb99d36dca0e50aafe928d7d31485269022b1ca42362ca0f8ba",
+  "exposure_sha256": "0ceffbb6c2ed138cb7b20920bd248b9d62b5e2b83b94359303b94306c4cdb811",
+  "targets": [
+    "LM",
+    "LP35",
+    "S004",
+    "S415",
+    "LP34",
+    "S268"
+  ],
+  "targets_sha256": "373d825ab0a2a403fc87ea9af4a3594c24607739b882a77debb6e48c39c64a08",
+  "main_comparison": "lm-500m",
+  "reuse_identical": {
+    "union-500m": "lm-500m"
+  },
+  "masks": {
+    "one-LM": {
+      "fit_sha256": "8a8cecf35cfec06baba2ceb60fc9f4d50d2214a2974dbc24b6c8d74705c48cfe",
+      "n": 282,
+      "minima_as_points": 20,
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "min_training_radius_km": 0.3385,
+      "max_training_radius_km": 20.99984
+    },
+    "one-LP35": {
+      "fit_sha256": "8b787af3205bf37cf52c15968d8fa7e9ceb0dd81c092362ed835d2ac86da6a23",
+      "n": 281,
+      "minima_as_points": 20,
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "min_training_radius_km": 0.3385,
+      "max_training_radius_km": 20.99984
+    },
+    "one-S004": {
+      "fit_sha256": "9bb88fac9c8f192f00b7698a824373764cf5033529aeb9d1f0a22195a757a309",
+      "n": 281,
+      "minima_as_points": 20,
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "min_training_radius_km": 0.3385,
+      "max_training_radius_km": 20.99984
+    },
+    "one-S415": {
+      "fit_sha256": "31d4cbea5fb9f0ba42d74c1103e3d6d38a63e3b0d29b0a4d3801d3d2de9f83e5",
+      "n": 281,
+      "minima_as_points": 20,
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "min_training_radius_km": 0.3385,
+      "max_training_radius_km": 20.99984
+    },
+    "one-LP34": {
+      "fit_sha256": "8890de8644b19180df1b2ac8beee5ab36bada723345742873662a374ff2db070",
+      "n": 281,
+      "minima_as_points": 20,
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "min_training_radius_km": 0.3385,
+      "max_training_radius_km": 20.99984
+    },
+    "one-S268": {
+      "fit_sha256": "253bfcae78318283421f7f5b653a5be7f6e4835463284706799a9b020437ae8c",
+      "n": 281,
+      "minima_as_points": 20,
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "min_training_radius_km": 0.3385,
+      "max_training_radius_km": 20.99984
+    },
+    "lm-500m": {
+      "fit_sha256": "5dff74807ddd7b5e023f4e55188deda6728f107c02efe1a4839ddfa3091e62ec",
+      "n": 273,
+      "minima_as_points": 16,
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "min_training_radius_km": 0.3385,
+      "max_training_radius_km": 20.99984
+    },
+    "union-500m": {
+      "fit_sha256": "5dff74807ddd7b5e023f4e55188deda6728f107c02efe1a4839ddfa3091e62ec",
+      "n": 273,
+      "minima_as_points": 16,
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "min_training_radius_km": 0.3385,
+      "max_training_radius_km": 20.99984
+    },
+    "union-1500m": {
+      "fit_sha256": "67ade03c1bdcc27208c77d86ab2d17bb78ec46a3e575282519a50dd815a88f3b",
+      "n": 249,
+      "minima_as_points": 14,
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "min_training_radius_km": 0.59592,
+      "max_training_radius_km": 20.99984
+    },
+    "union-3000m": {
+      "fit_sha256": "dbcfb07b6fbe8bab5a8a77f475c98b6278007e94161289ee62401324a378b53f",
+      "n": 167,
+      "minima_as_points": 4,
+      "mode": "local-direction",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "min_training_radius_km": 1.84649,
+      "max_training_radius_km": 20.99984
+    }
+  }
+}
