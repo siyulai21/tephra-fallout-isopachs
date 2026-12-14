@@ -73,11 +73,6 @@ class LogMixture:
 class Marginals(LogMixture):
     def quantiles(self, probabilities):
         """Share the component sort across requested levels when using the guarded solver."""
-        probabilities = np.asarray(probabilities, dtype=float)
-        if probabilities.ndim != 1:
-            raise ValueError("Expected a sequence of probabilities")
-        if not len(probabilities):
-            return np.empty((0, self.means.shape[1]))
         if current_backend().guarded:
             from .mixture_quantiles import quantiles
             return quantiles(self, probabilities)
