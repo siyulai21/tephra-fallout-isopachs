@@ -10,6 +10,8 @@ A [separate sensitivity study](continuation/) bounds how rebuilding the stored d
 
 The [stored component lists](occupancy/) leave out a larger fraction than the first screen does. In 11 of the 22 packets with bounded readings the absent components exceed 2.5% of total posterior probability. A [field identity result](FIELD-LAW.md) applies at a coarser label resolution. [Ideal probes](PROBES.md) can carry much more information than noisy field measurements, even with [a finite count](PROBE-COUNT.md).
 
+Accounting for [the weights of stored families](variation/) gives larger discrepancies on labels. The [comparison at five locations](marginals/) tests a different quantity. All 1,015 assessed changes in latent thickness probabilities are below one percentage point under the stated simulation and numerical assumptions. The [geometry amendment](MARGINAL-GEOMETRY.md) and [numerical sensitivity](MARGINAL-NUMERICS.md) are necessary for interpreting these comparisons.
+
 ## Four archived surveys
 
 Use all surveys with exactly one or two bounded readings in the [29-case edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4). Reported minima enter as points. Askja row 136 and Hudson row 124 each supply one finite interval. Huilo has one interval and one upper limit at rows 36 and 8. Satsuma has two upper limits at rows 39 and 50. The selected count, effective continuation and screen mass for the requested local-direction fits matched the archived reports. Only Askja had local directional support in these four baseline fits. The other three used crosswind-polar.
