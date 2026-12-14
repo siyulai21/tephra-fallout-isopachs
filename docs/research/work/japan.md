@@ -1,6 +1,6 @@
 # Which Fuji localities preserve the opening Ho-Ia layer in 1707?
 
-Reviewed 2026-12-14 UTC at `79bb142c66785a6450e489d1a4ac833cbe90c1ca`.
+Reviewed 2026-12-14 UTC at `213cefa5f1558daf8d22789a8350749520d1c097`.
 
 ## Evidence
 
