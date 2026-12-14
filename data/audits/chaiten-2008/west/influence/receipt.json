@@ -1,0 +1,35 @@
+{
+  "plan_sha256": "047430ccd3b3925cb0f3ff552be2981547b0a5211e3836afcbe8bc8ac0c1bdc9",
+  "scorer_sha256": {
+    "andes_chaiten_influence.py": "94dccd9c20a53edd2293650dbf19bc95d619bf4a7c728ed5b4f4f4b8ef1266b6",
+    "andes_chaiten_sensitivity.py": "3386329bf660e04c19b8f0b03f25835cd249201c6345302f4d682a11ed89a2fb",
+    "andes_chaiten_challenge.py": "3be7c77a6661f69f8356df39bbe2486e10bf4885c368b38bd43aeb109ad4c3a5",
+    "andes_chaiten_west.py": "dd38452140791fbd946082f0c661e86af12360c6f31174d88ee89c961ad6c4e5"
+  },
+  "spacing_m": 250,
+  "ray_step_km": 0.5,
+  "last_km": 150,
+  "levels_mm": [
+    0.1,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "packets": {
+    "omit": {
+      "engine_sha256": "4e300b4163de971313831be811a5fd9cfca8abf7d96df1abc9ec26512f74e571",
+      "posterior_sha256": "d7b75407cb140f2c7a0bb7e93a9f65f21d4c7e4439b8cfc9ddcc559b890e3780",
+      "report_sha256": "c98e883ea405a5c22dffc8606daa5150d5ff51d7d1b50a062f4152c69f558f8a",
+      "map_difference": 0.0,
+      "passed": true
+    },
+    "coastal": {
+      "engine_sha256": "4e300b4163de971313831be811a5fd9cfca8abf7d96df1abc9ec26512f74e571",
+      "posterior_sha256": "bb92df99beedc5c2a6e05dedec0b7a7149a0df4d417e617218183bc260da858f",
+      "report_sha256": "d4738ef43805d2be39e39c4feeaa9a5abaa40e40c325431b133f741753c20536",
+      "map_difference": 0.0,
+      "passed": true
+    }
+  }
+}

@@ -244,6 +244,36 @@
       "shared_csv": true,
       "input_revision": "941fada77cf47983e77f5d97b5dbeefb66a10d92",
       "numerical_backend": "accelerated"
+    },
+    {
+      "revision": "6760597b19909550764943401e9cfb32dd9c3ef4",
+      "sites": 330,
+      "record": {
+        "name": "Chaitén 2008 eruption",
+        "slug": "chaiten-2008",
+        "presentation": {
+          "title": "Chaitén 2008 eruption",
+          "age": "May 2008 onset",
+          "target": "Preserved bulk fallout, mainly 1–6 May, with later ash and one lake bed",
+          "age_source": "https://doi.org/10.1007/s00445-010-0428-x"
+        },
+        "file": "inputs/chaiten-2008-teo-fitting.csv",
+        "reported_file": "inputs/chaiten-2008-teo-reported.csv",
+        "audit": "audits/chaiten-2008/teo/provenance.json",
+        "audit_case": "principal",
+        "archive_evidence": "audits/chaiten-2008/teo/archive-sites.json"
+      },
+      "sha256": {
+        "file": "57e58470b2a8134a6576bfa9af31a7f23b58a560cae454035ecddc686d5d570b",
+        "reported_file": "9b115bd221e511432a8c134be38050d080d87547ca1d82ff818b96a1bdbba34d",
+        "audit": "87801129443624cf59904633006565909f8ec9c3b0ab44e7f255a9fd4d47abd1",
+        "archive_evidence": "dd7b4566afcc8a4f63c58610456718a9a5ede7ac9eb60146570e877fe61f1de6"
+      },
+      "engine_sha256": "e2399f0abcd2bcd45245d4300982388064181bbe76b684daf71116da03cc3916",
+      "protocol": "wrapped-angular-local-direction-v6",
+      "continuation": "local-direction",
+      "input_revision": "89850c32d3106312e89b19bbe8db1da9c2bd8256",
+      "numerical_backend": "accelerated"
     }
   ]
 }

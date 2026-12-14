@@ -12,6 +12,8 @@ The first roster was reconstructed after this incident, including already existi
 
 The [St Vincent U1 and U2 surveys](../../data/audits/soufriere-st-vincent-2021/README.md) illustrate a different convention. For each, one CSV supplies the accepted observations and the model inputs. The roster records `shared_csv` explicitly. The two surveys use different files. Neither represents a complete sequence. The [separate alternatives](../../data/audits/soufriere-st-vincent-2021/PROTOCOL.md) need their own receipts.
 
+At [Chaitén](../../data/audits/chaiten-2008/README.md) two different editions have 330 sites. The present target retains Chumildén and one 3 cm bed at Lago Teo. The independent β experiment adds two inferred minima to the 328-site survey. Check the last two evidence identifiers as well as the digest. Keep both earlier fields for the registered comparisons. A match to the roster by itself does not admit any of these candidates to the catalogue.
+
 ## Check available evidence
 
 From the repository root, even in a source export without scientific packages, run

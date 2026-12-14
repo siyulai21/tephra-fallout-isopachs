@@ -1,5 +1,11 @@
 # Chaitén • the 2008 fallout and its later preservation
 
+**The current candidate has 330 distinct sites.** [Lago Teo](teo/README.md) contributes one tabulated 3 cm lake bed. Its [registered comparison](teo/influence/README.md) retains the conflicting graphic, a 2 cm reading, and omission. The three alternatives give 0.38118–0.38142 km³ for the integral of the median preserved thickness. They do not measure loss or focusing. The [fitting table](../../inputs/chaiten-2008-teo-fitting.csv) and [reported table](../../inputs/chaiten-2008-teo-reported.csv) supersede the coastal edition for this target. The [two reconstructed β loads](loads/README.md) also yield 330 sites in a different experiment. Distinguish these by evidence ID and input digest.
+
+## The coastal observation before Lago Teo
+
+The 328-site field gave a [new-bed median](west/challenge/README.md) about 238 times smaller than the estimate at Chumildén. Adding this one location raised the [median map integral](west/influence/README.md) from 0.33986 to 0.38122 km³, with most of the increase east of the vent. Neither computation establishes how or when the ash got there. The [coastal comparison packet](../../../comparisons/wrapped-angular-covariance/chaiten-coast/README.md) preserves the intermediate field for both studies.
+
 **329 sites with the [coastal extension](west/CHECKLIST.md).** A 2 June 2008 technical report adds one estimated 2 mm fine-ash deposit at Chumildén, 37 km NNW of the vent. The [extended reported input](../../inputs/chaiten-2008-coastal-reported.csv) and [fitting input](../../inputs/chaiten-2008-coastal-fitting.csv) preserve all earlier records in order. Read the [additional decisions](west/additions.csv) alongside the original ledger. The previously empty northern 25–50 km band now has one estimate with unresolved timing and wind redistribution. Keep the [pre-inclusion comparison](west/PLAN.md) separate from the result conditioned on this observation.
 
 ## The 328-site survey before Chumildén
