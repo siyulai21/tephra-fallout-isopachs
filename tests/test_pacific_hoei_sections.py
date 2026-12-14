@@ -1,5 +1,6 @@
 """Distinguish mapped, measured and inferred horizons in the Hōei papers."""
 from collections import Counter
+from fractions import Fraction
 from hashlib import sha256
 import json
 
@@ -19,6 +20,25 @@ def test_article_replay(source):
     receipt = json.loads(files[source.OUTPUT/"provenance.json"])
     key = "table_sha256" if source is paper else "tables_sha256"
     assert receipt[key] == {p.name: sha256(data).hexdigest() for p, data in files.items() if p.suffix == ".csv"}
+
+
+def test_tick_fit_satisfies_exact_normal_equations():
+    # Fig. 4B longitude. Check the fit against native tick coordinates, with
+    # no reliance on the normal-equation solver or any rounded receipt.
+    ticks = [(side, x, y, Fraction(138) + Fraction(minutes, 60))
+             for side, picks in enumerate(maps.TICKS["B"][:2])
+             for (x, y), minutes in zip(picks, range(45, 66, 5), strict=True)]
+    a, b, c = maps.tick_coefficients(ticks)
+    assert c == Fraction(13313534593727183, 96078466099332)
+    assert maps.tick_coefficients(ticks[::-1]) == (a, b, c)
+    for col in range(3):
+        error = sum((a * Fraction(x) + b * Fraction(y) + c - z)
+                    * (Fraction(x), Fraction(y), 1)[col] for _, x, y, z in ticks)
+        assert error == 0
+    with pytest.raises(ValueError, match="Degenerate"):
+        maps.tick_coefficients(ticks[:2])
+    with pytest.raises(ValueError, match="sub-minute"):
+        maps.tick_coefficients([*ticks, (0, 20, 15, 138.001)])
 
 
 def test_maps_separate_horizons_and_particle_sizes():
