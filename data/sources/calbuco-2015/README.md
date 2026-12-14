@@ -7,6 +7,8 @@ Mingari et al. published the training and held-out field observations for the Ap
 | [Source dataset](calbuco2015.zip) | `9b271e1a114167fca6e41bac14cc088b1783913b7a22f13e092041399bc619ac` |
 | [Original Figure 2 with contours credited to Romero et al.](calbuco-mingari-fig2.png) | `038d1827e8ea71ca7619789cba85cf2fb25a4f922f83508d19e2a20a75d9333b` |
 
+See the [public locations and hashes of the two UKRI workbooks](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) for Table S3 and the associated location, preservation and grain-size notes. **Contains data supplied by UKRI.** Compare [the signs and ranges](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md) before reusing any feed value as a measurement.
+
 ## Lake locations
 
 [Native raster extracts](lakes/lake-windows.npz) and [source grids, sample windows and hashes](lakes/lake-grids.json) support [the core and pit placement audit](../../audits/calbuco-2015/WATER.md#sources-and-terms). These are portions of the 2020 and 2021 ESA WorldCover land-cover grids and Copernicus GLO-30. Keep the linked credits and redistribution terms with all derivatives.
