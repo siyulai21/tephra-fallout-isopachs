@@ -1,6 +1,6 @@
 # Tephra fallout reconstruction
 
-How thick was the fallout, how far did it spread, and how much material fell? Each eruption in this catalogue has an observation table, a map of estimated ash thickness and a comparison of bulk fallout volumes. [Tambora](eruptions/tambora/README.md) still relies on the supplied inclusion flags and lacks a site-by-site source audit.
+How thick was the fallout, how far did it spread, and how much material fell? Each eruption in this catalogue has an observation table, a map of estimated ash thickness and a comparison of bulk fallout volumes. [Tambora](eruptions/tambora/README.md) remains provisional. A [site-by-site review](data/audits/tambora-1815/README.md) identifies problems with the supplied depths and coordinates.
 
 | To explore | Start here |
 |---|---|

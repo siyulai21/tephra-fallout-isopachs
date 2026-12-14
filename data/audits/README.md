@@ -33,7 +33,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Shikotsu | GSJ thickness qualifiers, near-vent logs, distal records and offshore horizons. [Field audit](shikotsu-1/README.md) |
 | Spurr, Crater Peak, 1992 | [Separate June, August and September surveys](spurr-1992/README.md) · [Photographs and archive positions](spurr-1992/archives/README.md) · [Validation design for narrow surveys](spurr-1992/FORECAST-PLAN.md) |
 | Tajogaite 2021 | Field totals and early partial sums on La Palma. [Evidence](tajogaite-2021/README.md) · [Matched land area and extrapolation](tajogaite-2021/SENSITIVITY.md) |
-| Tambora | The supplied observation table records inclusion at each site. [Dataset and inclusion flags](../../eruptions/tambora/README.md#principal-thickness-dataset) |
+| Tambora | [Likely place names, original sources and unresolved field choices](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |
 | Taupō | Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |
 | Vesuvius, Pollena | Partial sums, inferred spreadsheet units, distal controls and conflicting VEI assessments. [Field audit](vesuvius-pollena-472/README.md) |
 | Youngest Toba Tuff | Site readings and conditional archive bounds across the full survey. [Field audit](YTT/second-review/README.md) · [Earlier selection](YTT/README.md) |
