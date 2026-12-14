@@ -124,6 +124,8 @@ def test_single_unit_resume_orphan_and_read_only(tmp_path, monkeypatch):
     "opts",
     [
         ["--stream", "1"],
+        ["--conditionals"],
+        ["--conditionals", "--verify", "--check-only"],
         ["--check-only", "--only", "enco-local-direction"],
         ["--only", "pollena-local-direction", "--stream", "4"],
     ],
@@ -134,3 +136,21 @@ def test_selector_mistake_does_not_start_work(tmp_path, monkeypatch, opts):
     with pytest.raises(SystemExit) as e:
         rep.main()
     assert e.value.code == 2 and not folder.exists()
+
+
+def test_conditional_replay_uses_regenerated_gaussian_values(monkeypatch):
+    monkeypatch.setattr(rep, "N", 13)
+    cdf = np.array([0.2, 0.4, 1.0])
+
+    def simulate(ids, z):
+        return dict(a=z[:, 0] + ids, d2=z[:, 1] ** 2, offset=0.2 * ids)
+
+    model = SimpleNamespace(simulate=simulate)
+    labels, z = rep.new_stream(cdf, 2, 0, 0, 2)
+    archive = dict(id=labels, **simulate(labels, z))
+    rep.check_conditionals(model, archive, cdf, 2, 0, 0, 2)
+    for key in ("a", "d2", "offset"):
+        changed = dict(archive)
+        changed[key] = np.nextafter(changed[key], np.inf)
+        with pytest.raises(AssertionError, match=key):
+            rep.check_conditionals(model, changed, cdf, 2, 0, 0, 2)

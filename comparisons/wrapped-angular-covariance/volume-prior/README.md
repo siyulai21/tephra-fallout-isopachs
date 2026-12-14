@@ -4,7 +4,7 @@
 
 The test concerns model behaviour under the [registered point likelihood](DESIGN.md). The surveys were chosen after seeing failures. None of these numbers establishes the volume of a real eruption. The released fits, observation policy and default engine are unchanged.
 
-[Prior-shift result](ORDER.md) · [Replication design](replication/DESIGN.md) · [Single-stream recovery](replication/RECOVERY.md) · [Design](DESIGN.md) · [Precision incident](PRECISION.md) · [Analytical bounds](BOUND.md) · [Reproduction and files](REPLAY.md)
+[Prior-shift result](ORDER.md) · [Replication results](replication/README.md) · [Replication design](replication/DESIGN.md) · [Single-stream recovery](replication/RECOVERY.md) · [Design](DESIGN.md) · [Precision incident](PRECISION.md) · [Analytical bounds](BOUND.md) · [Reproduction and files](REPLAY.md)
 
 ## Which quantity is free to vary?
 
@@ -52,4 +52,4 @@ The [pilot estimates](estimates.csv) have concentrated central results and unsta
 
 ## Decision
 
-Retain independent volume as a candidate. Replicate the flagged endpoints using new streams and quantify simulation uncertainty before interpreting near-threshold results. The [subsequent curvature calculation](ORDER.md) settles the direction of common shifts with fixed likelihood. Their magnitude still requires separate study. Any predictive test needs a [new protected design](../calibration/BLIND.md) covering independent shapes, geography, known integrals, severe censoring and a possible loss of real large eruptions. Neither successful numerical checks nor fixing one impossible tail licenses a change in the primary reconstruction.
+Retain independent volume as a candidate. The [independent replication](replication/README.md) reduced the number of flagged endpoints to seven and left the original-shape reference probability at 100 km³ unresolved. Its 95% simultaneous limits are 2.16% and 2.61%. The [subsequent curvature calculation](ORDER.md) settles the direction of common shifts with fixed likelihood. Their magnitude still requires separate study. Any predictive test needs a [new protected design](../calibration/BLIND.md) covering independent shapes, geography, known integrals, severe censoring and a possible loss of real large eruptions. Neither successful numerical checks nor fixing one impossible tail licenses a change in the primary reconstruction.
