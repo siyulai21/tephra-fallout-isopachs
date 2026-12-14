@@ -5,12 +5,12 @@ These are the original publications, station tables, workbooks and figures used 
 | Eruption or survey | Preserved material |
 |---|---|
 | Aira | GSJ point layers, field records and numbered Ōsumi sections. [Source collection](aira-osumi/README.md) |
-| Askja | Three scales of the 1875 layer D map, station readings, coastal controls and original volume table. [Source collection](askja-1875/README.md) |
+| Askja | Three scales of the 1875 layer D map, station readings, coastal controls and later section logs. [Source collection](askja-1875/README.md) |
 | Changbaishan (B-Tm) | Yang compilation, Costa phase table, Hokkaido sections, Greenland particle series and Sihailongwan chronology. [Source collection](b-tm/README.md) |
 | Campanian Ignimbrite | Original S2 file, phase-resolved table, marine stations and field records. [Source collection](campanian-ignimbrite/README.md) |
 | El Chichón | Carey’s 1982 B-fall thickness file, vent, wind record and cross-checks on other reports. [Source collection](el-chichon-1982/README.md) |
 | Fuji | Hōei survey, multilayer point files, inversion supplement and unit checks. [Source collection](fuji-1707/README.md) |
-| Hudson | 1991 survey and town reports, measured columns, map controls, terrestrial sections and lake cores. [Source collection](hudson-1991/README.md) |
+| Hudson | 1991 survey and town reports, measured columns, map controls, Argentine transects, terrestrial sections and lake cores. [Source collection](hudson-1991/README.md) |
 | Ilopango TBJ | Field-stop table, appendices, modern unit workbook, fallout maps and distal cores. [Source collection](ilopango-tbj/README.md) |
 | Kikai–Akahoya | Component sheets for the opening Plinian fall and Miyawaki excavation. [Source collection](kikai-akahoya/README.md) |
 | Laacher See | LSTbase workbook, sections and field reviews. [Source collection](laacher-see/README.md) |

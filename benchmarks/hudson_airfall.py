@@ -8,6 +8,7 @@ from statistics import mean
 from pyproj import Transformer
 
 from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, json_bytes, read_csv, record
+from benchmarks import hudson_argentina
 from benchmarks.japanese_caldera_airfall import GEOD, publication_files
 from benchmarks.sakurajima_satsuma import csv_bytes
 
@@ -271,7 +272,9 @@ def support(rows):
 
     def campaign(r):
         prefix = r["id"][4]
-        return "2020" if prefix in ("T", "C") else prefix
+        if r["id"].startswith("H91-CV"):
+            return "soil"
+        return "2020" if prefix in ("T", "C", "S") else prefix
 
     sites = [r for r in rows if r["kind"]]
     probes = [r for r in rows if r["reading"] and not r["accepted_id"] and r["longitude"] and r["latitude"]]
@@ -289,14 +292,17 @@ def support(rows):
         for label, r in (("nearest", near[0]), ("other_survey", different)):
             q[label] = r["id"]
             q[label + "_km"] = f"{GEOD.inv(*coordinates(p), *coordinates(r))[2]/1000:.3f}"
-            q[label + "_cm"] = r["value_cm"]
+            q[label + "_cm"] = r["source_value_cm"] if r["kind"] == "interval" else r["value_cm"]
         comparisons.append(q)
     reached = []
     for threshold in (0.5, 1, 2, 4, 8, 16, 32, 64):
-        support = [r for r in sites if float(r["value_cm"]) >= threshold]
+        # An interval establishes reach up to its lower endpoint only.
+        support = [r for r in sites if r["kind"] in {"measurement", "interval", "lower_limit"}
+                   and float(r["value_cm"]) >= threshold]
         farthest = max(support, key=lambda r: v[r["id"]][2])
         reached.append(dict(level_cm=threshold, qualifying_sites=len(support), **position(farthest),
-                            observed_cm=farthest["value_cm"]))
+                            observed_cm=(farthest["source_value_cm"] if farthest["kind"] == "interval"
+                                         else farthest["value_cm"])))
     return comparisons, reached
 
 
@@ -307,6 +313,7 @@ def build():
     radio(rows)
     transform, controls, alternate = registration(rows)
     supplementary(rows)
+    checks = hudson_argentina.argentina(rows)
     root = ROOT / "data/inputs"
     files = publication_files(SLUG, VENT, DEFINITION, rows, root / f"{STEM}-reported.csv", root / f"{STEM}-fitting.csv")
     probes, reaches = support(rows)
@@ -318,6 +325,7 @@ def build():
     files[AUDIT / "map-transform.json"] = json_bytes(transform)
     files[AUDIT / "map-alternative.csv"] = csv_bytes(list(alternate[0]), alternate)
     files[AUDIT / "log-check.csv"] = csv_bytes(list(logs[0]), logs)
+    files.update(checks)
     return files
 
 
@@ -437,6 +445,12 @@ def main():
         else:
             path.write_bytes(data)
     receipt = AUDIT / "figures" / "checksums.json"
+    arg = hudson_argentina.AUDIT / "checksums.json"
+    if not args.verify:
+        hudson_argentina.figures()
+        arg.write_bytes(hudson_argentina.receipt())
+    elif arg.read_bytes() != hudson_argentina.receipt():
+        raise ValueError("Check the Argentine figure and readings")
     if args.figures:
         figures()
         receipt.write_bytes(figure_receipt())

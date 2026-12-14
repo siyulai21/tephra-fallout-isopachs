@@ -1,7 +1,8 @@
-"""Rebuild the Askja 1875 layer D station survey from Sparks et al. (1981)."""
+"""Rebuild Askja 1875 layer D from the Sparks survey and later rim sections."""
 import argparse
 from collections import Counter
 from hashlib import sha256
+from io import BytesIO
 import json
 from math import degrees
 import textwrap
@@ -10,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from pyproj import Transformer
 
+from benchmarks.askja_sections import sections, visual_checks
 from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, json_bytes, read_csv, record
 from benchmarks.japanese_caldera_airfall import publication_files
 from benchmarks.nz_airfall import font, numbered_map, png
@@ -152,11 +154,17 @@ def build(plates=False):
     marks = read_csv(SRC / "sparks-figure-10a.csv")
     source = Image.open(SRC / "sparks-figure-10.png")
     rows = stations(marks, locate, source)
+    plate_rows = rows.copy()
+    section_controls = sections(rows, project, lonlat)
+    # Match the reported coordinate precision across projection libraries.
+    vent = tuple(round(float(v), 9) for v in vent)
     data = ROOT / "data/inputs"
     files = publication_files(SLUG, vent, DEFINITION, rows, data / f"{STEM}-reported.csv", data / f"{STEM}-fitting.csv")
     files[AUDIT / "registration.json"] = json_bytes(receipt)
     files[AUDIT / "coastal-checks.csv"] = csv_bytes(list(ties[0]), ties)
-    files.update(visual_review(source, rows, receipt, controls, lake, coast, plates))
+    files[AUDIT / "sections" / "controls.csv"] = section_controls
+    files.update(visual_checks(AUDIT / "sections", project, plates))
+    files.update(visual_review(source, plate_rows, receipt, controls, lake, coast, plates))
     return files
 
 
@@ -258,6 +266,13 @@ def visual_review(image, rows, receipt, controls, lake, coast, render):
             decision = r["kind"] or "archived"
             index.append(f"| [{r['id']}]({path.name}) | {r['panel']} | {grid} | "
                          f"{r['source_value_cm']} | {r['reread_cm']} | {decision} |")
+    if render:
+        # Keep the signed scan overlays when only the PNG encoder has changed.
+        for path in paths:
+            if path.exists():
+                with Image.open(path) as original, Image.open(BytesIO(outputs[path])) as fresh:
+                    if original.mode == fresh.mode and np.array_equal(original, fresh):
+                        outputs[path] = path.read_bytes()
     outputs[AUDIT / "plates.json"] = json_bytes(dict(
         source_manifest_sha256=SOURCE_DIGEST,
         plates={p.name: sha256(outputs[p] if render else p.read_bytes()).hexdigest() for p in paths}))
