@@ -39,6 +39,10 @@ python -m benchmarks.askja_airfall --verify
 python -m benchmarks.chichon_airfall --verify
 python -m benchmarks.fuji_airfall --verify
 python -m benchmarks.helens_airfall --verify
+python -m benchmarks.helens_reinspection --verify --figures
+python -m benchmarks.helens_loading --verify
+python -m benchmarks.helens_montana --verify --figures
+python -m benchmarks.helens_wood --verify --figures --fit
 python -m benchmarks.hudson_airfall --verify
 python -m benchmarks.kikai_airfall --verify
 python -m benchmarks.mediterranean_airfall --verify
