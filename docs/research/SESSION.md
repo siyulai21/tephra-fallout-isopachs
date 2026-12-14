@@ -27,7 +27,7 @@ python -IS benchmarks/field_candidates.py
 
 Start with `python -IS scripts/research_brief.py --find "instrument saturation"` or another relevant phrase. Search by site or method as well as eruption. An investigation can be filed under another topic. Use `--partial` as well in a small export.
 
-For the chosen topic run `python -IS scripts/research_brief.py --topic tambora --plans` with its name in place of `tambora`. Use [the study register and open-review checks](STUDIES.md) to look for existing studies before starting one. The report can find designs absent from a main-only checkout. Verify the study’s status separately.
+For the chosen topic run `python -IS scripts/research_brief.py --topic tambora --plans` with its name in place of `tambora`. Use [the study register and open-review checks](STUDIES.md) to look for existing studies before starting one. Read the short finding and the condition for reopening the investigation first. The report can identify designs absent from a main-only checkout. It includes registered editions explicitly linked from other topics. Distinguish a mandatory amendment, a borrowed method and a comparison made on shared inputs. Verify the study’s status separately.
 
 The last check in the block inventories the expected [field candidates](FIELDS.md). Inspect the intended editions even if you have no results directory. Avoid inferring completion from the names or number of surviving files.
 

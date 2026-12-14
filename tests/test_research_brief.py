@@ -13,6 +13,7 @@ from scripts.research_brief import (
     ROOT,
     agenda,
     changes,
+    cited_plans,
     choices,
     history_note,
     matcher,
@@ -375,3 +376,81 @@ def test_availability_skips_an_external_symbolic_link(tmp_path):
     notes = "\n".join(choices(base, agenda()))
     assert "No complete example" in notes
     assert "python -IS benchmarks" not in notes
+
+
+def test_real_checkpoint_and_cross_topic_controls():
+    topics = agenda()
+    assert all(t.checkpoint for t in topics)
+    plans = registered(topics)
+    pinned = {t.name: {p.design for p in cited_plans(t, plans)} for t in topics}
+    root = "comparisons/wrapped-angular-covariance/"
+    assert root + "enco-concentration/budget.md" in pinned["numerics"]
+    assert {root + "enco-concentration/" + f for f in ("design.md", "likelihood.md")} <= pinned["volume"]
+    assert root + "proximal-dilution/ALIGNMENT.md" in pinned["japan"]
+    assert root + "calibration/identifiability/contours/PLAN.md" in pinned["extent"]
+    assert root + "calibration/instrument/lattice/PLAN.md" in pinned["exposure"]
+
+
+def test_partial_keeps_section_context_and_separate_evidence(tmp_path):
+    path = make_example(tmp_path)
+    src = path.read_text().replace(
+        "## Evidence", "> A summary alone cannot establish the reading.\n\n## Evidence"
+    )
+    link = "[Log](../../../ledger/gap.md#entry)"
+    path.write_text(src.replace("site log.", link + ".").replace("Read the table.", link + " and " + link))
+    (t,) = agenda(tmp_path, partial=True)
+    assert not t.missing and t.evidence == ("ledger",)
+    assert t.missing_steps == (("Next test", "ledger/gap.md"), ("Recovery", "ledger/gap.md"))
+    assert t.checkpoint == "A summary alone cannot establish the reading."
+    assert "Recheck" not in history_note(t, ("ledger-old/gap.md",))
+    script = tmp_path / "scripts"
+    script.mkdir()
+    tool = shutil.copy(ROOT / "scripts/research_brief.py", script)
+    run = [sys.executable, "-IS", tool, "--partial"]
+    report = subprocess.check_output(run, text=True)
+    assert t.checkpoint in report and "Other missing local paths by section: 2" in report
+    report = subprocess.check_output([*run, "--topic", "case"], text=True)
+    assert "Recovery / ledger/gap.md" in report
+    (tmp_path / "ledger/gap.md").write_text("No analysis")
+    assert not agenda(tmp_path, partial=True)[0].missing_steps
+    path.write_text(src.replace("## Evidence", "> another one\n\n## Evidence"))
+    with pytest.raises(ValueError, match="checkpoint"):
+        agenda(tmp_path, partial=True)
+    path.write_text(src.replace("Read the table.", "[bad](../../../../outside.csv)"))
+    with pytest.raises(ValueError, match="external evidence"):
+        agenda(tmp_path, partial=True)
+
+
+def test_explicit_amendment_is_visible_only_at_the_registered_edition(tmp_path):
+    first = make_example(tmp_path)
+    second = first.with_name("east.md")
+    second.write_text(first.read_text())
+    (first.parent.parent / "README.md").write_text("[Case](work/case.md) [East](work/east.md)\n")
+    example_plan(tmp_path)
+    plans = registered(agenda(tmp_path), tmp_path)
+    (plan,) = plans
+    url = plan.location()
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    tool = shutil.copy(ROOT / "scripts/research_brief.py", scripts)
+    base = first.read_text()
+    for ref in (
+        url.replace("d" * 40, "c" * 40),
+        url + ".txt",
+        url.replace("github.com", "example.org"),
+        url + "?download=1",
+    ):
+        second.write_text(base + "\n[Earlier edition](" + ref + ")\n")
+        _, t = agenda(tmp_path)
+        assert not cited_plans(t, plans)
+    second.write_text(base + "\n[Correction](" + url + "#tests) and [its protocol](" + url + ")\n")
+    home, t = agenda(tmp_path)
+    assert not cited_plans(home, plans) and cited_plans(t, plans) == [plan]
+    cmd = [sys.executable, "-IS", tool, "--partial", "--plans"]
+    report = subprocess.check_output([*cmd, "--topic", "east"], text=True)
+    assert "filed under case" in report and "design absent here" in report
+    assert report.count(plan.next_check) == 1
+    all_topics = subprocess.check_output(cmd, text=True)
+    assert all_topics.count(plan.next_check) == 1
+    # The handover and directly cited protocols are metadata, never implicit commands.
+    assert not (tmp_path / "results").exists()

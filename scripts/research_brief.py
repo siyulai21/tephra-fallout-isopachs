@@ -30,10 +30,12 @@ class Topic:
     external: int
     text: str
     missing: tuple[str, ...] = ()
+    checkpoint: str = ""
+    missing_steps: tuple[tuple[str, str], ...] = ()
 
 
 def local_evidence(
-    section: str, path: Path, root: Path, *, partial: bool
+    section: str, path: Path, root: Path, *, partial: bool, required: bool = True
 ) -> tuple[tuple[str, ...], int, tuple[str, ...]]:
     """Resolve plain Markdown evidence links without opening data, receipts or websites."""
     links = []
@@ -58,7 +60,7 @@ def local_evidence(
                 raise ValueError(f"{path.name}: missing evidence path {target}")
             missing.append(item)
         links.append(item)
-    if not links:
+    if required and not links:
         raise ValueError(f"{path.name}: link to local evidence in the Evidence section")
     return tuple(links), external, tuple(missing)
 
@@ -75,6 +77,16 @@ def read_topic(path: Path, root: Path, *, partial: bool = False) -> Topic:
     if tuple(parts[1::2]) != SECTIONS or not all(s.strip() for s in parts[2::2]):
         raise ValueError(f"{path.name}: fill in {', '.join(SECTIONS)} in order")
     evidence, external, missing = local_evidence(parts[2], path, root, partial=partial)
+    # Keep the fallback visible in a short export. Older handovers may
+    # lack the lead paragraph and remain readable.
+    quotes = re.findall(r"^> (.*)$", parts[0], flags=re.M)
+    if len(quotes) > 1 or (quotes and not quotes[0].strip()):
+        raise ValueError(f"{path.name}: expected one nonempty checkpoint line")
+    missing_steps = []
+    if partial:
+        for name, section in zip(SECTIONS[1:], parts[4::2], strict=True):
+            _, _, absent = local_evidence(section, path, root, partial=True, required=False)
+            missing_steps.extend((name, target) for target in dict.fromkeys(absent))
     return Topic(
         path.stem,
         title[1],
@@ -85,6 +97,8 @@ def read_topic(path: Path, root: Path, *, partial: bool = False) -> Topic:
         external,
         body,
         missing,
+        quotes[0].strip() if quotes else "",
+        tuple(missing_steps),
     )
 
 
@@ -202,12 +216,27 @@ def registered(topics: list[Topic], root: Path = ROOT) -> list[Study]:
     return plans
 
 
+def cited_plans(topic: Topic, plans: list[Study]) -> list[Study]:
+    """Other topics' registered editions explicitly linked in this handover.
+
+    A study and its later corrections can sit in different topics. Follow
+    direct, pinned Markdown links only. Neither folder proximity nor a path
+    on a different revision establishes that the same controls apply.
+    """
+    targets = {url.split("#", 1)[0] for url in re.findall(r"\]\(([^ )\n]+)\)", topic.text)}
+    return [p for p in plans if p.topic != topic.name and p.location() in targets]
+
+
+def show_plan(plan: Study, root: Path):
+    print(f"   {plan.study}  [design {plan.state(root)}]")
+    print(f"   {plan.next_check}")
+    print(f"   {plan.location()}")
+
+
 def show_studies(topic: Topic, plans: list[Study], root: Path = ROOT):
     for plan in plans:
         if plan.topic == topic.name:
-            print(f"   {plan.study}  [design {plan.state(root)}]")
-            print(f"   {plan.next_check}")
-            print(f"   {plan.location()}")
+            show_plan(plan, root)
 
 
 def searchable(text: str) -> str:
@@ -434,7 +463,7 @@ def main():
             )
     if args.partial:
         print(
-            "Partial checkout. Only the presence of direct Evidence paths is checked. "
+            "Partial checkout. Only direct local links are checked for presence. "
             "Directories can be incomplete. Verify the full tree before release. "
             "Use --available separately for examples."
         )
@@ -451,12 +480,20 @@ def main():
                 continue
             print(topic.text.rstrip())
         else:
-            print(f"{rank}. {topic.name}  [{topic.reviewed}]  {topic.title}\n   {topic.action}")
+            print(f"{rank}. {topic.name}  [{topic.reviewed}]  {topic.title}")
+            if topic.checkpoint:
+                print(f"   {topic.checkpoint}")
+            print(f"   {topic.action}")
         if args.partial:
             print(f"   Absent local evidence links: {len(topic.missing)} of {len(topic.evidence)}.")
             if args.topic:
                 for item in dict.fromkeys(topic.missing):
                     print(f"   Missing from checkout: {item}")
+            if topic.missing_steps:
+                print(f"   Other missing local paths by section: {len(topic.missing_steps)}.")
+                if args.topic:
+                    for name, item in topic.missing_steps:
+                        print(f"   {name} / {item}")
         if args.changes:
             if topic.revision not in comparisons:
                 comparisons[topic.revision] = changes(ROOT, topic.revision)
@@ -465,6 +502,10 @@ def main():
             show_studies(topic, plans)
             if args.topic and not any(p.topic == topic.name for p in plans):
                 print("   No designs filed under this topic. Use --find to search across topics.")
+            if args.topic:
+                for plan in cited_plans(topic, plans):
+                    print(f"   Linked from this handover, filed under {plan.topic}")
+                    show_plan(plan, ROOT)
     print(
         "\nRead docs/research/SESSION.md. Check local changes, open reviews and scientific warnings separately."
     )

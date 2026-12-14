@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-14 UTC at `095e34fd4f41104dccd606100f409cc27bd052b1`.
 
+> Two numerical checks stopped for different reasons. Test the point likelihood and the rare-class budget separately. If the historical inputs are missing, construct a two-component tail counterexample.
+
 ## Evidence
 
 [Posterior precision](../../../comparisons/wrapped-angular-covariance/enco-precision/README.md) · [Paired bearings](../../../comparisons/wrapped-angular-covariance/enco-vent-pairs/README.md) · [Huilo and Satsuma](../../../comparisons/wrapped-angular-covariance/enco-huilo/README.md) · [Occupancy protocol](../../../comparisons/wrapped-angular-covariance/calibration/screen/OCCUPANCY.md) · [First-screen audit](../../../comparisons/wrapped-angular-covariance/calibration/screen/field/README.md) · [Conservative brackets](../../../comparisons/wrapped-angular-covariance/calibration/screen/BRACKETS.md) · [Numerical conditioning](../../../comparisons/wrapped-angular-covariance/enco-conditioning/README.md) · [Volume comparisons](../../../comparisons/wrapped-angular-covariance/enco-moments/README.md) · [Shape approximation](../../../comparisons/wrapped-angular-covariance/calibration/representation/README.md)
@@ -28,7 +30,9 @@ A [two-site check](../../../comparisons/wrapped-angular-covariance/enco-joint/RE
 
 Do the upper 2.5% of fields contribute more than half of expected volume?
 
-Follow the [concentration design](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a8c435765cc8709a723c1f2c036c63d617592425/comparisons/wrapped-angular-covariance/enco-concentration/design.md) and [likelihood correction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/71de1e51897e957ff8a97fe794403a59b2a0c1ed/comparisons/wrapped-angular-covariance/enco-concentration/likelihood.md). First check the original failure at Mount St Helens and reproduce both solver residuals. Verify conditional amplitude variance before assuming exact 2.5% tail mass. Compare stored and complete laws separately. Preserve negative and unresolved decisions, including the distinct 0.1% transport test.
+First locate any completed or pending comparison. Review the [concentration design](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a8c435765cc8709a723c1f2c036c63d617592425/comparisons/wrapped-angular-covariance/enco-concentration/design.md) and [likelihood correction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/71de1e51897e957ff8a97fe794403a59b2a0c1ed/comparisons/wrapped-angular-covariance/enco-concentration/likelihood.md). Check the original failure at Mount St Helens and reproduce both solver residuals. Verify conditional amplitude variance before assuming exact 2.5% tail mass. Compare stored and complete laws separately. Preserve negative and unresolved decisions, including the distinct 0.1% transport test.
+
+There are **two different corrections**. The likelihood check concerns the point-only reconstruction. The [budget amendment filed under volume](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9b0490b19a39162a2daa66d8bf1607fb3f0524a/comparisons/wrapped-angular-covariance/enco-concentration/budget.md) concerns only the secondary test of discarding rare classes. A rounded equality failed the independent check at Cordón Caulle. Require agreement of both exact-budget scans at every class trial for both stored and complete laws. Stop on disagreement or an unresolved interval. Check the parent rare set in the [amplitude study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d8462cd0bbb4ad4896c7dd08cf43c34e1a56ec0/comparisons/wrapped-angular-covariance/enco-amplitude/design.md) without replacing its separate allocation.
 
 ## Decision
 

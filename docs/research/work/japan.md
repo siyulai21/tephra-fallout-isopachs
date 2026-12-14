@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-14 UTC at `213cefa5f1558daf8d22789a8350749520d1c097`.
 
+> The western evidence includes a layer and a clast with the same numerical size. Verify the gully and basal contact. If identification fails, vary the placement and test how much it could influence the opening deposit.
+
 ## Evidence
 
 [Accepted 1707 audit](../../../data/audits/fuji-1707/README.md) · [Hōei source review](../../../data/audits/fuji-hoei-revision/EVIDENCE.md) · [Makuiwa sections](../../../data/audits/fuji-hoei-revision/makuiwa/README.md) · [2022 reinterpretation](../../../data/audits/fuji-hoei-revision/baba-2022/README.md) · [Opening location](../../../data/audits/fuji-hoei-revision/opening-relief/README.md) · [Grouped measurements](../../../data/audits/fuji-hoei-revision/grouped-labels/README.md) · [Other Fuji surveys](../../../data/sources/fuji-holocene/README.md) · [Their field reconstruction roster](../FIELDS.md)
@@ -16,7 +18,7 @@ The [98-site candidate](../../../data/audits/fuji-hoei-revision/opening-candidat
 
 Can independent western sections constrain the amount of basal fall inside the unsurveyed core?
 
-Begin with [Tsuya 3, Baba 1 and 2](../../../data/audits/fuji-hoei-revision/opening-profiles/README.md#preserved-beds-and-physical-limits) and [the original figure locators](../../../data/sources/fuji-hoei-revision/opening-profiles/README.md). Tsuya’s 10 cm layer and separate 10 cm clast are different observations. Verify the photographed gully and whether the acidic layer includes more than A. Seek an independently positioned section recording pre-eruption ground and the first contact. Distinguish erosion and excavation from primary thinning. Check the near-vent studies in [the register](../STUDIES.md) for the separate question of model sensitivity.
+Begin with [Tsuya 3, Baba 1 and 2](../../../data/audits/fuji-hoei-revision/opening-profiles/README.md#preserved-beds-and-physical-limits) and [the original figure locators](../../../data/sources/fuji-hoei-revision/opening-profiles/README.md). Tsuya’s 10 cm layer and separate 10 cm clast are different observations. Verify the photographed gully and whether the acidic layer includes more than A. Seek an independently positioned section recording pre-eruption ground and the first contact. Distinguish erosion and excavation from primary thinning. For the separate sensitivity question compare the [original surveys](https://github.com/siyulai21/tephra-fallout-isopachs/blob/21a4e2de68fad9c449ab5779307bd7f97b9d69e4/comparisons/wrapped-angular-covariance/proximal-surveys/PROTOCOL.md), [dilution design](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0a4d2df5595a8930e96ebffac410d9f25176afbe/comparisons/wrapped-angular-covariance/proximal-dilution/PROTOCOL.md) and [alignment correction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0c775ac9955757451c7bd375fc757dd16655a19a/comparisons/wrapped-angular-covariance/proximal-dilution/ALIGNMENT.md). Use the archived Fuji edition as a diagnostic. Require zero added adjustment at each training station and keep the original continuation.
 
 ## Decision
 

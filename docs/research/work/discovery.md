@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-14 UTC at `213cefa5f1558daf8d22789a8350749520d1c097`.
 
+> The Cotopaxi appendix labels largest lithics. It cannot assign thicknesses by table order. If the field key is missing, look for an independent Alaska log or recheck sample identities with the relevant controls.
+
 ## Evidence
 
 [Catalogue](../../../eruptions/README.md) · [Survey extent](../../../comparisons/survey-extent.md) · [Source workflow](../../NEW_ERUPTION.md) · [Existing source index](../../../data/inputs/README.md)
@@ -22,7 +24,7 @@ Check whether the original Cotopaxi field sheets connect the thickness readings 
 
 ## Decision
 
-Admit a candidate survey to field audit when the event, location, measurement type and source identity are reconstructible. Document a useful negative search and the condition to reopen it. If only contours survive, keep a publication-level comparison separate from site observations. A fallback is to verify a disputed Alaskan sample against its source logs. For the Pink and Brown units at Half Cone in [DGGS PR 126](https://doi.org/10.14509/30839), check the [Alaska handover](alaska.md) and registered Anchor Point studies before beginning.
+Admit a candidate survey to field audit when the event, location, measurement type and source identity are reconstructible. Document a useful negative search and the condition to reopen it. If only contours survive, keep a publication-level comparison separate from site observations. A fallback is to verify a disputed Alaskan sample against its source logs. For the Pink and Brown units at Half Cone in [DGGS PR 126](https://doi.org/10.14509/30839), check the [Alaska handover](alaska.md) and the three Anchor Point controls before beginning. Read the [original analysis](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/PROTOCOL.md), [external sample check](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/EXTERNAL.md) and [analytical standards](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/STANDARDS.md) in order.
 
 ## Recovery
 

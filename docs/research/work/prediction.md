@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-14 UTC at `3dfbd1bd744440b3208fd7c26dc38f08c62b968f`.
 
+> The origin audit and fixed-origin forecasts answer separate questions. Preserve the matched holdouts. If both investigations are already covered, identify the averaging geometry in the Kostenki excavation records.
+
 ## Evidence
 
 The [synthetic check on joint reports](../../methods/joint-reports.md) establishes a limit on what can be inferred about simultaneous detections. Pairs can be independent under two models with different probabilities for the whole pattern. A joint calculation must preserve the state shared across sites. Check the assumed observation and sampling laws before applying this argument to a field survey.
@@ -32,7 +34,7 @@ The [named pattern and survey count](../../methods/report-selection.md) can rank
 
 Separate the source location from the forecasting failure at five upwind Cordón Caulle sections.
 
-Follow the [two independent designs](../STUDIES.md) for Cordón Caulle. Check the [June 2011 section identities](../../../data/audits/cordon-caulle-2011/README.md) and opening vent before proposing a relocation. Separately test all posterior components with the registered origin fixed and compare restoring two upwind neighbours. A repeated holdout with the same training and test rows is one line of evidence. If those studies are under way, recover the excavation table at Kostenki and identify the quantity, weights and geometry before interpreting averaging bounds.
+Keep the [origin audit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/eaec4f1faba46a3a68cc51b15b0a4f53949a3a06/data/audits/cordon-caulle-2011/opening/PLAN.md) separate from [forecast sensitivity](https://github.com/siyulai21/tephra-fallout-isopachs/blob/1f27b62e7c415e10fde04a583198c7db54271a0d/comparisons/wrapped-angular-covariance/proximal-cordon/PROTOCOL.md). Check the [June 2011 section identities](../../../data/audits/cordon-caulle-2011/README.md) and opening vent before proposing a relocation. Separately test all posterior components with the registered origin fixed and compare restoring two upwind neighbours. A repeated holdout with the same training and test rows is one line of evidence. For the separate proximal adjustment use the [alignment correction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0c775ac9955757451c7bd375fc757dd16655a19a/comparisons/wrapped-angular-covariance/proximal-dilution/ALIGNMENT.md) only on the added term. Preserve the fitted continuation and require zero adjustment at every training site. If those studies are under way, recover the excavation table at Kostenki and identify the quantity, weights and geometry before interpreting averaging bounds.
 
 ## Decision
 

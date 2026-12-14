@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-14 UTC at `3a70a313cf2fb8c04c50a142ee2d8fda53ed21d5`.
 
+> The shifted grid and case weight studies are complete. Their aggregate areas discard position. Recover the station geometry before a spatial test, or bound the effect of a spatial penalty using only area totals.
+
 ## Evidence
 
 [Design](../../../comparisons/wrapped-angular-covariance/calibration/DESIGN.md) · [Frozen trials and checkpoint procedure](../../../comparisons/wrapped-angular-covariance/calibration/RUNS.md) · [Offline verified handoff](../../../comparisons/wrapped-angular-covariance/calibration/HANDOFF.md) · [Second score implementation](../../../comparisons/wrapped-angular-covariance/calibration/SCORECHECK.md) · [Simulation precision](../../../comparisons/wrapped-angular-covariance/calibration/monte-carlo/PROSPECTIVE.md) · [Fixed transport comparison](../../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) · [Historical packet recovery](../../../comparisons/wrapped-angular-covariance/transport-normalization/RECOVERY.md)
@@ -25,6 +27,8 @@ The [loss comparison](../../../comparisons/wrapped-angular-covariance/calibratio
 Does the cost of an error change with distance from the nearest station enough to reverse the 32 cm result?
 
 The [grid study](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/PLAN.md) already reports radial and angular contributions to the full overlap. Do not repeat those partitions. Recover the exact station layouts and verify them against the artificial design. Choose the distance metric, comparison of sampled and sparse areas and competing explanation before opening the local contrasts. Check whether sparse cells simply fall farther downwind or nearer a secondary lobe. Match by case, level and shift. Preserve every global result and outlying case. If the station layouts cannot be established, bound the largest loss reversal consistent with the aggregate areas under a common bounded spatial penalty. Separately verify historical transport packets against their own fixed roster.
+
+For the separate contour studies, check which observations a rule can use. The [visibility study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/635c9f67856f1f1c2dcaae9be2464dee351fb03f/comparisons/wrapped-angular-covariance/calibration/identifiability/contours/levels/PLAN.md) depends on the [original anchored fields](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bbeda0bbbe44f4a60d90203dbe84ea52bda43960/comparisons/wrapped-angular-covariance/calibration/identifiability/contours/PLAN.md). The [finite query study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a8d95d5b4b5399ea3583251dbc0117a5ed338755/comparisons/wrapped-angular-covariance/calibration/identifiability/footprints/PLAN.md) instead supplies an entire filled set at a selected level and uses a different family. Do not transfer one guarantee to the other.
 
 ## Decision
 
