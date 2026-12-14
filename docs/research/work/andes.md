@@ -1,23 +1,23 @@
-# Does the western ash at Chumildén constrain the 2008 Chaitén fallout?
+# How much of the Chumildén ash was primary fallout?
 
-Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
+Reviewed 2026-12-14 UTC at `ed14b0276690ae599c22e3e00f2dfb5be929f61a`.
 
 ## Evidence
 
-[Calbuco field audit](../../../data/audits/calbuco-2015/README.md) · [Archived Chaitén computational fixture](../../../comparisons/wrapped-angular-covariance/enco-conditioning/chaiten.md) · [Western challenge and registered extensions](https://github.com/siyulai21/tephra-fallout-isopachs/tree/aabd27595cd737342e910ede722348b90aae711e/data/audits/chaiten-2008/west)
+[Field audit](../../../data/audits/chaiten-2008/README.md) · [Western evidence](../../../data/audits/chaiten-2008/west/CHECKLIST.md) · [Before inclusion](../../../data/audits/chaiten-2008/west/challenge/README.md) · [Seven sensitivity fits](../../../data/audits/chaiten-2008/west/influence/README.md) · [Lake comparison](../../../data/audits/chaiten-2008/teo/influence/README.md) · [Calbuco](../../../data/audits/calbuco-2015/README.md)
 
-The 2008 Chumildén report describes about 2 mm by the June visit. Local ash redistribution and asynchronous sampling complicate its interpretation. Distinguish the older computational fixture from the 328-site development comparison and the 329-site coastal candidate. Equal counts do not establish identical data. Calbuco's accepted two pulses comprise 145 point observations and 60 ranges, with a major gap around the vent.
+The 328-site field predicts a median bed about 238 times smaller than the estimated 2 mm at Chumildén by 2 June. Adding the settlement raises the integral of the median thickness map by 12.17%, mostly east of the vent. A mismatch at F30 worsens. The model can propagate the effect of a local error or learn a missing feature. Its response cannot identify either one. Adding a lake bed or changing its reading from 3 to 2 cm matters much less for this integral. Both the 330-site lake candidate and a separate 330-site inferred-load experiment exist. Check the [field identity](../FIELDS.md).
 
 ## Next test
 
-Check whether stratigraphy, collection time or transport distinguishes preserved original fallout from redistribution.
+Test whether independent weather and section evidence distinguishes fresh deposition from remobilized fine ash.
 
-Read SERNAGEOMIN reports 18–19 together. Reconcile village spelling, date, forest observations, offshore views and the observation location. [Pierson et al. (2013)](https://doi.org/10.1007/s00445-013-0723-4), Table 1 and Fig. 3, have a contrary 0.3 mm at Huinay on 30 May within a regionally dry interval. The airport rain gauge failed. Preserve the observation-day uncertainty.
+Reconcile flight dates and observations in reports 18–19. Compare the [transport hypothesis](../../../data/audits/chaiten-2008/west/transport/PLAN.md) with independent evidence for occurrence, timing and subsequent removal. Recheck the [rain gauges](../../../data/audits/chaiten-2008/west/transport/rain/GAUGES.md) against [Pierson et al. (2013)](https://doi.org/10.1007/s00445-013-0723-4), Table 1 and Fig. 3, including the contrary 0.3 mm at Huinay on 30 May. The airport rain gauge failed. Check for intervening results before repeating these tests.
 
 ## Decision
 
-Assess geographic position, timing and likelihood changes separately. A plausible trajectory, a regional dry interval or a gridded rainfall estimate cannot prove local preservation. If unresolved retain contrasting admissible scenarios and an explicit target date. An alternative is to examine Calbuco's lake assignments against coordinates and section evidence, keeping trace conventions explicit.
+A trajectory reaching the locality, a dry regional interval and a later ash cover each leave open the amount that survived in place. Revise the interpretation if direct evidence establishes a collection window, exposed substrate, layer identity or local transport history. Retain competing scenarios while those are unknown. If blocked, test Calbuco's lake assignments against the original sections and coordinates, including trace conventions.
 
 ## Recovery
 
-Review the [influence plan](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ca538e2acdeab1962643f4ec900ec2dfccd9c968/data/audits/chaiten-2008/west/influence/PLAN.md) before reading candidate comparisons. Check the actual table SHA-256 against the study receipt before using any existing fit. For a bounded independent replay run `python -m pytest -q tests/test_andes_calbuco.py`.
+Run `python -m pytest -q tests/test_andes_chaiten_challenge.py tests/test_andes_chaiten_influence.py tests/test_andes_chaiten_lake_result.py`. Check the [intermediate packet](../../../comparisons/wrapped-angular-covariance/chaiten-coast/README.md) and [historical 328-site fit](../../../comparisons/wrapped-angular-covariance/chaiten-west/before/README.md) before using either in a new comparison. Keep the [older computational experiment](../../../comparisons/wrapped-angular-covariance/enco-conditioning/chaiten.md) separate.
