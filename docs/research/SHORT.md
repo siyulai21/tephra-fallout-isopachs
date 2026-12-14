@@ -2,14 +2,14 @@
 
 [Session brief](SESSION.md) · [Agenda](README.md) · [File list](short-session.paths) · [Continuity](CONTINUITY.md)
 
-Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and six independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
+Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
 
 ## Obtain one coherent edition
 
 Identify the upstream repository and a full commit ID through an authorized repository tool or existing checkout. Keep the chosen revision with your work. If the current revision cannot be checked, state the provenance and currency limit. Never mix files from moving branch tips.
 
 * To read the agenda, obtain `AGENTS.md`, `scripts/research_brief.py` and all of `docs/research/`, preserving relative paths. A repository connector can supply individual files. If only a few documents are accessible, read [the agenda](README.md) and an available handover directly.
-* For the field crosswalk and six executable examples below also obtain the remaining paths in [the list](short-session.paths). Each entry is a literal path from the repository root. No entry expands a directory. Include the [third-party notices](../../THIRD_PARTY_NOTICES.md). Use separate original sources according to their access and reuse terms.
+* For the field crosswalk and executable examples below also obtain the remaining paths in [the list](short-session.paths). Each entry is a literal path from the repository root. No entry expands a directory. Include the [third-party notices](../../THIRD_PARTY_NOTICES.md). Use separate original sources according to their access and reuse terms.
 * From an existing trusted checkout with the chosen revision locally available, the following Bash commands create a fresh directory. Review the list before use. They take only committed copies. Uncommitted drafts, private receipts and current workers stay in the original workspace.
 
 ~~~bash
@@ -97,6 +97,16 @@ python -IS benchmarks/wrapped_angular/holdout_receipts.py --tambora
 ~~~
 
 Lines 28 and 29 are marked pseudo. The 26 accepted reports each had three individual interventions with no change to a split. In a separate constructed example, treating both lines 5 and 6 as upper limits halves the buffer to 40.293069 km. Line 4 then enters the training set for geographic block 2. Check the six test line numbers in the archived block. Would the instrument or the outcome of a visit determine the report type in your proposed survey? The example checks the archived evidence for one case. Recomputing distances or changing a rule needs the full study checkout.
+
+### Identify the section that controls an angular gap
+
+Use the [Aniakchak T1 reports](../../data/inputs/aniakchak-1931-t1-nicholson-2003-reported.csv), [station bearings](../../data/audits/aniakchak-1931/ash/sites.csv) and [counts from the full enumeration](../../data/audits/aniakchak-1931/ash/deletions.csv). Before running the check, predict which of the five thin ash assignments could change the angular gap if its attribution were revised.
+
+~~~bash
+python -IS benchmarks/aniakchak_1931_arcs.py
+~~~
+
+From the [eight possible arcs](../../data/audits/aniakchak-1931/ash/ARCS.md), verify why all 98 five-site omissions opening a gap at least this wide remove AC-05. Only six match the observation classes. These counts use retained endpoints. Both the fit coordinates and spherical bearings give the same sets. Which missing evidence would test bed identity separately from its location?
 
 ### Challenge a field identity
 
