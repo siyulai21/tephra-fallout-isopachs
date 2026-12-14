@@ -160,6 +160,8 @@ python -IS benchmarks/wrapped_angular/instrument_audit.py
 
 Look for twelve improvements over capped points, five changes of sign between 1 cm grids and a [diffuse deposit](../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) with 1.03% total error but 87.02% summed regional error. Explain the sign reversal against uncapped readings when the diffuse field is omitted. The two CSVs suffice for this check. The image, raw simulations and full replay are in the complete repository. Distinguish this reporting mechanism from erosion or incomplete excavation.
 
+A [follow-up](../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/REPLAY.md#a-short-independent-check) checked the comparison over sixteen new shifts. With the extra 11.4 MB archive and four tables available, run `python -IS benchmarks/wrapped_angular/ordinal_audit.py` from a complete checkout. Old and new grids use different point designs. The standard short selections omit this archive and reader. Do not infer grid stability by repeating only the original two-table check.
+
 ### Check what a perfect isopach can hide
 
 ~~~sh

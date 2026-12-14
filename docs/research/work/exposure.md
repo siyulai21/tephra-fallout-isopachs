@@ -1,6 +1,6 @@
 # How much can an incomplete section tell us about the whole fall?
 
-Reviewed 2026-12-14 UTC at `5f2ca04a99011c8e36bb5a99dc7cdb0154033ffd`.
+Reviewed 2026-12-14 UTC at `af17cccdfe102cd1334574bb4252740e1a346fd9`.
 
 ## Evidence
 
@@ -12,7 +12,7 @@ At 37 complete Pollena sections, revealing the main sequence favoured a compleme
 
 The [four training populations](../../../comparisons/wrapped-angular-covariance/partial-exposure/exchange/README.md) confirm a reversal on adding JD21 with or without JD1. Only the fits with JD21 favour threshold over point on log score. When adding JD1 after JD21, both log scores worsen. [Historical maps and sample IDs](../../../data/audits/mount-st-helens-1980/reinspection/davis/README.md) support some ash at both stations. They cannot validate the reported depths or explain the zeros in a later compilation. Preserve the positive reports and avoid inferring a detection threshold from predictive performance.
 
-[Artificial instrument saturation](../../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) fixed a noisy reading limit at 100 cm. The follow-up was designed after inspecting the original synthetic comparison. Fitting the limit as an event improved volume in all twelve pairs against an exact point, yet 1 cm overlap fell in nine. The [trials topic](trials.md) follows the numerical sensitivity. These results depend on the stated censoring rule.
+[Artificial instrument saturation](../../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) fixed a noisy reading limit at 100 cm. The follow-up was designed after inspecting the original synthetic comparison. Fitting the limit as an event improved volume in all twelve pairs against an exact point, yet 1 cm overlap fell in nine on the original two grids. [New grids](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/README.md) confirmed the average loss at 1 cm in all sixteen shifts. Seven cases took both signs between pairs of shifts. These results depend on the stated censoring rule.
 
 ## Next test
 
@@ -22,7 +22,7 @@ Seek known intervals of fallout from the same catch area. Record traceability to
 
 ## Decision
 
-A reversal under a single station exchange warrants a test of source identity and numerical screening. Preserve the primary field evidence even where the later compilation differs. Keep exposed components, eroded sections and externally fixed detection limits separate. Success on these development surveys alone cannot validate a common reporting mechanism.
+A reversal under a single station exchange warrants a test of source identity and numerical screening. Preserve the primary field evidence even where the later compilation differs. Keep exposed components, eroded sections and externally fixed detection limits separate. Success on these development surveys alone cannot validate a common reporting mechanism. The [trials topic](trials.md) covers averaging and numerical sensitivity for the known ceiling.
 
 ## Recovery
 
