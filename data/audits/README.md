@@ -32,6 +32,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
 | Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
+| Salak, West Java | [Orange Tuff inventory](salak-orange-tuff/README.md) with provisional thickness readings, bounds, terrain controls and chronology. [Visual index](salak-orange-tuff/visual/index.md) |
 | Shikotsu | GSJ thickness qualifiers, near-vent logs, distal records and offshore horizons. [Field audit](shikotsu-1/README.md) |
 | Soufrière St Vincent 2021 | [U1 and U2 and alternatives](soufriere-st-vincent-2021/README.md) · [Sections](soufriere-st-vincent-2021/sequence/README.md) · [Density](soufriere-st-vincent-2021/specimens/README.md) |
 | Spurr, Crater Peak, 1992 | [Separate June, August and September surveys](spurr-1992/README.md) · [Photographs and archive positions](spurr-1992/archives/README.md) · [Validation design for narrow surveys](spurr-1992/FORECAST-PLAN.md) |
