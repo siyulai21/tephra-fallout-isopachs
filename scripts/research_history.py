@@ -13,7 +13,14 @@ from pathlib import Path
 import re
 import subprocess
 
-from scripts.research_brief import ROOT, agenda, registered
+if __package__:
+    from .research_brief import ROOT, agenda, cited_plans, registered
+else:
+    # The standalone form also works with -IS outside the repository.
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from research_brief import ROOT, agenda, cited_plans, registered
 
 
 def parse_heads(raw):
@@ -136,9 +143,9 @@ def recover(root, raw, topic=None):
     plans = registered(topics, root)
     if topic is not None:
         topics = [t for t in topics if t.name == topic]
-        plans = [s for s in plans if s.topic == topic]
         if not topics:
             raise ValueError("Unknown research topic")
+        plans = [s for s in plans if s.topic == topic] + cited_plans(topics[0], plans)
     wanted = {r.revision for r in topics + plans}
     known = commits(root, wanted | set(heads.values()))
     seen = trace(root, heads, wanted, known)
@@ -209,7 +216,10 @@ def summarize(report):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--heads", type=Path, required=True, help="File saved with git ls-remote --heads")
-    p.add_argument("--topic", help="Limit the check to a handover and designs filed under that topic")
+    p.add_argument(
+        "--topic",
+        help="Limit the check to a handover, its registered designs and exact citations from other topics",
+    )
     p.add_argument("--json", action="store_true", help="Include the names of the supporting branches")
     args = p.parse_args()
     try:

@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-14 UTC at `0410624460a645d9ec723548c8d86e5e3dfd5b5b`.
 
+> The modern compilation disagrees on both a core key and longitude. Another transcription of that compilation cannot resolve them. If a cruise record is unavailable, trace the bed attribution at Snellius 174 independently.
+
 ## Evidence
 
 [Released survey](../../../eruptions/tambora/README.md) · [Page readings](../../../data/sources/tambora-1815/historical.csv) · [Source identities](../../../data/sources/tambora-1815/source-register.csv) · [Crosswalk](../../../data/audits/tambora-1815/supplied-crosswalk.csv) · [Decisions](../../../data/audits/tambora-1815/decisions.csv) · [Station evidence](../../../data/audits/tambora-1815/snellius.csv) · [Effects](../../../data/audits/tambora-1815/legacy/README.md)

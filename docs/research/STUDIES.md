@@ -23,6 +23,18 @@ For each listed design the report gives a question, the state of the **local fil
 
 If access stops at the export, report the revision and checks that were possible. A useful independent reading of an existing source can proceed. Defer a competing refit or an irreversible release that needs a missing protocol. For example, if a new Reclus plan is unreachable, test signed stratigraphic limits against a section already in hand, or independently audit the [Enco comparison](../../comparisons/wrapped-angular-covariance/volume-prior/replication/README.md). Do not label a retrospective test prospective.
 
+## When a control is filed elsewhere
+
+A focused `--topic NAME --plans` includes the topic's own registrations followed by **direct citations of registered editions from other topics**. An unfiltered list or search reports each design once in its original topic. Keep one registration per path and revision. Use the exact GitHub blob URL printed by the reader in a normal Markdown link in each affected handover. A section fragment is fine. The reader recognizes that literal link without contacting GitHub. A different revision, a folder, a relative path or a mention of the title will not attach the record. It does not traverse related designs recursively.
+
+State what transfers and what stays separate. For example,
+
+- In [numerics](work/numerics.md), the concentration study needs a likelihood check for the point-only reconstruction. A second correction filed under volume governs only the rare-class test, for **both** stored and complete laws.
+- In [volume](work/volume.md), the Misti design borrows a stored-model method from that study. A separately registered field comparison uses the same inputs. Neither relationship extends the full rare-class experiment to Misti.
+- In [discovery](work/discovery.md), the three Anchor Point studies constrain one fallback option. They have no role in the first Cotopaxi search.
+
+Check both directions where a missing dependency could change an interpretation. If a design changes, retain the earlier edition and explain which runs each version governs. Before relying on any list, search by name and path as well. A citation is a lead. It cannot establish completeness, completion or access.
+
 ## Check beyond the register
 
 Inspect current [open reviews](https://github.com/siyulai21/tephra-fallout-isopachs/pulls), including drafts, titles and proposed files. Look for studies by eruption, historical names, unit, method and archived survey name. Compare with the base and current decision record. A branch may contain changes already merged under different identifiers. An earlier draft can also be an important source of counterevidence. Respect any explicit holds. For example, [the local direction proposal](https://github.com/siyulai21/tephra-fallout-isopachs/pull/102) was left for review while [a later decision](https://github.com/siyulai21/tephra-fallout-isopachs/pull/104) changed the method. The proposal alone cannot establish the current default.
@@ -48,10 +60,10 @@ From a trusted checkout with the [history reader](../../scripts/research_history
 ~~~bash
 heads=$(mktemp) &&
   git ls-remote --heads origin > "$heads" &&
-  python -BS -m scripts.research_history --heads "$heads"
+  python -IS scripts/research_history.py --heads "$heads"
 ~~~
 
-Only `git ls-remote` contacts the remote. For a previously saved list set `heads` to its path and use the last line alone. Add `--json` to identify the supporting branches, or `--topic trials` to limit the check to one handover and the plans filed there. Keep the listing and branch names out of the public record. A review needs a known branch whose ancestry includes the stated commit. A registration also needs the **regular file at that commit and path** with the exact registered digest. A newer version or deletion on that branch can coexist with a verified historical file.
+Only `git ls-remote` contacts the remote. For a previously saved list set `heads` to its path and use the last line alone. Add `--json` to identify the supporting branches, or `--topic trials` to check one handover, its own plans and its direct citations of registered editions filed elsewhere. Keep the listing and branch names out of the public record. A review needs a known branch whose ancestry includes the stated commit. A registration also needs the **regular file at that commit and path** with the exact registered digest. A newer version or deletion on that branch can coexist with a verified historical file.
 
 - If any check is unresolved the reader exits unsuccessfully. Missing commits, incomplete trees, shallow history and unexamined heads can prevent verification. Check the immutable path through an authorized repository service. Avoid claiming either disappearance or completion. A mismatched digest requires investigating the edition before using it.
 - If only one supporting branch is known, check its fate before depending on it. If authority and rights permit, preserve the original study with its history and evidence. Recheck from the receiving side. Otherwise identify the gap and a feasible alternative. A second branch in one repository still shares its failure modes.

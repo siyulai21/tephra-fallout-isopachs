@@ -188,6 +188,14 @@ def test_offline_cli_and_absent_checkout(tmp_path):
             cwd=tmp_path,
         )
         assert res.returncode == exit_code, res.stderr
+        standalone = subprocess.run(
+            [sys.executable, "-IS", str(scripts / "research_history.py"), "--heads", str(heads), "--json"],
+            capture_output=True,
+            text=True,
+            cwd=tmp_path.parent,
+        )
+        assert standalone.returncode == exit_code, standalone.stderr
+        assert json.loads(standalone.stdout) == json.loads(res.stdout)
         return json.loads(res.stdout)
 
     assert run(branch(design), 0)["entries"][1]["verified"]
@@ -196,3 +204,21 @@ def test_offline_cli_and_absent_checkout(tmp_path):
     export.mkdir()
     with pytest.raises(ValueError, match="checkout"):
         recover(export, branch(base))
+
+
+def test_focus_includes_verified_cross_topic_file(tmp_path):
+    base, design = setup(tmp_path)
+    path = tmp_path / "docs/research"
+    (path / "README.md").write_text("[Example](work/test.md) [Other](work/other.md)\n")
+    link = f"https://github.com/siyulai21/tephra-fallout-isopachs/blob/{design}/{DOC}"
+    (path / "work/other.md").write_text(
+        (path / "work/test.md").read_text() + f"\n[Correction]({link}#section)\n"
+    )
+    with_ref = recover(tmp_path, branch(design), topic="other")
+    review, study = with_ref["entries"]
+    assert review["topic"] == "other" and review["verified"]
+    assert study["topic"] == "test" and study["verified"] and study["revision"] == design
+    without = recover(tmp_path, branch(base), topic="other")
+    assert not without["entries"][1]["verified"]
+    all_items = recover(tmp_path, branch(design))
+    assert len(all_items["entries"]) == 3

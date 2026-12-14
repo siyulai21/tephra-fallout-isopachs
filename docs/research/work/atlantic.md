@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-14 UTC at `5f2ca04a99011c8e36bb5a99dc7cdb0154033ffd`.
 
+> A principal fit cannot verify the separate alternatives. Check the manifests and probes first. If the comparison is unavailable, trace the named bank or road behind Pelée site 229.
+
 ## Evidence
 
 [Tajogaite audit](../../../data/audits/tajogaite-2021/README.md) · [Matched La Palma areas](../../../data/audits/tajogaite-2021/SENSITIVITY.md) · [Las Manchas section](../../../data/audits/tajogaite-2021/las-manchas/README.md) · [Spatial exclusion test](../../../data/audits/tajogaite-2021/las-manchas/cluster/RESULTS.md) · [St Vincent units and alternatives](../../../data/audits/soufriere-st-vincent-2021/README.md) · [Whole sections](../../../data/audits/soufriere-st-vincent-2021/sequence/README.md) · [Specimens and density](../../../data/audits/soufriere-st-vincent-2021/specimens/README.md)
@@ -14,11 +16,15 @@ On Martinique the [2–3 May 1902 map](../../../data/audits/pelee-1902-may-2/GEO
 
 ## Next test
 
+Can alternative unit assignments at St Vincent change the reconstructed footprint?
+
 Compare the St Vincent U1 and U2 fits with the [14 U1 and 18 U2 alternatives](../../../data/audits/soufriere-st-vincent-2021/PROTOCOL.md) on matched footprints and at the 27 fixed positions in each manifest.
 
 Recover completed fits using the [proposed field roster](../FIELDS.md). Check masks, inputs, engine and numerical checks before comparing any outputs. At 28 retain the printed 4 cm U1, the 0.4 cm interpretation and exclusion. The independent map check favours 4 mm against a 20 mm total, but unresolved layer labels can still change the arithmetic. Check both alternative placements of 73 and the printed one separately. Inspect the unobserved northwest sector and the part of each integral beyond its last site. If the products are unavailable, reconcile a regional sampling window against a dated plume and determine what quantity it constrains.
 
 An independent source task is to trace P5 sites 229, 194 and 232 to named exposures, original coordinates and the distance convention. At 229 preserve both the mapped centre and the 9.4 km report. Check the Rivière Capot and Rivière Rouge candidates against dated maps and a named bank or road if available. Look for common georeferencing errors before assigning a local cause. Keep the two positions numbered 251 separate. The P5 table has no such row.
+
+For the separate terrain check, read the [illumination correction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b2722ccfba5152d7bb5ecdcfa01defdc16af4bbe/data/audits/soufriere-st-vincent-2021/origin/ILLUMINATION-PLAN.md) before using the [archived map comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5be2cf2dd2a957c967b62c3a6e172d8de719f35e/data/audits/soufriere-st-vincent-2021/burial/PLAN.md). The archived northwest lighting label refers to southwest. Preserve the original operators and failed registrations. Keep any corrected transfer distinct from the geographical northwest sector used for the volume check.
 
 ## Decision
 

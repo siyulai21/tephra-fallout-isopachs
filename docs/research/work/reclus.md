@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-14 UTC at `4eb934adae6c197b47dd04b7cc0920c1c18bb520`.
 
+> A plausible correlation does not identify a core. Check a depth-specific sample and contact order. If the logs are missing, test how much a documented alternate chronology could change the correlation.
+
 ## Evidence
 
 [Laboratory records and site counts](../../../data/audits/andes-boom/README.md) · [Eleven named records](../../../data/audits/reclus-r1/stern/README.md) · [Sediment basins](../../../data/audits/reclus-r1/stern/BASINS.md) · [Del Carlo sections](../../../data/audits/reclus-r1/del-carlo/README.md) · [River names](../../../data/audits/reclus-r1/rivers/README.md)

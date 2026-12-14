@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-14 UTC at `5f2ca04a99011c8e36bb5a99dc7cdb0154033ffd`.
 
+> The map bounds rely on the assumed measurement rule. If the original field procedure cannot establish a bound, test an explicit mathematical example with jointly uncertain totals.
+
 ## Evidence
 
 [Historical footprints](../../../comparisons/wrapped-angular-covariance/calibration/historical/README.md) · [Unseen lobes](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/README.md) · [Complete circular means](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/README.md) · [Independent checks](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/tangents/README.md) · [Complete-ring design](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/minimax/README.md) · [Isolated sites](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/POINTS.md) · [Radial conditioning](../../../comparisons/wrapped-angular-covariance/calibration/representation/RADIAL-RESULTS.md) · [Continuous angular error](../../../comparisons/wrapped-angular-covariance/calibration/representation/CONTINUUM-RESULTS.md)
@@ -18,9 +20,13 @@ With [two filled contour maps](../../methods/paired-isopachs.md), known volumes,
 
 ## Next test
 
-Check whether the controls can be justified for an actual field report. Trace one bounded reading to the original publication and contemporaneous detection procedure. Separate genuine nondetections from unvisited ground, later erosion and reporting conventions. If a finite deterministic interval is supported, examine its compatibility with a nearby observation using the [two envelopes](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/POINTS.md). Treat a conflict as a reason to audit the assumptions and observation history. If the report gives no deterministic bound on fallout, preserve that limitation. Do not convert local preserved thickness to a regional mean without a measurement model.
+Can the measurement procedure justify a deterministic bound at a field site?
+
+Trace one bounded reading to the original publication and contemporaneous detection procedure. Separate genuine nondetections from unvisited ground, later erosion and reporting conventions. If a finite deterministic interval is supported, examine its compatibility with a nearby observation using the [two envelopes](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/POINTS.md). Treat a conflict as a reason to audit the assumptions and observation history. If the report gives no deterministic bound on fallout, preserve that limitation. Do not convert local preserved thickness to a regional mean without a measurement model.
 
 If the source is unavailable, allow the two totals to vary jointly in the paired calculation. Evaluating only the extremes of each volume can miss both extremes of normalized spatial error. Compare a joint optimization against independent small cases with strict limits, including totals approaching zero. Another question is which two new levels would narrow the error range most in the worst case, and whether reporting only the overlap scores would lose that gain.
+
+If using the [visibility study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/635c9f67856f1f1c2dcaae9be2464dee351fb03f/comparisons/wrapped-angular-covariance/calibration/identifiability/contours/levels/PLAN.md), recover the [anchored contour design](https://github.com/siyulai21/tephra-fallout-isopachs/blob/bbeda0bbbe44f4a60d90203dbe84ea52bda43960/comparisons/wrapped-angular-covariance/calibration/identifiability/contours/PLAN.md) first. Check geometry, survey roster and the original decisions. The [finite query design](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a8d95d5b4b5399ea3583251dbc0117a5ed338755/comparisons/wrapped-angular-covariance/calibration/identifiability/footprints/PLAN.md) drops the anchored family. Apply the [two-count follow-up](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5c66a261db3be105d1a11e93223becfd6b77ba3d/comparisons/wrapped-angular-covariance/calibration/identifiability/footprints/testing/PLAN.md) only to the ten designated cases and preserve its stopping limits.
 
 ## Decision
 

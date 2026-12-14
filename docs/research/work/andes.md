@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-14 UTC at `702e398e265a5748898009f3b3743ba6684a215d`.
 
+> The six released fits show disagreements in the fitted field. They cannot answer a joint prediction question. Check for an existing review before refitting. If the necessary records are inaccessible, challenge the effect of selecting reports after seeing the map.
+
 ## Evidence
 
 [Field audit](../../../data/audits/chaiten-2008/README.md) · [Western evidence](../../../data/audits/chaiten-2008/west/CHECKLIST.md) · [Before inclusion](../../../data/audits/chaiten-2008/west/challenge/README.md) · [Seven sensitivity fits](../../../data/audits/chaiten-2008/west/influence/README.md) · [Lake comparison](../../../data/audits/chaiten-2008/teo/influence/README.md) · [Calbuco](../../../data/audits/calbuco-2015/README.md)
@@ -22,17 +24,19 @@ The [selection check](../../methods/report-selection.md) is synthetic. The seven
 
 ## Next test
 
-Test whether the model can account for the opposed Calbuco limits when those reports are withheld. Separate this prediction question from the two-site assignment comparison.
+Can the model account for the opposed Calbuco limits when those reports are withheld?
 
 **Replay.** The [six verified fits](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) show a −1.16% shift in the integral of the median map after restoring eight bounds. At seven sites the central half of the smooth distribution is entirely on the wrong side of the threshold. This does not show how often such a field could give the reported observations. Separate the smooth field, local variation, independent errors and sampling history. The expanded packet supports the table check below. It cannot estimate a new joint probability.
 
-**Assignment.** The [paired design](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/pair/PLAN.md) specifies how to vary omission, upper limit and point at two sites. The earlier six-fit study cannot identify either station's contribution. Check available reviews and authorized study records before attempting recovery. A plan in a reduced packet establishes the design only.
+**Assignment.** The [paired design](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/pair/PLAN.md) specifies how to vary omission, upper limit and point at two sites. The earlier six-fit study cannot identify either station's contribution. Check available reviews and authorized study records before attempting recovery. A plan in a reduced packet establishes the design only. Check the mandatory finer comparisons in the decision rule below.
 
-**Prediction.** The seven were selected after inspecting predictions. Document that exposure and specify a new retrospective sensitivity analysis before scoring. Freeze the locations and prior geometry. Remove the opposed reports together, then ask about the chance of the recorded inequalities, jointly and separately, under the observation law. Quantify approximation and rare-event uncertainty. Compare against an explicitly location-blind noise control. Report previous exposure and the two observation dates. A negative result here is a sensitivity finding. If this is under review, check Chaitén regional rain comparisons against stations before inferring local preservation.
+**Prediction.** The seven were selected after inspecting predictions. Document that exposure and specify a new retrospective sensitivity analysis before scoring. Freeze the locations and prior geometry. Remove the opposed reports together, then ask about the chance of the recorded inequalities, jointly and separately, under the observation law. Quantify approximation and rare-event uncertainty. Compare against an explicitly location-blind noise control. Record the observation window for each target separately. The two dates in the assignment comparison refer to that pair alone. A negative result here is a sensitivity finding. If this is under review, check Chaitén regional rain comparisons against stations before inferring local preservation.
 
 Reconcile flight dates and observations in reports 18–19. Compare the [transport hypothesis](../../../data/audits/chaiten-2008/west/transport/PLAN.md) with independent evidence for occurrence, timing and subsequent removal. Recheck the [rain gauges](../../../data/audits/chaiten-2008/west/transport/rain/GAUGES.md) against [Pierson et al. (2013)](https://doi.org/10.1007/s00445-013-0723-4), Table 1 and Fig. 3, including the contrary 0.3 mm at Huinay on 30 May. Test daily cutoff, missing coverage, instrument identity and distance to the settlement. Check for intervening results before repeating these tests.
 
 **Chaitén source lead.** The [TOTGS v2.1 archive](https://doi.org/10.5281/zenodo.3590597) cites Alfano et al. for its examples. Check the `Examples` folder as a secondary source, respecting source terms. Match by geography first. Compare the distribution bins, scale and nominal class edges, then check the statistics. Consult Watt's thesis Fig. 5.5 for grain sampling and Appendix G for bed depths. Check prior work before repeating a linkage. A grain-sample location, rounded summaries or an example load convertible to millimetres cannot alone establish a new measured thickness. Seek a station key and an independent field record.
+
+For Sacarosa, keep [the western log comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/761a0f39b2b1912ca96cce300679d52c5a2aacca/comparisons/wrapped-angular-covariance/misti-sacarosa/alavi/PLAN.md) separate from [the stored volume study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5d60bde7686cdc87322f57e045226a53c04f9afc/comparisons/wrapped-angular-covariance/misti-sacarosa/volume/PLAN.md). Verify the shared input and posterior identities. Two unused local logs cannot establish the total volume.
 
 ## Decision
 
