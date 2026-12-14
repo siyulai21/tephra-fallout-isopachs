@@ -108,7 +108,11 @@ def review(slug):
     if slug == "hudson-1991":
         alternate = read_csv(ROOT / "data/audits" / slug / "map-alternative.csv")
         positions = {r["id"]: ("position", r["Lon"], r["Lat"]) for r in alternate}
-        return 1, ["H91-K27", "H91-B09", "H91-LJe14B-E1", "H91-LA91", "H91-N02"], {
+        return 1, ["H91-K27", "H91-B09", "H91-LJe14B-E1", "H91-LA91", "H91-N02", "H91-PM"], {
+            "without-argentine-towns": (["H91-LA91", "H91-PM"], {}),
+            "without-perito-moreno": (["H91-PM"], {}),
+            "perito-cleanup": ([], {"H91-PM": ("measurement", 2, "")}),
+            "perito-electricity": ([], {"H91-PM": ("measurement", 6, "")}),
             "without-los-antiguos": (["H91-LA91"], {}),
             "los-antiguos-village-report": ([], {"H91-LA91": ("measurement", 20, "")}),
             "without-lake-cores": (group("H91-C-", "H91-LJe14B-E1"), {}),

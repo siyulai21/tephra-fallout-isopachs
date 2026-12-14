@@ -6,11 +6,11 @@
 
 | Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
 |---:|---:|---:|---:|---:|
-| 122 | 122 | 0 | 0 | 0 |
+| 123 | 122 | 0 | 0 | 1 |
 
 The phase II reconstruction combines measured sections, lake cores, mapped field readings and local reports. The audit checks the older sections against later surveys and keeps the earlier 8 August pulse separate.
 
-The [Argentine review](../../data/audits/hudson-1991/argentina/README.md) adds the 8 cm section at Los Antiguos using a settlement coordinate. Three coherent beds farther east share a reported 2.2–6 cm preserved range. The individual readings and original surface conditions remain unresolved. The coastal 1–2 cm report still has no station assignment.
+The [Argentine review](../../data/audits/hudson-1991/argentina/README.md) adds the 8 cm section at Los Antiguos and a lower-confidence 3–4 cm documentary range for Perito Moreno. The coordinates represent the two settlements. Three coherent beds between them share a reported 2.2–6 cm preserved range. The individual readings and original surface conditions remain unresolved. The coastal 1–2 cm report still has no station assignment.
 
 [Reported CSV](../../data/inputs/hudson-1991-phase-ii-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-phase-ii-fitting.csv) · [Field audit](../../data/audits/hudson-1991/README.md) · [Sources](../../data/sources/hudson-1991/README.md) · [Observation atlas and site index](observations/README.md)
 
@@ -18,9 +18,9 @@ The [Argentine review](../../data/audits/hudson-1991/argentina/README.md) adds t
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **3.79** | 1.77–10.1 | 1.71–184 | 0.852 | 86.8% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **4.28** | 2.04–11.2 | 2.08–253 | 0.858 | 88.6% |
 
-The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 106 of 122 fall inside their 95% predictive intervals.
+The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 108 of 122 fall inside their 95% predictive intervals. Perito Moreno contributes one interval likelihood.
 
 [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
@@ -28,7 +28,9 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 ![Median thickness isopachs of Cerro Hudson eruption at three scales](results/wrapped-angular-covariance/deposit.png)
 
-The 4 cm outer contour encloses 113 of 122 sites (92.6%). The 32 cm innermost contour encloses the vent and 7 sites in one footprint. The 122 sites span 35.8–153.8 km at bearings of 111–169°. Two small clusters contain 96 sites. Neither the ice-covered inner 35 km nor the reported secondary maximum around 500 km in Argentina has a fitted measurement. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/hudson-1991/coverage.csv)
+The 4 cm outer contour encloses 114 of 123 sites (92.7%). The 32 cm innermost contour encloses the vent and 6 sites in one footprint. The 123 sites span 35.8–175.3 km at bearings of 111–169°. Two small clusters contain 96 sites. Neither the ice-covered inner 35 km nor the reported secondary maximum around 500 km in Argentina has a fitted measurement. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/hudson-1991/coverage.csv)
+
+The contour panel frames the 4 cm isopach. Four accepted observations lie outside that frame, including Perito Moreno. The [wider evidence map](../../data/audits/hudson-1991/argentina/field-context.png) shows all fitted locations and the Argentine survey. [Perito Moreno atlas detail](observations/detail-05.png) · [Source figure and readings](../../data/audits/hudson-1991/argentina/readings.md)
 
 ## Thickness–√area extrapolations
 
@@ -36,29 +38,33 @@ The 4 cm outer contour encloses 113 of 122 sites (92.6%). The 32 cm innermost co
 
 | Bulk volume calculation | km³ |
 |---|---:|
-| Whole-Earth integration | 3.79 |
-| Multi-segment exponential | 3.33 |
-| Power law | 4.21 |
-| Weibull | 3.81 |
+| Whole-Earth integration | 4.28 |
+| Multi-segment exponential | 3.55 |
+| Power law | 4.88 |
+| Weibull | 4.88 |
 
-The site-brackets-only screen retains 17 contour ranks. The power law assigns 1.20 km³ beyond the outer fitted rank. Its infinite-plane tail is finite. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The site-brackets-only screen retains 17 contour ranks. The power law assigns 1.77 km³ beyond the outer fitted rank. Its infinite-plane tail is finite. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 Lake focusing, compaction, landscape redistribution and the dates of the different surveys can all affect retained thickness. The broad distal and upwind field relies heavily on extrapolation. A whole-quadrant holdout would leave the training set empty. Removing the seven mapped readings increases the estimated volume. Removing the Naranjo town reports moves it in the opposite direction. A tight group of repeated sections provides local information and little independent evidence about other sectors.
 
 ## Sensitivity to field decisions
 
-Each refit uses the same wrapped model. The table integrates the median field by independent quadrature. Small differences from the mapped grid integral reflect the two numerical rules. The last column gives the farthest 1 cm crossing sampled every 5 km on bearing 168.6°.
+Each refit uses the same wrapped model. The table integrates the median field by independent quadrature. Small differences from the mapped grid integral reflect the two numerical rules. The last column gives the farthest 1 cm crossing sampled every 5 km on bearing 116.7° toward Perito Moreno. The previous table used the 168.6° bearing toward H91-N02. The new omission runs use the same Perito Moreno bearing as the new principal run.
 
-| Survey choice | Sites | Median integral (km³) | Median at H91-K27 (cm) | 1 cm reach (km) |
-|---|---:|---:|---:|---:|
-| Accepted sites | 122 | 3.796 | 32.1 | 100 |
-| Omit Los Antiguos | 121 | 3.678 | 31.9 | 100 |
-| Use the 20 cm village estimate | 122 | 3.809 | 31.1 | 95 |
-| Exclude lake cores | 89 | 2.968 | 31.1 | 100 |
-| Exclude the 2020 survey | 26 | 5.086 | 33.4 | 110 |
-| Omit the seven Banks and Iven sites | 115 | 6.268 | 31.8 | 100 |
-| Use the alternative map registration | 122 | 3.819 | 32.2 | 100 |
-| Omit Naranjo town reports | 113 | 1.479 | 25.5 | 40 |
-| Omit the Kratzmann sections | 114 | 6.915 | 4.1 | 110 |
+| Survey choice | Sites | Median integral (km³) | Los Antiguos median (cm) | Perito Moreno median (cm) | 1 cm reach (km) |
+|---|---:|---:|---:|---:|---:|
+| Accepted sites | 123 | 4.285 | 3.81 | 1.89 | 240 |
+| Omit both Argentine settlements | 121 | 3.678 | 2.95 | 1.13 | 180 |
+| Omit Perito Moreno | 122 | 3.796 | 3.09 | 1.22 | 185 |
+| Use the Perito Moreno 2 cm estimate | 123 | 3.946 | 3.38 | 1.47 | 205 |
+| Use the Perito Moreno 6 cm estimate | 123 | 4.941 | 4.33 | 2.55 | 300 |
+| Omit Los Antiguos | 122 | 4.220 | 3.67 | 1.82 | 235 |
+| Use the 20 cm Los Antiguos estimate | 123 | 4.284 | 4.16 | 2.13 | 260 |
+| Exclude lake cores | 90 | 3.446 | 4.91 | 2.03 | 255 |
+| Exclude the 2020 survey | 27 | 5.377 | 3.27 | 1.59 | 210 |
+| Omit the seven Banks and Iven sites | 116 | 7.102 | 3.12 | 1.90 | 240 |
+| Use the alternative map registration | 123 | 4.297 | 3.81 | 1.89 | 240 |
+| Omit Naranjo town reports | 114 | 2.242 | 4.52 | 1.99 | 235 |
+| Omit the Kratzmann sections | 115 | 5.125 | 4.51 | 3.97 | 340 |
 
 [All sensitivity refits](../../data/audits/hudson-1991/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/audits/hudson-1991/localities.csv) · [Omitted site inventory](../../data/audits/hudson-1991/archive-sites.json)

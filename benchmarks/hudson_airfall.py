@@ -292,14 +292,17 @@ def support(rows):
         for label, r in (("nearest", near[0]), ("other_survey", different)):
             q[label] = r["id"]
             q[label + "_km"] = f"{GEOD.inv(*coordinates(p), *coordinates(r))[2]/1000:.3f}"
-            q[label + "_cm"] = r["value_cm"]
+            q[label + "_cm"] = r["source_value_cm"] if r["kind"] == "interval" else r["value_cm"]
         comparisons.append(q)
     reached = []
     for threshold in (0.5, 1, 2, 4, 8, 16, 32, 64):
-        support = [r for r in sites if float(r["value_cm"]) >= threshold]
+        # An interval establishes reach up to its lower endpoint only.
+        support = [r for r in sites if r["kind"] in {"measurement", "interval", "lower_limit"}
+                   and float(r["value_cm"]) >= threshold]
         farthest = max(support, key=lambda r: v[r["id"]][2])
         reached.append(dict(level_cm=threshold, qualifying_sites=len(support), **position(farthest),
-                            observed_cm=farthest["value_cm"]))
+                            observed_cm=(farthest["source_value_cm"] if farthest["kind"] == "interval"
+                                         else farthest["value_cm"])))
     return comparisons, reached
 
 

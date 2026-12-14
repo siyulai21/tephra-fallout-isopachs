@@ -64,15 +64,22 @@ def argentina(rows):
             reason += " Map has five grey symbols vs four positives in text. No coherent layer at any stop."
         hold(row, reading, reason)
         rows.append(row)
+    alternatives = {
+        "H91-LA91": ("LA20", "CV2", "LAC", "LAH", "LAE"),
+        "H91-PM": ("PMH", "PME"),
+        "H91-B06": ("CCH", "CCE"),
+    }
+    linked = {"H91-" + key: parent for parent, codes in alternatives.items() for key in codes}
     for r in read_csv(DATA / "Argentina-records.csv"):
         row = record(r["id"], r["site"], r["longitude"], r["latitude"], r["raw_cm"],
                      r["source_class"], r["reference"], r["profile"])
         if r["reading"] == "measurement":
             accept(row, "measurement", r["raw_cm"], r["decision"])
-        elif r["id"] in {"H91-LA20", "H91-CV2"}:
-            hold(row, r["reading"], r["decision"], "H91-LA91")
+        elif r["reading"] == "interval":
+            low, high = r["raw_cm"].split("–")
+            accept(row, "interval", low, r["decision"], high)
         else:
-            hold(row, r["reading"], r["decision"])
+            hold(row, r["reading"], r["decision"], linked.get(r["id"], ""))
         rows.append(row)
     return {AUDIT / "registration.csv": csv_bytes(list(controls[0]), controls)}
 
@@ -117,6 +124,7 @@ def figures():
                          f"{LEGEND[r['fill']][0]} | {r['note']} |")
         (AUDIT / name).write_bytes(png(sheet))
     (AUDIT / "numbered.png").write_bytes(png(plate))
+    field_context()
     (AUDIT / "readings.md").write_text(
         "# January 2020 field checks in Argentina\n\n"
         "[Original and key](../../../sources/hudson-1991/Streeter-2020-F8.jpg) · "
@@ -128,7 +136,89 @@ def figures():
         "|---|---|---|---|---|---|\n" + "\n".join(index) + "\n", encoding="utf-8")
 
 
+def field_context():
+    """Show the field evidence beyond the outer contour and resolve the two transects."""
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Rectangle
+    import numpy as np
+
+    from src.Laea import make_laea_transform
+    from src.empirical_isopach.visualization.deposit_maps import draw_relief
+
+    rows = read_csv(AUDIT.parent / "localities.csv")
+    vent = (-72.97, -45.90)
+    forward, _, _ = make_laea_transform(*vent)
+    xy = {r["id"]: forward.transform(float(r["longitude"]), float(r["latitude"]))
+          for r in rows if r["latitude"] and r["longitude"]}
+    old = [r["id"] for r in rows if r["kind"] and r["id"] not in {"H91-LA91", "H91-PM"}]
+    ink, red, blue, purple = "#183942", "#a13022", "#00577a", "#683e82"
+    fig, (large, small) = plt.subplots(1, 2, figsize=(14, 7.6), gridspec_kw={"width_ratios": [1.37, 1]})
+    fig.subplots_adjust(left=.055, right=.98, bottom=.235, top=.815, wspace=.12)
+    close = np.array([89., -141., 185., -54.])
+    region = np.array([-48., -433., 614., 58.])
+    for ax, box, title in [(large, region, "Regional evidence"), (small, close, "Argentine survey of January 2020")]:
+        draw_relief(ax, box, vent)
+        ax.add_patch(Rectangle(box[:2], *(box[2:]-box[:2]), color="white", alpha=.36, zorder=2))
+        ax.set(xlim=box[::2], ylim=box[1::2], aspect="equal", xlabel="Easting from vent (km)")
+        ax.set_title(title, loc="left", fontsize=12, weight="bold", color=ink, pad=9)
+        ax.tick_params(labelsize=8, colors=ink)
+        ax.xaxis.label.set(color=ink, size=9)
+        for edge in ax.spines.values():
+            edge.set_color("#8aa2a5")
+        ax.scatter(*np.array([xy[k] for k in old]).T, s=12, color=ink, edgecolor="white", lw=.35, zorder=3)
+    large.set_ylabel("Northing from vent (km)", fontsize=9, color=ink)
+    large.add_patch(Rectangle(close[:2], *(close[2:]-close[:2]), lw=1.2, ec=red, fill=False, zorder=4))
+    large.scatter(0, 0, marker="*", color=ink, s=125, edgecolor="white", lw=.8, zorder=6)
+    large.text(14, 6, "Cerro Hudson", fontsize=9, weight="bold", color=ink, zorder=7)
+
+    def label(ax, key, text, pos, color=ink):
+        ax.annotate(text, xy["H91-"+key], xytext=pos, textcoords="data", zorder=8,
+                    ha="center", va="center", fontsize=8.5, weight="bold", color=color,
+                    bbox=dict(boxstyle="round,pad=.24", fc="white", lw=0, alpha=.92),
+                    arrowprops=dict(arrowstyle="-", color=color, lw=.85, shrinkB=4))
+
+    for key, text, pos in [
+        ("CV3", "Fitz Roy", (431, -98)), ("FR1", "Cerro Tres Tetas", (198, -248)),
+        ("FR2", "La María · 3 shelters", (198, -322)), ("A01", "Puerto Deseado", (519, -275)),
+        ("A02", "Puerto San Julián", (483, -390)),
+    ]:
+        large.scatter(*xy["H91-"+key], marker="D", s=42, color=purple, ec="white", lw=.85, zorder=6)
+        label(large, key, text, pos, purple)
+    for pick in sorted(read_csv(PICKS), key=lambda p: p["fill"] == "black"):
+        color = {"white": "white", "grey": "#91c1d0", "black": blue}[pick["fill"]]
+        small.scatter(*xy[pick["id"]], s=43 if color == blue else 26, facecolor=color,
+                      edgecolor=blue if color != blue else "white", lw=.85, zorder=5)
+    for ax in (large, small):
+        for key, shape in (("LA91", "o"), ("PM", "s")):
+            ax.scatter(*xy["H91-"+key], marker=shape, s=58 if ax == small else 38,
+                       facecolor=red, edgecolor="white", lw=.85, zorder=6)
+    label(small, "LA91", "Los Antiguos\n8 cm", (105, -61), red)
+    label(small, "PM", "Perito Moreno\n3–4 cm", (163, -62), red)
+    for key, x in [("S01", 102), ("S07", 120), ("S11", 138)]:
+        label(small, key, key, (x, -90), blue)
+    small.text(95, -109, "S01, S07 and S11", color=blue, weight="bold", fontsize=10)
+    small.text(95, -113, "Three preserved layers share a\nreported range of 2.2–6 cm.\nIndividual depths are unknown.",
+               color=ink, va="top", fontsize=9, linespacing=1.45)
+    fig.text(.055, .929, "Cerro Hudson  ·  Evidence across Patagonia", size=20, weight="bold", color=ink)
+    fig.text(.055, .878, "12–15 August 1991   /   Phase II fallout      ·      The red box locates the transects at right.", size=12, color=ink)
+    symbols = [("o", ink, "Earlier inputs"), ("o", red, "Los Antiguos"), ("s", red, "Perito Moreno"),
+               ("D", purple, "Unfitted localities"), ("o", blue, "Layer"), ("o", "#91c1d0", "Dispersed"),
+               ("o", "white", "Unseen in 2020")]
+    handles = [Line2D([], [], ls="", marker=m, ms=6, mfc=c, mec=c if i < 4 else blue, label=t)
+               for i, (m, c, t) in enumerate(symbols)]
+    fig.legend(handles=handles, ncol=7, loc="lower left", bbox_to_anchor=(.047, .115), frameon=False,
+               fontsize=9.5, handletextpad=.4, columnspacing=1.6)
+    fig.text(.055, .083, "Town positions are approximate. Coastal symbols show the reported extent only. "
+             "Overlapping inspection sites are resolved on the numbered source plate.", fontsize=9, color=ink)
+    fig.text(.055, .043, "Locality ledger  ·  Streeter, Cutler and Lawson (2020), Fig. 8  ·  NOAA ETOPO 2022  ·  GSHHG shorelines",
+             fontsize=8, color=ink)
+    fig.savefig(AUDIT / "field-context.png", dpi=185)
+    plt.close(fig)
+
+
 def receipt():
     files = [PLATE, PICKS, AUDIT / "numbered.png", AUDIT / "readings.md",
+             AUDIT / "field-context.png", AUDIT.parent / "localities.csv",
              *(AUDIT / name for name in ("S01-S08.png", "S09-S14.png", "S15-S22.png"))]
     return json_bytes({p.name: sha256(p.read_bytes()).hexdigest() for p in files})

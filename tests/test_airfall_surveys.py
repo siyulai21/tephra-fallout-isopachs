@@ -14,7 +14,7 @@ SURVEYS = {
     "askja-1875": (153, 134, 1, 1, 0, 2),
     "el-chichon-1982": (69, 63, 0, 0, 0, 6),
     "fuji-1707": (96, 69, 0, 0, 0, 27),
-    "hudson-1991": (289, 122, 0, 0, 0, 79),
+    "hudson-1991": (299, 122, 0, 1, 0, 79),
     "kikai-akahoya": (372, 159, 18, 10, 0, 184),
     "mocho-enco": (63, 41, 1, 0, 0, 18),
     "mocho-huilo": (49, 35, 0, 1, 1, 12),
@@ -118,5 +118,13 @@ def test_hudson_pooled_range_and_late_non_recovery_are_not_fit_events():
     assert entries["H91-G01"]["source_value_cm"] == "2.2–6"
     assert entries["H91-LA91"]["value_cm"] == "8"
     assert entries["H91-LA20"]["accepted_id"] == "H91-LA91"
+    pm = entries["H91-PM"]
+    assert (pm["kind"], pm["value_cm"], pm["upper_cm"]) == ("interval", "3", "4")
+    support = read_csv(ROOT / "data/audits/hudson-1991/outer-evidence.csv")
+    reach = {float(r["level_cm"]): r for r in support}
+    assert reach[2]["id"] == "H91-PM" and reach[2]["observed_cm"] == "3–4"
+    assert reach[4]["id"] == "H91-LA91"
+    for key in ("H91-PMH", "H91-PME"):
+        assert entries[key]["accepted_id"] == "H91-PM" and not entries[key]["kind"]
     for code in ("G01", "LA20", "R01", "R02", "CV2", "CV3", "FR1", "FR2", "FR3", "FR4"):
         assert not entries["H91-"+code]["kind"]
