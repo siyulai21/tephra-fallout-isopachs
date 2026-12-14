@@ -12,6 +12,9 @@ The 1707 eruption produced a sequence of deposits. **Ho-Ia**, later called **A**
 * [GSJ logs](gsj-review/README.md). Nine candidate depths and seven alternatives need checks against illustrated sections, mixed horizons and positions. A maximum clast length or the thickness of an entire composite bed cannot substitute for A.
 * [Station registration](station-registration/README.md) and [regional checks](regional-registration/README.md). Position, thickness, facies and survey lineage must be considered jointly. Numerical agreement used to fit a transformation cannot then independently prove site identity.
 * [Makuiwa forest](makuiwa/README.md) and [Baba et al. 2022](baba-2022/README.md). The 60 and 7 cm measurements reflect within-site variability. The evidence for correlating the MK-2, 4 and 5 lower pumice with Ho-Ib changes the question of which layer those measurements represent. Keep the original attribution testable. An inferred opening vent and later shifts between craters also challenge a single source for the full sequence.
+* [Independent opening position](opening-relief/README.md). Two relief matches agree within about 5 m on the star's location. The nearest of the three mapped crater centres is about 224 m away. Geological source choice remains a separate problem.
+* [Midono 1986](midono-1986/README.md) and [Tsuya 1955](tsuya-1955/README.md). The reported 270 cm section and 33 numbered historical records help to check the wider sequence. None isolates the thickness of Ho-Ia. Retain alternative map and arithmetic interpretations with the measurements.
+* [Grouped labels](grouped-labels/PROTOCOL.md). Test the correspondence of the two lettering systems before adding amounts across layers. The prior asymmetric search is disclosed in the plan.
 
 This stage preserves the evidence and the competing interpretations. It makes no replacement volume estimate. The identity decisions for named and unnamed exposures, exclusions, choices under uncertainty and distinct sensitivity datasets must be documented before a new fit is evaluated.
 
@@ -29,7 +32,12 @@ python -m benchmarks.pacific_hoei_registration --verify
 python -m benchmarks.pacific_hoei_regional --verify
 python -m benchmarks.pacific_hoei_baba_map --verify
 python -m benchmarks.pacific_hoei_baba --verify
-python -m pytest -q tests/test_pacific_hoei*.py
+python -m benchmarks.pacific_hoei_midono --verify
+python -m benchmarks.pacific_hoei_midono_map --verify
+python -m benchmarks.pacific_hoei_tsuya --verify
+python -m benchmarks.pacific_hoei_tsuya_area --verify
+python -m benchmarks.pacific_opening_relief --verify
+python -m pytest -q tests/test_pacific_hoei*.py tests/test_pacific_opening_relief.py
 ```
 
 The tests check station joins, map controls, printed measurements, unit conversions, unresolved cases and deterministic regenerated tables. Agreement with the archived calculations can establish repeatability. It cannot make an uncertain contact or a geographically displaced symbol an independent measurement.
