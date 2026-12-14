@@ -1,0 +1,52 @@
+{
+  "counts": {
+    "controls": 12,
+    "grids": 6,
+    "populations": 8,
+    "survival": 3
+  },
+  "files": {
+    "controls.csv": "cf96c1153dfd744f41e6680714d046cb913b75697be28f8f0f2b675c6d0d27c1",
+    "fit.json": "47370df2848e438863b2c345eef3d007833841e428debaf2b56f42db5711a3fc",
+    "grids.csv": "9c112a20929ce5d4a6766c7a2ce450727ee5fd49b090e59b77d345c7dc8eac49",
+    "populations.csv": "0aa080b8993a142e9cecb817197f7048cfbf9fcbe447ce5d62eb1fea9c8c2e8a",
+    "sections.npz": "802506db1854d4f964c2fd1f00cacf3221389a1892888e97478691e9ea360668",
+    "survival.csv": "d7110b70cbeca65847831c7a11fd71ae6e79ecc13cf65cc4e429a0279dd299aa"
+  },
+  "implementation": "15403bf7b0c01be378d00b67338b6bbb27b78abb263afd48100bd3aff453bf07",
+  "maximum_control_violation": 0.0,
+  "maximum_quadrature_error_estimate": 1.2002291989779993e-15,
+  "plan": {
+    "fold": {
+      "envelope": "43ed333296282d5df15ead674b4f880c9db9b5284abe6bf6f51347d01018f4b6",
+      "inputs": {
+        "campanian/crosswalk.csv": "665ee0d6c3f224568f341f0dc3c6673cf52c73e1865d05d6369ab21e6546cb6f",
+        "data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv": "ee05d686ae8f320b5f6becf8412bf205b7c1c3cdf3ab5fbd19651d34053aaf1b",
+        "heldout.csv.gz": "4df2bdc193fe3574a13e29efac8ad3609e1c3ba64c4db7c3d1f7927d95900fc3",
+        "partitions.json": "db2c00f1a1885b0e6c83d8367c9be79127acab319293bac7415c69cdaba92aa3",
+        "report.json": "b31b9a9a0a67abe7a31ff4da186226efedd0fdaa2b88416d68bce6eaba06d41e"
+      },
+      "plan": "7a2724493e680cdeebfa7f5a63d04f9175e33db9363253100196e18ca7f8b3f3",
+      "scripts": {
+        "calibration_borshchevo_archive.py": "2d6d6da660fa6e8700efce0d5d9025c77d320ee7b098201dee5ee7310ac6fa13",
+        "calibration_borshchevo_fold.py": "490f279c51f4b1caa716fde833bbba6ddb81a3effac11c76ab72168911cdbc32",
+        "calibration_borshchevo_geometry.py": "109ed71c05c267048edcd3a2ccb4965564b44e5d23f102b4d732613aacbe8516",
+        "calibration_borshchevo_probability.py": "3b9a253c33ef5991410b565e878e2040669a4d40821dda184098ffedb432c759",
+        "calibration_borshchevo_source.py": "b21580cf8f2f094b20da51c47de51b99b236643d28941b23bb74738f1ab3d01b"
+      },
+      "source": "965fc03a381ac05e59410ac1451a48020cee328385902045460afbd7cc6e2b3e"
+    },
+    "reference": {
+      "borshchevo/fit.json": "bbb404bfa55b443011e702611a4c936c99d8f42bbe1f0dd19819ab8fc1e8351a",
+      "borshchevo/forecasts.csv": "20303a14a29359aab34dc0ff453de3614a746c40925869cb0dd1ad432f9b87bc",
+      "kostenki/AVERAGES.md": "ef73df7b2a97bd16d5afa1b485fce9dc99d6c67ecc391354d7cc55ffdf7f0a4c",
+      "kostenki/PLAN.md": "649fa37b910a7b3e17dbd843556251bb6b1b51672830cdb98a76eb0a34c5f7e2"
+    },
+    "review": "3f4035bf7831c6e085b1acc249f56989a46d8cfcacab9eebc0870ed674cd32c7",
+    "scripts": {
+      "calibration_kostenki_archive.py": "21fb8e644aba447f53b27c9a6d4d548984536072457a71e4a05795fe8311ed5f",
+      "calibration_kostenki_bounds.py": "608304f3bce8f6ac8df55f0757ae2e64734b6514569829c12e19e9471787af60"
+    }
+  },
+  "warnings": []
+}

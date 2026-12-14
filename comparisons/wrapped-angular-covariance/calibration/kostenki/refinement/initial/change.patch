@@ -1,0 +1,20 @@
+--- original.py
++++ corrected.py
+@@ -59,0 +60,10 @@
++def check_indices(checks):
++    prior = [r for r in rows(BASE/"controls.csv") if float(r["thickness_cm"]) in LEVELS]
++    require(len(checks) == len(prior) == 8, "Missing original controls")
++    for saved, new in zip(prior, checks, strict=True):
++        require(int(saved["packet_index"]) == new["packet_index"] and saved["sign"] == new["sign"]
++                and float(saved["thickness_cm"]) == new["thickness_cm"]
++                and abs(float(saved["normal_integral"])-new["normal_integral"]) <= bounds.TOL,
++                "Changed original control")
++
++
+@@ -67 +77 @@
+-    selected = old.control_indices(a["weights"], a["noise"], a["fraction"])
++    selected = old.control_indices(law.weight, a["noise"], a["fraction"])
+@@ -85 +95,2 @@
+-    require(len(checks) == 16 and len(decisions) == 2, "Missing refined controls")
++    check_indices(checks)
++    require(len(decisions) == 2, "Missing refined decisions")
