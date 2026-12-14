@@ -156,6 +156,58 @@ def test_utf8_boundaries_lfs_and_threshold(project):
     assert details["reference.md"] == ["lfs-pointer"]
 
 
+def test_raw_text_outside_the_final_tree_and_reused_path(project):
+    root, git, commit, base = project
+    fork = commit({"data/sources/logs/a.csv": b"existing\n", "RAW/a.md": b"receipt"}, base)
+    work = commit({"summary.csv": b"existing\n"}, base)
+    final = commit({}, work, fork)
+    report = audit.inventory(root, base, final)
+    assert report["new_blobs"] == 1 and report["flagged_versions"] == 2
+    flags = {row["path"]: row["flags"] for c in report["commits"] for row in c["changes"]}
+    assert flags == {
+        "data/sources/logs/a.csv": ["source-location"],
+        "RAW/a.md": ["source-location"],
+        "summary.csv": [],
+    }
+
+
+def test_structured_and_embedded_sources_in_small_text(project):
+    root, git, commit, base = project
+    geo = b'{"type": "FeatureCollection", "features": []}'
+    asc = b'{"geoMetry"' + b"\r\n " * 40000 + b":null}"
+    encoded = b"x" * 65533 + b"data:image/jpeg;base64,ZmFrZQ=="
+    incoming = commit(
+        {
+            "notes.txt": geo,
+            "data/sources/tiny/layer.json": geo,
+            "split.csv": asc,
+            "report.md": encoded,
+            "analysis.json": b'{"layers_checked": 2, "geometry_count": 2}',
+        },
+        base,
+    )
+    final = commit({"notes.txt": b"replaced"}, incoming)
+    report = audit.inventory(root, base, final)
+    rows = {row["path"]: row["flags"] for row in report["commits"][0]["changes"]}
+    assert rows["notes.txt"] == rows["split.csv"] == ["spatial-records"]
+    assert rows["data/sources/tiny/layer.json"] == ["source-location", "spatial-records"]
+    assert rows["report.md"] == ["embedded-object"] and not rows["analysis.json"]
+    assert report["flagged_versions"] == 4
+    assert report["commits"][1]["changes"][0]["flags"] == []
+
+
+def test_source_location_fails_expect_text_even_with_plain_notes(project):
+    root, git, commit, base = project
+    script = root / "scripts/research_outgoing.py"
+    script.parent.mkdir()
+    shutil.copyfile(audit.__file__, script)
+    final = commit({"data/sources/paper/README.md": b"citation only"}, base)
+    cmd = [sys.executable, "-IS", str(script), "--base", base, "--head", final, "--expect-text"]
+    result = subprocess.run(cmd, capture_output=True, cwd=root.parent)
+    assert result.returncode == 1 and b"source-location" in result.stdout
+    assert b"citation only" not in result.stdout + result.stderr
+
+
 def test_cli_opt_in_gate_and_absence_of_source_contents(project):
     root, git, commit, base = project
     body = b"PRIVATE-TEST-MARKER"

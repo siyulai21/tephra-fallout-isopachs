@@ -19,6 +19,24 @@ ROOT = Path(__file__).resolve().parents[1]
 TEXT = {".csv", ".json", ".md", ".paths", ".py", ".sha256", ".toml", ".tsv", ".txt", ".yaml", ".yml"}
 BULK = 2 * 1024**2
 GIT = ["git", "--no-lazy-fetch", "--no-replace-objects", "--literal-pathspecs"]
+# A response can be only a few lines of UTF-8. Review the source area on
+# *every path*, including reused objects and documentation. Also look for
+# common spatial payloads and embedded objects outside that area. These
+# signatures are prompts for inspection, not a classifier for rights.
+SOURCE_DIRS = {"sources", "raw", "external", "downloads", "vendor", "third-party", "third_party"}
+SIGNALS = {
+    "spatial-records": (
+        b'"featurecollection"',
+        b'"features":',
+        b'"geometry":',
+        b'"spatialreference":',
+        b"<gml:featuremember",
+    ),
+    "embedded-object": (b";base64,", b"data:image/", b"data:application/pdf"),
+}
+# Bound extra memory and catch signatures crossing a read boundary, even
+# when separated by JSON whitespace.
+OVERLAP = max(len(token) for group in SIGNALS.values() for token in group) - 1
 
 
 def environment():
@@ -41,6 +59,7 @@ def inspect_blob(root, oid):
     first = b""
     size = 0
     flags = set()
+    tail = b""
     with subprocess.Popen(
         [*GIT, "cat-file", "blob", oid], cwd=root, env=environment(), stdout=subprocess.PIPE
     ) as proc:
@@ -52,6 +71,11 @@ def inspect_blob(root, oid):
             size += len(part)
             if b"\x00" in part:
                 flags.add("nul-byte")
+            sample = tail + part.translate(None, b" \r\n\t").lower()
+            for signal, tokens in SIGNALS.items():
+                if signal not in flags and any(token in sample for token in tokens):
+                    flags.add(signal)
+            tail = sample[-OVERLAP:]
             if decoder is not None:
                 try:
                     decoder.decode(part, final=not part)
@@ -72,13 +96,16 @@ def inspect_blob(root, oid):
 
 def path_flags(path, mode):
     flags = []
+    name = PurePosixPath(path)
+    if any(part.casefold() in SOURCE_DIRS for part in name.parts[:-1]):
+        flags.append("source-location")
     if mode == "160000":
         flags.append("submodule")
     elif mode == "120000":
         flags.append("symlink")
     elif mode not in ("100644", "100755"):
         flags.append("unusual-mode")
-    if PurePosixPath(path).suffix.lower() not in TEXT:
+    if name.suffix.lower() not in TEXT:
         flags.append("review-format")
     if not path.isprintable() or "\\" in path:
         flags.append("review-name")
@@ -210,7 +237,7 @@ def main():
         "--json", action="store_true", help="Print a local JSON manifest instead of readable text"
     )
     parser.add_argument(
-        "--expect-text", action="store_true", help="Exit 1 if any version needs format review"
+        "--expect-text", action="store_true", help="Exit 1 for any format, source or payload flag"
     )
     args = parser.parse_args()
     try:
