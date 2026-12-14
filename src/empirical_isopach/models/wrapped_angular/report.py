@@ -21,13 +21,17 @@ from .fitting import fit
 from .integrate import integrate, joint_volumes
 from .geometry import DEFAULT_CONTINUATION
 from .packet import FAMILY, effective_mode, protocol, write
-from .validation import partitions, ContourView
+from .validation import OUTER_ONLY, ContourView, buffer_plan, partitions
 
 OBSERVATION_MODEL = "all-site"
 
 
 def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
+
+
+def validation_digest(plan):
+    return sha256(json.dumps(plan, allow_nan=False, sort_keys=True).encode()).hexdigest()
 
 
 def engine_sha256():
@@ -182,6 +186,7 @@ def assemble(
     volume,
     prior,
     archive,
+    validation_plan,
 ):
     write_json(folder / "archive-probes.json", archive)
     write_json(folder / "partitions.json", folds)
@@ -215,6 +220,8 @@ def assemble(
         artifacts_sha256={n: digest(folder / n) for n in FIT_FILES},
     )
     report["numerical_backend"] = current_backend().name
+    if validation_plan.get("design") == OUTER_ONLY:
+        report["validation_support"] = validation_plan
     write_json(folder / "report.json", report)
     receipt = render_deposit(folder, data, meta, name)
     return report, receipt
@@ -250,6 +257,9 @@ def _run_locked(path, folder, name, resume, archives, continuation):
     )
     if continuation != "original":
         identity["continuation"] = continuation
+    _, validation_plan = buffer_plan(data, meta, path)
+    if validation_plan.get("design") == OUTER_ONLY:
+        identity.update(validation_design=OUTER_ONLY, validation_sha256=validation_digest(validation_plan))
     if resume and verified_release(folder, identity):
         volumes = folder / "volume-methods"
         if not verified_estimates(folder, volumes):
@@ -257,7 +267,7 @@ def _run_locked(path, folder, name, resume, archives, continuation):
         return json.loads((folder / "report.json").read_text())
     with TemporaryDirectory(dir=folder, prefix=".wrapped-fit-") as tmp:
         stage = Path(tmp)
-        report = _calculate(path, stage, name, archives, data, meta, continuation)
+        report = _calculate(path, stage, name, archives, data, meta, continuation, validation_plan)
         write_manifest(stage, identity)
         if not verified_release(stage, identity):
             raise ValueError("Fit identity or artifacts changed during calculation. The earlier release is intact.")
@@ -271,7 +281,7 @@ def _run_locked(path, folder, name, resume, archives, continuation):
     return report
 
 
-def _calculate(path, folder, name, archives, data, meta, continuation):
+def _calculate(path, folder, name, archives, data, meta, continuation, validation_plan):
     lat = meta["vent_lonlat"][1]
     deposit, posterior, rows, diag = fit(data, lat, continuation=continuation)
     write(folder / "posterior.npz", deposit, meta)
@@ -301,7 +311,7 @@ def _calculate(path, folder, name, archives, data, meta, continuation):
         gzip.compress((json.dumps(support, allow_nan=False) + "\n").encode(), mtime=0)
     )
     prior = sensitivity(data, meta, continuation)
-    report, _ = assemble(folder, data, meta, name, diag, folds, volume, prior, archive)
+    report, _ = assemble(folder, data, meta, name, diag, folds, volume, prior, archive, validation_plan)
     return report
 
 
@@ -345,6 +355,12 @@ def verified_release(folder, identity):
         archive = json.loads((folder / "archive-probes.json").read_text())
         if not all(isinstance(item, dict) for item in (identity, report, archive)):
             return False
+        if "validation_support" in report or "validation_design" in identity or "validation_sha256" in identity:
+            plan = report["validation_support"]
+            if (not isinstance(plan, dict) or plan["design"] != OUTER_ONLY
+                    or identity["validation_design"] != OUTER_ONLY
+                    or identity["validation_sha256"] != validation_digest(plan)):
+                return False
         fields = ("input_sha256", "observation_model", "protocol", "engine_sha256", "numerical_backend")
         continuation = identity.get("continuation", "original")
         if (any(report.get(k) != identity.get(k) for k in fields)

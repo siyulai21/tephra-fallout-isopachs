@@ -18,7 +18,7 @@ from src.empirical_isopach.core.fitting import map_observation_policy
 from src.empirical_isopach.models.wrapped_angular.geometry import DEFAULT_CONTINUATION, Continuation
 from src.empirical_isopach.models.wrapped_angular.packet import protocol
 from src.empirical_isopach.models.wrapped_angular.report import OBSERVATION_MODEL, digest, summarise_folds, verified_release
-from src.empirical_isopach.models.wrapped_angular.validation import partitions
+from src.empirical_isopach.models.wrapped_angular.validation import OUTER_ONLY, buffer_plan, partitions
 from src.empirical_isopach.visualization.contour_limits import inner_contour, outer_contour
 from src.empirical_isopach.visualization.deposit_field import open_field, read_grid
 from src.empirical_isopach.visualization.deposit_maps import regular_axes
@@ -94,6 +94,22 @@ def verify_map(folder, data, meta, sources):
             image.verify()
 
 
+def check_sparse_support(saved, replay):
+    """Bindings are exact. Reprojecting coordinates may change low distance bits."""
+    if isinstance(replay, dict):
+        assert saved.keys() == replay.keys()
+        for key in replay:
+            if key in {"proposed_km", "buffer_km"}:
+                np.testing.assert_allclose(saved[key], replay[key], atol=1e-9, rtol=1e-10)
+            else:
+                check_sparse_support(saved[key], replay[key])
+    elif isinstance(replay, list):
+        for a, b in zip(saved, replay, strict=True):
+            check_sparse_support(a, b)
+    else:
+        assert saved == replay
+
+
 def verify_native(record):
     folder = result_home(record)
     data, meta = audited_data(record["path"])
@@ -139,6 +155,11 @@ def verify_native(record):
         rtol=5e-6,
     )
     folds = json.loads((folder / "partitions.json").read_text())
+    _, validation_plan = buffer_plan(data, meta, record["path"])
+    if validation_plan.get("design") == OUTER_ONLY:
+        check_sparse_support(report["validation_support"], validation_plan)
+    else:
+        assert "validation_support" not in report
     events = pd.read_csv(folder / "heldout.csv.gz")
     actual = {}
     for design in ("geographic", "quadrants", "distal"):
