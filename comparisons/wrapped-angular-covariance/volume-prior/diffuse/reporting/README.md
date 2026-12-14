@@ -6,6 +6,8 @@ These statements concern a particular [two-shape experiment](PLAN.md). Every lim
 
 ![Conditional probabilities of choosing the wrong shape for two survey sizes, three layouts and three reporting rules](reach.svg)
 
+[What information comes from detections alone?](information/) Distant stations dominate at fixed scale, but a competing shape can fit them much better by changing its amplitude. The inner stations limit that adjustment.
+
 ## A mean log profile can give the wrong impression
 
 Under the independent volume prior the [three mean log profiles](../README.md#what-a-reporting-threshold-can-hide) with the broader deposit true and all 96 sites observed gave posterior probabilities of only 32.09%, 40.27% and 40.61% for that deposit once the 2 mm rule was applied. All three choices therefore went against it. **The event of crossing a reporting limit depends on noise.** Both the set of sites with exact readings and the values retained there vary across surveys. Evaluating this decision once at zero noise does not average over either change.
