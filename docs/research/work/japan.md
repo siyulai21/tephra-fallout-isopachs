@@ -1,23 +1,23 @@
 # Which Fuji localities preserve the opening Ho-Ia layer in 1707?
 
-Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
+Reviewed 2026-12-14 UTC at `8b0a043f95d8a3985cdd731409895bebcdff6670`.
 
 ## Evidence
 
-[Accepted 1707 audit](../../../data/audits/fuji-1707/README.md) · [Hōei source reinspection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/75d0b28adad11356e3cff905f000d57184ca986f/data/audits/fuji-hoei-revision/EVIDENCE.md) · [Other Fuji field records](../../../data/sources/fuji-holocene/README.md)
+[Accepted 1707 audit](../../../data/audits/fuji-1707/README.md) · [Hōei source review](../../../data/audits/fuji-hoei-revision/EVIDENCE.md) · [Makuiwa sections](../../../data/audits/fuji-hoei-revision/makuiwa/README.md) · [2022 reinterpretation](../../../data/audits/fuji-hoei-revision/baba-2022/README.md) · [Opening location](../../../data/audits/fuji-hoei-revision/opening-relief/README.md) · [Grouped measurements](../../../data/audits/fuji-hoei-revision/grouped-labels/PROTOCOL.md) · [Other Fuji surveys](../../../data/sources/fuji-holocene/README.md)
 
-The incumbent 69 readings target the opening fallout. The newer reinspection challenges the identity of brown beds at MK-2, MK-4 and MK-5. Pumice color and individual clast chemistry overlap between successive layers. Age control, contacts, assemblage, position and section sequence matter. The S-18, S-22 and Ōsawa inputs describe three different deposits.
+The incumbent 69 readings target the opening fallout. MK-2, MK-4 and MK-5 probably preserve Ho-Ib where the opening bed was assumed. Pumice colour and individual clast chemistry overlap. The [Midono section](../../../data/audits/fuji-hoei-revision/midono-1986/README.md) and [33 historical records](../../../data/audits/fuji-hoei-revision/tsuya-1955/README.md) give no isolated thickness of Ho-Ia. Two terrain matches place the opening symbol 4.7 m apart. Geological uncertainty is larger. The nearest crater centre is roughly 224 m away. These checks leave the signed survey unchanged.
 
 ## Next test
 
-Independently adjudicate MK-1 and MK-3 against the full measured sections before changing the Ho-Ia edition.
+Test the identities of MK-1 and MK-3 against whole sections and check for repeated observations.
 
-Start with Baba et al. (2022), pp. 356–357, 372–373 and 376. Trace original labels to the mapped stations and later sections. Check for repeated exposures and selective preservation. Independently check the opening position using relief and alternative crater locations. Freeze station assignment, omission and vent contrasts before fitting.
+Trace Miyaji (1984) Figs. 2–3 and the later mapped exposures. Compare lengths, azimuths, basal contacts, lithic and wood symbols, and the overlying sequence. Check the grouped-label results before using totals. A numerical match used to register a station cannot independently validate it. Retain unresolved alternatives. Predeclare site omissions alone and together, layer reassignment, location and vent contrasts before fitting. Include the inferred opening and all three crater alternatives.
 
 ## Decision
 
-A probable later layer does not supply a zero for the opening layer. Retain competing readings separately if the contacts are ambiguous. Document any revision together with the previous interpretation. If the original publication cannot be reacquired, verify the released Holocene maps against the numbered source marks and investigate one cross-survey duplicate.
+A probable later layer does not supply a zero for the opening layer. Where the exposure cannot be identified, bound its influence separately from the evidence for retaining it. Record the prior assignment, new reasoning and downstream consequences before releasing a revision. If the full section cannot be recovered, test a duplicate in the regional station ledger or recheck another Fuji plate. The S-18, S-22 and Ōsawa surveys describe different deposits.
 
 ## Recovery
 
-At the reinspection revision run `python -m pytest -q tests/test_pacific_hoei*.py`. The evidence branch alone does not change the accepted registry. On the reviewed base run `python -m benchmarks.pacific_fuji_plates --verify` and `python -m pytest -q tests/test_pacific_fuji*.py`. Check for newer edition decisions before starting a study.
+Run `python -m pytest -q tests/test_pacific_hoei*.py tests/test_pacific_opening_relief.py` and the [offline replay](../../../data/audits/fuji-hoei-revision/EVIDENCE.md#offline-replay). Re-estimating placement from native imagery needs authorized sources. Check for a more recent signed case or explicit disposition before starting a new fit.
