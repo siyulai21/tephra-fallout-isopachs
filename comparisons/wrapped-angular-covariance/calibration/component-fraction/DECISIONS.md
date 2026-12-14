@@ -1,0 +1,11 @@
+# Fixed rule for missing lower extrapolants
+
+[Experiment](PLAN.md) · [Continuous interpolation](BOUNDS.md)
+
+This is a precomputation clarification of “retain an unresolved outcome if all are absent” in the interpolation proof. No shifted survey result has been generated. The roster, grids, sampling, simultaneous intervals, numerical guards and fixed-node classifications remain unchanged.
+
+For each cell, count the finite lower extrapolants separately for evidence $Z$, exceedance $N$ and complement $M$. An unavailable positive evidence floor prevents a log-scale comparison. Retain a vacuous continuous interval and an open classification in that case. If a numerator has **no** finite lower extrapolant, its lower probability endpoint is zero before intersection. This causes no loss of the other mathematical inequalities. For example, if $N$ has no finite lower extrapolant, the secant for $N$ and the lower lines for $Z$ can still place a valid upper limit on survival. Lower limits on $M/Z$ can also constrain the upper limit on $N/Z$.
+
+Retain the mathematical interval, the classification implied by that interval alone, and the number of missing terms. As a conservative reading of the protocol, a cell missing all lower terms for **any one** of $N$ or $M$ receives an open decision regardless of the mathematical classification. A whole-range decision is open if this happens anywhere, separately for each curvature constant. This rule concerns cells only. A numerical interval wholly on one side of a threshold may therefore support a one-sided implication without receiving a resolved continuous classification. A vacuous fixed-node interval remains open. Neither an open classification nor an incomplete numerical bracket demonstrates that any fraction reverses the classification. Only comparisons between resolved, directly evaluated main nodes can establish that witness.
+
+An earlier manufactured control with constant weight 0.8 and one unit probability exposed a mismatch in the floating-point summation order between numerator and denominator. Both now use the same contiguous per-column reduction. The original constant and boundary tests remain mandatory before the historical run.
