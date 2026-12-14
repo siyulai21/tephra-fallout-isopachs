@@ -2,7 +2,7 @@
 
 **To direct one authorized session, start with [the brief](SESSION.md).** The research question is how thick the fallout was, where it went and how much fell. A precise integral can depend on a misidentified bed or an implausible extrapolation.
 
-[Scientific workflow](WORKFLOW.md) · [Decisions and evidence](DECISIONS.md) · [Recovery after interruption](CONTINUITY.md) · [Field intake](../NEW_ERUPTION.md) · [Publication](../maintenance/README.md)
+[Scientific workflow](WORKFLOW.md) · [Decisions and evidence](DECISIONS.md) · [Recovery after interruption](CONTINUITY.md) · [Proposed field fits](FIELDS.md) · [Field intake](../NEW_ERUPTION.md) · [Publication](../maintenance/README.md)
 
 ## Choose a question
 
