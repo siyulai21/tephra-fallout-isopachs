@@ -23,7 +23,7 @@ For the two original full mixtures, sectors from 400 to 1,000 km with 9° half-w
 
 The [29-case table](retained.csv) includes every archived survey. The next largest Earth-volume floor is $2.44\times10^{-12}$ at Pirehueico. At one million km³ the floors at Pirehueico and Bunmei are much larger, at least $9.30\times10^{-5}$ and $4.24\times10^{-5}$. In those two cases the calculation conditions on the archived approximation to the bounded observations. See [joint event bounds](../enco-censored/README.md) for a separate analysis before approximating those observations.
 
-Changes in lower bounds alone cannot put models in order. The [two candidate transports](../transport-normalization/design.md) still permit unbounded Gaussian field corrections. Their smaller lower bounds motivate upper-bound checks as well as matched evaluation of predictions on the ground.
+Changes in lower bounds alone cannot put models in order. The [two candidate transports](../transport-normalization/design.md) still permit unbounded Gaussian field corrections. A subsequent [whole-disk calculation](../enco-envelope/README.md) bounds the Enco exceedance probability above as well. Both revisions reduce this risk compared with the original model. Their bounds overlap each other.
 
 ## Why a sector bounds a continuous volume
 
