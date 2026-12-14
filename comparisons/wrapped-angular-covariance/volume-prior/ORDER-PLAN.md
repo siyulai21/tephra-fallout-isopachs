@@ -1,0 +1,15 @@
+# Can we separate the direction of prior sensitivity from its magnitude?
+
+The [pilot](DESIGN.md) produced ordered estimates of all three volume quantiles as the independent volume prior increased. Many individual upper quantiles are unstable. The [replication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/7f76cfb247eee375cbf6654584b1cacbaa622509/comparisons/wrapped-angular-covariance/volume-prior/replication) was already registered and some new simulations have run. This analytical extension is prompted by the pilot. It uses no new field data or prospective outcomes. The argument below was devised before evaluating the rational bounds in code. It cannot confirm the simulation estimates or select a physical prior.
+
+## Claim to test
+
+For a fixed shape law and any fixed nonnegative likelihood of log volume, determine whether increasing the common shift of the 24 centres always increases the posterior in monotone likelihood ratio order. Include all real shifts for which the two posteriors exist. Condition on the same observations and use the same prior on all nuisance parameters given log volume. Keep the problem separate from comparing original-amplitude and independent-volume models. A constant normalization of a shape is immaterial only under the latter.
+
+## Proposed proof and checks
+
+At a value of log volume, the mixture's log curvature equals the local weighted variance of the centres minus 16, divided by 256. Show that the variance is at most 16 − 1/3 everywhere using exact rational inequalities. Use the finite-disk kernel integral, bounding the diameter below by 12,000 km. Enclose the four groups of centres in [−3, −2.8], [−0.5, 0], [1.7, 2.7] and [3.4, 5.5]. In the last two groups bound the five longer-reach centres below by 2.2 and 4.3. Derive the enclosures by bounding exponentials with rational Taylor sums and remainders.
+
+On [−3,5.5], bound the weighted second moment around 1.25. The two middle groups should supply enough negative terms after subtracting 16 to compensate for the outer two. To the left and right, bound the moment about the respective endpoint. It suffices to evaluate its upper bound at that endpoint by monotonicity under exponential tilting. Each positive excess term is at most 32 exp(−3/2). Use the closest groups to bound the deficits. Keep all margins even if one fails. If insufficient, label further refinements.
+
+Use any resulting curvature bounds to derive an inequality for posterior log odds between separated intervals. Independently test the sign and both margins with the production centres, a direct mixture derivative calculation and a common discrete likelihood. As a negative control use a widely separated two-component Gaussian mixture with the same variance and expose a shift that reverses the posterior ordering. A likelihood or nuisance-law change between priors also invalidates this argument. Give the implications for escape probabilities and posterior quantiles and state clearly which results still require simulation.
