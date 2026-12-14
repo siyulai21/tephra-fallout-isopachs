@@ -1,6 +1,6 @@
 # When does a small probability loss cause a large volume error?
 
-Reviewed 2026-12-14 UTC at `f0615b967d55e9bcadd2a5ea5658d4855e4ca310`.
+Reviewed 2026-12-14 UTC at `a0e6f4a929c16df1ee64f00fc7f2e6ff3b9f0856`.
 
 ## Evidence
 
@@ -8,7 +8,9 @@ Reviewed 2026-12-14 UTC at `f0615b967d55e9bcadd2a5ea5658d4855e4ca310`.
 
 At Huilo the full expectation exceeds 26,121 km³, while the expectation restricted to the sampled labels stays below 19.96 km³. Conditioning on the same observations isolates the effect of selecting labels. The [probability bounds](../../../comparisons/wrapped-angular-covariance/enco-convex-events/README.md) put the full Huilo 99th percentile at most at 100 km³. More than 99% of that full mean comes from fields above a million km³ with combined probability at most 32.585 per million. A plausible-looking high percentile can miss this defect. At Satsuma no such separation was found. Independent covariance matching recovered all 8,192 identities in each case.
 
-A different question is what happens if the transport law itself changes. At Huilo [planar normalization](../../../comparisons/wrapped-angular-covariance/enco-overlap/README.md) reduces the mean by a factor exceeding 1,421 while any common event changes in probability by less than 0.975 percentage points. At Enco [constructed events](../../../comparisons/wrapped-angular-covariance/enco-residual/README.md) demonstrate the limits of transferring a probability ceiling without reference to volume. [Per-component constraints](../../../comparisons/wrapped-angular-covariance/enco-moment-transfer/README.md) narrow the original Enco tail probability at 10,000 km³ to 1.991%–3.595% and the Huilo upper limit at one million km³ to 15.88 per million. For a tighter limit test what convexity of log volume adds within a component. Preserve the mass of the bounded observation event before any Gaussian quantile transformation.
+A different question is what happens if the transport law itself changes. At Huilo [planar normalization](../../../comparisons/wrapped-angular-covariance/enco-overlap/README.md) reduces the mean by a factor exceeding 1,421 while any common event changes in probability by less than 0.975 percentage points. At Enco [constructed events](../../../comparisons/wrapped-angular-covariance/enco-residual/README.md) demonstrate the limits of transferring a probability ceiling without reference to volume. [Per-component constraints](../../../comparisons/wrapped-angular-covariance/enco-moment-transfer/README.md) narrow the original Enco tail probability at 10,000 km³ to 1.991%–3.595% and the Huilo upper limit at one million km³ to 15.88 per million.
+
+The [convexity calculation](../../../comparisons/wrapped-angular-covariance/enco-convex-volume/README.md) tightens the corresponding limits to 1.99136%–3.13550% and 15.83 per million. The original and planar-normalized 95th percentiles now separate at 100 km³ for Enco. [Any pairing](../../../comparisons/wrapped-angular-covariance/enco-convex-volume/COUPLINGS.md) leaves at least 0.86519% of the original-model predictions more than 100 times the normalized one. These are model consequences, without an observed ground truth for volume.
 
 The stored laws require median 95% interval factors of 3.18 at recorded sites and 14.65 at the vent, taking one summary per survey. Paired bearings settle 28 of 32 ambiguous outward-thickening comparisons at probability one half. Four remain open for Enco, Tambora and Minoan. These constraints apply to the stipulated coefficient models. The numerical calculation passes through several filters. A bound on lost mixture probability can control a bounded CDF difference and still leave a large expected-volume error. Separately, sampling noise and spatial integration can hide a structural inability to represent a secondary peak.
 
@@ -16,11 +18,13 @@ The stored laws require median 95% interval factors of 3.18 at recorded sites an
 
 Including [weights of represented transport families](../../../comparisons/wrapped-angular-covariance/calibration/screen/variation/README.md) raises the transport count to nine. Yet [five fixed probes per survey](../../../comparisons/wrapped-angular-covariance/calibration/screen/marginals/README.md) show less than one percentage point change in all 1,015 regional thickness probabilities under the stated simulation and arithmetic assumptions. Use the [adjusted limits](../../../comparisons/wrapped-angular-covariance/calibration/screen/marginals/adjusted/summary.csv). The initial calculation mixed training and probe geometry in six surveys. A single-site result leaves dependence, map integrals and the far tail unresolved.
 
+A [two-site check](../../../comparisons/wrapped-angular-covariance/enco-joint/README.md) limits changes in all 210 joint exceedance probabilities to below 0.15070 percentage points for three historical surveys. The primary criterion was one point. It compares full and stored representations of one law. It does not test the effect of transport normalization. Preserve the failed double coordinate adjustment as a negative control.
+
 ## Next test
 
-Test whether joint exceedance at two locations can expose a change invisible to the individual probes.
+Can conditioning on one Gaussian direction settle the upper tail at Enco?
 
-Start with `python -m pytest -q tests/test_enco_huilo_covariance.py tests/test_enco_huilo_study.py tests/test_enco_convex_study.py`. Reproduce `python -m pytest -q tests/test_calibration_marginal_archive.py tests/test_calibration_marginal_transfer.py`. Use the [frozen sites and thresholds](../../../comparisons/wrapped-angular-covariance/calibration/screen/MARGINALS.md) and consistent stored geometry. First derive marginal-only bounds, then use a synthetic dependence control with identical scalar distributions. Follow the registered joint design from `python -IS scripts/research_brief.py --topic numerics --plans` for pairs, thresholds, event, precision and multiple comparisons. Compare membership in one coherent field with assigning labels independently at two sites.
+Use the [fixed projection study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9edab083c10f4c4ac70a728453aef8d3abd78cfb/comparisons/wrapped-angular-covariance/enco-projection/design.md) to test whether the 97.5th percentile of original Enco volume is at most 10,000 km³. Check the two-patch counterexample and intercept direction, then the registered labels and full untouched remainder. Require the prescribed margin below 0.025 under both numerical treatments. If the upper bound remains larger, retain both sides and leave the decision open.
 
 ## Decision
 
@@ -28,4 +32,4 @@ Use a one-sided comparison only if the controlled margins justify it. State the 
 
 ## Recovery
 
-Run `python -m pytest -q tests/test_calibration_occupancy_archive.py tests/test_calibration_brackets.py tests/test_enco_filters.py tests/test_enco_backend.py`. Use the stated engine, full-precision geometry and case hashes in the registered experiment. For an alternative bounded test inspect [the volume integration protocol](../../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md).
+For an independent check with no dependencies run `python -IS benchmarks/wrapped_angular/enco_coupling.py` and verify the 100-fold threshold directly from the archived rows. Run `python -m pytest -q tests/test_calibration_occupancy_archive.py tests/test_calibration_brackets.py tests/test_enco_filters.py tests/test_enco_backend.py`. Use the stated engine, full-precision geometry and case hashes in the registered experiment. For an alternative bounded test inspect [the volume integration protocol](../../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md).
