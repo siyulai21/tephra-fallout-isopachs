@@ -39,6 +39,24 @@ git status --short -- data/audits/tambora-1815 data/sources/tambora-1815
 
 If the registered commit is already available, `git show REVISION:DESIGN` reads its design. For a concrete check, `git show 94e17244a8ac4e37d870dabc3dba72c4dbcb5e9b:data/audits/tambora-1815/accounts/PLAN.md | sha256sum` should give `e067ac8fd124040a12460a078f94286bde92d47087ba27e1f60a6b10054d3c7a`. Check for Git errors before using any digest. Use the full commit and repository-relative path from the register. Compare planned inputs, observed identifiers and numerical policy, including exclusions, prior exposure to data and the criterion that would settle the question. Read the study’s amendments in order. Before touching any calculation follow the [interruption checks](CONTINUITY.md). In particular, do not inspect sealed experimental outcomes to determine progress.
 
+## Check what would survive a fresh checkout
+
+A study can have a valid link, a matching file here and no known branch retaining its revision. This matters especially before consolidating work or retiring a branch. Keep the register and the original chronology recoverable. A later copy of a plan by itself cannot establish that it preceded access to the outcomes.
+
+From a trusted checkout with the [history reader](../../scripts/research_history.py), Git supporting `--no-lazy-fetch` and standard Python 3.11 or 3.12, review the current remote identity first. Where authorized, take a **private** snapshot of the branch names and commit IDs. Use a new file. Keep the capture time, repository and any visibility limits with the result. For example in Bash,
+
+~~~bash
+heads=$(mktemp) &&
+  git ls-remote --heads origin > "$heads" &&
+  python -BS -m scripts.research_history --heads "$heads"
+~~~
+
+Only `git ls-remote` contacts the remote. For a previously saved list set `heads` to its path and use the last line alone. Add `--json` to identify the supporting branches, or `--topic trials` to limit the check to one handover and the plans filed there. Keep the listing and branch names out of the public record. A review needs a known branch whose ancestry includes the stated commit. A registration also needs the **regular file at that commit and path** with the exact registered digest. A newer version or deletion on that branch can coexist with a verified historical file.
+
+- If any check is unresolved the reader exits unsuccessfully. Missing commits, incomplete trees, shallow history and unexamined heads can prevent verification. Check the immutable path through an authorized repository service. Avoid claiming either disappearance or completion. A mismatched digest requires investigating the edition before using it.
+- If only one supporting branch is known, check its fate before depending on it. If authority and rights permit, preserve the original study with its history and evidence. Recheck from the receiving side. Otherwise identify the gap and a feasible alternative. A second branch in one repository still shares its failure modes.
+- The check reads the **working** handovers and register against the supplied list. It makes no requests, switches no branches and reads no unregistered outcomes. Success establishes neither currency of the list nor availability of the rest of a study. It gives no permission to transmit anything. For studies spanning branches record the exact editions of the plan, driver, model, data, and separately released controls.
+
 ## Leaving work another researcher can find
 
 1. Keep the design with the study. For a prespecified test, commit the design first and verify which authorized revision is durably retrievable. Record changes in a separate amendment with prior exposure disclosed.

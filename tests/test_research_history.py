@@ -1,0 +1,198 @@
+"""Use manufactured history. No upstream request, source files or numerical dependencies."""
+
+import csv
+from hashlib import sha256
+import json
+import shutil
+import subprocess
+import sys
+
+import pytest
+
+from scripts.research_brief import REGISTER
+from scripts.research_history import ROOT, parse_heads, recover
+
+
+DOC = "data/audits/example/DESIGN.md"
+BODY = b"Predict the direction before looking at the results.\n"
+
+
+def git(root, *args):
+    return (
+        subprocess.check_output(
+            [
+                "git",
+                "-c",
+                "user.name=Test",
+                "-c",
+                "user.email=t@example.org",
+                "-c",
+                "commit.gpgsign=false",
+                *args,
+            ],
+            cwd=root,
+        )
+        .strip()
+        .decode()
+    )
+
+
+def branch(oid, name="main"):
+    return f"{oid}\trefs/heads/{name}\n".encode()
+
+
+def setup(root):
+    git(root, "init", "-q", "-b", "main")
+    git(root, "commit", "--allow-empty", "-qm", "start")
+    baseline = git(root, "rev-parse", "HEAD")
+    git(root, "switch", "-qc", "proposal")
+    design = root / DOC
+    design.parent.mkdir(parents=True)
+    design.write_bytes(BODY)
+    git(root, "add", DOC)
+    git(root, "commit", "-qm", "Freeze a design before observations")
+    revision = git(root, "rev-parse", "HEAD")
+    path = root / "docs/research"
+    (path / "work").mkdir(parents=True)
+    (path / "README.md").write_text("[Example](work/test.md)\n")
+    (path / "work/test.md").write_text(
+        f"# Does a change travel?\n\nReviewed 2026-12-14 UTC at `{baseline}`.\n\n"
+        "## Evidence\n\n[Data](../../../missing.md)\n\n"
+        "## Next test\n\nReview the control.\n\n"
+        "## Decision\n\nInvestigate either direction.\n\n"
+        "## Recovery\n\nCompare two previous designs.\n"
+    )
+    register(root, revision)
+    return baseline, revision
+
+
+def register(root, rev, digest=None):
+    with (root / "docs/research/study-register.csv").open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(REGISTER)
+        writer.writerow(["test", "Trial", rev, DOC, digest or sha256(BODY).hexdigest(), "Compare."])
+
+
+def test_branch_lost_even_though_path_present(tmp_path):
+    base, design = setup(tmp_path)
+    # The working tree and objects still hold the study. The supplied heads do not.
+    report = recover(tmp_path, branch(base))
+    review, plan = report["entries"]
+    assert review["verified"]
+    assert plan["state"] == "matches" and not plan["tips"] and not plan["verified"]
+    # A known alternative and two branch names for the same tip.
+    heads = branch(base) + branch(design, "one") + branch(design, "copy") + branch("e" * 40, "later")
+    report = recover(tmp_path, heads, topic="test")
+    review, plan = report["entries"]
+    assert report["unexamined"] == ["later"] and report["heads_sha256"] == sha256(heads).hexdigest()
+    assert plan["tips"] == ["copy", "one"] and review["tips"] == ["copy", "main", "one"]
+    assert plan["verified"]
+    with pytest.raises(ValueError, match="topic"):
+        recover(tmp_path, heads, topic="unknown")
+
+
+def test_second_parent_and_amended_path_preserve_original(tmp_path):
+    base, design = setup(tmp_path)
+    path = tmp_path / DOC
+    path.write_text("Revised later.\n")
+    git(tmp_path, "commit", "-qam", "amend")
+    git(tmp_path, "switch", "-q", "main")
+    git(tmp_path, "commit", "--allow-empty", "-qm", "other work")
+    git(tmp_path, "merge", "--no-ff", "-qm", "integrate", "proposal")
+    top = git(tmp_path, "rev-parse", "HEAD")
+    assert git(tmp_path, "rev-parse", "HEAD^2^") == design
+    path.write_text("Uncommitted change.\n")
+    report = recover(tmp_path, branch(top))
+    assert all(x["verified"] and x["tips"] == ["main"] for x in report["entries"])
+    register(tmp_path, top)
+    _, plan = recover(tmp_path, branch(top))["entries"]
+    assert plan["state"] == "digest mismatch" and not plan["verified"]
+    register(tmp_path, base)
+    _, plan = recover(tmp_path, branch(top))["entries"]
+    assert plan["state"] == "absent path" and not plan["verified"]
+
+
+def test_no_remote_inference_from_unknown_tip_or_missing_commit(tmp_path):
+    base, design = setup(tmp_path)
+    report = recover(tmp_path, branch("b" * 40))
+    assert report["unexamined"] == ["main"] and not any(x["verified"] for x in report["entries"])
+    register(tmp_path, "a" * 40)
+    _, plan = recover(tmp_path, branch(design))["entries"]
+    assert plan["state"] == "missing commit" and not plan["verified"]
+    oid = git(tmp_path, "rev-parse", design + ":" + DOC)
+    with pytest.raises(ValueError, match="commit"):
+        recover(tmp_path, branch(oid))
+
+
+def test_replacement_and_graft_cannot_manufacture_ancestry(tmp_path):
+    base, design = setup(tmp_path)
+    git(tmp_path, "replace", base, design)
+    (tmp_path / ".git/info/grafts").write_text(f"{base} {design}\n")
+    report = recover(tmp_path, branch(base))
+    review, plan = report["entries"]
+    assert review["verified"] and not plan["verified"] and plan["tips"] == []
+
+
+def test_skip_committed_symbolic_link_even_if_hash_matches(tmp_path):
+    setup(tmp_path)
+    name = tmp_path / DOC
+    name.unlink()
+    name.symlink_to("another-plan")
+    git(tmp_path, "commit", "-qam", "change object type")
+    revision = git(tmp_path, "rev-parse", "HEAD")
+    register(tmp_path, revision, sha256(b"another-plan").hexdigest())
+    _, plan = recover(tmp_path, branch(revision))["entries"]
+    assert plan["state"] == "not a regular design" and not plan["verified"]
+
+
+def test_shallow_history_does_not_claim_inaccessible_parent(tmp_path):
+    _, design = setup(tmp_path)
+    (tmp_path / ".git/shallow").write_text(design + "\n")
+    report = recover(tmp_path, branch(design))
+    first, last = report["entries"]
+    assert report["shallow"]
+    assert first["state"] == "commit found" and not first["verified"] and last["verified"]
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        b"",
+        b"--all",
+        b"---\trefs/heads/one",
+        b"f" * 40 + b"\trefs/tags/tag",
+        branch("c" * 40) * 2,
+        branch("d" * 40, "two words"),
+        branch("d" * 40, ""),
+    ],
+)
+def test_reject_invalid_head_list(raw):
+    with pytest.raises(ValueError):
+        parse_heads(raw)
+
+
+def test_offline_cli_and_absent_checkout(tmp_path):
+    base, design = setup(tmp_path)
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    for name in ("research_history.py", "research_brief.py"):
+        shutil.copyfile(ROOT / "scripts" / name, scripts / name)
+    heads = tmp_path / "snapshot"
+
+    def run(listing, exit_code):
+        heads.write_bytes(listing)
+        res = subprocess.run(
+            [sys.executable, "-BS", "-m", "scripts.research_history", "--heads", str(heads), "--json"],
+            capture_output=True,
+            text=True,
+            cwd=tmp_path,
+        )
+        assert res.returncode == exit_code, res.stderr
+        return json.loads(res.stdout)
+
+    assert run(branch(design), 0)["entries"][1]["verified"]
+    assert not run(branch(base), 1)["entries"][1]["verified"]
+    export = tmp_path / "export"
+    export.mkdir()
+    with pytest.raises(ValueError, match="checkout"):
+        recover(export, branch(base))
