@@ -1,0 +1,12 @@
+# Separating distance from survey shape in held-out forecasts
+
+The [partition census](../field/folds.csv) found that 267 of the 2,622 geographic test measurements lay beyond the farthest training station. The [median volume partition](../../../survey-extent.md) measures the share of reconstructed volume outside the survey hull. The two diagnostics concern different geometries and response variables.
+
+This follow-up is exploratory. Aggregate holdout results, including results at the 696 outer sites, and the map-volume diagnostic were already available when defining these comparisons. The following summaries were chosen before tabulating performance by training hull. Use the same [fixed 29 eruptions](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4), with preserved fits and folds.
+
+* Use the archived geographic holdouts, reconstructing each training hull from just the retained rows at every radius, including bounded observations. Classify each held-out measurement by its position on or inside the convex hull in vent-centred WGS84 Lambert azimuthal equal-area coordinates, outside that hull but within the largest WGS84 geodesic radius, or beyond every training radius. Give precedence to the radius rule. Record the distance to the hull and any disagreement of classifications between the two radial metrics.
+* Exclude fitted minima, intervals and ceilings from measurement scoring. Compare mean negative log density on log thickness, mean signed and absolute log ratio of predictive bed median to observed thickness, coverage at 50% and 95%, and both tails of the 95% interval separately.
+* Show all-site summaries, then equal-weight averages over populated geographic blocks within each eruption and equal-weight averages across represented eruptions. Compare each pair of geographic classes on just the folds containing both. Reweight those within-fold changes by the previously identified shared-site groups, and examine the influence of omitting any one group. Keep counts and strata explicit. A common fold equates the training data, not the test locations, measurement conditions or true field.
+* Recompute aggregate results and 696 matched outer-measurement loss and coverage from the archived forecasts and partitions independently of the original comparison. Keep any discrepancies visible.
+
+These tests cannot identify how much tephra fell beyond the entire survey. A held-out location was observed for a reason. The sampled sites may be easier or harder to predict than other regions.
