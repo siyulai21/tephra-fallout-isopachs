@@ -16,7 +16,15 @@ def grid():
     return p.prepare()[0]
 
 
-def test_cases_round_trip_without_fitting(grid):
+def test_cases_round_trip_without_fitting(grid, monkeypatch):
+    # Metadata checks do not run a fit. Exercise the explicit thread guard
+    # before round-tripping the supported environment without relying on CI.
+    for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
+        monkeypatch.delenv(key, raising=False)
+    with p.fit.using_numerics("accelerated"), pytest.raises(ValueError, match="thread count"):
+        p.identity("PP", 12, *grid["PP"])
+    for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
+        monkeypatch.setenv(key, "1")
     assert set(grid) == {"".join(s) for s in product("OUP", repeat=2)} | {"historical-OO", "historical-PP"}
     with p.fit.using_numerics("accelerated"):
         for name, (blob, data) in grid.items():
