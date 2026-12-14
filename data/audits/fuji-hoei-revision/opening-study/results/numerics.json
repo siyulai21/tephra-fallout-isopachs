@@ -1,0 +1,64 @@
+{
+  "log_tolerance": 1e-07,
+  "cdf_tolerance": 1e-08,
+  "relative_volume_tolerance": 1e-06,
+  "passed": true,
+  "comparisons": {
+    "core": {
+      "posterior": {
+        "beta": 0.0,
+        "covariance": 0.0,
+        "bank_beta": 0.0,
+        "weight_tv": 0.0
+      },
+      "max_log_quartile_difference": 8.344436253082677e-13,
+      "integral": {
+        "relative_maps": 1.0640178343610221e-12,
+        "relative_bank": 0.0,
+        "relative_final": 6.983532787745389e-13,
+        "refinement_delta": 1.5381181164885252e-13,
+        "reference_km3": [
+          0.2232260798732137,
+          0.3393486375270614,
+          0.5435433091764561
+        ],
+        "accelerated_km3": [
+          0.2232260798731851,
+          0.3393486375270668,
+          0.5435433091768357
+        ],
+        "integration_passed": true
+      },
+      "passed": true
+    },
+    "origin-crater-ii": {
+      "posterior": {
+        "beta": 0.0,
+        "covariance": 0.0,
+        "bank_beta": 0.0,
+        "weight_tv": 0.0
+      },
+      "max_log_quartile_difference": 1.2541079286165768e-12,
+      "passed": true
+    },
+    "ceiling-mixed": {
+      "posterior": {
+        "beta": 3.907985046680551e-14,
+        "covariance": 0.0,
+        "bank_beta": 0.0,
+        "weight_tv": 1.0842021724855044e-19
+      },
+      "max_log_quartile_difference": 8.955058916626513e-13,
+      "passed": true
+    },
+    "geographic-0-core": {
+      "passed": true,
+      "predictive_differences": {
+        "log_score": 0.0,
+        "cdf": 0.0,
+        "bed_median_cm": 4.440892098500626e-16,
+        "primary_median_cm": 4.440892098500626e-16
+      }
+    }
+  }
+}
