@@ -1,0 +1,45 @@
+{
+  "files": {
+    "certificates.zip": "1151351c6569109e76348bf5b0bdca27bf6c5f234647dc4cc08536f2f3dcc5e7",
+    "conditions.csv": "ece8d42b0a3c81592d24183d3eb372038aef4afd3006865d4be5779c22da5e7a",
+    "eight.csv": "267abed9ad6f5aca81ac0c3d287026935c1dddee490e485eca85b1786ec04090",
+    "estimators.csv": "9643e75b95615cedb5a53e995b8f852f2313719a721ad3ef89a4f0b059427765",
+    "nested.csv": "87ca2a2a4ef36db459a1b5be1e097e00fbe9207b80cca6f775417f8df573c6b8"
+  },
+  "inputs": {
+    "environment": {
+      "numpy": "2.4.6",
+      "python": "3.12.14",
+      "scipy": "1.18.1"
+    },
+    "protocol": "bc927cdc69bf0cb87258453fe49b72ed844198e2040759105ddd963f52447b0c",
+    "registered": "a22e1d590feeca06b95e121b51d87a820d67a665",
+    "settings": {
+      "checks_per_interval": 10,
+      "common_floor": 1e-13,
+      "initial_intervals": 256,
+      "lp_tolerance": 1e-09,
+      "relative_padding": 2e-06,
+      "relative_refinement": 2e-07,
+      "rounds": 40,
+      "solver": "highs-ds",
+      "volume_padding": 2e-10
+    },
+    "source": {
+      "calibration_minimax.py": "85d8a1ddac04a8ab93b91a31513df97218c3d2c4dc14d0cf329fac60cb56092b",
+      "calibration_minimax_solver.py": "ee898f872727014dcad08ca069e1cfa1f3dcf0f8df8f2e0d80a3f53d9282c39e",
+      "calibration_tangent.py": "9041d2a23c4876eb8b0f49f6e7cdc8c6f8ef68b76fb548bd6438fd8f5025ee2c"
+    }
+  },
+  "missed": [
+    "inner-Linf-e0.005-a0",
+    "inner-Linf-e0.005-a0.005"
+  ],
+  "records": {
+    "conditions": 80,
+    "eight": 48,
+    "estimators": 660,
+    "nested": 820
+  },
+  "replay": "9b7301dca3da83c1dad71d6bb0313798b18f925b97079f1ad4e30faf7637a4c5"
+}
