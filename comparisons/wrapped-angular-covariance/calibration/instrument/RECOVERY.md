@@ -16,6 +16,34 @@ Check the shared study and pending reviews for an existing verified release **be
 
 The driver revision lacks the separately released reference ZIP. Use a trusted edition containing the combined study. The ceiling applies to the noisy log reading. The generator rounded this reading to ten decimals before comparing with the unrounded log threshold. The [additional replay](../../../../benchmarks/wrapped_angular/calibration_instrument_replay.py) confirms the same classifications from the unrounded noisy values. It checks 96 observations at fixed coordinates, the 0.2 cm low limits and all high event masks. Changing any hidden high reading while preserving its threshold status must leave the fitted inputs unchanged.
 
+## Verify the published comparison
+
+For this [completed release](README.md), the full checkout supplies both archives, the reference inputs and all replay code. No model extraction, fit or history traversal is required for these commands. From its root in the project environment run
+
+~~~bash
+set -eu
+folder=comparisons/wrapped-angular-covariance/calibration/instrument
+packet="$folder/instrument.zip"
+saved_digest=2b96698f95f4ce7e016fc21d2004cb52a7106e041b207fc621368d675dd945ab
+python -m benchmarks.wrapped_angular.calibration_instrument_replay "$packet" --expected "$saved_digest"
+python -m benchmarks.wrapped_angular.calibration_instrument_scores --verify
+python -m pytest -q tests/test_instrument_scores.py
+~~~
+
+Expect 84 reference and 13 supplemental fits, followed by 36 units, 24 pairs, 52 summaries, 72 strict count records and 36 resolution rows. The archive SHA-256 is `ce674c0e104dc388ed6b6b2b7ee27edcc07153c1a42818f60991474b67b22982`. The separate inventory digest verifies its 27 **members** without depending on ZIP packaging. A fit ending in `-capped` inside this supplemental archive is an **event**. The same name inside the earlier reference archive identifies a **point**. The additional `control` repeats one point fit through the event pipeline. Its three integrals, all final quantiles, probe logs and coherent draws agree exactly with the original.
+
+To inspect a fresh reduction and reproduce the [plot](figure.png) from the verified tables, use an empty temporary location.
+
+~~~bash
+out=$(mktemp -d)
+python -m benchmarks.wrapped_angular.calibration_instrument_scores --write-new "$out/tables"
+MPLBACKEND=Agg python -m benchmarks.wrapped_angular.calibration_instrument_plot "$out/figure.png"
+~~~
+
+The [score reader](../../../../benchmarks/wrapped_angular/calibration_instrument_scores.py) checks both inventories before evaluating. Stored CSVs retain twelve significant digits. The reader checks identities, integers and row order exactly and floating results to `1e−10` absolute or `1e−9` relative. It uses the registered point and interval definitions. `map_q25_km3` and `map_q75_km3` integrate pointwise thickness quartiles. The `draw_` entries use whole-field volumes. `coverage95` is spatial coverage within the true 0.5 cm footprint. `covered` indicates inclusion of the true **volume**.
+
+An independent reduction read the archives without importing the model or scoring modules. It checked identities, the mixed-event masks, both spatial scrambles, complete draw histories as recorded, final interval decisions and numerical qualifications. All 1,836 compared unit fields agreed within $5\times10^{-10}$ absolute after table rounding. Rebuilding one ten-decimal noisy reading at a rounding midpoint differed in the last place. Both threshold decisions and the original ordered survey digests agreed. The [portable check](../../../../benchmarks/wrapped_angular/instrument_audit.py) reproduces the main calculations independently from two tables using only the standard library. Neither procedure can recover absent earlier draws, fitted coefficients or the provenance of bytes before the inventory was recorded.
+
 ## Check an existing calculation
 
 Use the project environment from the root of the combined checkout. Set `packet` to the available instrument directory or its ZIP. No model extraction or new fit is needed to replay. Check the origin and stage of work before opening anything. In particular, a worker between cases can still be active.
