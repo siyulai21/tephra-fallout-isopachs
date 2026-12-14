@@ -1,0 +1,656 @@
+{
+  "schema": "tephra-archive-evidence-v1",
+  "sites": [
+    {
+      "id": "N03-1",
+      "name": "Site 1",
+      "longitude": -158.11203,
+      "latitude": 56.93558,
+      "reading": "inspected_no_bed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 104, site 1, Fig. 10 p. 26",
+      "inspection": "T1 not found according to Fig. 10. No calibrated depth threshold. Basal fine ash belongs to T2 over soil."
+    },
+    {
+      "id": "N03-2",
+      "name": "Site 2",
+      "longitude": -158.11528,
+      "latitude": 56.93606,
+      "reading": "inspected_no_bed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 104, site 2, Fig. 10 p. 26",
+      "inspection": "T1 not found according to Fig. 10. No calibrated depth threshold. Basal fine ash belongs to T2 over soil. Explicit millimetres."
+    },
+    {
+      "id": "N03-3",
+      "name": "Site 3",
+      "longitude": -158.17142,
+      "latitude": 56.92094,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 105, site 3, Fig. 10 p. 26",
+      "inspection": "Pre-1931 ground not found. No constraint on a buried T1."
+    },
+    {
+      "id": "N03-4",
+      "name": "Site 4",
+      "longitude": -158.20992,
+      "latitude": 56.90139,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 105, site 4",
+      "inspection": "No documented T1 bed search at this sample. Bomb diameters."
+    },
+    {
+      "id": "N03-5",
+      "name": "Site 5",
+      "longitude": -158.21086,
+      "latitude": 56.90622,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 106, site 5",
+      "inspection": "No documented T1 bed search at this sample. Main Crater lava, exposed top."
+    },
+    {
+      "id": "N03-6",
+      "name": "Site 6",
+      "longitude": -158.21194,
+      "latitude": 56.90494,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 106, site 6",
+      "inspection": "No documented T1 bed search at this sample. Main Crater lava, exposed base."
+    },
+    {
+      "id": "N03-13",
+      "name": "Site 13",
+      "longitude": -158.17578,
+      "latitude": 56.90906,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 110, site 13",
+      "inspection": "No documented T1 bed search at this sample. Surface samples only."
+    },
+    {
+      "id": "N03-15",
+      "name": "Site 15",
+      "longitude": -158.18217,
+      "latitude": 56.911,
+      "reading": "attribution_uncertain",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 112, site 15, Fig. 10 p. 26",
+      "inspection": "The 64.3 mm lithic statistic in the T1 isopleth study conflicts with the T2 log and blank T1 map marker."
+    },
+    {
+      "id": "N03-17",
+      "name": "Site 17",
+      "longitude": -158.19692,
+      "latitude": 56.88011,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 116, site 17",
+      "inspection": "No documented T1 bed search at this sample. Bomb lengths."
+    },
+    {
+      "id": "N03-18",
+      "name": "Site 18",
+      "longitude": -158.19342,
+      "latitude": 56.87978,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 116, site 18",
+      "inspection": "No documented T1 bed search at this sample. Bomb."
+    },
+    {
+      "id": "N03-19",
+      "name": "Site 19",
+      "longitude": -158.19278,
+      "latitude": 56.88092,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 116, site 19",
+      "inspection": "No documented T1 bed search at this sample. Bomb length."
+    },
+    {
+      "id": "N03-20",
+      "name": "Site 20",
+      "longitude": -158.20186,
+      "latitude": 56.88436,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 116, site 20",
+      "inspection": "No documented T1 bed search at this sample. Doublet Crater lava."
+    },
+    {
+      "id": "N03-21",
+      "name": "Site 21",
+      "longitude": -158.20256,
+      "latitude": 56.88406,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 116, site 21",
+      "inspection": "No documented T1 bed search at this sample. Doublet Crater lava."
+    },
+    {
+      "id": "N03-22",
+      "name": "Site 22",
+      "longitude": -158.20197,
+      "latitude": 56.88372,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 116, site 22",
+      "inspection": "Other unit only. No explicit T1 finding. T2 pooled sample from multiple sites on Doublet Crater lava."
+    },
+    {
+      "id": "N03-23",
+      "name": "Site 23",
+      "longitude": -158.20203,
+      "latitude": 56.88378,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 116, site 23, Fig. 10 p. 26",
+      "inspection": "Fig. 10 blank. T2 over Doublet lava emplaced after T1 (§§4.1.3, 5.1)."
+    },
+    {
+      "id": "N03-24",
+      "name": "Site 24",
+      "longitude": -158.20106,
+      "latitude": 56.88456,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 117, site 24, Fig. 10 p. 26",
+      "inspection": "Fig. 10 blank. Rim of a pit excavated during T2. The clay-rich soil base may be disturbed."
+    },
+    {
+      "id": "N03-25",
+      "name": "Site 25",
+      "longitude": -158.20556,
+      "latitude": 56.88553,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 118, site 25, Fig. 10 p. 26",
+      "inspection": "Fig. 10 blank. T2 over Slag Heap lava emplaced after T1 (§§4.1.3, 5.1)."
+    },
+    {
+      "id": "N03-26",
+      "name": "Site 26",
+      "longitude": -158.20553,
+      "latitude": 56.88558,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 118, site 26",
+      "inspection": "No documented T1 bed search at this sample. Slag Heap lava."
+    },
+    {
+      "id": "N03-27",
+      "name": "Site 27",
+      "longitude": -158.20544,
+      "latitude": 56.88533,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 118, site 27, Fig. 10 p. 26",
+      "inspection": "Fig. 10 blank. The small explosion rim and clayey base may postdate T1."
+    },
+    {
+      "id": "N03-28",
+      "name": "Site 28",
+      "longitude": -158.20606,
+      "latitude": 56.88611,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 119, site 28",
+      "inspection": "No documented T1 bed search at this sample. Slag Heap lava."
+    },
+    {
+      "id": "N03-29",
+      "name": "Site 29",
+      "longitude": -158.20417,
+      "latitude": 56.8885,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 119, site 29",
+      "inspection": "No documented T1 bed search at this sample. Bomb dimensions."
+    },
+    {
+      "id": "N03-32",
+      "name": "Site 32",
+      "longitude": -158.19594,
+      "latitude": 56.9035,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 122, site 32",
+      "inspection": "No documented T1 bed search at this sample. Bomb."
+    },
+    {
+      "id": "N03-33",
+      "name": "Site 33",
+      "longitude": -158.19669,
+      "latitude": 56.90556,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 122, site 33",
+      "inspection": "No documented T1 bed search at this sample. Bomb."
+    },
+    {
+      "id": "N03-34",
+      "name": "Site 34",
+      "longitude": -158.62986,
+      "latitude": 56.92911,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 122, site 34",
+      "inspection": "Other unit only. No explicit T1 finding. Gray distal T2 between soils."
+    },
+    {
+      "id": "N03-35",
+      "name": "Site 35",
+      "longitude": -158.21442,
+      "latitude": 56.90758,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 123, site 35",
+      "inspection": "No documented T1 bed search at this sample. T3 fragment A=41 above 1931 Main Crater deposit."
+    },
+    {
+      "id": "N03-36",
+      "name": "Site 36",
+      "longitude": -158.21442,
+      "latitude": 56.9075,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 123, site 36",
+      "inspection": "No documented T1 bed search at this sample. T3 fragment A=62 B=28. Subparts of A sum to 71. Compare site 38 without adding partial T3 sections."
+    },
+    {
+      "id": "N03-37",
+      "name": "Site 37",
+      "longitude": -158.214,
+      "latitude": 56.90744,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A pp. 123-124, site 37",
+      "inspection": "No documented T1 bed search at this sample. T3 fragment in oxidized Main Crater section."
+    },
+    {
+      "id": "N03-38",
+      "name": "Site 38",
+      "longitude": -158.21372,
+      "latitude": 56.90717,
+      "reading": "inspected_no_bed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A pp. 125-129, site 38, Fig. 10 p. 26",
+      "inspection": "T1 not found according to Fig. 10. No calibrated depth threshold. Main Crater. Bomb beds and possible agglutinate included in printed T2. Material below III belongs to pre-1931 volcanics. Compare 67–74."
+    },
+    {
+      "id": "N03-40",
+      "name": "Site 40",
+      "longitude": -158.10347,
+      "latitude": 56.94292,
+      "reading": "inspected_no_bed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 131, site 40, Fig. 10 p. 26",
+      "inspection": "T1 not found according to Fig. 10. No calibrated depth threshold. D includes 1.6 and 1.5. T2 over older tephra."
+    },
+    {
+      "id": "N03-48",
+      "name": "Site 48",
+      "longitude": -158.09228,
+      "latitude": 57.02511,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 140, site 48. field register, degree corrected",
+      "inspection": "Other unit only. No explicit T1 finding. Tan pumice between soils. See latitude."
+    },
+    {
+      "id": "N03-49",
+      "name": "Site 49",
+      "longitude": -158.01017,
+      "latitude": 57.01858,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 140, site 49. field register, degree corrected",
+      "inspection": "Other unit only. No explicit T1 finding. Poorly preserved convoluted layer between soils. See latitude."
+    },
+    {
+      "id": "N03-50",
+      "name": "Site 50",
+      "longitude": -157.94856,
+      "latitude": 56.99608,
+      "reading": "inspected_no_bed",
+      "confidence": "secure",
+      "reference": "Nicholson (2003), Appendix A p. 140, site 50. field register, degree corrected",
+      "inspection": "Explicit no tephra found, p. 140. Detection threshold unknown."
+    },
+    {
+      "id": "N03-67",
+      "name": "Site 67",
+      "longitude": -158.21456,
+      "latitude": 56.90753,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 153, site 67",
+      "inspection": "No documented T1 bed search at this sample. Unit B andesitic bomb."
+    },
+    {
+      "id": "N03-68",
+      "name": "Site 68",
+      "longitude": -158.21364,
+      "latitude": 56.90708,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 153, site 68",
+      "inspection": "No documented T1 bed search at this sample. T2 bomb at site 38."
+    },
+    {
+      "id": "N03-69",
+      "name": "Site 69",
+      "longitude": -158.21361,
+      "latitude": 56.907,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 153, site 69",
+      "inspection": "No documented T1 bed search at this sample. T2 bomb at site 38."
+    },
+    {
+      "id": "N03-70",
+      "name": "Site 70",
+      "longitude": -158.21358,
+      "latitude": 56.90692,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 153, site 70",
+      "inspection": "No documented T1 bed search at this sample. T2 bomb at site 38."
+    },
+    {
+      "id": "N03-71",
+      "name": "Site 71",
+      "longitude": -158.21361,
+      "latitude": 56.90675,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 153, site 71",
+      "inspection": "No documented T1 bed search at this sample. T2 bomb at site 38."
+    },
+    {
+      "id": "N03-72",
+      "name": "Site 72",
+      "longitude": -158.21347,
+      "latitude": 56.90675,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 153, site 72",
+      "inspection": "No documented T1 bed search at this sample. T2 bomb at site 38."
+    },
+    {
+      "id": "N03-73",
+      "name": "Site 73",
+      "longitude": -158.21331,
+      "latitude": 56.90667,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 153, site 73",
+      "inspection": "No documented T1 bed search at this sample. T2 bombs and associated unit at site 38, includes samples ANI-76 through ANI-78."
+    },
+    {
+      "id": "N03-74",
+      "name": "Site 74",
+      "longitude": -158.21386,
+      "latitude": 56.90669,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 154, site 74",
+      "inspection": "No documented T1 bed search at this sample. Pre-1931 samples at site 38, includes ANI-75."
+    },
+    {
+      "id": "N03-79",
+      "name": "Site 79",
+      "longitude": -158.21467,
+      "latitude": 56.87808,
+      "reading": "attribution_uncertain",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 154, site 79, Fig. 10 p. 26",
+      "inspection": "Author questions this T1 assignment. Outwash and possible older pumice. Fig. 10 blank."
+    },
+    {
+      "id": "N03-80",
+      "name": "Site 80",
+      "longitude": -158.20942,
+      "latitude": 56.90764,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 155, site 80",
+      "inspection": "No documented T1 bed search at this sample. Main Crater inner wall agglutinate."
+    },
+    {
+      "id": "N03-81",
+      "name": "Site 81",
+      "longitude": -158.20747,
+      "latitude": 56.90431,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 155, site 81",
+      "inspection": "No documented T1 bed search at this sample. Main Crater inner wall agglutinate."
+    },
+    {
+      "id": "N03-82",
+      "name": "Site 82",
+      "longitude": -158.084,
+      "latitude": 56.8015,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 155, site 82",
+      "inspection": "Other unit only. No explicit T1 finding. Underlying 4 soil and 1 black sand are nonprimary."
+    },
+    {
+      "id": "N03-83",
+      "name": "Site 83",
+      "longitude": -158.21503,
+      "latitude": 56.90364,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 155, site 83",
+      "inspection": "No documented T1 bed search at this sample. Main Crater lava."
+    },
+    {
+      "id": "N03-84",
+      "name": "Site 84",
+      "longitude": -158.21503,
+      "latitude": 56.90336,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 155, site 84",
+      "inspection": "No documented T1 bed search at this sample. Main Crater lava."
+    },
+    {
+      "id": "N03-85",
+      "name": "Site 85",
+      "longitude": -158.21311,
+      "latitude": 56.90317,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 156, site 85",
+      "inspection": "No documented T1 bed search at this sample. Main Crater lava."
+    },
+    {
+      "id": "N03-NA02-7",
+      "name": "Site NA02-7",
+      "longitude": -157.75528,
+      "latitude": 56.99444,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 156, site NA02-7",
+      "inspection": "No documented T1 correlation or search threshold. Lenses of 0.5-1.0 cm black sand ~10 cm under vegetation at Upper Cinder River and Lava Creek, above 12 cm soil on older pumice."
+    },
+    {
+      "id": "N03-NA02-8",
+      "name": "Site NA02-8",
+      "longitude": -157.41447,
+      "latitude": 57.21142,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 156, site NA02-8",
+      "inspection": "No documented T1 correlation or search threshold. Fine gray ash 1 cm ~10 cm under vegetation at Mother Goose Lake outlet, above 3 cm soil on older pumice."
+    },
+    {
+      "id": "N03-NA02-10",
+      "name": "Site NA02-10",
+      "longitude": -157.73987,
+      "latitude": 57.42536,
+      "reading": "unresolved_horizon",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 156, site NA02-10",
+      "inspection": "No documented T1 correlation or search threshold. Gray ash above older ash south of Ugashik Bay."
+    },
+    {
+      "id": "N03-NA02-10A",
+      "name": "Site NA02-10A",
+      "longitude": -158.22793,
+      "latitude": 56.90372,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 156, site NA02-10A",
+      "inspection": "No documented T1 bed search at this sample. Main Crater rim bomb."
+    },
+    {
+      "id": "N03-NA02-10B",
+      "name": "Site NA02-10B",
+      "longitude": -158.22793,
+      "latitude": 56.90372,
+      "reading": "unsurveyed",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 156, site NA02-10B",
+      "inspection": "No documented T1 bed search at this sample. Main Crater rim bomb."
+    },
+    {
+      "id": "N03-NA02-10C",
+      "name": "Site NA02-10C",
+      "longitude": -158.22698,
+      "latitude": 56.90135,
+      "reading": "attribution_uncertain",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 157, site NA02-10C",
+      "inspection": "No separable T1 thickness. 75 cm lapilli fall within upper interbedded 1931 fall and surge, western wall."
+    },
+    {
+      "id": "N03-NA02-10D",
+      "name": "Site NA02-10D",
+      "longitude": -158.22447,
+      "latitude": 56.9007,
+      "reading": "attribution_uncertain",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 157, site NA02-10D",
+      "inspection": "No separable T1 thickness. 4 m pumice and lithic fall within lower 1931 sequence. Contains metre-scale bombs."
+    },
+    {
+      "id": "N03-NA02-10E",
+      "name": "Site NA02-10E",
+      "longitude": -158.22433,
+      "latitude": 56.90148,
+      "reading": "attribution_uncertain",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 157, site NA02-10E",
+      "inspection": "No separable T1 thickness. Basal 1931 coarse horizon with 25 cm pumice, western wall."
+    },
+    {
+      "id": "N03-41-BB",
+      "name": "Site 41-BB",
+      "longitude": -158.15562664,
+      "latitude": 56.87712028,
+      "reading": "attribution_uncertain",
+      "confidence": "reviewed",
+      "reference": "Nicholson (2003), Appendix A p. 157, site 41-BB, Fig. 10 p. 26. field register, NAD27 to NAD83",
+      "inspection": "Undivided dacitic fall in the appendix. Fig. 11 assigns 29 cm to T2."
+    },
+    {
+      "id": "PR126A-56",
+      "name": "02ANBLB007",
+      "longitude": -158.1307,
+      "latitude": 56.9031,
+      "reading": "attribution_uncertain",
+      "confidence": "unresolved",
+      "reference": "Browne et al. (2022) PR126 row 56, Fig. 9 log and App. A specimen ANI-07-00",
+      "inspection": "No isolated T1 reading. Breadcrust bombs at the top of an older section. The 50 cm is the 1931 fall above those older beds. No T1 boundary identified."
+    },
+    {
+      "id": "PR126A-113",
+      "name": "02ANBLB029",
+      "longitude": -158.0304,
+      "latitude": 56.8382,
+      "reading": "unresolved_horizon",
+      "confidence": "unresolved",
+      "reference": "Browne et al. (2022) PR126 row 113, App. A rows 113–115",
+      "inspection": "No isolated T1 reading. Ash samples above the Half Cone beds but no T1 designation. Near Nicholson 53. Do not split an additional event here."
+    },
+    {
+      "id": "PR126A-121",
+      "name": "02ANBLB035",
+      "longitude": -157.9253,
+      "latitude": 57.475,
+      "reading": "unresolved_horizon",
+      "confidence": "unresolved",
+      "reference": "Browne et al. (2022) PR126 row 121, App. A row 121",
+      "inspection": "No isolated T1 reading. Post-Half Cone material without the necessary phase assignment."
+    },
+    {
+      "id": "PR126A-127",
+      "name": "02ANBLB037",
+      "longitude": -157.9407,
+      "latitude": 57.2031,
+      "reading": "attribution_uncertain",
+      "confidence": "unresolved",
+      "reference": "Browne et al. (2022) PR126 row 127, App. A row 127 and Fig. 8D",
+      "inspection": "No isolated T1 reading. Gray 1931 ash 5.5 cm above the Pink and Brown deposit. No phase-specific correlation. The 5.5 cm is a separation."
+    },
+    {
+      "id": "PP1810B-18",
+      "name": "97ANB45f",
+      "longitude": -158.177968683,
+      "latitude": 56.91756056,
+      "reading": "attribution_uncertain",
+      "confidence": "unresolved",
+      "reference": "Bacon et al. (2014) PP1810 row 18, B1 H–I",
+      "inspection": "No isolated T1 reading. Lapilli from basal few cm of 1931 at Cobweb lava. No bed thickness or explicit T1 assignment."
+    },
+    {
+      "id": "PP1810B-28",
+      "name": "98ANB65A",
+      "longitude": -158.204,
+      "latitude": 56.93,
+      "reading": "attribution_uncertain",
+      "confidence": "unresolved",
+      "reference": "Bacon et al. (2014) PP1810 row 28, B1 H–I",
+      "inspection": "No isolated T1 reading. Lapilli from basal few cm of 1931 in trench above Half Cone. No bed thickness or explicit T1 assignment."
+    },
+    {
+      "id": "PP1810B-206",
+      "name": "NA92-29A",
+      "longitude": -158.1931,
+      "latitude": 56.8802,
+      "reading": "attribution_uncertain",
+      "confidence": "unresolved",
+      "reference": "Bacon et al. (2014) PP1810 row 206, B1 H–I",
+      "inspection": "No isolated T1 reading. 1931 tephra from Blocky Cone summit without a thickness or phase."
+    },
+    {
+      "id": "PP1810B-246",
+      "name": "NA93-94a",
+      "longitude": -158.1423,
+      "latitude": 56.9241,
+      "reading": "attribution_uncertain",
+      "confidence": "unresolved",
+      "reference": "Bacon et al. (2014) PP1810 row 246, B1 H–I",
+      "inspection": "No isolated T1 reading. Basal 1931 pumice fall on caldera floor west of Bolshoi Dome. T1 plausible. No reported thickness."
+    },
+    {
+      "id": "PP1810B-269",
+      "name": "NA94-20c",
+      "longitude": -158.1915,
+      "latitude": 56.899,
+      "reading": "attribution_uncertain",
+      "confidence": "unresolved",
+      "reference": "Bacon et al. (2014) PP1810 row 269, B1 H–I",
+      "inspection": "No isolated T1 reading. Basal 1931 pumice fall southeast of Main Crater. T1 plausible. No reported thickness."
+    }
+  ],
+  "scenarios": []
+}

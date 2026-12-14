@@ -5,6 +5,7 @@ These are the original publications, station tables, workbooks and figures used 
 | Eruption or survey | Preserved material |
 |---|---|
 | Aira | GSJ point layers, field records and numbered Ōsumi sections. [Source collection](aira-osumi/README.md) |
+| Aniakchak 1931 | Nicholson’s 2002 field survey, section descriptions, map labels and vent bearings. [Source review and plate checks](aniakchak-1931-t1/README.md) |
 | Askja | Three scales of the 1875 layer D map, station readings, coastal controls and later section logs. [Source collection](askja-1875/README.md) |
 | Calbuco 2015 | Data release, original observations and station records for two explosive pulses. [Sources](calbuco-2015/README.md) |
 | Changbaishan (B-Tm) | Yang compilation, Costa phase table, Hokkaido sections, Greenland particle series and Sihailongwan chronology. [Source collection](b-tm/README.md) |
