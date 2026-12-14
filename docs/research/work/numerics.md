@@ -1,6 +1,6 @@
 # When does a small probability loss cause a large volume error?
 
-Reviewed 2026-12-14 UTC at `dabd385ba7a860d20d7f244614392174f89af0f8`.
+Reviewed 2026-12-14 UTC at `012e9765d3a13af51c7b475de1a0a58d90e7786e`.
 
 ## Evidence
 
@@ -12,11 +12,13 @@ The stored laws require median 95% interval factors of 3.18 at recorded sites an
 
 [Components missing from stored fits](../../../comparisons/wrapped-angular-covariance/calibration/screen/occupancy/README.md) carry more than 2.5% of full posterior probability in 11 of 22 historical surveys with bounded reports. Grouping by regional prior reduces the count to seven. Grouping by transport reduces it to zero. [Rebuilding the geometry](../../../comparisons/wrapped-angular-covariance/calibration/screen/geometry/README.md) leaves those decisions unchanged. An [ideal observer](../../../comparisons/wrapped-angular-covariance/calibration/screen/PROBES.md) can recover details from exact coherent field evaluations that noisy bed measurements cannot resolve.
 
+Including [weights of represented transport families](../../../comparisons/wrapped-angular-covariance/calibration/screen/variation/README.md) raises the transport count to nine. Yet [five fixed probes per survey](../../../comparisons/wrapped-angular-covariance/calibration/screen/marginals/README.md) show less than one percentage point change in all 1,015 regional thickness probabilities under the stated simulation and arithmetic assumptions. Use the [adjusted limits](../../../comparisons/wrapped-angular-covariance/calibration/screen/marginals/adjusted/summary.csv). The initial calculation mixed training and probe geometry in six surveys. A single-site result leaves dependence, map integrals and the far tail unresolved.
+
 ## Next test
 
-Test whether selection changes an observable prediction enough to matter across the 29 historical surveys.
+Test whether joint exceedance at two locations can expose a change invisible to the individual probes.
 
-Start with `python -m pytest -q tests/test_enco_huilo_covariance.py tests/test_enco_huilo_study.py tests/test_enco_convex_study.py`. Locate any published results for the [fixed five-probe comparison](../../../comparisons/wrapped-angular-covariance/calibration/screen/MARGINALS.md). Compare like-for-like stored and reconstructed geometry before attributing a discrepancy to filtering. Challenge one apparently small effect at the edge of a survey. A difference in unobserved model labels need not imply an equal difference in physical fields.
+Start with `python -m pytest -q tests/test_enco_huilo_covariance.py tests/test_enco_huilo_study.py tests/test_enco_convex_study.py`. Reproduce `python -m pytest -q tests/test_calibration_marginal_archive.py tests/test_calibration_marginal_transfer.py`. Use the [frozen sites and thresholds](../../../comparisons/wrapped-angular-covariance/calibration/screen/MARGINALS.md) and consistent stored geometry. First derive marginal-only bounds, then use a synthetic dependence control with identical scalar distributions. Before opening any new joint results, fix the pairs, thresholds, event, precision target and correction for multiple comparisons. Compare membership in one coherent field with assigning labels independently at two sites.
 
 ## Decision
 
