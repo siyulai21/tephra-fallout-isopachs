@@ -1,0 +1,846 @@
+{
+  "schema": "tephra-archive-evidence-v1",
+  "sites": [
+    {
+      "id": "FJ702-056",
+      "name": "Kengamine (010825-5)",
+      "longitude": 138.72747,
+      "latitude": 35.36095,
+      "reading": "attribution_uncertain",
+      "confidence": "GSJ summit section",
+      "reference": "GSJ OFR 702, Table 1, Loc. 56, AS59 / GSJ OFR 626, p. 3, Sc-Kng / Kametani et al. (2025), P39 and OFR 702 Table 4 row 19",
+      "inspection": "Kengamine, 7 m, is the closest match in place, order and thickness to KnU. Its age and relation to the eastern fall are unresolved. Test the original attribution separately."
+    },
+    {
+      "id": "FJ702-095",
+      "name": "Komagatake south (020730-8)",
+      "longitude": 138.73522,
+      "latitude": 35.35777,
+      "reading": "unclear_thickness",
+      "confidence": "GSJ summit section",
+      "reference": "GSJ OFR 702, Table 1, Loc. 95, AS98 / GSJ OFR 626, p. 21, Sc-Kng",
+      "inspection": "Three lava-like welded layers alternate with clinker. The table assigns Kng but the log does not separate in-place fall from material that moved as lava. Test the full value separately."
+    },
+    {
+      "id": "FJ702-193",
+      "name": "Sawarayama (GS-FJ-38)",
+      "longitude": 138.67894,
+      "latitude": 35.40785,
+      "reading": "unclear_thickness",
+      "confidence": "GSJ field table",
+      "reference": "GSJ OFR 702, Table 1, Loc. 193, AS196 / Ishizuka et al. (2007) §5.1",
+      "inspection": "Sawarayama has about 10 cm Yu-2 mixed at both boundaries and a different Om thickness in the original account. The questioned 20 cm cannot be tied securely to that pick. These are not two endpoints."
+    },
+    {
+      "id": "FJ702-200",
+      "name": "Higashiken (GS-FJ-45)",
+      "longitude": 138.71136,
+      "latitude": 35.41763,
+      "reading": "occurrence_only",
+      "confidence": "GSJ field table",
+      "reference": "GSJ OFR 702, Table 1, Loc. 200, AS203 / Ishizuka et al. (2007) §8.2",
+      "inspection": "Yu-2 is mixed into volcanic soil at Higashiken. No isolated thickness or quantitative transfer to the original fall is given."
+    },
+    {
+      "id": "FJ702-212",
+      "name": "Yousawa (190329-1)",
+      "longitude": 138.92424,
+      "latitude": 35.35215,
+      "reading": "unclear_thickness",
+      "confidence": "GSJ measured section",
+      "reference": "GSJ OFR 702, Table 1, Loc. 212, AS215 / GSJ OFR 732, Table 2 row 41, Table 3 sheet 190329-1 / OFR 732 sheet 190329-1 D13",
+      "inspection": "460 cm of S-22-derived lahar is not a local fall. Neither the catchment input nor a separate primary bed is resolved."
+    },
+    {
+      "id": "FJ702-217",
+      "name": "Takenoshita (190509-3)",
+      "longitude": 138.99394,
+      "latitude": 35.3254,
+      "reading": "unclear_thickness",
+      "confidence": "GSJ measured section",
+      "reference": "GSJ OFR 702, Table 1, Loc. 217, AS220 / GSJ OFR 732, Table 2 row 46, Table 3 sheet 190509-3 D6",
+      "inspection": "The log describes scoria mixed with soil and explicitly no discrete bed. No profile of retained scoria or intact contacts converts the span to fall thickness."
+    },
+    {
+      "id": "FJ702-218",
+      "name": "Ashigaratoge (190509-4)",
+      "longitude": 139.00836,
+      "latitude": 35.32397,
+      "reading": "unclear_thickness",
+      "confidence": "GSJ measured section",
+      "reference": "GSJ OFR 702, Table 1, Loc. 218, AS221 / GSJ OFR 732, Table 2 row 47, Table 3 sheet 190509-4 D7",
+      "inspection": "The log describes scoria mixed with soil and explicitly no discrete bed. No profile of retained scoria or intact contacts converts the span to fall thickness."
+    },
+    {
+      "id": "FJ702-219",
+      "name": "Ashigara Service Area (190509-5)",
+      "longitude": 138.96656,
+      "latitude": 35.31654,
+      "reading": "unclear_thickness",
+      "confidence": "GSJ measured section",
+      "reference": "GSJ OFR 702, Table 1, Loc. 219, AS222 / GSJ OFR 732, Table 2 row 48, Table 3 sheet 190509-5 D7",
+      "inspection": "The log describes scoria mixed with soil and explicitly no discrete bed. No profile of retained scoria or intact contacts converts the span to fall thickness. The log gives 16 cm, whereas 702 gives 18."
+    },
+    {
+      "id": "FJ626-04",
+      "name": "Kengamine north (010825-6)",
+      "longitude": 138.7272,
+      "latitude": 35.36138,
+      "reading": "attribution_uncertain",
+      "confidence": "GSJ summit section",
+      "reference": "GSJ OFR 626, p. 4, Sc-Kng / Kametani et al. (2025), P39 and OFR 702 Table 4 row 19",
+      "inspection": "This distinct Kengamine north profile contains 010825-6. Its K₂O, Y and Sr contrast with Ginmeisui. The later KnU comparison makes the attribution uncertain without assigning an age."
+    },
+    {
+      "id": "FJTK-A04",
+      "name": "Takahachiyama (GS-FJ-5)",
+      "longitude": 138.7239,
+      "latitude": 35.3133,
+      "reading": "attribution_uncertain",
+      "confidence": "GSJ trench log",
+      "reference": "Takada & Kobayashi (2007), doi:10.9795/bullgsj.57.329 §3.4.1 / OFR 777 C075, summit proxy, Fig. 7 (A04)",
+      "inspection": "The authors explicitly allow Ob as an alternative. The later account confirms older scoria here but does not identify this specific bed."
+    },
+    {
+      "id": "FJTK-A05",
+      "name": "Kita-Takahachi west (021121-01)",
+      "longitude": 138.7233,
+      "latitude": 35.3178,
+      "reading": "unclear_thickness",
+      "confidence": "GSJ trench log",
+      "reference": "Takada & Kobayashi (2007), doi:10.9795/bullgsj.57.329 §3.4.2 / OFR 777 C027, west rim proxy",
+      "inspection": "Dark to red scoria mixed in weathered ash below Ob. Lateral correlation only. No discrete contacts or retained fraction."
+    },
+    {
+      "id": "FJTK-A09",
+      "name": "Takayama (GS-FJ-6)",
+      "longitude": 138.7437,
+      "latitude": 35.3143,
+      "reading": "unclear_thickness",
+      "confidence": "GSJ trench log",
+      "reference": "Takada & Kobayashi (2007), doi:10.9795/bullgsj.57.329 §3.5 / Takada et al. (2016) date 12, 06-2C",
+      "inspection": "The figure draws Yu-2 separately. The field description attributes abundant red scoria mixed in weathered ash to Yu-2 and S-18 together. Neither bed can be isolated reliably."
+    },
+    {
+      "id": "FJXRF-15",
+      "name": "XRF 010824-8",
+      "longitude": 138.73031,
+      "latitude": 35.3606,
+      "reading": "occurrence_only",
+      "confidence": "GSJ sample position",
+      "reference": "GSJ OFR 702 Table 4 row 15",
+      "inspection": "Sample of summit ejecta. Bed contacts and thickness are missing."
+    },
+    {
+      "id": "FJXRF-45",
+      "name": "XRF 020729-8",
+      "longitude": 138.73397,
+      "latitude": 35.36398,
+      "reading": "occurrence_only",
+      "confidence": "GSJ sample position",
+      "reference": "GSJ OFR 702 Table 4 row 45, 46, 47, 48",
+      "inspection": "Sample of summit ejecta. Bed contacts and thickness are missing."
+    },
+    {
+      "id": "FJXRF-51",
+      "name": "XRF 020730-24",
+      "longitude": 138.7381,
+      "latitude": 35.3614,
+      "reading": "occurrence_only",
+      "confidence": "GSJ sample position",
+      "reference": "GSJ OFR 702 Table 4 row 51",
+      "inspection": "Sample of summit ejecta. Bed contacts and thickness are missing."
+    },
+    {
+      "id": "FJXRF-52",
+      "name": "XRF 020730-25",
+      "longitude": 138.73795,
+      "latitude": 35.36109,
+      "reading": "occurrence_only",
+      "confidence": "GSJ sample position",
+      "reference": "GSJ OFR 702 Table 4 row 52",
+      "inspection": "Sample of summit ejecta. Bed contacts and thickness are missing."
+    },
+    {
+      "id": "FJ-ERI-FJ-4",
+      "name": "Lake Yamanaka west shore (ERI-FJ-4)",
+      "longitude": 138.849444,
+      "latitude": 35.419444,
+      "reading": "attribution_uncertain",
+      "confidence": "Published eastern comparison",
+      "reference": "Yoshimoto et al. (2002), P24, 35°25′10″ N 138°50′58″ E",
+      "inspection": "The uppermost fall in a crowded 0–6 m sequence is called Yu-2. The 75 m panel cannot isolate its contacts or demonstrate top recovery. Nearby younger scoria provides an alternative. Datum unspecified, published DMS provisionally read as modern."
+    },
+    {
+      "id": "MY88-Y005",
+      "name": "Miyaji Yu-2 Y005",
+      "longitude": 138.77368,
+      "latitude": 35.46017,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y005",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y007",
+      "name": "Miyaji Yu-2 Y007",
+      "longitude": 139.04789,
+      "latitude": 35.45206,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y007",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y008",
+      "name": "Miyaji Yu-2 Y008",
+      "longitude": 138.78037,
+      "latitude": 35.45155,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y008",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y009",
+      "name": "Miyaji Yu-2 Y009",
+      "longitude": 138.75331,
+      "latitude": 35.44863,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y009",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y011",
+      "name": "Miyaji Yu-2 Y011",
+      "longitude": 138.84367,
+      "latitude": 35.44342,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y011 / Figs. 1 and 3, probable section 902",
+      "inspection": "Possible shared locality with FJ702-207 at 709.7 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y012",
+      "name": "Miyaji Yu-2 Y012",
+      "longitude": 138.78459,
+      "latitude": 35.44265,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y012",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y013",
+      "name": "Miyaji Yu-2 Y013",
+      "longitude": 138.78877,
+      "latitude": 35.44121,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y013",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y014",
+      "name": "Miyaji Yu-2 Y014",
+      "longitude": 138.91365,
+      "latitude": 35.43803,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y014",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y015",
+      "name": "Miyaji Yu-2 Y015",
+      "longitude": 138.81747,
+      "latitude": 35.43419,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y015",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y016",
+      "name": "Miyaji Yu-2 Y016",
+      "longitude": 138.78842,
+      "latitude": 35.43268,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y016",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y017",
+      "name": "Miyaji Yu-2 Y017",
+      "longitude": 138.73519,
+      "latitude": 35.43153,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y017",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y018",
+      "name": "Miyaji Yu-2 Y018",
+      "longitude": 138.89301,
+      "latitude": 35.43038,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y018",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y020",
+      "name": "Miyaji Yu-2 Y020",
+      "longitude": 138.74352,
+      "latitude": 35.42773,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y020",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y021",
+      "name": "Miyaji Yu-2 Y021",
+      "longitude": 138.88936,
+      "latitude": 35.42505,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y021",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y022",
+      "name": "Miyaji Yu-2 Y022",
+      "longitude": 138.81332,
+      "latitude": 35.42383,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y022",
+      "inspection": "Possible shared locality with FJ702-169 at 778.7 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y024",
+      "name": "Miyaji Yu-2 Y024",
+      "longitude": 138.75017,
+      "latitude": 35.42304,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y024",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y025",
+      "name": "Miyaji Yu-2 Y025",
+      "longitude": 138.81173,
+      "latitude": 35.42141,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y025",
+      "inspection": "Possible shared locality with FJ702-169 at 775.2 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y026",
+      "name": "Miyaji Yu-2 Y026",
+      "longitude": 138.69625,
+      "latitude": 35.42015,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y026",
+      "inspection": "Possible shared locality with FJ702-199 at 625.9 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y028",
+      "name": "Miyaji Yu-2 Y028",
+      "longitude": 138.75235,
+      "latitude": 35.41723,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y028",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y029",
+      "name": "Miyaji Yu-2 Y029",
+      "longitude": 138.90188,
+      "latitude": 35.41433,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y029 / Figs. 1 and 3, probable section 917",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y030",
+      "name": "Miyaji Yu-2 Y030",
+      "longitude": 139.0212,
+      "latitude": 35.41369,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y030",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y031",
+      "name": "Miyaji Yu-2 Y031",
+      "longitude": 138.76016,
+      "latitude": 35.41336,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y031",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y032",
+      "name": "Miyaji Yu-2 Y032",
+      "longitude": 138.85287,
+      "latitude": 35.41139,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y032",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y033",
+      "name": "Miyaji Yu-2 Y033",
+      "longitude": 138.90916,
+      "latitude": 35.41087,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y033",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y034",
+      "name": "Miyaji Yu-2 Y034",
+      "longitude": 138.7523,
+      "latitude": 35.40755,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y034 / Figs. 1 and 3, probable section 883",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y035",
+      "name": "Miyaji Yu-2 Y035",
+      "longitude": 138.67591,
+      "latitude": 35.40157,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y035",
+      "inspection": "Possible shared locality with FJ702-191 at 511.0 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y036",
+      "name": "Miyaji Yu-2 Y036",
+      "longitude": 138.85048,
+      "latitude": 35.40162,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y036",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y037",
+      "name": "Miyaji Yu-2 Y037",
+      "longitude": 138.68583,
+      "latitude": 35.40047,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y037",
+      "inspection": "Possible shared locality with FJ702-191 at 398.9 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y038",
+      "name": "Miyaji Yu-2 Y038",
+      "longitude": 138.68232,
+      "latitude": 35.39276,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y038",
+      "inspection": "Possible shared locality with FJ702-155 at 136.2 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y039",
+      "name": "Miyaji Yu-2 Y039",
+      "longitude": 138.70178,
+      "latitude": 35.3926,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y039 / Figs. 1 and 3, probable section 514",
+      "inspection": "Possible shared locality with FJ702-189 at 617.4 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y040",
+      "name": "Miyaji Yu-2 Y040",
+      "longitude": 138.69781,
+      "latitude": 35.38994,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y040",
+      "inspection": "Possible shared locality with FJ702-189 at 582.9 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y041",
+      "name": "Miyaji Yu-2 Y041",
+      "longitude": 138.83282,
+      "latitude": 35.3888,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y041",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y042",
+      "name": "Miyaji Yu-2 Y042",
+      "longitude": 138.77124,
+      "latitude": 35.38644,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y042",
+      "inspection": "Possible shared locality with FJ702-173 at 560.6 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y045",
+      "name": "Miyaji Yu-2 Y045",
+      "longitude": 138.82569,
+      "latitude": 35.38271,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y045",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y046",
+      "name": "Miyaji Yu-2 Y046",
+      "longitude": 138.80858,
+      "latitude": 35.38215,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y046",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y049",
+      "name": "Miyaji Yu-2 Y049",
+      "longitude": 138.76127,
+      "latitude": 35.36728,
+      "reading": "occurrence_only",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y049",
+      "inspection": "The author uses a plus alone and before numerals without defining it. No unequivocal measured endpoint."
+    },
+    {
+      "id": "MY88-Y052",
+      "name": "Miyaji Yu-2 Y052",
+      "longitude": 138.93321,
+      "latitude": 35.35601,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y052",
+      "inspection": "Possible shared locality with FJ702-210 at 465.1 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y064",
+      "name": "Miyaji Yu-2 Y064",
+      "longitude": 138.73524,
+      "latitude": 35.32805,
+      "reading": "occurrence_only",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y064",
+      "inspection": "The author uses a plus alone and before numerals without defining it. No unequivocal measured endpoint."
+    },
+    {
+      "id": "MY88-Y066",
+      "name": "Miyaji Yu-2 Y066",
+      "longitude": 138.70404,
+      "latitude": 35.3238,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y066",
+      "inspection": "Possible shared locality with FJ702-043 at 503.8 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y067",
+      "name": "Miyaji Yu-2 Y067",
+      "longitude": 138.71739,
+      "latitude": 35.3236,
+      "reading": "occurrence_only",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y067",
+      "inspection": "The author uses a plus alone and before numerals without defining it. No unequivocal measured endpoint."
+    },
+    {
+      "id": "MY88-Y068",
+      "name": "Miyaji Yu-2 Y068",
+      "longitude": 138.77419,
+      "latitude": 35.32359,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y068 / Figs. 1 and 3, probable section 216",
+      "inspection": "Possible shared locality with FJTK-B07 at 379.2 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y073",
+      "name": "Miyaji Yu-2 Y073",
+      "longitude": 138.79723,
+      "latitude": 35.31361,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y073 / Figs. 1 and 3, probable section 230",
+      "inspection": "Possible shared locality with FJ702-186 at 597.7 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y079",
+      "name": "Miyaji Yu-2 Y079",
+      "longitude": 138.94299,
+      "latitude": 35.29824,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y079",
+      "inspection": "Possible shared locality with FJ702-136 at 310.0 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y082",
+      "name": "Miyaji Yu-2 Y082",
+      "longitude": 138.77,
+      "latitude": 35.29318,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y082",
+      "inspection": "Possible shared locality with FJ702-143 at 764.4 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y084",
+      "name": "Miyaji Yu-2 Y084",
+      "longitude": 138.78082,
+      "latitude": 35.28853,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y084",
+      "inspection": "Possible shared locality with FJ702-143 at 502.7 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-Y088",
+      "name": "Miyaji Yu-2 Y088",
+      "longitude": 138.9022,
+      "latitude": 35.2644,
+      "reading": "occurrence_only",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y088",
+      "inspection": "The author uses a plus alone and before numerals without defining it. No unequivocal measured endpoint."
+    },
+    {
+      "id": "MY88-Y089",
+      "name": "Miyaji Yu-2 Y089",
+      "longitude": 138.92252,
+      "latitude": 35.25658,
+      "reading": "occurrence_only",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y089",
+      "inspection": "The author uses a plus alone and before numerals without defining it. No unequivocal measured endpoint."
+    },
+    {
+      "id": "MY88-Y091",
+      "name": "Miyaji Yu-2 Y091",
+      "longitude": 138.7618,
+      "latitude": 35.42053,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y091",
+      "inspection": "Northern to northeastern succession. The historical name cannot distinguish the eastern sequence from the younger Yamanaka beds here. Test the original correlation separately."
+    },
+    {
+      "id": "MY88-Y092",
+      "name": "Miyaji Yu-2 Y092",
+      "longitude": 138.92275,
+      "latitude": 35.42378,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical field map",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, p. 443 Fig. 5 Yu-2, MY88-Y092",
+      "inspection": "Possible shared locality with FJ702-075 at 501.6 m. No demonstrated separate exposure within the position uncertainty. Test the less restrictive screen."
+    },
+    {
+      "id": "MY88-L507",
+      "name": "Miyaji section 507",
+      "longitude": 138.69633,
+      "latitude": 35.3813,
+      "reading": "unresolved_horizon",
+      "confidence": "Historical section",
+      "reference": "Miyaji (1988), doi:10.5575/geosoc.94.433, pp. 435 and 438, Figs. 1 and 3, section 507 Yu-2",
+      "inspection": "Two discrete scoria beds with a weathered interbed. The map symbol in Fig. 1 overlaps cone 32. Fig. 5 has no uniquely matching Yu-2 reading."
+    },
+    {
+      "id": "KO98-67",
+      "name": "Umagaeshi (67)",
+      "longitude": 138.7602,
+      "latitude": 35.41678,
+      "reading": "attribution_uncertain",
+      "confidence": "Historical flank section",
+      "reference": "Koyama (1998), doi:10.18940/kazan.43.5_349, pp. 352–354 Figs. 2 and 3, Loc. 67 Yu-2",
+      "inspection": "Distinct scoria on the north flank. Correlation to the dated eastern sequence is untested. S-19 lies between Yu-2 and S-18. Test the published identification."
+    },
+    {
+      "id": "IZ77-02",
+      "name": "Nakajima",
+      "longitude": 138.97129,
+      "latitude": 35.37564,
+      "reading": "occurrence_only",
+      "confidence": "Published comparison",
+      "reference": "Izumi et al. (1977), doi:10.4116/jaqua.16.87, §II and Figs. 1–2",
+      "inspection": "The Yu-2 assignment is useful, but an erosional contact and a schematic column cannot establish original local thickness."
+    },
+    {
+      "id": "UE87-01",
+      "name": "Matsuyama",
+      "longitude": 138.78865,
+      "latitude": 35.48283,
+      "reading": "attribution_uncertain",
+      "confidence": "Published comparison",
+      "reference": "Uesugi et al. (1987), doi:10.4116/jaqua.26.59, Figs. 1 and 2, site 1",
+      "inspection": "The correlation is questioned on the chart. The older northern name does not resolve the younger Yamanaka sequence."
+    },
+    {
+      "id": "UE87-05",
+      "name": "Shinhata",
+      "longitude": 138.84262,
+      "latitude": 35.44253,
+      "reading": "attribution_uncertain",
+      "confidence": "Published comparison",
+      "reference": "Uesugi et al. (1987), doi:10.4116/jaqua.26.59, Figs. 1 and 2, site 5",
+      "inspection": "The position is close to the 15 cm northern mark MY88-Y011. The older northern name does not resolve the younger Yamanaka sequence."
+    },
+    {
+      "id": "UE87-06",
+      "name": "NW of Mikuni Pass",
+      "longitude": 138.90456,
+      "latitude": 35.4113,
+      "reading": "attribution_uncertain",
+      "confidence": "Published comparison",
+      "reference": "Uesugi et al. (1987), doi:10.4116/jaqua.26.59, Figs. 1 and 2, site 6",
+      "inspection": "Two northeastern historical marks, MY88-Y029 and MY88-Y033, are within 500 m of the map position. The older northern name does not resolve the younger Yamanaka sequence."
+    },
+    {
+      "id": "UE87-07",
+      "name": "South shore of Lake Yamanaka",
+      "longitude": 138.85884,
+      "latitude": 35.40744,
+      "reading": "attribution_uncertain",
+      "confidence": "Published comparison",
+      "reference": "Uesugi et al. (1987), doi:10.4116/jaqua.26.59, Figs. 1 and 2, site 7",
+      "inspection": "The location overlaps the lake-sector survey near MY88-Y032. The older northern name does not resolve the younger Yamanaka sequence."
+    },
+    {
+      "id": "UE87-10",
+      "name": "Fuji Kōgen villas east",
+      "longitude": 138.86418,
+      "latitude": 35.37638,
+      "reading": "unclear_thickness",
+      "confidence": "Published comparison",
+      "reference": "Uesugi et al. (1987), doi:10.4116/jaqua.26.59, Figs. 1 and 2, site 10",
+      "inspection": "Possible repeat in the Suginasawa sector, near both FJ702-115 and MY88-Y048. Use an alternative with the nearby accepted profile removed."
+    },
+    {
+      "id": "UE87-11",
+      "name": "Motomura",
+      "longitude": 138.89335,
+      "latitude": 35.36939,
+      "reading": "unclear_thickness",
+      "confidence": "Published comparison",
+      "reference": "Uesugi et al. (1987), doi:10.4116/jaqua.26.59, Figs. 1 and 2, site 11",
+      "inspection": "The diagram prints 70–40. The sketch does not distinguish this exposure reliably from IZ77-01 and MY88-Y050. Use an alternative with the nearby accepted profile removed."
+    },
+    {
+      "id": "JA96-KT23",
+      "name": "Meguro Ōhashi excavation",
+      "longitude": 139.68677,
+      "latitude": 35.65324,
+      "reading": "occurrence_only",
+      "confidence": "Published comparison",
+      "reference": "JAQUA (1996), Inventory of Quaternary Outcrops, KT-23 p. 194",
+      "inspection": "S-22 [Yu-2] is labelled beside the basal 5 cm of an archaeological host. The upper 8 cm and lower 5 share a hatch. A short tick separates them. A discrete fall top is uncertain. The 5 cm host is a stress case only."
+    },
+    {
+      "id": "JA96-KT39",
+      "name": "Hirayama fault",
+      "longitude": 139.06795,
+      "latitude": 35.3552,
+      "reading": "occurrence_only",
+      "confidence": "Published comparison",
+      "reference": "JAQUA (1996), Inventory of Quaternary Outcrops, KT-39 pp. 210–211",
+      "inspection": "Yu-2 above a mudflow. No independent depth for the airfall bed."
+    },
+    {
+      "id": "JA96-CB15",
+      "name": "Ōtsuki excavation, Tsuru High School",
+      "longitude": 138.93795,
+      "latitude": 35.60878,
+      "reading": "attribution_uncertain",
+      "confidence": "Published comparison",
+      "reference": "JAQUA (1996), Inventory of Quaternary Outcrops, CB-15 p. 239",
+      "inspection": "The red-purple lithic and scoria entry is marked S-22～. Adjacent numerals apply to other entries. No separate thickness established."
+    },
+    {
+      "id": "TJ89-AK",
+      "name": "Akayama Jinya peat (Ak-g)",
+      "longitude": 139.74954,
+      "latitude": 35.85183,
+      "reading": "occurrence_only",
+      "confidence": "Published comparison",
+      "reference": "Tsuji (1989), doi:10.4116/jaqua.27.331, Figs. 3–6 and Tables 1–2 / JAQUA (1996), Inventory of Quaternary Outcrops, KT-18 pp. 188–189",
+      "inspection": "Multiple peat sections in the east and west moat. Plot the common site reference once. The reported grain maximum and the depth of the host peat give no bed thickness."
+    },
+    {
+      "id": "EN89-NZ",
+      "name": "Nazukari peat (NZ-c)",
+      "longitude": 139.92758,
+      "latitude": 35.84986,
+      "reading": "occurrence_only",
+      "confidence": "Published comparison",
+      "reference": "Endo et al. (1989), doi:10.4116/jaqua.28.61, Figs. 1–4 and Table 1 / JAQUA (1996), Inventory of Quaternary Outcrops, KT-40 p. 212",
+      "inspection": "Marker within the peat succession. No numerical bed thickness. The KT-40 coordinates are inconsistent with the district. Use the mapped river exposure only as an approximate archive position."
+    },
+    {
+      "id": "NK07-04032501",
+      "name": "Yoshida trail right bank",
+      "longitude": 138.7758,
+      "latitude": 35.4447,
+      "reading": "attribution_uncertain",
+      "confidence": "Published comparison",
+      "reference": "Nakano et al. (2007), doi:10.9795/bullgsj.57.387, §5.2 and Fig. 7 / Takada et al. (2016), no. 40",
+      "inspection": "Tentative Yu-2 below Nakanochaya lava and its associated scoria. Use neighbouring dated exposure 04032502, several tens of metres upstream, as an approximate position. Its 1430 ± 40 BP charcoal dates a higher level."
+    },
+    {
+      "id": "YA05-63",
+      "name": "Kuwasaki north (1129C-2)",
+      "longitude": 138.7471,
+      "latitude": 35.268,
+      "reading": "occurrence_only",
+      "confidence": "Published comparison",
+      "reference": "Yamamoto et al. (2005), doi:10.18940/kazan.50.2_53, Tables 1–2 / Takada et al. (2016), no. 63",
+      "inspection": "Soil immediately above the assigned scoria. Dating data alone do not establish a second quantitative thickness."
+    },
+    {
+      "id": "YA05-66",
+      "name": "Araya (1204C-5)",
+      "longitude": 138.7884,
+      "latitude": 35.4564,
+      "reading": "occurrence_only",
+      "confidence": "Published comparison",
+      "reference": "Yamamoto et al. (2005), doi:10.18940/kazan.50.2_53, Tables 1–2 / Takada et al. (2016), no. 66",
+      "inspection": "Underlying black soil. The sample name is also used for Beta-163327 below S-18. Dating data alone do not establish a second quantitative thickness."
+    },
+    {
+      "id": "YA05-67",
+      "name": "Ōkubo (021108-04-3C)",
+      "longitude": 138.7108,
+      "latitude": 35.2169,
+      "reading": "occurrence_only",
+      "confidence": "Published comparison",
+      "reference": "Yamamoto et al. (2005), doi:10.18940/kazan.50.2_53, Tables 1–2 / Takada et al. (2016), no. 67",
+      "inspection": "Underlying black soil. Distinct from sample 021108-03-3C at Tenshokyosha. Dating data alone do not establish a second quantitative thickness."
+    }
+  ],
+  "scenarios": []
+}
