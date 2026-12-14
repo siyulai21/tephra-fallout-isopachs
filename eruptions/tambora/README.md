@@ -2,11 +2,11 @@
 
 **Eruption age** April 1815 CE · **Mapped fallout** Primary tephra fallout. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=264040)
 
-**Provisional source evidence.** The fitting table follows the supplied inclusion flags. It gives coordinates and thicknesses without locality names, source citations or field qualifiers. The 26 accepted rows enter the model as points. Their classification, precision and phase completeness have yet to be checked against the original field records. The volume interval is conditional on those choices.
+**Provisional source evidence.** The released survey enters 26 rows as points according to the supplied inclusion flags. The [site-by-site review](../../data/audits/tambora-1815/README.md) identifies two coordinate discrepancies, a non-detection without a numerical limit, assigned dust depths and several marine mixtures. The volume interval is conditional on the original choices. The [25 alternative surveys and controls](../../data/audits/tambora-1815/legacy/README.md) quantify sensitivity to some of these decisions. No revised edition has been adopted.
 
 ## Principal thickness dataset
 
-| Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |
+| Accepted observations | Fitted as points | Reported minima | Upper limits | Ranges |
 |---:|---:|---:|---:|---:|
 | 26 | 26 | 0 | 0 | 0 |
 

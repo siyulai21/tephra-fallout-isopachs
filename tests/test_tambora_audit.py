@@ -1,0 +1,213 @@
+"""Protect distinct evidence classes and replay the registered Tambora contrasts offline."""
+
+from fractions import Fraction
+import io
+import json
+import math
+import shutil
+
+import pytest
+
+from benchmarks import tambora_archive as archive
+from benchmarks.wrapped_angular import tambora_effects as study, tambora_numeric as numeric
+from benchmarks.verify_sources import plan, datasets
+
+
+def rows(name):
+    return archive.rows(archive.SOURCE / name)
+
+
+def test_exact_sources_and_station_crosswalk():
+    archive.verify_inputs()
+    derived = archive.build()
+    assert len(derived["supplied-crosswalk.csv"]) == 40
+    assert len(derived["snellius.csv"]) == 23
+    for name, table in derived.items():
+        assert archive.encode(table) == (archive.AUDIT / name).read_bytes()
+    records = study.read(archive.AUDIT / "supplied-crosswalk.csv")
+    mapped = {int(r["supplied_line"]): r for r in records if r["supplied_line"]}
+    assert sorted(mapped) == list(range(2, 30))
+    assert [(k, r["location"], r["difference"]) for k, r in mapped.items() if r["difference"]] == [
+        (22, "T84-27", "Lon"),
+        (24, "167", "Lat"),
+        (27, "Ternate", "Thickness"),
+    ]
+    assert [mapped[k]["support"] for k in (22, 24, 27, 28, 29)] == [
+        "later_marine_compilation",
+        "marine_equivalent",
+        "non_detection_unquantified",
+        "excluded_pseudo",
+        "excluded_pseudo",
+    ]
+    assert mapped[27]["compiled_cm"] == "0" and mapped[27]["supplied_cm"] == "0.01"
+    assert 68.56 < float(mapped[24]["offset_km"]) < 68.58
+    assert 110.98 < float(mapped[22]["offset_km"]) < 111
+    original = rows("KS2014-T1.csv")
+    original[1]["compiled_cm"] = "121"
+    with pytest.raises(ValueError, match="differences"):
+        archive.crosswalk(original, archive.rows(archive.INPUT))
+
+
+def test_optional_external_sources_never_required_and_checked_if_present(tmp_path):
+    archive.verify_inputs(external=tmp_path)
+    (tmp_path / "E1816b").write_bytes(b"not the original volume")
+    with pytest.raises(ValueError, match="E1816b"):
+        archive.verify_inputs(external=tmp_path)
+
+
+def test_interpolation_and_midnight_from_the_printed_log():
+    log = {r["station"]: r for r in rows("snellius-positions.csv")}
+    assert archive.elapsed("21:12", "24:00") == 168
+    assert archive.elapsed("20:50", "04:15") == 445
+    with pytest.raises(ValueError, match="time"):
+        archive.elapsed("20:50", "24:05")
+    assert archive.position(log["317a"])[1:] == (None, None, None, None)
+    wire = archive.position(log["167"])[2]
+    lon = 118 + (Fraction(543, 10) + Fraction(32, 360) * Fraction(21, 10)) / 60
+    assert wire == pytest.approx((float(lon), -7.825), abs=2e-13)
+    with pytest.raises(ValueError, match="outside"):
+        archive.position(dict(log["173"], wire_time="00:01"))
+    with pytest.raises(ValueError, match="degrees"):
+        archive.position(dict(log["180"], begin_min_E="60.0"))
+
+
+def test_ash_percentages_are_not_all_bed_measurements():
+    data = study.read(archive.AUDIT / "snellius.csv")
+    k = {r["station"]: r for r in data}
+    assert {r["station"] for r in data if r["evidence"] == "bed"} == {"174"}
+    assert {r["station"] for r in data if r["evidence"] == "equivalent"} == {
+        "167",
+        "172",
+        "173",
+        "175",
+        "179",
+        "180",
+    }
+    assert [k[i]["reported_ash_cm"] for i in ("174", "175", "179")] == ["3"] * 3
+    assert k["167"]["calculated_equivalent_cm"] == "23.20"
+    assert k["172"]["recovery"] == k["173"]["recovery"] == "incomplete"
+    assert not any(k[i]["reported_ash_cm"] for i in ("170", "171", "182l", "197"))
+    reg = rows("snellius-sediments.csv")
+    next(r for r in reg if r["station"] == "180")["ash_fraction"] = "0.30"
+    with pytest.raises(ValueError):
+        archive.station_table(rows("KS2014-T1.csv"), rows("snellius-positions.csv"), reg)
+
+
+def test_binary_evidence_and_independent_projection():
+    text = (study.OUT / "numeric.csv").read_text()
+    points = numeric.table(io.StringIO(text))
+    assert len(points) == 40
+    assert len(numeric.check(study.OUT, text)) == 25
+    with pytest.raises(ValueError, match="projected"):
+        numeric.table(io.StringIO(text.replace("15.42373", "15.42374", 1)))
+    with pytest.raises(ValueError, match="changed depth"):
+        numeric.check(study.OUT, text.replace("4.78749", "4.78750", 1))
+    with pytest.raises(ValueError, match="identity mismatch"):
+        numeric.check(study.OUT, text.replace("15.4237328439813", "15.4237328439814", 1))
+
+
+def test_archived_experiment():
+    fits = study.fits(study.OUT)
+    assert len(fits) == 25
+    assert min(v["n"] for v in fits.values()) == 16
+    assert max(v["refinement"] for v in fits.values()) < 2.5e-7
+    for filename, raw in study.results(fits).items():
+        assert (study.OUT / filename).read_bytes() == raw
+    assert fits["reduced-T84-27"]["volume_km3"] > fits["factorial-14"]["volume_km3"]
+    assert fits["original-T84-27"]["volume_km3"] < fits["factorial-00"]["volume_km3"]
+    assert fits["snellius-wire_no180"]["volume_km3"] / fits["snellius-wire"]["volume_km3"] == pytest.approx(
+        0.875001, abs=1e-7
+    )
+    commands = {c.command for c in plan(datasets(), ["tambora"])}
+    assert {"tambora_archive --verify", "wrapped_angular.tambora_effects"} <= commands
+
+
+@pytest.mark.parametrize("defect", ["inclusion", "coordinate", "fit", "omission", "code"])
+def test_bad_design_and_checkpoint_stop_replay(tmp_path, defect):
+    root = tmp_path / "legacy"
+    shutil.copytree(study.OUT, root)
+    if defect in {"inclusion", "coordinate"}:
+        path = root / "conditions.csv"
+        record = study.read(path)
+        record[3]["included" if defect == "inclusion" else "lon"] = (
+            "False" if defect == "inclusion" else "120"
+        )
+        path.write_bytes(archive.encode(record))
+    if defect == "fit":
+        path = next((root / "checkpoints").glob("*.json"))
+        packet = json.loads(path.read_bytes())
+        packet["data"]["volume_km3"] *= 1.02
+        path.write_text(json.dumps(packet))
+    if defect == "omission":
+        path = root / "surveys.csv"
+        path.write_bytes(archive.encode(study.read(path)[1:]))
+    if defect == "code":
+        path = root / "experiment.json"
+        packet = json.loads(path.read_bytes())
+        packet["code"]["tampered.py"] = "0" * 64
+        path.write_text(json.dumps(packet))
+    with pytest.raises(ValueError):
+        study.fits(root)
+
+
+def test_two_factor_interaction_split_exactly_and_dummy_switch_has_no_effect():
+    v = [
+        math.exp(0.1 * (i & 1) - 0.6 * bool(i & 2) + 0.8 * ((i & 3) == 3) + 0.3 * bool(i & 8))
+        for i in range(16)
+    ]
+    steps, effects = study.decompose(v)
+    assert len(steps) == 96
+    assert [r["mean_ln"] for r in effects] == pytest.approx([0.5, -0.2, 0, 0.3], abs=1e-14)
+    assert effects[1]["orders_positive"] == effects[1]["orders_negative"] == 12
+    assert effects[2]["orders_positive"] == effects[2]["orders_negative"] == 0
+    with pytest.raises(ValueError):
+        study.decompose([0] + v[1:])
+
+
+def test_distinction_between_textual_witnesses_and_geographic_sites():
+    from benchmarks import tambora_readings as history
+
+    rows_out = history.checks()
+    assert archive.encode(rows_out) == (archive.AUDIT / "conversions.csv").read_bytes()
+    sources = {r["id"]: r for r in rows_out}
+    assert {r["id"] for r in rows_out if r["candidate"]} == {
+        "H07",
+        "H11",
+        "H12",
+        "H13",
+        "H14",
+        "H17",
+        "H20",
+        "H24",
+    }
+    assert sources["H07"]["nominal_first_cm"] == "20.32"
+    assert sources["H07"]["nominal_second_cm"] == "25.40"
+    assert sources["H17"]["form"] == "relative_upper"
+    assert sources["H20"]["nominal_first_cm"] == "9.5250"
+    assert sources["H25"]["partial_kg_m2"] == "0.436062823"
+    assert not any(
+        r["nominal_first_cm"]
+        for r in rows_out
+        if r["form"] in {"occurrence", "sound", "non_detection", "symbol", "partial_mass"}
+    )
+    assert sources["H26"]["location"] == "Moressa" and not sources["H26"]["candidate"]
+    decisions = archive.rows(archive.AUDIT / "decisions.csv")
+    next(d for d in decisions if d["location"] == "Bima")["primary_reading"] = "H22"
+    with pytest.raises(ValueError, match="candidate"):
+        history.screen(rows("historical.csv"), decisions)
+
+
+def test_strict_separation_of_radius_and_net_change():
+    data = study.fits(study.OUT)
+    rows0 = study.partitions(data)
+    assert rows0[0]["outside_over_net"] == pytest.approx(0.68657116, abs=1e-8)
+    assert rows0[2]["change_km3"] < 0 < rows0[2]["outside_change_km3"]
+    for r in rows0:
+        assert r["inside_change_km3"] + r["outside_change_km3"] == pytest.approx(r["change_km3"])
+    data["snellius-wire"]["last_km"] += 1.0
+    with pytest.raises(ValueError, match="outer radii"):
+        study.partitions(data)
+    assert all(
+        r["ternate_omission_if_dust_in_pct"] < 2 and 10 < r["ternate_omission_if_dust_out_pct"]
+        for r in study.interactions(data)
+    )

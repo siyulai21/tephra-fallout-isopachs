@@ -64,6 +64,10 @@ CHECKS = (
     Check("aso_occurrence_evidence", ("aso-4",)),
 )
 SENSITIVITY = (
+    # Reconcile the old Tambora data without certifying the supplied points.
+    Check("tambora_archive --verify", ("tambora",)),
+    Check("tambora_readings", ("tambora",)),
+    Check("wrapped_angular.tambora_effects", ("tambora",)),
     Check("tajogaite_profiles --verify", ("tajogaite-2021",)),
     Check("tajogaite_sensitivity --verify", ("tajogaite-2021",)),
     Check("helens_wood --verify --fit", ("mount-st-helens-1980",)),
@@ -120,7 +124,7 @@ def main():
     checks = list(plan(records, args.case))
     pending = PENDING.intersection(args.case) if args.case else PENDING
     for slug in sorted(pending):
-        print(f"{slug}: source audit pending. Only the input translation and atlas are checked.", flush=True)
+        print(f"{slug}: accepted source audit pending. Check the provisional crosswalk and sensitivity separately.", flush=True)
     failures = []
     for check in checks:
         print("python", *check.argv()[1:], flush=True)

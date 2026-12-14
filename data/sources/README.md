@@ -29,6 +29,7 @@ These are the original publications, station tables, workbooks and figures used 
 | Shikotsu | GSJ point layers, field crosswalks and distal core records. [Source collection](shikotsu-1/README.md) |
 | Spurr, Crater Peak | USGS tables and deposit maps, geodetic checks and dated accounts from Alaska. [June, August and September 1992](spurr-1992/README.md) |
 | Tajogaite 2021 | Ground survey, inspected field sections, early unit sums, ecological plots, shoreline and terrain. [Sources](tajogaite-2021/README.md) |
+| Tambora 1815 | [Historical accounts, Snellius cruise log, core recovery and compilation](tambora-1815/README.md) |
 | Taupō | Smith’s original log register and cross-check against the mapped Rn-C bed. [Source collection](taupo-232/README.md) |
 | Vesuvius, Pollena | Di Vito et al. locality compilation with separate columns for primary ash, main fallout and lahars. [Source collection](vesuvius-pollena-472/README.md) |
 | Youngest Toba Tuff | The first-review workbook is preserved with the audit. [Source workbook](../audits/YTT/YTT_thickness_audit.xlsx) · [Second field audit](../audits/YTT/second-review/README.md) |
