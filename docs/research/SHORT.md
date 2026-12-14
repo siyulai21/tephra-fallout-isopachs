@@ -2,14 +2,14 @@
 
 [Session brief](SESSION.md) · [Agenda](README.md) · [File list](short-session.paths) · [Continuity](CONTINUITY.md)
 
-Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and two independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
+Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and three independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
 
 ## Obtain one coherent edition
 
 Identify the upstream repository and a full commit ID through an authorized repository tool or existing checkout. Keep the chosen revision with your work. If the current revision cannot be checked, state the provenance and currency limit. Never mix files from moving branch tips.
 
 * To read the agenda, obtain `AGENTS.md`, `scripts/research_brief.py` and all of `docs/research/`, preserving relative paths. A repository connector can supply individual files. If only a few documents are accessible, read [the agenda](README.md) and an available handover directly.
-* For the field crosswalk and two executable examples below also obtain the remaining paths in [the list](short-session.paths). Each entry is a literal path from the repository root. Only `docs/research` denotes a directory. Include the [third-party notices](../../THIRD_PARTY_NOTICES.md). Use separate original sources according to their access and reuse terms.
+* For the field crosswalk and three executable examples below also obtain the remaining paths in [the list](short-session.paths). Each entry is a literal path from the repository root. No entry expands a directory. Include the [third-party notices](../../THIRD_PARTY_NOTICES.md). Use separate original sources according to their access and reuse terms.
 * From an existing trusted checkout with the chosen revision locally available, the following Bash commands create a fresh directory. Review the list before use. They take only committed copies. Uncommitted drafts, private receipts and current workers stay in the original workspace.
 
 ~~~bash
@@ -31,6 +31,38 @@ printf '%s\n' "$rev" > "$destination/REVISION"
 cd "$destination"
 ~~~
 
+## Build or verify a handover
+
+The [packet tool](../../scripts/research_packet.py) is an optional way to take that selection to a machine without Git. Start with a trusted local checkout, Python 3.11 or 3.12 and Git supporting `--no-lazy-fetch`. Read the selection as above. With the chosen full commit in `rev`, use a new filename.
+
+~~~bash
+folder=$(mktemp -d)
+file="$folder/tephra-$rev.zip"
+python -IS scripts/research_packet.py --build "$file" --revision "$rev"
+python -IS scripts/research_packet.py --verify "$file" --revision "$rev"
+~~~
+
+Both commands print the revision and SHA-256. Preserve the digest separately with the handover. The tool reads ordinary text blobs from the selected commit. It disables lazy fetching, ignores Git replacement objects and uncommitted changes, checks each object ID, and records the source paths, modes, sizes and hashes in `MANIFEST.json`. It writes an uncompressed ZIP in fixed order with a placeholder date. The commit identifies the edition. The archive contains no Git history, private working files, live calculation state or permission to use an external source. Review selected content and access terms before any transfer. A complete export is for local use by authorized researchers.
+
+On the receiving side, obtain a **trusted digest independently** of the archive. For example, enter the received filename in `file` and that digest in `expected`. With a trusted copy of the tool use `python -IS scripts/research_packet.py --verify "$file" --sha256 "$expected"`. Alternatively, in a fresh directory with a trusted archive source, run
+
+~~~bash
+set -eu
+python -IS - "$file" "$expected" <<'PY'
+from hashlib import sha256
+from pathlib import Path
+import sys
+if sha256(Path(sys.argv[1]).read_bytes()).hexdigest() != sys.argv[2]:
+    raise SystemExit("Handover checksum mismatch")
+PY
+destination=$(mktemp -d)
+python -IS -m zipfile -e "$file" "$destination"
+cd "$destination"
+cat REVISION
+~~~
+
+A hash checks agreement with known bytes. A hash supplied by the same unknown sender cannot authenticate the code or a Git revision. With a trusted copy of the repository, the `--revision` check rebuilds the full ZIP for comparison. Use the builder from that edition. If an environment cannot run a suitable Git, use the literal files from the authorized repository connector instead. Do not execute an unverified attachment. Read `START-HERE.txt` and consult the [live agenda](README.md) at the latest accessible revision before choosing work.
+
 ## Select a feasible question
 
 Use Python 3.11 or 3.12 with its standard library. Read the instructions and [session brief](SESSION.md). Then run
@@ -43,6 +75,12 @@ python -IS scripts/research_brief.py --partial --topic tambora --plans
 Use the second command with the short name of the most consequential feasible topic. `--partial` still requires a complete agenda, all handovers and valid metadata. With `--plans` the register must be present too. It reports missing direct Evidence paths and skips no identity, heading or path validation. Existing directories can be incomplete. A path marked absent may be a missing file in the export, a stale link or an unmerged study. Check the named revision and open reviews. [Study instructions](STUDIES.md) explain how to find work that exists elsewhere.
 
 Pick one question with a realistic chance of changing a decision. The examples below can establish readiness or reveal a discrepancy. A successful replay by itself need not justify a new commit. Recheck the live agenda before choosing one.
+
+### Check a claim about the Calbuco deposit
+
+Use `python -IS scripts/research_brief.py --partial --topic andes --plans`. Read the [evidence review](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md), [source receipt](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) and [experimental design](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/PLAN.md). In the [historical results](../../data/audits/calbuco-2015/wrapped-sensitivity.csv), compare `median_map_km3` for `include-flagged-ones` and `principal`. The ratio minus one is about +41.61%. Both additional reports were entered at 1 cm, while the source says less than 1 cm. Identify which planned comparison estimates the effect of adding two *upper limits* instead. Check whether the survey geometry changes too.
+
+This arithmetic can expose a mistaken claim even when fitting is unavailable. It cannot validate transcription from an original workbook. Use the separate [source verification](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) from a full checkout for that question. The packet contains derived evidence and attribution. Obtain any original workbooks separately under their access terms.
 
 ### Challenge a field identity
 
@@ -64,8 +102,16 @@ python -IS benchmarks/wrapped_angular/enco_coupling.py
 
 Use [the four Enco thresholds](../../comparisons/wrapped-angular-covariance/enco-convex-volume/decisions.csv) to check the 100-fold contrast by hand. Take the smaller original floor at 1,000,000 km³ and subtract the larger normalized ceiling at 10,000 km³ across the two numerical settings. The forced probability exceeds 0.86519%. Then try the [strict inequality](../../comparisons/wrapped-angular-covariance/enco-convex-volume/COUPLINGS.md) just above that ratio. Equality of threshold ratios matters. This test takes the numerical inputs as given.
 
+### Test how the source of information changes with a free parameter
+
+~~~bash
+python -IS benchmarks/wrapped_angular/volume_detection.py
+~~~
+
+This rebuilds six tables using only the [fixed synthetic fields](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/fields.csv), including 576 station contributions and 54 amplitude shifts. Follow the [information study](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/README.md). On layout 72437, truth 0, mask `all`, divide the `binary` column by `reported`. In [the fixed comparison](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/coverage.csv) the fraction is about 0.626. In [the comparison allowing different fitted amplitudes](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/profiled.csv) it is about 0.253. Explain why minimizing the two losses separately need not give the detection fraction at a single shared amplitude. For a second check, subtract the separately optimized `inner` and `outer` reported losses from their jointly optimized `all` value. The remaining 0.83818 matches the [shared scale across regions](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/common.csv). The units are expected log likelihood ratios, not ash mass or observed frequency.
+
 ## Preserve progress
 
 Follow the [scientific workflow](WORKFLOW.md). Record the question, inputs and source locators, assumptions, check, strongest counterexample, remaining uncertainty and next decision. Anchor any change to the inspected revision and the evidence you actually examined. Preserve it in the relevant study and [topic handover](README.md#maintain-the-agenda) or a patch against the known base if the session can only stage work. Reconcile with current upstream before integration. Never stage a partial export as a replacement repository. An absence in the export gives no reason to delete an upstream file.
 
-Use a full checkout to run the normal strict brief, navigation, affected tests and [release checks](../maintenance/README.md) before publication. If that is unavailable, report which checks remain and where the work is recoverable. The [export test](../../tests/test_research_brief.py) exercises the listed files in isolation. Keep that test and the selection aligned when changing these examples.
+Use a full checkout to run the normal strict brief, navigation, affected tests and [release checks](../maintenance/README.md) before publication. If that is unavailable, report which checks remain and where the work is recoverable. The [export test](../../tests/test_research_brief.py) exercises the listed files in isolation. The [packet tests](../../tests/test_research_packet.py) additionally challenge source selection, completeness, offline identity and accidental changes. Keep the explicit file list and tests aligned when adding handovers or changing these examples.
