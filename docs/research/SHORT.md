@@ -9,7 +9,7 @@ Use this route when a full checkout, scientific environment or Git history would
 | Selection | First check with standard Python | What else is needed |
 |---|---|---|
 | `--agenda-only` | `python -IS scripts/research_brief.py --partial --plans` and the [three-site example](#a-three-site-calculation-with-no-case-files) | Obtain linked evidence and larger proofs separately. |
-| `--methods` | Agenda plus the [contour comparison](#check-what-a-perfect-isopach-can-hide), [joint report calculations](#check-a-named-pattern-against-the-survey-count) and [two-table synthetic audit](#check-what-a-correct-volume-can-hide) | Omits field examples, raw simulations and figures. |
+| `--methods` | Agenda plus the [contour comparison](#check-what-a-perfect-isopach-can-hide), [joint report calculations](#check-a-named-pattern-against-the-survey-count), [sensor comparison](#check-what-a-correct-volume-can-hide) and [area costs](#choose-the-cost-before-combining-levels) | Omits field examples, raw simulations and figures. |
 | Default expanded selection | All the above plus the field examples below | The historical observations and derived records have source and reuse terms. |
 | Full repository | Use the [session checks](SESSION.md) without `--partial` | Study branches, live reviews and restricted sources may still be absent. |
 
@@ -53,7 +53,7 @@ python -IS scripts/research_packet.py --build "$file" --revision "$rev"
 python -IS scripts/research_packet.py --verify "$file" --revision "$rev"
 ~~~
 
-To carry the agenda plus the mathematical notes, their programs and the two-table artificial sensor check, add `--methods` to both commands. The file paths are explicit in the reader. This version omits field inputs and the field crosswalk. Review all the selected text, including the agenda and notices, before any transfer.
+To carry the agenda plus the mathematical notes, their programs and the artificial sensor and area checks, add `--methods` to both commands. The file paths are explicit in the reader. This version omits field inputs and the field crosswalk. Review all the selected text, including the agenda and notices, before any transfer.
 
 **For an agenda without the worked examples**, add `--agenda-only` to both commands. This smaller selection contains standing instructions, topic handovers, the register, the two Python readers, the full file list for reference and project credits. It omits benchmark programs, case inputs, fit records and the candidate inventory. It still contains scientific writing and references. Review the contents for the intended use. Inspect `MANIFEST.json` for the actual selection. `--sha256` alone verifies either version against the expected digest.
 
@@ -160,7 +160,17 @@ python -IS benchmarks/wrapped_angular/instrument_audit.py
 
 Look for twelve improvements over capped points, five changes of sign between 1 cm grids and a [diffuse deposit](../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) with 1.03% total error but 87.02% summed regional error. Explain the sign reversal against uncapped readings when the diffuse field is omitted. The two CSVs suffice for this check. The image, raw simulations and full replay are in the complete repository. Distinguish this reporting mechanism from erosion or incomplete excavation.
 
-A [follow-up](../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/REPLAY.md#a-short-independent-check) checked the comparison over sixteen new shifts. With the extra 11.4 MB archive and four tables available, run `python -IS benchmarks/wrapped_angular/ordinal_audit.py` from a complete checkout. Old and new grids use different point designs. The standard short selections omit this archive and reader. Do not infer grid stability by repeating only the original two-table check.
+A [follow-up](../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/REPLAY.md#a-short-independent-check) checked the comparison over sixteen new shifts. With the extra 11.4 MB archive and four tables available, run `python -IS benchmarks/wrapped_angular/ordinal_audit.py` from a complete checkout. Old and new grids use different point designs. The standard short selections omit this archive and the four score tables. Do not infer grid stability by repeating only the original two-table check.
+
+### Choose the cost before combining levels
+
+The methods and expanded selections include exact areas at four thicknesses for the three fitted policies and all 18 grids. Check whether weighting every contour equally and pooling all areas give the same ordering.
+
+~~~sh
+python -IS benchmarks/wrapped_angular/lattice_loss.py
+~~~
+
+On the fine grid, expect changes in overlap of +0.011972 for equal weights, +0.011646 after pooling cases within each level and −0.008766 after pooling across levels. Check how narrowing the comparison to 32 cm changes the cost of a false alarm that would erase the gain. Use `--detail` for individual cases and [the analysis](../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/LOSS.md) for effects of reweighting. The integer table preserves the areas but discards the locations. Only a full checkout supports `--verify-archive` without adding files.
 
 ### Check what a perfect isopach can hide
 

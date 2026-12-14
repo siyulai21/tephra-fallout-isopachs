@@ -218,6 +218,7 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
         ("report_moments", "7/64"),
         ("report_selection", "match through 7 sites"),
         ("wrapped_angular/instrument_audit", "0.870226"),
+        ("wrapped_angular/lattice_loss", "+0.011972 +0.011646 0.795813 0.804579 -0.008766"),
     ]:
         name = "benchmarks/" + script + ".py"
         flags = ["--quick"] if script == "paired_check" else []
