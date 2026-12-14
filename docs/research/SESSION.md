@@ -20,7 +20,10 @@ git rev-parse HEAD
 git log -8 --first-parent --oneline
 python scripts/research_brief.py
 python scripts/research_brief.py --changes
+python -IS benchmarks/field_candidates.py
 ```
+
+The last check inventories the expected [field candidates](FIELDS.md). Inspect the intended editions even if you have no results directory. Avoid inferring completion from the names or number of surviving files.
 
 For numerical work in a fresh CPython 3.12 environment, first inspect [the tested dependencies](../../requirements-tested.txt) and the study's own requirements. Use an isolated environment and check free space before installing the large data assets.
 

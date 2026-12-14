@@ -1,0 +1,137 @@
+"""An older, missing or only partly copied field must not satisfy a planned case."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+import pytest
+
+from benchmarks import field_candidates as fc
+
+
+def example():
+    return fc.roster()["fuji-s22"]
+
+
+def test_first_field_roster_agrees_with_audit_generators():
+    from benchmarks import pacific_fuji as fuji
+    from benchmarks import spurr_1992 as spurr
+
+    expected = {k: fuji.registry(k) for k in fuji.CASES}
+    for figure in spurr.DATE:
+        rec = spurr.registry(figure)
+        expected[rec["slug"]] = rec
+    entries = fc.roster()
+    assert set(expected) <= entries.keys()
+    for slug, rec in expected.items():
+        assert entries[slug]["record"] == rec
+    for entry in entries.values():
+        assert set(fc.inputs(entry, fc.ROOT / "data")) == set(fc.FIELDS)
+    assert example()["sites"] == 134
+    sp = fc.identity(entries["spurr-1992-june"])
+    assert sp["continuation"] == "crosswind-polar" and sp["validation_design"] == "wrapped-outer-only-v1"
+    assert "validation_sha256" in sp and "validation_sha256" not in fc.identity(example())
+
+
+def test_standalone_no_history_no_results_or_packages(tmp_path):
+    import shutil
+
+    entry = example()
+    p = tmp_path / "benchmarks"
+    p.mkdir()
+    script = Path(fc.__file__)
+    shutil.copyfile(script, p / script.name)
+    roster = tmp_path / "docs/research/field-candidates.json"
+    roster.parent.mkdir(parents=True)
+    roster.write_text(json.dumps({"schema": 1, "candidates": [entry]}))
+    data = tmp_path / "data"
+    for k in fc.FIELDS:
+        dest = data / entry["record"][k]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(fc.ROOT / "data" / entry["record"][k], dest)
+    before = set(tmp_path.rglob("*"))
+    cmd = [sys.executable, "-IBS", str(p / script.name)]
+    done = subprocess.run(cmd, cwd=tmp_path, capture_output=True, text=True, check=True)
+    assert "134 sites" in done.stdout and "No result packets inspected" in done.stdout
+    assert len(done.stdout.splitlines()) == 2
+    assert set(tmp_path.rglob("*")) == before
+    done = subprocess.run(
+        cmd + ["--results", str(tmp_path), "--require-all"], cwd=tmp_path, capture_output=True, text=True
+    )
+    assert done.returncode == 1 and "0/1" in done.stdout and "absent in supplied roots" in done.stdout
+    assert set(tmp_path.rglob("*")) == before
+
+
+def test_invalid_and_duplicate_keys(tmp_path):
+    path = tmp_path / "roster.json"
+    entry = example()
+    path.write_text(json.dumps(dict(schema=1, candidates=[entry, entry])))
+    with pytest.raises(ValueError, match="duplicate"):
+        fc.roster(path)
+    entry["revision"] = entry["revision"][:8]
+    path.write_text(json.dumps(dict(schema=1, candidates=[entry])))
+    with pytest.raises(ValueError, match="full"):
+        fc.roster(path)
+
+
+def test_stage_one_preserves_registry_and_does_not_replace(tmp_path):
+    stage = tmp_path / "stage"
+    data = fc.ROOT / "data"
+    source = (data / "datasets.json").read_bytes()
+    entry = example()
+    fc.stage(entry, stage, data)
+    assert json.loads((stage / "data/datasets.json").read_bytes())["datasets"] == [entry["record"]]
+    assert fc.inputs(entry, stage / "data") == fc.inputs(entry, data)
+    assert (data / "datasets.json").read_bytes() == source
+    with pytest.raises(FileExistsError):
+        fc.stage(entry, stage, data)
+    (stage / "data" / entry["record"]["reported_file"]).write_text("wrong edition")
+    with pytest.raises(ValueError, match="Wrong edition"):
+        fc.inputs(entry, stage / "data")
+    entry["sites"] = 128
+    with pytest.raises(ValueError, match="site roster"):
+        fc.inputs(entry, data)
+
+
+@pytest.mark.parametrize("name", ["../outside", "/tmp/file", "a/../../outside", ""])
+def test_unsafe_file_names(tmp_path, name):
+    with pytest.raises(ValueError, match="Unsafe"):
+        fc.contained(tmp_path, name)
+
+
+def test_reject_escaped_case(tmp_path):
+    root = tmp_path / "work"
+    root.mkdir()
+    (root / "fuji-s22").symlink_to(tmp_path, target_is_directory=True)
+    with pytest.raises(ValueError, match="leaves"):
+        fc.inspect(example(), [root])
+
+
+def test_incomplete_old_and_unauthenticated_receipts(tmp_path):
+    entry = example()
+    first = tmp_path / "first"
+    folder = first / "fuji-s22"
+    assert not fc.inspect(entry, [first])[1]
+    folder.mkdir(parents=True)
+    assert "without" in fc.packet(entry, folder)
+    receipt = folder / "artifacts.json"
+    for key in ("input_sha256", "inventory_sha256", "numerical_backend", "engine_sha256", "continuation"):
+        identity = fc.identity(entry)
+        identity[key] = "older"
+        receipt.write_text(json.dumps({"identity": identity}))
+        assert key in fc.packet(entry, folder)
+        assert not fc.inspect(entry, [first])[1]
+    receipt.write_text(json.dumps({"identity": fc.identity(entry), "artifacts_sha256": {}}))
+    assert fc.packet(entry, folder) == "failed fit verification"
+    receipt.write_bytes(b"{")
+    assert "invalid" in fc.packet(entry, folder)
+
+
+def test_multiple_survivors_never_choose_most_recent(tmp_path, monkeypatch):
+    entry = example()
+    a, b = tmp_path / "a", tmp_path / "b"
+    monkeypatch.setattr(fc, "packet", lambda e, f: "verified")
+    assert fc.inspect(entry, [a])[1]
+    description, ok = fc.inspect(entry, [a, b])
+    assert not ok and "multiple" in description
