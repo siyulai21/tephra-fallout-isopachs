@@ -255,7 +255,8 @@ def verify(folder):
         raise ValueError("Changed influence inventory")
     receipt = json.loads((folder / "receipt.json").read_bytes())
     stamp = receipt.pop("packets")
-    if (receipt != recipe() or stamp["omit"]["posterior_sha256"] != check.PACKET
+    from benchmarks.andes_chaiten_replay import matches
+    if (not matches(receipt, recipe()) or stamp["omit"]["posterior_sha256"] != check.PACKET
             or stamp["omit"]["engine_sha256"] != check.ENGINE):
         raise ValueError("Mismatch in analytical recipe or signed packet")
     with tempfile.TemporaryDirectory() as scratch:

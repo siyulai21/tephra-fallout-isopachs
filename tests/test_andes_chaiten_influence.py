@@ -62,3 +62,19 @@ def test_pointwise_field_remains_in_tension_at_earlier_observation():
     assert after.loc["village", "median_mm"] < 2 < after.loc["village", "q975_mm"]
     assert 1 < before.loc["F30", "q025_mm"] < after.loc["F30", "q025_mm"]
     assert after.loc["F30", "median_mm"] > 2*before.loc["F30", "median_mm"]
+
+
+def test_receipt_compatibility_requires_both_exact_revisions():
+    from benchmarks.andes_chaiten_replay import matches
+
+    archived = json.loads((influence.OUT / "receipt.json").read_bytes())
+    del archived["packets"]
+    current = influence.recipe()
+    assert matches(archived, current)
+    assert matches(current, current)
+    assert not matches(current, archived)
+    for recipe in [archived, current]:
+        changed = dict(recipe["scorer_sha256"], **{"andes_chaiten_challenge.py": "0" * 64})
+        assert not matches(archived, dict(recipe, scorer_sha256=changed))
+        assert not matches(dict(recipe, scorer_sha256=changed), current)
+    assert not matches(archived, dict(current, spacing_m=500))

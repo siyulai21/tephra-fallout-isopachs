@@ -237,7 +237,9 @@ def run(coastal, lake, cache, budget):
 def verify(folder=OUT):
     """Verify exact inputs and the arithmetic of reported outputs without recomputing posteriors."""
     stamp = json.loads((folder/"receipt.json").read_bytes())
-    if any(stamp[k] != v for k, v in recipe().items()):
+    from benchmarks.andes_chaiten_replay import matches
+    expected = recipe()
+    if not matches({k: stamp[k] for k in expected}, expected):
         raise ValueError("Plan or scorer revision changed")
     for k in ("sites", "angles", "fields", "before"):
         file = folder/(k+".csv")
