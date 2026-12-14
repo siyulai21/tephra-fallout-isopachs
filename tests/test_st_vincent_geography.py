@@ -42,6 +42,26 @@ def test_replay_distance_is_separate_from_membership():
             geo.buffer_record("U1", record[0]["buffer_km"], record)
 
 
+def test_geodesic_roundoff_keeps_the_original_artifact(monkeypatch, tmp_path):
+    from hashlib import sha256
+    dest = tmp_path / "support.csv"
+    raw = b"nearest_m,nearest_deg_u1,sample,cdf\n6659.93019683,53.6026082007,3,0.42\n"
+    close = raw.replace(b"9683", b"9684").replace(b"2007", b"2008")
+    dest.write_bytes(raw)
+    monkeypatch.setitem(geo.GEOMETRY_TABLES, dest.name, sha256(raw).hexdigest())
+    assert geo.original_geometry(dest, close) == raw
+    for changed in (
+        close.replace(b"9301", b"9302"), close.replace(b"2608", b"2609"),
+        close.replace(b",3,", b",4,"), close.replace(b"0.42", b"0.42000000001"),
+        close.replace(b"53.6026082008", b"nan"), close.splitlines(keepends=True)[0],
+    ):
+        with pytest.raises(ValueError):
+            geo.original_geometry(dest, changed)
+    dest.write_bytes(close)
+    with pytest.raises(ValueError, match="Changed reference"):
+        geo.original_geometry(dest, close)
+
+
 def test_circular_support():
     across = geo.angular_support(359, [2, 320, 180])
     assert (across["nearest_deg"], across["gap_deg"], across["within15"], across["within45"]) == (3, 42, 1, 2)

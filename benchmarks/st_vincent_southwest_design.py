@@ -9,7 +9,7 @@ import math
 
 from benchmarks.st_vincent_geographic_sources import OUT as BASE, path, verify
 from benchmarks.st_vincent_geography import (
-    angular_support, encode, identifiers, location, sample_num, scenario_flags,
+    angular_support, encode, identifiers, location, original_geometry, sample_num, scenario_flags,
 )
 from benchmarks.wrapped_angular import idw_control as idw
 
@@ -147,7 +147,7 @@ def tables():
             input_sha256=cases[job.unit]["input_sha256"],
         ))
         support.extend(geometry(job, cases[job.unit]["vent_lonlat"]))
-    return {ROSTERS: encode(rows), SUPPORT: encode(support)}
+    return {ROSTERS: encode(rows), SUPPORT: original_geometry(SUPPORT, encode(support))}
 
 
 def run(write=False):

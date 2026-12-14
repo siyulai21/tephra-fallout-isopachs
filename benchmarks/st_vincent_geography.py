@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+from io import StringIO
 from collections import Counter, defaultdict
 from hashlib import sha256
 import math
@@ -370,6 +372,44 @@ def encode(rows):
     ])
 
 
+# The original tables retain every printed digit. Only recomputed, derived
+# geometry may vary in the final places across builds of the geodesic library.
+GEOMETRY_TABLES = {
+    "support.csv": "f9bb84c4447031aba5e41d3af7dd7878a83d02738fd6f88ee1e462f82f9d0699",
+    "predictions.csv": "7c508921cc356b10246d59c7c0db9bc5bbd1aae80231935db7bfb8eb965df4fe",
+    "common-sites.csv": "beb00a155acfc7e8f0a0a43786108222b2a11f71ddda66a43098a01043d5c1d6",
+}
+DISTANCES = {"radius_m", "nearest_m", "last_m", "diameter_m", "training_min_m", "training_max_m"}
+ANGLES = {"bearing_deg", "clockwise_deg", "anticlockwise_deg", "gap_deg", "nearest_deg"}
+
+
+def verify_geometry_csv(original, rebuilt):
+    """Compare all cells in order, with absolute tolerances in m and degrees."""
+    a, b = [csv.reader(StringIO(data.decode("utf-8"))) for data in (original, rebuilt)]
+    header = next(a)
+    if next(b) != header or len(set(header)) != len(header):
+        raise ValueError("Different geometry columns")
+    for i, (left, right) in enumerate(zip(a, b, strict=True), 2):
+        for label, x, y in zip(header, left, right, strict=True):
+            if x == y:
+                continue
+            key = label.removesuffix("_u1").removesuffix("_u2")
+            limit = 1e-6 if key in DISTANCES else 1e-9 if key in ANGLES else None
+            if limit is None or not abs(float(x)-float(y)) <= limit:
+                raise ValueError(f"Different row {i}, {label}: {x} vs {y}")
+
+
+def original_geometry(path, payload):
+    signature = GEOMETRY_TABLES[path.name]
+    if sha256(payload).hexdigest() == signature:
+        return payload
+    original = path.read_bytes()
+    if sha256(original).hexdigest() != signature:
+        raise ValueError(f"Changed reference {path.name}")
+    verify_geometry_csv(original, payload)
+    return original
+
+
 def build(principal=None):
     cases = verify(principal)
     rows, slots, attempts = [], [], {}
@@ -385,6 +425,8 @@ def build(principal=None):
         "omissions.csv": encode(omissions), "common-sites.csv": encode(paired(rows, slots)),
         "volumes.csv": encode(volumes(cases)), "matched-southwest.csv": encode(matched_southwest(rows)),
     }
+    for name in ("predictions.csv", "common-sites.csv"):
+        results[name] = original_geometry(OUT / name, results[name])
     record = dict(source_sha256=SOURCE_HASH, buffer_plan=attempts,
                   group_radius_m=GROUP_LIMIT_M,
                   rows={name: data.count(b"\n")-1 for name, data in results.items()},
