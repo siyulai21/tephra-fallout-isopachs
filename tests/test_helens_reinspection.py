@@ -161,6 +161,35 @@ def test_ritzville_field_provenance_and_overlap():
         tuple(r[k] for k in ("Lon", "Lat")) for r in read_csv(h.FITTING)}
 
 
+def test_registration_stability_across_stencils_and_control_orders():
+    from benchmarks import helens_ritzville as r
+
+    fit = [x for x in read_csv(h.SOURCE / "ritzville-controls.csv") if x["role"] == "fit"]
+    for i in range(len(fit) + 1):
+        controls = [row for j, row in enumerate(fit) if i != j]
+        base = r.solve(controls)
+        for step in (4., 64.):
+            alternate = r.solve(controls[::-1], step)
+            for site in read_csv(h.SOURCE / "ritzville-sites.csv"):
+                a = r.locate(base, *r.xy(site))
+                b = r.locate(alternate, *r.xy(site))
+                assert r.gap(a, b) < 0.0001
+    with pytest.raises(ArithmeticError, match="underdetermined"):
+        r.solve(fit[:3])
+
+    # Exact signed control ticks still agree with independent floating-point fits.
+    models, rows = h.register()
+    for panel, beta in models.items():
+        for i, axis in enumerate(("longitude", "latitude")):
+            selected = [x for x in rows if int(x["map"]) == panel and x["axis"] == axis and x["role"] == "fit"]
+            design = np.array([[1., x, y, x*y] for x, y in map(h.xy, selected)])[:, :len(selected)]
+            ticks = np.array([float(x["arcminutes"]) for x in selected])
+            np.testing.assert_allclose(design @ beta[i, :len(selected)], ticks, atol=2.e-11, rtol=0.)
+            assert np.array_equal(h.solve_ticks(design[::-1], ticks[::-1]), beta[i, :len(selected)])
+    with pytest.raises(ValueError, match="Singular"):
+        h.solve_ticks(np.ones((3, 3)), [1., 2., 3.])
+
+
 def test_superlevel_keeps_full_thickness_and_detached_annuli():
     # A log-linear profile in natural logs. Above 1 cm on [0,1] and [3,4].
     knots = np.asarray([0., 2., 4.])

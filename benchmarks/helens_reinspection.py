@@ -113,7 +113,7 @@ def register():
             # adequately represented as a set of straight, nearly horizontal lines.
             design = np.column_stack([np.ones(len(x)), x, y, x*y])
             matrix = design[:, :4 if axis == "longitude" else 3]
-            beta = np.linalg.solve(matrix[fit], angular[fit])
+            beta = solve_ticks(matrix[fit], angular[fit])
             coefficients.append(np.pad(beta, (0, 4 - len(beta))))
         models[panel] = np.asarray(coefficients)
     for row in rows:
@@ -123,6 +123,31 @@ def register():
         residuals.append(dict(**row, fitted_longitude=f"{lon:.8f}", fitted_latitude=f"{lat:.8f}",
                               axis_error_m=f"{distance((lon, lat), check):.2f}"))
     return models, residuals
+
+
+def solve_ticks(matrix, ticks):
+    """Solve the three- or four-tick square system in rational arithmetic.
+
+    Exact decimal source coordinates give stable published coefficients on
+    machines with different BLAS implementations.
+    """
+    from fractions import Fraction
+
+    n = len(ticks)
+    if matrix.shape != (n, n):
+        raise ValueError("Expected a square map control system")
+    rows = [[Fraction(str(float(v))) for v in [*row, tick]]
+            for row, tick in zip(matrix, ticks, strict=True)]
+    for i in range(n):
+        pivot = max(range(i, n), key=lambda k: abs(rows[k][i]))
+        if not rows[pivot][i]:
+            raise ValueError("Singular map controls")
+        rows[i], rows[pivot] = rows[pivot], rows[i]
+        rows[i] = [x / rows[i][i] for x in rows[i]]
+        for j in range(n):
+            if i != j:
+                rows[j] = [x - rows[j][i]*y for x, y in zip(rows[j], rows[i], strict=True)]
+    return np.array([float(row[-1]) for row in rows])
 
 
 def transform(models, panel, point):

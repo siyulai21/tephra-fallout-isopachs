@@ -8,7 +8,6 @@ import json
 
 import numpy as np
 from pyproj import Geod, Transformer
-from scipy.optimize import least_squares
 
 from benchmarks.european_airfall import read_csv
 
@@ -43,11 +42,33 @@ def errors(beta, controls):
     return residuals
 
 
-def solve(controls):
-    fit = least_squares(errors, [0, 82, 0, 0, 0, -85], args=(controls,), jac="3-point", xtol=1e-13)
-    if not fit.success or np.linalg.matrix_rank(fit.jac) != 6:
-        raise ArithmeticError("Fig. 447 registration is underdetermined")
-    return fit.x
+def solve(controls, step_m=16.0):
+    """Fit the same six affine terms on a metre-scaled Gauss–Newton grid.
+
+    A relative numerical derivative in a near-zero translation can ask
+    PROJ to resolve micrometres. Instead differentiate the inverse projection
+    at a fixed distance on each axis. Chain rule gives all six columns.
+    """
+    beta = np.array([0., 82., 0., 0., 0., -85.])
+    rows = np.array([[1., x - 1303, y - 822] for r in controls
+                     for x, y in [xy(r)] for axis in ("longitude", "latitude") if r[axis]])
+    if not len(rows) or not step_m > 0:
+        raise ValueError("Missing Fig. 447 controls or invalid stencil")
+    for _ in range(8):
+        jac = []
+        for offset in (0, 3):
+            shift = np.zeros_like(beta)
+            shift[offset] = step_m
+            plus = np.asarray(errors(beta + shift, controls))
+            minus = np.asarray(errors(beta - shift, controls))
+            jac.append(rows * ((plus - minus) / (2 * step_m))[:, None])
+        correction, _, rank, _ = np.linalg.lstsq(np.hstack(jac), errors(beta, controls), rcond=None)
+        if rank != 6:
+            raise ArithmeticError("Fig. 447 registration is underdetermined")
+        beta -= correction
+    if np.max(np.abs(rows @ correction.reshape(2, 3).T)) > 1.e-5:
+        raise ArithmeticError("Unresolved Fig. 447 correction at control points")
+    return beta
 
 
 def recover(source, survey):
