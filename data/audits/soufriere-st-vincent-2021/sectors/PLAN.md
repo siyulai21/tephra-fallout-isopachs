@@ -1,0 +1,21 @@
+# Which parts of the median maps lack nearby measurement support?
+
+This diagnostic supplements the [St Vincent source study](../PROTOCOL.md). The direct median totals, survey limits, geodesic angular gaps, cross-validation results and some scenario sensitivities were known before this design. The sector integrals were not. Only the two previously reviewed principal fits enter. Do not retune, refit, choose a preferred map or change a thickness using these results.
+
+| Unit | SHA-256 of principal fitting input | SHA-256 of direct median grid |
+|---|---|---|
+| U1 | `af169dd87ff302ed2d5b785449445986e72648ac4d8564a8cc5448e442235fa2` | `2ae96890daf91f97bf070810f2ff9e1a47923eff7468c26d70fa3f4a03ef3ef7` |
+| U2 | `8ab420a61b4602bd0c600b541b7aeebca0f125256419a6ba6e740f2355f10406` | `960fcb99f026e83c3dc59d0e77dbb8bd858c527e82406564c6dd7076fc031b8b` |
+
+## Six disjoint cells
+
+Read each periodic `median-grid.npz` after checking its input and deposit receipts. The surface is **bilinear log₁₀ thickness in cm**, interpolated between angular and radial knots on the entire equal-area Earth disk. Use the disk's own area measure, ρ dρ dθ in km², with 1 cm km² = 10⁻⁵ km³. The target is the integral of the regional median grid. It differs slightly from a direct posterior quadrature. Fractions describe dependence on the assumed surface in different parts of the map. They do not quantify bias, uncertainty, model skill, volume over water or the extent of observed deposition.
+
+1. Use all accepted fitting locations, preserving row identities and treating duplicate positions as one for geometry. Split at the nearest and farthest station radii. Cross the inner, intervening and outer bands with the largest station-free angular gap and its complement. Split cells exactly at these boundaries, including across 0°. Report each piece and margin. In particular the union of the gap and the outer region subtracts their intersection. The complement can still have serious gaps.
+2. Rerun the partition of the **same complete grids** using only locations present by exact longitude and latitude in both U1 and U2 as a common geometric reference. Do not change the observations that informed either map. The two units are related observations of one eruption. Differences in these fractions are descriptive.
+3. The ellipsoidal Lambert azimuthal equal-area projection has local east and north coordinates x, y. For its WGS 84 scale D, the map disk has coordinates x/D, yD. Use ρ = hypot(x/D, yD) and θ = atan2(x/D, yD), clockwise from north. Find each largest gap by sorted bearing and a circular wrap. For equal maxima within 10⁻¹⁰ degrees take the smallest nonnegative starting bearing and report ties. A point at the vent contributes radius but no direction. Reject wholly directionless surveys.
+4. Compare the disk angles and widths with WGS 84 initial geodesic azimuths, unscaled chart directions atan2(x, y), and the near-source compass bearings corresponding to the disk gap boundaries. The limiting compass angle at a given disk direction is atan2(D sin θ, cos θ / D). Cross-check it with short WGS 84 direct displacements projected from the origin. The radial cuts stay in disk kilometres. No great-circle bearing convention is implied at the antipodal rim.
+
+## Verification
+
+Integrate the angular log-linear segment at fixed radius analytically by the logarithmic mean. Use Gauss–Legendre quadrature over each radial knot interval and split at both survey cuts. Independently reverse the order with analytic exponential radial integrals and Gauss–Legendre angular integration within each knot interval and sector. Check both orders by doubling from 4 to 8 and on to 64 as needed. Demand changes and order-to-order discrepancies below 10⁻⁸ of the total for every cell, a positive finite total and nonnegative cells. Verify agreement of the direct total with `deposit.json` to 10⁻⁵ relative and check the radial margins against the existing [survey extent calculation](../../../../benchmarks/wrapped_angular/survey_extent.py). Preserve a failed check without changing thresholds. Test uniform, radial-only and angle-dependent synthetic fields, wrap-around, ties and duplicate locations. Keep the general replay callable for one or two specified inputs without running unrelated cases.
