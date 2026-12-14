@@ -1,12 +1,14 @@
 # Why does the 1980 Mount St Helens reconstruction miss the deposit axis?
 
-Reviewed 2026-12-14 UTC at `84a5259b36c39fc2d5687dcd4af67c7953fd5657`.
+Reviewed 2026-12-14 UTC at `9b22b6cc7ec94a07eff2df50bd121516844d039d`.
 
 ## Evidence
 
 [Reinspection and comparison](../../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md) · [Open station leads](../../../data/audits/mount-st-helens-1980/reinspection/SEARCH.md) · [Loading calibration](../../../data/audits/mount-st-helens-1980/reinspection/loading/README.md) · [Matched masks](../../../comparisons/wrapped-angular-covariance/idw-control/FIXED-MASK.md) · [Partial sections](../../../comparisons/wrapped-angular-covariance/partial-exposure/PLAN.md) · [Local covariance](../../../comparisons/wrapped-angular-covariance/field-identity/design.md) · [Twelve matched refits](../../../comparisons/wrapped-angular-covariance/field-identity/helens/README.md) · [Site predictions](../../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/pairs.csv) · [Loading records](../../../data/audits/mount-st-helens-1980/reinspection/loading/sites.csv)
 
 The May 18 target includes airborne blast-cloud and lofted ash, excluding direct currents. Six proximal intervals and 20 component minima changed the map integral from about 3.80 to 0.579 km³. On a separate fine quadrature the old integral has 2.449 km³ inside the unsampled first 3 km. Adding the graphical column A1 alone takes the whole integral from 3.820 to 0.654 km³. Removing it after the other additions changes the result by just 0.00072 km³. Its isolated effect cannot be added to those of the other columns. The revised field misses the strong Ritzville transect gradient and distant beds. A published minimum inside a cutoff is not a reference whole-Earth truth.
+
+The [incomplete-section study](../../../comparisons/wrapped-angular-covariance/partial-exposure/README.md) raised the median map volume by 20% under a threshold rule but did not eliminate distal misses. The [two-station comparison](exposure.md) tests a change of training membership with the test sites held fixed. Keep the separate loading transect available to test whether the disagreement extends beyond these beds.
 
 ## Next test
 
