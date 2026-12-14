@@ -20,7 +20,15 @@ INCOMING = {
                      "2ff3db38a8990ee30e47d4ffaf07261c30d164395f04deae9857fc4d2f75217b"),
     "tajogaite-2021": ("tajogaite-2021-field-surveys-fitting.csv",
                        "8a8cecf35cfec06baba2ceb60fc9f4d50d2214a2974dbc24b6c8d74705c48cfe"),
+    "chaiten-2008": ("chaiten-2008-may-fitting.csv",
+                     "f7cd88a8dc1bd2dd7d726f5fad36e6169ef96861d075c1854c97afe36df1c5cd"),
 }
+# The 328-site Chaitén input was superseded during this comparison. Retain
+# the frozen hash only as a separate numerical control selected explicitly.
+PRIMARY = ARCHIVED+("calbuco-2015", "tajogaite-2021")
+EXTENSION = ("chaiten-2008",)
+REFERENCE_ENGINE = "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29"
+ACCELERATED_ENGINE = "4e300b4163de971313831be811a5fd9cfca8abf7d96df1abc9ec26512f74e571"
 SIZES = (1, 8, 32)
 REGIONS = ("vent", "survey", "outer", "antipodal", "mixed")
 EVENT_KEYS = ("X", "sd", "target", "lower", "hi", "mean", "cov", "tau", "eta", "cs", "logz")
@@ -164,6 +172,19 @@ def compare_posterior(work, field, report, xy):
                 weight_total_variation=.5*np.sum(np.abs(reg.weights-field.weights)), **metrics)
 
 
+def check_packet_engine(slug, folder, report):
+    """Separate historical reference packets from the later accelerated fixture."""
+    expected = "accelerated" if slug in EXTENSION else "reference"
+    with np.load(folder / "posterior.npz", allow_pickle=False) as packet:
+        if (str(packet.get("numerical_backend", "reference")) != expected
+                or report.get("numerical_backend", "reference") != expected
+                or str(packet["continuation"]) != report["fit"]["continuation"]):
+            raise ValueError(f"Changed numerical backend or continuation for {slug}")
+    engine = ACCELERATED_ENGINE if slug in EXTENSION else REFERENCE_ENGINE
+    if slug in INCOMING and report["engine_sha256"] != engine:
+        raise ValueError(f"Use the specified fitting engine for {slug}")
+
+
 def prepare(slug, root, incoming, packets):
     if slug in INCOMING:
         filename, expected = INCOMING[slug]
@@ -175,6 +196,7 @@ def prepare(slug, root, incoming, packets):
         expected = None
     d, meta = audited_data(path)
     field, domain, edges, report, _ = archived(folder)
+    check_packet_engine(slug, folder, report)
     if (meta["input_sha256"] != report["input_sha256"] or report["vent_lonlat"] != meta["vent_lonlat"]
             or expected and expected != meta["input_sha256"]):
         raise ValueError(f"Input edition mismatch for {slug}")
@@ -201,7 +223,7 @@ def main():
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--posterior", action="store_true")
     args = parser.parse_args()
-    selected = args.case or ARCHIVED+tuple(INCOMING)
+    selected = args.case or PRIMARY
     if (not args.packets and set(INCOMING).intersection(selected)) or args.repeats < 1:
         parser.error("Provide --packets for new cases and use positive repeats")
     args.output.mkdir(parents=True, exist_ok=True)

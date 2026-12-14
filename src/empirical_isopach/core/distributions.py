@@ -8,6 +8,7 @@ import numpy as np
 from scipy.special import logsumexp, ndtr, ndtri
 
 from .likelihood import normal_log_event
+from .numerics import current_backend
 
 
 @dataclass
@@ -24,7 +25,8 @@ class LogMixture:
                 or self.weights.shape != (len(self.means),)
                 or not np.isfinite(self.means).all() or not np.isfinite(self.variances).all()
                 or np.any(self.variances < 0) or not np.isfinite(self.weights).all()
-                or np.any(self.weights <= 0) or not np.isclose(self.weights.sum(), 1.)):
+                or np.any(self.weights <= 0)
+                or not np.isclose(self.weights.sum(), 1., rtol=0., atol=1.e-12)):
             raise ValueError("Mixture needs finite components, nonnegative variances and positive normalized weights.")
 
     def moments(self):
@@ -70,7 +72,21 @@ class LogMixture:
 
 
 class Marginals(LogMixture):
+    def quantiles(self, probabilities):
+        """Share the component sort across requested levels when using the guarded solver."""
+        probabilities = np.asarray(probabilities, dtype=float)
+        if probabilities.ndim != 1:
+            raise ValueError("Expected a sequence of probabilities")
+        if not len(probabilities):
+            return np.empty((0, self.means.shape[1]))
+        if current_backend().guarded:
+            from .mixture_quantiles import quantiles
+            return quantiles(self, probabilities)
+        return np.asarray([self.quantile(p) for p in probabilities])
+
     def quantile(self, probability):
+        if current_backend().guarded:
+            return self.quantiles([probability])[0]
         if not 0 < probability < 1:
             raise ValueError("Expected an interior probability")
         sd = np.sqrt(np.maximum(self.variances, 1e-16))

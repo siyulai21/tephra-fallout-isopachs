@@ -68,6 +68,13 @@ Use the [checkpoint reader](../../../benchmarks/wrapped_angular/calibration_chec
 python -m benchmarks.wrapped_angular.calibration_checkpoint --run "$work/prospective"
 ```
 
+Separate workers can also write to private directories. To gather disjoint or interrupted runs, use the [checkpoint joiner](../../../benchmarks/wrapped_angular/calibration_join.py) with a separate destination. It checks the model, runtime and completed fits before copying. It ignores arrays without a receipt and refuses differing versions of a completed fit. All input files remain unchanged. Run the same command again to include new completions. Use `--complete` for the last pass, then use the combined folder in the archive commands.
+
+```sh
+python -m benchmarks.wrapped_angular.calibration_join \
+  --inputs "$work/worker-a" "$work/worker-b" --output "$work/prospective"
+```
+
 After all fits in a given study finish, package its results in a separate folder. A complete publication and its [replay checks](../../../benchmarks/wrapped_angular/calibration_receipts.py) use the following commands. Copying the exact inputs before summarizing also works on a platform with small differences in mathematical-library rounding.
 
 ```sh
@@ -90,3 +97,14 @@ python -m benchmarks.wrapped_angular.calibration_footprints \
 The historical footprint check includes the historical volume check. Both studies rebuild the final quantiles from the two archived populations, check the recorded refinement decisions, and recompute the tables. A replay checks saved predictions and numerical decisions. A fresh fit is needed to reproduce the original likelihood or regenerate the spatial integrations. Differences in eigensolvers, floating-point libraries or versions can affect conditional draws in a fresh calculation.
 
 The [prospective summary](../../../benchmarks/wrapped_angular/calibration_summary.py) retains all paired contrasts and separately reports pairs for which both fits passed the numerical requirements. The integral of the pointwise median map remains the primary point estimate. As an exploratory diagnostic, both studies also record absolute log error of the median of the coherent volume draws. The two medians have different targets and need not coincide.
+
+## Conditional simulation precision
+
+Only after the prospective archive and score tables are complete, run the [supplemental check](monte-carlo/PROSPECTIVE.md). It revalidates every receipt before reading scores, retains the registered comparisons, and propagates conditional Monte Carlo limits through them. The [driver](../../../benchmarks/wrapped_angular/calibration_prospective_precision.py) writes to a separate directory.
+
+```sh
+python -m benchmarks.wrapped_angular.calibration_prospective_precision \
+  --release "$work/archive/synthetic" --output "$work/archive/numerical-limits"
+python -m benchmarks.wrapped_angular.calibration_prospective_precision \
+  --release "$work/archive/synthetic" --output "$work/archive/numerical-limits" --verify
+```

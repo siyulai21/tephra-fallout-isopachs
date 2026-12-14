@@ -114,6 +114,9 @@ def verify_native(record):
     assert verified_release(folder, identity)
     assert identity["input_sha256"] == report["input_sha256"] == meta["input_sha256"]
     assert identity["engine_sha256"] == report["engine_sha256"]
+    from src.empirical_isopach.core.numerics import BACKENDS, REFERENCE
+    assert identity.get("numerical_backend") == report.get("numerical_backend")
+    assert identity.get("numerical_backend", REFERENCE) in BACKENDS
     assert identity["observation_model"] == report["observation_model"] == OBSERVATION_MODEL
     view, sources = open_field(folder, meta)
     field = view.deposit

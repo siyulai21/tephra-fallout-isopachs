@@ -9,6 +9,7 @@ from scipy.special import logsumexp
 from src.empirical_isopach.core.earth import EarthDomain
 from ...core.likelihood import normal_log_event
 from ...core.distributions import Marginals
+from ...core.numerics import current_backend
 from .conditioning import BedConditioner, correction
 from .geometry import SCALES, NOISES, Continuation, transported_mean, local_kernel, basis
 
@@ -90,16 +91,19 @@ class SourceField:
         weights = np.exp(preliminary.ravel() - logsumexp(preliminary))
         order = np.argsort(-weights)
         count = min(len(order), max(96, 1 + np.searchsorted(weights[order].cumsum(), 0.99999)))
-        self.parts = []
-        scores = []
-        conditioner = BedConditioner(d)
-        for ix in order[:count]:
-            gi, j = np.unravel_index(ix, preliminary.shape)
-            g = groups[gi]
-            st = conditioner.evaluate(gi, g.gram, g.mean[j], g.independent)
-            scores.append(st["logz"] + np.log(g.prior) + log_prior[j])
-            self.parts.append((gi, j, st))
-        scores = np.array(scores)
+        if current_backend().batched:
+            from .batched import evaluate_selected
+            self.parts = evaluate_selected(d, groups, order[:count], preliminary.shape)
+        else:
+            self.parts = []
+            conditioner = BedConditioner(d)
+            for ix in order[:count]:
+                gi, j = np.unravel_index(ix, preliminary.shape)
+                g = groups[gi]
+                st = conditioner.evaluate(gi, g.gram, g.mean[j], g.independent)
+                self.parts.append((gi, j, st))
+        scores = np.array([st["logz"] + np.log(groups[gi].prior) + log_prior[j]
+                           for gi, j, st in self.parts])
         self.weights = np.exp(scores - logsumexp(scores))
         keep = self.weights > 1.0e-8
         self.weights = self.weights[keep]

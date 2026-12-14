@@ -207,14 +207,13 @@ def test_resume_requires_complete_matching_receipts(tmp_path):
     import json
     from src.empirical_isopach.models.wrapped_angular.report import (
         verified_release,
-        write_manifest,
-        RELEASE_FILES,
     )
 
-    identity = {"edition": "first"}
-    for name in RELEASE_FILES:
-        (tmp_path / name).write_bytes(b"file")
-    write_manifest(tmp_path, identity)
+    from pathlib import Path
+    from shutil import copytree
+    example = Path(__file__).resolve().parents[1] / "eruptions/tambora/results/wrapped-angular-covariance"
+    copytree(example, tmp_path, dirs_exist_ok=True)
+    identity = json.loads((tmp_path / "artifacts.json").read_text())["identity"]
     assert verified_release(tmp_path, identity)
     assert not verified_release(tmp_path, {"edition": "other"})
     (tmp_path / "posterior.npz").write_bytes(b"changed")

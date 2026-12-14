@@ -71,6 +71,20 @@ tephra-isopachs volumes mazama --fit results/mazama
 
 [Result files](../OUTPUTS.md) · [Numerical replay](../../benchmarks/wrapped_angular/README.md)
 
+### Numerical implementation
+
+The default `--numerics reference` uses scalar conditioning and the historical bisection solver. `batched-conditioning` shares Gaussian conditioning operations among components with the same covariance. `guarded-quantiles` uses the signed mixture equation when opposite tails nearly cancel on a long plateau. `accelerated` selects both changes. These options keep the same statistical model, observations, support screen, randomization and quadrature budget. They do not resolve model uncertainty or guarantee identical numbers.
+
+```sh
+tephra-isopachs fit mazama --numerics accelerated --output results/mazama-accelerated --resume
+```
+
+Use different output directories for different runs. The report and publication manifest record the backend. Resuming validates the evidence, backend and engine, the archive inventory, and the published file hashes. An older completed fit can still be read for comparison. A change of identity triggers a fresh fit, even with `--resume`.
+
+**Reader compatibility.** Use the [implementation at 5570b366](https://github.com/siyulai21/tephra-fallout-isopachs/tree/5570b366e13399526e18171dbd93b0278c415418) or its successors to read non-reference posteriors. Earlier readers can silently use the reference solver. For a saved field use `open_field` and `MapView.values` or `Deposit.quantiles`. The bare distribution's quantile solver follows the current Python context. A historical posterior without a backend field uses the reference implementation.
+
+[Grouped likelihood checks](../../comparisons/wrapped-angular-covariance/enco-conditioning/README.md) · [Mixture solver and plateau example](../../comparisons/wrapped-angular-covariance/enco-quantiles/README.md) · [End-to-end comparison protocol](../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md)
+
 ## Two transport reaches
 
 All principal reconstructions use the all-bearing continuation. The two-reach comparison uses the 194-reading Campanian dataset. The subsequent field audit tests an Adriatic core on the common all-bearing method. [Thirteen-eruption comparison](../../comparisons/wrapped-angular-covariance/campanian-flank/README.md) · [Adriatic constraint and matched forecasts](../../comparisons/wrapped-angular-covariance/campanian-northern-evidence/README.md)

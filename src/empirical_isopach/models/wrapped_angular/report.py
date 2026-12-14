@@ -7,11 +7,13 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+from zipfile import BadZipFile
 import numpy as np
 import pandas as pd
 from ...core.audit import audited_data
 from ...core.fitting import model_input
 from ...core.geometry import survey_bounds
+from ...core.numerics import BACKENDS, REFERENCE, current_backend, using_numerics
 from ...contour_support import audit_contours
 from ...visualization.deposit import render_deposit
 from ...core.archive import load_inventory, positions
@@ -210,29 +212,19 @@ def assemble(
         conditional_interval95_km3=[joint["quantiles_km3"][0], joint["quantiles_km3"][-1]],
         joint_volume_refinement=joint["refinement"],
         draw_checks_passed=bool(checks["passed"] and volume["passed"] and joint["passed"]),
-        artifacts_sha256={
-            n: digest(folder / n)
-            for n in (
-                "posterior.npz",
-                "measured-sites.csv.gz",
-                "heldout.csv.gz",
-                "support.json.gz",
-                "archive-probes.json",
-                "earth-integrals.json",
-                "partitions.json",
-            )
-        },
+        artifacts_sha256={n: digest(folder / n) for n in FIT_FILES},
     )
+    report["numerical_backend"] = current_backend().name
     write_json(folder / "report.json", report)
     receipt = render_deposit(folder, data, meta, name)
     return report, receipt
 
 
 def wrapped_dataset(path, output, name=None, resume=False, archives=None,
-                   continuation=DEFAULT_CONTINUATION):
+                   continuation=DEFAULT_CONTINUATION, numerics=REFERENCE):
     folder = Path(output)
     folder.mkdir(parents=True, exist_ok=True)
-    with publication_lock(folder):
+    with using_numerics(numerics), publication_lock(folder):
         return _run_locked(path, folder, name, resume, archives, continuation)
 
 
@@ -250,6 +242,7 @@ def _run_locked(path, folder, name, resume, archives, continuation):
     identity = dict(
         protocol=protocol(continuation),
         engine_sha256=engine_sha256(),
+        numerical_backend=current_backend().name,
         input_sha256=meta["input_sha256"],
         name=name,
         observation_model=OBSERVATION_MODEL,
@@ -266,6 +259,8 @@ def _run_locked(path, folder, name, resume, archives, continuation):
         stage = Path(tmp)
         report = _calculate(path, stage, name, archives, data, meta, continuation)
         write_manifest(stage, identity)
+        if not verified_release(stage, identity):
+            raise ValueError("Fit identity or artifacts changed during calculation. The earlier release is intact.")
         volumes = stage / "volume-methods"
         volumes.mkdir()
         write_estimates(stage, volumes, data, meta)
@@ -310,7 +305,7 @@ def _calculate(path, folder, name, archives, data, meta, continuation):
     return report
 
 
-RELEASE_FILES = (
+FIT_FILES = (
     "posterior.npz",
     "measured-sites.csv.gz",
     "heldout.csv.gz",
@@ -318,6 +313,8 @@ RELEASE_FILES = (
     "archive-probes.json",
     "earth-integrals.json",
     "partitions.json",
+)
+RELEASE_FILES = FIT_FILES + (
     "report.json",
     "deposit.json",
     "deposit.png",
@@ -328,17 +325,42 @@ RELEASE_FILES = (
 
 
 def verified_release(folder, identity):
+    """Verify file hashes and bind resume to the solver that produced the fit.
+
+    Only the outer receipt records the expected identity. Re-labelling that
+    receipt must not allow an earlier solver to satisfy a new resume request.
+    """
     try:
         saved = json.loads((folder / "artifacts.json").read_text())
         if not isinstance(saved, dict) or saved.get("identity") != identity:
             return False
         hashes = saved.get("artifacts_sha256")
-        return (
+        if not (
             isinstance(hashes, dict)
             and set(hashes) == set(RELEASE_FILES)
             and all(digest(folder / k) == hashes[k] for k in RELEASE_FILES)
-        )
-    except (OSError, ValueError):
+        ):
+            return False
+        report = json.loads((folder / "report.json").read_text())
+        archive = json.loads((folder / "archive-probes.json").read_text())
+        if not all(isinstance(item, dict) for item in (identity, report, archive)):
+            return False
+        fields = ("input_sha256", "observation_model", "protocol", "engine_sha256", "numerical_backend")
+        continuation = identity.get("continuation", "original")
+        if (any(report.get(k) != identity.get(k) for k in fields)
+                or report["dataset"] != identity["name"]
+                or not isinstance(report["fit"], dict)
+                or report["fit"].get("continuation", "original") != continuation
+                or archive["inventory_sha256"] != identity.get("inventory_sha256")
+                or any(report["artifacts_sha256"][k] != hashes[k] for k in FIT_FILES)):
+            return False
+        expected = identity.get("numerical_backend", REFERENCE)
+        with np.load(folder / "posterior.npz", allow_pickle=False) as packet:
+            return (expected in BACKENDS and str(packet.get("numerical_backend", REFERENCE)) == expected
+                    and str(packet["input_sha256"]) == identity["input_sha256"]
+                    and str(packet.get("continuation", "original")) == continuation
+                    and str(packet["protocol"]) == identity["protocol"])
+    except (OSError, ValueError, TypeError, KeyError, EOFError, BadZipFile):
         return False
 
 

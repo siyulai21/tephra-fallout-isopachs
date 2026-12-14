@@ -1,6 +1,6 @@
 # How precisely were the volume quantiles simulated?
 
-**The upper endpoint is harder to reproduce than the median.** Across 29 surveys the typical 95% Monte Carlo range for the simulated median extends by a factor of 1.024 from the reported estimate. For the 97.5th percentile that factor is 1.166. An apparent gain in historical coverage from changing the transport model remains unresolved.
+**The upper endpoint is harder to reproduce than the median.** Across 29 surveys the typical 95% Monte Carlo range for the simulated median extends by a factor of 1.024 from the reported estimate. For the 97.5th percentile that factor is 1.166. In the historical experiments, a single extra inclusion for tapered advection disappears under [fresh simulation](conditional/).
 
 These are sampling errors conditional on the fitted posterior and final spatial grid in the [29-case edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4). They cannot diagnose an incorrect physical tail, an omitted component, a coarse spatial grid or an ambiguous field record. The median here is the median of **whole-deposit volumes** from coherent draws. The integral of the pointwise median thickness map is a different estimand.
 
@@ -35,6 +35,8 @@ Using simultaneous 95% Monte Carlo bounds on all 42 probabilities gives **ten re
 | Tapered advection | 825 / 32,768 | 0.02518 | 0.02167–0.02903 | Inside | Unresolved |
 
 The other multi-lobe survey, `multi_lobe-90`, changes classification from the old short simulation to the production local-direction replay. Its production CDF range of 0.02691–0.03502 clears the inclusion threshold even after simultaneous correction. The original short calculation stays in the record.
+
+The [independent follow-up](conditional/) resolves both uncertainties for `multi_lobe-91`. The CDF ranges are 0.012887–0.021087 for normalized transport and 0.023852–0.024693 for tapered advection. Both lie below 0.025. That study controls the two newly simulated decisions jointly. The previous simultaneous limits and production scores remain unchanged.
 
 [Counts, input receipts and probability bounds](truth.csv)
 
