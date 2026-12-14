@@ -4,6 +4,8 @@
 
 The original Enco model puts **between 1.99136% and 3.13550%** of its posterior probability above 10,000 km³. The previous ceiling was 3.59401%. The improvement leaves the primary question open. A ceiling below 2.5% would place the 97.5th percentile at or below this threshold. Its available bracket remains above 100 and at most one million km³.
 
+**Later result.** [Translation and one-coordinate integration](../enco-projection/README.md) lower the upper bound to 2.17272%. The 97.5th percentile is below 10,000 km³ under that historical law. The values here retain the earlier comparison.
+
 At 100 km³ the original and planar-normalized models now separate. The original puts at least 5.02544% above this threshold. Planar normalization puts at most 4.23480% there. Thus **the 95th percentile is above 100 km³ in the original model and at most 100 km³ under planar normalization.** This percentile consequence was identified after computing the registered threshold bounds. These are distributions under alternative model assumptions. Neither model provides a measurement of Enco's actual fallout volume.
 
 ## Results for all four thresholds

@@ -1,6 +1,6 @@
 # When does a small probability loss cause a large volume error?
 
-Reviewed 2026-12-14 UTC at `a0e6f4a929c16df1ee64f00fc7f2e6ff3b9f0856`.
+Reviewed 2026-12-14 UTC at `b780ce0da41f7d1b29d29303839f2f0278bda97a`.
 
 ## Evidence
 
@@ -12,6 +12,8 @@ A different question is what happens if the transport law itself changes. At Hui
 
 The [convexity calculation](../../../comparisons/wrapped-angular-covariance/enco-convex-volume/README.md) tightens the corresponding limits to 1.99136%–3.13550% and 15.83 per million. The original and planar-normalized 95th percentiles now separate at 100 km³ for Enco. [Any pairing](../../../comparisons/wrapped-angular-covariance/enco-convex-volume/COUPLINGS.md) leaves at least 0.86519% of the original-model predictions more than 100 times the normalized one. These are model consequences, without an observed ground truth for volume.
 
+[Gaussian translations and projections](../../../comparisons/wrapped-angular-covariance/enco-projection/README.md) further lower the original Enco ceiling at 10,000 km³ to 2.17272%, settling the 97.5th percentile. A [reversion test](../../../comparisons/wrapped-angular-covariance/enco-projection/ROBUSTNESS.md) shows how the result depends on four labels. The remaining extreme tail can still dominate a posterior mean.
+
 The stored laws require median 95% interval factors of 3.18 at recorded sites and 14.65 at the vent, taking one summary per survey. Paired bearings settle 28 of 32 ambiguous outward-thickening comparisons at probability one half. Four remain open for Enco, Tambora and Minoan. These constraints apply to the stipulated coefficient models. The numerical calculation passes through several filters. A bound on lost mixture probability can control a bounded CDF difference and still leave a large expected-volume error. Separately, sampling noise and spatial integration can hide a structural inability to represent a secondary peak.
 
 [Components missing from stored fits](../../../comparisons/wrapped-angular-covariance/calibration/screen/occupancy/README.md) carry more than 2.5% of full posterior probability in 11 of 22 historical surveys with bounded reports. Grouping by regional prior reduces the count to seven. Grouping by transport reduces it to zero. [Rebuilding the geometry](../../../comparisons/wrapped-angular-covariance/calibration/screen/geometry/README.md) leaves those decisions unchanged. An [ideal observer](../../../comparisons/wrapped-angular-covariance/calibration/screen/PROBES.md) can recover details from exact coherent field evaluations that noisy bed measurements cannot resolve.
@@ -22,9 +24,9 @@ A [two-site check](../../../comparisons/wrapped-angular-covariance/enco-joint/RE
 
 ## Next test
 
-Can conditioning on one Gaussian direction settle the upper tail at Enco?
+Do the upper 2.5% of fields contribute more than half of expected volume?
 
-Use the [fixed projection study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/9edab083c10f4c4ac70a728453aef8d3abd78cfb/comparisons/wrapped-angular-covariance/enco-projection/design.md) to test whether the 97.5th percentile of original Enco volume is at most 10,000 km³. Check the two-patch counterexample and intercept direction, then the registered labels and full untouched remainder. Require the prescribed margin below 0.025 under both numerical treatments. If the upper bound remains larger, retain both sides and leave the decision open.
+Follow the [concentration design](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a8c435765cc8709a723c1f2c036c63d617592425/comparisons/wrapped-angular-covariance/enco-concentration/design.md) and [likelihood correction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/71de1e51897e957ff8a97fe794403a59b2a0c1ed/comparisons/wrapped-angular-covariance/enco-concentration/likelihood.md). First check the original failure at Mount St Helens and reproduce both solver residuals. Verify conditional amplitude variance before assuming exact 2.5% tail mass. Compare stored and complete laws separately. Preserve negative and unresolved decisions, including the distinct 0.1% transport test.
 
 ## Decision
 
@@ -32,4 +34,4 @@ Use a one-sided comparison only if the controlled margins justify it. State the 
 
 ## Recovery
 
-For an independent check with no dependencies run `python -IS benchmarks/wrapped_angular/enco_coupling.py` and verify the 100-fold threshold directly from the archived rows. Run `python -m pytest -q tests/test_calibration_occupancy_archive.py tests/test_calibration_brackets.py tests/test_enco_filters.py tests/test_enco_backend.py`. Use the stated engine, full-precision geometry and case hashes in the registered experiment. For an alternative bounded test inspect [the volume integration protocol](../../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md).
+For Enco at 10,000 km³ run `python -IS benchmarks/wrapped_angular/enco_reversions.py`. Verify the 17 and 21 prefixes, both numerical settings and all 221,696 unchanged conditional bounds. For an independent check with no dependencies run `python -IS benchmarks/wrapped_angular/enco_coupling.py` and verify the 100-fold threshold directly from the archived rows. Run `python -m pytest -q tests/test_calibration_occupancy_archive.py tests/test_calibration_brackets.py tests/test_enco_filters.py tests/test_enco_backend.py`. Use the stated engine, full-precision geometry and case hashes in the registered experiment. For an alternative bounded test inspect [the volume integration protocol](../../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md).

@@ -1,6 +1,6 @@
 # The original Enco model's 97.5th volume percentile is below 10,000 km³
 
-[Registered comparison](design.md) · [Decisions](decisions.csv) · [Method comparison](methods.csv) · [Prior bounds](../enco-convex-volume/README.md)
+[Registered comparison](design.md) · [Decisions](decisions.csv) · [Method comparison](methods.csv) · [Prior bounds](../enco-convex-volume/README.md) · [Influential labels](ROBUSTNESS.md)
 
 The historical original model gives **between 1.99136% and 2.17272%** probability of a coherent regional volume above 10,000 km³. This places its 97.5th percentile **above 100 and at most 10,000 km³**. The prior calculation left an upper endpoint of one million km³. The improvement concerns a quantile of this model's continuous volume distribution. It does not establish a geological upper limit for Enco.
 
@@ -14,7 +14,7 @@ Two calculations independently clear the 2.5% decision line within the same math
 | Best integrated projection | 2.24979% | 2.24979% |
 | Better limit separately at each label | 2.17272% | 2.17272% |
 
-The combined adverse ceiling clears the target by more than **0.32728 percentage points**. In fact the 97.5th percentile is strictly below 10,000 km³. The independent Gaussian log-amplitude in every component makes the volume distribution continuous, and its cumulative probability already exceeds 97.5% at the threshold. The mixture still has a very long right tail.
+The combined adverse ceiling clears the target by more than **0.32728 percentage points**. In fact the 97.5th percentile is strictly below 10,000 km³. The positive residual variance of the common Gaussian log amplitude conditional on the other coefficients in every component makes the volume distribution continuous, and its cumulative probability already exceeds 97.5% at the threshold. The mixture still has a very long right tail.
 
 ## What remains in the extreme tail
 
