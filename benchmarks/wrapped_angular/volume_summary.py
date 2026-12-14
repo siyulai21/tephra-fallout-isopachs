@@ -3,7 +3,7 @@
 import argparse
 import csv
 from hashlib import sha256
-from io import StringIO
+from io import StringIO, BytesIO
 import json
 from pathlib import Path
 
@@ -42,23 +42,24 @@ def priors():
 def read(root, i, j):
     path = root / (task(i, j) + ".npz")
     info = json.loads(path.with_suffix(".json").read_bytes())
+    blob = path.read_bytes()
     if (
-        info["sha256"] != sha256(path.read_bytes()).hexdigest()
+        info["sha256"] != sha256(blob).hexdigest()
         or info["input"] != CASES[i][3]
         or info["mode"] != MODES[j]
         or set(info["exact"]) != {"flat", *CONTROLS[j]}
     ):
         raise ValueError(f"Wrong study input, file hash or manifest {path}")
-    with np.load(path, allow_pickle=False) as archive:
+    with np.load(BytesIO(blob), allow_pickle=False) as archive:
         d = {key: archive[key] for key in archive.files}
     validate(d)
     return d, info
 
 
-def validate(d):
+def validate(d, count=SIZE * STREAMS):
     if set(d) != {"id", "offset", "a", "d2", "coarse", "fine", "final", "selected", "failed"}:
         raise ValueError("Incomplete draw table")
-    if any(v.shape != (SIZE * STREAMS,) or not np.all(np.isfinite(v)) for v in d.values()):
+    if any(v.shape != (count,) or not np.all(np.isfinite(v)) for v in d.values()):
         raise ValueError("Invalid or incomplete streams")
     if (
         d["id"].dtype.kind not in "iu"
@@ -115,8 +116,8 @@ def estimate(d, info, prior, resolution):
     )
 
 
-def ranges(key, pooled, streams, coarse):
-    if len(streams) != STREAMS or any(r["n"] != SIZE for r in streams):
+def ranges(key, pooled, streams, coarse, stream_size=SIZE):
+    if len(streams) != STREAMS or any(r["n"] != stream_size for r in streams):
         raise ValueError("Incomplete stream comparison")
     result = {**key, "min_stream_ess": min(r["ess"] for r in streams)}
     flags = []
