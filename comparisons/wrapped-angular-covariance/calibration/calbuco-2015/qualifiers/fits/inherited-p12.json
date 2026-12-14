@@ -1,0 +1,254 @@
+{
+  "record": {
+    "completion": {
+      "minimum_margin_log_cm": {
+        "interval_high": 8.484565533484201e-08,
+        "interval_low": 1.0105010161964856e-09,
+        "lower": null,
+        "upper": null
+      },
+      "population": 8192
+    },
+    "corrections": [
+      {
+        "largest_weight": 0.00028080988249484725,
+        "log_evidence_correction": -5.240163754471894e-05,
+        "power": 12,
+        "relative_ess": 0.9997719275192102,
+        "seed": 176989
+      },
+      {
+        "largest_weight": 0.00029423583907261846,
+        "log_evidence_correction": -0.00013556745818554816,
+        "power": 12,
+        "relative_ess": 0.9997781931476462,
+        "seed": 817849
+      }
+    ],
+    "identity": {
+      "backend": "accelerated",
+      "case": "inherited",
+      "covariance": "wrapped",
+      "engine_sha256": "b8386d0b16fff5a6691693b8c6bed21c1d54f09f32267de7d75e75a8035dc722",
+      "events": [
+        145,
+        0,
+        0,
+        60
+      ],
+      "input_sha256": "2ff3db38a8990ee30e47d4ffaf07261c30d164395f04deae9857fc4d2f75217b",
+      "likelihood_sha256": "28f2242f3cd9ca3f838ae30feb6ff0d3767e6fe4505e7ae5ce51b9f36ac59824",
+      "methods": {
+        "benchmarks/andes_calbuco_sensitivity.py": "eb9bef888cec01a351de5aaf665352f3c545526611f1abf2f5808162f2e929a9",
+        "benchmarks/calbuco_thresholds.py": "40177f87c934a761b7eec53f8136d06603e21de3365561396ec1c3462a2a8558",
+        "benchmarks/wrapped_angular/calbuco_qualifier_fits.py": "a36b5f2b6e566aec57227342e82bf4361fba11d8ebffd5690525f252ac95af45",
+        "benchmarks/wrapped_angular/calbuco_qualifiers.py": "7c394cafa9c1bfe4e72b1968518bb237a2ffc5444d2d467fa58142fa9375fa55",
+        "benchmarks/wrapped_angular/calibration_runs.py": "5151a6a5ccf864aac92cfd7b5c4f826fe925d849ca6c2078db16b6ed64bf56c0",
+        "comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/PLAN.md": "6eecfe6c14d9e03bd5aa2ef1dea596d310824eb75db1e93465b49232b52df0ef",
+        "data/audits/calbuco-2015/localities.csv": "02588cf17f91df77302fe0b698dadf2bb6ab4c519defe9e8f8aa561d4a75faef",
+        "data/audits/calbuco-2015/wrapped-sensitivity.csv": "9bfc54422e761f44da59715023510b36adc09c4fb1b019b880bbe274cd2e21bd",
+        "src/Laea.py": "7691c785fdc6cdcc5c64f23bc63be039338cf4a3a256d782c4b2e2394e5e9c68"
+      },
+      "model_sha256": {
+        "core/distributions.py": "84b96cc7dda5faee40eb3aa0910f7a102efd62c0eb2ccbd051b77f566fc2cc22",
+        "core/earth.py": "01cde8a4bdd7b976a007819b487937704486aa4dcc4b046e8d7b118f812f8047",
+        "core/likelihood.py": "da04de7e1e5241c3797797451c4465159d9c4c2df15b37365c18a08a0f7f6dc2",
+        "core/observations.py": "4f62810a51515adda4f3994e37d1cb9ce0fb7e4604af149ef27ec522b9101137",
+        "models/wrapped_angular/conditioning.py": "5767e1c95ac51b719a486d3963f51665a478606da6f9d6fe8d2f7add29facaf4",
+        "models/wrapped_angular/field.py": "20436f499395cfe6d76fd0998c6c27260a22a9a8e345c03d28a31cbf416302df",
+        "models/wrapped_angular/fitting.py": "0b379ce7265d6d28267870f5c95ace9b2035c465a7d7aab1e3d1ac8260833da2",
+        "models/wrapped_angular/geometry.py": "26f0bd199fa2995368c48686d9d46d65b67d4da192548cc4d36ea0acf7298e58",
+        "models/wrapped_angular/integrate.py": "26c78c5eee3ca64f4d4ef9869660c2f7c46d02b0ba45edb78fb2ebeca189045c",
+        "models/wrapped_angular/regional.py": "ed64eda009ee9fa4c8a8b57d15725c41888ceadf068be88e0a00418c3cf5abff",
+        "models/wrapped_angular/source.py": "68e0afa487573869c29913283916f1e2c4a96fb46a0785e48cafd17e149f5037",
+        "models/wrapped_angular/source_prior.py": "709bccf0d414490a98d19c898f4c6c9d5ca502b4a70a0647104a44e3fb10ef48"
+      },
+      "numerical_checks_sha256": "64340cdd9ed5ba5bb29e3d602483c13aeb66dd726a6ba74d0b17563ae84dc5a3",
+      "packages": {
+        "numpy": "2.4.6",
+        "pyproj": "3.8.0",
+        "scipy": "1.18.1"
+      },
+      "power": 12,
+      "proj": "9.8.1",
+      "python": "3.12.14",
+      "seeds": [
+        176989,
+        817849
+      ],
+      "survey_sha256": "eada6c26e10c05c7dcca5d2a9c49f91646aff81de81928e28142b279614c35c7",
+      "threads": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport": "crosswind-polar",
+      "vent": [
+        -72.618,
+        -41.33
+      ]
+    },
+    "maps": {
+      "annulus_edges_km": [
+        0.0,
+        3.0,
+        30.0,
+        300.0,
+        509.3089779331501,
+        12742.014361836948
+      ],
+      "annulus_maps_km3": [
+        [
+          0.012288911734657907,
+          0.02628726116037926,
+          0.059417826940027986
+        ],
+        [
+          0.054526298426599173,
+          0.08936419430621095,
+          0.15356425372694804
+        ],
+        [
+          0.11795997570018664,
+          0.14963133147139468,
+          0.19527422974916653
+        ],
+        [
+          0.06558573632628296,
+          0.08548215052689312,
+          0.11282509732892632
+        ],
+        [
+          0.12137725106706786,
+          0.24205202915099655,
+          0.5115474004466203
+        ]
+      ],
+      "passed": true,
+      "quartile_maps_km3": [
+        0.3717381732547945,
+        0.5928169666158746,
+        1.032628808191689
+      ],
+      "relative_refinement": [
+        8.013100610414541e-07,
+        6.15748951153255e-07,
+        1.1781439187362688e-06
+      ],
+      "survey_radius_km": 509.3089779331501
+    },
+    "numerics": {
+      "log_evidence_scramble_range": 8.316582064082922e-05,
+      "max_ep_residual": 2.924268142675819e-06,
+      "min_relative_ess": 0.9997719275192102,
+      "passed": true,
+      "screen_retained": 0.9999900219324259
+    },
+    "passed": true,
+    "profiles": {
+      "legacy": {
+        "M-LPT06_median_cm": 6.166382942662359,
+        "R-C11_median_cm": 0.00920664727242274,
+        "R-C18_median_cm": 0.02756753191771912,
+        "R-C23_median_cm": 0.004910136512977751,
+        "R-C41_median_cm": 0.5687894746628301,
+        "RO-DF07_median_cm": 15.98589508849467,
+        "S-PSM_median_cm": 0.36753919475152713,
+        "V-CAL002_median_cm": 0.014179510623039824,
+        "V-Cz.18_median_cm": 0.09145054391427278,
+        "V-Cz.19_median_cm": 0.1809846549453657,
+        "V-Cz.9_median_cm": 0.30900509458289943,
+        "concepcion_0.1cm_last_km": 45,
+        "concepcion_1cm_last_km": 15,
+        "concepcion_azimuth_deg": 355.3516318798736,
+        "junin_0.1cm_last_km": 480,
+        "junin_1cm_last_km": 75,
+        "junin_azimuth_deg": 41.16639767970565,
+        "puerto_montt_0.1cm_last_km": 15,
+        "puerto_montt_1cm_last_km": 5,
+        "puerto_montt_azimuth_deg": 239.28931290815075
+      },
+      "ray_status": {
+        "concepcion_0.1cm_last_km": "interior",
+        "concepcion_1cm_last_km": "interior",
+        "junin_0.1cm_last_km": "interior",
+        "junin_1cm_last_km": "interior",
+        "puerto_montt_0.1cm_last_km": "interior",
+        "puerto_montt_1cm_last_km": "interior"
+      },
+      "signed_sites_cm": {
+        "V-CAL002": [
+          0.009450126159284354,
+          0.014179510623039836,
+          0.021422841446511295
+        ],
+        "V-CAL022": [
+          0.1908717565502135,
+          0.23383345842135767,
+          0.28652202195474247
+        ],
+        "V-CAL039": [
+          0.2234192874726054,
+          0.2649328155011541,
+          0.31409557510577873
+        ],
+        "V-CAL044": [
+          0.21070954331671626,
+          0.25043754145458375,
+          0.29757051944888635
+        ],
+        "V-Cz.17": [
+          0.12838260066801976,
+          0.1532695468629455,
+          0.18298072255456296
+        ],
+        "V-Cz.18": [
+          0.07221924348417315,
+          0.09145054391427282,
+          0.11574971710290774
+        ],
+        "V-Cz.19": [
+          0.15037399174037402,
+          0.1809846549453657,
+          0.21782842984000295
+        ],
+        "V-Cz.9": [
+          0.261441998558041,
+          0.30900509458289943,
+          0.3654823715414363
+        ],
+        "V-Cz.n.a.1": [
+          0.04829868369312874,
+          0.0646330381374935,
+          0.08649872396037903
+        ],
+        "V-Cz.n.a.2": [
+          0.15852868626136635,
+          0.19534698030619566,
+          0.2407151881914744
+        ]
+      }
+    },
+    "replay_relative_errors": {
+      "M-LPT06_median_cm": 3.1730174043786974e-13,
+      "R-C11_median_cm": 1.7763568394002505e-15,
+      "R-C18_median_cm": 4.440892098500626e-15,
+      "R-C23_median_cm": 1.7763568394002505e-15,
+      "R-C41_median_cm": 8.881784197001252e-16,
+      "RO-DF07_median_cm": 1.7763568394002505e-13,
+      "S-PSM_median_cm": 8.881784197001252e-16,
+      "V-CAL002_median_cm": 1.0658141036401503e-14,
+      "V-Cz.18_median_cm": 1.3322676295501878e-15,
+      "V-Cz.19_median_cm": 1.3322676295501878e-15,
+      "V-Cz.9_median_cm": 8.881784197001252e-16,
+      "concepcion_azimuth_deg": 0.0,
+      "junin_azimuth_deg": 0.0,
+      "median_map_km3": 5.617728504603292e-14,
+      "puerto_montt_azimuth_deg": 0.0,
+      "q25_map_km3": 1.2878587085651816e-13,
+      "q75_map_km3": 1.9539925233402755e-14
+    },
+    "retained": 958
+  },
+  "sha256": "42dd966a48b6c4cfc948b9168c903f279f802e5b63214a054adc468fe63dc045"
+}
