@@ -173,6 +173,7 @@ def test_agenda_and_manifest_disagreement_fails_closed(repo):
         "docs/research/../a.md",
         "docs/research//a.md",
         "docs/research/.git/work.md",
+        "docs/methods/unlisted.md",
         "docs/research/AGENTS.MD",
         "docs/research/work/a.xlsx",
         "docs/research/*.md",
@@ -188,3 +189,40 @@ def test_disallow_expansion_and_surprise_content(unsafe):
     data = (packet.ROOT / packet.LIST).read_bytes()
     with pytest.raises(ValueError):
         packet.selection(data + unsafe.encode() + b"\n")
+
+
+def test_methods_only_checks_invented_inputs(repo, tmp_path):
+    root, record = repo
+    revision = record()
+    with pytest.raises(ValueError, match="scope"):
+        packet.build(root, revision, methods=True, agenda_only=True)
+    archive = packet.build(root, revision, methods=True)
+    assert archive == packet.build(root, revision, methods=True)
+    with zipfile.ZipFile(io.BytesIO(packet.build(root, revision, agenda_only=True))) as z:
+        guidance = set(z.namelist())
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        manifest = json.loads(z.read("MANIFEST.json"))
+        assert manifest["scope"] == "methods" and manifest["commit"] == revision
+        assert set(z.namelist()) - guidance == packet.METHODS
+        assert not any(p.startswith(("data/", "eruptions/", "results/")) for p in z.namelist())
+        extras = {"START-HERE.txt", "REVISION", "MANIFEST.json"}
+        assert set(z.namelist()) == {x["path"] for x in manifest["files"]} | extras
+        assert not any(p.endswith((".zip", ".npz", ".png")) for p in z.namelist())
+        work = tmp_path / "methods"
+        z.extractall(work)
+    for script, key in [
+        ("report_moments", "7/64"),
+        ("report_selection", "match through 7 sites"),
+        ("wrapped_angular/instrument_audit", "0.870226"),
+    ]:
+        name = "benchmarks/" + script + ".py"
+        assert "python -IS " + name in (work / "START-HERE.txt").read_text()
+        report = subprocess.check_output([sys.executable, "-IS", str(work / name)], cwd=tmp_path, text=True)
+        assert key in report
+    # Removing a required example from the list fails without blocking a plain agenda.
+    names = (root / packet.LIST).read_text()
+    (root / packet.LIST).write_text(names.replace("benchmarks/report_moments.py\n", ""))
+    revision = record()
+    with pytest.raises(ValueError, match="Reconcile"):
+        packet.build(root, revision, methods=True)
+    packet.build(root, revision, agenda_only=True)

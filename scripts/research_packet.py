@@ -38,6 +38,19 @@ CASE_EXAMPLE = frozenset(
         "eruptions/tambora/results/wrapped-angular-covariance/partitions.json",
     }
 )
+# These two theory notes are the only additional documentation paths in the short list.
+METHOD_NOTES = frozenset({"docs/methods/joint-reports.md", "docs/methods/report-selection.md"})
+# Portable checks use no field inputs or fitted survey files. Review each path at the chosen revision.
+METHODS = METHOD_NOTES | {
+    "benchmarks/report_moments.py",
+    "benchmarks/report_selection.py",
+    "benchmarks/wrapped_angular/instrument_audit.py",
+    "comparisons/wrapped-angular-covariance/calibration/instrument/PLAN.md",
+    "comparisons/wrapped-angular-covariance/calibration/instrument/README.md",
+    "comparisons/wrapped-angular-covariance/calibration/instrument/UNCERTAINTY.md",
+    "comparisons/wrapped-angular-covariance/calibration/instrument/resolution.csv",
+    "comparisons/wrapped-angular-covariance/calibration/instrument/units.csv",
+}
 # A small text handover must not grow into a source or results archive.
 MAX_MEMBER = 512 * 1024
 MAX_PACKET = 2 * 1024**2
@@ -79,6 +92,7 @@ def selection(raw):
             and (
                 name in REQUIRED
                 or name in CASE_EXAMPLE
+                or name in METHOD_NOTES
                 or name.startswith(
                     ("docs/research/", "benchmarks/", "comparisons/", "data/audits/", "data/sources/")
                 )
@@ -137,12 +151,18 @@ def agenda_files(root, revision, names):
     return sorted(selected)
 
 
-def build(root, revision, *, agenda_only=False):
+def build(root, revision, *, agenda_only=False, methods=False):
+    checked(not (agenda_only and methods), "Choose one packet scope")
     checked(re.fullmatch("[0-9a-f]{40}", revision), "Specify a full lowercase commit ID")
     checked(git(root, "cat-file", "-t", revision) == b"commit\n", "Need a commit")
     names = selection(content(root, LIST, entries(root, revision, [LIST])[LIST]))
-    if agenda_only:
-        names = agenda_files(root, revision, names)
+    if agenda_only or methods:
+        agenda = agenda_files(root, revision, names)
+        if methods:
+            checked(METHODS <= set(names), "Reconcile short list and portable methods")
+            names = sorted(set(agenda) | METHODS)
+        else:
+            names = agenda
     listing = entries(root, revision, names)
     bodies = {k: content(root, k, listing[k]) for k in sorted(names)}
     receipt = {
@@ -160,6 +180,16 @@ def build(root, revision, *, agenda_only=False):
             "Agenda only. The file list describes the larger optional selection.\n"
             "No case inputs, forecast archives or benchmark programs are included.\n"
             "Use the agenda to choose a question. Obtain missing evidence separately.\n"
+        )
+    if methods:
+        receipt["scope"] = "methods"
+        scope = (
+            "Agenda with synthetic methods. The full list includes other optional files.\n"
+            "No field inputs or raw forecasts are included. Read the research questions first.\n"
+            "To check an artificial example with standard Python, choose one command below.\n"
+            "  python -IS benchmarks/report_moments.py\n"
+            "  python -IS benchmarks/report_selection.py\n"
+            "  python -IS benchmarks/wrapped_angular/instrument_audit.py\n"
         )
     extra = {
         "REVISION": (revision + "\n").encode("ascii"),
@@ -213,7 +243,13 @@ def main():
         "--verify", type=Path, metavar="ZIP", help="Check against --revision or trusted --sha256"
     )
     p.add_argument("--revision", help="Full local commit ID")
-    p.add_argument(
+    scope = p.add_mutually_exclusive_group()
+    scope.add_argument(
+        "--methods",
+        action="store_true",
+        help="With --revision, select the agenda and portable synthetic checks only",
+    )
+    scope.add_argument(
         "--agenda-only",
         action="store_true",
         help="With --revision, use only instructions, agenda, register, readers and credits",
@@ -222,10 +258,10 @@ def main():
     args = p.parse_args()
     if (args.revision is None) == (args.sha256 is None) or (args.build and not args.revision):
         p.error("Build with --revision. Verify with exactly one of --revision and --sha256.")
-    if args.agenda_only and not args.revision:
-        p.error("--agenda-only selects files at a revision. Use --sha256 alone for a known archive.")
+    if (args.agenda_only or args.methods) and not args.revision:
+        p.error("Scope selects files at a revision. Use --sha256 alone for a known archive.")
     if args.revision is not None:
-        body = build(ROOT, args.revision, agenda_only=args.agenda_only)
+        body = build(ROOT, args.revision, agenda_only=args.agenda_only, methods=args.methods)
         print("Commit", args.revision)
         if args.build:
             publish(args.build, body)

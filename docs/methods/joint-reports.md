@@ -110,6 +110,8 @@ Both laws have mean two and variance one. At least a quarter of the mass must li
 - **Spatial asymmetry.** A distal sector and a near-vent transect need not be interchangeable. Even equal pair probabilities do not justify exchangeability. For heterogeneous reporting and known nonuniform geometry use the full joint law or preserve the individual constraints in a larger optimization.
 - **Spatially varying prediction error.** A mathematical witness says nothing about plausible physical correlation length, survey timing or preservation. Compare to joint predictions under a common model with held-out responses removed, explicit local variation and a documented repeated-observation law. Separate the probability of a pattern chosen after inspection from performance on a predeclared prediction.
 
+A [separate exact calculation](report-selection.md) shows how naming the sites can change the ranking of two models. For eight sites a reversal can persist when every six-site distribution agrees. Matching all seven-site distributions prevents it for the stated fixed targets.
+
 ## Reproduce and challenge
 
 ~~~sh
