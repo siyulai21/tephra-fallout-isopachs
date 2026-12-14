@@ -14,6 +14,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 | [Enco and physically possible volumes](work/volume.md) | A prior that reduces impossible volumes can penalize a real broad deposit. How much of the benefit of distant surveys survives a detection limit? |
 | [Prospective tests and transport](work/trials.md) | These fixed experiments can expose overfitting. Prevent leakage, loss of completed runs and substitution of later surveys. |
 | [Chaitén and Calbuco](work/andes.md) | One coastal report tests a severe prediction failure. Contradictory trace conventions or redistributed ash can alter the inferred reach. |
+| [Incomplete sections](work/exposure.md) | A component, an eroded bed and an instrument limit imply different information. Can paired forecasts distinguish the effects of modelling them differently? |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. |
 | [Fuji and other Japanese deposits](work/japan.md) | Source attribution, units and overlapping surveys can change which opening layer is being mapped. |
 | [Salak Orange Tuff](work/salak.md) | The published maps preserve thickness bounds and alternative sources. Check the site tables and the units in the published volume calculation. |
