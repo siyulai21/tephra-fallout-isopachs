@@ -25,6 +25,8 @@ Use this record to challenge decisions. The linked protocol or case contains the
 
 ## Cases that should change how we reason
 
+- In the [Calbuco validation reconstruction](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/compiler/README.md), removing a site from the fit did not remove its influence on assignment. Compare preprocessing and training membership after changing the held-out response. Distinguish this from an ordinary test of whether the fitted model itself uses that row.
+
 - [Pollena component forecasts](../../comparisons/wrapped-angular-covariance/enco-pollena-fractions/README.md) change rank when eight nearby sections receive the weight of one group. Identify which layer was preserved and report both site and spatial-group results. Check this on separate surveys with independent evidence for what was lost before adopting a model of missing fractions.
 - [Mount St Helens 1980](../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md) moved from 180 to 206 observations. The whole-Earth median-map integral fell from about 3.80 to 0.579 km³ when near-vent evidence constrained an unsupported peak. The updated field misses thick axial beds and a distal transect. Keep the stronger evidence even when a prediction worsens. Neither result is an independently established initial volume.
 - [La Palma 2021](../../eruptions/tajogaite-2021/README.md) and [Calbuco 2015](../../eruptions/calbuco-2015/README.md) illustrate the difference between a masked survey estimate and a whole-Earth extrapolation. Check [footprint diagnostics](../../comparisons/survey-extent.md), missing bearings and independently observed limits before preferring either magnitude.

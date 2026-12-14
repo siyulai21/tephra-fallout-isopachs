@@ -1,6 +1,6 @@
 # Which southern Andean observations constrain primary airfall?
 
-Reviewed 2026-12-14 UTC at `299a83ab99d1d683f5c5a2c9a8fa4d753e35ad4a`.
+Reviewed 2026-12-14 UTC at `a2ed98e346a1eb039705421c331b61fe6777b888`.
 
 ## Evidence
 
@@ -13,6 +13,8 @@ The [separate β and forest tests](../../../data/audits/chaiten-2008/supplementa
 The [weather and plume review](../../../data/audits/chaiten-2008/west/transport/README.md) finds 10 close horizontal approaches among 864 modeled paths. Of those, all five launched on 28 May stay at fixed height. In 469 cases the trajectory ends early. Satellite brightness confounds plume and cloud. The [airport record](../../../data/audits/chaiten-2008/west/transport/rain/airport/README.md) preserves some reports despite the published account of gauge failure. Their instrument identity remains unresolved.
 
 For Calbuco, [Table S3](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md) restores four upper and four lower bounds now used at face value. Three ranges have ambiguous signs. Two excluded sites also have explicit upper bounds. The [41.61% increase](../../../data/audits/calbuco-2015/SENSITIVITY.md) from adding those two as exact depths cannot be interpreted as a correction. CAL093 has a tenfold conflict in the original tables. The fitted area leaves a 239° gap.
+
+The [183-site sensitivity](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/README.md) removes questionable preservation and ambiguous signs while keeping two reinstated upper limits. Many reports are later than the main pulses. Compare preservation and signs separately. In a different [204-midpoint experiment](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/compiler/README.md), changing one held-out value alters which stations train the model for 21 of 102 validation sites at the 50% split. There are 22 examples because one site works in both directions. This property of the published preprocessing is not an estimate of bias. Test our own rules against the [independent protocol](https://github.com/siyulai21/tephra-fallout-isopachs/blob/44eba16a042de78f2c9918e0b94dc0ae0d5e2c35/comparisons/wrapped-angular-covariance/fold-independence/PLAN.md).
 
 ## Next test
 
@@ -31,5 +33,7 @@ A trajectory reaching the locality, a dry regional interval and a later ash cove
 ## Recovery
 
 For Calbuco start with `python -IS benchmarks/calbuco_thresholds.py`. Expect the 163 feed rows, 13 signed values or ranges and a separate numeric disagreement at CAL052. The default check reads the historical input, public ZIP and the discrepancy record. For a fresh reading of Table S3 add `--workbooks DIR` pointing at an authorized external copy. See [locations, terms and hashes](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md).
+
+Check [existing case identities and recovery steps](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/REPLAY.md) before refitting. Use `python -IS benchmarks/calbuco_membership.py` from a full checkout to check the separate assignment result on 408 changes. Preserve both sources, uncertainties and selection before comparing forecast errors.
 
 Run `python -m pytest -q tests/test_andes_chaiten_challenge.py tests/test_andes_chaiten_influence.py tests/test_andes_chaiten_lake_result.py`. Check the [intermediate packet](../../../comparisons/wrapped-angular-covariance/chaiten-coast/README.md) and [historical 328-site fit](../../../comparisons/wrapped-angular-covariance/chaiten-west/before/README.md) before using either in a new comparison. Keep the [older computational experiment](../../../comparisons/wrapped-angular-covariance/enco-conditioning/chaiten.md) separate.
