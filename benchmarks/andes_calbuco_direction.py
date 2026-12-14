@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import time
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -237,9 +238,39 @@ def build(folder):
 FROZEN_PARTITION = "9ebfffda23f8a58f632bf825b197dfa0155f759036d85e5e6c29552e3858a13a"
 
 
+def compare_geodesics(header, packet):
+    """Compare only recomputed WGS84 inverse results, never keys or stored data."""
+    differences = []
+
+    def compare(local, stored, keys, label):
+        copy = dict(local)
+        for k in keys:
+            delta = local[k] - stored[k]
+            # Absolute limits in degrees and km. Never wrap a changed endpoint.
+            if not abs(delta) <= 1.e-10:
+                raise ValueError(f"Changed geometry at {label}.{k}: {delta!r}")
+            if delta:
+                differences.append(f"{label}.{k} {delta:+.8g}")
+            copy[k] = stored[k]
+        return copy
+
+    records, expected = header["archive_in_gap"], packet["archive_in_gap"]
+    if [r["id"] for r in records] != [r["id"] for r in expected]:
+        raise ValueError("Changed geometry or station order inside gap")
+    result = compare(header, packet, ("angle_deg", "start_deg", "end_deg"), "gap")
+    result["archive_in_gap"] = [
+        compare(r, t, ("bearing_deg", "distance_km"), r["id"])
+        for r, t in zip(records, expected, strict=True)
+    ]
+    if differences:
+        warnings.warn("Calbuco geodesic roundoff, local minus archived: " + ", ".join(differences),
+                      RuntimeWarning, stacklevel=2)
+    return result
+
+
 def check_header(raw, header, *, archived):
-    # Keep all three files byte-locked. Only the local reconstruction of the
-    # projected outer station radius can round differently (three ulps observed).
+    # Keep all three files byte-locked. Test reconstructed distances and
+    # bearings separately from exact metadata and node membership.
     if archived and sha256(raw).hexdigest() != FROZEN_PARTITION:
         raise ValueError("Changed archived directional receipt")
     packet = json.loads(raw)
@@ -249,8 +280,10 @@ def check_header(raw, header, *, archived):
         if len(local) != 6 or not abs(local[4] - stored[4]) <= 8 * math.ulp(stored[4]):
             raise ValueError("Different outer survey radius")
         header = {**header, "annulus_edges_km": [*local[:4], stored[4], local[5]]}
-    if any(packet[k] != v for k, v in header.items()):
-        raise ValueError("Changed geometry or data edition")
+        header = compare_geodesics(header, packet)
+    for k, v in header.items():
+        if packet[k] != v:
+            raise ValueError(f"Changed geometry or data edition at {k}: {v!r} != {packet[k]!r}")
     return packet
 
 

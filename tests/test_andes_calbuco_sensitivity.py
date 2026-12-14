@@ -126,6 +126,35 @@ def test_partition_radius_only_local_roundoff_is_allowed():
         direction.check_header(raw, local, archived=True)
 
 
+def test_recalculated_bearings_cannot_change_gap_membership_or_metadata():
+    import json
+
+    raw = (direction.OUT / "direction.json").read_bytes()
+    local = json.loads(raw)
+    local["angle_deg"] += 3.e-12
+    local["start_deg"] -= 3.e-12
+    local["archive_in_gap"][1]["distance_km"] += 2.e-12
+    with pytest.warns(RuntimeWarning, match="gap.angle_deg.*distance_km"):
+        assert direction.check_header(raw, local, archived=True) == json.loads(raw)
+    with pytest.raises(ValueError, match="Changed geometry"):
+        direction.check_header(raw, local, archived=False)
+    for key, value in (("end_deg", float("nan")), ("angle_deg", local["angle_deg"] + 1.1e-10),
+                       ("start_id", "other"), ("archive_sha256", "other")):
+        altered = json.loads(raw)
+        altered[key] = value
+        with pytest.raises(ValueError, match="Changed geometry"):
+            direction.check_header(raw, altered, archived=True)
+    for key, value in (("bearing_deg", 0.), ("distance_km", 1.), ("reading", "changed"), ("id", "other")):
+        altered = json.loads(raw)
+        altered["archive_in_gap"][0][key] = value
+        with pytest.raises(ValueError, match="Changed geometry"):
+            direction.check_header(raw, altered, archived=True)
+    altered = json.loads(raw)
+    altered["archive_in_gap"].reverse()
+    with pytest.raises(ValueError, match="station order"):
+        direction.check_header(raw, altered, archived=True)
+
+
 def test_independent_grid_cannot_move_nodes_or_change_sector_masses():
     data = pd.read_csv(direction.OUT / "rings.csv")
     grid = data.iloc[:, :16].copy()
