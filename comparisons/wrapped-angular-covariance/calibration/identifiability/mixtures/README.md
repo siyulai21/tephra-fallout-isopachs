@@ -52,6 +52,8 @@ For each feasible condition, positive mixtures give the inward limits. Signed li
 
 ## Reproduce
 
+**Run each search command in a fresh process.** In the pinned SciPy environment, HiGHS retains its initial worker pool. If an earlier default linear program set up several workers, the explicit single-thread request in the mixture search can return status 4 (`HiGHS Status 0: Not Set`). This happened in [the first combined test run](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/49280925489). Treat it as a failed numerical proposal. It says nothing about the existence of compatible fields. Inspect the recorded status and rerun in a fresh interpreter before comparing solutions. The [test environment](../../../../../tests/conftest.py) starts with a one-worker control so the order of numerical tests cannot introduce this conflict. The archived scripts and tolerances are unchanged.
+
 The [registered calculation](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a31aedbb88b2bc0497cf79e8cadfad9219c115c7) uses the analytical shapes and reference projection from the [candidate source snapshot](../../RUNS.md#model-snapshots). Prepare the environment and variables in those instructions first. Use the current benchmark drivers with that frozen source. The first command below replays the archived certificates. The rest rebuild the analytical inputs, search and plots in scratch.
 
 ~~~sh
