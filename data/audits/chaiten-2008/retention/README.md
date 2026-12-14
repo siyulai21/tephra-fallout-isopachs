@@ -56,3 +56,7 @@ python -m pytest -q tests/test_andes_chaiten_retention.py
 ```
 
 The optional `--figure5` argument checks marker centering against the [original JPEG](../../../sources/chaiten-2008/retention/README.md). Omitting `--exact` during verification checks the stored permutation table by digest and rederives the assignment counts. New evidence that would change the conclusion includes a station-keyed table or field notebook connecting the plots to dated observations. Even with those identities the seven-year interval would still matter.
+
+## Recomputing the checks
+
+The archived diagnostic JSON is pinned by SHA-256, including the hashes of all six comparison tables. The offline replay checks each table byte for byte. The separate reconstruction of unrounded floating statistics allows relative and absolute tolerances of 10⁻¹² to accommodate numerical library differences. Identifiers, counts, decimal strings, membership and digest values must match exactly. The original admissibility tests on each synthetic example still apply. Keep the reference edition unchanged when checking a different numerical stack.

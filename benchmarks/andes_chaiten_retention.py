@@ -8,7 +8,8 @@ from decimal import Decimal
 from functools import lru_cache
 from hashlib import sha256
 from itertools import combinations, permutations, product
-from math import factorial
+from math import factorial, isclose
+import json
 from pathlib import Path
 
 import numpy as np
@@ -372,11 +373,34 @@ def build(jpeg=None, *, exact=False):
     return {**files, "check.json": json_bytes(report)}
 
 
+RECEIPT = "6202e10bf822b13762ae2b623f0e188aef2d854ada0595139e7252aa99904cec"
+
+
+def same_diagnostics(a, b):
+    """Compare unrounded recomputations after authenticating the stored diagnostics."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(same_diagnostics(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(same_diagnostics(x, y) for x, y in zip(a, b))
+    if isinstance(a, float):
+        return np.isfinite(a) and isclose(a, b, rel_tol=1e-12, abs_tol=1e-12)
+    return a == b
+
+
+def verified_diagnostics(original, recovered):
+    return (sha256(original).hexdigest() == RECEIPT and
+            same_diagnostics(json.loads(original), json.loads(recovered)))
+
+
 def run(verify=True, jpeg=None, *, exact=False):
     for key, value in build(jpeg, exact=exact or not verify).items():
         path = OUT / key
         if verify:
-            if path.read_bytes() != value:
+            stored = path.read_bytes()
+            same = verified_diagnostics(stored, value) if key == "check.json" else stored == value
+            if not same:
                 raise ValueError(f"Changed ash retention test at {key}")
         else:
             path.write_bytes(value)

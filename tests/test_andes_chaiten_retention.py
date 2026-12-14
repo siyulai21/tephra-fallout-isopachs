@@ -66,3 +66,17 @@ def test_each_published_rank_example_independently():
             rho = spearmanr(positions[:, i], ash).statistic
             assert abs(rho-float(printed[i]["rho"])) < .005
             assert rho == pytest.approx(float(r[name+"_rho"]), abs=5.e-9)
+
+
+def test_replay_protects_the_edition_and_preserves_discrete_tests():
+    original = (retention.OUT / "check.json").read_bytes()
+    data = json.loads(original)
+    summary = data["station_checks"][0]
+    summary["age_2008"]["rho"] += 1e-14
+    assert retention.verified_diagnostics(original, json.dumps(data).encode())
+    assert not retention.verified_diagnostics(original + b" ", original)
+    summary["age_2008"]["rho"] += 1e-9
+    assert not retention.verified_diagnostics(original, json.dumps(data).encode())
+    assert not retention.same_diagnostics({"n": 1}, {"n": True})
+    assert not retention.same_diagnostics({"foo": "1"}, {"foo": "2"})
+    assert not retention.same_diagnostics([1.0], [float("nan")])

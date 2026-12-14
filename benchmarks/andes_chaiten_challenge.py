@@ -333,6 +333,15 @@ def close_rows(recovered, target):
             raise ValueError(f"Changed non-numeric output {column}")
 
 
+def check_positions(xy, rows):
+    """Check the sampling lattice in its native km. Inverse LAEA varies across PROJ releases."""
+    forward = make_laea_transform(*VENT)[0]
+    projected = np.column_stack(forward.transform(rows.longitude.values, rows.latitude.values, errcheck=True))
+    error_m = 1_000 * np.linalg.norm(projected - xy, axis=1)
+    if projected.shape != xy.shape or not np.all(error_m <= 1e-6):
+        raise ValueError("A geographic coordinate moved off the projected sampling grid")
+
+
 def verify(directory):
     """Verify provenance, saved mark structure and all tabulated marginal comparisons offline."""
     west.run()
@@ -366,7 +375,9 @@ def verify(directory):
         if (not np.isfinite(x).all() or (x[:, :3] <= 0).any() or (np.diff(x[:, :3]) <= 0).any()
                 or (x[:, 3:] < 0).any() or (x[:, 3:] > 1).any() or (np.diff(x[:, 3:]) > 0).any()):
             raise ValueError("Invalid marginal predictions")
-    close_rows(frame(grid, scores), rows)
+    check_positions(grid.xy, rows)
+    coordinates = ["longitude", "latitude"]
+    close_rows(frame(grid, scores).drop(columns=coordinates), rows.drop(columns=coordinates))
     close_rows(rows.loc[rows.site != "", named.columns], named)
     close_rows(pd.DataFrame(list(summaries(grid, rows))), pd.read_csv(directory / "regional.csv"))
     blocks = pd.read_csv(directory / "block-points.csv.gz",

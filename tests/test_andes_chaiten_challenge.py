@@ -96,3 +96,14 @@ def test_inventory_and_identity_guard(tmp_path):
         "".join(f"{testbed.west.digest(tmp_path / f)}  {f}\n" for f in testbed.ARTIFACTS))
     with pytest.raises(ValueError, match="signed-packet"):
         testbed.verify(tmp_path)
+
+
+def test_native_grid_rejects_microscopic_coordinate_changes():
+    import gzip
+    with gzip.open(testbed.OUT / "nodes.csv.gz", "rt") as stream:
+        rows = pd.read_csv(stream)
+    grid = testbed.sampling_grid()
+    testbed.check_positions(grid.xy, rows)
+    rows.loc[0, "latitude"] += 1e-9  # about 0.11 mm
+    with pytest.raises(ValueError, match="sampling grid"):
+        testbed.check_positions(grid.xy, rows)
