@@ -13,6 +13,7 @@ from statistics import fmean
 import numpy as np
 from scipy.sparse.csgraph import connected_components
 
+from benchmarks import st_vincent_weights as weights
 from benchmarks.st_vincent_geographic_sources import OUT, SOURCE_HASH, path, verify
 from benchmarks.wrapped_angular import idw_control as idw
 from src.empirical_isopach.core.observations import read_observations
@@ -166,7 +167,7 @@ def scenario_flags(unit, number):
                     if scope in ("both", unit) and number in samples)
 
 
-def diagnose(unit, case):
+def diagnose(unit, case, neighbours):
     sites, skipped = idw.parse_sites(path(unit).read_bytes())
     if skipped or any(r.kind != "measured" for r in sites.values()):
         raise ValueError("This study assumes exclusively measured point targets")
@@ -189,13 +190,15 @@ def diagnose(unit, case):
         angles = [az[k] for k in train]
         station_ids = {sample_num(sites[k]) for k in train}
         rows = []
-        controls = idw.support_rows([sites[k] for k in train], [sites[k] for k in targets], origin, forward)
+        training = [sites[k] for k in train]
+        controls = idw.support_rows(training, [sites[k] for k in targets], origin, forward)
         for record, local in zip(slot.get("forecasts", []), controls, strict=True):
             key, log_score, cdf, primary, bed = record
             if (design, key) in seen:
                 raise ValueError("Repeated prediction within a design")
             seen.add((design, key))
             s = sites[key]
+            local = weights.replay(s, training, local, neighbours.pop((design, fold, s.code)))
             number = sample_num(s)
             cluster = components[key]
             members = set(map(int, cluster["component_members"].split("|")))
@@ -412,12 +415,15 @@ def original_geometry(path, payload):
 
 def build(principal=None):
     cases = verify(principal)
+    neighbours = weights.load()
     rows, slots, attempts = [], [], {}
     for unit, case in cases.items():
-        observations, folds, trials = diagnose(unit, case)
+        observations, folds, trials = diagnose(unit, case, neighbours)
         rows.extend(observations)
         slots.extend(folds)
         attempts[unit] = trials
+    if neighbours:
+        raise ValueError("Unused interpolation neighbourhoods")
     balanced, grouped, omissions = pack(rows, cases)
     results = {
         "predictions.csv": encode(rows), "folds.csv": encode(slots),

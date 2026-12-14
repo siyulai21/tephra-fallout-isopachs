@@ -19,6 +19,34 @@ def read(name):
         return list(csv.DictReader(f))
 
 
+def test_neighbourhood_rejects_moved_or_substituted_stations():
+    from benchmarks import st_vincent_weights as weights
+
+    cases = source.verify()
+    unit = "U1"
+    slot = next(s for s in cases[unit]["slots"] if s["design"] == "geographic" and s["fold"] == 0)
+    sites, _ = weights.idw.parse_sites(source.path(unit).read_bytes())
+    target = sites[slot["forecasts"][0][0]]
+    train = [sites[i] for i in slot["train"]]
+    saved = weights.load()["geographic", 0, target.code]
+    entry = {k: saved[k] for k in weights.KEYS}
+    entry.update(neighbours=len(saved["metres"]), zero_distance=False)
+    entry["effective_k"] += 1e-11
+    assert weights.replay(target, train, entry, saved)["effective_k"] == saved["effective_k"]
+    bad = dict(saved["metres"])
+    key = next(iter(bad))
+    bad[key] += .00001
+    with pytest.raises(ValueError, match="micrometre"):
+        weights.replay(target, train, entry, dict(saved, metres=bad))
+    bad["other"] = bad.pop(key)
+    with pytest.raises(ValueError, match="identities"):
+        weights.replay(target, train, entry, dict(saved, metres=bad))
+    with pytest.raises(ValueError, match="calculation"):
+        weights.replay(target, train, entry, dict(saved, geometric_cm=2*saved["geometric_cm"]))
+    with pytest.raises(ValueError, match="control"):
+        weights.replay(target, train, dict(entry, arithmetic_cm=entry["arithmetic_cm"]+.01), saved)
+
+
 def test_source_and_replay():
     geo.run()
     catalog = source.verify()
