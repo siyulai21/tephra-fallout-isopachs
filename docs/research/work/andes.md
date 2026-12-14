@@ -1,6 +1,6 @@
 # Which southern Andean observations constrain primary airfall?
 
-Reviewed 2026-12-14 UTC at `a2ed98e346a1eb039705421c331b61fe6777b888`.
+Reviewed 2026-12-14 UTC at `2189d884581122fb7f805733bd50eb0463ada52a`.
 
 ## Evidence
 
@@ -18,9 +18,11 @@ The [183-site sensitivity](../../../comparisons/wrapped-angular-covariance/calib
 
 ## Next test
 
-Compare the six Calbuco qualifier treatments before applying any preservation exclusions.
+Test whether the model can account for the opposed Calbuco limits when those reports are withheld.
 
-Use the [fixed plan](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/PLAN.md). Reconstruct the 163 stations and verify the 205-site control. Test the lower-bound likelihood and the public convention at matched sites. If another session has that work under review, check the dated Chaitén regional rain comparisons against stations before inferring local preservation.
+The [six verified fits](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) show a −1.16% shift in the integral of the median map after restoring eight bounds. At seven sites the central half of the smooth distribution is entirely on the wrong side of the threshold. This does not show how often such a field could give the reported observations. Separate the smooth field, local variation, independent errors and sampling history.
+
+Follow the [paired comparison](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/pair/PLAN.md) before attributing the legacy 41.61% response to either station. For a separate predictive check, freeze the locations and prior geometry. Remove the opposed reports together, then ask about the chance of the recorded inequalities, jointly and separately, under the observation law. Quantify approximation and rare-event uncertainty. Compare against an explicitly location-blind noise control. Report previous exposure and the two observation dates. A negative result here is a sensitivity finding. If this is under review, check Chaitén regional rain comparisons against stations before inferring local preservation.
 
 Reconcile flight dates and observations in reports 18–19. Compare the [transport hypothesis](../../../data/audits/chaiten-2008/west/transport/PLAN.md) with independent evidence for occurrence, timing and subsequent removal. Recheck the [rain gauges](../../../data/audits/chaiten-2008/west/transport/rain/GAUGES.md) against [Pierson et al. (2013)](https://doi.org/10.1007/s00445-013-0723-4), Table 1 and Fig. 3, including the contrary 0.3 mm at Huinay on 30 May. Test daily cutoff, missing coverage, instrument identity and distance to the settlement. Check for intervening results before repeating these tests.
 
@@ -34,6 +36,6 @@ A trajectory reaching the locality, a dry regional interval and a later ash cove
 
 For Calbuco start with `python -IS benchmarks/calbuco_thresholds.py`. Expect the 163 feed rows, 13 signed values or ranges and a separate numeric disagreement at CAL052. The default check reads the historical input, public ZIP and the discrepancy record. For a fresh reading of Table S3 add `--workbooks DIR` pointing at an authorized external copy. See [locations, terms and hashes](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md).
 
-Check [existing case identities and recovery steps](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/REPLAY.md) before refitting. Use `python -IS benchmarks/calbuco_membership.py` from a full checkout to check the separate assignment result on 408 changes. Preserve both sources, uncertainties and selection before comparing forecast errors.
+Run `python -IS benchmarks/calbuco_signed_results.py --tables-only` for the six released records, including in a short handover. Check [existing case identities and recovery steps](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/REPLAY.md) before refitting. Use `python -IS benchmarks/calbuco_membership.py` from a full checkout to check the separate assignment result on 408 changes. Preserve both sources, uncertainties and selection before comparing forecast errors.
 
 Run `python -m pytest -q tests/test_andes_chaiten_challenge.py tests/test_andes_chaiten_influence.py tests/test_andes_chaiten_lake_result.py`. Check the [intermediate packet](../../../comparisons/wrapped-angular-covariance/chaiten-coast/README.md) and [historical 328-site fit](../../../comparisons/wrapped-angular-covariance/chaiten-west/before/README.md) before using either in a new comparison. Keep the [older computational experiment](../../../comparisons/wrapped-angular-covariance/enco-conditioning/chaiten.md) separate.

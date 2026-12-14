@@ -387,11 +387,15 @@ def reproduce():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-new", type=Path, help="Write a new directory outside the released results")
-    target = parser.parse_args().write_new
+    parser.add_argument("--tables-only", action="store_true", help="Check only the numbers in a short handover")
+    args = parser.parse_args()
+    target = args.write_new
     results = reproduce()
     if target is not None:
         target.mkdir(parents=True, exist_ok=False)
     for name, content in results.items():
+        if args.tables_only and not name.endswith(".csv"):
+            continue
         if target is None:
             require((STUDY / name).read_bytes() == content, "Changed summary " + name)
         else:
@@ -399,7 +403,7 @@ def main():
         if name.endswith(".csv"):
             print(name, content.count(b"\n") - 1, "rows")
         else:
-            print(name, "verified")
+            print(name, "verified" if target is None else "written")
     print(results["contrasts.csv"].decode().strip())
 
 
