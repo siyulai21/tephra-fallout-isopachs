@@ -1,6 +1,6 @@
 # Do revised transport laws generalize to new fields and survey gaps?
 
-Reviewed 2026-12-14 UTC at `3dfbd1bd744440b3208fd7c26dc38f08c62b968f`.
+Reviewed 2026-12-14 UTC at `1ad87f76423b9281cb0d7a802a2ed783f52d56f0`.
 
 ## Evidence
 
@@ -16,18 +16,22 @@ The [known-volume release](../../../comparisons/wrapped-angular-covariance/calib
 
 The [one-metre instrument saturation study](../../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) is complete. The reporting comparison was designed after seeing the original trial and before twelve new event fits. Every absolute log volume error fell against treating 100 cm as exact. Mean error fell from 0.769 to 0.189. All 36 fits passed. Comparing two regions after seeing results revealed that a 1.03% total error could hide 87.02% combined regional error. A lower-bound reading still leaves the distal field weakly identified. [Simulation uncertainty](../../../comparisons/wrapped-angular-covariance/calibration/instrument/UNCERTAINTY.md) is a separate retrospective check.
 
+The [spatial check](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/README.md) repeated all 36 fits, checked all earlier probe classifications and evaluated 16 shifted grids. At 1 cm the average overlap fell in every shift and every pair of shifts, yet seven of twelve cases took both signs across the pairs. At 32 cm the average rose in every shift. The same eleven cases improved throughout. Using 8,192 points gives average changes of −0.01669 and +0.08514. The [numerical record](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/REPLAY.md) distinguishes classifications from probabilities. A compact mask archive is sufficient to reproduce nominal scores.
+
 ## Next test
 
-Do the opposite changes at 1 and 32 cm survive a change of integration grid?
+Which conclusions depend on the way false alarms, missed areas and the twelve cases are weighted?
 
-Check for the [spatial study](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/PLAN.md) and any active calculation. The original 1 cm mean dropped by 0.0199 with five individual reversals between grids. At 32 cm it rose by 0.0807 with none. Verify each of 36 fits against the old forecasts before new predictions. Preserve a single control on the original point fit. Require paired shifts and numerical sensitivity at both resolutions. If fitting is out of reach, independently challenge the effects of weighting and missing distal volume. Separately verify any available historical transport packets against their own fixed roster.
+The [grid study](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/PLAN.md) is complete. The two levels do not measure the same hazard. Keep the signed result fixed. Look for a retrospective analysis before starting one. At each level compare absolute missed and excess km², the mean of overlap ratios and the ratio of summed areas. Check individual shifts and cases against the overall averages. The four deposit shapes share three survey layouts. Test how changes in case weights and the relative costs of false alarms and misses can affect a conclusion. Interpret any change as a sensitivity to the choice of question. If already covered, investigate whether a sparse angular sector or a secondary lobe explains a failure. Use the study's spatial cells and explicit alternative hypotheses. Separately verify any available historical transport packets against their own fixed roster.
 
 ## Decision
 
-Require a strict change in the expected direction at both resolutions for each level, after accounting for numerical ambiguity. Distinguish agreement of means from agreement in every shift pair. These are development cases. A resolution check cannot validate natural reporting laws or rank transport models. For new challenges protect unseen inputs until registration. Keep requested modes, effective continuations, warnings, matched denominators and unresolved comparisons.
+Keep every original shift and match cases before contrasting. Distinguish agreement of means from agreement over all cases or shift pairs. A resolution check cannot validate natural reporting laws or rank transport models. An advantage in the mean of ratios need not minimize missed area. Avoid choosing the losses after seeing a favoured outcome. For new challenges protect unseen inputs until registration. Keep requested modes, effective continuations, warnings, matched denominators and unresolved comparisons.
 
 ## Recovery
 
-The agenda alone gives the arithmetic and decision. In the methods or expanded selection, `python -IS benchmarks/wrapped_angular/instrument_audit.py` reads two tables. In the full repository, [replay the study](../../../comparisons/wrapped-angular-covariance/calibration/instrument/RECOVERY.md#verify-the-published-comparison) with `python -m benchmarks.wrapped_angular.calibration_instrument_scores --verify`. Expect 36, 24, 52, 72 and 36 rows. The supplemental archive holds a duplicate control and 12 new fits. The original 252-fit experiment is a separate release.
+The agenda alone gives the conclusions and the main arithmetic. In the methods or expanded selection, `python -IS benchmarks/wrapped_angular/instrument_audit.py` reads two tables. In the full repository, [replay the study](../../../comparisons/wrapped-angular-covariance/calibration/instrument/RECOVERY.md#verify-the-published-comparison) with `python -m benchmarks.wrapped_angular.calibration_instrument_scores --verify`. Expect 36, 24, 52, 72 and 36 rows. The supplemental archive holds a duplicate control and 12 new fits. The original 252-fit experiment is a separate release.
+
+With the full source tree run `python -IS benchmarks/wrapped_angular/ordinal_audit.py`. The [short numerical route](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/REPLAY.md#a-short-independent-check) needs just that script, the artificial ZIP and four tables. Expect 1,728 shift and 864 pair contrasts. The earlier study, two-table audit and methods packet alone cannot reproduce this comparison. Use the [second reader](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/REPLAY.md#replay-from-a-clean-checkout) for 2,592 individual scores and spatial partitions. Regenerating all probabilities is a separate, expensive reproducibility exercise.
 
 Replay from the [published archive](../../../comparisons/wrapped-angular-covariance/calibration/synthetic/REPLAY.md). The original working folders and any private backups are unnecessary. To regenerate a trial for an explicit reproducibility check only, use current drivers with model files at `8d94fc059fb97d7c1b5330801848731edc29dcab`, never a later model substituted for the same experiment. For genuinely new protected work, wait for all registered checks before accessing outcomes, and follow the [continuity guide](../CONTINUITY.md).

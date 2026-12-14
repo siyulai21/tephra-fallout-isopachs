@@ -233,6 +233,19 @@ EXAMPLES = (
     ),
     (
         "Synthetic",
+        "trials",
+        "Which footprint changes persist across pairs of grids?",
+        "wrapped_angular/ordinal_audit.py",
+        (
+            _INSTRUMENT + "lattice/ordinal.zip",
+            _INSTRUMENT + "lattice/tables/shift_changes.csv.gz",
+            _INSTRUMENT + "lattice/tables/pair_changes.csv",
+            _INSTRUMENT + "lattice/tables/sensitivity.csv",
+            _INSTRUMENT + "lattice/tables/persistence.csv",
+        ),
+    ),
+    (
+        "Synthetic",
         "extent",
         "Does perfect contour overlap identify the better map?",
         "contour_error.py",
