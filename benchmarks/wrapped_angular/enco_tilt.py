@@ -20,7 +20,7 @@ from src.empirical_isopach.models.wrapped_angular.geometry import (
     NOISES, SCALES, SHAPES, Continuation, basis, local_kernel, transported_mean,
 )
 from src.empirical_isopach.models.wrapped_angular.regional import ARCHIVES, GEOMETRIES
-from .enco_censored import CANDIDATES, CASES, CONTROLS, RADII, event_box, shared_positions
+from .enco_censored import CANDIDATES, CASES, CONTROLS, RADII, event_box, interior_width, shared_positions
 from .enco_tail import archived, cases
 from .sector_probability import ANGLE_INDEX, Sector, mean_basis, mean_transport_floor
 
@@ -126,9 +126,7 @@ def tilted_box(mu, chol, lo, hi):
     distance = np.abs(mu-np.clip(mu, lo, hi))
     width = np.minimum(hi-lo, np.sqrt(12.)*tau/(1.+distance/tau))
     centre = np.clip(mu, lo+width*.5, hi-width*.5)
-    width = np.minimum(width, 2.*np.minimum(centre-lo, hi-centre))
-    if not ((centre-.5*width >= lo) & (centre+.5*width <= hi) & (width > 0.)).all():
-        raise ArithmeticError("Tilted box collapsed or escaped the interval")
+    width = interior_width(centre, width, lo, hi)
     z = (centre-mu) @ inverse.T
     logprob = np.sum(np.log(width/(np.sqrt(2.*np.pi)*np.diag(chol))), axis=-1)
     logprob -= .5*np.sum(z**2, axis=-1)+(width**2) @ precision/24.
