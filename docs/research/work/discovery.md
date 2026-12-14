@@ -1,6 +1,6 @@
 # Where can a new survey challenge the current evidence base?
 
-Reviewed 2026-12-14 UTC at `213cefa5f1558daf8d22789a8350749520d1c097`.
+Reviewed 2026-12-14 UTC at `1f556dd8a558bb99d3c3dc19f8ed3ac86a24fc33`.
 
 > The Cotopaxi appendix labels largest lithics. It cannot assign thicknesses by table order. If the field key is missing, look for an independent Alaska log or recheck sample identities with the relevant controls.
 
