@@ -1,0 +1,47 @@
+# Anchor Point and Half Cone · prospective checks after discovery
+
+**14 December 2026 UTC. Stage of registration.** A lead was identified in the released data. This plan fixes the subsequent comparisons before detailed attribution searches or calculation of distances to the other source volcanoes. Treat the discovery and the proposed checks as exploratory. The decision concerns whether to flag a **candidate mixed deposit** for follow-up. No result of this screen authorizes a phase-specific observation, reinterpretation of a reported zero, source substitution or volume estimate.
+
+## What was already known
+
+Browne, Neal and Bacon (2022), [DGGS PR126](https://doi.org/10.14509/30839), pp. 23–24, 40–43, report compositionally mixed ash at Mother Goose Lake and Brooks River, and cite a 2021 oral communication from K. Wallace suggesting both glass types may occur in Cook Inlet. This prompted the search. Wallace coauthored [DGGS RDF 2023-25](https://doi.org/10.14509/31090), here RDF, with Loewen, Coombs and Mulliken. That oral report may concern these same measurements. Its agreement would provide historical context only.
+
+At Anchor Point, Alaska (`17KWLCI025`, 59.74043° N, 151.75332° W NAD83), RDF Layers records a reddish gray-brown fine ash MM (`25-6`, defining thickness 4.5 cm, description 3–4.5 without units there) beneath a dated peat and above another dated peat. LL (`25-8`) is another possible horizon between the dates. The intervening peat at `25-7` has no identified date here. The upper and lower measured peats have uncalibrated ages of 240 ± 20 and 850 ± 20 radiocarbon years BP. They do not date deposition directly. The field descriptions, relative order, age window and unusual thickness attracted attention **before** looking at glass compositions.
+
+The initial screen then examined MM, LL, NN and OO against PR126 Appendix G. On a nine-oxide closure, MM `AT-4266a` (19 points) has approximate median SiO₂ 58.73 and K₂O 1.66 wt%, `AT-4266b` (5) 67.25 and 2.70. Site 1 Brown samples cluster near 58 and 1.6, site 2 Pink near 69 and 2.8. Site 2 **Brown** overlaps Pink. The three neighboring units include more silicic glass. The mixed glass in PR126, incomplete coverage of compositions, field units, sample counts and presence of trace data for MM group a alone are known. No distances to alternative sources, trace analyses of linkage, independent claims for MM or quantitative neighborhood rankings entered this plan.
+
+## Questions and alternatives
+
+1. Can this horizon correspond in age and depositional setting to the approximately 400 BP Half Cone eruption? Preserve separate uncalibrated, calibrated and limiting ages, the conditions of the peat and disturbed surface, and uncertainties in the chemical subdivisions. Check the signed descriptions against the field and analysis keys, including depth order. Avoid interpolating an exact age from peat depth. Evaluate published revisions and alternative layer designations without changing the primary target.
+2. Compare MM with LL and with NN and OO above, KK and the remaining Anchor Point beds below. Evaluate **all** analyzed Anchor Point samples. Keep a and b within their horizon without assuming distinct depositional pulses. Regard repeated grains, spots or bulk subsamples as shared evidence. Verify what these suffixes represent.
+3. Test primary Half Cone fallout against alternatives including other Aniakchak eruptions, the seven named Cook Inlet source groups in RDF Samples, a single different eruption with heterogeneous glass, multiple deposits represented in one specimen, contamination and material reworked from older tephra. Check geological sources beyond the two data files separately. A source absent from the chemical screen remains possible.
+4. Evaluate the supposedly diagnostic high-silica and low-silica populations separately. The order of the lettered analyses cannot demonstrate depositional order. A high-silica match alone cannot identify Pink.
+
+## Fixed chemical comparisons
+
+Use the archived data below, documenting any missing, nonnumeric, duplicate or ineligible keys. Define reference groups from RDF Samples `Source=Proximal` by `Volcano`, with `at_num` as the comparison specimen, preserving laboratory suffixes. Treat distal Anchor Point groups similarly and recover their layer name from Samples. PR126 G groups use trimmed sample IDs and published phase. Half Cone candidates comprise the designated **Pink** and **Brown** proximal groups only. Keep pre-400 BP separate as an alternative. Sites 32, Brooks Camp and the Riehle C analyses are positive comparisons for the mixed profile, excluded from source training. Their original attribution and common analyses limit independence. Analyze Riehle C as one published collection and retain its divisions. Never count a reproduced chemical analysis twice.
+
+* Start by reproducing the initial closure of SiO₂, TiO₂, Al₂O₃, FeO as reported FeOT, MnO, MgO, CaO, Na₂O, K₂O to 100 wt%. Retain raw totals and method information. Report the two studies' acquisition, standards and normalization differences to the extent documented. Exclude any nonpositive or unavailable required value from log-ratio comparisons using that set and report the effects. Do not substitute detection limits.
+* Primary distance uses the **seven** major oxides remaining after removing Na₂O and MnO to reduce the effects of alkali migration and small values. For each spot take natural logarithms and subtract the mean over selected oxides. Summarize each specimen by its componentwise medians in these centered log ratios and recenter the median. If an explicit grain key identifies repeats within a specimen, first aggregate repeated spots on that key by the same rule. Distances are Euclidean norms between centered summaries. No estimated component scaling. No cutoffs fitted to candidate values.
+* For each distal specimen report the nearest specimen of each source by this distance. For a multi-specimen horizon score each source by the **largest** of its nearest distances to the horizon's specimens. This requires a single source to cover all reported groups. Also show the alternative of freely choosing the nearest source for each group, the best single specimen for the entire horizon, and a pooled horizon analysis ignoring suffixes. Include sample and spot counts, identify provenance conflicts and allow a comparison to fail for insufficient data.
+* Check distances under all nine oxides, each one-oxide deletion from the seven, and a restriction to original analytical totals of 95–105 wt% where available. Recheck the effect of omitting a disputed phase label and each Half Cone reference locality separately. Summarize point-level support within each subgroup. Evaluate the distribution of reference distances under leave-one-station-out where enough reference stations exist. Reference diversity, dependence and interlaboratory uncertainty preclude interpreting a nearest distance as a classification probability.
+* For a distinct measurement check use RDF Laser with the shared **Y, Zr, Nb, Hf, Th, La, Ce and Yb** on a positive common basis and the same distance. Compare the MM chemistry with *other RDF sources and horizons*. PR126 G has no matched trace-element set. Report absent comparison groups. Trace similarity can expose a competing source but cannot authenticate Half Cone from the absence of a close match.
+
+## Adverse outcomes
+
+Report all results. Treat the attribution as weakened if another single represented source fits MM at least as closely, source preference switches when one oxide or one reference is removed, an incompatible older horizon has an equal or closer Half Cone distance, a single mixed specimen lacks evidence for primary fallout, the apparent pair can arise from analytical sorting, or independent age, trace, sedimentary or locality evidence conflicts. Distinguish adverse evidence from a missing test. Report the best rival and what direct analysis would resolve it. Retain a field location and the original thickness description for follow-up even if the geochemical hypothesis fails.
+
+The competing-source paper and archive search, sample joins, numerical comparisons and interpretation follow this registration. Label additional calculations as later exploratory work. The first-pass comparison cannot serve as a blind validation trial.
+
+## Fixed external inputs
+
+These are public DGGS releases. All further selections, numerical transformations and interpretations are this project's responsibility. The State of Alaska has given no endorsement of the changes.
+
+| Original | SHA-256 |
+| --- | --- |
+| [RDF PDF](https://dggs.alaska.gov/webpubs/dggs/rdf/text/rdf2023_025.pdf) | `6a1b2801dd3598b785f171ca0be6078013660f9862e5064de7439f60d72d892a` |
+| [RDF ZIP](https://dggs.alaska.gov/webpubs/data/rdf2023_025_tephra-samples-cook-inlet-volcanoes.zip) | `f896ab5fbab249db4fe7c4eb2e035096127596868dd2dfe4f1c39e01601624e1` |
+| [PR126 PDF](https://dggs.alaska.gov/webpubs/dggs/pr/text/pr126.pdf) | `7c0ead25dba0c88342e3e28f4ad8d778e579ae8d6d6873727806648783d2aa86` |
+| [PR126 A](https://dggs.alaska.gov/webpubs/data/pr126_Appendix-A.zip) | `1ad4d73839b4381647d375348918567b389028dde8c062096e612c8a5047cbb1` |
+| [PR126 B](https://dggs.alaska.gov/webpubs/data/pr126_Appendix-B.zip) | `c277517f539bc5357bdc253e46b911ca93aadae599961619c9ebc714e87bbefd` |
+| [PR126 G](https://dggs.alaska.gov/webpubs/data/pr126_Appendix-G.zip) | `47c09d54aefc3fd568caabf94f4a640d666f4fb43aac0062a00556e640d50f80` |
