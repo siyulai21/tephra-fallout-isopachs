@@ -25,7 +25,7 @@ If access stops at the export, report the revision and checks that were possible
 
 ## When a control is filed elsewhere
 
-A focused `--topic NAME --plans` includes the topic's own registrations followed by **direct citations of registered editions from other topics**. An unfiltered list or search reports each design once in its original topic. Keep one registration per path and revision. Use the exact GitHub blob URL printed by the reader in a normal Markdown link in each affected handover. A section fragment is fine. The reader recognizes that literal link without contacting GitHub. A different revision, a folder, a relative path or a mention of the title will not attach the record. It does not traverse related designs recursively.
+A focused `--topic NAME --plans` includes the topic's own registrations followed by **direct citations of registered editions from other topics**. An unfiltered list or search reports each design once in its original topic. Keep one registration per path and revision. Use the exact GitHub blob URL printed by the reader in a normal Markdown link in each affected handover. A section fragment, angle brackets around the destination and an optional Markdown title are fine. Use inline links. The reader recognizes that literal target without contacting GitHub. Keep reference definitions, shortened URLs and HTML links out of the dependency list. Check the focused list after editing a handover. A different revision, a folder, a relative path or a mention of the title will not attach the record. It does not traverse related designs recursively.
 
 State what transfers and what stays separate. For example,
 

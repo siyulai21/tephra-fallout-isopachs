@@ -454,3 +454,15 @@ def test_explicit_amendment_is_visible_only_at_the_registered_edition(tmp_path):
     assert all_topics.count(plan.next_check) == 1
     # The handover and directly cited protocols are metadata, never implicit commands.
     assert not (tmp_path / "results").exists()
+
+
+def test_inline_title_does_not_remove_an_evidence_check(tmp_path):
+    path = make_example(tmp_path)
+    s = path.read_text().replace("[Ledger](../../../ledger/)", '[Ledger](<../../../ledger/> "Version 1")')
+    path.write_text(s.replace("[source](https://example.org/)", "[source]( https://example.org/ 'Paper' )"))
+    (topic,) = agenda(tmp_path)
+    assert topic.evidence == ("ledger",) and topic.external == 1
+    path.write_text(path.read_text().replace("ledger/", "lost/"))
+    with pytest.raises(ValueError, match="missing evidence"):
+        agenda(tmp_path)
+    assert agenda(tmp_path, partial=True)[0].missing == ("lost",)

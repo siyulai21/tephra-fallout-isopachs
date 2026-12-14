@@ -332,3 +332,42 @@ def test_recovery_requires_consistent_commit_path_and_digest(tmp_path):
     with pytest.raises(ValueError, match="not a regular design"):
         designs.save(tmp_path, dest, [wrong])
     assert not dest.exists()
+
+
+@pytest.mark.parametrize(
+    "pattern",
+    [
+        '(URL "Budget correction")',
+        "(URL#proof 'Read the proof')",
+        '( <URL#entry>  "Check the missing (older) plan" )',
+        "(\n URL\n (Scope)\n)",
+        "(<URL>)",
+        r'(URL "Check the \"stopped\" test")',
+    ],
+)
+def test_titles_cannot_hide_a_required_amendment(tmp_path, pattern):
+    from scripts import research_designs as designs
+
+    base, design = setup(tmp_path)
+    path = tmp_path / "docs/research"
+    (path / "README.md").write_text("[Example](work/test.md) [Other](work/other.md)\n")
+    link = f"https://github.com/siyulai21/tephra-fallout-isopachs/blob/{design}/{DOC}"
+    other = (path / "work/test.md").read_text() + "\n[Correction]" + pattern.replace("URL", link)
+    (path / "work/other.md").write_text(other + "\n")
+    # Having the design for the selected topic must not mask the absence of its amendment.
+    own = "data/audits/example/LOCAL.md"
+    with (path / "study-register.csv").open("a", newline="") as stream:
+        csv.writer(stream).writerow(["other", "Local", base, own, sha256(BODY).hexdigest(), "Check."])
+    copy = tmp_path / "copies"
+    plans = designs.selected(tmp_path, "other")
+    assert {p.revision for p in plans} == {base, design}
+    history = recover(tmp_path, branch(base), topic="other")
+    assert any(review["revision"] == design and not review["verified"] for review in history["entries"])
+    (copy / base / own).parent.mkdir(parents=True)
+    (copy / base / own).write_bytes(BODY)
+    with pytest.raises(ValueError, match="Missing regular file"):
+        designs.verify(copy, plans)
+    item = copy / design / DOC
+    item.parent.mkdir(parents=True, exist_ok=True)
+    item.write_bytes(BODY)
+    assert designs.verify(copy, plans) == 2 * len(BODY)
