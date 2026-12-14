@@ -1,6 +1,6 @@
 # Which southern Andean observations constrain primary airfall?
 
-Reviewed 2026-12-14 UTC at `213cefa5f1558daf8d22789a8350749520d1c097`.
+Reviewed 2026-12-14 UTC at `702e398e265a5748898009f3b3743ba6684a215d`.
 
 ## Evidence
 
@@ -11,6 +11,8 @@ The 328-site field predicts a median bed about 238 times smaller than the estima
 The [separate β and forest tests](../../../data/audits/chaiten-2008/supplementary/SENSITIVITY.md) also start from 328 observations. The two inferred β readings change the integral by less than 0.5% in all placements tested. Treating the forest description as a new local observation lowers the integral by 4.61%. These scenarios differ from the later 330-site edition that includes Chumildén and Lago Teo.
 
 The [weather and plume review](../../../data/audits/chaiten-2008/west/transport/README.md) finds 10 close horizontal approaches among 864 modeled paths. Of those, all five launched on 28 May stay at fixed height. In 469 cases the trajectory ends early. Satellite brightness confounds plume and cloud. The [airport record](../../../data/audits/chaiten-2008/west/transport/rain/airport/README.md) preserves some reports despite the published account of gauge failure. Their instrument identity remains unresolved.
+
+The [particle audit](../../../data/audits/chaiten-2008/loads/crosschecks/README.md) distinguishes a shared formula from a missing one. The cached values and worksheet structure support a duplicated accumulation. The two field stations remain distinct. Keep the particle distribution for 09-14 unresolved in A16-S2. The amount of ash and the proportions of its grain sizes are separate questions.
 
 For Calbuco, [Table S3](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md) restores four upper and four lower bounds now used at face value. Three ranges have ambiguous signs. Two excluded sites also have explicit upper bounds. The [41.61% increase](../../../data/audits/calbuco-2015/SENSITIVITY.md) from adding those two as exact depths cannot be interpreted as a correction. CAL093 has a tenfold conflict in the original tables. The fitted area leaves a 239° gap.
 
@@ -30,6 +32,8 @@ Test whether the model can account for the opposed Calbuco limits when those rep
 
 Reconcile flight dates and observations in reports 18–19. Compare the [transport hypothesis](../../../data/audits/chaiten-2008/west/transport/PLAN.md) with independent evidence for occurrence, timing and subsequent removal. Recheck the [rain gauges](../../../data/audits/chaiten-2008/west/transport/rain/GAUGES.md) against [Pierson et al. (2013)](https://doi.org/10.1007/s00445-013-0723-4), Table 1 and Fig. 3, including the contrary 0.3 mm at Huinay on 30 May. Test daily cutoff, missing coverage, instrument identity and distance to the settlement. Check for intervening results before repeating these tests.
 
+**Chaitén source lead.** The [TOTGS v2.1 archive](https://doi.org/10.5281/zenodo.3590597) cites Alfano et al. for its examples. Check the `Examples` folder as a secondary source, respecting source terms. Match by geography first. Compare the distribution bins, scale and nominal class edges, then check the statistics. Consult Watt's thesis Fig. 5.5 for grain sampling and Appendix G for bed depths. Check prior work before repeating a linkage. A grain-sample location, rounded summaries or an example load convertible to millimetres cannot alone establish a new measured thickness. Seek a station key and an independent field record.
+
 ## Decision
 
 For Calbuco check the signs and independently resolve units, overlap and primary emplacement before changing any input. Use the full registered numerical rule for the two-site comparison. The primary PP and UU cases and the two mixed cases PU and UP require the finer integration at power 13 regardless of effect size. Also repeat both endpoints of each prespecified total or single-site change of at least 10% at power 12. Keep unresolved flags for failed checks, sign changes and shifts over one percentage point. Use the design for the remaining checks. A small change cannot validate a transcription.
@@ -43,5 +47,7 @@ An agenda-only session can identify which decisions followed the observations an
 For Calbuco in a full checkout start with `python -IS benchmarks/calbuco_thresholds.py`. Expect the 163 feed rows, 13 signed values or ranges and a separate numeric disagreement at CAL052. The default check reads the historical input, public ZIP and the discrepancy record. For a fresh reading of Table S3 add `--workbooks DIR` pointing at an authorized external copy. See [locations, terms and hashes](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md).
 
 Run `python -IS benchmarks/calbuco_signed_results.py --tables-only` for the six released records, including in the expanded text selection. Check [existing case identities and recovery steps](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/REPLAY.md) before refitting. The expanded packet has the paired design but omits that replay guide. A full reproduction requires the study files and their recorded versions. Use `python -IS benchmarks/calbuco_membership.py` from a full checkout to check the separate assignment result on 408 changes. Preserve both sources, uncertainties and selection before comparing forecast errors.
+
+With access to only the A16-S2 original and a full checkout, use `python -BS -m benchmarks.andes_chaiten_grains --originals "$ORIGINALS" --workbook-only --verify` to check the registered workbook and shared group without a PDF reader. Separately run `python -m benchmarks.andes_chaiten_grains --verify` in the scientific environment to check the archived numbers and matching. Empty formula text in a CSV is insufficient to infer how the workbook was calculated.
 
 Run `python -m pytest -q tests/test_andes_chaiten_challenge.py tests/test_andes_chaiten_influence.py tests/test_andes_chaiten_lake_result.py`. Check the [intermediate packet](../../../comparisons/wrapped-angular-covariance/chaiten-coast/README.md) and [historical 328-site fit](../../../comparisons/wrapped-angular-covariance/chaiten-west/before/README.md) before using either in a new comparison. Keep the [older computational experiment](../../../comparisons/wrapped-angular-covariance/enco-conditioning/chaiten.md) separate.
