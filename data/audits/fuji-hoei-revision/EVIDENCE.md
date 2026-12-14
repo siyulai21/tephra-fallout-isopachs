@@ -14,9 +14,17 @@ The 1707 eruption produced a sequence of deposits. **Ho-Ia**, later called **A**
 * [Makuiwa forest](makuiwa/README.md) and [Baba et al. 2022](baba-2022/README.md). The 60 and 7 cm measurements reflect within-site variability. The evidence for correlating the MK-2, 4 and 5 lower pumice with Ho-Ib changes the question of which layer those measurements represent. Keep the original attribution testable. An inferred opening vent and later shifts between craters also challenge a single source for the full sequence.
 * [Independent opening position](opening-relief/README.md). Two relief matches agree within about 5 m on the star's location. The nearest of the three mapped crater centres is about 224 m away. Geological source choice remains a separate problem.
 * [Midono 1986](midono-1986/README.md) and [Tsuya 1955](tsuya-1955/README.md). The reported 270 cm section and 33 numbered historical records help to check the wider sequence. None isolates the thickness of Ho-Ia. Retain alternative map and arithmetic interpretations with the measurements.
-* [Grouped labels](grouped-labels/PROTOCOL.md). Test the correspondence of the two lettering systems before adding amounts across layers. The prior asymmetric search is disclosed in the plan.
+* [Grouped labels](grouped-labels/README.md) and [1984 profiles](miyaji-columns/README.md). A range of letters can span multiple files and overlap a measured phase. Two drawings probably share one section. Do not count sections twice or assign them to named stations by numerical agreement alone.
+* [Hongō excavation](hongo-2002/README.md). The probable position shifts by 278 m. Distinguish about 2 mm of A from 2 cm of the whole deposit. [Southern trenches](southern-trenches/README.md) and [Yubune Castle](yubune-2019/README.md) preserve longer intervals without an isolated A depth.
+* [Makuiwa assignments](makuiwa-assignment/README.md). The link of B067 to MK-2 in the earlier ledger is disputed. Both read 50 cm. A comparison with local registration ties withheld favours a different location, and the phase at B067 is uncertain.
 
-This stage preserves the evidence and the competing interpretations. It makes no replacement volume estimate. The identity decisions for named and unnamed exposures, exclusions, choices under uncertainty and distinct sensitivity datasets must be documented before a new fit is evaluated.
+## Candidate for paired testing
+
+The [98-site candidate](opening-candidate/README.md) reconciles 378 source records. Of 83 map readings for the early bed only 23 enter as additional measurements. Use the [reading guide](miyaji-visual/README.md) to find all 470 candidate marks across ten panels, including rejected symbols and quantities other than thickness.
+
+The [comparison protocol](opening-study/PROTOCOL.md) fixes attribution, location and vent alternatives, with 63 unchanged geographic test sites. Preserve the release and the candidate separately. All 98 sites lie in three adjoining compass sectors, and only five are beyond 50 km.
+
+These station decisions supply no replacement volume estimate. Evaluate predictive changes separately from extrapolation around the opening point and beyond the observed sector.
 
 ## Offline replay
 
@@ -37,6 +45,16 @@ python -m benchmarks.pacific_hoei_midono_map --verify
 python -m benchmarks.pacific_hoei_tsuya --verify
 python -m benchmarks.pacific_hoei_tsuya_area --verify
 python -m benchmarks.pacific_opening_relief --verify
+python -m benchmarks.pacific_hoei_groups --verify
+python -m benchmarks.pacific_hoei_columns --verify
+python -m benchmarks.pacific_hoei_hongo --verify
+python -m benchmarks.pacific_hoei_southern --verify
+python -m benchmarks.pacific_hoei_yubune --verify
+python -m benchmarks.pacific_hoei_assignment --verify
+python -m benchmarks.pacific_hoei_candidate --verify
+python -m benchmarks.pacific_hoei_variants --verify
+python -m benchmarks.pacific_hoei_folds --verify
+python -m benchmarks.pacific_hoei_plates --verify
 python -m pytest -q tests/test_pacific_hoei*.py tests/test_pacific_opening_relief.py
 ```
 

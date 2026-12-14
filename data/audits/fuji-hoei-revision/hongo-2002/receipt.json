@@ -1,0 +1,66 @@
+{
+  "sha256_inputs": {
+    "data/sources/fuji-hoei-revision/hongo-2002/controls.json": "55562a0160b5a0356e8406d3ae36969d720c6ead721700aaa4725d758b9c6ddc",
+    "data/sources/fuji-hoei-revision/hongo-2002/observations.csv": "a772161bf67c467229923de8ede74a89ae67e142625307eaf1c098c098844aae",
+    "data/sources/fuji-hoei-revision/hongo-2002/sources.csv": "03402b68eb44cab63eab49dcc79b01ea2e880801df0654f0b63646961199a7b3",
+    "data/audits/fuji-1707/layer-table.csv": "ec15fad6402f43876c76f60f44ab7e475320fd6f51987697045429f0a18c480c",
+    "data/audits/fuji-hoei-revision/magill-review/phase-marks.csv": "9955f40fe823ba4b82bf06c5b2ffb5297d113a83b5a5792b6f718baa15611d73",
+    "data/audits/fuji-hoei-revision/magill-review/whole-sequence.csv": "31b1d3cde80892123d294456f7c1891ec77059a2f3a65d0467a23a1ce73c7f14"
+  },
+  "sha256_outputs": {
+    "transforms.csv": "50af1d1f635d961a00164292d98e1813f2dcf061f98739f873fd0da8a95c2b75",
+    "positions.csv": "a856ae42ee1070d828be3a9a5a68e6eef090fdc2f31003baf44c71ce5ece31b4"
+  },
+  "modern": {
+    "east_m_per_pt": 1.411111,
+    "east_m_at_zero": -6940.09419,
+    "north_m_per_pt": -1.411113,
+    "north_m_at_zero": -30978.18272,
+    "max_axis_residual_m": 0.00097
+  },
+  "annual_4": {
+    "east_m_per_pt": -1.763916,
+    "east_m_at_zero": -5375.41296,
+    "north_m_per_pt": -1.763885,
+    "north_m_at_zero": -31218.50715,
+    "max_axis_residual_m": 0.01023
+  },
+  "annual_4_66_centroid_assuming_Tokyo_distance_to_66_1_m": 6.249,
+  "annual_4_66_centroid_assuming_JGD2011_distance_to_66_1_m": 463.314,
+  "outline_area_m2": {
+    "66-1": 1096.18,
+    "66-2": 452.11,
+    "23": 5639.29
+  },
+  "distance_72_ward_SE_edge_m": 0.722,
+  "site_24": {
+    "scale_m_per_100_pt": 3.52784,
+    "max_other_grids_residual_m": 0.006,
+    "translation_pt": [
+      572.502,
+      163.118
+    ],
+    "max_disagreement_label_m": 0.943,
+    "printed_transect_label_spacing_m": 2.767,
+    "feature_top_elevations_m": {
+      "SD4301": 22.607,
+      "SP4313": 22.594,
+      "SP4028": 22.398
+    }
+  },
+  "SU20_floor_at_layer_6": {
+    "apparent_cm": 2.3142,
+    "line_only_low_cm": 1.344,
+    "line_only_high_cm": 3.2844
+  },
+  "hypothesis": {
+    "loc_id": 72,
+    "possible_excavation": "YGS02",
+    "location_rule": "mid",
+    "longitude": 139.76354,
+    "latitude": 35.70977,
+    "phase_A_cm_approx": 0.2,
+    "whole_cm_approx": 2.0,
+    "qualification": "Location inferred. Dimensions from Magill et al. p. 4. No second reading."
+  }
+}
