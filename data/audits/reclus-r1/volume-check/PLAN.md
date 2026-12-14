@@ -1,0 +1,15 @@
+# What volume is already implicit in a set of drawn contours?
+
+Exploratory follow-up to the [R1 map comparison](../area/README.md). Both readings of Figures 7 and 8 are known. A rough sum from the published map readings suggests that filling the three polygons to their labels approaches the authors’ threshold of 5 km³. This question arose **after** seeing the areas. It cannot validate an eruption volume independently.
+
+## Fixed interpretation and tests
+
+* Treat each complete Figure 7 polygon as an assertion of at least the stated 5, 15 or 40 cm **throughout** its interior. This is a strong conditional assumption about the drawing. No stratigraphic evidence establishes it for the deposit. Count an overlap at the greatest level only. Give the infimum implied by those assertions, marginal contributions and the difference from a sum that presumes perfect nesting. Keep the two traces separate. Quantify the area falling outside the next nominally broader polygon. No manufactured closure of the 3 cm line.
+* For each trace use the original bar and the [area protocol](../area/PLAN.md) extreme cases together. Erode all polygons by 2 native pixels and add 4 pixels to the full bar. Also dilate all by 2 and subtract 4. Use the original polygon buffer resolution, then double it. With unperturbed traces separately evaluate the smallest and largest observed geographic length scales and the determinant of the full affine control fit. These alternatives diagnose cartography and rounding. They are neither probabilities nor validated geodetic error bounds. Report whether a floor above 5 survives the perturbations.
+* Treat Figure 8 as independent areas for the three accepted levels. Use nominal and simultaneous low and high abscissae from both readings. Compare the step sums. Do not join these numbers to the map. Check the fourth point only for possible compatibility with the 5 cm **map** area under monotone ordering, including graphical limits. This tests a proposed splice without assigning that point to the 3 cm isopach.
+
+## Checks and interpretation
+
+Verify original areas against the earlier table. Compare integrating the successive unions at increasing heights with assigning the highest applicable label to disjoint ground patches. Independently sum the unbuffered cross-sections by a planar sweep splitting at every crossing, from the original pixel coordinates and the two scale bars. Require agreement within 0.000001 km³ on the same geometry. Report changes with buffer resolution separately. Test nesting, overlap, missing polygons, unit conversion and equality with a threshold.
+
+Distinguish a floor on the volume of an idealized drawing from any estimate of actual primary airfall. Show why finite contour constraints alone cannot give a finite upper bound without an additional physical assumption. Neither conditional calculation checks the authors’ chosen thinning model, missing lobes or stratigraphic assignments. No sites, event volume or model choice change as part of this study.

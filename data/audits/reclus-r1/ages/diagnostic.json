@@ -1,0 +1,68 @@
+{
+  "arithmetic": {
+    "old_count": 18,
+    "old_quoted_mean": 12685,
+    "old_quoted_spread": 260,
+    "added_limits": 5,
+    "new_arithmetic": 12673.2609,
+    "if_spread_was_sample_sd": 245.1187
+  },
+  "event_cal_BP": [
+    14100,
+    14300,
+    14500,
+    14580,
+    14760,
+    14900,
+    14940
+  ],
+  "years_per_grid_step": [
+    1,
+    0.25
+  ],
+  "independent": {
+    "sample": "RTB-2A",
+    "curve": "SHCal20",
+    "nodes_per_native_interval": [
+      12,
+      24
+    ],
+    "integral": 0.947856802656,
+    "annual_relative_error": 5.369743e-06,
+    "quarterly_relative_error": 3.35649e-07,
+    "max_annual_order_error": 5.803612e-06,
+    "max_quarterly_order_error": 3.62726e-07,
+    "at_24_nodes": {
+      "14100": 0.603180485223,
+      "14300": 0.05674631035,
+      "14500": 0.027284850343,
+      "14580": 0.026466343635,
+      "14760": 0.011630675232,
+      "14900": 3.980619e-06,
+      "14940": 1.031987e-06
+    }
+  },
+  "samples": 30,
+  "checks": {
+    "max_cdf": [
+      0.00059771794,
+      "SHCal13",
+      "RR-2A"
+    ],
+    "max_quantile_yr": [
+      0.1939013,
+      "SHCal20",
+      "PA-1C"
+    ],
+    "max_ordering": [
+      1.206096e-05,
+      "SHCal20",
+      "VB-25"
+    ],
+    "relative_integral": [
+      0.00211708909,
+      "SHCal20",
+      "RR-2A"
+    ]
+  }
+}

@@ -1,12 +1,14 @@
 # How much of the Chumildén ash was primary fallout?
 
-Reviewed 2026-12-14 UTC at `e74cf53165e6bfdbea2ee0a79f9ad4c60867189b`.
+Reviewed 2026-12-14 UTC at `4eb934adae6c197b47dd04b7cc0920c1c18bb520`.
 
 ## Evidence
 
 [Field audit](../../../data/audits/chaiten-2008/README.md) · [Western evidence](../../../data/audits/chaiten-2008/west/CHECKLIST.md) · [Before inclusion](../../../data/audits/chaiten-2008/west/challenge/README.md) · [Seven sensitivity fits](../../../data/audits/chaiten-2008/west/influence/README.md) · [Lake comparison](../../../data/audits/chaiten-2008/teo/influence/README.md) · [Calbuco](../../../data/audits/calbuco-2015/README.md)
 
 The 328-site field predicts a median bed about 238 times smaller than the estimated 2 mm at Chumildén by 2 June. Adding the settlement raises the integral of the median thickness map by 12.17%, mostly east of the vent. A mismatch at F30 worsens. The model can propagate the effect of a local error or learn a missing feature. Its response cannot identify either one. Adding a lake bed or changing its reading from 3 to 2 cm matters much less for this integral. Both the 330-site lake candidate and a separate 330-site inferred-load experiment exist. Check the [field identity](../FIELDS.md).
+
+The [separate β and forest tests](../../../data/audits/chaiten-2008/supplementary/SENSITIVITY.md) also start from 328 observations. The two inferred β readings change the integral by less than 0.5% in all placements tested. Treating the forest description as a new local observation lowers the integral by 4.61%. These scenarios differ from the later 330-site edition that includes Chumildén and Lago Teo.
 
 The [weather and plume review](../../../data/audits/chaiten-2008/west/transport/README.md) finds 10 close horizontal approaches among 864 modeled paths. Of those, all five launched on 28 May stay at fixed height. In 469 cases the trajectory ends early. Satellite brightness confounds plume and cloud. The [airport record](../../../data/audits/chaiten-2008/west/transport/rain/airport/README.md) preserves some reports despite the published account of gauge failure. Their instrument identity remains unresolved.
 
