@@ -1,0 +1,106 @@
+{
+  "source": {
+    "doi": "10.18940/kazanc.29.1_17",
+    "title": "Wind Effect on the Dispersion of the Fuji 1707 Tephra",
+    "author": "Naomichi Miyaji (1984)",
+    "url": "https://www.jstage.jst.go.jp/article/kazanc/29/1/29_KJ00003269885/_pdf/-char/ja",
+    "sha256": "35e6cbdbd514176df5802ef785a6eb15bcd8824e0bab39a178ee0c1a6af806d1"
+  },
+  "panels": {
+    "R": "p. 18, Fig. 1, regional Ho-Ia cm, white pumice (+), or other units only (open)",
+    "A": "p. 21, Fig. 4A, whole surviving 1707 deposit in cm",
+    "B": "p. 21, Fig. 4B, basal Ho-Ia thickness in cm",
+    "M": "p. 22, Fig. 5A, maximum pumice long axis in mm",
+    "L": "p. 22, Fig. 5B, maximum lithic long axis in mm",
+    "D": "p. 22, Fig. 5C, median grain size in phi",
+    "V": "p. 23, Fig. 6, regional maximum pumice long axis in mm",
+    "T": "p. 25, Fig. 10A, apparent pumice density in g/cm³",
+    "U": "p. 25, Fig. 10B, true density of pulverized pumice in g/cm³",
+    "P": "p. 25, Fig. 10C, pumice porosity in percent",
+    "H": "Miyaji (1988) Fig. 5 Ho inset, independently screened whole 1707 marks"
+  },
+  "reprint_doi": "10.5575/geosoc.94.433",
+  "kml_sha256": "a293883b7026bd874ced3d3aaa08032cd9767ab3ad4ab655513ac6db76b310b2",
+  "pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=push v_3 step proj=cart ellps=bessel step proj=helmert x=-146.414 y=507.337 z=680.507 step inv proj=cart ellps=WGS84 step proj=pop v_3 step proj=unitconvert xy_in=rad xy_out=deg",
+  "frames": {
+    "A": [
+      [
+        0.0002686087365,
+        -1.6377101e-06,
+        138.571260170841
+      ],
+      [
+        -2.5079516e-06,
+        -0.0002125658405,
+        35.5800713695232
+      ]
+    ],
+    "B": [
+      [
+        0.0002699530773,
+        -1.6762571e-06,
+        138.5693916050118
+      ],
+      [
+        -2.3385097e-06,
+        -0.0002124315716,
+        35.7683976317764
+      ]
+    ],
+    "R": [
+      [
+        0.001426324073,
+        -2.030978e-06,
+        137.7712837105617
+      ],
+      [
+        2.7086173e-06,
+        -0.0011617049815,
+        36.7859227433296
+      ]
+    ]
+  },
+  "coordinate_order": "longitude, latitude. Each frame multiplies [x_px, y_px, 1].",
+  "whole_fall_marks": 44,
+  "basal_marks": 75,
+  "extra_regional_thicknesses": 8,
+  "regional_presence": 6,
+  "other_horizons": 11,
+  "basal_and_total_pairs": 34,
+  "independent_marks": 88,
+  "median_grain_size_published_count": 48,
+  "median_grain_size_marks": 45,
+  "grain_comparisons": {
+    "mp_exceeds_thickness": 16,
+    "ml_exceeds_thickness": 7
+  },
+  "particle_density_rows": 25,
+  "particle_class_phi": [
+    -3.5,
+    -3
+  ],
+  "section_6_page_26": {
+    "method": "Suzuki et al. (1973) cross-section method",
+    "ho_ia_km3": 0.067,
+    "ho_ia_tonnes": 44000000.0,
+    "calculated_ho_ia_mean_bulk_g_cm3": 0.66,
+    "whole_km3": 1.7
+  },
+  "sources_sha256": {
+    "data/sources/fuji-hoei-revision/miyaji-1984/map-marks.csv": "be02b50a1e3dd36516d7873ae9e16339fd2283feb7086ba97804ba3de013d7f6",
+    "data/sources/fuji-hoei-revision/miyaji-1984/grain-marks.csv": "53db2df761564ab1c3dc85adb6aad3cfab28bfd210cd4a49409ab650208706d9",
+    "data/sources/fuji-hoei-revision/miyaji-1984/links.csv": "2b1056026f5d623603917ff7c6b32344d1179d3e6ff919733cf66139884d249d",
+    "data/sources/fuji-hoei-revision/miyaji-1984/density-marks.csv": "2b56ca57381fbaf8cca80c7c31b248378167166db197107b026b8a21fa150f9e",
+    "data/sources/fuji-holocene/history/miyaji-hoei-total.csv": "3be802cc290cf4c3f310eea630479b2559ac2cac0dbd9f2d8fcfeaa36414515e",
+    "data/sources/fuji-holocene/history/yamanaka.csv": "86c699faf0390301e42e347d950b84358e75f9a0cccbb4d2943e1fae6bdade7a"
+  },
+  "tables_sha256": {
+    "ticks.csv": "ef3acd325d6f048fbaed102124e6cba07e6ef777df8a7f6a3f9ba55bf118b2e2",
+    "controls.csv": "4d23795775d1b51cb7f82810569c7784289ebaf3f37b935605f9b2eebc673eba",
+    "marks.csv": "ba0b854b0648918afb04980e70945df51f78a07a34c83e06cd427a8aac9368a5",
+    "alignments.csv": "b5035bd9bd4f103cef502dc70f015fb4d7c721115360e602a6e1a7b67a4a07bd",
+    "kml-neighbours.csv": "1e6e9d104246dd274d670928dd3e462e1eb22f1317c81a28851497aeb56c727e",
+    "particle-density.csv": "5b0d5472af7412ea9193167a13a547121ca41d25eddaa94df39ebe05d59da4da",
+    "density-alignments.csv": "7ff1dd806b7cec66c8b4ee709c94d1bc0d2e18b767240831fe93497ada3a992f"
+  }
+}
