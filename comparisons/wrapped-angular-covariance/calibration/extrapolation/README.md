@@ -28,6 +28,8 @@ Averaging populated blocks within eruptions and giving eruptions equal weight pr
 
 The [paired outer-distance audit](../field/README.md) changes the training survey at fixed test sites. This analysis compares locations within a given training survey. Neither comparison identifies a causal effect of distance. Sampling effort, preservation, thick-bed selection, eruptive phase, source-direction coverage and measurement methods can differ systematically. These tests warrant a dedicated check of distal forecasts for any proposed model change. They cannot turn a modeled [volume outside the survey hull](../../../survey-extent.md) into a measured volume error.
 
+A [follow-up on the same geographic folds](../distal/) measures signed high and low misses after omitting each named source group and allowing hidden values consistent with the bounded reports. Near matched radial bands retain an excess of high misses in the measurement-only comparison. The available angular matches are much sparser.
+
 ## Reproduce
 
 Prepare the historical archive with the [field audit commands](../field/README.md). From the repository root, with the same shell variables, run

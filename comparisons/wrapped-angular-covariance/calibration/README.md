@@ -6,8 +6,9 @@
 
 | Question | Evidence | Main limitation |
 |---|---|---|
+| Which code underlies the archived predictions? | [Historical source and direction ledger](lineage/) | Five of 29 reports match a reconstructed file set. No generating commit was recovered for that set. |
 | Are held-out measurements separated from training? | [245 archived splits](field/) and [shared survey locations](overlap/) | Separation by distance cannot establish independent field histories. |
-| What happens outside the training survey? | [Geographic predictions by position](extrapolation/) and [paired outer holdouts](field/README.md#the-same-696-measured-beds) | Measured preserved beds form a selected subset of the deposit. |
+| What happens outside the training survey? | [Geographic predictions by position](extrapolation/), [distal misses by source and report](distal/), [Campanian source audit](campanian/), [Borshchevo wall](borshchevo/) and [paired outer holdouts](field/README.md#the-same-696-measured-beds) | Measured preserved beds form a selected subset of the deposit. |
 | How accurately can a map recover a known volume? | [Historical deposits](historical/) and [four analytic test deposits](synthetic/) | The shapes are deliberate stress cases. Several share exactly the same sites and observations. |
 | Could one coherent regional field match a known deposit? | [Angular, radial and prior constraints](representation/) | A minimum on a complete noiseless grid cannot establish recoverability from a survey or constrain its volume error. |
 | Can a thin distal component be distinguished from a different one? | [Two-point limits on accuracy and coverage](identifiability/) | The bound depends on the specified alternative, scatter and reporting process. |
