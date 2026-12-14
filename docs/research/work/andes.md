@@ -1,6 +1,6 @@
-# How much of the Chumildén ash was primary fallout?
+# Which southern Andean observations constrain primary airfall?
 
-Reviewed 2026-12-14 UTC at `4eb934adae6c197b47dd04b7cc0920c1c18bb520`.
+Reviewed 2026-12-14 UTC at `299a83ab99d1d683f5c5a2c9a8fa4d753e35ad4a`.
 
 ## Evidence
 
@@ -12,16 +12,24 @@ The [separate β and forest tests](../../../data/audits/chaiten-2008/supplementa
 
 The [weather and plume review](../../../data/audits/chaiten-2008/west/transport/README.md) finds 10 close horizontal approaches among 864 modeled paths. Of those, all five launched on 28 May stay at fixed height. In 469 cases the trajectory ends early. Satellite brightness confounds plume and cloud. The [airport record](../../../data/audits/chaiten-2008/west/transport/rain/airport/README.md) preserves some reports despite the published account of gauge failure. Their instrument identity remains unresolved.
 
+For Calbuco, [Table S3](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md) restores four upper and four lower bounds now used at face value. Three ranges have ambiguous signs. Two excluded sites also have explicit upper bounds. The [41.61% increase](../../../data/audits/calbuco-2015/SENSITIVITY.md) from adding those two as exact depths cannot be interpreted as a correction. CAL093 has a tenfold conflict in the original tables. The fitted area leaves a 239° gap.
+
 ## Next test
 
-Check the dated regional rain comparisons against stations before inferring local preservation.
+Compare the six Calbuco qualifier treatments before applying any preservation exclusions.
+
+Use the [fixed plan](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/PLAN.md). Reconstruct the 163 stations and verify the 205-site control. Test the lower-bound likelihood and the public convention at matched sites. If another session has that work under review, check the dated Chaitén regional rain comparisons against stations before inferring local preservation.
 
 Reconcile flight dates and observations in reports 18–19. Compare the [transport hypothesis](../../../data/audits/chaiten-2008/west/transport/PLAN.md) with independent evidence for occurrence, timing and subsequent removal. Recheck the [rain gauges](../../../data/audits/chaiten-2008/west/transport/rain/GAUGES.md) against [Pierson et al. (2013)](https://doi.org/10.1007/s00445-013-0723-4), Table 1 and Fig. 3, including the contrary 0.3 mm at Huinay on 30 May. Test daily cutoff, missing coverage, instrument identity and distance to the settlement. Check for intervening results before repeating these tests.
 
 ## Decision
 
+For Calbuco check the signs and independently resolve units, overlap and primary emplacement before changing any input. A 10% change in the global median-map integral calls for finer integration of the observation likelihood in the registered comparison. A smaller change does not validate a transcription.
+
 A trajectory reaching the locality, a dry regional interval and a later ash cover each leave open the amount that survived in place. Revise the interpretation if direct evidence establishes a collection window, exposed substrate, layer identity or local transport history. Retain competing scenarios while those are unknown. If blocked, test Calbuco's lake assignments against the original sections and coordinates, including trace conventions.
 
 ## Recovery
+
+For Calbuco start with `python -IS benchmarks/calbuco_thresholds.py`. Expect the 163 feed rows, 13 signed values or ranges and a separate numeric disagreement at CAL052. The default check reads the historical input, public ZIP and the discrepancy record. For a fresh reading of Table S3 add `--workbooks DIR` pointing at an authorized external copy. See [locations, terms and hashes](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md).
 
 Run `python -m pytest -q tests/test_andes_chaiten_challenge.py tests/test_andes_chaiten_influence.py tests/test_andes_chaiten_lake_result.py`. Check the [intermediate packet](../../../comparisons/wrapped-angular-covariance/chaiten-coast/README.md) and [historical 328-site fit](../../../comparisons/wrapped-angular-covariance/chaiten-west/before/README.md) before using either in a new comparison. Keep the [older computational experiment](../../../comparisons/wrapped-angular-covariance/enco-conditioning/chaiten.md) separate.
