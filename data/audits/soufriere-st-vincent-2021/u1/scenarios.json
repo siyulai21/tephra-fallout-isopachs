@@ -1,0 +1,259 @@
+{
+  "unit": "U1",
+  "field_probes": [
+    3,
+    4,
+    7,
+    11,
+    15,
+    16,
+    20,
+    23,
+    24,
+    27,
+    28,
+    29,
+    37,
+    40,
+    48,
+    58,
+    62,
+    65,
+    69,
+    70,
+    71,
+    73,
+    75,
+    76,
+    77,
+    78,
+    79
+  ],
+  "scenarios": {
+    "principal": {
+      "reason": "Reviewed Table S1 and published-map cross-check.",
+      "n": 59,
+      "sha256": "af169dd87ff302ed2d5b785449445986e72648ac4d8564a8cc5448e442235fa2",
+      "dropped": [],
+      "assigned": [],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "28-as-printed": {
+      "reason": "Use 4 cm at S1-28 as supplied.",
+      "n": 59,
+      "sha256": "eb00cac4954077414d8ca28cde3216b05142a7c872afe03620158c5d57f1244e",
+      "dropped": [],
+      "assigned": [
+        28
+      ],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "28-omit": {
+      "reason": "Remove the disputed early layer at S1-28.",
+      "n": 58,
+      "sha256": "8091f39940139562dce49a754392cb93b92a5f0cbf8370bd35bed7c56ffc1ecc",
+      "dropped": [
+        28
+      ],
+      "assigned": [],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "29-map": {
+      "reason": "Tentative 5 mm reading instead of S1 4 mm.",
+      "n": 59,
+      "sha256": "2931666c0f844c046009cbe818cfc0457f149b1139c06e8da43abe2ca6742761",
+      "dropped": [],
+      "assigned": [
+        29
+      ],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "swap-11-16": {
+      "reason": "Exchange S1-11 and S1-16 assignments at touching or adjacent marks.",
+      "n": 59,
+      "sha256": "362cad3dbf00bfa7ed653a65a92ebc65a5bcee0499ab57233fb1722dbebc7e18",
+      "dropped": [],
+      "assigned": [
+        11,
+        16
+      ],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "swap-23-24": {
+      "reason": "Exchange S1-23 and S1-24 assignments at touching or adjacent marks.",
+      "n": 59,
+      "sha256": "213bf4f3965b1e9577c5f71c0d22db42f971965c50537d07a716a838480c2459",
+      "dropped": [
+        24
+      ],
+      "assigned": [
+        23
+      ],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "73-print": {
+      "reason": "Restore the disputed printed position.",
+      "n": 60,
+      "sha256": "0b3a6d6c7ffa99d1faf6ad231da4a027b43d79b36251052c823387bc01f868fd",
+      "dropped": [],
+      "assigned": [
+        73
+      ],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "73-c2-xn": {
+      "reason": "Assign S1-73 to C2-XN at rounded mapped coordinates.",
+      "n": 60,
+      "sha256": "1511512dbfa756b6b0569f8936d8bd018cec16b1bbf82121cb66e6a36c0907b4",
+      "dropped": [],
+      "assigned": [
+        73
+      ],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "73-c2-xs": {
+      "reason": "Assign S1-73 to C2-XS at rounded mapped coordinates.",
+      "n": 60,
+      "sha256": "f09a1119f23b35c552ff495c90f19934a5eb34ceb919974c9dcdfd0191e5bbec",
+      "dropped": [],
+      "assigned": [
+        73
+      ],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "repeat": {
+      "reason": "All four extra grain sites treated as independent.",
+      "n": 63,
+      "sha256": "9237e37e277227d3bdcb880b7efaacbed77172822472dc3a7c809c50d235df56",
+      "dropped": [],
+      "assigned": [
+        43,
+        44,
+        46,
+        47
+      ],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "coast": {
+      "reason": "Omit S1-4 and S1-76 at the unstable west shore.",
+      "n": 57,
+      "sha256": "86d5403d89a982f105f5d52ee10bf9146bc5923190349a5c46b8b8ce5bf7e501",
+      "dropped": [
+        4,
+        76
+      ],
+      "assigned": [],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "surfaces": {
+      "reason": "Omit possible table or wall collections linked by Horwell.",
+      "n": 58,
+      "sha256": "e1aa1b4f25e9fa7a4702989d3984c4e8afe3f40c8b6e290ecc217e03b8425868",
+      "dropped": [
+        3
+      ],
+      "assigned": [],
+      "min_km": 1.004,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "outer": {
+      "reason": "Omit sites within 4 km of PEST. A geometric proxy, dates unknown by site.",
+      "n": 44,
+      "sha256": "4965cd5646044c51238356c07b9e2f9995b22cab959c90c433e5d14d37d4eeb6",
+      "dropped": [
+        10,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        69,
+        71,
+        72,
+        74,
+        75
+      ],
+      "assigned": [],
+      "min_km": 4.33,
+      "max_km": 11.381,
+      "gap_deg": 115.18,
+      "clockwise_from": 263.59,
+      "to": 18.77
+    },
+    "radar-3": {
+      "reason": "Alternative terrain-matched explosive crater centre. Same observations.",
+      "n": 59,
+      "sha256": "51829e13f1ba2f1e1e8bb9de0366740ea1fe9ec6d9a529e6f558c5d5f333d81e",
+      "dropped": [],
+      "assigned": [],
+      "min_km": 1.238,
+      "max_km": 11.554,
+      "gap_deg": 118.38,
+      "clockwise_from": 262.74,
+      "to": 21.12
+    },
+    "radar-7": {
+      "reason": "Alternative terrain-matched explosive crater centre. Same observations.",
+      "n": 59,
+      "sha256": "cea0224eb9c5aa0ca1fc86ca8b3d51481621c354e1ff925d962ed835e4e71109",
+      "dropped": [],
+      "assigned": [],
+      "min_km": 1.137,
+      "max_km": 11.458,
+      "gap_deg": 116.52,
+      "clockwise_from": 263.58,
+      "to": 20.1
+    }
+  }
+}
