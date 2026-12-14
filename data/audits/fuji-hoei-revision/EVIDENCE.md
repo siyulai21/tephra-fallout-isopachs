@@ -18,13 +18,13 @@ The 1707 eruption produced a sequence of deposits. **Ho-Ia**, later called **A**
 * [Hongō excavation](hongo-2002/README.md). The probable position shifts by 278 m. Distinguish about 2 mm of A from 2 cm of the whole deposit. [Southern trenches](southern-trenches/README.md) and [Yubune Castle](yubune-2019/README.md) preserve longer intervals without an isolated A depth.
 * [Makuiwa assignments](makuiwa-assignment/README.md). The link of B067 to MK-2 in the earlier ledger is disputed. Both read 50 cm. A comparison with local registration ties withheld favours a different location, and the phase at B067 is uncertain.
 
-## Candidate for paired testing
+## Source candidate and matched predictions
 
 The [98-site candidate](opening-candidate/README.md) reconciles 378 source records. Of 83 map readings for the early bed only 23 enter as additional measurements. Use the [reading guide](miyaji-visual/README.md) to find all 470 candidate marks across ten panels, including rejected symbols and quantities other than thickness.
 
 The [comparison protocol](opening-study/PROTOCOL.md) fixes attribution, location and vent alternatives, with 63 unchanged geographic test sites. Preserve the release and the candidate separately. All 98 sites lie in three adjoining compass sectors, and only five are beyond 50 km.
 
-These station decisions supply no replacement volume estimate. Evaluate predictive changes separately from extrapolation around the opening point and beyond the observed sector.
+The [paired predictions](opening-study/README.md) favour the revised survey relative to the released 69. Moving only the assumed vent for those 69 gives a similar gain. The [regional check](opening-study/REGIONS.md) finds no consistent difference between 69 and 93 with the vent fixed at the opening. The [spatial profiles](opening-profiles/README.md) put 58% of the 93-site median-map integral inside the first station. Retain the historical release and the source alternatives. These station decisions supply no replacement volume estimate.
 
 ## Offline replay
 
