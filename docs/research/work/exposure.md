@@ -1,6 +1,6 @@
 # How much can an incomplete section tell us about the whole fall?
 
-Reviewed 2026-12-14 UTC at `9b22b6cc7ec94a07eff2df50bd121516844d039d`.
+Reviewed 2026-12-14 UTC at `c75a47275909515aab8a308f276a56d8b2b143ba`.
 
 ## Evidence
 
@@ -10,11 +10,13 @@ Treating a reported minimum as a fixed threshold raised median-map volumes by 16
 
 At 37 complete Pollena sections, revealing the main sequence favoured a complementary fraction model over treating the visible depth as a threshold in all 12 comparisons. With the late ash revealed and 86 minima in training, all six comparisons favoured the threshold by section but the fraction model by spatial group. Eight Saviano profiles contribute one group. Hiding a known component cannot establish why another section is incomplete.
 
+The [four training populations](../../../comparisons/wrapped-angular-covariance/partial-exposure/exchange/README.md) confirm a reversal on adding JD21 with or without JD1. Only the fits with JD21 favour threshold over point on log score. When adding JD1 after JD21, both log scores worsen. [Historical maps and sample IDs](../../../data/audits/mount-st-helens-1980/reinspection/davis/README.md) support some ash at both stations. They cannot validate the reported depths or explain the zeros in a later compilation. Preserve the positive reports and avoid inferring a detection threshold from predictive performance.
+
 ## Next test
 
-Separate the influence of Davis stations JD1 and JD21 from the choice of reporting model on the same 51 Mount St Helens beds.
+Test the reporting likelihood where the missing information is known, using the fixed 100 cm ceiling in the synthetic surveys.
 
-Use the [registered study](../STUDIES.md) for the four training populations. Check both original one-station controls before interpreting the fits with neither or both. Verify the original map and any sample IDs independently. An upper limit requires its own supporting evidence. If the fits are unavailable, look for a matched partial and final collection, record the duration, catch area and date, and check whether any total was itself inferred from the partial reading.
+Use the [registered design](../STUDIES.md) for true instrument saturation. Verify release of the original trials separately and require exact masks before reading any fit. Keep each model's predictions apart from the field tests. In parallel seek matched partial and final collections, recording duration, catch area and date. Check whether any total was itself inferred from the partial reading.
 
 ## Decision
 
@@ -22,4 +24,4 @@ A reversal under a single station exchange warrants a test of source identity an
 
 ## Recovery
 
-Run `python -IS benchmarks/wrapped_angular/partial_archive.py`, then `python -S -m benchmarks.wrapped_angular.partial_report`. Expect 116 verified fits, 29 baseline comparisons, 2,653 baseline predictions and eleven tables. These checks need no fitted-model installation. To recover an original calculation, use the [separate engine, study and input revisions](../../../comparisons/wrapped-angular-covariance/partial-exposure/RECOVERY.md). Keep the 328-site Chaitén edition distinct from the later coastal tests. Check `tests/test_partial_exposure.py` and `tests/test_partial_report.py` in the tested environment.
+Run `python -IS benchmarks/wrapped_angular/partial_archive.py`, then `python -S -m benchmarks.wrapped_angular.partial_report`. Expect 116 verified fits, 29 baseline comparisons, 2,653 baseline predictions and eleven tables. These checks need no fitted-model installation. To recover an original calculation, use the [separate engine, study and input revisions](../../../comparisons/wrapped-angular-covariance/partial-exposure/RECOVERY.md). Keep the 328-site Chaitén edition distinct from the later coastal tests. Run `python -S -m benchmarks.wrapped_angular.partial_exchange_report` to check all 16 station fits and eight original controls.
