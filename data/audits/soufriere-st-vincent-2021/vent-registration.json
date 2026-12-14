@@ -1,0 +1,212 @@
+{
+  "positions": {
+    "PEST": {
+      "east_m": 696856,
+      "north_m": 1474557,
+      "longitude": -61.1825065,
+      "latitude": 13.3318737,
+      "offset_from_PEST_m": 0
+    },
+    "F1_2021_crater": {
+      "east_m": 697147,
+      "north_m": 1475452,
+      "longitude": -61.1797616,
+      "latitude": 13.3399473,
+      "offset_from_PEST_m": 941
+    },
+    "S2_volcano": {
+      "east_m": 697264,
+      "north_m": 1475526,
+      "longitude": -61.1786745,
+      "latitude": 13.3406073,
+      "offset_from_PEST_m": 1052
+    },
+    "J9_effusive_vent": {
+      "east_m": 696545,
+      "north_m": 1474586,
+      "longitude": -61.1853712,
+      "latitude": 13.3321552,
+      "offset_from_PEST_m": 312
+    },
+    "Frey_S1_dome_sample": {
+      "east_m": 696617,
+      "north_m": 1474471,
+      "longitude": -61.18472,
+      "latitude": 13.33111,
+      "offset_from_PEST_m": 254
+    },
+    "radar-3": {
+      "east_m": 696620,
+      "north_m": 1474590,
+      "longitude": -61.1846824,
+      "latitude": 13.3321876,
+      "offset_from_PEST_m": 238
+    },
+    "radar-7": {
+      "east_m": 696710,
+      "north_m": 1474540,
+      "longitude": -61.1838551,
+      "latitude": 13.3317297,
+      "offset_from_PEST_m": 147
+    }
+  },
+  "nearest_resampled_DSM_m": {
+    "PEST": 762,
+    "F1_2021_crater": 1009,
+    "S2_volcano": 1059,
+    "J9_effusive_vent": 731,
+    "Frey_S1_dome_sample": 726,
+    "radar-3": 761,
+    "radar-7": 782
+  },
+  "terrain_registration": {
+    "G3": {
+      "pixel_xy": [
+        1023,
+        210
+      ],
+      "px_per_m": 0.109,
+      "coarse_xy_m": [
+        696620.3,
+        1474573.9
+      ],
+      "robust": {
+        "all": {
+          "patches": 7126,
+          "east_m": 696615.7,
+          "north_m": 1474584.9,
+          "affine": [
+            0.9996,
+            -0.0004,
+            0.0003,
+            0.9994
+          ],
+          "correlation": 0.754
+        },
+        "west": {
+          "patches": 3559,
+          "east_m": 696622.7,
+          "north_m": 1474568.4,
+          "affine": [
+            0.9998,
+            0.0015,
+            -0.0032,
+            0.9976
+          ],
+          "correlation": 0.704
+        },
+        "east": {
+          "patches": 3567,
+          "east_m": 696611.6,
+          "north_m": 1474588.8,
+          "affine": [
+            1.0006,
+            -0.0018,
+            0.0003,
+            1.001
+          ],
+          "correlation": 0.807
+        },
+        "north": {
+          "patches": 3543,
+          "east_m": 696615.1,
+          "north_m": 1474585.9,
+          "affine": [
+            0.9989,
+            -0.0008,
+            0.0018,
+            1.001
+          ],
+          "correlation": 0.749
+        },
+        "south": {
+          "patches": 3583,
+          "east_m": 696617.6,
+          "north_m": 1474588.0,
+          "affine": [
+            1.0,
+            -0.0001,
+            -0.0006,
+            1.0005
+          ],
+          "correlation": 0.76
+        }
+      },
+      "furthest_half_shift_m": 17.9
+    },
+    "G7": {
+      "pixel_xy": [
+        900,
+        296.5
+      ],
+      "px_per_m": 0.1445,
+      "coarse_xy_m": [
+        696704.0,
+        1474532.6
+      ],
+      "robust": {
+        "all": {
+          "patches": 12349,
+          "east_m": 696707.1,
+          "north_m": 1474537.9,
+          "affine": [
+            0.9996,
+            0.0001,
+            0.0,
+            1.0013
+          ],
+          "correlation": 0.755
+        },
+        "west": {
+          "patches": 6144,
+          "east_m": 696708.6,
+          "north_m": 1474539.1,
+          "affine": [
+            1.0006,
+            0.0003,
+            0.0003,
+            1.003
+          ],
+          "correlation": 0.687
+        },
+        "east": {
+          "patches": 6205,
+          "east_m": 696709.7,
+          "north_m": 1474538.4,
+          "affine": [
+            0.998,
+            -0.0003,
+            -0.0,
+            1.0004
+          ],
+          "correlation": 0.818
+        },
+        "north": {
+          "patches": 6096,
+          "east_m": 696705.7,
+          "north_m": 1474540.1,
+          "affine": [
+            0.9989,
+            0.0019,
+            -0.0003,
+            0.9994
+          ],
+          "correlation": 0.791
+        },
+        "south": {
+          "patches": 6253,
+          "east_m": 696699.4,
+          "north_m": 1474542.7,
+          "affine": [
+            1.0004,
+            -0.0029,
+            0.0013,
+            1.004
+          ],
+          "correlation": 0.722
+        }
+      },
+      "furthest_half_shift_m": 9.1
+    }
+  }
+}

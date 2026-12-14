@@ -1,0 +1,41 @@
+{
+  "airport": {
+    "source": "EMSR509 MONIT04 transportationA",
+    "centroid_lonlat": [
+      -61.149157,
+      13.160015
+    ],
+    "IEM_lonlat": [
+      -61.1603,
+      13.15
+    ],
+    "IEM_to_centroid_m": 1639.4,
+    "IEM_to_footprint_m": 635.0
+  },
+  "MONIT04": {
+    "n_ash_features": 23,
+    "n_other_features": 1,
+    "reported_ha_sum": 14535.857,
+    "projected_union_ha": 14535.857,
+    "s1": {
+      "inside": 61,
+      "outside": 16
+    },
+    "airport_centroid_inside": false,
+    "repairs": []
+  },
+  "GRA": {
+    "n_ash_features": 1,
+    "n_other_features": 1,
+    "reported_ha_sum": 14720.456,
+    "projected_union_ha": 14720.456,
+    "s1": {
+      "inside": 67,
+      "outside": 10
+    },
+    "airport_centroid_inside": false,
+    "repairs": [
+      "Ring self-intersection. Linework and structure agree."
+    ]
+  }
+}
