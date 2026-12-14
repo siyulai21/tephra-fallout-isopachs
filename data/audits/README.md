@@ -12,8 +12,10 @@ An audit traces a published measurement or bound to a site, records its units an
 | El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) |
 | Fuji | Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Field audit](fuji-1707/README.md) |
 | Fuji, three earlier scoria falls | [Ōsawa](fuji-osawa/README.md) · [S-18](fuji-s18/README.md) · [S-22](fuji-s22/README.md). Each audit distinguishes measured beds, limits, interpreted sections and successive changes in correlation. |
+| Grímsvötn and Hekla | [Paired hollows and crests, transects and quadrats](grimsvotn-2011/README.md). These observations describe preservation at small scales and are excluded from the fallout fits. |
 | Hudson | Phase II sections, Argentine transects, lake cores and settlement reports. [Field audit](hudson-1991/README.md) |
 | Ilopango TBJ | Field logs, phase totals and the reviewed Petapilla position. [Coordinate audit](Ilopango-TBJ/petapilla/README.md) · [Field logs](Ilopango-TBJ/field-logs/README.md) · [Earlier Unit G selection](Ilopango-TBJ/reaudit/README.md) |
+| Katla | [1918 tephra in 2019 soil sections](katla-1918/README.md). Site positions, within-section variation and sampling design for preserved deposits. |
 | Kikai–Akahoya | Unit A component sums, mixed A2 beds, partial sections and additional excavation. [Field audit](kikai-akahoya/README.md) |
 | Laacher See | LSTbase records traced to their primary sections and core logs. [Field audit](Laacher-See/second-review/README.md) |
 | Mazama | Climactic fallout, Bolan Lake and three overprinted Young sections. [Field audit](Mazama/README.md) · [Reviewed section positions](Mazama/young-marker-review/README.md) |

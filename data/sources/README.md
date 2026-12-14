@@ -11,8 +11,10 @@ These are the original publications, station tables, workbooks and figures used 
 | El Chichón | Carey’s 1982 B-fall thickness file, vent, wind record and cross-checks on other reports. [Source collection](el-chichon-1982/README.md) |
 | Fuji | Hōei survey, multilayer point files, inversion supplement and unit checks. [Source collection](fuji-1707/README.md) |
 | Fuji, Ōsawa, S-18 and S-22 | GSJ locality registers, crater surveys, measured sections and [numbered plate reviews](fuji-holocene/README.md) with [historical cross-checks](fuji-holocene/history/README.md). |
+| Grímsvötn and Hekla | Field worksheets, grain measurements and printed distributions. [Icelandic preservation studies](grimsvotn-2011/README.md) |
 | Hudson | 1991 survey and town reports, measured columns, map controls, Argentine transects, terrestrial sections and lake cores. [Source collection](hudson-1991/README.md) |
 | Ilopango TBJ | Field-stop table, appendices, modern unit workbook, fallout maps and distal cores. [Source collection](ilopango-tbj/README.md) |
+| Katla | [Paired tephra and soil readings](katla-1918/README.md), grain size bins, site map and place names. |
 | Kikai–Akahoya | Component sheets for the opening Plinian fall and Miyawaki excavation. [Source collection](kikai-akahoya/README.md) |
 | Laacher See | LSTbase workbook, sections and field reviews. [Source collection](laacher-see/README.md) |
 | Mazama | Buckland supplements, Young sections and lake, outcrop and cryptotephra records. The inventory identifies 163 files by checksum and includes 58 public originals. [Source collection](mazama/README.md) |
