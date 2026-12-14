@@ -16,7 +16,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 | [Chaitén and Calbuco](work/andes.md) | One coastal report tests a severe prediction failure. Contradictory trace conventions or redistributed ash can alter the inferred reach. |
 | [Incomplete sections](work/exposure.md) | A component, an eroded bed and an instrument limit imply different information. Can paired forecasts distinguish the effects of modelling them differently? |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. |
-| [Fuji and other Japanese deposits](work/japan.md) | Source attribution, units and overlapping surveys can change which opening layer is being mapped. |
+| [Fuji and other Japanese deposits](work/japan.md) | The 93-site Hōei fit puts 58% of its median-map volume inside the nearest station. Can western sections test that extrapolation? |
 | [Salak Orange Tuff](work/salak.md) | The published maps preserve thickness bounds and alternative sources. Check the site tables and the units in the published volume calculation. |
 | [St Vincent, La Palma and Martinique](work/atlantic.md) | Island observations can leave most fallout offshore. Check whether mapped stations, distance tables and layer descriptions agree before extending their reach. |
 | [Alaska](work/alaska.md) | Multiple distinct eruptions allow controlled tests of narrow surveys, vent choice and noncomparable archives. |
