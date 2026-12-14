@@ -316,6 +316,24 @@ def test_independent_inverse_distance_checks():
         np.testing.assert_allclose(withheld, reported, atol=5e-7, rtol=0.)
 
 
+@pytest.mark.parametrize("name", ["G", "I"])
+def test_romero_registration_uses_stable_ground_derivatives(name):
+    panel = romero.PANELS[name]
+    published = json.loads((audit.AUDIT / "romero-registration.json").read_bytes())[name]["utm_parameters"]
+    for step in (10., 50., 250., 1000.):
+        fit = romero.coefficients(panel, step=step)
+        np.testing.assert_array_equal(fit, published)
+    # Check the fitted projection against a separate two-sided perturbation
+    # of the four UTM parameters, including both scale derivatives.
+    direction = np.array([1., -2., 0.003, -.001])
+    ticks = panel["ticks"]
+    observed = (romero.residual(fit+direction, ticks) - romero.residual(fit-direction, ticks))/2.
+    expected = romero.tick_jacobian(fit, ticks, 100.) @ direction
+    np.testing.assert_allclose(observed, expected, rtol=0., atol=1e-7)
+    with pytest.raises(ValueError, match="Rank-deficient"):
+        romero.coefficients(dict(panel, ticks=ticks[:1]*4))
+
+
 def test_plot_crosswalk_and_public_plates():
     for outputs in (forest.build(), romero.build(), plates.published(), panels.build()):
         for path, raw in outputs.items():

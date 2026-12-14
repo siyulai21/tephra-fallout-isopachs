@@ -12,7 +12,6 @@ import json
 import numpy as np
 from PIL import Image
 from scipy import ndimage
-from scipy.optimize import least_squares
 
 from benchmarks.tajogaite_forest import AUDIT, GEOD, PROJECT, VENT, check, read, serial
 
@@ -68,14 +67,51 @@ def residual(fit, ticks):
                      for x, y, axis, value in ticks])
 
 
-def coefficients(panel):
+def tick_jacobian(fit, ticks, step):
+    """Differentiate in ground metres before applying the pixel chain rule."""
+    x, y, axis, _ = np.asarray(ticks).T
+    e, n = ground(fit, x, y)
+    scale = np.where(axis == X, 98000., 111000.)
+
+    def field(de, dn):
+        lon, lat = PROJECT.transform(e + de, n + dn, direction="INVERSE")
+        return np.where(axis == X, lon, lat)
+
+    def slope(de, dn):
+        coarse = field(2*de, 2*dn) - field(-2*de, -2*dn)
+        fine = field(de, dn) - field(-de, -dn)
+        return scale * (8*fine - coarse) / (12*step)
+
+    east, north = slope(step, 0.), slope(0., step)
+    return np.column_stack((east, north, x*east, -y*north))
+
+
+def coefficients(panel, *, step=100.):
     """Fit the horizontal and vertical UTM scales directly to the degree ticks."""
     e, n = PROJECT.transform(-17.9, 28.6)
     x, y, scale = panel["seed"]
-    solution = least_squares(residual, [e - x*scale, n + y*scale, scale, scale], args=(panel["ticks"],))
-    if not solution.success or np.max(np.abs(solution.fun)) > 12.:
+    fit = np.array([e - x*scale, n + y*scale, scale, scale])
+    ticks = panel["ticks"]
+    # G has only two longitude ticks, on the same meridian. Differencing
+    # individual UTM parameters at machine-scale steps makes its horizontal
+    # intercept sensitive to roundoff in inverse projection.
+    for _ in range(8):
+        jac = tick_jacobian(fit, ticks, step)
+        correction, _, rank, _ = np.linalg.lstsq(jac, -residual(fit, ticks), rcond=None)
+        if rank != 4:
+            raise ValueError("Rank-deficient degree ticks")
+        fit += correction
+        if np.max(np.abs(jac @ correction)) < 1e-7:
+            break
+    else:
+        raise ValueError("Degree tick fit did not converge")
+    # Reuse the published millimetre offsets and submillimetre panel scales
+    # in all downstream tables. These digits specify a transform, not site accuracy.
+    fit[:2] = fit[:2].round(3)
+    fit[2:] = fit[2:].round(7)
+    if np.max(np.abs(residual(fit, ticks))) > 12.:
         raise ValueError("Revisit the degree tick control")
-    return solution.x
+    return fit
 
 
 def components(image, panel):
@@ -219,7 +255,7 @@ def build():
                     stars=star_locations(transforms["I"]))
     for key, fit in transforms.items():
         ticks = PANELS[key]["ticks"]
-        metadata[key] = dict(utm_parameters=fit.round(6).tolist(), tick_x_y_axis_deg=ticks,
+        metadata[key] = dict(utm_parameters=fit.tolist(), tick_x_y_axis_deg=ticks,
                              axis_residual_m=residual(fit, ticks).round(2).tolist())
     return {AUDIT / "romero-symbols.csv": serial(list(records.values())),
             AUDIT / "romero-matches.csv": serial(stations),
