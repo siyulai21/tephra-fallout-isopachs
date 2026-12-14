@@ -1,6 +1,6 @@
 # Why does the 1980 Mount St Helens reconstruction miss the deposit axis?
 
-Reviewed 2026-12-14 UTC at `9b22b6cc7ec94a07eff2df50bd121516844d039d`.
+Reviewed 2026-12-14 UTC at `c75a47275909515aab8a308f276a56d8b2b143ba`.
 
 ## Evidence
 
@@ -8,7 +8,7 @@ Reviewed 2026-12-14 UTC at `9b22b6cc7ec94a07eff2df50bd121516844d039d`.
 
 The May 18 target includes airborne blast-cloud and lofted ash, excluding direct currents. Six proximal intervals and 20 component minima changed the map integral from about 3.80 to 0.579 km³. On a separate fine quadrature the old integral has 2.449 km³ inside the unsampled first 3 km. Adding the graphical column A1 alone takes the whole integral from 3.820 to 0.654 km³. Removing it after the other additions changes the result by just 0.00072 km³. Its isolated effect cannot be added to those of the other columns. The revised field misses the strong Ritzville transect gradient and distant beds. A published minimum inside a cutoff is not a reference whole-Earth truth.
 
-The [incomplete-section study](../../../comparisons/wrapped-angular-covariance/partial-exposure/README.md) raised the median map volume by 20% under a threshold rule but did not eliminate distal misses. The [two-station comparison](exposure.md) tests a change of training membership with the test sites held fixed. Keep the separate loading transect available to test whether the disagreement extends beyond these beds.
+The [incomplete-section study](../../../comparisons/wrapped-angular-covariance/partial-exposure/README.md) raised the median map volume by 20% under a threshold rule but did not eliminate distal misses. In the [trace-station experiment](../../../comparisons/wrapped-angular-covariance/partial-exposure/exchange/README.md), the score ranking reverses when JD21 enters training. [Archive evidence](../../../data/audits/mount-st-helens-1980/reinspection/davis/README.md) supports some ash, with an uncertain depth. Keep the separate loading transect available to test whether the disagreement extends beyond these beds.
 
 ## Next test
 
