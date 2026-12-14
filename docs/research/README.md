@@ -20,6 +20,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 | [Salak Orange Tuff](work/salak.md) | The published maps preserve thickness bounds and alternative sources. Check the site tables and the units in the published volume calculation. |
 | [St Vincent, La Palma and Martinique](work/atlantic.md) | Island observations can leave most fallout offshore. Check whether mapped stations, distance tables and layer descriptions agree before extending their reach. |
 | [Alaska](work/alaska.md) | Multiple distinct eruptions allow controlled tests of narrow surveys, vent choice and noncomparable archives. |
+| [Reclus R1](work/reclus.md) | The map and graph disagree and the dates test different horizons. Resolve which Benítez holes and beds can share one history. |
 | [Survey design and missing volume](work/extent.md) | A good footprint can coexist with a large volume error. Test which distal measurements can reduce the ambiguity before collecting more of the same kind. |
 | [Prediction and validation](work/prediction.md) | Distal coverage and even method rankings depend on survey geometry, repeated systems and the scoring population. |
 | [Numerical reliability](work/numerics.md) | Screening and integration can mimic real effects. Isolate numerical losses before drawing physical conclusions. |

@@ -1,6 +1,6 @@
 # Where can a new survey challenge the current evidence base?
 
-Reviewed 2026-12-14 UTC at `19ef8ac8ca49c8e93de0fd7d4462d98f2f973efe`.
+Reviewed 2026-12-14 UTC at `4eb934adae6c197b47dd04b7cc0920c1c18bb520`.
 
 ## Evidence
 
@@ -9,6 +9,8 @@ Reviewed 2026-12-14 UTC at `19ef8ac8ca49c8e93de0fd7d4462d98f2f973efe`.
 Look for localities with independent phase and thickness evidence, especially outside the most sampled directions. Use gaps as search priorities. Sparse coverage alone says little about bias. Before collecting a new survey, check synonyms, phases, existing leads and active work.
 
 Two Alaskan archives illustrate how searching for measurements can overstate survey size. At [Veniaminof](../../../data/audits/veniaminof-holocene/README.md) 157 dimensional expressions yield only 38 bed or sequence reports at 28 coordinate pairs. Four reports explicitly name the same event without a qualifier. Seek original sections and independently dated contacts at Rapid Creek before correlating them. In the [Unalaska archive](../../../data/sources/unalaska-holocene/README.md) four chemical analyses point to two different beds depending on the identifier. The [spot audit](../../../data/audits/unalaska-holocene/identities/README.md) finds three repeated blocks. Verify mount and spot logs for 2016_2 and 2024_2 before using the disputed rows to assess a chemical match.
+
+In the [southern Andes screen](../../../data/audits/andes-boom/README.md), 16,767 laboratory records yield just 174 distinct coordinate pairs within named event keys after qualification and proxy checks. Some retain serious location problems. Follow [Reclus R1](reclus.md) for a case with incompatible map areas, dates tied to different horizons and different core identifiers.
 
 West Java now has a [separate Salak investigation](salak.md) and [map ledger](../../../data/audits/salak-orange-tuff/README.md). The [release metadata](https://api.datacite.org/dois/10.5066/F7SJ1JJF) describe original tables. Access to [ScienceBase item 59cadabee4b017cf3140959e](https://www.sciencebase.gov/catalog/item/59cadabee4b017cf3140959e) was blocked in December 2026. Reopen that search on a new catalogue listing, mirror, field citation or change of access.
 
