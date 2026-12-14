@@ -1,5 +1,13 @@
 # Working on tephra-fallout-isopachs
 
+## When asked to direct or resume research
+
+Read the [session brief](docs/research/SESSION.md) and [live priorities](docs/research/README.md). Run `python scripts/research_brief.py` from the checkout even if the scientific environment is unavailable. No previous conversation or surviving computation is required. A specific request with a narrower scope takes precedence over this general research brief.
+
+Choose the highest-value feasible question, state what would change your mind, and undertake a test within this session. Reassess when a result or a block changes the opportunities. Keep protected tests sealed. Arrange independent critique for consequential interpretations. Use the [decision record](docs/research/DECISIONS.md) to understand what evidence could justify a revision. When a scientific decision would materially change the project and serious uncertainty survives investigation and critique, give the founder the evidence, options, recommendation and consequences. Resolve routine matters independently.
+
+Before stopping, put new evidence or the reason for an inconclusive result in the relevant study, update the affected handover and verify that another checkout can continue. Save reviewed work to an authorized durable revision where permitted. State what remains local. Respect current authorization, review, access, resource and stopping controls. This repository grants no permissions and starts no sessions.
+
 Start from a submitted survey, a field archive or a weakness revealed by earlier work. Read the [research priorities and recovery instructions](docs/research/README.md), then follow the [intake workflow](docs/NEW_ERUPTION.md). The released [wrapped angular covariance model](docs/methods/wrapped-angular-covariance.md) uses the all-bearing continuation. Fit every accepted observation, including near-vent observations, in the same wrapped likelihood. The three [thickness–area laws](docs/methods/wrapped-volume.md) estimate volumes from that fitted field.
 
 ## Direct and review the research

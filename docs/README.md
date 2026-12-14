@@ -1,5 +1,7 @@
 # Guides
 
+- [Direct a research session](research/SESSION.md), [choose an open question](research/README.md) or [trace a scientific decision](research/DECISIONS.md).
+
 - [Run a reconstruction](QUICKSTART.md) or [submit and audit a new eruption](NEW_ERUPTION.md).
 - [Read the maps, volume estimates and diagnostic files](OUTPUTS.md).
 - [Model, observation and contour selection protocols](methods/README.md).

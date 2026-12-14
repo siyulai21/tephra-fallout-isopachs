@@ -1,0 +1,23 @@
+# Which forecast tests can sparse Alaskan surveys support?
+
+Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
+
+## Evidence
+
+[Crater Peak June, August and September](../../../data/audits/spurr-1992/README.md) · [Fixed masks and forecast rules](../../../data/audits/spurr-1992/FORECAST-PLAN.md) · [Redoubt event audit](../../../data/audits/redoubt-2009/README.md) · [Aniakchak T1 prefit protocol](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e86ccf319455058f8f9499b52595e6a2e7630ddb/data/audits/aniakchak-1931/PROTOCOL.md)
+
+Crater Peak has 12, 24 and 32 observations. Gaps over 300° defeat the usual nested spatial test. Redoubt includes repeated mass aliquots and mixtures of events. Aniakchak has 37 T1 observations including six minima. Vent position there may change which model mode has geographic support.
+
+## Next test
+
+Check the June Crater Peak outer forecasts against the 12 separate one-location masks.
+
+Verify locations 2 and 3, snow at 9 and 10, eligible training counts and mask identities. Compare each forecast type to its actual field constraint. Report buffer, angle and distance support. If those computations are unavailable, reconstruct the Aniakchak station-to-vent rays and test whether a generic source changes the effective mode.
+
+## Decision
+
+Keep the separate validation targets distinct. Success within a narrow swath cannot establish an off-axis volume. At Aniakchak use the registered common-mode control before attributing a change to vent displacement. If time is limited, pursue a primary section record for Redoubt 068, 130 or 131.
+
+## Recovery
+
+Run `python -m pytest -q tests/test_spurr*.py`. At the Aniakchak protocol revision run `sha256sum -c data/audits/aniakchak-1931/prefit.sha256` to verify the 57 prefit files. Read the original mapped T1 thicknesses and alternative assignments before interpreting sensitivity. Keep T2 and undivided historical ash separate.

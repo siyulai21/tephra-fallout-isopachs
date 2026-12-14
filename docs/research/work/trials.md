@@ -1,0 +1,23 @@
+# Do revised transport laws generalize to new fields and survey gaps?
+
+Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
+
+## Evidence
+
+[Design](../../../comparisons/wrapped-angular-covariance/calibration/DESIGN.md) · [Frozen trials and checkpoint procedure](../../../comparisons/wrapped-angular-covariance/calibration/RUNS.md) · [Fixed transport comparison](../../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) · [Historical packet recovery](../../../comparisons/wrapped-angular-covariance/transport-normalization/RECOVERY.md)
+
+Two different experiments use the same candidate engine. The prospective test has 84 synthetic surveys × three requested modes. The paired real-data study has 29 historical reference packets plus 58 alternatives. Current case revisions, including Mount St Helens with 206 instead of 180 observations, do not replace any historical input.
+
+## Next test
+
+Verify completeness using the count-only readers, then recover one missing fit if resources and ownership permit.
+
+For the prospective study, validate snapshot, input, version, mode, array, receipt and numerical-check identities. Keep the outcomes sealed until the complete 252-fit gate passes. Never inspect the predictions, partial scores or trends to direct development. Reconcile conflicting duplicates. A completed provisional fit with a warning stays in the denominator. Check transport packets separately.
+
+## Decision
+
+After completeness, follow the registered scoring plan and independent score checks, reporting all designs, effective modes, warnings and mismatches. Pair the real surveys on the original editions and training masks. If the gate fails, diagnose identity or recovery without examining accuracy. A small fallback is to test the reader against synthetic corruptions. An inability to reconstruct the frozen engine blocks a new fit.
+
+## Recovery
+
+Run `python -m pytest -q tests/test_calibration_checkpoint.py tests/test_calibration_join.py tests/test_transport_status.py`. Use the linked recovery commands at candidate revision `8d94fc059fb97d7c1b5330801848731edc29dcab`. A single eligible trial can be selected with `--arms inspected --surveys single-72437-inspected --modes local-direction`. Use only the appropriate trial runner, joiner and status reader during collection. Rebuild missing scratch from registered inputs. Keep partial predictions private.
