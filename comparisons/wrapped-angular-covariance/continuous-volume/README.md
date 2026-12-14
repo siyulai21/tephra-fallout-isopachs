@@ -23,7 +23,7 @@ For the two original full mixtures, sectors from 400 to 1,000 km with 9° half-w
 
 The [29-case table](retained.csv) includes every archived survey. The next largest Earth-volume floor is $2.44\times10^{-12}$ at Pirehueico. At one million km³ the floors at Pirehueico and Bunmei are much larger, at least $9.30\times10^{-5}$ and $4.24\times10^{-5}$. In those two cases the calculation conditions on the archived approximation to the bounded observations. See [joint event bounds](../enco-censored/README.md) for a separate analysis before approximating those observations.
 
-Changes in lower bounds alone cannot put models in order. The [two candidate transports](../transport-normalization/design.md) still permit unbounded Gaussian field corrections. Their smaller lower bounds motivate upper-bound checks as well as matched evaluation of predictions on the ground.
+Changes in lower bounds alone cannot put models in order. The [two candidate transports](../transport-normalization/design.md) still permit unbounded Gaussian field corrections. A subsequent [whole-disk calculation](../enco-envelope/README.md) bounds the Enco exceedance probability above as well. Both revisions reduce this risk compared with the original model. Their bounds overlap each other.
 
 ## Why a sector bounds a continuous volume
 
@@ -51,7 +51,7 @@ $$
 m_*=\log(10^{-5}A/v)+M_0+cb-e|b|.
 $$
 
-The standard deviation differs from $\sigma_0=\sqrt{cCc^\top}$ by at most $\|e\|_2\sqrt{\|C\|_\infty}$ by the triangle inequality for the covariance seminorm. The matrix norm is the maximum absolute row sum. For $m_*<0$ use the lower permitted standard deviation in $\Phi(m_*/\sigma)$. For $m_*\ge0$ use the upper one. At a possible zero standard deviation use the deterministic or limiting lower probability. Keep the **maximum** valid lower bound across sectors within each component. Adding overlapping probabilities would overcount outcomes. Finally average over the mixture weights. This is a bound on the volume of the full surface even though only one sector per component is used.
+The standard deviation differs from $\sigma_0=\sqrt{cCc^\top}$ by at most $\|e\|_2\sqrt{\|C\|_\infty}$ by the triangle inequality for the covariance seminorm. The matrix norm is the maximum absolute row sum. For $m_*\le0$ use the lower permitted standard deviation in $\Phi(m_*/\sigma)$. For $m_*>0$ use the upper one. At zero deviation use the deterministic indicator of strict exceedance. In particular a zero margin and a possible zero deviation give a lower probability of zero. Keep the **maximum** valid lower bound across sectors within each component. Adding overlapping probabilities would overcount outcomes. Finally average over the mixture weights. This is a bound on the volume of the full surface even though only one sector per component is used.
 
 ## Checks and limits
 

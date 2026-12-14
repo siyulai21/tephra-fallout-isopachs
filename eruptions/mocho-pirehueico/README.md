@@ -22,6 +22,8 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
+**The model has a severe upper-tail problem.** Before screening and sampling, its expected integrated volume exceeds 268,800 km³. Components removed during screening account for at least 175,900 km³ of that expectation. The [joint likelihood audit](../../comparisons/wrapped-angular-covariance/enco-tilt/pirehueico.md) traces the failure to model extrapolations in remote, poorly constrained directions. These figures diagnose the model. They cannot be read as estimates of this deposit, or used to infer the error in the median map or the 95% interval above.
+
 ## Isopachs at three scales
 
 ![Median thickness isopachs of Mocho-Choshuenco, Pirehueico eruption at three scales](results/wrapped-angular-covariance/deposit.png)

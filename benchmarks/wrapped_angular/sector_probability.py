@@ -146,7 +146,9 @@ def mean_transport_floor(region, scale, cells, mode=CROSSWIND_POLAR):
 
 def tail_floor(excess, low_sd, high_sd):
     """The least one-sided Gaussian probability compatible with the moment bounds."""
-    sd = np.where(excess < 0., low_sd, high_sd)
+    # At equality a degenerate Gaussian puts no mass strictly above
+    # the threshold, even if the deviation could also be positive.
+    sd = np.where(excess <= 0., low_sd, high_sd)
     result = np.where(excess > 0., 1., 0.)
     live = sd > 0.
     result[live] = ndtr(excess[live] / sd[live])
