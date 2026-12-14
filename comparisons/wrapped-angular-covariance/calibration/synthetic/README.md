@@ -1,6 +1,6 @@
 # Four deposits with known fallout volumes
 
-[Frozen design](../DESIGN.md) · [Survey and integration inputs](inputs.npz) · [Input hashes](../design.json) · [Reproduction guide](../RUNS.md)
+[Frozen design](../DESIGN.md) · [Survey and integration inputs](inputs.npz) · [Input hashes](../design.json) · [Reproduction guide](../RUNS.md) · [Volume and footprint recovery](RESULTS.md) · [Release checks](REPLAY.md)
 
 **The single and diffuse deposits have similar 0.5 cm footprints but very different volumes.** The single deposit contains 24 km³. The diffuse deposit contains 50 km³, with half in a broad, thin component. Even with every station retained, 46.7–47.5% of its volume lies beyond the largest surveyed radius. Less than 0.01% of the single deposit lies that far out.
 

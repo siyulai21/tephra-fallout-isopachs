@@ -1,12 +1,14 @@
 # Which observations can bound the missing volume?
 
-Reviewed 2026-12-14 UTC at `d07ed2c2cbc6bea5f6c78a44f16f54d2795eda6d`.
+Reviewed 2026-12-14 UTC at `6add83f5e15eac4c4ad7f8fbd1d8825d10d63cbd`.
 
 ## Evidence
 
 [Historical footprints](../../../comparisons/wrapped-angular-covariance/calibration/historical/README.md) · [Unseen lobes](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/README.md) · [Complete circular means](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/README.md) · [Independent checks](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/tangents/README.md) · [Complete-ring design](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/minimax/README.md) · [Isolated sites](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/POINTS.md) · [Radial conditioning](../../../comparisons/wrapped-angular-covariance/calibration/representation/RADIAL-RESULTS.md) · [Continuous angular error](../../../comparisons/wrapped-angular-covariance/calibration/representation/CONTINUUM-RESULTS.md)
 
 The local diffuse survey recovers the 0.5 cm footprint with overlap 0.941 while the volume interval misses 120 km³. A different synthetic example has 50 km³. Its six inner circular means at ±5% admit 24–40 km³ under a 300 km limit on exponential lengths. Two more distant means refute that assumption. Allowing lengths to 10,000 km leaves at least 34.56–454.07 km³ compatible with all eight. These are compatible totals under stated assumptions, without probabilities. Sparse point readings contain less information about each circle. Separately, a finite angular basis misses some forked shapes even with free radial coefficients. That lower bound alone cannot explain a survey's volume error.
+
+The [completed prospective comparison](../../../comparisons/wrapped-angular-covariance/calibration/synthetic/RESULTS.md) illustrates the effect on that 50 km³ field. Even with all 96 locations inspected, the integral of the local-direction median map averaged 27.34 km³. Beyond the survey, the map accounted for 2.66 of the true 23.50 km³ on average. Check the spatial support of a proposed measurement before interpreting a narrower interval.
 
 Under the [log-slope alternative](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/slopes/README.md), the best worst-case volume factor rises from 1.0715 to 2.0521 at twelve complete circles, 5% relative error and 3–10,000 km thinning lengths. Two of twelve eight-circle comparisons reverse. The [96-site allocation](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/bearings/README.md) depends on an independently justified upper bound on angular variation. Keep the two [original numerical failures and their separate resolution](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/minimax/refined/README.md).
 
@@ -16,7 +18,7 @@ Check whether the controls can be justified for an actual field report. Trace on
 
 ## Decision
 
-A guarantee depends on a physically supported shape class and measurement rule. If small changes to a reporting floor, upper thinning length or angular assumption destroy the gain, seek direct distal measurements or transport evidence for that restriction. Where a search stops, keep the numerical gap visible and any valid one-sided result. If solving is expensive, independently verify an archived pair or audit the assumed measurement threshold against a surveyed bed. Keep all these development tests separate from the [sealed trials](trials.md).
+A guarantee depends on a physically supported shape class and measurement rule. If small changes to a reporting floor, upper thinning length or angular assumption destroy the gain, seek direct distal measurements or transport evidence for that restriction. Where a search stops, keep the numerical gap visible and any valid one-sided result. If solving is expensive, independently verify an archived pair or audit the assumed measurement threshold against a surveyed bed. Keep all these development tests separate from the [completed prospective trials](trials.md).
 
 ## Recovery
 
