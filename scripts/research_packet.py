@@ -41,6 +41,14 @@ CASE_EXAMPLE = frozenset(
 # A small text handover must not grow into a source or results archive.
 MAX_MEMBER = 512 * 1024
 MAX_PACKET = 2 * 1024**2
+AGENDA = "docs/research/README.md"
+GUIDANCE = REQUIRED | {
+    "docs/research/CONTINUITY.md",
+    "docs/research/DECISIONS.md",
+    "docs/research/FIELDS.md",
+    "docs/research/STUDIES.md",
+    "docs/research/WORKFLOW.md",
+}
 
 
 def checked(ok, message):
@@ -118,10 +126,23 @@ def content(root, name, info):
     return body
 
 
-def build(root, revision):
+def agenda_files(root, revision, names):
+    """Use only explicit guidance and linked topic briefs. Never walk study trees."""
+    text = content(root, AGENDA, entries(root, revision, [AGENDA])[AGENDA]).decode("utf-8")
+    topics = re.findall(r"\]\(work/([a-z][a-z0-9-]*)\.md\)", text)
+    checked(bool(topics) and len(set(topics)) == len(topics), "Need one agenda link per topic")
+    selected = GUIDANCE | {f"docs/research/work/{name}.md" for name in topics}
+    listed = {path for path in names if path.startswith("docs/research/work/")}
+    checked(selected <= set(names) and listed <= selected, "Reconcile guidance, agenda and handover list")
+    return sorted(selected)
+
+
+def build(root, revision, *, agenda_only=False):
     checked(re.fullmatch("[0-9a-f]{40}", revision), "Specify a full lowercase commit ID")
     checked(git(root, "cat-file", "-t", revision) == b"commit\n", "Need a commit")
     names = selection(content(root, LIST, entries(root, revision, [LIST])[LIST]))
+    if agenda_only:
+        names = agenda_files(root, revision, names)
     listing = entries(root, revision, names)
     bodies = {k: content(root, k, listing[k]) for k in sorted(names)}
     receipt = {
@@ -132,13 +153,24 @@ def build(root, revision):
             for k, v in bodies.items()
         ],
     }
+    scope = ""
+    if agenda_only:
+        receipt["scope"] = "agenda"
+        scope = (
+            "Agenda only. The file list describes the larger optional selection.\n"
+            "No case inputs, forecast archives or benchmark programs are included.\n"
+            "Use the agenda to choose a question. Obtain missing evidence separately.\n"
+        )
     extra = {
         "REVISION": (revision + "\n").encode("ascii"),
         "MANIFEST.json": (json.dumps(receipt, sort_keys=True, indent=2) + "\n").encode(),
         "START-HERE.txt": (
             "Tephra fallout research handover\n\n"
-            "Partial snapshot at " + revision + ".\n"
-            "Read AGENTS.md and docs/research/SESSION.md, then docs/research/SHORT.md.\n"
+            "Partial snapshot at "
+            + revision
+            + ".\n"
+            + scope
+            + "Read AGENTS.md and docs/research/SESSION.md, then docs/research/SHORT.md.\n"
             "Use scripts/research_brief.py with --partial in this export.\n"
             "Check current upstream and reviews before relying on the priorities.\n"
             "Missing files and unresolved links are expected. Preserve upstream files.\n"
@@ -181,12 +213,19 @@ def main():
         "--verify", type=Path, metavar="ZIP", help="Check against --revision or trusted --sha256"
     )
     p.add_argument("--revision", help="Full local commit ID")
+    p.add_argument(
+        "--agenda-only",
+        action="store_true",
+        help="With --revision, use only instructions, agenda, register, readers and credits",
+    )
     p.add_argument("--sha256", help="Trusted digest obtained separately. No repository needed")
     args = p.parse_args()
     if (args.revision is None) == (args.sha256 is None) or (args.build and not args.revision):
         p.error("Build with --revision. Verify with exactly one of --revision and --sha256.")
+    if args.agenda_only and not args.revision:
+        p.error("--agenda-only selects files at a revision. Use --sha256 alone for a known archive.")
     if args.revision is not None:
-        body = build(ROOT, args.revision)
+        body = build(ROOT, args.revision, agenda_only=args.agenda_only)
         print("Commit", args.revision)
         if args.build:
             publish(args.build, body)

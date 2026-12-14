@@ -25,6 +25,8 @@ python scripts/research_brief.py --changes
 python -IS benchmarks/field_candidates.py
 ```
 
+Start with `python -IS scripts/research_brief.py --find "instrument saturation"` or another relevant phrase. Search by site or method as well as eruption. An investigation can be filed under another topic. Use `--partial` as well in a small export.
+
 For the chosen topic run `python -IS scripts/research_brief.py --topic tambora --plans` with its name in place of `tambora`. Use [the study register and open-review checks](STUDIES.md) to look for existing studies before starting one. The report can find designs absent from a main-only checkout. Verify the study’s status separately.
 
 The last check in the block inventories the expected [field candidates](FIELDS.md). Inspect the intended editions even if you have no results directory. Avoid inferring completion from the names or number of surviving files.
@@ -54,8 +56,8 @@ One researcher can work sequentially, including an independent derivation or a n
 
 ## Make interruption affordable
 
-- Checkpoint before long work, when the evidence changes and before the session ends. Save the design before outcomes, then the smallest complete verifiable unit. Put evidence with the case or study and update the [topic handover](README.md#maintain-the-agenda). A reader needs an immutable input identity, a result or explicit gap, an executable next test and a decision rule. Where unresolved changes remain on another branch, record a full revision and paths. A branch name alone can move.
-- Separate local source custody from publishable evidence at intake. Keep new papers, workbooks, service exports and subsets outside Git unless authorized for the specific destination. Use the [source and history checks](WORKFLOW.md#inspect-the-commits-that-will-leave-the-workspace) **before the first push**, including a draft or study branch. A later review may come after transfer.
+- Checkpoint before long work, when the evidence changes and before the session ends. Recover [local work](CONTINUITY.md#when-a-result-stays-local) separately if authorized. Save the design before outcomes, then the smallest complete verifiable unit. Put evidence with the case or study and update the [topic handover](README.md#maintain-the-agenda). A reader needs an immutable input identity, a result or explicit gap, an executable next test and a decision rule. Where unresolved changes remain on another branch, record a full revision and paths. A branch name alone can move.
+- Separate local source custody from publishable evidence at intake. Keep new papers, workbooks, service exports and subsets outside Git unless authorized for the specific destination. Check the authority to share derived analyses too, even if the originals are absent. Use the [source and history checks](WORKFLOW.md#inspect-the-commits-that-will-leave-the-workspace) **before the first push**, including a draft or study branch. A later review may come after transfer.
 - Inspect the diff, relevant tests and rendered products. Use [release checks](../maintenance/README.md) for publication. Reconcile overlapping work with the current base and rerun affected checks. Preserve required reviews. Confirm the final upstream revision and tested contents before reporting a merge. When write, network, review or merge access is limited, save the best permitted patch, commit or review record and specify exactly what reached durable storage.
 - End with a concise report covering what changed scientifically, alternatives and limitations, checks actually run, evidence paths, revision and publication state, and the next decision. Distinguish local progress from work recoverable by another checkout. Honor stop and cancellation immediately. Never rely on a final cleanup phase for the only copy of an important result.
 

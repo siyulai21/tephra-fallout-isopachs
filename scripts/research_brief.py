@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import unicodedata
 from urllib.parse import unquote, urlsplit
 
 
@@ -201,9 +202,42 @@ def show_studies(topic: Topic, plans: list[Study], root: Path = ROOT):
             print(f"   {plan.location()}")
 
 
+def searchable(text: str) -> str:
+    """Ignore capitalization, combining accents and punctuation in aliases."""
+    decomposed = unicodedata.normalize("NFD", text.casefold())
+    letters = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return " ".join("".join(c if c.isalnum() else " " for c in letters).split())
+
+
+def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path = ROOT):
+    """Search the text of the briefs and the register, never the linked outcomes."""
+    phrase = searchable(query)
+    if not phrase:
+        raise ValueError("Supply a name, location, method or study term")
+    matches = [
+        p for p in plans if any(phrase in searchable(t) for t in (p.topic, p.study, p.next_check, p.design))
+    ]
+    hits = 0
+    for topic in topics:
+        linked = [p for p in matches if p.topic == topic.name]
+        direct = phrase in searchable(topic.text) or phrase in searchable(topic.name)
+        if direct or linked:
+            hits += int(direct)
+            print(f"{topic.name}  {topic.title}")
+            if direct:
+                print(f"   Handover match in docs/research/work/{topic.name}.md")
+            show_studies(topic, linked, root)
+    print(f"Matched {hits}/{len(topics)} handovers and {len(matches)}/{len(plans)} registered designs.")
+    print("Search aliases and open reviews too. Matches and missing entries do not establish status.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--topic", help="Read one handover by its short name")
+    focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--topic", help="Read one handover by its short name")
+    focus.add_argument(
+        "--find", metavar="PHRASE", help="Search handovers and registered designs across topics"
+    )
     parser.add_argument(
         "--partial",
         action="store_true",
@@ -214,6 +248,8 @@ def main():
         "--plans", action="store_true", help="Show registered designs, including work on separate branches"
     )
     args = parser.parse_args()
+    if args.find is not None and args.changes:
+        parser.error("Select a matching topic first, then use --changes with that topic.")
     try:
         topics = agenda(partial=args.partial)
     except (OSError, ValueError) as exc:
@@ -221,18 +257,24 @@ def main():
     if args.topic and args.topic not in {t.name for t in topics}:
         parser.error("Choose one of " + ", ".join(t.name for t in topics))
     plans = []
-    if args.plans:
+    if args.plans or args.find is not None:
         try:
             plans = registered(topics)
         except (OSError, ValueError, csv.Error) as exc:
             parser.error(
-                f"{exc}. Inspect docs/research/study-register.csv or omit --plans to read the agenda."
+                f"{exc}. Inspect docs/research/study-register.csv or omit --plans and --find to read the agenda."
             )
     if args.partial:
         print(
             "Partial checkout. Only the presence of direct Evidence paths is checked. "
             "Directories can be incomplete. Verify the full tree before release."
         )
+    if args.find is not None:
+        try:
+            find_related(topics, plans, args.find)
+        except ValueError as exc:
+            parser.error(str(exc))
+        return
     comparisons = {}
     for rank, topic in enumerate(topics, 1):
         if args.topic:
@@ -252,6 +294,8 @@ def main():
             print("   " + history_note(topic, comparisons[topic.revision]))
         if args.plans:
             show_studies(topic, plans)
+            if args.topic and not any(p.topic == topic.name for p in plans):
+                print("   No designs filed under this topic. Use --find to search across topics.")
     print(
         "\nRead docs/research/SESSION.md. Check local changes, open reviews and scientific warnings separately."
     )
@@ -260,7 +304,7 @@ def main():
             "These are selected design files. Presence, absence or a matching hash cannot establish study status."
         )
     else:
-        print("Add --plans to check for related designs, including work on separate branches.")
+        print("Add --plans for registered designs. Use --find PHRASE across all topics before a new study.")
     if args.changes:
         print(
             "Only direct local Evidence links are compared. Uncommitted, remote and indirect changes are outside this check."
@@ -268,4 +312,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BrokenPipeError:
+        # The caller has enough text, e.g. when inspecting an agenda with head.
+        import sys
+
+        sys.stdout = None

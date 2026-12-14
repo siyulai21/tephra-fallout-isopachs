@@ -5,8 +5,11 @@ A recorded design can exist before the analysis, while work is under review or a
 ## First pass from any source tree
 
 ```sh
+python -IS scripts/research_brief.py --find saturation
 python -IS scripts/research_brief.py --topic andes --plans
 ```
+
+`--find` searches all handovers and the topic, question, path and next check of each registration. It matches a phrase after removing accents and treating punctuation as spaces. Try regional spelling, older names, site IDs and the scientific method separately. It does not search source documents, result files or review discussions. Use `--partial` together with `--find` in an export. A handover can mention a problem whose study is filed elsewhere. For instance the section and trials topics both concern observation limits.
 
 For each listed design the report gives a question, the state of the **local file**, a check and an immutable GitHub link. It needs no packages, history, outputs or network. Change `andes` to any topic from `python -IS scripts/research_brief.py`, or omit `--topic andes` for the full list.
 
