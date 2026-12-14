@@ -68,6 +68,13 @@ Use the [checkpoint reader](../../../benchmarks/wrapped_angular/calibration_chec
 python -m benchmarks.wrapped_angular.calibration_checkpoint --run "$work/prospective"
 ```
 
+Separate workers can also write to private directories. To gather disjoint or interrupted runs, use the [checkpoint joiner](../../../benchmarks/wrapped_angular/calibration_join.py) with a separate destination. It checks the model, runtime and completed fits before copying. It ignores arrays without a receipt and refuses differing versions of a completed fit. All input files remain unchanged. Run the same command again to include new completions. Use `--complete` for the last pass, then use the combined folder in the archive commands.
+
+```sh
+python -m benchmarks.wrapped_angular.calibration_join \
+  --inputs "$work/worker-a" "$work/worker-b" --output "$work/prospective"
+```
+
 After all fits in a given study finish, package its results in a separate folder. A complete publication and its [replay checks](../../../benchmarks/wrapped_angular/calibration_receipts.py) use the following commands. Copying the exact inputs before summarizing also works on a platform with small differences in mathematical-library rounding.
 
 ```sh
