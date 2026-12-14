@@ -1,18 +1,20 @@
 # When does a small probability loss cause a large volume error?
 
-Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
+Reviewed 2026-12-14 UTC at `842847af13237901e6002ab0fed9d9cda13d34c0`.
 
 ## Evidence
 
-[First-screen audit](../../../comparisons/wrapped-angular-covariance/calibration/screen/field/README.md) · [Conservative brackets](../../../comparisons/wrapped-angular-covariance/calibration/screen/BRACKETS.md) · [Numerical conditioning](../../../comparisons/wrapped-angular-covariance/enco-conditioning/README.md) · [Volume comparisons](../../../comparisons/wrapped-angular-covariance/enco-moments/README.md) · [Shape approximation](../../../comparisons/wrapped-angular-covariance/calibration/representation/README.md)
+[Huilo and Satsuma](../../../comparisons/wrapped-angular-covariance/enco-huilo/README.md) · [Occupancy protocol](../../../comparisons/wrapped-angular-covariance/calibration/screen/OCCUPANCY.md) · [First-screen audit](../../../comparisons/wrapped-angular-covariance/calibration/screen/field/README.md) · [Conservative brackets](../../../comparisons/wrapped-angular-covariance/calibration/screen/BRACKETS.md) · [Numerical conditioning](../../../comparisons/wrapped-angular-covariance/enco-conditioning/README.md) · [Volume comparisons](../../../comparisons/wrapped-angular-covariance/enco-moments/README.md) · [Shape approximation](../../../comparisons/wrapped-angular-covariance/calibration/representation/README.md)
+
+At Huilo the full expectation exceeds 26,121 km³, while the expectation restricted to the sampled labels stays below 19.96 km³. Conditioning on the same observations isolates the effect of selecting labels. At Satsuma no such separation was found. Independent covariance matching recovered all 8,192 identities in each case.
 
 The numerical calculation passes through several filters. A bound on lost mixture probability can control a bounded CDF difference and still leave a large expected-volume error. Separately, sampling noise and spatial integration can hide a structural inability to represent a secondary peak.
 
 ## Next test
 
-Compare the omitted contribution with the survivor expectation at each screening step on the same conditional law.
+Test whether selection changes an observable prediction enough to matter across the 29 historical surveys.
 
-Start with [Huilo and Satsuma](https://github.com/siyulai21/tephra-fallout-isopachs/tree/82afd425dfc3b2bf4cb0a94b197c24833a622827/comparisons/wrapped-angular-covariance/enco-huilo). Independently reproduce the law before each cutoff, conditional normalization and rounding checks. Separate the effect of retaining the most probable labels from finite occupancy, bounded-event integration and backend precision.
+Start with `python -m pytest -q tests/test_enco_huilo_covariance.py tests/test_enco_huilo_study.py`. Locate any published results for the [fixed five-probe comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e7c6814177eb9546d69ec623ad8009a30ce723e6/comparisons/wrapped-angular-covariance/calibration/screen/MARGINALS.md). Compare like-for-like stored and reconstructed geometry before attributing a discrepancy to filtering. Challenge one apparently small effect at the edge of a survey. A difference in unobserved model labels need not imply an equal difference in physical fields.
 
 ## Decision
 
