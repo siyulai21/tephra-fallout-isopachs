@@ -10,6 +10,17 @@ Across **29 eruptions and 3,718 accepted observations**, the geographic tests in
 
 [Survey extent](survey-extent.md) partitions each median-map volume by the convex hull and the distance to the farthest observation. The hull can span large gaps. Geographic holdouts test prediction away from the training sites.
 
+## Where predictions fail
+
+These investigations keep the [29-eruption edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4) fixed so changes to the catalogue do not change the comparisons.
+
+- **Distal beds were often thicker than predicted.** At 267 measurements beyond every training radius, nominal 95% intervals covered 77.9%. Inside the training hull they covered 93.8%. Three eruptions account for 40 of the 55 distant observations above their upper limit. [Distances, coverage and influence checks](wrapped-angular-covariance/calibration/extrapolation/README.md)
+- **The test design affects what a score means.** The [same 696 outer beds](wrapped-angular-covariance/calibration/field/README.md) can have nearer neighbours after an entire outer band is withheld than after geographic blocks are withheld. Reweighting [shared survey locations](wrapped-angular-covariance/calibration/overlap/README.md) changes the sign of some average log-score differences.
+- **Stable numerical estimates can be physically implausible.** The [volume-tail audit](wrapped-angular-covariance/enco-tail/README.md) finds impossible deposits in Enco simulations and shows how rare components escape detection even when archived convergence checks pass. An expected volume can be dominated by improbable fields.
+- **Small contour differences need a resolution check.** On analytic footprints, [equal rotations](wrapped-angular-covariance/calibration/resolution/README.md) give unequal computed overlap on sparse grids. The follow-up compares alternative grids with predeclared criteria on separate shapes.
+
+## How to read the scores
+
 The original packet columns `geographic_negative_log_score` and `geographic_point_coverage95` retain the fitting convention, including minima as points. The `geographic_measured_*` columns use records classified as point measurements, including some thicknesses derived from mass loading. The `geographic_minimum_*` columns evaluate reported minima as one-sided evidence. Scores for point densities and probabilities of bounds are on different scales. An empty score means that the survey contains no records in that group. [Validation by field evidence](field-validation.csv) · [Scoring rules](../docs/methods/reported-minimum-fitting.md#holdout-reporting-by-field-evidence)
 
 The isopach atlas gives the count of records inside the outer contour and identifies cases where the 1 cm floor encloses fewer than 90%. Thickness–area extrapolations can assign substantial volume beyond the observed range. In the published synthetic tests, the conditional intervals contain 9 of 14 known volumes. [Map conventions](../docs/OUTPUTS.md) · [Volume calculation](../docs/methods/wrapped-volume.md) · [Known-volume tests](wrapped-angular-covariance/known-volume.csv)

@@ -10,7 +10,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from ...core.audit import audited_data
-from ...core.earth import EarthDomain
 from ...core.fitting import model_input
 from ...core.geometry import survey_bounds
 from ...contour_support import audit_contours
@@ -18,8 +17,8 @@ from ...visualization.deposit import render_deposit
 from ...core.archive import load_inventory, positions
 from .fitting import fit
 from .integrate import integrate, joint_volumes
-from .geometry import DEFAULT_CONTINUATION, LOCAL_DIRECTION, Continuation
-from .packet import FAMILY, protocol, write
+from .geometry import DEFAULT_CONTINUATION
+from .packet import FAMILY, effective_mode, protocol, write
 from .validation import partitions, ContourView
 
 OBSERVATION_MODEL = "all-site"
@@ -242,11 +241,7 @@ def _run_locked(path, folder, name, resume, archives, continuation):
 
     path = model_input(path, folder)
     data, meta = audited_data(path)
-    if continuation == LOCAL_DIRECTION:
-        # Store the effective model. If the full survey lacks two-direction
-        # support, all its training subsets use the ordinary polar field too.
-        axis = EarthDomain.wgs84(meta["vent_lonlat"][1]).axis_scale
-        continuation = Continuation.from_training(continuation, data.xy, axis).mode
+    continuation = effective_mode(data.xy, meta["vent_lonlat"][1], continuation)
     _, inventory_path = load_inventory(path, archives)
     from ...core.catalog import dataset_record
 

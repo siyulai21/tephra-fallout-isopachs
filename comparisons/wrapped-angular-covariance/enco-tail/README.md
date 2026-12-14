@@ -1,0 +1,58 @@
+# Why Enco's upper volume limit failed
+
+[Derivations and assumptions](methods.md) · [Reproduction](reproduce.md) · [Catalogue diagnostics](posterior-tails.csv) · [Transport comparison plan](../transport-normalization/design.md)
+
+**The archived Enco model assigns appreciable probability to physically impossible deposits.** Of 131,072 simulated fields, 431 exceed the volume of a sphere with Earth's surface area. A calculation independent of those draws gives a lower probability bound of 0.3249% on the finer archived grid. Sampling and integration explain the two numerical warnings. Increasing the computational budget alone leaves the physical failure intact.
+
+This retrospective analysis uses the [29-case revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4/eruptions). The estimates below describe that archive and paired experiments. They do not replace the [Enco case record](../../../eruptions/mocho-enco/README.md). The historical recipe fits the one reported minimum at its stated value, alongside 41 measurements. These locations span 5.96–23.35 km in the equal-area chart.
+
+![Enco shows a large extreme tail. At Pollena the simulated draws end well before the model probability of exceedance becomes negligible.](survival.png)
+
+[Plotted values](survival.csv) · The shaded bounds apply to the model on the 20 × 144 grid. A finite sample fraction can leave this band. Each dot marks the fraction immediately below the largest draw.
+
+## Separate three effects
+
+1. **Spatial resolution.** Replaying every draw matched the archived integrals within $2.4\times10^{-15}$ relative error. Twelve fields changed by at least 1% between the archived grids. Among the 32 fields changing by at least 0.5%, a higher radial order cut the maximum discrepancy against a 28 × 192 comparison grid from 1.84% to 0.0314%. Doubling bearings and changing angular phase alone left 1.82%. Across all draws, the upper limit changed only from 3,095.02 to 3,094.98 km³ when switching archived grids. [Replay and crossed checks](legacy-replay.json)
+2. **Sampling variability.** The archived 26.2% shift in the upper limit was between successive draw counts. An independent, weighted calculation at 524,288 draws put the 97.5th percentile at 2,997 km³. The conservative 95% simultaneous Monte Carlo range of 2,829–3,214 km³ includes the archive's last value. Across both new budgets, every one of 655,360 fields changed by less than 0.017% between the 20 × 144 and 28 × 192 grids. [Replicates](replicates.csv) · [Pooled estimates](stratified.json)
+3. **Distal extrapolation.** Above that independent 97.5th percentile, 74.46% of the posterior weight comes from the 192 km core and 25.43% from the 48 km core. The weighted median fraction of each such deposit's volume beyond 300 km is 98.27%. The original advective exponent can grow by more than 250 natural log units along the transport axis before dilution. A broad core can fit the nearby observations while predicting overwhelming growth well beyond them. [Contributions by shape family](enco-families.csv)
+
+The shapes driving probability and expectation differ. Among the retained components, a 192 km core, 300 km reach and eccentricity 0.98 carry 1.29% of the posterior weight and contribute 97.5% of the lower probability bound at the Earth-sized reference sphere. With the same core but 30 km reach and eccentricity 0.90, a family with only 0.0081% of the weight contributes 99.87% of the expected integral.
+
+## How far does the problem extend?
+
+The [full catalogue](posterior-tails.csv) records all 29 fitted mixtures and the two grids. These selected cases illustrate why finite draw maxima alone are insufficient. All volumes are bulk km³. Each expectation here conditions on the retained Gaussian mixture and uses the finer archived grid. Integration of the pointwise median, the median of whole-field integrals and the expected integral are distinct.
+
+| Archived case | 97.5th percentile of draws | Largest draw | Expected integral | Draws exceeding one million km³ |
+|---|---:|---:|---:|---:|
+| Enco | 3,095 | 9.34 × 10¹⁸ | 1.91 × 10¹⁴ | 1,839 / 131,072 |
+| Vesuvius–Pollena | 10.84 | 240,625 | 8.47 × 10⁷ | 0 / 32,768 |
+| Pirehueico | 141.78 | 576,915 | 3,314 | 0 / 8,192 |
+| Sakurajima Bunmei | 10.74 | 3.86 × 10⁶ | 1,164 | 3 / 32,768 |
+
+Pollena passed the archived integration and draw checks. Even so, its model assigns at least $1.97\times10^{-6}$ probability on the finer grid to a volume exceeding the Earth-sized reference sphere. Small lower bounds elsewhere are inconclusive. The expectation is a stress diagnostic dominated by rare fields. It should not be used as an estimate of erupted volume.
+
+## Rare components and the cost of screening
+
+The [direct calculation](enco-screen.csv) reconstructs the weights of all 225,792 components in the Enco model. Retaining 31,715 components discards 0.00507% of posterior mass, enough to change a CDF anywhere by at most 0.000051. The extreme tail already appears among retained components. Restoring the others makes the expected integral vastly larger. The two full-mixture grid calculations differ by about 30% relative to the coarser value. Neither resolves that expectation precisely.
+
+A [mesh-independent check](wedge.json) uses only a 1° wedge at radii 800–900 km along each component's own bearing. Those regions alone imply an expectation of at least $2.35\times10^{43}$ km³ before screening, up to floating point rounding. One discarded component has posterior weight about $2.07\times10^{-68}$ yet contributes at least $1.49\times10^{43}$ km³. Repeating the [wedge calculation on seven point-likelihood surveys](point-wedges.csv) also gives a floor of 200 km³ for Pollena. The same wedge need not capture an important part of every deposit.
+
+## Two experimental changes to transport
+
+Both alternatives retain the training observations, residual covariance, shape grid, angular dilution and integration domain. The numbers below use the larger independent draw budget. Ranges quantify simulation error for a fixed posterior and 28 × 192 grid. They exclude input, model and discretization uncertainty.
+
+| Enco model | 2.5th percentile | Median integral | 97.5th percentile | Monte Carlo range for 97.5th | Expected integral before screening, 20 × 144 |
+|---|---:|---:|---:|---:|---:|
+| [Archive](stratified.json) | 0.524 | 1.807 | 2,997 | 2,829–3,214 | Unresolved, above 10⁴³ on both grids |
+| [Planar normalization](normalized-transport/stratified.json) | 0.520 | 1.718 | 69.08 | 64.75–74.08 | 2,095 |
+| [Tapered advection](tapered-advection/stratified.json) | 0.515 | 1.642 | 24.40 | 23.08–25.74 | 12.55 |
+
+[Normalization replicates](normalized-transport/replicates.csv) · [Taper replicates](tapered-advection/replicates.csv)
+
+The archived workflow sampled 131,072 fields for the original model and stopped at 8,192 and 32,768 for the alternatives. Applying the same statistical bound to those runs, allowing for the five possible stopping budgets, gives separate 95% Monte Carlo ranges for the upper percentile of 2,316–4,161, 47.25–127.57 and 22.83–29.47 km³. All three independent quantile estimates for each model lie within the corresponding ranges calculated for the workflow draws. The median share beyond 300 km among the most voluminous 2.5% of fields falls from 98.27% to 42.16% and 43.99% respectively.
+
+The archive's integral of the pointwise median is 1.069 km³. The corresponding experiments give 1.046 and 1.020 km³. The upper tails are far more sensitive to the transport assumption. On the 20 × 144 grid before screening, the probability of a volume above one million km³ is at least $4.83\times10^{-5}$ with planar normalization and at most $1.26\times10^{-5}$ with tapered advection. The difference persists on the coarser grid.
+
+**Why the likelihood matters.** The [point-data identity](methods.md#what-planar-normalization-changes-after-fitting) shows how the fitted intercept can offset the imposed amplitude reduction. Holding all normalized conditional laws fixed, the [mesh-independent bounds](normalization.json) prove that substituting their own posterior weights for the archived weights cuts expectation by more than $10^{19}$ before screening. This is a diagnostic exchange of component weights. It isolates a mechanism and cannot supply a geological volume.
+
+Planar normalization rescales each transport mean while retaining spatial gradients. Tapering reduces the near-vent slope and suppresses off-vent maxima in the transport mean. Both still allow unbounded Gaussian residuals. Model choice also requires held-out prediction, known-volume tests, contour geometry and the scientific consequences of changing proximal slopes. This study uses the archive that revealed the problem, which limits its value as independent validation.
