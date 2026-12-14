@@ -1,27 +1,23 @@
-# Can one constrain Enco’s upper volume tail without imposing the answer?
+# Does an independent volume prior suppress real broad deposits as well as impossible extremes?
 
-Reviewed 2026-12-14 UTC at `db64a75ec3eac5a706913861ef6889e15c670acd`.
+Reviewed 2026-12-14 UTC at `9026f549edc916109680e8f2144320679bea8783`.
 
 ## Evidence
 
-[Direction of a prior shift](../../../comparisons/wrapped-angular-covariance/volume-prior/ORDER.md) · [One-stream replay](../../../comparisons/wrapped-angular-covariance/volume-prior/replication/RECOVERY.md) · [Independent-volume pilot](../../../comparisons/wrapped-angular-covariance/volume-prior/README.md) · [Reproduction](../../../comparisons/wrapped-angular-covariance/volume-prior/REPLAY.md) · [Case and warning](../../../eruptions/mocho-enco/README.md) · [Continuous probabilities](../../../comparisons/wrapped-angular-covariance/continuous-volume/README.md) · [Marginal tail bounds](../../../comparisons/wrapped-angular-covariance/enco-rearrangement/README.md) · [Radial prior](../../../comparisons/wrapped-angular-covariance/enco-radial-prior/README.md)
+[Replication and limits](../../../comparisons/wrapped-angular-covariance/volume-prior/replication/README.md) · [Simulation intervals](../../../comparisons/wrapped-angular-covariance/volume-prior/replication/intervals.csv) · [Recovery](../../../comparisons/wrapped-angular-covariance/volume-prior/replication/RECOVERY.md) · [Independent-volume pilot](../../../comparisons/wrapped-angular-covariance/volume-prior/README.md) · [Shift theorem](../../../comparisons/wrapped-angular-covariance/volume-prior/ORDER.md) · [Two known deposits](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/README.md) · [Continuous probabilities](../../../comparisons/wrapped-angular-covariance/continuous-volume/README.md) · [Marginal bounds](../../../comparisons/wrapped-angular-covariance/enco-rearrangement/README.md)
 
-At 100 km³, the original law places more than 4.38% above the threshold. Both revised transport laws still have bounds on either side of 2.5%. Tighter optimization of the same marginal inequality on the same mesh cannot resolve the question. Rare impossible volumes arise even before observations in the original prior. These facts concern a model of Enco, independent of what actually fell.
-
-Giving total volume an independent prior reduces the Earth-volume failure at Enco in all six continuous comparisons but has weaker evidence elsewhere. In the 27 simulations across three surveys, 25 upper endpoints failed the stability rule. Increasing every centre by the same log shift with a common likelihood necessarily increases the independent-volume quantiles in the exact point model. Their size is open. With Enco’s original shape and reference volume the estimate near 100 km³ needs a separate test.
+The original Enco model puts at least 0.241% of its mass above Earth volume. An independent prior reduces this defect in every continuous comparison at Enco. In the separate simulation, the original shape and reference prior still straddle a 2.5% probability above 100 km³. Seven upper percentiles remain unstable by the stream criterion. The large prior raises the median and reduces the upper quantile compared with the original amplitude law. Its numerical CDF crosses the original one. The exact shift theorem compares only priors that use the same likelihood for total volume.
 
 ## Next test
 
-Check whether a fresh simulation can resolve the 2.5% tail under the independent prior. Separate this from the earlier question about transport.
+Measure how an independent volume prior changes the odds of a diffuse lobe that the survey barely samples.
 
-Start with `python -m pytest -q tests/test_volume_release.py`. Check the [fixed simulation design](../../../comparisons/wrapped-angular-covariance/volume-prior/replication/DESIGN.md) and any completed or reviewed blocks before starting more. Without the scientific environment, reproduce the exact argument using `python -IS benchmarks/wrapped_angular/volume_order.py --verify` and examine the scope of the likelihood assumptions.
-
-For the spatial bounds check [the interpolation design](https://github.com/siyulai21/tephra-fallout-isopachs/tree/1ae11578d752f1a9d62524da730e9ccf8b8b883c/comparisons/wrapped-angular-covariance/enco-interpolation) for results before refining. Independently test a dependence bound on two regions with known covariance, then vary angular resolution.
+Check for an existing design first. Use the public 50 and 121.31 km³ analytic fields as a development example. Hold the observed inner amplitude fixed, then allow it to vary under one declared common observation model. Compare the two shapes’ likelihoods and posterior odds under the same amplitude prior, then under the same independent volume prior. State the normalization, Jacobian, prior odds, reporting limit and sampling geometry. Test that rescaling a shape leaves the independent-volume answer unchanged. Independently integrate a low-dimensional case. Separate effects of missed area from those of a genuinely observed small deposit.
 
 ## Decision
 
-Resolve the percentile only when the correct bound, including spatial and numerical error, clears the criterion. Separate an exact inequality, a floating-point evaluation, a Monte Carlo interval and a geological claim. If unresolved, identify the binding uncertainty. A physically improved tail still requires external forecast checks before any change to the default.
+If similarly supported fields get very different posterior weights, quantify how much of the difference comes from the prior. Check whether the extended survey discriminates the two. A result on exposed truth is a mechanism check. External validation requires a [separate protected challenge](../../../comparisons/wrapped-angular-covariance/calibration/BLIND.md). Do not tune to or open the ongoing [calibration experiment](trials.md). Keep candidate and released fits separate.
 
 ## Recovery
 
-Run `python -m pytest -q tests/test_enco_rearrangement.py tests/test_enco_tail.py`. Retain the 42 point inputs, including the reported minimum, and all 225,792 labels in the complete-law comparison. Check the protocol revision before combining results. An interrupted replication must keep its independent streams apart from the exploratory pilot.
+Run `python -IS benchmarks/wrapped_angular/volume_records.py`. Expect 24 new streams, 27 models and 189 numerical intervals. Two models clear the threshold from above, 24 from below and one remains unresolved. Never extend or pool the fixed studies. For a short analytical alternative, run `python -IS benchmarks/wrapped_angular/volume_order.py --verify` and examine which changes to the observation process preserve a common likelihood. Before other spatial work check [the interpolation design](https://github.com/siyulai21/tephra-fallout-isopachs/tree/1ae11578d752f1a9d62524da730e9ccf8b8b883c/comparisons/wrapped-angular-covariance/enco-interpolation) for subsequent results.

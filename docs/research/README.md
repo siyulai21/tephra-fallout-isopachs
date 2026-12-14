@@ -11,7 +11,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 | Investigation | Why it is here |
 |---|---|
 | [Tambora 1815](work/tambora.md) | The supplied survey mixes qualitative evidence and measured depths. A deep-basin core has substantial leverage. Recover primary records and test a source-based revision. |
-| [Enco and physically possible volumes](work/volume.md) | The current draw interval fails a stability check and the model puts mass on impossible volumes. A revision could affect every eruption. |
+| [Enco and physically possible volumes](work/volume.md) | Separating volume from shape reduces impossible extremes. Test whether it also suppresses real broad deposits when distal surveys are sparse. |
 | [Prospective tests and transport](work/trials.md) | These fixed experiments can expose overfitting. Prevent leakage, loss of completed runs and substitution of later surveys. |
 | [Chaitén and Calbuco](work/andes.md) | One coastal report tests a severe prediction failure. Contradictory trace conventions or redistributed ash can alter the inferred reach. |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. |

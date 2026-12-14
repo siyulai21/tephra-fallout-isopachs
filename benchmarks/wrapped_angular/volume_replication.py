@@ -90,7 +90,18 @@ def read_stream(out, i, j, s, *, expected_width=119):
     return fields, info
 
 
-def run(i, j, out, pilot, verify, stream=None):
+def check_conditionals(design, fields, cdf, width, i, j, s):
+    """Regenerate Gaussian draws through the stored scalar conditional parameters."""
+    labels, normals = new_stream(cdf, width, i, j, s)
+    np.testing.assert_array_equal(labels, fields["id"])
+    repeated = design.simulate(labels, normals)
+    for name in ("a", "d2", "offset"):
+        np.testing.assert_array_equal(
+            repeated[name], fields[name], err_msg=f"Changed {name} in {task(i, j)}-{s}"
+        )
+
+
+def run(i, j, out, pilot, verify, stream=None, *, conditionals=False):
     start = process_time()
     design = geometry(i, j)
     old, info = read(pilot / "draws", i, j)
@@ -113,6 +124,9 @@ def run(i, j, out, pilot, verify, stream=None):
             check_ids(cdf, fields["id"], i, j, s)
             if stored["plateaus"] != plateaus or stored["checks"] != diagnostics:
                 raise ValueError(f"Different inversion or precision diagnostics at {path}")
+            if conditionals:
+                check_conditionals(design, fields, cdf, width, i, j, s)
+                print(path.stem, "conditional scalars replayed exactly", flush=True)
             print(path.stem, "receipt and label replay passed", flush=True)
             continue
         if path.exists():
@@ -156,9 +170,16 @@ def main():
     parser.add_argument("--pilot", type=Path, default=ROOT)
     parser.add_argument("--check-only", action="store_true")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument(
+        "--conditionals",
+        action="store_true",
+        help="With --verify, regenerate the coefficient draws and compare a, d² and offsets",
+    )
     parser.add_argument("--only", choices=[task(*ij) for ij in ROSTER])
     parser.add_argument("--stream", type=int, choices=range(STREAMS))
     args = parser.parse_args()
+    if args.conditionals and (not args.verify or args.check_only):
+        parser.error("--conditionals needs --verify without --check-only")
     if args.stream is not None and not args.only:
         parser.error("--stream requires --only")
     if args.only and args.check_only:
@@ -176,7 +197,7 @@ def main():
     if not args.check_only:
         for i, j in ROSTER:
             if args.only is None or task(i, j) == args.only:
-                run(i, j, args.output, args.pilot, args.verify, args.stream)
+                run(i, j, args.output, args.pilot, args.verify, args.stream, conditionals=args.conditionals)
 
 
 if __name__ == "__main__":

@@ -104,3 +104,43 @@ def test_monotonicity_and_top_of_range():
     assert np.all(np.diff(minus) < 0.0)
     with pytest.raises(ValueError):
         WeightedCDF(w * 10.0, law.centre, law.inv_sd)
+
+
+def test_log_survival_keeps_a_dominant_underflowed_component():
+    raw = dict(final=[0.0, 200.0], a=[0.0, 200.0], d2=[0.1, 0.1])
+    law = WeightedCDF.from_draws(raw, "original")
+    # The first component's k+a is zero. For the other, a=200 gives a
+    # marginal factor exp(-200^2 / (2*(16+.1))). Its conditional mean
+    # exceeds 398. The first component has <exp(-8000) survival at 40.
+    assert law.masses[1, 0] == 0.0
+    assert law.log_survival(40.0) == pytest.approx(-(200.0**2) / (2 * 16.1), abs=2e-11)
+    assert law.log_survival(-1e6) == pytest.approx(0.0, abs=2e-15)
+    with pytest.raises(ValueError, match="aligned"):
+        WeightedCDF.from_draws(dict(raw, d2=[0.1]), "original")
+    with pytest.raises(ValueError, match="variance"):
+        WeightedCDF.from_draws(dict(raw, d2=[0.0, 0.1]), "original")
+
+
+def test_no_broadcast_of_mass_rows_or_columns():
+    m = np.array([[0.25]])
+    with pytest.raises(ValueError):
+        WeightedCDF(m, np.zeros((2, 1)), m)
+    with pytest.raises(ValueError):
+        WeightedCDF(m, np.zeros((1, 2)), m)
+    with pytest.raises(ValueError):
+        WeightedCDF(np.array([]), m, m)
+    ok = WeightedCDF(np.ones((3, 2)) / 2.0, m, m)
+    np.testing.assert_allclose(ok.mass(0.25), np.full(3, 0.5))
+    assert ok.log_survival(0.25) == pytest.approx(np.log(0.5))
+
+
+def test_test_inversion_stops_on_missing_or_unrepresentable_sign():
+    from benchmarks.wrapped_angular.volume_betting import invert
+
+    with pytest.raises(ValueError, match="bracket"):
+        invert(1.0, 0.0, 2.0, lambda x: 0, lambda x: 0, 0.0, bounded=False)
+    with pytest.raises(ArithmeticError, match="Nonfinite"):
+        invert(1.0, 0.0, 2.0, lambda x: np.nan, lambda x: 0, 1e-7, bounded=False)
+    hi = np.nextafter(1.0, 2.0)
+    with pytest.raises(ArithmeticError, match="stalled"):
+        invert(1.0, 0.0, hi, lambda x: 0, lambda x: 100 if x > 1 else 0, 1e-25, bounded=False)
