@@ -1,0 +1,147 @@
+{
+  "source_sha256": "139d304d1e16c3e6f72b3b45cead7d14300fc4eed4ad188ad0971d2f54c81d75",
+  "controls": 70,
+  "fits": {
+    "all": {
+      "groups": [
+        "450 west",
+        "450 east",
+        "500 south",
+        "550 southeast"
+      ],
+      "anchor_lonlat": [
+        138.9531181,
+        35.2962563
+      ],
+      "anchor_pixel_xy": [
+        744.6636,
+        812.88418
+      ],
+      "best_loss_m": 11.4453,
+      "tested_minima": [
+        {
+          "loss_m": 11.4453,
+          "lonlat": [
+            138.9531181,
+            35.2962563
+          ]
+        },
+        {
+          "loss_m": 12.6767,
+          "lonlat": [
+            138.9504466,
+            35.2943736
+          ]
+        },
+        {
+          "loss_m": 13.3281,
+          "lonlat": [
+            138.9482579,
+            35.292666
+          ]
+        }
+      ],
+      "median_abs_residual_m": {
+        "450 west": 0.53,
+        "450 east": 1.46,
+        "500 south": 7.87,
+        "550 southeast": 5.47
+      }
+    },
+    "low": {
+      "groups": [
+        "450 west",
+        "450 east"
+      ],
+      "anchor_lonlat": [
+        138.9532146,
+        35.2965014
+      ],
+      "anchor_pixel_xy": [
+        745.7886,
+        809.38418
+      ],
+      "best_loss_m": 5.0912,
+      "tested_minima": [
+        {
+          "loss_m": 5.0912,
+          "lonlat": [
+            138.9532146,
+            35.2965014
+          ]
+        },
+        {
+          "loss_m": 5.2413,
+          "lonlat": [
+            138.9406833,
+            35.2905643
+          ]
+        },
+        {
+          "loss_m": 5.3892,
+          "lonlat": [
+            138.9384088,
+            35.2895134
+          ]
+        }
+      ],
+      "median_abs_residual_m": {
+        "450 west": 0.15,
+        "450 east": 0.59,
+        "500 south": 6.47,
+        "550 southeast": 9.08
+      }
+    },
+    "high": {
+      "groups": [
+        "500 south",
+        "550 southeast"
+      ],
+      "anchor_lonlat": [
+        138.9530966,
+        35.296195
+      ],
+      "anchor_pixel_xy": [
+        744.4136,
+        813.75918
+      ],
+      "best_loss_m": 18.0367,
+      "tested_minima": [
+        {
+          "loss_m": 18.0367,
+          "lonlat": [
+            138.9530966,
+            35.296195
+          ]
+        },
+        {
+          "loss_m": 18.8561,
+          "lonlat": [
+            138.9502427,
+            35.2939707
+          ]
+        },
+        {
+          "loss_m": 19.0359,
+          "lonlat": [
+            138.9482901,
+            35.2925784
+          ]
+        },
+        {
+          "loss_m": 20.5329,
+          "lonlat": [
+            138.9465091,
+            35.2905818
+          ]
+        }
+      ],
+      "median_abs_residual_m": {
+        "450 west": 0.67,
+        "450 east": 1.99,
+        "500 south": 8.67,
+        "550 southeast": 3.92
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ These are the original publications, station tables, workbooks and figures used 
 | Campanian Ignimbrite | Original S2 file, phase-resolved table, marine stations and field records. [Source collection](campanian-ignimbrite/README.md) |
 | El Chichón | Carey’s 1982 B-fall thickness file, vent, wind record and cross-checks on other reports. [Source collection](el-chichon-1982/README.md) |
 | Fuji | Hōei survey, multilayer point files, inversion supplement and unit checks. [Source collection](fuji-1707/README.md) |
+| Fuji, Ōsawa, S-18 and S-22 | GSJ locality registers, crater surveys, measured sections and [numbered plate reviews](fuji-holocene/README.md) with [historical cross-checks](fuji-holocene/history/README.md). |
 | Hudson | 1991 survey and town reports, measured columns, map controls, Argentine transects, terrestrial sections and lake cores. [Source collection](hudson-1991/README.md) |
 | Ilopango TBJ | Field-stop table, appendices, modern unit workbook, fallout maps and distal cores. [Source collection](ilopango-tbj/README.md) |
 | Kikai–Akahoya | Component sheets for the opening Plinian fall and Miyawaki excavation. [Source collection](kikai-akahoya/README.md) |

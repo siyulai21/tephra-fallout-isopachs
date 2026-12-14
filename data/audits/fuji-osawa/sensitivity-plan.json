@@ -1,0 +1,552 @@
+{
+  "without-historical": {
+    "description": "Reconstruct the GSJ and trench survey alone, before the historical sections and field maps.",
+    "omitted": [
+      "MY88-O001",
+      "MY88-O004",
+      "MY88-O006",
+      "MY88-O008",
+      "MY88-O012",
+      "MY88-O013",
+      "MY88-O014",
+      "MY88-O018",
+      "MY88-O020",
+      "MY88-O021",
+      "MY88-O022",
+      "MY88-O025",
+      "MY88-O027",
+      "MY88-O030",
+      "MY88-O035",
+      "MY88-O036",
+      "MY88-O038",
+      "MY88-O043",
+      "MY88-O044",
+      "MY88-O047",
+      "MY88-O051",
+      "MY88-O053",
+      "MY88-O057",
+      "MY88-O060",
+      "MY88-O062",
+      "MY88-O065",
+      "MY88-O091",
+      "YA20-O038",
+      "YA20-O082"
+    ],
+    "changes": {},
+    "n": 93,
+    "reported_sha256": "63bc84534995b5d705b225c91621e9462e8fd05f13e418bf0f1dbd25d0eee8b6",
+    "fitting_sha256": "2dae27934880dbe0f5777debfe5c244919440a08879eb096bee41e4181825ea3"
+  },
+  "historical-wgs84": {
+    "description": "Read the historical graticules as WGS84 with identical marks and decisions. Keep all modern survey coordinates.",
+    "relocated": {
+      "MY88-O001": [
+        "138.63966",
+        "35.40455"
+      ],
+      "MY88-O004": [
+        "138.63008",
+        "35.39559"
+      ],
+      "MY88-O006": [
+        "138.63724",
+        "35.39464"
+      ],
+      "MY88-O008": [
+        "138.59747",
+        "35.38427"
+      ],
+      "MY88-O012": [
+        "138.57375",
+        "35.37526"
+      ],
+      "MY88-O013": [
+        "138.59397",
+        "35.37523"
+      ],
+      "MY88-O014": [
+        "138.58231",
+        "35.37360"
+      ],
+      "MY88-O018": [
+        "138.60650",
+        "35.35758"
+      ],
+      "MY88-O020": [
+        "138.58872",
+        "35.35121"
+      ],
+      "MY88-O021": [
+        "138.58980",
+        "35.34722"
+      ],
+      "MY88-O022": [
+        "138.61605",
+        "35.34430"
+      ],
+      "MY88-O025": [
+        "138.56787",
+        "35.33766"
+      ],
+      "MY88-O027": [
+        "138.59578",
+        "35.32619"
+      ],
+      "MY88-O030": [
+        "138.57541",
+        "35.32228"
+      ],
+      "MY88-O035": [
+        "138.71467",
+        "35.31741"
+      ],
+      "MY88-O036": [
+        "138.57721",
+        "35.31718"
+      ],
+      "MY88-O038": [
+        "138.62892",
+        "35.31427"
+      ],
+      "MY88-O043": [
+        "138.72209",
+        "35.29366"
+      ],
+      "MY88-O044": [
+        "138.70586",
+        "35.29305"
+      ],
+      "MY88-O047": [
+        "138.69577",
+        "35.27839"
+      ],
+      "MY88-O051": [
+        "138.70098",
+        "35.27050"
+      ],
+      "MY88-O053": [
+        "138.63219",
+        "35.26540"
+      ],
+      "MY88-O057": [
+        "138.62169",
+        "35.25799"
+      ],
+      "MY88-O060": [
+        "138.68597",
+        "35.24959"
+      ],
+      "MY88-O062": [
+        "138.57071",
+        "35.24630"
+      ],
+      "MY88-O065": [
+        "138.58092",
+        "35.23149"
+      ],
+      "MY88-O091": [
+        "138.63444",
+        "35.39605"
+      ]
+    },
+    "n": 122,
+    "reported_sha256": "9fc152fab07f0547c79bc2a8d1880271417bcbc6c84123398e1cb228103fb2ab",
+    "fitting_sha256": "e755d274ce09f3fb98a1d9ab6c766ba71339ca29c12e75f6ec0cc5011161a14b"
+  },
+  "looser-repeat": {
+    "description": "Reduce the 800 m possible-repeat screen to 400 m, retaining all other holds.",
+    "omitted": [],
+    "changes": {
+      "MY88-O005": [
+        "measurement",
+        7
+      ],
+      "MY88-O007": [
+        "measurement",
+        14
+      ],
+      "MY88-O009": [
+        "measurement",
+        17
+      ],
+      "MY88-O016": [
+        "measurement",
+        23
+      ],
+      "MY88-O024": [
+        "measurement",
+        30
+      ],
+      "MY88-O026": [
+        "measurement",
+        170
+      ],
+      "MY88-O029": [
+        "measurement",
+        20
+      ],
+      "MY88-O031": [
+        "measurement",
+        15
+      ],
+      "MY88-O033": [
+        "measurement",
+        25
+      ],
+      "MY88-O045": [
+        "measurement",
+        40
+      ],
+      "MY88-O046": [
+        "measurement",
+        60
+      ],
+      "MY88-O050": [
+        "measurement",
+        20
+      ],
+      "MY88-O052": [
+        "measurement",
+        50
+      ],
+      "MY88-O055": [
+        "measurement",
+        38
+      ],
+      "MY88-O058": [
+        "measurement",
+        30
+      ],
+      "MY88-O059": [
+        "measurement",
+        23
+      ],
+      "MY88-O063": [
+        "measurement",
+        20
+      ],
+      "MY88-O066": [
+        "measurement",
+        20
+      ]
+    },
+    "n": 140,
+    "reported_sha256": "c7ea1d6c26ff66079beaf27ec51aaeb8a1f437cac3946cdf02641a6fb8093df8",
+    "fitting_sha256": "3c648f218d3a7e4039ee8127ac0119c0d43a73c4c3dc1eac3566ac64ae176c6a"
+  },
+  "wider-repeat": {
+    "description": "Expand the possible-repeat screen from 800 to 1200 m around modern survey stations.",
+    "omitted": [
+      "MY88-O025",
+      "MY88-O030",
+      "MY88-O035",
+      "MY88-O036",
+      "MY88-O044",
+      "MY88-O053",
+      "MY88-O057",
+      "MY88-O062"
+    ],
+    "n": 114,
+    "reported_sha256": "ad93040fa4ec0daf70a83e2afb7fee12c2381b8565281f37b87f0182f803e74c",
+    "fitting_sha256": "e156d4145288d4d06294f11fc22fd71294c11838552c3ce7620282f63a217364"
+  },
+  "without-summit": {
+    "description": "Remove all observations within 2 km of the C036 centre, including unlogged field-table stations.",
+    "omitted": [
+      "FJ702-059",
+      "FJ702-091",
+      "FJ626-10",
+      "FJ626-11",
+      "FJ626-18"
+    ],
+    "n": 117,
+    "reported_sha256": "cd216a575cabf5e5c5ff1bd407a200cc5c8ed251cb63e474293e6279836ea200",
+    "fitting_sha256": "cd216a575cabf5e5c5ff1bd407a200cc5c8ed251cb63e474293e6279836ea200"
+  },
+  "outer-rim": {
+    "description": "Use the centre of the outer C036 ring instead of the inner crater.",
+    "vent_lonlat": [
+      138.730462003,
+      35.363012587
+    ],
+    "n": 122,
+    "reported_sha256": "df1e77bb5561f5b49d34cea3d80ed6c0f47b882274351f0d0c8a3bbb859dde0b",
+    "fitting_sha256": "7fbe2353caec20acd5f5a7a0d8e6081cb81eaa66ea9ea63f2479e61a0008e966"
+  },
+  "without-scaled-logs": {
+    "description": "Omit the group of thicknesses read solely from calibrated 2007 trench sections.",
+    "omitted": [
+      "FJTK-A03"
+    ],
+    "n": 121,
+    "reported_sha256": "8bfb1942f3160a06ef7a05ec34b63ebe1849a5e08264110655c6e9ad6f66bcfa",
+    "fitting_sha256": "2eed676b679ea2edb2a2895358d8cd5e53c226dcc2031b3802aaaf90b4ffeda1"
+  },
+  "without-gsj-maps": {
+    "description": "Return to the survey before recovering the unnumbered 72 and 16 cm stations.",
+    "omitted": [
+      "YA20-O038",
+      "YA20-O082"
+    ],
+    "n": 120,
+    "reported_sha256": "f8e3f887fef2ad61f53af795e8b68c4ab7211060429a0bb2628894b16f5c4748",
+    "fitting_sha256": "ed7731ef11751948817799899ab040ea12db0160f18edfee8868def191abb38d"
+  },
+  "without-gsj-maps-and-o060": {
+    "description": "Reproduce the earlier test without the unnumbered GSJ marks or the isolated 3 cm.",
+    "omitted": [
+      "MY88-O060",
+      "YA20-O038",
+      "YA20-O082"
+    ],
+    "n": 119,
+    "reported_sha256": "34a43216290df6b0aab762d6eb0939ae122fe8676095509ca053cb2048577137",
+    "fitting_sha256": "42db13617fb3e23d2f7bee7139e2464a10c10ff9db3794975f74ef221f9da1a9"
+  },
+  "without-72": {
+    "description": "Remove the unnumbered 72 near the Miyaji 65.",
+    "omitted": [
+      "YA20-O038"
+    ],
+    "n": 121,
+    "reported_sha256": "b71431a5f349c7e4c9555474c744af0ff289c819355b5d420172ce21d416564e",
+    "fitting_sha256": "11f0d88b21d086e25cd7b57a79bf8b75965a47ebcf15429eac1fbea474911406"
+  },
+  "without-65": {
+    "description": "Remove the historical 65 near the later unnumbered 72.",
+    "omitted": [
+      "MY88-O038"
+    ],
+    "n": 121,
+    "reported_sha256": "12eacefa0b3b3be5e048c74cfe5e8344ab19d25d0d3b15c56921aac732060f9c",
+    "fitting_sha256": "f48b433b323ee69fee58dcf8bf05cf267b7d30e2c06c038fa44060004bf1b777"
+  },
+  "without-16": {
+    "description": "Omit the unnumbered 16 adjacent to Loc. 88.",
+    "omitted": [
+      "YA20-O082"
+    ],
+    "n": 121,
+    "reported_sha256": "1b59afd7175ea448bbc4e8238b05ef4b496269a02f606eec34bf299511b90618",
+    "fitting_sha256": "8236c7a08b2994d4b4e339445b0ac4546ab9ef868d101d060ea4941dea6a57d6"
+  },
+  "older-map-locations": {
+    "description": "Locate the unnumbered 72 and 16 with the separate 2014 registration.",
+    "relocated": {
+      "YA20-O038": [
+        "138.63134",
+        "35.32177"
+      ],
+      "YA20-O082": [
+        "138.56369",
+        "35.24165"
+      ]
+    },
+    "n": 122,
+    "reported_sha256": "d128cc004e6bf2ff742ac5328684617c4e997a4147519cf230dd04450de0e837",
+    "fitting_sha256": "44765ea3c516331727e127afbb41777d92c195208f8818a76d8ced2706455de4"
+  },
+  "anmoyama-charcoal": {
+    "description": "Move Loc. 6 to the dated charcoal position near the 61 on Fig. 16.",
+    "relocated": {
+      "FJ702-006": [
+        "138.6279",
+        "35.2754"
+      ]
+    },
+    "n": 122,
+    "reported_sha256": "fca1faa6b5a3f533dcc37f6109512c5bc40377f7beed9e2faba37bb7eeeb03ff",
+    "fitting_sha256": "b8bd51d972e04646db9481786aac380cc6743e0e2c13ec1c0f7dd970b3660e13"
+  },
+  "earlier-sixties": {
+    "description": "Treat both 60 cm marks lost between 2016 and 2020 as separate field sites.",
+    "omitted": [],
+    "changes": {
+      "YA14-O015": [
+        "measurement",
+        60
+      ],
+      "YA14-O019": [
+        "measurement",
+        60
+      ]
+    },
+    "n": 124,
+    "reported_sha256": "aa7584bc2077178129843c25065e9f4fa3a0d69e19965816fa9571ef71d29575",
+    "fitting_sha256": "92f5848c0d611d7c44995b686207aadf1e28ec776a39c9dd4719c33575b56a9e"
+  },
+  "map-labels": {
+    "description": "Use five conflicting 2020 map labels at the corresponding numbered sites.",
+    "omitted": [],
+    "changes": {
+      "FJ702-035": [
+        "measurement",
+        14
+      ],
+      "FJ702-040": [
+        "measurement",
+        94
+      ],
+      "FJ702-049": [
+        "measurement",
+        92
+      ],
+      "FJ702-162": [
+        "measurement",
+        28
+      ],
+      "FJ702-166": [
+        "measurement",
+        15
+      ]
+    },
+    "n": 122,
+    "reported_sha256": "7ee74aa87d5c090e36c12283b4086e83f7b37d8090542e4152672b41f3e58ff1",
+    "fitting_sha256": "6dd01b8f0a61ce5ae1d144dc6db94c4c33cae2c67fce5f7fa60275dad80efe68"
+  },
+  "earlier-labels": {
+    "description": "Use the older 2014 readings at four candidate numbered sites.",
+    "omitted": [],
+    "changes": {
+      "FJ702-003": [
+        "measurement",
+        56
+      ],
+      "FJ702-035": [
+        "measurement",
+        14
+      ],
+      "FJ702-050": [
+        "measurement",
+        93
+      ],
+      "FJ702-052": [
+        "measurement",
+        40
+      ]
+    },
+    "n": 122,
+    "reported_sha256": "e679a2311cb6844adcbf16fc3ff9cf7e05719549a0b671fca176a2d56fc49af9",
+    "fitting_sha256": "6220e1df6d829b128c9f22162db01e3607d4cd20ef03237f9720bf5ea2242ba9"
+  },
+  "unresolved-nine": {
+    "description": "Treat the 9 by Loc. 69 on Fig. 16 as an independent Ōsawa reading despite the S-22 coincidence.",
+    "omitted": [],
+    "changes": {
+      "YA20-O019": [
+        "measurement",
+        9
+      ]
+    },
+    "n": 123,
+    "reported_sha256": "9c4f0e3129d56d7818a45e9a55fd0096e4ba018509b6e7558b6fd8f1ca52b422",
+    "fitting_sha256": "a74d5670137b080f7ccdbe1da59bdc2515983930827b51e6a11f8a096e07ea63"
+  },
+  "without-o060": {
+    "description": "Remove the isolated 3 cm mark near thicker historical southwestern records.",
+    "omitted": [
+      "MY88-O060"
+    ],
+    "n": 121,
+    "reported_sha256": "5458f09bed1fecebbc46b7207577d26867d9ac0d8b96f260029cf7a9fb1c734e",
+    "fitting_sha256": "81012e4ad628026dcc7fd95ffc677c12444725285fabc3f51113c36e5f5628d1"
+  },
+  "western-source": {
+    "description": "Shift the vent horizontally halfway from C036 to the easting of the western headwall at Loc. 96. The buried source cannot be fixed exactly.",
+    "vent_lonlat": [
+      138.728295053,
+      35.362832811
+    ],
+    "n": 122,
+    "reported_sha256": "9b2cf6cc3d07adcb4d8ab05197a26bc978ddcdb9a5e78b44de2d298c25e4aa6e",
+    "fitting_sha256": "800a19c3bae7eff1e89b5747b381ea8ecb5258dc35cdcf914a0408c203ab669b"
+  },
+  "without-trace-ceilings": {
+    "description": "Remove both interpreted 2 cm ceilings from the primary trench descriptions.",
+    "omitted": [
+      "FJ702-194",
+      "FJ702-200"
+    ],
+    "n": 120,
+    "reported_sha256": "b99ef0ff6101b13465a36d194ba980a7c5bf664c3daedf0030ed788aa46ac246",
+    "fitting_sha256": "06566170e50f4a10347b122de77e4b0c3780dd725c219c230fb6d3b124f40884"
+  },
+  "half-response": {
+    "description": "Both trenches preserve at least half the original thickness at comparable packing. Double both 2 cm ceilings.",
+    "omitted": [],
+    "changes": {
+      "FJ702-194": [
+        "upper_limit",
+        4
+      ],
+      "FJ702-200": [
+        "upper_limit",
+        4
+      ]
+    },
+    "n": 122,
+    "reported_sha256": "255922571444a0c3691885530a91f0a2f111d76f333d8199de97d015a677a656",
+    "fitting_sha256": "74257faf3a353a73d3e81eabb3651f49b62406b8dc58a04c9e19e7c130f1fd38"
+  },
+  "without-shirotsuka": {
+    "description": "Remove Shirotsuka where the published coordinate was replaced by a DEM summit.",
+    "omitted": [
+      "FJ702-176"
+    ],
+    "n": 121,
+    "reported_sha256": "fefcbe8ab77ef2ff656e29a10ca3c45c5e97e4078795fa6929fd7e8eb850c895",
+    "fitting_sha256": "446239f56012557a5a0fa6de6fd4546625818f17de00cde6e66e3b75a367526c"
+  },
+  "without-largest-bed": {
+    "description": "Remove the 1464 cm summit maximum at Shakanowariishi.",
+    "omitted": [
+      "FJ626-10"
+    ],
+    "n": 121,
+    "reported_sha256": "25e125235f5d1cac6866471468dbf6c87e12e748b925788794f7be2a12cc56a1",
+    "fitting_sha256": "709bcfa5d15cf67f1be7eb8c46ee020b40750e1b3d39f6dd91e85d21a2cc1d00"
+  },
+  "without-revised-contacts": {
+    "description": "Remove two older S-11 identifications above Kg and the later Nishiken assignment.",
+    "omitted": [
+      "FJ702-178",
+      "FJ702-179",
+      "FJ702-199"
+    ],
+    "n": 119,
+    "reported_sha256": "624189db8cb5e0c7a28b76acaac2c66803bbcd0bbdf1ea8c794eda82e5d74451",
+    "fitting_sha256": "6b6b1cccfc9e4c1eb355bb3b9d09068ad79b451acc113a2ebd96e66bc471d2a1"
+  },
+  "without-neighbouring-trenches": {
+    "description": "Remove the Futatsuyama and Tomine trenches near independent field stations.",
+    "omitted": [
+      "FJ702-188",
+      "FJ702-202"
+    ],
+    "n": 120,
+    "reported_sha256": "9b0c229e0993c5ab116a813786ada5182f361a58964c5958f65314c2a80c9ff0",
+    "fitting_sha256": "88601c3ca44401e5d99c7d84bc92ffb11c2d8f4252a14a7b473ea04aaffc2a3d"
+  },
+  "without-anmoyama": {
+    "description": "Remove the FJM103 locality where the dating and thickness coordinates differ.",
+    "omitted": [
+      "FJ702-006"
+    ],
+    "n": 121,
+    "reported_sha256": "0527e897479587fbf0c70809f381fc2637b02a119e9a9eabedd9e9ea59fdfd3c",
+    "fitting_sha256": "b83aa5dfbb5c56313a40d47c6554cfe3e7f6cb1eec0c19873a9d9758358d4a74"
+  },
+  "earlier-nishi-kosukemaru": {
+    "description": "Use the earlier 5 cm trench reading in place of the 14 cm compilation value.",
+    "omitted": [],
+    "changes": {
+      "FJ702-191": [
+        "measurement",
+        5
+      ]
+    },
+    "n": 122,
+    "reported_sha256": "f0ec5035d233bc3bed968acff4832097ecf284085259333efc18099642973ace",
+    "fitting_sha256": "db8b3b86b831ab4378b09c61bd1839bebe1ab891ed353acd1fa92f6f7e4e12de"
+  }
+}

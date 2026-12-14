@@ -1,0 +1,195 @@
+{
+  "source": "Figures keyed to literature in upstream.json. Page indices are one-based. Coordinates refer to the native image rectangle from the top left edge. Dot centres carry no published station ID.",
+  "artwork": {
+    "YA14": {
+      "citation": "Yamamoto (2014), OFR 606",
+      "figure": "Fig. 21",
+      "page_pdf": 20,
+      "object_number": 139,
+      "dimensions_px": [
+        1949,
+        2429
+      ],
+      "luminance_sha256": "572ec70cfced6e00e0c82e392d014520714869598635172b32d9221cee9de7e0"
+    },
+    "TA16": {
+      "citation": "Takada et al. (2016)",
+      "figure": "p. 14 Fig. 10",
+      "page_pdf": 29,
+      "object_number": 142,
+      "dimensions_px": [
+        1949,
+        2429
+      ],
+      "luminance_sha256": "1677858250bece1722993c54eb2f6140b957e1e61a7506f51ae731db80f22b42"
+    },
+    "YA20": {
+      "citation": "Yamamoto et al. (2020)",
+      "figure": "p. 541 Fig. 16",
+      "page_pdf": 25,
+      "object_number": 130,
+      "dimensions_px": [
+        1289,
+        1770
+      ],
+      "luminance_sha256": "ab55455ac04bdcb90223df782dbee01102f76efe35c214d2f10d135eafa27e0f"
+    }
+  },
+  "graticule": {
+    "image": "TA16",
+    "xy": [
+      1851,
+      743.5
+    ],
+    "lonlat": [
+      138.75,
+      35.333333333333336
+    ],
+    "two_km_px": 181
+  },
+  "crater": {
+    "image": "YA20",
+    "xy": [
+      1090,
+      470.4
+    ],
+    "two_km_px": 131
+  },
+  "terrain": {
+    "credit": "Geospatial Information Authority of Japan (GSI). Independent comparison with modern topography, not elevations reported for the outcrops.",
+    "dem_url": "https://cyberjapandata.gsi.go.jp/xyz/dem/14/{x}/{y}.txt",
+    "std_url": "https://cyberjapandata.gsi.go.jp/xyz/std/15/{x}/{y}.png",
+    "dem_sha256": {
+      "14498/6476": "0c05467e8317108f57ff3c68b390d86b01bfe363a4a0aff6b8066518a98e8780",
+      "14500/6472": "8e098c7379a3d1d1283a689091a96c4ccfb4db9695457e184b389aff48ea2757",
+      "14501/6471": "15c20ab4d054f6adf3a12de60a627e9ea76fc089c306f8fa185c5693d1f75a12",
+      "14503/6472": "446d7981617fe61888d21374df966e3c0592cbdd1fe058bdfdf74b4e989e2754",
+      "14504/6471": "860f8d41222617d918aa8aa4a5e16bb8706db3b5cc7b10e259b0043c70a67a55",
+      "14504/6472": "b2909bd3dc521e0d605937cd31359e86c72f86b9c091672eed6407081f67e6ad"
+    },
+    "std_sha256": {
+      "28995/12951": "d805364a4c7745fb2f0115314a2e87e2dafa62ec15dca3dad6f2310e109a53cf",
+      "28995/12952": "68a877cd290045bf9af537dd5f395ca19888840dea5917b06ed0cc7a48f170f2",
+      "28996/12951": "5bc5b34454695f2de4524582aa30a1a5900400b8f3b77df0a0048bbf28a15b08",
+      "28996/12952": "1e0d3309a03cf6a94436f2bfb75c3bd473025061643cd5a25cab33b77dc62bcb",
+      "28999/12944": "438c6be3f88f8acb21fc60f199e0196579bfcad9f7c045811334650beda6f459",
+      "28999/12945": "d8057c9757a0f91c53a261d74cd03f10ce858781bfb74f3997e2c086af7fd5d4",
+      "29000/12944": "7bb0a6416947f9b86a59b70e14adc57813e5f5b5e3d1e5bdfff4ee2ba6f22c2f",
+      "29000/12945": "8b120ffdd1d22da6537abeb92ebc0ae9d8835d92162e8f4b5f2739821bc31fc5",
+      "29001/12943": "d96bc16e706b66ad09aeda597de42cf67f95fb72ac694447844f103a187800e1",
+      "29001/12944": "c49eb6c65c0077d265ca65c5cd5d3dd90211aabfb6d674891df15b9e353b017c",
+      "29002/12943": "be88bb9e21a9d66bf00d5e6312a217877e81928c44cb6f26e276c62660a18c26",
+      "29002/12944": "07029b162d0af17b4688ada05645e14c457da3c0ce7282a0062beaf55fa682af",
+      "29003/12943": "a26eb8770d4532e7683f2d02dcb82e1f48f916a3ed71e216f59c72dd897f7eed",
+      "29003/12944": "6eff5d180a6b3f0c8485c766073bfae522d6f9df3ba239f70c8f9c73fe42e8ed",
+      "29007/12943": "1f4df478f9a28f4b77074d5a6f96d8a4212c5a3e21a30d42bc1175ea415b978c",
+      "29007/12944": "d8940143d05ecc50cc3fd820c1e48555f39b904dde1e1df96ee1048d334f5c1f",
+      "29007/12945": "46f67ef2322cfff9329b0690f113fa799509a3425ba89bab5d3f880f626959c2",
+      "29008/12943": "fbe20e74366fb187e8a5d9f8eb57b34279f63311881aabedeff82fc43b646174",
+      "29008/12944": "013db0235c517fea50f4fa827b97ea015f1f93792032f8472b65ef7a4fb69197",
+      "29008/12945": "98af8280849fa39015f4a9301d8b79254b018abaaceeb76183cd86e24c0a744e"
+    },
+    "at_station": {
+      "YA20-O038": {
+        "tile": [
+          14501,
+          6471
+        ],
+        "row": 190,
+        "column": 67,
+        "elevation_m": 674.94
+      },
+      "MY88-O038": {
+        "tile": [
+          14501,
+          6471
+        ],
+        "row": 253,
+        "column": 3,
+        "elevation_m": 610.84
+      },
+      "FJ702-046": {
+        "tile": [
+          14501,
+          6471
+        ],
+        "row": 208,
+        "column": 203,
+        "elevation_m": 785.79
+      },
+      "YA20-O082": {
+        "tile": [
+          14498,
+          6476
+        ],
+        "row": 56,
+        "column": 44,
+        "elevation_m": 189.38
+      },
+      "FJ702-088": {
+        "tile": [
+          14498,
+          6476
+        ],
+        "row": 23,
+        "column": 11,
+        "elevation_m": 166.53
+      },
+      "YA14-O019": {
+        "tile": [
+          14500,
+          6472
+        ],
+        "row": 120,
+        "column": 25,
+        "elevation_m": 491.91
+      },
+      "FJ702-048": {
+        "tile": [
+          14500,
+          6472
+        ],
+        "row": 185,
+        "column": 13,
+        "elevation_m": 465.08
+      },
+      "YA14-O015": {
+        "tile": [
+          14503,
+          6472
+        ],
+        "row": 26,
+        "column": 209,
+        "elevation_m": 1219.59
+      },
+      "FJ702-177": {
+        "tile": [
+          14504,
+          6471
+        ],
+        "row": 209,
+        "column": 10,
+        "elevation_m": 1392.96
+      },
+      "FJ702-010": {
+        "tile": [
+          14504,
+          6472
+        ],
+        "row": 166,
+        "column": 74,
+        "elevation_m": 1210.33
+      }
+    }
+  },
+  "earlier_edition": {
+    "n": 120,
+    "reproduce_observations": "without-gsj-maps",
+    "digests": {
+      "fuji-osawa-gsj-fitting.csv": "ed7731ef11751948817799899ab040ea12db0160f18edfee8868def191abb38d",
+      "fuji-osawa-gsj-reported.csv": "f8e3f887fef2ad61f53af795e8b68c4ab7211060429a0bb2628894b16f5c4748",
+      "provenance.json": "f75337fa5c95aa54a811a25fec95d7670a685368f3264f91e7a3c5a0222decee",
+      "archive-sites.json": "b357b4eb5ff982438662413df2725a0be6cf8f753052f0d55017579c4405c498"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "source_sha256": {
+    "east-plates.json": "9a977b6d7d11e9ac05c0572a2ebbb0f2736d494ba9537c74ed04898b26d2bc86",
+    "east-marks.csv": "a14f0bee01fdd7d66971a045719cbd4b56ead0ce4d75969ee96a01dea7e09a18"
+  },
+  "previous_s18_sha256": {
+    "localities.csv": "8cd386d09e1d3925fd76dde5bb042ef65ef8e6244fe558934e59d99bd3a3a05f",
+    "archive-sites.json": "c619fdf443c5544094a6e6864188723cc5cedc3e87732b9d043b5c36b04cb7da",
+    "reported.csv": "bc530ccdb4a384fb360d3cabc9e7829af4af4ad9b0894b97d54b08b5553ba4cb",
+    "fitting.csv": "def86c7b668bc6eaef4449424fd3c155ed605151651efb821bfdc92b6d4b282c"
+  },
+  "fitting_sha256": {
+    "fuji-s18": "caf36c7522e8b92ae2176aee1c925c0c1d0c17a70f02e8f905de61ed30e8396e",
+    "fuji-s22": "e601ff8a41706952787d721289a7505efb303cb9d96ec9467292f431d6a92358"
+  },
+  "cross_checks": [
+    {
+      "start": "YA20-F31-009",
+      "end": "YA20-F32-003",
+      "ties": [
+        "120",
+        "128",
+        "210",
+        "211",
+        "220",
+        "228",
+        "229",
+        "70"
+      ],
+      "predicted_xy_px": [
+        342.394,
+        339.697
+      ],
+      "actual_xy_px": [
+        340.8,
+        340.6
+      ],
+      "displacement_px": 1.832,
+      "maximum_displacement_omit_one_px": 2.431,
+      "control_loo_median_px": 0.993,
+      "control_loo_maximum_px": 4.649
+    },
+    {
+      "start": "YA20-F31-009",
+      "end": "YA20-F38-024",
+      "ties": [
+        "107",
+        "109",
+        "110",
+        "116",
+        "117",
+        "120",
+        "125",
+        "128",
+        "136",
+        "139",
+        "144",
+        "145",
+        "155",
+        "169",
+        "178",
+        "180",
+        "186",
+        "189",
+        "210",
+        "211",
+        "215",
+        "217",
+        "218",
+        "220",
+        "224",
+        "225",
+        "226",
+        "228",
+        "229",
+        "230",
+        "231",
+        "232",
+        "44",
+        "67",
+        "69",
+        "70",
+        "71",
+        "73",
+        "74",
+        "75",
+        "76",
+        "84",
+        "85",
+        "91",
+        "92"
+      ],
+      "predicted_xy_px": [
+        427.972,
+        406.925
+      ],
+      "actual_xy_px": [
+        428.6,
+        407.6
+      ],
+      "displacement_px": 0.922,
+      "maximum_displacement_omit_one_px": 1.017,
+      "control_loo_median_px": 0.304,
+      "control_loo_maximum_px": 2.437
+    }
+  ],
+  "derived_sha256": {
+    "map-checks.csv": "b981fe981ad9c199c61ff37ec74e399a0975c69c66abb8b453dc1d8ed1376f35",
+    "map-registration.csv": "51801552aa07750dd2d0d1821120577b36569accaf14370e2aaab39a807bac86",
+    "chemistry.csv": "ec2730a4a856c52a56b410847b575466220c8c2299f6319719b603ec2f2028ba"
+  },
+  "changes": {
+    "admitted": [
+      "FJ702-173"
+    ],
+    "held": [
+      "FJ702-143",
+      "YA20-F31-022"
+    ]
+  }
+}

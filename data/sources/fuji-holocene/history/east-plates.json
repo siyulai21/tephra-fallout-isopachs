@@ -1,0 +1,124 @@
+{
+  "method": "Number every apparent field mark by y then x within each native panel. Pixel axes increase right and down from the upper-left edge. Report centroids of four-connected components below 110/255 in luminance, rounded to 0.1 pixel, or visually read a point obscured by a label or line. Positions describe the print resolution. The 390 leader at the summit is partly hidden. No field record comes from contour values or positions.",
+  "units": "cm per the captions. Question marks are printed flags. >80 in Fig. 31 is a one-sided lower limit. Numbers 0 on two other panels have no stated detection threshold. Coordinates use WGS84 longitude and latitude in decimal degrees.",
+  "control": "Affine least squares with correspondences to OFR 702. Use original T values at unambiguous matches, omitting the close 197–198 pair, uncertain marks, Kōfuji and cases with competing positions, label or stratigraphic checks (43, 56, 96, 115, 124, 147, 173, 175, 187, 188, 199). For the sparse S-19 panel include 175 and 115 to retain northern support. Exclude 173 from every fit. Independent registration of the maps provides checks of correspondence, not independent observations of thickness.",
+  "inspection": "Fig. 11 graticule and 5 km bar at 285 px. Figs. 31 and 38 summit ring centres and 2 km bars. Fig. 32 held-out 13 at Dainichidō instead of its separate S-19 source symbol. Compare Fig. 32 and Fig. 38 to Fig. 31 directly via other shared OFR 702 sites as well as via geographic coordinates. Code 4111602 in Table 1, not inferred from any other date.",
+  "artwork": {
+    "F11": {
+      "citation": "Takada et al. (2016)",
+      "printed_page": 17,
+      "figure": 11,
+      "unit": "S-22",
+      "page_pdf": 32,
+      "object_number": 149,
+      "image_index": 0,
+      "dimensions_px": [
+        1829,
+        1566
+      ],
+      "luminance_sha256": "075930ca49465348452fdfa1852b712e9ab1f7da84fc055a8a37387f70501840",
+      "registration_check": {
+        "xy": [
+          709.5,
+          933.5
+        ],
+        "two_km_px": 114.0,
+        "lonlat": [
+          138.75,
+          35.333333333333336
+        ]
+      }
+    },
+    "F31": {
+      "citation": "Yamamoto et al. (2020)",
+      "printed_page": 553,
+      "figure": 31,
+      "unit": "S-18",
+      "page_pdf": 37,
+      "object_number": 220,
+      "image_index": 1,
+      "dimensions_px": [
+        1186,
+        856
+      ],
+      "luminance_sha256": "cfc9393bbbabff101a2b86466fcd3cbc5c943f02c9819c62a54c0223931b4863",
+      "registration_check": {
+        "xy": [
+          193.8,
+          392.9
+        ],
+        "two_km_px": 65.5
+      }
+    },
+    "F32": {
+      "citation": "Yamamoto et al. (2020)",
+      "printed_page": 554,
+      "figure": 32,
+      "unit": "S-19",
+      "page_pdf": 38,
+      "object_number": 227,
+      "image_index": 0,
+      "dimensions_px": [
+        1536,
+        953
+      ],
+      "luminance_sha256": "6c614e033f7628a92f834751768bf7d686c42735fc18f56331ccbfa85ce8e45b",
+      "registration_check": {
+        "xy": [
+          700.8,
+          579.6
+        ],
+        "two_km_px": 132.0
+      }
+    },
+    "F38": {
+      "citation": "Yamamoto et al. (2020)",
+      "printed_page": 559,
+      "figure": 38,
+      "unit": "S-22",
+      "page_pdf": 43,
+      "object_number": 266,
+      "image_index": 0,
+      "dimensions_px": [
+        1294,
+        887
+      ],
+      "luminance_sha256": "9717873374cfd7eee42058f37ef5a8424d14ba2143715c215e736773f058f7ce",
+      "registration_check": {
+        "xy": [
+          303.0,
+          473.4
+        ],
+        "two_km_px": 66.0
+      }
+    }
+  },
+  "terrain": {
+    "source": "Geospatial Information Authority of Japan, elevation tiles https://cyberjapandata.gsi.go.jp/xyz/dem/14/{x}/{y}.txt (https://maps.gsi.go.jp/development/ichiran.html). Extracted elevations at nominal locations for context only. Modern topography and station positioning limit precision.",
+    "at_station": {
+      "FJ702-173": {
+        "tile": [
+          14507,
+          6468
+        ],
+        "row": 107,
+        "column": 180,
+        "elevation_m": 1862.17
+      },
+      "FJ702-124": {
+        "tile": [
+          14510,
+          6470
+        ],
+        "row": 72,
+        "column": 86,
+        "elevation_m": 1030.01
+      }
+    },
+    "dem_sha256": {
+      "14507/6468": "5524826ed1089b4890eb42efbabac407abd2b6212d61bcc82e1fc144e08e2913",
+      "14510/6470": "56f4c3e1fdb087de092dcc788828ee90df389db31dd88e7c7e280fdbef892e1f"
+    },
+    "std_sha256": {}
+  }
+}
