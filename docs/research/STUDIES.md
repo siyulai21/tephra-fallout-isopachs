@@ -1,0 +1,46 @@
+# Find related work before starting a study
+
+A recorded design can exist before the analysis, while work is under review or after results are released. A new checkout can have just one branch. The [study register](study-register.csv) links selected investigations at risk of duplication to a specific copy of the design and a concrete check. It complements the [agenda](README.md), which ranks the scientific questions. A registration records prior choices. It does not confer priority, permission, evidence of completion or a claim of blinding.
+
+## First pass from any source tree
+
+```sh
+python -IS scripts/research_brief.py --topic andes --plans
+```
+
+For each listed design the report gives a question, the state of the **local file**, a check and an immutable GitHub link. It needs no packages, history, outputs or network. Change `andes` to any topic from `python -IS scripts/research_brief.py`, or omit `--topic andes` for the full list.
+
+| State | What to do |
+|---|---|
+| Matches here | The public Markdown file has the registered bytes. Locate its data, executable, later amendments, checks and results separately. Look for a superseding study. |
+| Differs here | Inspect intervening changes and line endings. Preserve both editions until you know which one governed which runs. |
+| Absent here | Follow the fixed link through an authorized source. Check other revisions and reviews even when the checkout looks current. |
+| Unreadable or skipped symbolic link | Use a verified source copy. Do not assume there is no study. |
+| No entry | Check the topic, relevant archives and recent work. The register is selective. |
+
+If access stops at the export, report the revision and checks that were possible. A useful independent reading of an existing source can proceed. Defer a competing refit or an irreversible release that needs a missing protocol. For example, if a new Reclus plan is unreachable, test signed stratigraphic limits against a section already in hand, or independently audit the [Enco comparison](../../comparisons/wrapped-angular-covariance/volume-prior/replication/README.md). Do not label a retrospective test prospective.
+
+## Check beyond the register
+
+Inspect current [open reviews](https://github.com/siyulai21/tephra-fallout-isopachs/pulls), including drafts, titles and proposed files. Look for studies by eruption, historical names, unit, method and archived survey name. Compare with the base and current decision record. A branch may contain changes already merged under different identifiers. An earlier draft can also be an important source of counterevidence. Respect any explicit holds. For example, [the local direction proposal](https://github.com/siyulai21/tephra-fallout-isopachs/pull/102) was left for review while [a later decision](https://github.com/siyulai21/tephra-fallout-isopachs/pull/104) changed the method. The proposal alone cannot establish the current default.
+
+In a checkout, check the known references and history for the relevant paths. For example, to investigate Tambora,
+
+```sh
+git branch --all
+git log --all -12 --oneline -- data/audits/tambora-1815 data/sources/tambora-1815 docs/research/work/tambora.md
+git status --short -- data/audits/tambora-1815 data/sources/tambora-1815
+```
+
+`git log --all` sees only local references. Where authorized, check current upstream heads and reviews with the repository service. For an established `origin`, `git ls-remote --heads origin` lists head names and hashes without changing your checkout. Review branch names are clues. Unrelated names, changed heads, rebases, closed reviews, shallow history or inaccessible repositories can hide relevant evidence. Inspect individual public paths and metadata before deciding whether to retrieve more. Avoid pulling a second copy of large historical rasters for an ordinary source check.
+
+If the registered commit is already available, `git show REVISION:DESIGN` reads its design. For a concrete check, `git show 94e17244a8ac4e37d870dabc3dba72c4dbcb5e9b:data/audits/tambora-1815/accounts/PLAN.md | sha256sum` should give `e067ac8fd124040a12460a078f94286bde92d47087ba27e1f60a6b10054d3c7a`. Check for Git errors before using any digest. Use the full commit and repository-relative path from the register. Compare planned inputs, observed identifiers and numerical policy, including exclusions, prior exposure to data and the criterion that would settle the question. Read the study’s amendments in order. Before touching any calculation follow the [interruption checks](CONTINUITY.md). In particular, do not inspect sealed experimental outcomes to determine progress.
+
+## Leaving work another researcher can find
+
+1. Keep the design with the study. For a prespecified test, commit the design first and verify which authorized revision is durably retrievable. Record changes in a separate amendment with prior exposure disclosed.
+2. When substantial work will continue separately, put a pointer on the shared branch as soon as practical. In `study-register.csv` use the topic name, a plain study name, full reachable commit, public Markdown path, lowercase SHA-256 of the exact Git blob and one useful check. A row can point to a preserved copy on a later revision with identical bytes. The original chronology remains with the study. Keep linked designs reachable. A hash is not storage.
+3. Once results are reviewed, link them and their tests from the [topic handover](README.md#maintain-the-agenda). Remove a redundant row when readers can find the study and its rationale there. Retain separate entries for unresolved extensions or amendments. Reassign active rows before retiring a topic.
+4. Check `python -IS scripts/research_brief.py --plans` and `python -m pytest -q tests/test_research_brief.py`. Verify each newly registered blob independently against the stated revision. The offline reader compares only local file bytes. Private paths, credentials, protected results and unlicensed material stay out of this index.
+
+For an interrupted review, record the **last verified unit and what remains unchecked** in the scientific record. Include a way to reproduce a missing unit without depending on the current machine. When there is no durable copy yet, describe the loss risk explicitly in the handover and do an independently checkable smaller task first.

@@ -1,6 +1,8 @@
 """Read the research agenda offline, including from a source export. No scientific imports."""
 
 import argparse
+import csv
+import hashlib
 from dataclasses import dataclass
 from datetime import date
 import os
@@ -115,10 +117,85 @@ def history_note(topic: Topic, paths: tuple[str, ...] | None) -> str:
     return f"{scope} Committed local evidence paths unchanged since {topic.revision[:12]}."
 
 
+REGISTER = ("topic", "study", "revision", "design", "sha256", "next_check")
+
+
+@dataclass(frozen=True)
+class Study:
+    topic: str
+    study: str
+    revision: str
+    design: str
+    sha256: str
+    next_check: str
+
+    def location(self) -> str:
+        return f"https://github.com/siyulai21/tephra-fallout-isopachs/blob/{self.revision}/{self.design}"
+
+    def state(self, root: Path) -> str:
+        """Read only a public design in this checkout. Do not follow symbolic links."""
+        path = root
+        for part in self.design.split("/"):
+            path = path / part
+            if path.is_symlink():
+                return "symbolic link skipped"
+        try:
+            if not path.is_file():
+                return "absent here"
+            checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError:
+            return "unreadable"
+        return "matches here" if checksum == self.sha256 else "differs here"
+
+
+def registered(topics: list[Topic], root: Path = ROOT) -> list[Study]:
+    """Read an explicitly selected set of study anchors, including unmerged designs."""
+    path = root / "docs" / "research" / "study-register.csv"
+    names = {t.name for t in topics}
+    plans = []
+    keys = set()
+    with path.open(encoding="utf-8", newline="") as src:
+        reader = csv.reader(src, strict=True)
+        if tuple(next(reader, [])) != REGISTER:
+            raise ValueError(f"Invalid columns in {path}")
+        for row in reader:
+            if len(row) != len(REGISTER) or not all(x and x.strip() == x and x.isprintable() for x in row):
+                raise ValueError(f"Invalid study at line {reader.line_num}")
+            plan = Study(*row)
+            key = (plan.design, plan.revision)
+            if (
+                plan.topic not in names
+                or not re.fullmatch("[0-9a-f]{40}", plan.revision)
+                or not re.fullmatch("[0-9a-f]{64}", plan.sha256)
+                or not re.fullmatch(
+                    r"(?:comparisons|data/(?:sources|audits))/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.md",
+                    plan.design,
+                )
+                or key in keys
+            ):
+                raise ValueError(
+                    f"Check topic, hashes and public design path at {path} line {reader.line_num}"
+                )
+            keys.add(key)
+            plans.append(plan)
+    return plans
+
+
+def show_studies(topic: Topic, plans: list[Study], root: Path = ROOT):
+    for plan in plans:
+        if plan.topic == topic.name:
+            print(f"   {plan.study}  [design {plan.state(root)}]")
+            print(f"   {plan.next_check}")
+            print(f"   {plan.location()}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--topic", help="Read one handover by its short name")
     parser.add_argument("--changes", action="store_true", help="Compare linked evidence with committed HEAD")
+    parser.add_argument(
+        "--plans", action="store_true", help="Show registered designs, including work on separate branches"
+    )
     args = parser.parse_args()
     try:
         topics = agenda()
@@ -126,6 +203,14 @@ def main():
         parser.error(f"{exc}. Use docs/research/README.md to find intact topics.")
     if args.topic and args.topic not in {t.name for t in topics}:
         parser.error("Choose one of " + ", ".join(t.name for t in topics))
+    plans = []
+    if args.plans:
+        try:
+            plans = registered(topics)
+        except (OSError, ValueError, csv.Error) as exc:
+            parser.error(
+                f"{exc}. Inspect docs/research/study-register.csv or omit --plans to read the agenda."
+            )
     comparisons = {}
     for rank, topic in enumerate(topics, 1):
         if args.topic:
@@ -138,9 +223,17 @@ def main():
             if topic.revision not in comparisons:
                 comparisons[topic.revision] = changes(ROOT, topic.revision)
             print("   " + history_note(topic, comparisons[topic.revision]))
+        if args.plans:
+            show_studies(topic, plans)
     print(
         "\nRead docs/research/SESSION.md. Check local changes, open reviews and scientific warnings separately."
     )
+    if args.plans:
+        print(
+            "These are selected design files. Presence, absence or a matching hash cannot establish study status."
+        )
+    else:
+        print("Add --plans to check for related designs, including work on separate branches.")
     if args.changes:
         print(
             "Only direct local Evidence links are compared. Uncommitted, remote and indirect changes are outside this check."

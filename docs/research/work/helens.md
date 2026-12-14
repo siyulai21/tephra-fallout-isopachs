@@ -1,18 +1,18 @@
 # Why does the 1980 Mount St Helens reconstruction miss the deposit axis?
 
-Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
+Reviewed 2026-12-14 UTC at `84a5259b36c39fc2d5687dcd4af67c7953fd5657`.
 
 ## Evidence
 
-[Reinspection and comparison](../../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md) · [Open station leads](../../../data/audits/mount-st-helens-1980/reinspection/SEARCH.md) · [Loading calibration](../../../data/audits/mount-st-helens-1980/reinspection/loading/README.md) · [Matched masks](../../../comparisons/wrapped-angular-covariance/idw-control/FIXED-MASK.md) · [Partial sections](../../../comparisons/wrapped-angular-covariance/partial-exposure/PLAN.md) · [Local covariance](../../../comparisons/wrapped-angular-covariance/field-identity/design.md)
+[Reinspection and comparison](../../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md) · [Open station leads](../../../data/audits/mount-st-helens-1980/reinspection/SEARCH.md) · [Loading calibration](../../../data/audits/mount-st-helens-1980/reinspection/loading/README.md) · [Matched masks](../../../comparisons/wrapped-angular-covariance/idw-control/FIXED-MASK.md) · [Partial sections](../../../comparisons/wrapped-angular-covariance/partial-exposure/PLAN.md) · [Local covariance](../../../comparisons/wrapped-angular-covariance/field-identity/design.md) · [Twelve matched refits](../../../comparisons/wrapped-angular-covariance/field-identity/helens/README.md) · [Site predictions](../../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/pairs.csv) · [Loading records](../../../data/audits/mount-st-helens-1980/reinspection/loading/sites.csv)
 
-The May 18 target includes airborne blast-cloud and lofted ash, excluding direct currents. Six proximal intervals and 20 component minima changed the map integral from about 3.80 to 0.579 km³. The revised field misses the strong Ritzville transect gradient and distant beds. A published minimum inside a cutoff is not a reference whole-Earth truth.
+The May 18 target includes airborne blast-cloud and lofted ash, excluding direct currents. Six proximal intervals and 20 component minima changed the map integral from about 3.80 to 0.579 km³. On a separate fine quadrature the old integral has 2.449 km³ inside the unsampled first 3 km. Adding the graphical column A1 alone takes the whole integral from 3.820 to 0.654 km³. Removing it after the other additions changes the result by just 0.00072 km³. Its isolated effect cannot be added to those of the other columns. The revised field misses the strong Ritzville transect gradient and distant beds. A published minimum inside a cutoff is not a reference whole-Earth truth.
 
 ## Next test
 
 Separate incomplete sections from model shape using the fixed distal holdouts and external transect.
 
-Trace the Montana measurements to common loading conversions and sampling dates. Compare the signed residuals by measurement type. Geographic fold 3 and the distal test share 51 of 52 targets encoded as measurements. Report unique-site counts and trace the two differing stations. Ritzville fields B and C may overlap JD10 and JD9 at a later sampling date. Check independence before counting additional observations. Treat a loading calibration shared by stations as a group uncertainty. Check the partial-exposure and local-variance plans before proposing a new fit.
+Start with the existing Montana loading audit. Join `code` in `helens-fixed/pairs.csv` to `id` in `reinspection/loading/sites.csv`. Retain unmatched cases and check the unique IDs, dates and shared conversion groups before comparing signed residuals by measurement type. Geographic fold 3 and the distal test share 51 of 52 targets encoded as measurements. Report unique-site counts and trace the two differing stations. Ritzville fields B and C may overlap JD10 and JD9 at a later sampling date. Check independence before counting additional observations. Treat a loading calibration shared by stations as a group uncertainty. Check the partial-exposure and local-variance plans before proposing a new fit.
 
 ## Decision
 
