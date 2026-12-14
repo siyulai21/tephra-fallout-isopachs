@@ -1,6 +1,6 @@
 # How much can an incomplete section tell us about the whole fall?
 
-Reviewed 2026-12-14 UTC at `65791515a3148ad4d25ac2ebab6773ec5580df87`.
+Reviewed 2026-12-14 UTC at `5f2ca04a99011c8e36bb5a99dc7cdb0154033ffd`.
 
 ## Evidence
 

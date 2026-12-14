@@ -7,7 +7,17 @@ import sys
 
 import pytest
 
-from scripts.research_brief import REGISTER, ROOT, agenda, changes, history_note, registered
+from scripts.research_brief import (
+    EXAMPLES,
+    REGISTER,
+    ROOT,
+    agenda,
+    changes,
+    choices,
+    history_note,
+    matcher,
+    registered,
+)
 
 
 def make_example(root):
@@ -236,7 +246,6 @@ def test_reject_duplicate_study(tmp_path):
         registered(agenda(tmp_path), tmp_path)
 
 
-
 def test_partial_checkout_keeps_link_and_handover_validation(tmp_path):
     path = make_example(tmp_path)
     source = path.read_text()
@@ -322,3 +331,47 @@ def test_short_session_from_public_files(tmp_path):
     assert "Line 4  118.72, -8.45  10 cm  added to training" in holdout
     with pytest.raises(subprocess.CalledProcessError):
         run(tool)
+
+
+@pytest.mark.parametrize(
+    "query,accepted,unrelated",
+    [
+        ("S-22", ["Fuji S22, north", "fuji-s22", "S 22"], ["sites 229", "provides 22–29%", "S22a", "S2-2"]),
+        ("cal052", ["V-CAL052", "CAL-052", "cal.052", "CAL 052"], ["CAL52", "Xcal052", "CAL-0521"]),
+        ("T84-27", ["T84 27", "T-84-27"], ["T83-27", "T8427", "T8-427", "T84-270"]),
+        ("AC05", ["AC-05", "Ac05"], ["AC5", "AC-050"]),
+        ("Chaitén 2008", ["Chaiten-2008", "chaitén2008"], ["Chaiten 200", "Chaiten 20080"]),
+        ("volcan", ["volcanic"], ["ocean"]),
+    ],
+)
+def test_search_identifiers_without_joining_different_digit_runs(query, accepted, unrelated):
+    matches = matcher(query)
+    assert all(matches(x) for x in accepted)
+    assert not any(matches(x) for x in unrelated)
+
+
+def test_availability_requires_all_named_examples_without_loading_them(tmp_path):
+    topics = agenda()
+    for kind, name, question, entry, sources in EXAMPLES:
+        assert name in {topic.name for topic in topics}
+        assert entry in "\n".join(choices(ROOT, topics))
+        for part in ("benchmarks/" + entry.split()[0], *sources):
+            path = tmp_path / part
+            path.parent.mkdir(parents=True, exist_ok=True)
+            # The inventory only asserts presence and never imports the examples.
+            path.write_bytes(b"\x00")
+        assert question in "\n".join(choices(tmp_path, topics))
+        path.rename(tmp_path / (name + "-" + path.name))
+        assert question not in "\n".join(choices(tmp_path, topics))
+
+
+def test_availability_skips_an_external_symbolic_link(tmp_path):
+    base = tmp_path / "copy"
+    base.mkdir()
+    try:
+        (base / "benchmarks").symlink_to(ROOT / "benchmarks", target_is_directory=True)
+    except OSError:
+        pytest.skip("Needs symlinks")
+    notes = "\n".join(choices(base, agenda()))
+    assert "No complete example" in notes
+    assert "python -IS benchmarks" not in notes

@@ -234,3 +234,73 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
     with pytest.raises(ValueError, match="Reconcile"):
         packet.build(root, revision, methods=True)
     packet.build(root, revision, agenda_only=True)
+
+
+@pytest.mark.parametrize("scope", [{}, {"agenda_only": True}, {"methods": True}])
+def test_recheck_a_returned_copy_against_known_archive(repo, tmp_path, scope):
+    root, record = repo
+    rev = record()
+    body = packet.build(root, rev, **scope)
+    original = tmp_path / "in.zip"
+    packet.publish(original, body)
+    copy = tmp_path / "copy"
+    with zipfile.ZipFile(io.BytesIO(body)) as z:
+        z.extractall(copy)
+        count = len(z.namelist())
+    (copy / "unrelated.txt").write_text("Private draft")
+    tool = packet.ROOT / "scripts/research_packet.py"
+    cmd = [
+        sys.executable,
+        "-IS",
+        str(tool),
+        "--verify",
+        str(original),
+        "--sha256",
+        packet.digest(body),
+        "--directory",
+        str(copy),
+    ]
+    result = subprocess.check_output(cmd, cwd=tmp_path, text=True)
+    assert f"{count} selected files and receipts match" in result
+    assert "Extra files" in result
+    assert "research_brief.py --available" in (copy / "START-HERE.txt").read_text()
+    choices = subprocess.check_output(
+        [sys.executable, "-IS", "scripts/research_brief.py", "--available"], cwd=copy, text=True
+    )
+    assert "three-site calculation" in choices
+    assert ("Historical /" in choices) == (not scope)
+    assert ("Synthetic /" in choices) == (not scope.get("agenda_only"))
+    assert ("field roster" in choices) == (not scope)
+    # Strict reads keep failing on incomplete data even after identifying examples.
+    strict = subprocess.run(
+        [sys.executable, "-IS", "scripts/research_brief.py"], cwd=copy, capture_output=True, text=True
+    )
+    assert strict.returncode and "--partial or --available" in strict.stderr
+    (copy / "docs/research/SESSION.md").rename(copy / "saved.md")
+    with pytest.raises(ValueError, match="SESSION"):
+        packet.check_directory(copy, body)
+    (copy / "saved.md").rename(copy / "docs/research/SESSION.md")
+    (copy / "REVISION").write_text("0" * 40 + "\n")
+    with pytest.raises(ValueError, match="REVISION"):
+        packet.check_directory(copy, body)
+    # Hash verification precedes opening the directory even when both are wrong.
+    cmd[cmd.index(packet.digest(body))] = "f" * 64
+    r = subprocess.run(cmd, cwd=tmp_path, text=True, capture_output=True)
+    assert r.returncode and "SHA-256 mismatch" in r.stderr and "changed copy" not in r.stderr
+
+
+def test_no_indirection_when_rechecking_packet(repo, tmp_path):
+    root, record = repo
+    body = packet.build(root, record(), agenda_only=True)
+    target = tmp_path / "extracted"
+    with zipfile.ZipFile(io.BytesIO(body)) as z:
+        z.extractall(target)
+    path = target / "docs"
+    path.rename(target / "extra-docs")
+    try:
+        path.symlink_to("extra-docs", target_is_directory=True)
+    except OSError:
+        pytest.skip("Needs symlinks")
+    with pytest.raises(ValueError, match="Symbolic link"):
+        packet.check_directory(target, body)
+    assert not (target / "other").exists()

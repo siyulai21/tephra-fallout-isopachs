@@ -28,7 +28,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 
 ## Inspect the current edition
 
-A [partial copy](SHORT.md) can support a field cross-check or an independent calculation with only the standard library. Use `--partial` to display missing evidence while reading the handovers in a limited export.
+A [partial copy](SHORT.md) can support a field cross-check or an independent calculation with only the standard library. Use `--partial` to display missing evidence while reading the handovers in a limited export. Run `python -IS scripts/research_brief.py --available` to see questions illustrated by local files, including a fallback for a session with only the agenda.
 
 From the root run `python scripts/research_brief.py` for the next action on every topic or `python scripts/research_brief.py --topic tambora` for one complete handover. Add `--changes` to compare the local links in each Evidence section at its recorded revision with committed HEAD. This is a cue to investigate. It cannot detect new studies elsewhere, changed external sources, uncommitted edits or unseen reviews.
 
@@ -41,7 +41,7 @@ Update only affected handovers. Keep detailed ledgers, protocols, decisions and 
 | Section | Include |
 |---|---|
 | Evidence | Local links, strongest evidence for and against, status and limits. Distinguish a registered design or separate branch from a released conclusion. |
-| Next test | A short first line that can stand alone, followed by the contrast, scope and independent check. |
+| Next test | A short first line that can stand alone, followed by the contrast, scope and independent check. Separate neighbouring questions. Say which analysis is a replay, which has a design and which still needs one. Identify mandatory checks that a shorter summary could miss. |
 | Decision | The outcomes that would change the interpretation, what would not settle it, any blocking dependency and an alternative if blocked. |
 | Recovery | A feasible command or source locator, expected evidence or counts, immutable versions where needed and the boundary for safe resumption. |
 

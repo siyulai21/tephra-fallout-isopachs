@@ -1,6 +1,6 @@
 # Which forecast tests can sparse Alaskan surveys support?
 
-Reviewed 2026-12-14 UTC at `4a318e3d07db4e04b83008a72ca27a749bc5bc6c`.
+Reviewed 2026-12-14 UTC at `213cefa5f1558daf8d22789a8350749520d1c097`.
 
 ## Evidence
 
@@ -8,7 +8,7 @@ Reviewed 2026-12-14 UTC at `4a318e3d07db4e04b83008a72ca27a749bc5bc6c`.
 
 Crater Peak has 12, 24 and 32 observations. Each gap exceeds 300°. The [actual training counts in nested masks](../../../data/audits/spurr-1992/SPLIT-DESIGN.md) fail the usual validation guard. Redoubt includes repeated mass aliquots and mixtures of events. Aniakchak has 37 T1 observations comprising 24 single readings, seven ranges and six minima. The [registered geometry comparison](../../../data/audits/aniakchak-1931/plan.csv) identifies a change of mode when using the generic vent.
 
-The [Aniakchak ash comparison](../../../data/audits/aniakchak-1931/ash/README.md) widens the largest gap from 53.07° to 142.51° when five disputed assignments are omitted. [Counting from retained endpoints](../../../data/audits/aniakchak-1931/ash/ARCS.md) shows why all 98 extreme five-site omissions require AC-05. The four western sites are critical to angular coverage. The fifth, 66, is an incomplete bed in a different sector. [Check the underlying contacts and samples](../../../data/audits/aniakchak-1931/ash/FIELD.md) before interpreting volume changes.
+The [Aniakchak ash comparison](../../../data/audits/aniakchak-1931/ash/README.md) widens the largest gap from 53.07° to 142.51° when five disputed assignments are omitted. [Counting from retained endpoints](../../../data/audits/aniakchak-1931/ash/ARCS.md) shows why all 98 extreme five-site omissions require AC-05. The reference gap contains four western ash sites. Other extreme gaps need not remove the same four. With AC-05 retained, even the widest gap from dropping five other sites is below 132° on all three bearing calculations. The fifth disputed bed, 66, is incomplete and in another sector. [Check the underlying contacts and samples](../../../data/audits/aniakchak-1931/ash/FIELD.md) before interpreting volume changes.
 
 In [71 sieve records](../../../data/audits/aniakchak-1931/sieve/README.md) the printed fraction finer than 1 mm follows the recovered weights. The printed cumulative curves and medians instead match an adjustment giving the pan the square of its mass fraction. That numerical identity does not establish an error or a sampling rationale. The [fragmentation and dispersal check](../../../data/audits/aniakchak-1931/walker/README.md) does not identify the calculation behind the published 34% and 181 km². Preserve them as reported.
 

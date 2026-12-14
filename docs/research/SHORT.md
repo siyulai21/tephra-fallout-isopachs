@@ -13,7 +13,7 @@ Use this route when a full checkout, scientific environment or Git history would
 | Default expanded selection | All the above plus the field examples below | The historical observations and derived records have source and reuse terms. |
 | Full repository | Use the [session checks](SESSION.md) without `--partial` | Study branches, live reviews and restricted sources may still be absent. |
 
-Use `MANIFEST.json` to identify the actual contents of a packet. Every selection includes the larger list for reference. Some handovers also give commands for a complete checkout. Check the files named by a command before relying on it in an export.
+Use `MANIFEST.json` to identify the actual contents of a packet. Every selection includes the larger list for reference. Only the expanded selection includes the candidate roster, and none of the three includes all inputs for the [field check](FIELDS.md). Some handovers also give commands for a complete checkout. Check the files named by a command before relying on it in an export.
 
 ## Obtain one coherent edition
 
@@ -78,16 +78,27 @@ cat REVISION
 
 A hash checks agreement with known bytes. A hash supplied by the same unknown sender cannot authenticate the code or a Git revision. With a trusted copy of the repository, the `--revision` check rebuilds the full ZIP for comparison. Use the builder from that edition. If an environment cannot run a suitable Git, use the literal files from the authorized repository connector instead. Do not execute an unverified attachment. Read `START-HERE.txt` and consult the [live agenda](README.md) at the latest accessible revision before choosing work.
 
+If picking up a previously extracted copy, compare it with the trusted archive before relying on any old run. With the matching trusted reader use
+
+~~~sh
+python -IS scripts/research_packet.py --verify "$file" --sha256 "$expected" --directory "$destination"
+~~~
+
+Use absolute paths when the working directory has changed. The tool checks the ZIP digest first and compares the bytes of **every selected file and receipt** with its counterpart in a quiet directory. It stops on missing or edited files and refuses symbolic links in their relative paths. It leaves drafts alone and does not discover extra files, check the installed environment, authenticate a sender or assess whether code is safe. Prefer a fresh extraction for computation. Preserve edits separately and review any differences before relying on them.
+
 ## Select a feasible question
 
 Use Python 3.11 or 3.12 with its standard library. Read the instructions and [session brief](SESSION.md). Then run
 
 ~~~bash
 python -IS scripts/research_brief.py --partial
+python -IS scripts/research_brief.py --available
 python -IS scripts/research_brief.py --partial --topic tambora --plans
 ~~~
 
-Use the second command with the short name of the most consequential feasible topic. `--partial` still requires a complete agenda, all handovers and valid metadata. With `--plans` the register must be present too. It reports missing direct Evidence paths and skips no identity, heading or path validation. Existing directories can be incomplete. A path marked absent may be a missing file in the export, a stale link or an unmerged study. Check the named revision and open reviews. [Study instructions](STUDIES.md) explain how to find work that exists elsewhere.
+The second command looks for a **selection** of small checks in agenda order. It only tests for files. It never runs their code or checks for results. If an important design is missing, first check the register and its immutable link. If that evidence cannot be reached, choose the most useful local question and identify what would change the decision. The [three-site calculation](#a-three-site-calculation-with-no-case-files) fits even the agenda alone.
+
+Use the third command with the short name of the most consequential feasible topic. `--partial` still requires a complete agenda, all handovers and valid metadata. With `--plans` the register must be present too. It reports missing direct Evidence paths and skips no identity, heading or path validation. Existing directories can be incomplete. A path marked absent may be a missing file in the export, a stale link or an unmerged study. Check the named revision and open reviews. [Study instructions](STUDIES.md) explain how to find work that exists elsewhere.
 
 Search across topics with `python -IS scripts/research_brief.py --partial --find PHRASE` even when a topic has no registered work. The identifier alone may miss related analyses under a different name. See [how to check study status](STUDIES.md).
 

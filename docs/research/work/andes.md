@@ -1,6 +1,6 @@
 # Which southern Andean observations constrain primary airfall?
 
-Reviewed 2026-12-14 UTC at `3dfbd1bd744440b3208fd7c26dc38f08c62b968f`.
+Reviewed 2026-12-14 UTC at `213cefa5f1558daf8d22789a8350749520d1c097`.
 
 ## Evidence
 
@@ -20,17 +20,19 @@ The [selection check](../../methods/report-selection.md) is synthetic. The seven
 
 ## Next test
 
-Test whether the model can account for the opposed Calbuco limits when those reports are withheld.
+Test whether the model can account for the opposed Calbuco limits when those reports are withheld. Separate this prediction question from the two-site assignment comparison.
 
-The [six verified fits](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) show a −1.16% shift in the integral of the median map after restoring eight bounds. At seven sites the central half of the smooth distribution is entirely on the wrong side of the threshold. This does not show how often such a field could give the reported observations. Separate the smooth field, local variation, independent errors and sampling history.
+**Replay.** The [six verified fits](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) show a −1.16% shift in the integral of the median map after restoring eight bounds. At seven sites the central half of the smooth distribution is entirely on the wrong side of the threshold. This does not show how often such a field could give the reported observations. Separate the smooth field, local variation, independent errors and sampling history. The expanded packet supports the table check below. It cannot estimate a new joint probability.
 
-Follow the [paired comparison](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/pair/PLAN.md) before attributing the legacy 41.61% response to either station. For a separate predictive check, freeze the locations and prior geometry. Remove the opposed reports together, then ask about the chance of the recorded inequalities, jointly and separately, under the observation law. Quantify approximation and rare-event uncertainty. Compare against an explicitly location-blind noise control. Report previous exposure and the two observation dates. A negative result here is a sensitivity finding. If this is under review, check Chaitén regional rain comparisons against stations before inferring local preservation.
+**Assignment.** The [paired design](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/pair/PLAN.md) specifies how to vary omission, upper limit and point at two sites. The earlier six-fit study cannot identify either station's contribution. Check available reviews and authorized study records before attempting recovery. A plan in a reduced packet establishes the design only.
+
+**Prediction.** The seven were selected after inspecting predictions. Document that exposure and specify a new retrospective sensitivity analysis before scoring. Freeze the locations and prior geometry. Remove the opposed reports together, then ask about the chance of the recorded inequalities, jointly and separately, under the observation law. Quantify approximation and rare-event uncertainty. Compare against an explicitly location-blind noise control. Report previous exposure and the two observation dates. A negative result here is a sensitivity finding. If this is under review, check Chaitén regional rain comparisons against stations before inferring local preservation.
 
 Reconcile flight dates and observations in reports 18–19. Compare the [transport hypothesis](../../../data/audits/chaiten-2008/west/transport/PLAN.md) with independent evidence for occurrence, timing and subsequent removal. Recheck the [rain gauges](../../../data/audits/chaiten-2008/west/transport/rain/GAUGES.md) against [Pierson et al. (2013)](https://doi.org/10.1007/s00445-013-0723-4), Table 1 and Fig. 3, including the contrary 0.3 mm at Huinay on 30 May. Test daily cutoff, missing coverage, instrument identity and distance to the settlement. Check for intervening results before repeating these tests.
 
 ## Decision
 
-For Calbuco check the signs and independently resolve units, overlap and primary emplacement before changing any input. A 10% change in the global median-map integral calls for finer integration of the observation likelihood in the registered comparison. A smaller change does not validate a transcription.
+For Calbuco check the signs and independently resolve units, overlap and primary emplacement before changing any input. Use the full registered numerical rule for the two-site comparison. The primary PP and UU cases and the two mixed cases PU and UP require the finer integration at power 13 regardless of effect size. Also repeat both endpoints of each prespecified total or single-site change of at least 10% at power 12. Keep unresolved flags for failed checks, sign changes and shifts over one percentage point. Use the design for the remaining checks. A small change cannot validate a transcription.
 
 A trajectory reaching the locality, a dry regional interval and a later ash cover each leave open the amount that survived in place. Revise the interpretation if direct evidence establishes a collection window, exposed substrate, layer identity or local transport history. Retain competing scenarios while those are unknown. If blocked, test Calbuco's lake assignments against the original sections and coordinates, including trace conventions.
 
@@ -40,6 +42,6 @@ An agenda-only session can identify which decisions followed the observations an
 
 For Calbuco in a full checkout start with `python -IS benchmarks/calbuco_thresholds.py`. Expect the 163 feed rows, 13 signed values or ranges and a separate numeric disagreement at CAL052. The default check reads the historical input, public ZIP and the discrepancy record. For a fresh reading of Table S3 add `--workbooks DIR` pointing at an authorized external copy. See [locations, terms and hashes](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md).
 
-Run `python -IS benchmarks/calbuco_signed_results.py --tables-only` for the six released records, including in the expanded text selection. Check [existing case identities and recovery steps](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/REPLAY.md) before refitting. Use `python -IS benchmarks/calbuco_membership.py` from a full checkout to check the separate assignment result on 408 changes. Preserve both sources, uncertainties and selection before comparing forecast errors.
+Run `python -IS benchmarks/calbuco_signed_results.py --tables-only` for the six released records, including in the expanded text selection. Check [existing case identities and recovery steps](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/REPLAY.md) before refitting. The expanded packet has the paired design but omits that replay guide. A full reproduction requires the study files and their recorded versions. Use `python -IS benchmarks/calbuco_membership.py` from a full checkout to check the separate assignment result on 408 changes. Preserve both sources, uncertainties and selection before comparing forecast errors.
 
 Run `python -m pytest -q tests/test_andes_chaiten_challenge.py tests/test_andes_chaiten_influence.py tests/test_andes_chaiten_lake_result.py`. Check the [intermediate packet](../../../comparisons/wrapped-angular-covariance/chaiten-coast/README.md) and [historical 328-site fit](../../../comparisons/wrapped-angular-covariance/chaiten-west/before/README.md) before using either in a new comparison. Keep the [older computational experiment](../../../comparisons/wrapped-angular-covariance/enco-conditioning/chaiten.md) separate.
