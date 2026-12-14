@@ -35,6 +35,8 @@ The complete [station lookup and reading sheets](figures/README.md) cover locato
 
 Both principal fields lack a measured bearing in the 115° sector crossing northwest between about 264° and 19° clockwise from north. U1 ends at 11.4 km, U2 at 14.9 km. No principal depth is measured over the sea. Sparse coverage, differences in burial history, dense proximal clusters and long extrapolations may all affect a volume. Holding out locations can reveal local failure within the island. It cannot measure predictive skill in the unseen sector or over the intervening sea.
 
+- [Whole sections and map totals](sequence/README.md) tests station identities and whether the surviving units account for the measured sequence.
+- [Specimens, locations and density](specimens/README.md) traces independent and shared samples on Barbados and La Palma and checks the basis of published oxide conversions.
 - [Timing and preservation](CHRONOLOGY.md) links eruption units, uncertain time assignments, sample surfaces, rainfall, lahars and wet-season exposure.
 - [Seismic and satellite timing](timing/README.md) compares the 40 seismic pulses with 35 plume windows, dry collection times and disputed unit boundaries.
 - [Radiosonde winds](soundings/README.md) checks regional vertical shear in 61 profiles from three islands and the time available for transport to sample sites.

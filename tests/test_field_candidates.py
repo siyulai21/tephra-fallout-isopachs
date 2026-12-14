@@ -17,8 +17,10 @@ def example():
 def test_first_field_roster_agrees_with_audit_generators():
     from benchmarks import pacific_fuji as fuji
     from benchmarks import spurr_1992 as spurr
+    from benchmarks import st_vincent_airfall as stv
 
     expected = {k: fuji.registry(k) for k in fuji.CASES}
+    expected.update({stv.case(unit): stv.registry(unit) for unit in ("U1", "U2")})
     for figure in spurr.DATE:
         rec = spurr.registry(figure)
         expected[rec["slug"]] = rec
@@ -27,7 +29,7 @@ def test_first_field_roster_agrees_with_audit_generators():
     for slug, rec in expected.items():
         assert entries[slug]["record"] == rec
     for entry in entries.values():
-        assert set(fc.inputs(entry, fc.ROOT / "data")) == set(fc.FIELDS)
+        assert set(fc.inputs(entry, fc.ROOT / "data")) == set(fc.evidence_fields(entry))
     assert example()["sites"] == 134
     sp = fc.identity(entries["spurr-1992-june"])
     assert sp["continuation"] == "crosswind-polar" and sp["validation_design"] == "wrapped-outer-only-v1"
@@ -61,6 +63,18 @@ def test_standalone_no_history_no_results_or_packages(tmp_path):
     )
     assert done.returncode == 1 and "0/1" in done.stdout and "absent in supplied roots" in done.stdout
     assert set(tmp_path.rglob("*")) == before
+
+
+def test_one_csv_only_when_explicit(tmp_path):
+    entry = fc.roster()["soufriere-st-vincent-2021-u1"]
+    assert entry["sites"] == 59
+    fc.stage(entry, tmp_path / "single", fc.ROOT / "data")
+    assert set(fc.inputs(entry, tmp_path / "single/data")) == {"file", "audit", "archive_evidence"}
+    del entry["shared_csv"]
+    with pytest.raises(ValueError, match="Missing reported"):
+        fc.inputs(entry, fc.ROOT / "data")
+    with pytest.raises(ValueError, match="second reported"):
+        fc.evidence_fields(dict(example(), shared_csv=True))
 
 
 def test_invalid_and_duplicate_keys(tmp_path):
