@@ -183,19 +183,29 @@ def envelope(data, domain, mode, level, **settings):
     continuation = Continuation.from_training(mode, data.xy, domain.axis_scale)
     grid = mesh(domain, continuation.inner_radius_km, level)
     t = thresholds(domain)
+
+    def stream():
+        previous = None
+        for group in grouped(data, domain, continuation, **settings):
+            if previous is None or previous[0] != group.design[0]:
+                log_base = transport_ceiling(grid, group.design[0], continuation)
+                log_base += np.log(1.e-5*grid.area)[:, None]
+            if previous != group.design:
+                c, d = basis_ranges(grid, group.design, continuation)
+                previous = group.design
+            yield group, log_base, c, d
+
+    return aggregate(stream(), t, len(grid.area))
+
+
+def aggregate(stream, t, cells):
+    """Combine one log-mass table and one basis box per covariance group."""
     order = np.asarray(ORDERS)[:, None, None]
-    previous = None
     logs, raw, clipped, best, mixed, chords, lines = [], [], [], [], [], [], []
     shape = (len(STEPS), len(t))
     unresolved, improved = np.zeros(shape, int), np.zeros(shape, int)
     unresolved_logs = []
-    for group in grouped(data, domain, continuation, **settings):
-        if previous is None or previous[0] != group.design[0]:
-            log_base = transport_ceiling(grid, group.design[0], continuation)
-            log_base += np.log(1.e-5*grid.area)[:, None]
-        if previous != group.design:
-            c, d = basis_ranges(grid, group.design, continuation)
-            previous = group.design
+    for group, log_base, c, d in stream:
         p = posterior_bounds(group)
         norms = log_norms(log_base, c, d, p)
         ratios = order*(norms[:, :, None]-np.log(t))
@@ -228,5 +238,5 @@ def envelope(data, domain, mode, level, **settings):
     if ((out["mixed"] > out["best"]+1.e-9).any() or (out["chords"] > out["mixed"]+1.e-9).any()
             or (out["mixed"] > out["lines"]+1.e-9).any() or not np.isfinite(out["mixed"]).all()):
         raise ArithmeticError("Inconsistent aggregate bounds")
-    return dict(components=len(log_weight), cells=len(grid.area), levels=t,
+    return dict(components=len(log_weight), cells=cells, levels=t,
                 unresolved_count=unresolved, moment_improves_count=improved, **out)
