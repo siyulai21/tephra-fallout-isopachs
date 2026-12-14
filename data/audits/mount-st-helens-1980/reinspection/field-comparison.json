@@ -1,0 +1,169 @@
+{
+  "ritzville_sha256": "7e397f6cff8e43bd67b70b151a681676c37c89920a125d07d3948eb9ebef017f",
+  "observer_scenarios_sha256": "c35d1903160c6e22f9a565b7c01b710935c6ab1ead2e6192da482586e248a5d6",
+  "observer_depths_sha256": "5e2ec706f59dfbce783398c95ce8fa32de7b4da6e0f70576b20f401f2d825695",
+  "reported_sha256": "43671fc7bebc1a43d0326d1154093fea987102a7dcf659e9ff1f76e93d567edd",
+  "archived": {
+    "input_sha256": "1ef2870a1110a0263d50587f681fba3b5b056bec16fd182a613bf0fbd6a0d445",
+    "protocol": "wrapped-angular-dilution-v3",
+    "engine_sha256": "44b9e89b35564da23d950d867ef94a17cbe7e01a6c5f704f37310a4d33768587",
+    "sources": {
+      "report.json": "f39dd530ca01b4f2a2b0b1017a302b714fab454b7c71077824a8322cb80470a9",
+      "posterior.npz": "a8e23fb5254f0a577f9728ca5c3cbabc11f17f17cf70cf678c86b7b39406b5dd",
+      "median-grid.npz": "7d04af262dd95a4a2cfb146e5d85287d766039b35e46d8fe58a62f2d9d2d6dc2",
+      "measured-sites.csv.gz": "a0070ecc21de1768aae0b9ff29a440342e8eff20e32de59a0aecd75065f26d6c"
+    },
+    "volume_km3": 3.803699185937332,
+    "grid_peak_cm": 33297.15364987175,
+    "peak_radius_km": 0.0,
+    "area_km2_by_cm": {
+      "0.01": 844765.5881458133,
+      "0.05": 260854.7486292277,
+      "0.25": 54826.92917270593,
+      "0.5": 25478.012709680814,
+      "1": 11549.807116045266,
+      "2": 5031.772583537359,
+      "4": 1945.9933402555116,
+      "8": 556.4855955495302,
+      "16": 318.01140714022074,
+      "20": 274.31291704567747
+    },
+    "superlevel_by_cm": {
+      "0.01": {
+        "order4": {
+          "area_km2": 844765.5881458132,
+          "volume_km3": 3.723675461188393
+        },
+        "order8": {
+          "area_km2": 844766.2950860765,
+          "volume_km3": 3.723675528557631
+        }
+      },
+      "0.05": {
+        "order4": {
+          "area_km2": 260854.7486292277,
+          "volume_km3": 3.5945520968181572
+        },
+        "order8": {
+          "area_km2": 260854.58010979448,
+          "volume_km3": 3.5945520149326065
+        }
+      },
+      "0.25": {
+        "order4": {
+          "area_km2": 54826.929172705924,
+          "volume_km3": 3.378647009614247
+        },
+        "order8": {
+          "area_km2": 54827.157217616026,
+          "volume_km3": 3.3786475484445817
+        }
+      },
+      "20": {
+        "order4": {
+          "area_km2": 274.31291704567747,
+          "volume_km3": 2.8971768447478623
+        },
+        "order8": {
+          "area_km2": 274.3129425792523,
+          "volume_km3": 2.89717684987664
+        }
+      }
+    },
+    "cumulative_km3_by_chart_km": {
+      "3": 2.434834467759941,
+      "10": 2.8855645413941926,
+      "30": 2.965317302278685,
+      "200": 3.211389152055583,
+      "350": 3.3376637291351865
+    },
+    "density_kg_m3_if_same_mass": [
+      128.3,
+      144.6
+    ]
+  },
+  "new": {
+    "input_sha256": "abb47e6ee40811288e1a4537c7fdde727841125d92344cb4aac39d83bc4e28ca",
+    "protocol": "wrapped-angular-dilution-v3",
+    "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+    "sources": {
+      "report.json": "3c3b9486d3130e1d937956fbf3e6241c14d663bf2564725a397a397604563cd1",
+      "posterior.npz": "dc83d201bd20e263a50676bc88fc719c66e7a9662602bcd1c49d3767f7f3c717",
+      "median-grid.npz": "b88066ed9b6c8cbb96200011274efdb80bf738f5832573e75e4d5c9c1a437123",
+      "measured-sites.csv.gz": "57f176b77e959f20d3134b6ac0ed6444076530d358e6c0adc59760afec1b30ee"
+    },
+    "volume_km3": 0.5787271810223416,
+    "grid_peak_cm": 8.911459527575293,
+    "peak_radius_km": 0.17169054708130588,
+    "area_km2_by_cm": {
+      "0.01": 506833.50239412626,
+      "0.05": 197218.71073054642,
+      "0.25": 47401.83240753664,
+      "0.5": 21515.000703163838,
+      "1": 8058.4074767736965,
+      "2": 1996.8083603172993,
+      "4": 25.339755915168904,
+      "8": 2.506910337013422,
+      "16": 0.0,
+      "20": 0.0
+    },
+    "superlevel_by_cm": {
+      "0.01": {
+        "order4": {
+          "area_km2": 506833.50239412626,
+          "volume_km3": 0.5507610309607697
+        },
+        "order8": {
+          "area_km2": 506833.92655916186,
+          "volume_km3": 0.5507610730304175
+        }
+      },
+      "0.05": {
+        "order4": {
+          "area_km2": 197218.7107305464,
+          "volume_km3": 0.47873297426564565
+        },
+        "order8": {
+          "area_km2": 197219.69228718992,
+          "volume_km3": 0.4787334625420988
+        }
+      },
+      "0.25": {
+        "order4": {
+          "area_km2": 47401.83240753663,
+          "volume_km3": 0.3167765430129903
+        },
+        "order8": {
+          "area_km2": 47402.14022538032,
+          "volume_km3": 0.3167773042922787
+        }
+      },
+      "20": {
+        "order4": {
+          "area_km2": 0.0,
+          "volume_km3": 0.0
+        },
+        "order8": {
+          "area_km2": 0.0,
+          "volume_km3": 0.0
+        }
+      }
+    },
+    "cumulative_km3_by_chart_km": {
+      "3": 0.0015742941118067086,
+      "10": 0.007582912037326205,
+      "30": 0.03960428414771375,
+      "200": 0.22813830844036578,
+      "350": 0.3329705322833456
+    },
+    "density_kg_m3_if_same_mass": [
+      843.23,
+      950.36
+    ]
+  },
+  "products_sha256": {
+    "field-sites.csv": "57ee4a3bdee5796511fa0c6b166fc2903bf8d74011732d531e53fad4b056739e",
+    "field-ritzville.csv": "e4aee3a2becff8620b66d6662912100f923b33b34efe812a3da47dc5bcd75dc4",
+    "field-observers.csv": "58bf3ca6f39b0bb7fa6a1497a6674d9e3453aab85829c07d453a9bdbed49db83"
+  }
+}
