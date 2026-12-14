@@ -1,12 +1,12 @@
 # When does a small probability loss cause a large volume error?
 
-Reviewed 2026-12-14 UTC at `cc6eeac3ee1784ff2e3450ec89e2a507a1b6f2d8`.
+Reviewed 2026-12-14 UTC at `a1ce7a59ad882cd9ac86af92f21c0752c0b6a719`.
 
 ## Evidence
 
 [Posterior precision](../../../comparisons/wrapped-angular-covariance/enco-precision/README.md) · [Paired bearings](../../../comparisons/wrapped-angular-covariance/enco-vent-pairs/README.md) · [Huilo and Satsuma](../../../comparisons/wrapped-angular-covariance/enco-huilo/README.md) · [Occupancy protocol](../../../comparisons/wrapped-angular-covariance/calibration/screen/OCCUPANCY.md) · [First-screen audit](../../../comparisons/wrapped-angular-covariance/calibration/screen/field/README.md) · [Conservative brackets](../../../comparisons/wrapped-angular-covariance/calibration/screen/BRACKETS.md) · [Numerical conditioning](../../../comparisons/wrapped-angular-covariance/enco-conditioning/README.md) · [Volume comparisons](../../../comparisons/wrapped-angular-covariance/enco-moments/README.md) · [Shape approximation](../../../comparisons/wrapped-angular-covariance/calibration/representation/README.md)
 
-At Huilo the full expectation exceeds 26,121 km³, while the expectation restricted to the sampled labels stays below 19.96 km³. Conditioning on the same observations isolates the effect of selecting labels. At Satsuma no such separation was found. Independent covariance matching recovered all 8,192 identities in each case.
+At Huilo the full expectation exceeds 26,121 km³, while the expectation restricted to the sampled labels stays below 19.96 km³. Conditioning on the same observations isolates the effect of selecting labels. The [probability bounds](../../../comparisons/wrapped-angular-covariance/enco-convex-events/README.md) put the full Huilo 99th percentile at most at 100 km³. More than 99% of that full mean comes from fields above a million km³ with combined probability at most 32.585 per million. A plausible-looking high percentile can miss this defect. At Satsuma no such separation was found. Independent covariance matching recovered all 8,192 identities in each case.
 
 The stored laws require median 95% interval factors of 3.18 at recorded sites and 14.65 at the vent, taking one summary per survey. Paired bearings settle 28 of 32 ambiguous outward-thickening comparisons at probability one half. Four remain open for Enco, Tambora and Minoan. These constraints apply to the stipulated coefficient models. The numerical calculation passes through several filters. A bound on lost mixture probability can control a bounded CDF difference and still leave a large expected-volume error. Separately, sampling noise and spatial integration can hide a structural inability to represent a secondary peak.
 
@@ -14,7 +14,7 @@ The stored laws require median 95% interval factors of 3.18 at recorded sites an
 
 Test whether selection changes an observable prediction enough to matter across the 29 historical surveys.
 
-Start with `python -m pytest -q tests/test_enco_huilo_covariance.py tests/test_enco_huilo_study.py`. Locate any published results for the [fixed five-probe comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e7c6814177eb9546d69ec623ad8009a30ce723e6/comparisons/wrapped-angular-covariance/calibration/screen/MARGINALS.md). Compare like-for-like stored and reconstructed geometry before attributing a discrepancy to filtering. Challenge one apparently small effect at the edge of a survey. A difference in unobserved model labels need not imply an equal difference in physical fields.
+Start with `python -m pytest -q tests/test_enco_huilo_covariance.py tests/test_enco_huilo_study.py tests/test_enco_convex_study.py`. Locate any published results for the [fixed five-probe comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e7c6814177eb9546d69ec623ad8009a30ce723e6/comparisons/wrapped-angular-covariance/calibration/screen/MARGINALS.md). Compare like-for-like stored and reconstructed geometry before attributing a discrepancy to filtering. Challenge one apparently small effect at the edge of a survey. A difference in unobserved model labels need not imply an equal difference in physical fields.
 
 ## Decision
 
