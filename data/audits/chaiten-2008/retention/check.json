@@ -1,0 +1,140 @@
+{
+  "study": "Synthetic counterexamples only",
+  "paper": "https://hdl.handle.net/11336/155406",
+  "station_checks": [
+    {
+      "synthetic": "demo1",
+      "max_vertical_error_px": 1.4985024285714985,
+      "plantations_mm": {
+        "mean": 2.32928,
+        "se": 0.43370377812731215,
+        "min": 0.248,
+        "max": 5.32
+      },
+      "paired_plantations_mm": {
+        "mean": 2.412914285714286,
+        "se": 0.8160130564515004,
+        "min": 0.248,
+        "max": 5.32
+      },
+      "age_2008": {
+        "rho": 0.43688608779186183,
+        "p": 0.1034581318483361
+      },
+      "age_2015": {
+        "rho": 0.41472773897211673,
+        "p": 0.12427314648940209
+      },
+      "log_fit": {
+        "scale": 0.2130948854187499,
+        "scale_se": 0.11775555573652952,
+        "scale_t": 1.8096376352342645,
+        "slope": 0.1508961164471044,
+        "slope_se": 0.03947120132662621,
+        "slope_t": 3.8229420786672117,
+        "r2": 0.529239413279524
+      }
+    },
+    {
+      "synthetic": "demo2",
+      "max_vertical_error_px": 1.4970394285715116,
+      "plantations_mm": {
+        "mean": 2.329226666666666,
+        "se": 0.43378593178648955,
+        "min": 0.248,
+        "max": 5.32
+      },
+      "paired_plantations_mm": {
+        "mean": 2.412857142857143,
+        "se": 0.816116702339031,
+        "min": 0.248,
+        "max": 5.32
+      },
+      "age_2008": {
+        "rho": 0.43688608779186183,
+        "p": 0.1034581318483361
+      },
+      "age_2015": {
+        "rho": 0.41472773897211673,
+        "p": 0.12427314648940209
+      },
+      "log_fit": {
+        "scale": 0.2131950693900925,
+        "scale_se": 0.11778992302255335,
+        "scale_t": 1.8099601724781824,
+        "slope": 0.1508672538393281,
+        "slope_se": 0.03946416750749383,
+        "slope_t": 3.822892090924761,
+        "r2": 0.5292328977270417
+      }
+    },
+    {
+      "synthetic": "tied",
+      "max_vertical_error_px": 1.499894571428655,
+      "plantations_mm": {
+        "mean": 2.329333333333333,
+        "se": 0.43362933070128507,
+        "min": 0.2476,
+        "max": 5.32
+      },
+      "paired_plantations_mm": {
+        "mean": 2.413257142857143,
+        "se": 0.8162136014949187,
+        "min": 0.2476,
+        "max": 5.32
+      },
+      "age_2008": {
+        "rho": 0.4390688054321597,
+        "p": 0.1015489425475512
+      },
+      "age_2015": {
+        "rho": 0.4145743802025305,
+        "p": 0.12442647737063615
+      },
+      "log_fit": {
+        "scale": 0.21337406893605199,
+        "scale_se": 0.11785668439113924,
+        "scale_t": 1.8104536882092535,
+        "slope": 0.1508140423942027,
+        "slope_se": 0.03945340987938912,
+        "slope_t": 3.822585750008634,
+        "r2": 0.5291929662534612
+      }
+    }
+  ],
+  "paired": {
+    "plantation_mm": 2.413,
+    "grass_mm": 0.16999999999999998,
+    "mean_ratio": 14.194117647058823,
+    "mean_difference_mm": 2.243,
+    "possible_paired_se_bounds_mm": [
+      0.772,
+      0.8600000000000001
+    ],
+    "z_all_positive_no_ties_no_correction": 2.3664319132398464,
+    "smallest_exact_one_sided": 0.0078125,
+    "smallest_exact_two_sided": 0.015625
+  },
+  "eligible_gray_sets": [
+    "ABCFGHI",
+    "ABCFGHK",
+    "ABDFGHI",
+    "ABDFGHK",
+    "ACDFGHI",
+    "ACDFGHK",
+    "BCDFGHI",
+    "BCDFGHK"
+  ],
+  "common_conversion_open_interval": [
+    "0.7699077055162051942476926379",
+    "0.7699115044247787610619469027"
+  ],
+  "sha256": {
+    "exact-p.csv": "3ba190b61a284d7c32cf3fc51e582049605f4809ba4b750477777cbff3ee3a83",
+    "counts.csv": "4c6b1b2a6292a10e88787efc165112b1afed9f0d52db18e359e975fa0c25f173",
+    "examples.csv": "fcac53e5d38ea7880a3408941d95afcdf87fef277b6ba1ba5823ee2e981dbb31",
+    "ranges.csv": "f0853b6dcf893c4830863f6609cfd595367aa37a90bd50b1f6922c857c2f7bc4",
+    "mass.csv": "8fc128f7f83cfe3f48d0dc0d854b590ce61f6da7240a6d3b116e0764a53da937",
+    "p-values.csv": "e66231b317ac23b736ea702650a5c18681a49300c890a66c09740857cf1519e6"
+  }
+}

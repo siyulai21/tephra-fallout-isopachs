@@ -1,0 +1,39 @@
+{
+  "root": "https://storage.googleapis.com/weatherbench2/datasets/era5/1959-2023_01_10-full_37-1h-0p25deg-chunk-1.zarr/",
+  "plan_sha256": "06783134b6551138d64ea7305c0799d74a3463d2b8ef6e2d886c25bf643bb7ce",
+  "times": 67,
+  "levels_hpa": [
+    850,
+    700,
+    650,
+    600
+  ],
+  "latitude_degrees": [
+    -42.0,
+    -43.5
+  ],
+  "longitude_degrees": [
+    -73.5,
+    -72.0
+  ],
+  "requests": 1026,
+  "bytes": 436571998,
+  "independent_comparison": {
+    "utc": "2008-05-28T12:00Z",
+    "variable": "u",
+    "checked": 196,
+    "reference_sha256": "f088b82d8e09aa612c2a06f1da2c24c71d89b270ca9d8b00663a06ceec121531",
+    "byte_identical": true
+  },
+  "independent_mask": {
+    "utc": "2008-05-28T12:00Z",
+    "variable": "sp",
+    "checked": 49,
+    "reference_sha256": "d73883f478a9e3122f884c2b428570f293510cc065c5868a4c9db7d18625fc46",
+    "byte_identical": true
+  },
+  "sha256": {
+    "era5.csv.gz": "6e0ea2b871ffdda26ab7be76fbf242243f373f040699c4dcec4b948d096aae8f",
+    "retrieval.csv": "7905a67e1e15249219863462cf247bf29f60a4f6f74bb804dfccdeb6fef0859d"
+  }
+}
