@@ -1,6 +1,6 @@
 # Where can a new survey challenge the current evidence base?
 
-Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
+Reviewed 2026-12-14 UTC at `0cecbbd870225865b7305e90ce616f96682570f0`.
 
 ## Evidence
 
@@ -8,11 +8,13 @@ Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
 
 Look for localities with independent phase and thickness evidence, especially outside the most sampled directions. Use gaps as search priorities. Sparse coverage alone says little about bias. Before collecting a new survey, check synonyms, phases, existing leads and active work.
 
+Two Alaskan archives illustrate how searching for measurements can overstate survey size. At [Veniaminof](../../../data/audits/veniaminof-holocene/README.md) 157 dimensional expressions yield only 38 bed or sequence reports at 28 coordinate pairs. Four reports explicitly name the same event without a qualifier. Seek original sections and independently dated contacts at Rapid Creek before correlating them. In the [Unalaska archive](../../../data/sources/unalaska-holocene/README.md) four chemical analyses point to two different beds depending on the identifier. The [spot audit](../../../data/audits/unalaska-holocene/identities/README.md) finds three repeated blocks. Verify mount and spot logs for 2016_2 and 2024_2 before using the disputed rows to assess a chemical match.
+
 ## Next test
 
 Locate the original West Java Orange Tuff station table and test whether it contains site thicknesses.
 
-The [USGS release](https://doi.org/10.5066/F7SJ1JJF) advertises isopach, lithic and geochemical data. Metadata alone leave open whether a station table and adequate coordinates survive. An initial ScienceBase access attempt failed. Check current USGS catalogue file listings and permitted mirrors. Search Indonesian locality names and cited field records. A second lead is [Biass and Bonadonna (2011)](https://doi.org/10.1007/s00445-010-0404-5) on Cotopaxi layers 3 and 5. Table 9 reports maximum lithics. It cannot substitute for thickness. Seek original logs before Fig. 2.
+[Harpel et al. (2018)](https://doi.org/10.5066/F7SJ1JJF) describe site thicknesses and maximum lithic sizes separately from contour areas in the [release metadata](https://api.datacite.org/dois/10.5066/F7SJ1JJF). Station identifiers, coordinates, units and qualifications remain unverified. A request for [ScienceBase item 59cadabee4b017cf3140959e](https://www.sciencebase.gov/catalog/item/59cadabee4b017cf3140959e) was blocked in December 2026. Check current USGS catalogue file listings and permitted mirrors. Search Indonesian locality names and cited field records. A second lead is [Biass and Bonadonna (2011)](https://doi.org/10.1007/s00445-010-0404-5) on Cotopaxi layers 3 and 5. Table 9 reports maximum lithics. It cannot substitute for thickness. Seek original logs before Fig. 2.
 
 ## Decision
 
