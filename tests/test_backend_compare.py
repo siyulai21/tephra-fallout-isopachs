@@ -31,6 +31,8 @@ def test_retagging_a_release_cannot_change_the_model(tmp_path):
         ("name", "another eruption"),
         ("engine_sha256", "earlier algorithm"),
         ("protocol", "different model"),
+        ("validation_design", "wrapped-outer-only-v1"),
+        ("validation_sha256", "unexpected validation receipt"),
     ):
         changed = {**info, name: value}
         write_manifest(tmp_path, changed)

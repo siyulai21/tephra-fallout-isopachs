@@ -64,6 +64,15 @@ def valid_training(data):
             and np.linalg.matrix_rank(points-points.mean(axis=0)) == 2)
 
 
+class InsufficientNestedSupport(ValueError):
+    """All predeclared buffers failed the nested test."""
+
+    def __init__(self, proposed_km, attempts):
+        self.proposed_km = proposed_km
+        self.attempts = attempts
+        super().__init__("Not enough measurements for four outer / three inner geographic folds.")
+
+
 def automatic_buffer(data, outer_folds=4, inner_folds=3):
     """Geometry-only buffer with a predeclared sample-size feasibility fallback."""
     xy = np.unique(data.xy, axis=0)
@@ -94,4 +103,4 @@ def automatic_buffer(data, outer_folds=4, inner_folds=3):
             return buffer, {"rule": "Median nearest-distinct-site distance; halve to 1/2, 1/4, then zero only if an inner training set lacks six exact values/four distinct non-collinear sites.",
                             "proposed_km": proposed, "attempts": attempts,
                             "uses": "Coordinates and observation kinds only; never thickness values."}
-    raise ValueError("Not enough measurements for four outer / three inner geographic folds.")
+    raise InsufficientNestedSupport(proposed, attempts)
