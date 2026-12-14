@@ -211,6 +211,8 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
         work = tmp_path / "methods"
         z.extractall(work)
     for script, key in [
+        ("contour_error", "6.821336996"),
+        ("contour_check", "All independent mixture checks passed"),
         ("report_moments", "7/64"),
         ("report_selection", "match through 7 sites"),
         ("wrapped_angular/instrument_audit", "0.870226"),

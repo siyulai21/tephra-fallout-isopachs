@@ -9,7 +9,7 @@ Use this route when a full checkout, scientific environment or Git history would
 | Selection | First check with standard Python | What else is needed |
 |---|---|---|
 | `--agenda-only` | `python -IS scripts/research_brief.py --partial --plans` and the [three-site example](#a-three-site-calculation-with-no-case-files) | Obtain linked evidence and larger proofs separately. |
-| `--methods` | Agenda plus the [joint report calculations](#check-a-named-pattern-against-the-survey-count) and [two-table synthetic audit](#check-what-a-correct-volume-can-hide) | Omits field examples, raw simulations and figures. |
+| `--methods` | Agenda plus the [contour comparison](#check-what-a-perfect-isopach-can-hide), [joint report calculations](#check-a-named-pattern-against-the-survey-count) and [two-table synthetic audit](#check-what-a-correct-volume-can-hide) | Omits field examples, raw simulations and figures. |
 | Default expanded selection | All the above plus the field examples below | The historical observations and derived records have source and reuse terms. |
 | Full repository | Use the [session checks](SESSION.md) without `--partial` | Study branches, live reviews and restricted sources may still be absent. |
 
@@ -53,7 +53,7 @@ python -IS scripts/research_packet.py --build "$file" --revision "$rev"
 python -IS scripts/research_packet.py --verify "$file" --revision "$rev"
 ~~~
 
-To carry the agenda plus the two mathematical notes, their programs and the two-table artificial sensor check, add `--methods` to both commands. The file paths are explicit in the reader. This version omits field inputs and the field crosswalk. Review all the selected text, including the agenda and notices, before any transfer.
+To carry the agenda plus the mathematical notes, their programs and the two-table artificial sensor check, add `--methods` to both commands. The file paths are explicit in the reader. This version omits field inputs and the field crosswalk. Review all the selected text, including the agenda and notices, before any transfer.
 
 **For an agenda without the worked examples**, add `--agenda-only` to both commands. This smaller selection contains standing instructions, topic handovers, the register, the two Python readers, the full file list for reference and project credits. It omits benchmark programs, case inputs, fit records and the candidate inventory. It still contains scientific writing and references. Review the contents for the intended use. Inspect `MANIFEST.json` for the actual selection. `--sha256` alone verifies either version against the expected digest.
 
@@ -148,6 +148,15 @@ python -IS benchmarks/wrapped_angular/instrument_audit.py
 ~~~
 
 Look for twelve improvements over capped points, five changes of sign between 1 cm grids and a [diffuse deposit](../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) with 1.03% total error but 87.02% summed regional error. Explain the sign reversal against uncapped readings when the diffuse field is omitted. The two CSVs suffice for this check. The image, raw simulations and full replay are in the complete repository. Distinguish this reporting mechanism from erosion or incomplete excavation.
+
+### Check what a perfect isopach can hide
+
+~~~sh
+python -IS benchmarks/contour_error.py
+python -IS benchmarks/contour_check.py
+~~~
+
+The first command constructs three smooth radial maps with the same peak and total. The second independently checks the main comparison. One forecast has perfect overlap at 1, 2 and 4 cm yet about 6.82 times the spatial error of a competitor that loses at each level. Use [the signed volumes by region](../methods/footprint-error.md) and [the missing ends of the thickness range](../methods/footprint-limits.md) to check what extra evidence the scores need. The figure, plotting software and test suite require a full checkout.
 
 ### Field examples in the expanded selection
 

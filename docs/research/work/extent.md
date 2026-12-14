@@ -1,6 +1,6 @@
 # Which observations can bound the missing volume?
 
-Reviewed 2026-12-14 UTC at `6add83f5e15eac4c4ad7f8fbd1d8825d10d63cbd`.
+Reviewed 2026-12-14 UTC at `7d6ed96cea4f4efc03df3ea4347f7b32333d0a90`.
 
 ## Evidence
 
@@ -12,9 +12,13 @@ The [completed prospective comparison](../../../comparisons/wrapped-angular-cova
 
 Under the [log-slope alternative](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/slopes/README.md), the best worst-case volume factor rises from 1.0715 to 2.0521 at twelve complete circles, 5% relative error and 3–10,000 km thinning lengths. Two of twelve eight-circle comparisons reverse. The [96-site allocation](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/bearings/README.md) depends on an independently justified upper bound on angular variation. Keep the two [original numerical failures and their separate resolution](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/minimax/refined/README.md).
 
+A [controlled example](../../methods/footprint-error.md) holds volume and peak fixed while the better overlap at every measured level selects 6.82 times the spatial thickness error. The bulk of that error lies inside and outside the bracket of measured radii. A [bound from doubling levels](../../methods/footprint-limits.md) needs evidence about both missing ends. These results address spatial agreement even if the total were known.
+
 ## Next test
 
 Check whether the controls can be justified for an actual field report. Trace one bounded reading to the original publication and contemporaneous detection procedure. Separate genuine nondetections from unvisited ground, later erosion and reporting conventions. If a finite deterministic interval is supported, examine its compatibility with a nearby observation using the [two envelopes](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/POINTS.md). Treat a conflict as a reason to audit the assumptions and observation history. If the report gives no deterministic bound on fallout, preserve that limitation. Do not convert local preserved thickness to a regional mean without a measurement model.
+
+If the source is unavailable, instead compare the smallest and largest integrated error consistent with two maps’ filled footprints and a known common volume. Preserve the area where a location belongs to different thickness bands on the two maps. Check whether keeping only the separate overlap at each level loses information. Distinguish a pixel with one indivisible value from a polygon that may contain a heterogeneous deposit.
 
 ## Decision
 
@@ -23,5 +27,7 @@ A guarantee depends on a physically supported shape class and measurement rule. 
 ## Recovery
 
 From the repository root run `python -S -m benchmarks.wrapped_angular.calibration_footprint_summary --output comparisons/wrapped-angular-covariance/calibration/historical --verify`. To replay all 288 mixture problems, use the [frozen environment and verification command](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/README.md#reproduce). The stored examples and bounds can be checked without repeating the search or fitting a field.
+
+For the contour ranking run `python -IS benchmarks/contour_error.py` and `python -IS benchmarks/contour_check.py`. These work in the [portable methods selection](../SHORT.md). Expect a perfect three-level fit with a 21.20% excess and a competitor with 3.11%.
 
 For a short field-independent check use `python -m pytest -q tests/test_calibration_point_intervals.py`. To replay a full slope comparison with the standard library use `python -S -m benchmarks.wrapped_angular.calibration_slope_report --verify`.
