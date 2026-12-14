@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 
+from .calibration_checkpoint import require_restored
 from .calibration_design import ARMS, LATITUDE, MODES, cases, probes, verify_design
 from .calibration_inputs import read
 from .calibration_runs import run_once, setup_run
@@ -26,6 +27,7 @@ def assignments(trials, arms=ARMS, surveys=None):
 
 
 def experiment(output, modes=MODES, arms=ARMS, frozen=None, surveys=None):
+    require_restored(output)
     check_loaded(CANDIDATE)
     if frozen is None:
         verify_design()
@@ -41,7 +43,9 @@ def experiment(output, modes=MODES, arms=ARMS, frozen=None, surveys=None):
     check_loaded(CANDIDATE)
 
 
-if __name__ == "__main__":
+def main():
+    from .calibration_private_cli import private_call
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--modes", choices=MODES, nargs="+", default=MODES)
@@ -49,4 +53,9 @@ if __name__ == "__main__":
     parser.add_argument("--surveys", nargs="+", help="Only these registered survey names, within the selected arms")
     parser.add_argument("--inputs", type=Path, help="Use the exact archived trial arrays")
     args = parser.parse_args()
+    private_call(parser, require_restored, args.output)
     experiment(args.output, args.modes, args.arms, args.inputs, args.surveys)
+
+
+if __name__ == "__main__":
+    main()

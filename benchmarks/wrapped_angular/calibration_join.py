@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from .calibration_checkpoint import check_engine, inspect, progress, show
+from .calibration_checkpoint import check_engine, inspect, progress, require_restored, show
 from .calibration_design import MODES
 from .calibration_inputs import read
 from .calibration_receipts import require
@@ -29,6 +29,9 @@ def install(source, destination, fingerprint):
 
 def inventory(sources):
     """Check every completed receipt, stopping before copying if any duplicates disagree."""
+    sources = tuple(sources)
+    for root in sources:
+        require_restored(root)
     trials, xy, _ = read(STUDY / "synthetic/inputs.npz")
     expected = {name: data for name, _, _, _, data in trials}
     runtime = None
@@ -81,12 +84,18 @@ def join(sources, output):
     return progress(root)
 
 
-if __name__ == "__main__":
+def main():
+    from .calibration_private_cli import private_call
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", type=Path, required=True, nargs="+")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--complete", action="store_true")
     args = parser.parse_args()
-    complete = show(join(args.inputs, args.output))
+    complete = show(private_call(parser, join, args.inputs, args.output))
     if args.complete and not complete:
         parser.error("Missing completed prospective receipts")
+
+
+if __name__ == "__main__":
+    main()
