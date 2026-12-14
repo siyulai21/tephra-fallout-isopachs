@@ -1,0 +1,192 @@
+"""Assemble a small, reproducible research handover from a trusted local Git revision.
+
+Read literal committed paths only. Offline verification compares bytes against a
+separate trusted digest. Neither path extracts an archive or runs selected code.
+"""
+
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+from tempfile import NamedTemporaryFile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+LIST = "docs/research/short-session.paths"
+REQUIRED = frozenset(
+    {
+        LIST,
+        "AGENTS.md",
+        "THIRD_PARTY_NOTICES.md",
+        "docs/research/SESSION.md",
+        "docs/research/SHORT.md",
+        "docs/research/README.md",
+        "docs/research/study-register.csv",
+        "scripts/research_brief.py",
+        "scripts/research_packet.py",
+    }
+)
+# A small text handover must not grow into a source or results archive.
+MAX_MEMBER = 512 * 1024
+MAX_PACKET = 2 * 1024**2
+
+
+def checked(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def git(root, *args):
+    env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": "", "GIT_OPTIONAL_LOCKS": "0"}
+    return subprocess.check_output(
+        ["git", "--no-lazy-fetch", "--no-replace-objects", "--literal-pathspecs", *args], cwd=root, env=env
+    )
+
+
+def selection(raw):
+    names = raw.decode("ascii").splitlines()
+    checked(1 <= len(names) <= 128, "Unexpected selection length")
+    checked(len(set(n.lower() for n in names)) == len(names), "Duplicate selection")
+    for name in names:
+        checked(
+            re.fullmatch(
+                r"(?:[A-Za-z0-9][A-Za-z0-9_-]*/)*[A-Za-z0-9][A-Za-z0-9_-]*\.(?:md|py|paths|csv|json)", name
+            )
+            and (
+                name in REQUIRED
+                or name.startswith(
+                    ("docs/research/", "benchmarks/", "comparisons/", "data/audits/", "data/sources/")
+                )
+            ),
+            f"Unexpected handover path {name!r}",
+        )
+    checked(REQUIRED.issubset(names), "Missing required session instructions")
+    return names
+
+
+def entries(root, revision, names):
+    raw = git(root, "ls-tree", "-rzl", revision, "--", *names)
+    files = {}
+    total = 0
+    for line in raw.split(b"\x00"):
+        if not line:
+            continue
+        stats, raw_name = line.split(b"\t", 1)
+        name = raw_name.decode("ascii")
+        mode, kind, oid, size = stats.decode("ascii").split()
+        checked(
+            name in names and name not in files and mode in ("100644", "100755") and kind == "blob",
+            "Need a regular file at " + name,
+        )
+        total += int(size)
+        checked(int(size) <= MAX_MEMBER and total <= MAX_PACKET, "Oversize handover at " + name)
+        files[name] = (mode, oid, int(size))
+    checked(set(files) == set(names), f"Files missing from {revision}: {sorted(set(names) - files.keys())}")
+    return files
+
+
+def content(root, name, info):
+    mode, oid, size = info
+    body = git(root, "cat-file", "blob", oid)
+    checked(
+        len(body) == size and b"\x00" not in body and not body.startswith(b"version https://git-lfs."),
+        "Expected complete text at " + name,
+    )
+    body.decode("utf-8")
+    checked(
+        hashlib.sha1(b"blob " + str(size).encode() + b"\x00" + body, usedforsecurity=False).hexdigest()
+        == oid,
+        "Git object mismatch at " + name,
+    )
+    return body
+
+
+def build(root, revision):
+    checked(re.fullmatch("[0-9a-f]{40}", revision), "Specify a full lowercase commit ID")
+    checked(git(root, "cat-file", "-t", revision) == b"commit\n", "Need a commit")
+    names = selection(content(root, LIST, entries(root, revision, [LIST])[LIST]))
+    listing = entries(root, revision, names)
+    bodies = {k: content(root, k, listing[k]) for k in sorted(names)}
+    receipt = {
+        "schema": "tephra-session-v1",
+        "commit": revision,
+        "files": [
+            dict(path=k, mode=listing[k][0], blob=listing[k][1], bytes=len(v), sha256=digest(v))
+            for k, v in bodies.items()
+        ],
+    }
+    extra = {
+        "REVISION": (revision + "\n").encode("ascii"),
+        "MANIFEST.json": (json.dumps(receipt, sort_keys=True, indent=2) + "\n").encode(),
+        "START-HERE.txt": (
+            "Tephra fallout research handover\n\n"
+            "Partial snapshot at " + revision + ".\n"
+            "Read AGENTS.md and docs/research/SESSION.md, then docs/research/SHORT.md.\n"
+            "Use scripts/research_brief.py with --partial in this export.\n"
+            "Check current upstream and reviews before relying on the priorities.\n"
+            "Missing files and unresolved links are expected. Preserve upstream files.\n"
+            "See MANIFEST.json for identities and THIRD_PARTY_NOTICES.md for credits.\n"
+        ).encode("ascii"),
+    }
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_STORED) as archive:
+        for path, body in {**extra, **bodies}.items():
+            info = zipfile.ZipInfo(path, date_time=(1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = int(listing[path][0] if path in listing else "100644", 8) << 16
+            archive.writestr(info, body)
+    checked(stream.tell() <= MAX_PACKET, "Oversize handover")
+    return stream.getvalue()
+
+
+def publish(path, data):
+    # Only a fully written file can acquire the requested name.
+    with NamedTemporaryFile(dir=path.parent) as tmp:
+        tmp.write(data)
+        tmp.flush()
+        os.link(tmp.name, path)
+
+
+def verify(path, expected):
+    checked(re.fullmatch("[0-9a-f]{64}", expected), "Need a trusted SHA-256 digest")
+    checked(path.is_file() and path.stat().st_size <= MAX_PACKET, "Need a small file")
+    with path.open("rb") as f:
+        body = f.read(MAX_PACKET + 1)
+    checked(len(body) <= MAX_PACKET and digest(body) == expected, "Handover SHA-256 mismatch")
+    return body
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    group = p.add_mutually_exclusive_group(required=True)
+    group.add_argument("--build", type=Path, metavar="NEW_ZIP", help="Create from an explicit --revision")
+    group.add_argument(
+        "--verify", type=Path, metavar="ZIP", help="Check against --revision or trusted --sha256"
+    )
+    p.add_argument("--revision", help="Full local commit ID")
+    p.add_argument("--sha256", help="Trusted digest obtained separately. No repository needed")
+    args = p.parse_args()
+    if (args.revision is None) == (args.sha256 is None) or (args.build and not args.revision):
+        p.error("Build with --revision. Verify with exactly one of --revision and --sha256.")
+    if args.revision is not None:
+        body = build(ROOT, args.revision)
+        print("Commit", args.revision)
+        if args.build:
+            publish(args.build, body)
+        else:
+            verify(args.verify, digest(body))
+    else:
+        body = verify(args.verify, args.sha256)
+    print(digest(body), args.build or args.verify)
+
+
+if __name__ == "__main__":
+    main()

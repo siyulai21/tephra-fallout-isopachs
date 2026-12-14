@@ -36,7 +36,7 @@ Run `python -m benchmarks.research_status --verify` to check current packet iden
 
 ## Maintain the agenda
 
-Update only affected handovers. Keep detailed ledgers, protocols, decisions and outcomes at their scientific home, with links from the handover. Use an existing topic as a model. Each file in `work/` has one link in the table above, a question as its title, and a line ``Reviewed YYYY-MM-DD UTC at `FULL_COMMIT`.`` Cite the full 40-character **already existing** revision examined. If the new evidence is in the same change, commit the evidence first or identify the starting revision and new files explicitly. No self-referential commit is needed.
+Update only affected handovers. Keep detailed ledgers, protocols, decisions and outcomes at their scientific home, with links from the handover. Use an existing topic as a model. When adding a new topic, include its file in the [short-session selection](short-session.paths) so that a partial checkout can still read the full agenda. Each file in `work/` has one link in the table above, a question as its title, and a line ``Reviewed YYYY-MM-DD UTC at `FULL_COMMIT`.`` Cite the full 40-character **already existing** revision examined. If the new evidence is in the same change, commit the evidence first or identify the starting revision and new files explicitly. No self-referential commit is needed.
 
 | Section | Include |
 |---|---|

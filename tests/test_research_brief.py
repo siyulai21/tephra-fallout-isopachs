@@ -259,7 +259,18 @@ def test_short_session_from_public_files(tmp_path):
     assert "Missing from checkout: data/audits/reclus-r1/stern/README.md" in handover
     assert "Missing from checkout: data/audits/reclus-r1/volume-check/README.md" not in handover
     assert "Absent local evidence links" in run(tool, "--partial", "--plans")
+    # Check the historical example independently of the modeling environment.
+    import csv
+
+    source = root / "data/audits/calbuco-2015/wrapped-sensitivity.csv"
+    with source.open(encoding="utf-8", newline="") as f:
+        maps = {r["scenario"]: float(r["median_map_km3"]) for r in csv.DictReader(f)}
+    assert len(maps) == 14
+    assert round(100 * (maps["include-flagged-ones"]/maps["principal"] - 1), 2) == 41.61
     assert "exact.csv  6 rows" in run("benchmarks/andes_reclus_drawing.py", "--exact")
     assert "0.070197232469319" in run("benchmarks/wrapped_angular/enco_coupling.py")
+    detection = run("benchmarks/wrapped_angular/volume_detection.py")
+    assert "stations · 576 rows" in detection and "shifts · 54 rows" in detection
+    assert len(detection.splitlines()) == 6
     with pytest.raises(subprocess.CalledProcessError):
         run(tool)
