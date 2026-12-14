@@ -62,6 +62,12 @@ The [volume replay](../../../benchmarks/wrapped_angular/calibration_replay.py) c
 
 Resume with the identical command and scratch directory after an interruption. Each [fit receipt](../../../benchmarks/wrapped_angular/calibration_runs.py) records the survey and model identity, observation counts, fit diagnostics, integration checks and coherent draw summaries. A receipt is written after its arrays. The runner skips a completed fit only when the input and array hashes match. Changes to the numerical modules, key runtime versions, or observation arrays need separate output folders. An interruption before the receipt can require repeating that fit. Keep the whole scratch folder, including `engine.json`, when transferring a partial run between equivalent environments.
 
+Use the [checkpoint reader](../../../benchmarks/wrapped_angular/calibration_checkpoint.py) during a prospective run or after a restart. It checks the frozen trial inputs, expected numerical code, consistency of the software versions, saved array hashes and numerical decisions. It reports counts by arm and model without calculating accuracy against the truth. An array with no receipt can be in flight or interrupted. A numerical warning is a completed provisional fit. Keep warnings for the paired analysis. The optional `--complete` flag requires all 252 fits to be present.
+
+```sh
+python -m benchmarks.wrapped_angular.calibration_checkpoint --run "$work/prospective"
+```
+
 After all fits in a given study finish, package its results in a separate folder. A complete publication and its [replay checks](../../../benchmarks/wrapped_angular/calibration_receipts.py) use the following commands. Copying the exact inputs before summarizing also works on a platform with small differences in mathematical-library rounding.
 
 ```sh
@@ -69,6 +75,8 @@ mkdir -p "$work/archive/synthetic"
 cp "$study/synthetic/inputs.npz" "$work/archive/synthetic/"
 python -m benchmarks.wrapped_angular.calibration_summary \
   --release "$work/archive/synthetic" --bundle "$work/prospective"
+python -m benchmarks.wrapped_angular.calibration_checkpoint \
+  --release "$work/archive/synthetic" --complete
 python -m benchmarks.wrapped_angular.calibration_summary \
   --release "$work/archive/synthetic" --verify
 python -m benchmarks.wrapped_angular.calibration_replay \

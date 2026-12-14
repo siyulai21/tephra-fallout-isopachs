@@ -1,0 +1,109 @@
+"""Verify prospective checkpoints without computing or displaying their accuracy against truth."""
+
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+import numpy as np
+
+from .calibration_design import ARMS, LATITUDE, MODES
+from .calibration_inputs import read
+from .calibration_receipts import check_receipt, replay, require
+from .calibration_runs import STUDY, digest
+
+# All prospective modes use the same candidate-enabled numerical code at 8d94fc05.
+# The runtime is separately required to agree across a single experiment.
+SIGNATURE = "697c9890a1c2671d160124b17717ee1a9661892f2f00e79cae7e5c805d869285"
+
+
+def check_engine(raw, mode):
+    meta = json.loads(raw)
+    require(meta.pop("transport") == mode, "Mislabeled prospective model")
+    model = {k: meta[k] for k in ("model_sha256", "numerical_checks_sha256")}
+    require(sha256(json.dumps(model, sort_keys=True).encode()).hexdigest() == SIGNATURE,
+            "Different numerical code from the registered challenge")
+    return meta
+
+
+def inspect(folder, mode, name, data, xy, signature):
+    """The receipt is the completion marker. A lone array may be in flight or interrupted."""
+    receipt, archive = (folder / f"{name}.{suffix}" for suffix in ("json", "npz"))
+    if not receipt.exists():
+        return "partial" if archive.exists() else "pending"
+    report = json.loads(receipt.read_text())
+    require(archive.exists() and digest(archive) == report["archive_sha256"], f"Damaged arrays at {archive}")
+    with np.load(archive, allow_pickle=False) as arrays:
+        check_receipt(report, arrays, data, LATITUDE, mode, signature, xy)
+        check_forecasts(arrays["log_cm"])
+    return "passed" if report["passed"] else "warning"
+
+
+def check_forecasts(log_cm):
+    require(np.isfinite(log_cm).all() and np.all(np.diff(log_cm, axis=0) >= 0.),
+            "Invalid thickness quantiles at checkpoint")
+
+
+def progress(root, release=False):
+    trials, xy, _ = read((root if release else STUDY / "synthetic") / "inputs.npz")
+    expected = {name: arm for name, _, _, arm, _ in trials}
+    runtime = None
+    groups = {(mode, arm): Counter() for mode in MODES for arm in ARMS}
+    for mode in MODES:
+        folder = root / mode
+        if release:
+            package = root / f"{mode}.zip"
+            with ZipFile(package) as bundle:
+                engine = bundle.read("engine.json")
+        else:
+            names = {p.stem for p in folder.glob("*") if p.suffix in (".npz", ".json") and p.name != "engine.json"}
+            require(names <= set(expected), f"Extra fit outputs in {folder}")
+            path = folder / "engine.json"
+            if not path.exists():
+                require(not names, f"Missing engine record at {path}")
+                for arm in expected.values():
+                    groups[mode, arm]["pending"] += 1
+                continue
+            engine = path.read_bytes()
+        current = check_engine(engine, mode)
+        require(runtime is None or runtime == current, "Mixed runtimes across prospective modes")
+        runtime = current
+        if release:
+            series = [(name, data) for name, _, _, _, data in trials]
+            for name, report, arrays in replay(package, series, LATITUDE, mode, xy):
+                check_forecasts(arrays["log_cm"])
+                groups[mode, expected[name]]["passed" if report["passed"] else "warning"] += 1
+        else:
+            signature = sha256(engine).hexdigest()
+            for name, _, _, arm, data in trials:
+                state = inspect(folder, mode, name, data, xy, signature)
+                groups[mode, arm][state] += 1
+    return groups
+
+
+def show(groups):
+    states = ("passed", "warning", "partial", "pending")
+    print(f"{'Model':24} {'Survey arm':16}", *(f"{s:>8}" for s in states))
+    for (mode, arm), counts in groups.items():
+        print(f"{mode:24} {arm:16}", *(f"{counts[s]:8}" for s in states))
+    totals = sum(groups.values(), Counter())
+    done = totals["passed"] + totals["warning"]
+    print(f'{done}/{totals.total()} verified fits, including {totals["warning"]} with numerical warnings.')
+    return done == totals.total()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    status = parser.add_mutually_exclusive_group(required=True)
+    status.add_argument("--run", type=Path, help="Prospective scratch folder, possibly incomplete")
+    status.add_argument("--release", type=Path, help="Finished archive with inputs.npz and all three ZIP files")
+    parser.add_argument("--complete", action="store_true", help="Require every fit, including provisional fits")
+    args = parser.parse_args()
+    root = args.release or args.run
+    if not root.is_dir():
+        parser.error(f"Missing study folder {root}")
+    complete = show(progress(root, release=bool(args.release)))
+    if args.complete and not complete:
+        parser.error("Prospective checkpoint is incomplete")
