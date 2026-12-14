@@ -1,0 +1,60 @@
+{
+  "paper": "https://nihon-u.repo.nii.ac.jp/record/2003942/files/046_P219.pdf",
+  "pdf_sha256": "19382a66d75c68a90e13a753bc23d670454aab92d986b140a920e09c68ae1bcc",
+  "kml_sha256": "a293883b7026bd874ced3d3aaa08032cd9767ab3ad4ab655513ac6db76b310b2",
+  "source_sha256": {
+    "rows.csv": "4a20ddb1d3ad722b09fb709a4330497b2e8244d1139e00866b72956e096ad861",
+    "fig5-marks.csv": "d3380543442c126836d794634726e5dbc9fd02e41461b8dd62fc11ddcd9bb298",
+    "panels.json": "6b1617d1d8412914fe8f879bdc883fa5ecc9edfb4fefd070cd82be6d10e327cb",
+    "phase-marks.csv": "9955f40fe823ba4b82bf06c5b2ffb5297d113a83b5a5792b6f718baa15611d73",
+    "whole-sequence.csv": "31b1d3cde80892123d294456f7c1891ec77059a2f3a65d0467a23a1ce73c7f14"
+  },
+  "table_sha256": {
+    "stations.csv": "89aef51f81c23cdedd331625b41e05b062f2f90023c3be2dda078201677b016a",
+    "depth-check.csv": "56b26053e9dc8105b5a934f85e0e6a5adb3024e23a5b84280da1dddfdf4873d8",
+    "units.csv": "e57705d981c7ec8c00406e0ae63a8c155493bc9861794eca67b6c96aeb62a573"
+  },
+  "profiles": {
+    "6": {
+      "intervals": 48,
+      "measured_sizes": 43,
+      "prose_sizes": 46,
+      "thickness_cm": 502.0,
+      "x_from_phi": {
+        "intercept_px": 672.055779,
+        "slope": -64.373071,
+        "rms_px": 0.536058,
+        "maximum_px": 1.097153
+      },
+      "y_from_depth_cm": {
+        "intercept_px": 513.821167,
+        "slope": 1.558445,
+        "rms_px": 0.577686,
+        "maximum_px": 1.335347
+      },
+      "no_depth_from_figure5_cm": 148.66,
+      "n_centres_above_figure5_contact": [
+        "17",
+        "18"
+      ]
+    },
+    "28": {
+      "intervals": 31,
+      "measured_sizes": 29,
+      "prose_sizes": 30,
+      "thickness_cm": 118.0,
+      "x_from_phi": {
+        "intercept_px": 1318.800058,
+        "slope": -77.793531,
+        "rms_px": 0.533836,
+        "maximum_px": 0.999145
+      },
+      "y_from_depth_cm": {
+        "intercept_px": 531.209995,
+        "slope": 6.532754,
+        "rms_px": 0.515574,
+        "maximum_px": 0.967192
+      }
+    }
+  }
+}
