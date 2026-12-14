@@ -11,13 +11,19 @@ Use a checkout containing the results. From the project root with [the tested de
 ```sh
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 s=comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting
-python -m benchmarks.wrapped_angular.volume_reporting_study --verify "$s"
+python -m benchmarks.wrapped_angular.volume_reporting_archive
 python -m benchmarks.wrapped_angular.volume_reporting_audit --replay sample
 python -m benchmarks.wrapped_angular.volume_reporting_plot
 python -m pytest -q tests/test_volume_reporting.py tests/test_volume_reporting_replay.py
 ```
 
 The first verifier checks the identities, reconstructs the random blocks, validates the decision format and rebuilds the tables. The [second implementation](../../../../../benchmarks/wrapped_angular/volume_reporting_audit.py) decodes the bits as integers, counts each directed disagreement, checks the confidence limits by summing binomial terms without inverting a beta CDF, and redoes every subtraction and average. It should find 504 rates and four unresolved decisions. The sample option checks all 36 choices on the first three noise vectors of each layout, giving 324 decisions, zero flags and zero changes. The [plot script](../../../../../benchmarks/wrapped_angular/volume_reporting_plot.py) compares all 36 plotted rows with the archive and checks exact SVG bytes.
+
+## Portable check of the originals
+
+The [first full continuous integration run](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/49333549014) rejected the combined design identity even though the two local Python environments passed. That check included the hashes of newly evaluated transcendental functions. It gave no per-input diagnostics. To distinguish machine variation from a change in the design, we recovered the [exact log thickness fields](fields.csv) in hexadecimal at all 576 entries. Each recovers its pre-existing binary64 digest in the original receipt. Site indices start at zero within each truth and layout.
+
+The [archive checker](../../../../../benchmarks/wrapped_angular/volume_reporting_archive.py) requires exact hashes of those field bytes and the entire original receipt, including software, noise design, conditions, scripts and all product hashes. It also regenerates the fields locally. It reports a byte mismatch and stops if the maximum absolute difference exceeds $10^{-12}$ in log cm. This post hoc tolerance compares independent **local regeneration** only. A one-bit change in the archived field file fails verification. The alternative quadrature uses the local regeneration and still checks the original choices and flags. The original study verifier (`python -m benchmarks.wrapped_angular.volume_reporting_study --verify "$s"`) remains strict about the local regeneration too. Never resume a series after its inputs change.
 
 ## Full reconstruction
 

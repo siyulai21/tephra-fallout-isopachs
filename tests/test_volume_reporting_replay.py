@@ -5,14 +5,15 @@ from math import exp, expm1, log, log1p
 from xml.etree import ElementTree
 
 import pytest
+import numpy as np
 
 from benchmarks.wrapped_angular import volume_reporting_audit as replay
 from benchmarks.wrapped_angular import volume_reporting_plot as plot
-from benchmarks.wrapped_angular import volume_reporting_study as study
+from benchmarks.wrapped_angular import volume_reporting_archive as archive
 
 
 def test_packet_and_alternate_counts():
-    study.verify(replay.HERE)
+    archive.verify(replay.HERE)
     assert replay.audit(replay.HERE) == 4
     with (replay.HERE / "risks.csv").open(encoding="utf-8") as h:
         rows = [r for r in csv.DictReader(h) if r["report"] == "exact"]
@@ -23,6 +24,20 @@ def test_packet_and_alternate_counts():
 def test_conditional_hermite_check():
     # Three survey pairs from batch zero of each layout, all 18 rules.
     assert replay.independent(replay.HERE, sample=True) == (324, 0, 0)
+
+
+def test_separate_local_drift_from_original_identity(tmp_path):
+    base = np.array([[1.0, -2.0]])
+    count, worst = archive.compare(np.nextafter(base, 0.0), base)
+    assert count == 2 and 0 < worst < 1e-12
+    for bad in (base + 1e-9, base.ravel(), np.full_like(base, np.nan)):
+        with pytest.raises(ValueError):
+            archive.compare(bad, base)
+    with pytest.raises(ValueError, match="Original fields"):
+        archive.saved_fields(replay.HERE, {})
+    (tmp_path / "fields.csv").write_bytes((replay.HERE / "fields.csv").read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="field table"):
+        archive.saved_fields(tmp_path, {})
 
 
 def test_extreme_endpoints():

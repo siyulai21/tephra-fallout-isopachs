@@ -5,7 +5,8 @@ import csv
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from .volume_reporting_study import HERE, SEEDS, verify
+from .volume_reporting_study import HERE, SEEDS
+from .volume_reporting_archive import verify
 
 INK = "#192f49"
 MUTED = "#415a71"
