@@ -10,6 +10,8 @@ After a handover the planned reconstruction of Fuji S-22 had no matching output.
 
 The first roster was reconstructed after this incident, including already existing results. It records recovery targets and makes no claim of prospective registration. It covers three [Fuji surveys](../../data/sources/fuji-holocene/README.md) and three [Crater Peak eruptions](../../data/audits/spurr-1992/README.md). The Fuji cases have different layer identifiers and numbers of sites. Crater Peak uses the [outer validation design](../../data/audits/spurr-1992/FORECAST-PLAN.md) and falls back to crosswind-polar after the geometry check. The same eruption name or a plausible volume would miss these distinctions.
 
+The [St Vincent U1 and U2 surveys](../../data/audits/soufriere-st-vincent-2021/README.md) illustrate a different convention. For each, one CSV supplies the accepted observations and the model inputs. The roster records `shared_csv` explicitly. The two surveys use different files. Neither represents a complete sequence. The [separate alternatives](../../data/audits/soufriere-st-vincent-2021/PROTOCOL.md) need their own receipts.
+
 ## Check available evidence
 
 From the repository root, even in a source export without scientific packages, run
@@ -18,7 +20,7 @@ From the repository root, even in a source export without scientific packages, r
 python -IS benchmarks/field_candidates.py
 ~~~
 
-This verifies the four file hashes per case, paired evidence IDs in order, unique site IDs and counts. It checks the selected evidence version in this checkout. The fit receipt binds the fitting CSV and site inventory. Those hashes cannot prove which reported CSV or audit a historical run used if an edit left both fitted inputs unchanged. It does not look for any results. Each roster entry contains the proposed registry row, the **input revision** that holds its evidence, the separate model **revision**, the numerical backend, expected mode and applicable validation digest. Consult the [source audit workflow](WORKFLOW.md) before interpreting the numbers.
+This verifies hashes of the input, audit, site inventory and any separate reported table. It checks unique evidence IDs and counts, and if there are two tables, identical site order. It checks the selected evidence version in this checkout. The fit receipt binds the fitting CSV and site inventory. Those hashes cannot prove which reported CSV or audit a historical run used if an edit left both fitted inputs unchanged. It does not look for any results. Each roster entry contains the proposed registry row, the **input revision** that holds its evidence, the separate model **revision**, the numerical backend, expected mode and applicable validation digest. Consult the [source audit workflow](WORKFLOW.md) before interpreting the numbers.
 
 Run `--results` from the current checkout, outside the historical model environment. A historical checker can miss a conflict between a receipt and the fitted object. The current reader checks that both the fit and volume verification modules come from this checkout.
 
@@ -42,7 +44,7 @@ Add `--case fuji-s22` to select one case or `--require-all` to return a failure 
 
 ## Restore a single case without changing the catalogue
 
-This example restores the 134-site Fuji input. Confirm the revision in the roster before adapting it. Use a trusted checkout with Git history and the numerical environment. The commands first create a new private scratch directory and copy just this case's four checked inputs and registry. Extract only the specified model source from Git. Stop if any step fails. A scratch directory must be new for staging, and the model revision must be available locally.
+This example restores the 134-site Fuji input. Confirm the revision in the roster before adapting it. Use a trusted checkout with Git history and the numerical environment. The commands first create a new private scratch directory and copy just this case's four checked files and registry. Extract only the specified model source from Git. Stop if any step fails. A scratch directory must be new for staging, and the model revision must be available locally.
 
 ~~~sh
 set -e
@@ -81,6 +83,6 @@ For an already completed matching fit, check its receipt before considering `--r
 
 ## Maintain the roster
 
-Before starting related case fits, identify the expected cases and exact inputs independently of result directories. A study with its own complete registered roster should use that study's reader. For this roster, generate the proposed row from the survey audit, check it against both CSVs and the site inventory and preserve a full Git revision of the evidence. Derive the expected model fingerprint, effective continuation and any special mask digest from the intended source before fitting. Record numerical settings and alternatives in the case's protocol. Keep protected designs separate.
+Before starting related case fits, identify the expected cases and exact inputs independently of result directories. A study with its own complete registered roster should use that study's reader. For this roster, generate the proposed row from the survey audit, check it against the reported and fitted observations and the site inventory and preserve a full Git revision of the evidence. Derive the expected model fingerprint, effective continuation and any special mask digest from the intended source before fitting. Record numerical settings and alternatives in the case's protocol. Keep protected designs separate.
 
 When the case is accepted or superseded, link its outcome and exact edition in the topic handover. Retain this roster at the cited old revision when retiring or replacing entries. Review [the roster tests](../../tests/test_field_candidates.py) alongside the change. Keep the distinction between a proposed fit and a released reconstruction explicit.

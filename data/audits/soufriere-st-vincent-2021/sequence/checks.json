@@ -1,0 +1,421 @@
+{
+  "input_sha256": {
+    "data/sources/soufriere-st-vincent-2021/cole-figure10.csv": "65c19c8b4f9b2ee7793f1c8ea6c079a23309c4362ff2059b2e9c5e6a6b871219",
+    "data/sources/soufriere-st-vincent-2021/constantinescu-s1.csv": "e9afd56537d64572baaffbc77a466ef829f012cf74d1ad1bd194dc4e53d67b7c",
+    "data/audits/soufriere-st-vincent-2021/panel-matches.csv": "3e1e234306336b2c9947740169e19d52a7fe4a71a3c17dc334ffe55b0f67275d",
+    "data/audits/soufriere-st-vincent-2021/registration.csv": "f40352e948184fb7b0cab1ce16f91929f286ce25655bca44779be572b1d84f2e",
+    "data/audits/soufriere-st-vincent-2021/survey-overlap.csv": "a96cb39d942cbe15393b134b74a751723b3661b3e0a6e0f84923b3bd812ee867",
+    "data/audits/soufriere-st-vincent-2021/section-comparison.csv": "02c444f8c5a377737a12ceb29162c5c452bb7abd41175b6f2dd7d0e9ca995a01",
+    "data/audits/soufriere-st-vincent-2021/u1/localities.csv": "4e6a776aabf09387712f3464f907e7534cc222506c9f87ec3e7909ba0a64ad5e",
+    "data/audits/soufriere-st-vincent-2021/u2/localities.csv": "f2675653b236b2722149b582a8dab35d93798e20ff9f7d16e9bb2cefb6ec69b4"
+  },
+  "n_marks": 304,
+  "n_groups": 65,
+  "n_stations": 79,
+  "arithmetic": {
+    "e_status": {
+      "clear": 26,
+      "tentative": 27,
+      "obscured": 9,
+      "cluster": 2,
+      "blank": 1
+    },
+    "e_clear_stable": [
+      "S01",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S11",
+      "S15",
+      "S16",
+      "S17",
+      "S20",
+      "S21",
+      "S25",
+      "S26",
+      "S27",
+      "S28",
+      "S31",
+      "S33",
+      "S35",
+      "S38",
+      "S50",
+      "S51",
+      "S55",
+      "S68"
+    ],
+    "clear": {
+      "complete": [
+        "S06",
+        "S09",
+        "S16",
+        "S17",
+        "S21",
+        "S25",
+        "S33",
+        "S40",
+        "S41"
+      ],
+      "complete_all_positive": [
+        "S09",
+        "S16",
+        "S17",
+        "S25",
+        "S40",
+        "S41"
+      ],
+      "equal": [
+        "S06",
+        "S09",
+        "S21",
+        "S33",
+        "S40",
+        "S41"
+      ],
+      "excess_beyond_rounding": [
+        "S16",
+        "S17"
+      ],
+      "deficit_beyond_rounding": [],
+      "incomplete_excess_beyond_rounding": [
+        "S26",
+        "S27"
+      ]
+    },
+    "inclusive": {
+      "complete": [
+        "S01",
+        "S02",
+        "S03",
+        "S05",
+        "S06",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S16",
+        "S17",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S29",
+        "S30",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S37",
+        "S38",
+        "S39",
+        "S40",
+        "S41",
+        "S48",
+        "S50",
+        "S52",
+        "S57",
+        "S62"
+      ],
+      "complete_all_positive": [
+        "S03",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S16",
+        "S17",
+        "S24",
+        "S25",
+        "S26",
+        "S29",
+        "S30",
+        "S34",
+        "S36",
+        "S37",
+        "S38",
+        "S39",
+        "S40",
+        "S41",
+        "S48",
+        "S50",
+        "S52",
+        "S57",
+        "S62"
+      ],
+      "equal": [
+        "S05",
+        "S06",
+        "S09",
+        "S21",
+        "S22",
+        "S33",
+        "S38",
+        "S40",
+        "S41"
+      ],
+      "excess_beyond_rounding": [
+        "S16",
+        "S17",
+        "S26",
+        "S29",
+        "S32",
+        "S34",
+        "S36",
+        "S39",
+        "S50",
+        "S52",
+        "S57"
+      ],
+      "deficit_beyond_rounding": [
+        "S03",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S23",
+        "S30",
+        "S48",
+        "S62"
+      ],
+      "incomplete_excess_beyond_rounding": [
+        "S27",
+        "XD"
+      ]
+    }
+  },
+  "shared_2_mm": {
+    "unassigned": {
+      "S08": {
+        "labels": "abe",
+        "unresolved_zero": "",
+        "complete": false,
+        "e_minus_read_mm": "5",
+        "excess_beyond_rounding": false,
+        "deficit_beyond_rounding": false
+      },
+      "S28": {
+        "labels": "abce",
+        "unresolved_zero": "",
+        "complete": false,
+        "e_minus_read_mm": "1",
+        "excess_beyond_rounding": false,
+        "deficit_beyond_rounding": false
+      }
+    },
+    "S08": {
+      "S08": {
+        "labels": "abde",
+        "unresolved_zero": "",
+        "complete": false,
+        "e_minus_read_mm": "3",
+        "excess_beyond_rounding": false,
+        "deficit_beyond_rounding": false
+      },
+      "S28": {
+        "labels": "abce",
+        "unresolved_zero": "",
+        "complete": false,
+        "e_minus_read_mm": "1",
+        "excess_beyond_rounding": false,
+        "deficit_beyond_rounding": false
+      }
+    },
+    "S28": {
+      "S08": {
+        "labels": "abe",
+        "unresolved_zero": "",
+        "complete": false,
+        "e_minus_read_mm": "5",
+        "excess_beyond_rounding": false,
+        "deficit_beyond_rounding": false
+      },
+      "S28": {
+        "labels": "abcde",
+        "unresolved_zero": "",
+        "complete": true,
+        "e_minus_read_mm": "-1",
+        "excess_beyond_rounding": false,
+        "deficit_beyond_rounding": false
+      }
+    }
+  },
+  "context": {
+    "frey_totals": {
+      "Jacob's Well": {
+        "samples": [
+          "LS21-72sc",
+          "LS21-102d",
+          "LS21-89sc-A",
+          "LS21-89sc-B",
+          "LS21-98sc",
+          "LS21-83sc-A",
+          "LS21-83sc-B"
+        ],
+        "phases": [
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "lon": "-61.17110",
+        "lat": "13.326798",
+        "total_mm": "700",
+        "nearest_S1": "70",
+        "e_single_mm": ""
+      },
+      "Sandy Bay School": {
+        "samples": [
+          "LS 21 32b A",
+          "LS 21 33b A",
+          "LS 21 31b B",
+          "LS 21 34"
+        ],
+        "phases": [
+          "U1",
+          "U2",
+          "U5"
+        ],
+        "lon": "-61.1297833",
+        "lat": "13.343709199999999",
+        "total_mm": "140",
+        "nearest_S1": "15",
+        "e_single_mm": "130"
+      },
+      "Old Sandy Bay": {
+        "samples": [
+          "LS 21 22 A"
+        ],
+        "phases": [
+          "U2"
+        ],
+        "lon": "-61.131801400000001",
+        "lat": "13.354045299999999",
+        "total_mm": "100",
+        "nearest_S1": "11",
+        "e_single_mm": "115"
+      }
+    },
+    "richmond_table": {
+      "phases": {
+        "U1": {
+          "samples": [
+            "SV_12"
+          ],
+          "unit_mm": "5"
+        },
+        "U2": {
+          "samples": [
+            "SV_10",
+            "SV_11"
+          ],
+          "unit_mm": "40"
+        },
+        "U3": {
+          "samples": [
+            "SV_08",
+            "SV_09"
+          ],
+          "unit_mm": "20"
+        },
+        "U5": {
+          "samples": [
+            "SV_07"
+          ],
+          "unit_mm": "20"
+        },
+        "U6": {
+          "samples": [
+            "SV_06"
+          ],
+          "unit_mm": "20"
+        }
+      },
+      "subtotal_mm": "105"
+    }
+  },
+  "scale_check": {
+    "metric_mm": [
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "y_metric_px": [
+      593,
+      527,
+      461,
+      395,
+      327,
+      258,
+      190,
+      121,
+      51
+    ],
+    "inches": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "y_inch_px": [
+      554,
+      388,
+      215,
+      40
+    ],
+    "base_px": [
+      700,
+      715
+    ],
+    "surface_px": [
+      39,
+      56
+    ],
+    "below_blanket_px": [
+      76,
+      89
+    ],
+    "affine": {
+      "max_residual_px": 2.78,
+      "max_delete_one_px": 4.46,
+      "max_inches_px": 5.19,
+      "foot_y_px": 731.3,
+      "including_blanket_mm": [
+        95.1,
+        99.8
+      ],
+      "excluding_blanket_mm": [
+        90.2,
+        94.3
+      ]
+    },
+    "projective": {
+      "max_residual_px": 0.77,
+      "max_delete_one_px": 1.0,
+      "max_inches_px": 3.58,
+      "foot_y_px": 722.5,
+      "including_blanket_mm": [
+        95.8,
+        100.5
+      ],
+      "excluding_blanket_mm": [
+        91.1,
+        95.2
+      ]
+    }
+  }
+}

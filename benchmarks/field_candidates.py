@@ -32,6 +32,14 @@ def contained(base, name):
     return target
 
 
+def evidence_fields(entry):
+    if entry.get("shared_csv") is True:
+        require("reported_file" not in entry["record"], "Shared CSV has a second reported path")
+        return ("file", "audit", "archive_evidence")
+    require("reported_file" in entry["record"], "Missing reported file or explicit shared CSV")
+    return FIELDS
+
+
 def roster(path=ROSTER):
     doc = json.loads(path.read_bytes())
     require(doc["schema"] == 1, "Unknown roster format")
@@ -42,7 +50,7 @@ def roster(path=ROSTER):
         require(re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", slug) and slug not in out, "Invalid or duplicate case")
         for field in ("revision", "input_revision"):
             require(re.fullmatch("[0-9a-f]{40}", entry[field]), f"{slug} requires a full {field}")
-        require(set(entry["sha256"]) == set(FIELDS), f"{slug} incomplete source roster")
+        require(set(entry["sha256"]) == set(evidence_fields(entry)), f"{slug} incomplete source roster")
         require(
             bool(rec.get("validation_design")) == bool(entry.get("validation_sha256")),
             f"{slug} incomplete validation identity",
@@ -60,7 +68,7 @@ def roster(path=ROSTER):
 def inputs(entry, data):
     rec = entry["record"]
     bodies = {}
-    for field in FIELDS:
+    for field in evidence_fields(entry):
         path = contained(data, rec[field])
         body = path.read_bytes()
         require(sha256(body).hexdigest() == entry["sha256"][field], f"Wrong edition of {rec[field]}")
@@ -72,7 +80,8 @@ def inputs(entry, data):
 
     ids = keys("file")
     require(len(ids) == len(set(ids)) == entry["sites"] > 0 and all(ids), "Invalid fitting site roster")
-    require(ids == keys("reported_file"), "Reported and fitting site rosters disagree")
+    if "reported_file" in bodies:
+        require(ids == keys("reported_file"), "Reported and fitting site rosters disagree")
     return bodies
 
 
