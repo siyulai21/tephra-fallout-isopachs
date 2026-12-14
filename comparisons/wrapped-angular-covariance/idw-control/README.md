@@ -1,5 +1,7 @@
 # How well do local observations predict withheld bed thickness?
 
+**Which beds count most?** The main score gives equal weight to each region with measurements. [Reweighting the same forecasts](balance/README.md) reverses the arithmetic IDW comparison on missing quadrants. Geographic and distal averages still favour the wrapped bed.
+
 [Protocol](PROTOCOL.md) · [Source manifest](manifest.json) · [Case scores](scores.csv) · [Fold scores](fold-scores.csv) · [Numerical checks](folds.csv) · [Measured pairs](pairs.csv.gz) · [Support](support.csv) · [Replay receipt](receipt.json) · [Mount St. Helens follow-up](HELENS.md)
 
 **On geographic holdouts in the original 29 surveys the wrapped bed median beats inverse-distance weighting in 25 cases on the arithmetic scale and 24 on the geometric scale.** On quadrant holdouts the geometric control has the smaller mean error even though wrapped wins in 19 of 28 cases. In a few folds the wrapped predictions are far too small across most or all measured sites. Passing fit diagnostics does not preclude this failure.
