@@ -1,6 +1,13 @@
 # Working on tephra-fallout-isopachs
 
-Users submit eruption data in chat. Follow the intake workflow and publish one readable case page on GitHub. The production reconstruction is wrapped angular covariance with the all-bearing continuation. Fit every accepted observation, including near-vent observations, in the same wrapped likelihood. The three thickness–area laws estimate volumes from that fitted field. [Intake workflow](docs/NEW_ERUPTION.md) · [Reconstruction](docs/methods/wrapped-angular-covariance.md) · [Volume rules](docs/methods/wrapped-volume.md)
+Start from a submitted survey, a field archive or a weakness revealed by earlier work. Read the [research priorities and recovery instructions](docs/research/README.md), then follow the [intake workflow](docs/NEW_ERUPTION.md). The released [wrapped angular covariance model](docs/methods/wrapped-angular-covariance.md) uses the all-bearing continuation. Fit every accepted observation, including near-vent observations, in the same wrapped likelihood. The three [thickness–area laws](docs/methods/wrapped-volume.md) estimate volumes from that fitted field.
+
+## Direct and review the research
+
+- Pick the next investigation by how much it could change interpretation and by the evidence available to test it. Work on independent questions when a source or computation is pending. Check existing work, open reviews, earlier editions and source coverage before starting.
+- Divide a substantial programme among specialists in field evidence, inference, validation and publication. Give each an explicit scope, source edition and output location. Keep independent readings blind to disputed values when practical. One integrator owns the registry, package, catalogue and release. Record the evidence resolving disagreements and preserve plausible alternatives.
+- Before comparing methods, freeze the development inputs, proposed changes, validation targets and criteria. Protect independent tests from tuning. Compare matched sites, evidence types and geographical partitions. Investigate physical plausibility separately from quadrature and sampling stability. A failed or inconclusive result belongs in the research record.
+- Save completed, reviewable work at immutable revisions. Record the next discriminating test, outstanding evidence and commands where others can recover them. Before publication check the diff, run the affected checks, review the figures and verify a clean installation. Respect source rights. Cite restricted papers by public identifiers and page locators. Keep private copies, account details, institutional access links and temporary download URLs out of the repository.
 
 ## Sources of truth
 
@@ -31,10 +38,11 @@ Draw solid median isopachs at one line weight. The outermost level is the thicke
 ```sh
 python -m pytest -q
 python scripts/check_repository_navigation.py
-python -m benchmarks.minimum_fit_inputs
-python -m benchmarks.principal_input_figures --verify
+python -m benchmarks.verify_sources
 python -m benchmarks.wrapped_angular.verify
 python -m benchmarks.wrapped_angular.field_validation --verify
+python -m benchmarks.wrapped_angular.survey_extent --verify
+python -m benchmarks.research_status --verify
 ```
 
 Run the affected source checks and match the fit to the registered input by checksum. Preserve source data, omitted-site decisions, numerical warnings and earlier editions with immutable revisions. Keep the inputs required by active checks locally and leave unrelated work in progress untouched. [Publication and retention policy](docs/maintenance/README.md)

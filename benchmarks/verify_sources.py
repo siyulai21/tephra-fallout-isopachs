@@ -1,0 +1,125 @@
+"""Run the same non-writing field checks in a checkout and in CI."""
+
+import argparse
+from dataclasses import dataclass
+from pathlib import Path
+import subprocess
+import sys
+
+from src.empirical_isopach.core.catalog import datasets
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@dataclass(frozen=True)
+class Check:
+    """Each command checks the listed cases together, in a clean Python process."""
+
+    command: str
+    cases: tuple[str, ...]
+
+    def argv(self):
+        return (sys.executable, "-m", "benchmarks." + self.command.split()[0], *self.command.split()[1:])
+
+
+JAPAN = ("aira-osumi", "shikotsu-1")
+MOCHO = ("mocho-neltume", "mocho-pirehueico", "mocho-huilo", "mocho-enco")
+TOYA_CAULLE = ("toya", "cordon-caulle-2011")
+SURVEYS = ("askja-1875", "el-chichon-1982", "fuji-1707", "mount-st-helens-1980", "hudson-1991",
+           "kikai-akahoya", "vesuvius-pollena-472", "taupo-232", *MOCHO)
+# Source replay and field sensitivity are distinct. The names are explicit so
+# removing a check or adding an edition without replay is visible in review.
+CHECKS = (
+    Check("mazama_young_centroids --verify", ("mazama",)),
+    Check("verify_btm_two_phase", ("b-tm",)),
+    Check("european_airfall --verify", ("laacher-see", "campanian-ignimbrite")),
+    Check("toya_caulle_airfall --verify", TOYA_CAULLE),
+    Check("japanese_caldera_airfall --verify", JAPAN),
+    Check("askja_airfall --verify", ("askja-1875",)),
+    Check("chichon_airfall --verify", ("el-chichon-1982",)),
+    Check("fuji_airfall --verify", ("fuji-1707",)),
+    Check("helens_airfall --verify", ("mount-st-helens-1980",)),
+    Check("hudson_airfall --verify", ("hudson-1991",)),
+    Check("kikai_airfall --verify", ("kikai-akahoya",)),
+    Check("mediterranean_airfall --verify", ("vesuvius-pollena-472",)),
+    Check("nz_airfall --verify", ("taupo-232",)),
+    Check("fontijn_airfall --verify", MOCHO),
+    Check("liquine_registration --verify", MOCHO),
+    Check("mocho_airfall --verify", MOCHO),
+    Check("pinatubo", ("pinatubo-1991-layer-c",)),
+    Check("ilopango", ("ilopango-tbj",)),
+    Check("ilopango_total_airfall", ("ilopango-tbj",)),
+    Check("sakurajima_historical --verify", ("sakurajima-bunmei", "sakurajima-anei")),
+    Check("sakurajima_satsuma", ("sakurajima-satsuma",)),
+    Check("ytt", ("ytt",)),
+    Check("minoan_occurrences", ("minoan",)),
+    Check("aso_occurrence_evidence", ("aso-4",)),
+)
+SENSITIVITY = (
+    Check("wrapped_angular.toya_caulle_sensitivity --verify", TOYA_CAULLE),
+    Check("wrapped_angular.survey_sensitivity --verify", SURVEYS),
+    *(Check(f"wrapped_angular.japanese_caldera_sensitivity {s} --verify", (s,)) for s in JAPAN),
+    Check("wrapped_angular.minoan_occurrences verify", ("minoan",)),
+    Check("wrapped_angular.campanian_occurrences verify", ("campanian-ignimbrite",)),
+    Check("wrapped_angular.aso_occurrences verify", ("aso-4",)),
+    *(Check(f"wrapped_angular.core_reinspection {s} --verify", (s,)) for s in ("toya", "aso-4")),
+)
+# Explicit exception for the supplied study with no registered audit.
+PENDING = frozenset({"tambora"})
+
+
+def validate(records):
+    slugs = {r["slug"] for r in records}
+    source = {s for c in CHECKS for s in c.cases}
+    if len(slugs) != len(records):
+        raise ValueError("Duplicate case in dataset registry")
+    missing, unknown = slugs - source, source - slugs
+    if missing != PENDING or unknown:
+        raise ValueError(f"Update source replay coverage. Missing {sorted(missing)}, unknown {sorted(unknown)}")
+    if {r["slug"] for r in records if not r.get("audit")} != PENDING:
+        raise ValueError("Update the explicit list of surveys without registered audits")
+    for check in (*CHECKS, *SENSITIVITY):
+        if not check.cases or not set(check.cases) <= slugs:
+            raise ValueError(f"Unregistered or empty check: {check.command}")
+    return slugs
+
+
+def plan(records, requested=None):
+    slugs = validate(records)
+    selected = set(requested or slugs)
+    if unknown := selected - slugs:
+        raise ValueError(f"Unregistered surveys: {sorted(unknown)}")
+    # The translation is cheap, and includes a check of the catalogue-wide policy.
+    yield Check("minimum_fit_inputs", tuple(sorted(slugs)))
+    scope = " " + " ".join(sorted(selected)) if requested else ""
+    yield Check("principal_input_figures --verify" + scope, tuple(sorted(selected)))
+    for check in (*CHECKS, *SENSITIVITY):
+        if selected.intersection(check.cases):
+            yield check
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--case", action="append", metavar="SLUG", help="Only relevant checks. May be repeated.")
+    p.add_argument("--list", action="store_true", help="Print the commands without running them")
+    args = p.parse_args()
+    if not __debug__:
+        p.error("Run without Python optimization. Replay requires assertions.")
+    records = datasets()
+    checks = list(plan(records, args.case))
+    pending = PENDING.intersection(args.case) if args.case else PENDING
+    for slug in sorted(pending):
+        print(f"{slug}: source audit pending. Only the input translation and atlas are checked.", flush=True)
+    failures = []
+    for check in checks:
+        print("python", *check.argv()[1:], flush=True)
+        if not args.list and subprocess.run(check.argv(), cwd=ROOT).returncode:
+            failures.append(check.command)
+    if failures:
+        raise SystemExit("Failed checks:\n" + "\n".join(failures))
+    if not args.list:
+        print(f"Passed {len(checks)} evidence and sensitivity checks.")
+
+
+if __name__ == "__main__":
+    main()

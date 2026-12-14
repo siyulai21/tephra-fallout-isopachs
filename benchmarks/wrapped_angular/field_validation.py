@@ -83,17 +83,23 @@ def catalogue_rows(root):
     records = json.loads((data / "datasets.json").read_text(encoding="utf-8"))["datasets"]
     for record in sorted(records, key=lambda r: r["slug"]):
         slug = record["slug"]
-        raw = (data / record["file"]).read_bytes()
         folder = root / "eruptions" / slug / "results" / "wrapped-angular-covariance"
-        archived = (folder / "heldout.csv.gz").read_bytes()
-        fit = json.loads((folder / "report.json").read_text(encoding="utf-8"))
-        if (sha256(raw).hexdigest() != fit["input_sha256"]
-                or sha256(archived).hexdigest() != fit["artifacts_sha256"]["heldout.csv.gz"]):
-            raise ValueError(f"{slug}: fitted input or held-out archive does not match the fit receipt.")
-        rows = csv.DictReader(io.StringIO(gzip.decompress(archived).decode("utf-8")))
-        for summary in holdout_summary(input_kinds(raw), rows):
-            yield dict(eruption=slug, input_sha256=fit["input_sha256"],
-                       heldout_sha256=fit["artifacts_sha256"]["heldout.csv.gz"], **summary)
+        yield from case_rows(record, data, folder)
+
+
+def case_rows(record, data, folder):
+    """Rescore the signed holdout file of one case, preserving the field qualifiers."""
+    slug = record["slug"]
+    raw = (data / record["file"]).read_bytes()
+    archived = (folder / "heldout.csv.gz").read_bytes()
+    fit = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+    if (sha256(raw).hexdigest() != fit["input_sha256"]
+            or sha256(archived).hexdigest() != fit["artifacts_sha256"]["heldout.csv.gz"]):
+        raise ValueError(f"{slug}: fitted input or held-out archive does not match the fit receipt.")
+    rows = csv.DictReader(io.StringIO(gzip.decompress(archived).decode("utf-8")))
+    for summary in holdout_summary(input_kinds(raw), rows):
+        yield dict(eruption=slug, input_sha256=fit["input_sha256"],
+                   heldout_sha256=fit["artifacts_sha256"]["heldout.csv.gz"], **summary)
 
 
 def render(root):

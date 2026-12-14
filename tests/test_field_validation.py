@@ -1,9 +1,11 @@
 """Holdout scoring must use source evidence without changing fitted events."""
+import csv
 import math
 
 import pytest
 
 from benchmarks.wrapped_angular.field_validation import REPORT, ROOT, holdout_summary, input_kinds, render
+from benchmarks.wrapped_angular.catalogue import SUMMARY
 
 
 def test_source_minimum_uses_survival_probability_not_point_density():
@@ -29,3 +31,37 @@ def test_source_minimum_uses_survival_probability_not_point_density():
 
 def test_published_field_validation_replays_archived_predictions():
     assert (ROOT / REPORT).read_text(encoding="utf-8") == render(ROOT)
+
+
+def test_catalogue_uses_geographic_field_qualifiers_only():
+    with (ROOT / REPORT).open(encoding="utf-8") as handle:
+        field = {r["eruption"]: r for r in csv.DictReader(handle)
+                 if r["design"] == "geographic" and r["fold"] == "mean"}
+    with SUMMARY.open(encoding="utf-8") as handle:
+        volumes = {r["eruption"]: r for r in csv.DictReader(handle)}
+    assert volumes.keys() == field.keys()
+    for slug, row in volumes.items():
+        expected = field[slug]
+        assert row["geographic_measured_n"] == expected["measured"]
+        assert row["geographic_minimum_n"] == expected["minima"]
+        assert row["observations"] == expected["held_out"]
+        for key in ("measured_negative_log_score", "measured_coverage95", "minimum_negative_log_score"):
+            value = row[f"geographic_{key}"]
+            if expected[key] == "":
+                assert value == ""
+            else:
+                assert float(value) == pytest.approx(float(expected[key]), rel=1e-10)
+
+
+def test_populated_folds_weight_equally_within_each_design():
+    kinds = {i: ("point", i == 5) for i in range(2, 6)}
+    rows = [dict(design=d, fold=f, row_id=i, kind="point", cdf=p, log_score=-score)
+            for d, f, i, p, score in [("geographic", 0, 2, .5, 1), ("geographic", 0, 3, .5, 3),
+                                       ("geographic", 1, 4, .99, 8), ("geographic", 2, 5, .8, 50),
+                                       ("distal", 0, 5, .99, 200)]]
+    by_design = {r["design"]: r for r in holdout_summary(kinds, rows) if r["fold"] == "mean"}
+    geo = by_design["geographic"]
+    assert geo["measured_negative_log_score"] == 5
+    assert geo["measured_coverage95"] == .5
+    assert geo["minimum_negative_log_score"] == pytest.approx(-math.log(.2))
+    assert by_design["distal"]["measured_coverage95"] is None

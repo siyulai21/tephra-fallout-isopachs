@@ -22,6 +22,8 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 **The conditional volume interval failed the stability checks. Treat its endpoints as unreliable.** The upper endpoint moved 26.2% on the final draw refinement (limit 12%). The largest difference between integration rules was 1.84% (limit 1%). The separate pointwise map integrals passed their checks.
 
+**The model admits physically impossible distal fallout.** Of the 131,072 final coherent draws, 431 exceed even the volume of a sphere with Earth’s surface area. This diagnoses the extrapolation prior. Such draws cannot represent volcanic deposits. The median map also places most volume outside the [survey hull](../../comparisons/survey-extent.md). See the [archived draws](results/wrapped-angular-covariance/earth-integrals.json) and [transport comparison plan](../../comparisons/wrapped-angular-covariance/transport-normalization/design.md).
+
 [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 from .core.catalog import resolve_dataset
-from .models.wrapped_angular.geometry import CROSSWIND_POLAR, DEFAULT_CONTINUATION, TWO_REACH
+from .models.wrapped_angular.geometry import CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, TWO_REACH
 from .models.wrapped_angular.packet import FAMILY
 
 
@@ -16,8 +16,8 @@ def fit_arguments(parser):
     parser.add_argument("--resume", action="store_true", help="Reuse a verified matching fit and volume receipt")
     parser.add_argument("--archives", type=Path, help="Audited archive inventory for conditional predictions")
     parser.add_argument("--geometry", choices=(FAMILY,), help=argparse.SUPPRESS)
-    parser.add_argument("--transport", "--wrapped-continuation", choices=(CROSSWIND_POLAR, DEFAULT_CONTINUATION, TWO_REACH),
-                        default=DEFAULT_CONTINUATION, help="Regional transport continuation")
+    parser.add_argument("--transport", "--wrapped-continuation", choices=(CROSSWIND_POLAR, *LOCAL_MODES, TWO_REACH),
+                        default=DEFAULT_CONTINUATION, help="Regional transport continuation (default: %(default)s)")
 
 
 def main(argv=None):
