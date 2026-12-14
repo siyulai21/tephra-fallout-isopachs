@@ -28,6 +28,20 @@ def test_source_and_replay():
     assert Counter(r["status"] for r in read("folds.csv")) == {"absent": 2, "passed": 16}
 
 
+def test_replay_distance_is_separate_from_membership():
+    km = 0.5697454819174186
+
+    def attempt(delta):
+        return {"fraction": 1.0, "buffer_km": km + delta, "feasible": True}
+
+    near = attempt(-2e-12)
+    assert geo.buffer_record("U1", near["buffer_km"], [near]) == (km, [attempt(0)])
+    far = attempt(2e-9)
+    for record in ([far], [dict(near, feasible=False)], [near, near], [dict(near, fraction=.5)]):
+        with pytest.raises(ValueError, match="projected buffer"):
+            geo.buffer_record("U1", record[0]["buffer_km"], record)
+
+
 def test_circular_support():
     across = geo.angular_support(359, [2, 320, 180])
     assert (across["nearest_deg"], across["gap_deg"], across["within15"], across["within45"]) == (3, 42, 1, 2)

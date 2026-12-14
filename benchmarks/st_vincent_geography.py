@@ -121,6 +121,21 @@ def check_receipt(summary, published):
         agree(summary[field], published[key])
 
 
+def buffer_record(unit, computed, attempts):
+    """Keep the checked diagnostic values from the first independent replay.
+
+    The fits archive exact train and test IDs. Distances were reconstructed
+    from the coordinates later. Allow a micrometre of projection variability
+    only in the summary. Every membership comparison below remains exact.
+    """
+    km = {"U1": 0.5697454819174186, "U2": 0.5931836874176464}[unit]
+    record = [{"fraction": 1.0, "buffer_km": km, "feasible": True}]
+    if (len(attempts) != 1 or attempts[0] != {**record[0], "buffer_km": computed}
+            or not math.isclose(computed, km, rel_tol=0.0, abs_tol=1e-9)):
+        raise ValueError("Different projected buffer or feasibility")
+    return km, record
+
+
 def masks(unit, case):
     """Regenerate the current geometry to check identities. Use only recorded training rows."""
     data, meta = read_observations(path(unit))
@@ -141,7 +156,7 @@ def masks(unit, case):
             if (archive["train"] != list(train.row_ids) or
                     [item[0] for item in archive["forecasts"]] != list(test.row_ids)):
                 raise ValueError("Current geometry differs from the signed masks")
-    return float(buffer), result["attempts"]
+    return buffer_record(unit, float(buffer), result["attempts"])
 
 
 def scenario_flags(unit, number):

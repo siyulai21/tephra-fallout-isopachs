@@ -10,6 +10,12 @@
 
 The geographic and quadrant maps show each field location once per unit and design. The lower plots join forecasts for the same observation. Nearby marks can obscure one another. Ratios below one indicate underprediction. Black rings indicate observations below the 2.5th or above the 97.5th predictive percentile. They concern preserved thickness. A ratio within a factor of two and inclusion in a predictive interval are different tests.
 
+## Independent checks
+
+The signed forecast record preserves actual training and test station IDs. It does not store the projected buffer distances. The [first diagnostic replay](https://github.com/siyulai21/tephra-fallout-isopachs/blob/73e4be820014ba6bb0ecacaa37880028cb1ac00b/data/audits/soufriere-st-vincent-2021/geographic/checks.json) reconstructed both distances. A second environment gave U1 0.569745481915 instead of 0.569745481917 km at 12 significant figures, about 2 nm apart. U2 agreed at that precision. Both selected the first feasible attempt and reproduced all station memberships and forecasts. The verifier now requires those same IDs and the same feasibility path, recomputes each distance to within 1 µm and prints the original diagnostic value. This tolerance applies only to the reconstructed distance in the summary.
+
+An independent calculation started from [U1](../u1/localities.csv) and [U2](../u2/localities.csv) measurement entries and the [22 archived test sets](southwest/fits.json). For all 288 predictions it checked the log and linear medians, the 95% classification by both quantiles and CDF, absolute log errors and interval scores. The four combinations of the other two station groups gave 42 of 48 U1 comparisons worse on adding 74 and 75, and 48 of 48 better for U2. These reuse the fitted forecasts. They are an arithmetic check, with no new independent field evidence.
+
 ## How the scores were reconstructed
 
 The 59 U1 and 71 U2 records are all measured point entries, using the [source policy](../PROTOCOL.md). The U1 28 decision, linked grain-sample repeats, exclusions, vent and other positions are identical to the principal editions. The 95% intervals describe a new observed bed at a held-out location. The forecast includes the modelled residual and observational scatter. The primary median instead describes the underlying fallout field. Neither is an independent observation.

@@ -1,5 +1,6 @@
 """Controls for the 22 St Vincent southwest refits and paired losses."""
 import csv
+import json
 from math import log
 from statistics import fmean
 
@@ -13,6 +14,33 @@ from benchmarks import st_vincent_southwest_fit as fits
 def read(name):
     with (design.OUT / name).open(encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def test_scores_directly_from_measurements_and_archived_folds():
+    # Independently link the S1 entries. Linked grain records can have
+    # accepted_id without themselves contributing a measurement.
+    values = {}
+    for unit, count in (("U1", 59), ("U2", 71)):
+        path = design.OUT.parent.parent / unit.lower() / "localities.csv"
+        with path.open(encoding="utf-8") as stream:
+            observed = [(int(r["sample"].rstrip("*")), float(r["value_cm"]))
+                        for r in csv.DictReader(stream) if r["kind"] == "measurement"]
+        values[unit] = dict(observed)
+        assert len(values[unit]) == len(observed) == count
+    folds = json.loads((design.OUT / "fits.json").read_bytes())["refits"]
+    rows = {(r["job"], int(r["sample"])): r for r in read("predictions.csv")}
+    assert len(rows) == 288
+    for fold in folds:
+        job = fold["job"]
+        for i, _, cdf, _, median, low, middle, high in fold["predictions"]:
+            row = rows.pop((job, i))
+            z = log(values[job[:2]][i])
+            assert abs(log(median) - middle) < 1e-9
+            assert int(row["covered95"]) == (low <= z <= high) == (.025 <= cdf <= .975)
+            assert abs(float(row["bed_log_abs"]) - abs(middle - z)) < 1e-9
+            score = high - low + 40*max(0, low - z, z - high)
+            assert abs(float(row["score95"]) - score) < 1e-8
+    assert not rows
 
 
 def test_masks_and_control_matches():

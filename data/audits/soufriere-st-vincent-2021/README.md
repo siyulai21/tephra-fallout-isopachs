@@ -1,6 +1,6 @@
 # La Soufrière, St Vincent, April 2021
 
-[U1 · basal lapilli-rich fallout](u1/README.md) · [U2 · overlying ash-rich fallout](u2/README.md) · [Prefit record](PROTOCOL.md) · [Search record](SEARCH.md) · [Sources and replay](../../sources/soufriere-st-vincent-2021/README.md)
+[U1 · basal lapilli-rich fallout](u1/README.md) · [U2 · overlying ash-rich fallout](u2/README.md) · [Prefit record](PROTOCOL.md) · [Search record](SEARCH.md) · [Holdout geography](geographic/README.md) · [Matched southwest comparisons](geographic/southwest/README.md) · [Sources and replay](../../sources/soufriere-st-vincent-2021/README.md)
 
 The two surveys reconstruct **different early fallout units of one explosive sequence**. They share sites, campaigns and source decisions. Their agreement cannot count as independent replication across eruptions. Their volumes omit the later fallout units, flows and material retained in the crater. Each measurement is preserved bulk thickness in centimetres, conditional on the field attribution. Fresh, uncompacted depth is unobserved.
 
