@@ -1,0 +1,61 @@
+id,family,region,ordinate,line_px,first_px,last_px,quantity,unit,printed,note
+F01,frame,top,x,60,17,20,,,,
+F02,frame,top,x,1840,24,28,,,,
+F03,frame,bottom,x,60,1491,1493,,,,
+F04,frame,bottom,x,1840,1499,1502,,,,
+F05,frame,left,y,70,20,22,,,,
+F06,frame,left,y,1430,12,14,,,,
+F07,frame,right,y,70,1910,1913,,,,
+F08,frame,right,y,1430,1899,1902,,,,
+X13,tick,bottom,y,1484,290,293,13,west_minutes,no,
+X12,tick,bottom,y,1485,541,544,12,west_minutes,yes,
+X11,tick,bottom,y,1486,,,11,west_minutes,no,No separate tick at coast contact
+X10,tick,bottom,y,1487,1045,1048,10,west_minutes,no,
+X09,tick,bottom,y,1488,1294,1297,9,west_minutes,no,
+X08,tick,bottom,y,1489,1545,1548,8,west_minutes,yes,
+Y49,tick,left,x,28,148,150,49,north_minutes,no,
+Y48,tick,left,x,27,406,409,48,north_minutes,yes,
+Y47,tick,left,x,26,668,671,47,north_minutes,no,
+Y46,tick,left,x,25,928,931,46,north_minutes,no,
+Y45,tick,left,x,25,1191,1195,45,north_minutes,no,
+Y44,tick,left,x,24,1451,1454,44,north_minutes,yes,
+W01,coast,north,y,60,59,62,,,,
+W02,coast,north,y,120,44,47,,,,
+W03,coast,north,y,180,43,45,,,,
+W04,coast,north,y,240,39,41,,,,
+W05,coast,north,y,300,60,62,,,,Urban hatching nearby
+W06,coast,north,y,360,81,84,,,,Urban hatching nearby
+W07,coast,north,y,420,90,94,,,,Latitude text to left
+W08,coast,north,y,480,156,158,,,,Urban hatching nearby
+W09,coast,north,y,540,175,178,,,,Urban hatching nearby
+W10,coast,central,y,600,193,196,,,,
+W11,coast,central,y,660,232,234,,,,
+W12,coast,central,y,720,267,271,,,,Near river mouth
+W13,coast,central,y,780,430,433,,,,Place name and pointer to left
+W14,coast,central,y,840,,,,,,Section 50 and leader line obscure the coast
+W15,coast,central,y,900,494,499,,,,Leader line immediately to left
+W16,coast,central,y,960,515,524,,,,Shallow intersection
+W17,coast,central,y,1020,611,613,,,,Near gap by section 19
+W18,coast,central,y,1080,674,679,,,,Near gap by section 22
+W19,coast,central,y,1140,725,728,,,,Near river mouth
+W20,coast,south,y,1200,779,782,,,,Urban hatching nearby
+W21,coast,south,y,1260,811,816,,,,Urban hatching nearby
+W22,coast,south,y,1320,836,838,,,,Urban hatching nearby
+W23,coast,south,y,1380,840,842,,,,At gap by section 38
+W24,coast,south,y,1440,,,,,,Section 39 obscures the coast
+C01,contour,west100,y,610,350,352,100,m,yes,On return bend southwest of section 2
+C02,contour,west100,y,630,385,386,100,m,yes,Southwest flank of label
+C03,contour,west100,y,610,448,449,100,m,yes,East flank of label
+C04,contour,west100,y,645,410,411,100,m,yes,Beyond return bend
+C05,contour,south100,y,1040,924,927,100,m,yes,Northern bend
+C06,contour,south100,y,1070,905,909,100,m,yes,Northwest flank of label
+C07,contour,south100,y,1093,948,951,100,m,yes,Southeast flank of label
+C08,contour,south100,y,1110,962,964,100,m,yes,Above section 32
+C09,contour,west500,y,450,637,640,500,m,yes,Southwest of crossing
+C10,contour,west500,y,483,627,628,500,m,yes,West flank of label
+C11,contour,west500,y,487,695,697,500,m,yes,East flank of label
+C12,contour,west500,y,550,699,700,500,m,yes,Outer edge east of return bend
+C13,contour,east500,y,410,1515,1517,500,m,yes,North of narrow finger
+C14,contour,east500,y,479,1515,1516,500,m,yes,North flank of label
+C15,contour,east500,y,530,1504,1505,500,m,yes,South flank of label
+C16,contour,east500,y,570,1500,1501,500,m,yes,East of section 45
