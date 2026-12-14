@@ -76,7 +76,15 @@ def read_topic(path: Path, root: Path, *, partial: bool = False) -> Topic:
         raise ValueError(f"{path.name}: fill in {', '.join(SECTIONS)} in order")
     evidence, external, missing = local_evidence(parts[2], path, root, partial=partial)
     return Topic(
-        path.stem, title[1], day, revision, parts[4].strip().splitlines()[0], evidence, external, body, missing
+        path.stem,
+        title[1],
+        day,
+        revision,
+        parts[4].strip().splitlines()[0],
+        evidence,
+        external,
+        body,
+        missing,
     )
 
 
@@ -209,18 +217,143 @@ def searchable(text: str) -> str:
     return " ".join("".join(c if c.isalnum() else " " for c in letters).split())
 
 
-def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path = ROOT):
-    """Search the text of the briefs and the register, never the linked outcomes."""
+# Selected short checks with explicit prerequisites. Keep paths fixed so
+# that availability never probes a result path from a free-form query.
+_INSTRUMENT = "comparisons/wrapped-angular-covariance/calibration/instrument/"
+_ASH = "data/audits/aniakchak-1931/ash/"
+_FOLDS = "comparisons/wrapped-angular-covariance/fold-independence/"
+EXAMPLES = (
+    ("Synthetic", "andes", "Does a named subset answer a survey-wide question?", "report_selection.py", ()),
+    (
+        "Synthetic",
+        "trials",
+        "Can correcting a ceiling improve volume but worsen a footprint?",
+        "wrapped_angular/instrument_audit.py",
+        (_INSTRUMENT + "units.csv", _INSTRUMENT + "resolution.csv"),
+    ),
+    (
+        "Synthetic",
+        "extent",
+        "Does perfect contour overlap identify the better map?",
+        "contour_error.py",
+        ("benchmarks/contour_check.py",),
+    ),
+    (
+        "Synthetic",
+        "extent",
+        "Which error limits depend on variation within a pixel?",
+        "paired_isopachs.py",
+        ("benchmarks/paired_check.py",),
+    ),
+    (
+        "Historical",
+        "tambora",
+        "Can changing two report types change the training set?",
+        "wrapped_angular/holdout_receipts.py --tambora",
+        (
+            _FOLDS + "evidence.json",
+            _FOLDS + "cases/tambora.json",
+            "data/inputs/tambora-supplied-observations.csv",
+            "eruptions/tambora/results/wrapped-angular-covariance/partitions.json",
+        ),
+    ),
+    (
+        "Historical",
+        "alaska",
+        "Which omitted bed controls a large angular gap?",
+        "aniakchak_1931_arcs.py",
+        (
+            "data/inputs/aniakchak-1931-t1-nicholson-2003-reported.csv",
+            _ASH + "sites.csv",
+            _ASH + "deletions.csv",
+        ),
+    ),
+    (
+        "Historical",
+        "reclus",
+        "Do two readings of the same illustration imply the same volume floor?",
+        "andes_reclus_drawing.py --exact",
+        (
+            "data/sources/reclus-r1/S11-F7.csv",
+            "data/sources/reclus-r1/S11-F7-b.csv",
+            "data/audits/reclus-r1/volume-check/exact.csv",
+        ),
+    ),
+)
+
+
+def available(root: Path, name: str) -> bool:
+    """Only test named regular files. Do not traverse symbolic links."""
+    path = root
+    try:
+        for part in name.split("/"):
+            path = path / part
+            if path.is_symlink():
+                return False
+        return path.is_file()
+    except OSError:
+        return False
+
+
+def choices(root: Path, topics: list[Topic]) -> list[str]:
+    """Suggest entry points using local presence, without reading or running examples."""
+    notes = [
+        "Examples in agenda order. File presence only. No checks have run.",
+        "Review the agenda, trust, permissions and study status before using any example.",
+    ]
+    count = 0
+    for topic in topics:
+        for kind, name, question, entry, sources in EXAMPLES:
+            if topic.name != name:
+                continue
+            script = "benchmarks/" + entry.split()[0]
+            if not all(available(root, f) for f in (script, *sources)):
+                continue
+            notes.append(f"{kind} / {name}   {question}")
+            notes.append(f"    python -IS benchmarks/{entry}")
+            count += 1
+    if not count:
+        notes.append("No complete example in this short list. Choose a question from an available handover.")
+    if available(root, "docs/research/SHORT.md"):
+        notes.append("With the agenda alone, try the three-site calculation in docs/research/SHORT.md.")
+    if available(root, "docs/research/field-candidates.json"):
+        notes.append(
+            "The field roster lists intended inputs. Verifying them needs the field reader and case files."
+        )
+    if available(root, "docs/research/study-register.csv"):
+        notes.append("Search related work with python -IS scripts/research_brief.py --partial --find PHRASE")
+    notes.append("A missing design may be on another revision. Check its registered path before replicating.")
+    return notes
+
+
+def matcher(query: str):
+    """For a numeric query, allow separators at transitions between letters and digits.
+
+    Preserve digit blocks (including leading zeroes) and require whole
+    outside tokens. S-22 then matches S22 but not 'sites 229'. A name
+    without digits still supports an ordinary substring search.
+    """
     phrase = searchable(query)
     if not phrase:
         raise ValueError("Supply a name, location, method or study term")
-    matches = [
-        p for p in plans if any(phrase in searchable(t) for t in (p.topic, p.study, p.next_check, p.design))
-    ]
+    if not any(c.isdecimal() for c in phrase):
+        return lambda text: phrase in searchable(text)
+    runs = re.findall(r"[^\d ]+|\d+", phrase)
+    pattern = [r"(?<!\S)", re.escape(runs[0])]
+    for last, item in zip(runs, runs[1:]):
+        pattern.extend((" ?" if last.isdecimal() != item.isdecimal() else " ", re.escape(item)))
+    needle = re.compile("".join(pattern) + r"(?!\S)")
+    return lambda text: needle.search(searchable(text)) is not None
+
+
+def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path = ROOT):
+    """Search the text of the briefs and the register, never the linked outcomes."""
+    contains = matcher(query)
+    matches = [p for p in plans if any(contains(t) for t in (p.topic, p.study, p.next_check, p.design))]
     hits = 0
     for topic in topics:
         linked = [p for p in matches if p.topic == topic.name]
-        direct = phrase in searchable(topic.text) or phrase in searchable(topic.name)
+        direct = contains(topic.text) or contains(topic.name)
         if direct or linked:
             hits += int(direct)
             print(f"{topic.name}  {topic.title}")
@@ -234,6 +367,11 @@ def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     focus = parser.add_mutually_exclusive_group()
+    focus.add_argument(
+        "--available",
+        action="store_true",
+        help="List selected questions with local example files. Allows partial copies.",
+    )
     focus.add_argument("--topic", help="Read one handover by its short name")
     focus.add_argument(
         "--find", metavar="PHRASE", help="Search handovers and registered designs across topics"
@@ -250,10 +388,20 @@ def main():
     args = parser.parse_args()
     if args.find is not None and args.changes:
         parser.error("Select a matching topic first, then use --changes with that topic.")
+    if args.available and (args.plans or args.changes):
+        parser.error("Use --available separately from --plans and --changes.")
     try:
-        topics = agenda(partial=args.partial)
+        topics = agenda(partial=args.partial or args.available)
     except (OSError, ValueError) as exc:
-        parser.error(f"{exc}. Use docs/research/README.md to find intact topics.")
+        hint = (
+            " For a deliberately reduced copy use --partial or --available."
+            if "missing evidence path" in str(exc)
+            else ""
+        )
+        parser.error(f"{exc}.{hint} Use docs/research/README.md to find intact topics.")
+    if args.available:
+        print("\n".join(choices(ROOT, topics)))
+        return
     if args.topic and args.topic not in {t.name for t in topics}:
         parser.error("Choose one of " + ", ".join(t.name for t in topics))
     plans = []
@@ -267,7 +415,8 @@ def main():
     if args.partial:
         print(
             "Partial checkout. Only the presence of direct Evidence paths is checked. "
-            "Directories can be incomplete. Verify the full tree before release."
+            "Directories can be incomplete. Verify the full tree before release. "
+            "Use --available separately for examples."
         )
     if args.find is not None:
         try:

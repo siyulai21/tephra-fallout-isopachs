@@ -185,7 +185,10 @@ def build(root, revision, *, agenda_only=False, methods=False):
             for k, v in bodies.items()
         ],
     }
-    scope = ""
+    scope = (
+        "Expanded text selection with historical examples. Review source permissions.\n"
+        "The roster alone cannot verify proposed field inputs. Get the full checkout for that check.\n"
+    )
     if agenda_only:
         receipt["scope"] = "agenda"
         scope = (
@@ -217,7 +220,10 @@ def build(root, revision, *, agenda_only=False, methods=False):
             + ".\n"
             + scope
             + "Read AGENTS.md and docs/research/SESSION.md, then docs/research/SHORT.md.\n"
-            "Use scripts/research_brief.py with --partial in this export.\n"
+            "Read the agenda with python -IS scripts/research_brief.py --partial\n"
+            "For selected examples use python -IS scripts/research_brief.py --available\n"
+            "If the chosen design is missing, check the named revision or use the three-site example in SHORT.md.\n"
+            "None of these selections supports the full field-candidate check.\n"
             "Check current upstream and reviews before relying on the priorities.\n"
             "Missing files and unresolved links are expected. Preserve upstream files.\n"
             "See MANIFEST.json for identities and THIRD_PARTY_NOTICES.md for credits.\n"
@@ -251,12 +257,45 @@ def verify(path, expected):
     return body
 
 
+def check_directory(folder, body):
+    """Compare an existing, quiescent extraction against a verified packet.
+
+    Only compare the named members. Do not scan extra files, write copies
+    or infer a trusted source from a manifest in the working directory.
+    """
+    checked(folder.is_dir() and not folder.is_symlink(), "Need an existing extraction directory")
+    with zipfile.ZipFile(io.BytesIO(body)) as saved:
+        items = saved.infolist()
+        names = {i.filename for i in items}
+        required = REQUIRED | {"MANIFEST.json", "START-HERE.txt", "REVISION"}
+        checked(len(names) == len(items) and required <= names, "Incomplete or repeated packet members")
+        checked(
+            all(i.compress_type == zipfile.ZIP_STORED and i.filename == i.orig_filename for i in items),
+            "Expected uncompressed handover members",
+        )
+        allowed = set(selection(saved.read(LIST))) | required
+        checked(names <= allowed, "Unexpected member outside the selection")
+        for info in items:
+            path = folder
+            for part in info.filename.split("/"):
+                path /= part
+                checked(not path.is_symlink(), "Symbolic link at " + info.filename)
+            valid = path.is_file() and path.stat().st_size == info.file_size
+            checked(
+                valid and path.read_bytes() == saved.read(info), "Missing or changed copy of " + info.filename
+            )
+        return len(items)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--build", type=Path, metavar="NEW_ZIP", help="Create from an explicit --revision")
     group.add_argument(
         "--verify", type=Path, metavar="ZIP", help="Check against --revision or trusted --sha256"
+    )
+    p.add_argument(
+        "--directory", type=Path, help="With --verify, compare the selected files in a prior extraction"
     )
     p.add_argument("--revision", help="Full local commit ID")
     scope = p.add_mutually_exclusive_group()
@@ -272,6 +311,8 @@ def main():
     )
     p.add_argument("--sha256", help="Trusted digest obtained separately. No repository needed")
     args = p.parse_args()
+    if args.directory is not None and args.verify is None:
+        p.error("Use --directory with --verify.")
     if (args.revision is None) == (args.sha256 is None) or (args.build and not args.revision):
         p.error("Build with --revision. Verify with exactly one of --revision and --sha256.")
     if (args.agenda_only or args.methods) and not args.revision:
@@ -285,6 +326,9 @@ def main():
             verify(args.verify, digest(body))
     else:
         body = verify(args.verify, args.sha256)
+    if args.directory is not None:
+        count = check_directory(args.directory, body)
+        print(count, "selected files and receipts match. Extra files are outside this check.")
     print(digest(body), args.build or args.verify)
 
 

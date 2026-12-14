@@ -1,6 +1,6 @@
 # Which observations can bound the missing volume?
 
-Reviewed 2026-12-14 UTC at `c72a76b42e12a7d4a7518a4f6db232f6214db14e`.
+Reviewed 2026-12-14 UTC at `5f2ca04a99011c8e36bb5a99dc7cdb0154033ffd`.
 
 ## Evidence
 

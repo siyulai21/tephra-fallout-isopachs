@@ -18,7 +18,9 @@ For [Aniakchak 1931](../../data/audits/aniakchak-1931/README.md), the 37-site re
 
 ## Check available evidence
 
-From the repository root, even in a source export without scientific packages, run
+**Check the scope first.** None of the [three reduced packets](SHORT.md#pick-the-smallest-useful-handover) supports this check. The expanded packet includes a roster for identifying editions. It omits the reader and many inputs. The agenda and methods packets omit the roster too. Missing files there cannot establish a missing study or justify a refit. Use `python -IS scripts/research_brief.py --available` for other tests.
+
+With a **complete checkout or full source export**, the input check needs only standard Python. From its root run
 
 ~~~sh
 python -IS benchmarks/field_candidates.py

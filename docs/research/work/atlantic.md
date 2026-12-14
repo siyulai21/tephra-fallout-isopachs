@@ -1,6 +1,6 @@
 # What can island observations establish about offshore fallout?
 
-Reviewed 2026-12-14 UTC at `50bece0b2f2f2ac7cdbe3b189a7ea3e742566f0e`.
+Reviewed 2026-12-14 UTC at `5f2ca04a99011c8e36bb5a99dc7cdb0154033ffd`.
 
 ## Evidence
 
@@ -28,6 +28,6 @@ Accept a unit correction from direct source reconciliation. Better agreement wit
 
 For La Palma use `python -m pytest -q tests/test_tajogaite_las_manchas*.py`. The [comparison](../../../data/audits/tajogaite-2021/las-manchas/RESULTS.md) and group study pin the model revisions separately. A next field check would seek paired immediate and later readings from independent campaigns at comparable vent radii. Preserve any evidence of disturbance or redistribution.
 
-For St Vincent run `python -m benchmarks.st_vincent_airfall`, `python -m benchmarks.st_vincent_scenarios` and `python -m pytest -q tests/test_st_vincent_*.py`. These check the source inputs, archived holdouts and matched southwest calculations without running the field fits. On the reviewed base run `python -m pytest -q tests/test_tajogaite_airfall.py`.
+For St Vincent run `python -m benchmarks.st_vincent_airfall`, `python -m benchmarks.st_vincent_scenarios` and `python -m pytest -q tests/test_st_vincent_*.py`. These check the source inputs, archived holdouts and matched southwest calculations without running the field fits. For a last-digit discrepancy check the [independent weight replay](../../../benchmarks/st_vincent_weights.py) and the stated tolerances on derived geometry. Membership, targets, forecasts and scores still need their original checks. On the reviewed base run `python -m pytest -q tests/test_tajogaite_airfall.py`.
 
 For Pelée run `python -IS benchmarks/pelee_affine.py` from any complete source export. For the original fixed-elevation cases use `python -m benchmarks.pelee_p5_box_check --verify`. The [S3 source record](../../../data/sources/pelee-1902-may-2/S3.md) separates checks on public tables from those needing the original plate.

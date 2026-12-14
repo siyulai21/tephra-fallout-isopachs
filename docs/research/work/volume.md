@@ -1,6 +1,6 @@
 # Does an independent volume prior suppress real broad deposits as well as impossible extremes?
 
-Reviewed 2026-12-14 UTC at `3030e914503f2390e39cbe04b4ad8d46ce2fbe51`.
+Reviewed 2026-12-14 UTC at `5f2ca04a99011c8e36bb5a99dc7cdb0154033ffd`.
 
 ## Evidence
 

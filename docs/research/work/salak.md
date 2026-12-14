@@ -1,6 +1,6 @@
 # Can the Salak Orange Tuff maps be linked to independent field sections?
 
-Reviewed 2026-12-14 UTC at `19ef8ac8ca49c8e93de0fd7d4462d98f2f973efe`.
+Reviewed 2026-12-14 UTC at `5f2ca04a99011c8e36bb5a99dc7cdb0154033ffd`.
 
 ## Evidence
 
