@@ -46,6 +46,8 @@ The [independent witness calculation](DUAL.md) reconstructs the true field with 
 
 The [radial sensitivity calculation](RADIAL-RESULTS.md) retained all 72 minimizing shapes after orthogonalizing radial columns at high precision. All nine diffuse-tail resolution flags persisted. The [continuous angular calculation](CONTINUUM-RESULTS.md) gives a lower bound above 0.00789 log RMS for all three forked-fan orientations, with smaller positive bounds for the secondary and diffuse fields. These limits concern one coherent field.
 
+The [continuous calculation with one coefficient vector](COUPLED-RESULTS.md) gives a lower limit above 0.136 log RMS for the secondary peak under the prior-ball constraint. A [separate centre mismatch](CUSP.md) prevents exact equality for all four synthetic deposits even with unrestricted coefficients. That argument alone supplies no practical error scale.
+
 ### A discrete volume identity and its limit
 
 The loss uses true volume weights. Let $w_i$ denote the finite-grid weights, $S=\sum_i w_i$, $t_i$ the true log centimetres, $V$ the true km³ and $g_i$ one coherent candidate. Assign each node the artificial area

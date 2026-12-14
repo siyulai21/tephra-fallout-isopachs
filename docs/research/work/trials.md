@@ -1,6 +1,6 @@
 # Do revised transport laws generalize to new fields and survey gaps?
 
-Reviewed 2026-12-14 UTC at `c17cf359e13ba87e1d447c71f1b09b47b601cd4f`.
+Reviewed 2026-12-14 UTC at `dabd385ba7a860d20d7f244614392174f89af0f8`.
 
 ## Evidence
 
@@ -9,6 +9,8 @@ Reviewed 2026-12-14 UTC at `c17cf359e13ba87e1d447c71f1b09b47b601cd4f`.
 The [template for a new volume challenge](../../../comparisons/wrapped-angular-covariance/calibration/BLIND.md) requires separate registration. It has no access to sealed outcomes.
 
 Two different experiments use the same candidate engine. The prospective test has 84 synthetic surveys × three requested modes. The paired real-data study has 29 historical reference packets plus 58 alternatives. Current case revisions, including Mount St Helens with 206 instead of 180 observations, do not replace any historical input.
+
+The [continuous representation study](../../../comparisons/wrapped-angular-covariance/calibration/representation/COUPLED-RESULTS.md) finds at least 0.136 log RMS error for the secondary peak under the registered coefficient constraint. A [different centre profile](../../../comparisons/wrapped-angular-covariance/calibration/representation/CUSP.md) prevents an exact fit to each of the four synthetic fields even with unrestricted coefficients. It need not cause a large error in volume. Neither result ranks predictors. A new challenge can vary the centre while holding volume constant, with separate preregistration and scoring.
 
 ## Next test
 

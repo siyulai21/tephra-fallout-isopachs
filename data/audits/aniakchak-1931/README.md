@@ -44,6 +44,10 @@ The table includes [nine further reports](../../sources/aniakchak-1931-t1/outsid
 
 ## Replay
 
+The strict `aniakchak_1931 --verify` command below still requires identical bytes. Use `python -m benchmarks.aniakchak_1931_replay` to diagnose platform-dependent last-place rounding. It verifies the original 57-file manifest and independently solves the ten longitude and latitude regressions using exact fractions. It also checks all 27 regenerated outputs. The stored inputs, observations, study design and results must remain unchanged.
+
+A [continuous integration run](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/49293493047) reproduced `57.77928740907926` in place of `57.77928740907927` for the A1 latitude intercept. This is about one nanometre north–south. Switching local OpenBLAS kernels between Haswell and SkylakeX reproduced the difference. Both values are within $10^{-14}$ degree of the exact regression. The diagnostic allows a difference in regenerated intercepts of at most $3\times10^{-14}$ degree, comparable to one floating-point spacing at longitude 158°. Each intercept must be within $4\times10^{-14}$ degree of its exact value. Slopes must agree to half the last printed decimal with the exact solution. Every byte outside regenerated intercepts must match, including all coordinates used for fitting. A mismatch in the original manifest always fails.
+
 The evidence audit and tests need a repository checkout with the tested scientific dependencies. All source-derived factual tables are local. [Optional document checks](../../sources/aniakchak-1931-t1/README.md) recover the original plate streams, compare specimen metadata and generate marked copies and candidate-by-candidate enlargements for local review.
 
 ```sh

@@ -17,6 +17,7 @@ from benchmarks import aniakchak_1931_area as area
 from benchmarks import aniakchak_1931_figure as fig
 from benchmarks import aniakchak_1931_geodesy as geo
 from benchmarks import aniakchak_1931_lithics as lith
+from benchmarks import aniakchak_1931_replay as portable
 from benchmarks import aniakchak_1931_study as study
 from benchmarks.european_airfall import read_csv
 from src.empirical_isopach.core.archive import load_inventory
@@ -44,9 +45,29 @@ def replay(tmp_path_factory):
     scratch = tmp_path_factory.mktemp("variants")
     generated = field.build(scratch)
     assert len(generated) == 27
-    for path, content in generated.items():
-        assert path.read_bytes() == content, path
+    portable.compare(generated)
     return scratch
+
+
+def test_portable_compare_preserves_signed_bytes_and_checks_exact_least_squares():
+    signed = {path: path.read_bytes() for path in field.build()}
+    registration = field.AUDIT / "registration.csv"
+    raw = signed[registration]
+    changed = dict(signed)
+    base = b"57.77928740907927"
+    changed[registration] = raw.replace(base, b"57.77928740907926")
+    variations, error = portable.compare(changed)
+    assert variations == [("A1", 6, "57.77928740907927", "57.77928740907926")]
+    assert 2.64e-14 < error < 2.65e-14
+    for before, after in ((base, b"57.77928740907931"), (b"34.891", b"34.890"),
+                          (b"0.00057537657673", b"0.00057537657674")):
+        assert raw.count(before) == 1
+        changed[registration] = raw.replace(before, after)
+        with pytest.raises(ValueError):
+            portable.compare(changed)
+    changed = {**signed, field.FITTING: signed[field.FITTING]+b" "}
+    with pytest.raises(ValueError, match="changed bytes"):
+        portable.compare(changed)
 
 
 def test_source_identity_and_station_census(replay):
