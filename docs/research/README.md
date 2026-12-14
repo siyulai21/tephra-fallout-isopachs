@@ -16,7 +16,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 | [Chaitén and Calbuco](work/andes.md) | One coastal report tests a severe prediction failure. Contradictory trace conventions or redistributed ash can alter the inferred reach. |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. |
 | [Fuji and other Japanese deposits](work/japan.md) | Source attribution, units and overlapping surveys can change which opening layer is being mapped. |
-| [St Vincent and La Palma](work/atlantic.md) | Island observations can leave most of the predicted fallout offshore. Resolve layer and loading provenance before using distal sites. |
+| [St Vincent, La Palma and Martinique](work/atlantic.md) | Island observations can leave most fallout offshore. Check whether mapped stations, distance tables and layer descriptions agree before extending their reach. |
 | [Alaska](work/alaska.md) | Multiple distinct eruptions allow controlled tests of narrow surveys, vent choice and noncomparable archives. |
 | [Survey design and missing volume](work/extent.md) | A good footprint can coexist with a large volume error. Test which distal measurements can reduce the ambiguity before collecting more of the same kind. |
 | [Prediction and validation](work/prediction.md) | Distal coverage and even method rankings depend on survey geometry, repeated systems and the scoring population. |

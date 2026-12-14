@@ -22,11 +22,13 @@ These are the original publications, station tables, workbooks and figures used 
 | Minoan | Published workbook and catalogue with their distinct roles in the audit. [Source collection](minoan/README.md) |
 | Mocho-Choshuenco | SD6 workbook, thesis register, Argentine logs, regional crosswalk and Liquiñe terrace registration. [Source collection](mocho-choshuenco/README.md) |
 | Mount St. Helens | Survey of the 18 May 1980 fallout, USGS measurements and subsequent preservation studies. [Source collection](mount-st-helens-1980/README.md) |
+| Pelée, 1902 and P5 | [Historical ashfall](pelee-1902-may-2/S3.md) · [Outcrop editions](pelee-1902-may-2/OUTCROPS.md) · [P5 grain-size sites](pelee-p5-a/RANGES.md) · [Elevation data](pelee-p5-a/TERRAIN.md) · [Martinique coast](martinique-2026/README.md) |
 | Pinatubo | Luzon maps, named marine beds, cruise positions and evidence of preservation. [Source collection](pinatubo-1991/README.md) |
 | Redoubt 2009 | DGGS mass-per-area records, eruption chronology and dated snow-pit images. [File inventory](../audits/redoubt-2009/sources.csv) · [Photo inventory](../audits/redoubt-2009/photographs.csv) · [Review](../audits/redoubt-2009/README.md) |
 | Sakurajima An-ei and Bunmei | Mapped supplements, vector positions, outcrop, marine-core and documentary readings. [Source collection](sakurajima-historical/README.md) |
 | Sakurajima Satsuma | Archaeological and field records and the drawings used for individual readings. [Source collection](sakurajima-satsuma/README.md) |
 | Shikotsu | GSJ point layers, field crosswalks and distal core records. [Source collection](shikotsu-1/README.md) |
+| Soufrière St Vincent 2021 | [Island sections, componentry and distal loading](soufriere-st-vincent-2021/README.md) |
 | Spurr, Crater Peak | USGS tables and deposit maps, geodetic checks and dated accounts from Alaska. [June, August and September 1992](spurr-1992/README.md) |
 | Tajogaite 2021 | Ground survey, inspected field sections, early unit sums, ecological plots, shoreline and terrain. [Sources](tajogaite-2021/README.md) |
 | Tambora 1815 | [Historical accounts, Snellius cruise log, core recovery and compilation](tambora-1815/README.md) |

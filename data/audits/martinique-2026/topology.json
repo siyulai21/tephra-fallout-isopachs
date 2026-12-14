@@ -1,0 +1,99 @@
+{
+  "source": "© IGN, BD TOPO® 3.5, D972 Martinique, edition 2026-06-15",
+  "terms": "Licence Ouverte / Open Licence v2.0",
+  "archive_url": "https://data.geopf.fr/telechargement/download/BDTOPO/BDTOPO_3-5_TOUSTHEMES_SHP_RGAF09UTM20_D972_2026-06-15/BDTOPO_3-5_TOUSTHEMES_SHP_RGAF09UTM20_D972_2026-06-15.7z",
+  "archive_sha256": "617b3cdb5dd0f59319211d3fae370da68c435054b435a48920e4275d4eed2b7a",
+  "source_epsg": 5490,
+  "inputs_uncompressed_sha256": {
+    "limite-terre-mer.csv.gz": "7102500a6797736095f99cad214eaf654a5e155a3717de29a8fd3bee033b0181",
+    "references.csv": "983ca4e301fbd5d9fb2d84288e928f876916bacfcf7abfdad1085da246cbc825"
+  },
+  "fields": [
+    "LIMITE_TERRE_MER.NIVEAU",
+    "Plus hautes eaux",
+    "Plus basses eaux"
+  ],
+  "latest_line_record": "2026-03-19 19:09:23",
+  "labels": 74,
+  "high": {
+    "source_lines": 144,
+    "source_vertices": 61122,
+    "islands": 116,
+    "area_m2": 1085625619.36,
+    "mainland_m2": 1082951922.7,
+    "outline_m": 555767.836,
+    "dangles": [
+      {
+        "id": "TRONLAIS0000002499348812",
+        "length_m": 239.168,
+        "nonoverlap_length_m": 6.826,
+        "max_nonoverlap_sample_offset_m": 0.0786
+      },
+      {
+        "id": "TRONLAIS0000002499348814",
+        "length_m": 16278.216,
+        "nonoverlap_length_m": 0.0,
+        "max_nonoverlap_sample_offset_m": 0.0
+      }
+    ]
+  },
+  "low": {
+    "source_lines": 137,
+    "source_vertices": 47569,
+    "islands": 97,
+    "area_m2": 1107868674.88,
+    "mainland_m2": 1105272388.64,
+    "outline_m": 463429.387,
+    "dangles": [
+      {
+        "id": "TRONLAIS0000002499348811",
+        "length_m": 239.168,
+        "nonoverlap_length_m": 25.147,
+        "max_nonoverlap_sample_offset_m": 0.1033
+      },
+      {
+        "id": "TRONLAIS0000002499348813",
+        "length_m": 17178.634,
+        "nonoverlap_length_m": 0.0,
+        "max_nonoverlap_sample_offset_m": 0.0
+      }
+    ]
+  },
+  "high_outside_low": [
+    {
+      "area_m2": 77.595,
+      "bounds_5490": [
+        700871.8,
+        1618544.7,
+        700887.2,
+        1618553.6
+      ]
+    },
+    {
+      "area_m2": 552.85,
+      "bounds_5490": [
+        696221.7,
+        1630553.1,
+        696299.1,
+        1630565.8
+      ]
+    },
+    {
+      "area_m2": 2289.365,
+      "bounds_5490": [
+        730528.7,
+        1592410.2,
+        730617.5,
+        1592472.5
+      ]
+    }
+  ],
+  "low_outside_high_m2": 22245975.33,
+  "vector": {
+    "level": "Plus hautes eaux",
+    "crs": "WGS 84",
+    "order": "longitude, latitude",
+    "decimal_places": 7,
+    "uncompressed_sha256": "9f5ddcdf713441bf4a931f5e6b463d7635be32f608730a8a177f3f3af23b1c46"
+  }
+}

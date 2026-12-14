@@ -1,0 +1,143 @@
+{
+  "source_sha256": "b644ed9e78d4b967d50b7f9bfe1c6947c3af38c2ab423ad83aa1c75b8e19dddb",
+  "inventories": {
+    "s3-marks.csv": "e144ccb7b4bbdb7c2dd872eeb815e8e7a95fc33148a5ef8910a35e58d03b70ad",
+    "s3-controls.csv": "76a9a57f1f7d6fee6a172aa71879731c7616c44e7428d1707e256d70e1b1dd22",
+    "s3-readings.csv": "cb36508c90518829f6a15dc854b1dc2e6ba0409b8d1ce3668be48693eae1b08a",
+    "s3-independent.csv": "00e541775a25a601664a66ebb9dc260cc738cbac2d23c9340e77ea31a46f280f"
+  },
+  "x": {
+    "m_per_px": 15.8061113309,
+    "intercept_m": 676806.46368817,
+    "printed_m": [
+      689000,
+      709000,
+      729000
+    ],
+    "interior_px": [
+      771.333333,
+      2037.0,
+      3302.0
+    ],
+    "residual_m": [
+      -1.7558,
+      3.5125,
+      -1.7567
+    ],
+    "omit_one_residual_m": [
+      -10.5402,
+      5.2687,
+      -10.5346
+    ],
+    "border_residual_m": [
+      48.2969,
+      -51.8089,
+      53.5647
+    ]
+  },
+  "y": {
+    "m_per_px": -15.8061116965,
+    "intercept_m": 1654520.54794521,
+    "printed_m": [
+      1640000,
+      1620000,
+      1600000
+    ],
+    "interior_px": [
+      918.666667,
+      2184.0,
+      3449.333333
+    ],
+    "residual_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "omit_one_residual_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "border_residual_m": [
+      -44.784,
+      55.3214,
+      -50.0527
+    ]
+  },
+  "scale_bar": {
+    "row": 4045,
+    "edges_px": [
+      244.5,
+      566.5,
+      877.5,
+      883.5
+    ],
+    "end_stroke_px": 6,
+    "printed_m": 10000,
+    "centreline_pixels": 633,
+    "implied_m": 10005.27
+  },
+  "half_pixel_diagonal_m": 11.177,
+  "representative_ring_radius_m": 347.73,
+  "beyond_ticks": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H23",
+    "D01",
+    "D07"
+  ],
+  "high_water_sha256": "7102500a6797736095f99cad214eaf654a5e155a3717de29a8fd3bee033b0181",
+  "mairie_sha256": "524ee94585bbb14563140c0f21f0e32002e078ae6149a80cbd88aa51787bdb62",
+  "gshhg_source": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+  "box_lonlat": [
+    -61.45,
+    14.2,
+    -60.65,
+    15.05
+  ],
+  "gshhg_components": {
+    "f": 35,
+    "h": 33,
+    "i": 3
+  },
+  "historical": {
+    "all": {
+      "n": 23,
+      "largest_gap_deg": 85.895,
+      "starts_at": "H06",
+      "ends_at": "H02"
+    },
+    "0_to_5_km": {
+      "n": 2,
+      "largest_gap_deg": 335.219,
+      "starts_at": "H06",
+      "ends_at": "H07"
+    },
+    "5_to_10_km": {
+      "n": 7,
+      "largest_gap_deg": 135.63,
+      "starts_at": "H08",
+      "ends_at": "H02"
+    },
+    "10_to_20_km": {
+      "n": 5,
+      "largest_gap_deg": 250.072,
+      "starts_at": "H14",
+      "ends_at": "H03"
+    },
+    "20_to_40_km": {
+      "n": 8,
+      "largest_gap_deg": 308.871,
+      "starts_at": "H19",
+      "ends_at": "H12"
+    },
+    "40_to_60_km": {
+      "n": 1,
+      "largest_gap_deg": 360.0,
+      "starts_at": "H23",
+      "ends_at": "H23"
+    }
+  }
+}

@@ -26,11 +26,13 @@ An audit traces a published measurement or bound to a site, records its units an
 | Mocho-Choshuenco, Neltume | MC4C main pumice fall, basal core recovery and Palguín contacts. [Field audit](mocho-neltume/README.md) |
 | Mocho-Choshuenco, Pirehueico | MC5 column E pumice sum, repaired locations and Argentine exposures. [Field audit](mocho-pirehueico/README.md) |
 | Mount St. Helens | 18 May airborne fallout, USGS measured sections, observation dates, Montana loadings and the Ritzville transect. [Field audit](mount-st-helens-1980/reinspection/README.md) · [First edition](mount-st-helens-1980/README.md) |
+| Pelée, 1902 and P5 | [Historical estimates](pelee-1902-may-2/GEOGRAPHY.md) · [Shoreline](pelee-1902-may-2/SHORE.md) · [Outcrop candidates](pelee-1902-may-2/OUTCROPS.md) · [P5 station ranges](pelee-p5-a/RANGES.md) · [Origin-independent test](pelee-p5-a/AFFINE.md) · [Terrain discrepancies](pelee-p5-a/TERRAIN.md) |
 | Pinatubo | Layer C field records, source plates, marine stations and archive searches. [Field audit](Pinatubo-1991/reaudit/README.md) |
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
 | Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
 | Shikotsu | GSJ thickness qualifiers, near-vent logs, distal records and offshore horizons. [Field audit](shikotsu-1/README.md) |
+| Soufrière St Vincent 2021 | [U1 and U2 and alternatives](soufriere-st-vincent-2021/README.md) · [Sections](soufriere-st-vincent-2021/sequence/README.md) · [Density](soufriere-st-vincent-2021/specimens/README.md) |
 | Spurr, Crater Peak, 1992 | [Separate June, August and September surveys](spurr-1992/README.md) · [Photographs and archive positions](spurr-1992/archives/README.md) · [Validation design for narrow surveys](spurr-1992/FORECAST-PLAN.md) |
 | Tajogaite 2021 | Field totals and early partial sums on La Palma. [Evidence](tajogaite-2021/README.md) · [Matched land area and extrapolation](tajogaite-2021/SENSITIVITY.md) |
 | Tambora | [Likely place names, original sources and unresolved field choices](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |

@@ -1,0 +1,219 @@
+{
+  "protocol_sha256": "9a18c479b38ad3fefdf7ea043914131903a04e0c18b1090dbd95948874366216",
+  "source_pdf_sha256": "b644ed9e78d4b967d50b7f9bfe1c6947c3af38c2ab423ad83aa1c75b8e19dddb",
+  "ign_lines_sha256": "7102500a6797736095f99cad214eaf654a5e155a3717de29a8fd3bee033b0181",
+  "uncompressed_profiles_sha256": "e9b287fb7cb8c9fde4d97f81ab54ded111597b0ec83043200853d50bd855f57c",
+  "all": {
+    "total": 2017,
+    "status": {
+      "high_geometry": 1013,
+      "multiple_transitions": 3,
+      "no_transition": 177,
+      "single": 824
+    },
+    "low_water_bracket": {
+      "all_land": 293,
+      "all_water": 1,
+      "multiple_or_reversed": 662,
+      "single": 1061
+    },
+    "high": {
+      "n": 824,
+      "signed_median_m": -40.0,
+      "abs_median_m": 40.0,
+      "abs_p95_m": 197.6,
+      "abs_max_m": 504,
+      "worst": [
+        "P0785",
+        "P1197"
+      ]
+    },
+    "low": {
+      "n": 808,
+      "signed_median_m": -32.0,
+      "abs_median_m": 48.0,
+      "abs_p95_m": 144.0,
+      "abs_max_m": 512,
+      "worst": [
+        "P0415"
+      ]
+    }
+  },
+  "quadrants": {
+    "NW": {
+      "total": 248,
+      "status": {
+        "high_geometry": 20,
+        "no_transition": 63,
+        "single": 165
+      },
+      "low_water_bracket": {
+        "multiple_or_reversed": 19,
+        "single": 229
+      },
+      "high": {
+        "n": 165,
+        "signed_median_m": -24.0,
+        "abs_median_m": 40.0,
+        "abs_p95_m": 88.0,
+        "abs_max_m": 104,
+        "worst": [
+          "P0021",
+          "P0077",
+          "P1919",
+          "P1949"
+        ]
+      },
+      "low": {
+        "n": 165,
+        "signed_median_m": -32.0,
+        "abs_median_m": 32.0,
+        "abs_p95_m": 80.0,
+        "abs_max_m": 112,
+        "worst": [
+          "P0077",
+          "P1919",
+          "P1949"
+        ]
+      }
+    },
+    "NE": {
+      "total": 509,
+      "status": {
+        "high_geometry": 243,
+        "multiple_transitions": 1,
+        "no_transition": 18,
+        "single": 247
+      },
+      "low_water_bracket": {
+        "all_land": 19,
+        "multiple_or_reversed": 192,
+        "single": 298
+      },
+      "high": {
+        "n": 247,
+        "signed_median_m": -40.0,
+        "abs_median_m": 40.0,
+        "abs_p95_m": 152.0,
+        "abs_max_m": 488,
+        "worst": [
+          "P0313",
+          "P0493"
+        ]
+      },
+      "low": {
+        "n": 243,
+        "signed_median_m": -32.0,
+        "abs_median_m": 32.0,
+        "abs_p95_m": 126.4,
+        "abs_max_m": 512,
+        "worst": [
+          "P0415"
+        ]
+      }
+    },
+    "SW": {
+      "total": 308,
+      "status": {
+        "high_geometry": 114,
+        "no_transition": 16,
+        "single": 178
+      },
+      "low_water_bracket": {
+        "all_land": 6,
+        "all_water": 1,
+        "multiple_or_reversed": 103,
+        "single": 198
+      },
+      "high": {
+        "n": 178,
+        "signed_median_m": -40.0,
+        "abs_median_m": 40.0,
+        "abs_p95_m": 154.4,
+        "abs_max_m": 472,
+        "worst": [
+          "P1537"
+        ]
+      },
+      "low": {
+        "n": 178,
+        "signed_median_m": -32.0,
+        "abs_median_m": 40.0,
+        "abs_p95_m": 144.0,
+        "abs_max_m": 464,
+        "worst": [
+          "P1537"
+        ]
+      }
+    },
+    "SE": {
+      "total": 952,
+      "status": {
+        "high_geometry": 636,
+        "multiple_transitions": 2,
+        "no_transition": 80,
+        "single": 234
+      },
+      "low_water_bracket": {
+        "all_land": 268,
+        "multiple_or_reversed": 348,
+        "single": 336
+      },
+      "high": {
+        "n": 234,
+        "signed_median_m": -72.0,
+        "abs_median_m": 72.0,
+        "abs_p95_m": 312.0,
+        "abs_max_m": 504,
+        "worst": [
+          "P0785",
+          "P1197"
+        ]
+      },
+      "low": {
+        "n": 222,
+        "signed_median_m": -48.0,
+        "abs_median_m": 48.0,
+        "abs_p95_m": 176.0,
+        "abs_max_m": 480,
+        "worst": [
+          "P1192"
+        ]
+      }
+    }
+  },
+  "volcano_northwest": {
+    "total": 118,
+    "status": {
+      "high_geometry": 9,
+      "no_transition": 39,
+      "single": 70
+    },
+    "low_water_bracket": {
+      "multiple_or_reversed": 8,
+      "single": 110
+    },
+    "high": {
+      "n": 70,
+      "signed_median_m": -24.0,
+      "abs_median_m": 40.0,
+      "abs_p95_m": 80.8,
+      "abs_max_m": 104,
+      "worst": [
+        "P0021"
+      ]
+    },
+    "low": {
+      "n": 70,
+      "signed_median_m": -32.0,
+      "abs_median_m": 32.0,
+      "abs_p95_m": 64.0,
+      "abs_max_m": 80,
+      "worst": [
+        "P0020",
+        "P0021",
+        "P0053"
+      ]
+    }
+  }
+}
