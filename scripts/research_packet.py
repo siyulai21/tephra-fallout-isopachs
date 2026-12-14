@@ -38,10 +38,19 @@ CASE_EXAMPLE = frozenset(
         "eruptions/tambora/results/wrapped-angular-covariance/partitions.json",
     }
 )
-# These two theory notes are the only additional documentation paths in the short list.
-METHOD_NOTES = frozenset({"docs/methods/joint-reports.md", "docs/methods/report-selection.md"})
+# Use exact paths for mathematical notes in this handover.
+METHOD_NOTES = frozenset(
+    {
+        "docs/methods/footprint-error.md",
+        "docs/methods/footprint-limits.md",
+        "docs/methods/joint-reports.md",
+        "docs/methods/report-selection.md",
+    }
+)
 # Portable checks use no field inputs or fitted survey files. Review each path at the chosen revision.
 METHODS = METHOD_NOTES | {
+    "benchmarks/contour_check.py",
+    "benchmarks/contour_error.py",
     "benchmarks/report_moments.py",
     "benchmarks/report_selection.py",
     "benchmarks/wrapped_angular/instrument_audit.py",
@@ -187,6 +196,8 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "Agenda with synthetic methods. The full list includes other optional files.\n"
             "No field inputs or raw forecasts are included. Read the research questions first.\n"
             "To check an artificial example with standard Python, choose one command below.\n"
+            "  python -IS benchmarks/contour_error.py\n"
+            "  python -IS benchmarks/contour_check.py\n"
             "  python -IS benchmarks/report_moments.py\n"
             "  python -IS benchmarks/report_selection.py\n"
             "  python -IS benchmarks/wrapped_angular/instrument_audit.py\n"
