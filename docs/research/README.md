@@ -1,47 +1,42 @@
-# Research priorities and recovery
+# Research priorities and handovers
 
-The catalogue estimates the bulk volume and distribution of particular fallout units. A stable integral can still depend on the wrong phase, a misidentified site or an implausible prediction in an unsampled sector. Start with the question most likely to change the scientific interpretation.
+**To direct one authorized session, start with [the brief](SESSION.md).** The research question is how thick the fallout was, where it went and how much fell. A precise integral can depend on a misidentified bed or an implausible extrapolation.
 
-## Recover the current state
+[Scientific workflow](WORKFLOW.md) · [Decisions and evidence](DECISIONS.md) · [Recovery after interruption](CONTINUITY.md) · [Field intake](../NEW_ERUPTION.md) · [Publication](../maintenance/README.md)
 
-For work in progress, start with the [handover and run checks](CONTINUITY.md). They distinguish a finished calculation from a verified result and describe how to rejoin a long experiment after a session ends.
+## Choose a question
 
-Check the branch and uncommitted work with `git status --short --branch`. Read [the project instructions](../../AGENTS.md), open reviews and the latest case audit before taking over a task. From a clean checkout on CPython 3.12, the reference environment and initial checks are
+Read top to bottom for a starting order. First address new evidence that threatens a released conclusion, an integrity failure, a risk of evidence loss or a ready independent review. Choose the highest-impact feasible test after checking for intervening work. An available primary record may outrank a long calculation. A protected experiment can wait while other science proceeds.
 
-```sh
-python -m pip install -c requirements-tested.txt '.[test]'
-python -m benchmarks.research_status
-python -m benchmarks.verify_sources --list
-```
+| Investigation | Why it is here |
+|---|---|
+| [Tambora 1815](work/tambora.md) | The released survey still lacks an accepted site-by-site audit. Coastal accounts and marine cores measure different things. |
+| [Enco and physically possible volumes](work/volume.md) | The current draw interval fails a stability check and the model puts mass on impossible volumes. A revision could affect every eruption. |
+| [Prospective tests and transport](work/trials.md) | These fixed experiments can expose overfitting. Prevent leakage, loss of completed runs and substitution of later surveys. |
+| [Chaitén and Calbuco](work/andes.md) | One coastal report tests a severe prediction failure. Contradictory trace conventions or redistributed ash can alter the inferred reach. |
+| [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. |
+| [Fuji and other Japanese deposits](work/japan.md) | Source attribution, units and overlapping surveys can change which opening layer is being mapped. |
+| [St Vincent and La Palma](work/atlantic.md) | Island observations can leave most of the predicted fallout offshore. Resolve layer and loading provenance before using distal sites. |
+| [Alaska](work/alaska.md) | Multiple distinct eruptions allow controlled tests of narrow surveys, vent choice and noncomparable archives. |
+| [Prediction and validation](work/prediction.md) | Distal coverage and even method rankings depend on survey geometry, repeated systems and the scoring population. |
+| [Numerical reliability](work/numerics.md) | Screening and integration can mimic real effects. Isolate numerical losses before drawing physical conclusions. |
+| [New surveys and neglected records](work/discovery.md) | Seek independent evidence in unsampled directions and underrepresented settings. Follow overlooked site IDs across related archives. |
 
-The [status command](../../benchmarks/research_status.py) connects the registry to field and map receipts. Use `--json` for exact engine and input digests and `--verify` to hash the listed artifacts. An inconsistent packet is a repair task. An intact packet may still have scientific warnings. Preserve these in the case and report them even if the reproducibility checks pass. The status command does not recompute the model or certify the evidence. Run the [full checks](../../benchmarks/README.md) before release.
+## Inspect the current edition
 
-For a case, run `python -m benchmarks.verify_sources --case SLUG` and `python -m benchmarks.wrapped_angular.verify --case SLUG`. In a fresh experiment directory, `tephra-isopachs fit SLUG --output results/STUDY/SLUG --resume` can reuse a complete compatible packet. An interruption during one fit may require repeating that fit. Keep other studies and earlier editions in separate locations. A checkout on a different machine needs the recorded inputs, code and run settings. Treat a local scratch directory as expendable.
+From the root run `python scripts/research_brief.py` for the next action on every topic or `python scripts/research_brief.py --topic tambora` for one complete handover. Add `--changes` to compare the local links in each Evidence section at its recorded revision with committed HEAD. This is a cue to investigate. It cannot detect new studies elsewhere, changed external sources, uncommitted edits or unseen reviews.
 
-## Investigations to resolve
+Run `python -m benchmarks.research_status --verify` to check current packet identities and file hashes. Add `--json` for exact input and engine digests. The [status command](../../benchmarks/research_status.py) reports integrity errors and scientific warnings separately. It cannot certify geology or recompute a posterior. Check [survey extent](../../comparisons/survey-extent.md), [observations](../../data/inputs/README.md), [case reports](../../eruptions/README.md) and the [full checks](../../benchmarks/README.md). Historical trials use their own frozen rosters.
 
-These questions arose from the [29-case edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4). Update this list when a result changes the next experiment. Put detailed evidence and results with the case or comparison.
+## Maintain the agenda
 
-| Priority | Why it matters | Next discriminating test |
-|---|---|---|
-| [Enco volume uncertainty](../../eruptions/mocho-enco/README.md) | Both proposed changes reduce the chance of exceeding 10,000 km³. Even the [full marginal tails](../../comparisons/wrapped-angular-covariance/enco-rearrangement/README.md) leave both bounds across the 2.5% criterion at 100 km³. | Tighten the spatial bounds and use dependence between locations. Check both constructions on manufactured fields with a known volume distribution before applying them to unobserved sectors. |
-| [Physical support of the model](../../comparisons/wrapped-angular-covariance/enco-radial-prior/README.md) | Before fitting, one group of transport shapes alone gives an Earth-volume exceedance probability of at least 1/192. [Enco and Pirehueico](../../comparisons/wrapped-angular-covariance/enco-tilt/README.md) and [Pollena](../../comparisons/wrapped-angular-covariance/enco-pollena/README.md) agree on the order of three model expectations after fitting. | Verify whether a common change to the prior can separate volume from dispersal direction. Compare [both registered revisions](../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) on all fixed surveys and [known targets](../../comparisons/wrapped-angular-covariance/calibration/representation/PLAN.md) before considering a replacement. |
-| [Tambora 1815](../../eruptions/tambora/README.md) | The supplied points lack a registered field audit. The source compilation includes historical accounts and sediment cores with different measurement conventions. | Crosswalk every location to [Kandlbauer and Sparks, Table 1](https://doi.org/10.1016/j.jvolgeores.2014.08.020), original accounts, cruise positions and stratigraphy. Separate qualitative ash reports, measurements, equivalent depths and minimum recoveries. |
-| [Mount St. Helens 1980](../../eruptions/mount-st-helens-1980/README.md) | [PP 1250 reinspection](../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md) eliminates a large unsupported peak but misses the axial beds, distal holdouts and Ritzville transect. Omitting the two western records now changes the integral by about 1%. | Test [partial bed reporting](../../comparisons/wrapped-angular-covariance/partial-exposure/PLAN.md) and [which spatial variation belongs to fallout](../../comparisons/wrapped-angular-covariance/field-identity/design.md). Trace remaining [unresolved stations](../../data/audits/mount-st-helens-1980/reinspection/SEARCH.md). |
-| [Forecast calibration](../../comparisons/wrapped-angular-covariance/calibration/DESIGN.md) | [Beyond training radii](../../comparisons/wrapped-angular-covariance/calibration/extrapolation/README.md), many measured distal beds exceed their upper predictions. The [paired field tests](../../comparisons/wrapped-angular-covariance/calibration/field/README.md) also depend on grouping. | Keep the prospective challenge fixed. Evaluate known truths separately by design and shape. Recheck consequential small contour differences using [the independent integration study](../../comparisons/wrapped-angular-covariance/calibration/resolution/README.md). |
-| [Numerical selection](../../comparisons/wrapped-angular-covariance/calibration/screen/README.md) | [Joint event probabilities](../../comparisons/wrapped-angular-covariance/calibration/screen/field/README.md) put first-stage losses above 20 ppm on three historical surveys. The [206-site Mount St. Helens check](../../comparisons/wrapped-angular-covariance/field-identity/helens/README.md) finds a detectable difference in final weights. | Trace the separate contributions of the first screen, bounded-event integration and sampling. Check [analytical brackets](../../comparisons/wrapped-angular-covariance/calibration/screen/BRACKETS.md) and assess [solver changes](../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md) independently of physical assumptions. |
-| [Forecast targets](../../comparisons/wrapped-angular-covariance/idw-control/balance/README.md) | At Calbuco one quadrant contains 141 of the 145 measured beds. Equal weighting of quadrants or beds reverses the ranking against arithmetic IDW there and across the historical surveys. | Report both averages with training counts. Seek independent information from the unobserved Calbuco flanks and offshore at La Palma. Keep distinct Fuji units separate and track repeated sites before counting transfer tests. |
-| [Known shapes](../../comparisons/wrapped-angular-covariance/calibration/representation/README.md) | A secondary peak is much harder to match once adjacent rings share the regional basis and prior. The diffuse tail is sensitive to integration resolution. | Separate approximation limits from sampling error and test how much each limit persists between the sampled radii. |
-| [Crater Peak 1992](../../data/audits/spurr-1992/README.md) | All three episodes have gaps exceeding 300° in surveyed directions. Even at zero buffer they lack support for nested four-by-three validation. | Compare [the fixed model on eligible outer complements](../../data/audits/spurr-1992/FORECAST-PLAN.md) with the June single-location test. Distinguish along-track forecasts from uncertainty off the survey. |
-| [Redoubt 2009](../../data/audits/redoubt-2009/README.md) | The 215 loadings include repeated aliquots, ash in snow and different combinations of events. One well located probable primary bed gives little spatial information about event 5. | Seek original section logs for stations 068, 130 and 131. A separate mass-loading analysis would need event assignments, collection areas and contact histories. A density assumption alone cannot recover the missing beds. |
+Update only affected handovers. Keep detailed ledgers, protocols, decisions and outcomes at their scientific home, with links from the handover. Use an existing topic as a model. Each file in `work/` has one link in the table above, a question as its title, and a line ``Reviewed YYYY-MM-DD UTC at `FULL_COMMIT`.`` Cite the full 40-character **already existing** revision examined. If the new evidence is in the same change, commit the evidence first or identify the starting revision and new files explicitly. No self-referential commit is needed.
 
-Use [survey extent](../../comparisons/survey-extent.md) to choose directions for additional searches. A high fraction beyond the hull motivates a field question. It cannot identify a bad estimate by itself. In the reference edition, the difference between material outside the hull and beyond the last site is particularly large at Hudson and Mount St. Helens. Search flanks and neighbouring basins as well as the dispersal axis.
+| Section | Include |
+|---|---|
+| Evidence | Local links, strongest evidence for and against, status and limits. Distinguish a registered design or separate branch from a released conclusion. |
+| Next test | A short first line that can stand alone, followed by the contrast, scope and independent check. |
+| Decision | The outcomes that would change the interpretation, what would not settle it, any blocking dependency and an alternative if blocked. |
+| Recovery | A feasible command or source locator, expected evidence or counts, immutable versions where needed and the boundary for safe resumption. |
 
-## Leave a testable record
-
-- **Field research** owns the source ledger and coverage review. Preserve citations, native units, page or cell locators, stable site identifiers, duplicates, conversions, explicit exclusions, search dates and the unresolved observation that would change a decision. [Field checklist](../NEW_ERUPTION.md)
-- **Inference** owns model assumptions, numerical tests and alternative fits. Record the immutable development edition, proposed changes and intended comparisons before fitting. Document any later change to that plan.
-- **Validation** independently checks disputed readings, survey overlap, fitted versus reported event types, held-out sites and physical plausibility. Save counterexamples and null results. An analyst who knows a benchmark's outcomes should label it as development evidence.
-- **Publication** reconciles these records and owns shared files. Review the figures and package, run the [publication checks](../maintenance/README.md), preserve the previous revision and link the decision to its evidence. Record the next scientific question and any incomplete runs before changing scope.
-
-When access to a source fails, preserve its public catalogue entry, what is missing and why it could change the result. Continue independent work. Record recoverable evidence in version control. Do not depend on a chat transcript, a particular computer, credentials or an unattended process for the next review.
+When a question closes, link the result and replace its test with the next discriminating question. Retire a finished topic from both the table and `work/` after recording the decision with the study. Git retains the history. Refresh the order when scientific priorities change. Verify with `python -m pytest -q tests/test_research_brief.py` and `python scripts/check_repository_navigation.py`.

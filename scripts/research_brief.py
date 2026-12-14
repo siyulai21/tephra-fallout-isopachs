@@ -1,0 +1,151 @@
+"""Read the research agenda offline, including from a source export. No scientific imports."""
+
+import argparse
+from dataclasses import dataclass
+from datetime import date
+import os
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import unquote, urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SECTIONS = ("Evidence", "Next test", "Decision", "Recovery")
+TOPIC = re.compile(r"\]\(work/([a-z][a-z0-9-]*)\.md\)")
+REVIEW = re.compile(r"^Reviewed (\d{4}-\d{2}-\d{2}) UTC at `([a-f0-9]{40})`\.$", re.M)
+
+
+@dataclass(frozen=True)
+class Topic:
+    name: str
+    title: str
+    reviewed: str
+    revision: str
+    action: str
+    evidence: tuple[str, ...]
+    external: int
+    text: str
+
+
+def local_evidence(section: str, path: Path, root: Path) -> tuple[tuple[str, ...], int]:
+    """Resolve plain Markdown evidence links without opening data, receipts or websites."""
+    links = []
+    external = 0
+    for target in re.findall(r"\]\(([^ )\n]+)\)", section):
+        url = urlsplit(target)
+        if url.scheme or url.netloc:
+            external += 1
+            continue
+        if not url.path:
+            continue
+        location = (path.parent / unquote(url.path)).resolve()
+        if not location.is_relative_to(root) or not location.exists():
+            raise ValueError(f"{path.name}: missing or external evidence path {target}")
+        links.append(location.relative_to(root).as_posix())
+    if not links:
+        raise ValueError(f"{path.name}: link to local evidence in the Evidence section")
+    return tuple(links), external
+
+
+def read_topic(path: Path, root: Path) -> Topic:
+    body = path.read_text(encoding="utf-8")
+    title = re.match(r"# (.+)\n", body)
+    reviews = REVIEW.findall(body)
+    if not title or len(reviews) != 1:
+        raise ValueError(f"{path.name}: include one title and one dated review revision")
+    day, revision = reviews[0]
+    date.fromisoformat(day)
+    parts = re.split(r"^## ([^\n]+)\n", body, flags=re.M)
+    if tuple(parts[1::2]) != SECTIONS or not all(s.strip() for s in parts[2::2]):
+        raise ValueError(f"{path.name}: fill in {', '.join(SECTIONS)} in order")
+    evidence, external = local_evidence(parts[2], path, root)
+    return Topic(
+        path.stem, title[1], day, revision, parts[4].strip().splitlines()[0], evidence, external, body
+    )
+
+
+def agenda(root: Path = ROOT) -> list[Topic]:
+    directory = root.resolve() / "docs/research"
+    names = TOPIC.findall((directory / "README.md").read_text(encoding="utf-8"))
+    paths = {p.stem: p for p in (directory / "work").glob("*.md")}
+    if not names or len(set(names)) != len(names):
+        raise ValueError("List each work handover once in agenda order")
+    if set(names) != set(paths):
+        raise ValueError(f"Agenda and handovers differ: {sorted(set(paths) ^ set(names))}")
+    return [read_topic(paths[name], root.resolve()) for name in names]
+
+
+def changes(root: Path, revision: str) -> tuple[str, ...] | None:
+    """Compare two committed trees only. An export nested inside another checkout is still an export."""
+    if not (root / ".git").exists():
+        return None
+    try:
+        result = subprocess.run(
+            [
+                "git",
+                "diff",
+                "--name-only",
+                "--no-renames",
+                "--no-ext-diff",
+                "--no-textconv",
+                "-z",
+                revision,
+                "HEAD",
+                "--",
+            ],
+            cwd=root,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            check=True,
+            env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"},
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return tuple(os.fsdecode(name) for name in result.stdout.split(b"\0") if name)
+
+
+def history_note(topic: Topic, paths: tuple[str, ...] | None) -> str:
+    scope = f"Local evidence links: {len(topic.evidence)}. External links unverified: {topic.external}."
+    if paths is None:
+        return f"{scope} History comparison unavailable at {topic.revision[:12]}. Check the recorded edition."
+    touched = [item for item in topic.evidence if any(p == item or p.startswith(item + "/") for p in paths)]
+    if touched:
+        return f"{scope} Recheck changed evidence at HEAD: " + ", ".join(touched)
+    return f"{scope} Committed local evidence paths unchanged since {topic.revision[:12]}."
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--topic", help="Read one handover by its short name")
+    parser.add_argument("--changes", action="store_true", help="Compare linked evidence with committed HEAD")
+    args = parser.parse_args()
+    try:
+        topics = agenda()
+    except (OSError, ValueError) as exc:
+        parser.error(f"{exc}. Use docs/research/README.md to find intact topics.")
+    if args.topic and args.topic not in {t.name for t in topics}:
+        parser.error("Choose one of " + ", ".join(t.name for t in topics))
+    comparisons = {}
+    for rank, topic in enumerate(topics, 1):
+        if args.topic:
+            if topic.name != args.topic:
+                continue
+            print(topic.text.rstrip())
+        else:
+            print(f"{rank}. {topic.name}  [{topic.reviewed}]  {topic.title}\n   {topic.action}")
+        if args.changes:
+            if topic.revision not in comparisons:
+                comparisons[topic.revision] = changes(ROOT, topic.revision)
+            print("   " + history_note(topic, comparisons[topic.revision]))
+    print(
+        "\nRead docs/research/SESSION.md. Check local changes, open reviews and scientific warnings separately."
+    )
+    if args.changes:
+        print(
+            "Only direct local Evidence links are compared. Uncommitted, remote and indirect changes are outside this check."
+        )
+
+
+if __name__ == "__main__":
+    main()
