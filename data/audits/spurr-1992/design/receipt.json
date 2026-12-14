@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "june": "51144463f9f663c1d815ab31925bed9b7d1fb81d2f496da96f4542316b8aaebf",
+    "august": "ae6068481750436235a14d42eb2f135a335167158d82115c73d763f9a5648c18",
+    "september": "f0c8ba9186506455221b03af058bb94e84566a5c2c2e461b85c5c619a710aaf7"
+  },
+  "kind": "geometry and event classes only",
+  "evaluated_masks": 300,
+  "output_sha256": {
+    "geometry.csv": "5458caebdb05cfb0a673b0402ef0a3503e60802ceee550b88112cb777df9d4ff",
+    "eligibility.csv": "736d2917827efdb770d91829412600390cad404dd86c60d4884ef3df48c392bf",
+    "masks.csv": "33ebf7eefd58d6925ab45fe561af732a31b6d877094a9a5f00114a24baa7b88b",
+    "overlap.csv": "8c9b3557a27f3370787ebbe86ff3c00f54c65308b2e97706224bc4f90525ff7d"
+  },
+  "implementation": [
+    "src/empirical_isopach/core/validation.py",
+    "src/empirical_isopach/models/wrapped_angular/validation.py"
+  ]
+}

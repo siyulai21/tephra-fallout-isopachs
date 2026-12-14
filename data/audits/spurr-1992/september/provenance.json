@@ -1,0 +1,61 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Crater Peak, Mount Spurr, 16–17 September 1992 local time. All primary airborne fallout from this eruption alone. Preserve source intervals and upper limits. Exclude flow deposits, mixed snow horizons without a bed constraint, and other episodes.",
+      "sha256": "f0c8ba9186506455221b03af058bb94e84566a5c2c2e461b85c5c619a710aaf7"
+    }
+  },
+  "fitting_sha256": "f0c8ba9186506455221b03af058bb94e84566a5c2c2e461b85c5c619a710aaf7",
+  "rows_reviewed": 56,
+  "rows_fitted": 32,
+  "vent_lonlat": [
+    -152.243293308,
+    61.266291333
+  ],
+  "distinct_fitted_coordinates": 32,
+  "reported_events": {
+    "interval": 11,
+    "measurement": 16,
+    "upper_limit": 5
+  },
+  "archive_records": 24,
+  "source_sha256": {
+    "av-stations.txt": "d1c8918c7bdb04630d44035c271b1b1bb0ac16321607814ba250b5b744a72219",
+    "files.csv": "6a3abb6e8ed7119e63590897ec6bafe8bb07063d27fa8ee5615226f70fb74a4b",
+    "gnis.csv": "6e9f2618cdbe40adbef2a9d1c6916231b8081d3a6ccf540eb79a11520e457aca",
+    "markers.csv": "7e9b8be9a4f2d354c3f4888f19fb4757e7b6f0edd5463bab9e3768f1bf588866",
+    "positions.csv": "ab35c3585f83772daab9edbd863cf9e2edbd64129439b2499c1abaf8cfeba329",
+    "samples.csv": "909fb065716b537c6bb9fd4dd711f484f9a82c3af4dd433dca5f4e0912316616",
+    "spurr-elevation.npy": "8766227bfe507fdcde82e8c7392d5ba55ecd3bf472137945227a3ec28f7a2649",
+    "tyonek-b6-1958.tif": "b073d78ae85c6002161507971d2fa696896302bd23b25d5a4f7d978fa9d583ae",
+    "us_noaa_alaska.tif": "9d29d595b66e2316411af73993fbb6cc298e2917ef3ca88ab2f80b22b147d653",
+    "usgs-3dep-n62w152.xml": "2da0dcb540d7c2a84828ca71287156155bb83ef05d66546eb1cf68b7e3ac510b",
+    "usgs-3dep-n62w153.xml": "577eab94f1d8e6c858ed1677881482da77385e5c58f66e70d5cdfbc1a9f36f01",
+    "usgs-b2139-p011-manley.png": "36f488ff75d861a1a9a8466aa70fea6c9a6cbb92eb47d07a0c70d908d84825d9",
+    "usgs-b2139-p067-manley.png": "c3dd25750e59a2325e2012ecea16a4fa79543863074bdb7cfc3bcdb4fff4a9e4",
+    "usgs-b2139-p068-fig2.png": "00eaa0f6a50eaf8e0363baae38f6658ba8760d121883731db9c6810e3370aae7",
+    "usgs-b2139-p082.png": "309f12910123cb3928dae59004f61945c8f9760d34697675bd71c8d80506935b",
+    "usgs-b2139-p133-manley.png": "fe4f0081ea7542bc04e374a373360694ea5a4b8a5485c3a58949ee619b93a445",
+    "usgs-ofr-01-370-fig11.pdf": "0383990c57d36c55218ff5af06dd366ecaa691c13405cc0ee4cac453f42a444e",
+    "usgs-ofr-01-370-fig16.pdf": "d464a59558be49a5a256a48b9587b049b36e65f3e16d11b3dd6ed0cd9603c6bf",
+    "usgs-ofr-01-370-fig8.pdf": "55fbfcef4a6521eba801d9dc24d74e4c45480e13c654560efcb0b54ded053cd3",
+    "usgs-ofr-01-370.pdf": "4a24e1d2339d9c74a5aabf78fbafabae697d559fa5640deb9d5258d5e8613119",
+    "usgs-ofr-96-70.pdf": "28a43a600d5f3b5aaa36fa549d3b4e0157f16ce60d440a0db1e9c6ca252adffd",
+    "vent-windows.csv": "07c7c886dca3292ad40c6b9a670eb9abc6d1019807b469d9efed1c63f4234acf"
+  },
+  "station_table": 5,
+  "numbered_stations": 56,
+  "figure": 16,
+  "sample_lines": 76,
+  "additional_places": [],
+  "position_rule": "OFR NAD27 via NOAA Alaska grid, then EPSG:1188. GNIS in NAD83.",
+  "vent_rule": "B2139 Fig. 1 p. 82 approximate vent, not a summit.",
+  "station_decisions": {
+    "interval": 11,
+    "occurrence_only": 21,
+    "unclear_thickness": 2,
+    "measurement": 16,
+    "upper_limit": 5,
+    "inspected_no_bed": 1
+  }
+}

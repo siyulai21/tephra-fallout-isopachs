@@ -23,3 +23,8 @@ data/sources/hudson-1991/*.txt -text -whitespace
 data/sources/hudson-1991/*.csv -text -whitespace
 data/sources/el-chichon-1982/*.txt -text -whitespace
 data/sources/mount-st-helens-1980/Cutler-geochemistry.csv -text -whitespace
+
+# Preserve the original Alaskan station export, tile metadata and map streams.
+data/sources/spurr-1992/av-stations.txt -text -whitespace
+data/sources/spurr-1992/usgs-3dep-*.xml -text -whitespace
+data/sources/spurr-1992/*.pdf binary
