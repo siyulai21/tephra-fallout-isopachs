@@ -14,6 +14,7 @@ from time import process_time
 import numpy as np
 import pandas as pd
 
+from src.empirical_isopach.core.numerics import using_numerics
 from .enco_ep import plan, posterior, regional
 from .enco_ep_benchmark import ARCHIVED, INCOMING, error, prepare
 
@@ -64,12 +65,13 @@ def paired(data, latitude, continuation, repeats):
         records = [None, None]
         elapsed = np.zeros(2)
         for k in ((0, 1) if j % 2 == 0 else (1, 0)):
-            start = process_time()
-            if k == 0:
-                fit = regional.Posterior.fit(data, latitude, continuation=continuation)
-            else:
-                fit = posterior(plan(data, latitude, continuation.mode))
-            elapsed[k] = process_time()-start
+            with using_numerics("reference"):
+                start = process_time()
+                if k == 0:
+                    fit = regional.Posterior.fit(data, latitude, continuation=continuation)
+                else:
+                    fit = posterior(plan(data, latitude, continuation.mode))
+                elapsed[k] = process_time()-start
             if fit.continuation != continuation:
                 raise ValueError("The two calculations require identical continuations")
             records[k] = summary(fit)

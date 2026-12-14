@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.empirical_isopach.core.numerics import using_numerics
 from src.empirical_isopach.models.wrapped_angular.field import RegionalField
 from src.empirical_isopach.models.wrapped_angular.geometry import SHAPES, transported_mean
 from .enco_ep import posterior, regional
@@ -60,7 +61,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     for slug in args.case or ("hudson-1991",):
         identity, work, _, field, _, domain, coords = prepare(slug, args.root, args.incoming, args.packets)
-        current = regional.Posterior.fit(work.data, domain.vent_latitude, continuation=work.continuation)
+        with using_numerics("reference"):
+            current = regional.Posterior.fit(work.data, domain.vent_latitude, continuation=work.continuation)
         scalar = RegionalField.from_fit(current)
         batch = RegionalField.from_fit(posterior(work))
         changes = [dict(**identity, **row) for row in trace(field, scalar, batch, coords["mixed"])]
