@@ -47,6 +47,22 @@ The extra inclusion for tapered advection occurs on `multi_lobe-91`. Successive 
 
 Across the twelve networks, baseline and normalized transport each produced 61,440 coherent volumes. Tapered advection produced 86,016. The baseline had no draw above 10,000 km³. Normalized transport had three at `multi_lobe-90`. Tapered advection had three there and three at `multi_lobe-91`, including a maximum of 41,737 km³. No draw exceeded 1,000 times its own fit's draw median. These thresholds flag extremes. The fits keep all draws, and a finite simulated maximum supplies no upper bound on a distribution.
 
+## How much of the deposit did each map capture?
+
+Re-fit each of the same 36 combinations and compute the marginal 2.5%, 50% and 97.5% thickness quantiles on the [two archived grids](REFERENCE.md). At each contour level compare the area in both the median-map footprint and the analytical footprint to their union. If both are absent, the ratio is undefined. For coverage, count the fraction of the **true area at or above 0.5 cm** for which the pointwise interval includes the true thickness. This fraction describes one reconstructed map and its spatial errors. It does not measure the probability of covering the entire map or the volume.
+
+Each entry first averages the two 8,192-point weighted Sobol estimates for one network, then averages over the twelve specified deposits. Both grids lacked a 32 cm union on both diffuse-tail networks in every model, leaving ten eligible for the last column. The [grid scores](footprints.csv), [contrasts](pairs.csv) and [summary](footprint-summary.csv) keep the unavailable values and denominators explicit.
+
+| Continuation | Pointwise coverage | Overlap at 0.5 cm | 2 cm | 8 cm | 32 cm |
+|---|---:|---:|---:|---:|---:|
+| Local-direction | 0.8755 | 0.7275 | 0.7596 | 0.8247 | 0.7144 |
+| Normalized transport | 0.8748 | 0.7273 | 0.7592 | 0.8244 | 0.7143 |
+| Tapered advection | 0.8764 | 0.7387 | 0.7655 | 0.8286 | 0.7195 |
+
+For the specified fields the mean change from local-direction to tapered advection at 0.5 cm was +0.0112, with individual changes from −0.0006 to +0.0588. Across all models and specified deposits, switching spatial grids changed individual overlaps by up to 0.0243 at 32 cm and 0.0184 at 0.5 cm. The paired models share the same grids. These differences measure sensitivity to two numerical evaluations and provide no confidence interval for a paired contrast.
+
+The map and volume comparisons reveal different failures. On the local diffuse-tail survey, local-direction covered every evaluated point of the true 0.5 cm region and attained 0.941 overlap there, even though the production interval excluded the true 120 km³. Conversely, on the narrow eastern fan with seed 90 the volume interval covered the truth while area coverage was just 0.486. On the two multi-lobe networks even the 0.5 cm overlap fell to 0.431 and 0.354.
+
 ## A limit that no estimator can overcome from the same sites
 
 For the [two indistinguishable deposits](../../../../benchmarks/wrapped_angular/calibration_reference.py), the background thickness is $\exp(5-r/60)$ cm at radius $r$ in kilometres on the authalic disk. The extra lobe has support within 50 km of $(100,100)$ km. Even at the farthest edge of the disk the background is at least
@@ -69,11 +85,32 @@ $$
 
 This follows by the triangle inequality. Even the best compromise for this pair, the geometric mean 49.45 km³, misses at least one truth by a multiplicative factor of 1.473. If the sampling layout is fixed and observational noise has the same law in both worlds, their data distributions coincide. Any interval with at least 95% repeated-sampling coverage under each world must include **both** totals with probability at least 90% under that common law, by the union bound. Conditional model intervals carry no automatic guarantee of this kind. Resolving the ambiguity needs observations in the gap or independent evidence about plausible extra thickness there.
 
+The hidden disk occupies only 2.14% of the true 0.5 cm footprint but holds 40.43 km³, including the added 39.27 km³. A separate uniform-area Sobol check concentrates two 2,048-point grids inside this disk. Their scramble seeds are 179623 and 837619. The reported means below use the two grids and two layouts. Under the specified background alone all three models covered the whole sampled disk, whose true volume was 1.16 km³.
+
+| Hidden alternative | Coverage across the true 0.5 cm region | Coverage inside the disk | Median-map volume in the disk (km³) |
+|---|---:|---:|---:|
+| Local-direction | 98.19% | 16.56% | 1.111 |
+| Normalized transport | 98.19% | 16.55% | 1.111 |
+| Tapered advection | 98.19% | 16.59% | 1.108 |
+
+The unobserved material changes only a small part of the area. A high area score therefore gives little protection against volume error when concentrated fallout is physically plausible in an observation gap.
+
 ## Reproduce and inspect
 
 Follow the [snapshot, refitting and verification commands](../RUNS.md#historical-replay) using the [historical runner](../../../../benchmarks/wrapped_angular/calibration_replay.py). Each network in a compressed archive has its draw populations, source signature, inference checks, map summaries and whole-volume refinement history.
 
 [Local-direction](local-direction.zip) · [Normalized transport](normalized-transport.zip) · [Tapered advection](tapered-advection.zip)
+
+Each [map archive](../../../../benchmarks/wrapped_angular/calibration_footprints.py) contains the two grids of log-thickness quantiles per network, additional disk predictions on affected networks, fitting diagnostics, coordinate digests and the matching model identity.
+
+[Local-direction maps](local-direction-maps.zip) · [Normalized transport maps](normalized-transport-maps.zip) · [Tapered advection maps](tapered-advection-maps.zip)
+
+After replaying the map archives, check the [summary](../../../../benchmarks/wrapped_angular/calibration_footprint_summary.py) from the repository root. This also checks that both truths have identical low-contour overlaps and that both numerical grids entered every paired score.
+
+~~~sh
+python -S -m benchmarks.wrapped_angular.calibration_footprint_summary \
+  --output comparisons/wrapped-angular-covariance/calibration/historical --verify
+~~~
 
 To regenerate the two reference maps directly from the archived survey and analytic fields, run the following from the repository root.
 
