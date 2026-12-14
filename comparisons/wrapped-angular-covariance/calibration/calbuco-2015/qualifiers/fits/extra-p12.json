@@ -1,0 +1,236 @@
+{
+  "record": {
+    "completion": {
+      "minimum_margin_log_cm": {
+        "interval_high": 7.218070008363497e-07,
+        "interval_low": 3.00150364229701e-07,
+        "lower": 1.9955046112851704e-05,
+        "upper": 1.801340078788627e-05
+      },
+      "population": 8192
+    },
+    "corrections": [
+      {
+        "largest_weight": 0.0002919397538198037,
+        "log_evidence_correction": -0.00019496796828200047,
+        "power": 12,
+        "relative_ess": 0.9994390611028175,
+        "seed": 176989
+      },
+      {
+        "largest_weight": 0.00028738314772438394,
+        "log_evidence_correction": 8.678733038891551e-07,
+        "power": 12,
+        "relative_ess": 0.9994968371916491,
+        "seed": 817849
+      }
+    ],
+    "identity": {
+      "backend": "accelerated",
+      "case": "extra",
+      "covariance": "wrapped",
+      "engine_sha256": "b8386d0b16fff5a6691693b8c6bed21c1d54f09f32267de7d75e75a8035dc722",
+      "events": [
+        137,
+        6,
+        4,
+        60
+      ],
+      "input_sha256": "d11b3b23f9370b8f3487ff73f484ffd0fb6042d75457111560383449c7bf07a4",
+      "likelihood_sha256": "ffb5b32a7467d58209085e59a23026d42fbebac8b297b69410e6775ef2ebefc6",
+      "methods": {
+        "benchmarks/andes_calbuco_sensitivity.py": "eb9bef888cec01a351de5aaf665352f3c545526611f1abf2f5808162f2e929a9",
+        "benchmarks/calbuco_thresholds.py": "40177f87c934a761b7eec53f8136d06603e21de3365561396ec1c3462a2a8558",
+        "benchmarks/wrapped_angular/calbuco_qualifier_fits.py": "a36b5f2b6e566aec57227342e82bf4361fba11d8ebffd5690525f252ac95af45",
+        "benchmarks/wrapped_angular/calbuco_qualifiers.py": "7c394cafa9c1bfe4e72b1968518bb237a2ffc5444d2d467fa58142fa9375fa55",
+        "benchmarks/wrapped_angular/calibration_runs.py": "5151a6a5ccf864aac92cfd7b5c4f826fe925d849ca6c2078db16b6ed64bf56c0",
+        "comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/PLAN.md": "6eecfe6c14d9e03bd5aa2ef1dea596d310824eb75db1e93465b49232b52df0ef",
+        "data/audits/calbuco-2015/localities.csv": "02588cf17f91df77302fe0b698dadf2bb6ab4c519defe9e8f8aa561d4a75faef",
+        "data/audits/calbuco-2015/wrapped-sensitivity.csv": "9bfc54422e761f44da59715023510b36adc09c4fb1b019b880bbe274cd2e21bd",
+        "src/Laea.py": "7691c785fdc6cdcc5c64f23bc63be039338cf4a3a256d782c4b2e2394e5e9c68"
+      },
+      "model_sha256": {
+        "core/distributions.py": "84b96cc7dda5faee40eb3aa0910f7a102efd62c0eb2ccbd051b77f566fc2cc22",
+        "core/earth.py": "01cde8a4bdd7b976a007819b487937704486aa4dcc4b046e8d7b118f812f8047",
+        "core/likelihood.py": "da04de7e1e5241c3797797451c4465159d9c4c2df15b37365c18a08a0f7f6dc2",
+        "core/observations.py": "4f62810a51515adda4f3994e37d1cb9ce0fb7e4604af149ef27ec522b9101137",
+        "models/wrapped_angular/conditioning.py": "5767e1c95ac51b719a486d3963f51665a478606da6f9d6fe8d2f7add29facaf4",
+        "models/wrapped_angular/field.py": "20436f499395cfe6d76fd0998c6c27260a22a9a8e345c03d28a31cbf416302df",
+        "models/wrapped_angular/fitting.py": "0b379ce7265d6d28267870f5c95ace9b2035c465a7d7aab1e3d1ac8260833da2",
+        "models/wrapped_angular/geometry.py": "26f0bd199fa2995368c48686d9d46d65b67d4da192548cc4d36ea0acf7298e58",
+        "models/wrapped_angular/integrate.py": "26c78c5eee3ca64f4d4ef9869660c2f7c46d02b0ba45edb78fb2ebeca189045c",
+        "models/wrapped_angular/regional.py": "ed64eda009ee9fa4c8a8b57d15725c41888ceadf068be88e0a00418c3cf5abff",
+        "models/wrapped_angular/source.py": "68e0afa487573869c29913283916f1e2c4a96fb46a0785e48cafd17e149f5037",
+        "models/wrapped_angular/source_prior.py": "709bccf0d414490a98d19c898f4c6c9d5ca502b4a70a0647104a44e3fb10ef48"
+      },
+      "numerical_checks_sha256": "64340cdd9ed5ba5bb29e3d602483c13aeb66dd726a6ba74d0b17563ae84dc5a3",
+      "packages": {
+        "numpy": "2.4.6",
+        "pyproj": "3.8.0",
+        "scipy": "1.18.1"
+      },
+      "power": 12,
+      "proj": "9.8.1",
+      "python": "3.12.14",
+      "seeds": [
+        176989,
+        817849
+      ],
+      "survey_sha256": "b46766c537c6a6952889fd36e1a221633255bb8deee915212d60601e42365af8",
+      "threads": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport": "crosswind-polar",
+      "vent": [
+        -72.618,
+        -41.33
+      ]
+    },
+    "maps": {
+      "annulus_edges_km": [
+        0.0,
+        3.0,
+        30.0,
+        300.0,
+        509.3089779331501,
+        12742.014361836948
+      ],
+      "annulus_maps_km3": [
+        [
+          0.012307553268375314,
+          0.026278291242042427,
+          0.059218800680616676
+        ],
+        [
+          0.05458216663278877,
+          0.0894164718516216,
+          0.15369834167138352
+        ],
+        [
+          0.11613765098143966,
+          0.14734308894556056,
+          0.192374907209603
+        ],
+        [
+          0.06435051643808856,
+          0.08385128102683677,
+          0.11062172655460165
+        ],
+        [
+          0.11955937631705729,
+          0.23856352354926516,
+          0.5045372698312376
+        ]
+      ],
+      "passed": true,
+      "quartile_maps_km3": [
+        0.3669372636377496,
+        0.5854526566153265,
+        1.0204510459474425
+      ],
+      "relative_refinement": [
+        7.795890538741862e-07,
+        7.296209707607169e-07,
+        1.3373665964696934e-06
+      ],
+      "survey_radius_km": 509.3089779331501
+    },
+    "numerics": {
+      "log_evidence_scramble_range": 0.00019583584158588963,
+      "max_ep_residual": 2.9989897122182037e-06,
+      "min_relative_ess": 0.9994390611028175,
+      "passed": true,
+      "screen_retained": 0.9999900358529412
+    },
+    "passed": true,
+    "profiles": {
+      "legacy": {
+        "M-LPT06_median_cm": 6.148953653812955,
+        "R-C11_median_cm": 0.00923611300135403,
+        "R-C18_median_cm": 0.027955611516665802,
+        "R-C23_median_cm": 0.004911119923193129,
+        "R-C41_median_cm": 0.5561072507644395,
+        "RO-DF07_median_cm": 15.959937925799304,
+        "S-PSM_median_cm": 0.36329874350177466,
+        "V-CAL002_median_cm": 0.013289628230561505,
+        "V-Cz.18_median_cm": 0.08795931496762381,
+        "V-Cz.19_median_cm": 0.1737145824806719,
+        "V-Cz.9_median_cm": 0.3046470300083674,
+        "concepcion_0.1cm_last_km": 45,
+        "concepcion_1cm_last_km": 15,
+        "concepcion_azimuth_deg": 355.3516318798736,
+        "junin_0.1cm_last_km": 475,
+        "junin_1cm_last_km": 75,
+        "junin_azimuth_deg": 41.16639767970565,
+        "puerto_montt_0.1cm_last_km": 15,
+        "puerto_montt_1cm_last_km": 5,
+        "puerto_montt_azimuth_deg": 239.28931290815075
+      },
+      "ray_status": {
+        "concepcion_0.1cm_last_km": "interior",
+        "concepcion_1cm_last_km": "interior",
+        "junin_0.1cm_last_km": "interior",
+        "junin_1cm_last_km": "interior",
+        "puerto_montt_0.1cm_last_km": "interior",
+        "puerto_montt_1cm_last_km": "interior"
+      },
+      "signed_sites_cm": {
+        "V-CAL002": [
+          0.008859852025198178,
+          0.013289628230561517,
+          0.020069640967336672
+        ],
+        "V-CAL022": [
+          0.18378452445375887,
+          0.22520742394599733,
+          0.27601839722806837
+        ],
+        "V-CAL039": [
+          0.2216727672063598,
+          0.2628899013094573,
+          0.31169299311664966
+        ],
+        "V-CAL044": [
+          0.20855932930812535,
+          0.2479148841320525,
+          0.2945857735370053
+        ],
+        "V-Cz.17": [
+          0.12357775536182275,
+          0.14757474457523276,
+          0.17621783528507726
+        ],
+        "V-Cz.18": [
+          0.06944962773260514,
+          0.08795931496762385,
+          0.1113417396008683
+        ],
+        "V-Cz.19": [
+          0.14429323717252177,
+          0.1737145824806719,
+          0.20914219817232443
+        ],
+        "V-Cz.9": [
+          0.25771803461949644,
+          0.3046470300083674,
+          0.3603873078019704
+        ],
+        "V-Cz.n.a.1": [
+          0.04590022099778692,
+          0.06144404469990141,
+          0.0822531686362937
+        ],
+        "V-Cz.n.a.2": [
+          0.15215552002500865,
+          0.18755146547030616,
+          0.23118295379378678
+        ]
+      }
+    },
+    "replay_relative_errors": null,
+    "retained": 896
+  },
+  "sha256": "04ac2817ca7945292d34ac7e6d165869387e5e91a0413727bbcc528b71367aab"
+}

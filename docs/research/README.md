@@ -10,7 +10,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 
 | Investigation | Why it is here |
 |---|---|
-| [Calbuco and Chaitén](work/andes.md) | Eight Calbuco measurements are bounds in the original workbook. Reassess how the qualifier and disturbance decisions affect the reconstructed field. |
+| [Calbuco and Chaitén](work/andes.md) | Reconcile seven bounds with the smooth Calbuco field. Separate the effects of recording a limit, visiting a site and preserving a bed. |
 | [Tambora 1815](work/tambora.md) | The supplied survey mixes qualitative evidence and measured depths. A deep-basin core has substantial leverage. Recover primary records and test a source-based revision. |
 | [Enco and physically possible volumes](work/volume.md) | The measured depths constrain the scale of a broad deposit. What remains identifiable when a survey omits sites where no ash was detected? |
 | [Reporting limits and transport](work/trials.md) | A one-metre reporting ceiling exposed large volume errors in the completed synthetic trial. Test the observation rule and finish the paired historical comparison on its own inputs. |
