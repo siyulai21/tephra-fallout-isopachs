@@ -4,6 +4,17 @@
 
 Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
 
+## Pick the smallest useful handover
+
+| Selection | First check with standard Python | What else is needed |
+|---|---|---|
+| `--agenda-only` | `python -IS scripts/research_brief.py --partial --plans` and the [three-site example](#a-three-site-calculation-with-no-case-files) | Obtain linked evidence and larger proofs separately. |
+| `--methods` | Agenda plus the [joint report calculations](#check-a-named-pattern-against-the-survey-count) and [two-table synthetic audit](#check-what-a-correct-volume-can-hide) | Omits field examples, raw simulations and figures. |
+| Default expanded selection | All the above plus the field examples below | The historical observations and derived records have source and reuse terms. |
+| Full repository | Use the [session checks](SESSION.md) without `--partial` | Study branches, live reviews and restricted sources may still be absent. |
+
+Use `MANIFEST.json` to identify the actual contents of a packet. Every selection includes the larger list for reference. Some handovers also give commands for a complete checkout. Check the files named by a command before relying on it in an export.
+
 ## Obtain one coherent edition
 
 Identify the upstream repository and a full commit ID through an authorized repository tool or existing checkout. Keep the chosen revision with your work. If the current revision cannot be checked, state the provenance and currency limit. Never mix files from moving branch tips.
@@ -41,6 +52,8 @@ file="$folder/tephra-$rev.zip"
 python -IS scripts/research_packet.py --build "$file" --revision "$rev"
 python -IS scripts/research_packet.py --verify "$file" --revision "$rev"
 ~~~
+
+To carry the agenda plus the two mathematical notes, their programs and the two-table artificial sensor check, add `--methods` to both commands. The file paths are explicit in the reader. This version omits field inputs and the field crosswalk. Review all the selected text, including the agenda and notices, before any transfer.
 
 **For an agenda without the worked examples**, add `--agenda-only` to both commands. This smaller selection contains standing instructions, topic handovers, the register, the two Python readers, the full file list for reference and project credits. It omits benchmark programs, case inputs, fit records and the candidate inventory. It still contains scientific writing and references. Review the contents for the intended use. Inspect `MANIFEST.json` for the actual selection. `--sha256` alone verifies either version against the expected digest.
 
@@ -107,11 +120,24 @@ for change in (0, 1):
 PY
 ~~~
 
-The two answers are `7/64` and `9/64`. Multiplying the three marginal probabilities gives `8/64`. Each pair looks independent under either law. For a further test, replace a binary state by the sign of a continuous log thickness deviation. Identify which additional assumption would make multiplication valid and which conditional information is shared. This is a counterexample about probability. It supplies no probability for a real deposit. A fuller checkout has [the sharp bounds and model restrictions](../methods/joint-reports.md).
+The two answers are `7/64` and `9/64`. Multiplying the three marginal probabilities gives `8/64`. Each pair looks independent under either law. For a further test, replace a binary state by the sign of a continuous log thickness deviation. Identify which additional assumption would make multiplication valid and which conditional information is shared. This is a counterexample about probability. It supplies no probability for a real deposit. The methods and expanded selections include [the sharp bounds and model restrictions](../methods/joint-reports.md).
 
 ### When the worked examples are available
 
 Pick one question with a realistic chance of changing a decision. The examples below can establish readiness or reveal a discrepancy. A successful replay by itself need not justify a new commit. Recheck the live agenda before choosing one.
+
+### Check a named pattern against the survey count
+
+Both commands work in the **methods** and **expanded** selections. The agenda alone contains the three-site calculation above.
+
+~~~bash
+python -IS benchmarks/report_moments.py
+python -IS benchmarks/report_selection.py
+~~~
+
+The first gives sharp bounds under a stated reporting law. A common unobserved magnitude can invalidate the conditional independence premise. The second shows that a named seven-site pattern can become more likely while seven or more discrepancies anywhere become less likely. Agreement of every six-site law can allow this. Matching all seven-site laws forces the same direction for fixed targets. See [joint observations](../methods/joint-reports.md) and [selection](../methods/report-selection.md).
+
+For a new test, ask how one of those conclusions changes if the fitted signs are recomputed after an observation is withheld. Identify which probabilities concern fixed visits, which require a selection model, and which records could settle that distinction. A counterexample built after reviewing field discrepancies cannot estimate their probability. Keep prior exposure in the handover.
 
 ### Check what a correct volume can hide
 
@@ -122,6 +148,10 @@ python -IS benchmarks/wrapped_angular/instrument_audit.py
 ~~~
 
 Look for twelve improvements over capped points, five changes of sign between 1 cm grids and a [diffuse deposit](../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) with 1.03% total error but 87.02% summed regional error. Explain the sign reversal against uncapped readings when the diffuse field is omitted. The two CSVs suffice for this check. The image, raw simulations and full replay are in the complete repository. Distinguish this reporting mechanism from erosion or incomplete excavation.
+
+### Field examples in the expanded selection
+
+The following checks use case records. They require the default larger selection or the complete repository. The agenda and methods selections omit them.
 
 ### Check a claim about the Calbuco deposit
 

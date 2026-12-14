@@ -1,6 +1,6 @@
 # Where and why do forecasts miss thick deposits?
 
-Reviewed 2026-12-14 UTC at `49711c97a9837d13376c655d884d455b9459e80a`.
+Reviewed 2026-12-14 UTC at `3dfbd1bd744440b3208fd7c26dc38f08c62b968f`.
 
 ## Evidence
 
@@ -26,6 +26,8 @@ Only the archived forecast was checked for separated sections. [One of twelve ca
 
 [Scaling 25 Campanian pumice thicknesses](../../../comparisons/wrapped-angular-covariance/calibration/component-fraction/README.md) by two still leaves 20 of 21 distal reports above the interval. Across **every** shared multiplier from one to four, 17 stay high under the registered rule. A mathematical upper bound alone gives an eighteenth at Borshchevo. Neither of the other two shows a demonstrated reversal. A shared fraction for the missing fallout cannot explain the pattern over that range. The test says little about differences among sites. The same 21 reports were reused throughout.
 
+The [named pattern and survey count](../../methods/report-selection.md) can rank the same two models differently even if all six-site distributions agree across an eight-site survey. If all seven-site distributions agree the two changes must have the same sign for fixed targets. This is a mathematical result. No field probabilities were calculated.
+
 ## Next test
 
 Separate the source location from the forecasting failure at five upwind Cordón Caulle sections.
@@ -38,7 +40,7 @@ Persistent misses across independent settings motivate a challenge to the observ
 
 ## Recovery
 
-In an agenda-only session run the [three-site example](../SHORT.md#a-three-site-calculation-with-no-case-files) with standard Python. The calculation is complete for the stated artificial laws. For a new prediction study identify what information is still shared after conditioning only on the reported signs. Preserve a test of the actual forecast law. With a full tree compare `python -IS benchmarks/report_moments.py` and the [common-factor counterexample](../../methods/joint-reports.md#when-would-the-calculation-be-inappropriate).
+In an agenda-only session run the [three-site example](../SHORT.md#a-three-site-calculation-with-no-case-files) with standard Python. The calculation is complete for the stated artificial laws. For a new prediction study identify what information is still shared after conditioning only on the reported signs. Preserve a test of the actual forecast law. In the methods or expanded selection compare `python -IS benchmarks/report_selection.py`, `python -IS benchmarks/report_moments.py` and the [common-factor counterexample](../../methods/joint-reports.md#when-would-the-calculation-be-inappropriate).
 
 For the [held-out report experiment](../../../comparisons/wrapped-angular-covariance/fold-independence/REPLAY.md) run `python -IS benchmarks/wrapped_angular/holdout_receipts.py`. Its `--tambora` option works in a [small handover](../SHORT.md). A full rerun can resume at a checked survey in the same software environment. Use a separate directory when the environment changes.
 
