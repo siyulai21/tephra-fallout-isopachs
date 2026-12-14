@@ -9,6 +9,7 @@ python -m benchmarks.minimum_fit_inputs
 python -m benchmarks.principal_input_figures --verify
 python -m benchmarks.wrapped_angular.verify
 python -m benchmarks.wrapped_angular.field_validation --verify
+python -m benchmarks.wrapped_angular.survey_extent --verify
 ```
 
 The source replay checks cover the reported inputs, bounds, observation atlases and field decisions. The wrapped replay checks portable fits, maps, partitions, recorded forecasts and volume estimates. [Wrapped checks and rebuild commands](wrapped_angular/README.md) · [Publication workflow](../docs/maintenance/README.md)

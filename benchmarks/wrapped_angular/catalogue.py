@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 import pandas as pd
 
-from benchmarks.wrapped_angular.field_validation import REPORT as FIELD_VALIDATION, render as field_validation
+from benchmarks.wrapped_angular.field_validation import REPORT as FIELD_VALIDATION, case_rows, render as field_validation
 
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.models.wrapped_angular.packet import FAMILY
@@ -33,6 +33,13 @@ def catalogue_row(record):
     q25, centre, q75 = deposit["thickness_band"]["volumes_km3"]
     lo, hi = report["conditional_interval95_km3"]
     validation = report["validation"]["geographic"]
+    field = next(row for row in case_rows(record, ROOT / "data", folder)
+                 if row["design"] == "geographic" and row["fold"] == "mean")
+
+    def numeric(key):
+        # Keep empty strata missing and numeric even in a one-case CSV.
+        return float("nan") if field[key] is None else field[key]
+
     return {
         "eruption": record["slug"],
         "observations": report["observations"]["sites"],
@@ -47,6 +54,11 @@ def catalogue_row(record):
         "contour_screen": volume.loc[FAMILIES[0], "screen"],
         "geographic_negative_log_score": validation["negative_log_score"],
         "geographic_point_coverage95": validation["coverage95_exact"],
+        "geographic_measured_n": field["measured"],
+        "geographic_measured_negative_log_score": numeric("measured_negative_log_score"),
+        "geographic_measured_coverage95": numeric("measured_coverage95"),
+        "geographic_minimum_n": field["minima"],
+        "geographic_minimum_negative_log_score": numeric("minimum_negative_log_score"),
         "map_numerics_passed": deposit["integration_passed"] and deposit["thickness_band"]["passed"],
         "draw_numerics_passed": report["draw_checks_passed"],
         "all_geographic_folds_passed": validation["all_folds_passed"],
@@ -64,26 +76,34 @@ def catalogue_page(records, rows):
 
     lines = [
         "# Eruption catalogue", "",
-        "Each case links the accepted observations and field audit, all-site wrapped isopachs at three scales, "
+        "Each case links the accepted observations, available field evidence, all-site wrapped isopachs at three scales, "
         "geographic holdouts and four bulk-volume calculations. "
         "[Three-scale isopach atlas](../comparisons/wrapped-angular-covariance/three-scale-atlas.pdf) · "
         "[Volume and validation table](../comparisons/principal-volumes.csv) · "
         "[Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)", "",
+        "[Survey extent](../comparisons/survey-extent.md) shows how much volume lies beyond the field sites. "
+        "The last two columns test geographic predictions at points classified as measurements. "
+        "These include thicknesses converted from mass loading in some surveys. "
+        "[Separate scores for minima](../comparisons/field-validation.csv) use exceedance probabilities. "
+        "Case packets retain their original scores across fitted event types.", "",
         "| Eruption | Age | Observations | Maps | Whole-Earth median map (km³) | "
-        "Q25–Q75 map integrals (km³) | Geographic score ↓ | 95% predictive coverage |",
+        "Q25–Q75 map integrals (km³) | Measured negative log score ↓ | Measured 95% coverage |",
         "|---|---|---:|---|---:|---:|---:|---:|",
     ]
     for record, row in zip(records, rows, strict=True):
         slug = record["slug"]
         info = record["presentation"]
-        coverage = row["geographic_point_coverage95"]
-        coverage_label = f"{coverage:.1%}" if coverage is not None else "—"
+        coverage = row["geographic_measured_coverage95"]
+        score = row["geographic_measured_negative_log_score"]
+        score_label = f"{score:.3f}" if pd.notna(score) else "—"
+        coverage_label = f"{coverage:.1%}" if pd.notna(coverage) else "—"
+        status = "" if record.get("audit") else " (source audit pending)"
         lines.append(
-            f"| [{info['title']}]({slug}/README.md) | {info['age']} | {row['observations']} | "
+            f"| [{info['title']}]({slug}/README.md){status} | {info['age']} | {row['observations']} | "
             f"[Isopachs]({slug}/results/{FAMILY}/deposit.png) · "
             f"[Observation atlas]({slug}/observations/README.md) | {volume(row['median_map_km3'])} | "
             f"{volume(row['q25_map_km3'])}–{volume(row['q75_map_km3'])} | "
-            f"{row['geographic_negative_log_score']:.3f} | {coverage_label} |"
+            f"{score_label} | {coverage_label} |"
         )
     lines.extend(["", "Ages in ka are in thousands of years. Calibrated BP ages use 1950 as their reference year. "
                   "Each case links its dating reference."])
@@ -128,9 +148,11 @@ def comparison_summary(rows):
     passed = frame[["map_numerics_passed", "draw_numerics_passed", "all_geographic_folds_passed"]].all(axis=1)
     return (
         f"Across **{count} eruptions and {frame.observations.sum():,} accepted observations**, "
-        f"the mean geographic negative log score is {frame.geographic_negative_log_score.mean():.3f}. "
-        f"Mean coverage of nominal 95% intervals is {frame.geographic_point_coverage95.mean():.1%}. "
-        "Each eruption receives equal weight. The original packet scores count fitted minima as point events. "
+        f"the geographic tests include {frame.geographic_measured_n.sum():,} measured beds and "
+        f"{frame.geographic_minimum_n.sum():,} reported minima. At measured beds, the mean negative log "
+        f"score is {frame.geographic_measured_negative_log_score.mean():.3f} and nominal 95% intervals cover "
+        f"{frame.geographic_measured_coverage95.mean():.1%}. Each populated fold and then each eruption "
+        "receives equal weight. Minima are scored separately as exceedances. "
         f"{passed.sum()} of {count} fits pass their map-integration, volume-draw and geographic-fold checks. "
         "[Volume and validation table](principal-volumes.csv)\n"
     )
@@ -174,7 +196,9 @@ def render_atlas(records, destination):
                 plt.close(fig)
 
 
-def write_tables():
+def write_tables(*, atlas=True):
+    from .survey_extent import table, write_report
+
     all_rows = []
     records = sorted(datasets(), key=lambda r: r["slug"])
     for record in records:
@@ -189,8 +213,14 @@ def write_tables():
     COMPARISONS.write_text(before + "## Catalogue results\n\n" + comparison_summary(all_rows) + "\n" + after,
                            encoding="utf-8")
     (ROOT / FIELD_VALIDATION).write_text(field_validation(ROOT), encoding="utf-8", newline="\n")
-    write_atlas(records)
+    write_report(table())
+    if atlas:
+        write_atlas(records)
 
 
 if __name__ == "__main__":
-    write_tables()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tables-only", action="store_true", help="Reuse an unchanged three-scale map atlas")
+    write_tables(atlas=not parser.parse_args().tables_only)

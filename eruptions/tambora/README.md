@@ -2,7 +2,7 @@
 
 **Eruption age** April 1815 CE · **Mapped fallout** Primary tephra fallout. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=264040)
 
-The fitting table uses the inclusion flags supplied with the original thickness survey.
+**Provisional source evidence.** The fitting table follows the supplied inclusion flags. It gives coordinates and thicknesses without locality names, source citations or field qualifiers. The 26 accepted rows enter the model as points. Their classification, precision and phase completeness have yet to be checked against the original field records. The volume interval is conditional on those choices.
 
 ## Principal thickness dataset
 
