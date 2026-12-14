@@ -21,6 +21,7 @@
 | Which components have positive weight in the saved fit? | [Archived component lists](screen/occupancy/) and [geometry sensitivity](screen/geometry/) | Missing labels need not produce a substantial change in any chosen prediction. |
 | What changes in local probabilities? | [Stored family weights](screen/variation/) and [latent thickness at five locations](screen/marginals/) | A large change in family weights can coexist with small differences at the chosen probes. |
 | How precise are reported volume quantiles? | [Simulation uncertainty](monte-carlo/) and [fresh conditional simulation](monte-carlo/conditional/) | The calculation conditions on a particular fitted mixture and grid. |
+| What happens when a synthetic instrument reaches its ceiling? | [Paired design](instrument/PLAN.md) and [verification by unit](instrument/RECOVERY.md) | A known ceiling and a partial exposure carry different information. |
 | How precise are footprint comparisons? | [Contour integration checks](resolution/) | Errors measured on analytic footprints need not transfer to a fitted map. |
 
 ## Interpret the numbers
