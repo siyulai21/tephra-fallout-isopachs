@@ -234,6 +234,13 @@ EXAMPLES = (
     (
         "Synthetic",
         "trials",
+        "Does pooling areas change the answer when all thresholds count?",
+        "wrapped_angular/lattice_loss.py",
+        ("benchmarks/wrapped_angular/ordinal_audit.py", _INSTRUMENT + "lattice/areas.csv"),
+    ),
+    (
+        "Synthetic",
+        "trials",
         "Which footprint changes persist across pairs of grids?",
         "wrapped_angular/ordinal_audit.py",
         (

@@ -57,9 +57,13 @@ METHODS = METHOD_NOTES | {
     "benchmarks/report_moments.py",
     "benchmarks/report_selection.py",
     "benchmarks/wrapped_angular/instrument_audit.py",
+    "benchmarks/wrapped_angular/lattice_loss.py",
+    "benchmarks/wrapped_angular/ordinal_audit.py",
     "comparisons/wrapped-angular-covariance/calibration/instrument/PLAN.md",
     "comparisons/wrapped-angular-covariance/calibration/instrument/README.md",
     "comparisons/wrapped-angular-covariance/calibration/instrument/UNCERTAINTY.md",
+    "comparisons/wrapped-angular-covariance/calibration/instrument/lattice/LOSS.md",
+    "comparisons/wrapped-angular-covariance/calibration/instrument/lattice/areas.csv",
     "comparisons/wrapped-angular-covariance/calibration/instrument/resolution.csv",
     "comparisons/wrapped-angular-covariance/calibration/instrument/units.csv",
 }
@@ -209,6 +213,7 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "  python -IS benchmarks/report_moments.py\n"
             "  python -IS benchmarks/report_selection.py\n"
             "  python -IS benchmarks/wrapped_angular/instrument_audit.py\n"
+            "  python -IS benchmarks/wrapped_angular/lattice_loss.py\n"
         )
     extra = {
         "REVISION": (revision + "\n").encode("ascii"),
