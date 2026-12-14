@@ -44,7 +44,7 @@ After rescaling nonzero columns to unit length, the largest condition number was
 
 The [independent witness calculation](DUAL.md) reconstructs the true field with gamma densities, the angular density and the model's actual basis. It uses a supporting residual to bound the constrained error from below without a singular value decomposition. The tested coefficient vector, brought back inside the ball if necessary, gives an upper bound. All [576 group winners](witnesses.csv) pass. The largest difference between these two checks was below $4.04\times10^{-15}$ log RMS and every normalized optimality residual was below $3.84\times10^{-15}$. The witness applies to each chosen mean. The global constrained lower limit still requires comparing the original dual values across all means.
 
-The [annular cell protocol](CONTINUUM.md) addresses the separate question of a continuous angular lower bound. A grid minimum alone cannot answer it.
+The [radial sensitivity calculation](RADIAL-RESULTS.md) retained all 72 minimizing shapes after orthogonalizing radial columns at high precision. All nine diffuse-tail resolution flags persisted. The [continuous angular calculation](CONTINUUM-RESULTS.md) gives a lower bound above 0.00789 log RMS for all three forked-fan orientations, with smaller positive bounds for the secondary and diffuse fields. These limits concern one coherent field.
 
 ### A discrete volume identity and its limit
 

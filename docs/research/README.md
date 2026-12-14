@@ -18,6 +18,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 | [Fuji and other Japanese deposits](work/japan.md) | Source attribution, units and overlapping surveys can change which opening layer is being mapped. |
 | [St Vincent and La Palma](work/atlantic.md) | Island observations can leave most of the predicted fallout offshore. Resolve layer and loading provenance before using distal sites. |
 | [Alaska](work/alaska.md) | Multiple distinct eruptions allow controlled tests of narrow surveys, vent choice and noncomparable archives. |
+| [Survey design and missing volume](work/extent.md) | A good footprint can coexist with a large volume error. Test which distal measurements can reduce the ambiguity before collecting more of the same kind. |
 | [Prediction and validation](work/prediction.md) | Distal coverage and even method rankings depend on survey geometry, repeated systems and the scoring population. |
 | [Numerical reliability](work/numerics.md) | Screening and integration can mimic real effects. Isolate numerical losses before drawing physical conclusions. |
 | [New surveys and neglected records](work/discovery.md) | Seek independent evidence in unsampled directions and underrepresented settings. Follow overlooked site IDs across related archives. |

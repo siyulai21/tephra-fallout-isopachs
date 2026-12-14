@@ -8,6 +8,8 @@ This is a statement about a specified repeated-measurement experiment. It uses n
 
 The six-ring survey ends 113.83–122.10 km from the vent. The full eight-ring survey reaches 439.36–522.16 km. The left panel uses equal-area radii. The right panel compares the lower bounds on coverage of both totals across layouts. Numbers in parentheses count sites. The uncensored control supplies all 96 noisy thicknesses. The inspected design instead reports an upper limit below 0.2 cm. The random gaps, sector gap and six-ring designs each retain 72 positions with this reporting threshold.
 
+The [complete-ring comparison](mixtures/) asks a different question. If the angular means were known within fixed tolerances, how widely could two compatible volumes still differ? The calculation permits a continuum of exponential thinning lengths and checks when that shape assumption fails.
+
 ## What can an estimator learn?
 
 Use the [diffuse field](../DESIGN.md) with 25 km³ in each of two pulses. Keep the narrow pulse and the angular distribution fixed. Change the broad radial scale while holding its central amplitude constant. Correcting for the finite disk gives the [alternative totals](alternatives.csv) below. For each fixed layout give the estimator the positions, orientation, two alternative fields and reporting mechanism. Draw independent errors with standard deviation 0.40 in log thickness. The estimator cannot see the fresh noise or the field label.
