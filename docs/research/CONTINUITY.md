@@ -36,6 +36,23 @@ Read the [handover](README.md), relevant study design and most recent reviewed e
 
 Scratch paths, worker names, session identifiers and an old progress count are poor recovery keys. Only count results available to this session that pass the study's checks. Keep unpublished or blinded material in appropriately restricted storage when authorized. Never put private outcomes into public Git history for convenience.
 
+## When a result stays local
+
+An authorization limit can apply to an analysis even when the method, paper or data set is public. A second researcher may encounter a verified result locally and only a design in the shared history. Do not repeat the experiment automatically or infer permission from its presence. Work within the authorized storage and audiences. If a review blocks transfer, keep the affected work separate from any outgoing history, including parents of merges.
+
+In an authorized retained workspace, use an existing private handover if present. For this checkout the conventional location is `results/research/README.md`. Check that storage, sharing and lifetime are suitable **before** writing a note. Git ignores this path by default. Ignoring a file provides neither confidentiality nor persistence. Keep notes with the restricted work under the same controls when necessary. The agenda reader never opens local notes. Avoid storing credentials, accounts and private retrieval URLs even in the note.
+
+Keep the record short enough to maintain.
+
+| Question | What to leave for the next authorized reader |
+| --- | --- |
+| What exists? | Topic, design revision, UTC check date, exact input and code identities, output location or lawful reacquisition path. Distinguish unpublished, sealed and released. |
+| What can be inspected? | Review boundary, allowed checks and transfer limits. For a sealed study leave only the permitted status and count checks. |
+| What survived? | Verification command, expected receipt or digest, warnings and unresolved comparisons. Preserve originals in approved storage. Record which parts are reproducible if this workspace disappears. |
+| What next? | First discriminating check, trigger for reopening a blocked action and an independent fallback. |
+
+If the workspace does not survive, recover from the latest shared revision and the published study design. Mark the private result unavailable. Recheck the accessible evidence or perform a new, explicitly identified replication only if its value justifies the effort. Keep the programme moving on independent problems. Do not ask the founder for routine prioritization.
+
 ## Check which software produced a result
 
 Identify the input edition, software source and report edition separately. In the [historical forecast archive](../../comparisons/wrapped-angular-covariance/calibration/lineage/README.md), 29 reports carry seven engine hashes. Only one report matches the software in the same archive. Some changes alter a digest without changing predictions. A model fitted on a subset can also have a [different direction rule](../../comparisons/wrapped-angular-covariance/calibration/lineage/DIRECTIONS.md) from the full survey.

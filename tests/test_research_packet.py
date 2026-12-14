@@ -112,6 +112,59 @@ def test_require_regular_committed_content(repo):
         packet.build(root, record())
 
 
+def test_agenda_alone_replays_without_case_files_or_private_notes(repo, tmp_path):
+    root, record = repo
+    # A tree with only guidance is sufficient even when the example
+    # manifest refers to study objects that this session cannot read.
+    for path in packet.selection((root / packet.LIST).read_bytes()):
+        if path.startswith(("data/", "eruptions/", "benchmarks/", "comparisons/")):
+            (root / path).rename(tmp_path / path.replace("/", "--"))
+    (root / "results/research").mkdir(parents=True)
+    (root / "results/research/README.md").write_text("private sentinel")
+    revision = record()
+    with pytest.raises(ValueError, match="Files missing"):
+        packet.build(root, revision)
+    data = packet.build(root, revision, agenda_only=True)
+    assert data == packet.build(root, revision, agenda_only=True) and b"private sentinel" not in data
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        assert b"Agenda only" in z.read("START-HERE.txt")
+        assert "docs/research/field-candidates.json" not in z.namelist()
+        assert not any(
+            p.startswith(("results/", "data/", "eruptions/", "benchmarks/", "comparisons/"))
+            for p in z.namelist()
+        )
+        assert "docs/research/never-added-to-list.md" not in z.namelist()
+        manifest = json.loads(z.read("MANIFEST.json"))
+        assert manifest["scope"] == "agenda" and manifest["commit"] == revision
+        assert set(z.namelist()) == {r["path"] for r in manifest["files"]} | {
+            "MANIFEST.json",
+            "START-HERE.txt",
+            "REVISION",
+        }
+        folder = tmp_path / "isolated"
+        z.extractall(folder)
+    r = subprocess.run(
+        [sys.executable, "-IS", "scripts/research_brief.py", "--partial", "--plans"],
+        cwd=folder,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "Partial checkout" in r.stdout and "design absent here" in r.stdout
+    assert not (folder / ".git").exists() and not (folder / "results").exists()
+
+
+def test_agenda_and_manifest_disagreement_fails_closed(repo):
+    root, record = repo
+    page = root / packet.AGENDA
+    page.write_text(page.read_text() + "[Unexpected](work/unfiled.md)\n")
+    with pytest.raises(ValueError, match="Reconcile"):
+        packet.build(root, record(), agenda_only=True)
+    page.write_text(page.read_text() + "[Duplicate](work/unfiled.md)\n")
+    with pytest.raises(ValueError, match="agenda link"):
+        packet.build(root, record(), agenda_only=True)
+
+
 @pytest.mark.parametrize(
     "unsafe",
     [

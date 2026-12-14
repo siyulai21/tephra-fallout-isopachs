@@ -156,6 +156,40 @@ def test_plan_without_history_or_scientific_packages(tmp_path):
     assert not (root / "results").exists()
 
 
+def test_cross_topic_search_is_offline_and_distinguishes_file_from_study(tmp_path):
+    root = tmp_path / "handovers"
+    text = make_example(root)
+    example_plan(root, study="An older Cordón–Caulle design")
+    other = text.with_name("east.md")
+    other.write_text(text.read_text().replace("Check the original", "Check the Cordón Caulle"))
+    page = root / "docs/research/README.md"
+    page.write_text(page.read_text() + "[East](work/east.md)\n")
+    (root / "scripts").mkdir()
+    tool = shutil.copy(ROOT / "scripts/research_brief.py", root / "scripts")
+
+    def report(*args, code=0):
+        r = subprocess.run(
+            [sys.executable, "-IS", tool, "--partial", *args], cwd=tmp_path, text=True, capture_output=True
+        )
+        assert r.returncode == code
+        return r.stdout + r.stderr
+
+    assert "No designs filed under this topic" in report("--topic", "east", "--plans")
+    output = report("--find", "CORDON-caulle")
+    assert "Matched 1/2 handovers and 1/1 registered designs" in output
+    assert "east.md" in output and "absent here" in output and "PLAN.md" in output
+    assert "0/2 handovers and 1/1" in report("--find", "dated contacts")
+    assert "0/2 handovers and 1/1" in report("--find", "audits/case")
+    assert "0/2 handovers and 0/1" in report("--find", "unfamiliar name")
+    (root / "ledger/table.csv").write_text("hiddenword")
+    assert "0/2 handovers and 0/1" in report("--find", "hiddenword")
+    assert "do not establish status" in output
+    assert "Supply a name" in report("--find", "*#", code=2)
+    report("--find", "caulle", "--topic", "east", code=2)
+    report("--find", "caulle", "--changes", code=2)
+    assert not (root / "results").exists()
+
+
 def test_design_reader_skips_symbolic_directory(tmp_path):
     root = tmp_path / "export"
     make_example(root)

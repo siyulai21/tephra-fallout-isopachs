@@ -42,6 +42,8 @@ python -IS scripts/research_packet.py --build "$file" --revision "$rev"
 python -IS scripts/research_packet.py --verify "$file" --revision "$rev"
 ~~~
 
+**For an agenda without the worked examples**, add `--agenda-only` to both commands. This smaller selection contains standing instructions, topic handovers, the register, the two Python readers, the full file list for reference and project credits. It omits benchmark programs, case inputs, fit records and the candidate inventory. It still contains scientific writing and references. Review the contents for the intended use. Inspect `MANIFEST.json` for the actual selection. `--sha256` alone verifies either version against the expected digest.
+
 Both commands print the revision and SHA-256. Preserve the digest separately with the handover. The tool reads ordinary text blobs from the selected commit. It disables lazy fetching, ignores Git replacement objects and uncommitted changes, checks each object ID, and records the source paths, modes, sizes and hashes in `MANIFEST.json`. It writes an uncompressed ZIP in fixed order with a placeholder date. The commit identifies the edition. The archive contains no Git history, private working files, live calculation state or permission to use an external source. Review selected content and access terms before any transfer. A complete export is for local use by authorized researchers.
 
 On the receiving side, obtain a **trusted digest independently** of the archive. For example, enter the received filename in `file` and that digest in `expected`. With a trusted copy of the tool use `python -IS scripts/research_packet.py --verify "$file" --sha256 "$expected"`. Alternatively, in a fresh directory with a trusted archive source, run
@@ -73,6 +75,16 @@ python -IS scripts/research_brief.py --partial --topic tambora --plans
 ~~~
 
 Use the second command with the short name of the most consequential feasible topic. `--partial` still requires a complete agenda, all handovers and valid metadata. With `--plans` the register must be present too. It reports missing direct Evidence paths and skips no identity, heading or path validation. Existing directories can be incomplete. A path marked absent may be a missing file in the export, a stale link or an unmerged study. Check the named revision and open reviews. [Study instructions](STUDIES.md) explain how to find work that exists elsewhere.
+
+Search across topics with `python -IS scripts/research_brief.py --partial --find PHRASE` even when a topic has no registered work. The identifier alone may miss related analyses under a different name. See [how to check study status](STUDIES.md).
+
+### When only the agenda is available
+
+Read the decision rule in a high-priority handover. Ask which parts are consequences of the stated assumptions alone. Try constructing two small populations with identical reported summaries and different answers to the proposed question. Alternatively derive a bound that rules out one interpretation. State the observation law, exact conditioning, target, units, admissible assumptions and a counterexample that would disprove the claim. Use synthetic inputs, preserve a small exact calculation and check it independently. Label a constructed example as such. A counterexample to a general inference cannot show which process produced a real deposit.
+
+Preserve any result in an authorized location with its starting revision, tested assumptions and first check that would need new evidence. Record which missing inputs matter. If even a design decision requires evidence that is absent, choose another problem. A fresh checkout should not need the previous author's private files to select useful work.
+
+### When the worked examples are available
 
 Pick one question with a realistic chance of changing a decision. The examples below can establish readiness or reveal a discrepancy. A successful replay by itself need not justify a new commit. Recheck the live agenda before choosing one.
 
