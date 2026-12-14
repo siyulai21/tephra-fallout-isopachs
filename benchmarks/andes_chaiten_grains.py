@@ -29,13 +29,66 @@ FIVE_CONTROLS = {11: "F12", 12: "F10", 13: "F09", 14: "F07", 15: "F06", 16: "F11
                  23: "F04", 27: "F20", 28: "F18", 29: "F15", 30: "F19", 31: "F16", 32: "F14"}
 
 
+def check_shared_accumulation(sheet, target="AC", source="AA", first=9, last=19):
+    """Validate one vertical shared recurrence without evaluating workbook code.
+
+    The literal formula column in the archival CSV preserves formula text
+    only. Empty text in a shared follower has a different meaning from a
+    missing formula element. Check the original XML before interpreting it.
+    This is deliberately restricted to the observed relative A1 pattern.
+    """
+    if not 2 <= first < last:
+        raise ValueError("Expected a multi-row range with a preceding row")
+    locations = {f"{target}{i}" for i in range(first, last + 1)}
+    leader = f"{target}{first}"
+    expression = f"{source}{first}+{target}{first - 1}"
+    nodes = {}
+    groups = {}
+    for cell in sheet.findall(".//{*}c"):
+        key = cell.get("r")
+        equations = cell.findall("{*}f")
+        if key in locations:
+            if key in nodes or len(equations) != 1:
+                raise ValueError(f"Expected one formula at {key}")
+            nodes[key] = equations[0]
+        for equation in equations:
+            if equation.get("t") == "shared":
+                groups.setdefault(equation.get("si"), []).append(key)
+    if set(nodes) != locations:
+        raise ValueError("Missing a shared formula cell")
+    head = nodes[leader]
+    index = head.get("si", "")
+    if (
+        len(index) > 10
+        or not index.isascii()
+        or not index.isdecimal()
+        or int(index) >= 2**32
+        or head.get("t") != "shared"
+        or head.get("ref") != f"{leader}:{target}{last}"
+        or head.text != expression
+    ):
+        raise ValueError(f"Check the shared range and relative formula at {leader}")
+    if len(groups[index]) != len(locations) or set(groups[index]) != locations:
+        raise ValueError("Unexpected shared formula membership")
+    for key, equation in nodes.items():
+        if key != leader and (equation.text or "ref" in equation.attrib):
+            raise ValueError(f"Unexpected definition at shared follower {key}")
+
+
+def checked_sheet(folder):
+    """Verify the A16-S2 edition and shared range before reading caches."""
+    with ZipFile(original(folder, "A16-S2")) as workbook:
+        sheet = ElementTree.fromstring(workbook.read("xl/worksheets/sheet1.xml"))
+    check_shared_accumulation(sheet)
+    return sheet
+
+
 def extract_tables(folder):
     raw = check_output(["pdftotext", "-layout", "-enc", "UTF-8", str(original(folder, "A16-S1")), "-"])
     page = raw.decode().split("\f")[1]
     lines = [line.split() for line in page.splitlines() if line.strip()]
     distal = [r for r in lines if len(r) == 6 and r[0].isdigit()]
-    with ZipFile(original(folder, "A16-S2")) as f:
-        sheet = ElementTree.fromstring(f.read("xl/worksheets/sheet1.xml"))
+    sheet = checked_sheet(folder)
     cells = {r.get("r"): r.findtext("{*}v") for r in sheet.findall(".//{*}c")}
     formulas = {r.get("r"): r.findtext("{*}f") for r in sheet.findall(".//{*}c")}
     columns = read(SOURCES / "Alfano-SM2.csv")[22:]
@@ -150,7 +203,7 @@ def station_columns():
 
 
 def cumulative_anomaly():
-    """Test the cached results separately from the surviving formula."""
+    """Check the cached numbers separately from the original worksheet XML."""
     rows = read(OUT / "cumulative-anomaly.csv")
     checked = []
     for prev, r in zip(rows, rows[1:]):
@@ -302,9 +355,24 @@ def run(verify=False, originals=None):
     return outputs
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--originals", type=Path, help="Extract source figures and numerical snapshots only")
     parser.add_argument("--verify", action="store_true")
-    args = parser.parse_args()
-    run(args.verify, args.originals)
+    parser.add_argument(
+        "--workbook-only",
+        action="store_true",
+        help="With --originals and --verify, check only the A16-S2 edition and AC9:AC19 formula structure",
+    )
+    args = parser.parse_args(argv)
+    if args.workbook_only:
+        if args.originals is None or not args.verify:
+            parser.error("--workbook-only requires --originals DIR and --verify")
+        checked_sheet(args.originals)
+        print("A16-S2 SHA-256 and AC9:AC19 shared formula verified. Cached values were not tested.")
+    else:
+        run(args.verify, args.originals)
+
+
+if __name__ == "__main__":
+    main()

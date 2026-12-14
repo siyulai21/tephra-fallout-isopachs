@@ -6,7 +6,9 @@ The [proximal inversion](../README.md) asks whether grain-size data independentl
 
 Use the same particle sizes and 2,140 kg/m³ fragment density as in the [proximal check](../README.md#recovering-the-anonymous-columns). The manuscript gives a distal bulk density of **997 kg/m³**. The [increments](distal-increments.csv) in the 42 distal SM2 columns Y–BN recover that total within 0.00003 kg/m³ at 41 stations. The reconstituted medians and sorting values agree to better than 0.00001 φ with those columns. The [mass balance](mass-balance.csv) fails for **AC, linked to 09-14**, with a total of 1,142.125 kg/m³.
 
-[The affected cells](cumulative-anomaly.csv) show a precise mechanism. The surviving formula in AC9 adds AA9 to AC8. In every row from 9 to 19, the stored AC number equals the number in AA on the same row plus AC on the preceding row. Treat blank AC8 as zero. In workbook precision all [11 numerical differences](duplicate-check.csv) are exactly zero. Column AA is already cumulative and is linked to station 09-09. The AC entries therefore accumulate **another site's cumulative counts**. Only AC9 retains this as an explicit formula. The remaining rows are numerical matches.
+All eleven cells in `AC9:AC19` contain a formula. The [archived CSV](cumulative-anomaly.csv) records only the literal text of each `f` element. The earlier audit described ten cells as numerical matches because this text was empty. In the original A16-S2 worksheet XML, AC9 defines the range and the expression `AA9+AC8`. Each of the ten following cells has a shared `f` element with the same group index and no expression of its own. The [shared-formula convention](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.cellformula) applies the same relative references in each row. AC19 thus adds AA19 to AC18.
+
+Independently check the numbers saved in the worksheet. Treat blank AC8 as zero. In rows 9 through 19 the number in AC equals the number in AA on the same row plus AC on the preceding row. All [11 numerical differences](duplicate-check.csv) are zero in binary64. Column AA already holds cumulative counts for 09-09. Column AC therefore accumulates **another site's cumulative counts**. Formula structure and saved values support the same explanation. Neither tells us who introduced it or which version was used elsewhere.
 
 Do not repair the missing distribution by differencing twice. This would recover AA. The two Watt sites are distinct and both have separate entries of **0.5 mm** in [Appendix G](../../../../sources/chaiten-2008/Watt-G.csv). These thicknesses remain usable. The particle distribution for 09-14 is unresolved in this workbook. No change to the assigned thickness or to the other columns follows from that inconsistency.
 
@@ -36,7 +38,13 @@ The [label inventory](load-inventory.csv) compares unlabeled multisets. Convert 
 
 ```sh
 python -m benchmarks.andes_chaiten_grains --verify
-python -m pytest -q tests/test_andes_chaiten_loads.py
+python -m pytest -q tests/test_andes_chaiten_loads.py tests/test_chaiten_shared_formulas.py
+```
+
+The default verification checks the numerical files in this repository. With lawful access to just the registered A16-S2 workbook, run the following from the full checkout. This read-only check needs standard Python, verifies the file hash, group membership, relative references and definition, and does no spreadsheet evaluation. It skips the PDF extraction and the numerical comparison. The synthetic test keeps the saved numbers unchanged while removing a formula, and separately changes the numbers with all formulas present.
+
+```sh
+python -BS -m benchmarks.andes_chaiten_grains --originals "$ORIGINALS" --workbook-only --verify
 ```
 
 Optional source extraction follows the [external file procedure](../../../../sources/chaiten-2008/README.md#repeat-the-source-extraction). It checks all three SHA-256 identifiers. The [checksums](SHA256SUMS) cover the five numerical source snapshots and the six derived products excluding the checksum list itself.
