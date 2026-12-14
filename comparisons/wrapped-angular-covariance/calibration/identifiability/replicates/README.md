@@ -30,7 +30,7 @@ Change the detection threshold on ring eight alone. All first seven rings remain
 | Half, 30 km | 45 | 45 | 45 | 0.098 |
 | Half, 300 km | 45 | 45 | 42 | 0.054 |
 
-The ten inconclusive cases at 0.4 cm include nine comparisons with 31.25 km³ and one with 80.78 km³. The 300 km covariance accounts for three. These cases leave room for sharper distance bounds. The 540 settings are dependent mathematical comparisons. The counts are not rates of success for real surveys.
+The ten inconclusive cases at 0.4 cm include nine comparisons with 31.25 km³ and one with 80.78 km³. The 300 km covariance accounts for three. A [separate calculation using all 96 reports](../resolution/) resolves seven in favor of the extension and leaves three open. The 540 settings are dependent mathematical comparisons. The counts are not rates of success for real surveys.
 
 ## What makes the comparison conservative?
 
