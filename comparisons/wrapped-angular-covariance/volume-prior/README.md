@@ -8,6 +8,8 @@ The test concerns model behaviour under the [registered point likelihood](DESIGN
 
 The [paired synthetic test](diffuse/README.md) exposes a cost. With no readings on the two outer rings the reference independent-volume prior increases the error of choosing the wrong shape by 15.91–18.03 percentage points for a broad 121.31 km³ field, compared with a matched amplitude prior. The error falls for a 50 km³ field. Changing the prior centres reverses that trade-off. Both true fields matter when assessing a correction.
 
+[Repeated surveys with a 2 mm reporting limit](diffuse/reporting/README.md) still benefit from the outer rings. With the broad shape true and the independent reference prior, adding 24 sites lowered the wrong-shape probability from 66.68–68.60% to 27.26–31.79%. Every non-detection was retained at its known location.
+
 ## Which quantity is free to vary?
 
 The original model adds a random constant to the log thickness field. Two kernels with the same value near a field station can distribute radically different quantities of material elsewhere. Changing even a spatially constant offset to a kernel changes its implied prior on volume.
