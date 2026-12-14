@@ -36,6 +36,12 @@ Read the [handover](README.md), relevant study design and most recent reviewed e
 
 Scratch paths, worker names, session identifiers and an old progress count are poor recovery keys. Only count results available to this session that pass the study's checks. Keep unpublished or blinded material in appropriately restricted storage when authorized. Never put private outcomes into public Git history for convenience.
 
+## Check which software produced a result
+
+Identify the input edition, software source and report edition separately. In the [historical forecast archive](../../comparisons/wrapped-angular-covariance/calibration/lineage/README.md), 29 reports carry seven engine hashes. Only one report matches the software in the same archive. Some changes alter a digest without changing predictions. A model fitted on a subset can also have a [different direction rule](../../comparisons/wrapped-angular-covariance/calibration/lineage/DIRECTIONS.md) from the full survey.
+
+Before rerunning a fit, compare the recorded source inventory and calculation settings with a candidate revision. Check the training and target rows and the recorded direction in each held-out split. Use overlapping predictions and numerical checks to test the match. Report whether the exact revision was recovered, an assembled source set matches the recorded digest, or another engine merely reproduces specific outputs. Keep failed provenance checks visible. For a new study preserve a full revision for every input, driver and solver, with runtime and dependency identities, even if one revision supplies all of them.
+
 ## Which calculation is being recovered?
 
 - **Proposed field fit.** Start at [the intended case roster](FIELDS.md). Compare its entries to verified local receipts, including planned fits that have no output. Rebuild a single case from its recorded input and model versions when needed.

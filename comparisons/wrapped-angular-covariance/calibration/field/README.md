@@ -4,6 +4,8 @@ Only **267 of 2,622 held-out measurements** in the four geographic blocks lie fa
 
 This audit uses the [fixed 29-case edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4). All catalogue comparisons use the original archived forecasts and split memberships. Four additional Hudson experiments withhold physical clusters or a field campaign. They are reported separately below.
 
+The [source and direction ledger](../lineage/) verifies all 29 forecast and split files against the historical reports. Their engine hashes cover seven source rosters. A reader using that archive revision's software would reproduce the recorded engine hash for Hudson alone. All 245 training subsets have the expected directional activation.
+
 ## The same 696 measured beds
 
 The outer holdouts contain 939 observations, including 696 measurements. For each of the 696, take its original geographic and outer-distance forecasts. Ignore minima, upper limits and intervals for this paired comparison. First compare means within each populated geographic block, giving those blocks equal weight in each eruption. Then repeat with equal weight per measurement in that eruption. Both summaries weight all 29 eruptions equally.
