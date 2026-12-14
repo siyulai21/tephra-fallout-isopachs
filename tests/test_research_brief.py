@@ -276,5 +276,9 @@ def test_short_session_from_public_files(tmp_path):
     detection = run("benchmarks/wrapped_angular/volume_detection.py")
     assert "stations · 576 rows" in detection and "shifts · 54 rows" in detection
     assert len(detection.splitlines()) == 6
+    holdout = run("benchmarks/wrapped_angular/holdout_receipts.py", "--tambora")
+    assert "78 individual interventions, no changed blocks" in holdout
+    assert "17 to 18 in training, same 6 held out" in holdout
+    assert "Line 4  118.72, -8.45  10 cm  added to training" in holdout
     with pytest.raises(subprocess.CalledProcessError):
         run(tool)

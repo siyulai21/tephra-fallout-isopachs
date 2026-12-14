@@ -2,14 +2,14 @@
 
 [Session brief](SESSION.md) · [Agenda](README.md) · [File list](short-session.paths) · [Continuity](CONTINUITY.md)
 
-Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and five independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
+Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and six independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
 
 ## Obtain one coherent edition
 
 Identify the upstream repository and a full commit ID through an authorized repository tool or existing checkout. Keep the chosen revision with your work. If the current revision cannot be checked, state the provenance and currency limit. Never mix files from moving branch tips.
 
 * To read the agenda, obtain `AGENTS.md`, `scripts/research_brief.py` and all of `docs/research/`, preserving relative paths. A repository connector can supply individual files. If only a few documents are accessible, read [the agenda](README.md) and an available handover directly.
-* For the field crosswalk and five executable examples below also obtain the remaining paths in [the list](short-session.paths). Each entry is a literal path from the repository root. No entry expands a directory. Include the [third-party notices](../../THIRD_PARTY_NOTICES.md). Use separate original sources according to their access and reuse terms.
+* For the field crosswalk and six executable examples below also obtain the remaining paths in [the list](short-session.paths). Each entry is a literal path from the repository root. No entry expands a directory. Include the [third-party notices](../../THIRD_PARTY_NOTICES.md). Use separate original sources according to their access and reuse terms.
 * From an existing trusted checkout with the chosen revision locally available, the following Bash commands create a fresh directory. Review the list before use. They take only committed copies. Uncommitted drafts, private receipts and current workers stay in the original workspace.
 
 ~~~bash
@@ -87,6 +87,16 @@ python -IS benchmarks/calbuco_signed_results.py --tables-only
 Use the [station predictions](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/probes.csv) and [six completed fits](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md). Require eight directed contrasts, 30 annuli and 60 probe records. Compare `signed` with `extra` and explain why that −0.08343% change and the earlier +41.61% test cannot identify the effect of one station. The text packet omits the figure. Read `probes.csv` for the same values. A fresh `--write-new NEW_DIRECTORY` without `--tables-only` can regenerate the illustration and tables outside the packet.
 
 This arithmetic can expose a mistaken claim even when fitting is unavailable. It cannot validate transcription from an original workbook. Use the separate [source verification](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) from a full checkout for that question. The packet contains derived evidence and attribution. Obtain any original workbooks separately under their access terms.
+
+### Trace a change in the training data
+
+Run a check against the [original Tambora table](../../data/inputs/tambora-supplied-observations.csv), the [released splits](../../eruptions/tambora/results/wrapped-angular-covariance/partitions.json) and the [fold experiment](../../comparisons/wrapped-angular-covariance/fold-independence/README.md).
+
+~~~bash
+python -IS benchmarks/wrapped_angular/holdout_receipts.py --tambora
+~~~
+
+Lines 28 and 29 are marked pseudo. The 26 accepted reports each had three individual interventions with no change to a split. In a separate constructed example, treating both lines 5 and 6 as upper limits halves the buffer to 40.293069 km. Line 4 then enters the training set for geographic block 2. Check the six test line numbers in the archived block. Would the instrument or the outcome of a visit determine the report type in your proposed survey? The example checks the archived evidence for one case. Recomputing distances or changing a rule needs the full study checkout.
 
 ### Challenge a field identity
 

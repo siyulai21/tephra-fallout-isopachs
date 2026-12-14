@@ -126,6 +126,8 @@ def test_require_regular_committed_content(repo):
         "-p",
         "results/hidden.csv",
         "data/sources/archive.zip",
+        "data/inputs/other.csv",
+        "eruptions/tambora/results/wrapped-angular-covariance/forecasts.json",
         "AGENTS.md",
     ],
 )

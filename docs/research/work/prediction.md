@@ -1,8 +1,10 @@
 # Where and why do forecasts miss thick deposits?
 
-Reviewed 2026-12-14 UTC at `c93b8f5284674c148d1832cd3173f5df2a8b7f92`.
+Reviewed 2026-12-14 UTC at `6da8479476f7b89ac05093acc19682326b39ce16`.
 
 ## Evidence
+
+A [catalogue-wide membership test](../../../comparisons/wrapped-angular-covariance/fold-independence/README.md) recovered all 262 available published blocks. Changing reports individually 12,693 times or restoring all 637 minima to lower limits left training and test memberships unchanged. In a constructed joint challenge, two Tambora reports remained held out while a third entered training. A [14-site control](../../../tests/test_holdout_response.py) shows that one change can suffice in a smaller survey. Record which report types are known before a visit. Test membership separately from predictive scores before transferring this design to a new sampling frame.
 
 [Geographic block counts](../../../comparisons/coverage.md) · [Extrapolation](../../../comparisons/wrapped-angular-covariance/calibration/extrapolation/README.md) · [Field scores](../../../comparisons/wrapped-angular-covariance/calibration/field/README.md) · [IDW control](../../../comparisons/wrapped-angular-covariance/idw-control/README.md) · [Weighting experiment](../../../comparisons/wrapped-angular-covariance/idw-control/balance/README.md)
 
@@ -33,5 +35,7 @@ Follow the [two independent designs](../STUDIES.md) for Cordón Caulle. Check th
 Persistent misses across independent settings motivate a challenge to the observation or transport law. Concentration in one system calls for a source-specific review before generalization. If existing tests answer this, predeclare an independent transfer test on a new survey before reading the forecasts. Hold new predictions private until the relevant design allows scoring.
 
 ## Recovery
+
+For the [held-out report experiment](../../../comparisons/wrapped-angular-covariance/fold-independence/REPLAY.md) run `python -IS benchmarks/wrapped_angular/holdout_receipts.py`. Its `--tambora` option works in a [small handover](../SHORT.md). A full rerun can resume at a checked survey in the same software environment. Use a separate directory when the environment changes.
 
 Use `python -S -m benchmarks.wrapped_angular.coverage_weights --verify` to check the denominators in a source export. Run `python -m pytest -q tests/test_calibration_extrapolation.py tests/test_idw_balance.py`. For the historical set use `python -S -m benchmarks.wrapped_angular.calibration_distal_report --verify --output comparisons/wrapped-angular-covariance/calibration/distal`. Use the [balance fold inventory](../../../comparisons/wrapped-angular-covariance/idw-control/balance/slots.csv) and retained predictions. Do not refit a model merely to rescore it. The historical results are development evidence. For the Campanian comparison use `python -m benchmarks.wrapped_angular.calibration_component_report --verify --output comparisons/wrapped-angular-covariance/calibration/component-fraction`. Follow the [historical source checks](../../../comparisons/wrapped-angular-covariance/calibration/component-fraction/REPLAY.md) before regenerating any Monte Carlo samples.
