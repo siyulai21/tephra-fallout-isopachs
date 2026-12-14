@@ -33,7 +33,7 @@ At the principal vent, the four Gardner beds AC-02 to AC-05 lie 5.87–6.57 km a
 
 ## How special are these omissions in this survey?
 
-The [deletion census](deletions.csv) includes every five-record subset. Counts include ties and the observed omission, using the tolerances in the plan. “Both” means a gap at least as wide and support at most as high as with the five ash-only beds removed.
+The [deletion census](deletions.csv) includes every five-record subset. A [separate count from the retained endpoints](ARCS.md) shows why **all 98** omissions meeting the angular threshold involve AC-05. Counts include ties and the observed omission, using the tolerances in the plan. “Both” means a gap at least as wide and support at most as high as with the five ash-only beds removed.
 
 | Omitted records | Sets | Gap ≥ observed | Support ≤ observed | Both | Sets disjoint from ash group | Both among disjoint |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
