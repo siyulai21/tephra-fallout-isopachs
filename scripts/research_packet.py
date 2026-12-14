@@ -17,6 +17,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LIST = "docs/research/short-session.paths"
+DESIGNS = "scripts/research_designs.py"
 REQUIRED = frozenset(
     {
         LIST,
@@ -107,6 +108,7 @@ def selection(raw):
             )
             and (
                 name in REQUIRED
+                or name == DESIGNS
                 or name in CASE_EXAMPLE
                 or name in METHOD_NOTES
                 or name.startswith(
@@ -162,6 +164,9 @@ def agenda_files(root, revision, names):
     topics = re.findall(r"\]\(work/([a-z][a-z0-9-]*)\.md\)", text)
     checked(bool(topics) and len(set(topics)) == len(topics), "Need one agenda link per topic")
     selected = GUIDANCE | {f"docs/research/work/{name}.md" for name in topics}
+    # Older editions predate the optional design reader.
+    if DESIGNS in names:
+        selected = selected | {DESIGNS}
     listed = {path for path in names if path.startswith("docs/research/work/")}
     checked(selected <= set(names) and listed <= selected, "Reconcile guidance, agenda and handover list")
     return sorted(selected)
@@ -215,6 +220,7 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "  python -IS benchmarks/wrapped_angular/instrument_audit.py\n"
             "  python -IS benchmarks/wrapped_angular/lattice_loss.py\n"
         )
+    recovery = "Check a separate authorized copy with python -IS scripts/research_designs.py --topic NAME --verify FOLDER\n"
     extra = {
         "REVISION": (revision + "\n").encode("ascii"),
         "MANIFEST.json": (json.dumps(receipt, sort_keys=True, indent=2) + "\n").encode(),
@@ -227,7 +233,8 @@ def build(root, revision, *, agenda_only=False, methods=False):
             + "Read AGENTS.md and docs/research/SESSION.md, then docs/research/SHORT.md.\n"
             "Read the agenda with python -IS scripts/research_brief.py --partial\n"
             "For selected examples use python -IS scripts/research_brief.py --available\n"
-            "If the chosen design is missing, check the named revision or use the three-site example in SHORT.md.\n"
+            + (recovery if DESIGNS in listing else "")
+            + "If the chosen design is missing, check the named revision or use the three-site example in SHORT.md.\n"
             "None of these selections supports the full field-candidate check.\n"
             "Check current upstream and reviews before relying on the priorities.\n"
             "Missing files and unresolved links are expected. Preserve upstream files.\n"
@@ -280,6 +287,7 @@ def check_directory(folder, body):
         )
         allowed = set(selection(saved.read(LIST))) | required
         checked(names <= allowed, "Unexpected member outside the selection")
+        checked(DESIGNS not in allowed or DESIGNS in names, "Missing listed design reader")
         for info in items:
             path = folder
             for part in info.filename.split("/"):

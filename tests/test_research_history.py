@@ -222,3 +222,113 @@ def test_focus_includes_verified_cross_topic_file(tmp_path):
     assert not without["entries"][1]["verified"]
     all_items = recover(tmp_path, branch(design))
     assert len(all_items["entries"]) == 3
+
+
+def test_exact_protocol_recovery_from_export(tmp_path):
+    from scripts import research_designs as designs
+
+    root = tmp_path / "source"
+    root.mkdir()
+    base, original = setup(root)
+    # Retain two revisions at the same path and leave untracked neighbours.
+    newer = b"Keep the stopped run. Check the changed tolerance.\n"
+    (root / DOC).write_bytes(newer)
+    git(root, "add", DOC)
+    git(root, "commit", "-qm", "Amend protocol")
+    amendment = git(root, "rev-parse", "HEAD")
+    with (root / "docs/research/study-register.csv").open("a", newline="") as f:
+        csv.writer(f).writerow(
+            ["test", "Amendment", amendment, DOC, sha256(newer).hexdigest(), "Only this tolerance."]
+        )
+    (root / DOC).write_bytes(b"Never copy an uncommitted edit")
+    (root / DOC).with_name("outcomes.csv").write_bytes(b"Never requested")
+    dest = tmp_path / "private"
+    plans = designs.selected(root, "test")
+    assert designs.save(root, dest, plans) == len(BODY) + len(newer)
+    assert sorted(p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()) == sorted(
+        [original + "/" + DOC, amendment + "/" + DOC]
+    )
+    assert (dest / original / DOC).read_bytes() == BODY and (dest / amendment / DOC).read_bytes() == newer
+    with pytest.raises(FileExistsError):
+        designs.save(root, dest, plans)
+    with pytest.raises(ValueError, match="Unknown"):
+        designs.selected(root, "other")
+
+    # A later session can check a supplied folder without Git, history or the source checkout.
+    exported = tmp_path / "export"
+    shutil.copytree(root / "docs", exported / "docs")
+    (exported / "scripts").mkdir()
+    for name in ("research_brief.py", "research_designs.py"):
+        shutil.copyfile(ROOT / "scripts" / name, exported / "scripts" / name)
+
+    def run(code):
+        p = subprocess.run(
+            [
+                sys.executable,
+                "-IS",
+                str(exported / "scripts/research_designs.py"),
+                "--verify",
+                str(dest),
+                "--topic",
+                "test",
+            ],
+            env={"PATH": ""},
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert p.returncode == code, p.stderr
+        return p.stdout + p.stderr
+
+    assert "2 registered designs verified" in run(0)
+    (dest / "ignored.csv").write_text("not selected")
+    assert "Extra files" in run(0)
+    item = dest / original / DOC
+    item.write_bytes(newer)
+    assert "Wrong digest" in run(2)
+    item.rename(tmp_path / "move")
+    assert "Missing regular file" in run(2)
+    other = tmp_path / "other"
+    other.write_bytes(BODY)
+    try:
+        item.symlink_to(other)
+    except OSError:
+        pytest.skip("No symbolic links")
+    assert "Symbolic link" in run(2)
+
+
+def test_recovery_requires_consistent_commit_path_and_digest(tmp_path):
+    from scripts import research_designs as designs
+    from dataclasses import replace
+
+    base, design = setup(tmp_path)
+    (plan,) = designs.selected(tmp_path)
+    dest = tmp_path / "unused"
+    for change in [
+        {"revision": base},
+        {"revision": "1" * 40},
+        {"revision": git(tmp_path, "rev-parse", design + ":" + DOC)},
+        {"sha256": "e" * 64},
+        {"design": "data/audits/example/UNLISTED.md"},
+    ]:
+        with pytest.raises(ValueError):
+            designs.save(tmp_path, dest, [plan, replace(plan, **change)])
+        assert not dest.exists()
+
+    try:
+        link = (tmp_path / DOC).with_name("LINK.md")
+        link.symlink_to("DESIGN.md")
+    except OSError:
+        pytest.skip("No symbolic links")
+    git(tmp_path, "add", str(link.relative_to(tmp_path)))
+    git(tmp_path, "commit", "-qm", "A symbolic link is not an independent source")
+    head = git(tmp_path, "rev-parse", "HEAD")
+    wrong = replace(
+        plan,
+        design=link.relative_to(tmp_path).as_posix(),
+        revision=head,
+        sha256=sha256(b"DESIGN.md").hexdigest(),
+    )
+    with pytest.raises(ValueError, match="not a regular design"):
+        designs.save(tmp_path, dest, [wrong])
+    assert not dest.exists()
