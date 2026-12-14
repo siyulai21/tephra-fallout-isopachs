@@ -14,7 +14,8 @@ from .deposit_field import FIRST_CM
 from .contour_limits import local_half_width
 from .maps import frame_bounds
 from .relief import COPERNICUS_CREDIT, isopach_terrain
-from .shorelines import detail, local_mask
+from .shorelines import IGN_CREDIT, detail, island_provenance, la_palma_vent, local_mask
+from .shorelines import WATER_CREDIT, calbuco_vent, water_provenance
 from .style import INTERPRETED_UPPER_EDGE, OBSERVATION_MARKERS, case_subtitle
 
 
@@ -97,7 +98,13 @@ def plot_observations(ax, data, meta, levels, palette, bounds):
 def draw_relief(ax, bounds, vent):
     shoreline = detail(bounds)
     x, y = regular_axes(bounds, shoreline["raster_long_side"])
-    mask = local_mask(x, y, vent, shoreline["tier"])
+    use_ign = la_palma_vent(vent)
+    if use_ign:
+        shoreline["la_palma"] = island_provenance()
+    lakes = calbuco_vent(vent)
+    if lakes:
+        shoreline["calbuco"] = water_provenance()
+    mask = local_mask(x, y, vent, shoreline["tier"], la_palma=use_ign, calbuco=lakes)
     _, inverse, _ = make_laea_transform(*vent)
     longitude, latitude = inverse.transform(*np.meshgrid(x, y))
     image, dem = isopach_terrain(longitude, latitude, mask, x, y)
@@ -182,7 +189,9 @@ def plate(path, field, data, meta, name, receipt):
         )
         views[key] = view
         if main:
-            label = "Full deposit"
+            # The plotting floor can leave most observations beyond the outer isopach.
+            label = (f"{outer['level_cm']:g} cm outline  ·  "
+                     f"{outer['inside']}/{outer['accepted_rows']} sites inside")
         else:
             count = view["sites_in_frame"]
             label = f"{key.title()}  ·  {count} {'site' if count == 1 else 'sites'}"
@@ -203,6 +212,10 @@ def plate(path, field, data, meta, name, receipt):
                frameon=False, ncol=min(5, len(handles)), fontsize=8,
                columnspacing=1.3, handletextpad=.45)
     credit = "NOAA ETOPO 2022 · GSHHG shorelines"
+    if "la_palma" in views["full"]["shoreline"]:
+        credit += f" · La Palma 2026 municipal union · {IGN_CREDIT}"
+    if "calbuco" in views["full"]["shoreline"]:
+        credit += "\n" + WATER_CREDIT
     for resolution, metres in ((1, 30), (3, 90)):
         if any(v["dem"]["arcseconds"] == resolution for v in views.values()):
             credit += "\n" + textwrap.fill(COPERNICUS_CREDIT.replace("™-90", f"™-{metres}"), width=139)

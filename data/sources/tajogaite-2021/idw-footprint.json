@@ -1,0 +1,114 @@
+{
+  "crs": "EPSG:32628",
+  "columns": 14417,
+  "rows": 22780,
+  "geotransform": [
+    205410.0360652306,
+    2.0,
+    0.0,
+    3195931.4958246103,
+    0.0,
+    -2.0
+  ],
+  "nodata": -3.4028234663852886e+38,
+  "origin_lonlat": [
+    -17.8647,
+    28.6126
+  ],
+  "lava_polygon_m2": 12410760,
+  "island_polygon_m2": 716120262,
+  "ground_per_projected_m2": [
+    0.99865899,
+    0.99905734
+  ],
+  "ign_polygon_m2": 707771658,
+  "deltas": {
+    "flow_m2": 12410776,
+    "flow_outside_ign_m2": 29832,
+    "flow_on_zero_elevation_m2": 469476,
+    "of_which_inside_ign_m2": 439840,
+    "of_which_idw_valid_m2": 11692
+  },
+  "masks": {
+    "valid": {
+      "cells": 176734228,
+      "projected_m2": 706936912,
+      "projected_m3": 28106840.008,
+      "estimated_m2": 706141861,
+      "estimated_m3": 28074848,
+      "max_cm": 691.210999
+    },
+    "positive": {
+      "cells": 116752817,
+      "projected_m2": 467011268,
+      "projected_m3": 28106840.008,
+      "estimated_m2": 466484473,
+      "estimated_m3": 28074848,
+      "max_cm": 691.210999
+    },
+    "inside_gshhg": {
+      "cells": 169453757,
+      "projected_m2": 677815028,
+      "projected_m3": 27733473.414,
+      "estimated_m2": 677055491,
+      "estimated_m3": 27701928,
+      "max_cm": 691.210999
+    },
+    "outside_gshhg": {
+      "cells": 7280471,
+      "projected_m2": 29121884,
+      "projected_m3": 373366.594,
+      "estimated_m2": 29086369,
+      "estimated_m3": 372920,
+      "max_cm": 13.695699
+    },
+    "inside_ign": {
+      "cells": 176639072,
+      "projected_m2": 706556288,
+      "projected_m3": 28102422.004,
+      "estimated_m2": 705761680,
+      "estimated_m3": 28070435,
+      "max_cm": 691.210999
+    },
+    "outside_ign": {
+      "cells": 95156,
+      "projected_m2": 380624,
+      "projected_m3": 4418.004,
+      "estimated_m2": 380180,
+      "estimated_m3": 4413,
+      "max_cm": 17.955782
+    },
+    "inside_emsr546": {
+      "cells": 2982312,
+      "projected_m2": 11929248,
+      "projected_m3": 7091199.122,
+      "estimated_m2": 11915144,
+      "estimated_m3": 7083007,
+      "max_cm": 601.216919
+    },
+    "outside_emsr546": {
+      "cells": 173751916,
+      "projected_m2": 695007664,
+      "projected_m3": 21015640.886,
+      "estimated_m2": 694226717,
+      "estimated_m3": 20991841,
+      "max_cm": 691.210999
+    },
+    "within_500m": {
+      "cells": 196340,
+      "projected_m2": 785360,
+      "projected_m3": 2531782.737,
+      "estimated_m2": 784468,
+      "estimated_m3": 2528904,
+      "max_cm": 691.210999
+    },
+    "outside_union_of_flow_and_500m_disk": {
+      "cells": 173624225,
+      "projected_m2": 694496900,
+      "projected_m3": 19616408.321,
+      "estimated_m2": 693716532,
+      "estimated_m3": 19594197,
+      "max_cm": 653.753235
+    }
+  }
+}

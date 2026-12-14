@@ -36,6 +36,10 @@ CHECKS = (
     Check("toya_caulle_airfall --verify", TOYA_CAULLE),
     Check("japanese_caldera_airfall --verify", JAPAN),
     Check("askja_airfall --verify", ("askja-1875",)),
+    Check("andes_calbuco --verify", ("calbuco-2015",)),
+    Check("andes_calbuco_water --verify", ("calbuco-2015",)),
+    Check("tajogaite_airfall --verify", ("tajogaite-2021",)),
+    Check("tajogaite_shoreline --verify", ("tajogaite-2021",)),
     Check("chichon_airfall --verify", ("el-chichon-1982",)),
     Check("fuji_airfall --verify", ("fuji-1707",)),
     Check("helens_airfall --verify", ("mount-st-helens-1980",)),
@@ -60,6 +64,8 @@ CHECKS = (
     Check("aso_occurrence_evidence", ("aso-4",)),
 )
 SENSITIVITY = (
+    Check("tajogaite_profiles --verify", ("tajogaite-2021",)),
+    Check("tajogaite_sensitivity --verify", ("tajogaite-2021",)),
     Check("helens_wood --verify --fit", ("mount-st-helens-1980",)),
     Check("wrapped_angular.toya_caulle_sensitivity --verify", TOYA_CAULLE),
     Check("wrapped_angular.survey_sensitivity --verify", SURVEYS),

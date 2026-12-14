@@ -4,16 +4,19 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 ## Catalogue results
 
-Across **29 eruptions and 3,744 accepted observations**, the geographic tests include 2,622 measured beds and 617 reported minima. At measured beds, the mean negative log score is 1.408 and nominal 95% intervals cover 90.3%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 28 of 29 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+Across **31 eruptions and 4,231 accepted observations**, the geographic tests include 3,029 measured beds and 637 reported minima. At measured beds, the mean negative log score is 1.403 and nominal 95% intervals cover 90.7%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 30 of 31 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
 
 **[Enco’s conditional interval](../eruptions/mocho-enco/README.md#volumes-and-geographic-prediction) is unstable.** Its upper endpoint changed by 26.2% on the last refinement. The largest difference between the two integration rules for individual draws was 1.84%. The separate integrals of the pointwise median and quartile maps passed. When comparing cases, use the mapped component named on each page. Several reconstructions cover only a single fall bed.
 
 [Survey extent](survey-extent.md) partitions each median-map volume by the convex hull and the distance to the farthest observation. The hull can span large gaps. Geographic holdouts test prediction away from the training sites.
 
+The [La Palma study](../eruptions/tajogaite-2021/README.md) illustrates why local bed predictions and whole-Earth volume need separate evaluation. Geographic intervals cover 260 of 262 measurements. The primary median still falls below all 14 readings within 1 km and assigns 86.5% of the integrated volume to the region beyond the farthest fitted site. At [Calbuco](../eruptions/calbuco-2015/README.md) three points remain for training when the main lobe is withheld.
+
 ## Where predictions fail
 
 These investigations keep the [29-eruption edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4) fixed so changes to the catalogue do not change the comparisons.
 
+- **The ranking depends on what is left out.** In the original 29 surveys the wrapped bed forecasts beat geometric inverse-distance weighting on 24 geographic tests. The geometric control has smaller average error when quadrants are held out. [Paired predictions and local controls](wrapped-angular-covariance/idw-control/README.md) include separate results for revised Mount St. Helens, Calbuco and La Palma.
 - **Distal beds were often thicker than predicted.** At 267 measurements beyond every training radius, nominal 95% intervals covered 77.9%. Inside the training hull they covered 93.8%. Three eruptions account for 40 of the 55 distant observations above their upper limit. [Distances, coverage and influence checks](wrapped-angular-covariance/calibration/extrapolation/README.md)
 - **The test design affects what a score means.** The [same 696 outer beds](wrapped-angular-covariance/calibration/field/README.md) can have nearer neighbours after an entire outer band is withheld than after geographic blocks are withheld. Reweighting [shared survey locations](wrapped-angular-covariance/calibration/overlap/README.md) changes the sign of some average log-score differences.
 - **Stable numerical estimates can be physically implausible.** The [volume-tail audit](wrapped-angular-covariance/enco-tail/README.md) finds impossible deposits in Enco simulations. A [continuous-area calculation](wrapped-angular-covariance/continuous-volume/README.md) also finds an Earth-volume exceedance probability of at least 0.241% at Enco and 1.39 per million at Pollena. The problem persists in both cases before model components are discarded.

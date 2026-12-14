@@ -1,6 +1,6 @@
 # Elevation for observation and isopach maps
 
-The map generator reprojects surface elevation into each vent-centred equal-area frame. Green lowlands, tan uplands and brown ridges combine with northwest hillshade. One GSHHG 2.3.7 mask supplies the land, ocean and lake fill and the shoreline outline. The atlas uses full-resolution GSHHG up to 0.3 km per projected map sample, high resolution up to 1.5 km, and intermediate resolution at broader scales. Natural Earth supplies place names. The thickness legend refers to the site markers. [GSHHG assets and licence](../shorelines/README.md)
+The map generator reprojects surface elevation into each vent-centred equal-area frame. Green lowlands, tan uplands and brown ridges combine with northwest hillshade. By default one GSHHG 2.3.7 mask supplies the land, ocean and lake fill and the shoreline outline. The atlas uses full-resolution GSHHG up to 0.3 km per projected map sample, high resolution up to 1.5 km, and intermediate resolution at broader scales. Natural Earth supplies place names. The thickness legend refers to the site markers. [GSHHG assets and licence](../shorelines/README.md)
 
 | Frame span | Preferred elevation grid |
 |---|---|
@@ -31,7 +31,7 @@ For the Laacher See and Campanian atlases, additional 3- and 15-arc-second windo
 
 ## Isopach plates
 
-The three-scale isopach renderer selects the finest packaged crop that covers the map panel at its span. The closest frames can use Copernicus GLO-30 (1 arc-second) or GLO-90 (3 arc-seconds). Wider views use ETOPO 2022 at 15, 60 or 120 arc-seconds. Water and coastlines use the GSHHG mask. Each plate’s rendering receipt gives the resolution and the asset fingerprint. [Isopach crop definitions and source hashes](isopach-sources.json)
+The three-scale isopach renderer selects the finest packaged crop that covers the map panel at its span. The closest frames can use Copernicus GLO-30 (1 arc-second) or GLO-90 (3 arc-seconds). Wider views use ETOPO 2022 at 15, 60 or 120 arc-seconds. Water and coastlines use GSHHG with the [documented local replacements](../shorelines/README.md#regional-water-masks). Each plate’s rendering receipt gives the resolution and the asset fingerprint. [Isopach crop definitions and source hashes](isopach-sources.json)
 
 Produced using Copernicus WorldDEM™-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
@@ -45,11 +45,13 @@ The Cordón Caulle and Tōya inventories include Copernicus GLO-90 for Andean se
 
 The [survey receipt](surveys-sources.json) covers Fuji, Kikai, Taupō, Hudson, Mocho-Choshuenco, Vesuvius and Mount St. Helens. The four Mocho-Choshuenco surveys also use the [southern Andes crops](toya-caulle-sources.json). Separate receipts cover [El Chichón](mexico-sources.json) and [Askja](iceland-sources.json). Close views use Copernicus GLO-90 with ETOPO 2022 for wider areas and marine coverage. Each receipt lists source URLs, checksums, grid spacing and exact bounds. The same regional tiles serve the observation plates and modeled contours.
 
+The [coastal survey receipt](coastal-sources.json) covers Calbuco, the Chaitén area and La Palma. Calbuco uses 1″ GLO-30 at spans up to 25 km where the lake crop covers the panel, then 3″ GLO-90 up to 65 km. For the two southern Andean cases wider views can use the existing Cordón Caulle regional tiles. La Palma uses 1″, 3″ and 15″ at observation map spans up to 25, 75 and 365 km. Two adjacent Copernicus tiles include land west of 18° W. The relief may predate the 2021 deltas. The [local water layers](../shorelines/README.md#regional-water-masks) apply only to the map imagery.
+
 After downloading the named source rasters, rebuild from the repository root.
 
 ```sh
 assets=src/empirical_isopach/assets/relief
-for receipt in surveys mexico iceland
+for receipt in surveys mexico iceland coastal
 do
     python -m benchmarks.build_isopach_relief /path/to/geotiffs \
         --manifest "$assets/$receipt-sources.json" --output "$assets/$receipt-sources.json"

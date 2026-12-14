@@ -37,6 +37,10 @@ ISOPACH_RECEIPT = ASSETS / "isopach-sources.json"
 ICELAND_RECEIPT = ASSETS / "iceland-sources.json"
 MEXICO_RECEIPT = ASSETS / "mexico-sources.json"
 SURVEY_RECEIPT = ASSETS / "surveys-sources.json"
+COASTAL_RECEIPT = ASSETS / "coastal-sources.json"
+SOUTHERN_ANDES = {"calbuco-2015", "chaiten-2008"}
+LA_PALMA = "tajogaite-2021"
+COASTAL_CASES = SOUTHERN_ANDES | {LA_PALMA}
 SURVEY_REGIONS = {
     "vesuvius-pollena-472": "vesuvius",
     "fuji-1707": "fuji",
@@ -84,6 +88,11 @@ def survey_inventory():
 
 
 @lru_cache(maxsize=1)
+def coastal_inventory():
+    return json.loads(COASTAL_RECEIPT.read_text())
+
+
+@lru_cache(maxsize=1)
 def isopach_inventory():
     return json.loads(ISOPACH_RECEIPT.read_text())
 
@@ -119,12 +128,19 @@ def relief_provenance():
         source["regional_assets_sha256"] = sha256(SURVEY_RECEIPT.read_bytes()).hexdigest()
         if SURVEY_REGIONS[ATLAS_CASE.get()] == "mocho":
             source["andes_assets_sha256"] = sha256(TOYA_CAULLE_RECEIPT.read_bytes()).hexdigest()
+    if ATLAS_CASE.get() in COASTAL_CASES:
+        source["regional_assets_sha256"] = sha256(COASTAL_RECEIPT.read_bytes()).hexdigest()
+        if ATLAS_CASE.get() in SOUTHERN_ANDES:
+            source["andes_assets_sha256"] = sha256(TOYA_CAULLE_RECEIPT.read_bytes()).hexdigest()
+        if ATLAS_CASE.get() in {LA_PALMA, "calbuco-2015"}:
+            source["source"] = SOURCE.replace("GLO-90", "GLO-30 and GLO-90")
     return source
 
 
 def verify_assets():
     tiles = inventory()["tiles"] + european_inventory()["tiles"] + isopach_inventory()["tiles"] + caldera_inventory()["tiles"] + toya_caulle_inventory()["tiles"]
     tiles += survey_inventory()["tiles"] + mexico_inventory()["tiles"] + iceland_inventory()["tiles"]
+    tiles += coastal_inventory()["tiles"]
     hashes = {tile["file"]: tile["sha256"] for tile in tiles}
     for name, expected in hashes.items():
         path = ASSETS / name
@@ -163,6 +179,14 @@ def elevation(lon, lat, valid, span):
         if region == "mocho":
             regional += [t for t in toya_caulle_inventory()["tiles"] if t["case"] == "cordon-caulle-2011"]
     tiers = ((3, 45), (15, 365), (60, 1450))
+    if slug in COASTAL_CASES:
+        regional += [t for t in coastal_inventory()["tiles"] if t["case"] == slug]
+        if slug in SOUTHERN_ANDES:
+            regional += [t for t in toya_caulle_inventory()["tiles"] if t["case"] == "cordon-caulle-2011"]
+            if slug == "calbuco-2015":
+                tiers = ((1, 25), (3, 65), (15, 365), (60, 1450))
+        else:
+            tiers = ((1, 25), (3, 75), (15, 365))
     return sample_relief(lon, lat, valid, span, regional + european + inventory()["tiles"], tiers)[0]
 
 
@@ -212,6 +236,7 @@ def isopach_terrain(lon, lat, mask, x, y):
     tiers = ((1, 25), (3, 90), (15, 650), (60, 2450))
     tiles = isopach_inventory()["tiles"] + european_inventory()["tiles"] + caldera_inventory()["tiles"] + toya_caulle_inventory()["tiles"] + inventory()["tiles"]
     tiles += survey_inventory()["tiles"] + mexico_inventory()["tiles"] + iceland_inventory()["tiles"]
+    tiles += coastal_inventory()["tiles"]
     z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)), tiles, tiers)
     resolution = tile["arcseconds"] if tile else 120
     source = {1: "Copernicus GLO-30", 3: "Copernicus GLO-90"}.get(resolution, "NOAA ETOPO 2022")
