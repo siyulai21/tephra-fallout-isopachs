@@ -1,0 +1,23 @@
+# Which observations can bound the missing volume?
+
+Reviewed 2026-12-14 UTC at `c0d750b0dff775b7c6aa477f5872203424334327`.
+
+## Evidence
+
+[Historical footprints](../../../comparisons/wrapped-angular-covariance/calibration/historical/README.md) · [Unseen lobes](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/README.md) · [Complete circular means](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/README.md) · [Independent checks](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/TANGENTS.md) · [Survey design](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/MINIMAX.md) · [Radial conditioning](../../../comparisons/wrapped-angular-covariance/calibration/representation/RADIAL-RESULTS.md) · [Continuous angular error](../../../comparisons/wrapped-angular-covariance/calibration/representation/CONTINUUM-RESULTS.md)
+
+The local diffuse survey recovers the 0.5 cm footprint with overlap 0.941 while the volume interval misses 120 km³. A different synthetic example has 50 km³. Its six inner circular means at ±5% admit 24–40 km³ under a 300 km limit on exponential lengths. Two more distant means refute that assumption. Allowing lengths to 10,000 km leaves at least 34.56–454.07 km³ compatible with all eight. These are compatible totals under stated assumptions, without probabilities. Sparse point readings contain less information about each circle. Separately, a finite angular basis misses some forked shapes even with free radial coefficients. That lower bound alone cannot explain a survey's volume error.
+
+## Next test
+
+Check which gains from extending the survey persist with a reporting limit and incomplete bearings.
+
+Look for completed checks or follow-ups to the registered survey design first. Retain pairs of admissible fields that agree on every report. Compare the same sampling budget, reporting rule, minimum total and admissible thinning lengths. Distinguish exact circular means, point readings, positive-width samples and integrated mass. Have an independent implementation verify both reported extremes or a counterexample before using a guarantee.
+
+## Decision
+
+A guarantee depends on a physically supported shape class and measurement rule. If small changes to a reporting floor, upper thinning length or angular assumption destroy the gain, seek direct distal measurements or transport evidence for that restriction. Where a search stops, keep the numerical gap visible and any valid one-sided result. If solving is expensive, independently verify an archived pair or audit the assumed measurement threshold against a surveyed bed. Keep all these development tests separate from the [sealed trials](trials.md).
+
+## Recovery
+
+From the repository root run `python -S -m benchmarks.wrapped_angular.calibration_footprint_summary --output comparisons/wrapped-angular-covariance/calibration/historical --verify`. To replay all 288 mixture problems, use the [frozen environment and verification command](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/README.md#reproduce). The stored examples and bounds can be checked without repeating the search or fitting a field.
