@@ -30,9 +30,10 @@ REQUIRED = frozenset(
         "scripts/research_packet.py",
     }
 )
-# Two public survey files for the worked membership example, with exact paths.
+# Exact public files for the membership and bearing examples.
 CASE_EXAMPLE = frozenset(
     {
+        "data/inputs/aniakchak-1931-t1-nicholson-2003-reported.csv",
         "data/inputs/tambora-supplied-observations.csv",
         "eruptions/tambora/results/wrapped-angular-covariance/partitions.json",
     }
