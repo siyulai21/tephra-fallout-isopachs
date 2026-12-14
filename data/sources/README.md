@@ -22,6 +22,7 @@ These are the original publications, station tables, workbooks and figures used 
 | Sakurajima An-ei and Bunmei | Mapped supplements, vector positions, outcrop, marine-core and documentary readings. [Source collection](sakurajima-historical/README.md) |
 | Sakurajima Satsuma | Archaeological and field records and the drawings used for individual readings. [Source collection](sakurajima-satsuma/README.md) |
 | Shikotsu | GSJ point layers, field crosswalks and distal core records. [Source collection](shikotsu-1/README.md) |
+| Spurr, Crater Peak | USGS tables and deposit maps, geodetic checks and dated accounts from Alaska. [June, August and September 1992](spurr-1992/README.md) |
 | Taupō | Smith’s original log register and cross-check against the mapped Rn-C bed. [Source collection](taupo-232/README.md) |
 | Vesuvius, Pollena | Di Vito et al. locality compilation with separate columns for primary ash, main fallout and lahars. [Source collection](vesuvius-pollena-472/README.md) |
 | Youngest Toba Tuff | The first-review workbook is preserved with the audit. [Source workbook](../audits/YTT/YTT_thickness_audit.xlsx) · [Second field audit](../audits/YTT/second-review/README.md) |
