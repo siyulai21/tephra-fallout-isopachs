@@ -4,7 +4,9 @@
 
 The test concerns model behaviour under the [registered point likelihood](DESIGN.md). The surveys were chosen after seeing failures. None of these numbers establishes the volume of a real eruption. The released fits, observation policy and default engine are unchanged.
 
-[Prior-shift result](ORDER.md) · [Replication results](replication/README.md) · [Replication design](replication/DESIGN.md) · [Single-stream recovery](replication/RECOVERY.md) · [Design](DESIGN.md) · [Precision incident](PRECISION.md) · [Analytical bounds](BOUND.md) · [Reproduction and files](REPLAY.md)
+[Risk of missing a distal lobe](diffuse/README.md) · [Prior-shift result](ORDER.md) · [Replication results](replication/README.md) · [Replication design](replication/DESIGN.md) · [Single-stream recovery](replication/RECOVERY.md) · [Design](DESIGN.md) · [Precision incident](PRECISION.md) · [Analytical bounds](BOUND.md) · [Reproduction and files](REPLAY.md)
+
+The [paired synthetic test](diffuse/README.md) exposes a cost. With no readings on the two outer rings the reference independent-volume prior increases the error of choosing the wrong shape by 15.91–18.03 percentage points for a broad 121.31 km³ field, compared with a matched amplitude prior. The error falls for a 50 km³ field. Changing the prior centres reverses that trade-off. Both true fields matter when assessing a correction.
 
 ## Which quantity is free to vary?
 
