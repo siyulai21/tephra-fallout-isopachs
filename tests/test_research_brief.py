@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from scripts.research_brief import ROOT, agenda, changes, history_note
+from scripts.research_brief import REGISTER, ROOT, agenda, changes, history_note, registered
 
 
 def make_example(root):
@@ -95,3 +95,108 @@ def test_unlisted_handover(tmp_path):
     path.with_name("orphan.md").write_text(path.read_text())
     with pytest.raises(ValueError, match="orphan"):
         agenda(tmp_path)
+
+
+def example_plan(root, **values):
+    import csv
+    from hashlib import sha256
+
+    row = {
+        "topic": "case",
+        "study": "A geographic contrast",
+        "revision": "d" * 40,
+        "design": "data/audits/case/PLAN.md",
+        "sha256": sha256(b"design\n").hexdigest(),
+        "next_check": "Compare two dated contacts.",
+        **values,
+    }
+    index = root / "docs/research/study-register.csv"
+    with index.open("w", encoding="utf-8", newline="") as dst:
+        writer = csv.DictWriter(dst, fieldnames=REGISTER)
+        writer.writeheader()
+        writer.writerow(row)
+    return index
+
+
+def test_public_design_register():
+    plans = registered(agenda())
+    assert len({(s.revision, s.design) for s in plans}) == len(plans)
+    for plan in plans:
+        assert plan.location().endswith(f"/blob/{plan.revision}/{plan.design}")
+        # Reviewed work can be incorporated, amended or still on another branch.
+        assert plan.state(ROOT) in {"matches here", "differs here", "absent here"}
+
+
+def test_plan_without_history_or_scientific_packages(tmp_path):
+    root = tmp_path / "export"
+    make_example(root)
+    example_plan(root)
+    (root / "scripts").mkdir()
+    tool = shutil.copy(ROOT / "scripts/research_brief.py", root / "scripts")
+
+    def launch():
+        return subprocess.run(
+            [sys.executable, "-IS", tool, "--topic", "case", "--plans"],
+            cwd=tmp_path,
+            text=True,
+            check=True,
+            capture_output=True,
+        ).stdout
+
+    (plan,) = registered(agenda(root), root)
+    assert plan.state(root) == "absent here"
+    out = launch()
+    assert plan.next_check in out and plan.location() in out and "absent here" in out
+    design = root / plan.design
+    design.parent.mkdir(parents=True)
+    design.write_bytes(b"design\n")
+    assert "matches here" in launch()
+    design.write_bytes(b"edited\n")
+    assert "differs here" in launch()
+    assert not (root / "results").exists()
+
+
+def test_design_reader_skips_symbolic_directory(tmp_path):
+    root = tmp_path / "export"
+    make_example(root)
+    example_plan(root)
+    (root / "data/audits").mkdir(parents=True)
+    (tmp_path / "outside").mkdir()
+    (tmp_path / "outside/PLAN.md").write_bytes(b"design\n")
+    try:
+        (root / "data/audits/case").symlink_to(tmp_path / "outside", target_is_directory=True)
+    except OSError:
+        pytest.skip("Cannot create symbolic links here")
+    (plan,) = registered(agenda(root), root)
+    assert plan.state(root) == "symbolic link skipped"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"topic": "unknown"},
+        {"design": "results/private/PLAN.md"},
+        {"design": "data/sources/../../private.md"},
+        {"design": "data/audits/case/hidden.csv"},
+        {"design": "/data/sources/PLAN.md"},
+        {"revision": "main"},
+        {"sha256": "e" * 63},
+        {"next_check": "line\nbreak"},
+        {"study": ""},
+    ],
+)
+def test_reject_invalid_registration_without_losing_agenda(tmp_path, bad):
+    make_example(tmp_path)
+    example_plan(tmp_path, **bad)
+    with pytest.raises(ValueError):
+        registered(agenda(tmp_path), tmp_path)
+    assert agenda(tmp_path)[0].name == "case"
+
+
+def test_reject_duplicate_study(tmp_path):
+    make_example(tmp_path)
+    path = example_plan(tmp_path)
+    data = path.read_text()
+    path.write_text(data + data.splitlines()[1] + "\n")
+    with pytest.raises(ValueError):
+        registered(agenda(tmp_path), tmp_path)

@@ -2,7 +2,7 @@
 
 **To direct one authorized session, start with [the brief](SESSION.md).** The research question is how thick the fallout was, where it went and how much fell. A precise integral can depend on a misidentified bed or an implausible extrapolation.
 
-[Scientific workflow](WORKFLOW.md) · [Decisions and evidence](DECISIONS.md) · [Recovery after interruption](CONTINUITY.md) · [Proposed field fits](FIELDS.md) · [Field intake](../NEW_ERUPTION.md) · [Publication](../maintenance/README.md)
+[Scientific workflow](WORKFLOW.md) · [Decisions and evidence](DECISIONS.md) · [Recovery after interruption](CONTINUITY.md) · [Separate studies](STUDIES.md) · [Proposed field fits](FIELDS.md) · [Field intake](../NEW_ERUPTION.md) · [Publication](../maintenance/README.md)
 
 ## Choose a question
 
@@ -40,4 +40,4 @@ Update only affected handovers. Keep detailed ledgers, protocols, decisions and 
 | Decision | The outcomes that would change the interpretation, what would not settle it, any blocking dependency and an alternative if blocked. |
 | Recovery | A feasible command or source locator, expected evidence or counts, immutable versions where needed and the boundary for safe resumption. |
 
-When a question closes, link the result and replace its test with the next discriminating question. Retire a finished topic from both the table and `work/` after recording the decision with the study. Git retains the history. Refresh the order when scientific priorities change. Verify with `python -m pytest -q tests/test_research_brief.py` and `python scripts/check_repository_navigation.py`.
+For studies continuing on separate revisions, [leave a traceable design and next check](STUDIES.md#leaving-work-another-researcher-can-find). When a question closes, link the result and replace its test with the next discriminating question. Retire a finished topic from both the table and `work/` after recording the decision with the study. Git retains the history. Refresh the order when scientific priorities change. Verify with `python -m pytest -q tests/test_research_brief.py` and `python scripts/check_repository_navigation.py`.
