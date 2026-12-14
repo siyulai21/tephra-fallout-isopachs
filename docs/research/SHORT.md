@@ -84,6 +84,31 @@ Read the decision rule in a high-priority handover. Ask which parts are conseque
 
 Preserve any result in an authorized location with its starting revision, tested assumptions and first check that would need new evidence. Record which missing inputs matter. If even a design decision requires evidence that is absent, choose another problem. A fresh checkout should not need the previous author's private files to select useful work.
 
+### A three-site calculation with no case files
+
+A survey reports whether a thickness exceeds a chosen threshold. Can a model reproduce every one- and two-site distribution and still get the probability of all three exceedances wrong? Here is a test using invented sites. Give the first two sites independent fair binary states. The third records whether those states differ, or under a rival law whether they agree. Each observed state is flipped independently with probability 1/4. Keep every latent combination equally weighted within each law.
+
+~~~sh
+python -IS - <<'PY'
+from fractions import Fraction
+from itertools import combinations, product
+
+for change in (0, 1):
+    paths = []
+    for a, b in product(range(2), repeat=2):
+        state = (a, b, a ^ b ^ change)
+        for errors in product(range(4), repeat=3):
+            paths.append(tuple(s ^ (e == 0) for s, e in zip(state, errors)))
+    for i, j in combinations(range(3), 2):
+        for x, y in product(range(2), repeat=2):
+            if sum((p[i], p[j]) == (x, y) for p in paths) * 4 != len(paths):
+                raise ValueError("The reported pairs differ")
+    print(Fraction(paths.count((1, 1, 1)), len(paths)))
+PY
+~~~
+
+The two answers are `7/64` and `9/64`. Multiplying the three marginal probabilities gives `8/64`. Each pair looks independent under either law. For a further test, replace a binary state by the sign of a continuous log thickness deviation. Identify which additional assumption would make multiplication valid and which conditional information is shared. This is a counterexample about probability. It supplies no probability for a real deposit. A fuller checkout has [the sharp bounds and model restrictions](../methods/joint-reports.md).
+
 ### When the worked examples are available
 
 Pick one question with a realistic chance of changing a decision. The examples below can establish readiness or reveal a discrepancy. A successful replay by itself need not justify a new commit. Recheck the live agenda before choosing one.
