@@ -26,11 +26,14 @@ BEARING_INDEX = np.rint(np.asarray(SHAPES)[:, 2] * 16 / (2 * np.pi)).astype(int)
 TWO_REACH = "two-reach"
 CROSSWIND_POLAR = "crosswind-polar"
 LOCAL_DIRECTION = "local-direction"
+NORMALIZED_TRANSPORT = "normalized-transport"
+TAPERED_ADVECTION = "tapered-advection"
+LOCAL_MODES = (LOCAL_DIRECTION, NORMALIZED_TRANSPORT, TAPERED_ADVECTION)
 # Integrate a uniform prior on the fraction of thickness contributed at the source.
 _fraction_nodes, _fraction_weights = np.polynomial.legendre.leggauss(3)
 SOURCE_FRACTIONS = (_fraction_nodes + 1.0) / 2.0
 FRACTION_WEIGHTS = _fraction_weights / 2.0
-POLAR = (CROSSWIND_POLAR, LOCAL_DIRECTION)
+POLAR = (CROSSWIND_POLAR, *LOCAL_MODES)
 CROSSWIND = ("crosswind-continuation", "crosswind-scales", *POLAR)
 ALL_BEARING = ("unweighted-dilution-mixture", "finite-angular-mixture", *CROSSWIND, TWO_REACH)
 ANGULAR_SUPPORT = ("upwind-continuation", *CROSSWIND, TWO_REACH)
@@ -96,7 +99,9 @@ class Continuation:
             raise ValueError("Invalid radius of the unsampled central disk")
         if self.mode == "original" and self.inner_radius_km != 0:
             raise ValueError("The original continuation has no sampling-radius parameter")
-        if not 0 <= self.support <= 1 or ((self.mode == LOCAL_DIRECTION) != (self.support > 0)):
+        if (not 0 <= self.support <= 1
+                or (self.mode == LOCAL_DIRECTION and not self.support)
+                or (self.mode not in LOCAL_MODES and self.support)):
             raise ValueError("Invalid local directional support")
 
         values = np.asarray(self.upwind_variance)
@@ -139,9 +144,9 @@ class Continuation:
         if mode in ANGULAR_SUPPORT:
             regional = np.asarray(xy if exterior is None else exterior) * [1.0 / axis, axis]
             variance = upwind_variances(regional)
-            if mode == LOCAL_DIRECTION:
+            if mode in LOCAL_MODES:
                 support = directional_support(regional)
-                if not support:
+                if not support and mode == LOCAL_DIRECTION:
                     mode = CROSSWIND_POLAR
         return cls(mode, float(radius.min()), variance, support)
 
@@ -163,6 +168,18 @@ def two_reach_mean(xy, axis, scale, continuation):
                            for f in SOURCE_FRACTIONS])
 
 
+def log_planar_amplification(scale, reach, eccentricity):
+    """Log ratio of the advected and still-air kernel integrals at fixed alpha.
+
+    Integrating s (1 + alpha*q) exp(-alpha*q + alpha*e*x) / q**3 on
+    the tangent plane gives 2 pi exp(-alpha*s*sqrt(1-e**2)). The scale
+    factor cancels when dividing by the integral at zero drift. Write
+    1 - sqrt(1-e**2) as a quotient to avoid cancellation near e = 0.
+    """
+    e = np.asarray(eccentricity)
+    return scale * e**2 / (reach * (1.0 - e) * (1.0 + np.sqrt(1.0 - e**2)))
+
+
 def transported_mean(xy, axis, scale, continuation=Continuation()):
     if continuation.mode == TWO_REACH:
         return two_reach_mean(xy, axis, scale, continuation)
@@ -180,6 +197,14 @@ def transported_mean(xy, axis, scale, continuation=Continuation()):
         - 3 * np.log(q / scale)
         - alpha[:, None] * ((q - scale) - e[:, None] * along)
     )
+    if continuation.mode == NORMALIZED_TRANSPORT:
+        # Change the amplitude prior, preserving all spatial derivatives.
+        # The spherical and dilution corrections still act on each shape.
+        mean -= log_planar_amplification(scale, reach, e)[:, None]
+    elif continuation.mode == TAPERED_ADVECTION:
+        # The advective term becomes alpha*e*along*(1 - scale/q).
+        # This keeps the centre fixed but changes the near-source slope.
+        mean -= (alpha * e)[:, None] * along * (scale / q)
     if continuation.mode in ALL_BEARING:
         # The directional part of geometric dilution opens continuously around
         # the transport axis. Both angular dependence and extra dilution vanish

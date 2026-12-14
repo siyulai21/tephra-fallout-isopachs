@@ -6,7 +6,10 @@ from tempfile import NamedTemporaryFile
 import os
 import numpy as np
 from src.empirical_isopach.core.earth import EarthDomain
-from .geometry import ALL_BEARING, TWO_REACH, LOCAL_DIRECTION, Continuation
+from .geometry import (
+    ALL_BEARING, TWO_REACH, LOCAL_DIRECTION, LOCAL_MODES, NORMALIZED_TRANSPORT,
+    TAPERED_ADVECTION, Continuation,
+)
 from .field import Coefficients, RegionalField, Deposit, CoherentFields
 
 FAMILY = "wrapped-angular-covariance"
@@ -21,9 +24,16 @@ PROTOCOL_V3 = "wrapped-angular-dilution-v3"
 
 PROTOCOL_V4 = "wrapped-angular-two-reach-v4"
 PROTOCOL_V6 = "wrapped-angular-local-direction-v6"
+PROTOCOL_V7 = "wrapped-angular-normalized-transport-v7"
+PROTOCOL_V8 = "wrapped-angular-tapered-advection-v8"
+LOCAL_PROTOCOLS = (PROTOCOL_V6, PROTOCOL_V7, PROTOCOL_V8)
 
 
 def protocol(mode):
+    if mode == NORMALIZED_TRANSPORT:
+        return PROTOCOL_V7
+    if mode == TAPERED_ADVECTION:
+        return PROTOCOL_V8
     if mode == LOCAL_DIRECTION:
         return PROTOCOL_V6
     if mode == TWO_REACH:
@@ -49,7 +59,7 @@ def write(path, deposit, meta):
         source=json.dumps(deposit.source),
         prior_only=deposit.prior_only,
     )
-    if reg.continuation.mode == LOCAL_DIRECTION:
+    if reg.continuation.mode in LOCAL_MODES:
         arrays["directional_support"] = reg.continuation.support
     # Source parameters were updated conditional on these exact regional realizations.
     # Retain their coefficients across changes in eigenvector signs or BLAS implementations.
@@ -77,10 +87,10 @@ def write(path, deposit, meta):
 def read(path, meta):
     with np.load(path, allow_pickle=False) as f:
         version = str(f["protocol"])
-        if version in (PROTOCOL_V2, PROTOCOL_V3, PROTOCOL_V4, PROTOCOL_V6):
+        if version in (PROTOCOL_V2, PROTOCOL_V3, PROTOCOL_V4, *LOCAL_PROTOCOLS):
             continuation = Continuation(
                 str(f["continuation"]), float(f["inner_radius_km"]), tuple(f.get("upwind_variance", ())),
-                float(f["directional_support"]) if version == PROTOCOL_V6 else 0.0,
+                float(f["directional_support"]) if version in LOCAL_PROTOCOLS else 0.0,
             )
         else:
             continuation = Continuation()
