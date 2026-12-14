@@ -18,7 +18,7 @@ Solid isopachs show median thickness in centimetres. Contours carry numbers wher
 
 ## Geographic validation
 
-The equal-block geographic negative log score is 1.366. The 95% preserved-bed interval covers 90.0% of held-out point records.
+The equal-block geographic negative log score is 1.366. For the 95% preserved-bed intervals, mean coverage is 90.0% for held-out point records. Each geographic block with point records has equal weight in this mean. Point records include any reported minima fitted at their lower bounds.
 
 The fit, map integration or at least one held-out fold carries a numerical warning. The linked records identify the affected calculation.
 

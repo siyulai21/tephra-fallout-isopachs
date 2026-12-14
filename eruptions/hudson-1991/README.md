@@ -16,7 +16,7 @@ The [Argentine review](../../data/audits/hudson-1991/argentina/README.md) adds t
 
 ## Volumes and geographic prediction
 
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **4.28** | 2.04–11.2 | 2.08–253 | 0.858 | 88.6% |
 

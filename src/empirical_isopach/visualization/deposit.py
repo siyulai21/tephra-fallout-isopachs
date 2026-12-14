@@ -179,8 +179,13 @@ def deposit_page(name, receipt, report):
         if coverage is None:
             lines.extend([f"The equal-block geographic negative log score is {score:.3f}.", ""])
         else:
-            lines.extend([f"The equal-block geographic negative log score is {score:.3f}. The 95% "
-                          f"preserved-bed interval covers {coverage:.1%} of held-out point records.", ""])
+            lines.extend([
+                f"The equal-block geographic negative log score is {score:.3f}. "
+                f"For the 95% preserved-bed intervals, mean coverage is {coverage:.1%} for held-out point records. "
+                "Each geographic block with point records has equal weight in this mean. "
+                "Point records include any reported minima fitted at their lower bounds.",
+                "",
+            ])
     if (not receipt["posterior_checks_passed"] or not receipt["integration_passed"]
             or not receipt["thickness_band"]["passed"]
             or any(not v["all_folds_passed"] for v in report["validation"].values())):

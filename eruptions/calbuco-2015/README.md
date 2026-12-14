@@ -16,7 +16,7 @@ The two field feeds reverse the order of the endpoint columns. Both endpoints of
 
 ## Volumes and geographic prediction
 
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Measured geographic score ↓ | Measured 95% coverage |
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Measured geographic score ↓ | [Mean 95% coverage across blocks (measured beds)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.593** | 0.372–1.03 | 0.373–3.22 | 1.574 | 93.7% |
 

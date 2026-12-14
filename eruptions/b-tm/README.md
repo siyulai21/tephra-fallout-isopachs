@@ -14,7 +14,7 @@ The principal dataset combines fallout from both phases, including the regional 
 
 ## Volumes and geographic prediction
 
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **31.3** | 22.1–44.2 | 23.4–67.7 | 1.420 | 95.0% |
 

@@ -14,7 +14,7 @@ The survey reconciles 766 records from nine component sheets and checks an addit
 
 ## Volumes and geographic prediction
 
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **4.28** | 3.05–6.24 | 2.62–12.2 | 1.113 | 85.6% |
 

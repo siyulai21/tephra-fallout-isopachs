@@ -18,7 +18,7 @@ The [584 source records](../../data/audits/tajogaite-2021/localities.csv) includ
 
 **The whole-Earth result is dominated by extrapolation.** No accepted depth lies beyond about 21 km. The [median map](../../comparisons/survey-extent.md) places 86.5% of its volume beyond that radius and 92.4% outside the site hull. Its conditional upper tail is too weakly constrained to establish a plausible total for this eruption.
 
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Measured geographic score ↓ | Measured 95% coverage |
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Measured geographic score ↓ | [Mean 95% coverage across blocks (measured beds)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.141** | 0.0403–0.763 | 0.0278–279 | 1.083 | 99.2% |
 

@@ -16,7 +16,7 @@ The 1980 survey combines local depths and some thickness equivalents inferred fr
 
 **The survey revision removes a large unsupported peak at the vent. The new map still misses thick airborne beds on the dispersal axis and the distant maximum near Ritzville.** Use the integral to describe this fitted field. Recovering the initial bulk fallout volume remains an open problem.
 
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Measured negative log score ↓ | Measured 95% coverage |
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Measured negative log score ↓ | [Mean 95% coverage across blocks (measured beds)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.579** | 0.452–0.752 | 0.444–0.943 | 2.500 | 72.7% |
 

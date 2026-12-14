@@ -1,5 +1,7 @@
 # A western exposure outside the 328-site reconstruction
 
+The original packet retains its release wording. Its geographic coverage is an [average across blocks](../../../../../comparisons/coverage.md).
+
 The [separate inclusion study](../influence/README.md) measures the effect of fitting this estimate. The predictions below precede its inclusion.
 
 [Evidence checklist](../CHECKLIST.md) · [Exploratory plan](../PLAN.md) · [Original fit](../../../../../comparisons/wrapped-angular-covariance/chaiten-west/before/) · [Calculation](../../../../../benchmarks/andes_chaiten_challenge.py) · [Receipt](receipt.json) · [Checksums](SHA256SUMS)

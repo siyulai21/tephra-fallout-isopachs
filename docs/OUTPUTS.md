@@ -29,4 +29,4 @@ The median volume integrates the median primary thickness over Earth, including 
 | `measured-sites.csv.gz`, `archive-probes.json` | Site fits and location-specific archive predictions |
 | `artifacts.json` | Signed hashes for the native outputs |
 
-Lower geographic negative log scores indicate better held-out prediction. Reported coverage counts point events. A numerical warning identifies an unresolved fit, quadrature, or draw check. [Validation](VALIDATION.md)
+Lower geographic negative log scores indicate better held-out prediction. The result packet averages 95% preserved-bed coverage across geographic blocks containing point events. These include reported minima fitted as points. The catalogue uses measured beds only. See the [counts and both weightings](../comparisons/coverage.md). A numerical warning identifies an unresolved fit, quadrature, or draw check. [Validation](VALIDATION.md)

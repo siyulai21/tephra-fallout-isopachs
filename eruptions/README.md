@@ -2,7 +2,7 @@
 
 Each case links the accepted observations, available field evidence, all-site wrapped isopachs at three scales, geographic holdouts and four bulk-volume calculations. [Three-scale isopach atlas](../comparisons/wrapped-angular-covariance/three-scale-atlas.pdf) · [Volume and validation table](../comparisons/principal-volumes.csv) · [Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)
 
-[Survey extent](../comparisons/survey-extent.md) shows how much volume lies beyond the field sites. The last two columns test geographic predictions at points classified as measurements. These include thicknesses converted from mass loading in some surveys. [Separate scores for minima](../comparisons/field-validation.csv) use exceedance probabilities. Case packets retain their original scores across fitted event types.
+[Survey extent](../comparisons/survey-extent.md) shows how much volume lies beyond the field sites. The last two columns test geographic predictions at points classified as measurements. These include thicknesses converted from mass loading in some surveys. [Separate scores for minima](../comparisons/field-validation.csv) use exceedance probabilities. Each populated block has equal weight. See [coverage counts and the effect of different weights](../comparisons/coverage.md). Case packets retain their original scores across fitted event types.
 
 | Eruption | Age | Observations | Maps | Whole-Earth median map (km³) | Q25–Q75 map integrals (km³) | Measured negative log score ↓ | Measured 95% coverage |
 |---|---|---:|---|---:|---:|---:|---:|
