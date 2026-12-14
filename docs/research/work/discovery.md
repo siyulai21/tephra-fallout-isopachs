@@ -1,6 +1,6 @@
 # Where can a new survey challenge the current evidence base?
 
-Reviewed 2026-12-14 UTC at `2b49083febed30c7c5a6fc5328c50e403ad292ab`.
+Reviewed 2026-12-14 UTC at `19ef8ac8ca49c8e93de0fd7d4462d98f2f973efe`.
 
 ## Evidence
 
@@ -10,15 +10,17 @@ Look for localities with independent phase and thickness evidence, especially ou
 
 Two Alaskan archives illustrate how searching for measurements can overstate survey size. At [Veniaminof](../../../data/audits/veniaminof-holocene/README.md) 157 dimensional expressions yield only 38 bed or sequence reports at 28 coordinate pairs. Four reports explicitly name the same event without a qualifier. Seek original sections and independently dated contacts at Rapid Creek before correlating them. In the [Unalaska archive](../../../data/sources/unalaska-holocene/README.md) four chemical analyses point to two different beds depending on the identifier. The [spot audit](../../../data/audits/unalaska-holocene/identities/README.md) finds three repeated blocks. Verify mount and spot logs for 2016_2 and 2024_2 before using the disputed rows to assess a chemical match.
 
+West Java now has a [separate Salak investigation](salak.md) and [map ledger](../../../data/audits/salak-orange-tuff/README.md). The [release metadata](https://api.datacite.org/dois/10.5066/F7SJ1JJF) describe original tables. Access to [ScienceBase item 59cadabee4b017cf3140959e](https://www.sciencebase.gov/catalog/item/59cadabee4b017cf3140959e) was blocked in December 2026. Reopen that search on a new catalogue listing, mirror, field citation or change of access.
+
 ## Next test
 
-Locate the original West Java Orange Tuff station table and test whether it contains site thicknesses.
+Check whether the original Cotopaxi field sheets connect the thickness readings for Layers 3 and 5 to named outcrops.
 
-[Harpel et al. (2018)](https://doi.org/10.5066/F7SJ1JJF) describe site thicknesses and maximum lithic sizes separately from contour areas in the [release metadata](https://api.datacite.org/dois/10.5066/F7SJ1JJF). Station identifiers, coordinates, units and qualifications remain unverified. A request for [ScienceBase item 59cadabee4b017cf3140959e](https://www.sciencebase.gov/catalog/item/59cadabee4b017cf3140959e) was blocked in December 2026. Check current USGS catalogue file listings and permitted mirrors. Search Indonesian locality names and cited field records. A second lead is [Biass and Bonadonna (2011)](https://doi.org/10.1007/s00445-010-0404-5) on Cotopaxi layers 3 and 5. Table 9 reports maximum lithics. It cannot substitute for thickness. Seek original logs before Fig. 2.
+[Biass and Bonadonna (2011)](https://doi.org/10.1007/s00445-010-0404-5), pp. 74–75 and Appendix 2, give two leads on the same surveys. Table 9 lists **largest lithics** under 19 and 25 outcrop IDs, with 15 IDs in common. For example CP001 occurs in both, CP009 only in the first and CP002 only in the second. Check the full CP series against earlier publications, theses and field supplements. Figure 2 gives separate maps of thickness in cm. Inventory the annotated dots, contour labels and ambiguous associations on each panel independently. Do the identities, sampling directions and coordinate control support a crosswalk? A shared ID across layers can identify one section at different times. It cannot transfer a thickness between beds. Table order or equal counts cannot establish the map links.
 
 ## Decision
 
-Admit a candidate survey to field audit when the event, location, measurement type and source identity are reconstructible. Document a useful negative search and the condition to reopen it. If only contours survive, keep a publication-level comparison separate from site observations. Switch to another lead such as the Pink and Brown units at Half Cone in [DGGS PR 126](https://doi.org/10.14509/30839).
+Admit a candidate survey to field audit when the event, location, measurement type and source identity are reconstructible. Document a useful negative search and the condition to reopen it. If only contours survive, keep a publication-level comparison separate from site observations. A fallback is to verify a disputed Alaskan sample against its source logs. For the Pink and Brown units at Half Cone in [DGGS PR 126](https://doi.org/10.14509/30839), check the [Alaska handover](alaska.md) and registered Anchor Point studies before beginning.
 
 ## Recovery
 
