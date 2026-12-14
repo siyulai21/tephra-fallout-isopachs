@@ -20,6 +20,8 @@ Di Vito et al. list 573 localities. The complete fall combines the main sequence
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 37 of 37 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The 86 held-out minima have a mean one-sided negative log score of 1.642. The measured-bed score is 0.616.
 
+**Use caution with the far upper tail.** No archived draw exceeded one million km³. Yet on the finer integration grid the retained model assigns at least 1.97 in a million probability to volumes larger than Earth. The [independent tail calculation](../../comparisons/wrapped-angular-covariance/enco-tail/README.md#how-far-does-the-problem-extend) shows why the draw checks alone cannot establish physical plausibility. It supplies no corrected estimate of the total.
+
 [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales

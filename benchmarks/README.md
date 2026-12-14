@@ -20,6 +20,16 @@ For the Aira and Shikotsu additions, replay the native GIS points, field records
 
 For Cordón Caulle and Tōya, replay the published section and GIS tables, original observations, station positions and accepted inputs with `python -m benchmarks.toya_caulle_airfall --verify`. The optional `--station-maps` flag redraws the MD179 station evidence. Refit the field alternatives with `python -m benchmarks.wrapped_angular.toya_caulle_sensitivity` or check the saved scenario identities and numerical diagnostics with `--verify`. [Cordón Caulle field audit](../data/audits/cordon-caulle-2011/README.md) · [Tōya field audit](../data/audits/toya/README.md)
 
+## Fixed-edition checks
+
+Use a clone with the cited revisions in its history. Each study includes commands to extract its own evidence under `results/`. Keep the fixed comparison separate from tests that use the live registry.
+
+- [Reconstruct geographic partitions and refit the Hudson clusters](../comparisons/wrapped-angular-covariance/calibration/field/README.md#reproduce), [check shared locations](../comparisons/wrapped-angular-covariance/calibration/overlap/README.md#reproduce) and [classify each measured forecast by its training geometry](../comparisons/wrapped-angular-covariance/calibration/extrapolation/README.md#reproduce).
+- [Test spatial quadrature on analytic contours and circular-lens overlaps](../comparisons/wrapped-angular-covariance/calibration/resolution/README.md#verification-and-replay).
+- [Reproduce the upper-tail diagnostics](../comparisons/wrapped-angular-covariance/enco-tail/reproduce.md), including separate checks of sampling, spatial integration and mixture screening.
+
+For all-site sensitivity studies, record the actual mode of each survey with `effective_mode(data.xy, latitude)` in [the packet module](../src/empirical_isopach/models/wrapped_angular/packet.py). Pass that value to `protocol` when checking a signed reference fit. The local-direction adjustment falls back to the polar representation when a survey lacks two independent directions near the vent. A changed set of observations can change the mode.
+
 ## Replaying the twelve additional surveys
 
 Use the local sources and registrations to reconstruct the decisions before checking the sensitivity inputs.
