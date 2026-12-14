@@ -6,6 +6,7 @@ thickness here. The subsequent station audit decides which sites to use.
 """
 import argparse
 from collections import Counter
+from fractions import Fraction
 from hashlib import sha256
 import math
 
@@ -119,6 +120,29 @@ def tables():
     return marks, grains, links, reprints
 
 
+def tick_coefficients(controls):
+    """Exact centred least squares for printed minutes and half-pixel picks."""
+    # A small change in the last bit of an SVD intercept can change the
+    # archived 13-place rounding. Carry the measured coordinates as rationals.
+    x = [Fraction(xp) for _, xp, _, _ in controls]
+    y = [Fraction(yp) for _, _, yp, _ in controls]
+    z = [Fraction(round(60 * degrees), 60) for _, _, _, degrees in controls]
+    require(all(float(d) == float(c[3]) for d, c in zip(z, controls, strict=True)),
+            "Unexpected sub-minute graticule")
+    mx, my, mz = (sum(v) / len(v) for v in (x, y, z))
+
+    def cross(u, v):
+        return sum(a * b for a, b in zip(u, v, strict=True)) - sum(u) * sum(v) / len(u)
+
+    xx, xy, yy = cross(x, x), cross(x, y), cross(y, y)
+    xz, yz = cross(x, z), cross(y, z)
+    det = xx * yy - xy * xy
+    require(det > 0, "Degenerate graticule")
+    a = (xz * yy - yz * xy) / det
+    b = (yz * xx - xz * xy) / det
+    return a, b, mz - a * mx - b * my
+
+
 def graticule():
     """Fit each angular coordinate only to that coordinate's own edge ticks."""
     frames, rows = {}, []
@@ -134,8 +158,7 @@ def graticule():
                         for (x, y), degree in zip(side, values[-len(side):], strict=True)]
             design = np.asarray([(x, y, 1) for _, x, y, _ in controls])
             expected = np.asarray([v for _, _, _, v in controls])
-            coef, _, rank, _ = np.linalg.lstsq(design, expected, rcond=None)
-            require(rank == 3, f"Degenerate graticule {p}")
+            coef = np.asarray(tick_coefficients(controls), dtype=float)
             frames[p].append(coef)
             for (side, x, y, degree), diff in zip(controls, design@coef-expected, strict=True):
                 distance = (GEOD.inv(degree, 35.35, degree+diff, 35.35)[2] if axis == "lon" else

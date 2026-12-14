@@ -4,6 +4,14 @@
 
 **282 distinct locations** document the September–December 2021 eruption on La Palma. The target is bulk thickness of accumulated ash and lapilli fallout from this eruption, in centimetres. There are 262 preserved totals and 20 early sums interpreted as conditional minima. This compilation is strongest for comparisons on the island. The extraordinary density of measurements close to the source coexists with the absence of positive thickness readings beyond 21 km. The series of inspections extends to 25.31 km, including field zeros. Most of the current whole-Earth model integral lies beyond that radius. Treat it as a diagnostic extrapolation. The [matched-area and sensitivity analysis](SENSITIVITY.md) separates the island, the distal prediction and published estimates.
 
+### A later exposure and a test of nearby predictions
+
+A [100 cm section at Las Manchas](las-manchas/README.md) supplies a separate post-eruption record. Its proximity to an earlier lower limit and its exposure history complicate interpretation. A [four-way comparison](las-manchas/RESULTS.md) found that including the section changed the regional median there from 21.76 to 21.92 cm. The forecast for another preserved bed was much higher because the fitted local residual is spatially correlated.
+
+[Withholding all six measured beds and four early reports](las-manchas/cluster/RESULTS.md) within 500 m of the section preserved part of this predictive advantage. Every median still fell below the measurement. These related exposures give no independent estimate of the share of that local signal that belongs in a regional fallout volume. The 282-site release above stays fixed for this comparison.
+
+## Primary compilation
+
 | Evidence | Reviewed | Totals | Lower limits | Primary location and reading audit |
 |---|---:|---:|---:|---|
 | Shatto et al. | 481 | 253 | 0 | [All original field and raster values](shatto-points.csv) · [Raster reconstruction](RASTER.md) |

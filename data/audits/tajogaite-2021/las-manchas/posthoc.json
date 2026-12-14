@@ -1,0 +1,214 @@
+{
+  "status": "post hoc",
+  "comparison_sha256": "de19c60734fea87ab76b0ff81ddcc0176388b549de1171abb724b1ac62e86b45",
+  "protocol_sha256": "8390b2b540e5ccd86b62e11b8e8c05ae7cbbe9ceae74d1008c282a6f0185f88c",
+  "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+  "lm_csv_line": 284,
+  "lm_zero_based_sorted_index": 72,
+  "xy_laea_km": [
+    -1.3141159099290955,
+    -0.6702225444046408
+  ],
+  "position_roundtrip_m": 0.0,
+  "probabilities": [
+    0.025,
+    0.25,
+    0.5,
+    0.75,
+    0.975
+  ],
+  "scenarios": {
+    "omit": {
+      "posterior_sha256": "b8ae24bef100febcc9de6e018999ac505168af2768ab2f1a2a588cf417c81f73",
+      "n": 282,
+      "components": 3752,
+      "support": 0.9077847595545352,
+      "lm_in_training": false,
+      "scoring_routine": {
+        "primary_median_cm": 21.7640940215485,
+        "bed_median_cm": 62.33014657779654,
+        "log_score": -0.7581426517357599,
+        "cdf": 0.7638968467979413
+      },
+      "comparison_errors": {
+        "primary": {
+          "max_abs_log_mean": 5.81312775693732e-13,
+          "max_abs_log_variance": 4.038436252074007e-14
+        },
+        "repeat_preserved_bed": {
+          "max_abs_log_mean": 6.536993168992922e-13,
+          "max_abs_log_variance": 2.736699755701011e-14
+        }
+      },
+      "posterior_mass": {
+        "length_3km": 1.0
+      },
+      "fixed_component_log_response": null,
+      "laws": {
+        "primary": {
+          "quantiles_cm": [
+            8.112082541820092,
+            15.506491845425078,
+            21.76409402154593,
+            30.538394429099885,
+            58.138608803272035
+          ],
+          "log_observed_over_median": 1.5249086373247676,
+          "mean_log_cm": 3.079767721658473,
+          "sd_log_cm": 0.5024983606353318,
+          "standardized_log_residual": 3.035636698199338,
+          "prob_ge_100cm": 0.001170322861976216,
+          "log_density_per_log_cm": -4.858210453239189
+        },
+        "primary_plus_local": {
+          "quantiles_cm": [
+            45.06006893854174,
+            55.74536927362889,
+            62.330251555968594,
+            69.6928542921035,
+            86.21839011590704
+          ],
+          "log_observed_over_median": 0.4727232993024044,
+          "mean_log_cm": 4.132445088605882,
+          "sd_log_cm": 0.16553535995393262,
+          "standardized_log_residual": 2.855734856370057,
+          "prob_ge_100cm": 0.0021464062947608486,
+          "log_density_per_log_cm": -3.1981256177635915
+        },
+        "repeat_preserved_bed": {
+          "quantiles_cm": [
+            17.17793660178259,
+            40.00158411854403,
+            62.33014657779289,
+            97.12232291644219,
+            226.16475215722772
+          ],
+          "log_observed_over_median": 0.47272498352894754,
+          "mean_log_cm": 4.132445088605882,
+          "sd_log_cm": 0.6575727757405093,
+          "standardized_log_residual": 0.7188939609762004,
+          "prob_ge_100cm": 0.23610315320203112,
+          "log_density_per_log_cm": -0.7581426517358238
+        },
+        "fresh_independent_residual": {
+          "quantiles_cm": [
+            2.883529876556511,
+            10.855047442314945,
+            21.75666497212758,
+            43.60094529473403,
+            163.96165540300382
+          ],
+          "log_observed_over_median": 1.5252500398950484,
+          "mean_log_cm": 3.079767721658473,
+          "sd_log_cm": 1.030778638913902,
+          "standardized_log_residual": 1.4798545553261426,
+          "prob_ge_100cm": 0.06943042291409789,
+          "log_density_per_log_cm": -2.044116559093193
+        }
+      },
+      "log_decomposition": {
+        "log_observed_over_regional_geometric_mean": 1.525402464329619,
+        "expected_correlated_log_residual": 1.0526773669474094,
+        "log_observed_minus_expected_site": 0.47272509738220947
+      }
+    },
+    "section": {
+      "posterior_sha256": "d22a0f78514bcf9e1006b5580dfe6e1fd3cc26a4bdc6b8fa953456abfa8a52eb",
+      "n": 283,
+      "components": 3751,
+      "support": 0.9080078497293793,
+      "lm_in_training": true,
+      "scoring_routine": {
+        "primary_median_cm": 21.91736758547472,
+        "bed_median_cm": 64.22574911733531,
+        "log_score": -0.7253296278871817,
+        "cdf": 0.7500636906675733
+      },
+      "comparison_errors": {
+        "primary": {
+          "max_abs_log_mean": 5.790923296444817e-13,
+          "max_abs_log_variance": 3.5360603334311236e-14
+        },
+        "repeat_preserved_bed": {
+          "max_abs_log_mean": 6.012967901369848e-13,
+          "max_abs_log_variance": 2.736699755701011e-14
+        }
+      },
+      "posterior_mass": {
+        "length_3km": 1.0000000000000002
+      },
+      "fixed_component_log_response": {
+        "primary": 0.015395781319925018,
+        "local_residual": 0.04792479717121695,
+        "independent_plus_jitter": 0.9366794215088581
+      },
+      "laws": {
+        "primary": {
+          "quantiles_cm": [
+            8.17557859771457,
+            15.619924501206029,
+            21.91736758547329,
+            30.744762887830372,
+            58.50490225124295
+          ],
+          "log_observed_over_median": 1.5178908230234778,
+          "mean_log_cm": 3.086784884375145,
+          "sd_log_cm": 0.5021035247048757,
+          "standardized_log_residual": 3.0240482826831716,
+          "prob_ge_100cm": 0.0012176151785540338,
+          "log_density_per_log_cm": -4.821383928794016
+        },
+        "primary_plus_local": {
+          "quantiles_cm": [
+            46.918232141049714,
+            57.64764472560344,
+            64.22584037629309,
+            71.55457810299825,
+            87.91701039412804
+          ],
+          "log_observed_over_median": 0.44276455819969573,
+          "mean_log_cm": 4.162404116920354,
+          "sd_log_cm": 0.16020362400377738,
+          "standardized_log_residual": 2.7637706189299323,
+          "prob_ge_100cm": 0.0028564001025428395,
+          "log_density_per_log_cm": -2.9069550886936497
+        },
+        "repeat_preserved_bed": {
+          "quantiles_cm": [
+            17.746277825528306,
+            41.25489137255181,
+            64.22574911733953,
+            99.9868470087999,
+            232.43995384873955
+          ],
+          "log_observed_over_median": 0.44276597910782023,
+          "mean_log_cm": 4.162404116920354,
+          "sd_log_cm": 0.6562508675376696,
+          "standardized_log_residual": 0.6746902609501276,
+          "prob_ge_100cm": 0.2499363093324586,
+          "log_density_per_log_cm": -0.7253296278871133
+        },
+        "fresh_independent_residual": {
+          "quantiles_cm": [
+            2.9049454345430386,
+            10.932900388637082,
+            21.909829983194566,
+            43.90219583674728,
+            165.0550889188018
+          ],
+          "log_observed_over_median": 1.5182347921919939,
+          "mean_log_cm": 3.086784884375145,
+          "sd_log_cm": 1.0305862164423991,
+          "standardized_log_residual": 1.4733219573365133,
+          "prob_ge_100cm": 0.07030683613204147,
+          "log_density_per_log_cm": -2.0342853034994794
+        }
+      },
+      "log_decomposition": {
+        "log_observed_over_regional_geometric_mean": 1.518385301612947,
+        "expected_correlated_log_residual": 1.075619232545209,
+        "log_observed_minus_expected_site": 0.44276606906773797
+      }
+    }
+  }
+}

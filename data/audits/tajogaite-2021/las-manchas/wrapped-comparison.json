@@ -1,0 +1,312 @@
+{
+  "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+  "protocol_sha256": "8390b2b540e5ccd86b62e11b8e8c05ae7cbbe9ceae74d1008c282a6f0185f88c",
+  "design_sha256": "5eb24a8ec13cba57a59b48f6d7d77f9104da33291c9eb4391c6d3fe0ebcae212",
+  "control": {
+    "report.json": "b1412ad8d5ea61b4e046e5375051fe8c0662e433476397e35c15c87ed5e43e7e",
+    "posterior.npz": "b8ae24bef100febcc9de6e018999ac505168af2768ab2f1a2a588cf417c81f73",
+    "earth-integrals.json": "ed32a722786d23c0093154c07a67613d3fbecf29544abc882530bd251a18fee8"
+  },
+  "primary_quartiles": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "ring_breaks_laea_km": [
+    3.0,
+    30.0,
+    300.0
+  ],
+  "scenarios": {
+    "omit": {
+      "input": {
+        "n": 282,
+        "n_measured": 262,
+        "n_minima_fitted_as_points": 20,
+        "n_lower_likelihood": 0,
+        "reported_sha256": "85148368a638336622c55dca2629c65912dfcc04dca484872da517ba69fbaa58",
+        "fit_sha256": "8a8cecf35cfec06baba2ceb60fc9f4d50d2214a2974dbc24b6c8d74705c48cfe",
+        "mode": "local-direction",
+        "protocol": "wrapped-angular-local-direction-v6"
+      },
+      "posterior_sha256": "b8ae24bef100febcc9de6e018999ac505168af2768ab2f1a2a588cf417c81f73",
+      "numerics": {
+        "screen_retained": 0.9999900447292601,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "coarse_km3": [
+        0.040333058399814874,
+        0.14054609970563237,
+        0.7631904265575676
+      ],
+      "final_km3": [
+        0.040333053338441845,
+        0.14054624990932063,
+        0.7631887246598821
+      ],
+      "median_rings_km3": [
+        0.003978321046853602,
+        0.022974247172326517,
+        0.10684849575624979,
+        0.006745185933890717
+      ],
+      "relative_refinement": [
+        1.2548945864708284e-07,
+        1.068713596854603e-06,
+        2.2299827428871875e-06
+      ],
+      "integration_passed": true,
+      "median_cm": {
+        "LM": 21.76409402154851,
+        "R13": 21.845048717168126,
+        "LP67": 20.993633878798338,
+        "LP39": 22.39713711702397,
+        "LP64": 23.026956916829437,
+        "LP35": 23.894504277082888,
+        "S004": 19.20653642155623,
+        "S415": 19.614294652240233,
+        "R18": 18.942210176908535,
+        "R14": 18.34432777766881,
+        "LP34": 18.4278641919263,
+        "R12": 17.199625689895203,
+        "S268": 26.07847799054121
+      },
+      "lm_quartiles_cm": [
+        15.506491845427139,
+        21.76409402154851,
+        30.538394429103057
+      ]
+    },
+    "section": {
+      "input": {
+        "n": 283,
+        "n_measured": 263,
+        "n_minima_fitted_as_points": 20,
+        "n_lower_likelihood": 0,
+        "reported_sha256": "77e3216c3114e9bd27c079f271165f28c748b186651dc3ed77e855ebff81e345",
+        "fit_sha256": "6a8d9628508534c2c227a9634a3a1d0f9e39688757725c4fe075859be5570c8a",
+        "mode": "local-direction",
+        "protocol": "wrapped-angular-local-direction-v6"
+      },
+      "posterior_sha256": "d22a0f78514bcf9e1006b5580dfe6e1fd3cc26a4bdc6b8fa953456abfa8a52eb",
+      "numerics": {
+        "screen_retained": 0.9999900254252176,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "coarse_km3": [
+        0.04048884506330047,
+        0.14108756701551572,
+        0.7660315786871372
+      ],
+      "final_km3": [
+        0.04048883998593812,
+        0.14108771798744862,
+        0.7660298643057964
+      ],
+      "median_rings_km3": [
+        0.003996970150349482,
+        0.023000064268535195,
+        0.10729873854951999,
+        0.006791945019043959
+      ],
+      "relative_refinement": [
+        1.254015267359281e-07,
+        1.0700572314382556e-06,
+        2.2380084911335864e-06
+      ],
+      "integration_passed": true,
+      "median_cm": {
+        "LM": 21.917367585474743,
+        "R13": 21.99940863316607,
+        "LP67": 21.139741852916085,
+        "LP39": 22.55631140412053,
+        "LP64": 23.191294817513228,
+        "LP35": 24.06574784348277,
+        "S004": 19.338051958429663,
+        "S415": 19.748035679210872,
+        "R18": 19.071077734190297,
+        "R14": 18.469735375631238,
+        "LP34": 18.552164429233823,
+        "R12": 17.31644979807317,
+        "S268": 26.26102153446984
+      },
+      "lm_quartiles_cm": [
+        15.619924501206986,
+        21.917367585474743,
+        30.744762887832476
+      ]
+    },
+    "bound": {
+      "input": {
+        "n": 283,
+        "n_measured": 262,
+        "n_minima_fitted_as_points": 20,
+        "n_lower_likelihood": 1,
+        "reported_sha256": "bf5bb5d61f516a191cc75a7596686b215c230aaa27e2a30c8ed21ba80d62c6fe",
+        "fit_sha256": "3909b93ae2713e49877944edd883cb16324d8789da9edc945eff27c28ccc0925",
+        "mode": "local-direction",
+        "protocol": "wrapped-angular-local-direction-v6"
+      },
+      "posterior_sha256": "71456041b2ebaee1bcd7b653e0133c293dc43f195403c48fb1273accad8affd3",
+      "numerics": {
+        "screen_retained": 0.999990084856066,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 0.9999986507141345,
+        "log_evidence_scramble_range": 5.406175411337699e-06,
+        "passed": true
+      },
+      "coarse_km3": [
+        0.04045246787285565,
+        0.14101492971393842,
+        0.7662367973616503
+      ],
+      "final_km3": [
+        0.04045246321345909,
+        0.14101508586274464,
+        0.7662351148662135
+      ],
+      "median_rings_km3": [
+        0.004012136397327864,
+        0.023013891914916745,
+        0.1072570156091219,
+        0.0067320419413781475
+      ],
+      "relative_refinement": [
+        1.1518202319342254e-07,
+        1.1073198676806045e-06,
+        2.19579526454331e-06
+      ],
+      "integration_passed": true,
+      "median_cm": {
+        "LM": 22.043791614059458,
+        "R13": 22.12693557443423,
+        "LP67": 21.25990893590732,
+        "LP39": 22.688039628284404,
+        "LP64": 23.32738040896328,
+        "LP35": 24.207513559394766,
+        "S004": 19.44615345204938,
+        "S415": 19.857668554257597,
+        "R18": 19.17684945981525,
+        "R14": 18.573063145793704,
+        "LP34": 18.654062568645667,
+        "R12": 17.41289186612031,
+        "S268": 26.409708391356528
+      },
+      "lm_quartiles_cm": [
+        15.714812443277,
+        22.043791614059458,
+        30.913662599578462
+      ]
+    },
+    "section-omit-R13": {
+      "input": {
+        "n": 282,
+        "n_measured": 263,
+        "n_minima_fitted_as_points": 19,
+        "n_lower_likelihood": 0,
+        "reported_sha256": "e55541382414559a2d27a50f18915d28a1e0697ad1ce453c934266d7abef82bf",
+        "fit_sha256": "74e3ff2c78d1558b50e84e236f3ca4830d92e85a2431b84e7c0823a11fbf2d45",
+        "mode": "local-direction",
+        "protocol": "wrapped-angular-local-direction-v6"
+      },
+      "posterior_sha256": "dd54194d8bdf44c181d8a22e466eeb48fbf848f9c35d8c727c514bbbda2b6566",
+      "numerics": {
+        "screen_retained": 0.9999900115146315,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "coarse_km3": [
+        0.04046304827425718,
+        0.14099821637244964,
+        0.7655589666568553
+      ],
+      "final_km3": [
+        0.04046304319920941,
+        0.14099836721496747,
+        0.7655572544210305
+      ],
+      "median_rings_km3": [
+        0.003993448024923868,
+        0.022995418931930932,
+        0.10722504389942326,
+        0.006784456358689408
+      ],
+      "relative_refinement": [
+        1.2542427285890703e-07,
+        1.0698174795713382e-06,
+        2.236587550967827e-06
+      ],
+      "integration_passed": true,
+      "median_cm": {
+        "LM": 21.88835425090416,
+        "R13": 21.970182010806475,
+        "LP67": 21.112089746425784,
+        "LP39": 22.526172489104432,
+        "LP64": 23.160184674965542,
+        "LP35": 24.0333453361403,
+        "S004": 19.313140481968958,
+        "S415": 19.72272289499527,
+        "R18": 19.04667151488479,
+        "R14": 18.445956528405826,
+        "LP34": 18.528622133511924,
+        "R12": 17.29427235849687,
+        "S268": 26.22661367406737
+      },
+      "lm_quartiles_cm": [
+        15.597536267604482,
+        21.88835425090416,
+        30.707339630111044
+      ]
+    }
+  },
+  "contrasts": {
+    "section_vs_omit": {
+      "lm_ratio": 1.0070424968654554,
+      "largest_abs_log_change_site": "LP35",
+      "signed_log_change": 0.007141092323094218,
+      "delta_median_km3": 0.0005414680781279935,
+      "median_map_ratio": 1.0038525971235615,
+      "delta_rings_km3": [
+        1.864910349588019e-05,
+        2.5817096208677337e-05,
+        0.000450242793270203,
+        4.675908515324161e-05
+      ]
+    },
+    "bound_vs_section": {
+      "lm_ratio": 1.0057682122678135,
+      "largest_abs_log_change_site": "LP35",
+      "signed_log_change": 0.005873484382141701,
+      "delta_median_km3": -7.263212470398628e-05,
+      "median_map_ratio": 0.9994851988129084,
+      "delta_rings_km3": [
+        1.5166246978381807e-05,
+        1.3827646381549957e-05,
+        -4.172294039808677e-05,
+        -5.990307766581132e-05
+      ]
+    },
+    "section-omit-R13_vs_section": {
+      "lm_ratio": 0.9986762399974617,
+      "largest_abs_log_change_site": "LP35",
+      "signed_log_change": -0.0013473232072422037,
+      "delta_median_km3": -8.935077248115042e-05,
+      "median_map_ratio": 0.9993667005622056,
+      "delta_rings_km3": [
+        -3.5221254256140658e-06,
+        -4.645336604262862e-06,
+        -7.36946500967256e-05,
+        -7.488660354550494e-06
+      ]
+    }
+  },
+  "omitted_median_ratio": 0.21764094021548508
+}
