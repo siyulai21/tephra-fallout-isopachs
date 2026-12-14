@@ -1,6 +1,6 @@
 # How often are distal deposits thicker than their forecasts?
 
-Reviewed 2026-12-14 UTC at `f16cec6e78b02f554603b61af1489cc144e42b07`.
+Reviewed 2026-12-14 UTC at `be15d679e5d40198ab56d6d54b71de697b55f562`.
 
 ## Evidence
 
@@ -16,11 +16,15 @@ Giving each of 22 named groups equal weight leaves an 11.67 percentage point exc
 
 The archive has seven engine hashes. Five reports have matching reconstructed sources without a known production commit. Verify the generating code, its dependencies, input edition and numerical output separately. In 18 splits, a directional model active on the full survey is inactive on training data alone. Check the recorded mode on every split.
 
+At [Kostenki 14](../../../comparisons/wrapped-angular-covariance/calibration/kostenki/README.md) the reported 1.4 cm remains a high miss for any finite weighted arithmetic mean of co-located sections under the stated dependence assumptions. The [full model](../../../comparisons/wrapped-angular-covariance/calibration/kostenki/unscreened/README.md) gives a simultaneous 95% Monte Carlo upper limit of 2.28929% for reaching this thickness. The [refined comparison](../../../comparisons/wrapped-angular-covariance/calibration/kostenki/refinement/README.md) separates the two upper limits at 1.4 cm by as little as 0.61 parts per million. Their ordering at 1.35 cm remains unresolved.
+
+Only the archived forecast was checked for separated sections. [One of twelve cases](../../../comparisons/wrapped-angular-covariance/calibration/kostenki/spacing/README.md) was initially unresolved. A [post hoc derivative bound](../../../comparisons/wrapped-angular-covariance/calibration/kostenki/derivative/README.md) places even the 1.35 cm case within 1 km below 2.5%. These checks cannot tell us what was averaged or how large an area the sections spanned.
+
 ## Next test
 
-Check how the 1.4 cm excavation average at Kostenki 14 compares with a forecast for one bed, allowing for shared uncertainty among readings.
+Test whether a shared correction to Campanian component depths in training could explain the distal misses.
 
-Use the [registered designs](../STUDIES.md) for the average, location sensitivity and unfiltered model. Recover the number and geometry of sections if possible. Preserve the unknown dependence if those records remain unavailable. Check which conclusions persist for a range of plausible rounding intervals and which depend on numerical resolution. A shared correction of the amount missing from Campanian training sections is a separate sensitivity. Any test on a new survey needs its own design.
+Use the [registered designs](../STUDIES.md) for the 130 training, 55 test and 35 buffered rows. Check independent estimates at the endpoints and midpoint. Distinguish tests at individual nodes from conclusions about the entire range of corrections. Seek the excavation table in parallel. Recover the quantity, weights and geometry before assigning a physical interpretation to the sensitivity bounds.
 
 ## Decision
 

@@ -4,7 +4,7 @@
 
 **The reported 1.4 cm still exceeds the 97.5th percentile even if the sections can be anywhere within 1 km of the register point.** The calculated probability of reaching at least that thickness is at most 2.4129%. This holds under the archived fit and the conditional marginal model for each section. It does not establish a 1 km limit on the real locations or a primary depositional thickness.
 
-The [inherited catalogue entry](../SOURCES.md) describes a mean over archaeological sections. Treating the number as a weighted arithmetic mean is a hypothesis. Even the threshold is uncertain if the source rounded to the nearest 0.1 cm. Taking 1.35 cm as the lower end of that hypothetical range, the same high miss holds throughout a 100 m disk. **The combination of 1.35 cm and 1 km remains unresolved.** No plausible section layout producing a reversal has been identified here.
+The [inherited catalogue entry](../SOURCES.md) describes a mean over archaeological sections. Treating the number as a weighted arithmetic mean is a hypothesis. Even the threshold is uncertain if the source rounded to the nearest 0.1 cm. Taking 1.35 cm as the lower end of that hypothetical range, the same high miss holds throughout a 100 m disk. **The original bound left 1.35 cm and 1 km unresolved.** A [post hoc derivative bound](../derivative/) now retains the high miss in that case under the same assumptions. No plausible section layout producing a reversal has been identified here.
 
 ![Integration intervals for upper bounds on tail probabilities at three thresholds and four allowed location radii. Eleven lie below 2.5 percent, and the 1.35 cm bound within 1 km lies above it.](spacing.png)
 

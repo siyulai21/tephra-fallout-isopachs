@@ -1,6 +1,6 @@
 # Averaging at one location cannot explain the Kostenki 14 discrepancy
 
-[Study design](PLAN.md) · [Bound derivation](AVERAGES.md) · [Source check](SOURCES.md) · [Reproduce](REPLAY.md) · [Campanian report types](../campanian/)
+[Study design](PLAN.md) · [Bound derivation](AVERAGES.md) · [Source check](SOURCES.md) · [Reproduce](REPLAY.md) · [Campanian report types](../campanian/) · [Different section locations](spacing/) · [Before screening](unscreened/)
 
 The historical catalogue gives **1.4 cm** for an excavation mean at Kostenki 14 in western Russia. This value exceeded the model's 97.5th percentile for one preserved bed. Could the difference between a single section and a mean explain that miss?
 

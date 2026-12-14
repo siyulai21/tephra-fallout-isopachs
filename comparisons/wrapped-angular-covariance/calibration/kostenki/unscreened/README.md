@@ -1,6 +1,6 @@
 # The Kostenki comparison before posterior screening
 
-[Registered question](PLAN.md) · [Averaging law](../AVERAGES.md) · [Original forecast](../README.md) · [Evidence at the site](../SOURCES.md) · [Reproduce the calculation](REPLAY.md)
+[Registered question](PLAN.md) · [Averaging law](../AVERAGES.md) · [Original forecast](../README.md) · [Evidence at the site](../SOURCES.md) · [Reproduce the calculation](REPLAY.md) · [Finer comparator](../refinement/)
 
 **The reported 1.4 cm still lies above the 97.5th percentile.** For one bed, the upper probability of reaching 1.4 cm is 1.16896%. Allowing any finite fixed arithmetic average of co-located sections with the specified conditional marginals raises the limit to 2.28929%. At 1.35 cm, the lower end of a hypothetical nearest-tenth rounding range, that limit is 2.39556%. It stays below 2.5% throughout the range by monotonicity.
 
