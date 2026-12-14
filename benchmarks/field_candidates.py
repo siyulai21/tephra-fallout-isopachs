@@ -5,10 +5,12 @@ are deferred until checking a fit or the source package at a prepared location.
 """
 
 import argparse
+from contextlib import contextmanager
 import csv
 from hashlib import sha256
 import io
 import json
+import os
 from pathlib import Path
 import re
 
@@ -151,6 +153,38 @@ def preflight(entry, work):
         )
 
 
+def readers():
+    """A historical model may have less stringent release checks."""
+    from src.empirical_isopach.models.wrapped_angular import report
+    from src.empirical_isopach.thickness_area import estimates
+
+    for module in (report, estimates):
+        expected = ROOT.joinpath(*module.__name__.split(".")).with_suffix(".py")
+        if Path(module.__file__).resolve() != expected.resolve():
+            raise ImportError("Use --results from the current checkout, outside any staged model environment")
+    return report, estimates
+
+
+@contextmanager
+def stable_folder(folder):
+    """Cooperate with POSIX writers, without creating a lock on an archived copy."""
+    lock = folder / ".wrapped-publication.lock"
+    require(not lock.is_symlink(), "Linked lock")
+    if not lock.exists():
+        yield
+        require(not lock.exists(), "Lock appeared during inspection")
+    elif os.name == "posix":
+        import fcntl
+
+        require(lock.is_file(), "Non-file lock")
+        with lock.open("rb") as f:
+            fcntl.flock(f.fileno(), fcntl.LOCK_SH | fcntl.LOCK_NB)
+            yield
+            require(os.path.samestat(os.fstat(f.fileno()), lock.stat()), "Lock changed during inspection")
+    else:
+        yield
+
+
 def packet(entry, folder):
     """Never select a result by name, recency or successful process exit."""
     if folder.is_symlink():
@@ -163,29 +197,38 @@ def packet(entry, folder):
     if not receipt.is_file():
         return "directory without a completed receipt"
     try:
-        require(not receipt.is_symlink(), "Linked receipt")
-        actual = json.loads(receipt.read_bytes())["identity"]
-        expected = identity(entry)
-        if actual != expected:
-            fields = sorted(k for k in actual.keys() | expected.keys() if actual.get(k) != expected.get(k))
-            return "different receipt (" + ", ".join(fields) + ")"
-        from src.empirical_isopach.models.wrapped_angular.report import RELEASE_FILES, verified_release
-        from src.empirical_isopach.thickness_area.estimates import ESTIMATE_FILES, verified_estimates
-
-        for name in RELEASE_FILES:
-            contained(folder, name)
-        if not verified_release(folder, expected):
-            return "failed fit verification"
-        report = json.loads((folder / "report.json").read_bytes())
-        if report["observations"]["sites"] != entry["sites"]:
-            return "wrong site count"
-        laws = contained(folder, "volume-methods")
-        for name in (*ESTIMATE_FILES, "volume-methods.json"):
-            contained(laws, name)
-        if not verified_estimates(folder, laws):
-            return "fit verified, volume methods missing or incompatible"
+        with stable_folder(folder):
+            return verify_packet(entry, folder, receipt)
+    except BlockingIOError:
+        return "publication in progress"
     except (OSError, ValueError, KeyError, AttributeError, TypeError):
-        return "unreadable or invalid packet"
+        return "unreadable, changing or invalid packet"
+
+
+def verify_packet(entry, folder, receipt):
+    require(not receipt.is_symlink(), "Linked receipt")
+    original = receipt.read_bytes()
+    actual = json.loads(original)["identity"]
+    expected = identity(entry)
+    if actual != expected:
+        fields = sorted(k for k in actual.keys() | expected.keys() if actual.get(k) != expected.get(k))
+        return "different receipt (" + ", ".join(fields) + ")"
+    fit, volume = readers()
+
+    for name in fit.RELEASE_FILES:
+        contained(folder, name)
+    if not fit.verified_release(folder, expected):
+        return "failed fit verification"
+    report = json.loads((folder / "report.json").read_bytes())
+    if report["observations"]["sites"] != entry["sites"]:
+        return "wrong site count"
+    laws = contained(folder, "volume-methods")
+    for name in (*volume.ESTIMATE_FILES, "volume-methods.json"):
+        contained(laws, name)
+    if not volume.verified_estimates(folder, laws):
+        return "fit verified, volume methods missing or incompatible"
+    if receipt.read_bytes() != original:
+        return "receipt changed during verification"
     return "verified"
 
 

@@ -135,3 +135,46 @@ def test_multiple_survivors_never_choose_most_recent(tmp_path, monkeypatch):
     assert fc.inspect(entry, [a])[1]
     description, ok = fc.inspect(entry, [a, b])
     assert not ok and "multiple" in description
+
+
+def test_historical_reader_cannot_assess_modern_releases(tmp_path, monkeypatch):
+    fit, volume = fc.readers()
+    for mod in (fit, volume):
+        with monkeypatch.context() as patch:
+            patch.setattr(mod, "__file__", str(tmp_path / "legacy.py"))
+            with pytest.raises(ImportError, match="current checkout"):
+                fc.readers()
+
+
+def test_replaced_packet_during_read(tmp_path, monkeypatch):
+    entry = example()
+    fit, volume = fc.readers()
+    receipt = tmp_path / "artifacts.json"
+    receipt.write_text(json.dumps({"identity": fc.identity(entry)}))
+    (tmp_path / "report.json").write_text(json.dumps({"observations": {"sites": entry["sites"]}}))
+    monkeypatch.setattr(fit, "verified_release", lambda *args: True)
+
+    def replace(*args):
+        receipt.write_text(json.dumps({"identity": {}}))
+        return True
+
+    monkeypatch.setattr(volume, "verified_estimates", replace)
+    assert "receipt changed" in fc.packet(entry, tmp_path)
+    assert not (tmp_path / ".wrapped-publication.lock").exists()
+
+
+def test_detect_active_writer_without_modifying_or_waiting(tmp_path):
+    fcntl = pytest.importorskip("fcntl")
+    lock = tmp_path / ".wrapped-publication.lock"
+    (tmp_path / "artifacts.json").write_text("{")
+    with lock.open("wb") as f:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        assert "progress" in fc.packet(example(), tmp_path)
+    assert "invalid" in fc.packet(example(), tmp_path)
+    assert lock.read_bytes() == b""
+
+
+def test_lock_created_during_read(tmp_path):
+    with pytest.raises(ValueError, match="Lock appeared"):
+        with fc.stable_folder(tmp_path):
+            (tmp_path / ".wrapped-publication.lock").touch()

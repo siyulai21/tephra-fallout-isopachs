@@ -18,7 +18,11 @@ From the repository root, even in a source export without scientific packages, r
 python -IS benchmarks/field_candidates.py
 ~~~
 
-This verifies the four file hashes per case, paired evidence IDs in order, unique site IDs and counts. It checks the selected evidence version in this checkout. It does not look for any results. Each roster entry contains the proposed registry row, the **input revision** that holds its evidence, the separate model **revision**, the numerical backend, expected mode and applicable validation digest. Consult the [source audit workflow](WORKFLOW.md) before interpreting the numbers.
+This verifies the four file hashes per case, paired evidence IDs in order, unique site IDs and counts. It checks the selected evidence version in this checkout. The fit receipt binds the fitting CSV and site inventory. Those hashes cannot prove which reported CSV or audit a historical run used if an edit left both fitted inputs unchanged. It does not look for any results. Each roster entry contains the proposed registry row, the **input revision** that holds its evidence, the separate model **revision**, the numerical backend, expected mode and applicable validation digest. Consult the [source audit workflow](WORKFLOW.md) before interpreting the numbers.
+
+Run `--results` from the current checkout, outside the historical model environment. A historical checker can miss a conflict between a receipt and the fitted object. The current reader checks that both the fit and volume verification modules come from this checkout.
+
+Inspect a quiescent directory. On POSIX the reader tries to take a shared lock when a publication lock exists. It leaves an archive with no lock untouched. The lock file persists after use. Its presence says nothing about liveness. The reader also compares fit receipts before and after validation. Neither measure can detect all concurrent changes, particularly a directory replacement, nonparticipating copier or a live calculation yet to publish. A verified older release can coexist with an ongoing run. Check ownership before any write.
 
 To inspect compatible results, activate the [tested environment](SESSION.md#start-from-what-is-actually-available). Supply only authorized directories that store one subdirectory per case, each named by its slug. For example, if two such locations exist, use
 
