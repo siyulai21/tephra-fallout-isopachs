@@ -1,0 +1,20 @@
+# Does a 1940s survey datum account for the Plate 39 offset?
+
+**Exploratory extension after inspection of the modern comparison.** The primary 2020 grid optimum is +950 m east and +675 m north. Treating the 1947 note as +17″ east and +8″ north on WGS84 gives roughly +510 and +250 m at the old lake. It leaves a substantial difference. The joined chart and 2021 classification give similar results. A local EPSG catalogue query for geographic CRS names covering St Vincent returned **St. Vincent 1945, EPSG 4607**. I have not examined its ellipsoid, operation parameters, results or historical connection to the 1947 note. The date proximity and unexplained shift motivate the following check.
+
+The [original plan](PLATE39-PROTOCOL.md), [angular comparison](PLATE39-DATUM.md) and [joined calibration](PLATE39-SEAMS.md) remain intact. The 1903 and 1908 publications, northern survey in 1889 and earlier surveys predate a 1945 system. The hypothesis concerns the target of a later note on [Chart 791](../../sources/soufriere-st-vincent-1902/plate39/README.md). It requires geometric inheritance *and* a correct identification of the target. Neither follows from modern shoreline agreement.
+
+* Record the EPSG and PROJ editions, the area and accuracy of each documented local operation, units, parameter signs, axis order, coordinate epoch information if any and operation direction. Seek historical hydrographic or survey evidence identifying the chart's recommended shift or qualifying transfer. Report a missing tie. Preserve any conflict of names, realizations or source dates. Do not infer the target system from a small numerical difference.
+* Enumerate applicable non-ballpark EPSG operations from EPSG 4607 to WGS84 available offline. Report missing dependencies without silently substituting an approximate transform. Use the specified geographic coordinate operation on each location with ellipsoidal height zero if needed. Verify by an independent evaluation of its formulas and by round-trip tests, documenting the limitations of inverting a 2D operation with hidden height. Check signed longitude and latitude changes in arcseconds as well as east and north displacements in WGS84 UTM zone 20N. An arcsecond is 1/3600 degree.
+* Keep separate (a) original angles as if on 4607, a counterfactual given the date, (b) add +17″ to signed east longitude and +8″ to north latitude **before** treating the result as 4607 and (c) do the same with −17″ longitude and +8″ latitude. Compare to the already measured direct shifts on WGS84 without substituting one operation for another or adding a fitted translation to any scenario.
+* Retain the **same** two historical calibrations, two annual ESA masks, 69 base coast marks grouped west/east/north and western fan omission, all 56 locality symbols and eight seam repeats for diagnostics. Report signed and absolute distance to the mainland exterior and classified land membership. Include the full set, side groups and fan and non-fan subsets. No refitting. Compare vectors with the fixed full-grid optimum of the corresponding historical calibration and year. Include every outcome, including divergent or numerically poor results. Formal accuracy of a geodetic operation cannot be assigned to the original marks or historical reports.
+* No inference of eruption coordinates or vent, historical land change, climatology, thickness, area or volume. No observation transfer and no navigational application. Modern shoreline distances and the prior optimum are already known. This design tests a conditional explanation only.
+
+The exposed comparison uses the historical package at `11105d3498a8ea85e3ac9b6be81636d6aa9dbfbb`. SHA-256 of its first four modern result tables follow. Changes to software or receipts require disclosure.
+
+|Comparison|SHA-256|
+|---|---|
+|grid.csv|`06fc390d66d340079fa82784ce58a73d8b33b28efd33bf35909b416e0d9816e7`|
+|errors.csv|`0efa2968724e4005fb273f921af1ac6aef75d221821ee3faabb532b25fccb00a`|
+|positions.csv|`39a9b04309770b1e9cb6f3f75069c8fabedd22fdfdfb7dca8985c8f297da6d0f`|
+|regions.csv|`76499ccded6e1ac1eb7edc893af660169297128251d4b4f8779f41361bcd5bfb`|
