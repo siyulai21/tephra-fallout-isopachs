@@ -1,0 +1,2850 @@
+{
+  "core": {
+    "family": "scope",
+    "reason": "Exclude MK-3 and MK-1 and the three broader white-bed identifications.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-011203-1",
+      "GS732-020804-1",
+      "GS732-090913-2",
+      "HO-A-061",
+      "HO-A-062"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 93,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "821e27c39b59ca65daa3f8c5248f41a0ed1c95c931cde428798ef981b1a116c2"
+  },
+  "candidate": {
+    "family": "scope",
+    "reason": "The full 98-site source candidate.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "a167712614ae4972fa95249aea97d753ddd6b87232e2e464496921530dc4f249"
+  },
+  "split-only": {
+    "family": "scope",
+    "reason": "Require positive explicit A and B values, or a distinct white and dark pumice pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-011203-1",
+      "GS732-020804-1",
+      "GS732-031101-1",
+      "GS732-090913-2",
+      "GS732-200330-3",
+      "HO-A-009",
+      "HO-A-011",
+      "HO-A-018",
+      "HO-A-025",
+      "HO-A-026",
+      "HO-A-027",
+      "HO-A-031",
+      "HO-A-032",
+      "HO-A-033",
+      "HO-A-035",
+      "HO-A-036",
+      "HO-A-041",
+      "HO-A-042",
+      "HO-A-043",
+      "HO-A-044",
+      "HO-A-047",
+      "HO-A-048",
+      "HO-A-049",
+      "HO-A-051",
+      "HO-A-054",
+      "HO-A-059",
+      "HO-A-061",
+      "HO-A-062",
+      "HO-A-067",
+      "HO-A-069",
+      "HO-A-070",
+      "HO-A-072",
+      "HO-A-074",
+      "HO-A-075",
+      "HO-A-076",
+      "HO-A-085",
+      "HO-A-088",
+      "HO-A-091",
+      "MY84-B010",
+      "MY84-B015",
+      "MY84-B018",
+      "MY84-B023",
+      "MY84-B025",
+      "MY84-B029",
+      "MY84-B030",
+      "MY84-B032",
+      "MY84-B033",
+      "MY84-B036",
+      "MY84-B043",
+      "MY84-B045",
+      "MY84-B053",
+      "MY84-B059",
+      "MY84-B064",
+      "MY84-B074",
+      "MY84-B103",
+      "MY84-B106",
+      "MY84-B107",
+      "MY84-R008",
+      "MY84-R009",
+      "MY84-R013",
+      "MY84-R015"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 37,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "a7bfc147a1f8ea5605f6f07e9a9be0cac8b5b1924dc7d26d16302526399e2d6a"
+  },
+  "proximal-split": {
+    "family": "scope",
+    "reason": "In the 4 km sector around the opening require a positive explicit A and B split.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-020804-1",
+      "HO-A-061",
+      "HO-A-062",
+      "MY84-B025",
+      "MY84-B033",
+      "MY84-B036",
+      "MY84-B043"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 91,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "396f881ce153103a762dbe7a638a574f35c071a35318332508727c4de3d9f1e3"
+  },
+  "outside-four": {
+    "family": "scope",
+    "reason": "Remove the 4 km terrain affected by large impacts in the 2011 description.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-020804-1",
+      "HO-A-001",
+      "HO-A-039",
+      "HO-A-061",
+      "HO-A-062",
+      "HO-A-083",
+      "MY84-B025",
+      "MY84-B033",
+      "MY84-B036",
+      "MY84-B043"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 88,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "4c8eef0c0a93d072180e26f26535ac31619027166c7e34336e15939cb435d3ff"
+  },
+  "without-broad": {
+    "family": "scope",
+    "reason": "Omit all three GSJ identifications requiring a broader interpretation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-011203-1",
+      "GS732-020804-1",
+      "GS732-090913-2"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 95,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "f1c75e4f0fba117f34ad5abf5aca941018f79433be3b79f3523df8ac8c9d954c"
+  },
+  "revised-kml": {
+    "family": "scope",
+    "reason": "Only the retained 2011 records with the new depth, coordinate and origin choices.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-011203-1",
+      "GS732-020804-1",
+      "GS732-031029-2",
+      "GS732-031029-3",
+      "GS732-031030-4",
+      "GS732-031101-1",
+      "GS732-090913-2",
+      "GS732-200330-3",
+      "MY84-B010",
+      "MY84-B015",
+      "MY84-B018",
+      "MY84-B023",
+      "MY84-B025",
+      "MY84-B029",
+      "MY84-B030",
+      "MY84-B032",
+      "MY84-B033",
+      "MY84-B036",
+      "MY84-B043",
+      "MY84-B045",
+      "MY84-B053",
+      "MY84-B059",
+      "MY84-B064",
+      "MY84-B074",
+      "MY84-B103",
+      "MY84-B106",
+      "MY84-B107",
+      "MY84-R008",
+      "MY84-R009",
+      "MY84-R013",
+      "MY84-R015"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 67,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "d1b61867c58098d088a2c8cff7108eaf6480c9aac928a0851edb95ffb29c9aee"
+  },
+  "without-gsj": {
+    "family": "scope",
+    "reason": "Omit all additional GSJ readings.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-011203-1",
+      "GS732-020804-1",
+      "GS732-031029-2",
+      "GS732-031029-3",
+      "GS732-031030-4",
+      "GS732-031101-1",
+      "GS732-090913-2",
+      "GS732-200330-3"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 90,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "f6b12b2526e9dc0e5a2048ba198d3b6f4f4bb55dd80d7c7f5196ffa2e346531a"
+  },
+  "without-map": {
+    "family": "scope",
+    "reason": "Omit all additional 1984 dots.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B010",
+      "MY84-B015",
+      "MY84-B018",
+      "MY84-B023",
+      "MY84-B025",
+      "MY84-B029",
+      "MY84-B030",
+      "MY84-B032",
+      "MY84-B033",
+      "MY84-B036",
+      "MY84-B043",
+      "MY84-B045",
+      "MY84-B053",
+      "MY84-B059",
+      "MY84-B064",
+      "MY84-B074",
+      "MY84-B103",
+      "MY84-B106",
+      "MY84-B107",
+      "MY84-R008",
+      "MY84-R009",
+      "MY84-R013",
+      "MY84-R015"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 75,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "8143afc79f49bd441c620a78e7e8f91893a731a74a145267497666069cc4217f"
+  },
+  "without-local": {
+    "family": "scope",
+    "reason": "Omit the additional local 1984 dots.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B010",
+      "MY84-B015",
+      "MY84-B018",
+      "MY84-B023",
+      "MY84-B025",
+      "MY84-B029",
+      "MY84-B030",
+      "MY84-B032",
+      "MY84-B033",
+      "MY84-B036",
+      "MY84-B043",
+      "MY84-B045",
+      "MY84-B053",
+      "MY84-B059",
+      "MY84-B064",
+      "MY84-B074",
+      "MY84-B103",
+      "MY84-B106",
+      "MY84-B107"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 79,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "7a3afbdc6beec7f83fc1f3e4960d1d04b9c2a36fd1d67443ced3010746a345cb"
+  },
+  "without-regional": {
+    "family": "scope",
+    "reason": "Omit the additional regional 1984 dots.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-R008",
+      "MY84-R009",
+      "MY84-R013",
+      "MY84-R015"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 94,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "55c580f2688bced638d3b70a7d2394d00ac6ae9c69098e7963e487e9c448457e"
+  },
+  "core-without-gsj": {
+    "family": "scope",
+    "reason": "Remove additional GSJ logs from the 93-site alternative.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-011203-1",
+      "GS732-020804-1",
+      "GS732-031029-2",
+      "GS732-031029-3",
+      "GS732-031030-4",
+      "GS732-031101-1",
+      "GS732-090913-2",
+      "GS732-200330-3",
+      "HO-A-061",
+      "HO-A-062"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 88,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "f4a4c3e0075cf7c3309cde41157aae89e65a400319a072f4234237b0717b0631"
+  },
+  "core-without-map": {
+    "family": "scope",
+    "reason": "Remove the 1984 map additions from the 93-site alternative.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-011203-1",
+      "GS732-020804-1",
+      "GS732-090913-2",
+      "HO-A-061",
+      "HO-A-062",
+      "MY84-B010",
+      "MY84-B015",
+      "MY84-B018",
+      "MY84-B023",
+      "MY84-B025",
+      "MY84-B029",
+      "MY84-B030",
+      "MY84-B032",
+      "MY84-B033",
+      "MY84-B036",
+      "MY84-B043",
+      "MY84-B045",
+      "MY84-B053",
+      "MY84-B059",
+      "MY84-B064",
+      "MY84-B074",
+      "MY84-B103",
+      "MY84-B106",
+      "MY84-B107",
+      "MY84-R008",
+      "MY84-R009",
+      "MY84-R013",
+      "MY84-R015"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 70,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "9bfe73b45920d1607b8a006b6f2285a3b719e80090ec906ff0be62467d015548"
+  },
+  "revised-at-original": {
+    "family": "scope",
+    "reason": "Retained 2011 records at the release vent.",
+    "vent_lonlat": [
+      138.75,
+      35.333333333333336
+    ],
+    "omit": [
+      "GS732-011203-1",
+      "GS732-020804-1",
+      "GS732-031029-2",
+      "GS732-031029-3",
+      "GS732-031030-4",
+      "GS732-031101-1",
+      "GS732-090913-2",
+      "GS732-200330-3",
+      "MY84-B010",
+      "MY84-B015",
+      "MY84-B018",
+      "MY84-B023",
+      "MY84-B025",
+      "MY84-B029",
+      "MY84-B030",
+      "MY84-B032",
+      "MY84-B033",
+      "MY84-B036",
+      "MY84-B043",
+      "MY84-B045",
+      "MY84-B053",
+      "MY84-B059",
+      "MY84-B064",
+      "MY84-B074",
+      "MY84-B103",
+      "MY84-B106",
+      "MY84-B107",
+      "MY84-R008",
+      "MY84-R009",
+      "MY84-R013",
+      "MY84-R015"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 67,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "4106605f0a459331da1f7560fb0d201ea1183185040899882954c00e12daf495"
+  },
+  "release": {
+    "family": "scope",
+    "reason": "Same 69 depths and site positions as the original release.",
+    "vent_lonlat": [
+      138.75,
+      35.333333333333336
+    ],
+    "omit": [
+      "GS732-011203-1",
+      "GS732-020804-1",
+      "GS732-031029-2",
+      "GS732-031029-3",
+      "GS732-031030-4",
+      "GS732-031101-1",
+      "GS732-090913-2",
+      "GS732-200330-3",
+      "MY84-B010",
+      "MY84-B015",
+      "MY84-B018",
+      "MY84-B023",
+      "MY84-B025",
+      "MY84-B029",
+      "MY84-B030",
+      "MY84-B032",
+      "MY84-B033",
+      "MY84-B036",
+      "MY84-B043",
+      "MY84-B045",
+      "MY84-B053",
+      "MY84-B059",
+      "MY84-B064",
+      "MY84-B074",
+      "MY84-B103",
+      "MY84-B106",
+      "MY84-B107",
+      "MY84-R008",
+      "MY84-R009",
+      "MY84-R013",
+      "MY84-R015"
+    ],
+    "add": [
+      "HO-A-040",
+      "HO-A-060"
+    ],
+    "value_cm": {
+      "HO-A-028": "4"
+    },
+    "position_lonlat": {
+      "HO-A-072": [
+        "139.76639",
+        "35.71071"
+      ]
+    },
+    "n": 69,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "62b6f88ae0919ba448aaaeee09d16715c7cd094d1e869c4401c101915c7a9d8a"
+  },
+  "release-at-opening": {
+    "family": "scope",
+    "reason": "Same 69 depths and site positions as the original release.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-011203-1",
+      "GS732-020804-1",
+      "GS732-031029-2",
+      "GS732-031029-3",
+      "GS732-031030-4",
+      "GS732-031101-1",
+      "GS732-090913-2",
+      "GS732-200330-3",
+      "MY84-B010",
+      "MY84-B015",
+      "MY84-B018",
+      "MY84-B023",
+      "MY84-B025",
+      "MY84-B029",
+      "MY84-B030",
+      "MY84-B032",
+      "MY84-B033",
+      "MY84-B036",
+      "MY84-B043",
+      "MY84-B045",
+      "MY84-B053",
+      "MY84-B059",
+      "MY84-B064",
+      "MY84-B074",
+      "MY84-B103",
+      "MY84-B106",
+      "MY84-B107",
+      "MY84-R008",
+      "MY84-R009",
+      "MY84-R013",
+      "MY84-R015"
+    ],
+    "add": [
+      "HO-A-040",
+      "HO-A-060"
+    ],
+    "value_cm": {
+      "HO-A-028": "4"
+    },
+    "position_lonlat": {
+      "HO-A-072": [
+        "139.76639",
+        "35.71071"
+      ]
+    },
+    "n": 69,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "2cba065158916938b3cd8b014799ac859ce89f877baf9d38fca7c12f6f020dc5"
+  },
+  "origin-original": {
+    "family": "origin",
+    "reason": "Change only the vent point. Keep all station coordinates fixed.",
+    "vent_lonlat": [
+      138.75,
+      35.333333333333336
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "a8875c3731f2614de2607a3394e65d5c795b2a10e00697463fbe5787af9b6ca0"
+  },
+  "origin-crater-ii": {
+    "family": "origin",
+    "reason": "Change only the vent point. Keep all station coordinates fixed.",
+    "vent_lonlat": [
+      138.7476073,
+      35.338853
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "7476c5bd462006fffa5268a851898b696aaa8e166ad5a7c867f75332df87fad8"
+  },
+  "origin-crater-iii": {
+    "family": "origin",
+    "reason": "Change only the vent point. Keep all station coordinates fixed.",
+    "vent_lonlat": [
+      138.7499924,
+      35.3343686
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "b53eac82f2d0168a186dcd0bcadb2a05184f0573281377a2e04156c82db0a4b0"
+  },
+  "origin-glo30": {
+    "family": "origin",
+    "reason": "Change only the vent point. Keep all station coordinates fixed.",
+    "vent_lonlat": [
+      138.7488364,
+      35.3406038
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "10067b3e3cb821a91bf1d4ca1f273d3b5320df50ba0b4213bdf5463eb3999d79"
+  },
+  "position-original": {
+    "family": "registration",
+    "reason": "Shared Fig. 4B registration treatment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {
+      "MY84-B010": [
+        "138.8926419",
+        "35.3998246"
+      ],
+      "MY84-B015": [
+        "138.8266838",
+        "35.382434"
+      ],
+      "MY84-B018": [
+        "139.0004224",
+        "35.374837"
+      ],
+      "MY84-B023": [
+        "138.9734162",
+        "35.3651437"
+      ],
+      "MY84-B025": [
+        "138.7840018",
+        "35.3648444"
+      ],
+      "MY84-B029": [
+        "138.9334907",
+        "35.3623787"
+      ],
+      "MY84-B030": [
+        "138.8630393",
+        "35.3619994"
+      ],
+      "MY84-B032": [
+        "138.9357102",
+        "35.3596979"
+      ],
+      "MY84-B033": [
+        "138.7762261",
+        "35.3588448"
+      ],
+      "MY84-B036": [
+        "138.769631",
+        "35.356752"
+      ],
+      "MY84-B043": [
+        "138.7901267",
+        "35.3500367"
+      ],
+      "MY84-B045": [
+        "138.8880734",
+        "35.347109"
+      ],
+      "MY84-B053": [
+        "139.0008108",
+        "35.3386985"
+      ],
+      "MY84-B059": [
+        "138.8875758",
+        "35.3308376"
+      ],
+      "MY84-B064": [
+        "138.9737207",
+        "35.3248467"
+      ],
+      "MY84-B074": [
+        "138.9644692",
+        "35.309679"
+      ],
+      "MY84-B103": [
+        "138.7968985",
+        "35.3553801"
+      ],
+      "MY84-B106": [
+        "138.8720531",
+        "35.358937"
+      ],
+      "MY84-B107": [
+        "138.9687402",
+        "35.3681708"
+      ]
+    },
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "0c210359b87f423d69d2c96cca0c9d2e50fdb7fa38c133b24d98e63e2ec7d346"
+  },
+  "position-block": {
+    "family": "registration",
+    "reason": "Shared Fig. 4B registration treatment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {
+      "MY84-B010": [
+        "138.8920091",
+        "35.4014074"
+      ],
+      "MY84-B015": [
+        "138.8232653",
+        "35.3840386"
+      ],
+      "MY84-B018": [
+        "139.0012703",
+        "35.3746095"
+      ],
+      "MY84-B023": [
+        "138.9732915",
+        "35.3647594"
+      ],
+      "MY84-B025": [
+        "138.7797154",
+        "35.3662644"
+      ],
+      "MY84-B029": [
+        "138.9325048",
+        "35.3625079"
+      ],
+      "MY84-B030": [
+        "138.8605255",
+        "35.3627113"
+      ],
+      "MY84-B032": [
+        "138.9346988",
+        "35.3597235"
+      ],
+      "MY84-B033": [
+        "138.7716",
+        "35.3601443"
+      ],
+      "MY84-B036": [
+        "138.7647989",
+        "35.3580432"
+      ],
+      "MY84-B043": [
+        "138.7855721",
+        "35.3509389"
+      ],
+      "MY84-B045": [
+        "138.8856195",
+        "35.3471427"
+      ],
+      "MY84-B053": [
+        "139.0008372",
+        "35.3375282"
+      ],
+      "MY84-B059": [
+        "138.8847517",
+        "35.3302627"
+      ],
+      "MY84-B064": [
+        "138.9729438",
+        "35.3231387"
+      ],
+      "MY84-B074": [
+        "138.9630679",
+        "35.3077483"
+      ],
+      "MY84-B103": [
+        "138.792643",
+        "35.356391"
+      ],
+      "MY84-B106": [
+        "138.869624",
+        "35.3594364"
+      ],
+      "MY84-B107": [
+        "138.9686415",
+        "35.3679738"
+      ]
+    },
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "5edb23a1e852a4886336076c31c785698c286f27860d20f111865eeae74c9cd5"
+  },
+  "position-all": {
+    "family": "registration",
+    "reason": "Shared Fig. 4B registration treatment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {
+      "MY84-B010": [
+        "138.8917647",
+        "35.4013957"
+      ],
+      "MY84-B015": [
+        "138.8238419",
+        "35.3840343"
+      ],
+      "MY84-B018": [
+        "139.0012871",
+        "35.3746846"
+      ],
+      "MY84-B023": [
+        "138.9734056",
+        "35.364923"
+      ],
+      "MY84-B025": [
+        "138.7797154",
+        "35.3662644"
+      ],
+      "MY84-B029": [
+        "138.9325045",
+        "35.3624195"
+      ],
+      "MY84-B030": [
+        "138.8604554",
+        "35.3626422"
+      ],
+      "MY84-B032": [
+        "138.9347003",
+        "35.3596353"
+      ],
+      "MY84-B033": [
+        "138.7716",
+        "35.3601443"
+      ],
+      "MY84-B036": [
+        "138.7647989",
+        "35.3580432"
+      ],
+      "MY84-B043": [
+        "138.7855721",
+        "35.3509389"
+      ],
+      "MY84-B045": [
+        "138.8856445",
+        "35.3470668"
+      ],
+      "MY84-B053": [
+        "139.0006899",
+        "35.3374098"
+      ],
+      "MY84-B059": [
+        "138.8846889",
+        "35.3302894"
+      ],
+      "MY84-B064": [
+        "138.972609",
+        "35.32336"
+      ],
+      "MY84-B074": [
+        "138.9627325",
+        "35.3077975"
+      ],
+      "MY84-B103": [
+        "138.792643",
+        "35.356391"
+      ],
+      "MY84-B106": [
+        "138.8695882",
+        "35.3594053"
+      ],
+      "MY84-B107": [
+        "138.9687075",
+        "35.3680858"
+      ]
+    },
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "9b467887eed3075c25feb7e98a0d8b0d80b0ddc063851b923f57c850413a63fc"
+  },
+  "regional-modern": {
+    "family": "registration",
+    "reason": "Interpret the regional graticule as modern longitude and latitude.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {
+      "MY84-R008": [
+        "139.3486122",
+        "35.4587703"
+      ],
+      "MY84-R009": [
+        "139.215192",
+        "35.4248276"
+      ],
+      "MY84-R013": [
+        "139.4147453",
+        "35.349696"
+      ],
+      "MY84-R015": [
+        "139.2507038",
+        "35.3412526"
+      ]
+    },
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "04453011fe64a7828f76336688a2032e606d6a319bfe2adde7c0e47089fd9096"
+  },
+  "regional-77": {
+    "family": "registration",
+    "reason": "Assign the regional measurement R013 to the later presence-only KML location.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {
+      "MY84-R013": [
+        139.41542,
+        35.36297
+      ]
+    },
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "3ab2b1917f1e77e021e618bb14ba024d751fa17182363e1ff040e3809245abb5"
+  },
+  "hong-kml": {
+    "family": "registration",
+    "reason": "Reinstate KML coordinates for the 2 mm Hongō layer.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {
+      "HO-A-072": [
+        "139.76639",
+        "35.71071"
+      ]
+    },
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "bd34f266b081343b0f053e57987c55073153b977da84d48256d96ed67e0110d5"
+  },
+  "hong-literal": {
+    "family": "reading",
+    "reason": "Use the KML numeral 0.02 cm at the candidate Hongō position.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {
+      "HO-A-072": "0.02"
+    },
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "75dfea1676c6e52462ba80e03038cc9242ce8c8c86727bef9266f3381799b972"
+  },
+  "speed-round": {
+    "family": "reading",
+    "reason": "Use 4 cm in place of 3.5 cm.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {
+      "HO-A-028": "4"
+    },
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "301df4bc01104e9e5e029121fb22bc80f53ac774acf97328256a9054aaeffd9b"
+  },
+  "b033-digit": {
+    "family": "reading",
+    "reason": "Test the competing 16 cm interpretation at B033.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {
+      "MY84-B033": "16"
+    },
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "ebb5f6783a0eb182f725b42770b70798e4801fcf29b29a560cd893c9531f6515"
+  },
+  "b075-digit": {
+    "family": "reading",
+    "reason": "Replace the later 1 by the uncertain alternative 2 at B075.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-042"
+    ],
+    "add": [
+      "MY84-B075"
+    ],
+    "value_cm": {
+      "MY84-B075": "2"
+    },
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "ef4d987cb243909ad0cccfcd95dee0c32c2271dec6a2e8482fde11807b8e67f9"
+  },
+  "omit-hong": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-072"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "7df1ca793fe4e415b457c82ff471023d197436156b3c00311aa585a52e56445d"
+  },
+  "omit-ichihara": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-076"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "0336bab3a913792c6fdaf27972c8988fa41e24cf06d546d9e03bdf538e8963ee"
+  },
+  "omit-speed": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-028"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "e759e780adb919d30a0091c91b737362d535833ce3ddccd3472064beae7c9da7"
+  },
+  "omit-maximum": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-002"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "2bcd4600dbe89597759e9cc8dac441dab5aedc5891f17f220340482d89e26d03"
+  },
+  "omit-dnd": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-006"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "80a2bc92247163e813fa3139e8908e684feda87171bc0d187195a35e78dce2df"
+  },
+  "omit-tarobo-1": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-054"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "760c0fc7361fa5b9958d522f4c482c5990ee5874e42195eb9a9dbfd214efcc90"
+  },
+  "omit-b036": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B036"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "52ef3acac947b2bee0d72b0acca3b637e73d3126aae1906c2fc203fceae04834"
+  },
+  "omit-b033": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B033"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "76035db77dcd1ed67bec7486280f64fcfce222335f2a711200b18dad001465d9"
+  },
+  "omit-b053": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B053"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "36771cea1620632c21be23a3fe0f6c6ca2fda3eea1fb3beb6a79932ef52797e9"
+  },
+  "omit-b059": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B059"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "d91930637864e526db9f33ecd998c55cd8ef86514d9044cf762cb80e7b36e8fc"
+  },
+  "omit-b043": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B043"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "cc7604de0ff4076dc9f8f374150b87084cdd39fa32c1649f65e28c94bce9b2d2"
+  },
+  "omit-otainai": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-083"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "4961dcae5335bd4459f535240a873f5b93001d7c733ca4dee46450ba1b77ba25"
+  },
+  "omit-fj537": {
+    "family": "influence",
+    "reason": "Influence of one reading or uncertain assignment.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-069"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "ce9c32107a51263dfd8112b5d5801c5260cdc2f06e1edde5da12fe10c3c96e1a"
+  },
+  "omit-r008": {
+    "family": "influence",
+    "reason": "Influence of one regional dot.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-R008"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "606d49911e3dff1c35b80ca6999ec306da28a181098ce7d709eab430c38601fc"
+  },
+  "omit-r009": {
+    "family": "influence",
+    "reason": "Influence of one regional dot.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-R009"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "7c319933d7c849dd055cbac90c101368cc898b9bdd77fb7b6cf69afbf6913dbd"
+  },
+  "omit-r013": {
+    "family": "influence",
+    "reason": "Influence of one regional dot.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-R013"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "6a48f279cd381c0c1d04ddf7a19655c2e099fb08e3954ab349e3e0283f641995"
+  },
+  "omit-r015": {
+    "family": "influence",
+    "reason": "Influence of one regional dot.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-R015"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "043f06ce777b4525b8a1b0cacb48b6aed9c1d5c997fae060ce9ad711a06ea798"
+  },
+  "omit-distal-pair": {
+    "family": "influence",
+    "reason": "Remove both quantified sites beyond 100 km.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-072",
+      "HO-A-076"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 96,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "ef7336cc6071a502d43be40333637341399ce7dba58f39261436fc7e9e9d74d9"
+  },
+  "omit-local-near": {
+    "family": "alias",
+    "reason": "Drop all local map additions within 750 m of any accepted KML point.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B010",
+      "MY84-B025",
+      "MY84-B029",
+      "MY84-B032",
+      "MY84-B043",
+      "MY84-B045",
+      "MY84-B059",
+      "MY84-B074",
+      "MY84-B103",
+      "MY84-B107"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 88,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "6b9ac5f45737f506bd92f0268f0a589e520f6902d84b7a2a7ea735b24116c3d8"
+  },
+  "omit-site-1": {
+    "family": "alias",
+    "reason": "Stress one member of a close KML pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-001"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "d5f8de72bd9cd7101ade7c0cc504718571c592a439e0d55e01dfe58af1005bc4"
+  },
+  "omit-site-31": {
+    "family": "alias",
+    "reason": "Stress one member of a close KML pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-031"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "b1b32f9dab80295ac1a7719024c8c284861908154ea2ccb5c9a864107f950002"
+  },
+  "omit-site-33": {
+    "family": "alias",
+    "reason": "Stress one member of a close KML pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-033"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "21a0e297632e7755deaf2f163bdce04623422c01581a16f2a97189530cb594f0"
+  },
+  "omit-site-89": {
+    "family": "alias",
+    "reason": "Stress one member of a close KML pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-089"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "8217501effe3a7a62ce1743ed52f701a95d3ebe3818a481cf691a236bf085e60"
+  },
+  "omit-site-90": {
+    "family": "alias",
+    "reason": "Stress one member of a close KML pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-090"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "f63dca1977f51bc04d2f2c48dee0e2b7b94a880bb079b3a618cb692f834b1a09"
+  },
+  "swap-b010": {
+    "family": "alias",
+    "reason": "Exchange which dot is represented by the later KML observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B010"
+    ],
+    "add": [
+      "MY84-B009"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "79e3245002ed2c0b77f57cc2fe2ea98f7aa91e7f24f1bb3c29bd407e1a08c07b"
+  },
+  "omit-b010": {
+    "family": "alias",
+    "reason": "Suppress the extra observation in the disputed map pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B010"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "bde8b9b129848fecc29909d3f20d706c2fa44c37550dc8af6b1665e406852d41"
+  },
+  "swap-b025": {
+    "family": "alias",
+    "reason": "Exchange which dot is represented by the later KML observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B025"
+    ],
+    "add": [
+      "MY84-B028"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "c58f88eb9b574ba657eb482115beafdc4173575cd27f94a4644001450e6dae1f"
+  },
+  "omit-b025": {
+    "family": "alias",
+    "reason": "Suppress the extra observation in the disputed map pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B025"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "9454af2355417a3173b0f3428bac640ce2247646601302ea0e6289163af0b75b"
+  },
+  "swap-b032": {
+    "family": "alias",
+    "reason": "Exchange which dot is represented by the later KML observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B032"
+    ],
+    "add": [
+      "MY84-B041"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "fe575d4639de3f70931381bca2d61fdc2dfa34454aa1321b5ff24b942f52bdee"
+  },
+  "omit-b032": {
+    "family": "alias",
+    "reason": "Suppress the extra observation in the disputed map pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B032"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "ac84d8cdfd05c0baf5f622073c2d7eff08aea07d876ebc0740f285d9ac28fc75"
+  },
+  "swap-b074": {
+    "family": "alias",
+    "reason": "Exchange which dot is represented by the later KML observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B074"
+    ],
+    "add": [
+      "MY84-B076"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "a683af262c9e21b88bb5f781529b6ff177d790d10a9eb6b44f6bd04156649da5"
+  },
+  "omit-b074": {
+    "family": "alias",
+    "reason": "Suppress the extra observation in the disputed map pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B074"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "ae1e4318a8fe77905502c6749924b7b224875cc010fba474657a06d7058e59f4"
+  },
+  "swap-b103": {
+    "family": "alias",
+    "reason": "Exchange which dot is represented by the later KML observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B103"
+    ],
+    "add": [
+      "MY84-B102"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "9ea63bbc1c4c61616de09417ef7eb6774788e5a95bdc9b64fa14f73302af08ad"
+  },
+  "omit-b103": {
+    "family": "alias",
+    "reason": "Suppress the extra observation in the disputed map pair.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-B103"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "14cbe3a391a532d00764baa1fb5dde78fde33d46d8478502ad89ad9dc278dd19"
+  },
+  "swap-r009": {
+    "family": "alias",
+    "reason": "Exchange the two regional marks as the additional observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-R009"
+    ],
+    "add": [
+      "MY84-R010"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "1fe9f2a2316aa2fc574e7bf3341a9ef9ac97cb7e98a134365c5d3c3b1b434eec"
+  },
+  "swap-r013": {
+    "family": "alias",
+    "reason": "Exchange the two regional marks as the additional observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "MY84-R013"
+    ],
+    "add": [
+      "MY84-R012"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "1a0bc7b653b60f800839718ae90d628a993c437c52fb6fd0dd4c14b40136a727"
+  },
+  "regional-74": {
+    "family": "alias",
+    "reason": "Substitute 1984 R014 for 74 near Tobiyatsu.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-074"
+    ],
+    "add": [
+      "MY84-R014"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "4205934be307e1c01aa4197450338a988cc64ee988e7a61d11cc245d2ccb2a15"
+  },
+  "regional-r014-depth": {
+    "family": "reading",
+    "reason": "Use 2 cm at the later 74 position.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {
+      "HO-A-074": "2"
+    },
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "a4e18c0e985603402491403bb28d9dd706bed1a16c8b85bf44343f7da3bbf204"
+  },
+  "earlier-b034": {
+    "family": "alias",
+    "reason": "Replace a competing KML reading with the mapped observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-039"
+    ],
+    "add": [
+      "MY84-B034"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "0383952b27c0ab5406f41db41f7b75ba645f472c25513e137521352ef8c7e3d4"
+  },
+  "earlier-b042": {
+    "family": "alias",
+    "reason": "Replace a competing KML reading with the mapped observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-015"
+    ],
+    "add": [
+      "MY84-B042"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "4515cb56e57728bb2578a40414c793127d0bddc5dc924fffca99b7dac651c513"
+  },
+  "earlier-b044": {
+    "family": "alias",
+    "reason": "Replace a competing KML reading with the mapped observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-006"
+    ],
+    "add": [
+      "MY84-B044"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "bcd314023587b87ae7549961a9695cd0add9477d05525f3813b31ea9fe574a0b"
+  },
+  "earlier-b047": {
+    "family": "alias",
+    "reason": "Replace a competing KML reading with the mapped observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-088"
+    ],
+    "add": [
+      "MY84-B047"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "c0853839ced2b8943d77831b3b8e4f8a94383e621d2e7414eba328f984db2e03"
+  },
+  "earlier-b061": {
+    "family": "alias",
+    "reason": "Replace a competing KML reading with the mapped observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-089"
+    ],
+    "add": [
+      "MY84-B061"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "73c983a8f7999704a2ff354d8159979126181435759b32b11e2656183315e2f3"
+  },
+  "earlier-b071": {
+    "family": "alias",
+    "reason": "Replace a competing KML reading with the mapped observation.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-051"
+    ],
+    "add": [
+      "MY84-B071"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "894e562e5e61fab371f7a07df5c2713536e09722dcdfe6120eb12b82eca93a86"
+  },
+  "earlier-b037": {
+    "family": "alias",
+    "reason": "Let B037 represent 33 instead of 31, adopting the earlier measurement there.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-033"
+    ],
+    "add": [
+      "MY84-B037"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "3455324f7e7c19167430b68f7a0ae61043e8df5a64f6bbcc8b4b9caafb6cd21e"
+  },
+  "distinct-dots": {
+    "family": "alias",
+    "reason": "Treat weak same-number links as separate exposures.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B024",
+      "MY84-B035",
+      "MY84-B051",
+      "MY84-B101"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 102,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "fe87145f14abd56d8b89b18e99d61c825eef85863ed8a1b6eb1069c7031ec278"
+  },
+  "distinct-clusters": {
+    "family": "alias",
+    "reason": "Treat all six disputed local unequal pairs as distinct exposures.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B034",
+      "MY84-B042",
+      "MY84-B044",
+      "MY84-B047",
+      "MY84-B061",
+      "MY84-B071"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 104,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "f5e8d59ddd8e23d9c4591841be3b62ad8c178072c3d02786ee824f2f6ffd2ab0"
+  },
+  "separate-b044": {
+    "family": "alias",
+    "reason": "Treat B044 as another outcrop near Dainichidō.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B044"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "f9555e1f46cd9366ada6b9ea4417b348da070570e94e8bd6686d3089a80f1fd0"
+  },
+  "separate-b061": {
+    "family": "alias",
+    "reason": "Keep the nearby 10 cm record as a distinct exposure.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B061"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "a0ba16aa7aeee2f0c3d02c4597078a42fca9d8c000e2f53ba01097f17947fd81"
+  },
+  "omit-mk3": {
+    "family": "makuiwa",
+    "reason": "Possible correlation with the revised proximal B unit.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-061"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "90c096e2e442ea60415d757d3f38cdf77b13fd21c49100f35b7cc3421224c0ef"
+  },
+  "omit-mk1": {
+    "family": "makuiwa",
+    "reason": "Possible correlation with the revised proximal B unit.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-062"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "6be4981f016f0f8c02adce8667f907d0c7f4dfb10a40879641c54153176867bd"
+  },
+  "omit-makuiwa": {
+    "family": "makuiwa",
+    "reason": "Drop MK-1 and MK-3 as well as the three omitted disputed localities.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-061",
+      "HO-A-062"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 96,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "17e016412c62f943260dd6a3db04d5fd25b69552496b4be0be5901dc1ee40d28"
+  },
+  "restore-mk4": {
+    "family": "makuiwa",
+    "reason": "Earlier attribution of a named locality to A.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "HO-A-040"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "ccc84e9ca68f8b82463a10931dff7c7a9de14f1497c0857827463f3347915adc"
+  },
+  "restore-mk2": {
+    "family": "makuiwa",
+    "reason": "Earlier attribution of a named locality to A.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "HO-A-060"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "b3309dff37441bc2481b48b2d6e74f19ecb1216fb736ec0e7287f58e185106b5"
+  },
+  "mk4-7": {
+    "family": "makuiwa",
+    "reason": "Treat a different part of MK-4 as the measured basal deposit.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "HO-A-040"
+    ],
+    "value_cm": {
+      "HO-A-040": "7"
+    },
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "865d20579ac0e2f12669c8d753e25ac88a23f727de564ab013c8d2ca48229f45"
+  },
+  "mk4-70": {
+    "family": "makuiwa",
+    "reason": "Treat a different part of MK-4 as the measured basal deposit.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "HO-A-040"
+    ],
+    "value_cm": {
+      "HO-A-040": "70"
+    },
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "b6f1c256cff2c5759e0e36c11f897f6ff985e178edb52ca7a3106a7cadd90b7f"
+  },
+  "mk4-position": {
+    "family": "makuiwa",
+    "reason": "Restore 60 cm at the earlier B060 position.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B060"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "1d4cba25a80c2518e8929e94e99941cb3b7b79a8488d1c3601fc111adea8dd2c"
+  },
+  "mk2-position": {
+    "family": "makuiwa",
+    "reason": "Restore the 50 cm mark at the earlier B067 position as an unnamed exposure.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B067"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "3f93849f7fac4adb00536f1d6b8d935e8d96fbdcd3b6ef58cada5c8e6dab0511"
+  },
+  "b067-at-mk1": {
+    "family": "makuiwa",
+    "reason": "Test the earlier 50 cm mark as the same locality, retaining later position.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {
+      "HO-A-062": "50"
+    },
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "f7550645ebbb3ba3b278e4e193f7fec992af2acef69d9fdeedcdf4af8b75e320"
+  },
+  "b067-for-mk1": {
+    "family": "makuiwa",
+    "reason": "Replace the named KML measurement by B067 at its own position.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-062"
+    ],
+    "add": [
+      "MY84-B067"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "2a56655af42a0c8ec8d95400acb0ae2e06cf168cff5b9cdc1818e348906892d0"
+  },
+  "b067-at-mk3": {
+    "family": "makuiwa",
+    "reason": "Test the earlier 50 cm mark as the same locality, retaining later position.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {
+      "HO-A-061": "50"
+    },
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "b9b6515e851b57379c44903f19b9785de9e25d3fdffac42a795b70e9d1fb3971"
+  },
+  "b067-for-mk3": {
+    "family": "makuiwa",
+    "reason": "Replace the named KML measurement by B067 at its own position.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-061"
+    ],
+    "add": [
+      "MY84-B067"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "58e81845ddd9cf1be57e946513f8c00edf8731bf897699d2fd0dc270d73b4110"
+  },
+  "restore-mk5": {
+    "family": "makuiwa",
+    "reason": "Use the 1985 graphic 49.2 cm rounded to 50 at MK-5.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MK85-MK5"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "02f2ab9c21c62de2ebe6fe3f4da4a0b56adf0af0d5354fa550f8c7c2af5ce59b"
+  },
+  "b065-45": {
+    "family": "makuiwa",
+    "reason": "Treat the damaged map mark as a distinct primary reading at its corrected position.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B065"
+    ],
+    "value_cm": {
+      "MY84-B065": "45"
+    },
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "38cdc94b9383e225715fd4c4c0b282a686fef1f4dfa03a0944dd4c8c9df0bfc3"
+  },
+  "b065-65": {
+    "family": "makuiwa",
+    "reason": "Treat the damaged map mark as a distinct primary reading at its corrected position.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B065"
+    ],
+    "value_cm": {
+      "MY84-B065": "65"
+    },
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "b323736a9a6566b40d8d7f67302aac5d36c2f282a022c6ece55cbf98fa824f76"
+  },
+  "b065-graticule": {
+    "family": "makuiwa",
+    "reason": "Use the raw historical graticule position as a distinct pit.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B065"
+    ],
+    "value_cm": {},
+    "position_lonlat": {
+      "MY84-B065": [
+        "138.7814233",
+        "35.3259382"
+      ]
+    },
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "4fd3c3e39b646f6b6d7af2e87a4db580957d0b1f9b5731c377cf14bf85970327"
+  },
+  "b065-and-mk5": {
+    "family": "makuiwa",
+    "reason": "Allow independent raw-graticule 45 and MK-5 graphic 50 cm measurements.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MK85-MK5",
+      "MY84-B065"
+    ],
+    "value_cm": {},
+    "position_lonlat": {
+      "MY84-B065": [
+        "138.7814233",
+        "35.3259382"
+      ]
+    },
+    "n": 100,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "caa65d2b53c2a73d54f233b88ce71fa7926aa9a88cf40970d137082b822f437b"
+  },
+  "restore-named-pair": {
+    "family": "makuiwa",
+    "reason": "Restore both disputed positive KML labels interpreted as A.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "HO-A-040",
+      "HO-A-060"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 100,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "f0b71a71af1b577bf04ac79b30fe311c2256fc3a51667eeb0a840827df2f4316"
+  },
+  "restore-three": {
+    "family": "makuiwa",
+    "reason": "Restore the previous A attribution at all three named forest localities.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "HO-A-040",
+      "HO-A-060",
+      "MK85-MK5"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 101,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "45afbe746e6b3a1deae4af825d8a5f0952e8bef3407c849c886b6315e3bb5e3e"
+  },
+  "restore-map-three": {
+    "family": "makuiwa",
+    "reason": "Use all three 1984 marks as distinct observations and retain MK-1 and MK-3.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B060",
+      "MY84-B065",
+      "MY84-B067"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 101,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "ee02e16abd0034fa36e266b3f56b88a75eb246ffe49d7470abc1c16a245206fe"
+  },
+  "tarobo-b055": {
+    "family": "tarobo",
+    "reason": "Replace TRB02 with another reading or both 1984 exposures.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-002"
+    ],
+    "add": [
+      "MY84-B055"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "7f498318f4b1d65d2957530b4c167efdd1bfe71bd8aa936f73a3fcfa96533910"
+  },
+  "tarobo-b057": {
+    "family": "tarobo",
+    "reason": "Replace TRB02 with another reading or both 1984 exposures.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-002"
+    ],
+    "add": [
+      "MY84-B057"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "db104b2c48167338ae5062268abf30edbecb1bc453d2080cf93a21c7adf5555d"
+  },
+  "tarobo-gsj": {
+    "family": "tarobo",
+    "reason": "Replace TRB02 with another reading or both 1984 exposures.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-002"
+    ],
+    "add": [
+      "GS732-011130-1"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "efd39178ea8188d994fa494c42cd727cc25713f4aa0eaa64b397ca1da4a8c986"
+  },
+  "tarobo-both": {
+    "family": "tarobo",
+    "reason": "Replace TRB02 with another reading or both 1984 exposures.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-002"
+    ],
+    "add": [
+      "MY84-B055",
+      "MY84-B057"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "d2b2f639366c9f0e425d8e4d827bc94f6f3585baf557f9042571da61a21d70bb"
+  },
+  "tarobo-extra": {
+    "family": "tarobo",
+    "reason": "Separate B057 from the cut represented by TRB02.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B057"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "abd22de1a9affa63d0447317ba3543ec9462fd0a7289f3f07e874e866ed5e8c4"
+  },
+  "tarobo-gsj-extra": {
+    "family": "tarobo",
+    "reason": "Allow a distinct GSJ cut.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "GS732-011130-1"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "9ce4810c98ae462bf556934a94f7809f276a5b00844e65a8a9c59e3d1e4c1a77"
+  },
+  "positive-b062": {
+    "family": "phase conflict",
+    "reason": "Use the 1984 positive despite a probable later zero label.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B062"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "9f75ebd7c9b08c7fdc91c306d2736358c04183bf1f8dd371d83979a187e23bbf"
+  },
+  "positive-b070": {
+    "family": "phase conflict",
+    "reason": "Use the 1984 positive despite a probable later zero label.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B070"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "6204e0e6905e1b07cace5f66d558c95079c5cfa42eed799a6d627f89e3dbfa1c"
+  },
+  "positive-b105": {
+    "family": "phase conflict",
+    "reason": "Use the 1984 positive despite a probable later zero label.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B105"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "32cdc9e7d80d6bef5607ba77c1b15c3a1f6a3e8915c6fbb4a44c1021ea7fd2c1"
+  },
+  "positive-three": {
+    "family": "phase conflict",
+    "reason": "Use the three conflicting earlier positives at map locations.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B062",
+      "MY84-B070",
+      "MY84-B105"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 101,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "fe87f02e3f540debcf380c4235e813be3a37d8a3bd0f223464437926d15210cf"
+  },
+  "positive-at-kml": {
+    "family": "phase conflict",
+    "reason": "Use the three earlier positives at the corresponding later zero positions.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "MY84-B062",
+      "MY84-B070",
+      "MY84-B105"
+    ],
+    "value_cm": {},
+    "position_lonlat": {
+      "MY84-B062": [
+        138.78978,
+        35.32409
+      ],
+      "MY84-B070": [
+        138.80686,
+        35.32085
+      ],
+      "MY84-B105": [
+        138.79467,
+        35.32175
+      ]
+    },
+    "n": 101,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "3331e4ff015d1b03a74cff37758219a14aca52ed20b6a01bcfe667cf667a3b53"
+  },
+  "omit-gs732-011203-1": {
+    "family": "gsj",
+    "reason": "One fewer GSJ observation, testing location or phase identity.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-011203-1"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "a8cd58f145bb333ce1f9b418fa2530366080ef0d2edf6208166a7fc80a0661ff"
+  },
+  "omit-gs732-020804-1": {
+    "family": "gsj",
+    "reason": "One fewer GSJ observation, testing location or phase identity.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-020804-1"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "a944a75e677c5b3fa5d5fc2ca948c5de62df5a6992b776c8b4f33bed55f61578"
+  },
+  "omit-gs732-031029-2": {
+    "family": "gsj",
+    "reason": "One fewer GSJ observation, testing location or phase identity.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-031029-2"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "5e9b0c7314ba37d744502dc4ff002d84c9ba747384ecf739993ed0ec9798a2e5"
+  },
+  "omit-gs732-031029-3": {
+    "family": "gsj",
+    "reason": "One fewer GSJ observation, testing location or phase identity.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-031029-3"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "31f19abf9b9a33701562ff69be1528e16433b0fa748e7e3a66a4f0ecd01a998c"
+  },
+  "omit-gs732-031030-4": {
+    "family": "gsj",
+    "reason": "One fewer GSJ observation, testing location or phase identity.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-031030-4"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "c0a472a85d295d0aa84bce8d9f24f35c7caef0713ffc4a8bd67eb5a990b782f4"
+  },
+  "omit-gs732-031101-1": {
+    "family": "gsj",
+    "reason": "One fewer GSJ observation, testing location or phase identity.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-031101-1"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "5b4357caf46ecd0a6127ea6937e5487d9990615087f945317f11bd6595c580c3"
+  },
+  "omit-gs732-090913-2": {
+    "family": "gsj",
+    "reason": "One fewer GSJ observation, testing location or phase identity.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-090913-2"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "6daf6e47247d3dab985dea7c31320a6a959f2bdec5266ef71eddfa3fbae131d1"
+  },
+  "omit-gs732-200330-3": {
+    "family": "gsj",
+    "reason": "One fewer GSJ observation, testing location or phase identity.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "GS732-200330-3"
+    ],
+    "add": [],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 97,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "61dbc0c4b082c3630fe567d7c0dda4d891a1d71cc469dc0d68a42a1ae5295eef"
+  },
+  "gsj-2011-section": {
+    "family": "gsj",
+    "reason": "Use the 2011 section-scale estimate of 12 cm at Umagaeshi.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {
+      "GS732-090913-2": "12"
+    },
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "d3f665b4cce33b12128f7d40f8a4de67cfeccf9408db7e79a25b9363c0ab1a39"
+  },
+  "gsj-2020-section": {
+    "family": "gsj",
+    "reason": "Use the 2020 section-scale estimate of 9 cm at Umagaeshi.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [],
+    "value_cm": {
+      "GS732-090913-2": "9"
+    },
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "e99e6fb0d8a225b2c37d25baa02ba420e8be3dabc36870019e048b43e411be93"
+  },
+  "gsj-pale": {
+    "family": "gsj",
+    "reason": "Assume three unconfirmed pale beds are all A.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "GS732-020418-3",
+      "GS732-020804-2",
+      "GS732-020804-5"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 101,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "126ab8e8137e75320fd6a097135a5ee31d32ae283444db26bcc35d7a750814db"
+  },
+  "gsj-parenthesis": {
+    "family": "gsj",
+    "reason": "Interpret the parenthesis as 6 cm of A.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "GS732-201005-1"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "5bdf97755c0505459d89674e2b6983f6c71fdf4eb59a53a6a27090eafd331219"
+  },
+  "gsj-graphic": {
+    "family": "gsj",
+    "reason": "Allow a 7 cm graphic A instead of nearby FJ338.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [
+      "HO-A-039"
+    ],
+    "add": [
+      "GS732-031031-4"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 98,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "af0afe602342ab5d4fe843ce7bd1b981c619dd4b1506b776f7ba1a69ded8d771"
+  },
+  "gsj-graphic-extra": {
+    "family": "gsj",
+    "reason": "Allow a 7 cm graphic A at a distinct location.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "GS732-031031-4"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "d16aab91d81307aba62bdb96560b1040c1573ce15e278853197df99b65116e32"
+  },
+  "ceiling-mixed": {
+    "family": "ceiling",
+    "reason": "Treat preserved A as upper-censored at the local composite. Uncalibrated stress.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "GS732-011202-1",
+      "GS732-011202-2"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 100,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "fa9db83863f3deb26341ba34a70aa5615735edc8c5f794ca36b149f90cd593ea"
+  },
+  "ceiling-whole": {
+    "family": "ceiling",
+    "reason": "Treat preserved A as upper-censored at the local composite. Uncalibrated stress.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "GS732-200329-2"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "dbe4424ac45b97bd65e659142d99a0922b875a9556a6e8826cd4a2edae8bc70f"
+  },
+  "ceiling-yubune": {
+    "family": "ceiling",
+    "reason": "Treat preserved A as upper-censored at the local composite. Uncalibrated stress.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "YB19-TR17"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "5498e906b8c310ab401c2d5ff941291901359652603a44b94588fc490889b020"
+  },
+  "ceiling-midono": {
+    "family": "ceiling",
+    "reason": "Treat preserved A as upper-censored at the local composite. Uncalibrated stress.",
+    "vent_lonlat": [
+      138.7488155,
+      35.3406425
+    ],
+    "omit": [],
+    "add": [
+      "NK86-fit"
+    ],
+    "value_cm": {},
+    "position_lonlat": {},
+    "n": 99,
+    "mode": "crosswind-polar",
+    "fitting_sha256": "0d4a135430e78eef28ab17c73138363295de9e5e02ed25a85b98e9d2677d8ff4"
+  }
+}
