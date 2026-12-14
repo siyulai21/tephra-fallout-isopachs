@@ -1,6 +1,6 @@
 # When does a small probability loss cause a large volume error?
 
-Reviewed 2026-12-14 UTC at `b780ce0da41f7d1b29d29303839f2f0278bda97a`.
+Reviewed 2026-12-14 UTC at `095e34fd4f41104dccd606100f409cc27bd052b1`.
 
 ## Evidence
 
@@ -22,6 +22,8 @@ Including [weights of represented transport families](../../../comparisons/wrapp
 
 A [two-site check](../../../comparisons/wrapped-angular-covariance/enco-joint/README.md) limits changes in all 210 joint exceedance probabilities to below 0.15070 percentage points for three historical surveys. The primary criterion was one point. It compares full and stored representations of one law. It does not test the effect of transport normalization. Preserve the failed double coordinate adjustment as a negative control.
 
+[A mean and a percentile](../../../comparisons/wrapped-angular-covariance/enco-quantile-share/README.md) can constrain each other if the same positive volume distribution retains an independent Gaussian log-amplitude. For a manufactured 97.5th percentile of 10 km³ at a minimum independent log standard deviation of 0.5, a mean of 0.50 km³ is impossible. With mean 0.55 km³ the highest 2.5% must contribute between 70% and 95% of the mean, strictly. This is a test of a pair of summaries under stated assumptions. It cannot infer an amplitude floor from field measurements, a percentile of total volume from a map, or a conclusion for Enco.
+
 ## Next test
 
 Do the upper 2.5% of fields contribute more than half of expected volume?
@@ -34,4 +36,4 @@ Use a one-sided comparison only if the controlled margins justify it. State the 
 
 ## Recovery
 
-For Enco at 10,000 km³ run `python -IS benchmarks/wrapped_angular/enco_reversions.py`. Verify the 17 and 21 prefixes, both numerical settings and all 221,696 unchanged conditional bounds. For an independent check with no dependencies run `python -IS benchmarks/wrapped_angular/enco_coupling.py` and verify the 100-fold threshold directly from the archived rows. Run `python -m pytest -q tests/test_calibration_occupancy_archive.py tests/test_calibration_brackets.py tests/test_enco_filters.py tests/test_enco_backend.py`. Use the stated engine, full-precision geometry and case hashes in the registered experiment. For an alternative bounded test inspect [the volume integration protocol](../../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md).
+For the synthetic check run `python -IS benchmarks/wrapped_angular/enco_quantile_share.py`. For Enco at 10,000 km³ run `python -IS benchmarks/wrapped_angular/enco_reversions.py`. Verify the 17 and 21 prefixes, both numerical settings and all 221,696 unchanged conditional bounds. For an independent check with no dependencies run `python -IS benchmarks/wrapped_angular/enco_coupling.py` and verify the 100-fold threshold directly from the archived rows. Run `python -m pytest -q tests/test_calibration_occupancy_archive.py tests/test_calibration_brackets.py tests/test_enco_filters.py tests/test_enco_backend.py`. Use the stated engine, full-precision geometry and case hashes in the registered experiment. For an alternative bounded test inspect [the volume integration protocol](../../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md).

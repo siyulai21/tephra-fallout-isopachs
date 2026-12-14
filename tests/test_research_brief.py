@@ -269,6 +269,8 @@ def test_short_session_from_public_files(tmp_path):
     assert round(100 * (maps["include-flagged-ones"]/maps["principal"] - 1), 2) == 41.61
     assert "exact.csv  6 rows" in run("benchmarks/andes_reclus_drawing.py", "--exact")
     assert "0.070197232469319" in run("benchmarks/wrapped_angular/enco_coupling.py")
+    share = run("benchmarks/wrapped_angular/enco_quantile_share.py")
+    assert "psi_upper in [0.0000, 0.4781]" in share and "Rational checks passed" in share
     detection = run("benchmarks/wrapped_angular/volume_detection.py")
     assert "stations · 576 rows" in detection and "shifts · 54 rows" in detection
     assert len(detection.splitlines()) == 6
