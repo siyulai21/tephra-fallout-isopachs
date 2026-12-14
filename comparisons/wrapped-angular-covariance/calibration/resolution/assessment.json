@@ -1,0 +1,33 @@
+{
+  "decision": {
+    "2048": {
+      "candidate": "lattice-mixture",
+      "checks": {
+        "gaussian-200_iou": true,
+        "gaussian-200_volume": true,
+        "gaussian-20_iou": true,
+        "gaussian-20_volume": true,
+        "gaussian-2_iou": true,
+        "gaussian-2_volume": true,
+        "pooled_iou": true
+      },
+      "passed": true
+    },
+    "8192": {
+      "candidate": "lattice-mixture",
+      "checks": {
+        "gaussian-200_iou": true,
+        "gaussian-200_volume": true,
+        "gaussian-20_iou": true,
+        "gaussian-20_volume": true,
+        "gaussian-2_iou": true,
+        "gaussian-2_volume": true,
+        "pooled_iou": true
+      },
+      "passed": true
+    }
+  },
+  "plan_sha256": "d8bab7a74996460f457dfd452ac1da4b298c66b4ce548caa699aade621da111c",
+  "raw_sha256": "52a702910052d0b445855d839ae93b0eb62d7970d2bbe5f42277f4958c47c707",
+  "selection_sha256": "9468ab22a319e72b211304b92f9a9404c602a98ba021807728d9592d40c250ce"
+}
