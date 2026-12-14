@@ -27,6 +27,23 @@ Check what will leave the workspace **before publishing any research branch**, i
 
 For a [worked example of two verification levels](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md), the default Calbuco check uses the public feed and a discrepancy record. The optional local check re-reads a separately obtained Table S3. Record which level passed. If a publication is blocked, respect that decision. Preserve the local evidence and prepare only a permitted, independently reviewable subset. A deleted remote reference cannot establish that a provider has erased the object.
 
+### Inspect the commits that will leave the workspace
+
+The [outgoing history reader](../../scripts/research_outgoing.py) works in a full Git checkout with Python 3.11 or newer and Git supporting `--no-lazy-fetch`. First verify the intended repository, remote ref and current upstream revision. The example assumes this is `origin/main` and it is an ancestor of the proposed head. Record both IDs before review.
+
+~~~bash
+base=$(git rev-parse --verify 'origin/main^{commit}')
+proposed=$(git rev-parse --verify 'HEAD^{commit}')
+python -IS scripts/research_outgoing.py --base "$base" --head "$proposed"
+git --no-lazy-fetch --no-replace-objects log --format=fuller --stat "$base..$proposed"
+~~~
+
+The reader walks all outgoing commits, compares each tree to its first parent and cross-checks a second inventory of newly reachable Git objects. It follows the other parents through their own histories. A final deletion, a discarded side branch merged into the history and reuse of an existing file under a different path are visible. A root commit has no parent. The reader checks it against an empty tree. Files are inspected from committed blobs without fetching missing objects. The checkout stays unchanged.
+
+Use `--json` for a local manifest of paths, modes, object IDs, hashes, sizes and reasons to inspect particular versions. Keep that manifest private. Names can themselves disclose information. For a change expected to consist of small text files, `--expect-text` exits with code 1 on format flags. Examples include a binary, PDF, link, unusual name, large file, Git LFS pointer or unfamiliar extension. Exit 2 indicates that inspection failed. Reconcile divergent branches or use a complete authorized checkout when the comparison cannot be made. Recheck both IDs before publishing the specific reviewed head.
+
+A clean format check still requires reading the diff and commit messages, checking sources, reuse terms, permissions and the destination. Even a small CSV can contain an entire restricted table. The reader covers a single commit range. Review tags, attachments, notes, submodule contents, uncommitted files, LFS transfers and anything else sent separately. If an object cannot be shared, preserve it in authorized storage and prepare a new reviewable history from the permitted base. Do not rely on deleting it in a later commit. Recheck the entire replacement range.
+
 ## Inference and validation
 
 - Follow [method review](../ADDING_METHOD.md), [validation](../VALIDATION.md) and [the scientific definitions](../methods/wrapped-angular-covariance.md). Isolate one change at a time and use matched sites, event semantics, spatial splits and integration domains. Separate the observation law, latent field, transport and volume assumptions. Compare interactions explicitly when a one-change result depends on the other choices.
