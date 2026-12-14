@@ -1,6 +1,6 @@
 # Which observations can bound the missing volume?
 
-Reviewed 2026-12-14 UTC at `7d6ed96cea4f4efc03df3ea4347f7b32333d0a90`.
+Reviewed 2026-12-14 UTC at `c72a76b42e12a7d4a7518a4f6db232f6214db14e`.
 
 ## Evidence
 
@@ -14,11 +14,13 @@ Under the [log-slope alternative](../../../comparisons/wrapped-angular-covarianc
 
 A [controlled example](../../methods/footprint-error.md) holds volume and peak fixed while the better overlap at every measured level selects 6.82 times the spatial thickness error. The bulk of that error lies inside and outside the bracket of measured radii. A [bound from doubling levels](../../methods/footprint-limits.md) needs evidence about both missing ends. These results address spatial agreement even if the total were known.
 
+With [two filled contour maps](../../methods/paired-isopachs.md), known volumes, a complete common area and a finite thickness ceiling, we can calculate the exact range of spatial error. Preserve both band labels at each location. Two synthetic examples have the same per-level areas and overlap scores, but one cannot agree even approximately everywhere. A coarse raster can also disguise variation inside a pixel.
+
 ## Next test
 
 Check whether the controls can be justified for an actual field report. Trace one bounded reading to the original publication and contemporaneous detection procedure. Separate genuine nondetections from unvisited ground, later erosion and reporting conventions. If a finite deterministic interval is supported, examine its compatibility with a nearby observation using the [two envelopes](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/POINTS.md). Treat a conflict as a reason to audit the assumptions and observation history. If the report gives no deterministic bound on fallout, preserve that limitation. Do not convert local preserved thickness to a regional mean without a measurement model.
 
-If the source is unavailable, instead compare the smallest and largest integrated error consistent with two maps’ filled footprints and a known common volume. Preserve the area where a location belongs to different thickness bands on the two maps. Check whether keeping only the separate overlap at each level loses information. Distinguish a pixel with one indivisible value from a polygon that may contain a heterogeneous deposit.
+If the source is unavailable, allow the two totals to vary jointly in the paired calculation. Evaluating only the extremes of each volume can miss both extremes of normalized spatial error. Compare a joint optimization against independent small cases with strict limits, including totals approaching zero. Another question is which two new levels would narrow the error range most in the worst case, and whether reporting only the overlap scores would lose that gain.
 
 ## Decision
 
@@ -29,5 +31,7 @@ A guarantee depends on a physically supported shape class and measurement rule. 
 From the repository root run `python -S -m benchmarks.wrapped_angular.calibration_footprint_summary --output comparisons/wrapped-angular-covariance/calibration/historical --verify`. To replay all 288 mixture problems, use the [frozen environment and verification command](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/README.md#reproduce). The stored examples and bounds can be checked without repeating the search or fitting a field.
 
 For the contour ranking run `python -IS benchmarks/contour_error.py` and `python -IS benchmarks/contour_check.py`. These work in the [portable methods selection](../SHORT.md). Expect a perfect three-level fit with a 21.20% excess and a competitor with 3.11%.
+
+For the paired bounds run `python -IS benchmarks/paired_isopachs.py` and `python -IS benchmarks/paired_check.py --quick`. Check the two ranges `(0, 1/3]` and `(1/6, 1/2)` and the 3,100 independent calls.
 
 For a short field-independent check use `python -m pytest -q tests/test_calibration_point_intervals.py`. To replay a full slope comparison with the standard library use `python -S -m benchmarks.wrapped_angular.calibration_slope_report --verify`.

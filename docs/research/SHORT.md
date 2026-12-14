@@ -158,6 +158,15 @@ python -IS benchmarks/contour_check.py
 
 The first command constructs three smooth radial maps with the same peak and total. The second independently checks the main comparison. One forecast has perfect overlap at 1, 2 and 4 cm yet about 6.82 times the spatial error of a competitor that loses at each level. Use [the signed volumes by region](../methods/footprint-error.md) and [the missing ends of the thickness range](../methods/footprint-limits.md) to check what extra evidence the scores need. The figure, plotting software and test suite require a full checkout.
 
+To find the entire error range from a [pair of contour maps](../methods/paired-isopachs.md), run
+
+~~~sh
+python -IS benchmarks/paired_isopachs.py
+python -IS benchmarks/paired_check.py --quick
+~~~
+
+The two three-cell overlays have identical volumes, areas and overlap scores at both measured levels. Their possible spatial errors span `(0, 1/3]` and `(1/6, 1/2)`. Check the role of a finite cap and of variation inside pixels. Without `--quick` the independent program compares all 54,236 calls.
+
 ### Field examples in the expanded selection
 
 The following checks use case records. They require the default larger selection or the complete repository. The agenda and methods selections omit them.

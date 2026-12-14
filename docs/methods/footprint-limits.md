@@ -1,6 +1,6 @@
 # What can footprint agreement guarantee?
 
-[Worked example and definitions](footprint-error.md) · [Executable controls](../../tests/test_contour_error.py)
+[Worked example and definitions](footprint-error.md) · [Sharp error bounds from two full contour maps](paired-isopachs.md) · [Executable controls](../../tests/test_contour_error.py)
 
 Let $F,G\ge0$ be integrable thicknesses on a common area measure $\mu$, each with integral $M>0$. Use the **filled footprint at or above** a positive thickness. Let $I(t)$ and $U(t)$ be the intersection and union areas at threshold $t$. Where the union is nonempty in area write $J(t)=I(t)/U(t)$. We seek to limit $D=\int|F-G|\,d\mu/(2M)$.
 
