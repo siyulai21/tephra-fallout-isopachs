@@ -1,0 +1,21 @@
+# Seven-year ash retention near Esquel
+
+Tarabini, M., Gomez, F. and La Manna, L. (2019). [Ceniza volcánica reciente como indicadora de retención de partículas en los suelos de la Patagonia Andina](https://hdl.handle.net/11336/155406). *Ciencia del Suelo* 37(1), 101–112. [CONICET full text](https://ri.conicet.gov.ar/server/api/core/bitstreams/5ad7e59c-5120-4330-8ce6-167214979b0c/content), accessed 14 December 2026 UTC. The PDF has 541,802 bytes and SHA-256 `d4b9edad470c1a21effd57fc9d480bdb9af86168a0446bfcb328f734730d4795`. Only selected numerical facts and marker readings are included here. No source image or author-linked paired dataset is distributed.
+
+[Assessment and counterexamples](../../../audits/chaiten-2008/retention/README.md) · [Verification code](../../../../benchmarks/andes_chaiten_retention.py)
+
+## Measurements and locators
+
+* [Tables 2–4](measurements.csv), pp. 106–107. Decimal commas converted to points. The error column is the reported standard error. The volume and mass units are m³/ha and t/ha respectively. Table 2 covers seven matched plantations and grasslands. They are a subset of the 15 plantations characterized in Tables 3–4. A missing range cell records that no range appears in that table. The narrative on p. 106 separately reports 0.02–0.33 mm on grass.
+* [Table 5](correlations.csv), p. 108. Reported Spearman coefficient and parenthesized p-value for recent ash against position and the two ages. Retain the printed signs without deciding whether south and west values were entered as negative.
+* Table 6 and Fig. 5, p. 109. The scale and age coefficient in the exponential fit are 0.21 ± 0.12 and 0.15 ± 0.04 with t values 1.810 and 3.823 and p = 0.09 and p < 0.01. Fig. 5 gives R² = 0.53. The [test](../../../../benchmarks/andes_chaiten_retention.py) retains all of these as checks on one possible numerical reconstruction.
+* Methods, pp. 103–104. Ash thickness was measured with a digital caliper at five points along each of five transects per plot. Equation 1 multiplies depth in metres by 10,000 to obtain m³/ha. The adopted ash density is 0.77 t/m³. The 0.90 t/m³ for mineral material does not apply to ash.
+
+## Reading the two source figures
+
+Image coordinates here start at pixel zero, with x to the right and y downward. The two figures supply separate unlabeled sets. Our letters and numbers identify *printed symbols*, never author station IDs.
+
+* [Figure 1](figure1.csv), p. 103, XObject 13, 951 × 456 JPEG, SHA-256 `7e977a0566c40ea4c2a620dd9b5926fab0de08b33603836331f5960bb2ba6ef4`. Read the centers of the upper circular pin heads by eye on the larger map, keeping seven gray (paired) and eight white (other) symbols. Subpixel choices encode one plausible ordering where marks are very close. Readings are uncertain at pixel scale. In the main sensitivity, approximate the geographic anchor by 10 pixels below each head, west longitude decreasing in magnitude from 71°32′ at x = 361 to 71°14′ at x = 886, and south latitude increasing in magnitude from 42°50′ at y = 34 to 43°00′ at y = 439. Interior labels are about 2–3 pixels from a simple endpoint calibration. Repeating with the heads, and also coalescing close coordinates, checks some of this uncertainty. Distances to the adopted Chaitén vent are WGS84 geodesics.
+* [Figure 5](figure5.csv), p. 109, XObject 72, 622 × 329 JPEG, SHA-256 `d4feaceb2494f46acf673e0ee1a05db55284e00c07a95f05ce4096b83ca90ae4`. The center estimate uses pixels within 6.6 pixels of each manually identified point and grayscale intensity below 188, weighted by darkness (255 minus intensity). We read ages against x ≈ 74.5 + 21.04 × age in years. A linear fit to the y ticks 271.49, 228.55, 185.95, 143.10, 100.20, 57.48 and 14.53 for 0–6 mm defines the plot scale. The counterexamples allow deviations under 1.5 vertical pixels from the estimated marker centers. This tolerance is a reading sensitivity. It was chosen while testing feasibility and has no field error interpretation.
+
+For an optional image check use PyMuPDF to extract the embedded JPEG with `fitz.open(path).extract_image(72)["image"]`. Pass its saved file to `python -m benchmarks.andes_chaiten_retention --verify --exact --figure5 "$image"`. The regular offline replay uses the supplied center readings. The source figures are unnecessary for numerical verification.

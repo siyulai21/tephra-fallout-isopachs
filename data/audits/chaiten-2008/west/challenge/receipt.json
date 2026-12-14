@@ -1,0 +1,48 @@
+{
+  "engine_sha256": "4e300b4163de971313831be811a5fd9cfca8abf7d96df1abc9ec26512f74e571",
+  "input_sha256": "ac6e93ea0f659bc2581f74319f64a8321573d68b1dd7751a81de01843861d15b",
+  "continuation": "local-direction",
+  "protocol": "wrapped-angular-local-direction-v6",
+  "backend": "accelerated",
+  "numerics": {
+    "screen_retained": 0.999990086568404,
+    "max_ep_residual": 2.9961876315850676e-06,
+    "min_relative_ess": 0.9698229253336935,
+    "log_evidence_scramble_range": 0.0009462750771742634,
+    "passed": true
+  },
+  "posterior_sha256": "d7b75407cb140f2c7a0bb7e93a9f65f21d4c7e4439b8cfc9ddcc559b890e3780",
+  "heldout_sha256": "e763052bec1b3ea030f224a41439e10853590d011b9da1cbefc35325b3ff99d6",
+  "maximum_absolute_differences": {
+    "weight": 0.0,
+    "beta": 0.0,
+    "covariance": 0.0
+  },
+  "plan_sha256": "3fac035c2171c231af89a55f7e143a54aad33bfa78b16c10bb4a0944e30751e3",
+  "seed": 72821,
+  "draws_per_replicate": 4096,
+  "thresholds_mm": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "levels": [
+    0.025,
+    0.5,
+    0.975
+  ],
+  "census_area_km2": {
+    "entity": 5.821292266687106,
+    "locality": 22.441792644162835
+  },
+  "unique_nodes": 766,
+  "field_targets": [
+    "latent",
+    "bed"
+  ],
+  "spacing_m": [
+    500,
+    250
+  ]
+}

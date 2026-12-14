@@ -1,0 +1,85 @@
+{
+  "utm": "18S, assumed WGS84",
+  "withheld": [
+    "F23",
+    "F43",
+    "CH71"
+  ],
+  "control_count": 19,
+  "figures": {
+    "1b": {
+      "affine_rows_x_y_intercept": [
+        [
+          122.945037,
+          -0.245623
+        ],
+        [
+          0.591989,
+          -122.240052
+        ],
+        [
+          647697.456575,
+          5278809.219039
+        ]
+      ],
+      "control_median_m": 15.893,
+      "control_max_m": 37.367,
+      "leave_one_out_median_m": 16.82,
+      "leave_one_out_max_m": 62.928
+    },
+    "6d": {
+      "affine_rows_x_y_intercept": [
+        [
+          157.323187,
+          -4.381957
+        ],
+        [
+          -6.057942,
+          -213.541799
+        ],
+        [
+          604795.038593,
+          5345512.690151
+        ]
+      ],
+      "control_median_m": 9.414,
+      "control_max_m": 21.315,
+      "leave_one_out_median_m": 13.345,
+      "leave_one_out_max_m": 23.513
+    }
+  },
+  "max_first_sixth_separation_m": 189.297,
+  "panel_shifts": {
+    "6a": {
+      "from_6d_pt": [
+        -243.05203,
+        -184.96173
+      ],
+      "max_residual_pt": 0.00208
+    },
+    "6b": {
+      "from_6d_pt": [
+        -0.00102,
+        -184.9615
+      ],
+      "max_residual_pt": 0.00197
+    },
+    "6c": {
+      "from_6d_pt": [
+        -243.05126,
+        -0.00027
+      ],
+      "max_residual_pt": 0.00226
+    }
+  },
+  "sheet_distance": {
+    "excluded": [
+      "F23",
+      "F43"
+    ],
+    "utm_origin_m": [
+      692436.9,
+      5255050.45
+    ]
+  }
+}

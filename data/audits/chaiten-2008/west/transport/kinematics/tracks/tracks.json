@@ -1,0 +1,106 @@
+{
+  "recipe": {
+    "plan_sha256": "3eeeb4d64bd71cadcf8fa096047c0b9354974a8d93ef7b1cc1633820216563c0",
+    "scripts": {
+      "andes_chaiten_paths.py": "8879b4793153c4e3f12a3bb2420a863c7346ca4b20a588733180bce99646ca33",
+      "andes_chaiten_path_domain.py": "f0ed63ce5f69525b82e1357a1c8f8ead1c22000079f0b8030f7a756eb3fa8387",
+      "andes_chaiten_path_winds.py": "7bb22c42cfcc5ccd1a81eeb80c9d9014c2daef1a83459db9e551d87f850d3adc"
+    },
+    "wind_sha256": "ec713788904e3111ab48a2120f18691d95b21097e55c499810f14af55ce1a9b0",
+    "geography_sha256": "8187aeeb2c655195a347899b1126cc6f873981a69b61b94dd8fc5792c41d89a9",
+    "reasons": [
+      "active",
+      "out-of-domain",
+      "height-unsupported",
+      "pressure-mask",
+      "terrain",
+      "six-hours",
+      "1500-m"
+    ],
+    "coords_per_degree": 1000000000,
+    "initial_height_rate": [
+      [
+        1600.0,
+        0.0
+      ],
+      [
+        2500.0,
+        0.0
+      ],
+      [
+        3500.0,
+        0.0
+      ],
+      [
+        4000.0,
+        0.0
+      ],
+      [
+        3500.0,
+        0.1
+      ],
+      [
+        3500.0,
+        0.25
+      ],
+      [
+        3500.0,
+        0.5
+      ],
+      [
+        3500.0,
+        1.0
+      ],
+      [
+        4000.0,
+        0.1
+      ],
+      [
+        4000.0,
+        0.25
+      ],
+      [
+        4000.0,
+        0.5
+      ],
+      [
+        4000.0,
+        1.0
+      ]
+    ],
+    "methods": {
+      "hourly": [
+        false,
+        1,
+        60
+      ],
+      "nearest": [
+        true,
+        1,
+        60
+      ],
+      "six-hourly": [
+        false,
+        6,
+        60
+      ],
+      "six-nearest": [
+        true,
+        6,
+        60
+      ],
+      "half-step": [
+        false,
+        1,
+        30
+      ]
+    }
+  },
+  "sha256": {
+    "hourly": "a23de8dea7ab60def35927d9cb59691f8bc23aeadd33224d10a2fb050355f436",
+    "nearest": "5ab80afe18263bfd079e1718c64a9ee9efe7b97bef95b9cb7aa54f2123a9fd1c",
+    "six-hourly": "5536cd8e881c69077262214b62ab2db4d15a971718bc2e33cbc012501d4f6172",
+    "six-nearest": "5491018276ef6d1a6e30218024662a200ec3f03462c83c59fe06137d32f4d5ac",
+    "half-step": "280b377ec5553f19309533023af17740d9ddbce58d552880a9b7e054bbbd837d"
+  }
+}
