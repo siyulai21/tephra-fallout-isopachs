@@ -6,13 +6,13 @@ Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
 
 [Crater Peak June, August and September](../../../data/audits/spurr-1992/README.md) · [Fixed masks and forecast rules](../../../data/audits/spurr-1992/FORECAST-PLAN.md) · [Redoubt event audit](../../../data/audits/redoubt-2009/README.md) · [Aniakchak T1 prefit protocol](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e86ccf319455058f8f9499b52595e6a2e7630ddb/data/audits/aniakchak-1931/PROTOCOL.md)
 
-Crater Peak has 12, 24 and 32 observations. Gaps over 300° defeat the usual nested spatial test. Redoubt includes repeated mass aliquots and mixtures of events. Aniakchak has 37 T1 observations including six minima. Vent position there may change which model mode has geographic support.
+Crater Peak has 12, 24 and 32 observations. Each gap exceeds 300°. The [actual training counts in nested masks](../../../data/audits/spurr-1992/SPLIT-DESIGN.md) fail the usual validation guard. Redoubt includes repeated mass aliquots and mixtures of events. Aniakchak has 37 T1 observations comprising 24 single readings, seven ranges and six minima. The [registered geometry comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e86ccf319455058f8f9499b52595e6a2e7630ddb/data/audits/aniakchak-1931/plan.csv) identifies a change of mode when using the generic vent.
 
 ## Next test
 
 Check the June Crater Peak outer forecasts against the 12 separate one-location masks.
 
-Verify locations 2 and 3, snow at 9 and 10, eligible training counts and mask identities. Compare each forecast type to its actual field constraint. Report buffer, angle and distance support. If those computations are unavailable, reconstruct the Aniakchak station-to-vent rays and test whether a generic source changes the effective mode.
+Verify locations 2 and 3, snow at 9 and 10, eligible training counts and mask identities. Compare each forecast type to its actual field constraint. Report buffer, angle and distance support. If those computations are unavailable, reconstruct the Aniakchak station-to-vent rays and reproduce the change in directional support.
 
 ## Decision
 

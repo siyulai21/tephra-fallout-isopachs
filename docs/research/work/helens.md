@@ -4,15 +4,15 @@ Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
 
 ## Evidence
 
-[Reinspection and comparison](../../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md) · [Open station leads](../../../data/audits/mount-st-helens-1980/reinspection/SEARCH.md) · [Matched masks](../../../comparisons/wrapped-angular-covariance/idw-control/FIXED-MASK.md) · [Partial sections](../../../comparisons/wrapped-angular-covariance/partial-exposure/PLAN.md) · [Local covariance](../../../comparisons/wrapped-angular-covariance/field-identity/design.md)
+[Reinspection and comparison](../../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md) · [Open station leads](../../../data/audits/mount-st-helens-1980/reinspection/SEARCH.md) · [Loading calibration](../../../data/audits/mount-st-helens-1980/reinspection/loading/README.md) · [Matched masks](../../../comparisons/wrapped-angular-covariance/idw-control/FIXED-MASK.md) · [Partial sections](../../../comparisons/wrapped-angular-covariance/partial-exposure/PLAN.md) · [Local covariance](../../../comparisons/wrapped-angular-covariance/field-identity/design.md)
 
 The May 18 target includes airborne blast-cloud and lofted ash, excluding direct currents. Six proximal intervals and 20 component minima changed the map integral from about 3.80 to 0.579 km³. The revised field misses the strong Ritzville transect gradient and distant beds. A published minimum inside a cutoff is not a reference whole-Earth truth.
 
 ## Next test
 
-Separate incomplete sections from model shape using the fixed distal holdouts and independent transect.
+Separate incomplete sections from model shape using the fixed distal holdouts and external transect.
 
-Trace the Montana measurements to common loading conversions and sampling dates. Compare the signed residuals by measurement type. Check overlap of the two distal masks before interpreting recurrence. Treat a loading calibration shared by stations as a group uncertainty. Check the partial-exposure and local-variance plans before proposing a new fit.
+Trace the Montana measurements to common loading conversions and sampling dates. Compare the signed residuals by measurement type. Geographic fold 3 and the distal test share 51 of 52 targets encoded as measurements. Report unique-site counts and trace the two differing stations. Ritzville fields B and C may overlap JD10 and JD9 at a later sampling date. Check independence before counting additional observations. Treat a loading calibration shared by stations as a group uncertainty. Check the partial-exposure and local-variance plans before proposing a new fit.
 
 ## Decision
 

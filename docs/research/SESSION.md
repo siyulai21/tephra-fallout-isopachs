@@ -37,7 +37,7 @@ python -m benchmarks.verify_sources --list
 - State the question, target deposit and quantity, rival explanation, baseline revision, observable difference and what result would change the decision. Read the previous negative searches and failures. Avoid repeating a blocked search until a named dependency changes. Keep an independent fallback ready. Leave time to verify and preserve the result.
 - In a short session, adjudicate a station, reproduce a calculation independently, inspect a disputed map panel or repair a specific replay. In a longer one, complete a bounded source group, a predeclared scenario or a whole validated fit. Use observed runtime per unit and the remaining budget. A long experiment spans sessions only through recoverable completed units. Never rely on background work continuing.
 - Follow the [scientific workflow](WORKFLOW.md). Carry out the test. Seek disconfirming evidence before deciding. A new unanticipated result can motivate the next test. Label analyses designed after seeing outcomes as exploratory.
-- When blocked, record the missing evidence, exact trigger to retry and an alternative feasible test. If the session can continue, act on the best available alternative. A lack of new data is no reason to imply a positive result or create empty progress commits.
+- When blocked, record the missing evidence, exact trigger to retry and an alternative feasible test. If the session can continue, act on the best available alternative. Document a meaningful negative result. Skip empty progress commits.
 
 ## Organize review
 

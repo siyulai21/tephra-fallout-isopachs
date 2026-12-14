@@ -1,6 +1,9 @@
 """A handover should be usable from an export, without access to any private calculation."""
 
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 
 import pytest
 
@@ -34,11 +37,29 @@ def test_export_and_changed_evidence(tmp_path):
     make_example(tmp_path)
     (topic,) = agenda(tmp_path)
     assert topic.action == "Check the original site log."
+    assert topic.external == 1 and topic.evidence == ("ledger",)
     assert changes(tmp_path, topic.revision) is None
     assert "unavailable" in history_note(topic, None)
     assert "Recheck" in history_note(topic, ("ledger/table.csv",))
     assert "Recheck" in history_note(topic, ("ledger",))
     assert "Recheck" not in history_note(topic, ("ledger-old/table.csv",))
+
+
+def test_from_unrelated_cwd_without_site_packages_or_history(tmp_path):
+    root = tmp_path / "export"
+    make_example(root)
+    (root / "scripts").mkdir()
+    script = shutil.copy(ROOT / "scripts/research_brief.py", root / "scripts")
+    run = subprocess.run(
+        [sys.executable, "-IS", script, "--topic", "case", "--changes"],
+        cwd=tmp_path,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert "Check the original site log." in run.stdout
+    assert "History comparison unavailable" in run.stdout
+    assert "External links unverified: 1" in run.stdout
 
 
 @pytest.mark.parametrize(
