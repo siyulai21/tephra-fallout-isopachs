@@ -19,6 +19,18 @@ TOPIC = re.compile(r"\]\(work/([a-z][a-z0-9-]*)\.md\)")
 REVIEW = re.compile(r"^Reviewed (\d{4}-\d{2}-\d{2}) UTC at `([a-f0-9]{40})`\.$", re.M)
 
 
+# Direct evidence links in handovers can be given a Markdown title.
+INLINE_TARGET = re.compile(
+    r"""\]\(\s*(?:<([^<>\n]+)>|([^\s)<>]+))"""
+    r"""(?:\s+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^()\\])*\)))?\s*\)"""
+)
+
+
+def targets(text: str):
+    for match in INLINE_TARGET.finditer(text):
+        yield match[1] or match[2]
+
+
 @dataclass(frozen=True)
 class Topic:
     name: str
@@ -41,7 +53,7 @@ def local_evidence(
     links = []
     missing = []
     external = 0
-    for target in re.findall(r"\]\(([^ )\n]+)\)", section):
+    for target in targets(section):
         url = urlsplit(target)
         if url.scheme or url.netloc:
             external += 1
@@ -217,14 +229,16 @@ def registered(topics: list[Topic], root: Path = ROOT) -> list[Study]:
 
 
 def cited_plans(topic: Topic, plans: list[Study]) -> list[Study]:
-    """Other topics' registered editions explicitly linked in this handover.
+    """Recover exact pinned citations even when their Markdown formatting changes.
 
-    A study and its later corrections can sit in different topics. Follow
-    direct, pinned Markdown links only. Neither folder proximity nor a path
-    on a different revision establishes that the same controls apply.
+    Count a literal citation conservatively, including reference definitions
+    and explanatory text. A path alone or a different revision cannot supply
+    the same amendment. The register has only simple ASCII Markdown paths.
     """
-    targets = {url.split("#", 1)[0] for url in re.findall(r"\]\(([^ )\n]+)\)", topic.text)}
-    return [p for p in plans if p.topic != topic.name and p.location() in targets]
+    urls = {
+        u.rstrip(".,;:!*") for u in re.findall(r"""(?<![\w/.?=+&-])(https://[^\s<>)\]"'`#]+)""", topic.text)
+    }
+    return [p for p in plans if p.topic != topic.name and p.location() in urls]
 
 
 def show_plan(plan: Study, root: Path):

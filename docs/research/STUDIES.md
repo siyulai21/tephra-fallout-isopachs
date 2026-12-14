@@ -25,7 +25,7 @@ If access stops at the export, report the revision and checks that were possible
 
 ## When a control is filed elsewhere
 
-A focused `--topic NAME --plans` includes the topic's own registrations followed by **direct citations of registered editions from other topics**. An unfiltered list or search reports each design once in its original topic. Keep one registration per path and revision. Use the exact GitHub blob URL printed by the reader in a normal Markdown link in each affected handover. A section fragment is fine. The reader recognizes that literal link without contacting GitHub. A different revision, a folder, a relative path or a mention of the title will not attach the record. It does not traverse related designs recursively.
+A focused `--topic NAME --plans` includes the topic's own registrations followed by **direct citations of registered editions from other topics**. An unfiltered list or search reports each design once in its original topic. Keep one registration per path and revision. Use the exact GitHub blob URL printed by the reader in a normal Markdown link in each affected handover. A section fragment, angle brackets around the destination and an optional Markdown title are fine. Prefer inline links. The reader also counts a literal URL in a reference definition or example, even when the reference is unused. It checks no website. Check the focused list after editing a handover. Use inline links for local evidence so that the reader also checks the file paths. A different revision, a folder, a relative path or a mention of the title will not attach the record. It does not traverse related designs recursively.
 
 State what transfers and what stays separate. For example,
 
@@ -68,6 +68,27 @@ Only `git ls-remote` contacts the remote. For a previously saved list set `heads
 - If any check is unresolved the reader exits unsuccessfully. Missing commits, incomplete trees, shallow history and unexamined heads can prevent verification. Check the immutable path through an authorized repository service. Avoid claiming either disappearance or completion. A mismatched digest requires investigating the edition before using it.
 - If only one supporting branch is known, check its fate before depending on it. If authority and rights permit, preserve the original study with its history and evidence. Recheck from the receiving side. Otherwise identify the gap and a feasible alternative. A second branch in one repository still shares its failure modes.
 - The check reads the **working** handovers and register against the supplied list. It makes no requests, switches no branches and reads no unregistered outcomes. Success establishes neither currency of the list nor availability of the rest of a study. It gives no permission to transmit anything. For studies spanning branches record the exact editions of the plan, driver, model, data, and separately released controls.
+
+## Recover a registered design without its branch
+
+A fresh session can have the agenda but lack most of the design files. If a trusted checkout still has the original Git objects, preserve a **separate private copy** of the protocols at risk, where retention is permitted. Set the shell variable `private` to an existing, absolute path to authorized private storage. Use a fresh destination under it. Read the proposed selection and check for explicit holds before saving. The [design reader](../../scripts/research_designs.py) makes no network requests.
+
+~~~sh
+python -IS scripts/research_brief.py --topic numerics --plans
+python -IS scripts/research_designs.py --topic numerics --save "${private:?set private first}/new-designs"
+~~~
+
+Keep the exact register edition with the research notes. For example, the numerical selection includes the likelihood and budget amendments at their own revisions. Omit `--topic numerics` to select all registered designs after the same review. The program requires each registered commit and a regular, digest-matching Markdown blob at the named path. It checks all requested objects before creating the directory. It never uses working copies of those design files. It will not update an existing destination. Keep an interrupted write separate until verified.
+
+For a later authorized session use a trusted agenda and register from the recorded edition. The same command verifies the selected files in either that dedicated copy or a larger collection. This check uses standard Python, even outside Git.
+
+~~~sh
+python -IS scripts/research_designs.py --topic numerics --verify "${private:?set private first}/new-designs"
+~~~
+
+- Each printed path under the supplied directory is `FULL_COMMIT/repository/relative/path.md`. Read only verified documents. The command checks exactly the selected paths against the agenda's register. It does not follow symbolic links inside the copy or certify other contents. Check later amendments separately. The same path can have several distinct editions.
+- With no authorized copy, obtain the exact raw Markdown at the registered revision from an authorized source if possible. Preserve line endings and directory structure. A missing file, nonmatching digest or conflicting amendment leaves the question unresolved. Pick an independent calculation or another investigation if the design is required and cannot be recovered.
+- A verified copy preserves instructions and prior decisions. It cannot establish historical precedence, the integrity of a different revision, the presence of inputs or the completion of a run. Check ancestry separately. Linked files can still be missing. Keep the private location and any restrictions in [local custody notes](CONTINUITY.md#when-a-result-stays-local). Sharing a copy requires its own rights and review.
 
 ## Leaving work another researcher can find
 

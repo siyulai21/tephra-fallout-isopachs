@@ -264,7 +264,18 @@ def test_recheck_a_returned_copy_against_known_archive(repo, tmp_path, scope):
     result = subprocess.check_output(cmd, cwd=tmp_path, text=True)
     assert f"{count} selected files and receipts match" in result
     assert "Extra files" in result
-    assert "research_brief.py --available" in (copy / "START-HERE.txt").read_text()
+    guide = (copy / "START-HERE.txt").read_text()
+    assert "research_brief.py --available" in guide
+    assert "research_designs.py --topic NAME --verify FOLDER" in guide
+    assert (copy / "scripts/research_designs.py").is_file()
+    assert not (copy / "scripts/research_history.py").exists()
+    scanner = subprocess.run(
+        [sys.executable, "-IS", "scripts/research_designs.py", "--verify", str(tmp_path / "absent")],
+        cwd=copy,
+        text=True,
+        capture_output=True,
+    )
+    assert scanner.returncode == 2 and "regular folder" in scanner.stderr
     choices = subprocess.check_output(
         [sys.executable, "-IS", "scripts/research_brief.py", "--available"], cwd=copy, text=True
     )
@@ -305,3 +316,31 @@ def test_no_indirection_when_rechecking_packet(repo, tmp_path):
     with pytest.raises(ValueError, match="Symbolic link"):
         packet.check_directory(target, body)
     assert not (target / "other").exists()
+
+
+def test_support_an_edition_before_separate_design_copies(repo, tmp_path):
+    root, record = repo
+    prior = root / packet.LIST
+    prior.write_text(prior.read_text().replace(packet.DESIGNS + "\n", ""))
+    revision = record()
+    body = packet.build(root, revision, agenda_only=True)
+    with zipfile.ZipFile(io.BytesIO(body)) as z:
+        assert packet.DESIGNS not in z.namelist()
+        assert packet.DESIGNS not in z.read("START-HERE.txt").decode("ascii")
+        copy = tmp_path / "prior"
+        z.extractall(copy)
+        assert packet.check_directory(copy, body) == len(z.namelist())
+
+
+def test_reject_missing_design_checker_where_selected(repo, tmp_path):
+    root, record = repo
+    body = packet.build(root, record(), agenda_only=True)
+    dest = io.BytesIO()
+    copy = tmp_path / "current"
+    with zipfile.ZipFile(io.BytesIO(body)) as full, zipfile.ZipFile(dest, "w") as short:
+        full.extractall(copy)
+        for item in full.infolist():
+            if item.filename != packet.DESIGNS:
+                short.writestr(item, full.read(item))
+    with pytest.raises(ValueError, match="listed design reader"):
+        packet.check_directory(copy, dest.getvalue())

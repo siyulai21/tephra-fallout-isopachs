@@ -100,6 +100,8 @@ The second command looks for a **selection** of small checks in agenda order. It
 
 Use the third command with the short name of the most consequential feasible topic. `--partial` still requires a complete agenda, all handovers and valid metadata. With `--plans` the register must be present too. It reports missing direct Evidence paths and lists other missing local links by section. The focused plan list includes explicitly cited registered editions filed elsewhere, even when the handover’s own plans are present. Check the status of each required amendment before evaluating a claim. Existing directories can be incomplete. A path marked absent may be a missing file in the export, a stale link or an unmerged study. Check the named revision and open reviews. [Study instructions](STUDIES.md) explain how to find work that exists elsewhere.
 
+If you also have an authorized copy of registered designs, check the required topic with `python -IS scripts/research_designs.py --topic numerics --verify FOLDER`. Replace `numerics` and `FOLDER` with your topic and the path to the separate copy. Follow the [recovery instructions](STUDIES.md#recover-a-registered-design-without-its-branch). The agenda includes this checker. It does not bundle that collection or establish when the designs were first used.
+
 Search across topics with `python -IS scripts/research_brief.py --partial --find PHRASE` even when a topic has no registered work. The identifier alone may miss related analyses under a different name. See [how to check study status](STUDIES.md).
 
 ### When only the agenda is available

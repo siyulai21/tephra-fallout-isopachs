@@ -114,31 +114,41 @@ def trace(root, heads, revisions, known):
     return seen
 
 
-def design(root, study):
+def design_bytes(root, study):
     # Only read a regular file at the registered public path. No checkout,
     # file filters, text conversion, LFS download or traversal of results.
     try:
         raw = git(root, "ls-tree", "-z", study.revision, "--", study.design)
         if not raw:
-            return "absent path"
+            return "absent path", None
         info, path = raw.rstrip(b"\0").split(b"\t", 1)
         mode, kind, oid = info.decode("ascii").split()
         if path != study.design.encode("ascii") or mode not in {"100644", "100755"} or kind != "blob":
-            return "not a regular design"
+            return "not a regular design", None
         blob = git(root, "cat-file", "blob", oid)
     except subprocess.CalledProcessError:
-        return "tree or blob unavailable"
-    return "matches" if sha256(blob).hexdigest() == study.sha256 else "digest mismatch"
+        return "tree or blob unavailable", None
+    if sha256(blob).hexdigest() != study.sha256:
+        return "digest mismatch", None
+    return "matches", blob
 
 
-def recover(root, raw, topic=None):
-    heads = parse_heads(raw)
+def design(root, study):
+    return design_bytes(root, study)[0]
+
+
+def checkout(root):
     if (
         not (root / ".git").exists()
         or Path(os.fsdecode(git(root, "rev-parse", "--show-toplevel").rstrip(b"\n"))).resolve()
         != root.resolve()
     ):
         raise ValueError("Use the root of a trusted checkout with Git history")
+
+
+def recover(root, raw, topic=None):
+    heads = parse_heads(raw)
+    checkout(root)
     topics = agenda(root, partial=True)
     plans = registered(topics, root)
     if topic is not None:
