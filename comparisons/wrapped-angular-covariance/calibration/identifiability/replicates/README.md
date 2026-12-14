@@ -46,7 +46,7 @@ All 36 geometric allocation calculations passed their independent checks. The di
 
 [Allocation bounds](allocations.csv) · [Per-position allocations](positions.csv) · [Binary tests](thresholds.csv) · [All decisions](summary.csv) · [Hashes](receipt.json)
 
-Use the [candidate model snapshot](../../../RUNS.md#model-snapshots) for the registered geometry. The [driver](../../../../../benchmarks/wrapped_angular/calibration_revisit.py) combines the [repeat allocation calculation](../../../../../benchmarks/wrapped_angular/calibration_replicates.py) with the [binary probability bounds](../../../../../benchmarks/wrapped_angular/calibration_indicators.py). Verification repeats all calculations.
+Use the [candidate model snapshot](../../RUNS.md#model-snapshots) for the registered geometry. The [driver](../../../../../benchmarks/wrapped_angular/calibration_revisit.py) combines the [repeat allocation calculation](../../../../../benchmarks/wrapped_angular/calibration_replicates.py) with the [binary probability bounds](../../../../../benchmarks/wrapped_angular/calibration_indicators.py). Verification repeats all calculations.
 
 ```sh
 (
