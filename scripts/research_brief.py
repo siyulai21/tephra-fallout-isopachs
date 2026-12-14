@@ -28,11 +28,15 @@ class Topic:
     evidence: tuple[str, ...]
     external: int
     text: str
+    missing: tuple[str, ...] = ()
 
 
-def local_evidence(section: str, path: Path, root: Path) -> tuple[tuple[str, ...], int]:
+def local_evidence(
+    section: str, path: Path, root: Path, *, partial: bool
+) -> tuple[tuple[str, ...], int, tuple[str, ...]]:
     """Resolve plain Markdown evidence links without opening data, receipts or websites."""
     links = []
+    missing = []
     external = 0
     for target in re.findall(r"\]\(([^ )\n]+)\)", section):
         url = urlsplit(target)
@@ -41,16 +45,24 @@ def local_evidence(section: str, path: Path, root: Path) -> tuple[tuple[str, ...
             continue
         if not url.path:
             continue
-        location = (path.parent / unquote(url.path)).resolve()
-        if not location.is_relative_to(root) or not location.exists():
-            raise ValueError(f"{path.name}: missing or external evidence path {target}")
-        links.append(location.relative_to(root).as_posix())
+        decoded = Path(unquote(url.path))
+        if decoded.is_absolute():
+            raise ValueError(f"{path.name}: expected a relative evidence path {target}")
+        location = (path.parent / decoded).resolve()
+        if not location.is_relative_to(root):
+            raise ValueError(f"{path.name}: external evidence path {target}")
+        item = location.relative_to(root).as_posix()
+        if not location.exists():
+            if not partial:
+                raise ValueError(f"{path.name}: missing evidence path {target}")
+            missing.append(item)
+        links.append(item)
     if not links:
         raise ValueError(f"{path.name}: link to local evidence in the Evidence section")
-    return tuple(links), external
+    return tuple(links), external, tuple(missing)
 
 
-def read_topic(path: Path, root: Path) -> Topic:
+def read_topic(path: Path, root: Path, *, partial: bool = False) -> Topic:
     body = path.read_text(encoding="utf-8")
     title = re.match(r"# (.+)\n", body)
     reviews = REVIEW.findall(body)
@@ -61,13 +73,13 @@ def read_topic(path: Path, root: Path) -> Topic:
     parts = re.split(r"^## ([^\n]+)\n", body, flags=re.M)
     if tuple(parts[1::2]) != SECTIONS or not all(s.strip() for s in parts[2::2]):
         raise ValueError(f"{path.name}: fill in {', '.join(SECTIONS)} in order")
-    evidence, external = local_evidence(parts[2], path, root)
+    evidence, external, missing = local_evidence(parts[2], path, root, partial=partial)
     return Topic(
-        path.stem, title[1], day, revision, parts[4].strip().splitlines()[0], evidence, external, body
+        path.stem, title[1], day, revision, parts[4].strip().splitlines()[0], evidence, external, body, missing
     )
 
 
-def agenda(root: Path = ROOT) -> list[Topic]:
+def agenda(root: Path = ROOT, *, partial: bool = False) -> list[Topic]:
     directory = root.resolve() / "docs/research"
     names = TOPIC.findall((directory / "README.md").read_text(encoding="utf-8"))
     paths = {p.stem: p for p in (directory / "work").glob("*.md")}
@@ -75,7 +87,7 @@ def agenda(root: Path = ROOT) -> list[Topic]:
         raise ValueError("List each work handover once in agenda order")
     if set(names) != set(paths):
         raise ValueError(f"Agenda and handovers differ: {sorted(set(paths) ^ set(names))}")
-    return [read_topic(paths[name], root.resolve()) for name in names]
+    return [read_topic(paths[name], root.resolve(), partial=partial) for name in names]
 
 
 def changes(root: Path, revision: str) -> tuple[str, ...] | None:
@@ -192,13 +204,18 @@ def show_studies(topic: Topic, plans: list[Study], root: Path = ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--topic", help="Read one handover by its short name")
+    parser.add_argument(
+        "--partial",
+        action="store_true",
+        help="Read a partial checkout with a complete agenda. Report absent evidence links.",
+    )
     parser.add_argument("--changes", action="store_true", help="Compare linked evidence with committed HEAD")
     parser.add_argument(
         "--plans", action="store_true", help="Show registered designs, including work on separate branches"
     )
     args = parser.parse_args()
     try:
-        topics = agenda()
+        topics = agenda(partial=args.partial)
     except (OSError, ValueError) as exc:
         parser.error(f"{exc}. Use docs/research/README.md to find intact topics.")
     if args.topic and args.topic not in {t.name for t in topics}:
@@ -211,6 +228,11 @@ def main():
             parser.error(
                 f"{exc}. Inspect docs/research/study-register.csv or omit --plans to read the agenda."
             )
+    if args.partial:
+        print(
+            "Partial checkout. Only the presence of direct Evidence paths is checked. "
+            "Directories can be incomplete. Verify the full tree before release."
+        )
     comparisons = {}
     for rank, topic in enumerate(topics, 1):
         if args.topic:
@@ -219,6 +241,11 @@ def main():
             print(topic.text.rstrip())
         else:
             print(f"{rank}. {topic.name}  [{topic.reviewed}]  {topic.title}\n   {topic.action}")
+        if args.partial:
+            print(f"   Absent local evidence links: {len(topic.missing)} of {len(topic.evidence)}.")
+            if args.topic:
+                for item in dict.fromkeys(topic.missing):
+                    print(f"   Missing from checkout: {item}")
         if args.changes:
             if topic.revision not in comparisons:
                 comparisons[topic.revision] = changes(ROOT, topic.revision)

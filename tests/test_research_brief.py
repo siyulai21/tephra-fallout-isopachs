@@ -200,3 +200,66 @@ def test_reject_duplicate_study(tmp_path):
     path.write_text(data + data.splitlines()[1] + "\n")
     with pytest.raises(ValueError):
         registered(agenda(tmp_path), tmp_path)
+
+
+
+def test_partial_checkout_keeps_link_and_handover_validation(tmp_path):
+    path = make_example(tmp_path)
+    source = path.read_text()
+    path.write_text(source.replace("../../../ledger/", "../../../evidence-not-in-tree.csv"))
+    with pytest.raises(ValueError, match="missing evidence"):
+        agenda(tmp_path)
+    (record,) = agenda(tmp_path, partial=True)
+    assert record.missing == record.evidence == ("evidence-not-in-tree.csv",)
+    assert record.external == 1
+    for replacement in ("../../../../escape", "%2Fetc/missing", "../../../%2E%2E/escape"):
+        path.write_text(source.replace("../../../ledger/", replacement))
+        with pytest.raises(ValueError, match="evidence path"):
+            agenda(tmp_path, partial=True)
+    path.write_text(source.replace("## Next test", "## New heading"))
+    with pytest.raises(ValueError, match="Next test"):
+        agenda(tmp_path, partial=True)
+
+
+def test_short_session_from_public_files(tmp_path):
+    """Run the documented files in an unrelated directory with no packages, history or work files."""
+    root = tmp_path / "short research session"
+    manifest = ROOT / "docs/research/short-session.paths"
+    paths = manifest.read_text(encoding="utf-8").splitlines()
+    assert len(paths) == len(set(paths))
+    for item in paths:
+        source = ROOT / item
+        assert item and not item.startswith(("/", "-", "results/"))
+        assert source.resolve().is_relative_to(ROOT)
+        assert source.relative_to(ROOT).as_posix() == item
+        assert not source.is_symlink()
+        (root / item).parent.mkdir(parents=True, exist_ok=True)
+        if source.is_dir():
+            assert item == "docs/research"
+            shutil.copytree(source, root / item)
+        else:
+            shutil.copyfile(source, root / item)
+    assert not (root / ".git").exists()
+    assert not (root / "results").exists()
+    assert {t.name for t in agenda(root, partial=True)} == {t.name for t in agenda()}
+    assert registered(agenda(root, partial=True), root) == registered(agenda())
+
+    def run(path, *args):
+        return subprocess.run(
+            [sys.executable, "-IS", str(root / path), *args],
+            cwd=tmp_path,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+
+    tool = "scripts/research_brief.py"
+    handover = run(tool, "--partial", "--topic", "reclus", "--changes")
+    assert "Partial checkout" in handover and "History comparison unavailable" in handover
+    assert "Missing from checkout: data/audits/reclus-r1/stern/README.md" in handover
+    assert "Missing from checkout: data/audits/reclus-r1/volume-check/README.md" not in handover
+    assert "Absent local evidence links" in run(tool, "--partial", "--plans")
+    assert "exact.csv  6 rows" in run("benchmarks/andes_reclus_drawing.py", "--exact")
+    assert "0.070197232469319" in run("benchmarks/wrapped_angular/enco_coupling.py")
+    with pytest.raises(subprocess.CalledProcessError):
+        run(tool)
