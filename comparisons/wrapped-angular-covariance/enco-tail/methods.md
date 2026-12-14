@@ -88,6 +88,8 @@ $$
 
 Applying this expression to the archived component log weights and renormalizing matches [direct refitting](normalization.json) to within $1.61\times10^{-10}$ in log weight across the unscreened Enco mixture. These identities require the same observations, design, covariance settings, dilution weights and Gaussian point likelihood. They need not apply directly to a reweighted sample of latent censored measurements.
 
+The [crossed calculation](enco-exchange.csv) evaluates each set of refitted conditional component laws under all three choices of component weights. In every run the component index means the same scale, shape, dilution rule, covariance and observation scatter. All components are included, before screening. The diagonal gives the actual fitted models. The off-diagonal entries are counterfactual combinations for diagnosing the mechanism. They have no role as alternative eruption reconstructions. In particular, assigning a large mass from one model to an extreme conditional law supported only weakly by another can generate huge expectations.
+
 ### A mesh-independent comparison of likelihood reweighting
 
 A bound in the opposite direction is useful for the two corrected transport laws. Write $B=(4,u^\top)$ and $N$ for the residual norm bound used for the wedge. That bound holds inside the inner continuation too. Each modified radial step has unscaled form $a+(1-a)z^3$ with $a,z\in[0,1]$, so the step remains between zero and one. The wrapped variance normalization and local directional norm bounds are unchanged.

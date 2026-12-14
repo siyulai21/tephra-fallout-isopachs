@@ -2,6 +2,8 @@
 
 [Derivations and assumptions](methods.md) · [Reproduction](reproduce.md) · [Catalogue diagnostics](posterior-tails.csv) · [Transport comparison plan](../transport-normalization/design.md)
 
+Independent extensions cover [continuous spatial volume](../continuous-volume/README.md), [bounded observations](../enco-censored/README.md), [precision of volume quantiles](../calibration/monte-carlo/README.md) and [map quantile inversion](../enco-quantiles/README.md).
+
 **The archived Enco model assigns appreciable probability to physically impossible deposits.** Of 131,072 simulated fields, 431 exceed the volume of a sphere with Earth's surface area. A calculation independent of those draws gives a lower probability bound of 0.3249% on the finer archived grid. Sampling and integration explain the two numerical warnings. Increasing the computational budget alone leaves the physical failure intact.
 
 This retrospective analysis uses the [29-case revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4/eruptions). The estimates below describe that archive and paired experiments. They do not replace the [Enco case record](../../../eruptions/mocho-enco/README.md). The historical recipe fits the one reported minimum at its stated value, alongside 41 measurements. These locations span 5.96–23.35 km in the equal-area chart.
@@ -54,5 +56,15 @@ The archived workflow sampled 131,072 fields for the original model and stopped 
 The archive's integral of the pointwise median is 1.069 km³. The corresponding experiments give 1.046 and 1.020 km³. The upper tails are far more sensitive to the transport assumption. On the 20 × 144 grid before screening, the probability of a volume above one million km³ is at least $4.83\times10^{-5}$ with planar normalization and at most $1.26\times10^{-5}$ with tapered advection. The difference persists on the coarser grid.
 
 **Why the likelihood matters.** The [point-data identity](methods.md#what-planar-normalization-changes-after-fitting) shows how the fitted intercept can offset the imposed amplitude reduction. Holding all normalized conditional laws fixed, the [mesh-independent bounds](normalization.json) prove that substituting their own posterior weights for the archived weights cuts expectation by more than $10^{19}$ before screening. This is a diagnostic exchange of component weights. It isolates a mechanism and cannot supply a geological volume.
+
+[Crossing all three fits](enco-exchange.csv) separates the change in the shape probabilities from changes in each shape's predicted field. The entries are expected integrals in km³ using all 225,792 components on the 20 × 144 grid. Rows specify the conditional fields and columns their weights. Only the diagonal combinations correspond to actual fitted models. Magnitudes above $10^{40}$ are rounded to orders of magnitude because large changes persist between the grids.
+
+| Conditional fields | Archived weights | Normalized weights | Tapered weights |
+|---|---:|---:|---:|
+| Archived | $\sim10^{61}$ | 2,091 | $\sim10^{116}$ |
+| Normalized | $\sim10^{62}$ | 2,095 | $\sim10^{117}$ |
+| Tapered | 39.79 | 28.10 | 12.55 |
+
+Using normalized weights makes the two rows with a common spatial gradient agree to within 0.21% on each grid. Tapered fields suppress the most extreme integrals even with archived weights. In the reverse exchange, assigning the tapered weights to the archived fields increases the expectation by many orders of magnitude. Weight changes can move either way when combined with unlike fields. These calculations diagnose sensitivity to the fitted model and exclude geological interpretation of the exchanged combinations.
 
 Planar normalization rescales each transport mean while retaining spatial gradients. Tapering reduces the near-vent slope and suppresses off-vent maxima in the transport mean. Both still allow unbounded Gaussian residuals. Model choice also requires held-out prediction, known-volume tests, contour geometry and the scientific consequences of changing proximal slopes. This study uses the archive that revealed the problem, which limits its value as independent validation.

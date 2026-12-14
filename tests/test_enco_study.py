@@ -120,3 +120,28 @@ def test_stratified_budget_aggregation(folder):
         assert np.all((repq.min(axis=0) <= q) & (q <= repq.max(axis=0)))
         close(sum(info["upper_tail_core_fractions"].values()), 1.)
         assert 0 <= info["upper_tail_median_fraction_beyond_300_km"] <= 1.
+
+
+def test_crossed_component_laws_reproduce_full_diagonal_on_both_grids():
+    full = pd.read_csv(STUDY / "enco-screen.csv")
+    full = full[full.population == "full"].set_index(["mode", "radial_order"]).sort_index()
+    table = pd.read_csv(STUDY / "enco-exchange.csv")
+    modes = ("crosswind-polar", *MODES)
+    assert len(table) == 18
+    assert set(zip(table.conditional_law, table.weight_source, table.radial_order, strict=True)) == {
+        (law, weight, order) for law in modes for weight in modes for order in (12, 20)
+    }
+    diagonal = table[table.conditional_law == table.weight_source].set_index(
+        ["conditional_law", "radial_order"]).sort_index()
+    assert diagonal.index.tolist() == full.index.tolist()
+    close(diagonal[DIAGNOSTICS], full[DIAGNOSTICS])
+    assert np.isfinite(table[DIAGNOSTICS]).all().all()
+    assert (table.expectation_km3 > 0.).all()
+    for key in THRESHOLDS:
+        lo, hi = table["lower_" + key], table["upper_" + key]
+        assert ((lo >= 0.) & (lo <= hi) & (hi <= 1.)).all()
+    for _, rows in table.groupby("radial_order"):
+        values = rows.set_index(["conditional_law", "weight_source"]).expectation_km3
+        archive, normalized, tapered = modes
+        assert abs(values[archive, normalized]/values[normalized, normalized]-1.) < .0021
+        assert values[archive, tapered] > values[archive, archive] > values[tapered, archive]

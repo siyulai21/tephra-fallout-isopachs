@@ -24,7 +24,7 @@ python -m pytest -q tests/test_enco_tail.py tests/test_enco_transport.py tests/t
 
 ## Recalculate the diagnostics
 
-The [catalogue bound calculation](../../../benchmarks/wrapped_angular/enco_tail.py) checks each accepted input, posterior and integrated volume hash against its archived report. The [screen calculation](../../../benchmarks/wrapped_angular/enco_screen.py) independently conditions all 225,792 components for each of the three Enco fits. Adding `--wedge-only` runs the point-survey bounds, whole-disk ceilings and normalized likelihood identity without integrating the full mixtures on both grids. The [draw calculation](../../../benchmarks/wrapped_angular/enco_draws.py) replays the published draws and makes independent stratified estimates. Use `--run legacy` or `--run stratified` to run just one part.
+The [catalogue bound calculation](../../../benchmarks/wrapped_angular/enco_tail.py) checks each accepted input, posterior and integrated volume hash against its archived report. The [screen calculation](../../../benchmarks/wrapped_angular/enco_screen.py) independently conditions all 225,792 components for each of the three Enco fits and exchanges their weights on both grids. Adding `--wedge-only` runs the point-survey bounds, whole-disk ceilings and normalized likelihood identity without integrating the full mixtures on both grids. The [draw calculation](../../../benchmarks/wrapped_angular/enco_draws.py) replays the published draws and makes independent stratified estimates. Use `--run legacy` or `--run stratified` to run just one part.
 
 ```sh
 python -m benchmarks.wrapped_angular.enco_tail --root "$old" --output "$out"

@@ -1,0 +1,84 @@
+# Reproduce or resume the volume challenges
+
+The [original design](DESIGN.md) was fixed at [35e929d4](https://github.com/siyulai21/tephra-fallout-isopachs/tree/35e929d49fb807c4da333e32a4b7a7a0c4a82731). It defines 84 surveys and three model settings. A separate replay uses the [historical frozen surveys](../known-inputs/). These two studies use different fields, latitudes, numerical grids and score levels. Keep their results separate.
+
+The following commands run from the root of a checkout with the referenced history, in the [tested Python environment](../../../requirements-tested.txt). They read the benchmark code from the checkout and the numerical model from an explicitly selected revision. Use a fresh scratch directory for a new experiment. The commands never require altering the checkout's branch or any real eruption packet.
+
+## Model snapshots
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+root="$PWD"
+study="$root/comparisons/wrapped-angular-covariance/calibration"
+work="$root/results/calibration/reproduction"
+base="$work/base"
+model="$work/model"
+mkdir -p "$base" "$model"
+git archive 61df518fd05b28c0ea04cea0beaa04af0586c3d4 -- 'src/*.py' | tar -xf - -C "$base"
+git archive 8d94fc059fb97d7c1b5330801848731edc29dcab -- 'src/*.py' | tar -xf - -C "$model"
+```
+
+The first snapshot is the original 29-case model. The second includes the [two candidate continuations](../transport-normalization/design.md). Every prospective mode, including local-direction, uses the same candidate-enabled revision. The historical volume replay uses the original revision for the baseline and the candidate-enabled revision for the two alternatives. Histories record the *requested* mode separately from the *effective* mode. Local-direction falls back to crosswind-polar where the training locations give zero local directional support.
+
+## Prospective trials
+
+```sh
+(
+  cd "$model" || exit 1
+  export PYTHONPATH="$model:$root"
+  python -m benchmarks.wrapped_angular.calibration_trial \
+    --output "$work/prospective" --inputs "$study/synthetic/inputs.npz"
+)
+```
+
+The [runner](../../../benchmarks/wrapped_angular/calibration_trial.py) processes one fit at a time. This is the longest experiment. Use `--arms inspected` or `--modes local-direction` to run a subset. Disjoint arms may be run separately using the same model, environment and output folder. Avoid concurrent writers for the same fit. Omit `--inputs` for an exact, byte-for-byte regeneration check on the current platform before fitting.
+
+The [portable inputs](synthetic/inputs.npz) store the 84 survey arrays, spatial nodes and weights used by the experiment. They match the original [design hashes](design.json). The [reader](../../../benchmarks/wrapped_angular/calibration_inputs.py) verifies those hashes and regenerates the experiment numerically, allowing small platform differences only on the latter comparison. The primary spatial diagnostics use both fixed Sobol grids. The later [numerical study](resolution/PLAN.md) preserves the original design.
+
+## Historical replay
+
+```sh
+(
+  cd "$base" || exit 1
+  export PYTHONPATH="$base:$root"
+  python -m benchmarks.wrapped_angular.calibration_replay \
+    --output "$work/historical" --modes local-direction
+  python -m benchmarks.wrapped_angular.calibration_footprints \
+    --output "$work/historical" --modes local-direction
+)
+(
+  cd "$model" || exit 1
+  export PYTHONPATH="$model:$root"
+  python -m benchmarks.wrapped_angular.calibration_replay \
+    --output "$work/historical" --modes normalized-transport tapered-advection --repeat-screen
+  python -m benchmarks.wrapped_angular.calibration_footprints \
+    --output "$work/historical" --modes normalized-transport tapered-advection
+)
+```
+
+The [volume replay](../../../benchmarks/wrapped_angular/calibration_replay.py) checks the [reconstructed surveys and reference fields](historical/REFERENCE.md) before scoring. The `--repeat-screen` flag additionally reproduces the original [short calculation](../../../benchmarks/wrapped_angular/known.py) using the local-direction setting of the candidate-enabled engine. It is separate from every production calculation. The [footprint replay](../../../benchmarks/wrapped_angular/calibration_footprints.py) refits the same historical networks and solves for the marginal log-thickness quantiles on the archived grids.
+
+## Restart and verify
+
+Resume with the identical command and scratch directory after an interruption. Each [fit receipt](../../../benchmarks/wrapped_angular/calibration_runs.py) records the survey and model identity, observation counts, fit diagnostics, integration checks and coherent draw summaries. A receipt is written after its arrays. The runner skips a completed fit only when the input and array hashes match. Changes to the numerical modules, key runtime versions, or observation arrays need separate output folders. An interruption before the receipt can require repeating that fit. Keep the whole scratch folder, including `engine.json`, when transferring a partial run between equivalent environments.
+
+After all fits in a given study finish, package its results in a separate folder. A complete publication and its [replay checks](../../../benchmarks/wrapped_angular/calibration_receipts.py) use the following commands. Copying the exact inputs before summarizing also works on a platform with small differences in mathematical-library rounding.
+
+```sh
+mkdir -p "$work/archive/synthetic"
+cp "$study/synthetic/inputs.npz" "$work/archive/synthetic/"
+python -m benchmarks.wrapped_angular.calibration_summary \
+  --release "$work/archive/synthetic" --bundle "$work/prospective"
+python -m benchmarks.wrapped_angular.calibration_summary \
+  --release "$work/archive/synthetic" --verify
+python -m benchmarks.wrapped_angular.calibration_replay \
+  --output "$work/historical" --bundle "$work/archive/historical"
+python -m benchmarks.wrapped_angular.calibration_footprints \
+  --output "$work/historical" --bundle "$work/archive/historical"
+python -m benchmarks.wrapped_angular.calibration_footprints \
+  --output "$work/archive/historical" --verify
+```
+
+The historical footprint check includes the historical volume check. Both studies rebuild the final quantiles from the two archived populations, check the recorded refinement decisions, and recompute the tables. A replay checks saved predictions and numerical decisions. A fresh fit is needed to reproduce the original likelihood or regenerate the spatial integrations. Differences in eigensolvers, floating-point libraries or versions can affect conditional draws in a fresh calculation.
+
+The [prospective summary](../../../benchmarks/wrapped_angular/calibration_summary.py) retains all paired contrasts and separately reports pairs for which both fits passed the numerical requirements. The integral of the pointwise median map remains the primary point estimate. As an exploratory diagnostic, both studies also record absolute log error of the median of the coherent volume draws. The two medians have different targets and need not coincide.
