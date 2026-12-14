@@ -44,6 +44,7 @@ METHOD_NOTES = frozenset(
         "docs/methods/footprint-error.md",
         "docs/methods/footprint-limits.md",
         "docs/methods/joint-reports.md",
+        "docs/methods/paired-isopachs.md",
         "docs/methods/report-selection.md",
     }
 )
@@ -51,6 +52,8 @@ METHOD_NOTES = frozenset(
 METHODS = METHOD_NOTES | {
     "benchmarks/contour_check.py",
     "benchmarks/contour_error.py",
+    "benchmarks/paired_check.py",
+    "benchmarks/paired_isopachs.py",
     "benchmarks/report_moments.py",
     "benchmarks/report_selection.py",
     "benchmarks/wrapped_angular/instrument_audit.py",
@@ -198,6 +201,8 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "To check an artificial example with standard Python, choose one command below.\n"
             "  python -IS benchmarks/contour_error.py\n"
             "  python -IS benchmarks/contour_check.py\n"
+            "  python -IS benchmarks/paired_isopachs.py\n"
+            "  python -IS benchmarks/paired_check.py --quick\n"
             "  python -IS benchmarks/report_moments.py\n"
             "  python -IS benchmarks/report_selection.py\n"
             "  python -IS benchmarks/wrapped_angular/instrument_audit.py\n"

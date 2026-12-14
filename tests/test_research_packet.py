@@ -213,13 +213,19 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
     for script, key in [
         ("contour_error", "6.821336996"),
         ("contour_check", "All independent mixture checks passed"),
+        ("paired_isopachs", "(1/6, 1/2)"),
+        ("paired_check", "Independent corner checks passed"),
         ("report_moments", "7/64"),
         ("report_selection", "match through 7 sites"),
         ("wrapped_angular/instrument_audit", "0.870226"),
     ]:
         name = "benchmarks/" + script + ".py"
-        assert "python -IS " + name in (work / "START-HERE.txt").read_text()
-        report = subprocess.check_output([sys.executable, "-IS", str(work / name)], cwd=tmp_path, text=True)
+        flags = ["--quick"] if script == "paired_check" else []
+        command = " ".join(["python", "-IS", name, *flags])
+        assert command in {line.strip() for line in (work / "START-HERE.txt").read_text().splitlines()}
+        report = subprocess.check_output(
+            [sys.executable, "-IS", str(work / name), *flags], cwd=tmp_path, text=True
+        )
         assert key in report
     # Removing a required example from the list fails without blocking a plain agenda.
     names = (root / packet.LIST).read_text()

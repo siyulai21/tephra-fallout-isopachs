@@ -2,7 +2,7 @@
 
 - [All-site wrapped angular covariance](wrapped-angular-covariance.md) and [thickness–area and whole-deposit volume](wrapped-volume.md).
 - [Contour support and eligibility](supported-isopachs.md).
-- [When matching isopachs misrank thickness maps](footprint-error.md) and [what the scores guarantee](footprint-limits.md).
+- [When matching isopachs misrank thickness maps](footprint-error.md), [what the scores guarantee](footprint-limits.md) and [sharp bounds from the full overlay](paired-isopachs.md).
 - [Reported minima, upper limits and thickness intervals](reported-minimum-fitting.md).
 - [Joint reports across sites, sharp bounds and counterexamples](joint-reports.md).
 - [Named patterns, selection and survey-wide discrepancy counts](report-selection.md).
