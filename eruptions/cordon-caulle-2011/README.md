@@ -12,7 +12,7 @@ The 96 surveyed sections include 75 positive whole-unit thicknesses and a 3 cm m
 
 ## Volumes and geographic prediction
 
-| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | 95% predictive coverage |
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.632** | 0.391–1.17 | 0.355–4.88 | 1.672 | 84.2% |
 

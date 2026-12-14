@@ -85,7 +85,8 @@ def catalogue_page(records, rows):
         "The last two columns test geographic predictions at points classified as measurements. "
         "These include thicknesses converted from mass loading in some surveys. "
         "[Separate scores for minima](../comparisons/field-validation.csv) use exceedance probabilities. "
-        "Case packets retain their original scores across fitted event types.", "",
+        "Each populated block has equal weight. See [coverage counts and the effect of different weights]"
+        "(../comparisons/coverage.md). Case packets retain their original scores across fitted event types.", "",
         "| Eruption | Age | Observations | Maps | Whole-Earth median map (km³) | "
         "Q25–Q75 map integrals (km³) | Measured negative log score ↓ | Measured 95% coverage |",
         "|---|---|---:|---|---:|---:|---:|---:|",

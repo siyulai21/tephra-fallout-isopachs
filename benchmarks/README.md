@@ -8,6 +8,7 @@ python scripts/check_repository_navigation.py
 python -m benchmarks.verify_sources
 python -m benchmarks.wrapped_angular.verify
 python -m benchmarks.wrapped_angular.field_validation --verify
+python -S -m benchmarks.wrapped_angular.coverage_weights --verify
 python -m benchmarks.wrapped_angular.survey_extent --verify
 python -m benchmarks.research_status --verify
 ```
