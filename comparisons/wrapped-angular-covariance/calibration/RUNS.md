@@ -77,12 +77,18 @@ Use the [checkpoint reader](../../../benchmarks/wrapped_angular/calibration_chec
 python -m benchmarks.wrapped_angular.calibration_checkpoint --run "$work/prospective"
 ```
 
+For one identity in a **quiet** joined directory, add `--next` to the checkpoint command. It checks the roster first and prints one set of runner filters for a missing receipt **and** missing array. It never reserves or starts work. The status table cannot detect a worker between checks or one that has yet to write an array. Check all other work locations and coordinate ownership separately. An existing empty directory yields the first identity. A missing directory fails without creating it. A stranded array needs a separate decision after checking for a live writer. The completed gate remains `--complete`.
+
+The checkpoint, join, private transfer and score-table command lines withhold failure details that could print raw predictions. Preserve rejected inputs. Diagnose a reported failure class using the [manufactured controls](../../../tests/test_calibration_handoff.py) and the [CLI checks](../../../tests/test_calibration_private_cli.py). Direct Python verification functions retain full diagnostics for those controls. Avoid calling them interactively on an unfinished experiment.
+
 Separate workers can also write to private directories. To gather disjoint or interrupted runs, use the [checkpoint joiner](../../../benchmarks/wrapped_angular/calibration_join.py) with a separate destination. It checks the model, runtime and completed fits before copying. It ignores arrays without a receipt and refuses differing versions of a completed fit. All input files remain unchanged. Run the same command again to include new completions. Use `--complete` for the last pass, then use the combined folder in the archive commands.
 
 ```sh
 python -m benchmarks.wrapped_angular.calibration_join \
   --inputs "$work/worker-a" "$work/worker-b" --output "$work/prospective"
 ```
+
+To transfer a verified subset to another trusted environment, follow the [private offline handoff](HANDOFF.md). Keep unfinished forecasts private and refrain from scoring until the complete check passes.
 
 After all fits in a given study finish, package its results in a separate folder. A complete publication and its [replay checks](../../../benchmarks/wrapped_angular/calibration_receipts.py) use the following commands. Copying the exact inputs before summarizing also works on a platform with small differences in mathematical-library rounding.
 
