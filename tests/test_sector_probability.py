@@ -1,12 +1,14 @@
 """Independent product quadrature and limiting checks on the continuum bounds."""
 from math import log
+from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 from scipy.special import ndtr, roots_legendre
 
 from benchmarks.wrapped_angular.sector_probability import (
-    ANGLES, Sector, best_bounds, mean_basis, mean_transport_floor, sector_bounds, tail_floor,
+    ANGLES, Sector, best_bounds, mean_basis, mean_transport_floor, sector_bounds, tail_floor, validate,
 )
 from src.empirical_isopach.models.wrapped_angular.field import Coefficients, RegionalField
 from src.empirical_isopach.models.wrapped_angular.geometry import (
@@ -83,3 +85,67 @@ def test_subdivision_tightens_the_variance_and_transport_enclosures():
     t1 = mean_transport_floor(sector, 48., 16)
     t2 = mean_transport_floor(sector, 48., 64)
     assert np.min(t2 - t1) > 0.
+
+
+def test_reject_malformed_component_laws_and_survey_boundaries():
+    weights = np.array([.4, .6 + 9.e-11])
+    cont = Continuation(CROSSWIND_POLAR, 70., (1.,) * 16)
+    g = Coefficients((3., 1., 1.), np.arange(2), np.arange(2), np.zeros((2, 2)), np.eye(2))
+    reg = RegionalField(1., weights, [g], "wrapped", cont)
+    assert validate(reg).sum() == pytest.approx(1., abs=1.e-15, rel=0.)
+    with pytest.raises(ValueError, match="No sector"):
+        best_bounds(reg, [1.], candidates=[(50., 500., 2.)])
+    with pytest.raises(ValueError, match="inner continuation"):
+        sector_bounds(reg, Sector(50., 500., 2.), [1.], 20)
+    g.shape[1] = 3*len(SHAPES)
+    with pytest.raises(ValueError, match="label"):
+        validate(reg)
+    g.shape[1] = 0
+    g.index[0] = 1
+    with pytest.raises(ValueError, match="once"):
+        validate(reg)
+    g.index[0] = 0
+    g.covariance[0, 0] = -1.e-9
+    with pytest.raises(ValueError, match="covariance"):
+        validate(reg)
+    g.covariance[0, 0] = 1.e-9
+    g.covariance[0, 1] = 1.e-14
+    with pytest.raises(ValueError, match="covariance"):
+        validate(reg)
+
+
+@pytest.mark.parametrize("stage,rows", [("retained", 60), ("full", 4)])
+def test_frozen_sector_receipts_conserve_probability_and_refine(stage, rows):
+    root = Path(__file__).resolve().parents[1] / "comparisons/wrapped-angular-covariance"
+    folder = root / "continuous-volume"
+    df = pd.read_csv(folder / f"{stage}.csv")
+    detail = pd.read_csv(folder / f"{stage}-contributions.csv")
+    archive = pd.read_csv(root / "enco-tail/posterior-tails.csv")
+    reference = archive.drop_duplicates("slug").set_index("slug")
+    assert len(df) == rows
+    assert not df.duplicated(["slug", "mode", "cells"]).any()
+    assert not detail.duplicated(["slug", "mode", "cells", "level", "start_km", "end_km", "half_degrees"]).any()
+    assert (df.minimum_eigenvalue > 0.).all() and df.maximum_asymmetry.eq(0.).all()
+    assert np.array_equal(df.sectors, np.where(df.slug == "aso-4", 20, 24))
+    assert df.posterior.eq(stage).all()
+    if stage == "retained":
+        assert set(df.slug) == set(reference.index)
+    else:
+        assert df.components.eq(225792).all()
+    assert (detail.contribution >= detail.largest_term).all()
+    assert set(detail.slug) == {"mocho-enco", "vesuvius-pollena-472"}
+    by_sector = detail.groupby(["slug", "mode", "cells", "level"]).contribution.sum()
+    for (slug, mode), sub in df.groupby(["slug", "mode"]):
+        assert sub.input_sha256.eq(reference.loc[slug, "input_sha256"]).all()
+        values = sub.sort_values("cells").filter(like="probability_floor_").to_numpy()
+        assert ((values >= 0.) & (values <= 1.)).all()
+        assert np.all(np.diff(values, axis=1) <= 0.)
+        assert np.all(np.diff(values, axis=0) >= 0.)
+        if slug in set(detail.slug):
+            for r in sub.itertuples():
+                for level in ("1e4", "1e6", "planet"):
+                    bound = getattr(r, "probability_floor_" + level)
+                    assert by_sector[slug, mode, r.cells, level] == pytest.approx(bound, abs=0., rel=1.e-10)
+    baseline = df[(df.cells == 4096) & (df["mode"] == CROSSWIND_POLAR)].set_index("slug")
+    assert .002413 < baseline.loc["mocho-enco", "probability_floor_planet"] < .002415
+    assert 1.39e-6 < baseline.loc["vesuvius-pollena-472", "probability_floor_planet"] < 1.40e-6

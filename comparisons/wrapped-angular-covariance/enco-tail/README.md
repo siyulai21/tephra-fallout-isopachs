@@ -2,6 +2,8 @@
 
 [Derivations and assumptions](methods.md) · [Reproduction](reproduce.md) · [Catalogue diagnostics](posterior-tails.csv) · [Transport comparison plan](../transport-normalization/design.md)
 
+Independent extensions cover [continuous spatial volume](../continuous-volume/README.md), [bounded observations](../enco-censored/README.md), [precision of volume quantiles](../calibration/monte-carlo/README.md) and [map quantile inversion](../enco-quantiles/README.md).
+
 **The archived Enco model assigns appreciable probability to physically impossible deposits.** Of 131,072 simulated fields, 431 exceed the volume of a sphere with Earth's surface area. A calculation independent of those draws gives a lower probability bound of 0.3249% on the finer archived grid. Sampling and integration explain the two numerical warnings. Increasing the computational budget alone leaves the physical failure intact.
 
 This retrospective analysis uses the [29-case revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4/eruptions). The estimates below describe that archive and paired experiments. They do not replace the [Enco case record](../../../eruptions/mocho-enco/README.md). The historical recipe fits the one reported minimum at its stated value, alongside 41 measurements. These locations span 5.96–23.35 km in the equal-area chart.
