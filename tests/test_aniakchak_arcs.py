@@ -11,6 +11,10 @@ def test_wrap_and_class_count_against_exhaustive_subsets():
     missing = {"B", "G"}
     target = a.gap(angles, missing)
     assert target == 310
+    for site in angles:
+        width, omitted = a.keep_station(angles, site, 2)
+        expected = max(a.gap(angles, pair) for pair in combinations(angles, 2) if site not in pair)
+        assert width == expected and site not in omitted
     large = [x for x in combinations(angles, 2) if a.gap(angles, x) >= target]
     pairs = a.arcs(angles, classes, missing)
     assert any(r.start == "F" and r.end == "B" for r in pairs)

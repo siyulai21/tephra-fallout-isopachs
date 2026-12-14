@@ -1,6 +1,6 @@
 # Which omitted station is indispensable to the wide gap?
 
-**Every five-section omission producing an angular gap at least as wide as the five ash omissions removes AC-05.** Only four of the five ash stations are in the resulting open arc. The fifth, 66, is in the northeast. The geometry by itself is silent on whether any ash belongs to T1.
+**Every five-section omission producing an angular gap at least as wide as the five ash omissions removes AC-05.** For the reference omission, four of the five ash stations lie in its widest open arc. The fifth, 66, is in the northeast. Other omissions need not remove all four. The 51 to AC-04 gap removes AC-05 and four stations outside the ash group. The geometry by itself is silent on whether any ash belongs to T1.
 
 This is an additional calculation after seeing the [enumeration](deletions.csv). It uses a different way to count and two alternative angular conventions. They share station identities and coordinates. The [evidence on the beds](FIELD.md) is independent of the trigonometry.
 
@@ -25,6 +25,8 @@ The reference deletes 66 and AC-02 through AC-05. With the [saved physical beari
 Adding these counts is legitimate here. AC-05 lies strictly inside **all eight** arcs. Two distinct consecutive gaps in a single retained survey have disjoint interiors. They cannot both contain the bearing of AC-05. This proof also rules out every omission disjoint from the ash group. The [independent counter](../../../../benchmarks/aniakchak_1931_arcs.py) refuses to add counts when pairwise interior intersection fails. Such surveys may need a more general method.
 
 For the only class-matched arc, the interior is AC-02, AC-03, AC-04 and AC-05, three measurements and one interval. Any one of 46, 47, 52, 53, 62 or 66 supplies the remaining lower limit. These choices treat the qualifier as reported, regardless of the convention for fitting a minimum. A wide gap alone does not imply the same [directional support](README.md). Only four of the six also pass that second threshold.
+
+What if AC-05 stays? Cut the circle there. The interior of a gap can contain at most five consecutive stations, none of them AC-05. Extending such a run to five omissions on the cut line can only widen or preserve its gap. This leaves 32 windows of five among the other 36 bearings. Removing 51, 31, 52, 53 and 30 maximizes the gap, from 11 to AC-05. It reaches only 131.8363° on the model chart, 131.8055° on the sphere and 131.8518° on the ellipsoid. A separate exhaustive check by the field reviewer gave the same maxima.
 
 ## Change the bearings
 

@@ -93,6 +93,21 @@ def arcs(angle, kind, removed):
     return result
 
 
+def keep_station(angle, retained, k):
+    """Any open gap omits a contiguous run of at most k sites.
+
+    Break the circle at the retained bearing. Extend the interior of
+    that gap to k consecutive omissions along the remaining sequence.
+    This cannot shrink the gap. Enumerating these windows thus suffices.
+    """
+    require(retained in angle and 0 < k <= len(angle) - 2, "Invalid deletion budget")
+    order = sorted(angle, key=angle.get)
+    start = order.index(retained)
+    free = order[start + 1 :] + order[:start]
+    windows = [frozenset(free[i : i + k]) for i in range(len(free) - k + 1)]
+    return max(((gap(angle, window), window) for window in windows), key=lambda pair: pair[0])
+
+
 def counts(found):
     # A deleted bearing cannot be strictly inside two different consecutive gaps.
     require(
@@ -137,6 +152,11 @@ def recover(root=ROOT, geodesic=False):
     for name, bearings in methods.items():
         found = arcs(bearings, kind, ASH)
         count, same = counts(found)
+        limit, drop = keep_station(bearings, "AC-05", len(ASH))
+        require(
+            drop == {"51", "31", "52", "53", "30"} and limit < gap(bearings, ASH),
+            "Unexpected maximum while retaining AC-05",
+        )
         require((count, same) == (original["all"], original["classes"]), "Different gap counts")
         common = frozenset.intersection(*(r.interior for r in found))
         require(common == {"AC-05"}, "Different common omissions")
@@ -147,7 +167,9 @@ def recover(root=ROOT, geodesic=False):
             for r in found:
                 print(f"{r.start} to {r.end}  {r.width:.4f}°  {r.completions} total, {r.matched} matched")
             check = keys
-        print(f"{name}  {gap(bearings, set()):.4f}° to {gap(bearings, ASH):.4f}°")
+        print(
+            f"{name}  {gap(bearings, set()):.4f}° to {gap(bearings, ASH):.4f}°  retaining AC-05 at most {limit:.4f}°"
+        )
     print(f"{len(check)} arcs, {count} omissions, {same} matched. All require AC-05.")
 
 
