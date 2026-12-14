@@ -1,6 +1,6 @@
 # Crater Peak, Mount Spurr, Alaska, 1992
 
-[Site decisions](REVIEW.md) · [Reconstruction of Figure 9](june/figure9/README.md) · [Forecast plan](FORECAST-PLAN.md)
+[Site decisions](REVIEW.md) · [Photographs and archive positions](archives/README.md) · [Reconstruction of Figure 9](june/figure9/README.md) · [Forecast plan](FORECAST-PLAN.md)
 
 Three eruptions left different deposits on different dates. The northward June survey, eastward August survey and northeastward September survey have separate inputs, site decisions and coverage checks. Each targets the total primary airborne fallout of that episode. Locations derive from the mapped vent in the Crater Peak crater, about 3.66 km from Mount Spurr's summit.
 

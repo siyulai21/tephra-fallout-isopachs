@@ -23,6 +23,7 @@ These are the original publications, station tables, workbooks and figures used 
 | Mocho-Choshuenco | SD6 workbook, thesis register, Argentine logs, regional crosswalk and Liquiñe terrace registration. [Source collection](mocho-choshuenco/README.md) |
 | Mount St. Helens | Survey of the 18 May 1980 fallout, USGS measurements and subsequent preservation studies. [Source collection](mount-st-helens-1980/README.md) |
 | Pinatubo | Luzon maps, named marine beds, cruise positions and evidence of preservation. [Source collection](pinatubo-1991/README.md) |
+| Redoubt 2009 | DGGS mass-per-area records, eruption chronology and dated snow-pit images. [File inventory](../audits/redoubt-2009/sources.csv) · [Photo inventory](../audits/redoubt-2009/photographs.csv) · [Review](../audits/redoubt-2009/README.md) |
 | Sakurajima An-ei and Bunmei | Mapped supplements, vector positions, outcrop, marine-core and documentary readings. [Source collection](sakurajima-historical/README.md) |
 | Sakurajima Satsuma | Archaeological and field records and the drawings used for individual readings. [Source collection](sakurajima-satsuma/README.md) |
 | Shikotsu | GSJ point layers, field crosswalks and distal core records. [Source collection](shikotsu-1/README.md) |
