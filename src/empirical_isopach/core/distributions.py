@@ -25,7 +25,8 @@ class LogMixture:
                 or self.weights.shape != (len(self.means),)
                 or not np.isfinite(self.means).all() or not np.isfinite(self.variances).all()
                 or np.any(self.variances < 0) or not np.isfinite(self.weights).all()
-                or np.any(self.weights <= 0) or not np.isclose(self.weights.sum(), 1.)):
+                or np.any(self.weights <= 0)
+                or not np.isclose(self.weights.sum(), 1., rtol=0., atol=1.e-12)):
             raise ValueError("Mixture needs finite components, nonnegative variances and positive normalized weights.")
 
     def moments(self):
