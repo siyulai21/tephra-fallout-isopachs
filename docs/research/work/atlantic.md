@@ -1,6 +1,6 @@
 # What can island observations establish about offshore fallout?
 
-Reviewed 2026-12-14 UTC at `06c0a36e96810cf0a29e0061fa0da7bb29e795b7`.
+Reviewed 2026-12-14 UTC at `50bece0b2f2f2ac7cdbe3b189a7ea3e742566f0e`.
 
 ## Evidence
 
@@ -8,7 +8,7 @@ Reviewed 2026-12-14 UTC at `06c0a36e96810cf0a29e0061fa0da7bb29e795b7`.
 
 On La Palma, 262 total thicknesses and 20 minima constrain the island far better than the distal ocean. At Las Manchas a 500 m omission left six beds a geometric factor of 1.88 thicker than the median forecast for another preserved bed and 4.69 times the regional median. The 3 km exclusion forces inward extrapolation for all six. Do not count these nearby observations as independent, or convert a local residual into volume without measuring the initial deposit.
 
-At St Vincent, U1 and U2 have 59 and 71 thicknesses. Both units have an unsampled 115° sector. The records overlap, and neither unit represents a complete sequence. The main study here covers evidence and input reconstruction. Several sources share samples. Barbados catches include loading-only observations. The whole-rock density estimated from laboratory chemistry cannot convert those loadings to loose deposit thickness.
+At St Vincent, U1 and U2 have 59 and 71 thicknesses. Both units have an unsampled 115° sector. The records overlap, and neither unit represents a complete sequence. The [holdout comparison](../../../data/audits/soufriere-st-vincent-2021/geographic/README.md) exposed opposite southwest errors. On [twelve common targets](../../../data/audits/soufriere-st-vincent-2021/geographic/southwest/README.md), adding S1 48, 74 and 75 raised mean absolute log error from 0.792 to 1.663 for U1 and lowered it from 1.316 to 0.579 for U2. Narrower intervals can miss beds even with improved directional support. These are reused sites and exploratory fits. Several sources share samples. Barbados catches include loading-only observations. The whole-rock density estimated from laboratory chemistry cannot convert those loadings to loose deposit thickness.
 
 On Martinique the [2–3 May 1902 map](../../../data/audits/pelee-1902-may-2/GEOGRAPHY.md) carries 23 historical estimates and three later sections. A [modern shore test](../../../data/audits/pelee-1902-may-2/SHORE.md) supports registration near Pelée, while the [outcrop editions](../../../data/audits/pelee-1902-may-2/OUTCROPS.md) cannot establish bed identity. Preserve the separate [P5 ranges](../../../data/audits/pelee-p5-a/RANGES.md). At least two [disjoint station sets](../../../data/audits/pelee-p5-a/AFFINE.md) require more than nearest-tenth rounding under either horizontal or straight-line distance. The horizontal contradiction remains using Unit A alone. The [terrain check](../../../data/audits/pelee-p5-a/TERRAIN.md) identifies two valleys at 229 and joint range and altitude discrepancies at 194 and 232. No site has been moved.
 
@@ -28,6 +28,6 @@ Accept a unit correction from direct source reconciliation. Better agreement wit
 
 For La Palma use `python -m pytest -q tests/test_tajogaite_las_manchas*.py`. The [comparison](../../../data/audits/tajogaite-2021/las-manchas/RESULTS.md) and group study pin the model revisions separately. A next field check would seek paired immediate and later readings from independent campaigns at comparable vent radii. Preserve any evidence of disturbance or redistribution.
 
-For St Vincent run `python -m benchmarks.st_vincent_airfall`, `python -m benchmarks.st_vincent_scenarios` and `python -m pytest -q tests/test_st_vincent_*.py`. These check the source inputs without running the field fits. On the reviewed base run `python -m pytest -q tests/test_tajogaite_airfall.py`.
+For St Vincent run `python -m benchmarks.st_vincent_airfall`, `python -m benchmarks.st_vincent_scenarios` and `python -m pytest -q tests/test_st_vincent_*.py`. These check the source inputs, archived holdouts and matched southwest calculations without running the field fits. On the reviewed base run `python -m pytest -q tests/test_tajogaite_airfall.py`.
 
 For Pelée run `python -IS benchmarks/pelee_affine.py` from any complete source export. For the original fixed-elevation cases use `python -m benchmarks.pelee_p5_box_check --verify`. The [S3 source record](../../../data/sources/pelee-1902-may-2/S3.md) separates checks on public tables from those needing the original plate.
