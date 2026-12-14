@@ -1,5 +1,9 @@
 """Analytic, Bessel and direct full-basis checks of the independent-volume quadrature."""
 
+import argparse
+import json
+from pathlib import Path
+
 import numpy as np
 from scipy.integrate import quad
 from scipy.special import i0e
@@ -125,7 +129,17 @@ def check_api():
     return errors
 
 
+def controls():
+    rows, difference = check_disk()
+    return {"max_isotropic_log_error": float(difference), "max_api_errors": check_api(), "disk": rows}
+
+
 if __name__ == "__main__":
-    for row in check_disk()[0]:
-        print(row)
-    print(check_api())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="Write the complete control record here")
+    args = parser.parse_args()
+    result = json.dumps(controls(), indent=2, allow_nan=False)
+    if args.output:
+        args.output.write_text(result + "\n", encoding="utf-8")
+    else:
+        print(result)

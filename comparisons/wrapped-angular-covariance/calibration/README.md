@@ -27,4 +27,6 @@ These comparisons neither replace eruption-specific source audits nor estimate t
 
 The [run guide](RUNS.md) gives the source revisions, portable inputs, recovery commands and archive checks. Each study links its own protocol, calculations and machine-readable results. Use the [tested environment](../../../requirements-tested.txt). Keep benchmarks tied to their named catalogue edition when the current catalogue changes.
 
+Use the [independent score reconstruction](SCORECHECK.md) only once the complete prospective study can be opened. The [protocol for future independent volume tests](BLIND.md) describes a separate challenge that needs new inputs and registration. The [pilot comparison](../volume-prior/README.md) is development evidence.
+
 The historical deposits served in model development. The [analytic fields and scores](DESIGN.md) were fixed before their three-way comparison. Keep all numerical failures visible and compute contrasts on matching surveys. Treat a challenge used to choose or tune a model as development evidence in future comparisons.

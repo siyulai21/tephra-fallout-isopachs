@@ -21,8 +21,15 @@ from src.empirical_isopach.models.wrapped_angular.geometry import (
     SHAPES,
     basis,
     Continuation,
+    NORMALIZED_TRANSPORT,
     transported_mean,
 )
+
+
+def test_no_unaccounted_planar_offset():
+    geo = Continuation(NORMALIZED_TRANSPORT, 18.7, (0.0,) * 16, 0.75)
+    with pytest.raises(ValueError, match="planar shift"):
+        geometry_integrals(12.0, geo)
 
 
 @pytest.mark.parametrize("k", [0, 1])

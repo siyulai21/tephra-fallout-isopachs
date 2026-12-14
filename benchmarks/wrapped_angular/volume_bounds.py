@@ -8,7 +8,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.special import logsumexp
 from src.empirical_isopach.models.wrapped_angular.geometry import BEARING_INDEX, SHAPES
-from .volume_labels import N_SHAPE, CONFIGS, LENGTH, ECCENTRICITY, normalized_mass
+from .volume_labels import N_SHAPE, CONFIGS, LENGTH, ECCENTRICITY, MODES, normalized_mass
 from .volume_proposal import D, Contrast, log_density
 
 
@@ -22,6 +22,8 @@ def radius(amplitude, power, support):
 
 def geometry_integrals(s, continuation):
     """Spatial log-integral limits on all 882 transport means at once."""
+    if continuation.mode not in (*MODES, "crosswind-polar"):
+        raise ValueError("Transport must use the original amplitude without a planar shift")
     e = ECCENTRICITY
     alpha = 1.0 / (LENGTH * (1.0 - e))
     eta = e / (1.0 - e)
