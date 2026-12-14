@@ -1,0 +1,17 @@
+# Tambora • distinguish the depth reports before revising the model
+
+## Why another comparison?
+
+This follow-up is exploratory. We saw the [factorial plan](../legacy/PLAN.md) and the 16 factorial outcomes before choosing it. The historical switch groups Batavia and the foot of Tambora. Their combined effect on the integral could hide opposite individual effects. The original Bima measurement also differs sharply from a later account. This design separates those choices within one deliberately imperfect background survey. Record it before inspecting any new profile.
+
+## Background and contrasts
+
+Use the existing driver at [ba732b9e](https://github.com/siyulai21/tephra-fallout-isopachs/commit/ba732b9e12b7d3a8f237a8326b2db9e2f052553b). Start from `factorial-07`. Use both Table 1 coordinate substitutions and omit Ternate, Banda Island, Bengkulu and Brunei. The placement of 167 here only reproduces a compilation. The Snellius position analysis is separate. Exclude both pseudo-rows throughout.
+
+1. Independently retain or omit each of the original foot estimate (row 2, 120 cm) and Batavia (row 19, Jakarta in the crosswalk, 0.25 cm). Use the location name as the key and record the supplied line. The lithograph gives no fixed azimuth for the foot estimate. The Batavia prose compares the depth with the back of a knife. No value in inches is defensible from that text.
+2. At each setting retain the supplied 10 cm at Bima, use 9.525 cm for 3¾ English inches in the [1816 account](https://archive.org/details/asiaticjournala01unkngoog) p. 166, use 45 cm as a nominal 30 cm/Fuss conversion of the 1½ Fuss on [p. 19](../../../sources/tambora-1815/zollinger/page-19.jpg) of Zollinger, or omit Bima. The site is a town proxy. These records need not refer to the same place or accumulation period. A different foot length remains possible. No survey fits both reports at one location.
+3. For all 16 report the same diagnostics, vent thickness, probability by local scale, last-observation radius and integrated pointwise median as the earlier factorial comparison. Reuse `factorial-07` and `factorial-15` for the 10 cm endpoints only after matching evidence and source identity. This leaves 14 new fits. Repeat a numerical failure only after preserving the cause. Use the earlier 1% integration refinement and failure rule.
+
+For each reading compare removal of each proxy with the other present and absent. Record the two log effects, their means over both orders, and the log interaction. In each of the four proxy sets report ratios for the other Bima readings and omission against 10 cm. Compare absolute effects with the change from the 10 cm rounding in the same set. Check whether one proxy dominates in all settings or the ranking or effect sign reverses. Highlight changes above 10% in the median-map integral as practically consequential for this comparison, and identify any crossing that is unstable to the two quadrature rules. This is a descriptive scale fixed for this follow-up. It has no status as a sampling or geological confidence limit.
+
+No fit resolves the textual disagreement. Prefer firsthand dated measurements with identifiable positions for a field edition, flag competing observations and withhold questionable readings regardless of which gives a familiar volume. Keep marine depositional assumptions, the dated land units and the position of the vent under separate review.
