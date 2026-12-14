@@ -1,0 +1,119 @@
+{
+  "at_with_multiple_fields": {
+    "AT-3627": [
+      "15MKJRS504AG",
+      "15MKJRS504G"
+    ]
+  },
+  "conditions": {
+    "different date": 27,
+    "method and date": 2203,
+    "no method": 58
+  },
+  "field_with_multiple_at": {
+    "15MKJRS504G": [
+      "AT-3627",
+      "AT-3634"
+    ],
+    "16MAKJV-117-03": [
+      "AT-6026",
+      "AT-6028"
+    ]
+  },
+  "input_manifest_sha256": "395909e7598fbf6effc60435ab6745753c58c7b1158e109a51de949c2af1249d",
+  "n_spots": 2288,
+  "pairs": {
+    "chemistry": 17,
+    "chemistry and point": 8,
+    "point": 11
+  },
+  "raw_pairs": 1043,
+  "relation": {
+    "AT only": 31,
+    "agree": 2047,
+    "contradiction": 4,
+    "field only": 61,
+    "neither": 102,
+    "no AT number": 43
+  },
+  "repeated_composition_effect": [
+    {
+      "all_rows": {
+        "n": 30,
+        "populations": {
+          "unlabelled": 30
+        },
+        "silica_wt_pct": "56.937309"
+      },
+      "one_per_vector": {
+        "n": 17,
+        "populations": {
+          "unlabelled": 17
+        },
+        "silica_wt_pct": "56.717335"
+      },
+      "row_ids": "976 977 978 979 980 981 982 983 984 985 986 987 988 989 990 991 992 993 994 995 996 997 998 999 1000 1001 1002 1003 1004 1005",
+      "selected_ids": "976 977 978 979 980 981 982 983 984 985 986 987 988 989 990 991 992",
+      "specimen": "23MKJFL566C"
+    },
+    {
+      "all_rows": {
+        "n": 24,
+        "populations": {
+          "P1": 4,
+          "P2": 20
+        },
+        "silica_wt_pct": "58.355790"
+      },
+      "one_per_vector": {
+        "n": 19,
+        "populations": {
+          "P1": 4,
+          "P2": 15
+        },
+        "silica_wt_pct": "58.802823"
+      },
+      "row_ids": "1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029",
+      "selected_ids": "1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024",
+      "specimen": "23MKJFL566D"
+    },
+    {
+      "all_rows": {
+        "n": 19,
+        "populations": {
+          "P1": 14,
+          "P2": 5
+        },
+        "silica_wt_pct": "57.051154"
+      },
+      "one_per_vector": {
+        "n": 12,
+        "populations": {
+          "P1": 7,
+          "P2": 5
+        },
+        "silica_wt_pct": "58.486587"
+      },
+      "row_ids": "1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 1047 1048",
+      "selected_ids": "1030 1031 1032 1033 1034 1035 1036 1044 1045 1046 1047 1048",
+      "specimen": "23MKJFL566E"
+    }
+  ],
+  "sha256": {
+    "horizons.csv": "03e0eadae7ed4a9fcbfcc1b0830a26fc3e6ffe4192376a0372c1603fde9a61c5",
+    "pairs.csv": "0d7f100de24dcec44f191f77a036f0c7ee2fa0759231e0380efc594e36d41689",
+    "spots.csv": "8a7e98db468d88cff5242a1074119e5bfe0445dfb8460ffc0160d2cab5998682"
+  },
+  "standards": {
+    "different date": 11,
+    "method and date": 2102,
+    "no method": 175
+  },
+  "without_field_hyphens": {
+    "agree": 2078,
+    "contradiction": 4,
+    "field only": 61,
+    "neither": 102,
+    "no AT number": 43
+  }
+}

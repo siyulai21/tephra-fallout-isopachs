@@ -2,6 +2,8 @@
 
 This is a source archive for **event attribution and stratigraphic review**. It includes layers described as soil, sediment and flow deposits, unassigned ashes, repeated samples, laboratory data and stations without logged sections. Inclusion here implies neither a source assignment nor acceptance of a thickness.
 
+The [sample and spot identity audit](../../audits/unalaska-holocene/identities/README.md) traces competing identifiers to specific layer rows and checks how repeated chemical analyses affect apparent population shares. Consult it before using these workbooks together.
+
 ## Citation and edition
 
 Larsen, J.F., Schaefer, J.R., Dietterich, H.R., Vallance, J.W., Rosenkrans, H.S., Van Eaton, Alexa, Wallace, K.L., Kleiner, Wil, and Hatfield, Virginia (2026). *Stratigraphic and electron microprobe data for Holocene tephra from Makushin Volcano, Alaska, and for interbedded tephra from other volcanoes located among or near the islands of the eastern Aleutians*. Alaska Division of Geological & Geophysical Surveys (DGGS), Raw Data File 2026-12, 5 pp. [DOI 10.14509/32059](https://doi.org/10.14509/32059). The cover describes review for clarity and consistency without technical peer review.
