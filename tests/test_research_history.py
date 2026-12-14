@@ -342,6 +342,11 @@ def test_recovery_requires_consistent_commit_path_and_digest(tmp_path):
         '( <URL#entry>  "Check the missing (older) plan" )',
         "(\n URL\n (Scope)\n)",
         "(<URL>)",
+        "[plan]\n\n[plan]: URL#check",
+        "[plan]\n\n[plan]:URL",
+        "[plan]\n\n[plan]: <URL> 'Amendment'",
+        "\nURL.",
+        " `URL`",
         r'(URL "Check the \"stopped\" test")',
     ],
 )
