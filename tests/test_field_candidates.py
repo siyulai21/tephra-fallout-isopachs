@@ -36,6 +36,34 @@ def test_first_field_roster_agrees_with_audit_generators():
     assert "validation_sha256" in sp and "validation_sha256" not in fc.identity(example())
 
 
+def test_aniakchak_preserves_each_incomplete_bed_and_interval():
+    from collections import Counter
+    import csv
+    import io
+
+    from benchmarks import aniakchak_1931 as alaska
+
+    entry = fc.roster()["aniakchak-1931-t1"]
+    assert entry["record"] == alaska.registry()
+    raw = fc.inputs(entry, fc.ROOT / "data")
+
+    def table(key):
+        return list(csv.DictReader(io.StringIO(raw[key].decode("utf-8-sig"))))
+
+    field, fit = table("reported_file"), table("file")
+    assert entry["sites"] == len(field) == 37
+    assert Counter(r["Kind"] for r in field) == {"measurement": 24, "interval": 7, "lower_limit": 6}
+    for obs, mapped in zip(field, fit, strict=True):
+        assert obs["EvidenceID"] == mapped["EvidenceID"]
+        if obs["Kind"] == "lower_limit":
+            assert mapped["Kind"] == "measurement"
+            assert mapped["Thickness"] == mapped["Reported_lower_limit_cm"] == obs["Limit_cm"]
+        else:
+            assert not mapped["Reported_lower_limit_cm"]
+            for col in ("Kind", "Lower_cm", "Upper_cm", "Thickness"):
+                assert obs[col] == mapped[col]
+
+
 def test_identify_the_lake_panel_even_when_counts_tie():
     import csv
     import io

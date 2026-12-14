@@ -14,6 +14,8 @@ The [St Vincent U1 and U2 surveys](../../data/audits/soufriere-st-vincent-2021/R
 
 At [Chaitén](../../data/audits/chaiten-2008/README.md) two different editions have 330 sites. The present target retains Chumildén and one 3 cm bed at Lago Teo. The independent β experiment adds two inferred minima to the 328-site survey. Check the last two evidence identifiers as well as the digest. Keep both earlier fields for the registered comparisons. A match to the roster by itself does not admit any of these candidates to the catalogue.
 
+For [Aniakchak 1931](../../data/audits/aniakchak-1931/README.md), the 37-site reconstruction covers the opening T1 fall. Six mapped incomplete beds enter the fit at their recorded minima, with the qualifiers preserved for scoring. Seven ranges retain their endpoints. The separate [sensitivity study](../../data/audits/aniakchak-1931/PROTOCOL.md) has a different checkpoint format and its own comparison rules. Verify the full principal packet here, then check the study separately.
+
 ## Check available evidence
 
 From the repository root, even in a source export without scientific packages, run
