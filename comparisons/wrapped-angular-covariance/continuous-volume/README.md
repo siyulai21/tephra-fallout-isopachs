@@ -51,7 +51,7 @@ $$
 m_*=\log(10^{-5}A/v)+M_0+cb-e|b|.
 $$
 
-The standard deviation differs from $\sigma_0=\sqrt{cCc^\top}$ by at most $\|e\|_2\sqrt{\|C\|_\infty}$ by the triangle inequality for the covariance seminorm. The matrix norm is the maximum absolute row sum. For $m_*<0$ use the lower permitted standard deviation in $\Phi(m_*/\sigma)$. For $m_*\ge0$ use the upper one. At a possible zero standard deviation use the deterministic or limiting lower probability. Keep the **maximum** valid lower bound across sectors within each component. Adding overlapping probabilities would overcount outcomes. Finally average over the mixture weights. This is a bound on the volume of the full surface even though only one sector per component is used.
+The standard deviation differs from $\sigma_0=\sqrt{cCc^\top}$ by at most $\|e\|_2\sqrt{\|C\|_\infty}$ by the triangle inequality for the covariance seminorm. The matrix norm is the maximum absolute row sum. For $m_*\le0$ use the lower permitted standard deviation in $\Phi(m_*/\sigma)$. For $m_*>0$ use the upper one. At zero deviation use the deterministic indicator of strict exceedance. In particular a zero margin and a possible zero deviation give a lower probability of zero. Keep the **maximum** valid lower bound across sectors within each component. Adding overlapping probabilities would overcount outcomes. Finally average over the mixture weights. This is a bound on the volume of the full surface even though only one sector per component is used.
 
 ## Checks and limits
 
