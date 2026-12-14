@@ -1,6 +1,6 @@
 # How much expected volume can limited observations hide?
 
-[Study design and equations](design.md) · [All results](bounded-surveys.csv) · [Coordinate checks](shared-positions.json) · [Program](../../../benchmarks/wrapped_angular/enco_censored.py) · [Tests](../../../tests/test_enco_censored.py)
+[Study design and equations](design.md) · [All results](bounded-surveys.csv) · [Coordinate checks](shared-positions.json) · [Hudson roundoff check](hudson-roundoff.md) · [Program](../../../benchmarks/wrapped_angular/enco_censored.py) · [Tests](../../../tests/test_enco_censored.py)
 
 The [Enco investigation](../enco-tail/README.md) found extreme expected volumes under the archived field model. Most catalogue entries also have interval observations or upper limits. The published fitting procedure integrates their joint likelihood approximately and removes components of small probability. This calculation uses all 225,792 components and bounds the joint Gaussian likelihood without drawing from the unobserved measurements. It tests the archived model before either approximation.
 
@@ -31,7 +31,8 @@ At Pirehueico, the largest single contribution to the combined floor is 2.99 km�
 - No two fitted rows in these ten files share exactly the same projected coordinates. This check cannot rule out repeated measurements with position uncertainty or common preservation errors. The Gaussian likelihood explicitly allows correlated local deviations and adds independent scatter to each accepted row. The results assume this model throughout.
 - The complete CSV includes both experimental kernels for every survey. At Enco the ceilings for planar normalization and tapered advection are $8.89\times10^{11}$ and $1.08\times10^{11}$ km³. Both are far below the original lower bound. For the eight bounded surveys the ceilings are too large to order the models. Small floors alone cannot demonstrate improvement.
 - The expectation and probability sums use log weights. In one combination 63,516 point-conditioned component weights would underflow if exponentiated individually. Retaining their logs avoids treating them as absent. The analytic inequalities hold before floating point rounding. The two point controls reproduce the earlier [single-sector calculations](../enco-tail/point-wedges.csv). Tests also check event probability inequalities against direct integration of correlated bivariate examples, including an exponential tilt.
-- A more discriminating follow-up would keep the Gaussian variance and bound the area-averaged log field separately by bearing, avoiding a uniform allowance for every possible residual direction. Such a change needs a separate derivation and independent numerical checks.
+- The [follow-up study](../enco-tilt/design.md) keeps the Gaussian variance and bounds the area-averaged log field separately by bearing. At [Pirehueico](../enco-tilt/pirehueico.md) this resolves much larger contributions than the initial 15.67 km³ lower bound.
+- The [high-precision Hudson check](hudson-roundoff.md) identifies a small numerical undershoot of one component’s event ceiling. The independent Gaussian solve puts that interval more than 399 standard deviations above its conditional mean. The effect on the total event probability is negligible at the displayed precision.
 
 ## Reproduce
 

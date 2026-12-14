@@ -16,6 +16,30 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def effective_transport(requested, xy, latitude):
+    """Independently check the directional fallback in both frozen engines.
+
+    For eigenvalues a,b of the centered 2-D information matrix, positive
+    support means a/(a+2) + b/(b+2) > 1, equivalently det > 4. This avoids
+    calling either model's SVD. The archived geographic scales are 3 and 12 km.
+    """
+    if requested != "local-direction":
+        return requested
+    axis = EarthDomain.wgs84(latitude).axis_scale
+    sites = np.unique(np.asarray(xy)*[1./axis, axis], axis=0)
+    r2 = np.sum(sites*sites, axis=1)
+    inside = r2 < 12.**2
+    if inside.sum() < 3:
+        return "crosswind-polar"
+    z = sites[inside] / np.sqrt(3.**2 + r2[inside, None])
+    w = (1. - r2[inside]/12.**2)**2
+    z -= (w @ z) / w.sum()
+    gram = z.T @ (w[:, None]*z)
+    det = gram[0, 0]*gram[1, 1] - gram[0, 1]*gram[1, 0]
+    require(abs(det-4.) > 1.e-10, "Ambiguous directional support near the fallback boundary")
+    return "local-direction" if det > 4. else "crosswind-polar"
+
+
 def check_draws(joint, draws):
     """Replay all refinement gates, then recompute the final quantiles from raw draws."""
     levels = [.025, .5, .975]
@@ -63,8 +87,7 @@ def check_receipt(record, arrays, data, latitude, mode, engine, probes=None):
         probe_sha256=None if probes is None else sha256(np.asarray(probes, dtype="<f8").tobytes()).hexdigest(),
     )
     require(actual == expected, "Wrong data, probe set or numerical model")
-    allowed = {mode, "crosswind-polar"} if mode == "local-direction" else {mode}
-    require(record["mode"] in allowed, "Unexpected effective transport")
+    require(record["mode"] == effective_transport(mode, data.xy, latitude), "Unexpected effective transport")
     require(record["sites"] == len(data.xy) and record["minima"] == int(data.reported_minimum.sum())
             and record["upper"] == int((data.censored & ~data.lower_censored).sum()), "Wrong case counts")
     radius = EarthDomain.wgs84(latitude).rho(data.xy).max()
@@ -82,7 +105,8 @@ def check_receipt(record, arrays, data, latitude, mode, engine, probes=None):
     require(len(v) == len(record["map_error"]) == 3, "Missing map quartiles")
     require(0 < v[0] <= v[1] <= v[2] < np.inf and 0 <= record["beyond_survey_km3"] <= v[1],
             "Invalid map integrals")
-    good_map = all(0 <= x < .01 for x in record["map_error"])
+    require(all(0 <= x < np.inf for x in record["map_error"]), "Invalid map refinement")
+    good_map = all(x < .01 for x in record["map_error"])
     require(good_map == record["map_passed"], "Wrong map status")
     check_draws(record["joint_volume"], arrays["draws"])
     for key, value in draw_summary(arrays["draws"]).items():

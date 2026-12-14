@@ -3,11 +3,13 @@
 import argparse
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 import numpy as np
 import pandas as pd
 
 from src.empirical_isopach.core.observations import Observations
+from .calibration_checkpoint import check_engine
 from .calibration_design import MODES
 from .calibration_metrics import volume_scores
 from .calibration_receipts import bundle, replay, require
@@ -132,6 +134,13 @@ def historical_table(release, source=None, modes=MODES):
         for mode in modes:
             bundle(source / mode, [name for name, _ in inputs()], release / f"{mode}.zip")
         (release / "small-draw.csv").write_bytes((source / "small-draw.csv").read_bytes())
+    runtime = None
+    for mode in modes:
+        with ZipFile(release / f"{mode}.zip") as archive:
+            signature = check_engine(archive.read("engine.json"), mode, historical=True)
+        environment = signature["python"], signature["packages"]
+        require(runtime is None or runtime == environment, "Different historical runtimes")
+        runtime = environment
     original = FROZEN.parent / "known-volume.csv"
     require(digest(original) == SCREEN_SHA256, "Changed historical screen")
     archived = pd.read_csv(original)

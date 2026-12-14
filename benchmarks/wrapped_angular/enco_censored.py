@@ -56,6 +56,20 @@ def marginal_log_mass(mu, sd, lo, hi):
     return log_right + np.log(-np.expm1(difference))
 
 
+def interior_width(centre, width, lo, hi):
+    """Round an escaped edge inward and reject unrepresentable intervals."""
+    width = np.minimum(width, 2.*np.minimum(centre-lo, hi-centre))
+    # An outward-rounded difference such as hi-centre can make the
+    # reconstructed edge exceed hi. Shorten only the failing sides by
+    # one representable width step, without changing the event thresholds.
+    escaped = (centre-width/2. < lo) | (centre+width/2. > hi)
+    if escaped.any():
+        width[escaped] = np.nextafter(width[escaped], 0.)
+    if not ((width > 0.) & (centre-width/2. >= lo) & (centre+width/2. <= hi)).all():
+        raise ArithmeticError("Box escaped the event or collapsed at machine precision")
+    return width
+
+
 def event_box(mu, chol, lo, hi):
     """Component-specific finite boxes and bounds on the *joint* event probability."""
     n = mu.shape[1]
@@ -71,10 +85,7 @@ def event_box(mu, chol, lo, hi):
     distance = np.abs(mu-np.clip(mu, lo, hi))
     width = np.minimum(hi-lo, np.sqrt(12.)*tau/(1.+distance/tau))
     centre = np.clip(mu, lo+width/2., hi-width/2.)
-    # Keep any endpoint rounding on the inside of the allowed rectangle.
-    width = np.minimum(width, 2.*np.minimum(centre-lo, hi-centre))
-    if not ((width > 0.) & (centre-width/2. >= lo) & (centre+width/2. <= hi)).all():
-        raise ArithmeticError("Box escaped the event or collapsed at machine precision")
+    width = interior_width(centre, width, lo, hi)
     z = solve_triangular(chol, (centre-mu).T, lower=True).T
     scale = np.diag(chol)
     floor = (np.sum(np.log(width/(np.sqrt(2.*np.pi)*scale)), axis=1)

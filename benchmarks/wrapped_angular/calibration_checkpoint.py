@@ -17,13 +17,17 @@ from .calibration_runs import STUDY, digest
 # All prospective modes use the same candidate-enabled numerical code at 8d94fc05.
 # The runtime is separately required to agree across a single experiment.
 SIGNATURE = "697c9890a1c2671d160124b17717ee1a9661892f2f00e79cae7e5c805d869285"
+# Only the historical local-direction replay uses 61df518f. All its challengers
+# and all prospective fits, including local-direction, use the newer signature.
+HISTORICAL_BASE = "249fac6efdab06c482df17f9b8d0b2f156072c84e0a83622cfd0e01edad45e1e"
 
 
-def check_engine(raw, mode):
+def check_engine(raw, mode, *, historical=False):
     meta = json.loads(raw)
     require(meta.pop("transport") == mode, "Mislabeled prospective model")
     model = {k: meta[k] for k in ("model_sha256", "numerical_checks_sha256")}
-    require(sha256(json.dumps(model, sort_keys=True).encode()).hexdigest() == SIGNATURE,
+    expected = HISTORICAL_BASE if historical and mode == MODES[0] else SIGNATURE
+    require(sha256(json.dumps(model, sort_keys=True).encode()).hexdigest() == expected,
             "Different numerical code from the registered challenge")
     return meta
 
@@ -81,6 +85,14 @@ def progress(root, release=False):
                 state = inspect(folder, mode, name, data, xy, signature)
                 groups[mode, arm][state] += 1
     return groups
+
+
+def require_complete(root, *, release=False):
+    """Check all forecasts, identities and fit statuses before revealing any scores."""
+    groups = progress(root, release=release)
+    totals = sum(groups.values(), Counter())
+    done = totals["passed"] + totals["warning"]
+    require(done == totals.total() == 252, "Unverified or incomplete prospective experiment")
 
 
 def show(groups):

@@ -1,0 +1,37 @@
+# Continuing the research after an interruption
+
+The repository holds the field evidence, decisions, immutable experiments and replay commands. A live calculation may also have private scratch files. The next researcher should be able to reconstruct a result on another machine with the same source rights.
+
+## First review
+
+1. Record the commit and the state of the working tree. Read [the project instructions](../../AGENTS.md), [current priorities](README.md), open reviews and experiment designs. Inspect relevant local changes and coordinate ownership before touching shared files.
+2. Use `python -m benchmarks.research_status --verify` in the [tested environment](../../requirements-tested.txt) to distinguish released packets from work in progress. Resolve mechanical failures first. Keep scientific warnings visible.
+3. Check current workers, publication locks and verified receipts **before** restarting a fit. Terminals and research sessions can disconnect while the underlying operating-system processes keep running. A process id can be reused. Match its command, working directory, source and target. An old progress line or an unlocked file on disk cannot establish that a job is active. A worker may also be between cases.
+4. Rejoin a live investigation by its question, immutable revision, data digest, target directory and next check. Give each worker one disjoint set of outputs. Designate one owner for the registry, release, packaging and merges. When session context has been lost, independently recheck interpretations against primary sources and recent commits.
+5. Continue the most consequential open question with available evidence. Keep an unverified result or missing source separate from the released programme. Leave both an explanation and a reproducible next test if a question cannot be resolved yet.
+
+## Checkpoints during active work
+
+For a multi-day calculation a sensible review interval is about **six hours**, with an additional check after an interruption, a change in evidence or a completed stage. This is a review convention. There is no timer or external scheduling service in the repository.
+
+| Check | Record |
+|---|---|
+| Capacity | CPU time per completed case, change in verified counts, free space, memory and concurrent work. Rebalance on evidence of a bottleneck. |
+| Evidence | Which location, unit, source or phase might change the inference. Keep original and superseding rows traceable. |
+| Integrity | Revision, exact inputs, expected cases, completed verified cases, incomplete writes, locks, warnings and missing checks. |
+| Scientific status | Design fixed, running, evidence under review, verified development finding or released. Keep prospective accuracy hidden until its registered checks permit access. |
+| Handover | Public evidence path, next discriminating test and reproducible commands. Keep local paths and restricted documents in private working notes. |
+
+A future director can use the following brief in the same research conversation.
+
+> Resume the tephra airfall programme in this repository. Start with the handover and run checks. Rejoin surviving work, verify the latest releases, choose the highest-impact unresolved scientific question and organize independent checks. Preserve source provenance, conflicting interpretations and held-out tests. Review and merge verified changes within the existing authority. Leave a recoverable checkpoint and continue independent research when another investigation is blocked.
+
+## Which calculation is being recovered?
+
+- **Released survey.** Check the case's audit and accepted-input digest. Use the [publication workflow](../maintenance/README.md). The fit command's `--resume` option reuses a compatible verified packet. It does not make an interrupted numerical solve restartable midway through a matrix factorization. Preserve an invalid or incompatible directory for diagnosis and use a fresh destination for a changed experiment.
+- **Paired transport trial.** Use [the frozen catalogue and recovery instructions](../../comparisons/wrapped-angular-covariance/transport-normalization/RECOVERY.md). Check both the data edition and the engine. The 180-site historical Mount St. Helens input must stay in the 29-survey comparison even though the current principal survey has 206 observations.
+- **Prospective known-field trial.** Follow [the checkpoint reader and joiner](../../comparisons/wrapped-angular-covariance/calibration/RUNS.md). Count only complete, validated receipts and keep conflicting duplicates visible. No prospective scoring until all 252 required fits pass identity and structure checks. A sealed run can be checked for completeness without looking at forecast accuracy.
+- **Partial sections and local covariance.** Keep [the observation process](../../comparisons/wrapped-angular-covariance/partial-exposure/PLAN.md) separate from [how variance is assigned to the deposit](../../comparisons/wrapped-angular-covariance/field-identity/design.md). The first can change held-out bed scores. The second can change a volume without changing any bed scores.
+- **Source revision.** Preserve previous inputs in history. Rebuild the source record, map links, duplicate checks, model inputs and presentations together. A legitimate change of observation edition does not invalidate an earlier test of a fixed edition. Identify both.
+
+A successful restart is evidence about reproducibility. Whether the model represents the original ashfall still depends on field geology, local preservation and behaviour beyond the sampled area.
