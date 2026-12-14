@@ -3,6 +3,7 @@
 import argparse
 import csv
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 from time import process_time
@@ -13,14 +14,15 @@ from scipy.special import logsumexp
 from .volume_labels import MODES, inversion
 from .volume_betting import WeightedCDF, NORMALIZER
 from .volume_trial import CASES, ROSTER, SEED, STREAMS, task, geometry, integrate_samples, sample
-from .volume_summary import ROOT, Q_NAMES, T_NAMES, CONTROLS, read, encode
+from .volume_summary import ROOT, Q_NAMES, T_NAMES, CONTROLS, read, encode, validate
 from .volume_proposal import SHIFTS, THRESHOLDS, PROBABILITIES
 
 N = 16384
 
 
 def independent_replay(pilot):
-    ref = list(csv.DictReader((pilot / "estimates.csv").open()))
+    with (pilot / "estimates.csv").open(encoding="utf-8", newline="") as f:
+        ref = list(csv.DictReader(f))
     rows = []
     for i, j in ROSTER:
         d, info = read(pilot / "draws", i, j)
@@ -39,7 +41,7 @@ def independent_replay(pilot):
                 errors[name] = law.mass(t, True).sum() / law.sum_w - float(source[name])
             score = info["exact"]["flat"]["log_evidence"] + np.log(law.sum_w * NORMALIZER / len(law.w))
             errors["log_evidence"] = score - float(source["log_evidence"])
-            if max(map(abs, errors.values())) > 1.0e-8:
+            if not np.all(np.isfinite(list(errors.values()))) or max(map(abs, errors.values())) > 1.0e-8:
                 raise ArithmeticError(f"Independent pilot calculation disagrees {i, j, prior, errors}")
             rows.append(dict(case=CASES[i][0], shape=MODES[j], prior=prior, **errors))
         print(task(i, j), "pilot control passed", flush=True)
@@ -63,7 +65,32 @@ def check_ids(cdf, ids, i, j, r):
         raise ArithmeticError("Independent label replay failed")
 
 
-def run(i, j, out, pilot, verify):
+def stream_path(out, i, j, s):
+    return out / (task(i, j) + f"-{s}.npz")
+
+
+def read_stream(out, i, j, s, *, expected_width=119):
+    """Check scalar archives separately from the slower full likelihood and label replay."""
+    path = stream_path(out, i, j, s)
+    info = json.loads(path.with_suffix(".json").read_bytes())
+    blob = path.read_bytes()
+    if (
+        sha256(blob).hexdigest() != info["sha256"]
+        or info["input"] != CASES[i][3]
+        or info["seed"] != [SEED, 3, i, j, s]
+        or info["size"] != N
+        or info["width"] != expected_width
+    ):
+        raise ValueError(f"Mismatched replication stream {path}")
+    with np.load(BytesIO(blob), allow_pickle=False) as f:
+        fields = {name: f[name] for name in f.files}
+    validate(fields, N)
+    if info["distinct"] != len(np.unique(fields["id"])):
+        raise ValueError("Wrong number of distinct labels")
+    return fields, info
+
+
+def run(i, j, out, pilot, verify, stream=None):
     start = process_time()
     design = geometry(i, j)
     old, info = read(pilot / "draws", i, j)
@@ -78,26 +105,25 @@ def run(i, j, out, pilot, verify):
     historical = np.concatenate([sample(cdf, width, i, j, s)[0] for s in range(STREAMS)])
     np.testing.assert_array_equal(historical, old["id"])
     print(task(i, j), "all likelihoods and pilot label sequences agree", flush=True)
-    for s in range(STREAMS):
-        path = out / (task(i, j) + f"-{s}.npz")
+    for s in range(STREAMS) if stream is None else (stream,):
+        path = stream_path(out, i, j, s)
         receipt_path = path.with_suffix(".json")
         if verify or receipt_path.exists():
-            info_new = json.loads(receipt_path.read_bytes())
-            if (
-                sha256(path.read_bytes()).hexdigest() != info_new["sha256"]
-                or info_new["input"] != CASES[i][3]
-                or info_new["seed"] != [SEED, 3, i, j, s]
-            ):
-                raise ValueError("Mismatched replication stream")
-            with np.load(path, allow_pickle=False) as f:
-                check_ids(cdf, f["id"], i, j, s)
+            fields, stored = read_stream(out, i, j, s, expected_width=width)
+            check_ids(cdf, fields["id"], i, j, s)
+            if stored["plateaus"] != plateaus or stored["checks"] != diagnostics:
+                raise ValueError(f"Different inversion or precision diagnostics at {path}")
             print(path.stem, "receipt and label replay passed", flush=True)
             continue
+        if path.exists():
+            raise ValueError(f"Unpaired archive {path}, preserve it and rerun in a new directory")
         ids, normals = new_stream(cdf, width, i, j, s)
         check_ids(cdf, ids, i, j, s)
         draws = design.simulate(ids, normals)
         fields = integrate_samples(design, ids, draws)
-        np.savez_compressed(path, **fields)
+        validate(fields, N)
+        with path.open("xb") as f:
+            np.savez_compressed(f, **fields)
         receipt = dict(
             input=CASES[i][3],
             sha256=sha256(path.read_bytes()).hexdigest(),
@@ -108,7 +134,8 @@ def run(i, j, out, pilot, verify):
             plateaus=plateaus,
             checks=diagnostics,
         )
-        receipt_path.write_text(json.dumps(receipt, allow_nan=False, indent=2, sort_keys=True) + "\n")
+        with receipt_path.open("x", encoding="utf-8") as f:
+            f.write(json.dumps(receipt, allow_nan=False, indent=2, sort_keys=True) + "\n")
         print(
             path.stem,
             "saved",
@@ -129,19 +156,27 @@ def main():
     parser.add_argument("--pilot", type=Path, default=ROOT)
     parser.add_argument("--check-only", action="store_true")
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--only", choices=[task(*ij) for ij in ROSTER])
+    parser.add_argument("--stream", type=int, choices=range(STREAMS))
     args = parser.parse_args()
+    if args.stream is not None and not args.only:
+        parser.error("--stream requires --only")
+    if args.only and args.check_only:
+        parser.error("--only and --check-only cannot be combined")
     if not args.verify:
         args.output.mkdir(exist_ok=True, parents=True)
     body = encode(independent_replay(args.pilot))
     check = args.output / "pilot_replay.csv"
-    if args.verify:
+    if args.verify or check.exists():
         if body != check.read_bytes():
             raise ValueError("Different rounding in pilot controls")
     else:
-        check.write_bytes(body)
+        with check.open("xb") as f:
+            f.write(body)
     if not args.check_only:
         for i, j in ROSTER:
-            run(i, j, args.output, args.pilot, args.verify)
+            if args.only is None or task(i, j) == args.only:
+                run(i, j, args.output, args.pilot, args.verify, args.stream)
 
 
 if __name__ == "__main__":
