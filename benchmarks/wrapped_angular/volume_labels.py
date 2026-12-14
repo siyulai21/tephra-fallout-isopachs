@@ -23,6 +23,7 @@ from src.empirical_isopach.models.wrapped_angular.geometry import (
 )
 from src.empirical_isopach.models.wrapped_angular.regional import ARCHIVES, GEOMETRIES, screen
 from .volume_proposal import Contrast
+from .volume_precision import discrepancy, resolve
 
 CONFIGS = tuple(product(SCALES, GEOMETRIES, NOISES, ARCHIVES))
 N_SHAPE = 3 * len(SHAPES)
@@ -145,6 +146,9 @@ class Geometry:
         }
         if self.mode == LOCAL_DIRECTION:
             fields["planar"] = np.empty_like(fields["flat"])
+        raw = {k: np.empty_like(v) for k, v in fields.items()}
+        direct_scores = {k: np.empty_like(v) for k, v in fields.items()}
+        log_prior = np.empty_like(fields["flat"])
         stats = {
             "min_d": np.inf,
             "max_d": 0.0,
@@ -158,9 +162,11 @@ class Geometry:
             key, b, bed, sd, e, weight = self.group(g)
             s = key[0]
             prior = self.kernel_prior + np.log(weight) - common
+            log_prior[g] = prior
             m = self.trends[s]
             base = Contrast(b[:, 1:], e, self.data.log_value - m)
             fields["flat"][g] = base.log_contrast + prior
+            raw["flat"][g] = base.log_contrast
             d = float(np.sqrt(base.amplitude[1]))
             stats["min_d"] = min(stats["min_d"], d)
             stats["max_d"] = max(stats["max_d"], d)
@@ -168,6 +174,8 @@ class Geometry:
             def match(name, mean, a0):
                 score = base.log_evidence(a0)
                 direct = screen(self.data, mean, b @ b.T + bed, sd)
+                raw[name][g] = score
+                direct_scores[name][g] = direct
                 stats["screen"] = max(stats["screen"], float(np.max(np.abs(score - direct))))
                 fields[name][g] = score + prior
 
@@ -175,6 +183,7 @@ class Geometry:
                 off = shift(s)
                 translated = self.translated[s]
                 other = Contrast(b[:, 1:], e, self.data.log_value - translated)
+                direct_scores["flat"][g] = other.log_contrast
                 stats["constant_shift"] = max(
                     stats["constant_shift"], float(np.max(np.abs(m - off[:, None] - translated)))
                 )
@@ -188,9 +197,22 @@ class Geometry:
                 match("planar", translated, -off)
             else:
                 match("tapered", m, 0.0)
-        for k in ("screen", "constant_shift", "contrast", "amplitude_shift"):
+        for k in ("constant_shift", "amplitude_shift"):
             if not stats[k] < 1.0e-8:
                 raise ArithmeticError(f"Production screen discrepancy {k}: {stats[k]}")
+        stats["precision"] = {}
+        for name in fields:
+            if name == "flat" and self.mode != LOCAL_DIRECTION:
+                continue
+            record = discrepancy(raw[name], direct_scores[name], log_prior)
+            g, j = divmod(record["label"], N_SHAPE)
+            key, b, _, _, e, _ = self.group(g)
+            s = key[0]
+            first = self.translated[s][j] if name == "planar" else self.trends[s][j]
+            second = self.translated[s][j] if name == "flat" else first
+            stats["precision"][name] = resolve(
+                record, self.data.log_value, first, second, b, e, name == "flat"
+            )
         return {k: v.ravel() for k, v in fields.items()}, stats
 
     def simulate(self, labels, normals):
