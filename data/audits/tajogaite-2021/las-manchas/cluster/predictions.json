@@ -1,0 +1,2519 @@
+{
+  "protocol_sha256": "862ce05d0fdc9264a30b3975287ff9d4e88750bb0a7c8973c52d2aff8937b027",
+  "design_sha256": "ec4248563713f8859f76e6fa67f10067a3b98458e2bea8f9842826c36e9aa3e9",
+  "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+  "original_diagnostic_sha256": "c65473a7230007f4de221ddc820ecb935ed5b355a9014f7232533806252aacea",
+  "quantiles": [
+    0.025,
+    0.25,
+    0.5,
+    0.75,
+    0.975
+  ],
+  "aliases": {
+    "union-500m": "lm-500m"
+  },
+  "fits": {
+    "one-LM": {
+      "identity": {
+        "plan": "one-LM",
+        "design_sha256": "ec4248563713f8859f76e6fa67f10067a3b98458e2bea8f9842826c36e9aa3e9",
+        "protocol_sha256": "862ce05d0fdc9264a30b3975287ff9d4e88750bb0a7c8973c52d2aff8937b027",
+        "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+        "fit": {
+          "fit_sha256": "8a8cecf35cfec06baba2ceb60fc9f4d50d2214a2974dbc24b6c8d74705c48cfe",
+          "n": 282,
+          "minima_as_points": 20,
+          "mode": "local-direction",
+          "protocol": "wrapped-angular-local-direction-v6",
+          "min_training_radius_km": 0.3385,
+          "max_training_radius_km": 20.99984
+        },
+        "target_sha256": "373d825ab0a2a403fc87ea9af4a3594c24607739b882a77debb6e48c39c64a08"
+      },
+      "posterior_sha256": "b8ae24bef100febcc9de6e018999ac505168af2768ab2f1a2a588cf417c81f73",
+      "numerics": {
+        "screen_retained": 0.9999900447292601,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "directional_support": 0.9077847595545352,
+      "n_components": 3752,
+      "posterior_mass": {
+        "length_3km": 1.0
+      },
+      "predictions": {
+        "LM": {
+          "scope": "individual holdout",
+          "observed_cm": 100.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                8.112082541820092,
+                15.506491845425078,
+                21.76409402154593,
+                30.538394429099885,
+                58.138608803272035
+              ],
+              "mean_log_cm": 3.079767721658473,
+              "sd_log_cm": 0.5024983606353318,
+              "standardized_log_residual": 3.035636698199338,
+              "log_observed_over_median": 1.5249086373247676,
+              "cdf": 0.9988296771380241,
+              "log_density_per_log_cm": -4.858210453239189
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                45.06006893854174,
+                55.74536927362889,
+                62.330251555968594,
+                69.6928542921035,
+                86.21839011590704
+              ],
+              "mean_log_cm": 4.132445088605882,
+              "sd_log_cm": 0.16553535995393262,
+              "standardized_log_residual": 2.855734856370057,
+              "log_observed_over_median": 0.4727232993024044,
+              "cdf": 0.9978535937052395,
+              "log_density_per_log_cm": -3.1981256177635915
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                17.17793660178259,
+                40.00158411854403,
+                62.33014657779289,
+                97.12232291644219,
+                226.16475215722772
+              ],
+              "mean_log_cm": 4.132445088605882,
+              "sd_log_cm": 0.6575727757405093,
+              "standardized_log_residual": 0.7188939609762004,
+              "log_observed_over_median": 0.47272498352894754,
+              "cdf": 0.7638968467979694,
+              "log_density_per_log_cm": -0.7581426517358238
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.883529876556511,
+                10.855047442314945,
+                21.75666497212758,
+                43.60094529473403,
+                163.96165540300382
+              ],
+              "mean_log_cm": 3.079767721658473,
+              "sd_log_cm": 1.030778638913902,
+              "standardized_log_residual": 1.4798545553261426,
+              "log_observed_over_median": 1.5252500398950484,
+              "cdf": 0.9305695770859023,
+              "log_density_per_log_cm": -2.044116559093193
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.81312775693732e-13,
+              "max_abs_log_variance": 4.038436252074007e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 6.536993168992922e-13,
+              "max_abs_log_variance": 2.736699755701011e-14
+            }
+          }
+        },
+        "LP35": {
+          "scope": "training comparison",
+          "observed_cm": 182.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                8.696457358585006,
+                16.89026264701505,
+                23.89450427708418,
+                33.798620285871465,
+                65.45973901802732
+              ],
+              "mean_log_cm": 3.1733253887864326,
+              "sd_log_cm": 0.5148342621197814,
+              "standardized_log_residual": 3.9443398540128705,
+              "log_observed_over_median": 2.0303582011466106,
+              "cdf": 0.9999584139759802,
+              "log_density_per_log_cm": -8.00468932717624
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                49.78770091609925,
+                62.40122441802381,
+                70.25030743722772,
+                79.08636013356801,
+                99.1195998445521
+              ],
+              "mean_log_cm": 4.252060234613591,
+              "sd_log_cm": 0.17565591615041107,
+              "standardized_log_residual": 5.419381671426707,
+              "log_observed_over_median": 0.9519420025418723,
+              "cdf": 0.9999999701889393,
+              "log_density_per_log_cm": -13.86736206368208
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                19.261427641805504,
+                45.004698581116735,
+                70.2500169518363,
+                109.65662749153539,
+                256.21428658731224
+              ],
+              "mean_log_cm": 4.252060234613591,
+              "sd_log_cm": 0.6601931542197634,
+              "standardized_log_residual": 1.4419211201731466,
+              "log_observed_over_median": 0.9519461375556908,
+              "cdf": 0.9253377600498225,
+              "log_density_per_log_cm": -1.5432833596320235
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                3.129090661228151,
+                11.871208635942887,
+                23.88952010622085,
+                48.0704590558717,
+                182.2234951229794
+              ],
+              "mean_log_cm": 3.1733253887864326,
+              "sd_log_cm": 1.036848261537058,
+              "standardized_log_residual": 1.9585134813072973,
+              "log_observed_over_median": 2.030566813583329,
+              "cdf": 0.9749307310379045,
+              "log_density_per_log_cm": -2.8733680596954114
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.262457136723242e-13,
+              "max_abs_log_variance": 3.558264793923627e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 5.915268275202834e-13,
+              "max_abs_log_variance": 3.447242491461111e-14
+            }
+          }
+        },
+        "S004": {
+          "scope": "training comparison",
+          "observed_cm": 80.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                7.3456055954583235,
+                13.801143627309871,
+                19.206536421553082,
+                26.71814501248558,
+                49.932379487122994
+              ],
+              "mean_log_cm": 2.9545923885432646,
+              "sd_log_cm": 0.4892145788480305,
+              "standardized_log_residual": 2.9178080700126365,
+              "log_observed_over_median": 1.4267759749536681,
+              "cdf": 0.9983303877523787,
+              "log_density_per_log_cm": -4.497174860294265
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                38.23565907016656,
+                46.8414547422801,
+                52.106167940174046,
+                57.962625655781665,
+                71.00860846997463
+              ],
+              "mean_log_cm": 3.9532837214679843,
+              "sd_log_cm": 0.15791933798950042,
+              "standardized_log_residual": 2.7149487748891317,
+              "log_observed_over_median": 0.42874330635405666,
+              "cdf": 0.9966855112898376,
+              "log_density_per_log_cm": -2.7587083838986564
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                14.413155102567094,
+                33.48249697619586,
+                52.106187234337476,
+                81.08877920608397,
+                188.3734134340481
+              ],
+              "mean_log_cm": 3.9532837214679843,
+              "sd_log_cm": 0.6556969706434843,
+              "standardized_log_residual": 0.6538735611133593,
+              "log_observed_over_median": 0.42874293606852953,
+              "cdf": 0.7434033724686457,
+              "log_density_per_log_cm": -0.710657376561513
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.576296730261921,
+                9.61913039720153,
+                19.197450431387757,
+                38.307234640627065,
+                142.84525818606846
+              ],
+              "mean_log_cm": 2.9545923885432646,
+              "sd_log_cm": 1.024368539226706,
+              "standardized_log_residual": 1.3934772413141314,
+              "log_observed_over_median": 1.42724915448941,
+              "cdf": 0.9182857164870123,
+              "log_density_per_log_cm": -1.913577195251209
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 7.025491299827991e-13,
+              "max_abs_log_variance": 2.964295475749168e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 8.313350008393172e-13,
+              "max_abs_log_variance": 4.013456234019941e-14
+            }
+          }
+        },
+        "S415": {
+          "scope": "training comparison",
+          "observed_cm": 58.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                7.4890429322877194,
+                14.087790061894008,
+                19.614294652237874,
+                27.294679021448584,
+                51.045561269834465
+              ],
+              "mean_log_cm": 2.9755062242202426,
+              "sd_log_cm": 0.4898769918896446,
+              "standardized_log_residual": 2.2147126815267577,
+              "log_observed_over_median": 1.084184391142076,
+              "cdf": 0.9869046530406262,
+              "log_density_per_log_cm": -2.666350383603718
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                39.00037173610589,
+                47.8151812127515,
+                53.21082609166023,
+                59.215312061461326,
+                72.59885822370167
+              ],
+              "mean_log_cm": 3.9742614338833206,
+              "sd_log_cm": 0.15851768093931357,
+              "standardized_log_residual": 0.5436716973931252,
+              "log_observed_over_median": 0.08618113693818419,
+              "cdf": 0.7066657448405192,
+              "log_density_per_log_cm": 0.7751655543038534
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                14.714537730965574,
+                34.188973894284466,
+                53.21080405542986,
+                82.81586955582488,
+                192.42120705854396
+              ],
+              "mean_log_cm": 3.9742614338833206,
+              "sd_log_cm": 0.655841333837978,
+              "standardized_log_residual": 0.1314061377601265,
+              "log_observed_over_median": 0.08618155106885173,
+              "cdf": 0.5522729681914522,
+              "log_density_per_log_cm": -0.5057359135880652
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.628968191874257,
+                9.820468554956614,
+                19.60352067666549,
+                39.125342500855744,
+                145.94813707957255
+              ],
+              "mean_log_cm": 2.9755062242202426,
+              "sd_log_cm": 1.0246850575581,
+              "standardized_log_residual": 1.0588002414240927,
+              "log_observed_over_median": 1.0847338340803465,
+              "cdf": 0.8551564564246864,
+              "log_density_per_log_cm": -1.5034371470841617
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 6.563638521583925e-13,
+              "max_abs_log_variance": 2.7033930649622562e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 8.757439218243235e-13,
+              "max_abs_log_variance": 3.658184866139891e-14
+            }
+          }
+        },
+        "LP34": {
+          "scope": "training comparison",
+          "observed_cm": 64.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                7.107132346003115,
+                13.278957320616259,
+                18.427864191928126,
+                25.559994411706416,
+                47.46611269456761
+              ],
+              "mean_log_cm": 2.9130899622471134,
+              "sd_log_cm": 0.4847796133127657,
+              "standardized_log_residual": 2.5698133479652094,
+              "log_observed_over_median": 1.2450192059719303,
+              "cdf": 0.9951287125594528,
+              "log_density_per_log_cm": -3.5207860383699146
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                35.79521915452706,
+                43.79283201431271,
+                48.680565075182386,
+                54.113848945369966,
+                66.20460199279952
+              ],
+              "mean_log_cm": 3.885280470232455,
+              "sd_log_cm": 0.1568741971987415,
+              "standardized_log_residual": 1.7440893277088363,
+              "log_observed_over_median": 0.2736032073540935,
+              "cdf": 0.9594275675680549,
+              "log_density_per_log_cm": -0.5875519378914387
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                13.472221928250239,
+                31.286566347512185,
+                48.6805923442692,
+                75.74497367693881,
+                175.90273555522805
+              ],
+              "mean_log_cm": 3.885280470232455,
+              "sd_log_cm": 0.6554460418270521,
+              "standardized_log_residual": 0.4174296519734115,
+              "log_observed_over_median": 0.2736026471905224,
+              "cdf": 0.6618179309674511,
+              "log_density_per_log_cm": -0.5836230554061297
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.4816896316179626,
+                9.24122916439682,
+                18.41740509440402,
+                36.69846551008343,
+                136.4629560152445
+              ],
+              "mean_log_cm": 2.9130899622471134,
+              "sd_log_cm": 1.0222579290392786,
+              "standardized_log_residual": 1.2186680931722962,
+              "log_observed_over_median": 1.2455869368099792,
+              "cdf": 0.8885276241080785,
+              "log_density_per_log_cm": -1.683087980673708
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 7.180922523275513e-13,
+              "max_abs_log_variance": 3.963496197911809e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 6.612488334667432e-13,
+              "max_abs_log_variance": 3.802513859341161e-14
+            }
+          }
+        },
+        "S268": {
+          "scope": "training comparison",
+          "observed_cm": 140.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                9.395931267050269,
+                18.381156386529277,
+                26.07847799054334,
+                36.97656509394108,
+                71.92821507688686
+              ],
+              "mean_log_cm": 3.2603275654635766,
+              "sd_log_cm": 0.5190295973557748,
+              "standardized_log_residual": 3.239342930945132,
+              "log_observed_over_median": 1.680532046512127,
+              "cdf": 0.9993991075065652,
+              "log_density_per_log_cm": -5.514201763379061
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                53.50329096780139,
+                67.00571320579012,
+                75.40085080627478,
+                84.84600782685533,
+                106.24135806042776
+              ],
+              "mean_log_cm": 4.322795091042232,
+              "sd_log_cm": 0.17499463002640908,
+              "standardized_log_residual": 3.5363789818789275,
+              "log_observed_over_median": 0.6188238637562078,
+              "cdf": 0.9997981954218541,
+              "log_density_per_log_cm": -5.432904891394009
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                20.680263510320298,
+                48.30914994772975,
+                75.39920612188665,
+                117.680226847656,
+                274.89823757190044
+              ],
+              "mean_log_cm": 4.322795091042232,
+              "sd_log_cm": 0.6600175153267372,
+              "standardized_log_residual": 0.9376225890925273,
+              "log_observed_over_median": 0.6188456765382675,
+              "cdf": 0.8257807400768585,
+              "log_density_per_log_cm": -0.943012751594579
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                3.39845726771425,
+                12.933107568294409,
+                26.063859509691575,
+                52.515804094051255,
+                199.54708171109834
+              ],
+              "mean_log_cm": 3.2603275654635766,
+              "sd_log_cm": 1.038937785880992,
+              "standardized_log_residual": 1.6183017693595736,
+              "log_observed_over_median": 1.6810927609693453,
+              "cdf": 0.9472419944064028,
+              "log_density_per_log_cm": -2.2667312977244336
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.382361223382759e-13,
+              "max_abs_log_variance": 3.097522238704187e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 6.874500968478969e-13,
+              "max_abs_log_variance": 3.802513859341161e-14
+            }
+          }
+        }
+      }
+    },
+    "one-LP35": {
+      "identity": {
+        "plan": "one-LP35",
+        "design_sha256": "ec4248563713f8859f76e6fa67f10067a3b98458e2bea8f9842826c36e9aa3e9",
+        "protocol_sha256": "862ce05d0fdc9264a30b3975287ff9d4e88750bb0a7c8973c52d2aff8937b027",
+        "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+        "fit": {
+          "fit_sha256": "8b787af3205bf37cf52c15968d8fa7e9ceb0dd81c092362ed835d2ac86da6a23",
+          "n": 281,
+          "minima_as_points": 20,
+          "mode": "local-direction",
+          "protocol": "wrapped-angular-local-direction-v6",
+          "min_training_radius_km": 0.3385,
+          "max_training_radius_km": 20.99984
+        },
+        "target_sha256": "373d825ab0a2a403fc87ea9af4a3594c24607739b882a77debb6e48c39c64a08"
+      },
+      "posterior_sha256": "0e62118f5602c02229be4df5440ba690d9741f78561106773df1175a3740241e",
+      "numerics": {
+        "screen_retained": 0.9999900447464851,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "directional_support": 0.9075952178625029,
+      "n_components": 3755,
+      "posterior_mass": {
+        "length_3km": 1.0000000000000002
+      },
+      "predictions": {
+        "LP35": {
+          "scope": "individual holdout",
+          "observed_cm": 182.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                8.493275329448052,
+                16.521633392082798,
+                23.390658669660343,
+                33.11075214953077,
+                64.20206136591115
+              ],
+              "mean_log_cm": 3.1519758400391273,
+              "sd_log_cm": 0.515929558146888,
+              "standardized_log_residual": 3.9773469355160365,
+              "log_observed_over_median": 2.051669946566798,
+              "cdf": 0.9999639310381104,
+              "log_density_per_log_cm": -8.140919358325878
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                45.39155403439692,
+                57.41366587341667,
+                64.94598109863986,
+                73.46611183770584,
+                92.92031784546577
+              ],
+              "mean_log_cm": 4.173550221739079,
+              "sd_log_cm": 0.18276240279782768,
+              "standardized_log_residual": 5.6382300164745045,
+              "log_observed_over_median": 1.0304508227239086,
+              "cdf": 0.9999999914457911,
+              "log_density_per_log_cm": -15.118063358550067
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                17.739944004379915,
+                41.55250126019644,
+                64.94564254510567,
+                101.50856647222106,
+                237.76414165256932
+              ],
+              "mean_log_cm": 4.173550221739079,
+              "sd_log_cm": 0.6621193969945568,
+              "standardized_log_residual": 1.5563000721849978,
+              "log_observed_over_median": 1.0304560355855958,
+              "cdf": 0.9401817333925312,
+              "log_density_per_log_cm": -1.7176635703394503
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                3.0596006105332054,
+                11.616279955013693,
+                23.38523167908085,
+                47.07271291421257,
+                178.5572017295749
+              ],
+              "mean_log_cm": 3.1519758400391273,
+              "sd_log_cm": 1.0373925529757977,
+              "standardized_log_residual": 1.9780659126107507,
+              "log_observed_over_median": 2.051901988781853,
+              "cdf": 0.9760569261074998,
+              "log_density_per_log_cm": -2.912415577362518
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 8.149037000748649e-13,
+              "max_abs_log_variance": 4.50195436485501e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 8.402167850363185e-13,
+              "max_abs_log_variance": 4.013456234019941e-14
+            }
+          }
+        }
+      }
+    },
+    "one-S004": {
+      "identity": {
+        "plan": "one-S004",
+        "design_sha256": "ec4248563713f8859f76e6fa67f10067a3b98458e2bea8f9842826c36e9aa3e9",
+        "protocol_sha256": "862ce05d0fdc9264a30b3975287ff9d4e88750bb0a7c8973c52d2aff8937b027",
+        "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+        "fit": {
+          "fit_sha256": "9bb88fac9c8f192f00b7698a824373764cf5033529aeb9d1f0a22195a757a309",
+          "n": 281,
+          "minima_as_points": 20,
+          "mode": "local-direction",
+          "protocol": "wrapped-angular-local-direction-v6",
+          "min_training_radius_km": 0.3385,
+          "max_training_radius_km": 20.99984
+        },
+        "target_sha256": "373d825ab0a2a403fc87ea9af4a3594c24607739b882a77debb6e48c39c64a08"
+      },
+      "posterior_sha256": "1e684ac34df9e9b59a2110b8ad9cdf7b432c3608be7d805dfefb72af1b078d98",
+      "numerics": {
+        "screen_retained": 0.9999900666311422,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "directional_support": 0.9075102406262099,
+      "n_components": 3753,
+      "posterior_mass": {
+        "length_3km": 1.0
+      },
+      "predictions": {
+        "S004": {
+          "scope": "individual holdout",
+          "observed_cm": 80.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                7.303310435450184,
+                13.72584323247378,
+                19.105511583686752,
+                26.58381237449265,
+                49.70115879365964
+              ],
+              "mean_log_cm": 2.949342787758787,
+              "sd_log_cm": 0.4895127466218761,
+              "standardized_log_residual": 2.926754934987975,
+              "log_observed_over_median": 1.4320497766571214,
+              "cdf": 0.9983793477033928,
+              "log_density_per_log_cm": -4.524573881554065
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                36.80523446772368,
+                45.38555822756559,
+                50.66055016793774,
+                56.548655816424606,
+                69.73191663644168
+              ],
+              "mean_log_cm": 3.9251479199813843,
+              "sd_log_cm": 0.16301776827130612,
+              "standardized_log_residual": 2.802631391273409,
+              "log_observed_over_median": 0.4568791301526547,
+              "cdf": 0.9974654552351108,
+              "log_density_per_log_cm": -3.0323743927366547
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                13.979085870235505,
+                32.52621027247562,
+                50.66056991603163,
+                78.9053929923566,
+                183.59525607036983
+              ],
+              "mean_log_cm": 3.9251479199813843,
+              "sd_log_cm": 0.6569435232743812,
+              "standardized_log_residual": 0.6954611751331253,
+              "log_observed_over_median": 0.45687874034066134,
+              "cdf": 0.7566168397688622,
+              "log_density_per_log_cm": -0.7406144985228753
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.5621159632411485,
+                9.56782063139861,
+                19.096878736996324,
+                38.11031988145535,
+                142.13794502776528
+              ],
+              "mean_log_cm": 2.949342787758787,
+              "sd_log_cm": 1.0245109707100717,
+              "standardized_log_residual": 1.3984075211240778,
+              "log_observed_over_median": 1.4325017298864826,
+              "cdf": 0.9190277422281042,
+              "log_density_per_log_cm": -1.9206005269842912
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 6.958877918350481e-13,
+              "max_abs_log_variance": 2.6617597015388128e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 5.497824417943775e-13,
+              "max_abs_log_variance": 2.5923707624997405e-14
+            }
+          }
+        }
+      }
+    },
+    "one-S415": {
+      "identity": {
+        "plan": "one-S415",
+        "design_sha256": "ec4248563713f8859f76e6fa67f10067a3b98458e2bea8f9842826c36e9aa3e9",
+        "protocol_sha256": "862ce05d0fdc9264a30b3975287ff9d4e88750bb0a7c8973c52d2aff8937b027",
+        "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+        "fit": {
+          "fit_sha256": "31d4cbea5fb9f0ba42d74c1103e3d6d38a63e3b0d29b0a4d3801d3d2de9f83e5",
+          "n": 281,
+          "minima_as_points": 20,
+          "mode": "local-direction",
+          "protocol": "wrapped-angular-local-direction-v6",
+          "min_training_radius_km": 0.3385,
+          "max_training_radius_km": 20.99984
+        },
+        "target_sha256": "373d825ab0a2a403fc87ea9af4a3594c24607739b882a77debb6e48c39c64a08"
+      },
+      "posterior_sha256": "6ed90677f657fc4ad1e52ba4f8b2d27a1810e44fc2dbfd5d1736e496131fdec2",
+      "numerics": {
+        "screen_retained": 0.9999900274041917,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "directional_support": 0.9075166045376686,
+      "n_components": 3752,
+      "posterior_mass": {
+        "length_3km": 0.9999999999999999
+      },
+      "predictions": {
+        "S415": {
+          "scope": "individual holdout",
+          "observed_cm": 58.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                7.4792851352930025,
+                14.07134433114938,
+                19.592888780552293,
+                27.26705652455885,
+                51.0004959629367
+              ],
+              "mean_log_cm": 2.9744151487929305,
+              "sd_log_cm": 0.48998676731736973,
+              "standardized_log_residual": 2.216443247435816,
+              "log_observed_over_median": 1.0852763274628359,
+              "cdf": 0.9869644743858286,
+              "log_density_per_log_cm": -2.670458389208007
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                38.38840346738876,
+                47.37805613911791,
+                52.90815194977358,
+                59.083708315543184,
+                72.91946055334071
+              ],
+              "mean_log_cm": 3.968556922100466,
+              "sd_log_cm": 0.16367647283462225,
+              "standardized_log_residual": 0.5613884931329995,
+              "log_observed_over_median": 0.09188558242458944,
+              "cdf": 0.7127330571117926,
+              "log_density_per_log_cm": 0.7333514735000426
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                14.594579810169387,
+                33.965483232123646,
+                52.90812683189412,
+                82.41513262308757,
+                191.80197365544853
+              ],
+              "mean_log_cm": 3.968556922100466,
+              "sd_log_cm": 0.6571072878606529,
+              "standardized_log_residual": 0.13983422516147534,
+              "log_observed_over_median": 0.09188605716968068,
+              "cdf": 0.5556044961460048,
+              "log_density_per_log_cm": -0.5088073413834833
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.625829723059775,
+                9.809410973115003,
+                19.58214899613653,
+                39.08408035439314,
+                145.8038003762604
+              ],
+              "mean_log_cm": 2.9744151487929305,
+              "sd_log_cm": 1.0247375430548673,
+              "standardized_log_residual": 1.0598107477509875,
+              "log_observed_over_median": 1.0858246248120835,
+              "cdf": 0.8553864969431094,
+              "log_density_per_log_cm": -1.5045577709463558
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.684341886080801e-13,
+              "max_abs_log_variance": 3.727573805178963e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 7.420730696594546e-13,
+              "max_abs_log_variance": 3.658184866139891e-14
+            }
+          }
+        }
+      }
+    },
+    "one-LP34": {
+      "identity": {
+        "plan": "one-LP34",
+        "design_sha256": "ec4248563713f8859f76e6fa67f10067a3b98458e2bea8f9842826c36e9aa3e9",
+        "protocol_sha256": "862ce05d0fdc9264a30b3975287ff9d4e88750bb0a7c8973c52d2aff8937b027",
+        "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+        "fit": {
+          "fit_sha256": "8890de8644b19180df1b2ac8beee5ab36bada723345742873662a374ff2db070",
+          "n": 281,
+          "minima_as_points": 20,
+          "mode": "local-direction",
+          "protocol": "wrapped-angular-local-direction-v6",
+          "min_training_radius_km": 0.3385,
+          "max_training_radius_km": 20.99984
+        },
+        "target_sha256": "373d825ab0a2a403fc87ea9af4a3594c24607739b882a77debb6e48c39c64a08"
+      },
+      "posterior_sha256": "154e821be2756548dc03d224079543508c7620f6880ce12c11d93010371f093b",
+      "numerics": {
+        "screen_retained": 0.9999900920523277,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "directional_support": 0.9074948878736788,
+      "n_components": 3753,
+      "posterior_mass": {
+        "length_3km": 1.0000000000000002
+      },
+      "predictions": {
+        "LP34": {
+          "scope": "individual holdout",
+          "observed_cm": 64.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                7.083585273748952,
+                13.237375270518282,
+                18.37244105818282,
+                25.48690622037166,
+                47.342302961410624
+              ],
+              "mean_log_cm": 2.9100945727935463,
+              "sd_log_cm": 0.48496639745061393,
+              "standardized_log_residual": 2.575000076563643,
+              "log_observed_over_median": 1.2480313100983538,
+              "cdf": 0.9952032236813529,
+              "log_density_per_log_cm": -3.534709390836573
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                34.82448168078515,
+                42.87962215018281,
+                47.82627708640255,
+                53.34361724922353,
+                65.68265376015701
+              ],
+              "mean_log_cm": 3.8675758778297804,
+              "sd_log_cm": 0.1618688255313064,
+              "standardized_log_residual": 1.7996498372909397,
+              "log_observed_over_median": 0.2913078650672989,
+              "cdf": 0.9640413001381359,
+              "log_density_per_log_cm": -0.7173386542564364
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                13.204362837122133,
+                30.7123805399593,
+                47.82630671168905,
+                74.47666566134237,
+                173.2273148385492
+              ],
+              "mean_log_cm": 3.8675758778297804,
+              "sd_log_cm": 0.6566593612207814,
+              "standardized_log_residual": 0.4436199690937598,
+              "log_observed_over_median": 0.2913072456321446,
+              "cdf": 0.671341335148598,
+              "log_density_per_log_cm": -0.5967480753593914
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.4738539516761504,
+                9.213020444571187,
+                18.36228161723079,
+                36.59088818641566,
+                136.07906394084193
+              ],
+              "mean_log_cm": 2.9100945727935463,
+              "sd_log_cm": 1.022346519853336,
+              "standardized_log_residual": 1.2214924062589603,
+              "log_observed_over_median": 1.2485844347973378,
+              "cdf": 0.8890627151160081,
+              "log_density_per_log_cm": -1.6866224029678678
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 7.398526236102043e-13,
+              "max_abs_log_variance": 2.6978419498391304e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 7.651657085716579e-13,
+              "max_abs_log_variance": 2.3814283878209608e-14
+            }
+          }
+        }
+      }
+    },
+    "one-S268": {
+      "identity": {
+        "plan": "one-S268",
+        "design_sha256": "ec4248563713f8859f76e6fa67f10067a3b98458e2bea8f9842826c36e9aa3e9",
+        "protocol_sha256": "862ce05d0fdc9264a30b3975287ff9d4e88750bb0a7c8973c52d2aff8937b027",
+        "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+        "fit": {
+          "fit_sha256": "253bfcae78318283421f7f5b653a5be7f6e4835463284706799a9b020437ae8c",
+          "n": 281,
+          "minima_as_points": 20,
+          "mode": "local-direction",
+          "protocol": "wrapped-angular-local-direction-v6",
+          "min_training_radius_km": 0.3385,
+          "max_training_radius_km": 20.99984
+        },
+        "target_sha256": "373d825ab0a2a403fc87ea9af4a3594c24607739b882a77debb6e48c39c64a08"
+      },
+      "posterior_sha256": "0cdd911760ea5e4b2f88622764eff3367e60e6d5b236ef1213807ec8444743b3",
+      "numerics": {
+        "screen_retained": 0.9999900527839731,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "directional_support": 0.9076237216184955,
+      "n_components": 3754,
+      "posterior_mass": {
+        "length_3km": 0.9999999999999998
+      },
+      "predictions": {
+        "S268": {
+          "scope": "individual holdout",
+          "observed_cm": 140.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                9.249961060997514,
+                18.121390661701035,
+                25.72670919762043,
+                36.49929621514835,
+                71.06193563334435
+              ],
+              "mean_log_cm": 3.246671500718793,
+              "sd_log_cm": 0.5199402465341973,
+              "standardized_log_residual": 3.259934065863912,
+              "log_observed_over_median": 1.6941127019837503,
+              "cdf": 0.9994427235053288,
+              "log_density_per_log_cm": -5.585410228146675
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                50.163711570871,
+                63.39577896680111,
+                71.67835267782797,
+                81.04089220208401,
+                102.39744191817155
+              ],
+              "mean_log_cm": 4.272159665190149,
+              "sd_log_cm": 0.18203519932588993,
+              "standardized_log_residual": 3.6777653986612147,
+              "log_observed_over_median": 0.6694536358218333,
+              "cdf": 0.9998831443751124,
+              "log_density_per_log_cm": -5.983762961747466
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                19.586016335483528,
+                45.865046653749786,
+                71.67642366176159,
+                112.01339057575014,
+                262.300532143024
+              ],
+              "mean_log_cm": 4.272159665190149,
+              "sd_log_cm": 0.6619190387000637,
+              "standardized_log_residual": 1.0114269544715708,
+              "log_observed_over_median": 0.6694805482989166,
+              "cdf": 0.8440939779921316,
+              "log_density_per_log_cm": -1.017812172006603
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                3.349181997355215,
+                12.75392340400684,
+                25.710860962139012,
+                51.81995085754948,
+                197.005240672288
+              ],
+              "mean_log_cm": 3.246671500718793,
+              "sd_log_cm": 1.0393930247822725,
+              "standardized_log_residual": 1.6307314764264131,
+              "log_observed_over_median": 1.6947289144499957,
+              "cdf": 0.9485704856668981,
+              "log_density_per_log_cm": -2.287368211713803
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 6.119549311733863e-13,
+              "max_abs_log_variance": 3.8691272408186705e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 6.412648190234904e-13,
+              "max_abs_log_variance": 2.9476421303797906e-14
+            }
+          }
+        }
+      }
+    },
+    "lm-500m": {
+      "identity": {
+        "plan": "lm-500m",
+        "design_sha256": "ec4248563713f8859f76e6fa67f10067a3b98458e2bea8f9842826c36e9aa3e9",
+        "protocol_sha256": "862ce05d0fdc9264a30b3975287ff9d4e88750bb0a7c8973c52d2aff8937b027",
+        "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+        "fit": {
+          "fit_sha256": "5dff74807ddd7b5e023f4e55188deda6728f107c02efe1a4839ddfa3091e62ec",
+          "n": 273,
+          "minima_as_points": 16,
+          "mode": "local-direction",
+          "protocol": "wrapped-angular-local-direction-v6",
+          "min_training_radius_km": 0.3385,
+          "max_training_radius_km": 20.99984
+        },
+        "target_sha256": "373d825ab0a2a403fc87ea9af4a3594c24607739b882a77debb6e48c39c64a08"
+      },
+      "posterior_sha256": "342cb7d50b4512cb5f973659f6fded8357ecece66c547ad661f050bbdd10c46c",
+      "numerics": {
+        "screen_retained": 0.9999900466295599,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "directional_support": 0.905282140575979,
+      "n_components": 3760,
+      "posterior_mass": {
+        "length_3km": 1.0
+      },
+      "predictions": {
+        "LM": {
+          "scope": "group holdout",
+          "observed_cm": 100.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                7.673478572894916,
+                14.749463593578366,
+                20.76179151320677,
+                29.216459651147378,
+                55.859930198583086
+              ],
+              "mean_log_cm": 3.032505820863525,
+              "sd_log_cm": 0.5065806005069119,
+              "standardized_log_residual": 3.104470174244481,
+              "log_observed_over_median": 1.5720558350164806,
+              "cdf": 0.9990889797643515,
+              "log_density_per_log_cm": -5.092251305669885
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                33.20221521609104,
+                44.84934732056572,
+                52.51354657529164,
+                61.48704727488665,
+                83.05215538414699
+              ],
+              "mean_log_cm": 3.961063750502915,
+              "sd_log_cm": 0.23389474587031256,
+              "standardized_log_residual": 2.75383028844228,
+              "log_observed_over_median": 0.6440990196689751,
+              "cdf": 0.9970565138812694,
+              "log_density_per_log_cm": -3.258212887774638
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                13.903946850879567,
+                33.239831420441625,
+                52.513203417821835,
+                82.96174210537329,
+                198.33345849918373
+              ],
+              "mean_log_cm": 3.961063750502915,
+              "sd_log_cm": 0.6780167786609252,
+              "standardized_log_residual": 0.9499859822898172,
+              "log_observed_over_median": 0.6441055543369494,
+              "cdf": 0.8289402955566655,
+              "log_density_per_log_cm": -0.9815894313342541
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.739358617927155,
+                10.340161924272898,
+                20.75324459250987,
+                41.645781764903276,
+                156.98358034481896
+              ],
+              "mean_log_cm": 3.032505820863525,
+              "sd_log_cm": 1.0327748567862909,
+              "standardized_log_residual": 1.5227562472020884,
+              "log_observed_over_median": 1.572467585631168,
+              "cdf": 0.9361226096725846,
+              "log_density_per_log_cm": -2.110398967575769
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 6.3815619455454e-13,
+              "max_abs_log_variance": 4.621303340002214e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 6.94999613415348e-13,
+              "max_abs_log_variance": 4.8683279629813114e-14
+            }
+          }
+        },
+        "LP35": {
+          "scope": "group holdout",
+          "observed_cm": 182.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                8.214019788981046,
+                16.045456846294936,
+                22.76472585672726,
+                32.29146344518785,
+                62.81486582956618
+              ],
+              "mean_log_cm": 3.124743983853504,
+              "sd_log_cm": 0.5189337786945996,
+              "standardized_log_residual": 4.006797762238116,
+              "log_observed_over_median": 2.0787944606763187,
+              "cdf": 0.9999688097242448,
+              "log_density_per_log_cm": -8.281380070591343
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                36.818655146357024,
+                49.95659056052994,
+                58.63000604901832,
+                68.8084533341061,
+                93.35279793532916
+              ],
+              "mean_log_cm": 4.071233237708894,
+              "sd_log_cm": 0.23734587752897537,
+              "standardized_log_residual": 4.772669578933856,
+              "log_observed_over_median": 1.132760072927927,
+              "cdf": 0.9999990951420424,
+              "log_density_per_log_cm": -10.873956060188135
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                15.486854078094877,
+                37.08121849887178,
+                58.629317458503344,
+                92.69899698339366,
+                221.95300339964888
+              ],
+              "mean_log_cm": 4.071233237708894,
+              "sd_log_cm": 0.6792150363323823,
+              "standardized_log_residual": 1.6677685103743265,
+              "log_observed_over_median": 1.1327718176744321,
+              "cdf": 0.9523195820356913,
+              "log_density_per_log_cm": -1.9228463340941326
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.9683939806886666,
+                11.29297536640516,
+                22.75780166826591,
+                45.85553086834637,
+                174.25244875250428
+              ],
+              "mean_log_cm": 3.124743983853504,
+              "sd_log_cm": 1.0388899203814885,
+              "standardized_log_residual": 2.0014273528226836,
+              "log_observed_over_median": 2.079098669993824,
+              "cdf": 0.9773497401153908,
+              "log_density_per_log_cm": -2.9604150986640496
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 6.110667527536862e-13,
+              "max_abs_log_variance": 2.403632848313464e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 1.0098588631990424e-12,
+              "max_abs_log_variance": 3.447242491461111e-14
+            }
+          }
+        },
+        "S004": {
+          "scope": "group holdout",
+          "observed_cm": 80.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                6.963631118382661,
+                13.15204331877879,
+                18.357073349109182,
+                25.613324847589332,
+                48.06738651428581
+              ],
+              "mean_log_cm": 2.90929255651294,
+              "sd_log_cm": 0.49328049486014497,
+              "standardized_log_residual": 2.9855915518785943,
+              "log_observed_over_median": 1.4720116658309386,
+              "cdf": 0.9986942739912725,
+              "log_density_per_log_cm": -4.723768676651269
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                28.928349701824505,
+                38.64478352215048,
+                44.98627600899543,
+                52.36833469306498,
+                69.95724580843132
+              ],
+              "mean_log_cm": 3.8063563471338777,
+              "sd_log_cm": 0.225274892777431,
+              "standardized_log_residual": 2.5554125470553837,
+              "log_observed_over_median": 0.5756691689965598,
+              "cdf": 0.9946971529548666,
+              "log_density_per_log_cm": -2.693608605099027
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                11.97954484261839,
+                28.531650428087403,
+                44.986231259319084,
+                70.93037887542557,
+                168.9345551092898
+              ],
+              "mean_log_cm": 3.8063563471338777,
+              "sd_log_cm": 0.6750916806744718,
+              "standardized_log_residual": 0.8527290500230454,
+              "log_observed_over_median": 0.5756701637376804,
+              "cdf": 0.8030952053591764,
+              "log_density_per_log_cm": -0.8896048321261203
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.4525958353189643,
+                9.181051780119052,
+                18.347888754553715,
+                36.66028669720765,
+                137.02318639052012
+              ],
+              "mean_log_cm": 2.90929255651294,
+              "sd_log_cm": 1.0263165430847685,
+              "standardized_log_residual": 1.4349706122191006,
+              "log_observed_over_median": 1.4725121210403036,
+              "cdf": 0.9243808482792317,
+              "log_density_per_log_cm": -1.974064833770158
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 6.541434061091422e-13,
+              "max_abs_log_variance": 3.422262473407045e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 9.103828801926284e-13,
+              "max_abs_log_variance": 3.447242491461111e-14
+            }
+          }
+        },
+        "S415": {
+          "scope": "group holdout",
+          "observed_cm": 58.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                7.0986140461846,
+                13.423517553509928,
+                18.743668503324066,
+                26.159368212083134,
+                49.11801939591115
+              ],
+              "mean_log_cm": 2.9300028382730514,
+              "sd_log_cm": 0.49386364382668996,
+              "standardized_log_residual": 2.2889722424476937,
+              "log_observed_over_median": 1.1295869949793853,
+              "cdf": 0.9893188772392969,
+              "log_density_per_log_cm": -2.8462906851994676
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                29.468984024012105,
+                39.36220130171096,
+                45.81832628872391,
+                53.33319514124823,
+                71.23624016410005
+              ],
+              "mean_log_cm": 3.824680462099841,
+              "sd_log_cm": 0.22517312185559915,
+              "standardized_log_residual": 1.0470279334572175,
+              "log_observed_over_median": 0.23575886215148145,
+              "cdf": 0.8524576130815743,
+              "log_density_per_log_cm": 0.02384306353525023
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                12.201885025190261,
+                29.059957211675087,
+                45.818176127205874,
+                72.24045331273825,
+                172.04707828753018
+              ],
+              "mean_log_cm": 3.824680462099841,
+              "sd_log_cm": 0.6750577270176208,
+              "standardized_log_residual": 0.3492479813366008,
+              "log_observed_over_median": 0.23576213948123703,
+              "cdf": 0.6365482326759163,
+              "log_density_per_log_cm": -0.5869678937869276
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.502358582167203,
+                9.371584132554425,
+                18.73229568797176,
+                37.434764161873474,
+                139.95890639660007
+              ],
+              "mean_log_cm": 2.9300028382730514,
+              "sd_log_cm": 1.0265969504600019,
+              "standardized_log_residual": 1.1011528640980623,
+              "log_observed_over_median": 1.130193934170776,
+              "cdf": 0.8645878560832305,
+              "log_density_per_log_cm": -1.5509274643665858
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 7.083222897108499e-13,
+              "max_abs_log_variance": 4.04121180963557e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 8.215650382226158e-13,
+              "max_abs_log_variance": 2.9476421303797906e-14
+            }
+          }
+        },
+        "LP34": {
+          "scope": "group holdout",
+          "observed_cm": 64.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                6.743456504303499,
+                12.663977453722726,
+                17.62595258615116,
+                24.521226009800092,
+                45.7205283338768
+              ],
+              "mean_log_cm": 2.8685353885461917,
+              "sd_log_cm": 0.48879246768277973,
+              "standardized_log_residual": 2.6398682060929373,
+              "log_observed_over_median": 1.2895106886806489,
+              "cdf": 0.9961074007797766,
+              "log_density_per_log_cm": -3.7230948751704345
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                27.553253724461584,
+                36.591441416492906,
+                42.46446927672178,
+                49.28012105873084,
+                65.44516091737593
+              ],
+              "mean_log_cm": 3.7486674168534755,
+              "sd_log_cm": 0.22069060243824937,
+              "standardized_log_residual": 1.858781760410378,
+              "log_observed_over_median": 0.4102153741047321,
+              "cdf": 0.9684711368079292,
+              "log_density_per_log_cm": -1.135486388918154
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                11.341664087772974,
+                26.95981653788719,
+                42.464458168201354,
+                66.8858467320866,
+                158.99164064903186
+              ],
+              "mean_log_cm": 3.7486674168534755,
+              "sd_log_cm": 0.6735757878699008,
+              "standardized_log_residual": 0.6090118942716926,
+              "log_observed_over_median": 0.41021563570041586,
+              "cdf": 0.7287417186289021,
+              "log_density_per_log_cm": -0.7092314327756952
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.364474327186319,
+                8.827150337181498,
+                17.61549852690666,
+                35.14604479204668,
+                130.9880299189471
+              ],
+              "mean_log_cm": 2.8685353885461917,
+              "sd_log_cm": 1.0241670159028855,
+              "standardized_log_residual": 1.2598996792295,
+              "log_observed_over_median": 1.2901039706949224,
+              "cdf": 0.8961628559381677,
+              "log_density_per_log_cm": -1.7359387137457105
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.444533712761768e-13,
+              "max_abs_log_variance": 3.164135620181696e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 8.322231792590173e-13,
+              "max_abs_log_variance": 3.091971123581061e-14
+            }
+          }
+        },
+        "S268": {
+          "scope": "group holdout",
+          "observed_cm": 140.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                8.871831042925162,
+                17.45673559141537,
+                24.832931978792317,
+                35.29635212599121,
+                68.90961385568355
+              ],
+              "mean_log_cm": 3.2111008269378924,
+              "sd_log_cm": 0.5227626023684577,
+              "standardized_log_residual": 3.3103775745069024,
+              "log_observed_over_median": 1.7294717479503312,
+              "cdf": 0.9995395428480727,
+              "log_density_per_log_cm": -5.766122247254046
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                40.51581423258173,
+                54.28701928187214,
+                63.29090593629063,
+                73.7851655357604,
+                98.83467280929663
+              ],
+              "mean_log_cm": 4.147697107366506,
+              "sd_log_cm": 0.2274909856073213,
+              "standardized_log_residual": 3.4900078045872536,
+              "log_observed_over_median": 0.7939007698734901,
+              "cdf": 0.9997601875015737,
+              "log_density_per_log_cm": -5.533878248844557
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                16.828459807510466,
+                40.11926474739873,
+                63.288406676569984,
+                99.83742278741457,
+                238.00554918678148
+              ],
+              "mean_log_cm": 4.147697107366506,
+              "sd_log_cm": 0.6758344091066912,
+              "standardized_log_residual": 1.1747630847802262,
+              "log_observed_over_median": 0.7939402591023281,
+              "cdf": 0.8799558630492739,
+              "log_density_per_log_cm": -1.21715170754495
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                3.2226463079165826,
+                12.296904284297478,
+                24.813853743072922,
+                50.058393105742034,
+                190.61654246136274
+              ],
+              "mean_log_cm": 3.2111008269378924,
+              "sd_log_cm": 1.0408077336545123,
+              "standardized_log_residual": 1.6626909463816981,
+              "log_observed_over_median": 1.7302403067354004,
+              "cdf": 0.9518663733475644,
+              "log_density_per_log_cm": -2.3413779149143625
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.768718835952313e-13,
+              "max_abs_log_variance": 2.348121697082206e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 9.272582701669307e-13,
+              "max_abs_log_variance": 2.5923707624997405e-14
+            }
+          }
+        }
+      }
+    },
+    "union-1500m": {
+      "identity": {
+        "plan": "union-1500m",
+        "design_sha256": "ec4248563713f8859f76e6fa67f10067a3b98458e2bea8f9842826c36e9aa3e9",
+        "protocol_sha256": "862ce05d0fdc9264a30b3975287ff9d4e88750bb0a7c8973c52d2aff8937b027",
+        "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+        "fit": {
+          "fit_sha256": "67ade03c1bdcc27208c77d86ab2d17bb78ec46a3e575282519a50dd815a88f3b",
+          "n": 249,
+          "minima_as_points": 14,
+          "mode": "local-direction",
+          "protocol": "wrapped-angular-local-direction-v6",
+          "min_training_radius_km": 0.59592,
+          "max_training_radius_km": 20.99984
+        },
+        "target_sha256": "373d825ab0a2a403fc87ea9af4a3594c24607739b882a77debb6e48c39c64a08"
+      },
+      "posterior_sha256": "56a10744e47f368b39000f35a0e6ec2c25df8ad2e63cf648c558b9054048ad3f",
+      "numerics": {
+        "screen_retained": 0.9999900335442564,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "directional_support": 0.8947517853588605,
+      "n_components": 3858,
+      "posterior_mass": {
+        "length_3km": 1.0
+      },
+      "predictions": {
+        "LM": {
+          "scope": "group holdout",
+          "observed_cm": 100.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                6.3844626658677335,
+                12.57448655537399,
+                17.910894822452526,
+                25.49411438842915,
+                49.53372982441034
+              ],
+              "mean_log_cm": 2.883904039682749,
+              "sd_log_cm": 0.5231250081079714,
+              "standardized_log_residual": 3.290353394747435,
+              "log_observed_over_median": 1.7197610089942188,
+              "cdf": 0.9995761039893379,
+              "log_density_per_log_cm": -5.812616015825549
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                17.420391230044157,
+                27.04505621164667,
+                34.06415960373456,
+                42.90379282234954,
+                66.59389179170675
+              ],
+              "mean_log_cm": 3.5282151686903833,
+              "sd_log_cm": 0.34208778652826954,
+              "standardized_log_residual": 3.1481831848700357,
+              "log_observed_over_median": 1.076924392440049,
+              "cdf": 0.9991802311544554,
+              "log_density_per_log_cm": -4.803339558753159
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                8.26555026921963,
+                20.92391169054327,
+                34.063355961124586,
+                55.453533546306765,
+                140.37170770416162
+              ],
+              "mean_log_cm": 3.5282151686903833,
+              "sd_log_cm": 0.7225123207889336,
+              "standardized_log_residual": 1.4905697609720316,
+              "log_observed_over_median": 1.0769479847464276,
+              "cdf": 0.9319644052394702,
+              "log_density_per_log_cm": -1.7048086017150403
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.3214991034691663,
+                8.864128296744603,
+                17.892780040066306,
+                36.10203899229058,
+                137.3782627311455
+              ],
+              "mean_log_cm": 2.883904039682749,
+              "sd_log_cm": 1.0409898049971311,
+              "standardized_log_residual": 1.6534899170411055,
+              "log_observed_over_median": 1.720772904225726,
+              "cdf": 0.9509681408172794,
+              "log_density_per_log_cm": -2.3257615708618022
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.60440582830779e-13,
+              "max_abs_log_variance": 2.015054789694659e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 5.284661597215745e-13,
+              "max_abs_log_variance": 3.7969627442180354e-14
+            }
+          }
+        },
+        "LP35": {
+          "scope": "group holdout",
+          "observed_cm": 182.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                6.797231505426187,
+                13.626057923425192,
+                19.565038740084567,
+                28.065483971274926,
+                55.46343595512186
+              ],
+              "mean_log_cm": 2.9720681179609616,
+              "sd_log_cm": 0.5356551082278691,
+              "standardized_log_residual": 4.166745607075143,
+              "log_observed_over_median": 2.230262451345612,
+              "cdf": 0.9999870808695531,
+              "log_density_per_log_cm": -9.13257122836253
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                19.827877073892786,
+                30.49469226293858,
+                38.218887807906306,
+                47.89715312044161,
+                73.63613193586168
+              ],
+              "mean_log_cm": 3.6432733673565108,
+              "sd_log_cm": 0.33470918851876613,
+              "standardized_log_residual": 4.66295331367271,
+              "log_observed_over_median": 1.5606768484288822,
+              "cdf": 0.9999984611637266,
+              "log_density_per_log_cm": -10.70729145646038
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                9.336479074753566,
+                23.530328042558093,
+                38.21720084881423,
+                62.07045147415739,
+                156.42042156653582
+              ],
+              "mean_log_cm": 3.6432733673565108,
+              "sd_log_cm": 0.7190481492076112,
+              "standardized_log_residual": 2.170554672090051,
+              "log_observed_over_median": 1.5607209888113114,
+              "cdf": 0.9850199120256196,
+              "log_density_per_log_cm": -2.9448306194882647
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.5036337966075832,
+                9.640573982103762,
+                19.54272067969505,
+                39.596966593461964,
+                151.91265092936544
+              ],
+              "mean_log_cm": 2.9720681179609616,
+              "sd_log_cm": 1.0473425394638616,
+              "standardized_log_residual": 2.1310492842755826,
+              "log_observed_over_median": 2.23140381373218,
+              "cdf": 0.9835311849297186,
+              "log_density_per_log_cm": -3.237623629561827
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.81756864903582e-13,
+              "max_abs_log_variance": 4.5630166312093934e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 5.6710192097853e-13,
+              "max_abs_log_variance": 2.375877272697835e-14
+            }
+          }
+        },
+        "S004": {
+          "scope": "group holdout",
+          "observed_cm": 80.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                5.838491613300284,
+                11.276004974097653,
+                15.922048859960634,
+                22.477209196874693,
+                42.88300774827464
+              ],
+              "mean_log_cm": 2.76652234833488,
+              "sd_log_cm": 0.509554523865104,
+              "standardized_log_residual": 3.170424774340103,
+              "log_observed_over_median": 1.6143217653047146,
+              "cdf": 0.9993810042984699,
+              "log_density_per_log_cm": -5.419779037496429
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                14.997240419790764,
+                23.34990022078479,
+                29.455086745845122,
+                37.15640246622353,
+                57.84799797942085
+              ],
+              "mean_log_cm": 3.3828606955150624,
+              "sd_log_cm": 0.3443783087876387,
+              "standardized_log_residual": 2.9013614204573948,
+              "log_observed_over_median": 0.9991600146750264,
+              "cdf": 0.9981420564274677,
+              "log_density_per_log_cm": -4.061892652198092
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                7.132245703494517,
+                18.079919810515243,
+                29.454958191909917,
+                47.986571987638534,
+                121.64247833941435
+              ],
+              "mean_log_cm": 3.3828606955150624,
+              "sd_log_cm": 0.723599626563913,
+              "standardized_log_residual": 1.3808270519754975,
+              "log_observed_over_median": 0.9991643790897995,
+              "cdf": 0.9163343852739946,
+              "log_density_per_log_cm": -1.5487631606922356
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.0924271894054844,
+                7.917526680763363,
+                15.910017036676281,
+                31.958878451406203,
+                120.57038937373748
+              ],
+              "mean_log_cm": 2.76652234833488,
+              "sd_log_cm": 1.0342368262595338,
+              "standardized_log_residual": 1.5620254909909799,
+              "log_observed_over_median": 1.6150777215091536,
+              "cdf": 0.9409235458152563,
+              "log_density_per_log_cm": -2.171813258412562
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 6.257216966787382e-13,
+              "max_abs_log_variance": 2.4646951146678475e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 6.048495038157853e-13,
+              "max_abs_log_variance": 2.9531932455029164e-14
+            }
+          }
+        },
+        "S415": {
+          "scope": "group holdout",
+          "observed_cm": 58.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                5.9549997479444885,
+                11.518418464612632,
+                16.270415724357733,
+                22.969261946664435,
+                43.818348662544444
+              ],
+              "mean_log_cm": 2.7878678395412666,
+              "sd_log_cm": 0.5099686650148609,
+              "standardized_log_residual": 2.4953987535059015,
+              "log_observed_over_median": 1.27109453805262,
+              "cdf": 0.9942722797957098,
+              "log_density_per_log_cm": -3.405483423320825
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                15.450037159854478,
+                24.04212277305204,
+                30.319729399763503,
+                38.2361096654644,
+                59.49522452725007
+              ],
+              "mean_log_cm": 3.4117872496679444,
+              "sd_log_cm": 0.3439534578016963,
+              "standardized_log_residual": 1.8858823662486688,
+              "log_observed_over_median": 0.6486443746219854,
+              "cdf": 0.9703497329103276,
+              "log_density_per_log_cm": -1.6300545529442543
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                7.344454461709174,
+                18.613093753754015,
+                30.31946804904415,
+                49.38823611149641,
+                125.16252878185009
+              ],
+              "mean_log_cm": 3.4117872496679444,
+              "sd_log_cm": 0.723397526353072,
+              "standardized_log_residual": 0.896679539600585,
+              "log_observed_over_median": 0.648652994482747,
+              "cdf": 0.8150551288692739,
+              "log_density_per_log_cm": -0.99715243425051
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.1363608633912863,
+                8.087557194372456,
+                16.25418990056368,
+                32.65348905156095,
+                123.20310223619376
+              ],
+              "mean_log_cm": 2.7878678395412666,
+              "sd_log_cm": 1.0344409307916231,
+              "standardized_log_residual": 1.2302057402458864,
+              "log_observed_over_median": 1.2720922949710136,
+              "cdf": 0.8907156145411173,
+              "log_density_per_log_cm": -1.7084204249722506
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.191402863147232e-13,
+              "max_abs_log_variance": 2.7644553313166398e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 6.816769371198461e-13,
+              "max_abs_log_variance": 3.6637359812630166e-14
+            }
+          }
+        },
+        "LP34": {
+          "scope": "group holdout",
+          "observed_cm": 64.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                5.674221343861162,
+                10.888983740860095,
+                15.33011298025899,
+                21.577729878252715,
+                40.89317602061675
+              ],
+              "mean_log_cm": 2.7286135178688995,
+              "sd_log_cm": 0.5048475899084447,
+              "standardized_log_residual": 2.833071988617703,
+              "log_observed_over_median": 1.4290640206231982,
+              "cdf": 0.9980317449474049,
+              "log_density_per_log_cm": -4.3470256333534865
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                14.378087142925722,
+                22.35787088083244,
+                28.185329923603117,
+                35.53169142295324,
+                55.251129791228706
+              ],
+              "mean_log_cm": 3.338800782228984,
+              "sd_log_cm": 0.34341681272472696,
+              "standardized_log_residual": 2.3880085969700096,
+              "log_observed_over_median": 0.8200814562496865,
+              "cdf": 0.991528734796657,
+              "log_density_per_log_cm": -2.7014210824925673
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                6.830961525641776,
+                17.305937814567308,
+                28.1853175651811,
+                45.90400587531976,
+                116.29541976270404
+              ],
+              "mean_log_cm": 3.338800782228984,
+              "sd_log_cm": 0.723142522095064,
+              "standardized_log_residual": 1.1340534902508195,
+              "log_observed_over_median": 0.820081894719797,
+              "cdf": 0.8716142480216355,
+              "log_density_per_log_cm": -1.2378292179724157
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.023758626657098,
+                7.6347514295407395,
+                15.318228060530284,
+                30.72277213178252,
+                115.55728724773665
+              ],
+              "mean_log_cm": 2.7286135178688995,
+              "sd_log_cm": 1.0319259125714237,
+              "standardized_log_residual": 1.386019624147947,
+              "log_observed_over_median": 1.429839587581855,
+              "cdf": 0.9171716831893058,
+              "log_density_per_log_cm": -1.9098830469916752
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.879741138414829e-13,
+              "max_abs_log_variance": 2.8199664825478976e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 7.176481631177012e-13,
+              "max_abs_log_variance": 3.086420008457935e-14
+            }
+          }
+        },
+        "S268": {
+          "scope": "group holdout",
+          "observed_cm": 140.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                7.36107488876435,
+                14.882809258330798,
+                21.421685263825108,
+                30.762194210958906,
+                60.89251735059357
+              ],
+              "mean_log_cm": 3.061532148116986,
+              "sd_log_cm": 0.5388880774687645,
+              "standardized_log_residual": 3.4888696801819563,
+              "log_observed_over_median": 1.877238683568565,
+              "cdf": 0.9997888413987354,
+              "log_density_per_log_cm": -6.507335617461786
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                22.403709099437222,
+                34.36129710984506,
+                42.996655622078904,
+                53.794264017231015,
+                82.41704032992051
+              ],
+              "mean_log_cm": 3.7609622705308694,
+              "sd_log_cm": 0.33228941067973733,
+              "standardized_log_residual": 3.55316815442061,
+              "log_observed_over_median": 1.1805200861711924,
+              "cdf": 0.9998132542327036,
+              "log_density_per_log_cm": -6.144625527845158
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                10.525047764806283,
+                26.48950244969013,
+                42.99123568596899,
+                69.77062177450418,
+                175.5587159436495
+              ],
+              "mean_log_cm": 3.7609622705308694,
+              "sd_log_cm": 0.7179249629661076,
+              "standardized_log_residual": 1.6445731977342777,
+              "log_observed_over_median": 1.1806461489466518,
+              "cdf": 0.9499794362811688,
+              "log_density_per_log_cm": -1.9398398406009276
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                2.72686258355413,
+                10.533101261610303,
+                21.377449105501714,
+                43.355056714501934,
+                166.5539673923974
+              ],
+              "mean_log_cm": 3.061532148116986,
+              "sd_log_cm": 1.0489996949656284,
+              "standardized_log_residual": 1.792288676074326,
+              "log_observed_over_median": 1.8793058363148738,
+              "cdf": 0.9635917910506705,
+              "log_density_per_log_cm": -2.5735069490891744
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 5.186961971048731e-13,
+              "max_abs_log_variance": 3.247402347028583e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 7.025491299827991e-13,
+              "max_abs_log_variance": 2.375877272697835e-14
+            }
+          }
+        }
+      }
+    },
+    "union-3000m": {
+      "identity": {
+        "plan": "union-3000m",
+        "design_sha256": "ec4248563713f8859f76e6fa67f10067a3b98458e2bea8f9842826c36e9aa3e9",
+        "protocol_sha256": "862ce05d0fdc9264a30b3975287ff9d4e88750bb0a7c8973c52d2aff8937b027",
+        "engine_sha256": "f104a51ba67da750a11540bbcc0d5792bba14d3eff5cfaca8c2699b728581d29",
+        "fit": {
+          "fit_sha256": "dbcfb07b6fbe8bab5a8a77f475c98b6278007e94161289ee62401324a378b53f",
+          "n": 167,
+          "minima_as_points": 4,
+          "mode": "local-direction",
+          "protocol": "wrapped-angular-local-direction-v6",
+          "min_training_radius_km": 1.84649,
+          "max_training_radius_km": 20.99984
+        },
+        "target_sha256": "373d825ab0a2a403fc87ea9af4a3594c24607739b882a77debb6e48c39c64a08"
+      },
+      "posterior_sha256": "c6b15b82875a2047911474a392afb4d7c78d9c581dd37e9c0f53aaa07489e517",
+      "numerics": {
+        "screen_retained": 0.999990003936079,
+        "max_ep_residual": 0.0,
+        "min_relative_ess": 1.0,
+        "log_evidence_scramble_range": 0.0,
+        "passed": true
+      },
+      "directional_support": 0.8499096144875398,
+      "n_components": 4145,
+      "posterior_mass": {
+        "length_3km": 1.0
+      },
+      "predictions": {
+        "LM": {
+          "scope": "group holdout",
+          "observed_cm": 100.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                3.338156516449721,
+                7.756448531759307,
+                12.192393017466154,
+                18.902048379692136,
+                40.50849900106708
+              ],
+              "mean_log_cm": 2.487634766734748,
+              "sd_log_cm": 0.6441467622015149,
+              "standardized_log_residual": 3.287349317748948,
+              "log_observed_over_median": 2.1043579518788,
+              "cdf": 0.9998184547846067,
+              "log_density_per_log_cm": -6.716829212550101
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                6.163725561856211,
+                13.40274167130696,
+                20.039234183002854,
+                29.867652972679885,
+                63.55971191807756
+              ],
+              "mean_log_cm": 2.9944144865152347,
+              "sd_log_cm": 0.5948805438026623,
+              "standardized_log_residual": 2.7076960513389854,
+              "log_observed_over_median": 1.6074781249226326,
+              "cdf": 0.9968711723126162,
+              "log_density_per_log_cm": -4.1205262287650015
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                3.606335472947241,
+                11.109415380617747,
+                20.003122121008417,
+                35.96720624498245,
+                109.71187158262579
+              ],
+              "mean_log_cm": 2.9944144865152347,
+              "sd_log_cm": 0.8711388301499086,
+              "standardized_log_residual": 1.849022961352409,
+              "log_observed_over_median": 1.6092818185669615,
+              "cdf": 0.9680586117590487,
+              "log_density_per_log_cm": -2.4925432448024063
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                1.363647549231865,
+                5.704494098508876,
+                12.078291968907669,
+                25.477227491212446,
+                104.03824570077919
+              ],
+              "mean_log_cm": 2.487634766734748,
+              "sd_log_cm": 1.1067633221491824,
+              "standardized_log_residual": 1.9132685162907104,
+              "log_observed_over_median": 2.1137603967807435,
+              "cdf": 0.9727926216947096,
+              "log_density_per_log_cm": -2.851882825619686
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 4.4586556668946287e-13,
+              "max_abs_log_variance": 2.9726221484338566e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 5.480060849549773e-13,
+              "max_abs_log_variance": 2.375877272697835e-14
+            }
+          }
+        },
+        "LP35": {
+          "scope": "group holdout",
+          "observed_cm": 182.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                3.425824027654773,
+                8.178066787675682,
+                13.038911000177592,
+                20.441013649251694,
+                44.78291745557006
+              ],
+              "mean_log_cm": 2.5529826623665723,
+              "sd_log_cm": 0.6631064811223688,
+              "standardized_log_residual": 3.9978858602363836,
+              "log_observed_over_median": 2.6360686463219505,
+              "cdf": 0.9999926346128737,
+              "log_density_per_log_cm": -9.794423675751153
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                6.718198031086937,
+                14.661854470182046,
+                21.965458139471117,
+                32.800702528546715,
+                70.04301182928604
+              ],
+              "mean_log_cm": 3.0861378127679893,
+              "sd_log_cm": 0.5976915786857758,
+              "standardized_log_residual": 3.5434142789256735,
+              "log_observed_over_median": 2.1145355521624456,
+              "cdf": 0.9998310412244827,
+              "log_density_per_log_cm": -6.810928176984687
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                3.9377862036868416,
+                12.160677114706406,
+                21.92509209069753,
+                39.474385745700054,
+                120.69805968117721
+              ],
+              "mean_log_cm": 3.0861378127679893,
+              "sd_log_cm": 0.8730608359283418,
+              "standardized_log_residual": 2.4257975929670885,
+              "log_observed_over_median": 2.116374948567505,
+              "cdf": 0.9925166165053713,
+              "log_density_per_log_cm": -3.737122643280518
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                1.4228936449984368,
+                6.044547227628143,
+                12.899941594496338,
+                27.41154238088286,
+                113.37394799800109
+              ],
+              "mean_log_cm": 2.5529826623665723,
+              "sd_log_cm": 1.1179043811106972,
+              "standardized_log_residual": 2.3714228779354904,
+              "log_observed_over_median": 2.6467839032778415,
+              "cdf": 0.9916449263640212,
+              "log_density_per_log_cm": -3.868748422003147
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 2.97983859809392e-13,
+              "max_abs_log_variance": 3.3084646133829665e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 4.591882429849647e-13,
+              "max_abs_log_variance": 3.441691376337985e-14
+            }
+          }
+        },
+        "S004": {
+          "scope": "group holdout",
+          "observed_cm": 80.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                3.2036718777399664,
+                7.194186535841562,
+                11.11449931797987,
+                17.010895475579268,
+                35.55764169344056
+              ],
+              "mean_log_cm": 2.3978332372889564,
+              "sd_log_cm": 0.6214735955876212,
+              "standardized_log_residual": 3.192723570997112,
+              "log_observed_over_median": 1.9737761338881517,
+              "cdf": 0.9997476627263829,
+              "log_density_per_log_cm": -6.351697791899922
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                5.552720188526163,
+                11.951148606998176,
+                17.77571849877472,
+                26.360533943563823,
+                55.5706936897765
+              ],
+              "mean_log_cm": 2.874702921679778,
+              "sd_log_cm": 0.5872650076646563,
+              "standardized_log_residual": 2.5666840239437945,
+              "log_observed_over_median": 1.504193237929523,
+              "cdf": 0.9952018167538591,
+              "log_density_per_log_cm": -3.7250489208590327
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                3.2327706209579294,
+                9.89019921354347,
+                17.74497204030576,
+                31.79667891874655,
+                96.36877412590702
+              ],
+              "mean_log_cm": 2.874702921679778,
+              "sd_log_cm": 0.8659562282398393,
+              "standardized_log_residual": 1.7406465405970009,
+              "log_observed_over_median": 1.505924424214546,
+              "cdf": 0.9594130551917885,
+              "log_density_per_log_cm": -2.2908231050826595
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                1.2807586123692862,
+                5.25973802546329,
+                11.033533788226311,
+                23.075337003845053,
+                92.87048101601658
+              ],
+              "mean_log_cm": 2.3978332372889564,
+              "sd_log_cm": 1.0937227390946054,
+              "standardized_log_residual": 1.8141648943199808,
+              "log_observed_over_median": 1.9810874730068235,
+              "cdf": 0.9657221522971838,
+              "log_density_per_log_cm": -2.6517410213770267
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 4.622968674539152e-13,
+              "max_abs_log_variance": 2.4313884239290928e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 4.169997680492088e-13,
+              "max_abs_log_variance": 2.375877272697835e-14
+            }
+          }
+        },
+        "S415": {
+          "scope": "group holdout",
+          "observed_cm": 58.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                3.2467440858936922,
+                7.315399348814286,
+                11.315101813851937,
+                17.316873072766242,
+                36.19936608752267
+              ],
+              "mean_log_cm": 2.4148896865986695,
+              "sd_log_cm": 0.6225355994988383,
+              "standardized_log_residual": 2.6433079895711575,
+              "log_observed_over_median": 1.6343047333704304,
+              "cdf": 0.997752805946052,
+              "log_density_per_log_cm": -4.328544657065732
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                5.675265978227012,
+                12.228234245119632,
+                18.19854619772784,
+                27.004216324650724,
+                57.00022264250124
+              ],
+              "mean_log_cm": 2.8982400224632476,
+              "sd_log_cm": 0.5881693984942767,
+              "standardized_log_residual": 1.9759664325591064,
+              "log_observed_over_median": 1.1591012988999094,
+              "cdf": 0.9767024335599189,
+              "log_density_per_log_cm": -2.3535209137385396
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                3.305870596353243,
+                10.121523650798752,
+                18.16740583928661,
+                32.56718709349585,
+                98.78573738503692
+              ],
+              "mean_log_cm": 2.8982400224632476,
+              "sd_log_cm": 0.86656981330134,
+              "standardized_log_residual": 1.3411533268803448,
+              "log_observed_over_median": 1.1608139099719832,
+              "cdf": 0.910305426665704,
+              "log_density_per_log_cm": -1.6730765242900345
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                1.3006309875251776,
+                5.348581571376246,
+                11.225312379431967,
+                23.483367295043685,
+                94.53885783245144
+              ],
+              "mean_log_cm": 2.4148896865986695,
+              "sd_log_cm": 1.0943265383985616,
+              "standardized_log_residual": 1.503713257613083,
+              "log_observed_over_median": 1.6422717484026927,
+              "cdf": 0.9340773322832633,
+              "log_density_per_log_cm": -2.132272063211106
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 3.943512183468556e-13,
+              "max_abs_log_variance": 3.1030733538273125e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 3.992361996552063e-13,
+              "max_abs_log_variance": 3.3084646133829665e-14
+            }
+          }
+        },
+        "LP34": {
+          "scope": "group holdout",
+          "observed_cm": 64.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                3.166066661541744,
+                7.025549527728412,
+                10.786910366558397,
+                16.427388411105085,
+                34.016525053933904
+              ],
+              "mean_log_cm": 2.3686656239902795,
+              "sd_log_cm": 0.613178665278866,
+              "standardized_log_residual": 2.9195690599496373,
+              "log_observed_over_median": 1.780549687395693,
+              "cdf": 0.9992299361330146,
+              "log_density_per_log_cm": -5.289862906372513
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                5.387148926357833,
+                11.539699767845764,
+                17.12303181289866,
+                25.33497328229843,
+                53.18554813835574
+              ],
+              "mean_log_cm": 2.837388145484973,
+              "sd_log_cm": 0.5838070007225115,
+              "standardized_log_residual": 2.2635818622237047,
+              "log_observed_over_median": 1.3184586364500688,
+              "cdf": 0.9887482177679291,
+              "log_density_per_log_cm": -2.968827631279754
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                3.1291047413473896,
+                9.542757220794917,
+                17.094219504845064,
+                30.583063052606807,
+                92.42548403489945
+              ],
+              "mean_log_cm": 2.837388145484973,
+              "sd_log_cm": 0.8636148528670722,
+              "standardized_log_residual": 1.5301901460906244,
+              "log_observed_over_median": 1.3201427176520135,
+              "cdf": 0.9372899705124497,
+              "log_density_per_log_cm": -1.9421780412855627
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                1.2559373260100795,
+                5.124601714018095,
+                10.714389871367043,
+                22.338093879135748,
+                89.42195983376851
+              ],
+              "mean_log_cm": 2.3686656239902795,
+              "sd_log_cm": 1.0890307964209145,
+              "standardized_log_residual": 1.6438630250429265,
+              "log_observed_over_median": 1.7872953975983354,
+              "cdf": 0.9503540510490409,
+              "log_density_per_log_cm": -2.3498190974170505
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 3.8413716652030416e-13,
+              "max_abs_log_variance": 2.6117996654306808e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 5.466738173254271e-13,
+              "max_abs_log_variance": 1.532107773982716e-14
+            }
+          }
+        },
+        "S268": {
+          "scope": "group holdout",
+          "observed_cm": 140.0,
+          "laws": {
+            "primary": {
+              "quantiles_cm": [
+                3.611200231841108,
+                8.747537287460895,
+                14.017550595299134,
+                21.978194521527094,
+                48.26086776406487
+              ],
+              "mean_log_cm": 2.622105540222874,
+              "sd_log_cm": 0.6682538571301228,
+              "standardized_log_residual": 3.4710415175871834,
+              "log_observed_over_median": 2.301332264161987,
+              "cdf": 0.9999093913840049,
+              "log_density_per_log_cm": -7.430459690745882
+            },
+            "primary_plus_local": {
+              "quantiles_cm": [
+                7.338464182277437,
+                16.058098220322634,
+                24.101885187286943,
+                36.067021898967035,
+                77.35566962264974
+              ],
+              "mean_log_cm": 3.179220494952055,
+              "sd_log_cm": 0.6005267401179988,
+              "standardized_log_residual": 2.9347934237049076,
+              "log_observed_over_median": 1.7593523616331188,
+              "cdf": 0.9984781920685444,
+              "log_density_per_log_cm": -4.783058485267519
+            },
+            "repeat_preserved_bed": {
+              "quantiles_cm": [
+                4.306943723119354,
+                13.328390706105788,
+                24.061247568392456,
+                43.38043073794896,
+                133.01711774930467
+              ],
+              "mean_log_cm": 3.179220494952055,
+              "sd_log_cm": 0.875004208902306,
+              "standardized_log_residual": 2.0141868001620353,
+              "log_observed_over_median": 1.7610398610216706,
+              "cdf": 0.9782430332412778,
+              "log_density_per_log_cm": -2.817813716260278
+            },
+            "fresh_independent_residual": {
+              "quantiles_cm": [
+                1.5124831821809899,
+                6.466662833280013,
+                13.83375838244834,
+                29.44153590450552,
+                121.9949858051131
+              ],
+              "mean_log_cm": 2.622105540222874,
+              "sd_log_cm": 1.1209653061398852,
+              "standardized_log_residual": 2.069231643193224,
+              "log_observed_over_median": 2.31453055807076,
+              "cdf": 0.9814895300752402,
+              "log_density_per_log_cm": -3.1849215199402865
+            }
+          },
+          "comparison_errors": {
+            "primary": {
+              "max_abs_log_mean": 3.788080960021034e-13,
+              "max_abs_log_variance": 2.170486013142181e-14
+            },
+            "repeat_preserved_bed": {
+              "max_abs_log_mean": 4.2010839251815923e-13,
+              "max_abs_log_variance": 2.375877272697835e-14
+            }
+          }
+        }
+      }
+    }
+  }
+}
