@@ -8,6 +8,7 @@ import numpy as np
 from scipy.special import logsumexp, ndtr, ndtri
 
 from .likelihood import normal_log_event
+from .numerics import current_backend
 
 
 @dataclass
@@ -70,7 +71,21 @@ class LogMixture:
 
 
 class Marginals(LogMixture):
+    def quantiles(self, probabilities):
+        """Share the component sort across requested levels when using the guarded solver."""
+        probabilities = np.asarray(probabilities, dtype=float)
+        if probabilities.ndim != 1:
+            raise ValueError("Expected a sequence of probabilities")
+        if not len(probabilities):
+            return np.empty((0, self.means.shape[1]))
+        if current_backend().guarded:
+            from .mixture_quantiles import quantiles
+            return quantiles(self, probabilities)
+        return np.asarray([self.quantile(p) for p in probabilities])
+
     def quantile(self, probability):
+        if current_backend().guarded:
+            return self.quantiles([probability])[0]
         if not 0 < probability < 1:
             raise ValueError("Expected an interior probability")
         sd = np.sqrt(np.maximum(self.variances, 1e-16))

@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import numpy as np
 from ...core.distributions import Marginals
+from ...core.numerics import BACKENDS, current_backend, using_numerics
 from .geometry import Continuation, basis, transported_mean
 from .source import coordinates, log_shape, taper
 from .source_prior import sample_prior, prior_quantile
@@ -107,9 +108,12 @@ class CoherentFields:
 class Deposit:
     """Marginal thickness quantiles and coherent posterior fields on registered LAEA coordinates."""
 
-    def __init__(self, regional, source, bank, params=None, centres=None, prior_only=False):
+    def __init__(self, regional, source, bank, params=None, centres=None, prior_only=False, *, numerics=None):
         self.regional, self.source, self.bank = regional, source, bank
         self.params, self.centres, self.prior_only = params, centres, prior_only
+        self.numerical_backend = current_backend().name if numerics is None else numerics
+        if self.numerical_backend not in BACKENDS:
+            raise ValueError(f"Unknown numerical backend {self.numerical_backend!r}")
 
     def local(self, xy):
         if self.source is None or self.source["area_km2"] is None:
@@ -117,6 +121,11 @@ class Deposit:
         return np.linalg.norm(coordinates(xy, self.source), axis=1) < 2.0
 
     def quantiles(self, xy, probabilities=(0.25, 0.5, 0.75), *, prior_power=12, prior_seed=67957):
+        # A saved posterior must replay with its own solver, including during another fit.
+        with using_numerics(self.numerical_backend):
+            return self._quantiles(xy, probabilities, prior_power, prior_seed)
+
+    def _quantiles(self, xy, probabilities, prior_power, prior_seed):
         regional = self.regional
         output = np.empty((len(probabilities), len(xy)))
         inner = self.local(xy)
@@ -129,7 +138,7 @@ class Deposit:
             sl = slice(start, start + 96)
             points = xy[sl]
             law = regional.distribution(points)
-            output[:, sl] = [law.quantile(q) for q in probabilities]
+            output[:, sl] = law.quantiles(probabilities)
             indices = np.flatnonzero(inner[sl])
             if not len(indices):
                 continue

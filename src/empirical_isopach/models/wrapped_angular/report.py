@@ -12,6 +12,7 @@ import pandas as pd
 from ...core.audit import audited_data
 from ...core.fitting import model_input
 from ...core.geometry import survey_bounds
+from ...core.numerics import REFERENCE, current_backend, using_numerics
 from ...contour_support import audit_contours
 from ...visualization.deposit import render_deposit
 from ...core.archive import load_inventory, positions
@@ -223,16 +224,17 @@ def assemble(
             )
         },
     )
+    report["numerical_backend"] = current_backend().name
     write_json(folder / "report.json", report)
     receipt = render_deposit(folder, data, meta, name)
     return report, receipt
 
 
 def wrapped_dataset(path, output, name=None, resume=False, archives=None,
-                   continuation=DEFAULT_CONTINUATION):
+                   continuation=DEFAULT_CONTINUATION, numerics=REFERENCE):
     folder = Path(output)
     folder.mkdir(parents=True, exist_ok=True)
-    with publication_lock(folder):
+    with using_numerics(numerics), publication_lock(folder):
         return _run_locked(path, folder, name, resume, archives, continuation)
 
 
@@ -250,6 +252,7 @@ def _run_locked(path, folder, name, resume, archives, continuation):
     identity = dict(
         protocol=protocol(continuation),
         engine_sha256=engine_sha256(),
+        numerical_backend=current_backend().name,
         input_sha256=meta["input_sha256"],
         name=name,
         observation_model=OBSERVATION_MODEL,

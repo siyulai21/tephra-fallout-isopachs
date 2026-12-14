@@ -6,6 +6,7 @@ from tempfile import NamedTemporaryFile
 import os
 import numpy as np
 from src.empirical_isopach.core.earth import EarthDomain
+from ...core.numerics import REFERENCE
 from .geometry import (
     ALL_BEARING, TWO_REACH, DEFAULT_CONTINUATION, LOCAL_DIRECTION, LOCAL_MODES, NORMALIZED_TRANSPORT,
     TAPERED_ADVECTION, Continuation,
@@ -74,6 +75,8 @@ def write(path, deposit, meta):
     )
     if reg.continuation.mode in LOCAL_MODES:
         arrays["directional_support"] = reg.continuation.support
+    if deposit.numerical_backend != REFERENCE:
+        arrays["numerical_backend"] = deposit.numerical_backend
     # Source parameters were updated conditional on these exact regional realizations.
     # Retain their coefficients across changes in eigenvector signs or BLAS implementations.
     bank = deposit.bank
@@ -135,6 +138,7 @@ def read(path, meta):
             f.get("source_params"),
             f.get("regional_centre"),
             bool(f["prior_only"]),
+            numerics=str(f.get("numerical_backend", REFERENCE)),
         )
 
 

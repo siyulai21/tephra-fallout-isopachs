@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from .core.catalog import resolve_dataset
+from .core.numerics import BACKENDS, REFERENCE
 from .models.wrapped_angular.geometry import CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, TWO_REACH
 from .models.wrapped_angular.packet import FAMILY
 
@@ -14,6 +15,8 @@ def fit_arguments(parser):
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--name", help="Report and figure title")
     parser.add_argument("--resume", action="store_true", help="Reuse a verified matching fit and volume receipt")
+    parser.add_argument("--numerics", choices=tuple(BACKENDS), default=REFERENCE,
+                        help="Numerical implementation of the same model (default: %(default)s)")
     parser.add_argument("--archives", type=Path, help="Audited archive inventory for conditional predictions")
     parser.add_argument("--geometry", choices=(FAMILY,), help=argparse.SUPPRESS)
     parser.add_argument("--transport", "--wrapped-continuation", choices=(CROSSWIND_POLAR, *LOCAL_MODES, TWO_REACH),
@@ -40,7 +43,7 @@ def main(argv=None):
         output = args.output / FAMILY if args.command == "compare" else args.output
         wrapped_dataset(
             resolve_dataset(args.csv), output, name=args.name, resume=args.resume,
-            archives=args.archives, continuation=args.transport,
+            archives=args.archives, continuation=args.transport, numerics=args.numerics,
         )
     elif args.command == "volumes":
         from .thickness_area.estimates import calculate

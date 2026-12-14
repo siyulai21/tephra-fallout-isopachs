@@ -20,6 +20,8 @@ INCOMING = {
                      "2ff3db38a8990ee30e47d4ffaf07261c30d164395f04deae9857fc4d2f75217b"),
     "tajogaite-2021": ("tajogaite-2021-field-surveys-fitting.csv",
                        "8a8cecf35cfec06baba2ceb60fc9f4d50d2214a2974dbc24b6c8d74705c48cfe"),
+    "chaiten-2008": ("chaiten-2008-may-fitting.csv",
+                     "f7cd88a8dc1bd2dd7d726f5fad36e6169ef96861d075c1854c97afe36df1c5cd"),
 }
 SIZES = (1, 8, 32)
 REGIONS = ("vent", "survey", "outer", "antipodal", "mixed")

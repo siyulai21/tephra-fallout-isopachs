@@ -9,6 +9,7 @@ import numpy as np
 from scipy.interpolate import RegularGridInterpolator
 
 from ..core.earth import EarthDomain
+from ..core.numerics import REFERENCE
 
 FIRST_CM = 0.5
 
@@ -30,6 +31,8 @@ def open_field(folder, meta):
             or packet_hash != report["artifacts_sha256"]["posterior.npz"]):
         raise ValueError("Wrapped angular posterior and observation identities differ")
     posterior = read(packet, meta)
+    if report.get("numerical_backend", REFERENCE) != posterior.numerical_backend:
+        raise ValueError("Wrapped angular report and posterior numerical backends differ")
     if report["protocol"] != protocol(posterior.regional.continuation.mode):
         raise ValueError("Wrapped angular report and posterior protocols differ")
     return MapView(posterior, meta["vent_lonlat"][1]), {
