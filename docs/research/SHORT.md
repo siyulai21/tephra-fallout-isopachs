@@ -113,6 +113,16 @@ The two answers are `7/64` and `9/64`. Multiplying the three marginal probabilit
 
 Pick one question with a realistic chance of changing a decision. The examples below can establish readiness or reveal a discrepancy. A successful replay by itself need not justify a new commit. Recheck the live agenda before choosing one.
 
+### Check what a correct volume can hide
+
+In the artificial saturation study the field, 96 stations, noisy readings and just one transport law are fixed within a comparison. The [test plan](../../comparisons/wrapped-angular-covariance/calibration/instrument/PLAN.md) followed the original challenge. The split into two regions for scoring absolute errors was chosen after the new fits. Predict which policy should minimize global error and which should minimize the sum of absolute errors inside and outside the last station radius.
+
+~~~bash
+python -IS benchmarks/wrapped_angular/instrument_audit.py
+~~~
+
+Look for twelve improvements over capped points, five changes of sign between 1 cm grids and a [diffuse deposit](../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) with 1.03% total error but 87.02% summed regional error. Explain the sign reversal against uncapped readings when the diffuse field is omitted. The two CSVs suffice for this check. The image, raw simulations and full replay are in the complete repository. Distinguish this reporting mechanism from erosion or incomplete excavation.
+
 ### Check a claim about the Calbuco deposit
 
 Use `python -IS scripts/research_brief.py --partial --topic andes --plans`. Read the [evidence review](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md), [source receipt](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) and [experimental design](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/PLAN.md). In the [historical results](../../data/audits/calbuco-2015/wrapped-sensitivity.csv), compare `median_map_km3` for `include-flagged-ones` and `principal`. The ratio minus one is about +41.61%. Both additional reports were entered at 1 cm, while the source says less than 1 cm. Identify which planned comparison estimates the effect of adding two *upper limits* instead. Check whether the survey geometry changes too.

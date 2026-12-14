@@ -310,6 +310,9 @@ def test_short_session_from_public_files(tmp_path):
     detection = run("benchmarks/wrapped_angular/volume_detection.py")
     assert "stations · 576 rows" in detection and "shifts · 54 rows" in detection
     assert len(detection.splitlines()) == 6
+    instrument = run("benchmarks/wrapped_angular/instrument_audit.py")
+    assert "event minus capped -0.579802934 12 lower absolute log errors" in instrument
+    assert "diffuse 333667 event total 0.010320  split 0.870226" in instrument
     arcs = run("benchmarks/aniakchak_1931_arcs.py")
     assert "8 arcs, 98 omissions, 6 matched. All require AC-05." in arcs
     assert "sphere  53.0169° to 142.5258°" in arcs

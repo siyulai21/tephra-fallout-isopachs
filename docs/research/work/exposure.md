@@ -1,6 +1,6 @@
 # How much can an incomplete section tell us about the whole fall?
 
-Reviewed 2026-12-14 UTC at `898c7a39d7ce29c06bd403db2d92abb02cfd7f9e`.
+Reviewed 2026-12-14 UTC at `65791515a3148ad4d25ac2ebab6773ec5580df87`.
 
 ## Evidence
 
@@ -12,13 +12,13 @@ At 37 complete Pollena sections, revealing the main sequence favoured a compleme
 
 The [four training populations](../../../comparisons/wrapped-angular-covariance/partial-exposure/exchange/README.md) confirm a reversal on adding JD21 with or without JD1. Only the fits with JD21 favour threshold over point on log score. When adding JD1 after JD21, both log scores worsen. [Historical maps and sample IDs](../../../data/audits/mount-st-helens-1980/reinspection/davis/README.md) support some ash at both stations. They cannot validate the reported depths or explain the zeros in a later compilation. Preserve the positive reports and avoid inferring a detection threshold from predictive performance.
 
-[The synthetic study](../../../comparisons/wrapped-angular-covariance/calibration/instrument/PLAN.md) fixes the reporting process. The paired test is shared with the [trials topic](trials.md). Keep one set of calculations and verify the [specific experimental inputs](../../../comparisons/wrapped-angular-covariance/calibration/instrument/RECOVERY.md) before using it.
+[Artificial instrument saturation](../../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) fixed a noisy reading limit at 100 cm. The follow-up was designed after inspecting the original synthetic comparison. Fitting the limit as an event improved volume in all twelve pairs against an exact point, yet 1 cm overlap fell in nine. The [trials topic](trials.md) follows the numerical sensitivity. These results depend on the stated censoring rule.
 
 ## Next test
 
-Test the reporting likelihood where the missing information is known, using the fixed 100 cm ceiling in the synthetic surveys.
+Can paired partial and final collections establish what fraction was missing?
 
-Use the [registered design](../../../comparisons/wrapped-angular-covariance/calibration/instrument/PLAN.md) for true instrument saturation. Verify release of the original trials separately and require exact masks before reading any fit. Keep each model's predictions apart from the field tests. In parallel seek matched partial and final collections, recording duration, catch area and date. Check whether any total was itself inferred from the partial reading.
+Seek known intervals of fallout from the same catch area. Record traceability to a station, collector geometry, exposure times, disturbance, units and any conversions. Check whether the total was itself inferred from the partial reading. A part and a total containing it have shared measurement error. Verify comparability before calculating a difference. If identifiable, compare the distribution of increments conditional on exposure time with assumptions behind treating every partial collection as a threshold. If no independent total is available, state which reporting mechanisms remain compatible.
 
 ## Decision
 
