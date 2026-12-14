@@ -30,6 +30,13 @@ REQUIRED = frozenset(
         "scripts/research_packet.py",
     }
 )
+# Two public survey files for the worked membership example, with exact paths.
+CASE_EXAMPLE = frozenset(
+    {
+        "data/inputs/tambora-supplied-observations.csv",
+        "eruptions/tambora/results/wrapped-angular-covariance/partitions.json",
+    }
+)
 # A small text handover must not grow into a source or results archive.
 MAX_MEMBER = 512 * 1024
 MAX_PACKET = 2 * 1024**2
@@ -62,6 +69,7 @@ def selection(raw):
             )
             and (
                 name in REQUIRED
+                or name in CASE_EXAMPLE
                 or name.startswith(
                     ("docs/research/", "benchmarks/", "comparisons/", "data/audits/", "data/sources/")
                 )
