@@ -6,6 +6,10 @@ The [full 29-survey audit](field/) extends the calculation to the original high-
 
 Interpret these results at the first selection step. The study uses the [frozen conditional Gaussian calculation](PLAN.md) before subsequent approximations and sampling. A small omitted probability bounds errors in probabilities of events at this step. It cannot control errors in a mean of an unbounded quantity like volume. The [tail calculations](../../enco-tail/) address a different question. This study leaves every survey, fit and held-out prediction unchanged.
 
+A [separate sensitivity study](continuation/) bounds how rebuilding the stored directional variances could change a posterior probability in the complete model. Six cases fail its requirement that every other geometric input match exactly. The [joint geometry comparison](geometry/) covers all 29 cases by allowing the axis scale, support and radius to change too.
+
+The [stored component lists](occupancy/) leave out a larger fraction than the first screen does. In 11 of the 22 packets with bounded readings the absent components exceed 2.5% of total posterior probability. A [field identity result](FIELD-LAW.md) applies at a coarser label resolution. [Ideal probes](PROBES.md) can carry much more information than noisy field measurements, even with [a finite count](PROBE-COUNT.md).
+
 ## Four archived surveys
 
 Use all surveys with exactly one or two bounded readings in the [29-case edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4). Reported minima enter as points. Askja row 136 and Hudson row 124 each supply one finite interval. Huilo has one interval and one upper limit at rows 36 and 8. Satsuma has two upper limits at rows 39 and 50. The selected count, effective continuation and screen mass for the requested local-direction fits matched the archived reports. Only Askja had local directional support in these four baseline fits. The other three used crosswind-polar.

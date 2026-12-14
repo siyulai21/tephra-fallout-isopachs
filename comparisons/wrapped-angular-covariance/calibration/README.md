@@ -13,6 +13,7 @@
 | Can a thin distal component be distinguished from a different one? | [Two-point limits on accuracy and coverage](identifiability/) | The bound depends on the specified alternative, scatter and reporting process. |
 | How much can a survey design guarantee? | [Complete rings](identifiability/mixtures/minimax/), [individual sites](identifiability/mixtures/bearings/) and [a change in the thinning assumption](identifiability/mixtures/slopes/) | Guarantees need independent support for the reporting law and the physical restrictions. |
 | Do candidate components survive the preliminary numerical screen? | [Joint event calculations](screen/), [distinct-site surveys](screen/tilt/) and [all 29 reference surveys](screen/field/) | The screen precedes likelihood approximation, posterior sampling and integration. |
+| Which components have positive weight in the saved fit? | [Archived component lists](screen/occupancy/) and [geometry sensitivity](screen/geometry/) | Missing labels need not produce a substantial change in any chosen prediction. |
 | How precise are reported volume quantiles? | [Simulation uncertainty](monte-carlo/) and [fresh conditional simulation](monte-carlo/conditional/) | The calculation conditions on a particular fitted mixture and grid. |
 | How precise are footprint comparisons? | [Contour integration checks](resolution/) | Errors measured on analytic footprints need not transfer to a fitted map. |
 
