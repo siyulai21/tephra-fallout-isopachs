@@ -21,6 +21,10 @@ Figure 2 has a single coarse pumice layer above the soil. The first coarse scori
 
 Figure 2 spans 1527 pixels at 57.5 px per 10 cm. The first bed spans 78.5 px. The graphs repeat the stratigraphic column in a different format. The discrepancy gives a check on graphical precision, with **one site, one section**. Using any one of these values as a censoring limit for A would still require an assumption of locally complete preservation and a reliable upper contact.
 
+### Rounding and reproducibility
+
+The group table sums the archived individual readings after rounding each to 0.001 cm. Ordinary floating-point summation on Python 3.11 and 3.12 produced differences of 0.01 cm for Ho-II in Fig. 7b and Ho-III in Fig. 8b. The [calculation](../../../../benchmarks/pacific_hoei_midono.py) now uses `math.fsum` before rounding to 0.01 cm, preserving the original table. The [independent check](../../../../tests/test_pacific_hoei_midono.py) sums the exact binary fractions and separately compares all 60 aggregates with the scaled distance between the two end contacts. Rounding permits at most 0.0005 cm per unit plus 0.005 cm per aggregate. That allowance measures arithmetic effects alone.
+
 ## Chemistry and density
 
 Section 4, p. 256, describes preparation and selection of sampled material. Section 10, p. 260, reports five disks per specimen with four readings per disk. The Table 5 first row `1+` represents specially selected white pumice from unit 1. Both readers confirmed this footnote and the first two silica values. The second row gives mixed unit 1. Each major oxide sum equals its printed total at table precision. [Chemistry](chemistry.csv) reports silica under two closure conventions.

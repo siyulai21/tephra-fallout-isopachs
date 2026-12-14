@@ -25,6 +25,39 @@ def test_offline_section_and_registration():
         }
 
 
+def test_midono_group_sums_and_independent_span_checks():
+    # Sum each archived binary64 number exactly before the final binary64 rounding.
+    # A straight sequential float sum changes two ties on Python 3.11.
+    from fractions import Fraction as F
+
+    meta = section.sources()
+    layers = list(section.profile(meta))
+    chart = meta["fig7"]
+    ticks = chart["ticks_x"] + meta["fig8"]["ticks_x"]
+    axes = [chart["height_axis_0_100_200_270"]] * 3 + meta["fig8"]["height_axis_0_100_200_270"]
+    labels = ["Fig7a", "Fig7b", "Fig7c", "Fig8a", "Fig8b"]
+    contacts = [F(str(v)) for v in meta["fig2"]["contacts_y"]]
+    bar0, bar1 = (F(str(v)) for v in meta["fig2"]["scale_10cm_y"])
+    count = 0
+    for row in section.grouped(meta, layers):
+        i, j = row["first_unit"] - 1, row["last_unit"]
+        independent = {
+            "Fig2_bar_cm": 10 * (contacts[i] - contacts[j]) / (bar1 - bar0),
+            "Fig2_overall_cm": 270 * (contacts[i] - contacts[j]) / (contacts[0] - contacts[-1]),
+        }
+        for label, t, a in zip(labels, ticks, axes, strict=True):
+            span = 270 * (F(str(t[j])) - F(str(t[i])))
+            independent[label + "_cm"] = span / (F(str(t[-1])) - F(str(t[0])))
+            independent[label + "_bar_cm"] = span / (F(str(a[-1])) - F(str(a[0])))
+        for name, direct in independent.items():
+            expected = sum(F.from_float(r[name]) for r in layers[i:j])
+            assert row[name] == round(float(expected), 2)
+            # The direct span bypasses all intermediate unit and group rounding.
+            assert abs(F(str(row[name])) - direct) <= F(j-i, 2000) + F(1, 200)
+            count += 1
+    assert count == 60
+
+
 def test_midono_coarse_basal_layer_is_unsplit():
     units = rows("individual")
     assert [r["group"] for r in units] == ["Ho-I"]+["Ho-II"]*4+["Ho-III"]*9+["Ho-IV"]*3

@@ -1,5 +1,6 @@
 """Audit the Midono composite section and the unsplit initial pumice of 1986."""
 import argparse
+from math import fsum
 from hashlib import sha256
 from pathlib import Path
 
@@ -85,7 +86,7 @@ def grouped(meta, layers):
         group_rows = layers[a-1:b]
         yield dict(group=name, first_unit=a, last_unit=b,
                    measured_cm=meta["whole_cm"] if name == "all" else "",
-                   **{key: rounded(sum(r[key] for r in group_rows), 2)
+                   **{key: rounded(fsum(r[key] for r in group_rows), 2)
                       for key in layers[0] if key.endswith("_cm")})
 
 
