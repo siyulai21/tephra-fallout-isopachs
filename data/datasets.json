@@ -834,6 +834,35 @@
       "audit": "audits/askja-1875/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/askja-1875/archive-sites.json"
+    },
+    {
+      "name": "Calbuco 2015 eruption",
+      "slug": "calbuco-2015",
+      "presentation": {
+        "title": "Calbuco 2015 eruption",
+        "age": "22–23 April 2015",
+        "target": "Combined airfall from the first two pulses",
+        "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
+      },
+      "file": "inputs/calbuco-2015-two-pulses-observations.csv",
+      "audit": "audits/calbuco-2015/provenance.json",
+      "audit_case": "principal",
+      "archive_evidence": "audits/calbuco-2015/archive-sites.json"
+    },
+    {
+      "name": "Tajogaite eruption, La Palma",
+      "slug": "tajogaite-2021",
+      "presentation": {
+        "title": "Tajogaite eruption, La Palma",
+        "age": "19 September–13 December 2021",
+        "target": "Ash and lapilli fallout from the full eruption",
+        "age_source": "https://doi.org/10.5479/si.GVP.BGVN202202-383010"
+      },
+      "file": "inputs/tajogaite-2021-field-surveys-fitting.csv",
+      "reported_file": "inputs/tajogaite-2021-field-surveys-reported.csv",
+      "audit": "audits/tajogaite-2021/provenance.json",
+      "audit_case": "principal",
+      "archive_evidence": "audits/tajogaite-2021/archive-sites.json"
     }
   ]
 }

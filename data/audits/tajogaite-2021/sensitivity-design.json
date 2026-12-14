@@ -1,0 +1,102 @@
+{
+  "without-early": {
+    "reason": "Omit the October components. Test the combination of interim and preserved depths.",
+    "omitted_ids": [
+      "R03",
+      "R04",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R21",
+      "R22",
+      "R23"
+    ],
+    "added_ids": [],
+    "n": 262,
+    "reported_sha256": "1fdbe18450cb5e925acef8cb06b08a3c972c5239a70cc7831db0478e4d0984ff",
+    "fitting_sha256": "1fdbe18450cb5e925acef8cb06b08a3c972c5239a70cc7831db0478e4d0984ff"
+  },
+  "without-outcrops": {
+    "reason": "Omit the nine section totals and retain the October components.",
+    "omitted_ids": [
+      "LP24",
+      "LP26",
+      "LP27",
+      "LP31",
+      "LP34",
+      "LP35",
+      "LP42",
+      "LP45",
+      "LP55"
+    ],
+    "added_ids": [],
+    "n": 273,
+    "reported_sha256": "83f5cab7833232057b5cc26fed101b9ea685564aecd0b7a4bc31134f0347c3e5",
+    "fitting_sha256": "9d87315bb1928da418af88f298dfe5f6f87ece6fcacc57bc227eb643c715892d"
+  },
+  "without-lp35": {
+    "reason": "Omit the southwestern section near the mapped lava margin.",
+    "omitted_ids": [
+      "LP35"
+    ],
+    "added_ids": [],
+    "n": 281,
+    "reported_sha256": "f9dd666533879a1f7b324aa6a6097e16de1ea4df064e7335d1a822c2ee198816",
+    "fitting_sha256": "8b787af3205bf37cf52c15968d8fa7e9ceb0dd81c092362ed835d2ac86da6a23"
+  },
+  "lp35-san-nicolas": {
+    "reason": "Assume a common exposure and use the alternate 147 cm log at the unchanged LP35 position.",
+    "omitted_ids": [],
+    "added_ids": [],
+    "n": 282,
+    "reported_sha256": "4e0f64d2ff841085ce5beac7dcb4bc704b98f4a9dc3ca14d67cb214f9ee538e3",
+    "fitting_sha256": "f28a516ed458ab548c8b3f36d22decaf3367fb1aeba314d1960db6e23b0049da"
+  },
+  "without-map-positions": {
+    "reason": "Omit the three labels needing positions from the earlier map.",
+    "omitted_ids": [
+      "LP31",
+      "LP42",
+      "LP55"
+    ],
+    "added_ids": [],
+    "n": 279,
+    "reported_sha256": "360381e1fa1abb84f8ed1b8c52185595f6ecc0d8f9cfa7211194137c2b875908",
+    "fitting_sha256": "c17c62fc40432c032af7ed604bc92b9c556a94d916052e1b40d8d0a925844031"
+  },
+  "with-s254": {
+    "reason": "Assume a suitable exposure at S254 allowed a direct 163 cm reading beyond the stated 150 cm digging limit.",
+    "omitted_ids": [],
+    "added_ids": [
+      "S254"
+    ],
+    "n": 283,
+    "reported_sha256": "52f9e74797259e687357a236f401604221ebf6c43aacd79e1f04ef58dc9dd056",
+    "fitting_sha256": "6617370e7366ae3f0b14e8a9cc3f33181b6cfba959926fcf1ef2ff85ce19d224"
+  },
+  "without-built-positions": {
+    "reason": "Omit all accepted coordinates within a current building footprint and over built surfaces on 2021 orthophotos.",
+    "omitted_ids": [
+      "S003",
+      "S025",
+      "S074",
+      "S083"
+    ],
+    "added_ids": [],
+    "n": 278,
+    "reported_sha256": "2969ca3c8397d70bd1c46462c34610e8dbc648e803beb008dde34bd2925134d5",
+    "fitting_sha256": "ebae5d61431094695c2afd63084ba1cf6c3a9df26c0f73fd32498c9e0c8d52c1"
+  }
+}

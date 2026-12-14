@@ -6,6 +6,7 @@ These are the original publications, station tables, workbooks and figures used 
 |---|---|
 | Aira | GSJ point layers, field records and numbered Ōsumi sections. [Source collection](aira-osumi/README.md) |
 | Askja | Three scales of the 1875 layer D map, station readings, coastal controls and later section logs. [Source collection](askja-1875/README.md) |
+| Calbuco 2015 | Data release, original observations and station records for two explosive pulses. [Sources](calbuco-2015/README.md) |
 | Changbaishan (B-Tm) | Yang compilation, Costa phase table, Hokkaido sections, Greenland particle series and Sihailongwan chronology. [Source collection](b-tm/README.md) |
 | Campanian Ignimbrite | Original S2 file, phase-resolved table, marine stations and field records. [Source collection](campanian-ignimbrite/README.md) |
 | El Chichón | Carey’s 1982 B-fall thickness file, vent, wind record and cross-checks on other reports. [Source collection](el-chichon-1982/README.md) |
@@ -26,6 +27,7 @@ These are the original publications, station tables, workbooks and figures used 
 | Sakurajima Satsuma | Archaeological and field records and the drawings used for individual readings. [Source collection](sakurajima-satsuma/README.md) |
 | Shikotsu | GSJ point layers, field crosswalks and distal core records. [Source collection](shikotsu-1/README.md) |
 | Spurr, Crater Peak | USGS tables and deposit maps, geodetic checks and dated accounts from Alaska. [June, August and September 1992](spurr-1992/README.md) |
+| Tajogaite 2021 | Ground survey, inspected field sections, early unit sums, ecological plots, shoreline and terrain. [Sources](tajogaite-2021/README.md) |
 | Taupō | Smith’s original log register and cross-check against the mapped Rn-C bed. [Source collection](taupo-232/README.md) |
 | Vesuvius, Pollena | Di Vito et al. locality compilation with separate columns for primary ash, main fallout and lahars. [Source collection](vesuvius-pollena-472/README.md) |
 | Youngest Toba Tuff | The first-review workbook is preserved with the audit. [Source workbook](../audits/YTT/YTT_thickness_audit.xlsx) · [Second field audit](../audits/YTT/second-review/README.md) |

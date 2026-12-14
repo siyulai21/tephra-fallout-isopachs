@@ -24,9 +24,10 @@ from PIL import Image
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.visualization.relief import (
-    COPERNICUS, COPERNICUS_CREDIT, DOI, SOURCE, atlas_terrain, relief_provenance, verify_assets,
+    ATLAS_CASE, COPERNICUS, COPERNICUS_CREDIT, DOI, LA_PALMA, SOURCE, atlas_terrain, relief_provenance, verify_assets,
 )
 from src.empirical_isopach.visualization.style import OBSERVATION_MARKERS, case_subtitle, case_summary
+from src.empirical_isopach.visualization.shorelines import IGN_CREDIT, WATER_CREDIT
 from benchmarks.principal_input_geography import PLACES, base, graticule, locator, places, shoreline_provenance
 from benchmarks.principal_input_sources import provenance_reader
 
@@ -44,6 +45,8 @@ elif "Hiragino Sans W3" in get_font_names():
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "calbuco-2015": ("Calbuco and the lake transects", (-8., -9., 35., 37.)),
+    "tajogaite-2021": ("Cumbre Vieja and the western and eastern flanks", (-6.8, -7.55, 9.95, 2.06)),
     "askja-1875": ("Öskjuvatn and the eastern caldera rim", (-5., -6., 8., 5.)),
     "el-chichon-1982": ("El Chichón and the northern flank", (-17., -12., 7., 26.)),
     "mocho-neltume": ("Neltume and the northern flank", (-16., -10., 15., 24.)),
@@ -313,12 +316,28 @@ def panel_keys(panel, xy, rows):
         yield i, keys[int(group)]
 
 
+def readable_ticks(ax):
+    """Fit distance labels to the actual map, including long, narrow traverses."""
+    ax.apply_aspect()
+    renderer = ax.figure.canvas.get_renderer()
+    gap = renderer.points_to_pixels(4)
+    counts = []
+    for dim, axis in enumerate((ax.xaxis, ax.yaxis)):
+        for bins in range(6, 0, -1):
+            axis.set_major_locator(MaxNLocator(bins))
+            extents = [t.get_window_extent(renderer).get_points()[:, dim]
+                       for t in axis.get_majorticklabels()]
+            if all(b[0] - a[1] >= gap for a, b in zip(extents, extents[1:])):
+                break
+        counts.append(bins)
+    return tuple(counts)
+
+
 def axis_map(ax, bounds, vent, *, detail):
     base(ax, bounds, vent)
     ax.set(xlabel="Easting from vent (km)", ylabel="Northing from vent (km)")
-    for axis in (ax.xaxis, ax.yaxis):
-        axis.set_major_locator(MaxNLocator(6))
     ax.tick_params(labelsize=8, colors=MUTED, length=3)
+    readable_ticks(ax)
     if detail:
         graticule(ax, bounds, vent)
     else:
@@ -546,11 +565,23 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         legend_position = (.084, .028) if overview else (.52, .018)
         fig.legend(handles=handles, loc="lower left", bbox_to_anchor=legend_position, ncols=len(handles),
                    frameon=False, fontsize=9, labelcolor=INK, handletextpad=.27)
-        fig.text(.975, .012 if overview else .069, f"Relief · {SOURCE}   |   Shores · GSHHG",
+        attribution = f"Relief · {SOURCE}   |   Shores · GSHHG"
+        rights, dem = COPERNICUS_CREDIT, SOURCE
+        if ATLAS_CASE.get() in {LA_PALMA, "calbuco-2015"}:
+            attribution = "ETOPO / Copernicus GLO-30/90 · GSHHG"
+            rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
+            dem = relief_provenance()["source"]
+            if ATLAS_CASE.get() == LA_PALMA:
+                attribution += f" / La Palma 2026 · {IGN_CREDIT}"
+                rights += "\n" + IGN_CREDIT
+            else:
+                rights += "\n" + WATER_CREDIT
+                fig.text(.975, .031 if overview else .006, WATER_CREDIT, ha="right", fontsize=6.3, color=MUTED)
+        fig.text(.975, .012 if overview else .069, attribution,
                  ha="right", fontsize=8, color=MUTED)
         fig.savefig(path, dpi=160, facecolor="white",
                     metadata={"Title": title, "Description": f"{subtitle}  ·  {description}",
-                              "Copyright": COPERNICUS_CREDIT, "Elevation": SOURCE})
+                              "Copyright": rights, "Elevation": dem})
     finally:
         plt.close(fig)
 
@@ -566,7 +597,8 @@ def packet(record):
     xy, rows, meta, ledger = audited_rows(record)
     bounds = padded_bounds(np.vstack((xy, [0, 0])), .09)
     slug = record["slug"]
-    panels, splits = align_detail_panels(slug, xy, detail_panels(xy, bounds, split_narrow=slug in {"aira-osumi", "kikai-akahoya"}))
+    split_narrow = slug in {"aira-osumi", "kikai-akahoya", "calbuco-2015", LA_PALMA}
+    panels, splits = align_detail_panels(slug, xy, detail_panels(xy, bounds, split_narrow=split_narrow))
     if slug in CONTEXT_INDEX:
         separate_near_vent_frames(xy, panels, NEAR_VENT[slug][1])
     assigned = np.zeros(len(xy), dtype=int)
@@ -657,12 +689,26 @@ def case_page(record, manifest, directory):
     if near:
         box_description = ("Box A groups the regional detail plates. Box B in that index enlarges "
                            "the field sites near the vent. ")
+    shore = ("GSHHG supplies the coastline and inland water at the map’s scale. "
+             f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-90]({COPERNICUS}) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)")
+    if record["slug"] == LA_PALMA:
+        shore = (f"La Palma uses the 26 November 2026 municipal union ({IGN_CREDIT}). "
+                 "It shows the island after the eruption. The relief can predate the lava deltas. "
+                 "Neither layer constrains the thickness fit or clips the offshore integral. "
+                 f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-30 and GLO-90]({COPERNICUS}) · "
+                 "[Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · "
+                 "[IGN source and processing](../../../data/sources/tajogaite-2021/README.md#terrain-and-placement)")
+    if record["slug"] == "calbuco-2015":
+        shore = ("The lake district uses a WorldCover permanent-water mask. "
+                 "See the [core site and shoreline comparison](../../../data/audits/calbuco-2015/WATER.md). "
+                 f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-30 and GLO-90]({COPERNICUS}) · "
+                 "[Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · "
+                 f"[{WATER_CREDIT}](https://doi.org/10.5281/zenodo.7254221)")
     lines = [f"# {presentation['title']} · Observation atlas", "", case_summary(presentation), "",
              f'All {manifest["n_rows"]} accepted rows have a symbol at their registered coordinates on the overview '
              "and a labelled reading on one numbered detail plate. " + box_description +
              "A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. "
-             "Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. "
-             f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-90]({COPERNICUS}) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)", "",
+             "Land shading shows elevation and slope. " + shore, "",
              " · ".join(source_links), "",
              "The table shows the evidence ID and source citation alongside the reported or interpreted reading. "
              "A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. "

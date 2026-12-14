@@ -1,0 +1,23 @@
+# Tajogaite eruption, La Palma · Wrapped angular covariance
+
+**Eruption age** 19 September–13 December 2021 · **Mapped fallout** Ash and lapilli fallout from the full eruption. [Dating reference](https://doi.org/10.5479/si.GVP.BGVN202202-383010)
+
+The whole-Earth median thickness map integrates to **0.141 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **0.0403–0.763 km³**. Coherent whole-deposit draws give a conditional 95% interval of **0.0278–279 km³**.
+
+![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
+
+Solid isopachs show median thickness in centimetres. Contours carry numbers where there is room between observation symbols and neighboring lines. Circles show point thicknesses, including fitted minima. Downward triangles show upper limits, and squares show ranges. The 1 cm outline encloses 270 of 282 accepted records. The 32 cm innermost level encloses the vent and 3 modeled records in the same footprint. The volume integral includes thinner fallout beyond the plotted footprint. [Complete contour support audit](support.json.gz)
+
+[Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · [Map integral and rendering record](deposit.json)
+
+## Thickness–area extrapolations
+
+![Thickness versus square root of area and bulk fallout volumes](volume-methods/thickness-area.png)
+
+[Four bulk volume estimates](volume-methods/volume-methods.csv) · [Contour selection](volume-methods/contour-selection.csv) · [Volume calculation details](volume-methods/volume-methods.json)
+
+## Geographic validation
+
+The equal-block geographic negative log score is 1.126. The 95% preserved-bed interval covers 98.9% of held-out point records.
+
+[Fit and numerical checks](report.json) · [Held-out predictions](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Archive predictions](archive-probes.json) · [Artifact checksums](artifacts.json)
