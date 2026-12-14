@@ -1,6 +1,6 @@
 # Convexity narrows the Enco volume range and separates two 95th percentiles
 
-[Design](design.md) · [All probability bounds](decisions.csv) · [Conditional limits](caps.csv) · [Multiplier checks](prices.csv)
+[Design](design.md) · [All probability bounds](decisions.csv) · [Conditional limits](caps.csv) · [Multiplier checks](prices.csv) · [What every pairing implies](COUPLINGS.md)
 
 The original Enco model puts **between 1.99136% and 3.13550%** of its posterior probability above 10,000 km³. The previous ceiling was 3.59401%. The improvement leaves the primary question open. A ceiling below 2.5% would place the 97.5th percentile at or below this threshold. Its available bracket remains above 100 and at most one million km³.
 
