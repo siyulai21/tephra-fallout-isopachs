@@ -1,18 +1,22 @@
 # Can one constrain Enco’s upper volume tail without imposing the answer?
 
-Reviewed 2026-12-14 UTC at `98871f493eec1037e55cca5e7e81419dbfabe2b2`.
+Reviewed 2026-12-14 UTC at `c17cf359e13ba87e1d447c71f1b09b47b601cd4f`.
 
 ## Evidence
 
-[Case and warning](../../../eruptions/mocho-enco/README.md) · [Continuous probabilities](../../../comparisons/wrapped-angular-covariance/continuous-volume/README.md) · [Marginal tail bounds](../../../comparisons/wrapped-angular-covariance/enco-rearrangement/README.md) · [Radial prior](../../../comparisons/wrapped-angular-covariance/enco-radial-prior/README.md)
+[Independent-volume pilot](../../../comparisons/wrapped-angular-covariance/volume-prior/README.md) · [Reproduction](../../../comparisons/wrapped-angular-covariance/volume-prior/REPLAY.md) · [Case and warning](../../../eruptions/mocho-enco/README.md) · [Continuous probabilities](../../../comparisons/wrapped-angular-covariance/continuous-volume/README.md) · [Marginal tail bounds](../../../comparisons/wrapped-angular-covariance/enco-rearrangement/README.md) · [Radial prior](../../../comparisons/wrapped-angular-covariance/enco-radial-prior/README.md)
 
 At 100 km³, the original law places more than 4.38% above the threshold. Both revised transport laws still have bounds on either side of 2.5%. Tighter optimization of the same marginal inequality on the same mesh cannot resolve the question. Rare impossible volumes arise even before observations in the original prior. These facts concern a model of Enco, independent of what actually fell.
 
+Giving total volume an independent prior reduces the Earth-volume failure at Enco in all six continuous comparisons but has weaker evidence elsewhere. In the 27 simulations across three surveys, 25 upper endpoints failed the stability rule. With Enco’s original shape and reference volume the estimate near 100 km³ needs a separate test.
+
 ## Next test
 
-Determine whether joint spatial information can put the entire probability bound on one side of 2.5%.
+Check whether a fresh simulation can resolve the 2.5% tail under the independent prior. Separate this from the earlier question about transport.
 
-Check [the interpolation design](https://github.com/siyulai21/tephra-fallout-isopachs/tree/1ae11578d752f1a9d62524da730e9ccf8b8b883c/comparisons/wrapped-angular-covariance/enco-interpolation) for results before refining. Independently test a dependence bound on two regions with known covariance, then vary angular resolution. Separately inspect the [independent volume design and replication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a47853d060e0523dec5dffb6d23d307efe79fb08/comparisons/wrapped-angular-covariance/volume-prior) for a change in assumptions, including scale sensitivity at Pollena and Cordón Caulle.
+Start with `python -m pytest -q tests/test_volume_release.py`. Check the [fixed simulation extension](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a47853d060e0523dec5dffb6d23d307efe79fb08/comparisons/wrapped-angular-covariance/volume-prior/replication) for completed streams and [prior shift test](https://github.com/siyulai21/tephra-fallout-isopachs/blob/75b811e3d1dce29dc23adc119b2027671d58bc54/comparisons/wrapped-angular-covariance/volume-prior/ORDER-PLAN.md) before further development.
+
+For the spatial bounds check [the interpolation design](https://github.com/siyulai21/tephra-fallout-isopachs/tree/1ae11578d752f1a9d62524da730e9ccf8b8b883c/comparisons/wrapped-angular-covariance/enco-interpolation) for results before refining. Independently test a dependence bound on two regions with known covariance, then vary angular resolution.
 
 ## Decision
 
