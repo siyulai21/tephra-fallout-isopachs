@@ -9,13 +9,22 @@ from src.empirical_isopach.models.wrapped_angular.geometry import (
     Continuation, CROSSWIND_POLAR, LOCAL_DIRECTION, basis, directional_support, transported_mean,
 )
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
-from src.empirical_isopach.models.wrapped_angular.packet import protocol, read, write
+from src.empirical_isopach.models.wrapped_angular.packet import effective_mode, protocol, read, write
 from src.empirical_isopach.core.observations import Observations
 
 
 ANGLE = np.arange(16) * (2 * np.pi / 16)
 CROSS = 4. * np.column_stack((np.cos(ANGLE), np.sin(ANGLE)))
 ROTATION = np.array([[.6, .8], [-.8, .6]])
+
+
+def test_all_site_packet_identifies_effective_mode_for_each_training_set():
+    assert effective_mode(CROSS, 28.) == LOCAL_DIRECTION
+    for sites in (CROSS[::4], CROSS * 5):
+        assert effective_mode(sites, 28.) == CROSSWIND_POLAR
+        assert protocol(effective_mode(sites, 28.)) != protocol(LOCAL_DIRECTION)
+        for requested in ("normalized-transport", "tapered-advection", CROSSWIND_POLAR):
+            assert effective_mode(sites, 28., requested) == requested
 
 
 def test_support_uses_directions_once_and_only_near_the_source():
