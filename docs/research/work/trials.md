@@ -1,27 +1,29 @@
 # Do revised transport laws generalize to new fields and survey gaps?
 
-Reviewed 2026-12-14 UTC at `dabd385ba7a860d20d7f244614392174f89af0f8`.
+Reviewed 2026-12-14 UTC at `6add83f5e15eac4c4ad7f8fbd1d8825d10d63cbd`.
 
 ## Evidence
 
 [Design](../../../comparisons/wrapped-angular-covariance/calibration/DESIGN.md) · [Frozen trials and checkpoint procedure](../../../comparisons/wrapped-angular-covariance/calibration/RUNS.md) · [Offline verified handoff](../../../comparisons/wrapped-angular-covariance/calibration/HANDOFF.md) · [Second score implementation](../../../comparisons/wrapped-angular-covariance/calibration/SCORECHECK.md) · [Simulation precision](../../../comparisons/wrapped-angular-covariance/calibration/monte-carlo/PROSPECTIVE.md) · [Fixed transport comparison](../../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) · [Historical packet recovery](../../../comparisons/wrapped-angular-covariance/transport-normalization/RECOVERY.md)
 
-The [template for a new volume challenge](../../../comparisons/wrapped-angular-covariance/calibration/BLIND.md) requires separate registration. It has no access to sealed outcomes.
+The [template for a new volume challenge](../../../comparisons/wrapped-angular-covariance/calibration/BLIND.md) requires separate registration. The completed release has now been inspected and is development evidence for future work.
 
 Two different experiments use the same candidate engine. The prospective test has 84 synthetic surveys × three requested modes. The paired real-data study has 29 historical reference packets plus 58 alternatives. Current case revisions, including Mount St Helens with 206 instead of 180 observations, do not replace any historical input.
 
 The [continuous representation study](../../../comparisons/wrapped-angular-covariance/calibration/representation/COUPLED-RESULTS.md) finds at least 0.136 log RMS error for the secondary peak under the registered coefficient constraint. A [different centre profile](../../../comparisons/wrapped-angular-covariance/calibration/representation/CUSP.md) prevents an exact fit to each of the four synthetic fields even with unrestricted coefficients. It need not cause a large error in volume. Neither result ranks predictors. A new challenge can vary the centre while holding volume constant, with separate preregistration and scoring.
 
+The [known-volume release](../../../comparisons/wrapped-angular-covariance/calibration/synthetic/RESULTS.md) passed its 252-fit completeness gate with zero numerical warnings and a second reconstruction of all 17,696 entries. All four fields and their survey designs are now development examples. Capping at 100 cm and fitting the minimum as a point increased absolute log map-volume error in all twelve pairs under every transport. The [simulation calculation](../../../comparisons/wrapped-angular-covariance/calibration/monte-carlo/prospective/) resolves a worse mean interval score under capping for all three transports, and leaves 33 individual inclusion decisions open. No transport contrast separates on the four outcomes protected against this numerical error.
+
 ## Next test
 
-Verify completeness using the count-only readers, then recover one missing fit if resources and ownership permit.
+Compare the twelve capped reports under a known instrument limit and a point fit.
 
-For a quiet joined directory, `python -m benchmarks.wrapped_angular.calibration_checkpoint --run "$work/joined" --next` can identify one missing trial. Check the actual path and other writers first. This command reserves nothing. Reject restores marked `.INCOMPLETE` even when all mode folders look complete. For the prospective study, validate snapshot, input, version, mode, array, receipt and numerical-check identities. Keep the outcomes sealed until the complete 252-fit gate passes. Never inspect the predictions, partial scores or trends to direct development. Restrict diagnostic logs to authorized private storage. A traceback on corrupted input may expose raw predictions. Do not read numerical errors or publish logs during collection. Reproduce failures using artificial corruptions. Reconcile conflicting duplicates. A completed provisional fit with a warning stays in the denominator. Check transport packets separately.
+Use the [fixed saturation design](https://github.com/siyulai21/tephra-fallout-isopachs/blob/501c644047021443f1e52c56854b40aa3124fadd/comparisons/wrapped-angular-covariance/calibration/instrument/PLAN.md). Keep that experiment exploratory. A true sensor limit bounds the reading. The preservation of part of a bed can follow a different process. Protect any new challenge using genuinely separate inputs and registration. Separately verify the historical transport packets against the fixed roster.
 
 ## Decision
 
-After completeness, follow the registered scoring plan and independent score checks, reporting all designs, effective modes, warnings and mismatches. Pair the real surveys on the original editions and training masks. If the gate fails, diagnose identity or recovery without examining accuracy. A small fallback is to test the reader against synthetic corruptions. An inability to reconstruct the frozen engine blocks a new fit.
+No transport change follows from these artificial cases. Report all requested modes, effective continuations, warnings, matched denominators and unresolved comparisons. Preserve prior exposure and the original score tables alongside any follow-up.
 
 ## Recovery
 
-Run `python -m pytest -q tests/test_calibration_checkpoint.py tests/test_calibration_join.py tests/test_calibration_handoff.py tests/test_transport_status.py`. Use current checkpoint, trial and transport drivers. Following the linked recovery guides, extract only the indicated model files at `8d94fc059fb97d7c1b5330801848731edc29dcab` and historical reference at `61df518fd05b28c0ea04cea0beaa04af0586c3d4`. The old engine checkout lacks the current drivers. A single eligible trial can be selected with `--arms inspected --surveys single-72437-inspected --modes local-direction`. Use only the appropriate trial runner, joiner and status reader during collection. Rebuild missing scratch from registered inputs. Keep partial predictions private.
+Replay from the [published archive](../../../comparisons/wrapped-angular-covariance/calibration/synthetic/REPLAY.md). The original working folders and any private backups are unnecessary. To regenerate a trial for an explicit reproducibility check only, use current drivers with model files at `8d94fc059fb97d7c1b5330801848731edc29dcab`, never a later model substituted for the same experiment. For genuinely new protected work, wait for all registered checks before accessing outcomes, and follow the [continuity guide](../CONTINUITY.md).

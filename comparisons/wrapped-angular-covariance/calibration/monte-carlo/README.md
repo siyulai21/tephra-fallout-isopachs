@@ -6,6 +6,8 @@ These are sampling errors conditional on the fitted posterior and final spatial 
 
 ![Relative Monte Carlo bounds on the three volume quantiles, with all 29 surveys ordered by their upper endpoint precision](precision.png)
 
+In the separate [prospective study of 252 numerical laws](prospective/), the conditional precision calculation leaves 33 interval decisions unresolved. Comparisons between averaging schemes and reporting rules depend on different experimental designs.
+
 ## Survey-level precision
 
 For a reported quantile $Q$ with limits $l,h$ use $\max(Q/l,h/Q)$ as the excursion factor. The table gives medians over surveys and counts exceeding a descriptive factor of 1.2. Such a range does not establish that the simulation error exceeded 20%.
