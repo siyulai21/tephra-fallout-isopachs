@@ -1,6 +1,6 @@
 # What can island observations establish about offshore fallout?
 
-Reviewed 2026-12-14 UTC at `03e608fea3d4ba647587b1f10a360424b45668d1`.
+Reviewed 2026-12-14 UTC at `06c0a36e96810cf0a29e0061fa0da7bb29e795b7`.
 
 ## Evidence
 
@@ -10,11 +10,15 @@ On La Palma, 262 total thicknesses and 20 minima constrain the island far better
 
 At St Vincent, U1 and U2 have 59 and 71 thicknesses. Both units have an unsampled 115° sector. The records overlap, and neither unit represents a complete sequence. The main study here covers evidence and input reconstruction. Several sources share samples. Barbados catches include loading-only observations. The whole-rock density estimated from laboratory chemistry cannot convert those loadings to loose deposit thickness.
 
+On Martinique the [2–3 May 1902 map](../../../data/audits/pelee-1902-may-2/GEOGRAPHY.md) carries 23 historical estimates and three later sections. A [modern shore test](../../../data/audits/pelee-1902-may-2/SHORE.md) supports registration near Pelée, while the [outcrop editions](../../../data/audits/pelee-1902-may-2/OUTCROPS.md) cannot establish bed identity. Preserve the separate [P5 ranges](../../../data/audits/pelee-p5-a/RANGES.md). At least two [disjoint station sets](../../../data/audits/pelee-p5-a/AFFINE.md) require more than nearest-tenth rounding under either horizontal or straight-line distance. The horizontal contradiction remains using Unit A alone. The [terrain check](../../../data/audits/pelee-p5-a/TERRAIN.md) identifies two valleys at 229 and joint range and altitude discrepancies at 194 and 232. No site has been moved.
+
 ## Next test
 
 Compare the St Vincent U1 and U2 fits with the [14 U1 and 18 U2 alternatives](../../../data/audits/soufriere-st-vincent-2021/PROTOCOL.md) on matched footprints and at the 27 fixed positions in each manifest.
 
 Recover completed fits using the [proposed field roster](../FIELDS.md). Check masks, inputs, engine and numerical checks before comparing any outputs. At 28 retain the printed 4 cm U1, the 0.4 cm interpretation and exclusion. The independent map check favours 4 mm against a 20 mm total, but unresolved layer labels can still change the arithmetic. Check both alternative placements of 73 and the printed one separately. Inspect the unobserved northwest sector and the part of each integral beyond its last site. If the products are unavailable, reconcile a regional sampling window against a dated plume and determine what quantity it constrains.
+
+An independent source task is to trace P5 sites 229, 194 and 232 to named exposures, original coordinates and the distance convention. At 229 preserve both the mapped centre and the 9.4 km report. Check the Rivière Capot and Rivière Rouge candidates against dated maps and a named bank or road if available. Look for common georeferencing errors before assigning a local cause. Keep the two positions numbered 251 separate. The P5 table has no such row.
 
 ## Decision
 
@@ -25,3 +29,5 @@ Accept a unit correction from direct source reconciliation. Better agreement wit
 For La Palma use `python -m pytest -q tests/test_tajogaite_las_manchas*.py`. The [comparison](../../../data/audits/tajogaite-2021/las-manchas/RESULTS.md) and group study pin the model revisions separately. A next field check would seek paired immediate and later readings from independent campaigns at comparable vent radii. Preserve any evidence of disturbance or redistribution.
 
 For St Vincent run `python -m benchmarks.st_vincent_airfall`, `python -m benchmarks.st_vincent_scenarios` and `python -m pytest -q tests/test_st_vincent_*.py`. These check the source inputs without running the field fits. On the reviewed base run `python -m pytest -q tests/test_tajogaite_airfall.py`.
+
+For Pelée run `python -IS benchmarks/pelee_affine.py` from any complete source export. For the original fixed-elevation cases use `python -m benchmarks.pelee_p5_box_check --verify`. The [S3 source record](../../../data/sources/pelee-1902-may-2/S3.md) separates checks on public tables from those needing the original plate.
