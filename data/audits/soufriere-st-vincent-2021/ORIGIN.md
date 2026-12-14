@@ -4,6 +4,8 @@
 
 For both units we use **696856 E, 1474557 N in WGS84 UTM zone 20N**, equivalent to approximately **61.18251° W, 13.33187° N**. The digits identify a reproducible modelling assumption. They cannot locate an individual explosion to the nearest metre. The two alternative origins in the [prefit protocol](PROTOCOL.md) move the centre 147 or 238 m, enough to change bearings appreciably at stations only about a kilometre away.
 
+The [recorded coordinate](u1/provenance.json) keeps the projection used to prepare both surveys. Two projection builds returned latitudes of 13.33187371018423° and 13.331873710184228°. This final binary digit mattered to the byte comparison. The [replay](../../../benchmarks/st_vincent_evidence.py) checks the stored longitude and latitude against the original UTM pair in both directions to within one micrometre, then uses the recorded pair. That tolerance tests the computation. It has no bearing on vent uncertainty. The accepted CSVs, alternative inputs, positions and hashes are unchanged.
+
 ## Which point is the source?
 
 | Evidence | Approximate location in zone 20N | Interpretation |

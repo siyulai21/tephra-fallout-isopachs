@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from math import dist
 from decimal import Decimal
 from pathlib import Path
 from statistics import median
@@ -17,7 +18,19 @@ from benchmarks.st_vincent_panels import read, survey
 from benchmarks.st_vincent_sources import AUDIT, VENT, csv_rows, json_bytes, upstream
 
 GEOD = Geod(ellps="WGS84")
-ORIGIN = LL.transform(*VENT)
+
+
+# Preserve the projection recorded for the registered survey edition.
+# A last-bit PROJ difference should never change the receipt or the masks.
+def registered_origin(vent):
+    origin = (-61.1825065148869, 13.33187371018423)
+    if not (dist(XY.transform(*origin), vent) <= 1e-6 and
+            GEOD.inv(*origin, *LL.transform(*vent))[2] <= 1e-6):
+        raise ValueError("Registered St Vincent origin and projected coordinates disagree")
+    return origin
+
+
+ORIGIN = registered_origin(VENT)
 PAIRS = {43: 36, 44: 37, 46: 40, 47: 41}
 
 

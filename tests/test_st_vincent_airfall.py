@@ -10,7 +10,7 @@ import pytest
 
 from benchmarks.st_vincent_airfall import AUDIT, build, candidates, path
 from benchmarks.st_vincent_crater import XY
-from benchmarks.st_vincent_evidence import PAIRS
+from benchmarks.st_vincent_evidence import ORIGIN, PAIRS, registered_origin
 from benchmarks.st_vincent_panels import survey
 from benchmarks.st_vincent_scenarios import PINS, cm_from_load, station_no, write_or_check
 from benchmarks.st_vincent_sources import COMMIT, SRC, VENT, check_table, manifest, upstream
@@ -45,6 +45,23 @@ def test_release_edition(unit, n, zero, uncertain, loading):
         row = rows[site["id"]]
         assert not row["kind"] and not row["accepted_id"]
         assert site["inspection"] == row["reading"] + " " + row["decision"]
+
+
+def test_stored_vent_is_stable_across_projection_builds(monkeypatch):
+    from benchmarks import st_vincent_evidence as source
+    from types import SimpleNamespace
+
+    assert registered_origin(VENT) == ORIGIN
+    # The second latitude appeared on a different runner in the initial replay.
+    for lat in (13.33187371018423, 13.331873710184228):
+        monkeypatch.setattr(source, "LL", SimpleNamespace(transform=lambda *_: (ORIGIN[0], lat)))
+        assert registered_origin(VENT) == ORIGIN
+    with pytest.raises(ValueError, match="origin"):
+        registered_origin((VENT[0] + 0.01, VENT[1]))
+    for lat in (ORIGIN[1] + 1e-6, float("nan")):
+        monkeypatch.setattr(source, "LL", SimpleNamespace(transform=lambda *_: (ORIGIN[0], lat)))
+        with pytest.raises(ValueError, match="origin"):
+            registered_origin(VENT)
 
 
 def test_literal_units_loadings_and_independent_source_checks():
