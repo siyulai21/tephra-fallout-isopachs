@@ -479,7 +479,7 @@ def main():
         print(
             "Partial checkout. Only direct local links are checked for presence. "
             "Directories can be incomplete. Verify the full tree before release. "
-            "Use --available separately for examples."
+            "Keep the existing review date for a partial contribution. Use --available separately for examples."
         )
     if args.find is not None:
         try:

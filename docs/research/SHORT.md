@@ -55,7 +55,7 @@ python -IS scripts/research_packet.py --verify "$file" --revision "$rev"
 
 To carry the agenda plus the mathematical notes, their programs and the artificial sensor and area checks, add `--methods` to both commands. The file paths are explicit in the reader. This version omits field inputs and the field crosswalk. Review all the selected text, including the agenda and notices, before any transfer.
 
-**For an agenda without the worked examples**, add `--agenda-only` to both commands. This smaller selection contains standing instructions, topic handovers, the register, the two Python readers, the full file list for reference and project credits. It omits benchmark programs, case inputs, fit records and the candidate inventory. It still contains scientific writing and references. Review the contents for the intended use. Inspect `MANIFEST.json` for the actual selection. `--sha256` alone verifies either version against the expected digest.
+**For an agenda without the worked examples**, add `--agenda-only` to both commands. This smaller selection contains standing instructions, topic handovers, the register, the Python readers, the full file list for reference and project credits. It omits benchmark programs, case inputs, fit records and the candidate inventory. It still contains scientific writing and references. Review the contents for the intended use. Inspect `MANIFEST.json` for the actual selection. `--sha256` alone verifies either version against the expected digest.
 
 Both commands print the revision and SHA-256. Preserve the digest separately with the handover. The tool reads ordinary text blobs from the selected commit. It disables lazy fetching, ignores Git replacement objects and uncommitted changes, checks each object ID, and records the source paths, modes, sizes and hashes in `MANIFEST.json`. It writes an uncompressed ZIP in fixed order with a placeholder date. The commit identifies the edition. The archive contains no Git history, private working files, live calculation state or permission to use an external source. Review selected content and access terms before any transfer. A complete export is for local use by authorized researchers.
 
@@ -263,6 +263,33 @@ python -IS benchmarks/wrapped_angular/volume_detection.py
 ~~~
 
 This rebuilds six tables using only the [fixed synthetic fields](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/fields.csv), including 576 station contributions and 54 amplitude shifts. Follow the [information study](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/README.md). On layout 72437, truth 0, mask `all`, divide the `binary` column by `reported`. In [the fixed comparison](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/coverage.csv) the fraction is about 0.626. In [the comparison allowing different fitted amplitudes](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/profiled.csv) it is about 0.253. Explain why minimizing the two losses separately need not give the detection fraction at a single shared amplitude. For a second check, subtract the separately optimized `inner` and `outer` reported losses from their jointly optimized `all` value. The remaining 0.83818 matches the [shared scale across regions](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/common.csv). The units are expected log likelihood ratios, not ash mass or observed frequency.
+
+## Bring a partial contribution back
+
+Keep the original packet and its digest separately from the working copy. Leave a result that can survive a lost conversation. A short study note or a patch with these details is enough.
+
+| Include | Enough for another researcher to act |
+|---|---|
+| Scope | Topic, exact starting revision (or uncertain origin), question, quantity and prior exposure to the answers. |
+| Evidence | Which original files and editions were used, with hashes for anything outside the packet. Name the missing evidence that could change the interpretation. |
+| Change | Proposed files or small edits, result and closest counterexample. State the assumption behind the decision. Separate source custody from any proposed transfer. |
+| Test | Command, expected values or tolerance, check actually completed and one discriminating test still to do. Give a useful alternative if blocked. |
+
+For example, a proposed mathematical counterexample can settle whether an ordering follows from marginal detection rates. Reproducing it against a reduced selection cannot establish which sites were visited. Keep the existing `Reviewed` line in the handover. Add the date and **specific scope** next to the new evidence. State which field question remains open.
+
+From a complete checkout, inspect pending changes, current upstream and open reviews. Before integrating a draft, compare its original verified files with the intended local integration commit. Here `file` is the original ZIP and `expected` its independently retained SHA-256. Substitute the topic under review.
+
+~~~sh
+current=$(git rev-parse --verify 'HEAD^{commit}')
+python -IS scripts/research_packet.py --verify "$file" --sha256 "$expected" --compare-to "$current"
+python -IS scripts/research_brief.py --topic volume --changes --plans
+~~~
+
+The first Python command exits with status 1 **after listing differences** if any selected paths have changed. A failed verification or unavailable commit also requires investigation. Check that the printed comparison includes the expected two revisions. The earlier Git objects need not survive. The tool derives the original blob IDs and file modes from the trusted ZIP and reads only the destination tree entries at those paths. It does not open later study contents or inspect extra files. The second command checks the current handover against its earlier review, including direct local evidence that might never have entered the ZIP. Neither compares local drafts, verifies study completion or discovers all new work.
+
+- Compare changes in inputs, controls, edition, intended outcome and decision criteria before reusing a calculation. Reconcile other evidence and changed instructions as well. With no packet, compare the original files by revision or independently retained hashes.
+- Preserve intervening work even when a patch still applies. Reapply only the intended change. Rerun the affected checks on the integrated files. Mark work provisional if a required dependency cannot be reconciled.
+- Advance the [topic review](README.md#maintain-the-agenda) only after accounting for evidence changes since the recorded review. Keep superseded evidence traceable. Follow the [outgoing review](WORKFLOW.md#inspect-the-commits-that-will-leave-the-workspace) before transferring anything.
 
 ## Preserve progress
 
