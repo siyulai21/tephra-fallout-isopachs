@@ -1,12 +1,12 @@
 # Which 1815 Tambora depths represent fallout at identifiable sites?
 
-Reviewed 2026-12-14 UTC at `1de429ca937af8b1be91a21bbe5cb6030c065a23`.
+Reviewed 2026-12-14 UTC at `0410624460a645d9ec723548c8d86e5e3dfd5b5b`.
 
 ## Evidence
 
 [Released survey](../../../eruptions/tambora/README.md) · [Page readings](../../../data/sources/tambora-1815/historical.csv) · [Source identities](../../../data/sources/tambora-1815/source-register.csv) · [Crosswalk](../../../data/audits/tambora-1815/supplied-crosswalk.csv) · [Decisions](../../../data/audits/tambora-1815/decisions.csv) · [Station evidence](../../../data/audits/tambora-1815/snellius.csv) · [Effects](../../../data/audits/tambora-1815/legacy/README.md)
 
-The 26 original point values remain provisional. A secondary compilation explains the row order, with discrepancies in two coordinates and one non-detection. An independent station reading supports latitude 7°49.5′ S at Snellius 167. The four marine equivalents change the median-map integral by 12.62 km³ in one fixed comparison, 69% of it beyond sampling range. None of the 25 scenarios is an adopted correction. A [separate study of Bima and two proxy sites](https://github.com/siyulai21/tephra-fallout-isopachs/blob/94e17244a8ac4e37d870dabc3dba72c4dbcb5e9b/data/audits/tambora-1815/accounts/PLAN.md) may be in progress. Check its branch and subsequent reviews before repeating any fits.
+The 26 original point values remain provisional. A secondary compilation explains the row order, with discrepancies in two coordinates and one non-detection. An independent station reading supports latitude 7°49.5′ S at Snellius 167. The four marine equivalents change the median-map integral by 12.62 km³ in one fixed comparison, 69% of it beyond sampling range. None of the 25 scenarios is an adopted correction. In [16 historical comparisons](../../../data/audits/tambora-1815/accounts/README.md) omitting the foot of Tambora and Batavia always lowered the integral, together by at most 1.51%. Omitting the foot alone lowered the vent median by 27–33%. The later Bima report raised the integral by about 8% compared with the compiled 10 cm. No model choice identifies the correct account.
 
 ## Next test
 
@@ -20,4 +20,4 @@ Change the provenance only if the key and coordinate share an identifiable recor
 
 ## Recovery
 
-Run `python -S -m benchmarks.wrapped_angular.tambora_effects` from a clean checkout for the 25 stored profiles and their inputs. No fit is needed. [Recovery details](../../../data/audits/tambora-1815/legacy/README.md#model-and-replay) and [reading instructions](../../../data/sources/tambora-1815/README.md) distinguish the public evidence from separately licensed scans. Keep a future survey revision separate from the original input, historical trials and provisional comparisons.
+Run `python -S -m benchmarks.wrapped_angular.tambora_effects` from a clean checkout for the 25 stored profiles and their inputs. Use `python -S -m benchmarks.wrapped_angular.tambora_account_review` to check 14 additional profiles, two reused fits and all matched contrasts. No fit is needed. [Recovery details](../../../data/audits/tambora-1815/legacy/README.md#model-and-replay) and [reading instructions](../../../data/sources/tambora-1815/README.md) distinguish the public evidence from separately licensed scans. Keep a future survey revision separate from the original input, historical trials and provisional comparisons.
