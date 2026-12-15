@@ -59,6 +59,34 @@ A checksum can pass even when the analysis needs an unlisted file. When the resu
 
 If the workspace does not survive, recover from the latest shared revision and the published study design. Mark the private result unavailable. Recheck the accessible evidence or perform a new, explicitly identified replication only if its value justifies the effort. Keep the programme moving on independent problems. Do not ask the founder for routine prioritization.
 
+### Check a separately retained handover
+
+A public selection can pass every check while a required private result is missing. Keep a short dated note with each completed private stage. Identify the topic and aliases, public revision or packet digest, previous stage superseded, last verified unit, named files, permitted checks, replay and next decision. Mark a stage complete only after checking the declared inputs, outputs and final exit. Keep the preceding stage intact until its successor is verified.
+
+Where allowed, keep a separate trusted record of **which stage is current**, its file count and the SHA-256 of its entire manifest. This can be a line in an independently retained authorized research log. Keep both the files and the record under the appropriate access restrictions. An old digest and an old collection can agree perfectly. Never establish the current digest from a possibly incomplete copy. A checksum alone cannot recover a file.
+
+For a small study, use a simple `sha256sum` manifest in its own directory. For example, from a new private stage in a trusted workspace, after checking these **three** illustrative files and the planned inventory, run
+
+~~~bash
+set -euo pipefail
+umask 077
+(set -C; sha256sum -- README.md PLAN.md step/verified.csv > SHA256SUMS)
+sha256sum --strict -c SHA256SUMS
+sha256sum SHA256SUMS
+~~~
+
+Keep an interrupted manifest separate. Before recording the stage as ready, reconcile every path, verify the expected count and test the intended replay. Never list confidential outcomes in a check for someone restricted to status information. Prepare a separate status-only record where appropriate.
+
+On resumption the optional [handover checker](../../scripts/research_handover.py) also works in the small public selections that contain it. It requires standard Python 3.11 or 3.12 on POSIX. From the checkout or selection root, set `manifest` to the authorized file and `digest` and `count` to the separately trusted values. Even the manifest can reveal study details. Respect blind review boundaries.
+
+~~~bash
+python -IS scripts/research_handover.py "${manifest:?}" --sha256 "${digest:?}" --count "${count:?}"
+~~~
+
+By default only the manifest is read. **If every listed file may be inspected**, repeat that command with `--files`. This streams each listed file for SHA-256 comparison without running it. A failure names a row where possible. Use a stable, trusted directory and parents, with no concurrent writers. The reader accepts up to 1 MiB of UTF-8 inventory. Each line has a lowercase digest, two spaces, a unique relative name using forward slashes, and a line feed. Use simple printable names without dot components, hidden components, surrounding spaces, backslashes, colons or links. Avoid files that differ only by case.
+
+Record whether the local record was unavailable, the manifest alone matched, or all listed bytes matched. Report replay separately. A missing or changed file leaves the dependent step unresolved. Preserve it and investigate the discrepancy before proceeding with that step. The script cannot identify omissions in the original list, inspect unlisted work, confirm authorization or establish which edition is latest.
+
 ## Check which software produced a result
 
 Identify the input edition, software source and report edition separately. In the [historical forecast archive](../../comparisons/wrapped-angular-covariance/calibration/lineage/README.md), 29 reports carry seven engine hashes. Only one report matches the software in the same archive. Some changes alter a digest without changing predictions. A model fitted on a subset can also have a [different direction rule](../../comparisons/wrapped-angular-covariance/calibration/lineage/DIRECTIONS.md) from the full survey.

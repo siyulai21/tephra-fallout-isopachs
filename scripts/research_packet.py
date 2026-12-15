@@ -18,6 +18,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 LIST = "docs/research/short-session.paths"
 DESIGNS = "scripts/research_designs.py"
+HANDOVER = "scripts/research_handover.py"
 REVIEW = "docs/research/REVIEW.md"
 CHECKPOINTS = "docs/research/CHECKPOINTS.md"
 REQUIRED = frozenset(
@@ -123,7 +124,7 @@ def selection(raw):
             )
             and (
                 name in REQUIRED
-                or name == DESIGNS
+                or name in (DESIGNS, HANDOVER)
                 or name in CASE_EXAMPLE
                 or name in METHOD_NOTES
                 or name.startswith(
@@ -185,7 +186,7 @@ def agenda_paths(text, names):
     checked(bool(topics) and len(set(topics)) == len(topics), "Need one agenda link per topic")
     selected = GUIDANCE | {f"docs/research/work/{name}.md" for name in topics}
     # Older editions may lack some of the separate guides or the design reader.
-    selected = selected | ({DESIGNS, REVIEW, CHECKPOINTS} & set(names))
+    selected = selected | ({DESIGNS, REVIEW, CHECKPOINTS, HANDOVER} & set(names))
     listed = {path for path in names if path.startswith("docs/research/work/")}
     checked(selected <= set(names) and listed <= selected, "Reconcile guidance, agenda and handover list")
     return sorted(selected)
@@ -260,6 +261,12 @@ def build(root, revision, *, agenda_only=False, methods=False):
         "Check study coverage with python -IS scripts/research_brief.py --check-register\n"
         if b"--check-register" in bodies["scripts/research_brief.py"] else ""
     )
+    local = (
+        "Check any separately authorized local handover as described in docs/research/CONTINUITY.md.\n"
+        "This packet cannot establish whether private work survives.\n"
+        if HANDOVER in listing
+        else ""
+    )
     extra = {
         "REVISION": (revision + "\n").encode("ascii"),
         "MANIFEST.json": (json.dumps(receipt, sort_keys=True, indent=2) + "\n").encode(),
@@ -274,6 +281,7 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "Read the agenda with python -IS scripts/research_brief.py --partial\n"
             "For selected examples use python -IS scripts/research_brief.py --available\n"
             + register
+            + local
             + (recovery if DESIGNS in listing else "")
             + "If the chosen design is missing, check the named revision or use the three-site example in SHORT.md.\n"
             "None of these selections supports the full field-candidate check.\n"
@@ -327,6 +335,8 @@ def members(saved):
     checked(names <= allowed, "Unexpected member outside the selection")
     checked(DESIGNS not in allowed or DESIGNS in names, "Missing listed design reader")
     checked(REVIEW not in allowed or REVIEW in names, "Missing listed review instructions")
+    checked(CHECKPOINTS not in allowed or CHECKPOINTS in names, "Missing listed checkpoint guide")
+    checked(HANDOVER not in allowed or HANDOVER in names, "Missing listed handover checker")
     return items
 
 

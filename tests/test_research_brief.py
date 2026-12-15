@@ -417,6 +417,11 @@ def test_short_question_search_does_not_require_or_read_example_files(tmp_path):
         assert "SHORT.md#check-a-named-pattern-against-the-survey-count" in result
         assert "--topic andes" in result
         assert "handovers and" in result and "registered designs." in result
+    for query in ("proper marginal", "proper marginals", "seven site distribution", "seven-site distributions"):
+        result = run("--partial", "--find", query)
+        assert "Synthetic example / report_selection" in result
+        assert "Synthetic example / report_refitting" in result
+        assert "excludes private handovers" in result
     fallback = "docs/research/SHORT.md#a-three-site-calculation-with-no-case-files"
     assert fallback in run("--partial", "--find", "three-site calculation")
     for alias, destination in (
