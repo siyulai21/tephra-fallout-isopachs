@@ -2,7 +2,7 @@
 
 **At 1 cm, fitting the sensor ceiling as a lower bound reduced mean footprint overlap. At 32 cm it increased mean overlap.** Both directions held in every one of sixteen newly shifted grids and every prespecified pair of shifts. At 1 cm the sign for an individual artificial deposit and layout was much less reliable. Seven of the twelve comparisons took both signs across the eight pairs.
 
-[Design](PLAN.md) · [Mean changes](tables/persistence.csv) · [Case weights and error costs](LOSS.md) · [Individual signs](tables/sensitivity.csv) · [Quick check](REPLAY.md#a-short-independent-check) · [Reproduction](REPLAY.md) · [Earlier sensor experiment](../README.md)
+[Design](PLAN.md) · [Mean changes](tables/persistence.csv) · [Case weights and error costs](LOSS.md) · [Station distance](DISTANCE.md) · [Spatial penalties](SMOOTH.md) · [Individual signs](tables/sensitivity.csv) · [Quick check](REPLAY.md#a-short-independent-check) · [Reproduction](REPLAY.md) · [Earlier sensor experiment](../README.md)
 
 ## The comparison
 

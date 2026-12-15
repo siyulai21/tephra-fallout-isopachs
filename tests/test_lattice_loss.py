@@ -196,3 +196,55 @@ def test_joint_losses(scores):
     for bad in [[0] * 4, [-1, 1, 1, 1], [1, 1]]:
         with pytest.raises(ValueError):
             loss.crossings(scores, "inspected", seeds, bad)
+
+
+def test_area_only_spatial_limits():
+    # Assign the same numbers of errors in all arrangements. There are
+    # four cells inside the truth and enough outside for disjoint alarms.
+    for n, m, p, q in itertools.product(range(5), range(5), range(3), range(3)):
+        event = audit.Area(4 - n, p, n)
+        capped = audit.Area(4 - m, q, m)
+        result = loss.marginal(event, capped)
+        losses = set()
+        for i in itertools.combinations(range(4), m):
+            for j in itertools.combinations(range(4, 8), q):
+                a = set(range(n)) | set(range(4, 4 + p))
+                b = set(i + j)
+                losses.add(len(a - b))
+        assert losses == set(range(result.low, result.high + 1))
+        assert result.change == n - m + p - q
+    with pytest.raises(ValueError, match="Common truth"):
+        loss.marginal(event, audit.Area(7, 2, 0))
+    assert loss.change_at_tie(-5, 3) == Q(8, 3)
+    assert loss.change_at_tie(-5, 0) is None
+    assert loss.change_at_tie(0, 0) == loss.change_at_tie(5, 2) == 1
+
+
+def test_only_totals_leave_the_doubling_test_open(scores):
+    tables = loss.designs()
+    seeds = loss.fresh_pairs()[0]
+    rows = loss.area_limits(scores, seeds)
+    (a, w), (b, v) = loss.area_window(rows, tables)
+    assert 1.11708 < a < 1.11710 and 2.07498 < b < 2.07499
+    assert w != v
+    for selected, x, chain in [(w, a, "high"), (v, b, "low")]:
+        for t in tables:
+            z = sum(y * (s.change + (x - 1) * getattr(s, chain)) for y, s in zip(t, rows, strict=True))
+            assert z <= 0 and (t != selected or z == 0)
+    # The spatial and price criteria can differ even using the same two shifts.
+    assert b < loss.robust(scores, "capped", 32, tables)[0][-1]
+    low, high = loss.area_window([loss.Margin(-1, 0, 0)] * 12, tables)
+    assert low[0] is high[0] is None
+
+
+def test_each_shift_has_a_different_price_requirement(scores):
+    t = (3, 0, 0, 0, 2, 1, 0, 0, 3, 1, 2, 0)
+    a, b = loss.fresh_pairs()[0]
+    changes = []
+    for k in [a, b]:
+        [(p, n)] = loss.share_lines(scores, "capped", 32, (k,), [t])
+        changes.append(n + 2 * p)
+    assert changes[0] < 0 < changes[1] and sum(changes) < 0
+    tables = loss.designs()
+    worst = max(loss.additive_extrema(scores, (k,), loss.WIDTHS, tables)[1] for k in audit.SHIFTS)
+    assert -3096.648 < worst < -3096.647
