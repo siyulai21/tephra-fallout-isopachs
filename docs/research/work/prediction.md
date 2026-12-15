@@ -1,6 +1,6 @@
 # Where and why do forecasts miss thick deposits?
 
-Reviewed 2026-12-14 UTC at `3dfbd1bd744440b3208fd7c26dc38f08c62b968f`.
+Reviewed 2026-12-15 UTC at `c0ac0865d1f93a9714beee9418a02e36cd3aa298`.
 
 > The origin audit and fixed-origin forecasts answer separate questions. Preserve the matched holdouts. If both investigations are already covered, identify the averaging geometry in the Kostenki excavation records.
 
@@ -29,6 +29,8 @@ Only the archived forecast was checked for separated sections. [One of twelve ca
 [Scaling 25 Campanian pumice thicknesses](../../../comparisons/wrapped-angular-covariance/calibration/component-fraction/README.md) by two still leaves 20 of 21 distal reports above the interval. Across **every** shared multiplier from one to four, 17 stay high under the registered rule. A mathematical upper bound alone gives an eighteenth at Borshchevo. Neither of the other two shows a demonstrated reversal. A shared fraction for the missing fallout cannot explain the pattern over that range. The test says little about differences among sites. The same 21 reports were reused throughout.
 
 The [named pattern and survey count](../../methods/report-selection.md) can rank the same two models differently even if all six-site distributions agree across an eight-site survey. If all seven-site distributions agree the two changes must have the same sign for fixed targets. This is a mathematical result. No field probabilities were calculated.
+
+Station identity matters for both prediction and source reviews. At Puyehue–Cordón Caulle, reconcile `PC-055` and `PC-055R` separately in the [layer table](../../../data/audits/cordon-caulle-2011/layer-table.csv) and [locality decisions](../../../data/audits/cordon-caulle-2011/localities.csv) by zone, coordinates and section label. At `PC-053` check the target horizon and any recognition threshold before treating an entry as a numerical limit. Verify this source comparison with `python -m benchmarks.toya_caulle_airfall --verify`, which also checks Toya.
 
 ## Next test
 

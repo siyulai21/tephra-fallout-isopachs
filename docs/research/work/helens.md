@@ -1,6 +1,6 @@
 # Why does the 1980 Mount St Helens reconstruction miss the deposit axis?
 
-Reviewed 2026-12-15 UTC at `1e0506663a75a5dbf99e20ca11a9e3d68c47f699`.
+Reviewed 2026-12-15 UTC at `c0ac0865d1f93a9714beee9418a02e36cd3aa298`.
 
 > Geographic fold 3 and the distal test share 51 of 52 targets. Recover station dates and loading conversions before dividing residuals by source. If blocked, bound the effect of the two unmatched targets.
 
@@ -16,7 +16,7 @@ For `MSH-JD1` and `MSH-JD21`, check the [Davis tables](../../../data/audits/moun
 
 Check the [fixed-mask summaries and observations](../../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/), [Montana conversion evidence](../../../data/audits/mount-st-helens-1980/reinspection/loading/), [loading reconstruction](../../../benchmarks/helens_loading.py) and [Wood source check](../../../data/audits/mount-st-helens-1980/reinspection/wood/) before assigning independence. In particular track `MSH-TB1` separately from `MSH-TBUNKNOWN`. Check the result after omitting `MSH-SW328` and `MSH-SW344` together.
 
-On 2026-12-15 UTC a [mathematical check](../../methods/target-robustness.md) separated uncertainty in a common multiplier, separate target edits and changes at the same sites across both tests. The artificial examples are available in the methods selection. With the paired table available, compare the full and shared sets under fixed forecasts. Check station dates and loading conversions before defending any cap or shared group. A bound on the influence of held depths cannot establish what happens when the same stations enter training.
+On 2026-12-15 UTC a [mathematical check](../../methods/target-robustness.md) separated uncertainty in a common multiplier, separate target edits and changes at the same sites across both tests. The [reader](../../../benchmarks/target_robustness.py) checks the [paired table receipt](../../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/receipt.json) and the station identifiers. An exchange of equal-depth station codes in one test can escape separate score checks. The artificial examples are available in the methods selection. With the paired table available, compare the full and shared sets under fixed forecasts. Check station dates and loading conversions before defending any cap or shared group. A bound on the influence of held depths cannot establish what happens when the same stations enter training.
 
 ## Next test
 
