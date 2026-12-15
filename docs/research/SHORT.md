@@ -2,6 +2,8 @@
 
 [Session brief](SESSION.md) · [Agenda](README.md) · [File list](short-session.paths) · [Continuity](CONTINUITY.md)
 
+For a separate [independent reading](REVIEW.md), supply the question and permitted evidence alone with the applicable instructions. Every general selection below can reveal expected results.
+
 Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
 
 ## Pick the smallest useful handover
@@ -100,7 +102,7 @@ A reduced copy cannot show work retained privately elsewhere. If you have access
 
 The second command looks for a **selection** of small checks in agenda order. It only tests for files. It never runs their code or checks for results.
 
-Follow the section link below the command for the assumptions, checks and follow-up question. To find related work, search a displayed phrase or method name with `python -IS scripts/research_brief.py --partial --find "named subset"` or `python -IS scripts/research_brief.py --partial --find report_selection`. Both find the same example even in an agenda without the program. Read the topic before undertaking the test and add `--plans` to its command to check related designs.
+Follow the section link below the command for the assumptions, checks and follow-up question. To find related work, search a displayed phrase or method name with `python -IS scripts/research_brief.py --partial --find "named subset"` or `python -IS scripts/research_brief.py --partial --find report_selection`. Both find the same example even in an agenda without the program. The index includes selected concepts such as `conditional independence`, `same counts`, `count distribution` and `asymmetric loss`. It does not search method text or study results. Read the topic before undertaking the test and add `--plans` to its command to check related designs.
 
 If an important design is missing, first check the register and its immutable link. If that evidence cannot be reached, choose the most useful local question and identify what would change the decision. The [three-site calculation](#a-three-site-calculation-with-no-case-files) fits even the agenda alone.
 
@@ -139,11 +141,13 @@ for change in (0, 1):
 PY
 ~~~
 
-The two answers are `7/64` and `9/64`. Multiplying the three marginal probabilities gives `8/64`. Each pair looks independent under either law. For a further test, replace a binary state by the sign of a continuous log thickness deviation. Identify which additional assumption would make multiplication valid and which conditional information is shared. This is a counterexample about probability. It supplies no probability for a real deposit. The methods and expanded selections include [the sharp bounds and model restrictions](../methods/joint-reports.md).
+The two answers are `7/64` and `9/64`. Multiplying the three marginal probabilities gives `8/64`. Each pair looks independent under either law. **Reproduction check.** Replace a binary state by the sign of a continuous log thickness deviation. Identify which extra assumption makes multiplication valid and which conditional information is shared. The [continuous check and sharp bounds](../methods/joint-reports.md) already cover this in the methods and expanded selections. The example supplies no probability for a real deposit.
+
+**Shared errors.** Keep the error variance fixed while varying the fraction common to all sites. The [worked comparison](../methods/joint-reports.md#what-if-reporting-errors-share-a-component) shows which pair distributions still agree and how different thresholds affect the conclusion. A possible extension is to design repeat observations that separate an instrument effect from a shared component of the field. Specify what can vary between readings. Search for work on conditional independence and common errors first.
 
 ### When the worked examples are available
 
-Pick one question with a realistic chance of changing a decision. The examples below can establish readiness or reveal a discrepancy. A successful replay by itself need not justify a new commit. Recheck the live agenda before choosing one.
+Treat each listed command as a reproduction check. A proposed extension is a question to investigate after checking for subsequent work. Its presence here does not establish novelty. A successful replay by itself need not justify a new commit. Recheck the live agenda and prioritize the question most likely to change a decision.
 
 ### Check a named pattern against the survey count
 
@@ -167,7 +171,7 @@ python -IS benchmarks/report_refitting.py
 python -IS benchmarks/report_extension.py
 ~~~
 
-In the [eight-site example](../methods/report-refitting.md), every prediction excludes its own observation. For the partner rule check the signed coefficients −2, 18 and 2. For the row `same counts`, reproduce why even the complete count distribution can miss a change in the named pattern. How would that matter with different costs for errors in different regions?
+In the [eight-site example](../methods/report-refitting.md), every prediction excludes its own observation. For the partner rule check the signed coefficients −2, 18 and 2. For the row `same counts`, reproduce why even the complete count distribution can miss a change in the named pattern. The [regional costs check](../methods/report-refitting.md#what-survives-regional-weighting) uses the same predictions. Reproduce the slopes −4, 0 and 4 for a loss of at least 11 before changing the forecasting rule.
 
 In the [extension test](../methods/report-extension.md), verify why extending the example to 51 interchangeable reports preserves every unique majority prediction while a 50-report extension need not. These numbers apply only to the invented probabilities. For a new test choose an asymmetric loss before fitting. Check the value at each conditional tie and both one-sided limits. Name the evidence needed to justify the loss and the symmetry assumption.
 

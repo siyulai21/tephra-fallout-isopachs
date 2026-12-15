@@ -8,6 +8,7 @@ import sys
 import pytest
 
 from scripts.research_brief import (
+    CONCEPTS,
     EXAMPLES,
     GUIDES,
     REGISTER,
@@ -374,6 +375,7 @@ def test_every_displayed_problem_has_a_searchable_route_back_to_its_study(capsys
     guide = (ROOT / "docs/research/SHORT.md").read_text()
     suggestions = choices(ROOT, topics)
     assert {Path(entry.split()[0]).stem for _, _, _, entry, _ in EXAMPLES} == GUIDES.keys()
+    assert CONCEPTS.keys() == GUIDES.keys()
     for _, name, q, entry, _ in EXAMPLES:
         key = Path(entry.split()[0]).stem
         title = GUIDES[key]
@@ -386,7 +388,7 @@ def test_every_displayed_problem_has_a_searchable_route_back_to_its_study(capsys
         idx = next(i for i, row in enumerate(suggestions) if q in row)
         assert label in suggestions[idx + 2] and key in suggestions[idx]
         # Search describes examples even when a short packet has no script.
-        for query in (q, key, title, label, "python -IS benchmarks/" + entry):
+        for query in (q, key, title, label, "python -IS benchmarks/" + entry, *CONCEPTS[key]):
             find_related(topics, plans, query, tmp_path)
             output = capsys.readouterr().out
             assert all(token in output for token in [command, q, key, label, "--available"])
@@ -411,6 +413,17 @@ def test_short_question_search_does_not_require_or_read_example_files(tmp_path):
         assert "handovers and" in result and "registered designs." in result
     fallback = "docs/research/SHORT.md#a-three-site-calculation-with-no-case-files"
     assert fallback in run("--partial", "--find", "three-site calculation")
+    for alias, destination in (
+        ("CONDITIONAL independence", "report_moments"),
+        ("continuous check", "report_moments"),
+        ("same counts", "report_refitting"),
+        ("count DISTRIBUTION", "report_refitting"),
+        ("asymmetric-loss", "report_extension"),
+    ):
+        found = run("--partial", "--find", alias)
+        assert f"Synthetic example / {destination}" in found and "reproduction checks" in found
+        assert "python -IS benchmarks/" not in found
+    assert fallback in run("--partial", "--find", "continuous check")
     menu = run("--available")
     assert fallback in menu and "report_selection" not in menu
     (root / "benchmarks").mkdir()

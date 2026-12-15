@@ -2,6 +2,8 @@
 
 [One session](SESSION.md) · [Open questions](README.md) · [Why the present choices were made](DECISIONS.md) · [Recovery](CONTINUITY.md)
 
+For an [independent reading](REVIEW.md), the director checks earlier work and prepares the question without revealing the proposed conclusion. Preserve the first answer before any comparison.
+
 Choose the relevant path below. Retain the study-specific protocol when it sets a stricter condition. A source audit, a numerical experiment and a catalogue release can each be useful, reviewable outcomes.
 
 ## Decide what would count as evidence

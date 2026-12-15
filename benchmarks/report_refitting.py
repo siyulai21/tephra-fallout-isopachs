@@ -134,6 +134,13 @@ def main():
     for name, masks in cases().items():
         result = profile(raw, majority(masks))
         print(name, result.slope[127], result.slope[255], result.tail(7)[1], result.fixed_projections())
+        if name == "same counts":
+            slopes = []
+            for cost in (2, 3, 4):
+                losses = [cost * (e & 15).bit_count() + (e >> 4).bit_count() for e in range(256)]
+                _, slope = result.event(e for e, loss in enumerate(losses) if loss >= 11)
+                slopes.append(slope)
+            print("  regional slopes at loss 11 or higher for costs 2, 3, 4", *slopes)
         if name == "paired":
             a, b = result.event([127])
             p, q = result.tail(7)

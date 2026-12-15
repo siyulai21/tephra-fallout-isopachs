@@ -27,6 +27,50 @@ Draw the shared state **once per joint prediction**. Integrate any remaining dep
 
 One can also retain every proper marginal of a correlated Gaussian without fixing the joint event. For dimension $n\ge3$, take any nonsingular Gaussian density $g$ and $h(x)=1_{(0,1]}(x)-1_{[-1,0)}(x)$. Add or subtract $\epsilon\prod_i h(x_i)$ with $0<\epsilon<\min_{[-1,1]^n}g$. The densities stay nonnegative. Integrating out any coordinate eliminates the perturbation, since $h$ has integral zero. The all-positive probability moves up or down by $\epsilon$. This construction concerns a continuous law without the binary observation restriction below.
 
+### What if reporting errors share a component?
+
+Here is a way to check what a protocol must specify. In the continuous example let the sign triple $S$ be uniform among those with product $h$ equal to $+1$ or $-1$. Give each site magnitude $A_i$ distributed as an absolute standard normal. Let $E_i$ and $U$ be standard normals. The three magnitudes and four disturbances are **all mutually independent** and independent of the sign triple. Put
+
+$$
+N_i=\sqrt{1-r}\,E_i+\sqrt r\,U,\qquad
+Y_i=S_i A_i+N_i,\qquad 0\le r\le1.
+$$
+
+Observe all three indicators $Y_i>0$ with no selection on their values. Compare the probability of three detections under $h=+1$ and $h=-1$, in that order. This is a synthetic comparison of **two observation laws**.
+
+Every pair of readings remains bivariate normal with variances two and covariance $r$ under both laws. The pair detection probability is $1/4+\arcsin(r/2)/(2\pi)$. In an isotropic normal plane two projections of correlation $\rho$ have axes separated by $\arccos\rho$, so their signs disagree with probability $\arccos(\rho)/\pi$. The pair law identifies $r$ given this scale model. It cannot identify $h$. Conditioning a pair on the third report can change that conclusion.
+
+Given the entire noise vector, the positive-report probability at a site of sign $s$ is $\Phi(N_i)+s q(N_i)$ where $q(x)=\Phi(-|x|)$. Multiply at fixed signs and noise, then average over signs. Only the constant and the triple product survive. Thus
+
+$$
+P_h=\frac18+\frac{3}{4\pi}\arcsin(r/2)+\frac{h}{2}D(r),\qquad
+D(r)=2\,E\left[E\{q(N_1)\mid U\}^3\right].
+$$
+
+The common part follows by randomizing $h$ fairly. Then the readings are jointly normal, odd sign moments vanish and the three pair moments determine the all-positive probability. For the difference use the conditional independence of the three **noises** given $U$. Parity can still link the signs.
+
+For a standard normal $Z$, $q(Z)$ is uniform from zero to one half. Hence $D(0)=1/32$ and $D(1)=1/16$. The difference grows strictly. To see this, take independent Gaussian increments with variances $s,t-s,1-t$ for $0\le s<t\le1$. Let $X_s,X_t,Z$ be the cumulative sums. Conditioning $q(Z)$ on $X_t$ gives the inner mean for $r=t$. The increment $Z-X_t$ is independent of $(X_s,X_t)$, so $E[q(Z)\mid X_s,X_t]=E[q(Z)\mid X_t]$. Averaging again given $X_s$ gives the conditional mean for $r=s$. Strict Jensen for the cube applies because the later conditional mean is positive, nonconstant and approaches zero in both tails, and $X_t$ given $X_s$ has full support.
+
+| Shared fraction | Three detections under $+$ | Three detections under $-$ |
+|---|---|---|
+| 0 | $9/64$ | $7/64$ |
+| 1/2 | 0.2032729924 | 0.1673729425 |
+| 1 | $9/32$ | $7/32$ |
+
+For a separate check, an independent reader integrated each sign case at $r=0,0.05,0.25,0.5,0.75,0.9,0.99,1$ with an absolute probability tolerance of $10^{-8}$. The [test](../../tests/test_report_moments.py) recomputes those probabilities by Simpson integration of the positive magnitudes and both signs of $U$, using 256 and 512 intervals on $[0,10]$. It checks the fine estimates to $10^{-8}$ and a fourth-order extrapolation to $5\times 10^{-11}$ against the separately computed targets. These are numerical comparisons. Strict growth follows from the proof.
+
+The reader identified a missing assumption in the original question. If $A_i=|E_{i+1}|$ cyclically, the magnitudes remain mutually independent, but they depend on the disturbances. At $r=0$ the sign of $Y_i$ uses $S_i$ when $|E_{i+1}|>|E_i|$ and the sign of $E_i$ otherwise. At most two of the three cyclic inequalities hold. Conditional on the error magnitudes, the selected signs are independent and fair. Both probabilities are now $1/8$.
+
+**Thresholds matter too.** For detection at $Y_i>u_i$ the gap is $D_{\mathbf{u}}(r)=2 E\prod_i q(N_i-u_i)$. At equal thresholds the same cube argument applies. For thresholds $(a,-a,0)$ with $a>0$ the gap initially **decreases** with $r$. The derivative of the noise density at zero correlation equals the independent density times $\sum_{i<j}N_iN_j$. This follows by differentiating the Gaussian log density. Eigenvalues stay bounded away from zero near zero and a polynomial times a Gaussian dominates the derivative. With $\beta(u)=E[Zq(Z-u)]$, the derivative of the gap at zero is
+
+$$
+D'_{(a,-a,0)}(0)=2\beta(a)\beta(-a) E[q(Z)]=-\beta(a)^2/2<0.
+$$
+
+The other pair terms vanish by $\beta(0)=0$. For $z>0$ and $a>0$, $q(z-a)>q(z+a)$, so $\beta(a)>0$. For a numerical check, integration by parts gives $\beta(a)=\int\operatorname{sgn}(a-z)\phi(z)\phi(z-a)\,dz$ over the real line with $\phi$ the standard normal density. Completing the square gives $\exp(-a^2/4)\operatorname{erf}(a/2)/(2\sqrt{\pi})$. The [tests](../../tests/test_report_moments.py) compare this prediction at $a=1$ with direct integration and enumerate the cyclic counterexample.
+
+Even observing all three continuous readings cannot distinguish a common instrument offset from the same additive shift in the physical field when both decompositions are permitted. Identifying those sources calls for evidence such as independent calibration or repeat surveys under specified conditions. The examples do not estimate a field correlation.
+
 ## What can be bounded from two moments?
 
 Take $n\ge2$. At each site a binary state $S_i$ takes value one if the latent condition holds. The expected fraction of ones is $p$. The average of $P(S_i=S_j=1)$ over distinct pairs is $b$. For the total $K=\sum_i S_i$ the two known moments are

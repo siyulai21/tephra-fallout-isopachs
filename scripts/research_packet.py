@@ -18,6 +18,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 LIST = "docs/research/short-session.paths"
 DESIGNS = "scripts/research_designs.py"
+REVIEW = "docs/research/REVIEW.md"
 REQUIRED = frozenset(
     {
         LIST,
@@ -172,9 +173,8 @@ def agenda_files(root, revision, names):
     topics = re.findall(r"\]\(work/([a-z][a-z0-9-]*)\.md\)", text)
     checked(bool(topics) and len(set(topics)) == len(topics), "Need one agenda link per topic")
     selected = GUIDANCE | {f"docs/research/work/{name}.md" for name in topics}
-    # Older editions predate the optional design reader.
-    if DESIGNS in names:
-        selected = selected | {DESIGNS}
+    # Older editions predate the design reader or the separate review instructions.
+    selected = selected | ({DESIGNS, REVIEW} & set(names))
     listed = {path for path in names if path.startswith("docs/research/work/")}
     checked(selected <= set(names) and listed <= selected, "Reconcile guidance, agenda and handover list")
     return sorted(selected)
@@ -237,6 +237,12 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "  python -IS benchmarks/wrapped_angular/lattice_loss.py\n"
         )
     recovery = "Check a separate authorized copy with python -IS scripts/research_designs.py --topic NAME --verify FOLDER\n"
+    role = (
+        "Assigned independent reading? Start with docs/research/REVIEW.md and the permitted inputs.\n"
+        "This general packet can disclose results. The following steps are for the director.\n\n"
+        if REVIEW in listing
+        else ""
+    )
     extra = {
         "REVISION": (revision + "\n").encode("ascii"),
         "MANIFEST.json": (json.dumps(receipt, sort_keys=True, indent=2) + "\n").encode(),
@@ -245,6 +251,7 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "Partial snapshot at "
             + revision
             + ".\n"
+            + role
             + scope
             + "Read AGENTS.md and docs/research/SESSION.md, then docs/research/SHORT.md.\n"
             "Read the agenda with python -IS scripts/research_brief.py --partial\n"
@@ -301,6 +308,7 @@ def members(saved):
     allowed = set(selection(saved.read(LIST))) | required
     checked(names <= allowed, "Unexpected member outside the selection")
     checked(DESIGNS not in allowed or DESIGNS in names, "Missing listed design reader")
+    checked(REVIEW not in allowed or REVIEW in names, "Missing listed review instructions")
     return items
 
 
