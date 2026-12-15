@@ -217,6 +217,8 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
         ("paired_check", "Independent corner checks passed"),
         ("report_moments", "7/64"),
         ("report_selection", "match through 7 sites"),
+        ("report_refitting", "paired -2 18 2 False"),
+        ("report_extension", "51 -24427606897/1273526100000000 124527707/3405150000000 True True"),
         ("target_robustness", "Fewest unrestricted edits for both masks 2"),
         ("target_tradeoffs", "Exact comparisons verified on the grid 948"),
         ("wrapped_angular/instrument_audit", "0.870226"),

@@ -332,6 +332,8 @@ EXAMPLES = (
         "target_tradeoffs.py",
         ("benchmarks/target_robustness.py",),
     ),
+    ("Synthetic", "prediction", "Can pooling refitted predictions reverse a count?", "report_refitting.py", ()),
+    ("Synthetic", "prediction", "Which assumptions fix the optimal prediction?", "report_extension.py", ()),
     ("Synthetic", "andes", "What do pairs imply about simultaneous reports?", "report_moments.py", ()),
     ("Synthetic", "andes", "Does a named subset answer a survey-wide question?", "report_selection.py", ()),
     (
@@ -421,6 +423,8 @@ _THREE = "A three-site calculation with no case files"
 GUIDES = {
     "report_moments": "Check a named pattern against the survey count",
     "report_selection": "Check a named pattern against the survey count",
+    "report_refitting": "Check predictions trained on other stations",
+    "report_extension": "Check predictions trained on other stations",
     "target_robustness": "Check the same change in two test sets",
     "target_tradeoffs": "Check the same change in two test sets",
     "instrument_audit": "Check what a correct volume can hide",

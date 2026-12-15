@@ -156,7 +156,20 @@ python -IS benchmarks/report_selection.py
 
 The first gives sharp bounds under a stated reporting law. A common unobserved magnitude can invalidate the conditional independence premise. The second shows that a named seven-site pattern can become more likely while seven or more discrepancies anywhere become less likely. Agreement of every six-site law can allow this. Matching all seven-site laws forces the same direction for fixed targets. See [joint observations](../methods/joint-reports.md) and [selection](../methods/report-selection.md).
 
-For a new test, ask how one of those conclusions changes if the fitted signs are recomputed after an observation is withheld. Identify which probabilities concern fixed visits, which require a selection model, and which records could settle that distinction. A counterexample built after reviewing field discrepancies cannot estimate their probability. Keep prior exposure in the handover.
+The refitting question led to the next calculation. Identify which probabilities concern fixed visits, which require a selection model and which records could settle that distinction. A counterexample built after reviewing field discrepancies cannot estimate their probability. Keep prior exposure in the handover.
+
+### Check predictions trained on other stations
+
+Use both scripts with the methods or expanded selection. Before comparing probabilities, specify whether the event involves a single held group or a count over several refits.
+
+~~~sh
+python -IS benchmarks/report_refitting.py
+python -IS benchmarks/report_extension.py
+~~~
+
+In the [eight-site example](../methods/report-refitting.md), every prediction excludes its own observation. For the partner rule check the signed coefficients −2, 18 and 2. For the row `same counts`, reproduce why even the complete count distribution can miss a change in the named pattern. How would that matter with different costs for errors in different regions?
+
+In the [extension test](../methods/report-extension.md), verify why extending the example to 51 interchangeable reports preserves every unique majority prediction while a 50-report extension need not. These numbers apply only to the invented probabilities. For a new test choose an asymmetric loss before fitting. Check the value at each conditional tie and both one-sided limits. Name the evidence needed to justify the loss and the symmetry assumption.
 
 ### Check the same change in two test sets
 

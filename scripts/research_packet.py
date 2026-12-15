@@ -46,6 +46,8 @@ METHOD_NOTES = frozenset(
         "docs/methods/footprint-limits.md",
         "docs/methods/joint-reports.md",
         "docs/methods/paired-isopachs.md",
+        "docs/methods/report-extension.md",
+        "docs/methods/report-refitting.md",
         "docs/methods/report-selection.md",
         "docs/methods/target-robustness.md",
         "docs/methods/target-tradeoffs.md",
@@ -57,7 +59,9 @@ METHODS = METHOD_NOTES | {
     "benchmarks/contour_error.py",
     "benchmarks/paired_check.py",
     "benchmarks/paired_isopachs.py",
+    "benchmarks/report_extension.py",
     "benchmarks/report_moments.py",
+    "benchmarks/report_refitting.py",
     "benchmarks/report_selection.py",
     "benchmarks/target_robustness.py",
     "benchmarks/target_tradeoffs.py",
@@ -225,6 +229,8 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "  python -IS benchmarks/paired_check.py --quick\n"
             "  python -IS benchmarks/report_moments.py\n"
             "  python -IS benchmarks/report_selection.py\n"
+            "  python -IS benchmarks/report_refitting.py\n"
+            "  python -IS benchmarks/report_extension.py\n"
             "  python -IS benchmarks/target_robustness.py\n"
             "  python -IS benchmarks/target_tradeoffs.py\n"
             "  python -IS benchmarks/wrapped_angular/instrument_audit.py\n"

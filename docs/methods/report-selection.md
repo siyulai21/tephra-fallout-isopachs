@@ -100,6 +100,10 @@ Taking the smooth margin as a deterministic function of $Q$ would allow even its
 
 For each site the conditional joint law of margin and continuous reading is now **affine in $Q$**. Probabilities of arbitrary rectangles on $j$ sites are expectations of polynomials of degree at most $j$. Thus the full continuous distributions through $n-2$ sites match. This is a mixture of observations with the same independent measurement process at both endpoints. Joint Gaussianity of the entire field would be an additional restriction.
 
+## When the signs are fitted
+
+The proper-marginal result for one held block extends to a common prediction rule applied to the block's training information. A count across several refits can behave differently even when each site is excluded from its own prediction. See the [eight-site calculation and its sharp limits](report-refitting.md).
+
 ## Reproduce and challenge
 
 ~~~sh
