@@ -351,6 +351,14 @@ def test_private_cli(tmp_path, history, standalone):
     assert run("--checkpoints-sha256", "0" * 64).returncode == 2
     assert p.returncode == 0 and EXAMPLE not in p.stdout and oid not in p.stdout
     assert "Standing inputs" in p.stdout and "Checkpoint 1" in p.stdout
+    graph = copy_history(tmp_path)
+    assert run("--graph", str(tmp_path)).returncode == 2
+    assert run("--graph", str(graph), "--heads-sha256", "0" * 64).returncode == 2
+    separate = run("--graph", str(graph), "--json")
+    assert separate.returncode == 0
+    private = json.loads(separate.stdout)
+    assert verified(private) and private["graph"]["missing_in_checkout"] == []
+    assert "separate bare repository" in run("--graph", str(graph)).stdout
     heads.write_bytes(listing(main=main))
     stale = run("--json")
     assert stale.returncode == 1
@@ -422,3 +430,123 @@ def test_whole_record_truncation_requires_a_trusted_digest(tmp_path):
         research_history.read_input(file, digest, "heads")
     with pytest.raises(ValueError, match="Missing"):
         research_history.read_input(None, digest, "checkpoints")
+
+
+def copy_history(root, *, only_commits=True):
+    # Make a local, separate store. No refs are needed to walk a supplied snapshot.
+    dest = root / "private history.git"
+    git(root, "init", "-q", "--bare", str(dest))
+    revisions = git(root, "rev-list", "--all").splitlines()
+    if not only_commits:
+        revisions = [s.split()[0] for s in git(root, "rev-list", "--objects", "--all").splitlines()]
+    for oid in revisions:
+        kind = git(root, "cat-file", "-t", oid)
+        raw = subprocess.check_output(["git", "cat-file", kind, oid], cwd=root)
+        assert store_object(dest, kind, raw) == oid
+    return dest
+
+
+def store_object(repo, kind, raw):
+    return (
+        subprocess.check_output(
+            ["git", f"--git-dir={repo}", "hash-object", "-w", "-t", kind, "--stdin"],
+            cwd=repo,
+            input=raw,
+        )
+        .strip()
+        .decode()
+    )
+
+
+def later_commit(graph, *parents):
+    # A well-formed commit with no accessible tree, as in a tree:0 history.
+    start = "tree " + "f" * 40 + "\n" + "".join(f"parent {p}\n" for p in parents)
+    identity = "T <t@example.org> 1000000000 +0000\n"
+    raw = f"{start}author {identity}committer {identity}\nA later edition.\n".encode()
+    return store_object(graph, "commit", raw)
+
+
+def test_separate_commit_history_adds_branches_but_does_not_invent_files(tmp_path, history, monkeypatch):
+    main, old, oid = history
+    graph = copy_history(tmp_path)
+    newer = later_commit(graph, main, old)
+    # Two names on one tip absent from the checkout. The second parent retains the note.
+    heads = listing(main=main, first=newer, other=newer)
+    opts = dict(against="main", checkpoints=checkpoint(old, oid=oid))
+    initial = recover(tmp_path, heads, **opts)
+    assert initial["unexamined"] == ["first", "other"] and not verified(initial)
+    assert git(graph, "for-each-ref") == ""
+    assert set(git(graph, "cat-file", "--batch-all-objects", "--batch-check=%(objecttype)").split()) == {
+        "commit"
+    }
+    monkeypatch.setenv("GIT_CONFIG_COUNT", "1")
+    monkeypatch.setenv("GIT_CONFIG_KEY_0", "safe.bareRepository")
+    monkeypatch.setenv("GIT_CONFIG_VALUE_0", "explicit")
+    found = recover(tmp_path, heads, graph=graph, **opts)
+    assert verified(found) and found["unexamined"] == []
+    assert found["graph"]["missing_in_checkout"] == initial["unexamined"]
+    assert all(x["tips"] == ["first", "main", "other"] for x in found["entries"])
+    note = found["checkpoints"][0]
+    assert note["tips"] == ["first", "other"]
+    assert note["tip_paths"] == {"first": "tree unavailable", "other": "tree unavailable"}
+    assert note["blob"] == oid
+    assert not verified(recover(tmp_path, heads, against="first", graph=graph))
+    missing = recover(tmp_path, heads, checkpoints=checkpoint(newer), graph=graph)
+    assert missing["checkpoints"][0]["state"] == "missing commit" and not verified(missing)
+
+
+@pytest.mark.parametrize("which", ["commit", "design", "checkpoint"])
+def test_graph_never_supplies_local_evidence(tmp_path, history, which):
+    main, old, oid = history
+    plan = git(tmp_path, "rev-parse", main + "^")
+    graph = copy_history(tmp_path, only_commits=False)
+    target = {"commit": plan, "design": git(tmp_path, "rev-parse", plan + ":" + PLAN), "checkpoint": oid}[
+        which
+    ]
+    loose = tmp_path / ".git/objects" / target[:2] / target[2:]
+    loose.rename(tmp_path / "set aside")
+    report = recover(tmp_path, listing(later=old), checkpoints=checkpoint(old), graph=graph)
+    assert not verified(report)
+    assert all(x["tips"] == ["later"] for x in report["entries"])
+    if which == "commit":
+        assert all(x["state"] == "missing commit" for x in report["entries"])
+    if which == "design":
+        assert report["entries"][1]["state"] == "tree or blob unavailable"
+    if which == "checkpoint":
+        assert report["checkpoints"][0]["state"] == "blob unavailable"
+
+
+def test_separate_history_does_not_fall_back_to_the_checkout(tmp_path, history):
+    main, old, oid = history
+    graph = copy_history(tmp_path)
+    heads = listing(main=main, later=old)
+    with pytest.raises(ValueError, match="bare"):
+        recover(tmp_path, heads, graph=tmp_path / ".git")
+    with pytest.raises(ValueError, match="bare"):
+        recover(tmp_path, heads, graph=graph / "objects")
+    with pytest.raises(ValueError, match="tip commits"):
+        recover(tmp_path, heads + listing(bad="c" * 40), graph=graph)
+    wrong_type = store_object(graph, "blob", b"x")
+    with pytest.raises(ValueError, match="Expected a commit"):
+        recover(tmp_path, listing(main=wrong_type), graph=graph)
+    broken = later_commit(graph, main, "3" * 40)
+    with pytest.raises(ValueError, match="parent history"):
+        recover(tmp_path, listing(main=broken), graph=graph)
+    (graph / "shallow").write_text(old + "\n")
+    with pytest.raises(ValueError, match="bare"):
+        recover(tmp_path, heads, graph=graph)
+
+
+def test_separate_history_uses_only_supplied_ids_and_real_parents(tmp_path, history):
+    main, old, oid = history
+    graph = copy_history(tmp_path)
+    git(graph, "update-ref", "refs/heads/main", old)
+    git(graph, "replace", main, old)
+    (graph / "info/grafts").write_text(f"{main} {old}\n")
+    report = recover(tmp_path, listing(main=main), graph=graph, checkpoints=checkpoint(old))
+    assert not verified(report) and report["checkpoints"][0]["tips"] == []
+    (tmp_path / ".git/shallow").write_text(old + "\n")
+    local = recover(tmp_path, listing(example=old))
+    assert not verified(local) and local["shallow"]
+    full = recover(tmp_path, listing(example=old), graph=graph)
+    assert verified(full) and full["shallow"]

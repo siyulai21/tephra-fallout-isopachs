@@ -26,6 +26,43 @@ Save each listing and private selection in a fresh file. Require the producing c
 
 On resumption, supply the original trusted lowercase SHA-256 digests with `--heads-sha256` and `--checkpoints-sha256` for the corresponding inputs. A mismatch stops the check. Computing a fresh digest from a possibly truncated copy cannot establish completeness. The report identifies the exact inputs it used.
 
+## Check ancestry when the checkout lacks branches
+
+A one-branch checkout can miss other branches retaining a study. Before declaring a revision at risk, use a separate local history if available. Set `graph` to the root of a trusted bare SHA-1 repository with the listed tips and all their ancestors. It can omit every tree and file. The offline reader walks from the supplied commit IDs, ignoring local branch names, replacements and grafts.
+
+~~~bash
+python -IS scripts/research_history.py --heads "${heads:?set heads first}" \
+    --graph "${graph:?set graph first}" --against main
+~~~
+
+The first count covers the supplied listing. The additional count identifies tips absent from the working checkout. The reader rejects a shallow auxiliary history or missing tip commits. A missing parent can also stop the walk. Keep the initial partial report and investigate the scope and dates of the two captures before retrying.
+
+**Ancestry and local availability are separate.** A revision can have several supporting branches while the design itself is missing. Even with `--graph`, the review commits, registered designs, selected guidance and requested checkpoints are checked in the working checkout. A later tip's tree can remain unavailable there. Check `--json` privately for individual names and file states. Keep the original digest checks when resuming.
+
+### Obtain just the parent history if needed
+
+Only where authorized, with a server known to support filtering, an approved private location and sufficient space, a separate Git fetch can obtain the commits. This includes commit messages, identities and branch names. Keep it private. An unsupported filter may download the entire repository. If uncertain about access, server behavior or budget, keep the partial assessment and identify the outstanding branches through the repository service.
+
+The following Bash example assumes the established upstream, a fresh listing from it and `private` set to the absolute path of an authorized private directory. Only the fetch contacts the source. It writes into a new bare repository. A per-file limit in this example bounds a single large pack on Linux. Check total space separately. A failed or interrupted fetch leaves an incomplete copy.
+
+~~~bash
+set -eu
+umask 077
+graph=$(mktemp -d "${private:?set private first}/history.XXXXXXXX")
+git init --quiet --bare "$graph"
+(
+    ulimit -f 24576
+    git --git-dir="$graph" -c protocol.version=2 -c maintenance.auto=false \
+        fetch --quiet --filter=tree:0 --no-tags --no-write-fetch-head --no-recurse-submodules \
+        https://github.com/siyulai21/tephra-fallout-isopachs.git 'refs/heads/*:refs/heads/*'
+)
+git --no-lazy-fetch --git-dir="$graph" for-each-ref \
+    '--format=%(objectname)%09%(refname)' refs/heads/ > "$graph/observed"
+cmp "${heads:?set heads first}" "$graph/observed"
+~~~
+
+If the two listings differ, review the change and keep both with their capture times. Use the reader above after establishing which edition is intended. No activity in this procedure proves that a scientific analysis was completed.
+
 ## Check separate steps of a study
 
 Where permitted, preserve the full commit and exact path of the last complete note or receipt with the study. Identify the original input, driver and review separately if they live on other revisions. Keep one row per required file in an authorized private CSV. Use this header.

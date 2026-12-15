@@ -52,10 +52,10 @@ def parse_heads(raw):
     return heads
 
 
-def commits(root, revisions):
+def commits(root, revisions, *, options=()):
     ids = sorted(set(revisions))
     data = b"".join((s + "\n").encode("ascii") for s in ids)
-    raw = git(root, "cat-file", "--batch-check=%(objectname) %(objecttype)", data=data)
+    raw = git(root, *options, "cat-file", "--batch-check=%(objectname) %(objecttype)", data=data)
     known = set()
     for h, v in zip(ids, raw.decode("ascii").splitlines(), strict=True):
         if v == f"{h} commit":
@@ -65,7 +65,7 @@ def commits(root, revisions):
     return known
 
 
-def trace(root, heads, revisions, known):
+def trace(root, heads, revisions, known, *, options=()):
     """A reverse topological pass accumulates supporting tips once per commit."""
     tips = sorted((n, h) for n, h in heads.items() if h in known)
     if not tips:
@@ -74,7 +74,7 @@ def trace(root, heads, revisions, known):
     for i, (_, h) in enumerate(tips):
         pending[h] = pending.get(h, 0) | (1 << i)
     data = "".join(c + "\n" for c in sorted(pending)).encode("ascii")
-    rows = git(root, "rev-list", "--parents", "--topo-order", "--stdin", data=data)
+    rows = git(root, *options, "rev-list", "--parents", "--topo-order", "--stdin", data=data)
     seen = {}
     for row in rows.decode("ascii").splitlines():
         h, *parents = row.split()
@@ -88,6 +88,32 @@ def trace(root, heads, revisions, known):
     if pending:
         raise ValueError("Incomplete commit walk")
     return seen
+
+
+def complete_trace(graph, heads, wanted):
+    """Trace the supplied tips using commit objects alone, never local ref names."""
+    path = Path(graph).resolve(strict=True)
+    # An explicit Git directory also prevents discovery of a surrounding checkout.
+    # Walk parents from the objects, without relying on a cached commit graph.
+    opts = (f"--git-dir={path}", "-c", "core.commitGraph=false")
+    try:
+        info = git(
+            path,
+            *opts,
+            "rev-parse",
+            "--is-bare-repository",
+            "--is-shallow-repository",
+            "--show-object-format",
+        )
+        if info.splitlines() != [b"true", b"false", b"sha1"]:
+            raise ValueError("Use an unshallowed bare SHA-1 repository for --graph")
+        tips = set(heads.values())
+        known = commits(path, tips, options=opts)
+        if known != tips:
+            raise ValueError(f"Separate history lacks {len(tips - known)} distinct listed tip commits")
+        return trace(path, heads, wanted, known, options=opts)
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("Cannot read the separate bare repository and complete parent history") from exc
 
 
 def design_bytes(root, study):
@@ -134,7 +160,7 @@ def checkpoint_tools():
     return research_checkpoints
 
 
-def recover(root, raw, topic=None, *, against=None, checkpoints=None):
+def recover(root, raw, topic=None, *, against=None, checkpoints=None, graph=None):
     heads = parse_heads(raw)
     checkout(root)
     topics = all_topics = agenda(root, partial=True)
@@ -151,7 +177,10 @@ def recover(root, raw, topic=None, *, against=None, checkpoints=None):
     requests = checkpoint_tools().parse(checkpoints) if checkpoints is not None else {}
     wanted.update(rev for rev, _ in requests)
     known = commits(root, wanted | set(heads.values()))
-    seen = trace(root, heads, wanted, known)
+    missing = sorted(n for n, h in heads.items() if h not in known)
+    # Only parent traversal can come from the second repository. Keep all
+    # local availability, path and content checks in the working checkout.
+    seen = trace(root, heads, wanted, known) if graph is None else complete_trace(graph, heads, wanted)
 
     def entry(rev, name, kind, study=None):
         refs = seen.get(rev, [])
@@ -171,10 +200,12 @@ def recover(root, raw, topic=None, *, against=None, checkpoints=None):
     report = {
         "heads_sha256": sha256(raw).hexdigest(),
         "listed": len(heads),
-        "unexamined": sorted(n for n, h in heads.items() if h not in known),
+        "unexamined": missing if graph is None else [],
         "shallow": git(root, "rev-parse", "--is-shallow-repository").strip() == b"true",
         "entries": rows,
     }
+    if graph is not None:
+        report["graph"] = {"source": "separate bare repository", "missing_in_checkout": missing}
     if against is not None or checkpoints is not None:
         checkpoint_tools().add_checks(
             root, report, heads, known, seen, all_topics, against, checkpoints, requests
@@ -199,6 +230,12 @@ def summarize(report):
         n,
         "· shallow" if report["shallow"] else "· checkout is not shallow",
     )
+    if "graph" in report:
+        print(
+            "Ancestry from a separate bare repository ·",
+            len(report["graph"]["missing_in_checkout"]),
+            "listed tips missing from the checkout · local checks still required",
+        )
     print("Head snapshot SHA-256", report["heads_sha256"])
     for kind in ("review", "study"):
         rows = [r for r in report["entries"] if r["kind"] == kind]
@@ -250,6 +287,12 @@ def read_input(path, expected, label):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--heads", type=Path, required=True, help="File saved with git ls-remote --heads")
+    p.add_argument(
+        "--graph",
+        type=Path,
+        metavar="BARE_REPO",
+        help="Use a separate complete local parent history for ancestry only",
+    )
     p.add_argument("--heads-sha256", help="Expected digest of the complete branch listing")
     p.add_argument("--checkpoints-sha256", help="Expected digest of the complete checkpoint list")
     p.add_argument("--against", metavar="BRANCH", help="Compare standing inputs to this listed branch")
@@ -268,7 +311,7 @@ def main():
     try:
         raw = read_input(args.heads, args.heads_sha256, "branch listing")
         selected = read_input(args.checkpoints, args.checkpoints_sha256, "checkpoint selection")
-        report = recover(ROOT, raw, args.topic, against=args.against, checkpoints=selected)
+        report = recover(ROOT, raw, args.topic, against=args.against, checkpoints=selected, graph=args.graph)
     except (OSError, ValueError, csv.Error, subprocess.CalledProcessError) as exc:
         p.error(f"{exc}. Check the branch listing, local Git version, objects and register.")
     if args.json:
