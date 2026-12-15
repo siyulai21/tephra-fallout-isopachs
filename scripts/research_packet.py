@@ -172,10 +172,14 @@ def agenda_files(root, revision, names):
     return sorted(selected)
 
 
-def build(root, revision, *, agenda_only=False, methods=False):
-    checked(not (agenda_only and methods), "Choose one packet scope")
+def check_revision(root, revision):
     checked(re.fullmatch("[0-9a-f]{40}", revision), "Specify a full lowercase commit ID")
     checked(git(root, "cat-file", "-t", revision) == b"commit\n", "Need a commit")
+
+
+def build(root, revision, *, agenda_only=False, methods=False):
+    checked(not (agenda_only and methods), "Choose one packet scope")
+    check_revision(root, revision)
     names = selection(content(root, LIST, entries(root, revision, [LIST])[LIST]))
     if agenda_only or methods:
         agenda = agenda_files(root, revision, names)
@@ -269,6 +273,68 @@ def verify(path, expected):
     return body
 
 
+RECEIPTS = frozenset({"MANIFEST.json", "START-HERE.txt", "REVISION"})
+
+
+def members(saved):
+    """Only compare named regular files in a trusted text handover."""
+    items = saved.infolist()
+    names = {i.filename for i in items}
+    required = REQUIRED | RECEIPTS
+    checked(len(names) == len(items) and required <= names, "Incomplete or repeated packet members")
+    checked(
+        all(i.compress_type == zipfile.ZIP_STORED and i.filename == i.orig_filename for i in items),
+        "Expected uncompressed handover members",
+    )
+    allowed = set(selection(saved.read(LIST))) | required
+    checked(names <= allowed, "Unexpected member outside the selection")
+    checked(DESIGNS not in allowed or DESIGNS in names, "Missing listed design reader")
+    return items
+
+
+def compare(root, body, revision):
+    """Compare only the original selection with a second trusted Git tree.
+
+    The original revision can be absent. Compute object IDs from the
+    verified packet. Inspect names, types, modes and IDs in the other
+    tree without opening later versions, accepting links or reading drafts.
+    """
+    with zipfile.ZipFile(io.BytesIO(body)) as saved:
+        listing = {}
+        for info in members(saved):
+            if info.filename in RECEIPTS:
+                continue
+            mode = format(info.external_attr >> 16, "o")
+            checked(mode in {"100644", "100755"}, "Expected regular original at " + info.filename)
+            raw = saved.read(info)
+            oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw, usedforsecurity=False)
+            listing[info.filename] = mode, oid.hexdigest()
+        base = saved.read("REVISION").decode("ascii").strip()
+    checked(re.fullmatch("[0-9a-f]{40}", base), "Check the recorded revision")
+    check_revision(root, revision)
+    current = {}
+    for line in git(root, "ls-tree", "-z", revision, "--", *listing).split(b"\x00"):
+        if not line:
+            continue
+        stats, name = line.decode("ascii").split("\t", 1)
+        mode, kind, oid = stats.split()
+        checked(name in listing and name not in current, "Unexpected comparison path")
+        current[name] = mode, kind, oid
+    changes = {}
+    for name, (mode, oid) in sorted(listing.items()):
+        if name not in current:
+            changes[name] = "absent"
+            continue
+        new, kind, blob = current[name]
+        if kind != "blob" or new not in {"100644", "100755"}:
+            changes[name] = "not a regular file"
+        elif blob != oid:
+            changes[name] = "content changed" if new == mode else "content and mode changed"
+        elif mode != new:
+            changes[name] = "mode changed"
+    return base, len(listing), changes
+
+
 def check_directory(folder, body):
     """Compare an existing, quiescent extraction against a verified packet.
 
@@ -277,17 +343,7 @@ def check_directory(folder, body):
     """
     checked(folder.is_dir() and not folder.is_symlink(), "Need an existing extraction directory")
     with zipfile.ZipFile(io.BytesIO(body)) as saved:
-        items = saved.infolist()
-        names = {i.filename for i in items}
-        required = REQUIRED | {"MANIFEST.json", "START-HERE.txt", "REVISION"}
-        checked(len(names) == len(items) and required <= names, "Incomplete or repeated packet members")
-        checked(
-            all(i.compress_type == zipfile.ZIP_STORED and i.filename == i.orig_filename for i in items),
-            "Expected uncompressed handover members",
-        )
-        allowed = set(selection(saved.read(LIST))) | required
-        checked(names <= allowed, "Unexpected member outside the selection")
-        checked(DESIGNS not in allowed or DESIGNS in names, "Missing listed design reader")
+        items = members(saved)
         for info in items:
             path = folder
             for part in info.filename.split("/"):
@@ -310,6 +366,11 @@ def main():
     p.add_argument(
         "--directory", type=Path, help="With --verify, compare the selected files in a prior extraction"
     )
+    p.add_argument(
+        "--compare-to",
+        metavar="COMMIT",
+        help="With --verify, check the original selection for changes in another local revision",
+    )
     p.add_argument("--revision", help="Full local commit ID")
     scope = p.add_mutually_exclusive_group()
     scope.add_argument(
@@ -324,6 +385,8 @@ def main():
     )
     p.add_argument("--sha256", help="Trusted digest obtained separately. No repository needed")
     args = p.parse_args()
+    if args.compare_to is not None and args.verify is None:
+        p.error("Use --compare-to with --verify.")
     if args.directory is not None and args.verify is None:
         p.error("Use --directory with --verify.")
     if (args.revision is None) == (args.sha256 is None) or (args.build and not args.revision):
@@ -343,6 +406,19 @@ def main():
         count = check_directory(args.directory, body)
         print(count, "selected files and receipts match. Extra files are outside this check.")
     print(digest(body), args.build or args.verify)
+    if args.compare_to is not None:
+        try:
+            base, count, changed = compare(ROOT, body, args.compare_to)
+        except (ValueError, OSError, subprocess.CalledProcessError, zipfile.BadZipFile, KeyError) as exc:
+            p.error(f"Cannot compare editions. {exc}")
+        print(f"Packet {base} compared with {args.compare_to}.")
+        for path, reason in changed.items():
+            print(f"  {path}  {reason}")
+        print(f"{len(changed)} of {count} selected paths differ.")
+        print("New paths, uncommitted edits and evidence outside the packet are excluded.")
+        print("Check other work and keep the existing review date for a partial contribution.")
+        if changed:
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

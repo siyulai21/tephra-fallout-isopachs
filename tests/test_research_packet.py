@@ -344,3 +344,94 @@ def test_reject_missing_design_checker_where_selected(repo, tmp_path):
                 short.writestr(item, full.read(item))
     with pytest.raises(ValueError, match="listed design reader"):
         packet.check_directory(copy, dest.getvalue())
+
+
+@pytest.mark.parametrize("scope", [{}, {"agenda_only": True}, {"methods": True}])
+def test_comparing_a_returned_selection_detects_independent_edits(repo, tmp_path, scope, monkeypatch):
+    root, record = repo
+    start = record()
+    data = packet.build(root, start, **scope)
+    old = root / "docs/research/work/volume.md"
+    # A cleanly applicable insertion somewhere else must not mask this edit.
+    old.write_text(old.read_text() + "\nAn intervening result.\n")
+    earlier = root / "docs/research/STUDIES.md"
+    earlier.rename(root / "moved.md")
+    outside = "docs/research/never-added-to-list.md"
+    (root / outside).write_text("Unrelated")
+    example = "benchmarks/report_moments.py"
+    (root / example).write_bytes(b"Later analysis or incomplete file\x00")
+    rev = record()
+    assert start != rev
+    (root / "AGENTS.md").write_text("Uncommitted instructions")
+    calls = []
+    command = packet.git
+
+    def tree_only(base, *args):
+        assert args[0] in ("ls-tree", "cat-file")
+        if args[0] == "cat-file":
+            assert args == ("cat-file", "-t", rev)
+        else:
+            assert "-l" not in args and start not in args
+        calls.append(args)
+        return command(base, *args)
+
+    monkeypatch.setattr(packet, "git", tree_only)
+    source, count, changes = packet.compare(root, data, rev)
+    assert source == start and len(calls) == 2 and count > 10
+    expected = {"docs/research/work/volume.md": "content changed", "docs/research/STUDIES.md": "absent"}
+    if not scope.get("agenda_only"):
+        expected[example] = "content changed"
+    assert changes == expected
+    path = tmp_path / "original.zip"
+    path.write_bytes(data)
+    delta = [
+        sys.executable,
+        "-IS",
+        str(root / "scripts/research_packet.py"),
+        "--verify",
+        str(path),
+        "--sha256",
+        packet.digest(data),
+        "--compare-to",
+    ]
+    same = subprocess.check_output([*delta, start], text=True, cwd=tmp_path)
+    assert f"0 of {count} selected paths differ" in same
+    run = subprocess.run([*delta, rev], text=True, cwd=tmp_path, capture_output=True)
+    assert run.returncode == 1 and f"{len(changes)} of {count} selected paths differ" in run.stdout
+    assert "STUDIES.md  absent" in run.stdout and "volume.md  content changed" in run.stdout
+    assert outside not in run.stdout and "AGENTS.md" not in run.stdout
+    assert all(q not in run.stdout for q in ("An intervening result", "Unrelated", "Later analysis"))
+    assert (root / "AGENTS.md").read_text() == "Uncommitted instructions"
+    with pytest.raises(ValueError, match="full lowercase"):
+        packet.compare(root, data, "HEAD")
+
+
+def test_compare_with_a_symlink_directory_and_changed_mode(repo, tmp_path):
+    root, record = repo
+    data = packet.build(root, record(), agenda_only=True)
+    old = root / "AGENTS.md"
+    old.rename(root / "other.md")
+    try:
+        old.symlink_to("other.md")
+    except OSError:
+        pytest.skip("This platform cannot create a test symlink")
+    old = root / "docs/research/SESSION.md"
+    old.rename(tmp_path / "original")
+    old.mkdir()
+    (old / "hidden.txt").write_text("Never enumerate the replacement directory.")
+    record()
+
+    def git(*args):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", *args],
+            cwd=root,
+            text=True,
+        ).strip()
+
+    git("update-index", "--chmod=+x", "scripts/research_brief.py")
+    rev = git("commit-tree", git("write-tree"), "-m", "Replacement")
+    assert packet.compare(root, data, rev)[-1] == {
+        "AGENTS.md": "not a regular file",
+        "docs/research/SESSION.md": "not a regular file",
+        "scripts/research_brief.py": "mode changed",
+    }
