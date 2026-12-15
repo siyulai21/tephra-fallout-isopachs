@@ -482,3 +482,10 @@ def test_both_davis_handovers_route_changes_beyond_the_readme(topic_name):
     ):
         assert "Recheck" in history_note(topic, (path,))
     assert "Recheck" not in history_note(topic, ("benchmarks/helens_davis_old.py",))
+
+
+def test_station_windows_belong_to_the_survey_evidence():
+    topic = next(t for t in agenda() if t.name == "andes")
+    source = "comparisons/wrapped-angular-covariance/calibration/calbuco-2015/"
+    for item in ("ledger/stations.csv", "qualifiers/pair/PLAN.md", "qualifiers/README.md"):
+        assert "Recheck" in history_note(topic, (source + item,))
