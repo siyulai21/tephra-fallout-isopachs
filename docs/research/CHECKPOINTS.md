@@ -4,6 +4,10 @@ A plan can be easy to retrieve even when a later research note has disappeared f
 
 Use the [history reader](../../scripts/research_history.py) to check these questions separately before continuing a study or relying on an unmerged edition. Use a trusted checkout, Python 3.11 or 3.12, Git supporting `--no-lazy-fetch`, and an authorized private listing from `git ls-remote --heads`. Check the repository, current default branch, capture time, visible scope and later reviews separately. The reader works offline and changes nothing in the checkout.
 
+## Check a small copy first
+
+Run `python -IS scripts/research_brief.py --check-register` from the root of the checkout or an authorized reduced packet. It compares the register with the [agenda receipt](README.md) before any selection by topic. It needs only standard Python. The [study guide](STUDIES.md) covers disagreements, older copies and intentional updates. The rest of this guide requires the history scripts and local Git objects.
+
 ## Establish the working edition
 
 In the following commands `heads` is the path to the saved listing. Substitute the selected branch name for `main` if it differs. Keep branch names, paths and reports private.

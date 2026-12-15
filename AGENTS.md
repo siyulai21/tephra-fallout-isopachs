@@ -6,6 +6,8 @@ For an assigned independent reading, start with the [review instructions](docs/r
 
 Read the [session brief](docs/research/SESSION.md) and [live priorities](docs/research/README.md). Run `python scripts/research_brief.py` from the checkout even if the scientific environment is unavailable. Before starting a study, use `python -IS scripts/research_brief.py --find PHRASE` with the relevant site, unit or method. Search aliases across topics. No previous conversation or surviving computation is required. A specific request with a narrower scope takes precedence over this general research brief.
 
+Before selecting a study, run `python -IS scripts/research_brief.py --check-register` to compare the complete register with the agenda. A small copy can lose a required amendment even when every surviving design verifies. In a checkout, use [the checkpoint guide](docs/research/CHECKPOINTS.md) to compare the working handover with a trusted branch and locate the last independently verifiable step. A mismatch leaves the affected study unresolved. Continue with other supported work.
+
 In a retained workspace, check the [private handover](docs/research/CONTINUITY.md#when-a-result-stays-local) if authorized. Look for prior source work, stopped actions and unpublished results before choosing a question. Before a new fit, check [related designs and open reviews](docs/research/STUDIES.md) with `python -IS scripts/research_brief.py --topic NAME --plans` and inspect current upstream work where available.
 
 When only part of the checkout is available, use [the small-file route](docs/research/SHORT.md). With all handovers present, `python -IS scripts/research_brief.py --partial` inventories missing links. Keep the full checks for publication.

@@ -5,10 +5,12 @@ import csv
 import hashlib
 from dataclasses import dataclass
 from datetime import date
+from io import StringIO
 import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import unicodedata
 from urllib.parse import unquote, urlsplit
 
@@ -253,13 +255,26 @@ class Study:
         return "matches here" if checksum == self.sha256 else "differs here"
 
 
-def registered(topics: list[Topic], root: Path = ROOT) -> list[Study]:
-    """Read an explicitly selected set of study anchors, including unmerged designs."""
-    path = root / "docs" / "research" / "study-register.csv"
+def register_line(data: bytes, count: int) -> str:
+    return f"Study register · {count} designs · SHA-256 `{hashlib.sha256(data).hexdigest()}`"
+
+
+def registered(
+    topics: list[Topic], root: Path = ROOT, *, require_receipt: bool = False
+) -> list[Study]:
+    """Check one complete byte stream before filtering, even for a single topic."""
+    directory = root.resolve() / "docs/research"
+    path = directory / "study-register.csv"
+    index = directory / "README.md"
+    if any(p.is_symlink() for p in (directory.parent, directory, path, index)):
+        raise ValueError("Symbolic link in study register or agenda path")
+    if not path.is_file() or not index.is_file():
+        raise ValueError("Expected a regular study register and agenda")
+    data = path.read_bytes()
     names = {t.name for t in topics}
     plans = []
     keys = set()
-    with path.open(encoding="utf-8", newline="") as src:
+    with StringIO(data.decode("utf-8"), newline="") as src:
         reader = csv.reader(src, strict=True)
         if tuple(next(reader, [])) != REGISTER:
             raise ValueError(f"Invalid columns in {path}")
@@ -283,6 +298,21 @@ def registered(topics: list[Topic], root: Path = ROOT) -> list[Study]:
                 )
             keys.add(key)
             plans.append(plan)
+    lines = [s for s in index.read_text(encoding="utf-8").splitlines() if s.startswith("Study register ·")]
+    receipt = register_line(data, len(plans))
+    if lines and lines != [receipt]:
+        raise ValueError(
+            f"Study register differs from the agenda receipt. Read {receipt}. "
+            "Check for missing designs or amendments against a trusted edition before using a subset"
+        )
+    if not lines:
+        # Editions produced before receipts can still be inspected offline.
+        message = "No study register receipt in the agenda. Coverage unverified. Check a trusted edition"
+        if require_receipt:
+            raise ValueError(message)
+        print(f"{message}. Read {receipt}.", file=sys.stderr)
+    if require_receipt:
+        print(receipt)
     return plans
 
 
@@ -666,6 +696,10 @@ def main():
     )
     focus.add_argument("--topic", help="Read one handover by its short name")
     focus.add_argument(
+        "--check-register", action="store_true",
+        help="Require the complete study register to match its agenda receipt. Allows partial copies.",
+    )
+    focus.add_argument(
         "--find",
         metavar="PHRASE",
         help="Search handovers, registered designs, example questions and selected concepts across topics",
@@ -682,10 +716,10 @@ def main():
     args = parser.parse_args()
     if args.find is not None and args.changes:
         parser.error("Select a matching topic first, then use --changes with that topic.")
-    if args.available and (args.plans or args.changes):
-        parser.error("Use --available separately from --plans and --changes.")
+    if (args.available or args.check_register) and (args.plans or args.changes):
+        parser.error("Use --available or --check-register separately from --plans and --changes.")
     try:
-        topics = agenda(partial=args.partial or args.available)
+        topics = agenda(partial=args.partial or args.available or args.check_register)
     except (OSError, ValueError) as exc:
         hint = (
             " For a deliberately reduced copy use --partial or --available."
@@ -699,13 +733,16 @@ def main():
     if args.topic and args.topic not in {t.name for t in topics}:
         parser.error("Choose one of " + ", ".join(t.name for t in topics))
     plans = []
-    if args.plans or args.find is not None:
+    if args.plans or args.find is not None or args.check_register:
         try:
-            plans = registered(topics)
+            plans = registered(topics, require_receipt=args.check_register)
         except (OSError, ValueError, csv.Error) as exc:
             parser.error(
-                f"{exc}. Inspect docs/research/study-register.csv or omit --plans and --find to read the agenda."
+                f"{exc}. Inspect docs/research/study-register.csv or use --partial alone to read the agenda."
             )
+    if args.check_register:
+        print("Register matches this agenda. Check revision, authority and study status separately.")
+        return
     if args.partial:
         print(
             "Partial checkout. Only direct local links are checked for presence. "
