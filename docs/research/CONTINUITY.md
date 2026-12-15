@@ -42,7 +42,7 @@ An authorization limit can apply to an analysis even when the method, paper or d
 
 In an authorized retained workspace, use an existing private handover if present. For this checkout the conventional location is `results/research/README.md`. Check that storage, sharing and lifetime are suitable **before** writing a note. Git ignores this path by default. Ignoring a file provides neither confidentiality nor persistence. Keep notes with the restricted work under the same controls when necessary. The agenda reader never opens local notes. Avoid storing credentials, accounts and private retrieval URLs even in the note.
 
-Keep the record short enough to maintain.
+Link the work under the name a later researcher will look for. Include the site code or alias, the latest decision, what would reopen it and the specific check that can still run. If a source search ended, put its stopping condition next to the link. Date any record that supersedes older instructions. Keep the record short enough to maintain.
 
 | Question | What to leave for the next authorized reader |
 | --- | --- |
@@ -50,6 +50,8 @@ Keep the record short enough to maintain.
 | What can be inspected? | Review boundary, allowed checks and transfer limits. For a sealed study leave only the permitted status and count checks. |
 | What survived? | Verification command, expected receipt or digest, warnings and unresolved comparisons. Preserve originals in approved storage. Record which parts are reproducible if this workspace disappears. |
 | What next? | First discriminating check, trigger for reopening a blocked action and an independent fallback. |
+
+A checksum can pass even when the analysis needs an unlisted file. When the result matters and permissions allow, test a replay in a fresh private directory with only the declared inputs and a known runtime. Keep the original evidence untouched. Disable downloads and check for reads from the old working directory. Include references opened indirectly, such as coordinate tables or edition registers. Verify a small complete calculation against its recorded outputs and require a successful final exit. An interrupted log may contain an earlier success message. Preserve any gap with the step that failed and distinguish a verified inventory from a reproduced calculation. Respect blinding throughout.
 
 If the workspace does not survive, recover from the latest shared revision and the published study design. Mark the private result unavailable. Recheck the accessible evidence or perform a new, explicitly identified replication only if its value justifies the effort. Keep the programme moving on independent problems. Do not ask the founder for routine prioritization.
 
