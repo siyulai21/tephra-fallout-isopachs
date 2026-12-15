@@ -2,6 +2,8 @@
 
 Use a saved branch listing and local Git objects only. The private report
 includes branch names. Review the listing's origin, scope and date separately.
+See docs/research/CHECKPOINTS.md to test the working handover edition
+or the availability of specific files on independent revisions.
 """
 
 import argparse
@@ -26,11 +28,22 @@ else:
 def parse_heads(raw):
     """Keep untrusted ref names out of Git arguments and revision expressions."""
     heads = {}
-    for line in raw.splitlines():
-        match = re.fullmatch(rb"([a-f0-9]{40})\trefs/heads/([^\x00-\x20\x7f]+)", line)
+    if not raw.endswith(b"\n"):
+        raise ValueError("Expected a complete branch listing ending in a newline")
+    for line in raw[:-1].split(b"\n"):
+        match = re.fullmatch(rb"([a-f0-9]{40})\trefs/heads/([^\x00-\x20\x7f]+)", line.removesuffix(b"\r"))
         if not match:
             raise ValueError("Expected the literal output of git ls-remote --heads")
-        name = match[2].decode("utf-8", "surrogateescape")
+        suffix = match[2]
+        if (
+            any(x in suffix for x in b"~^:?*[\\")
+            or b".." in suffix
+            or b"@{" in suffix
+            or suffix.endswith(b".")
+            or any(not p or p.startswith(b".") or p.endswith(b".lock") for p in suffix.split(b"/"))
+        ):
+            raise ValueError("Invalid branch name in snapshot")
+        name = suffix.decode("utf-8", "surrogateescape")
         if name in heads:
             raise ValueError("Duplicate branch in snapshot")
         heads[name] = match[1].decode("ascii")
@@ -109,10 +122,25 @@ def checkout(root):
         raise ValueError("Use the root of a trusted checkout with Git history")
 
 
-def recover(root, raw, topic=None):
+def checkpoint_tools():
+    # Older offline copies can still check just the plans and review dates.
+    try:
+        if __package__:
+            from . import research_checkpoints
+        else:
+            import research_checkpoints
+    except ImportError as exc:
+        raise ValueError("For these checks include scripts/research_checkpoints.py") from exc
+    return research_checkpoints
+
+
+def recover(root, raw, topic=None, *, against=None, checkpoints=None):
     heads = parse_heads(raw)
     checkout(root)
-    topics = agenda(root, partial=True)
+    topics = all_topics = agenda(root, partial=True)
+    register = root / "docs/research/study-register.csv"
+    if register.is_symlink() or not register.is_file():
+        raise ValueError("Expected a regular study register")
     plans = registered(topics, root)
     if topic is not None:
         topics = [t for t in topics if t.name == topic]
@@ -120,6 +148,8 @@ def recover(root, raw, topic=None):
             raise ValueError("Unknown research topic")
         plans = [s for s in plans if s.topic == topic] + cited_plans(topics[0], plans)
     wanted = {r.revision for r in topics + plans}
+    requests = checkpoint_tools().parse(checkpoints) if checkpoints is not None else {}
+    wanted.update(rev for rev, _ in requests)
     known = commits(root, wanted | set(heads.values()))
     seen = trace(root, heads, wanted, known)
 
@@ -138,13 +168,26 @@ def recover(root, raw, topic=None):
 
     rows = [entry(t.revision, t.name, "review") for t in topics]
     rows.extend(entry(s.revision, s.topic, "study", s) for s in plans)
-    return {
+    report = {
         "heads_sha256": sha256(raw).hexdigest(),
         "listed": len(heads),
         "unexamined": sorted(n for n, h in heads.items() if h not in known),
         "shallow": git(root, "rev-parse", "--is-shallow-repository").strip() == b"true",
         "entries": rows,
     }
+    if against is not None or checkpoints is not None:
+        checkpoint_tools().add_checks(
+            root, report, heads, known, seen, all_topics, against, checkpoints, requests
+        )
+    return report
+
+
+def verified(report):
+    return (
+        all(row["verified"] for row in report["entries"])
+        and all(row["verified"] for row in report.get("checkpoints", []))
+        and report.get("guidance", {}).get("verified", True)
+    )
 
 
 def summarize(report):
@@ -180,15 +223,42 @@ def summarize(report):
                     len(r["tips"]),
                     "known branches",
                 )
-    print("Only reviewed commit ancestry and registered design bytes were checked.")
+    if "guidance" in report or "checkpoints" in report:
+        checkpoint_tools().summarize_extra(report)
+    else:
+        print("Only reviewed commit ancestry and registered design bytes were checked.")
+    if "guidance" not in report:
+        print("Use --against BRANCH to check the working handovers against a selected tip.")
+    if "checkpoints" not in report:
+        print("Use --checkpoints FILE for separate evidence. See docs/research/CHECKPOINTS.md.")
     print(
         "Branch counts are lower bounds for the supplied listing. Check later studies and outcomes separately."
     )
 
 
+def read_input(path, expected, label):
+    if path is None:
+        if expected is not None:
+            raise ValueError(f"Missing {label} file for requested digest check")
+        return None
+    raw = path.read_bytes()
+    if expected is not None and sha256(raw).hexdigest() != expected:
+        raise ValueError(f"Check {label} SHA-256 against the original complete input")
+    return raw
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--heads", type=Path, required=True, help="File saved with git ls-remote --heads")
+    p.add_argument("--heads-sha256", help="Expected digest of the complete branch listing")
+    p.add_argument("--checkpoints-sha256", help="Expected digest of the complete checkpoint list")
+    p.add_argument("--against", metavar="BRANCH", help="Compare standing inputs to this listed branch")
+    p.add_argument(
+        "--checkpoints",
+        type=Path,
+        metavar="FILE",
+        help="Private CSV of revision,path,blob for explicitly named regular files (blob may be blank)",
+    )
     p.add_argument(
         "--topic",
         help="Limit the check to a handover, its registered designs and exact citations from other topics",
@@ -196,14 +266,16 @@ def main():
     p.add_argument("--json", action="store_true", help="Include the names of the supporting branches")
     args = p.parse_args()
     try:
-        report = recover(ROOT, args.heads.read_bytes(), args.topic)
+        raw = read_input(args.heads, args.heads_sha256, "branch listing")
+        selected = read_input(args.checkpoints, args.checkpoints_sha256, "checkpoint selection")
+        report = recover(ROOT, raw, args.topic, against=args.against, checkpoints=selected)
     except (OSError, ValueError, csv.Error, subprocess.CalledProcessError) as exc:
         p.error(f"{exc}. Check the branch listing, local Git version, objects and register.")
     if args.json:
         print(json.dumps(report, indent=2))
     else:
         summarize(report)
-    if not all(row["verified"] for row in report["entries"]):
+    if not verified(report):
         raise SystemExit(1)
 
 
