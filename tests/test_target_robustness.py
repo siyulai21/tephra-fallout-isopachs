@@ -36,7 +36,7 @@ def test_common_cannot_win_but_independent_can():
     assert separate(rows, 2, []) == (4, 4)
     assert factors(rows) == ((F(1, 2), 1), (1, 4), (2, 1))
     assert switches(rows) == (("plateau", None, F(1, 2)), ("plateau", 2, None))
-    (kind, low, high), = switches(rows, mode="lower")
+    ((kind, low, high),) = switches(rows, mode="lower")
     assert kind == "bracket" and low**2 < 2 < high**2
     assert high - low == F(1, 2**40)
     assert not switches(rows, mode="upper")
@@ -49,7 +49,7 @@ def test_common_cannot_win_but_independent_can():
 
 
 def test_exact_ties_tails_and_interior_extremum():
-    (kind, low, high), = switches([Pair(4, 1, 1)])
+    ((kind, low, high),) = switches([Pair(4, 1, 1)])
     assert kind == "bracket" and low < 2 < high
     assert switches([Pair(4, 1, 1)], steps=0) == (("bracket", 1, 4),)
     assert switches([Pair(1, 1, 1)]) == (("plateau", None, None),)
@@ -100,9 +100,15 @@ def possible(left, right, selected, cap, drop):
     scales = {}
     for name in selected:
         rows = [mask[name] for mask in (left, right) if name in mask]
-        scales[name] = (None,) if drop else ((cap, 1 / cap) if cap else tuple(
-            depth / row.target for row in rows for depth in (row.before, row.after)
-        ))
+        scales[name] = (
+            (None,)
+            if drop
+            else (
+                (cap, 1 / cap)
+                if cap
+                else tuple(depth / row.target for row in rows for depth in (row.before, row.after))
+            )
+        )
     for values in itertools.product(*scales.values()):
         chosen = dict(zip(scales, values, strict=True))
         for mask in (left, right):
@@ -164,15 +170,23 @@ def test_removing_a_site_can_hurt_the_other_score():
 
 
 def test_paired_table_filters_and_validates(tmp_path):
+    from hashlib import sha256
+
     path = tmp_path / "fixed.csv"
-    header = "fold,design,code,kind,legacy_bed_cm,revised_bed_cm,measured_cm,joint_checks_passed\n"
+    header = (
+        "fold,design,row_id,code,kind,legacy_bed_cm,revised_bed_cm,measured_cm,"
+        "minimum_cm,lower_cm,upper_cm,joint_checks_passed\n"
+    )
     rows = (
-        "0,s,a,point,1e-2,2,3,True\n0,s,b,minimum,1,4,,True\n"
-        "0,s,c,interval,2,4,,True\n1,t,a,point,1,3,3,True\n"
+        "0,s,4,a,point,1e-2,2,3,,,,True\n"
+        "0,s,5,b,minimum,1,4,,2,,,True\n"
+        "0,s,6,c,interval,2,4,,,1,5,True\n"
+        "1,t,4,a,point,1,3,3,,,,True\n"
     )
     masks = [("s", "0"), ("t", "1")]
     path.write_text(header + rows)
-    first, other = point_masks(path, masks)
+    digest = sha256(path.read_bytes()).hexdigest()
+    first, other = point_masks(path, masks, expected_sha256=digest)
     assert first == {"a": Pair(F(1, 100), 2, 3)}
     assert other == {"a": Pair(1, 3, 3)}
     for edit in [
@@ -183,8 +197,14 @@ def test_paired_table_filters_and_validates(tmp_path):
         header.replace("fold", "design") + rows,
         header + rows.replace("1e-2", "-1"),
         header + rows.replace("1e-2", ""),
-        header + rows.replace("3,True", "3,True,0"),
-        header + rows.replace("point", "minimum"),
+        header + rows.replace("True", "True,0"),
+        header + rows.replace("point", "minimum", 1),
+        header + rows.replace(",,,1,5,True", ",,,5,1,True"),
+        header + rows.replace(",,2,,,True", ",,,,,True"),
+        header + rows.replace("1,t,4,", "1,t,7,"),
+        header + rows.replace("1,t,4,", "1,t,04,"),
+        header + rows.replace("1,t,4,a", "1,t,4,d"),
+        header + rows.replace(",3,,,,True", ",0.3,,,,True", 1),
     ]:
         path.write_text(edit)
         with pytest.raises(ValueError):
@@ -193,6 +213,46 @@ def test_paired_table_filters_and_validates(tmp_path):
     for keys in ([], [masks[0]] * 2, [("missing", "1")]):
         with pytest.raises(ValueError):
             point_masks(path, keys)
+    # A change to just one forecast preserves the station linkage.
+    path.write_text(header + rows.replace("1e-2", "1e-1"))
+    assert point_masks(path, masks)[0]["a"].before == F(1, 10)
+    with pytest.raises(ValueError, match="SHA-256"):
+        point_masks(path, masks, expected_sha256=digest)
+
+
+def test_swapping_station_codes_at_equal_depth_cannot_hide(tmp_path):
+    path = tmp_path / "fixed.csv"
+    header = (
+        "fold,design,row_id,code,kind,legacy_bed_cm,revised_bed_cm,measured_cm,"
+        "minimum_cm,lower_cm,upper_cm,joint_checks_passed\n"
+    )
+    rows = (
+        "0,s,1,x,point,8,1,8,,,,True\n"
+        "0,s,2,y,point,8,4,8,,,,True\n"
+        "1,t,1,x,point,8,4,8,,,,True\n"
+        "1,t,2,y,point,8,1,8,,,,True\n"
+    )
+    path.write_text(header + rows)
+    masks = [("s", "0"), ("t", "1")]
+    left, right = point_masks(path, masks)
+    assert shared_change(left, right, 1) is None
+    assert shared_change(left, {"x": right["y"], "y": right["x"]}, 1) == ("x",)
+    path.write_text(header + rows.replace("t,1,x", "t,1,y").replace("t,2,y", "t,2,x"))
+    with pytest.raises(ValueError, match="Inconsistent source row"):
+        point_masks(path, masks)
+
+
+def test_default_table_matches_independent_receipt():
+    import json
+    from pathlib import Path
+
+    from benchmarks.target_robustness import ARCHIVE_SHA256
+
+    base = Path(__file__).resolve().parents[1] / "comparisons/wrapped-angular-covariance"
+    folder = base / "idw-control/helens-fixed"
+    receipt = json.loads((folder / "receipt.json").read_bytes())
+    assert receipt["uncompressed_sha256"]["pairs.csv"] == ARCHIVE_SHA256
+    point_masks(folder / "pairs.csv", [("geographic", "3"), ("distal", "0")], expected_sha256=ARCHIVE_SHA256)
 
 
 def test_inadmissible_inputs():

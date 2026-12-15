@@ -74,6 +74,10 @@ python -IS benchmarks/target_robustness.py \
   --mask geographic 3 --mask distal 0 --factor 2 --budget 2
 ~~~
 
+The command verifies the whole table against the `pairs.csv` digest in the [fixed-mask receipt](../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/receipt.json). For a different table in this format, supply `--sha256` with its independently reviewed lower-case digest. Reconcile edition and byte differences first. Computing a fresh hash of an unexplained change and accepting it defeats the check.
+
+Equal depths can hide a station swap. In the second artificial example, interchanging x and y in just one sample makes a single edit sufficient for both. Neither separate minimum changes. The reader checks the one-to-one correspondence of numeric `row_id` and `code` throughout the table, including repeated appearances in different tests. It also checks target kind, value columns and consistency before excluding non-point records. When calling `point_masks` directly, pass `expected_sha256` to verify bytes as well. Structural checks alone cannot catch a consistent relabelling everywhere.
+
 Use the [paired table](../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/pairs.csv) with the two **bed** columns and measured point rows. The measures printed for each complete sample and for its common sites use those rows only. The optional budget tests just the two complete point samples together. A shared ID and identical depth cannot establish common origin or a common calibration. Check the records. A site held in one comparison might train another. Editing its held value while leaving that other fit fixed is only a conditional calculation.
 
 The chosen factor and budget illustrate the interface. They carry no evidence about survey errors. Choose credible groups, admissible changes and units from field evidence before drawing a scientific conclusion. Prefer a measured interval or an independently justified correction to an arbitrary stress factor. Do not equate winning on this loss with a better probability forecast, a better isopach or a better volume.

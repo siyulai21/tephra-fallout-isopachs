@@ -260,20 +260,62 @@ def shared_change(left, right, budget, *, factor=None, drop=False, limit=100_000
     return None
 
 
-def point_masks(path, requested):
-    """Read one or more frozen sets from a pairs.csv in the fixed-mask format."""
+# Digest from the published fixed-mask receipt. A different table needs its own identity.
+ARCHIVE_SHA256 = "e879f7ec2d3efeea1fa52bb462612e1fd48565a69d2e7365f83197a3a96517f7"
+
+
+def _target(row):
+    fields = {
+        "point": ("measured_cm",),
+        "minimum": ("minimum_cm",),
+        "maximum": ("upper_cm",),
+        "interval": ("lower_cm", "upper_cm"),
+    }
+    selected = fields.get(row["kind"])
+    if not selected:
+        raise ValueError("Unknown target kind")
+    present = tuple(k for k in ("measured_cm", "minimum_cm", "lower_cm", "upper_cm") if row[k])
+    if present != selected:
+        raise ValueError("Inconsistent target fields")
+    values = tuple(positive(F(row[k])) for k in selected)
+    if len(values) == 2 and values[0] >= values[1]:
+        raise ValueError("Invalid depth interval")
+    return row["kind"], values
+
+
+def point_masks(path, requested, *, expected_sha256=None):
+    """Read a fixed-mask table and require one consistent identity per source row.
+
+    With no expected digest this validates structure only. The command
+    line always verifies the complete input against a specified digest.
+    """
     import csv
+    import hashlib
+    import io
 
     labels = tuple(requested)
     if not labels or len(set(labels)) != len(labels):
         raise ValueError("Use distinct design and fold pairs")
     result = {key: {} for key in labels}
-    seen = set()
-    with path.open(encoding="utf-8", newline="") as f:
+    seen, by_code, by_id = set(), {}, {}
+    body = path.read_bytes()
+    if expected_sha256 is not None and hashlib.sha256(body).hexdigest() != expected_sha256:
+        raise ValueError("Paired table SHA-256 mismatch")
+    with io.StringIO(body.decode("utf-8"), newline="") as f:
         reader = csv.DictReader(f, strict=True)
         keys = reader.fieldnames or []
         required = {
-            "design", "fold", "code", "kind", "measured_cm", "legacy_bed_cm", "revised_bed_cm",
+            "design",
+            "fold",
+            "row_id",
+            "code",
+            "kind",
+            "measured_cm",
+            "minimum_cm",
+            "lower_cm",
+            "upper_cm",
+            "legacy_bed_cm",
+            "revised_bed_cm",
             "joint_checks_passed",
         }
         if len(keys) != len(set(keys)) or not required.issubset(keys):
@@ -282,21 +324,22 @@ def point_masks(path, requested):
             if None in row or None in row.values():
                 raise ValueError("Check number of columns in paired table")
             name = (row["design"], row["fold"])
+            code, key = row["code"], row["row_id"]
+            if not key.isascii() or not key.isdecimal() or str(int(key)) != key:
+                raise ValueError("Use a canonical numeric source row ID")
+            if any(not v or v.strip() != v for v in (*name, code)) or (name, code) in seen:
+                raise ValueError("Missing or duplicate station code or test label")
+            seen.add((name, code))
+            kind, values = _target(row)
+            identity = (key, kind, values)
+            if by_code.setdefault(code, identity) != identity or by_id.setdefault(key, code) != code:
+                raise ValueError("Inconsistent source row, station code or held target")
             if name not in result:
                 continue
-            code = row["code"]
-            if not code.strip() or code != code.strip() or (name, code) in seen:
-                raise ValueError("Missing or duplicate station code")
             if row["joint_checks_passed"] != "True":
                 raise ValueError("Unverified held site")
-            seen.add((name, code))
-            if row["kind"] in ("minimum", "interval", "maximum"):
-                continue
-            if row["kind"] != "point":
-                raise ValueError("Unknown target kind")
-            result[name][code] = Pair(
-                F(row["legacy_bed_cm"]), F(row["revised_bed_cm"]), F(row["measured_cm"])
-            )
+            if kind == "point":
+                result[name][code] = Pair(F(row["legacy_bed_cm"]), F(row["revised_bed_cm"]), values[0])
     if not all(result.values()):
         raise ValueError("No measured targets for one or more masks")
     return tuple(result[k] for k in labels)
@@ -314,8 +357,13 @@ def describe(rows, factor):
     low, high = separate(rows, factor)
     print("Point targets", len(rows), "   mean absolute log error change", f"{mean(initial):+.8f}")
     print(
-        "Target factor", factor, "   limits", f"{mean(low):+.8f}", f"{mean(high):+.8f}",
-        "   tie or better possible", low <= 1,
+        "Target factor",
+        factor,
+        "   limits",
+        f"{mean(low):+.8f}",
+        f"{mean(high):+.8f}",
+        "   tie or better possible",
+        low <= 1,
     )
     for name, kwargs in (
         ("unrestricted replacements", {}),
@@ -335,6 +383,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pairs", type=Path, help="Existing fixed-mask CSV. Use with two --mask options.")
+    parser.add_argument("--sha256", help="Expected SHA-256 of an alternative paired table")
     parser.add_argument("--mask", action="append", nargs=2, metavar=("DESIGN", "FOLD"))
     parser.add_argument("--factor", type=F, default=F(2), help="Maximum multiplier or divisor, default 2")
     parser.add_argument("--budget", type=int, help="Also test a shared budget of bounded replacements")
@@ -345,7 +394,8 @@ def main():
         if len(args.mask or []) != 2:
             parser.error("Name exactly two masks")
         labels = list(map(tuple, args.mask))
-        left, right = point_masks(args.pairs, labels)
+        digest = args.sha256 if args.sha256 is not None else ARCHIVE_SHA256
+        left, right = point_masks(args.pairs, labels, expected_sha256=digest)
         shared = sorted(left.keys() & right.keys())
         if not shared:
             parser.error("No shared measured sites")
@@ -363,8 +413,8 @@ def main():
             if sol is not None:
                 print("One feasible set", *sol)
         return
-    if args.mask or args.budget is not None:
-        parser.error("--mask and --budget require --pairs")
+    if args.mask or args.budget is not None or args.sha256 is not None:
+        parser.error("--mask, --sha256 and --budget require --pairs")
     rows = [Pair(4, 2, 4), Pair(2, 4, 2)]
     print("Artificial example. Only the targets can move.")
     print("Product at the original targets", separate(rows, 1)[0])
