@@ -16,6 +16,8 @@ For `MSH-JD1` and `MSH-JD21`, check the [Davis tables](../../../data/audits/moun
 
 Check the [fixed-mask summaries and observations](../../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/), [Montana conversion evidence](../../../data/audits/mount-st-helens-1980/reinspection/loading/), [loading reconstruction](../../../benchmarks/helens_loading.py) and [Wood source check](../../../data/audits/mount-st-helens-1980/reinspection/wood/) before assigning independence. In particular track `MSH-TB1` separately from `MSH-TBUNKNOWN`. Check the result after omitting `MSH-SW328` and `MSH-SW344` together.
 
+On 2026-12-15 UTC a [mathematical check](../../methods/target-robustness.md) separated uncertainty in a common multiplier, separate target edits and changes at the same sites across both tests. The artificial examples are available in the methods selection. With the paired table available, compare the full and shared sets under fixed forecasts. Check station dates and loading conversions before defending any cap or shared group. A bound on the influence of held depths cannot establish what happens when the same stations enter training.
+
 ## Next test
 
 Trace dates and conversion groups for the stations that distinguish the two distal comparisons.

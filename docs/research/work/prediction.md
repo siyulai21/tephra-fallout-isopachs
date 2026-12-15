@@ -42,6 +42,8 @@ Persistent misses across independent settings motivate a challenge to the observ
 
 ## Recovery
 
+The 2026-12-15 UTC calculation uses invented depths. For overlapping point tests, the smallest [held-depth changes](../../methods/target-robustness.md) that shift the ranking in each test may involve different stations. In a methods selection run `python -IS benchmarks/target_robustness.py`. The two-sample example gives a quick falsification of the claim that satisfying each separate budget suffices. Preserve a common site identity before drawing conclusions about a shared correction.
+
 In an agenda-only session run the [three-site example](../SHORT.md#a-three-site-calculation-with-no-case-files) with standard Python. The calculation is complete for the stated artificial laws. For a new prediction study identify what information is still shared after conditioning only on the reported signs. Preserve a test of the actual forecast law. In the methods or expanded selection compare `python -IS benchmarks/report_selection.py`, `python -IS benchmarks/report_moments.py` and the [common-factor counterexample](../../methods/joint-reports.md#when-would-the-calculation-be-inappropriate).
 
 For the [held-out report experiment](../../../comparisons/wrapped-angular-covariance/fold-independence/REPLAY.md) run `python -IS benchmarks/wrapped_angular/holdout_receipts.py`. Its `--tambora` option works in a [small handover](../SHORT.md). A full rerun can resume at a checked survey in the same software environment. Use a separate directory when the environment changes.

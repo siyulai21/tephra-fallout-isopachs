@@ -9,7 +9,7 @@ Use this route when a full checkout, scientific environment or Git history would
 | Selection | First check with standard Python | What else is needed |
 |---|---|---|
 | `--agenda-only` | `python -IS scripts/research_brief.py --partial --plans` and the [three-site example](#a-three-site-calculation-with-no-case-files) | Obtain linked evidence and larger proofs separately. |
-| `--methods` | Agenda plus the [contour comparison](#check-what-a-perfect-isopach-can-hide), [joint report calculations](#check-a-named-pattern-against-the-survey-count), [sensor comparison](#check-what-a-correct-volume-can-hide) and [area costs](#choose-the-cost-before-combining-levels) | Omits field examples, raw simulations and figures. |
+| `--methods` | Agenda plus the [contour comparison](#check-what-a-perfect-isopach-can-hide), [joint report calculations](#check-a-named-pattern-against-the-survey-count), [sensor comparison](#check-what-a-correct-volume-can-hide) with [area costs](#choose-the-cost-before-combining-levels) and [uncertain targets](#check-the-same-change-in-two-test-sets) | Omits field examples, raw simulations and figures. |
 | Default expanded selection | All the above plus the field examples below | The historical observations and derived records have source and reuse terms. |
 | Full repository | Use the [session checks](SESSION.md) without `--partial` | Study branches, live reviews and restricted sources may still be absent. |
 
@@ -151,6 +151,16 @@ python -IS benchmarks/report_selection.py
 The first gives sharp bounds under a stated reporting law. A common unobserved magnitude can invalidate the conditional independence premise. The second shows that a named seven-site pattern can become more likely while seven or more discrepancies anywhere become less likely. Agreement of every six-site law can allow this. Matching all seven-site laws forces the same direction for fixed targets. See [joint observations](../methods/joint-reports.md) and [selection](../methods/report-selection.md).
 
 For a new test, ask how one of those conclusions changes if the fitted signs are recomputed after an observation is withheld. Identify which probabilities concern fixed visits, which require a selection model, and which records could settle that distinction. A counterexample built after reviewing field discrepancies cannot estimate their probability. Keep prior exposure in the handover.
+
+### Check the same change in two test sets
+
+~~~bash
+python -IS benchmarks/target_robustness.py
+~~~
+
+With the two artificial depths, one common multiplier can tie the forecasts. Separate multipliers within a factor of two give products from 1/4 to 4, with values below one favouring the later forecast. In the second example a single site suffices for each sample considered separately. The same intervention must change both sites to work in both samples. See [the derivation and input rules](../methods/target-robustness.md).
+
+A short extension is to construct a case in which one site belongs to just one sample and deleting another site helps only one forecast. Check all subsets by hand. Decide whether one common bound, one common scale or one shared site list is defensible. Only a full checkout includes the paired bed predictions for a field comparison.
 
 ### Check what a correct volume can hide
 

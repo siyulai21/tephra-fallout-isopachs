@@ -266,6 +266,7 @@ _INSTRUMENT = "comparisons/wrapped-angular-covariance/calibration/instrument/"
 _ASH = "data/audits/aniakchak-1931/ash/"
 _FOLDS = "comparisons/wrapped-angular-covariance/fold-independence/"
 EXAMPLES = (
+    ("Synthetic", "helens", "Can the same depth changes turn two rankings?", "target_robustness.py", ()),
     ("Synthetic", "andes", "Does a named subset answer a survey-wide question?", "report_selection.py", ()),
     (
         "Synthetic",
