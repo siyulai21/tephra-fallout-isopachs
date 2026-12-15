@@ -36,5 +36,8 @@ data/sources/fuji-holocene/**/*.zip binary
 data/sources/fuji-holocene/**/*.jpeg binary
 data/sources/fuji-holocene/**/*.png binary
 
+# The agenda records a digest of the complete register, including line endings.
+docs/research/study-register.csv text eol=lf
+
 # Exact integer areas in the artificial footprint replay.
 comparisons/wrapped-angular-covariance/calibration/instrument/lattice/areas.csv -text

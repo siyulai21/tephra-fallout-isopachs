@@ -4,6 +4,10 @@
 
 [Scientific workflow](WORKFLOW.md) · [Decisions and evidence](DECISIONS.md) · [Recovery after interruption](CONTINUITY.md) · [Separate studies](STUDIES.md) · [Proposed field fits](FIELDS.md) · [Field intake](../NEW_ERUPTION.md) · [Publication](../maintenance/README.md)
 
+Study register · 80 designs · SHA-256 `162e613747a426082f4d5c83064cc863b345f741d2944721e8963b1fe084cb1f`
+
+Check the complete list with `python -IS scripts/research_brief.py --check-register` before relying on a selection. See [the study guide](STUDIES.md) to reconcile differences and [the checkpoint guide](CHECKPOINTS.md) to compare a working copy with a trusted revision. An internally consistent copy can be out of date.
+
 ## Choose a question
 
 Read top to bottom for a starting order. First address new evidence that threatens a released conclusion, an integrity failure, a risk of evidence loss or a ready independent review. Choose the highest-impact feasible test after checking for intervening work. An available primary record may outrank a long calculation. A protected experiment can wait while other science proceeds.

@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LIST = "docs/research/short-session.paths"
 DESIGNS = "scripts/research_designs.py"
 REVIEW = "docs/research/REVIEW.md"
+CHECKPOINTS = "docs/research/CHECKPOINTS.md"
 REQUIRED = frozenset(
     {
         LIST,
@@ -183,8 +184,8 @@ def agenda_paths(text, names):
     topics = re.findall(r"\]\(work/([a-z][a-z0-9-]*)\.md\)", text)
     checked(bool(topics) and len(set(topics)) == len(topics), "Need one agenda link per topic")
     selected = GUIDANCE | {f"docs/research/work/{name}.md" for name in topics}
-    # Older editions predate the design reader or the separate review instructions.
-    selected = selected | ({DESIGNS, REVIEW} & set(names))
+    # Older editions may lack some of the separate guides or the design reader.
+    selected = selected | ({DESIGNS, REVIEW, CHECKPOINTS} & set(names))
     listed = {path for path in names if path.startswith("docs/research/work/")}
     checked(selected <= set(names) and listed <= selected, "Reconcile guidance, agenda and handover list")
     return sorted(selected)
@@ -255,6 +256,10 @@ def build(root, revision, *, agenda_only=False, methods=False):
         if REVIEW in listing
         else ""
     )
+    register = (
+        "Check study coverage with python -IS scripts/research_brief.py --check-register\n"
+        if b"--check-register" in bodies["scripts/research_brief.py"] else ""
+    )
     extra = {
         "REVISION": (revision + "\n").encode("ascii"),
         "MANIFEST.json": (json.dumps(receipt, sort_keys=True, indent=2) + "\n").encode(),
@@ -268,6 +273,7 @@ def build(root, revision, *, agenda_only=False, methods=False):
             + "Read AGENTS.md and docs/research/SESSION.md, then docs/research/SHORT.md.\n"
             "Read the agenda with python -IS scripts/research_brief.py --partial\n"
             "For selected examples use python -IS scripts/research_brief.py --available\n"
+            + register
             + (recovery if DESIGNS in listing else "")
             + "If the chosen design is missing, check the named revision or use the three-site example in SHORT.md.\n"
             "None of these selections supports the full field-candidate check.\n"

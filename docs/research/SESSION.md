@@ -23,10 +23,13 @@ This brief also works without access to any earlier conversation. If accessible,
 git status --short --branch
 git rev-parse HEAD
 git log -8 --first-parent --oneline
+python -IS scripts/research_brief.py --check-register
 python scripts/research_brief.py
 python scripts/research_brief.py --changes
 python -IS benchmarks/field_candidates.py
 ```
+
+**Check the full study list before using a subset.** The first Python command also works in a reduced copy. It compares the count and digest of the complete register against the agenda. If that check fails, preserve both files, compare with a trusted edition and resolve missing amendments before continuing the affected test. Use `--partial` alone to read other questions. A valid old agenda and register can agree with each other. With authorized branch information and a checkout, follow [the checkpoint guide](CHECKPOINTS.md) for `--against`, separate study checkpoints and external digests of completed captures. A verified plan can survive without the later notes.
 
 Start with `python -IS scripts/research_brief.py --find "instrument saturation"` or another relevant phrase. Search by site or method as well as eruption. An investigation can be filed under another topic. Use `--partial` as well in a small export.
 

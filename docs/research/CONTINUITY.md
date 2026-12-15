@@ -10,6 +10,8 @@ The repository holds the field evidence, decisions, immutable experiments and re
 4. Rejoin a live investigation by its question, immutable revision, data digest, target directory and next check. Give each worker one disjoint set of outputs. Designate one owner for the registry, release, packaging and merges. When session context has been lost, independently recheck interpretations against primary sources and recent commits.
 5. Continue the most consequential open question with available evidence. Keep an unverified result or missing source separate from the released programme. Leave both an explanation and a reproducible next test if a question cannot be resolved yet.
 
+A transfer cut between two complete register rows can leave an apparently valid design selection. Compare the [agenda and complete register](STUDIES.md#first-pass-from-any-source-tree) even when recovering one study. When branch information is available, [compare the working edition and check the needed steps separately](CHECKPOINTS.md). Preserve the original private listing and its trusted digest if authorized. Keep an incomplete or changed selection apart until resolved.
+
 ## Checkpoints during active work
 
 During an already authorized multi-day calculation, review at each completed stage or about every six hours if still active. This is distinct from [the interval between research sessions](SESSION.md#session-cadence). An interrupted session may have lost all scratch. Budget a recoverable unit accordingly.

@@ -352,8 +352,10 @@ def test_separate_review_entry_precedes_director_activity(repo, tmp_path):
         with zipfile.ZipFile(io.BytesIO(body)) as full, zipfile.ZipFile(changed, "w") as short:
             text = full.read("START-HERE.txt").decode("ascii")
             assert text.index(packet.REVIEW) < text.index("Read AGENTS.md")
+            assert text.index("--check-register") < text.index("--verify")
             if "python -IS" in text:
                 assert text.index(packet.REVIEW) < text.index("python -IS")
+            assert full.read(packet.CHECKPOINTS) == (root / packet.CHECKPOINTS).read_bytes()
             review = full.read(packet.REVIEW)
             assert review == (root / packet.REVIEW).read_bytes()
             assert b"before comparison" in review and b"research_brief.py" not in review
@@ -366,6 +368,18 @@ def test_separate_review_entry_precedes_director_activity(repo, tmp_path):
         (dst / packet.REVIEW).write_text("unreviewed replacement")
         with pytest.raises(ValueError, match="REVIEW"):
             packet.check_directory(dst, body)
+
+
+def test_previous_edition_without_separate_checkpoint_guide(repo):
+    root, record = repo
+    prior = root / packet.LIST
+    prior.write_text(prior.read_text().replace(packet.CHECKPOINTS + "\n", ""))
+    revision = record()
+    for options in (dict(agenda_only=True), dict(methods=True), {}):
+        body = packet.build(root, revision, **options)
+        with zipfile.ZipFile(io.BytesIO(body)) as z:
+            assert packet.CHECKPOINTS not in z.namelist()
+        assert packet.packet_index(body)[0] == revision
 
 
 def test_backward_compatibility_before_review_instructions(repo):

@@ -5,9 +5,14 @@ A recorded design can exist before the analysis, while work is under review or a
 ## First pass from any source tree
 
 ```sh
+python -IS scripts/research_brief.py --check-register
 python -IS scripts/research_brief.py --find saturation
 python -IS scripts/research_brief.py --topic andes --plans
 ```
+
+`--check-register` requires one matching receipt near the top of the [agenda](README.md). It checks the complete CSV byte stream and design count, even if you intend to verify just one study. A transfer ending on a row boundary can otherwise drop a mandatory amendment without breaking the CSV. The search, design and history readers check this receipt before selecting a subset. Earlier agendas without one still allow inspection with a coverage warning. The explicit check fails if the receipt is missing. Use `--partial` alone when only the agenda is intact.
+
+Check the edition separately. An outdated agenda and its own outdated register can match. For a verified handover, compare the digest supplied independently of the transfer. In a checkout follow the [checkpoint guide](CHECKPOINTS.md) to compare the working guidance with a branch, including approved records of completed steps beyond the design. Keep listings and their original digests private.
 
 `--find` searches all handovers and the topic, question, path and next check of each registration. It removes accents and treats punctuation as spaces. Text queries can match substrings. A query containing digits requires whole outer tokens and allows spacing at letter–digit boundaries. For instance `AC05` finds `AC-05`, and `S-22` finds `S22` without matching “sites 229”. Keep leading zeroes and distinct number groups. Search for `T83-27` and `T84-27` separately. Try regional spelling, older names, site IDs and the scientific method separately. It does not search source documents, result files or review discussions. Use `--partial` together with `--find` in an export. A handover can mention a problem whose study is filed elsewhere. For instance the section and trials topics both concern observation limits.
 
@@ -62,10 +67,10 @@ From a trusted checkout with the [history reader](../../scripts/research_history
 ~~~bash
 heads=$(mktemp) &&
   git ls-remote --heads origin > "$heads" &&
-  python -IS scripts/research_history.py --heads "$heads"
+  python -IS scripts/research_history.py --heads "$heads" --against main
 ~~~
 
-Only `git ls-remote` contacts the remote. For a previously saved list set `heads` to its path and use the last line alone. Add `--json` to identify the supporting branches, or `--topic trials` to check one handover, its own plans and its direct citations of registered editions filed elsewhere. Keep the listing and branch names out of the public record. A review needs a known branch whose ancestry includes the stated commit. A registration also needs the **regular file at that commit and path** with the exact registered digest. A newer version or deletion on that branch can coexist with a verified historical file.
+Use the verified default branch in place of `main` if different. Only `git ls-remote` contacts the remote. For a previously saved list set `heads` to its path and use the last line alone. Add `--json` to identify the supporting branches, or `--topic trials` to check one handover, its own plans and its direct citations of registered editions filed elsewhere. Keep the listing and branch names out of the public record. A review needs a known branch whose ancestry includes the stated commit. A registration also needs the **regular file at that commit and path** with the exact registered digest. A newer version or deletion on that branch can coexist with a verified historical file.
 
 - If any check is unresolved the reader exits unsuccessfully. Missing commits, incomplete trees, shallow history and unexamined heads can prevent verification. Check the immutable path through an authorized repository service. Avoid claiming either disappearance or completion. A mismatched digest requires investigating the edition before using it.
 - If only one supporting branch is known, check its fate before depending on it. If authority and rights permit, preserve the original study with its history and evidence. Recheck from the receiving side. Otherwise identify the gap and a feasible alternative. A second branch in one repository still shares its failure modes.
@@ -97,6 +102,7 @@ python -IS scripts/research_designs.py --topic numerics --verify "${private:?set
 1. Keep the design with the study. For a prespecified test, commit the design first and verify which authorized revision is durably retrievable. Record changes in a separate amendment with prior exposure disclosed.
 2. When substantial work will continue separately, put a pointer on the shared branch as soon as practical. In `study-register.csv` use the topic name, a plain study name, full reachable commit, public Markdown path, lowercase SHA-256 of the exact Git blob and one useful check. A row can point to a preserved copy on a later revision with identical bytes. The original chronology remains with the study. Keep linked designs reachable. A hash is not storage.
 3. Once results are reviewed, link them and their tests from the [topic handover](README.md#maintain-the-agenda). Remove a redundant row when readers can find the study and its rationale there. Retain separate entries for unresolved extensions or amendments. Reassign active rows before retiring a topic.
-4. Check `python -IS scripts/research_brief.py --plans` and `python -m pytest -q tests/test_research_brief.py`. Verify each newly registered blob independently against the stated revision. The offline reader compares only local file bytes. Private paths, credentials, protected results and unlicensed material stay out of this index.
+4. For a deliberate register change, reconcile the additions, removals and exact amendments with the previous trusted list. Keep UTF-8 and LF line endings. Update the single `Study register ·` line in the agenda in the same revision. Use the verified number of design rows excluding the header, and the digest of the final file from `sha256sum docs/research/study-register.csv`. Never update the receipt simply to accept a mismatch. Run `python -IS scripts/research_brief.py --check-register`.
+5. Check `python -IS scripts/research_brief.py --plans` and `python -m pytest -q tests/test_research_brief.py`. Verify each newly registered blob independently against the stated revision. The offline reader compares only local file bytes. Private paths, credentials, protected results and unlicensed material stay out of this index.
 
 For an interrupted review, record the **last verified unit and what remains unchecked** in the scientific record. Include a way to reproduce a missing unit without depending on the current machine. When there is no durable copy yet, describe the loss risk explicitly in the handover and do an independently checkable smaller task first.
