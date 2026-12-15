@@ -48,6 +48,7 @@ METHOD_NOTES = frozenset(
         "docs/methods/paired-isopachs.md",
         "docs/methods/report-selection.md",
         "docs/methods/target-robustness.md",
+        "docs/methods/target-tradeoffs.md",
     }
 )
 # Portable checks use no field inputs or fitted survey files. Review each path at the chosen revision.
@@ -59,6 +60,7 @@ METHODS = METHOD_NOTES | {
     "benchmarks/report_moments.py",
     "benchmarks/report_selection.py",
     "benchmarks/target_robustness.py",
+    "benchmarks/target_tradeoffs.py",
     "benchmarks/wrapped_angular/instrument_audit.py",
     "benchmarks/wrapped_angular/lattice_loss.py",
     "benchmarks/wrapped_angular/ordinal_audit.py",
@@ -224,6 +226,7 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "  python -IS benchmarks/report_moments.py\n"
             "  python -IS benchmarks/report_selection.py\n"
             "  python -IS benchmarks/target_robustness.py\n"
+            "  python -IS benchmarks/target_tradeoffs.py\n"
             "  python -IS benchmarks/wrapped_angular/instrument_audit.py\n"
             "  python -IS benchmarks/wrapped_angular/lattice_loss.py\n"
         )

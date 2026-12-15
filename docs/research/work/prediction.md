@@ -32,6 +32,8 @@ The [named pattern and survey count](../../methods/report-selection.md) can rank
 
 Station identity matters for both prediction and source reviews. At Puyehue–Cordón Caulle, reconcile `PC-055` and `PC-055R` separately in the [layer table](../../../data/audits/cordon-caulle-2011/layer-table.csv) and [locality decisions](../../../data/audits/cordon-caulle-2011/localities.csv) by zone, coordinates and section label. At `PC-053` check the target horizon and any recognition threshold before treating an entry as a numerical limit. Verify this source comparison with `python -m benchmarks.toya_caulle_airfall --verify`, which also checks Toya.
 
+On 2026-12-15 UTC the [joint replacement calculation](../../../benchmarks/target_tradeoffs.py) and [derivation](../../methods/target-tradeoffs.md) extended the [fixed-depth comparison](../../../benchmarks/target_robustness.py) to opposing corrections at shared stations. A unique tie can require a depth between all the forecast values. Two separately attainable ties can also be mutually incompatible. These are invented examples. No ground measurement or validation ranking changes.
+
 ## Next test
 
 Separate the source location from the forecasting failure at five upwind Cordón Caulle sections.
@@ -44,7 +46,7 @@ Persistent misses across independent settings motivate a challenge to the observ
 
 ## Recovery
 
-The 2026-12-15 UTC calculation uses invented depths. For overlapping point tests, the smallest [held-depth changes](../../methods/target-robustness.md) that shift the ranking in each test may involve different stations. In a methods selection run `python -IS benchmarks/target_robustness.py`. The two-sample example gives a quick falsification of the claim that satisfying each separate budget suffices. Preserve a common site identity before drawing conclusions about a shared correction.
+The 2026-12-15 UTC calculation uses invented depths. For overlapping point tests, the smallest [held-depth changes](../../methods/target-robustness.md) that shift the ranking in each test may involve different stations. In a methods selection run `python -IS benchmarks/target_robustness.py`. The two-sample example gives a quick falsification of the claim that satisfying each separate budget suffices. Preserve a common site identity before drawing conclusions about a shared correction. When the preferred directions differ, `python -IS benchmarks/target_tradeoffs.py` checks the arithmetic. Before interpreting an edit count, look for conversions shared across stations. One conversion group may rule out a combination of individually feasible edits.
 
 In an agenda-only session run the [three-site example](../SHORT.md#a-three-site-calculation-with-no-case-files) with standard Python. The calculation is complete for the stated artificial laws. For a new prediction study identify what information is still shared after conditioning only on the reported signs. Preserve a test of the actual forecast law. In the methods or expanded selection compare `python -IS benchmarks/report_selection.py`, `python -IS benchmarks/report_moments.py` and the [common-factor counterexample](../../methods/joint-reports.md#when-would-the-calculation-be-inappropriate).
 
