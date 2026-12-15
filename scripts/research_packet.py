@@ -46,6 +46,7 @@ METHOD_NOTES = frozenset(
         "docs/methods/footprint-error.md",
         "docs/methods/footprint-limits.md",
         "docs/methods/joint-reports.md",
+        "docs/methods/nested-isopachs.md",
         "docs/methods/paired-isopachs.md",
         "docs/methods/polar-area.md",
         "docs/methods/report-extension.md",
@@ -59,6 +60,7 @@ METHOD_NOTES = frozenset(
 METHODS = METHOD_NOTES | {
     "benchmarks/contour_check.py",
     "benchmarks/contour_error.py",
+    "benchmarks/nested_isopachs.py",
     "benchmarks/paired_check.py",
     "benchmarks/paired_isopachs.py",
     "benchmarks/polar_area.py",
@@ -235,6 +237,7 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "  python -IS benchmarks/contour_check.py\n"
             "  python -IS benchmarks/paired_isopachs.py\n"
             "  python -IS benchmarks/polar_area.py\n"
+            "  python -IS benchmarks/nested_isopachs.py\n"
             "  python -IS benchmarks/paired_check.py --quick\n"
             "  python -IS benchmarks/report_moments.py\n"
             "  python -IS benchmarks/report_selection.py\n"
