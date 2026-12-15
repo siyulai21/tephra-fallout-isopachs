@@ -145,6 +145,7 @@ def test_unexamined_edition_is_not_current(tmp_path, history):
         "AGENTS.md",
         "docs/research/SESSION.md",
         "docs/research/WORKFLOW.md",
+        "docs/research/CHECKPOINTS.md",
         TOPIC,
         "docs/research/README.md",
         "docs/research/field-candidates.json",

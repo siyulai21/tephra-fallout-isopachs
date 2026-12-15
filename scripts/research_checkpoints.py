@@ -22,6 +22,7 @@ REQUIRED = {"AGENTS.md", DIRECTORY + "README.md", DIRECTORY + "SESSION.md", DIRE
 OPTIONAL = {
     DIRECTORY + name
     for name in (
+        "CHECKPOINTS.md",
         "CONTINUITY.md",
         "DECISIONS.md",
         "FIELDS.md",
@@ -204,11 +205,11 @@ def summarize_extra(report):
                 "·",
                 row["state"],
                 "·",
-                len(row["tips"]),
                 "supporting branches",
+                len(row["tips"]),
                 "·",
-                later.count("same blob"),
                 "matching tip entries",
+                later.count("same blob"),
             )
         print("Checkpoints use regular-file metadata and local object headers only.")
         print("Review later editions, missing tips, restrictions and content receipts before resuming.")
