@@ -405,7 +405,13 @@ def test_short_question_search_does_not_require_or_read_example_files(tmp_path):
     def run(*args):
         return subprocess.check_output([sys.executable, "-IS", tool, *args], cwd=tmp_path, text=True)
 
-    for query in ("named subset", "SURVEY-WIDE QUESTION"):
+    for query in (
+        "named subset",
+        "SURVEY-WIDE QUESTION",
+        "four negatives",
+        "four negative",
+        "conditional count",
+    ):
         result = run("--partial", "--find", query)
         assert "Synthetic example / report_selection" in result
         assert "SHORT.md#check-a-named-pattern-against-the-survey-count" in result

@@ -316,6 +316,67 @@ def members(saved):
     return items
 
 
+def packet_index(body):
+    """Reconstruct the source inventory of one trusted handover, without Git."""
+    checked(len(body) <= MAX_PACKET, "Oversize handover")
+    with zipfile.ZipFile(io.BytesIO(body)) as saved:
+        items = members(saved)
+        record = json.loads(saved.read("MANIFEST.json"))
+        revision = saved.read("REVISION").decode("ascii").strip()
+        checked(
+            isinstance(record, dict)
+            and record.get("schema") == "tephra-session-v1"
+            and re.fullmatch("[0-9a-f]{40}", revision)
+            and revision == record.get("commit"),
+            "Check the manifest and recorded revision",
+        )
+        scope = record.get("scope", "expanded")
+        checked(scope in ("expanded", "agenda", "methods"), "Unexpected handover scope")
+        rows = record.get("files")
+        checked(isinstance(rows, list), "Missing file inventory")
+        actual = {}
+        for info in items:
+            path = info.filename
+            mode = format(info.external_attr >> 16, "o")
+            checked(mode in {"100644", "100755"}, "Expected a regular member")
+            if path in RECEIPTS:
+                continue
+            checked(info.file_size <= MAX_MEMBER, "Oversize selected source")
+            raw = saved.read(info)
+            oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw, usedforsecurity=False)
+            actual[path] = dict(
+                path=path, mode=mode, blob=oid.hexdigest(), bytes=len(raw), sha256=digest(raw)
+            )
+        checked(
+            len(rows) == len(actual)
+            and all(isinstance(r, dict) and isinstance(r.get("path"), str) for r in rows)
+            and {r["path"]: r for r in rows} == actual,
+            "Check manifest membership and source identities",
+        )
+    return revision, scope, {k: (r["mode"], r["sha256"]) for k, r in actual.items()}
+
+
+def compare_packets(first, second):
+    """Compare the union of actual selections. Neither input implies ancestry."""
+    a, b = packet_index(first), packet_index(second)
+    left, right = a[2], b[2]
+    changes = {}
+    for name in sorted(left.keys() | right.keys()):
+        if name not in left:
+            changes[name] = "second only"
+        elif name not in right:
+            changes[name] = "first only"
+        elif left[name] != right[name]:
+            mode, content = left[name]
+            if mode == right[name][0]:
+                changes[name] = "content differs"
+            elif content == right[name][1]:
+                changes[name] = "mode differs"
+            else:
+                changes[name] = "content and mode differ"
+    return a[:2], b[:2], len(left.keys() | right.keys()), changes
+
+
 def compare(root, body, revision):
     """Compare only the original selection with a second trusted Git tree.
 
@@ -390,7 +451,14 @@ def main():
     p.add_argument(
         "--directory", type=Path, help="With --verify, compare the selected files in a prior extraction"
     )
-    p.add_argument(
+    targets = p.add_mutually_exclusive_group()
+    targets.add_argument(
+        "--compare-packet",
+        nargs=2,
+        metavar=("OTHER_ZIP", "OTHER_SHA256"),
+        help="With --verify ZIP --sha256 HASH, compare two trusted selections offline",
+    )
+    targets.add_argument(
         "--compare-to",
         metavar="COMMIT",
         help="With --verify, check the original selection for changes in another local revision",
@@ -417,6 +485,28 @@ def main():
         p.error("Build with --revision. Verify with exactly one of --revision and --sha256.")
     if (args.agenda_only or args.methods) and not args.revision:
         p.error("Scope selects files at a revision. Use --sha256 alone for a known archive.")
+    if args.compare_packet is not None:
+        if args.verify is None or args.sha256 is None or args.directory is not None:
+            p.error("Use --compare-packet with --verify and --sha256 only.")
+        path, expected = args.compare_packet
+        try:
+            first = verify(args.verify, args.sha256)
+            second = verify(Path(path), expected)
+            a, b, count, changed = compare_packets(first, second)
+        except (ValueError, OSError, zipfile.BadZipFile, KeyError, RecursionError) as exc:
+            p.error(f"Cannot compare packets. {exc}")
+        for label, (revision, scope), blob in (("First", a, first), ("Second", b, second)):
+            print(f"{label} packet {revision} ({scope}) SHA-256 {digest(blob)}")
+        for name, reason in changed.items():
+            print(f"  {name}  {reason}")
+        print(f"{len(changed)} of {count} selected paths differ across the two packets.")
+        print(
+            "One-sided paths may reflect scope. Check both revisions before inferring additions or deletions."
+        )
+        print("Receipts, unselected work, ancestry and study status are outside the comparison.")
+        if changed:
+            raise SystemExit(1)
+        return
     if args.revision is not None:
         body = build(ROOT, args.revision, agenda_only=args.agenda_only, methods=args.methods)
         print("Commit", args.revision)
