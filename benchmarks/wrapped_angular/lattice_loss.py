@@ -447,6 +447,99 @@ def extras(scores, tables, details):
                         )
 
 
+class Margin(NamedTuple):
+    """Area change and range of the area where only the event forecast errs."""
+
+    change: Q
+    low: Q
+    high: Q
+
+
+def marginal(event, capped):
+    """Use only a single threshold. No information on co-location of errors.
+
+    Outside the truth, allow an arbitrarily large domain. Inside, the
+    event-only misses cannot cover more than the capped hits.
+    """
+    check(all(a >= 0 for a in event + capped), "Area")
+    check(event.hit + event.missed == capped.hit + capped.missed, "Common truth")
+    fp, fn = event.extra - capped.extra, event.missed - capped.missed
+    return Margin(fp + fn, max(fp, 0) + max(fn, 0), event.extra + min(event.missed, capped.hit))
+
+
+def area_limits(scores, seeds):
+    out = []
+    for b in BLOCKS:
+        xs = [marginal(scores[b, k]["censored", 32], scores[b, k]["capped", 32]) for k in seeds]
+        out.append(Margin(*map(mean, zip(*xs, strict=True))))
+    return out
+
+
+def change_at_tie(total, slope):
+    """Smallest R >= 1 allowing a loss tie or worse. None means no finite R."""
+    check(slope >= 0, "Negative penalty slope")
+    if total >= 0:
+        return Q(1)
+    return 1 - Q(total, slope) if slope else None
+
+
+def area_window(rows, tables):
+    """Range for the first tie if each case can target its own mistakes."""
+    d, lo, hi = [scores_of_tables(col, tables) for col in zip(*rows, strict=True)]
+    check(all(0 <= x <= y for x, y in zip(lo, hi, strict=True)), "Bad area limits")
+
+    def worst(slopes):
+        pairs = [(change_at_tie(x, s), w) for w, x, s in zip(tables, d, slopes, strict=True)]
+        return min((p for p in pairs if p[0] is not None), default=(None, ()))
+
+    return worst(hi), worst(lo)
+
+
+def additive_extrema(scores, seeds, increments, tables):
+    costs = []
+    for b in BLOCKS:
+        change = sum(
+            w * marginal(scores[b, k]["censored", level], scores[b, k]["capped", level]).change
+            for k in seeds
+            for level, w in zip(LEVELS, increments, strict=True)
+        )
+        costs.append(change / len(seeds))
+    return extremes(costs, tables)
+
+
+def sensitivities(scores, tables, details=False):
+    """Exploratory stress tests with the artificial event vs capped-point comparison."""
+    fresh = tuple((k,) for k in audit.SHIFTS)
+    pairs = fresh_pairs()
+    uniform = ((1,) * len(BLOCKS),)
+    checks = [("old pair", (SEEDS["sobol2048"],)), ("individual", fresh), ("pairs", pairs)]
+    checks.extend((key, (seeds,)) for key, seeds in list(SEEDS.items())[1:])
+
+    print("First 32 cm spatial tie, lower and upper limits from areas alone")
+    print("Group   equal weights   fixed margins   extra/missed price limit   worst depth error change")
+    for name, group in checks:
+        windows = []
+        prices = []
+        depth = []
+        for seeds in group:
+            rows = area_limits(scores, seeds)
+            windows.append(tuple((*p, seeds[0]) for t in (uniform, tables) for p in area_window(rows, t)))
+            for t, (p, n) in zip(tables, share_lines(scores, "capped", 32, seeds, tables), strict=True):
+                check(p + n < 0, "Equal-price comparison")
+                if p > 0:
+                    prices.append((-n / p, t, seeds[0]))
+            _, high, _, table = additive_extrema(scores, seeds, WIDTHS, tables)
+            depth.append((high, table, seeds[0]))
+        limits = [min(a for a in col if a[0] is not None) for col in zip(*windows, strict=True)]
+        results = [*limits, min(prices), max(depth)]
+        print(f"{name:<14}", *(f"{float(v):.9f}" for v, _, _ in results))
+        if details:
+            for label, (v, t, k) in zip(
+                ("equal low", "equal high", "fixed low", "fixed high", "price", "depth"), results, strict=True
+            ):
+                print("  ", label, k, t, v)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=audit.ROOT, help="Directory with areas.csv")
@@ -460,12 +553,20 @@ def main():
         action="store_true",
         help="Show case and deletion results, loss bounds and weight witnesses",
     )
+    parser.add_argument(
+        "--spatial",
+        action="store_true",
+        help="Bound the effect of spatial penalties with the area table alone and test isolated shifts",
+    )
     args = parser.parse_args()
     scores = read(args.root, args.verify_archive)
     if args.verify_archive:
         print("Exact areas from ordinal archive agree. Published comparisons pass tolerance and sign checks.")
     tables = designs()
     check(len(tables) == 415, "Margin design count")
+    if args.spatial:
+        sensitivities(scores, tables, args.detail)
+        return
     print("Exploratory. Event minus comparator. Positive overlap or negative loss favours event.")
     print(
         "Comparator cm grid     mean IoU  pooled IoU  minimum  maximum  TV to tie free / fixed   false alarm km2  missed km2"
