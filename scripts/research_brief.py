@@ -456,7 +456,16 @@ CONCEPTS = {
         "pairwise independence",
         "sharp bounds",
     ),
-    "report_selection": ("preselection", "post hoc pattern", "named pattern", "count tail"),
+    "report_selection": (
+        "preselection",
+        "post hoc pattern",
+        "named pattern",
+        "count tail",
+        "conditional count",
+        "four negative reports",
+        "four negatives",
+        "raw negative signs",
+    ),
     "report_refitting": (
         "same counts",
         "count distribution",

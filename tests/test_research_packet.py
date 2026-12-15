@@ -496,3 +496,165 @@ def test_compare_with_a_symlink_directory_and_changed_mode(repo, tmp_path):
         "docs/research/SESSION.md": "not a regular file",
         "scripts/research_brief.py": "mode changed",
     }
+
+
+def test_pair_of_packets_without_checkout_or_git(repo, tmp_path, monkeypatch):
+    root, record = repo
+    a = record()
+    x = packet.build(root, a, methods=True)
+    source = root / "docs/research/SHORT.md"
+    with source.open("a") as f:
+        f.write("\nLater instructions with background material.\n")
+    guide = root / "docs/research/work/volume.md"
+    guide.chmod(0o755)
+    reader = root / "scripts/research_brief.py"
+    reader.chmod(0o755)
+    with reader.open("a") as f:
+        f.write("\nraise SystemExit('must not import')\n")
+    b = record()
+    y = packet.build(root, b, methods=True)
+    assert a != b
+    first, second, n, changes = packet.compare_packets(x, y)
+    assert first == (a, "methods") and second == (b, "methods")
+    assert changes == {
+        "docs/research/SHORT.md": "content differs",
+        "docs/research/work/volume.md": "mode differs",
+        "scripts/research_brief.py": "content and mode differ",
+    }
+    work = tmp_path / "offline"
+    work.mkdir()
+    (work / "first.zip").write_bytes(x)
+    (work / "second.zip").write_bytes(y)
+    tool = work / "check.py"
+    tool.write_bytes((packet.ROOT / "scripts/research_packet.py").read_bytes())
+    cmd = [
+        sys.executable,
+        "-IS",
+        str(tool),
+        "--verify",
+        "first.zip",
+        "--sha256",
+        packet.digest(x),
+        "--compare-packet",
+    ]
+    monkeypatch.setenv("PATH", str(tmp_path / "empty"))
+
+    def call(*args):
+        return subprocess.run([*cmd, *args], cwd=work, text=True, capture_output=True)
+
+    test = call("second.zip", packet.digest(y))
+    assert test.returncode == 1 and not test.stderr
+    assert f"3 of {n} selected paths" in test.stdout
+    assert "content and mode differ" in test.stdout and "Later instructions" not in test.stdout
+    assert a in test.stdout and b in test.stdout
+    identical = call("first.zip", packet.digest(x))
+    assert identical.returncode == 0 and f"0 of {n} selected paths" in identical.stdout
+    for flags in [
+        ["second.zip", packet.digest(x)],
+        ["second.zip"],
+        ["second.zip", packet.digest(y), "--compare-to", b],
+        ["second.zip", packet.digest(y), "--directory", str(root)],
+    ]:
+        fail = call(*flags)
+        assert fail.returncode == 2 and "selected paths" not in fail.stdout
+    assert {p.name for p in work.iterdir()} == {"check.py", "first.zip", "second.zip"}
+
+
+def test_pair_distinguishes_one_sided_selection_from_a_changed_file(repo):
+    root, record = repo
+    h = record()
+    guide = packet.build(root, h, agenda_only=True)
+    methods = packet.build(root, h, methods=True)
+    full = packet.build(root, h)
+    first, second, _, changes = packet.compare_packets(guide, methods)
+    assert first == (h, "agenda") and second == (h, "methods")
+    assert changes == {name: "second only" for name in packet.METHODS}
+    assert packet.compare_packets(methods, guide)[3] == {name: "first only" for name in packet.METHODS}
+    assert packet.compare_packets(methods, full)[1] == (h, "expanded")
+    # A selected name can appear for the first time in a new list, or drop out.
+    path = root / packet.LIST
+    old = "benchmarks/paired_isopachs.py"
+    new = "benchmarks/polar_sensitivity_demo.py"
+    (root / new).write_text("raise SystemExit('do not run')\n")
+    path.write_text(path.read_text().replace(old, new))
+    h2 = record()
+    later = packet.build(root, h2)
+    assert packet.compare_packets(full, later)[3] == {
+        old: "first only",
+        new: "second only",
+        packet.LIST: "content differs",
+    }
+    # New commits can have identical selected source files.
+    (root / "docs/research/never-added-to-list.md").write_text("Unselected change")
+    h3 = record()
+    copy = packet.build(root, h3)
+    assert h3 != h2 and copy != later
+    assert not packet.compare_packets(later, copy)[3]
+
+
+def test_pair_checks_actual_source_inventory_in_both_directions(repo):
+    root, record = repo
+    body = packet.build(root, record(), agenda_only=True)
+    with zipfile.ZipFile(io.BytesIO(body)) as z:
+        files = [(i, z.read(i)) for i in z.infolist()]
+        clean = json.loads(z.read("MANIFEST.json"))
+
+    def corrupt(path, new):
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w") as z:
+            for i, raw in files:
+                z.writestr(i, new if i.filename == path else raw)
+        return stream.getvalue()
+
+    for bad in [
+        corrupt("AGENTS.md", b"different"),
+        corrupt("REVISION", b"0" * 40),
+        corrupt("MANIFEST.json", b"[]"),
+        corrupt("MANIFEST.json", json.dumps(dict(clean, scope="history")).encode()),
+        corrupt("MANIFEST.json", json.dumps(dict(clean, files=clean["files"][:-1])).encode()),
+        corrupt(
+            "MANIFEST.json", json.dumps(dict(clean, files=clean["files"] + [clean["files"][0]])).encode()
+        ),
+    ]:
+        for x, y in ((body, bad), (bad, body)):
+            with pytest.raises(ValueError, match="scope|manifest"):
+                packet.compare_packets(x, y)
+
+
+def test_pair_validates_declared_scope_without_using_current_agenda(repo):
+    root, record = repo
+    rev = record()
+    agenda = packet.build(root, rev, agenda_only=True)
+    methods = packet.build(root, rev, methods=True)
+    expanded = packet.build(root, rev)
+
+    def relabel(body, scope):
+        out = io.BytesIO()
+        with zipfile.ZipFile(io.BytesIO(body)) as old, zipfile.ZipFile(out, "w") as new:
+            for i in old.infolist():
+                raw = old.read(i)
+                if i.filename == "MANIFEST.json":
+                    raw = json.dumps(dict(json.loads(raw), scope=scope)).encode()
+                new.writestr(i, raw)
+        return out.getvalue()
+
+    for body, claim in (
+        (methods, "agenda"),
+        (agenda, "methods"),
+        (expanded, "methods"),
+        (methods, "expanded"),
+        (expanded, "agenda"),
+    ):
+        with pytest.raises(ValueError, match="scope"):
+            packet.compare_packets(agenda, relabel(body, claim))
+
+    # A reduced edition can predate more studies and a separate review page.
+    names = (root / packet.LIST).read_text().splitlines()
+    keep = [x for x in names if x not in (packet.REVIEW, packet.DESIGNS)]
+    (root / packet.LIST).write_text("\n".join(keep) + "\n")
+    other = packet.build(root, record(), agenda_only=True)
+    assert packet.compare_packets(agenda, other)[3] == {
+        packet.LIST: "content differs",
+        packet.DESIGNS: "first only",
+        packet.REVIEW: "first only",
+    }

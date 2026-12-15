@@ -24,6 +24,8 @@ During an already authorized multi-day calculation, review at each completed sta
 
 ## Recover without the original workspace
 
+With two authorized handover ZIPs and their separately trusted hashes, [compare the selected sources offline](SHORT.md#compare-two-handovers-offline). Record both revisions and scopes. Check for new controls as well as changes to old ones. A difference in scope alone can explain a file appearing in just one selection.
+
 Read the [handover](README.md), relevant study design and most recent reviewed evidence at their recorded revisions. Check for a newer branch or review. A named commit may be absent from a shallow clone. Check with `git cat-file -e 'REVISION^{commit}'` using the recorded hash. Where permitted, obtain that exact history from the canonical remote. If unavailable, record the gap and work on a different test. Do not substitute today's catalogue or solver in a locked comparison.
 
 | State at intake | Safe next action |

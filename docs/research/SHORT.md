@@ -162,6 +162,8 @@ python -IS benchmarks/report_selection.py
 
 The first gives sharp bounds under a stated reporting law. A common unobserved magnitude can invalidate the conditional independence premise. The second shows that a named seven-site pattern can become more likely while seven or more discrepancies anywhere become less likely. Agreement of every six-site law can allow this. Matching all seven-site laws forces the same direction for fixed targets. See [joint observations](../methods/joint-reports.md) and [selection](../methods/report-selection.md).
 
+In the second command, `conditional` means all seven named sites disagree given agreement at site 8. The final column counts at least seven discrepancies given exactly four **raw negative signs** among the eight readings. A negative sign places a reading below 1 cm. A discrepancy puts a reading on the opposite side of the threshold from its prediction. Both calculations use all eight reports.
+
 The refitting question led to the next calculation. Identify which probabilities concern fixed visits, which require a selection model and which records could settle that distinction. A counterexample built after reviewing field discrepancies cannot estimate their probability. Keep prior exposure in the handover.
 
 ### Check predictions trained on other stations
@@ -326,6 +328,24 @@ Keep the original packet and its digest separately from the working copy. Leave 
 | Test | Command, expected values or tolerance, check actually completed and one discriminating test still to do. Give a useful alternative if blocked. |
 
 For example, a proposed mathematical counterexample can settle whether an ordering follows from marginal detection rates. Reproducing it against a reduced selection cannot establish which sites were visited. Keep the existing `Reviewed` line in the handover. Add the date and **specific scope** next to the new evidence. State which field question remains open.
+
+### Compare two handovers offline
+
+Suppose a study began with one reduced selection, and a second verified selection arrives before a complete checkout is available. Both can contain work that the other omits. Use two independently retained digests and a trusted version of the reader that recognizes both selections. With the original ZIP and expected digest in `file` and `expected`, supply the other ZIP and digest as `other` and `other_expected`.
+
+~~~sh
+python -IS scripts/research_packet.py --verify "$file" --sha256 "$expected" --compare-packet "$other" "$other_expected"
+~~~
+
+For older editions, use a separately trusted `scripts/research_packet.py` whose `--help` lists `--compare-packet` and which accepts both file lists. Obtain the tool at a known commit from an authorized source. Keep its SHA-256 with both packet hashes. Never use an unverified reader to establish its own identity.
+
+This reads the two ZIPs in memory, verifies each source against its manifest and reports both revisions, declared scopes and the paths that differ in membership, bytes or mode. No Git, extraction or execution of their programs is required. Exit 0 means identical selected source paths, bytes and modes. Exit 1 after a completed comparison means differences. Investigate verification failures separately. Record both input identities, even when the selected files agree.
+
+The reader checks a declared agenda against its own topic links. A methods selection must add only recognized portable files to such an agenda. Earlier selections may include fewer methods. An expanded selection must match the entire path list. These checks cannot establish the scientific content or sharing rights of a file.
+
+The labels `first only` and `second only` refer to the **selections**. A methods packet includes calculations absent from an agenda of the very same revision. Check whether a changed study, data edition or unexamined control affects your conclusion. A comparison does not establish which commit is later. It excludes unselected work, drafts and the three generated receipts from its difference count. Inspect the current instructions separately. Preserve the original selection for replay. Use the full checkout route below before integration.
+
+### Reconcile with a checkout
 
 From a complete checkout, inspect pending changes, current upstream and open reviews. Before integrating a draft, compare its original verified files with the intended local integration commit. Here `file` is the original ZIP and `expected` its independently retained SHA-256. Substitute the topic under review.
 
