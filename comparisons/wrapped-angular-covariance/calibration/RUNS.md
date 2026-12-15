@@ -10,7 +10,10 @@ The following commands run from the root of a checkout with the referenced histo
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 root="$PWD"
 study="$root/comparisons/wrapped-angular-covariance/calibration"
-work="$root/results/calibration/reproduction"
+umask 077
+mkdir -p "$root/results/calibration"
+work=$(mktemp -d "$root/results/calibration/reproduction.XXXXXXXX") || exit 1
+printf 'Keep this private work path for recovery %s\n' "$work"
 base="$work/base"
 model="$work/model"
 mkdir -p "$base" "$model"
@@ -19,6 +22,8 @@ git archive 8d94fc059fb97d7c1b5330801848731edc29dcab -- 'src/*.py' | tar -xf - -
 python -m benchmarks.wrapped_angular.calibration_snapshots base --root "$base"
 python -m benchmarks.wrapped_angular.calibration_snapshots candidate --root "$model"
 ```
+
+These setup commands create a new experiment. Save `work`, the model revisions, driver revision, runtime and worker assignments in the private study record. To continue an existing study, re-establish the recorded paths and check both extracted snapshots before reuse. Use owner-only local Linux storage that supports exclusive file creation, hard links and advisory directory locks (`flock`). Keep separate output roots for different experiments and avoid links in the paths.
 
 The first snapshot is the original 29-case model. The second includes the [two candidate continuations](../transport-normalization/design.md). Every prospective mode, including local-direction, uses the same candidate-enabled revision. The historical volume replay uses the original revision for the baseline and the candidate-enabled revision for the two alternatives. Histories record the *requested* mode separately from the *effective* mode. Local-direction falls back to crosswind-polar where the training locations give zero local directional support.
 
@@ -36,7 +41,7 @@ The original per-fit signatures include the wrapped conditioner but omit the [co
 )
 ```
 
-The [runner](../../../benchmarks/wrapped_angular/calibration_trial.py) processes one fit at a time. This is the longest experiment. Use `--arms inspected` or `--modes local-direction` to run a subset. Disjoint arms may be run separately using the same model, environment and output folder. Avoid concurrent writers for the same fit. Omit `--inputs` for an exact, byte-for-byte regeneration check on the current platform before fitting.
+The [runner](../../../benchmarks/wrapped_angular/calibration_trial.py) processes one fit at a time. This is the longest experiment. Use `--arms inspected` or `--modes local-direction` to run a subset. Give each worker a private output folder and disjoint assignments. Use the same model and environment. The guarded commands can share a matching engine registration, but two jobs for the same identity can still waste work across folders. Join the results below. Omit `--inputs` for an exact, byte-for-byte regeneration check on the current platform before fitting.
 
 To recover selected surveys in a private output folder, use names from the `surveys` object in [the frozen design](design.json), for example `--surveys fork-72437-random diffuse-333667-random`. This filter selects complete surveys in the original order within their arms. The runner rejects names outside the selected arms. All study inputs are still validated, and the scoring step still requires all 252 fits.
 
@@ -69,7 +74,21 @@ The [volume replay](../../../benchmarks/wrapped_angular/calibration_replay.py) c
 
 ## Restart and verify
 
-Resume with the identical command and scratch directory after an interruption. Each [fit receipt](../../../benchmarks/wrapped_angular/calibration_runs.py) records the survey and model identity, observation counts, fit diagnostics, integration checks and coherent draw summaries. A receipt is written after its arrays. The runner skips a completed fit only when the input and array hashes match. Changes to the numerical modules, key runtime versions, or observation arrays need separate output folders. An interruption before the receipt can require repeating that fit. Keep the whole scratch folder, including `engine.json`, when transferring a partial run between equivalent environments.
+**First check for active writers and earlier results in every authorized location.** Confirm the same revisions, runtime, inputs and study assignment. Preserve the worker tree. Do not extract a model or copy inputs over a previous attempt.
+
+Each [fit receipt](../../../benchmarks/wrapped_angular/calibration_runs.py) records the survey and model identity, observation counts, fit diagnostics, integration checks and coherent draw summaries. A receipt is written after its arrays. The runner skips a completed fit only when the input and array hashes match. Changes to the numerical modules, key runtime versions, or observation arrays need separate output folders. Use the command drivers above. The original low-level writer is part of a recorded software fingerprint and by itself can replace a lone array. The [storage layer](../../../benchmarks/wrapped_angular/calibration_storage.py) gives it a separate staging directory. The volume and historical map commands claim the final array name **before** estimation and install the completed receipt only after checking the copied array. The engine registration is installed exclusively. The runner can reuse a matching completed pair. A successful runner exit alone does not certify the full numerical checks.
+
+| State after a stop | Next action |
+|---|---|
+| Neither file | Confirm no other worker has the assignment. The identity is available for the same frozen trial. |
+| Array only, including a zero-byte file | Treat as active or interrupted. Never replace it. After confirming the stop, rerun the missing task in a separate private worker folder. |
+| Both files | Check the identity, raw bytes and diagnostics. Preserve warnings. A matching pair can be skipped on a retry in a quiet folder. |
+| Receipt alone, conflict, linked file, damaged pair or different runtime | Stop using the affected location. Preserve the evidence, reconcile the editions and recover from a verified copy or a fresh calculation. |
+| `.INCOMPLETE` at the root | Reject the whole attempted installation even if every expected file appears to be present. Start in a fresh location. |
+
+For prospective trials, gather verified pairs from quiet workers into a new directory. A stopped process may also have left staging directories or extra hard links. Leave them in place. Use the joined directory for the private transfer and any subsequent scoring. For the historical example the prospective joiner does not apply. If a mode has a stranded array, repeat that mode's volume and map commands in fresh scratch. Run the remaining modes there from their respective snapshots before packaging. Use `--repeat-screen` once per new historical experiment. Reuse an existing screen only after verification. The command refuses to replace it.
+
+These checks address interruptions between steps on a trusted local filesystem. They cannot establish worker liveness, guard against hostile directory changes or guarantee storage survival after a power loss. The [manufactured interruptions](../../../tests/test_calibration_storage.py) exercise registration, overlapping fits, incomplete arrays and publication failures.
 
 Use the [checkpoint reader](../../../benchmarks/wrapped_angular/calibration_checkpoint.py) during a prospective run or after a restart. It checks the frozen trial inputs, expected numerical code, consistency of the software versions, saved array hashes and numerical decisions. It reports counts by arm and model without calculating accuracy against the truth. An array with no receipt can be in flight or interrupted. A numerical warning is a completed provisional fit. Keep warnings for the paired analysis. The optional `--complete` flag requires all 252 fits to be present.
 
@@ -79,7 +98,7 @@ python -m benchmarks.wrapped_angular.calibration_checkpoint --run "$work/prospec
 
 For one identity in a **quiet** joined directory, add `--next` to the checkpoint command. It checks the roster first and prints one set of runner filters for a missing receipt **and** missing array. It never reserves or starts work. The status table cannot detect a worker between checks or one that has yet to write an array. Check all other work locations and coordinate ownership separately. An existing empty directory yields the first identity. A missing directory fails without creating it. A stranded array needs a separate decision after checking for a live writer. The completed gate remains `--complete`.
 
-The checkpoint, join, private transfer and score-table command lines withhold failure details that could print raw predictions. Preserve rejected inputs. Diagnose a reported failure class using the [manufactured controls](../../../tests/test_calibration_handoff.py) and the [CLI checks](../../../tests/test_calibration_private_cli.py). Direct Python verification functions retain full diagnostics for those controls. Avoid calling them interactively on an unfinished experiment.
+The prospective trial, checkpoint, join, private transfer and score-table command lines withhold Python diagnostics that could print raw predictions. Keep all logs private, including output from native libraries. Preserve rejected inputs. Diagnose a reported failure class using the [manufactured controls](../../../tests/test_calibration_handoff.py) and the [CLI checks](../../../tests/test_calibration_private_cli.py). Direct Python verification functions retain full diagnostics for those controls. Avoid calling them interactively on an unfinished experiment.
 
 Separate workers can also write to private directories. To gather disjoint or interrupted runs, use the [checkpoint joiner](../../../benchmarks/wrapped_angular/calibration_join.py) with a separate destination. It checks the model, runtime and completed fits before copying. It ignores arrays without a receipt and refuses differing versions of a completed fit. All input files remain unchanged. Run the same command again to include new completions. Use `--complete` for the last pass, then use the combined folder in the archive commands.
 
@@ -90,11 +109,14 @@ python -m benchmarks.wrapped_angular.calibration_join \
 
 To transfer a verified subset to another trusted environment, follow the [private offline handoff](HANDOFF.md). Keep unfinished forecasts private and refrain from scoring until the complete check passes.
 
-After all fits in a given study finish, package its results in a separate folder. A complete publication and its [replay checks](../../../benchmarks/wrapped_angular/calibration_receipts.py) use the following commands. Copying the exact inputs before summarizing also works on a platform with small differences in mathematical-library rounding.
+After all fits finish and the source folders are quiet, use a **new** archive directory. Set `--release` explicitly with `calibration_summary --bundle`. The default path is available only for verification. The prospective destination may already contain the exact `inputs.npz` alone. The historical map pass expects the matching verified volume package and adds new files. If selecting a subset of historical modes, supply distinct names in the same order for packaging and verification. Each publisher locks the destination while checking its contents and creating the incomplete marker. Keep the release closed to other readers or writers during installation. On failure preserve it and choose another path for a full new attempt.
+
+A complete publication and its [replay checks](../../../benchmarks/wrapped_angular/calibration_receipts.py) use the following commands. Copying the exact inputs before summarizing also works on a platform with small differences in mathematical-library rounding.
 
 ```sh
-mkdir -p "$work/archive/synthetic"
-cp "$study/synthetic/inputs.npz" "$work/archive/synthetic/"
+mkdir -p "$work/archive"
+mkdir "$work/archive/synthetic" || exit 1
+cp "$study/synthetic/inputs.npz" "$work/archive/synthetic/" || exit 1
 python -m benchmarks.wrapped_angular.calibration_summary \
   --release "$work/archive/synthetic" --bundle "$work/prospective"
 python -m benchmarks.wrapped_angular.calibration_checkpoint \

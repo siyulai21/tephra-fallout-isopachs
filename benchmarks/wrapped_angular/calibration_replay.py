@@ -1,20 +1,25 @@
 """Re-estimate frozen historical networks and compare with the original small-draw screen."""
 
 import argparse
+from contextlib import redirect_stdout
+import os
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import numpy as np
 import pandas as pd
 
 from src.empirical_isopach.core.observations import Observations
-from .calibration_checkpoint import check_engine
+from .calibration_checkpoint import check_engine, require_restored
 from .calibration_design import MODES
 from .calibration_metrics import volume_scores
 from .calibration_receipts import bundle, replay, require
 from .calibration_reference import check_grid, check_survey, independent_totals
-from .calibration_runs import FROZEN, digest, run_once, setup_run
+from .calibration_runs import FROZEN, digest
+from .calibration_snapshots import BASE, CANDIDATE, check_loaded
+from .calibration_storage import private_folder, publish, regular, release_files, run_once, setup_run
 
 SCREEN_SHA256 = "4282c780ca4046e4d2d5dc837a314862552441e4fd22c150e58278ad8e494617"
 
@@ -60,21 +65,47 @@ def inputs():
     return tasks
 
 
+def validated_modes(modes):
+    modes = tuple(modes)
+    require(modes and len(set(modes)) == len(modes) and set(modes) <= set(MODES), "Invalid historical modes")
+    return modes
+
+
+def check_historical(output, modes):
+    require_restored(output)
+    modes = validated_modes(modes)
+    if MODES[0] in modes:
+        require(len(modes) == 1, "Run the historical control from its separate source snapshot")
+        check_loaded(BASE)
+    else:
+        check_loaded(CANDIDATE)
+    return modes
+
+
 def refit(output, modes):
+    modes = check_historical(output, modes)
     tasks = inputs()
     for transport in modes:
         folder = output / transport
         signature = setup_run(folder, transport)
         for name, data in tasks:
             run_once(folder, name, data, 0., transport, signature)
+    check_historical(output, modes)
 
 
 def repeat_screen(output):
     from .known import run as small_draw_screen
 
-    output.mkdir(parents=True, exist_ok=True)
-    tables = [small_draw_screen(FROZEN / name, MODES[0]) for name, _ in inputs()]
-    pd.concat(tables, ignore_index=True).to_csv(output / "small-draw.csv", index=False, lineterminator="\n")
+    check_loaded(CANDIDATE)
+    private_folder(output)
+    dest = output / "small-draw.csv"
+    require(not regular(dest), "Preserve the existing short screen")
+    with TemporaryDirectory(dir=output) as tmp:
+        path = Path(tmp) / dest.name
+        tables = [small_draw_screen(FROZEN / name, MODES[0]) for name, _ in inputs()]
+        pd.concat(tables, ignore_index=True).to_csv(path, index=False, lineterminator="\n")
+        check_loaded(CANDIDATE)
+        publish(path, dest)
 
 
 def check_truth(folder):
@@ -128,9 +159,22 @@ def historical_results(package, mode, archived, repeat):
             )
 
 
+def volume_files(modes):
+    return {"small-draw.csv", "production.csv", *(f"{mode}.zip" for mode in modes)}
+
+
 def historical_table(release, source=None, modes=MODES):
+    require_restored(release)
+    modes = validated_modes(modes)
+    if source is None:
+        return _historical_table(release, source, modes)
+    require_restored(source)
+    with release_files(release, volume_files(modes)) as stage:
+        return _historical_table(stage, source, modes)
+
+
+def _historical_table(release, source, modes):
     if source is not None:
-        release.mkdir(parents=True, exist_ok=True)
         for mode in modes:
             bundle(source / mode, [name for name, _ in inputs()], release / f"{mode}.zip")
         (release / "small-draw.csv").write_bytes((source / "small-draw.csv").read_bytes())
@@ -160,15 +204,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--modes", nargs="+", choices=MODES, default=MODES)
-    parser.add_argument("--repeat-screen", action="store_true")
-    parser.add_argument("--bundle", type=Path, help="Publish an existing output directory into this location")
-    parser.add_argument("--verify", action="store_true", help="Verify an already packaged output")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--repeat-screen", action="store_true")
+    action.add_argument("--bundle", type=Path, help="Publish an existing output directory into this location")
+    action.add_argument("--verify", action="store_true", help="Verify an already packaged output")
     args = parser.parse_args()
     if args.bundle:
         historical_table(args.bundle, args.output, args.modes)
     elif args.verify:
         historical_table(args.output, modes=args.modes)
     else:
-        refit(args.output, args.modes)
+        if MODES[0] in args.modes and (args.repeat_screen or len(args.modes) > 1):
+            parser.error("Refit the control alone on the base snapshot, then run challengers on the candidate")
+        # The historical estimator announces a staged file before publication.
+        with open(os.devnull, "w") as sink, redirect_stdout(sink):
+            refit(args.output, args.modes)
         if args.repeat_screen:
             repeat_screen(args.output)
+        print("Selected historical volume tasks finished. Verify the packaged receipts before use.")

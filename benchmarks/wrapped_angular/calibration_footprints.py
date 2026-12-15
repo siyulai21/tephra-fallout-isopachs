@@ -13,11 +13,13 @@ from scipy.stats import qmc
 
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
+from .calibration_checkpoint import require_restored
 from .calibration_design import MODES
 from .calibration_receipts import bundle, require
 from .calibration_reference import METRIC, log_fields, vertices
-from .calibration_replay import check_truth, historical_table, inputs
-from .calibration_runs import FROZEN, digest, setup_run, survey_hash, write_json
+from .calibration_replay import check_historical, check_truth, historical_table, inputs, validated_modes, volume_files
+from .calibration_runs import FROZEN, digest, survey_hash, write_json
+from .calibration_storage import fit_files, release_files, setup_run
 
 SCRAMBLES = (51071, 68389)
 DISK_SCRAMBLES = (179623, 837619)
@@ -53,6 +55,7 @@ def identity(model, data, xy):
 
 
 def refit(output, modes):
+    modes = check_historical(output, modes)
     tasks = inputs()
     for mode in modes:
         folder = output / mode
@@ -60,20 +63,22 @@ def refit(output, modes):
         for name, data in tasks:
             xy = locations(name)
             expected = identity(model, data, xy)
-            path = folder / f"{name}.map.json"
-            archive = folder / f"{name}.map.npz"
-            if path.exists():
-                record = json.loads(path.read_text())
-                require(record["identity"] == expected and record["archive_sha256"] == digest(archive),
-                        f"Different map inputs or predictions for {name}")
-                continue
-            deposit, _, _, diag = fit(data, 0., continuation=mode)
-            require(diag["training_rows"] == data.row_ids.tolist(), "Different training data")
-            log_cm = deposit.quantiles(xy, PROBABILITIES)
-            np.savez_compressed(archive, log_cm=log_cm)
-            write_json(path, dict(identity=expected, fit_checks=numerical_checks(diag),
-                                  archive_sha256=digest(archive)))
+            with fit_files(folder, f"{name}.map", model) as stage:
+                path = stage / f"{name}.map.json"
+                archive = stage / f"{name}.map.npz"
+                if path.exists():
+                    record = json.loads(path.read_text())
+                    require(record["identity"] == expected and record["archive_sha256"] == digest(archive),
+                            f"Different map inputs or predictions for {name}")
+                    continue
+                deposit, _, _, diag = fit(data, 0., continuation=mode)
+                require(diag["training_rows"] == data.row_ids.tolist(), "Different training data")
+                log_cm = deposit.quantiles(xy, PROBABILITIES)
+                np.savez_compressed(archive, log_cm=log_cm)
+                write_json(path, dict(identity=expected, fit_checks=numerical_checks(diag),
+                                      archive_sha256=digest(archive)))
             print(f"{mode} {name} complete", flush=True)
+    check_historical(output, modes)
 
 
 def summary(log_cm, target, weights):
@@ -161,6 +166,20 @@ def pair_scores(volumes, maps):
 
 
 def table(release, source=None, modes=MODES):
+    require_restored(release)
+    modes = validated_modes(modes)
+    if source is None:
+        return _table(release, source, modes)
+    require_restored(source)
+    volumes = volume_files(modes)
+    names = volumes | {"footprints.csv", *(f"{mode}-maps.zip" for mode in modes)}
+    if MODES[0] in modes and len(modes) > 1:
+        names.add("pairs.csv")
+    with release_files(release, names, required=volumes) as stage:
+        return _table(stage, source, modes)
+
+
+def _table(release, source, modes):
     volumes = historical_table(release, modes=modes)
     if source is not None:
         for mode in modes:
@@ -191,4 +210,6 @@ if __name__ == "__main__":
     elif args.verify:
         table(args.output, modes=args.modes)
     else:
+        if MODES[0] in args.modes and len(args.modes) > 1:
+            parser.error("Refit the control alone on the base snapshot, then run challengers on the candidate")
         refit(args.output, args.modes)
