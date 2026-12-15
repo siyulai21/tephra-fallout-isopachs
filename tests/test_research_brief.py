@@ -416,6 +416,8 @@ def test_short_question_search_does_not_require_or_read_example_files(tmp_path):
     for alias, destination in (
         ("CONDITIONAL independence", "report_moments"),
         ("continuous check", "report_moments"),
+        ("absolute tolerance", "polar_area"),
+        ("threshold plateau", "polar_area"),
         ("same counts", "report_refitting"),
         ("count DISTRIBUTION", "report_refitting"),
         ("asymmetric-loss", "report_extension"),

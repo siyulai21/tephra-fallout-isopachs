@@ -59,6 +59,8 @@ To carry the agenda plus the mathematical notes, their programs and the artifici
 
 **For an agenda without the worked examples**, add `--agenda-only` to both commands. This smaller selection contains standing instructions, topic handovers, the register, the Python readers, the full file list for reference and project credits. It omits benchmark programs, case inputs, fit records and the candidate inventory. It still contains scientific writing and references. Review the contents for the intended use. Inspect `MANIFEST.json` for the actual selection. `--sha256` alone verifies either version against the expected digest.
 
+The complete list can name up to 144 paths. File limits are 512 KiB per selected source and 2 MiB for the entire archive including receipts. For a newer selection use its matching trusted reader. An older reader may reject unfamiliar paths or a longer list.
+
 Both commands print the revision and SHA-256. Preserve the digest separately with the handover. The tool reads ordinary text blobs from the selected commit. It disables lazy fetching, ignores Git replacement objects and uncommitted changes, checks each object ID, and records the source paths, modes, sizes and hashes in `MANIFEST.json`. It writes an uncompressed ZIP in fixed order with a placeholder date. The commit identifies the edition. The archive contains no Git history, private working files, live calculation state or permission to use an external source. Review selected content and access terms before any transfer. A complete export is for local use by authorized researchers.
 
 On the receiving side, obtain a **trusted digest independently** of the archive. For example, enter the received filename in `file` and that digest in `expected`. With a trusted copy of the tool use `python -IS scripts/research_packet.py --verify "$file" --sha256 "$expected"`. Alternatively, in a fresh directory with a trusted archive source, run
@@ -229,6 +231,16 @@ python -IS benchmarks/paired_check.py --quick
 ~~~
 
 The two three-cell overlays have identical volumes, areas and overlap scores at both measured levels. Their possible spatial errors span `(0, 1/3]` and `(1/6, 1/2)`. Check the role of a finite cap and of variation inside pixels. Without `--quick` the independent program compares all 54,236 calls.
+
+### Measure a patch missed by angular sampling
+
+~~~sh
+python -IS benchmarks/polar_area.py
+~~~
+
+On an [artificial polar grid](../methods/polar-area.md), the four sampled directions in each angular interval miss a small patch on both the fine grid and a coarser subset. Verify that its true area on the coarser surface is double the fine area. Both differences exceed 5%. Only one exceeds a square unit. Explain why scaling all radii changes just one decision.
+
+Before applying this calculation to a new grid, check its projection, interpolation coordinates and threshold convention. Try a flat grid at a rounded log level. Which change affects the occupied area and which affects only the area exactly tied to the level? Record any unresolved equality.
 
 ### Field examples in the expanded selection
 
