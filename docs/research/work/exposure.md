@@ -1,6 +1,6 @@
 # How much can an incomplete section tell us about the whole fall?
 
-Reviewed 2026-12-14 UTC at `a618dc44af3a62adadde008eceb5545d22796ad6`.
+Reviewed 2026-12-15 UTC at `e76de0a35578ca1c06566297b455bfe9c2346600`.
 
 > An artificial sensor ceiling has a known reporting law. An incomplete bed can have several. If comparable paired measurements are unavailable, bound the missing fraction under explicit preservation assumptions.
 
@@ -14,7 +14,7 @@ At 37 complete Pollena sections, revealing the main sequence favoured a compleme
 
 The [four training populations](../../../comparisons/wrapped-angular-covariance/partial-exposure/exchange/README.md) confirm a reversal on adding JD21 with or without JD1. Only the fits with JD21 favour threshold over point on log score. When adding JD1 after JD21, both log scores worsen. [Historical maps and sample IDs](../../../data/audits/mount-st-helens-1980/reinspection/davis/README.md) support some ash at both stations. They cannot validate the reported depths or explain the zeros in a later compilation. Preserve the positive reports and avoid inferring a detection threshold from predictive performance.
 
-[Artificial instrument saturation](../../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) fixed a noisy reading limit at 100 cm. The follow-up was designed after inspecting the original synthetic comparison. Fitting the limit as an event improved volume in all twelve pairs against an exact point, yet 1 cm overlap fell in nine on the original two grids. [New grids](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/README.md) confirmed the average loss at 1 cm in all sixteen shifts. Seven cases took both signs between pairs of shifts. Pooling [across four levels](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/LOSS.md) reversed the gain in equally averaged overlap. These results depend on the stated censoring rule and error measure.
+[Artificial instrument saturation](../../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) fixed a noisy reading limit at 100 cm. The follow-up was designed after inspecting the original synthetic comparison. Fitting the limit as an event improved volume in all twelve pairs against an exact point, yet 1 cm overlap fell in nine on the original two grids. [New grids](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/README.md) confirmed the average loss at 1 cm in all sixteen shifts. Seven cases took both signs between pairs of shifts. Pooling [across four levels](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/LOSS.md) reversed the gain in equally averaged overlap. These results depend on the stated censoring rule and error measure. A [spatial test](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/DISTANCE.md) preserved the 32 cm improvement in mean classification cost for every shared nondecreasing function of station distance between one and two times the base cost. A separate result for a single deposit need not follow the mean.
 
 ## Next test
 

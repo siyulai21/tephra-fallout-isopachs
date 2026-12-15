@@ -174,6 +174,8 @@ python -IS benchmarks/wrapped_angular/lattice_loss.py
 
 On the fine grid, expect changes in overlap of +0.011972 for equal weights, +0.011646 after pooling cases within each level and −0.008766 after pooling across levels. Check how narrowing the comparison to 32 cm changes the cost of a false alarm that would erase the gain. Use `--detail` for individual cases and [the analysis](../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/LOSS.md) for effects of reweighting. The integer table preserves the areas but discards the locations. Only a full checkout supports `--verify-archive` without adding files.
 
+Add `--spatial` to compute bounds on the effect of a spatial price from the same small table. With fixed shape and layout frequencies, case-specific penalties and no location information, expect limits of approximately 1.11709 and 2.07499 for the first price ratio permitting a tie on a new grid pair. Explain why those limits alone cannot resolve the comparison at twice the price. The actual test with station positions and a single map requires the full scientific checkout.
+
 ### Check what a perfect isopach can hide
 
 ~~~sh

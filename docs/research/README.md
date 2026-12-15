@@ -13,7 +13,6 @@ Read top to bottom for a starting order. First address new evidence that threate
 | [Calbuco and Chaitén](work/andes.md) | Reconcile seven bounds with the smooth Calbuco field. Separate the effects of recording a limit, visiting a site and preserving a bed. |
 | [Tambora 1815](work/tambora.md) | The supplied survey mixes qualitative evidence and measured depths. A deep-basin core has substantial leverage. Recover primary records and test a source-based revision. |
 | [Enco and physically possible volumes](work/volume.md) | The measured depths constrain the scale of a broad deposit. What remains identifiable when a survey omits sites where no ash was detected? |
-| [Reporting limits and transport](work/trials.md) | Footprint rankings can reverse when thickness levels share one denominator. Test the role of distance to stations in the 32 cm cost improvement. |
 | [Incomplete sections](work/exposure.md) | A component, an eroded bed and an instrument limit imply different information. Can paired forecasts distinguish the effects of modelling them differently? |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. |
 | [Fuji and other Japanese deposits](work/japan.md) | The 93-site Hōei fit puts 58% of its median-map volume inside the nearest station. Can western sections test that extrapolation? |
@@ -22,6 +21,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 | [Alaska](work/alaska.md) | Multiple distinct eruptions allow controlled tests of narrow surveys, vent choice and noncomparable archives. |
 | [Reclus R1](work/reclus.md) | The map and graph disagree and the dates test different horizons. Resolve which Benítez holes and beds can share one history. |
 | [Survey design and missing volume](work/extent.md) | A good footprint can coexist with a large volume error. Test which distal measurements can reduce the ambiguity before collecting more of the same kind. |
+| [Reporting limits and transport](work/trials.md) | A common location penalty gives a different verdict from separate penalties at each shift. Seek an independently justified receiving area and loss. |
 | [Prediction and validation](work/prediction.md) | Distal coverage and even method rankings depend on survey geometry, repeated systems and the scoring population. |
 | [Numerical reliability](work/numerics.md) | Screening and integration can mimic real effects. Isolate numerical losses before drawing physical conclusions. |
 | [New surveys and neglected records](work/discovery.md) | Seek independent evidence in unsampled directions and underrepresented settings. Follow overlooked site IDs across related archives. |
