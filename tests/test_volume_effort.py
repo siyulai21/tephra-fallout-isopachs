@@ -146,6 +146,28 @@ def test_flexible_constraint_binds_when_both_large_tails_round_to_one(sign):
     assert e.station(e.position((z,), -gap, a, b, "flexible")).status == 0.0
 
 
+def test_finite_gradients_with_extreme_but_supported_tails():
+    # With every result saved and true cutoff z=0 the derivative is
+    # -phi(0) - d/2 + phi(d)/(2 Phi(d)). At +38 the last term is tiny.
+    # At -38 use the Laplace fraction for phi(38)/Phi(-38).
+    ratio = 38.0
+    for k in range(48, 0, -1):
+        ratio = 38.0 + k / ratio
+    for law in ("frame", "flexible"):
+        for step, correction in [(38.0, 0.0), (-38.0, ratio / 2)]:
+            z = e.position((0.0,), step, 1.0, 1.0, law)
+            expected = -known.density(0) - step / 2 + correction
+            assert e.station(z).gradient == pytest.approx(expected, abs=1e-6)
+        # A second failure mode is a small product underflowing before
+        # division. At z=36 and gap=2 the full gradient is dominated
+        # by the first two terms of -phi(z) - d Phi(-z) + Phi(z) phi(z+d)/Phi(z+d).
+        x = e.position((36.0,), 2.0, 1.0, 1.0, law)
+        expected = -known.density(36) - 2 * x.truth.high
+        assert e.station(x).gradient == pytest.approx(expected, rel=1e-12, abs=0)
+    with pytest.raises(ValueError, match="Tail outside"):
+        e.station(e.position((0.0,), 38.2, 1.0, 1.0))
+
+
 def test_false_minimum_and_both_orders_of_retention():
     sites = [e.position((-2.5,), 0.0, 0.001, 0.5), e.position((0.0,), 5.0, 0.001, 0.5)]
     assert e.value(sites, 2.5).gradient > 0  # First bisection excludes the better well.

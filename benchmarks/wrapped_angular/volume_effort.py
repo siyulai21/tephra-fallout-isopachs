@@ -56,7 +56,7 @@ def tails(z):
     k = len(z)
     a = fsum(erfc(x / sqrt(2)) for x in z) / (2 * k)
     b = fsum(erfc(-x / sqrt(2)) for x in z) / (2 * k)
-    v.check(min(a, b) > 0, "Tail outside supported numerical range")
+    v.check(min(a, b) >= 1.0e-316, "Tail outside supported numerical range")
     return Tails(a, b, fsum(v.density(x) for x in z) / k)
 
 
@@ -159,13 +159,14 @@ def categorical(x, rival):
     if x.law == "flexible":
         if excess(s, p, a, r, q) > 0:
             other = (1 - a) * s + p
-            return bernoulli(a * s, other, r, q), g * (other / q - a * s / r)
+            return bernoulli(a * s, other, r, q), other * (g / q) - a * s * (g / r)
         if excess(p, s, b, q, r) > 0:
             other = (1 - b) * p + s
-            return bernoulli(b * p, other, q, r), g * (b * p / q - other / r)
+            return bernoulli(b * p, other, q, r), b * p * (g / q) - other * (g / r)
         return 0.0, 0.0
     empty = (1 - a) * s + (1 - b) * p
     other = (1 - a) * r + (1 - b) * q
+    v.check(not empty or other > 0, "Blank outside supported numerical range")
     loss = fsum(
         (
             a * deviance(s, r),
@@ -174,7 +175,9 @@ def categorical(x, rival):
         )
     )
     diff = p - q if r > 0.5 else r - s
-    gradient = g * fsum((a * (diff / r), b * (diff / q), (a - b) ** 2 * (diff / other) if empty else 0.0))
+    # Form density / tail first. A probability ratio can overflow even
+    # when its product with the normal density is small.
+    gradient = diff * fsum((a * (g / r), b * (g / q), (a - b) ** 2 * (g / other) if empty else 0.0))
     return loss, gradient
 
 
@@ -195,7 +198,7 @@ def station(x, h=0.0):
     s, _, f = x.truth
     r, _, g = rival
     depth = x.saved * fsum((f * d, 0.5 * s * d * d, s * (log(r) - log(s))))
-    shift = x.saved * fsum((-f, -s * d, s * g / r))
+    shift = x.saved * fsum((-f, -s * d, s * (g / r)))
     return Score(x.weight * status, x.weight * depth, x.weight * (gradient + shift))
 
 
