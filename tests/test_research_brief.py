@@ -489,3 +489,9 @@ def test_station_windows_belong_to_the_survey_evidence():
     source = "comparisons/wrapped-angular-covariance/calibration/calbuco-2015/"
     for item in ("ledger/stations.csv", "qualifiers/pair/PLAN.md", "qualifiers/README.md"):
         assert "Recheck" in history_note(topic, (source + item,))
+
+
+def test_ash_contact_evidence_is_separate_from_the_bearing_calculation():
+    topic = next(t for t in agenda() if t.name == "alaska")
+    assert "Recheck" in history_note(topic, ("data/audits/aniakchak-1931/ash/evidence/contacts.csv",))
+    assert "aniakchak_1931_ash_sources.py" in topic.text.partition("## Recovery")[2]
