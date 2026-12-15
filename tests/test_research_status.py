@@ -2,7 +2,9 @@
 
 import pytest
 
-from benchmarks.research_status import atlas_files, check_extent, check_files, check_sources, digest, status
+from benchmarks.research_status import (
+    atlas_files, check_extent, check_files, check_rows, check_sources, check_summary, digest, status,
+)
 from benchmarks.verify_sources import CHECKS, SENSITIVITY, plan, validate
 from src.empirical_isopach.core.catalog import datasets
 
@@ -165,6 +167,9 @@ def test_extent_screen_checks_the_denominator_shares_and_nested_regions(change):
 def test_bad_survey_structure_cannot_report_consistent_cases(tmp_path, body):
     (tmp_path / "comparisons").mkdir()
     (tmp_path / "comparisons/survey-extent.csv").write_text(body)
+    (tmp_path / "comparisons/principal-volumes.csv").write_text(
+        "eruption\n" + "".join(r["slug"] + "\n" for r in datasets())
+    )
     report = status(datasets(), tmp_path, verify=True)
     assert not report["cases"] and list(report["errors"]) == ["extent"]
 
@@ -180,3 +185,68 @@ def test_archive_drift_is_a_case_error_even_in_the_fast_reader(monkeypatch):
     assert list(report["errors"]) == [changed["slug"]]
     assert "inventory" in report["errors"][changed["slug"]]
     assert len(report["cases"]) + 1 == len(records)
+
+
+@pytest.mark.parametrize("change", ["reorder", "substitute", "lost panel", "repeat", "swap", "true", "index"])
+def test_station_counts_cannot_hide_a_missing_or_misplaced_row(tmp_path, change):
+    a = dict(file="detail-01.png", input_rows=[3, 7])
+    b = dict(file="detail-02.png", input_rows=[1])
+    obs = dict(n_rows=3, details=[a, b])
+    fit = dict(fit=dict(training_rows=[7, 1, 3]), observations=dict(sites=3))
+    laws = dict(training_rows=[7, 1, 3])
+    extent = dict(sites="3")
+    index = tmp_path / "sites.csv"
+    index.write_text("input_row,panel\n1,2\n7,1\n3,1\n")
+    check_rows(tmp_path, obs, fit, laws, extent)
+    if change == "reorder":
+        laws["training_rows"].reverse()
+    elif change == "substitute":
+        laws["training_rows"][0] = 4
+    elif change == "lost panel":
+        obs["details"].pop()
+    elif change == "repeat":
+        b["input_rows"] = [7]
+    elif change == "swap":
+        a["input_rows"], b["input_rows"] = b["input_rows"], a["input_rows"]
+    elif change == "true":
+        laws["training_rows"][1] = True
+    else:
+        index.write_text("input_row,panel\n1,2\n7,1\n7,1\n")
+    with pytest.raises(ValueError):
+        check_rows(tmp_path, obs, fit, laws, extent)
+
+
+@pytest.mark.parametrize("failure", ["swapped", "no rows", "wrong case", "silent warning", "wrong volume", "hash"])
+def test_volume_summary_must_match_the_case_catalogue_and_receipts(tmp_path, failure):
+    deposit = dict(integration_passed=True, thickness_band=dict(passed=True, volumes_km3=[2.0, 3.0, 5.0]))
+    report = dict(observations=dict(sites=3), input_sha256="a" * 64,
+                  conditional_interval95_km3=[1.0, 6.0], draw_checks_passed=False,
+                  validation=dict(geographic=dict(all_folds_passed=True)))
+    row = dict(eruption="case", observations="3", input_sha256=report["input_sha256"],
+               median_map_km3="3", q25_map_km3="2", q75_map_km3="5",
+               draw_lower95_km3="1", draw_upper95_km3="6", map_numerics_passed="True",
+               draw_numerics_passed="False", all_geographic_folds_passed="True",
+               geographic_measured_coverage95="1")
+    catalogue = dict(row, geographic_measured_coverage95="1.0")
+    path = tmp_path / "principal-volumes.csv"
+
+    def write():
+        path.write_text(",".join(row) + "\n" + ",".join(row.values()) + "\n")
+
+    write()
+    check_summary("case", tmp_path, catalogue, report, deposit)
+    if failure == "no rows":
+        path.write_text(",".join(row) + "\n")
+    elif failure == "swapped":
+        catalogue["median_map_km3"] = "6"
+    else:
+        field, value = {
+            "wrong case": ("eruption", "another"),
+            "silent warning": ("draw_numerics_passed", "True"),
+            "wrong volume": ("q25_map_km3", "0.2"),
+            "hash": ("input_sha256", "b" * 64),
+        }[failure]
+        row[field] = catalogue[field] = value
+        write()
+    with pytest.raises(ValueError):
+        check_summary("case", tmp_path, catalogue, report, deposit)

@@ -68,6 +68,32 @@ def atlas_files(obs):
         raise ValueError("Observation plate list and hashes disagree")
 
 
+def check_rows(atlas, obs, report, volume, extent):
+    """The volume laws use the fit order. Atlas plates regroup those rows by location."""
+    ids = report["fit"]["training_rows"]
+    if (not ids or not isinstance(ids, list) or not all(type(i) is int and i > 0 for i in ids)
+            or len(set(ids)) != len(ids)
+            or not report["observations"]["sites"] == obs["n_rows"] == int(extent["sites"]) == len(ids)):
+        raise ValueError("Invalid training rows or observation counts")
+    if ids != volume["training_rows"] or not all(type(i) is int for i in volume["training_rows"]):
+        raise ValueError("Volume laws use different training rows")
+    panels = []
+    for n, plate in enumerate(obs["details"], 1):
+        if plate["file"] != f"detail-{n:02}.png" or not plate["input_rows"]:
+            raise ValueError("Missing or empty detail plate")
+        panels.extend((n, i) for i in plate["input_rows"])
+    if any(type(i) is not int for _, i in panels) or sorted(i for _, i in panels) != sorted(ids):
+        raise ValueError("Detail plates must cover each fitted row exactly once")
+    with member(atlas, "sites.csv").open(encoding="utf-8", newline="") as h:
+        reader = csv.DictReader(h, strict=True)
+        names = reader.fieldnames or []
+        if len(set(names)) != len(names):
+            raise ValueError("Ambiguous site index columns")
+        index = [(int(row["panel"]), int(row["input_row"])) for row in reader]
+    if sorted(index) != sorted(panels):
+        raise ValueError("Site index and detail plate assignments disagree")
+
+
 def check_sources(record, data, obs, identity, probe):
     """Bind the current edition to the atlas, fitted model and archive predictions."""
     for key, field in (("file", "input"), ("reported_file", "reported_input"), ("audit", "audit")):
@@ -134,7 +160,54 @@ def check_receipts(record, receipt, report, volume, deposit):
         raise ValueError("Conflicting map or area hashes")
 
 
-def inspect(record, root, extent, verify):
+def read_table(path):
+    """Require one well formed record per case, even when reading a single case."""
+    with path.open(encoding="utf-8", newline="") as h:
+        reader = csv.DictReader(h, strict=True)
+        names = reader.fieldnames or []
+        if "eruption" not in names or len(set(names)) != len(names):
+            raise ValueError(f"Missing or duplicate columns in {path.name}")
+        table = {}
+        for row in reader:
+            key = row["eruption"]
+            if key in table or not key or None in row or None in row.values():
+                raise ValueError(f"Repeated or malformed row in {path.name}")
+            table[key] = row
+    if not table:
+        raise ValueError(f"No cases in {path.name}")
+    return table
+
+
+def check_summary(slug, folder, catalogue, report, deposit):
+    local = read_table(member(folder, "principal-volumes.csv"))
+    if set(local) != {slug}:
+        raise ValueError("Case volume summary belongs to a different eruption")
+    row = local[slug]
+    # A one-case column with all integers may acquire decimal places when pooled.
+    if row.keys() != catalogue.keys():
+        raise ValueError("Case and catalogue columns disagree")
+    for key, value in row.items():
+        other = catalogue[key]
+        if value != other and (key in ("eruption", "input_sha256", "contour_screen")
+                               or float(value) != float(other)):
+            raise ValueError(f"Case and catalogue disagree for {key}")
+    if (row["input_sha256"] != report["input_sha256"]
+            or int(row["observations"]) != report["observations"]["sites"]):
+        raise ValueError("Volume summary refers to another input")
+    q25, centre, q75 = deposit["thickness_band"]["volumes_km3"]
+    lower, upper = report["conditional_interval95_km3"]
+    for key, expected in (("q25_map_km3", q25), ("median_map_km3", centre), ("q75_map_km3", q75),
+                          ("draw_lower95_km3", lower), ("draw_upper95_km3", upper)):
+        if not math.isfinite(expected) or float(row[key]) != expected:
+            raise ValueError(f"Volume summary disagrees with {key}")
+    for key, expected in (("map_numerics_passed", deposit["integration_passed"] and deposit["thickness_band"]["passed"]),
+                          ("draw_numerics_passed", report["draw_checks_passed"]),
+                          ("all_geographic_folds_passed", report["validation"]["geographic"]["all_folds_passed"])):
+        if type(expected) is not bool or row[key] != str(expected):
+            raise ValueError(f"Volume summary disagrees with {key}")
+
+
+def inspect(record, root, extent, verify, catalogue=None):
     """Link source, fit, observation plates, volume laws and the survey assessment."""
     data = member(root, "data")
     slug = record["slug"]
@@ -161,13 +234,13 @@ def inspect(record, root, extent, verify):
         raise ValueError("Conflicting median grids")
     if digest(folder / "artifacts.json") != volume["native_manifest_sha256"]:
         raise ValueError("Volume laws refer to another fit")
-    ids = volume["training_rows"]
-    if not report["observations"]["sites"] == obs["n_rows"] == int(extent["sites"]) == len(ids) == len(set(ids)):
-        raise ValueError("Observation counts disagree")
+    check_rows(atlas, obs, report, volume, extent)
     outside, far = check_extent(extent, deposit)
-    for path in (member(home, "README.md"), member(folder.parent, "principal-volumes.csv")):
-        if not path.is_file():
-            raise ValueError(f"Missing {path.relative_to(home)}")
+    if not member(home, "README.md").is_file():
+        raise ValueError("Missing case README.md")
+    if catalogue is None:
+        catalogue = read_table(member(root, "comparisons/principal-volumes.csv"))[slug]
+    check_summary(slug, folder.parent, catalogue, report, deposit)
     for path, hashes in ((atlas, obs["files_sha256"]), (folder, receipt["artifacts_sha256"]),
                          (laws, volume["artifacts_sha256"])):
         check_files(path, hashes, verify)
@@ -191,33 +264,27 @@ def status(records, root=ROOT, *, verify=False):
         validate(records)
     except ValueError as exc:
         errors["registry"] = str(exc)
-    try:
-        with member(root, "comparisons/survey-extent.csv").open(encoding="utf-8", newline="") as h:
-            reader = csv.DictReader(h, strict=True)
-            names = reader.fieldnames or []
-            if "eruption" not in names or len(set(names)) != len(names):
-                raise ValueError("Missing or duplicate survey columns")
-            extent = {}
-            for row in reader:
-                key = row["eruption"]
-                if key in extent or not key or None in row or None in row.values():
-                    raise ValueError("Repeated or malformed survey row")
-                extent[key] = row
-        if set(extent) != {r["slug"] for r in records}:
-            missing = sorted({r["slug"] for r in records} - extent.keys())
-            extra = sorted(extent.keys() - {r["slug"] for r in records})
-            errors["extent"] = f"Survey table and registry differ. Missing {missing}, extra {extra}"
-    except (OSError, ValueError, csv.Error) as exc:
-        errors["extent"] = str(exc)
-        extent = {}
+    slugs = {r["slug"] for r in records}
+    tables = {}
+    for label, filename in (("extent", "survey-extent.csv"), ("volumes", "principal-volumes.csv")):
+        try:
+            found = read_table(member(root, f"comparisons/{filename}"))
+            if set(found) != slugs:
+                missing = sorted(slugs - found.keys())
+                extra = sorted(found.keys() - slugs)
+                errors[label] = f"{filename} and registry differ. Missing {missing}, extra {extra}"
+            tables[label] = found
+        except (OSError, ValueError, csv.Error) as exc:
+            errors[label] = str(exc)
+            tables[label] = {}
     summaries = []
     for record in sorted(records, key=lambda r: r["slug"]):
         slug = record["slug"]
-        if slug not in extent:
+        if slug not in tables["extent"] or slug not in tables["volumes"]:
             continue
         try:
-            summaries.append(inspect(record, root, extent[slug], verify))
-        except (KeyError, TypeError, ValueError, OSError, AttributeError, OverflowError) as exc:
+            summaries.append(inspect(record, root, tables["extent"][slug], verify, tables["volumes"][slug]))
+        except (KeyError, TypeError, ValueError, OSError, AttributeError, OverflowError, csv.Error) as exc:
             errors[slug] = str(exc)
     return dict(verification="file hashes" if verify else "receipts and file presence",
                 cases=summaries, errors=errors)

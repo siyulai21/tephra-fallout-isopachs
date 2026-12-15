@@ -166,6 +166,8 @@ def changes(root: Path, revision: str) -> tuple[str, ...] | None:
     if not (root / ".git").exists() or not re.fullmatch("[a-f0-9]{40}", revision):
         return None
     try:
+        if git(root, "cat-file", "-t", revision).strip() != b"commit":
+            return None
         raw = git(root, "diff", "--name-only", "--no-renames", "--no-ext-diff",
                   "--no-textconv", "-z", revision, "HEAD", "--")
     except (OSError, subprocess.CalledProcessError):

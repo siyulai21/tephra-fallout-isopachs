@@ -580,3 +580,4 @@ def test_missing_historical_handover_limits_the_conclusion(tmp_path):
     (topic,) = agenda(tmp_path)
     note = history_note(topic, changes(tmp_path, start), root=tmp_path)
     assert "Cannot recover review evidence list" in note and "unchanged" not in note
+    assert changes(tmp_path, _version(tmp_path, "rev-parse", "HEAD^{tree}")) is None
