@@ -438,6 +438,57 @@ GUIDES = {
 }
 
 
+# Index concepts explicitly. Never scrape method text, private files, named source
+# tables, code or protected outputs to answer a search in the public handover.
+CONCEPTS = {
+    "report_moments": (
+        "conditional independence",
+        "continuous check",
+        "continuous log thickness",
+        "common reporting error",
+        "shared observation error",
+        "shared normal",
+        "different thresholds",
+        "common errors",
+        "joint reports",
+        "pairwise independence",
+        "sharp bounds",
+    ),
+    "report_selection": ("preselection", "post hoc pattern", "named pattern", "count tail"),
+    "report_refitting": (
+        "same counts",
+        "count distribution",
+        "regional costs",
+        "regional weighting",
+        "error moments",
+        "overlapping training sets",
+        "cross-fitting",
+    ),
+    "report_extension": (
+        "asymmetric loss",
+        "conditional tie",
+        "exchangeability",
+        "finite extension",
+        "unequal costs",
+    ),
+    "target_robustness": ("common multiplier", "shared site list", "paired forecasts", "shared correction"),
+    "target_tradeoffs": ("opposing corrections", "two masks", "independent replacements"),
+    "instrument_audit": ("instrument saturation", "clipping", "regional error"),
+    "ordinal_audit": ("grid shifts", "alignment sensitivity", "grid stability"),
+    "lattice_loss": ("spatial price", "false alarm", "pooled overlap", "area costs"),
+    "contour_error": ("perfect overlap", "footprint error", "unsampled levels"),
+    "paired_isopachs": ("pixel variation", "spatial error bounds", "contour maps"),
+    "holdout_receipts": ("buffer membership", "geographic block", "report type"),
+    "aniakchak_1931_arcs": ("station bearings", "omission sets", "retained endpoints"),
+    "andes_reclus_drawing": ("volume floor", "drawing uncertainty", "illustration"),
+}
+
+
+def example_terms(name: str, question: str, entry: str) -> tuple[str, ...]:
+    key = method(entry)
+    return name, question, "python -IS benchmarks/" + entry, guide_link(GUIDES[key]), *CONCEPTS.get(key, ())
+
+
 def guide_link(title: str) -> str:
     # These headings contain only plain words and hyphens.
     return f"{_SHORT}#{title.lower().replace(' ', '-')}"
@@ -472,6 +523,7 @@ def choices(root: Path, topics: list[Topic]) -> list[str]:
     notes = [
         "Examples in agenda order. File presence only. No checks have run.",
         "Review the agenda, trust, permissions and study status before using any example.",
+        "These are reproduction checks. Look up proposed extensions before treating them as open.",
     ]
     count = 0
     for topic in topics:
@@ -537,11 +589,7 @@ def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path
         questions = [
             (kind, question, method(entry))
             for kind, name, question, entry, _ in EXAMPLES
-            if name == topic.name
-            and any(
-                contains(t)
-                for t in (name, question, "python -IS benchmarks/" + entry, guide_link(GUIDES[method(entry)]))
-            )
+            if name == topic.name and any(contains(term) for term in example_terms(name, question, entry))
         ]
         if direct or linked or questions:
             hits += int(direct)
@@ -555,12 +603,13 @@ def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path
                     print(f"   {kind} example / {key}   {question}")
                     print(f"       {guide_link(GUIDES[key])}")
                     examples += 1
-    if contains(guide_link(_THREE)):
+    if any(contains(term) for term in (guide_link(_THREE), "continuous check", "pairwise independence")):
         print(f"Agenda example   {guide_link(_THREE)}")
         examples += 1
     print(f"Matched {hits}/{len(topics)} handovers and {len(matches)}/{len(plans)} registered designs.")
     if examples:
         print(f"Found {examples} in the example index. Use --available to check for local files.")
+        print("The examples are reproduction checks. Verify the status of any proposed extension separately.")
         if not available(root, _SHORT):
             print(_MISSING_GUIDE)
     print("Search aliases and open reviews too. Matches and missing entries do not establish status.")
@@ -578,7 +627,7 @@ def main():
     focus.add_argument(
         "--find",
         metavar="PHRASE",
-        help="Search handovers, registered designs and example questions across topics",
+        help="Search handovers, registered designs, example questions and selected concepts across topics",
     )
     parser.add_argument(
         "--partial",

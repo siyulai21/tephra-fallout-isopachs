@@ -74,6 +74,32 @@ $$
 
 Whenever $x_1\ne x_3$, flip $x_8$. This exchanges the error flags at sites 3 and 8 while reversing raw parity. When $x_1=x_3$, flip sites 1, 2, 3, 4 and 8. This preserves all error flags and reverses raw parity. The pairings cancel the probability changes at **every** total error count. Yet the four raw vectors giving pattern $A$ all have odd parity. Its probability changes by $-4c$. The single-site error rates also agree. No loss based only on the total count can distinguish the two laws here.
 
+### What survives regional weighting?
+
+In the `same counts` example, let $L=\sum_i v_i E_i$ for fixed nonnegative costs $v_i$ and error flags $E_i$. Let $G(z)=E\prod_i z_i^{E_i}$. The signed difference between the two synthetic laws factors as
+
+$$
+\Delta G=4c\,z_5z_6(z_3-z_8)(1-z_1z_2)(1-z_4)(1-z_7).
+$$
+
+For a direct check, sum the monomials with raw signs $(-1)^{|x|}$. The block of sites 5, 6 and 7 contributes $-2z_5z_6(1-z_7)$ by summing site 7 first. In the other block summing site 2 gives $(-1)^{x_1}(1-z_1z_2)$ and summing site 4 gives $(-1)^{x_1x_3}(1-z_4)$. After summing site 8 the equal pairs $(x_1,x_3)$ cancel. Each unequal pair leaves $z_8-z_3$. Multiply the blocks and scale by $c$.
+
+Set $z_i=\exp(tv_i)$. The first three moments agree. The fourth changes by
+
+$$
+\Delta E[L^4]=-96c(v_3-v_8)(v_1+v_2)v_4v_7.
+$$
+
+For nonnegative costs the product vanishes exactly if $v_3=v_8$, $v_1=v_2=0$, $v_4=0$ or $v_7=0$. In each case the moment-generating functions of $L$ agree for every $t$, so the entire loss distributions agree. For strictly positive weights the loss distributions therefore agree exactly when sites 3 and 8 have equal cost.
+
+Choose $a>b>0$. Charge $a$ to errors in a specified group $J$ of four sites and $b$ elsewhere. With $W=4(a+b)$, loss of at least $W-b$ permits at most one correct prediction, and then only outside $J$. The only changes among these patterns are $+4c$ for site 3 alone correct and $-4c$ for site 8 alone correct. Therefore
+
+$$
+\Delta P(L\ge W-b)=4c\big(1\{8\in J\}-1\{3\in J\}\big).
+$$
+
+Among the 70 choices of $J$, 20 have each nonzero sign and 30 give zero. For the first four sites and $b=1$, keeping the threshold **fixed at 11** instead gives $-4c,0,+4c$ at $a=2,3,4$. The order of the costs never changes. Setting $b=0$ also changes the event. Only four of the 70 high-cost groups then give different loss laws, since a nonzero product requires sites 4 and 7, one of 1 and 2 and one of 3 and 8. With these laws $4c$ is 3.15 per million. The size has no field interpretation. The examples were chosen after inspecting the predictions. To revisit a regional question preserve site identities, group membership, prediction inputs and error vectors alongside the count. Choose a defensible loss and threshold before a prospective test.
+
 ## Recover the sharp range
 
 Let a reference law $p_0(x)$ be known on the full binary cube. Suppose its proper marginals are exact constraints on rival laws. Adjacent-cell cancellation implies all possibilities have the form
@@ -113,4 +139,4 @@ python -m pytest -q tests/test_report_refitting.py
 
 The first command works with the script and standard Python 3.11 or 3.12. In `profile`, index each vector by an integer, with bit 0 for site 1 and bit 7 for site 8. Supply one exact mass per raw vector and a prediction word at each vector. The routine checks that toggling any one report leaves that site's prediction unchanged. That check cannot prove a real selection procedure was independent of held outcomes. Each `event` returns a probability at the reference and its slope. The implementation enumerates all $2^n$ words, so use small designs.
 
-The tests require the checkout. They enumerate the observations directly, including all 4,096 rules on three sites that omit each site's own report. [Which assumptions narrow the bounds?](report-extension.md) examines shared reporting rates, larger exchangeable populations and a procedure which recomputes its prediction rule under each law. A useful next check is to cost errors by region and test whether preserving the total count still protects the chosen decision.
+The tests require the checkout. They enumerate the observations directly, including all 4,096 rules on three sites that omit each site's own report. [Which assumptions narrow the bounds?](report-extension.md) examines shared reporting rates, larger exchangeable populations and a procedure which recomputes its prediction rule under each law. For a further test, let the loss used to choose the predictions vary between sites. Fix that choice before comparing regional error costs. Keep the trained rule and the evaluation loss distinct.

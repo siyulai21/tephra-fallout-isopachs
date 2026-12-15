@@ -1,5 +1,7 @@
 # Working on tephra-fallout-isopachs
 
+For an assigned independent reading, start with the [review instructions](docs/research/REVIEW.md) and the stated scope. The director handles general intake. The agenda, examples and searches can reveal the proposed answer.
+
 ## When asked to direct or resume research
 
 Read the [session brief](docs/research/SESSION.md) and [live priorities](docs/research/README.md). Run `python scripts/research_brief.py` from the checkout even if the scientific environment is unavailable. Before starting a study, use `python -IS scripts/research_brief.py --find PHRASE` with the relevant site, unit or method. Search aliases across topics. No previous conversation or surviving computation is required. A specific request with a narrower scope takes precedence over this general research brief.

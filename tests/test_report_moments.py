@@ -166,3 +166,70 @@ def test_reader_without_site_packages(tmp_path):
     actual = subprocess.check_output(cmd, cwd=tmp_path, text=True)
     assert "Minimum 7/64" in actual and "Maximum 9/64" in actual
     assert subprocess.run(cmd + ["--p", "1/0"], cwd=tmp_path, capture_output=True).returncode == 2
+
+
+def test_shared_normal_reports_by_conditional_sign_enumeration():
+    """Directly integrate positive magnitudes first, then the common shift."""
+    from math import erfc, exp, erf, fsum, pi, prod, sqrt
+
+    def grid(width, steps):
+        assert steps % 2 == 0
+        for i in range(steps + 1):
+            a = width * i / steps
+            weight = 1 if i in (0, steps) else 4 if i % 2 else 2
+            yield a, (width * weight / (3 * steps)) * exp(-a * a / 2) / sqrt(2 * pi)
+
+    def channels(r, steps):
+        # Conditional on U. Split the independent half-normal magnitude by sign.
+        quad = list(grid(10, steps))
+        scale = sqrt(2 * (1 - r))
+
+        def reports(x):
+            return tuple(fsum(w * erfc(-(x + s * a) / scale) for a, w in quad) for s in (-1, 1))
+
+        return quad, reports
+
+    for n in (256, 512):
+        quad, sides = channels(0.5, n)
+        totals = {-1: [], 1: []}
+        # Integrate over U>=0. At -U the complementary event uses reversed signs.
+        for u, w in quad:
+            q = sides(u / sqrt(2))
+            for bits in product([0, 1], repeat=3):
+                sign = prod(2 * i - 1 for i in bits)
+                a = prod(q[i] for i in bits)
+                b = prod(1 - q[1 - i] for i in bits)
+                totals[sign].append(w * (a + b) / 4)
+        for sign, target in [(1, 0.2032729924), (-1, 0.1673729425)]:
+            assert abs(fsum(totals[sign]) - target) < 1e-8
+
+    # Off-centre reports. An analytic right derivative follows by integrating
+    # z phi(z) Phi(-abs(z-1)) by parts and completing the Gaussian square.
+    def contrast(r):
+        quad, sides = channels(r, 128)
+
+        def delta(x):
+            low, high = sides(x)
+            return high - low
+
+        # Threshold multiset is symmetric and delta is even in x.
+        return fsum(w * prod(delta(sqrt(r) * u - t) for t in (-1, 0, 1)) for u, w in quad) / 2
+
+    h = 0.001
+    slope = (-3 * contrast(0) + 4 * contrast(h) - contrast(2 * h)) / (2 * h)
+    assert slope < 0
+    assert abs(slope + exp(-0.5) * erf(0.5) ** 2 / (8 * pi)) < 1e-6
+
+
+def test_within_family_independence_is_insufficient():
+    # If A_i = |E_{i+1}|, ranks and signs determine each Y_i sign at r=0.
+    for h in (-1, 1):
+        for order in permutations(range(3)):
+            histogram = {}
+            for s in product([-1, 1], repeat=3):
+                if s[0] * s[1] * s[2] != h:
+                    continue
+                for e in product([-1, 1], repeat=3):
+                    obs = tuple(s[j] if order[(j + 1) % 3] > order[j] else e[j] for j in range(3))
+                    histogram[obs] = histogram.get(obs, 0) + 1
+            assert len(histogram) == 8 and set(histogram.values()) == {4}

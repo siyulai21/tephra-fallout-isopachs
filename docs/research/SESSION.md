@@ -1,5 +1,7 @@
 # Direct one research session
 
+If assigned an [independent reading](REVIEW.md), start there before consulting the agenda or running the general checks.
+
 Our aim is to reconstruct the extent, thickness and bulk volume of specific fallout units from traceable observations. Make progress by resolving a scientific uncertainty, including finding that the evidence cannot resolve it. The repository carries that work between authorized sessions.
 
 ## A brief for a fresh Astra session
@@ -51,7 +53,7 @@ python -m benchmarks.verify_sources --list
 
 ## Organize review
 
-The director integrates the decision and owns shared release files. Assign distinct scopes to field evidence, inference, independent validation and publication when authorized resources support delegation. Give each a question, immutable inputs, read restrictions, disjoint output paths, resource budget and a return condition. Keep disputed interpretations or scores from the independent reviewer where possible. Require a source locator or reproducible check, counterevidence and an explicit residual uncertainty. Reconcile the evidence in the study.
+The director integrates the decision and owns shared release files. For a separate reading use the [review instructions](REVIEW.md). Give a fresh reviewer only the necessary guidance, question and authorized evidence. Specify what an observation includes, all relevant dependencies within and between groups, and the criteria for a meaningful discrepancy. Fix the edition of the question itself. Check what the reviewer will actually see, including inherited messages and test code. The complete handover can disclose the result before a reading begins. Assign distinct scopes to field evidence, inference, independent validation and publication when authorized resources support delegation. Give each a question, immutable inputs, read restrictions, disjoint output paths, resource budget and a return condition. Keep disputed interpretations or scores from the independent reviewer where possible. Require a source locator or reproducible check, counterevidence and an explicit residual uncertainty. Reconcile the evidence in the study.
 
 One researcher can work sequentially, including an independent derivation or a new implementation. Record shared assumptions. Self-review alone is not independent scientific review. If a consequential claim still needs another reader, preserve it as provisional with a concrete review request for a future session. Routine decisions belong to the director. Consult the founder on a scientific choice only if it materially affects conclusions or long-term direction and serious uncertainty remains after investigation and critique. Give the question, evidence, alternatives, preferred choice and consequences. Follow all separate authorization and safety requirements whenever they apply.
 

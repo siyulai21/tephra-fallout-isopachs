@@ -232,6 +232,8 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
             [sys.executable, "-IS", str(work / name), *flags], cwd=tmp_path, text=True
         )
         assert key in report
+        if script == "report_refitting":
+            assert "regional slopes at loss 11 or higher for costs 2, 3, 4 -4 0 4" in report
     # Removing a required example from the list fails without blocking a plain agenda.
     names = (root / packet.LIST).read_text()
     (root / packet.LIST).write_text(names.replace("benchmarks/report_moments.py\n", ""))
@@ -320,6 +322,48 @@ def test_no_indirection_when_rechecking_packet(repo, tmp_path):
     with pytest.raises(ValueError, match="Symbolic link"):
         packet.check_directory(target, body)
     assert not (target / "other").exists()
+
+
+def test_separate_review_entry_precedes_director_activity(repo, tmp_path):
+    root, record = repo
+    revision = record()
+    for name, options in [
+        ("agenda", dict(agenda_only=True)),
+        ("methods", dict(methods=True)),
+        ("expanded", {}),
+    ]:
+        body = packet.build(root, revision, **options)
+        changed = io.BytesIO()
+        dst = tmp_path / name
+        with zipfile.ZipFile(io.BytesIO(body)) as full, zipfile.ZipFile(changed, "w") as short:
+            text = full.read("START-HERE.txt").decode("ascii")
+            assert text.index(packet.REVIEW) < text.index("Read AGENTS.md")
+            if "python -IS" in text:
+                assert text.index(packet.REVIEW) < text.index("python -IS")
+            review = full.read(packet.REVIEW)
+            assert review == (root / packet.REVIEW).read_bytes()
+            assert b"before comparison" in review and b"research_brief.py" not in review
+            full.extractall(dst)
+            for entry in full.infolist():
+                if entry.filename != packet.REVIEW:
+                    short.writestr(entry, full.read(entry))
+        with pytest.raises(ValueError, match="listed review instructions"):
+            packet.check_directory(dst, changed.getvalue())
+        (dst / packet.REVIEW).write_text("unreviewed replacement")
+        with pytest.raises(ValueError, match="REVIEW"):
+            packet.check_directory(dst, body)
+
+
+def test_backward_compatibility_before_review_instructions(repo):
+    root, record = repo
+    prior = root / packet.LIST
+    prior.write_text(prior.read_text().replace(packet.REVIEW + "\n", ""))
+    revision = record()
+    for options in (dict(agenda_only=True), dict(methods=True), {}):
+        with zipfile.ZipFile(io.BytesIO(packet.build(root, revision, **options))) as z:
+            assert packet.REVIEW not in z.namelist()
+            assert packet.REVIEW not in z.read("START-HERE.txt").decode("ascii")
+            assert len(packet.members(z)) == len(z.namelist())
 
 
 def test_support_an_edition_before_separate_design_copies(repo, tmp_path):

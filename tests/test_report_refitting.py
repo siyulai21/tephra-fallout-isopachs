@@ -312,3 +312,42 @@ def test_shared_probability_limits_by_positive_moment_matrices():
         assert (det(b) >= 0) == (shift <= high)
         assert (det(a) == 0) == (shift == low)
         assert (det(b) == 0) == (shift == high)
+
+
+def test_regional_discrepancies_hidden_by_total_count_and_moments():
+    """Recover every signed coefficient independently by multiplying polynomials."""
+    from itertools import combinations
+    from collections import Counter
+
+    def word(*sites):
+        return sum(1 << (i - 1) for i in sites)
+
+    coefficients = Counter({word(3, 5, 6): 4, word(5, 6, 8): -4})
+    for block in (word(1, 2), word(4), word(7)):
+        coefficients.subtract({key | block: value for key, value in coefficients.items()})
+    table = rf.profile(rf.reference(), rf.majority(rf.cases()["same counts"]))
+    assert list(table.slope) == [coefficients[i] for i in range(256)]
+    assert sum(1 for v in table.slope if v) == 16
+
+    def losses(expensive, a, b, cut):
+        power = [b * i.bit_count() + (a - b) * (i & expensive).bit_count() for i in range(256)]
+        moment = lambda k: sum((v**k) * u for u, v in zip(table.slope, power, strict=True))
+        v = [a if expensive & word(i) else b for i in range(1, 9)]
+        assert all(moment(k) == 0 for k in (1, 2, 3))
+        assert moment(4) == -96 * (v[2] - v[7]) * (v[0] + v[1]) * v[3] * v[6]
+        full = Counter()
+        for e, weight in enumerate(table.slope):
+            full[power[e]] += weight
+        assert any(full.values()) == bool(moment(4))
+        return table.event(i for i, t in enumerate(power) if t >= cut)[1], bool(moment(4))
+
+    for a, b in ((2, 1), (3, 1), (5, 4), (1, 0)):
+        counts = Counter()
+        for sites in combinations(range(1, 9), 4):
+            contrast, changed = losses(word(*sites), a, b, 4 * a + 3 * b)
+            if b:
+                assert contrast == 4 * ((8 in sites) - (3 in sites))
+                assert changed == bool(contrast)
+            counts[contrast] += 1
+        assert counts == (Counter({-4: 20, 0: 30, 4: 20}) if b else Counter({-4: 2, 0: 66, 4: 2}))
+    assert [losses(word(1, 2, 3, 4), a, 1, 11)[0] for a in (2, 3, 4)] == [-4, 0, 4]
