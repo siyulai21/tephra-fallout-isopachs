@@ -34,6 +34,8 @@ Station identity matters for both prediction and source reviews. At Puyehue–Co
 
 On 2026-12-15 UTC the [joint replacement calculation](../../../benchmarks/target_tradeoffs.py) and [derivation](../../methods/target-tradeoffs.md) extended the [fixed-depth comparison](../../../benchmarks/target_robustness.py) to opposing corrections at shared stations. A unique tie can require a depth between all the forecast values. Two separately attainable ties can also be mutually incompatible. These are invented examples. No ground measurement or validation ranking changes.
 
+The 2026-12-15 UTC [refitting example](../../methods/report-refitting.md) establishes a limit to the fixed-prediction result with invented reports. When two models match all proper report marginals, the named pattern and count must still change in the same direction for a single held block with a common learner. This result can fail when pooling counts over overlapping training sets. Every error-count probability and every individual error rate can agree while the probability of a named pattern changes. [Sharp limits](../../methods/report-extension.md) distinguish larger exchangeable populations from independent reporting given one common rate. These are population calculations for the example, with no field conclusions.
+
 ## Next test
 
 Separate the source location from the forecasting failure at five upwind Cordón Caulle sections.
@@ -47,6 +49,8 @@ Persistent misses across independent settings motivate a challenge to the observ
 ## Recovery
 
 The 2026-12-15 UTC calculation uses invented depths. For overlapping point tests, the smallest [held-depth changes](../../methods/target-robustness.md) that shift the ranking in each test may involve different stations. In a methods selection run `python -IS benchmarks/target_robustness.py`. The two-sample example gives a quick falsification of the claim that satisfying each separate budget suffices. Preserve a common site identity before drawing conclusions about a shared correction. When the preferred directions differ, `python -IS benchmarks/target_tradeoffs.py` checks the arithmetic. Before interpreting an edit count, look for conversions shared across stations. One conversion group may rule out a combination of individually feasible edits.
+
+In a methods or expanded selection use [the refitting exercise](../SHORT.md#check-predictions-trained-on-other-stations) to investigate unequal costs and tie rules. First run `python -IS benchmarks/report_refitting.py` and `python -IS benchmarks/report_extension.py`. For a real survey decide whether the information set and visit process can be reconstructed before attaching probabilities to a pooled count.
 
 In an agenda-only session run the [three-site example](../SHORT.md#a-three-site-calculation-with-no-case-files) with standard Python. The calculation is complete for the stated artificial laws. For a new prediction study identify what information is still shared after conditioning only on the reported signs. Preserve a test of the actual forecast law. In the methods or expanded selection compare `python -IS benchmarks/report_selection.py`, `python -IS benchmarks/report_moments.py` and the [common-factor counterexample](../../methods/joint-reports.md#when-would-the-calculation-be-inappropriate).
 
