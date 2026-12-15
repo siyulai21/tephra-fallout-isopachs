@@ -495,3 +495,17 @@ def test_ash_contact_evidence_is_separate_from_the_bearing_calculation():
     topic = next(t for t in agenda() if t.name == "alaska")
     assert "Recheck" in history_note(topic, ("data/audits/aniakchak-1931/ash/evidence/contacts.csv",))
     assert "aniakchak_1931_ash_sources.py" in topic.text.partition("## Recovery")[2]
+
+
+def test_survey_aliases_and_the_records_that_establish_station_identity():
+    topics = {t.name: t for t in agenda()}
+    for key in ("Puyehue", "PC-053", "PC-055R"):
+        assert matcher(key)(topics["prediction"].text)
+    for name in ("layer-table.csv", "localities.csv"):
+        path = "data/audits/cordon-caulle-2011/" + name
+        assert "Recheck" in history_note(topics["prediction"], (path,))
+    for path in (
+        "benchmarks/target_robustness.py",
+        "comparisons/wrapped-angular-covariance/idw-control/helens-fixed/receipt.json",
+    ):
+        assert "Recheck" in history_note(topics["helens"], (path,))

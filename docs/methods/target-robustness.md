@@ -1,0 +1,85 @@
+# Could uncertainty in the held depths change the ranking?
+
+Two forecasts can disagree most where the survey has its weakest evidence. A field reviewer can ask three different questions about a fixed comparison.
+
+1. Could one calibration factor shared by a survey reverse the ranking?
+2. Could some sites move independently within specified bounds?
+3. Would the **same** changes have to work in two overlapping test sets?
+
+The following check answers these questions for the **difference of two mean absolute log errors**. It keeps both positive point predictions fixed. All depths must refer to the same unit, deposit and physical quantity. For example compare two bed medians against the same measured bed. A lower bound requires a different score. A change to training requires its own experiment.
+
+## Try two artificial stations
+
+Run the [calculation](../../benchmarks/target_robustness.py) with standard Python 3.11 or later.
+
+~~~bash
+python -IS benchmarks/target_robustness.py
+~~~
+
+| Station | Earlier prediction | Later prediction | Held depth |
+| --- | ---: | ---: | ---: |
+| A | 4 | 2 | 4 |
+| B | 2 | 4 | 2 |
+
+Both earlier predictions are perfect. One factor applied to **both** depths can erase the advantage. No common correction can give the later predictions a win. The sum of errors ties at every factor at most 1/2 or at least 2. A search that only checks the limiting extremes would miss the earlier predictions' advantage in between.
+
+With separate adjustments, halving A and doubling B makes both later predictions perfect. A common bound on the size of the two adjustments is different from a common multiplier. With a maximum factor $B$ in either direction, the first possible tie is at $B=\sqrt{2}$. The program encloses this threshold between rational numbers. One unrestricted replacement suffices for a tie. Removing one station leaves a strict advantage for the earlier forecast.
+
+## An exact comparison for printed values
+
+For a positive number $r$, put $f(r)=\max(r,1/r)$. Write $a_i$ for the earlier forecast, $b_i$ for the later one, $t_i$ for the reported target and $s_i$ for a positive scale. Set
+
+$$
+q_i(s_i) = \frac{f(b_i/(s_i t_i))}{f(a_i/(s_i t_i))},
+\qquad Q=\prod_i q_i(s_i).
+$$
+
+The later mean absolute log error minus the earlier one is $\log(Q)/n$. Values of $Q$ above one favour the earlier prediction. Taking products of exact fractions keeps sign and equality decisions separate from the rounded log values shown for readability. Products from samples of different sizes cannot be compared directly as mean errors.
+
+Below both forecasts the ratio is $b_i/a_i$. Above both it is $a_i/b_i$. Between them it is a constant times $s_i^2$ for $b_i<a_i$, or times $s_i^{-2}$ for $b_i>a_i$. Thus each ratio is monotone, with two constant tails. Multiplying both forecasts and the target by the same unit conversion leaves it unchanged.
+
+- **Separate choices.** Each extreme over an interval occurs at an endpoint. Multiply the corresponding extremes for the sharp product bounds. If unrestricted, both constant tails are attained at finite positive depths. Use `separate(rows, factor, indices)` to vary just selected rows, leaving the others at scale one.
+- **One scale.** The direction can differ by station. Collect both forecast-to-target ratios for every selected station, add one, and evaluate at these knots. On each open segment $Q$ is a single power of the scale times a constant. No isolated extremum is possible inside a segment. Both tails are constant. Check **all** knots, including adjacent ties. A tie at every point of an interval is possible.
+- **Increasing the allowed factor.** For the lower envelope choose $B$ when $b_i>a_i$ and $1/B$ when $b_i<a_i$. For the upper envelope reverse both choices. Invert the relevant knots for reciprocal scales and restrict the domain to $B\ge1$. The same power argument applies. For the first admissible tie check the baseline and the lower envelope when the earlier forecast starts ahead.
+
+`factors` returns the knots and products. `switches` returns exact isolated ties where detected, whole intervals of equality and brackets for isolated roots. In a plateau `None` means the domain extends to zero or infinity, excluding the endpoint. Between opposite signs the exponent is nonzero, so exact bisection encloses just one root. The default 40 bisections reduce the **local knot spacing** by a factor of $2^{40}$ unless equality is reached first. Do not infer a fixed decimal accuracy. Inspect the signs around a tie before claiming a reversal.
+
+## How many sites would have to change?
+
+For one sample, a replacement divides $Q$ by a gain equal to the initial station ratio divided by its smallest attainable value. A deletion divides $Q$ by the original station ratio alone. Deletion also changes the number of terms, which leaves the test against one unchanged provided a target remains. For a given count the largest gains give the smallest remaining product by exchange. `minimum_changes` returns a shortest list reaching $Q\le1$, or `None` if there is no such list. An empty list means the baseline already meets the criterion.
+
+Now imagine two overlapping samples. In a second artificial example both held depths and all earlier forecasts equal 8.
+
+| Station | Later forecast in first sample | Later forecast in second sample |
+| --- | ---: | ---: |
+| x | 1 | 4 |
+| y | 4 | 1 |
+
+The original product is 16 in each sample. Replacing x with depth 1 can divide the first product by 64 and the second by at most 4. Replacing y has the opposite effect. Each sample can turn with one unrestricted edit, yet **two** are necessary to turn both with one set of edits. No change in the direction of the forecasts is needed for this discrepancy.
+
+For two samples `shared_change` takes a budget, two dictionaries mapping site IDs to `Pair(earlier, later, target)` and an optional factor. A shared code must identify the same physical observation and depth. The optimization counts changes to the union once, including a site present in just one sample. Separate replays on the intersection alone answer a different question.
+
+1. Compute one gain per site in each sample, using one when absent. For replacements the direction must agree wherever both comparisons depend on that target. The same endpoint then works for both. With no cap, take a depth below both pairs or above both as appropriate. Opposite directions raise an error. The two separate optima might be incompatible.
+2. Process each site once. Either retain it or count an edit and multiply both gains. Keep separate lists by edit count and, for deletions, by whether each sample already has at least one retained site.
+3. Within each list discard a pair of accumulated gains only when another is at least as large in both coordinates. Any remaining choice multiplies both pairs by the same positive factors. This argument still holds when deleting a site improves one comparison and hurts the other.
+4. Among the states retaining a target in each sample, find the least count with both gains at least their original products. A returned set is a witness, possibly one of several. The frontier can grow exponentially. Exceeding the state limit raises an error and establishes no lower bound by itself.
+
+## Apply the question to an archive
+
+First verify the [source and training comparisons](../research/work/helens.md) on a common revision. In a complete checkout, for example, the following reads the two fixed sets without refitting.
+
+~~~bash
+python -IS benchmarks/target_robustness.py \
+  --pairs comparisons/wrapped-angular-covariance/idw-control/helens-fixed/pairs.csv \
+  --mask geographic 3 --mask distal 0 --factor 2 --budget 2
+~~~
+
+The command verifies the whole table against the `pairs.csv` digest in the [fixed-mask receipt](../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/receipt.json). For a different table in this format, supply `--sha256` with its independently reviewed lower-case digest. Reconcile edition and byte differences first. Computing a fresh hash of an unexplained change and accepting it defeats the check.
+
+Equal depths can hide a station swap. In the second artificial example, interchanging x and y in just one sample makes a single edit sufficient for both. Neither separate minimum changes. The reader checks the one-to-one correspondence of numeric `row_id` and `code` throughout the table, including repeated appearances in different tests. It also checks target kind, value columns and consistency before excluding non-point records. When calling `point_masks` directly, pass `expected_sha256` to verify bytes as well. Structural checks alone cannot catch a consistent relabelling everywhere.
+
+Use the [paired table](../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/pairs.csv) with the two **bed** columns and measured point rows. The measures printed for each complete sample and for its common sites use those rows only. The optional budget tests just the two complete point samples together. A shared ID and identical depth cannot establish common origin or a common calibration. Check the records. A site held in one comparison might train another. Editing its held value while leaving that other fit fixed is only a conditional calculation.
+
+The chosen factor and budget illustrate the interface. They carry no evidence about survey errors. Choose credible groups, admissible changes and units from field evidence before drawing a scientific conclusion. Prefer a measured interval or an independently justified correction to an arbitrary stress factor. Do not equate winning on this loss with a better probability forecast, a better isopach or a better volume.
+
+The default example uses only invented values. The [tests](../../tests/test_target_robustness.py) compare small joint problems to enumerated changes and endpoints, including deletions that leave a sample empty. A useful extension is a bound for shared stations with opposing directions or partially shared calibration groups. Keep a new physical claim distinct from a new algebraic result.

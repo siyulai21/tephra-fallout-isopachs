@@ -14,7 +14,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 | [Tambora 1815](work/tambora.md) | The supplied survey mixes qualitative evidence and measured depths. A deep-basin core has substantial leverage. Recover primary records and test a source-based revision. |
 | [Enco and physically possible volumes](work/volume.md) | The measured depths constrain the scale of a broad deposit. What remains identifiable when a survey omits sites where no ash was detected? |
 | [Incomplete sections](work/exposure.md) | A component, an eroded bed and an instrument limit imply different information. Can paired forecasts distinguish the effects of modelling them differently? |
-| [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. |
+| [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. Test whether uncertainty in the same held stations can explain both rankings. |
 | [Fuji and other Japanese deposits](work/japan.md) | The 93-site Hōei fit puts 58% of its median-map volume inside the nearest station. Can western sections test that extrapolation? |
 | [Salak Orange Tuff](work/salak.md) | The table search has an explicit reopening condition. Test the alternative sources against independent geology and check the units in the published calculation. |
 | [St Vincent, La Palma and Martinique](work/atlantic.md) | Island observations can leave most fallout offshore. Check whether mapped stations, distance tables and layer descriptions agree before extending their reach. |

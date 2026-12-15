@@ -1,6 +1,6 @@
 # Where and why do forecasts miss thick deposits?
 
-Reviewed 2026-12-14 UTC at `3dfbd1bd744440b3208fd7c26dc38f08c62b968f`.
+Reviewed 2026-12-15 UTC at `c0ac0865d1f93a9714beee9418a02e36cd3aa298`.
 
 > The origin audit and fixed-origin forecasts answer separate questions. Preserve the matched holdouts. If both investigations are already covered, identify the averaging geometry in the Kostenki excavation records.
 
@@ -30,6 +30,8 @@ Only the archived forecast was checked for separated sections. [One of twelve ca
 
 The [named pattern and survey count](../../methods/report-selection.md) can rank the same two models differently even if all six-site distributions agree across an eight-site survey. If all seven-site distributions agree the two changes must have the same sign for fixed targets. This is a mathematical result. No field probabilities were calculated.
 
+Station identity matters for both prediction and source reviews. At Puyehue–Cordón Caulle, reconcile `PC-055` and `PC-055R` separately in the [layer table](../../../data/audits/cordon-caulle-2011/layer-table.csv) and [locality decisions](../../../data/audits/cordon-caulle-2011/localities.csv) by zone, coordinates and section label. At `PC-053` check the target horizon and any recognition threshold before treating an entry as a numerical limit. Verify this source comparison with `python -m benchmarks.toya_caulle_airfall --verify`, which also checks Toya.
+
 ## Next test
 
 Separate the source location from the forecasting failure at five upwind Cordón Caulle sections.
@@ -41,6 +43,8 @@ Keep the [origin audit](https://github.com/siyulai21/tephra-fallout-isopachs/blo
 Persistent misses across independent settings motivate a challenge to the observation or transport law. Concentration in one system calls for a source-specific review before generalization. If existing tests answer this, predeclare an independent transfer test on a new survey before reading the forecasts. Hold new predictions private until the relevant design allows scoring.
 
 ## Recovery
+
+The 2026-12-15 UTC calculation uses invented depths. For overlapping point tests, the smallest [held-depth changes](../../methods/target-robustness.md) that shift the ranking in each test may involve different stations. In a methods selection run `python -IS benchmarks/target_robustness.py`. The two-sample example gives a quick falsification of the claim that satisfying each separate budget suffices. Preserve a common site identity before drawing conclusions about a shared correction.
 
 In an agenda-only session run the [three-site example](../SHORT.md#a-three-site-calculation-with-no-case-files) with standard Python. The calculation is complete for the stated artificial laws. For a new prediction study identify what information is still shared after conditioning only on the reported signs. Preserve a test of the actual forecast law. In the methods or expanded selection compare `python -IS benchmarks/report_selection.py`, `python -IS benchmarks/report_moments.py` and the [common-factor counterexample](../../methods/joint-reports.md#when-would-the-calculation-be-inappropriate).
 
