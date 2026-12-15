@@ -353,7 +353,29 @@ def searchable(text: str) -> str:
 _INSTRUMENT = "comparisons/wrapped-angular-covariance/calibration/instrument/"
 _ASH = "data/audits/aniakchak-1931/ash/"
 _FOLDS = "comparisons/wrapped-angular-covariance/fold-independence/"
+_REPORTS = "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/"
+_MEANS = (_REPORTS + "fields.csv", _REPORTS + "receipt.json", _REPORTS + "information/PLAN.md")
 EXAMPLES = (
+    (
+        "Synthetic",
+        "volume",
+        "How much information comes from measured depths versus detecting ash?",
+        "wrapped_angular/volume_detection.py",
+        _MEANS
+        + tuple(
+            _REPORTS + "information/" + k + ".csv"
+            for k in ("stations", "rings", "coverage", "shifts", "profiled", "common")
+        ),
+    ),
+    (
+        "Synthetic",
+        "volume",
+        "Can a missing report be treated as a non-detection?",
+        "wrapped_angular/volume_effort.py",
+        _MEANS
+        + ("benchmarks/wrapped_angular/volume_detection.py", _REPORTS + "effort/PLAN.md")
+        + tuple(_REPORTS + "effort/" + k + ".csv" for k in ("surveys", "gains", "gaps", "caps")),
+    ),
     ("Synthetic", "helens", "Can the same depth changes turn two rankings?", "target_robustness.py", ()),
     (
         "Synthetic",
@@ -459,6 +481,8 @@ EXAMPLES = (
 _SHORT = "docs/research/SHORT.md"
 _THREE = "A three-site calculation with no case files"
 GUIDES = {
+    "volume_detection": "Test how the source of information changes with a free parameter",
+    "volume_effort": "Distinguish an unvisited site from a missing result",
     "report_moments": "Check a named pattern against the survey count",
     "report_selection": "Check a named pattern against the survey count",
     "report_refitting": "Check predictions trained on other stations",
@@ -493,6 +517,19 @@ CONCEPTS = {
         "joint reports",
         "pairwise independence",
         "sharp bounds",
+    ),
+    "volume_detection": ("detection information", "rival amplitude", "reported information"),
+    "volume_effort": (
+        "survey effort",
+        "missing limits",
+        "unvisited sites",
+        "visit probability",
+        "missing reports",
+        "missing non-detections",
+        "retention probability",
+        "omitted results",
+        "sampling frame",
+        "reporting thresholds",
     ),
     "report_selection": (
         "preselection",

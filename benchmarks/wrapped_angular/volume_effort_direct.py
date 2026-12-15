@@ -237,6 +237,66 @@ def caps(data, path, depth=144):
     return biggest
 
 
+def rare_bounds(data, path, depth=144, precision=170, radius="1e-14"):
+    """Numerical bracket for the difference of two nearly equal minima.
+
+    Both profiles are strictly convex here. The additional limit cost
+    is nondecreasing. Check the signs of both derivatives near the
+    reported shift and compare the cost at the two endpoints.
+    """
+    with localcontext() as ctx, (path / "caps.csv").open(encoding="ascii", newline="") as stream:
+        ctx.prec = precision
+        cutoff = Decimal(".2").ln()
+        noise = Decimal(".4")
+        radius = Decimal(radius)
+        require(radius > 0, "Positive bracket radius required")
+        result = {}
+
+        def distribution(x):
+            # x is the standardized mean above the threshold.
+            tail = small_tail(abs(x), depth)
+            density = (-x * x / 2).exp() / SQRT_TAU
+            return (1 - tail, tail, density) if x >= 0 else (tail, 1 - tail, density)
+
+        def evaluate(pairs, h):
+            gradient = increase = extra = Decimal(0)
+            for m, n in pairs:
+                x = (Decimal(m) - cutoff) / noise
+                y = (Decimal(n) - cutoff) / noise + h
+                s, p, f = distribution(x)
+                r, q, g = distribution(y)
+                a, b = s / 2, p / 2
+                gradient += (s * (y - x + g / r) - f) / 2
+                if a > r:
+                    gradient += g * (r - a) / (q * r)
+                if b > q:
+                    increase += g * (b - q) / (q * r)
+                    extra += b * (b / q).ln() + (1 - b) * ((1 - b) / r).ln()
+            return gradient, gradient + increase, extra
+
+        for row in csv.DictReader(stream):
+            if (row["truth"], row["mask"], row["experiment"], row["shift"]) != (
+                "1",
+                "all",
+                "flexible",
+                "profiled",
+            ):
+                continue
+            layout = int(row["layout"])
+            require(layout not in result, "Repeated solution")
+            h = Decimal(row["h"])
+            pairs = tuple(zip(data[layout, 1], data[layout, 0], strict=True))
+            a, b, low = evaluate(pairs, h - radius)
+            c, d, high = evaluate(pairs, h + radius)
+            require(max(a, b) < 0 < min(c, d), "Flexible solutions not bracketed")
+            require(0 < low < high and high / low - 1 < Decimal("1e-9"), "Check limit cost range")
+            saved = Decimal(row["limit_cost"])
+            require(abs(saved / low - 1) < Decimal("1e-8"), "Check archived limit cost")
+            result[layout] = low, high
+        require(set(result) == {s for s, _ in data}, "Missing flexible solution")
+        return result
+
+
 def replay(order=160, path=HERE):
     from .volume_effort import station, survey
 
@@ -282,6 +342,8 @@ def main():
     n, k, station, group, minimum = replay(args.order)
     error = caps(fields(), HERE)
     print(f"Maximum relative discrepancy in 72 projection rows {error:.3g}")
+    for layout, (low, high) in rare_bounds(fields(), HERE).items():
+        print(f"Numerical limit cost near both minima · {layout} · {low:.14e} to {high:.14e} nats")
     print(f"Checked {n} site comparisons, {k} optimizations")
     print(
         f"Maximum absolute change in nats · station {station:.3g} · sum {group:.3g} · minimum {minimum:.3g}"

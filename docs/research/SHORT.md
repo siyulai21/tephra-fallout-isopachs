@@ -13,7 +13,7 @@ After checking the handover's independent digest, run `python -IS scripts/resear
 | Selection | First check with standard Python | What else is needed |
 |---|---|---|
 | `--agenda-only` | `python -IS scripts/research_brief.py --partial --plans` and the [three-site example](#a-three-site-calculation-with-no-case-files) | Obtain linked evidence and larger proofs separately. |
-| `--methods` | Agenda plus the [contour comparison](#check-what-a-perfect-isopach-can-hide), [joint report calculations](#check-a-named-pattern-against-the-survey-count), [sensor comparison](#check-what-a-correct-volume-can-hide) with [area costs](#choose-the-cost-before-combining-levels) and [uncertain targets](#check-the-same-change-in-two-test-sets) | Omits field examples, raw simulations and figures. |
+| `--methods` | Agenda plus the [contour comparison](#check-what-a-perfect-isopach-can-hide), [joint report calculations](#check-a-named-pattern-against-the-survey-count), [sensor comparison](#check-what-a-correct-volume-can-hide) with [area costs](#choose-the-cost-before-combining-levels), [uncertain targets](#check-the-same-change-in-two-test-sets) and [survey reporting](#distinguish-an-unvisited-site-from-a-missing-result) | Omits field examples, raw simulation draws and figures. |
 | Default expanded selection | All the above plus the field examples below | The historical observations and derived records have source and reuse terms. |
 | Full repository | Use the [session checks](SESSION.md) without `--partial` | Study branches, live reviews and restricted sources may still be absent. |
 
@@ -57,7 +57,7 @@ python -IS scripts/research_packet.py --build "$file" --revision "$rev"
 python -IS scripts/research_packet.py --verify "$file" --revision "$rev"
 ~~~
 
-To carry the agenda plus the mathematical notes, their programs and the artificial sensor and area checks, add `--methods` to both commands. The file paths are explicit in the reader. This version omits field inputs and the field crosswalk. Review all the selected text, including the agenda and notices, before any transfer.
+To carry the agenda plus the mathematical notes, their programs and the artificial sensor, area and survey checks, add `--methods` to both commands. The file paths are explicit in the reader. This version omits field inputs and the field crosswalk. Review all the selected text, including the agenda and notices, before any transfer.
 
 **For an agenda without the worked examples**, add `--agenda-only` to both commands. This smaller selection contains standing instructions, topic handovers, the register, the Python readers, the full file list for reference and project credits. It omits benchmark programs, case inputs, fit records and the candidate inventory. It still contains scientific writing and references. Review the contents for the intended use. Inspect `MANIFEST.json` for the actual selection. `--sha256` alone verifies either version against the expected digest.
 
@@ -254,6 +254,25 @@ On an [artificial polar grid](../methods/polar-area.md), the four sampled direct
 
 Before applying this calculation to a new grid, check its projection, interpolation coordinates and threshold convention. Try a flat grid at a rounded log level. Which change affects the occupied area and which affects only the area exactly tied to the level? Record any unresolved equality.
 
+### Test how the source of information changes with a free parameter
+
+~~~bash
+python -IS benchmarks/wrapped_angular/volume_detection.py
+~~~
+
+This rebuilds six tables using only the [fixed synthetic fields](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/fields.csv), including 576 station contributions and 54 amplitude shifts. Follow the [information study](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/README.md). On layout 72437, truth 0, mask `all`, divide the `binary` column by `reported`. In [the fixed comparison](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/coverage.csv) the fraction is about 0.626. In [the comparison allowing different fitted amplitudes](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/profiled.csv) it is about 0.253. Explain why minimizing the two losses separately need not give the detection fraction at a single shared amplitude. For a second check, subtract the separately optimized `inner` and `outer` reported losses from their jointly optimized `all` value. The remaining 0.83818 matches the [shared scale across regions](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/common.csv). The units are expected log likelihood ratios, not ash mass or observed frequency.
+
+### Distinguish an unvisited site from a missing result
+
+~~~sh
+python -IS benchmarks/wrapped_angular/volume_effort.py --controls
+python -IS benchmarks/wrapped_angular/volume_effort.py
+~~~
+
+The first uses the two Python programs alone. A manufactured study has two local minima. Confirm that the better one is near a shift of 4.8566 noise standard deviations. The second also requires the [exposed synthetic fields](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/fields.csv) and [survey design](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/PLAN.md). It verifies 270 surveys, 90 gains, 360 pairs and 72 checks of possible reporting rates. [Findings and limitations](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/README.md). The full checkout adds the image and a separate numerical integration.
+
+For a short independent check use [the scores](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/surveys.csv) at layout 72437, truth 1 and mask `all`. Compare the `minimum` column. Why do `complete` and `omitted` agree exactly while `visits` and `sparse` differ by 0.08588 nats? The latter pair has the same expected number of measured depths. Name the possible causes of a blank under each rule. Then decide which claims would survive if the chance of a visit depended on the outcome at the previous station. Check [current work](work/volume.md) before designing a new experiment.
+
 ### Field examples in the expanded selection
 
 The following checks use case records. They require the default larger selection or the complete repository. The agenda and methods selections omit them.
@@ -317,14 +336,6 @@ python -IS benchmarks/wrapped_angular/enco_quantile_share.py
 ~~~
 
 The [sharp bounds](../../comparisons/wrapped-angular-covariance/enco-quantile-share/README.md) assume the same volume distribution for both numbers and a known lower bound on an independent Gaussian log-amplitude. Reproduce the rejection at a hypothetical mean of 0.50 km³ and a 97.5th percentile of 10 km³. A tangent bounds ψ below 0.48 everywhere, while that pair requires at least 0.50. As a counterexample set the independent log standard deviation to zero. Give probability 0.95 to zero volume and the rest to 10 km³. Check the lower generalized inverse and the mean by hand. The apparent contradiction depends on the amplitude premise. In a real application check it separately for every mixture component.
-
-### Test how the source of information changes with a free parameter
-
-~~~bash
-python -IS benchmarks/wrapped_angular/volume_detection.py
-~~~
-
-This rebuilds six tables using only the [fixed synthetic fields](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/fields.csv), including 576 station contributions and 54 amplitude shifts. Follow the [information study](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/README.md). On layout 72437, truth 0, mask `all`, divide the `binary` column by `reported`. In [the fixed comparison](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/coverage.csv) the fraction is about 0.626. In [the comparison allowing different fitted amplitudes](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/profiled.csv) it is about 0.253. Explain why minimizing the two losses separately need not give the detection fraction at a single shared amplitude. For a second check, subtract the separately optimized `inner` and `outer` reported losses from their jointly optimized `all` value. The remaining 0.83818 matches the [shared scale across regions](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/common.csv). The units are expected log likelihood ratios, not ash mass or observed frequency.
 
 ## Bring a partial contribution back
 

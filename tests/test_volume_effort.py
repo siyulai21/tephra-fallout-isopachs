@@ -118,10 +118,32 @@ def test_flexible_projection_against_independent_feasible_masses():
 def test_projection_when_tail_rounds_to_one():
     assert e.project(1.0, 0.0, 0.4, 0.6) == (0.4, 0.0, 0.6)
     assert e.project(0.0, 1.0, 0.4, 0.6) == (0.0, 0.6, 0.4)
+    # One part in 2^54 remains blank. The other rescaled component
+    # rounds to all the available mass, so do not subtract it from one.
+    u = 2.0**-54
+    for high, low, r, q in [(0.5, 0.5 - u, 0.75, 0.25), (0.5 - u, 0.5, 0.25, 0.75)]:
+        x, y, blank = e.project(high, low, r, q)
+        assert blank == pytest.approx(1.5 * u, rel=1.0e-15, abs=0.0)
+        assert x <= r and y <= q and fsum((x, y, blank)) == 1.0
     for z in (-13.0, 13.0):
         result = e.station(e.position((z,), -z, 1.0, 1.0, "flexible"))
         assert result.status == pytest.approx(log(2))
         assert result.total == pytest.approx(e.station(e.position((z,), -z, 1.0, 1.0)).total)
+
+
+@pytest.mark.parametrize("sign", [1, -1])
+def test_flexible_constraint_binds_when_both_large_tails_round_to_one(sign):
+    # At unit retention, select the category whose probability rounds to one.
+    z = -9.0 * sign
+    gap = 0.5 * sign
+    a, b = (1.0, 0.0) if sign > 0 else (0.0, 1.0)
+    x = e.position((z,), gap, a, b, "flexible")
+    y = e.position((z,), gap, a, b)
+    assert e.tails((-9.0,)).high == e.tails((-8.5,)).high == 1.0
+    expected = e.station(y).status
+    assert 8.0e-18 < expected < 9.0e-18
+    assert e.station(x).status == pytest.approx(expected, rel=1.0e-12, abs=0.0)
+    assert e.station(e.position((z,), -gap, a, b, "flexible")).status == 0.0
 
 
 def test_false_minimum_and_both_orders_of_retention():
@@ -168,6 +190,30 @@ def test_archive_and_integrated_replay():
     n, k, point, total, minimum = direct.replay(order=128)
     assert (n, k) == (34560, 270)
     assert point < 1.0e-9 and total < 1.0e-9 and minimum < 1.0e-8
+
+
+def test_whole_survey_curvature_and_cost_at_nearby_shifts():
+    # Analytic lower bounds in the exploratory uniqueness argument.
+    k = known.density(1)
+    for key, indices in known.DESIGNS.items():
+        n = len(range(96)[indices])
+        data = known.fields()
+        for layout, t in data:
+            for law in ("sparse", "missed", "some", "outer", "hidden"):
+                sites = tuple(e.survey(data[layout, t], data[layout, 1 - t], key, law))
+                mass = fsum(x.saved * x.truth.high for x in sites)
+                if law == "hidden":
+                    assert mass / n > 0.422 and mass - 2 * k * (n - mass) > 0
+                else:
+                    assert mass / n > 0.2002 and mass - k * (n - mass) > 0
+    # The more separated threshold cannot upset the far-tail argument.
+    c = log(4) / 0.4
+    assert 2 * normal(-c) * c**2 < 0.007
+    result = direct.rare_bounds(data, e.HERE, depth=96, precision=144)
+    for layout, cost in [(72437, 2.93552140e-66), (191411, 9.43273036e-83), (333667, 4.29035402e-81)]:
+        a, b = result[layout]
+        assert float(a) == pytest.approx(cost, rel=1e-8, abs=0)
+        assert a < b and float(b / a - 1) < 2e-10
 
 
 def test_missing_and_tiny_costs_stay_distinct(tmp_path):

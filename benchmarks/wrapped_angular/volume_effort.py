@@ -111,11 +111,15 @@ def project(high, low, r, q):
     rest = max(0.0, fsum((1.0, -high, -low)))
     if high > r:
         # At the vertex, any allocation of the other mass is optimal.
-        share = low / (low + rest) if low + rest else 0.0
-        return r, q * share, q * (1 - share)
+        mass = low + rest
+        if not mass:
+            return r, 0.0, q
+        return r, q * (low / mass), q * (rest / mass)
     if low > q:
-        share = high / (high + rest) if high + rest else 0.0
-        return r * share, q, r * (1 - share)
+        mass = high + rest
+        if not mass:
+            return 0.0, q, r
+        return r * (high / mass), q, r * (rest / mass)
     return high, low, rest
 
 
@@ -134,6 +138,17 @@ def bernoulli(p, other, r, q):
     return deviance(p, r) + deviance(other, q)
 
 
+def excess(probability, other, rate, cap, opposite):
+    """Positive iff the saved category exceeds its rival cap.
+
+    Form the difference using the smaller tail when the rival probability
+    exceeds one half. A saved probability rounded to one may still bind.
+    """
+    if cap > 0.5:
+        return opposite - (other + (1 - rate) * probability)
+    return rate * probability - cap
+
+
 def categorical(x, rival):
     """Return status loss and derivative w.r.t. the standardized rival shift."""
     s, p, _ = x.truth
@@ -142,10 +157,10 @@ def categorical(x, rival):
     if x.law == "marks":
         return 0.0, 0.0
     if x.law == "flexible":
-        if a * s > r:
+        if excess(s, p, a, r, q) > 0:
             other = (1 - a) * s + p
             return bernoulli(a * s, other, r, q), g * (other / q - a * s / r)
-        if b * p > q:
+        if excess(p, s, b, q, r) > 0:
             other = (1 - b) * p + s
             return bernoulli(b * p, other, q, r), g * (b * p / q - other / r)
         return 0.0, 0.0
@@ -153,12 +168,13 @@ def categorical(x, rival):
     other = (1 - a) * r + (1 - b) * q
     loss = fsum(
         (
-            a * s * (log(s) - log(r)),
-            b * p * (log(p) - log(q)),
-            empty * (log(empty) - log(other)) if empty else 0.0,
+            a * deviance(s, r),
+            b * deviance(p, q),
+            deviance(empty, other) if empty else 0.0,
         )
     )
-    gradient = g * fsum((-a * s / r, b * p / q, (a - b) * empty / other if empty else 0.0))
+    diff = p - q if r > 0.5 else r - s
+    gradient = g * fsum((a * (diff / r), b * (diff / q), (a - b) ** 2 * (diff / other) if empty else 0.0))
     return loss, gradient
 
 
@@ -361,9 +377,9 @@ def cap_rows(data, estimates):
             for x in sites:
                 u = tails((x.z[0] + (x.gap - h),))
                 status = station(x, h).status
-                if x.saved * x.truth.high > u.high:
+                if excess(x.truth.high, x.truth.low, x.saved, u.high, u.low) > 0:
                     high.append(status)
-                elif x.limits * x.truth.low > u.low:
+                elif excess(x.truth.low, x.truth.high, x.limits, u.low, u.high) > 0:
                     low.append(status)
                 else:
                     v.check(status == 0.0, "Inactive cap")
