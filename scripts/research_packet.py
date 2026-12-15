@@ -47,6 +47,7 @@ METHOD_NOTES = frozenset(
         "docs/methods/footprint-limits.md",
         "docs/methods/joint-reports.md",
         "docs/methods/paired-isopachs.md",
+        "docs/methods/polar-area.md",
         "docs/methods/report-extension.md",
         "docs/methods/report-refitting.md",
         "docs/methods/report-selection.md",
@@ -60,6 +61,7 @@ METHODS = METHOD_NOTES | {
     "benchmarks/contour_error.py",
     "benchmarks/paired_check.py",
     "benchmarks/paired_isopachs.py",
+    "benchmarks/polar_area.py",
     "benchmarks/report_extension.py",
     "benchmarks/report_moments.py",
     "benchmarks/report_refitting.py",
@@ -78,6 +80,7 @@ METHODS = METHOD_NOTES | {
     "comparisons/wrapped-angular-covariance/calibration/instrument/units.csv",
 }
 # A small text handover must not grow into a source or results archive.
+MAX_PATHS = 144
 MAX_MEMBER = 512 * 1024
 MAX_PACKET = 2 * 1024**2
 AGENDA = "docs/research/README.md"
@@ -108,7 +111,7 @@ def git(root, *args):
 
 def selection(raw):
     names = raw.decode("ascii").splitlines()
-    checked(1 <= len(names) <= 128, "Unexpected selection length")
+    checked(1 <= len(names) <= MAX_PATHS, "Unexpected selection length")
     checked(len(set(n.lower() for n in names)) == len(names), "Duplicate selection")
     for name in names:
         checked(
@@ -226,6 +229,7 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "  python -IS benchmarks/contour_error.py\n"
             "  python -IS benchmarks/contour_check.py\n"
             "  python -IS benchmarks/paired_isopachs.py\n"
+            "  python -IS benchmarks/polar_area.py\n"
             "  python -IS benchmarks/paired_check.py --quick\n"
             "  python -IS benchmarks/report_moments.py\n"
             "  python -IS benchmarks/report_selection.py\n"

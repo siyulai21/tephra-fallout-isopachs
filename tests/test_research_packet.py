@@ -186,9 +186,21 @@ def test_agenda_and_manifest_disagreement_fails_closed(repo):
     ],
 )
 def test_disallow_expansion_and_surprise_content(unsafe):
-    data = (packet.ROOT / packet.LIST).read_bytes()
-    with pytest.raises(ValueError):
-        packet.selection(data + unsafe.encode() + b"\n")
+    # A full release list can make every bad path fail the length test first.
+    data = "\n".join(sorted(packet.REQUIRED)) + "\n"
+    message = "Duplicate selection" if unsafe == "AGENTS.md" else "Unexpected handover path"
+    with pytest.raises(ValueError, match=message):
+        packet.selection((data + unsafe + "\n").encode())
+
+
+def test_selection_path_budget_is_independent_of_the_field_list():
+    names = sorted(packet.REQUIRED)
+    names.extend(f"docs/research/note-{i}.md" for i in range(packet.MAX_PATHS - len(names)))
+    body = ("\n".join(names) + "\n").encode()
+    assert packet.selection(body) == names
+    with pytest.raises(ValueError, match="selection length"):
+        packet.selection(body + b"docs/research/extra.md\n")
+    assert packet.MAX_MEMBER == 512 * 1024 and packet.MAX_PACKET == 2 * 1024**2
 
 
 def test_methods_only_checks_invented_inputs(repo, tmp_path):
@@ -215,6 +227,7 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
         ("contour_check", "All independent mixture checks passed"),
         ("paired_isopachs", "(1/6, 1/2)"),
         ("paired_check", "Independent corner checks passed"),
+        ("polar_area", "Absolute within 1 square unit. Relative exceeds 5%."),
         ("report_moments", "7/64"),
         ("report_selection", "match through 7 sites"),
         ("report_refitting", "paired -2 18 2 False"),
