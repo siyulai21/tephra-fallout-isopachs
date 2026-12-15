@@ -220,11 +220,18 @@ def test_an_exact_but_not_separable_five_percent_cross_grid_gap():
     assert waves[::2] == coarse
     rows = [[Q(k, 2) * v for v in waves] for k in [0, 1, 2, 1, 0]]
     sub = [row[::2] for row in rows[::2]]
+    with localcontext() as ctx:
+        ctx.prec = 95
+        ref = Q(32 * (1 - Decimal(2).ln()))
     for bits in [30, 100]:
         f = p.area_over_pi([0, 2, 4, 6, 8], rows, Q(1, 2), bits=bits)
         c = p.area_over_pi([0, 4, 8], sub, Q(1, 2), bits=bits)
+        assert f.lower < ref < f.upper
+        assert c.lower < Q(19, 20) * ref < c.upper
         assert f.lower * 19 < c.upper * 20 and c.lower * 20 < f.upper * 19
         assert p.relative_gap(f, c) == "unresolved"
+        if bits == 100:
+            assert p.relative_gap(f, c, 0.05) == "within"
         assert p.relative_gap(f, c, Q(49, 1000)) == "exceeds"
         assert p.relative_gap(f, c, Q(51, 1000)) == "within"
 
