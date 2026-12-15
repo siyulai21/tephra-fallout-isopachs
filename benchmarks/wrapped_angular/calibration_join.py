@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from .calibration_checkpoint import check_engine, inspect, progress, require_restored, show
+from .calibration_checkpoint import check_engine, inspect, progress, regular, require_restored, show
 from .calibration_design import MODES
 from .calibration_inputs import read
 from .calibration_receipts import require
@@ -15,7 +15,7 @@ from .calibration_runs import STUDY, digest
 
 def install(source, destination, fingerprint):
     """Publish an independent copy atomically, accepting only a byte-identical existing file."""
-    if not destination.exists():
+    if not regular(destination):
         with NamedTemporaryFile(dir=destination.parent) as temp:
             temp.write(source.read_bytes())
             temp.flush()
@@ -24,7 +24,7 @@ def install(source, destination, fingerprint):
                 os.link(temp.name, destination)
             except FileExistsError:
                 pass
-    require(digest(destination) == fingerprint, f"Conflicting checkpoint at {destination}")
+    require(regular(destination) and digest(destination) == fingerprint, f"Conflicting checkpoint at {destination}")
 
 
 def inventory(sources):
@@ -37,12 +37,19 @@ def inventory(sources):
     runtime = None
     entries = {}
     for root in sources:
-        require(root.is_dir(), f"Missing input folder {root}")
+        require(root.is_dir() and not root.is_symlink(), f"Missing or linked input folder {root}")
         for mode in MODES:
             folder = root / mode
+            require(not folder.is_symlink(), "Linked worker directory")
             if not folder.exists():
                 continue
             engine = folder / "engine.json"
+            if not regular(engine):
+                # A stop can fall between creating the mode directory and
+                # installing its engine. No task may outlive its registration.
+                require(not any(p.suffix in (".npz", ".json") for p in folder.iterdir()),
+                        "Missing engine registration")
+                continue
             raw = engine.read_bytes()
             current = check_engine(raw, mode)
             require(runtime is None or current == runtime, "Mixed prospective runtimes")
@@ -69,6 +76,7 @@ def inventory(sources):
 
 def join(sources, output):
     """Ignore arrays without a completed receipt. Never alter a worker's inputs."""
+    require(not output.is_symlink(), "Linked output directory")
     root = output.resolve()
     for source in sources:
         path = source.resolve()

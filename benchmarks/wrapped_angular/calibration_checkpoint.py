@@ -5,6 +5,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+import stat
 from zipfile import ZipFile
 
 import numpy as np
@@ -32,13 +33,23 @@ def check_engine(raw, mode, *, historical=False):
     return meta
 
 
+def regular(path):
+    """A dangling link is occupied. Refuse links, devices and directories before reading."""
+    try:
+        kind = path.lstat().st_mode
+    except FileNotFoundError:
+        return False
+    require(stat.S_ISREG(kind), f"Expected a regular file at {path}")
+    return True
+
+
 def inspect(folder, mode, name, data, xy, signature):
     """The receipt is the completion marker. A lone array may be in flight or interrupted."""
     receipt, archive = (folder / f"{name}.{suffix}" for suffix in ("json", "npz"))
-    if not receipt.exists():
-        return "partial" if archive.exists() else "pending"
+    if not regular(receipt):
+        return "partial" if regular(archive) else "pending"
     report = json.loads(receipt.read_text())
-    require(archive.exists() and digest(archive) == report["archive_sha256"], f"Damaged arrays at {archive}")
+    require(regular(archive) and digest(archive) == report["archive_sha256"], f"Damaged arrays at {archive}")
     with np.load(archive, allow_pickle=False) as arrays:
         check_receipt(report, arrays, data, LATITUDE, mode, signature, xy)
         check_forecasts(arrays["log_cm"])
@@ -61,7 +72,10 @@ def require_restored(root):
 
 def progress(root, release=False):
     require_restored(root)
-    trials, xy, _ = read((root if release else STUDY / "synthetic") / "inputs.npz")
+    require(not root.is_symlink(), "Expected a separate study folder")
+    source = (root if release else STUDY / "synthetic") / "inputs.npz"
+    require(regular(source), "Missing trial inputs")
+    trials, xy, _ = read(source)
     expected = {name: arm for name, _, _, arm, _ in trials}
     runtime = None
     groups = {(mode, arm): Counter() for mode in MODES for arm in ARMS}
@@ -69,13 +83,15 @@ def progress(root, release=False):
         folder = root / mode
         if release:
             package = root / f"{mode}.zip"
+            require(regular(package), "Missing model bundle")
             with ZipFile(package) as bundle:
                 engine = bundle.read("engine.json")
         else:
+            require(not folder.is_symlink(), "Expected a separate mode directory")
             names = {p.stem for p in folder.glob("*") if p.suffix in (".npz", ".json") and p.name != "engine.json"}
             require(names <= set(expected), f"Extra fit outputs in {folder}")
             path = folder / "engine.json"
-            if not path.exists():
+            if not regular(path):
                 require(not names, f"Missing engine record at {path}")
                 for arm in expected.values():
                     groups[mode, arm]["pending"] += 1
@@ -127,9 +143,9 @@ def pending_choice(root, groups):
                 for mode in MODES:
                     folder = root / mode
                     array, receipt = (folder / f"{name}.{ext}" for ext in ("npz", "json"))
-                    if receipt.exists():
+                    if regular(receipt):
                         states[mode, arm]["done"] += 1
-                    elif array.exists():
+                    elif regular(array):
                         states[mode, arm]["partial"] += 1
                     else:
                         states[mode, arm]["pending"] += 1

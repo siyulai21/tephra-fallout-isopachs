@@ -12,6 +12,7 @@ from .calibration_inputs import freeze, read
 from .calibration_metrics import COMPARISONS, deltas, score
 from .calibration_receipts import bundle, replay
 from .calibration_runs import STUDY
+from .calibration_storage import release_files
 
 # Keep the prespecified comparisons, report the other contour levels too, and
 # label the alternative volume point estimate as an exploratory diagnostic.
@@ -83,16 +84,22 @@ def summaries(table, paired=False):
 def tables(release, source=None):
     if source is None:
         require_complete(release, release=True)
-    else:
-        require_complete(source)
-    if source is not None:
-        release.mkdir(parents=True, exist_ok=True)
-        if not (release / "inputs.npz").exists():
-            freeze(release / "inputs.npz")
+        return _tables(release, source)
+    require_complete(source)
+    names = {"inputs.npz", *(f"{m}.zip" for m in MODES), "trials.csv", "pairs.csv", "summary.csv", "contrasts.csv"}
+    with release_files(release, names, optional={"inputs.npz"}) as stage:
+        return _tables(stage, source)
+
+
+def _tables(release, source):
+    if source is not None and not (release / "inputs.npz").exists():
+        freeze(release / "inputs.npz")
     trials, xy, weights = read(release / "inputs.npz")
     if source is not None:
         for mode in MODES:
             bundle(source / mode, [t[0] for t in trials], release / f"{mode}.zip")
+        # Protect the scoring boundary even if a source changes during copying.
+        require_complete(release, release=True)
     table = pd.DataFrame([r for mode in MODES for r in trial_results(release, trials, mode, xy, weights)])
     paired = pd.DataFrame(pair_scores(table))
     outputs = dict(
@@ -112,12 +119,14 @@ def main():
     from .calibration_private_cli import private_call
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--release", type=Path, default=STUDY / "synthetic")
+    parser.add_argument("--release", type=Path, help="Required for writing. Verification defaults to the study.")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--bundle", type=Path, help="Directory of completed synthetic trials")
     action.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    private_call(parser, tables, args.release, args.bundle)
+    if args.bundle is not None and args.release is None:
+        parser.error("--bundle requires an explicit --release in a fresh location")
+    private_call(parser, tables, args.release or STUDY / "synthetic", args.bundle)
 
 
 if __name__ == "__main__":

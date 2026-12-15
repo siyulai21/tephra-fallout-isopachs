@@ -6,7 +6,7 @@ from pathlib import Path
 from .calibration_checkpoint import require_restored
 from .calibration_design import ARMS, LATITUDE, MODES, cases, probes, verify_design
 from .calibration_inputs import read
-from .calibration_runs import run_once, setup_run
+from .calibration_storage import run_once, setup_run
 from .calibration_snapshots import CANDIDATE, check_loaded
 
 
@@ -28,6 +28,8 @@ def assignments(trials, arms=ARMS, surveys=None):
 
 def experiment(output, modes=MODES, arms=ARMS, frozen=None, surveys=None):
     require_restored(output)
+    if not modes or not set(modes) <= set(MODES) or len(set(modes)) != len(modes):
+        raise ValueError("Choose distinct registered models")
     check_loaded(CANDIDATE)
     if frozen is None:
         verify_design()
@@ -53,8 +55,8 @@ def main():
     parser.add_argument("--surveys", nargs="+", help="Only these registered survey names, within the selected arms")
     parser.add_argument("--inputs", type=Path, help="Use the exact archived trial arrays")
     args = parser.parse_args()
-    private_call(parser, require_restored, args.output)
-    experiment(args.output, args.modes, args.arms, args.inputs, args.surveys)
+    private_call(parser, experiment, args.output, args.modes, args.arms, args.inputs, args.surveys)
+    print("Selected trial tasks finished. Verify the worker folder with calibration_checkpoint.")
 
 
 if __name__ == "__main__":
