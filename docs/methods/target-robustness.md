@@ -57,6 +57,8 @@ Now imagine two overlapping samples. In a second artificial example both held de
 
 The original product is 16 in each sample. Replacing x with depth 1 can divide the first product by 64 and the second by at most 4. Replacing y has the opposite effect. Each sample can turn with one unrestricted edit, yet **two** are necessary to turn both with one set of edits. No change in the direction of the forecasts is needed for this discrepancy.
 
+If a shared station favours opposite corrections, use [the extension for opposing changes](target-tradeoffs.md). It handles replacements, including exact squared depths between forecasts, with separate tests for two strict wins or a tie or better in both samples.
+
 For two samples `shared_change` takes a budget, two dictionaries mapping site IDs to `Pair(earlier, later, target)` and an optional factor. A shared code must identify the same physical observation and depth. The optimization counts changes to the union once, including a site present in just one sample. Separate replays on the intersection alone answer a different question.
 
 1. Compute one gain per site in each sample, using one when absent. For replacements the direction must agree wherever both comparisons depend on that target. The same endpoint then works for both. With no cap, take a depth below both pairs or above both as appropriate. Opposite directions raise an error. The two separate optima might be incompatible.

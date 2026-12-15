@@ -156,9 +156,12 @@ For a new test, ask how one of those conclusions changes if the fitted signs are
 
 ~~~bash
 python -IS benchmarks/target_robustness.py
+python -IS benchmarks/target_tradeoffs.py
 ~~~
 
 With the two artificial depths, one common multiplier can tie the forecasts. Separate multipliers within a factor of two give products from 1/4 to 4, with values below one favouring the later forecast. In the second example a single site suffices for each sample considered separately. The same intervention must change both sites to work in both samples. See [the derivation and input rules](../methods/target-robustness.md).
+
+The second program tests [opposing corrections](../methods/target-tradeoffs.md). At one station, switching from forecast 1 to 2 in one test and from 2 to 1 in the other gives exactly one shared tie, at √2. Check the squared multiplier 2 and the 948 exhaustive decisions. To extend this example, constrain two stations to the same conversion factor. Does the independent replacement count still have an interpretation?
 
 A short extension is to construct a case in which one site belongs to just one sample and deleting another site helps only one forecast. Check all subsets by hand. Decide whether one common bound, one common scale or one shared site list is defensible. Only a full checkout includes the paired bed predictions for a field comparison.
 

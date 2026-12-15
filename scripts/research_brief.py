@@ -325,6 +325,13 @@ _ASH = "data/audits/aniakchak-1931/ash/"
 _FOLDS = "comparisons/wrapped-angular-covariance/fold-independence/"
 EXAMPLES = (
     ("Synthetic", "helens", "Can the same depth changes turn two rankings?", "target_robustness.py", ()),
+    (
+        "Synthetic",
+        "prediction",
+        "Can one station satisfy two opposing corrections?",
+        "target_tradeoffs.py",
+        ("benchmarks/target_robustness.py",),
+    ),
     ("Synthetic", "andes", "Does a named subset answer a survey-wide question?", "report_selection.py", ()),
     (
         "Synthetic",
@@ -590,7 +597,8 @@ def main():
         print("Add --plans for registered designs. Use --find PHRASE across all topics before a new study.")
     if args.changes:
         print(
-            "Only direct local Evidence links are compared. Uncommitted, remote and indirect changes are outside this check."
+            "Only direct local Evidence links are compared. Uncommitted data edits, remote and indirect "
+            "changes are outside this check."
         )
 
 
