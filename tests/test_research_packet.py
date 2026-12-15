@@ -227,6 +227,7 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
         ("contour_check", "All independent mixture checks passed"),
         ("paired_isopachs", "(1/6, 1/2)"),
         ("paired_check", "Independent corner checks passed"),
+        ("nested_isopachs", "intersection 3/5408 IoU 3/2701"),
         ("polar_area", "Absolute within 1 square unit. Relative exceeds 5%."),
         ("report_moments", "7/64"),
         ("report_selection", "match through 7 sites"),

@@ -234,6 +234,14 @@ python -IS benchmarks/paired_check.py --quick
 
 The two three-cell overlays have identical volumes, areas and overlap scores at both measured levels. Their possible spatial errors span `(0, 1/3]` and `(1/6, 1/2)`. Check the role of a finite cap and of variation inside pixels. Without `--quick` the independent program compares all 54,236 calls.
 
+### Move the footprint while retaining every coarse knot
+
+~~~sh
+python -IS benchmarks/nested_isopachs.py
+~~~
+
+On [two nested polar grids](../methods/nested-isopachs.md), the entire area curve agrees. Check that a footprint covering a quarter of the disk can share as little as `3/2701` of the union with its counterpart. Identify which angular midpoints are new. Explain why a change in the absolute tolerance on area cannot catch this displacement. The note includes a general bound, a proof for fixed area and a case where a flat maximum changes the conclusion. The figure and plotting code are in the full checkout.
+
 ### Measure a patch missed by angular sampling
 
 ~~~sh

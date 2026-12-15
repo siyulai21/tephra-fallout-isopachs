@@ -18,6 +18,8 @@ A [controlled example](../../methods/footprint-error.md) holds volume and peak f
 
 With [two filled contour maps](../../methods/paired-isopachs.md), known volumes, a complete common area and a finite thickness ceiling, we can calculate the exact range of spatial error. Preserve both band labels at each location. Two synthetic examples have the same per-level areas and overlap scores, but one cannot agree even approximately everywhere. A coarse raster can also disguise variation inside a pixel.
 
+A [synthetic comparison on nested grids](../../methods/nested-isopachs.md) keeps every coarse knot and all thickness–area pairs. At fixed occupied fraction 1/4 the intersection can be arbitrarily small even with strict outward thinning. Run `python -IS benchmarks/nested_isopachs.py`. For a real survey seek an independent lower bound on the magnitude of the outward slope and an upper bound on angular variation before limiting how far a footprint could move. Use a common mask and retain the joint spatial labels. Check [numerical integration](numerics.md) separately.
+
 ## Next test
 
 Can the measurement procedure justify a deterministic bound at a field site?
