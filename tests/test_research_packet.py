@@ -236,6 +236,8 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
         ("target_robustness", "Fewest unrestricted edits for both masks 2"),
         ("target_tradeoffs", "Exact comparisons verified on the grid 948"),
         ("wrapped_angular/instrument_audit", "0.870226"),
+        ("wrapped_angular/volume_detection", "shifts · 54 rows"),
+        ("wrapped_angular/volume_effort", "surveys · 270 rows"),
         ("wrapped_angular/lattice_loss", "+0.011972 +0.011646 0.795813 0.804579 -0.008766"),
     ]:
         name = "benchmarks/" + script + ".py"
@@ -389,6 +391,34 @@ def test_explicit_local_check_survives_offline_and_excludes_private_material(rep
                 assert (b"authorized local handover" in z.read("START-HERE.txt")) is (revision == current)
                 if revision == current:
                     assert z.read(packet.HANDOVER) == (root / packet.HANDOVER).read_bytes()
+
+
+def test_distinguish_a_missing_survey_from_an_earlier_edition(repo):
+    root, record = repo
+    source = root / packet.LIST
+    # Even losing every entry specific to the effort study should be visible.
+    names = source.read_text().splitlines(keepends=True)
+    prior = [
+        n for n in names if "/diffuse/reporting/effort/" not in n and not n.endswith("/volume_effort.py\n")
+    ]
+    assert len(names) - len(prior) == 7
+    source.write_text("".join(prior))
+    revision = record()
+    with pytest.raises(ValueError, match="Reconcile"):
+        packet.build(root, revision, methods=True)
+    with pytest.raises(ValueError, match="Incomplete portable survey"):
+        packet.build(root, revision)
+    packet.build(root, revision, agenda_only=True)
+    # Simulate an edition whose reader did not yet offer the new study.
+    reader = root / packet.BRIEF
+    reader.write_text(reader.read_text().replace("volume_effort.py", "older_example.py"))
+    old = record()
+    for methods in (True, False):
+        body = packet.build(root, old, methods=methods)
+        assert packet.packet_index(body)[0] == old
+        with zipfile.ZipFile(io.BytesIO(body)) as z:
+            assert ("benchmarks/wrapped_angular/volume_detection.py" in z.namelist()) == (not methods)
+            assert b"volume_effort.py" not in z.read("START-HERE.txt")
 
 
 def test_previous_edition_without_separate_checkpoint_guide(repo):

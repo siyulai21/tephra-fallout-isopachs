@@ -59,7 +59,7 @@ METHOD_NOTES = frozenset(
     }
 )
 # Portable checks use no field inputs or fitted survey files. Review each path at the chosen revision.
-METHODS = METHOD_NOTES | {
+BASE_METHODS = METHOD_NOTES | {
     "benchmarks/contour_check.py",
     "benchmarks/contour_error.py",
     "benchmarks/nested_isopachs.py",
@@ -83,6 +83,32 @@ METHODS = METHOD_NOTES | {
     "comparisons/wrapped-angular-covariance/calibration/instrument/resolution.csv",
     "comparisons/wrapped-angular-covariance/calibration/instrument/units.csv",
 }
+# A portable survey replay uses only the two exposed synthetic profiles.
+# The input list already included the older known-effort experiment.
+SURVEY = frozenset(
+    {
+        "benchmarks/wrapped_angular/volume_detection.py",
+        "benchmarks/wrapped_angular/volume_effort.py",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/PLAN.md",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/README.md",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/caps.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/gains.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/gaps.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/surveys.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/fields.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/PLAN.md",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/README.md",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/common.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/coverage.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/profiled.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/rings.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/shifts.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/information/stations.csv",
+        "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/receipt.json",
+    }
+)
+METHODS = BASE_METHODS | SURVEY
+BRIEF = "scripts/research_brief.py"
 # A small text handover must not grow into a source or results archive.
 MAX_PATHS = 144
 MAX_MEMBER = 512 * 1024
@@ -197,6 +223,14 @@ def check_revision(root, revision):
     checked(git(root, "cat-file", "-t", revision) == b"commit\n", "Need a commit")
 
 
+def offers_survey(names, brief):
+    # Earlier lists included volume_detection only in the expanded
+    # selection. Detect the new pair even if every new list entry is lost.
+    return b"volume_effort.py" in brief or any(
+        p == "benchmarks/wrapped_angular/volume_effort.py" or "/diffuse/reporting/effort/" in p for p in names
+    )
+
+
 def build(root, revision, *, agenda_only=False, methods=False):
     checked(not (agenda_only and methods), "Choose one packet scope")
     check_revision(root, revision)
@@ -204,12 +238,16 @@ def build(root, revision, *, agenda_only=False, methods=False):
     if agenda_only or methods:
         agenda = agenda_files(root, revision, names)
         if methods:
-            checked(METHODS <= set(names), "Reconcile short list and portable methods")
-            names = sorted(set(agenda) | METHODS)
+            brief = content(root, BRIEF, entries(root, revision, [BRIEF])[BRIEF])
+            required = METHODS if offers_survey(names, brief) else BASE_METHODS
+            checked(required <= set(names), "Reconcile short list and portable methods")
+            names = sorted(set(agenda) | required)
         else:
             names = agenda
     listing = entries(root, revision, names)
     bodies = {k: content(root, k, listing[k]) for k in sorted(names)}
+    if not agenda_only and offers_survey(names, bodies[BRIEF]):
+        checked(SURVEY <= set(names), "Incomplete portable survey selection")
     receipt = {
         "schema": "tephra-session-v1",
         "commit": revision,
@@ -250,6 +288,12 @@ def build(root, revision, *, agenda_only=False, methods=False):
             "  python -IS benchmarks/wrapped_angular/instrument_audit.py\n"
             "  python -IS benchmarks/wrapped_angular/lattice_loss.py\n"
         )
+        if "benchmarks/wrapped_angular/volume_effort.py" in listing:
+            scope += (
+                "  python -IS benchmarks/wrapped_angular/volume_detection.py\n"
+                "  python -IS benchmarks/wrapped_angular/volume_effort.py --controls\n"
+                "  python -IS benchmarks/wrapped_angular/volume_effort.py\n"
+            )
     recovery = "Check a separate authorized copy with python -IS scripts/research_designs.py --topic NAME --verify FOLDER\n"
     role = (
         "Assigned independent reading? Start with docs/research/REVIEW.md and the permitted inputs.\n"
@@ -379,6 +423,8 @@ def packet_index(body):
         )
         names = set(selection(saved.read(LIST)))
         included = set(actual)
+        if scope != "agenda" and offers_survey(names, saved.read(BRIEF)):
+            checked(SURVEY <= included, "Incomplete portable survey selection for this scope")
         if scope == "expanded":
             checked(included == names, "Expanded scope must contain the complete list")
         else:
