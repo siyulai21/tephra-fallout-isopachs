@@ -265,19 +265,28 @@ def plate_links(sites):
     return rows
 
 
-def outputs():
+def outputs(*, plates=True):
     sites = stations()
-    return {"sample-links.csv": table(sample_links(sites)),
-            "place-links.csv": table(place_links(sites)),
-            "zero-check.csv": table(zero_check(sites)),
-            "plate-links.csv": table(plate_links(sites))}
+    files = {
+        "sample-links.csv": table(sample_links(sites)),
+        "place-links.csv": table(place_links(sites)),
+        "zero-check.csv": table(zero_check(sites)),
+    }
+    if plates:
+        files["plate-links.csv"] = table(plate_links(sites))
+    return files
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--durant", type=Path, help="Check page 4 paths against the archived article")
     parser.add_argument("--washington", type=Path, help="Check the GNIS rows against the state ZIP")
-    parser.add_argument("--output", type=Path, help="Write diagnostic tables to a new folder")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--output", type=Path, help="Write all diagnostic tables to a new folder")
+    scope.add_argument(
+        "--tables-only", action="store_true",
+        help="Check the sample, place and zero tables with standard Python. Skip the plate images.",
+    )
     args = parser.parse_args()
     if args.durant:
         require(vector_table(args.durant) == checked(AUDIT / "vectors.csv", VECTORS),
@@ -285,7 +294,7 @@ def main():
     if args.washington:
         require(place_table(args.washington) == checked(AUDIT / "places.csv", PLACES),
                 "Check named places")
-    files = outputs()
+    files = outputs(plates=not args.tables_only)
     if args.output:
         args.output.mkdir(parents=True)
     for name, raw in files.items():
@@ -293,6 +302,8 @@ def main():
             (args.output / name).write_bytes(raw)
         else:
             require((AUDIT / name).read_bytes() == raw, f"Mismatch in {name}")
+    if args.tables_only:
+        print("Verified three Davis tables. Plate marks and registration were not checked.")
 
 
 if __name__ == "__main__":

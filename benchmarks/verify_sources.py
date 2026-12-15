@@ -44,6 +44,7 @@ CHECKS = (
     Check("fuji_airfall --verify", ("fuji-1707",)),
     Check("helens_airfall --verify", ("mount-st-helens-1980",)),
     Check("helens_reinspection --verify", ("mount-st-helens-1980",)),
+    Check("helens_davis", ("mount-st-helens-1980",)),
     Check("helens_loading --verify", ("mount-st-helens-1980",)),
     Check("helens_montana --verify", ("mount-st-helens-1980",)),
     Check("helens_wood --verify", ("mount-st-helens-1980",)),
