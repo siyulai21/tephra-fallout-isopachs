@@ -460,6 +460,9 @@ def available(root: Path, name: str) -> bool:
         return False
 
 
+_MISSING_GUIDE = "Guide links point to docs/research/SHORT.md, which is absent from this copy."
+
+
 def choices(root: Path, topics: list[Topic]) -> list[str]:
     """Suggest entry points using local presence, without reading or running examples."""
     notes = [
@@ -488,7 +491,7 @@ def choices(root: Path, topics: list[Topic]) -> list[str]:
     if available(root, _SHORT):
         notes.append(f"With the agenda alone, try the three-site calculation in {guide_link(_THREE)}.")
     else:
-        notes.append("Guide links point to docs/research/SHORT.md, which is absent from this copy.")
+        notes.append(_MISSING_GUIDE)
     if available(root, "docs/research/field-candidates.json"):
         notes.append(
             "The field roster lists intended inputs. Verifying them needs the field reader and case files."
@@ -553,7 +556,9 @@ def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path
         examples += 1
     print(f"Matched {hits}/{len(topics)} handovers and {len(matches)}/{len(plans)} registered designs.")
     if examples:
-        print(f"Found {examples} in the short guide. Use --available to check for local files.")
+        print(f"Found {examples} in the example index. Use --available to check for local files.")
+        if not available(root, _SHORT):
+            print(_MISSING_GUIDE)
     print("Search aliases and open reviews too. Matches and missing entries do not establish status.")
 
 

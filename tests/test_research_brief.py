@@ -418,6 +418,10 @@ def test_short_question_search_does_not_require_or_read_example_files(tmp_path):
     script.write_text("raise RuntimeError('never index private words')\n")
     assert "report_selection" in run("--available")
     assert "report_selection" not in run("--partial", "--find", "private words")
+    (root / "docs/research/SHORT.md").rename(root / "omitted.md")
+    result = run("--partial", "--find", "named subset")
+    assert "Found 1 in the example index" in result
+    assert "SHORT.md, which is absent" in result and "SHORT.md, which is absent" in run("--available")
     assert not (root / "results").exists()
 
 
