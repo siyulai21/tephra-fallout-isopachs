@@ -466,3 +466,32 @@ def test_inline_title_does_not_remove_an_evidence_check(tmp_path):
     with pytest.raises(ValueError, match="missing evidence"):
         agenda(tmp_path)
     assert agenda(tmp_path, partial=True)[0].missing == ("lost",)
+
+
+@pytest.mark.parametrize("topic_name", ["helens", "exposure"])
+def test_both_davis_handovers_route_changes_beyond_the_readme(topic_name):
+    topic = next(t for t in agenda() if t.name == topic_name)
+    for name in ("MSH-JD1", "MSH-JD21"):
+        assert matcher(name)(topic.text)
+    for path in (
+        "data/audits/mount-st-helens-1980/reinspection/davis/sample-links.csv",
+        "data/audits/mount-st-helens-1980/reinspection/davis/plate-links.csv",
+        "data/sources/mount-st-helens-1980/MSH80_location-thickness.txt",
+        "comparisons/wrapped-angular-covariance/partial-exposure/exchange/effects.csv",
+        "benchmarks/helens_davis.py",
+    ):
+        assert "Recheck" in history_note(topic, (path,))
+    assert "Recheck" not in history_note(topic, ("benchmarks/helens_davis_old.py",))
+
+
+def test_station_windows_belong_to_the_survey_evidence():
+    topic = next(t for t in agenda() if t.name == "andes")
+    source = "comparisons/wrapped-angular-covariance/calibration/calbuco-2015/"
+    for item in ("ledger/stations.csv", "qualifiers/pair/PLAN.md", "qualifiers/README.md"):
+        assert "Recheck" in history_note(topic, (source + item,))
+
+
+def test_ash_contact_evidence_is_separate_from_the_bearing_calculation():
+    topic = next(t for t in agenda() if t.name == "alaska")
+    assert "Recheck" in history_note(topic, ("data/audits/aniakchak-1931/ash/evidence/contacts.csv",))
+    assert "aniakchak_1931_ash_sources.py" in topic.text.partition("## Recovery")[2]

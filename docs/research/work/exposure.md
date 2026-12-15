@@ -1,6 +1,6 @@
 # How much can an incomplete section tell us about the whole fall?
 
-Reviewed 2026-12-15 UTC at `e76de0a35578ca1c06566297b455bfe9c2346600`.
+Reviewed 2026-12-15 UTC at `1e0506663a75a5dbf99e20ca11a9e3d68c47f699`.
 
 > An artificial sensor ceiling has a known reporting law. An incomplete bed can have several. If comparable paired measurements are unavailable, bound the missing fraction under explicit preservation assumptions.
 
@@ -13,6 +13,8 @@ Treating a reported minimum as a fixed threshold raised median-map volumes by 16
 At 37 complete Pollena sections, revealing the main sequence favoured a complementary fraction model over treating the visible depth as a threshold in all 12 comparisons. With the late ash revealed and 86 minima in training, all six comparisons favoured the threshold by section but the fraction model by spatial group. Eight Saviano profiles contribute one group. Hiding a known component cannot establish why another section is incomplete.
 
 The [four training populations](../../../comparisons/wrapped-angular-covariance/partial-exposure/exchange/README.md) confirm a reversal on adding JD21 with or without JD1. Only the fits with JD21 favour threshold over point on log score. When adding JD1 after JD21, both log scores worsen. [Historical maps and sample IDs](../../../data/audits/mount-st-helens-1980/reinspection/davis/README.md) support some ash at both stations. They cannot validate the reported depths or explain the zeros in a later compilation. Preserve the positive reports and avoid inferring a detection threshold from predictive performance.
+
+For `MSH-JD1` and `MSH-JD21`, check the [Davis tables](../../../data/audits/mount-st-helens-1980/reinspection/davis/), [archived inputs and plates](../../../data/sources/mount-st-helens-1980/), [Davis replay](../../../benchmarks/helens_davis.py), [plate reader](../../../benchmarks/helens_wood.py) and [exchange records](../../../comparisons/wrapped-angular-covariance/partial-exposure/exchange/) together. Keep the training intervention separate from rescoring a held target under the same predictions.
 
 [Artificial instrument saturation](../../../comparisons/wrapped-angular-covariance/calibration/instrument/README.md) fixed a noisy reading limit at 100 cm. The follow-up was designed after inspecting the original synthetic comparison. Fitting the limit as an event improved volume in all twelve pairs against an exact point, yet 1 cm overlap fell in nine on the original two grids. [New grids](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/README.md) confirmed the average loss at 1 cm in all sixteen shifts. Seven cases took both signs between pairs of shifts. Pooling [across four levels](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/LOSS.md) reversed the gain in equally averaged overlap. These results depend on the stated censoring rule and error measure. A [spatial test](../../../comparisons/wrapped-angular-covariance/calibration/instrument/lattice/DISTANCE.md) preserved the 32 cm improvement in mean classification cost for every shared nondecreasing function of station distance between one and two times the base cost. A separate result for a single deposit need not follow the mean.
 
@@ -29,3 +31,5 @@ A total derived from the partial reading cannot calibrate its missing share. Req
 ## Recovery
 
 Run `python -IS benchmarks/wrapped_angular/partial_archive.py`, then `python -S -m benchmarks.wrapped_angular.partial_report`. Expect 116 verified fits, 29 baseline comparisons, 2,653 baseline predictions and eleven tables. These checks need no fitted-model installation. To recover an original calculation, use the [separate engine, study and input revisions](../../../comparisons/wrapped-angular-covariance/partial-exposure/RECOVERY.md). Keep the 328-site Chaitén edition distinct from the later coastal tests. Run `python -S -m benchmarks.wrapped_angular.partial_exchange_report` to check all 16 station fits and eight original controls.
+
+For the trace sites use `python -m benchmarks.helens_davis` and `python -m pytest -q tests/test_helens_davis.py`. See [the field handover](helens.md#recovery) for a limited three-table replay with standard Python.

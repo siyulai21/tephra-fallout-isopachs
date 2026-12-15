@@ -54,3 +54,14 @@ def test_catalogue_status_includes_warnings_without_hiding_checked_cases():
         assert row["slug"] == record["slug"]
         assert ("source audit pending" in row["warnings"]) == ("audit" not in record)
         assert 0 <= row["beyond_farthest"] <= row["outside_hull"] + 1e-9
+
+
+def test_davis_check_runs_with_the_full_case_and_respects_case_selection():
+    records = datasets()
+    case = "mount-st-helens-1980"
+    for selected in (None, [case], [case, "hudson-1991"]):
+        checks = [c for c in plan(records, selected) if c.command.split()[0] == "helens_davis"]
+        assert len(checks) == 1
+        assert checks[0].command == "helens_davis"  # Full plate check, no optional originals or writes.
+        assert checks[0].cases == (case,)
+    assert all(c.command != "helens_davis" for c in plan(records, ["hudson-1991"]))

@@ -41,6 +41,7 @@ python -m benchmarks.chichon_airfall --verify
 python -m benchmarks.fuji_airfall --verify
 python -m benchmarks.helens_airfall --verify
 python -m benchmarks.helens_reinspection --verify --figures
+python -m benchmarks.helens_davis
 python -m benchmarks.helens_loading --verify
 python -m benchmarks.helens_montana --verify --figures
 python -m benchmarks.helens_wood --verify --figures --fit

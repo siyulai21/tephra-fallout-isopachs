@@ -1,5 +1,6 @@
 """Station identity can be much clearer than the thickness measurement process."""
 import csv
+from pathlib import Path
 
 from benchmarks import helens_davis as jd
 
@@ -59,3 +60,45 @@ def test_campaign_end_names_and_later_selection():
     assert copied["JD1"]["sheet_row"] == 89 and copied["JD21"]["sheet_row"] == 90
     assert {k for k, r in positive.items() if r["fixed"] == "0.0"} - set(copied) == {"TB33", "TB34"}
     assert sum(r["variable"] == "0.0" for r in positive.values()) == 10
+
+
+def test_three_table_replay_from_outside_checkout_without_dependencies(tmp_path):
+    import subprocess
+    import sys
+
+    command = [sys.executable, "-IS", str(Path(jd.__file__).resolve()), "--tables-only"]
+    result = subprocess.run(command, cwd=tmp_path, check=True, capture_output=True, text=True)
+    assert "Verified three Davis tables" in result.stdout
+    assert "Plate marks and registration were not checked" in result.stdout
+    output = tmp_path / "partial"
+    conflict = subprocess.run(command + ["--output", str(output)], cwd=tmp_path, capture_output=True)
+    assert conflict.returncode == 2
+    assert not output.exists()
+
+
+def test_davis_replay_catches_an_isolated_returning_change(monkeypatch):
+    import sys
+
+    import pytest
+
+    original = Path.read_bytes
+
+    def read_with_changed_ratio(path):
+        data = original(path)
+        if path == jd.AUDIT / "sample-links.csv":
+            lines = data.splitlines(keepends=True)
+            selected = [i for i, row in enumerate(lines) if row.startswith(b"DAVIS21,")]
+            assert len(selected) == 1
+            (i,) = selected
+            # Preserve the size and structure. Change one digit of the final ratio.
+            head, last = lines[i].rsplit(b",", 1)
+            assert last[:1].isdigit()
+            lines[i] = head + b"," + (b"1" if last[:1] == b"0" else b"0") + last[1:]
+            data = b"".join(lines)
+        return data
+
+    monkeypatch.setattr(Path, "read_bytes", read_with_changed_ratio)
+    for args in (["--tables-only"], []):
+        monkeypatch.setattr(sys, "argv", ["helens_davis", *args])
+        with pytest.raises(ValueError, match=r"Mismatch in sample-links\.csv"):
+            jd.main()
