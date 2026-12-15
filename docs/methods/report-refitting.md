@@ -98,7 +98,7 @@ $$
 \Delta P(L\ge W-b)=4c\big(1\{8\in J\}-1\{3\in J\}\big).
 $$
 
-Among the 70 choices of $J$, 20 have each nonzero sign and 30 give zero. For the first four sites and $b=1$, keeping the threshold **fixed at 11** instead gives $-4c,0,+4c$ at $a=2,3,4$. The order of the costs never changes. Setting $b=0$ also changes the event. Only four of the 70 high-cost groups then give different loss laws, since a nonzero product requires sites 4 and 7, one of 1 and 2 and one of 3 and 8. With these laws $4c$ is 3.15 per million. The size has no field interpretation. The examples were chosen after inspecting the predictions. To revisit a regional question preserve site identities, group membership, prediction inputs and error vectors alongside the count. Choose a defensible loss and threshold before a prospective test.
+Among the 70 choices of $J$, 20 have each nonzero sign and 30 give zero. For the first four sites and $b=1$, keeping the threshold **fixed at 11** instead gives $-4c,0,+4c$ at $a=2,3,4$. The order of the costs never changes. Setting $b=0$ also changes the event. Only four of the 70 high-cost groups then give different loss laws, since a nonzero product requires sites 4 and 7, one of 1 and 2 and one of 3 and 8. Loss at least $W$ requires all four expensive sites to be wrong. The coefficients for those four-site products give two positive and two negative contrasts at this threshold. With these laws $4c$ is 3.15 per million. The size has no field interpretation. The examples were chosen after inspecting the predictions. To revisit a regional question preserve site identities, group membership, prediction inputs and error vectors alongside the count. Choose a defensible loss and threshold before a prospective test.
 
 ## Recover the sharp range
 

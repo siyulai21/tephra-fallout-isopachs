@@ -189,19 +189,43 @@ def test_shared_normal_reports_by_conditional_sign_enumeration():
 
         return quad, reports
 
-    for n in (256, 512):
-        quad, sides = channels(0.5, n)
-        totals = {-1: [], 1: []}
-        # Integrate over U>=0. At -U the complementary event uses reversed signs.
-        for u, w in quad:
-            q = sides(u / sqrt(2))
-            for bits in product([0, 1], repeat=3):
-                sign = prod(2 * i - 1 for i in bits)
-                a = prod(q[i] for i in bits)
-                b = prod(1 - q[1 - i] for i in bits)
-                totals[sign].append(w * (a + b) / 4)
-        for sign, target in [(1, 0.2032729924), (-1, 0.1673729425)]:
-            assert abs(fsum(totals[sign]) - target) < 1e-8
+    # The targets below (P_+, P_-) came from a separate adaptive integration.
+    targets = (
+        (0, 9 / 64, 7 / 64),
+        (0.05, 0.146617230709, 0.115320633770),
+        (0.25, 0.171106000173, 0.138733631340),
+        (0.50, 0.203272992386, 0.167372942497),
+        (0.75, 0.238419037295, 0.195116903014),
+        (0.90, 0.262337811166, 0.210526221754),
+        (0.99, 0.279092834457, 0.218155085022),
+        (1, 9 / 32, 7 / 32),
+    )
+    for r, plus, minus in targets:
+        estimates = []
+        for n in (256, 512):
+            if r == 1:
+                # The residual variance vanishes. Integrate the magnitude exactly.
+                quad = list(grid(10, n))
+
+                def sides(x):
+                    return 1 - erfc(x / sqrt(2)), 1
+
+            else:
+                quad, sides = channels(r, n)
+            totals = {-1: [], 1: []}
+            # At -U the complementary event uses reversed signs.
+            for u, w in quad:
+                q = sides(u * sqrt(r))
+                for bits in product([0, 1], repeat=3):
+                    sign = prod(2 * i - 1 for i in bits)
+                    a = prod(q[i] for i in bits)
+                    b = prod(1 - q[1 - i] for i in bits)
+                    totals[sign].append(w * (a + b) / 4)
+            estimates.append([fsum(totals[i]) for i in (1, -1)])
+        for coarse, fine, target in zip(*estimates, (plus, minus), strict=True):
+            extrapolated = (16 * fine - coarse) / 15
+            assert abs(fine - target) < 1e-8
+            assert abs(extrapolated - target) < 5e-11
 
     # Off-centre reports. An analytic right derivative follows by integrating
     # z phi(z) Phi(-abs(z-1)) by parts and completing the Gaussian square.
