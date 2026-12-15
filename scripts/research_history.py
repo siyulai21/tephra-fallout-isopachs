@@ -14,13 +14,13 @@ import re
 import subprocess
 
 if __package__:
-    from .research_brief import ROOT, agenda, cited_plans, registered
+    from .research_brief import ROOT, agenda, cited_plans, git, registered
 else:
     # The standalone form also works with -IS outside the repository.
     import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from research_brief import ROOT, agenda, cited_plans, registered
+    from research_brief import ROOT, agenda, cited_plans, git, registered
 
 
 def parse_heads(raw):
@@ -37,43 +37,6 @@ def parse_heads(raw):
     if not heads:
         raise ValueError("Empty head listing")
     return heads
-
-
-def git(root, *args, data=b""):
-    env = {
-        **os.environ,
-        "GIT_GRAFT_FILE": os.devnull,
-        "GIT_ALLOW_PROTOCOL": "",
-        "GIT_OPTIONAL_LOCKS": "0",
-        "GIT_NO_LAZY_FETCH": "1",
-        "GIT_TERMINAL_PROMPT": "0",
-    }
-    for name in (
-        "GIT_DIR",
-        "GIT_WORK_TREE",
-        "GIT_COMMON_DIR",
-        "GIT_OBJECT_DIRECTORY",
-        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
-        "GIT_NAMESPACE",
-        "GIT_SHALLOW_FILE",
-    ):
-        env.pop(name, None)
-    return subprocess.run(
-        [
-            "git",
-            "--no-lazy-fetch",
-            "--no-replace-objects",
-            "--literal-pathspecs",
-            "-c",
-            "advice.graftFileDeprecated=false",
-            *args,
-        ],
-        input=data,
-        capture_output=True,
-        env=env,
-        cwd=root,
-        check=True,
-    ).stdout
 
 
 def commits(root, revisions):

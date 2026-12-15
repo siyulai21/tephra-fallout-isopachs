@@ -509,3 +509,75 @@ def test_survey_aliases_and_the_records_that_establish_station_identity():
         "comparisons/wrapped-angular-covariance/idw-control/helens-fixed/receipt.json",
     ):
         assert "Recheck" in history_note(topics["helens"], (path,))
+
+
+@pytest.mark.parametrize("partial", [False, True])
+@pytest.mark.parametrize("target", ["redirect", "folder/table.csv", "folder/../ledger/table.csv"])
+def test_evidence_redirect_cannot_hide_a_changed_path(tmp_path, partial, target):
+    path = make_example(tmp_path)
+    (tmp_path / "folder").symlink_to(tmp_path / "ledger", target_is_directory=True)
+    (tmp_path / "redirect").symlink_to(tmp_path / "ledger/table.csv")
+    path.write_text(path.read_text().replace("../../../ledger/", "../../../" + target))
+    with pytest.raises(ValueError, match="symbolic link"):
+        agenda(tmp_path, partial=partial)
+
+
+@pytest.mark.parametrize("reference", [
+    "[A][ref]\n\n[ref]: ../../../ledger/table.csv",
+    "[B][another]",
+    "[C](../../../ledger/unquoted name.csv)",
+])
+def test_extra_indirect_link_is_not_silently_ignored(tmp_path, reference):
+    path = make_example(tmp_path)
+    path.write_text(path.read_text().replace("## Evidence", "## Evidence\n\n" + reference))
+    with pytest.raises(ValueError, match="inline"):
+        agenda(tmp_path)
+
+
+def _version(root, *args):
+    return subprocess.check_output(
+        ["git", "-c", "user.name=Test", "-c", "user.email=review@example.org", *args],
+        cwd=root, text=True,
+    ).strip()
+
+
+@pytest.mark.parametrize("uncommitted", [False, True])
+def test_retargeting_a_handover_does_not_hide_a_change_to_the_old_evidence(tmp_path, uncommitted):
+    path = make_example(tmp_path)
+    (tmp_path / "ledger/other.csv").write_text("record,depth\n")
+    path.write_text(path.read_text().replace("../../../ledger/", "../../../ledger/table.csv"))
+    _version(tmp_path, "init", "-q")
+    _version(tmp_path, "add", "docs", "ledger")
+    _version(tmp_path, "commit", "-qm", "Both tables exist at review")
+    start = _version(tmp_path, "rev-parse", "HEAD")
+    (tmp_path / "ledger/table.csv").write_text("record,depth\nsite,12\n")
+    path.write_text(path.read_text().replace("b" * 40, start))
+    retargeted = path.read_text().replace("table.csv", "other.csv")
+    if not uncommitted:
+        path.write_text(retargeted)
+    _version(tmp_path, "commit", "-qam", "Change the original table")
+    path.write_text(retargeted)
+    (topic,) = agenda(tmp_path)
+    note = history_note(topic, changes(tmp_path, start), root=tmp_path)
+    assert "Recheck links omitted since review: ledger/table.csv" in note
+    assert ("omitted since HEAD" in note) == uncommitted
+    assert "Recheck changed evidence at HEAD: ledger/table.csv" in note
+    assert "unchanged" not in note
+    # Local replacements must not conceal this difference on the next read.
+    _version(tmp_path, "replace", start, "HEAD")
+    assert history_note(topic, changes(tmp_path, start), root=tmp_path) == note
+
+
+def test_missing_historical_handover_limits_the_conclusion(tmp_path):
+    path = make_example(tmp_path)
+    _version(tmp_path, "init", "-q")
+    _version(tmp_path, "add", "ledger")
+    _version(tmp_path, "commit", "-qm", "Initial evidence")
+    start = _version(tmp_path, "rev-parse", "HEAD")
+    path.write_text(path.read_text().replace("b" * 40, start))
+    _version(tmp_path, "add", "docs")
+    _version(tmp_path, "commit", "-qm", "First handover")
+    (topic,) = agenda(tmp_path)
+    note = history_note(topic, changes(tmp_path, start), root=tmp_path)
+    assert "Cannot recover review evidence list" in note and "unchanged" not in note
+    assert changes(tmp_path, _version(tmp_path, "rev-parse", "HEAD^{tree}")) is None

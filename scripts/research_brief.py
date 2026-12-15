@@ -46,10 +46,33 @@ class Topic:
     missing_steps: tuple[tuple[str, str], ...] = ()
 
 
+def link_path(path: Path, root: Path, target: str, *, committed: bool) -> Path:
+    """Keep the named path when matching a Git diff, even for files since removed."""
+    decoded = Path(unquote(target))
+    if decoded.is_absolute() or decoded.drive or "\0" in str(decoded) or "\\" in unquote(target):
+        raise ValueError(f"{path.name}: expected a relative evidence path {target}")
+    location = path.parent
+    for part in decoded.parts:
+        if part == "..":
+            if location == root:
+                raise ValueError(f"{path.name}: external evidence path {target}")
+            location = location.parent
+        else:
+            location /= part
+            if not committed and location.is_symlink():
+                raise ValueError(f"{path.name}: symbolic link in evidence path {target}")
+    if location == root:
+        raise ValueError(f"{path.name}: specify an evidence path below the project root")
+    return location
+
+
 def local_evidence(
-    section: str, path: Path, root: Path, *, partial: bool, required: bool = True
+    section: str, path: Path, root: Path, *, partial: bool, required: bool = True, committed: bool = False
 ) -> tuple[tuple[str, ...], int, tuple[str, ...]]:
     """Resolve plain Markdown evidence links without opening data, receipts or websites."""
+    if required and (re.search(r"\]\s*\[|^ {0,3}\[[^\]\n]+\]:", section, re.M)
+            or section.count("](") != sum(1 for _ in targets(section))):
+        raise ValueError(f"{path.name}: use direct inline links for evidence paths")
     links = []
     missing = []
     external = 0
@@ -60,14 +83,9 @@ def local_evidence(
             continue
         if not url.path:
             continue
-        decoded = Path(unquote(url.path))
-        if decoded.is_absolute():
-            raise ValueError(f"{path.name}: expected a relative evidence path {target}")
-        location = (path.parent / decoded).resolve()
-        if not location.is_relative_to(root):
-            raise ValueError(f"{path.name}: external evidence path {target}")
+        location = link_path(path, root, url.path, committed=committed)
         item = location.relative_to(root).as_posix()
-        if not location.exists():
+        if not committed and not location.exists():
             if not partial:
                 raise ValueError(f"{path.name}: missing evidence path {target}")
             missing.append(item)
@@ -116,8 +134,12 @@ def read_topic(path: Path, root: Path, *, partial: bool = False) -> Topic:
 
 def agenda(root: Path = ROOT, *, partial: bool = False) -> list[Topic]:
     directory = root.resolve() / "docs/research"
+    if any(p.is_symlink() for p in (directory.parent, directory, directory / "README.md", directory / "work")):
+        raise ValueError("Symbolic link in the research agenda path")
     names = TOPIC.findall((directory / "README.md").read_text(encoding="utf-8"))
     paths = {p.stem: p for p in (directory / "work").glob("*.md")}
+    if any(p.is_symlink() for p in paths.values()):
+        raise ValueError("Symbolic link in the handovers")
     if not names or len(set(names)) != len(names):
         raise ValueError("List each work handover once in agenda order")
     if set(names) != set(paths):
@@ -125,42 +147,78 @@ def agenda(root: Path = ROOT, *, partial: bool = False) -> list[Topic]:
     return [read_topic(paths[name], root.resolve(), partial=partial) for name in names]
 
 
+def git(root: Path, *args: str, data: bytes = b"") -> bytes:
+    """Use the supplied checkout and real local objects, including in a partial clone."""
+    env = {**os.environ, "GIT_ALLOW_PROTOCOL": "", "GIT_NO_LAZY_FETCH": "1",
+           "GIT_TERMINAL_PROMPT": "0", "GIT_GRAFT_FILE": os.devnull, "GIT_OPTIONAL_LOCKS": "0"}
+    for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+                 "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE", "GIT_SHALLOW_FILE"):
+        env.pop(name, None)
+    return subprocess.run(
+        ["git", "--no-lazy-fetch", "--no-replace-objects", "--literal-pathspecs",
+         "-c", "advice.graftFileDeprecated=false", *args],
+        input=data, capture_output=True, check=True, cwd=root, env=env,
+    ).stdout
+
+
 def changes(root: Path, revision: str) -> tuple[str, ...] | None:
-    """Compare two committed trees only. An export nested inside another checkout is still an export."""
-    if not (root / ".git").exists():
+    """Compare two committed trees only. An export nested in another checkout is still an export."""
+    if not (root / ".git").exists() or not re.fullmatch("[a-f0-9]{40}", revision):
         return None
     try:
-        result = subprocess.run(
-            [
-                "git",
-                "diff",
-                "--name-only",
-                "--no-renames",
-                "--no-ext-diff",
-                "--no-textconv",
-                "-z",
-                revision,
-                "HEAD",
-                "--",
-            ],
-            cwd=root,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            check=True,
-            env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"},
-        )
+        if git(root, "cat-file", "-t", revision).strip() != b"commit":
+            return None
+        raw = git(root, "diff", "--name-only", "--no-renames", "--no-ext-diff",
+                  "--no-textconv", "-z", revision, "HEAD", "--")
     except (OSError, subprocess.CalledProcessError):
         return None
-    return tuple(os.fsdecode(name) for name in result.stdout.split(b"\0") if name)
+    return tuple(os.fsdecode(name) for name in raw.split(b"\0") if name)
 
 
-def history_note(topic: Topic, paths: tuple[str, ...] | None) -> str:
+def committed_links(root: Path, topic: Topic, revision: str) -> set[str] | None:
+    """Read one committed handover at its original path, never historical evidence files."""
+    name = f"docs/research/work/{topic.name}.md"
+    try:
+        entry = git(root, "ls-tree", "-lz", revision, "--", name)
+        info, _, path = entry.partition(b"\t")
+        mode, kind, oid, size = info.split()
+        if (mode not in (b"100644", b"100755") or kind != b"blob" or path != os.fsencode(name) + b"\0"
+                or int(size) > 1_048_576):
+            return None
+        body = git(root, "cat-file", "blob", oid.decode("ascii")).decode("utf-8")
+        parts = re.split(r"^## ([^\n]+)\n", body, flags=re.M)
+        if tuple(parts[1::2]) != SECTIONS:
+            return None
+        links, _, _ = local_evidence(parts[2], root / name, root, partial=True, committed=True)
+        return set(links)
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return None
+
+
+def history_note(topic: Topic, paths: tuple[str, ...] | None, *, root: Path | None = None) -> str:
     scope = f"Local evidence links: {len(topic.evidence)}. External links unverified: {topic.external}."
     if paths is None:
         return f"{scope} History comparison unavailable at {topic.revision[:12]}. Check the recorded edition."
-    touched = [item for item in topic.evidence if any(p == item or p.startswith(item + "/") for p in paths)]
+    linked = set(topic.evidence)
+    notes = []
+    if root is not None:
+        for label, revision in (("review", topic.revision), ("HEAD", "HEAD")):
+            prior = committed_links(root, topic, revision)
+            if prior is None:
+                notes.append(f"Cannot recover {label} evidence list. Check the handover history.")
+                continue
+            dropped = sorted(prior - set(topic.evidence))
+            added = sorted(set(topic.evidence) - prior)
+            if dropped:
+                notes.append(f"Recheck links omitted since {label}: " + ", ".join(dropped))
+            if added:
+                notes.append(f"Added local links since {label}: {len(added)}.")
+            linked.update(prior)
+    touched = sorted(item for item in linked if any(p == item or p.startswith(item + "/") for p in paths))
     if touched:
-        return f"{scope} Recheck changed evidence at HEAD: " + ", ".join(touched)
+        notes.append("Recheck changed evidence at HEAD: " + ", ".join(touched))
+    if notes:
+        return " ".join((scope, *notes))
     return f"{scope} Committed local evidence paths unchanged since {topic.revision[:12]}."
 
 
@@ -512,7 +570,7 @@ def main():
         if args.changes:
             if topic.revision not in comparisons:
                 comparisons[topic.revision] = changes(ROOT, topic.revision)
-            print("   " + history_note(topic, comparisons[topic.revision]))
+            print("   " + history_note(topic, comparisons[topic.revision], root=ROOT))
         if args.plans:
             show_studies(topic, plans)
             if args.topic and not any(p.topic == topic.name for p in plans):
