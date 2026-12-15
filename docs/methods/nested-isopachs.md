@@ -10,7 +10,7 @@
 python -IS benchmarks/nested_isopachs.py
 ~~~
 
-The mathematical check needs only standard Python and no survey files. The text handover omits the illustration. With an installed checkout, use `python -m benchmarks.draw_nested_isopachs fresh.png` for the [plot](../../benchmarks/draw_nested_isopachs.py). Its radii follow the formulas below. Line widths and finite rendering resolution affect what is visible.
+The figure uses the first parameter pair in the comparison table below. The mathematical check needs only standard Python and no survey files. The text handover omits the illustration. With an installed checkout, use `python -m benchmarks.draw_nested_isopachs fresh.png` for the [plot](../../benchmarks/draw_nested_isopachs.py). Its radii follow the formulas below. Line widths and finite rendering resolution affect what is visible.
 
 ## What to measure on a real reconstruction
 
@@ -58,7 +58,7 @@ For any fixed $0<p\le1/3$, choose $c^2=3p(1+d)/(1+3d)$ as $d$ decreases to zero.
 
 ## What is sharp for any occupied fraction?
 
-At a threshold strictly between the minimum and maximum, for $0<p<1$ on the same disk, **over all finite meshes** allowing midpoint refinement,
+At a threshold strictly between the minimum and maximum, for $0<p<1$ on the same disk, **over all finite meshes** with one midpoint refinement of both coordinates,
 
 $$
 \inf L=\max(0,2p-1),\qquad \max L=1 .
@@ -77,7 +77,7 @@ $$
 \kappa(v,w)=\frac{|v|+2|w|}{|v|+|w|}.
 $$
 
-Take an even $n\ge2$, integer $q\ge2$, $v_j=(-1)^{j-1}q^{j-n}$ for $j=1,\ldots,n$, $v_{n+1}=v_1$ and $Q=q^{n-1}$. On both edges of each excursion to $v_j$ use midpoint $v_{j+1}$. Repeat each type $j<n$ exactly $A=(q+1)(Q+2)$ times and type $n$ exactly $B=(2q+1)(Q+1)$ times. Append a full sign-reversed copy. All coarse edges have equal angular width. The multiplicity times $\kappa$ is constant, so the changes sum to zero around the cycle. The program stores multiplicities instead of expanding large grids.
+Take an even $n\ge2$, integer $q\ge2$, $v_j=(-1)^{j-1}q^{j-n}$ for $j=1,\ldots,n$, $v_{n+1}=v_1$ and $Q=q^{n-1}$. On both edges of each excursion to $v_j$ use midpoint $v_{j+1}$. Repeat each type $j<n$ exactly $A=(q+1)(Q+2)$ times and type $n$ exactly $B=(2q+1)(Q+1)$ times. Append a full sign-reversed copy. All coarse edges have equal angular width. The multiplicity times $\kappa$ is constant, so the changes sum to zero around the cycle. The program stores multiplicities instead of expanding large grids. These are exact-arithmetic constructions. At $n=q=50$ some offsets are too small to survive binary64 rounding when added to the threshold.
 
 Each profile is positive on half the circle. On a single edge the signs agree only on a length fraction $|v|/[2(|v|+|w|)]$ next to the common nonzero endpoint. The fraction of matching signs is therefore
 
@@ -115,9 +115,37 @@ An interior-level proof need not hold at an extremum. Use eight equally spaced b
 * **A moving peak.** Use a radial tent through $(0,0),(2,1),(4,0)$. At $0<t<1$, wherever $a\ge t$, write $e=1-t/a$. In units of one coarse angular step each occupied arc length summed over components is $1+2e$. The common length is $3e$. With $h=1-t$ and $F=h+t\log t$, radial integration gives area fractions $(h+2F)/8$ each and $3F/8$ in common. Indeed, $a$ is uniform on $[0,1]$ under polar area because the rising and falling branches have equal absolute slope and their radii sum to four. Thus $L=3F/(2h+F)$ tends to zero as $t$ rises to 1. At $31/32$ it is approximately 0.0234999918. For a check near the maximum use $F=\sum_{j\ge2} h^j/[j(j-1)]$ with the first omitted term divided by $1-h$ as an upper remainder.
 * **A peak of positive area.** Instead take heights $(0,1,1,0)$ at radii $(0,1,2,3)$. At 1 the inclusive footprints each have area $3\pi/8$. They meet on radial boundaries only. Their IoU is exactly zero. The strict union is empty. More generally the angular laws are equal at every threshold, so both examples retain the entire area curve and every common height integral.
 
-For a **strict cutoff at the common minimum**, all cells with a positive corner after subtracting the minimum are positive throughout their interiors. A positive coarse cell keeps at least one such fine quadrant, covering half its angle and at least one quarter of its polar radial weight. Thus $I\ge p/8$ and $L\ge1/15$ when $p>0$. For an inclusive minimum the disk is full.
+## The minimum depends on how far apart the grids are
 
-The strict bound is sharp over all fractions and meshes. For large integers $k$ take $b=1/(k+1)$, $a=\sqrt{5b+21b^2}-4b$ and radii $0,b,a,1$. Use $k+4$ equally spaced coarse bearings numbered from zero. The only nonzero coarse value is one at radius $a$, bearing zero. Keep it and insert two more ones on row $a$ at midpoints of edges 1 and 2, plus $k$ on row $b$ at midpoints of edges 3 through $k+2$. Edge $j$ starts at bearing $j$. All other fine values vanish.
+Set the minimum to zero and compare **strictly positive** footprints with $p>0$. Suppose each coarse cell is split into $s$ equal parts in radius and $s$ equal angular parts, for a common integer $s\ge2$. A positive corner makes the whole open cell positive. At least the fine subcell containing that retained corner stays positive throughout its interior. Its angular share is $1/s$ and its share of the polar radial weight is at least $1/s^2$, even on the innermost ring. Summing across positive coarse cells gives
+
+$$
+I\ge p/s^3,\qquad L\ge 1/(2s^3-1).
+$$
+
+The lower bound is strict for each finite grid. At positive inner radius the innermost subinterval carries more than $1/s^2$ of the radial weight. In the central ring a zero centre forces an active outer corner to carry the larger outer share. If the centre is positive, the full constant centre row makes the whole first radial strip active.
+
+For an inclusive minimum the disk is full. For a strict minimum the bound is $1/15$ after **one** bisection in each direction and $1/127$ between grids two such refinements apart.
+
+**Three resolutions.** A check on applying the single-step bound uses equally spaced radii $i/(2\cdot2^j)$ on the unit disk and $12\cdot2^j$ bearings. The only nonzero knots have height one at radius $1/2$. Their zero-based angular indices are
+
+| $j$ | Indices |
+|---|---|
+| 0 | 0 |
+| 1 | 0, 3, 5, 7 |
+| 2 | 0, 6, 10, 14 and all odd indices from 17 through 39 |
+
+Each decimated array recovers the previous one. Each hat has disjoint interior from its neighbors in the same field. Its angular and radial factors are uniform on $[0,1]$ within its support, since symmetric radial branches have paired radii summing to one. The common survival fraction at $0<t<1$ is $(1-t+t\log t)/6$. At strict zero each fraction is $1/6$. Each adjacent IoU is $1/7$. Comparing the first and third gives only $1/31$. A good check at one step need not persist across several.
+
+### Sharpness over all fractions and meshes
+
+For a prescribed integer $s\ge2$ and a positive integer $w$, take
+
+$$
+M=s^3-s^2+1,\qquad k=Mw^2+2(M-1)w-2,\qquad b=1/(k+1),\qquad a=Mwb.
+$$
+
+Use radii $0,b,a,1$ and $k+s^2$ equally spaced coarse bearings, numbered from zero. The only nonzero coarse knot is one at radius $a$, bearing zero. Preserve it. Add $s^2-2$ unit knots on row $a$ and $k$ on row $b$. Put one new knot one fine angular step into each successive coarse edge $j=1,\ldots,k+s^2-2$, using the first $s^2-2$ edges for row $a$. Edge $j$ starts at bearing $j$. All other fine values vanish.
 
 Each hat is a radial triangle times an angular triangle. The added angular supports are disjoint in their interiors and outside the coarse support. Within a support the angular factor is uniform on $[0,1]$. For a radial triangle at $x$ with widths $\ell,h$, the radial area fraction at height $1-z$ for $0<z<1$ is
 
@@ -125,10 +153,32 @@ $$
 (x+hz)^2-(x-\ell z)^2=Cz+Dz^2.
 $$
 
-On row $a$ these coefficients are $C=2a(1-b)$ and $D=(1-b)(1+b-2a)$. On row $b$ they are $C'=2ab$ and $D'=a(a-2b)$. The choices give $kC'=C$ and $kD'=5D$. Halving both widths and the angular support divides each linear coefficient by four and each quadratic coefficient by eight. Summing the three row-$a$ and $k$ row-$b$ hats recovers both coefficients. The distribution of the product, including its zero mass, agrees. Only the retained hat overlaps. Hence $I/p=(C/4+D/8)/(C+D)\to1/8$ as $k$ grows. The fraction $p=2(1-b^2)/(k+4)$ tends to zero. This does not show sharpness for every prescribed $p$.
+On row $a$ these coefficients are $C=2a(1-b)$ and $D=(1-b)(1+b-2a)$. On row $b$ they are $C'=2ab$ and $D'=a(a-2b)$. The choices give $kC'=C$ and $kD'=M D$. Reducing the widths and angular supports by $s$ divides each linear coefficient by $s^2$ and each quadratic coefficient by $s^3$. Adding the $s^2-1$ row-$a$ hats and the $k$ row-$b$ hats recovers both coefficients. The distribution of the product, including its zero mass, agrees. Only the retained hat overlaps. Hence
+
+$$
+\frac{I}{p}=\frac{C/s^2+D/s^3}{C+D}
+=\frac{1+2M(s-1)/[Mw+2(M-1)]}{s^3}
+\longrightarrow\frac1{s^3}
+$$
+
+as $w$ grows. The fraction $p=2(1-b^2)/(k+s^2)$ tends to zero. At $s=8$ and $w=1000$ the finite IoU is still about 1.40% above the limit. The construction matches the two endpoint distributions. It imposes no equality on intermediate grids. This proves sharpness across all fractions. It leaves open the optimal bound for a given positive $p$ or a specified grid.
+
+## When can measured slopes help?
+
+Here is a sufficient bound for strictly outward-thinning surfaces on a unit disk. Keep the same $p>0$ for both fields. Let $\rho_i(\theta)$ be the radius reached at the threshold, clipped to zero or one for empty or full rays. Express angle in units of **one old bearing interval**. Suppose each radius changes by at most $K_i$ times the angular displacement. One way to verify this is to show on the whole disk that height falls at least $m_i>0$ per radial unit and that height changes at most $G_i$ per angular unit at fixed radius. Then $K_i=G_i/m_i$ suffices. Moving the angle changes height by at most $G_i$ times the displacement. Divide that height difference by the minimum thinning rate to bound the radial shift needed to reach the same level. Clipping cannot enlarge the necessary shift. For bilinear interpolants check the one-sided slopes at both ends of every cell edge, including the seam.
+
+Let $g$ bound the mean absolute difference of the two radii at the old bearings. Use the actual mean when both sets of radii are available. Otherwise, if the widest old radial interval has width $h$ and each is subdivided into $s$ equal parts, $g=(1-1/s)h$ suffices. Retained values and strict thinning put both crossings between the same old radial knots or at the same clipped endpoint. In coordinates on that interval, let the coarse crossing be $x\in[0,1]$. If the refined crossing is in the first subinterval, the drop across it cannot exceed the whole interval drop. By linearity the crossing is at least $x/s$. Use the last subinterval in reverse for the upper bound $1-(1-x)/s$. These bounds hold trivially on the other subintervals.
+
+The mean angular distance to the nearest old bearing is $1/4$. The triangle inequality gives a mean radius difference at most $e=\min(1,g+(K_1+K_2)/4)$. Since $|x^2-y^2|\le 2|x-y|-|x-y|^2$ on the unit interval, concavity bounds the symmetric difference fraction by $D=2e-e^2$. Therefore
+
+$$
+L\ \ge\ \max\left(0,2p-1,\frac{2p-D}{2p+D}\right).
+$$
+
+For the three-bearing construction with $d=4$ and $c=3/4$, $g=0$ and $K_1+K_2=(1+2)/4$. Here $p=39/80$, the guaranteed overlap is at least $271/561$ and the actual value is $6/7$. For the two small-$d$ examples the slope guarantee alone gives only zero. This bound is conservative. Slopes computed from grid cells constrain those interpolants. Extending them to the physical deposit requires separate evidence. A secondary peak or a vanishing radial slope invalidates the simple derivation via $G_i/m_i$.
 
 ## Limits and next test
 
 A common strictly increasing transform applied **after** interpolation preserves corresponding footprints. This includes converting a log-height field to physical thickness. Interpolating transformed knots is a different model. A level with many exact ties needs an explicit convention. Keep angular placement, holes and unsampled sectors in the validation data alongside areas.
 
-The examples grew from an offline handover trial and an independent extremal calculation. The trial found the moving peak, with a diminishing absolute area. The fixed-quarter construction tests whether that qualification explains the loss of overlap. The fixed-mesh bound and the minimum cutoff show why the assumptions matter. A useful next question is how much a measured lower bound on outward thinning, combined with an independently justified bound on directional variation, can tighten the overlap guarantee on a specified grid. Check those assumptions against observations before applying such a result to an eruption.
+The examples grew from an offline handover trial and an independent extremal calculation. The trial found the moving peak, with a diminishing absolute area. The fixed-quarter construction tests whether that qualification explains the loss of overlap. The fixed-mesh bound and the minimum cutoff show why the assumptions matter. The slope calculation gives one sufficient guarantee. A next test is to compare it against exact intersection areas on a prespecified family of anisotropic fields and seek the sharp guarantee for a fixed, justified set of slope limits. Check the assumptions against observations before applying a result to an eruption.

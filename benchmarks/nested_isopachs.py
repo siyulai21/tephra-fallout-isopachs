@@ -141,6 +141,21 @@ def fixed_quarter(c):
     return (3 - 4 * c * c) / (12 * c * c - 3)
 
 
+def overlap_floor(p, mean_gap, radius_change):
+    """For a common occupied fraction and single crossings on a unit disk.
+
+    mean_gap bounds the mean absolute radius discrepancy at retained bearings.
+    radius_change bounds the sum of radius Lipschitz constants in angular
+    units of one coarse bearing interval. Neither assumption is inferred here.
+    """
+    p, mean_gap, radius_change = map(_number, (p, mean_gap, radius_change))
+    if not 0 < p <= 1 or not 0 <= mean_gap <= 1 or radius_change < 0:
+        raise ValueError("Check fraction, radial gap and change bound")
+    e = min(Q(1), mean_gap + radius_change / 4)
+    difference = e * (2 - e)
+    return max(Q(0), 2 * p - 1, (2 * p - difference) / (2 * p + difference))
+
+
 def cycle(n, q):
     """An even cycle of alternating amplitudes, compressed by edge multiplicity.
 
@@ -189,8 +204,10 @@ def peak_overlap(t, *, terms=30):
     return score(f), min(Q(1), score(f + tail))
 
 
-def strict_minimum(k, a):
+def strict_minimum(k, a, *, factor=2):
     """Check the matching radial survival coefficients in the floor construction."""
+    if type(factor) is not int or factor < 2:
+        raise ValueError("Subdivide each direction into at least two equal parts")
     if type(k) is not int or k < 1:
         raise ValueError("Need an integer number of added hats")
     a = _number(a)
@@ -203,11 +220,12 @@ def strict_minimum(k, a):
 
     c, h = coefficients(a, a - b, 1 - a)
     u, v = coefficients(b, b, a - b)
-    if (3 * c + k * u) / 4 != c or (3 * h + k * v) / 8 != h:
+    count = factor**2 - 1
+    if (count * c + k * u) / factor**2 != c or (count * h + k * v) / factor**3 != h:
         raise ValueError("Radial laws differ")
-    width = Q(2, k + 4)
+    width = Q(2, k + factor**2)
     p = width * (c + h)
-    return Pair(p, p, width * (c / 4 + h / 8))
+    return Pair(p, p, width * (c / factor**2 + h / factor**3))
 
 
 def demonstrate():
@@ -222,6 +240,10 @@ def demonstrate():
         assert pair == Pair(Q(1, 4), Q(1, 4), c * c * d / (1 + d))
         assert pair.overlap == 3 * d / (2 + 3 * d)
         print("c", c, "d", d, "intersection", pair.both, "IoU", pair.overlap)
+    steep = disk(base, 4, Q(3, 4))
+    lower = overlap_floor(steep.first, 0, Q(3, 4))
+    assert lower == Q(271, 561) < steep.overlap == Q(6, 7)
+    print("Slope guarantee", lower, "actual IoU", steep.overlap)
     print("Variable grid. Overlaps rounded to six decimals")
     for n in (2, 4, 10, 50):
         parts = cycle(n, n)
@@ -246,7 +268,18 @@ def demonstrate():
         k = (h * h - 26) // 5
         pair = strict_minimum(k, Q(h - 4, k + 1))
         assert pair.overlap > Q(1, 15)
-        print("Strict minimum. k", k, "IoU", pair.overlap)
+        print("One bisection at strict minimum. k", k, "IoU", pair.overlap)
+    for s in (2, 3, 4, 8):
+        m = s**3 - s**2 + 1
+        bound = Q(1, 2 * s**3 - 1)
+        previous = Q(1)
+        for w in (1, 10, 100, 1000):
+            k = m * w * w + 2 * (m - 1) * w - 2
+            pair = strict_minimum(k, Q(m * w, k + 1), factor=s)
+            assert pair.both / pair.first == (1 + Q(2 * m * (s - 1), m * w + 2 * (m - 1))) / s**3
+            assert bound < pair.overlap < previous
+            previous = pair.overlap
+        print("Strict minimum. Subdivision factor", s, "IoU at w = 1000", previous, "limit", bound)
 
 
 if __name__ == "__main__":

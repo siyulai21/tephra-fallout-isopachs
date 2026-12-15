@@ -208,3 +208,120 @@ def test_strict_minimum_by_individual_polar_cells(k, a, expected):
 def test_invalid_examples_fail(bad):
     with pytest.raises(ValueError):
         bad()
+
+
+@pytest.mark.parametrize("s,w,expected", [(2, 2, F(7, 65)), (3, 1, F(131, 2839)), (4, 1, F(439, 18121))])
+def test_strict_minimum_more_than_one_subdivision(s, w, expected):
+    m = s**3 - s**2 + 1
+    k = m * w * w + 2 * (m - 1) * w - 2
+    b = F(1, k + 1)
+    a = m * w * b
+    rim = [0, b, a, 1]
+    radii = [lo + (hi - lo) * j / s for lo, hi in zip(rim, rim[1:]) for j in range(s)] + [F(1)]
+    n = k + s * s
+    fine = [[0] * (s * n) for _ in radii]
+    fine[2 * s][0] = 1
+    for edge in range(1, n - 1):
+        row = 2 * s if edge < s * s - 1 else s
+        fine[row][edge * s + 1] = 1
+    coarse = [row[::s] for row in fine[::s]]
+    assert sum(map(sum, coarse)) == 1 and coarse[2][0] == 1
+
+    def support(grid):
+        rows = len(grid) - 1
+        width = len(grid[0])
+        return {
+            (i, j)
+            for i, j in product(range(rows), range(width))
+            if any(grid[i + di][(j + dj) % width] for di, dj in product(range(2), repeat=2))
+        }
+
+    first = support(coarse)
+    first = {(i, j) for i, j in product(range(len(radii) - 1), range(n * s)) if (i // s, j // s) in first}
+    second = support(fine)
+
+    def weight(cells):
+        return sum((radii[i + 1] ** 2 - radii[i] ** 2) / (n * s) for i, _ in cells)
+
+    ratio = p.Pair(weight(first), weight(second), weight(first & second))
+    assert ratio == p.strict_minimum(k, a, factor=s)
+    assert ratio.overlap == expected > F(1, 2 * s**3 - 1)
+    for level in [F(1, 7), F(3, 4)]:
+        u = area_over_pi(rim, coarse, level)
+        v = area_over_pi(radii, fine, level)
+        assert max(u.lower, v.lower) <= min(u.upper, v.upper)
+
+
+def test_the_two_endpoint_grids_can_break_the_one_step_bound():
+    systems = []
+    for s, ones in [(1, [0]), (2, [0, 3, 5, 7]), (4, [0, 6, 10, 14, *range(17, 40, 2)])]:
+        rows = [[0] * (12 * s) for _ in range(2 * s + 1)]
+        for index in ones:
+            rows[s][index] = 1
+        r = [F(i, 2 * s) for i in range(len(rows))]
+        if systems:
+            assert [row[::2] for row in rows[::2]] == systems[-1][1]
+        systems.append((r, rows))
+    for t in [0, F(1, 10), F(1, 3), F(1, 2), F(9, 10), 1]:
+        intervals = [area_over_pi(r, g, t) for r, g in systems]
+        assert max(i.lower for i in intervals) <= min(i.upper for i in intervals)
+        assert all(i.plateau == (F(5, 6) if t == 0 else 0) for i in intervals)
+    # Subdivide each active cell into the finest grid. Integrate by actual radial weight.
+    sets = []
+    for s, (_, grid) in zip((4, 2, 1), systems, strict=True):
+        sets.append(
+            {
+                (i, j)
+                for i, j in product(range(8), range(48))
+                if any(grid[i // s + u][(j // s + v) % len(grid[0])] for u, v in product(range(2), repeat=2))
+            }
+        )
+
+    def weight(cells):
+        return F(sum(2 * i + 1 for i, _ in cells), 8**2 * 48)
+
+    assert all(weight(g) == F(1, 6) for g in sets)
+    a, b, c = sets
+    assert weight(a & b) == weight(b & c) == F(1, 24)
+    assert weight(a & c) / weight(a | c) == F(1, 31) < F(1, 15)
+
+
+def test_finite_values_need_not_be_near_the_limit():
+    s, w = 8, 1000
+    m = s**3 - s**2 + 1
+    k = m * w * w + 2 * (m - 1) * w - 2
+    finite = p.strict_minimum(k, F(m * w, k + 1), factor=s)
+    assert finite.overlap == F(228091, 230118661)
+    assert 101 < 100 * finite.overlap * (2 * s**3 - 1) < 102
+    with pytest.raises(ValueError, match="Subdivide"):
+        p.strict_minimum(11, F(5, 12), factor=1)
+
+
+def test_radius_slope_guarantee_with_equal_bearing_values():
+    for d, c in product((F(1, 95), F(1, 3), F(1), F(2), F(3), F(4), F(5)), (F(1, 2), F(3, 4), F(7, 8), F(1))):
+        pair = p.disk(p.three_bearings(), d, c)
+        floor = p.overlap_floor(pair.first, 0, 3 / d)
+        assert pair.overlap >= floor >= max(0, 2 * pair.first - 1)
+    assert p.overlap_floor(F(1, 4), 0, 3 * 95) == 0
+    assert p.overlap_floor(F(39, 80), 0, F(3, 4)) == F(271, 561)
+    assert p.overlap_floor(F(1, 7), 0, 0) == 1
+    assert p.overlap_floor(F(2, 3), 1, 1) == F(1, 3)
+    for args in [(0, 0, 1), (2, 0, 1), (F(1, 3), -1, 0), (F(1, 3), 0, -1)]:
+        with pytest.raises(ValueError):
+            p.overlap_floor(*args)
+
+
+def test_upper_and_lower_radial_limits_with_a_shifted_crossing():
+    # Use both fast-then-slow and slow-then-fast rays.
+    # Independently check the crossing bound for each ray. A radial gap alone
+    # gives no guarantee between angular samples without a Lipschitz assumption.
+    for s in (2, 3, 4, 8):
+        for v in (F(0), F(1, 100), F(1, 2), F(99, 100), F(1)):
+            for q in (1, 3, 20):
+                for reverse in (True, False):
+                    y = [F(i, s) ** q for i in range(s + 1)]
+                    if reverse:
+                        y = [1 - a for a in y[::-1]]
+                    j = next(i for i, r in enumerate(y[1:]) if r >= v)
+                    u = (j + (v - y[j]) / (y[j + 1] - y[j])) / s
+                    assert v / s <= u <= 1 - (1 - v) / s
