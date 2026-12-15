@@ -332,6 +332,7 @@ EXAMPLES = (
         "target_tradeoffs.py",
         ("benchmarks/target_robustness.py",),
     ),
+    ("Synthetic", "andes", "What do pairs imply about simultaneous reports?", "report_moments.py", ()),
     ("Synthetic", "andes", "Does a named subset answer a survey-wide question?", "report_selection.py", ()),
     (
         "Synthetic",
@@ -411,6 +412,41 @@ EXAMPLES = (
 )
 
 
+# Keep each experiment beside the proposed test in the short guide. The
+# identifier is the executable filename without flags. Search even if a
+# reduced handover omits the script, but only list the example commands
+# in --available after checking the same prerequisites as before.
+_SHORT = "docs/research/SHORT.md"
+_THREE = "A three-site calculation with no case files"
+GUIDES = {
+    "report_moments": "Check a named pattern against the survey count",
+    "report_selection": "Check a named pattern against the survey count",
+    "target_robustness": "Check the same change in two test sets",
+    "target_tradeoffs": "Check the same change in two test sets",
+    "instrument_audit": "Check what a correct volume can hide",
+    "ordinal_audit": "Check what a correct volume can hide",
+    "lattice_loss": "Choose the cost before combining levels",
+    "contour_error": "Check what a perfect isopach can hide",
+    "paired_isopachs": "Check what a perfect isopach can hide",
+    "holdout_receipts": "Trace a change in the training data",
+    "aniakchak_1931_arcs": "Identify the section that controls an angular gap",
+    "andes_reclus_drawing": "Check an illustration without fitting a surface",
+}
+
+
+def guide_link(title: str) -> str:
+    # These headings contain only plain words and hyphens.
+    return f"{_SHORT}#{title.lower().replace(' ', '-')}"
+
+
+def method(entry: str) -> str:
+    return Path(entry.split()[0]).stem
+
+
+def topic_command(name: str) -> str:
+    return f"python -IS scripts/research_brief.py --partial --topic {name}"
+
+
 def available(root: Path, name: str) -> bool:
     """Only test named regular files. Do not traverse symbolic links."""
     path = root
@@ -432,19 +468,27 @@ def choices(root: Path, topics: list[Topic]) -> list[str]:
     ]
     count = 0
     for topic in topics:
+        shown = False
         for kind, name, question, entry, sources in EXAMPLES:
             if topic.name != name:
                 continue
             script = "benchmarks/" + entry.split()[0]
             if not all(available(root, f) for f in (script, *sources)):
                 continue
-            notes.append(f"{kind} / {name}   {question}")
+            if not shown:
+                notes.append(f"Review {name} with {topic_command(name)}")
+                shown = True
+            key = method(entry)
+            notes.append(f"{kind} / {name} / {key}   {question}")
             notes.append(f"    python -IS benchmarks/{entry}")
+            notes.append(f"    {guide_link(GUIDES[key])}")
             count += 1
     if not count:
         notes.append("No complete example in this short list. Choose a question from an available handover.")
-    if available(root, "docs/research/SHORT.md"):
-        notes.append("With the agenda alone, try the three-site calculation in docs/research/SHORT.md.")
+    if available(root, _SHORT):
+        notes.append(f"With the agenda alone, try the three-site calculation in {guide_link(_THREE)}.")
+    else:
+        notes.append("Guide links point to docs/research/SHORT.md, which is absent from this copy.")
     if available(root, "docs/research/field-candidates.json"):
         notes.append(
             "The field roster lists intended inputs. Verifying them needs the field reader and case files."
@@ -476,20 +520,40 @@ def matcher(query: str):
 
 
 def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path = ROOT):
-    """Search the text of the briefs and the register, never the linked outcomes."""
+    """Search the briefs, register and example index without reading outcomes."""
     contains = matcher(query)
     matches = [p for p in plans if any(contains(t) for t in (p.topic, p.study, p.next_check, p.design))]
-    hits = 0
+    hits = examples = 0
     for topic in topics:
         linked = [p for p in matches if p.topic == topic.name]
         direct = contains(topic.text) or contains(topic.name)
-        if direct or linked:
+        questions = [
+            (kind, question, method(entry))
+            for kind, name, question, entry, _ in EXAMPLES
+            if name == topic.name
+            and any(
+                contains(t)
+                for t in (name, question, "python -IS benchmarks/" + entry, guide_link(GUIDES[method(entry)]))
+            )
+        ]
+        if direct or linked or questions:
             hits += int(direct)
             print(f"{topic.name}  {topic.title}")
             if direct:
                 print(f"   Handover match in docs/research/work/{topic.name}.md")
             show_studies(topic, linked, root)
+            if questions:
+                print(f"   {topic_command(topic.name)}")
+                for kind, question, key in questions:
+                    print(f"   {kind} example / {key}   {question}")
+                    print(f"       {guide_link(GUIDES[key])}")
+                    examples += 1
+    if contains(guide_link(_THREE)):
+        print(f"Agenda example   {guide_link(_THREE)}")
+        examples += 1
     print(f"Matched {hits}/{len(topics)} handovers and {len(matches)}/{len(plans)} registered designs.")
+    if examples:
+        print(f"Found {examples} in the short guide. Use --available to check for local files.")
     print("Search aliases and open reviews too. Matches and missing entries do not establish status.")
 
 
@@ -503,7 +567,9 @@ def main():
     )
     focus.add_argument("--topic", help="Read one handover by its short name")
     focus.add_argument(
-        "--find", metavar="PHRASE", help="Search handovers and registered designs across topics"
+        "--find",
+        metavar="PHRASE",
+        help="Search handovers, registered designs and example questions across topics",
     )
     parser.add_argument(
         "--partial",

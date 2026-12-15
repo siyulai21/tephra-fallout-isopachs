@@ -9,12 +9,14 @@ import pytest
 
 from scripts.research_brief import (
     EXAMPLES,
+    GUIDES,
     REGISTER,
     ROOT,
     agenda,
     changes,
     cited_plans,
     choices,
+    find_related,
     history_note,
     matcher,
     registered,
@@ -364,6 +366,59 @@ def test_availability_requires_all_named_examples_without_loading_them(tmp_path)
         assert question in "\n".join(choices(tmp_path, topics))
         path.rename(tmp_path / (name + "-" + path.name))
         assert question not in "\n".join(choices(tmp_path, topics))
+
+
+def test_every_displayed_problem_has_a_searchable_route_back_to_its_study(capsys, tmp_path):
+    topics = agenda()
+    plans = registered(topics)
+    guide = (ROOT / "docs/research/SHORT.md").read_text()
+    suggestions = choices(ROOT, topics)
+    assert {Path(entry.split()[0]).stem for _, _, _, entry, _ in EXAMPLES} == GUIDES.keys()
+    for _, name, q, entry, _ in EXAMPLES:
+        key = Path(entry.split()[0]).stem
+        title = GUIDES[key]
+        heading = f"### {title}\n"
+        assert guide.count(heading) == 1
+        assert entry in guide.split(heading)[1].split("\n### ")[0]
+        label = "docs/research/SHORT.md#" + title.lower().replace(" ", "-")
+        command = "python -IS scripts/research_brief.py --partial --topic " + name
+        assert any(r.endswith(command) for r in suggestions)
+        idx = next(i for i, row in enumerate(suggestions) if q in row)
+        assert label in suggestions[idx + 2] and key in suggestions[idx]
+        # Search describes examples even when a short packet has no script.
+        for query in (q, key, title, label, "python -IS benchmarks/" + entry):
+            find_related(topics, plans, query, tmp_path)
+            output = capsys.readouterr().out
+            assert all(token in output for token in [command, q, key, label, "--available"])
+            assert "python -IS benchmarks/" not in output
+    assert not any(tmp_path.iterdir())
+
+
+def test_short_question_search_does_not_require_or_read_example_files(tmp_path):
+    root = tmp_path / "tiny"
+    (root / "scripts").mkdir(parents=True)
+    shutil.copytree(ROOT / "docs/research", root / "docs/research")
+    tool = shutil.copy(ROOT / "scripts/research_brief.py", root / "scripts")
+
+    def run(*args):
+        return subprocess.check_output([sys.executable, "-IS", tool, *args], cwd=tmp_path, text=True)
+
+    for query in ("named subset", "SURVEY-WIDE QUESTION"):
+        result = run("--partial", "--find", query)
+        assert "Synthetic example / report_selection" in result
+        assert "SHORT.md#check-a-named-pattern-against-the-survey-count" in result
+        assert "--topic andes" in result
+        assert "handovers and" in result and "registered designs." in result
+    fallback = "docs/research/SHORT.md#a-three-site-calculation-with-no-case-files"
+    assert fallback in run("--partial", "--find", "three-site calculation")
+    menu = run("--available")
+    assert fallback in menu and "report_selection" not in menu
+    (root / "benchmarks").mkdir()
+    script = root / "benchmarks/report_selection.py"
+    script.write_text("raise RuntimeError('never index private words')\n")
+    assert "report_selection" in run("--available")
+    assert "report_selection" not in run("--partial", "--find", "private words")
+    assert not (root / "results").exists()
 
 
 def test_availability_skips_an_external_symbolic_link(tmp_path):

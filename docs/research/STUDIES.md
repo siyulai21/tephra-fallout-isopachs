@@ -11,6 +11,8 @@ python -IS scripts/research_brief.py --topic andes --plans
 
 `--find` searches all handovers and the topic, question, path and next check of each registration. It removes accents and treats punctuation as spaces. Text queries can match substrings. A query containing digits requires whole outer tokens and allows spacing at letter–digit boundaries. For instance `AC05` finds `AC-05`, and `S-22` finds `S22` without matching “sites 229”. Keep leading zeroes and distinct number groups. Search for `T83-27` and `T84-27` separately. Try regional spelling, older names, site IDs and the scientific method separately. It does not search source documents, result files or review discussions. Use `--partial` together with `--find` in an export. A handover can mention a problem whose study is filed elsewhere. For instance the section and trials topics both concern observation limits.
 
+The same search also matches selected [short examples](SHORT.md#select-a-feasible-question) by question, method filename, topic or guide heading. These hits have a separate count. They can appear even when a partial checkout omits the example files. Search does not index the programs or read their results.
+
 For each listed design the report gives a question, the state of the **local file**, a check and an immutable GitHub link. It needs no packages, history, outputs or network. Change `andes` to any topic from `python -IS scripts/research_brief.py`, or omit `--topic andes` for the full list.
 
 | State | What to do |

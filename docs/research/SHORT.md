@@ -98,7 +98,11 @@ python -IS scripts/research_brief.py --partial --topic tambora --plans
 
 A reduced copy cannot show work retained privately elsewhere. If you have access to authorized local notes, [check them separately](CONTINUITY.md#when-a-result-stays-local) before repeating an investigation. Keep them outside the public packet.
 
-The second command looks for a **selection** of small checks in agenda order. It only tests for files. It never runs their code or checks for results. If an important design is missing, first check the register and its immutable link. If that evidence cannot be reached, choose the most useful local question and identify what would change the decision. The [three-site calculation](#a-three-site-calculation-with-no-case-files) fits even the agenda alone.
+The second command looks for a **selection** of small checks in agenda order. It only tests for files. It never runs their code or checks for results.
+
+Follow the section link below the command for the assumptions, checks and follow-up question. To find related work, search a displayed phrase or method name with `python -IS scripts/research_brief.py --partial --find "named subset"` or `python -IS scripts/research_brief.py --partial --find report_selection`. Both find the same example even in an agenda without the program. Read the topic before undertaking the test and add `--plans` to its command to check related designs.
+
+If an important design is missing, first check the register and its immutable link. If that evidence cannot be reached, choose the most useful local question and identify what would change the decision. The [three-site calculation](#a-three-site-calculation-with-no-case-files) fits even the agenda alone.
 
 Use the third command with the short name of the most consequential feasible topic. `--partial` still requires a complete agenda, all handovers and valid metadata. With `--plans` the register must be present too. It reports missing direct Evidence paths and lists other missing local links by section. The focused plan list includes explicitly cited registered editions filed elsewhere, even when the handover’s own plans are present. Check the status of each required amendment before evaluating a claim. Existing directories can be incomplete. A path marked absent may be a missing file in the export, a stale link or an unmerged study. Check the named revision and open reviews. [Study instructions](STUDIES.md) explain how to find work that exists elsewhere.
 
