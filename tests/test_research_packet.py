@@ -619,3 +619,42 @@ def test_pair_checks_actual_source_inventory_in_both_directions(repo):
         for x, y in ((body, bad), (bad, body)):
             with pytest.raises(ValueError, match="scope|manifest"):
                 packet.compare_packets(x, y)
+
+
+def test_pair_validates_declared_scope_without_using_current_agenda(repo):
+    root, record = repo
+    rev = record()
+    agenda = packet.build(root, rev, agenda_only=True)
+    methods = packet.build(root, rev, methods=True)
+    expanded = packet.build(root, rev)
+
+    def relabel(body, scope):
+        out = io.BytesIO()
+        with zipfile.ZipFile(io.BytesIO(body)) as old, zipfile.ZipFile(out, "w") as new:
+            for i in old.infolist():
+                raw = old.read(i)
+                if i.filename == "MANIFEST.json":
+                    raw = json.dumps(dict(json.loads(raw), scope=scope)).encode()
+                new.writestr(i, raw)
+        return out.getvalue()
+
+    for body, claim in (
+        (methods, "agenda"),
+        (agenda, "methods"),
+        (expanded, "methods"),
+        (methods, "expanded"),
+        (expanded, "agenda"),
+    ):
+        with pytest.raises(ValueError, match="scope"):
+            packet.compare_packets(agenda, relabel(body, claim))
+
+    # A reduced edition can predate more studies and a separate review page.
+    names = (root / packet.LIST).read_text().splitlines()
+    keep = [x for x in names if x not in (packet.REVIEW, packet.DESIGNS)]
+    (root / packet.LIST).write_text("\n".join(keep) + "\n")
+    other = packet.build(root, record(), agenda_only=True)
+    assert packet.compare_packets(agenda, other)[3] == {
+        packet.LIST: "content differs",
+        packet.DESIGNS: "first only",
+        packet.REVIEW: "first only",
+    }

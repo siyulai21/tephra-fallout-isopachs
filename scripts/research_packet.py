@@ -173,6 +173,11 @@ def content(root, name, info):
 def agenda_files(root, revision, names):
     """Use only explicit guidance and linked topic briefs. Never walk study trees."""
     text = content(root, AGENDA, entries(root, revision, [AGENDA])[AGENDA]).decode("utf-8")
+    return agenda_paths(text, names)
+
+
+def agenda_paths(text, names):
+    """Derive a reduced agenda from its own edition's links and selection."""
     topics = re.findall(r"\]\(work/([a-z][a-z0-9-]*)\.md\)", text)
     checked(bool(topics) and len(set(topics)) == len(topics), "Need one agenda link per topic")
     selected = GUIDANCE | {f"docs/research/work/{name}.md" for name in topics}
@@ -353,6 +358,21 @@ def packet_index(body):
             and {r["path"]: r for r in rows} == actual,
             "Check manifest membership and source identities",
         )
+        names = set(selection(saved.read(LIST)))
+        included = set(actual)
+        if scope == "expanded":
+            checked(included == names, "Expanded scope must contain the complete list")
+        else:
+            agenda = set(agenda_paths(saved.read(AGENDA).decode("utf-8"), names))
+            if scope == "agenda":
+                checked(included == agenda, "Agenda scope disagrees with selected paths")
+            else:
+                # Some earlier editions had fewer methods. Only recognize an
+                # explicit subset of portable examples alongside a full agenda.
+                checked(
+                    agenda < included and included - agenda <= METHODS,
+                    "Methods scope disagrees with selected paths",
+                )
     return revision, scope, {k: (r["mode"], r["sha256"]) for k, r in actual.items()}
 
 
@@ -496,7 +516,7 @@ def main():
         except (ValueError, OSError, zipfile.BadZipFile, KeyError, RecursionError) as exc:
             p.error(f"Cannot compare packets. {exc}")
         for label, (revision, scope), blob in (("First", a, first), ("Second", b, second)):
-            print(f"{label} packet {revision} ({scope}) SHA-256 {digest(blob)}")
+            print(f"{label} packet {revision} (declared scope {scope}) SHA-256 {digest(blob)}")
         for name, reason in changed.items():
             print(f"  {name}  {reason}")
         print(f"{len(changed)} of {count} selected paths differ across the two packets.")

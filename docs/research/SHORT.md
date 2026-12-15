@@ -337,7 +337,11 @@ Suppose a study began with one reduced selection, and a second verified selectio
 python -IS scripts/research_packet.py --verify "$file" --sha256 "$expected" --compare-packet "$other" "$other_expected"
 ~~~
 
-This reads the two ZIPs in memory, verifies each source against its manifest and reports both revisions, scopes and the paths that differ in membership, bytes or mode. No Git, extraction or execution of their programs is required. Exit 0 means identical selected source paths, bytes and modes. Exit 1 after a completed comparison means differences. Investigate verification failures separately. Record both input identities, even when the selected files agree.
+For older editions, use a separately trusted `scripts/research_packet.py` whose `--help` lists `--compare-packet` and which accepts both file lists. Obtain the tool at a known commit from an authorized source. Keep its SHA-256 with both packet hashes. Never use an unverified reader to establish its own identity.
+
+This reads the two ZIPs in memory, verifies each source against its manifest and reports both revisions, declared scopes and the paths that differ in membership, bytes or mode. No Git, extraction or execution of their programs is required. Exit 0 means identical selected source paths, bytes and modes. Exit 1 after a completed comparison means differences. Investigate verification failures separately. Record both input identities, even when the selected files agree.
+
+The reader checks a declared agenda against its own topic links. A methods selection must add only recognized portable files to such an agenda. Earlier selections may include fewer methods. An expanded selection must match the entire path list. These checks cannot establish the scientific content or sharing rights of a file.
 
 The labels `first only` and `second only` refer to the **selections**. A methods packet includes calculations absent from an agenda of the very same revision. Check whether a changed study, data edition or unexamined control affects your conclusion. A comparison does not establish which commit is later. It excludes unselected work, drafts and the three generated receipts from its difference count. Inspect the current instructions separately. Preserve the original selection for replay. Use the full checkout route below before integration.
 
