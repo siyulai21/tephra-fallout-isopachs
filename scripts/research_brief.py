@@ -496,6 +496,8 @@ CONCEPTS = {
     ),
     "report_selection": (
         "preselection",
+        "proper marginals",
+        "seven-site distributions",
         "post hoc pattern",
         "named pattern",
         "count tail",
@@ -506,6 +508,8 @@ CONCEPTS = {
     ),
     "report_refitting": (
         "same counts",
+        "proper marginals",
+        "seven-site distributions",
         "count distribution",
         "regional costs",
         "regional weighting",
@@ -683,6 +687,7 @@ def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path
         print("The examples are reproduction checks. Verify the status of any proposed extension separately.")
         if not available(root, _SHORT):
             print(_MISSING_GUIDE)
+    print("The public search excludes private handovers. Check them separately where authorized.")
     print("Search aliases and open reviews too. Matches and missing entries do not establish status.")
 
 

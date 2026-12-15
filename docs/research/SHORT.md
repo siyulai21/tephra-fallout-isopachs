@@ -4,7 +4,7 @@
 
 For a separate [independent reading](REVIEW.md), supply the question and permitted evidence alone with the applicable instructions. Every general selection below can reveal expected results.
 
-Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction.
+Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction. Where authorized, [verify any separately retained handover](CONTINUITY.md#check-a-separately-retained-handover). The public packet and search leave private work outside their checks.
 
 After checking the handover's independent digest, run `python -IS scripts/research_brief.py --check-register` before selecting studies. It compares the entire register with the agenda. A reduced copy can still support independent work after a mismatch. Read [the recovery steps](CHECKPOINTS.md) before relying on a particular revision. The optional Git history commands there require a checkout with the history tools.
 

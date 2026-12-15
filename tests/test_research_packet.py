@@ -370,6 +370,27 @@ def test_separate_review_entry_precedes_director_activity(repo, tmp_path):
             packet.check_directory(dst, body)
 
 
+def test_explicit_local_check_survives_offline_and_excludes_private_material(repo):
+    root, record = repo
+    separate = root / "results/research"
+    separate.mkdir(parents=True)
+    (separate / "README.md").write_text("unpublished handover sentinel")
+    current = record()
+    prior = root / packet.LIST
+    prior.write_text(prior.read_text().replace(packet.HANDOVER + "\n", ""))
+    old = record()
+    for options in (dict(agenda_only=True), dict(methods=True), {}):
+        for revision in (current, old):
+            data = packet.build(root, revision, **options)
+            assert b"unpublished handover sentinel" not in data
+            assert packet.packet_index(data)[0] == revision
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                assert (packet.HANDOVER in z.namelist()) is (revision == current)
+                assert (b"authorized local handover" in z.read("START-HERE.txt")) is (revision == current)
+                if revision == current:
+                    assert z.read(packet.HANDOVER) == (root / packet.HANDOVER).read_bytes()
+
+
 def test_previous_edition_without_separate_checkpoint_guide(repo):
     root, record = repo
     prior = root / packet.LIST
@@ -408,7 +429,15 @@ def test_support_an_edition_before_separate_design_copies(repo, tmp_path):
         assert packet.check_directory(copy, body) == len(z.namelist())
 
 
-def test_reject_missing_design_checker_where_selected(repo, tmp_path):
+@pytest.mark.parametrize(
+    "entry,kind",
+    [
+        (packet.DESIGNS, "design reader"),
+        (packet.CHECKPOINTS, "checkpoint guide"),
+        (packet.HANDOVER, "handover checker"),
+    ],
+)
+def test_reject_missing_guidance_where_selected(repo, tmp_path, entry, kind):
     root, record = repo
     body = packet.build(root, record(), agenda_only=True)
     dest = io.BytesIO()
@@ -416,9 +445,9 @@ def test_reject_missing_design_checker_where_selected(repo, tmp_path):
     with zipfile.ZipFile(io.BytesIO(body)) as full, zipfile.ZipFile(dest, "w") as short:
         full.extractall(copy)
         for item in full.infolist():
-            if item.filename != packet.DESIGNS:
+            if item.filename != entry:
                 short.writestr(item, full.read(item))
-    with pytest.raises(ValueError, match="listed design reader"):
+    with pytest.raises(ValueError, match=f"listed {kind}"):
         packet.check_directory(copy, dest.getvalue())
 
 
