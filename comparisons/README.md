@@ -47,6 +47,23 @@ The original packet columns `geographic_negative_log_score` and `geographic_poin
 
 The isopach atlas gives the count of records inside the outer contour and identifies cases where the 1 cm floor encloses fewer than 90%. Thickness–area extrapolations can assign substantial volume beyond the observed range. In the published synthetic tests, the conditional intervals contain 9 of 14 known volumes. [Map conventions](../docs/OUTPUTS.md) · [Volume calculation](../docs/methods/wrapped-volume.md) · [Known-volume tests](wrapped-angular-covariance/known-volume.csv)
 
+### Does one eruption change the comparison?
+
+**Pinatubo changes the sign of all four average score differences.** For the same 1,069 distal targets, compare the predictions made when holding out the distal band with those made when holding out a geographic block. Each row counts once within its evidence type. Positive differences in negative log score favour geographic holdout. The last column removes a survey from evaluation only.
+
+| Field evidence | Targets | Eruptions | Distal minus geographic (nats) | Without Pinatubo |
+|---|---:|---:|---:|---:|
+| Measured bed | 807 | 31 | +0.03283 | −0.01763 |
+| Reported minimum | 46 | 11 | +0.06768 | −0.11502 |
+| Upper limit | 104 | 14 | −0.04926 | +0.01745 |
+| Interval | 112 | 18 | +0.27624 | −0.00503 |
+
+No other single eruption reverses any of these four signs. On measured beds the difference is +0.02175 if each eruption counts once and −0.05854 if each of the 77 combinations of eruption and two test folds counts once. Weighting changes what the average describes.
+
+The quadrant comparison gives a useful contrast. Holding out an angular quadrant scores **0.41242 nats worse** than geographic blocks on 2,907 shared measured beds. That sign survives every single-eruption omission. But on the 469 targets where the quadrant fit retained more training records, its score is 0.14017 nats better. The designs change which sites can inform the predictions. These comparisons do not isolate the effect of distance or measure volume accuracy.
+
+[Reproduce the comparison and test the effect of uncertain depths](../docs/methods/target-robustness.md#compare-holdouts-on-the-same-field-rows)
+
 ## Proximal direction
 
 The [matched comparison on 17 eruptions](wrapped-angular-covariance/local-direction/README.md) shows where a dense inner survey resolves a local direction. It includes the 12–14 cm Pinatubo contours, the Minoan inner sector tests, the 23 new An-ei localities and the checks on the distal volume tail.
