@@ -88,6 +88,37 @@ For two samples `shared_change` takes a budget, two dictionaries mapping site ID
 3. Within each list discard a pair of accumulated gains only when another is at least as large in both coordinates. Any remaining choice multiplies both pairs by the same positive factors. This argument still holds when deleting a site improves one comparison and hurts the other.
 4. Among the states retaining a target in each sample, find the least count with both gains at least their original products. A returned set is a witness, possibly one of several. The frontier can grow exponentially. Exceeding the state limit raises an error and establishes no lower bound by itself.
 
+## Compare holdouts on the same field rows
+
+Run from a full checkout. The command prints JSON. It fits no models and writes no report.
+
+~~~bash
+python -m benchmarks.wrapped_angular.field_validation --paired
+~~~
+
+Compare three ways of withholding observations within each eruption. Each uses that eruption's archived protocol. Geographic blocks, angular quadrants and the outer band leave different neighbours available. A shared field row can be a hard test in one design and an easy test in another. Subtracting the [original equal-fold means](../../comparisons/field-validation.csv) would also change the targets or their weights.
+
+- Join by eruption, fitted input digest and physical CSV row. Rebuild the signed fitting input from the registered field table. Check observation counts, the input and artifact hashes against the fit receipt, the fold checks, test order, uniqueness and training exclusions. Before rescoring, check mean losses by fold and design and compare each upper-limit CDF with its archived event probability. Allow 10⁻¹⁰ absolute roundoff in these comparisons. Use [field qualifiers](reported-minimum-fitting.md#holdout-reporting-by-field-evidence) to separate measurements, minima, upper limits and ranges. A minimum at CDF one stops the paired check. Reconstruct its log survival before comparing.
+- Each key gives the **first design minus the second**. Positive loss changes favour the second. `point_loss` compares density scores of log thickness. Other losses compare probabilities of their respective events. `point_error` compares absolute log errors of preserved-bed medians against measurements. The latter score ignores predictive spread. Measurements include any accepted proxies. Identically ordered training rows must give identical scores, CDFs and bed medians at a common target. Training membership counts ignore order.
+- `pooled` counts targets once each. `surveys` groups the same pairs by eruption. `sensitivity` gives the equal-eruption mean and the remaining pooled means after dropping each contributing eruption. A survey with no observations in a category contributes nothing to its denominator. For measured beds only, `equal_cell_point_loss` gives equal weight to nonempty combinations of eruption and the two fold IDs. `measured_training_size` compares the first design's training count to the second's, separating equal counts with changed membership. No design is an independent replicate.
+- `lo` and `hi` use the [positive-depth bounds](#what-if-the-depth-itself-is-a-range) on **all** shared targets. They bound the mean difference in absolute log error with measured values fixed and other depths varying independently over positive values allowed by their reports. A strict limit may allow only an approach to an endpoint. A true zero is outside this calculation. The bounds describe sensitivity to hidden depths. Keep the probability scores as the assessment of reported events.
+
+| First minus second | Eruptions | Shared rows | Measurements | Measured error change | Compatible change on all rows |
+|---|---:|---:|---:|---:|---:|
+| Distal − geographic | 31 | 1,069 | 807 | −0.01113 | −0.05646 to +0.13867 |
+| Quadrants − geographic | 30 | 4,108 | 2,907 | +0.62301 | +0.46691 to +0.63813 |
+| Distal − quadrants | 30 | 1,038 | 777 | −0.78961 | −0.88479 to −0.58491 |
+
+In this edition Hudson lacks quadrant forecasts. Of 1,069 distal–geographic pairs, 72 have identical training membership, including 60 of the 807 measurements. Another 315 measured targets have equal training counts but different members. The [event scores](../../comparisons/README.md#does-one-eruption-change-the-comparison) depend strongly on Pinatubo. So do the depth bounds. Without that survey, the pooled interval becomes −0.11344 to −0.01049. Leaving out the Campanian Ignimbrite instead gives +0.04416 to +0.23412.
+
+As a stress test use `--paired 1.05` to let each measured depth `t` range from `t/1.05` to `1.05t` independently in the bounds. The stored probability scores and measured errors stay fixed. Without Pinatubo the interval becomes −0.12766 to +0.00394 and admits either sign. Without the Campanian Ignimbrite it remains positive at +0.02864 to +0.24979. The factor illustrates sensitivity. It is not an estimated measurement uncertainty.
+
+On the same comparison within surveys with measurements fixed, 14 favour geographic at every compatible depth, ten favour distal, four allow both signs and three tie throughout. Two reverse the measured-only ordering throughout. Laacher See moves from −0.08064 on 15 measurements to +0.04456 through +0.10693 on 38 records. Mocho–Pirehueico moves from +0.23635 on seven to −0.00458 through −0.00093 on eight. Recheck influential measurements and classes before inferring a general advantage. No row was removed from a released fit.
+
+The archive combines 26 surveys under `wrapped-angular-dilution-v3` and five under `wrapped-angular-local-direction-v6` across eight engine digests. Inspect `protocols` before generalizing. The distal–quadrant bounds span −1.07189 to −0.72435 on 850 pairs in the first group and −0.03886 to +0.04553 on 188 in the second. Survey composition changes with protocol, so this comparison cannot isolate a software effect.
+
+These are retrospective diagnostics on overlapping data, conditional on the reported units, qualifiers and archived predictions. A held depth can be a training datum elsewhere. Changing its recorded value throughout the analysis would require new fits.
+
 ## Apply the question to an archive
 
 First verify the [source and training comparisons](../research/work/helens.md) on a common revision. In a complete checkout, for example, the following reads the two fixed sets without refitting.
