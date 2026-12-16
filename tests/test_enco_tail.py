@@ -1,6 +1,9 @@
 """Independent numerical checks for the frozen Enco tail investigation."""
 
 from dataclasses import replace
+from hashlib import sha256
+import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -131,6 +134,53 @@ def test_stratified_sampling_preserves_posterior_mass_and_independence():
         assert np.max(np.abs(np.cumsum(observed - expected))) <= 1./drawn.sum() + 1.e-15
     with pytest.raises(ValueError):
         stratified(reg, 0, 1)
+
+
+def test_archived_enco_upper_rank_sensitivity():
+    """Keep every draw's weight and the sample size fixed, including at both cutoffs."""
+    root = Path(__file__).resolve().parents[1]
+    study = root / "comparisons/wrapped-angular-covariance/enco-tail"
+    packet = json.loads((study / "stratified.json").read_bytes())["packet"]
+    raw = (root / "eruptions/mocho-enco/results/wrapped-angular-covariance/earth-integrals.json").read_bytes()
+    assert sha256(raw).hexdigest() == packet["earth_integrals_sha256"]
+    data = json.loads(raw)
+    joint = data["joint_volume"]
+    draws = np.array(joint["final_draws_km3"])
+    assert draws.shape == (2, 65536) and joint["probabilities"][-1] == .975
+    assert np.quantile(draws, .975) == pytest.approx(packet["reported_quantiles_km3"][-1], rel=1e-12)
+    area = data["rules"][-1]["earth_area_km2"]
+    planet = area * np.sqrt(area / (4*np.pi)) / 3
+
+    def minimum(sample, count):
+        # Shift the two adjacent ranks together. Check by directly replacing the
+        # largest values with the original minimum and running the archived rule.
+        ordered = np.sort(sample, axis=None)
+        rank, weight = divmod(39 * (ordered.size - 1), 40)
+        assert 0 <= count <= rank
+        low, high = ordered[rank-count:rank-count+2]
+        bound = ((40-weight)*low + weight*high) / 40
+        ordered[ordered.size-count:] = ordered[0]
+        assert np.quantile(ordered, .975, method="linear") == pytest.approx(bound, rel=1e-12)
+        return bound
+
+    assert minimum(draws, 0) == pytest.approx(3094.98085401, abs=1e-8)
+    for cutoff, count, floor in ((planet, 431, 1774.51192033), (10000, 2685, 267.44942985)):
+        assert np.count_nonzero(draws > cutoff) == count
+        assert minimum(draws, count) == pytest.approx(floor, abs=1e-8)
+    for sample, floor in zip(draws, (260.45064494, 279.18375479), strict=True):
+        assert minimum(sample, np.count_nonzero(sample > 10000)) == pytest.approx(floor, abs=1e-8)
+    assert np.quantile(np.minimum(draws, planet), .975) == np.quantile(draws, .975)
+    assert np.count_nonzero(draws > 100) == 7493
+    assert minimum(draws, 4215) == pytest.approx(100.01799576, abs=1e-8)
+    assert minimum(draws, 4216) == pytest.approx(99.99847067, abs=1e-8)
+
+    # Bound the change between budgets using the coarser rule at both stages.
+    previous, final = joint["refinement"][-2:]
+    assert [2*s["regional_draws_per_population"] for s in (previous, final)] == [32768, 131072]
+    error = "maximum_field_quadrature_relative_difference"
+    last_min = final["quantiles_km3"][-1] * (1-final[error])
+    prior_max = previous["quantiles_km3"][-1] * (1+previous[error])
+    assert last_min/prior_max - 1 == pytest.approx(.21533515221, abs=1e-10)
 
 
 def test_weighted_quantile_and_replicate_pooling():
