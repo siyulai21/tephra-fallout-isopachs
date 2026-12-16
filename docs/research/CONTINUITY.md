@@ -4,7 +4,7 @@ The repository holds the field evidence, decisions, immutable experiments and re
 
 ## First review
 
-1. Use [the session brief](SESSION.md) to establish the revision, resources and scope. Read [the project instructions](../../AGENTS.md), [current priorities](README.md), open reviews and experiment designs. Inspect relevant local changes and coordinate ownership before touching shared files. Use the [study register](STUDIES.md) to locate a protocol that has not reached the default branch. If only a copy survives, [verify its exact edition](STUDIES.md#recover-a-registered-design-without-its-branch) before using the design.
+1. Before opening prior results, check [independent readings](SESSION.md#open-first-readings) if an assignment has not already been made. Use [the session brief](SESSION.md) to establish the revision, resources and scope. Read [the project instructions](../../AGENTS.md), [current priorities](README.md), open reviews and experiment designs. Inspect relevant local changes and coordinate ownership before touching shared files. Use the [study register](STUDIES.md) to locate a protocol that has not reached the default branch. If only a copy survives, [verify its exact edition](STUDIES.md#recover-a-registered-design-without-its-branch) before using the design.
 2. Use `python -m benchmarks.research_status --verify` in the [tested environment](../../requirements-tested.txt) to distinguish released packets from work in progress. Resolve mechanical failures first. Keep scientific warnings visible.
 3. Check current workers, publication locks and verified receipts **before** restarting a fit. Terminals and research sessions can disconnect while the underlying operating-system processes keep running. A process id can be reused. Match its command, working directory, source and target. An old progress line or an unlocked file on disk cannot establish that a job is active. A worker may also be between cases.
 4. Rejoin a live investigation by its question, immutable revision, data digest, target directory and next check. Give each worker one disjoint set of outputs. Designate one owner for the registry, release, packaging and merges. When session context has been lost, independently recheck interpretations against primary sources and recent commits.
@@ -65,6 +65,18 @@ A public selection can pass every check while a required private result is missi
 
 Where allowed, keep a separate trusted record of **which stage is current**, its file count and the SHA-256 of its entire manifest. This can be a line in an independently retained authorized research log. Keep both the files and the record under the appropriate access restrictions. An old digest and an old collection can agree perfectly. Never establish the current digest from a possibly incomplete copy. A checksum alone cannot recover a file.
 
+**Name the starting file.** If a receipt covers `README.md`, leave that file intact. A later stage can use a new directory or add a distinct index and manifest beside it. For example, an authorized log for a second stage might say
+
+~~~text
+Study and scope     | current stage and date | earlier stage
+Base revision       | working directory      | current index
+Manifest path       | SHA-256 copied from the verified record | listed file count
+Replay command      | required inputs and permissions        | expected check
+Last verified step  | unresolved risks and stopped actions   | next test
+~~~
+
+Copy digests directly and check the full strings. If a new stage claims to include the previous collection, compare it to the independently saved earlier receipt. Check that the older manifest and all its entries are still present with the same names and bytes. A match to the newest receipt alone cannot prove what the earlier author supplied. Resolve a mismatch before using the affected step. With a permitted clean copy, repeat the check and run the reviewed command from the **named working directory** using only the declared inputs. Distinguish a missing dependency from a failed scientific comparison.
+
 For a small study, use a simple `sha256sum` manifest in its own directory. For example, from a new private stage in a trusted workspace, after checking these **three** illustrative files and the planned inventory, run
 
 ~~~bash
@@ -86,6 +98,8 @@ python -IS scripts/research_handover.py "${manifest:?}" --sha256 "${digest:?}" -
 By default only the manifest is read. **If every listed file may be inspected**, repeat that command with `--files`. This streams each listed file for SHA-256 comparison without running it. A failure names a row where possible. Use a stable, trusted directory and parents, with no concurrent writers. The reader accepts up to 1 MiB of UTF-8 inventory. Each line has a lowercase digest, two spaces, a unique relative name using forward slashes, and a line feed. Use simple printable names without dot components, hidden components, surrounding spaces, backslashes, colons or links. Avoid files that differ only by case.
 
 Record whether the local record was unavailable, the manifest alone matched, or all listed bytes matched. Report replay separately. A missing or changed file leaves the dependent step unresolved. Preserve it and investigate the discrepancy before proceeding with that step. The script cannot identify omissions in the original list, inspect unlisted work, confirm authorization or establish which edition is latest.
+
+When changing sessions, compare the date, stage and digest with **the latest independently retained receipt you can verify**. If an earlier collection and its receipt were restored together, both checks above can succeed while a later decision is missing. Keep the earlier verified work. Look for superseding stages or stopped actions before repeating the next test. Without a trusted later record, state the exact edition you can establish and leave its currency open. A newer public checkout cannot by itself resolve the status of a private study.
 
 ## Check which software produced a result
 

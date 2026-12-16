@@ -313,6 +313,9 @@ def test_recheck_a_returned_copy_against_known_archive(repo, tmp_path, scope):
     (copy / "docs/research/SESSION.md").rename(copy / "saved.md")
     with pytest.raises(ValueError, match="SESSION"):
         packet.check_directory(copy, body)
+    missing = subprocess.run(cmd, cwd=tmp_path, text=True, capture_output=True)
+    assert missing.returncode == 2 and "Missing or changed copy of docs/research/SESSION.md" in missing.stderr
+    assert "Traceback" not in missing.stderr and not missing.stdout
     (copy / "saved.md").rename(copy / "docs/research/SESSION.md")
     (copy / "REVISION").write_text("0" * 40 + "\n")
     with pytest.raises(ValueError, match="REVISION"):
@@ -320,7 +323,29 @@ def test_recheck_a_returned_copy_against_known_archive(repo, tmp_path, scope):
     # Hash verification precedes opening the directory even when both are wrong.
     cmd[cmd.index(packet.digest(body))] = "f" * 64
     r = subprocess.run(cmd, cwd=tmp_path, text=True, capture_output=True)
-    assert r.returncode and "SHA-256 mismatch" in r.stderr and "changed copy" not in r.stderr
+    assert r.returncode == 2 and "SHA-256 mismatch" in r.stderr and "changed copy" not in r.stderr
+    assert not r.stdout and "Traceback" not in r.stderr
+
+
+def test_incomplete_archive_and_failed_creation_are_errors(tmp_path):
+    tool = packet.ROOT / "scripts/research_packet.py"
+    path = tmp_path / "incomplete.zip"
+    path.write_bytes(b"an incomplete handover")
+
+    def reject(*args):
+        call = subprocess.run(
+            [sys.executable, "-IS", str(tool), *args], cwd=tmp_path, text=True, capture_output=True
+        )
+        assert call.returncode == 2 and "error:" in call.stderr
+        assert "Traceback" not in call.stderr and not call.stdout
+        return call.stderr
+
+    # A matching hash does not make a malformed packet usable as an extraction.
+    error = reject("--verify", path, "--sha256", packet.digest(path.read_bytes()), "--directory", tmp_path)
+    assert "zip" in error.lower()
+    reject("--verify", tmp_path / "missing", "--sha256", "0" * 64)
+    reject("--build", path, "--revision", "not-a-revision")
+    assert path.read_bytes() == b"an incomplete handover"
 
 
 def test_no_indirection_when_rechecking_packet(repo, tmp_path):
@@ -353,11 +378,17 @@ def test_separate_review_entry_precedes_director_activity(repo, tmp_path):
         dst = tmp_path / name
         with zipfile.ZipFile(io.BytesIO(body)) as full, zipfile.ZipFile(changed, "w") as short:
             text = full.read("START-HERE.txt").decode("ascii")
-            assert text.index(packet.REVIEW) < text.index("Read AGENTS.md")
+            assert text.index(packet.REVIEW) < text.index("Read AGENTS.md") < text.index("Open first readings")
             assert text.index("--check-register") < text.index("--verify")
             if "python -IS" in text:
-                assert text.index(packet.REVIEW) < text.index("python -IS")
+                assert text.index("Open first readings") < text.index("python -IS")
+            session = full.read("docs/research/SESSION.md")
+            assert session.index(b"Open first readings") < session.index(b"research_brief.py")
+            assert b"SESSION.md#open-first-readings" in full.read("AGENTS.md")
+            assert b"results/research/READINGS.md" in session
+            assert "results/research/READINGS.md" not in full.namelist()
             assert full.read(packet.CHECKPOINTS) == (root / packet.CHECKPOINTS).read_bytes()
+            assert full.read(packet.CHARTER) == (root / packet.CHARTER).read_bytes()
             review = full.read(packet.REVIEW)
             assert review == (root / packet.REVIEW).read_bytes()
             assert b"before comparison" in review and b"research_brief.py" not in review
@@ -379,7 +410,7 @@ def test_explicit_local_check_survives_offline_and_excludes_private_material(rep
     (separate / "README.md").write_text("unpublished handover sentinel")
     current = record()
     prior = root / packet.LIST
-    prior.write_text(prior.read_text().replace(packet.HANDOVER + "\n", ""))
+    prior.write_text(prior.read_text().replace(packet.HANDOVER + "\n", "").replace(packet.CHARTER + "\n", ""))
     old = record()
     for options in (dict(agenda_only=True), dict(methods=True), {}):
         for revision in (current, old):
@@ -388,6 +419,7 @@ def test_explicit_local_check_survives_offline_and_excludes_private_material(rep
             assert packet.packet_index(data)[0] == revision
             with zipfile.ZipFile(io.BytesIO(data)) as z:
                 assert (packet.HANDOVER in z.namelist()) is (revision == current)
+                assert (packet.CHARTER in z.namelist()) is (revision == current)
                 assert (b"authorized local handover" in z.read("START-HERE.txt")) is (revision == current)
                 if revision == current:
                     assert z.read(packet.HANDOVER) == (root / packet.HANDOVER).read_bytes()
@@ -465,6 +497,7 @@ def test_support_an_edition_before_separate_design_copies(repo, tmp_path):
         (packet.DESIGNS, "design reader"),
         (packet.CHECKPOINTS, "checkpoint guide"),
         (packet.HANDOVER, "handover checker"),
+        (packet.CHARTER, "owner charter"),
     ],
 )
 def test_reject_missing_guidance_where_selected(repo, tmp_path, entry, kind):

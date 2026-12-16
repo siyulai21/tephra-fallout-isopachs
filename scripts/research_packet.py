@@ -21,6 +21,15 @@ DESIGNS = "scripts/research_designs.py"
 HANDOVER = "scripts/research_handover.py"
 REVIEW = "docs/research/REVIEW.md"
 CHECKPOINTS = "docs/research/CHECKPOINTS.md"
+CHARTER = "docs/research/CHARTER.md"
+# Preserve the instructions selected at each edition, including older handovers.
+COMPANIONS = {
+    DESIGNS: "design reader",
+    REVIEW: "review instructions",
+    CHECKPOINTS: "checkpoint guide",
+    HANDOVER: "handover checker",
+    CHARTER: "owner charter",
+}
 REQUIRED = frozenset(
     {
         LIST,
@@ -212,7 +221,7 @@ def agenda_paths(text, names):
     checked(bool(topics) and len(set(topics)) == len(topics), "Need one agenda link per topic")
     selected = GUIDANCE | {f"docs/research/work/{name}.md" for name in topics}
     # Older editions may lack some of the separate guides or the design reader.
-    selected = selected | ({DESIGNS, REVIEW, CHECKPOINTS, HANDOVER} & set(names))
+    selected = selected | (COMPANIONS.keys() & set(names))
     listed = {path for path in names if path.startswith("docs/research/work/")}
     checked(selected <= set(names) and listed <= selected, "Reconcile guidance, agenda and handover list")
     return sorted(selected)
@@ -301,6 +310,15 @@ def build(root, revision, *, agenda_only=False, methods=False):
         if REVIEW in listing
         else ""
     )
+    # Preserve the startup order of older archives rebuilt from the same commit.
+    start = "Read AGENTS.md and docs/research/SESSION.md, then docs/research/SHORT.md.\n"
+    if b"Open first readings" in bodies["scripts/research_packet.py"]:
+        start = (
+            "Read AGENTS.md and check Open first readings in docs/research/SESSION.md\n"
+            "before any summaries or examples. Then use docs/research/SHORT.md.\n" + scope
+        )
+    else:
+        start = scope + start
     register = (
         "Check study coverage with python -IS scripts/research_brief.py --check-register\n"
         if b"--check-register" in bodies["scripts/research_brief.py"] else ""
@@ -320,9 +338,8 @@ def build(root, revision, *, agenda_only=False, methods=False):
             + revision
             + ".\n"
             + role
-            + scope
-            + "Read AGENTS.md and docs/research/SESSION.md, then docs/research/SHORT.md.\n"
-            "Read the agenda with python -IS scripts/research_brief.py --partial\n"
+            + start
+            + "Read the agenda with python -IS scripts/research_brief.py --partial\n"
             "For selected examples use python -IS scripts/research_brief.py --available\n"
             + register
             + local
@@ -377,10 +394,8 @@ def members(saved):
     )
     allowed = set(selection(saved.read(LIST))) | required
     checked(names <= allowed, "Unexpected member outside the selection")
-    checked(DESIGNS not in allowed or DESIGNS in names, "Missing listed design reader")
-    checked(REVIEW not in allowed or REVIEW in names, "Missing listed review instructions")
-    checked(CHECKPOINTS not in allowed or CHECKPOINTS in names, "Missing listed checkpoint guide")
-    checked(HANDOVER not in allowed or HANDOVER in names, "Missing listed handover checker")
+    for path, label in COMPANIONS.items():
+        checked(path not in allowed or path in names, f"Missing listed {label}")
     return items
 
 
@@ -592,17 +607,24 @@ def main():
         if changed:
             raise SystemExit(1)
         return
-    if args.revision is not None:
-        body = build(ROOT, args.revision, agenda_only=args.agenda_only, methods=args.methods)
-        print("Commit", args.revision)
-        if args.build:
-            publish(args.build, body)
+    # Reserve exit 1 for a completed comparison that found changes. A missing
+    # input or a failed integrity check leaves no usable comparison.
+    try:
+        if args.revision is not None:
+            body = build(ROOT, args.revision, agenda_only=args.agenda_only, methods=args.methods)
+            if args.build:
+                publish(args.build, body)
+            else:
+                verify(args.verify, digest(body))
         else:
-            verify(args.verify, digest(body))
-    else:
-        body = verify(args.verify, args.sha256)
+            body = verify(args.verify, args.sha256)
+        if args.directory is not None:
+            count = check_directory(args.directory, body)
+    except (ValueError, OSError, subprocess.CalledProcessError, zipfile.BadZipFile, KeyError) as exc:
+        p.error(f"Cannot {'build' if args.build else 'verify'} handover. {exc}")
+    if args.revision is not None:
+        print("Commit", args.revision)
     if args.directory is not None:
-        count = check_directory(args.directory, body)
         print(count, "selected files and receipts match. Extra files are outside this check.")
     print(digest(body), args.build or args.verify)
     if args.compare_to is not None:

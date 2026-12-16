@@ -354,6 +354,55 @@ def test_search_identifiers_without_joining_different_digit_runs(query, accepted
     assert not any(matches(x) for x in unrelated)
 
 
+def test_short_list_covers_commands_in_the_full_selection():
+    manifest = (ROOT / "docs/research/short-session.paths").read_text().splitlines()
+    scripts = {s for s in manifest if s.startswith("benchmarks/")}
+    examples = ["benchmarks/" + entry.split()[0] for _, _, _, entry, _ in EXAMPLES]
+    assert len(examples) == len(scripts) and set(examples) == scripts
+    # Lattice loss imports ordinal_audit. Running that module directly also
+    # needs an archive and four tables omitted from the reduced packets.
+    extra = [(entry, set(paths) - set(manifest)) for _, _, _, entry, paths in EXAMPLES]
+    assert [(entry, len(missing)) for entry, missing in extra if missing] == [
+        ("wrapped_angular/ordinal_audit.py", 5)
+    ]
+
+
+def test_example_needs_each_prerequisite_and_not_its_standalone_reviewer(tmp_path):
+    topics = agenda()
+    entries = {entry: sources for _, _, _, entry, sources in EXAMPLES}
+    for entry in ("contour_error.py", "contour_check.py", "paired_isopachs.py"):
+        assert entries[entry] == ()
+    assert entries["paired_check.py --quick"] == ("benchmarks/paired_isopachs.py",)
+    command = "calbuco_signed_results.py --tables-only"
+    paths = entries[command]
+    assert len([p for p in paths if p.endswith("-p12.json")]) == 6
+    assert len([p for p in paths if p.endswith(".csv")]) == 8
+    assert any(p.endswith("/sources/README.md") for p in paths)
+    assert all(not p.endswith((".png", ".svg")) for p in paths)
+    for name in ("benchmarks/calbuco_signed_results.py", *paths):
+        file = tmp_path / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.touch()
+    assert any(command in line for line in choices(tmp_path, topics))
+    for name in ("benchmarks/calbuco_signed_results.py", *paths):
+        path = tmp_path / name
+        path.unlink()
+        assert all(command not in line for line in choices(tmp_path, topics)), name
+        path.touch()
+
+
+def test_missing_examples_are_searchable_by_case_and_station(capsys, tmp_path):
+    topics = agenda()
+    plans = registered(topics)
+    for alias in ("Van Eaton", "Cz.19", "V-Cz.n.a.1", "cal-022", "V-CAL002", "CAL22", "Cz.191", "CAL052"):
+        find_related(topics, plans, alias, tmp_path)
+        output = capsys.readouterr().out
+        in_design = alias not in ("CAL22", "Cz.191", "CAL052")
+        assert ("Historical example / calbuco_signed_results" in output) == in_design
+        assert "python -IS benchmarks/" not in output
+    assert not any(tmp_path.iterdir())
+
+
 def test_availability_requires_all_named_examples_without_loading_them(tmp_path):
     topics = agenda()
     for kind, name, question, entry, sources in EXAMPLES:
@@ -442,10 +491,14 @@ def test_short_question_search_does_not_require_or_read_example_files(tmp_path):
     assert fallback in run("--partial", "--find", "continuous check")
     menu = run("--available")
     assert fallback in menu and "report_selection" not in menu
+    assert "original work" in menu and "Next test and Decision" in menu
+    for phrase in ("shared visit", "skipped stations", "survey route"):
+        assert "Handover match in docs/research/work/volume.md" in run("--partial", "--find", phrase)
     (root / "benchmarks").mkdir()
     script = root / "benchmarks/report_selection.py"
     script.write_text("raise RuntimeError('never index private words')\n")
-    assert "report_selection" in run("--available")
+    updated = run("--available")
+    assert "report_selection" in updated and "No complete example" not in updated
     assert "report_selection" not in run("--partial", "--find", "private words")
     (root / "docs/research/SHORT.md").rename(root / "omitted.md")
     result = run("--partial", "--find", "named subset")
@@ -572,6 +625,27 @@ def test_both_davis_handovers_route_changes_beyond_the_readme(topic_name):
     assert "Recheck" not in history_note(topic, ("benchmarks/helens_davis_old.py",))
 
 
+def test_reclus_screening_tracks_the_underlying_contacts_and_analyses():
+    topic = next(t for t in agenda() if t.name == "reclus")
+    for key in ("Beta-470869", "Beta-470870", "PS0302", "PS0403", "BENITEZ-CHECK.md"):
+        assert matcher(key)(topic.text)
+    for name in (
+        "data/audits/andes-boom/witnesses.csv",
+        "data/audits/reclus-r1/benitez/ordering.csv",
+        "data/audits/reclus-r1/area/PLAN.md",
+        "data/sources/reclus-r1/age-contacts.csv",
+        "data/sources/reclus-r1/benitez/M21-T1.csv",
+        "data/sources/reclus-r1/S11-BASINS.md",
+        "benchmarks/andes_reclus_benitez_core.py",
+        "benchmarks/andes_reclus_ages.py",
+        "benchmarks/andes_reclus_drawing.py",
+    ):
+        assert (ROOT / name).is_file()
+        assert "Recheck" in history_note(topic, (name,))
+    for name in ("data/audits/reclus-r1-copy/README.md", "benchmarks/andes_reclus_ages_old.py"):
+        assert "Recheck" not in history_note(topic, (name,))
+
+
 def test_station_windows_belong_to_the_survey_evidence():
     topic = next(t for t in agenda() if t.name == "andes")
     source = "comparisons/wrapped-angular-covariance/calibration/calbuco-2015/"
@@ -669,3 +743,128 @@ def test_missing_historical_handover_limits_the_conclusion(tmp_path):
     note = history_note(topic, changes(tmp_path, start), root=tmp_path)
     assert "Cannot recover review evidence list" in note and "unchanged" not in note
     assert changes(tmp_path, _version(tmp_path, "rev-parse", "HEAD^{tree}")) is None
+
+
+def sample_intake(root):
+    """Two revisions share a path. A handover cites an earlier design under another topic."""
+    import csv
+    from scripts.research_brief import register_line
+
+    case = make_example(root)
+    folder = case.parent.parent
+    catalog = example_plan(root)
+    with catalog.open(newline="", encoding="utf-8") as source:
+        (original,) = csv.DictReader(source)
+    followup = dict(original, revision="e" * 40, sha256="0" * 64, study="An amended design")
+    other = dict(original, topic="east", design="comparisons/probe/PLAN.md", study="East experiment")
+    with catalog.open("a", newline="", encoding="utf-8") as out:
+        csv.DictWriter(out, fieldnames=REGISTER).writerows([followup, other])
+    receipt = register_line(catalog.read_bytes(), 3)
+    (folder / "README.md").write_text(
+        f"[Case](work/case.md) [East](work/east.md) [North](work/north.md)\n{receipt}\n"
+    )
+    case.with_name("east.md").write_text(case.read_text())
+    case.with_name("north.md").write_text(case.read_text())
+    amended = registered(agenda(root), root)[1]
+    case.with_name("east.md").write_text(
+        case.read_text().replace("## Evidence", "> Preserve the holdout.\n\n## Evidence")
+        + f"\n[See also]({amended.location()}#test)\n"
+        + "[Other](../../../gone.md)\n"
+    )
+    design = root / original["design"]
+    design.parent.mkdir(parents=True)
+    design.write_bytes(b"design\n")
+    shutil.rmtree(root / "ledger")
+    (root / "scripts").mkdir()
+    script = shutil.copy(ROOT / "scripts/research_brief.py", root / "scripts")
+    return [sys.executable, "-ISB", script, "--triage"], design
+
+
+def test_other_editions_are_leads_outside_the_selection(tmp_path):
+    command, design = sample_intake(tmp_path)
+    path = design.relative_to(tmp_path).as_posix()
+
+    def read(*args):
+        return subprocess.run([*command[:-1], *args], text=True, capture_output=True, check=True)
+
+    east = ("--topic", "east")
+    for args in (("--triage", *east), ("--partial", "--plans", *east), ("--partial", "--find", "amended design")):
+        result = read(*args)
+        assert "An amended design" in result.stdout and "A geographic contrast" not in result.stdout
+        assert "study-register.csv line 2" in result.stderr and "--find " + path in result.stderr
+    both = read("--partial", "--find", path)
+    assert "An amended design" in both.stdout and "A geographic contrast" in both.stdout
+    assert not both.stderr and not read("--triage").stderr and not read("--triage", "--topic", "north").stderr
+
+
+def test_triage_is_compact_offline_and_explicit_about_pinned_designs(tmp_path):
+    cmd, design = sample_intake(tmp_path / "edition")
+
+    def summary(*args):
+        return subprocess.check_output([*cmd, *args], text=True, cwd=tmp_path)
+
+    all_text = summary()
+    assert "Study register · 3 designs" in all_text
+    assert "matches here 1" in all_text and "differs here 1" in all_text
+    assert "East experiment" not in all_text and "A geographic contrast" not in all_text
+    assert "Preserve the holdout." in all_text and "Check the original site log." in all_text
+    assert "No designs filed here" in summary("--topic", "north")
+    east = summary("--topic", "east")
+    assert "Missing Evidence links 1/1" in east and "other missing paths 1" in east
+    assert "external Evidence links unverified 1" in east
+    assert "Preserve the holdout." in east and "Check the original site log." in east
+    assert "Filed here" in east and "absent here 1" in east
+    assert "Cited here and filed elsewhere" in east and "differs here 1" in east
+    assert "4 [east] East experiment" in east and "3 [case] An amended design" in east
+    assert all(s not in east for s in ("A geographic contrast", "https://", "gone.md", "Compare two dated"))
+    assert "open reviews" in east and "private handovers" in east and "study status" in east
+    assert not (tmp_path / "edition/results").exists()
+    assert east == summary("--partial", "--topic", "east")
+    design.rename(tmp_path / "outside")
+    design.symlink_to(tmp_path / "outside")
+    assert "symbolic link skipped 2" in summary("--topic", "case")
+    design.unlink()
+    design.mkdir()
+    assert "non-file skipped 2" in summary("--topic", "case")
+
+
+@pytest.mark.parametrize(
+    "flag", ["--plans", "--available", "--changes", "--check-register", "--find", "--topic"]
+)
+def test_triage_rejects_ambiguous_modes_and_unknown_topic(tmp_path, flag):
+    cmd, _ = sample_intake(tmp_path)
+    result = subprocess.run(
+        [*cmd, flag, *(["unknown"] if flag in ("--find", "--topic") else [])],
+        text=True, capture_output=True,
+    )
+    assert result.returncode == 2 and not result.stdout
+    assert ("Choose one of" if flag == "--topic" else "Use --triage alone") in result.stderr
+
+
+@pytest.mark.parametrize("missing", [True, False])
+def test_triage_requires_receipted_register_even_for_empty_topic(tmp_path, missing):
+    cmd, _ = sample_intake(tmp_path)
+    f = tmp_path / "docs/research/README.md"
+    first, receipt = f.read_text().splitlines()
+    f.write_text(first + "\n" + ("" if missing else receipt.replace("3 designs", "2 designs")) + "\n")
+    result = subprocess.run([*cmd, "--topic", "north"], text=True, capture_output=True)
+    assert result.returncode == 2 and not result.stdout
+    assert "receipt" in result.stderr and "--partial" in result.stderr
+
+
+def test_triage_reports_unreadable_designs(tmp_path, monkeypatch, capsys):
+    from scripts.research_brief import show_triage
+
+    _, design = sample_intake(tmp_path)
+    topics = agenda(tmp_path, partial=True)
+    plans = registered(topics, tmp_path)
+    get_info = Path.lstat
+
+    def blocked(path):
+        if path == design.parent:
+            raise PermissionError(path)
+        return get_info(path)
+
+    monkeypatch.setattr(Path, "lstat", blocked)
+    show_triage(topics[0], plans, tmp_path, detail=True)
+    assert "unreadable 2" in capsys.readouterr().out
