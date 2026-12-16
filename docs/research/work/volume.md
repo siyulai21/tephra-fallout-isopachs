@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-14 UTC at `5f2ca04a99011c8e36bb5a99dc7cdb0154033ffd`.
 
-> Across three synthetic layouts the order held for every adjacent pairing on eight rings. On the inner six rings a single pairing choice could reverse it. Check whether repeat visits depended on earlier findings. If the itinerary is missing, test a stopping rule with a matched budget.
+> With equal expected effort, retaining only the last positive depth can erase the difference between two synthetic deposits. Look for time-ordered field logs. If unavailable, test how shared preservation conditions affect the value of a return.
 
 ## Evidence
 
@@ -28,13 +28,15 @@ On 16 December 2026 the [survey route comparison](../../../comparisons/wrapped-a
 
 The [Hudson lake records](../../../data/sources/hudson-1991/lake_core_measurements.csv) and [audit](../../../data/audits/hudson-1991/README.md) give four base drives with four zeros, LS05, LLP03, LM01 and LM06. All four have a same-day suffixed drive. No other base ID does. The [roster test](../../../tests/test_airfall_surveys.py) verifies this pattern. It does not establish the collection order. Use the [Argentine records](../../../data/audits/hudson-1991/localities.csv) for a separate comparison of detection and preserved depth.
 
+On 16 December 2026 a [two-attempt calculation](../../methods/repeat-visits.md) compared a stopping rule that allows a second attempt only after failure with advance planning. Under independent recoveries, matching expected attempts at each pair under the reference field ties the full-history scores. Keeping all successes tagged by attempt favors the adaptive rule or ties when the roster includes blanks. Keeping only the final positive depth permits either ranking. Matching effort only across the entire survey can even reverse the full-history preference. The [enumeration](../../../benchmarks/repeat_visits.py) and [independent checks](../../../tests/test_repeat_visits.py) use invented probabilities. They leave the Hudson search rule and the volume models unresolved.
+
 ## Next test
 
 Can a dated field log distinguish planned pairs from returns prompted by failure to recover a layer?
 
 For Hudson seek instructions, times, lake access conditions, unsuccessful searches, specimen numbers and the original treatment of suffixed drives. An itinerary written before coring could rule out some adaptive designs. A list compiled afterward cannot. Check surveys where unsuccessful attempts were retained as well as ones that list only final depths.
 
-Without an independent log, design a small experiment in which a failed recovery changes the chance of another attempt. Match expected effort under an explicit reference field. Keep the decision rule fixed under the rival and report the resulting budget there. Compare saved attempts, final results alone and complete visit histories. Check whether the final depths depend on the stopping rule and whether effort is still comparable. Keep each visited location distinct from an unattempted one.
+Without an independent log, hold both single-attempt distributions fixed and vary the dependence of nearby recoveries. What is the weakest dependence that reverses the tagged comparison for either constructed rival? Bound the feasible joint laws before searching. Keep the rule fixed under the rival and report both budgets. Treat a reversal as a sensitivity result until the dependence is constrained by field evidence.
 
 For the separate [concentration design](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a8c435765cc8709a723c1f2c036c63d617592425/comparisons/wrapped-angular-covariance/enco-concentration/design.md) read both the [point-likelihood correction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/71de1e51897e957ff8a97fe794403a59b2a0c1ed/comparisons/wrapped-angular-covariance/enco-concentration/likelihood.md) and the [secondary budget amendment](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9b0490b19a39162a2daa66d8bf1607fb3f0524a/comparisons/wrapped-angular-covariance/enco-concentration/budget.md). Apply both exact-budget checks at every class trial on both stored and complete laws for the rare-class test only. The [Misti study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5d60bde7686cdc87322f57e045226a53c04f9afc/comparisons/wrapped-angular-covariance/misti-sacarosa/volume/PLAN.md) instead borrows the specified stored-law calculation. Check the shared edition against the [western log study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/761a0f39b2b1912ca96cce300679d52c5a2aacca/comparisons/wrapped-angular-covariance/misti-sacarosa/alavi/PLAN.md) without treating those observations as a check on the whole volume.
 
@@ -43,6 +45,8 @@ For the separate [concentration design](https://github.com/siyulai21/tephra-fall
 Keep any ranking conditional on the assumed search process. If a different route structure with the same marginal effort changes a decision, require evidence about joint visits before using the ordering. Report ties, changes under the rival amplitude and the dependence on which route information was retained. For the separate prior test, if similarly supported fields get very different posterior weights, quantify how much of the difference comes from the prior. Check whether the extended survey discriminates the two. A result on exposed truth is a mechanism check. External validation requires a [separate protected challenge](../../../comparisons/wrapped-angular-covariance/calibration/BLIND.md). Treat the [completed 252 fits](trials.md) as development evidence. Keep candidate and released fits separate.
 
 ## Recovery
+
+Run `python -IS benchmarks/repeat_visits.py` and `python -m pytest -q tests/test_repeat_visits.py`. Both plans average three attempts under all three fields. The final records coincide under retry for rival A and under planning for rival B.
 
 Run `python -m benchmarks.wrapped_angular.volume_routes` for both 216-row summaries and `python -m pytest -q tests/test_volume_routes.py tests/test_airfall_surveys.py` for the calculations and field controls.
 
