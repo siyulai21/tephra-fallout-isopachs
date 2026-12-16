@@ -61,6 +61,10 @@ After a substantial investigation, note what changed and whether the resources w
 
 Report findings, uncertainties, corrections, simplifications, efficiency, revisions, checks, local-only work and matters needing attention. Respect interruptions immediately.
 
+### Latest session, 16 December 2026
+
+Reusing four forecasts and two synthetic fields let us [separate target sensitivity from training effects](work/helens.md) and [test route choices](work/volume.md) without refitting. The field checks corrected three station histories. An independent calculation found a limit to the two-site rule. These gains justified about 23 minutes through initial local validation, including four parallel specialist assignments totalling roughly 14 specialist minutes. The main route calculation took about 1.5 seconds. Exact token and billing figures are unavailable. Check the atlas receipt as soon as row sources change and try the old search terms when replacing an agenda question. A dated field log could discriminate between survey designs better than another sweep of the same layouts.
+
 ## Session cadence
 
 The owner controls execution. A suggested interval of two to three days fits ordinary research. Combine due reviews with that work when practical. A missed session creates no backlog of runs. In the next authorized session use the latest verified record, address urgent discoveries or conflicts immediately and finish outstanding reviews by importance. The repository schedules nothing.
