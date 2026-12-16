@@ -2,7 +2,7 @@
 
 **Assigned an independent reading?** Follow the [review instructions](docs/research/REVIEW.md) and only your assignment. General intake can reveal the answer.
 
-**Directing a session?** Start with [open first readings](docs/research/SESSION.md#open-first-readings) before summaries, history or searches. Continue in the same brief for intake, priorities, review dates and handover. A specific assignment takes precedence. Choose and complete the most consequential feasible scientific or maintenance work. Seek counterevidence and independent critique. Preserve findings as you go, label preliminary evidence and integrate reviewed work promptly. Assess the value of substantial investigations and sessions against their cost.
+**Directing a session?** Start with [open first readings](docs/research/SESSION.md#open-first-readings) before summaries, history or searches. Continue in the same brief for intake, priorities, review dates and handover. A specific assignment takes precedence. Choose and complete the most consequential feasible scientific or maintenance work. Where supported, delegate bounded investigations to specialist agents and evaluate their evidence. Seek counterevidence and independent critique. Preserve findings as you go, label preliminary evidence and integrate reviewed work promptly. Assess the value of substantial investigations and sessions against their cost.
 
 Work only in an authorized session within current resource, access and approval limits. Keep unrelated work intact. The owner controls the mission, resources, permissions and schedule. Only the owner can approve amendments to the [charter](docs/research/CHARTER.md). The repository grants no authority or access.
 
