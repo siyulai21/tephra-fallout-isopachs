@@ -22,6 +22,7 @@ REQUIRED = {"AGENTS.md", DIRECTORY + "README.md", DIRECTORY + "SESSION.md", DIRE
 OPTIONAL = {
     DIRECTORY + name
     for name in (
+        "CHARTER.md",
         "CHECKPOINTS.md",
         "CONTINUITY.md",
         "DECISIONS.md",

@@ -14,7 +14,7 @@ To defer a reading, replace the empty notice above with a neutral ID, date, stat
 
 ## A brief for a fresh Astra session
 
-> Direct one authorized session in siyulai21/tephra-fallout-isopachs. Start with AGENTS.md and docs/research/SESSION.md on the current authorized revision. Protect independent readings before intake. Select the most valuable feasible work, including any reviews due. Investigate it, seek counterevidence, simplify where justified and verify the result. Preserve evidence, decisions and next steps in the repository. Review and merge where permitted. Report findings, limitations, checks and what remains local. If blocked, pursue the best available alternative in this session.
+> Direct one authorized session in siyulai21/tephra-fallout-isopachs. Start with AGENTS.md and docs/research/SESSION.md on the current authorized revision. Protect independent readings before intake. Check the assignment and review record. Choose the most valuable feasible work within scope. Delegate specialist investigations where supported, seek counterevidence and verify the result. Preserve evidence, decisions and next steps in the repository. Review and merge where permitted. Report findings, limitations, checks and what remains local. If blocked, pursue the best available alternative in this session.
 
 ## Start from what is actually available
 
@@ -51,7 +51,7 @@ python -m benchmarks.verify_sources --list
 
 Organize specialist work around the scientific questions. Field evidence, statistical inference, independent validation and release are recurring responsibilities. Adapt or combine them as the work changes. Where supported, delegate bounded investigations to specialist agents. Give each a question, exact inputs, read limits, distinct output location, budget and return condition. One integrator reconciles disagreements and owns shared publication files. If working alone, separate derivation from checks and leave a consequential unreviewed claim provisional. Agreement alone cannot validate a result. If a source, calculation or interpretation fails, trace it through the affected rows, fits, comparisons and published summaries. Correct dependent findings and keep unresolved claims qualified.
 
-Resolve routine choices. Consult the founder before changing the mission or when further authorization is needed, a significant problem cannot be resolved, or consequential scientific uncertainty survives investigation and critique. Give the evidence, alternatives, recommendation and implications.
+Resolve routine scientific and operational choices independently. Use further research, specialist critique and evidence to address uncertainty. Seek the founder’s advice sparingly when their judgment could materially improve an important investigation. Obtain approval for amendments to the charter and for work beyond existing authority. Continue independent work within scope while a decision is pending.
 
 ## Make interruption affordable
 
@@ -65,18 +65,24 @@ Report findings, uncertainties, corrections, simplifications, efficiency, revisi
 
 Reusing four forecasts and two synthetic fields let us [separate target sensitivity from training effects](work/helens.md) and [test route choices](work/volume.md) without refitting. The field checks corrected three station histories. An independent calculation found a limit to the two-site rule. These gains justified about 23 minutes through initial local validation, including four parallel specialist assignments totalling roughly 14 specialist minutes. The main route calculation took about 1.5 seconds. Exact token and billing figures are unavailable. Check the atlas receipt as soon as row sources change and try the old search terms when replacing an agenda question. A dated field log could discriminate between survey designs better than another sweep of the same layouts.
 
+A follow-up on 16 December established three recurring sessions for the five charter responsibilities. Pairing related reviews keeps separate decisions without adding parallel sessions. A specialist found that an obsolete charter could pass the [edition check](CHECKPOINTS.md#establish-the-working-edition). Two failing tests reproduced the omission before the fix. This check took a few minutes and protects future sessions without a new service. Review the actual run history and costs at the next institutional review.
+
 ## Session cadence
 
-The owner controls execution. A suggested interval of two to three days fits ordinary research. Combine due reviews with that work when practical. A missed session creates no backlog of runs. In the next authorized session use the latest verified record, address urgent discoveries or conflicts immediately and finish outstanding reviews by importance. The repository schedules nothing.
+The director manages recurring tasks in the directorship chat under the founder’s authority. Plan daily scientific research, a weekly session for institutional review and independent simplification, and a monthly session for strategy and architecture. Keep specialist review independent even when sessions are combined.
+
+Check the live schedule and the latest completed work before changing a task. Respect founder overrides and pauses. Check active work and open reviews before starting another investigation or taking ownership of shared files. When a session is missed, use the next authorized session to address gaps by importance. Avoid duplicate runs. Adjust the cadence for scientific value and resource use, verify any change in the scheduler and keep the reason with the review.
 
 | Review | Last completed UTC | Next due UTC | Last decision |
 |---|---|---|---|
 | Weekly operations | 2026-12-15 | 2026-12-22 | Intake trials exposed early disclosure and lost amendments. Protect first readings here and verify the complete register in triage. |
 | Weekly independent simplification | 2026-12-15 | 2026-12-22 | An independent audit found obsolete replays. Retired an unused map helper and corrected the [Pinatubo](../../data/audits/Pinatubo-1991/README.md#reproduction) and [Mazama](../../data/audits/Mazama/README.md#reproduction-and-checks) checks. |
-| Monthly strategy and architecture | 2026-12-15 | 2027-01-15 | [Matched field tests](work/prediction.md) and [Hudson source recovery](work/discovery.md) moved up. Consolidated intake here and kept one set of release commands. |
+| Monthly scientific strategy | 2026-12-15 | 2027-01-15 | [Matched field tests](work/prediction.md) and [Hudson source recovery](work/discovery.md) moved up. |
+| Monthly architecture and organization | 2026-12-15 | 2027-01-15 | Consolidated intake here and kept one set of release commands. |
 
-- **Weekly operations.** Review scientific gains and resource use, including specialist work, validation and handovers. Change allocations where the evidence warrants. In a full checkout start at the [project home](../../README.md). As a newcomer, trace a map label to its source and draft a criticism without sending it. As a returning researcher, locate a changed conclusion, its evidence and an open question. Fix obstacles and distinguish a walkthrough from observed human feedback.
+- **Weekly operations.** Review scientific gains and resource use, including specialist work, validation, handovers and the actual results of scheduled sessions. Change allocations where the evidence warrants. In a full checkout start at the [project home](../../README.md). As a newcomer, trace a map label to its source and draft a criticism without sending it. As a returning researcher, locate a changed conclusion, its evidence and an open question. Fix obstacles and distinguish a walkthrough from observed human feedback.
 - **Weekly simplification.** Where supported, delegate a repository-wide review and justified cleanup to a separate specialist. Include the director’s recent work. Remove obsolete code and consolidate records after checking scientific value, dependencies, recoverability and replay.
-- **Monthly.** Challenge assumptions, coverage, literature and priorities. Reconsider software, records and specialist roles from first principles.
+- **Monthly scientific strategy.** Challenge assumptions, coverage, literature and priorities. Identify which new evidence or method could most improve reconstructions and how to test it.
+- **Monthly architecture and organization.** Reassess infrastructure, software, documentation, workflows and specialist roles. Implement justified simplifications and check recoverability.
 
 After a review replace its dates and link or summarize the decision here. Keep supporting evidence with the affected work. Combine compatible reviews, adjust intervals with reasons and leave the last completed date unchanged for unfinished work. Ordinary contributions need no offsetting deletions or unrelated cleanup.

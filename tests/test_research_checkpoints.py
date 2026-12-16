@@ -143,6 +143,7 @@ def test_unexamined_edition_is_not_current(tmp_path, history):
     "name",
     [
         "AGENTS.md",
+        "docs/research/CHARTER.md",
         "docs/research/SESSION.md",
         "docs/research/WORKFLOW.md",
         "docs/research/CHECKPOINTS.md",
@@ -161,6 +162,27 @@ def test_selected_edition_uses_working_input_bytes(tmp_path, history, name):
     assert report["checkpoints"][0]["verified"]
     assert not verified(report)
     assert [r["path"] for r in report["guidance"]["files"] if r["state"] != "matches"] == [name]
+
+
+def test_charter_editions_and_missing_working_copy(tmp_path, history):
+    before, _, _ = history
+    name = "docs/research/CHARTER.md"
+    assert verified(recover(tmp_path, listing(main=before), against="main"))
+    current = save(tmp_path, {name: b"Director manages the schedule.\n"}, "founder approves charter")
+    tips = listing(main=current)
+    assert verified(recover(tmp_path, tips, against="main"))
+
+    def check_mismatch(state):
+        report = recover(tmp_path, tips, against="main")
+        assert not verified(report)
+        mismatches = [row for row in report["guidance"]["files"] if row["state"] != "matches"]
+        assert mismatches == [{"path": name, "state": state}]
+
+    path = tmp_path / name
+    path.write_bytes(b"Earlier instructions.\n")
+    check_mismatch("different bytes")
+    path.rename(tmp_path / "old-charter")
+    check_mismatch("no regular working file")
 
 
 def test_later_amendment_on_another_tip(tmp_path, history):
