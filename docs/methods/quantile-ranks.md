@@ -21,6 +21,20 @@ Within each budget let $F$ be the average CDF of $n$ independent scalars. The [r
 
 Verify those conditions for every application. An optional local source with shared random proposals may require conditioning on the proposal banks and checking the resulting pooled target. This does not control error in those banks. Unequal weights, dependent draws, changed grids or refitting can change the argument. [Scale-stratified sampling](../../comparisons/wrapped-angular-covariance/enco-tail/methods.md) uses a different construction. Count all looks that could lead to reporting, including rejected earlier budgets. The union bound allows dependence across looks, cases and probabilities. Do not pool looks, select the narrowest among separate 95% analyses or drop failed simulations.
 
+## Can a change of factor explain the coefficients?
+
+The [catalogue replay](../../comparisons/wrapped-angular-covariance/calibration/monte-carlo/README.md#replay-of-the-31-survey-catalogue) compares indexed draws and separately tests a small stored sample. It checks the stored strata, designs and shapes against a new draw with the original seed. The selection of a specific mixture row inside a stratum is **inferred** from the random stream. Several rows may have the same labels and different means.
+
+In one covariance group, stack the two populations. Let $X$ be the matrix of stored coefficient rows minus their inferred means, $Z$ the regenerated standard normal rows and $C=LL^\top$ the positive definite covariance. Is there a **single** factor $A$ with $AA^\top=C$ and $X=ZA^\top$? In exact arithmetic this is equivalent to
+
+$$
+(XL^{-\top})(XL^{-\top})^\top=ZZ^\top.
+$$
+
+Indeed every such $A$ is $L$ times an orthogonal matrix. Conversely, equal row inner products define an isometry between row spans that extends to an orthogonal map on the full space. Both populations must use the same map. The [test](../../tests/test_calibration_precision.py) flips one population alone to show why separate comparisons can miss a discrepancy.
+
+The [implementation](../../benchmarks/wrapped_angular/calibration_precision.py) uses a Cholesky solve and divides the Frobenius norm of the difference by the larger of the two norms, returning zero for two zero matrices. Small residuals establish numerical compatibility with the assumed picks and streams. They cannot identify a unique factor, validate unobserved directions or establish that a different seed used the same factor. For instance any 64 vectors in 65 dimensions leave a direction orthogonal to all of them. Reflection along that direction fixes all 64 vectors and preserves a standard normal law. A fresh vector almost surely changes. This [counterexample](../../tests/test_calibration_precision.py) is why a passing quick check cannot certify the volume draws.
+
 ## Tail argument
 
 Use $Q=\inf\{x:F(x)\ge p\}$. Take an error allowance $\delta=\alpha/(2BT)$ for each tail with $B$ possible budgets and $T$ targets. Let $L$ be the greatest integer $0\le L\le np$ such that $\Pr[\mathrm{Bin}(n,p)<L]\le\delta$. Let $U=n+1-L(1-p)$ by reflection. If $X_{(L)}>Q$, the **inclusive** count at $Q$ is at most $L-1$ and its mean is at least $np$. If $X_{(U)}<Q$, the **strict** count there is at least $U$ and its mean is at most $np$. Each failure has probability at most $\delta$ by the comparison below and binomial monotonicity. This covers ties and atoms. It suffices to protect the fixed true quantile at each look.

@@ -60,7 +60,47 @@ Keep the original Chernoff ranges as the main diagnostic. Pairing assumes the or
 
 [Paired endpoint results](paired-quantiles.csv) · [Paired historical checks](paired-truth.csv)
 
+## Replay of the 31-survey catalogue
+
+**The archive fixes the simulated values. A seed alone did not recover six of the simulations.** This separate check uses the [31-survey release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/8aecb3c10ed2e47bdec7a6e6b1839eee4744cc67). The historical estimates above still describe 29 surveys.
+
+For all 31, the 425,984 saved volume draws reproduce the printed quantiles. We checked the recorded refinement histories and the final population splits. Only Enco failed the release draw check. To quantify sampling precision, [binomial ranks](../../../../docs/methods/quantile-ranks.md) protect 93 endpoints and five possible budgets together at 95%, conditional on the fitted laws, independent within-budget simulation and the final grid. On the **same draws**, these limits are narrower at every endpoint than the simultaneous Chernoff limits. Here the factor is the larger of estimate / lower limit and upper limit / estimate. The ratio of upper to lower limit measures the full span.
+
+| Volume quantile | Median factor, Chernoff | Median factor, binomial | Factors above 1.2, Chernoff → binomial | Binomial spans above 1.2 |
+|---|---:|---:|---:|---:|
+| 2.5% | 1.0492 | 1.0461 | 2 → 0 | 2 |
+| Median | 1.0304 | 1.0257 | 0 → 0 | 0 |
+| 97.5% | 1.2153 | 1.1954 | 20 → 15 | 27 |
+
+We then regenerated coherent fields from each saved posterior. At the archived count every indexed volume agreed to relative tolerance 10⁻⁷ in 25 surveys. The other six differed at **every** index (18,432 in total). A separate sample stored in each posterior uses seed 31657, 32 fields per population. The stored population, bin, design and shape labels agreed. These labels can be shared by different mixture entries. In these six surveys each of its 64 coefficient vectors differed by more than 10⁻⁷ in at least one coordinate, before integration. This localizes a discrepancy upstream of quadrature. A [covariance factor](../../../../src/empirical_isopach/models/wrapped_angular/field.py) can change sign or rotate inside an eigenspace while preserving the Gaussian distribution. The [factor check](../../../../docs/methods/quantile-ranks.md#can-a-change-of-factor-explain-the-coefficients) across 301 sampled covariance groups gave relative discrepancies under 4 × 10⁻¹⁴. A change of factor is consistent with these coefficients given the reconstructed picks. The check cannot establish the cause for the separate volume draws.
+
+| Survey | Draws per population, saved → replay stop | Change in 97.5th percentile, saved count | Change at replay stop |
+|---|---:|---:|---:|
+| Aira | 1,024 → 1,024 | +1.50% | +1.50% |
+| Askja | 1,024 → 1,024 | +6.32% | +6.32% |
+| Aso-4 | 1,024 → 4,096 | +2.98% | −4.55% |
+| Hudson | 4,096 → 4,096 | −5.81% | −5.81% |
+| Shikotsu-1 | 1,024 → 4,096 | +11.34% | +1.81% |
+| Tōya | 1,024 → 4,096 | −1.63% | −1.33% |
+
+Both columns use the archived percentile as denominator. At 1,024 draws per population the upper endpoint changed from the preceding 256-draw estimate by 20.6%, 12.4% and 18.9% for Aso-4, Shikotsu-1 and Tōya. Each failed the 12% refinement criterion despite passing split and spatial checks. Each passed at 4,096. Enco again exhausted its budget with a warning.
+
+All regenerated endpoints fell inside the original simultaneous sampling ranges, both at fixed count and after stopping. Two apparent rankings reversed. Hudson's lower endpoint rose from 2.076 to 2.127 km³ across Neltume's 2.085. Aso-4's upper endpoint moved from 3,482 to 3,586 km³ at fixed count, then to 3,324 at the new stop, below Youngest Toba Tuff's 3,364. Both pairs have overlapping numerical ranges. Leave those orderings unresolved. Agreement within a range is a diagnostic. The coverage statement concerns fixed-law quantiles, independent of any comparison chosen after replay.
+
+### Repeat the check
+
+From the repository root with NumPy 2.4.6, single-thread OpenBLAS, CPython 3.12.14 or 3.11.18, run the [read-only calculation](../../../../benchmarks/wrapped_angular/calibration_precision.py) below. On this system both installations produced identical JSON lines. Numerical libraries and hardware can change regenerated fields. Use the same input edition when comparing runs and check for all 31 lines before summarizing.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -B -m benchmarks.wrapped_angular.calibration_precision --root . --catalogue --regenerate
+```
+
+Omit `--regenerate` for a shorter check of the saved draws, ranks and small sample. The full check uses seed 72821, both archived spatial rules, batched annular integration and every population size through the later of the archived budget and first current stop. `regeneration.archived_budget` compares the indexed fields through their integrated volumes. `regeneration.current_stop` gives the replayed histories. The largest relative difference at one index can reflect a different random draw there. Compare quantiles before drawing a conclusion about volume. The output identifies the archived engine by its reported hash. This reuses the posterior packets with the current reader and sampler. The original software environment and fitting step are outside this replay.
+
 ## Reproduce
+
+The following commands reproduce the original 29-survey analysis.
 
 Use the project environment at the repository root. These commands use the [original precision calculation](../../../../benchmarks/wrapped_angular/calibration_precision.py), [paired extension](../../../../benchmarks/wrapped_angular/calibration_pairs.py) and [figure code](../../../../benchmarks/wrapped_angular/calibration_precision_plot.py). No eruption fit is rerun. The historical checks replay the raw populations from the published calibration archives.
 
