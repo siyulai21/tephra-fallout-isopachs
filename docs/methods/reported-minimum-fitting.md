@@ -30,6 +30,22 @@ At each held-out documented minimum `L`, score the preserved-bed predictive dist
 
 [Catalogue field-validation table](../../comparisons/field-validation.csv) uses the registered minimum marker and row ID to rescore unchanged archived forecasts, checking input and prediction hashes. Each design has per-fold rows and an equal-fold mean over nonempty groups. An empty group is blank; if a stored CDF rounded to 1, the reconstructed event score is infinite and flagged, not clipped. Resolve such an event with a direct log-survival calculation if finer precision is needed. Existing packet scores remain available for historical replay, but they treat fitted minima as points. Use the field-validation scoring rules in both revisions when comparing fits; use the same input evidence and held-out splits for matched comparisons.
 
+#### When a tail rounds away
+
+A rounded CDF of 1 cannot tell you how far into the tail a documented minimum lies. Even a CDF just below 1 can lose most of the precision of its complement. For instance, a standard normal variable exceeds 9 with probability about 1.13 × 10⁻¹⁹. Its binary64 CDF rounds to 1, while the log probability of exceedance is about −43.63 nats.
+
+For **new checks with the training-only posterior in memory**, use [one_sided_scores](../../benchmarks/wrapped_angular/mixture_tails.py). Pass the regional posterior from the original fold and the omitted rows from the same survey edition, with their original row IDs. Check input hashes and split membership separately. The function evaluates the preserved-bed distribution, including the supplied measurement errors. It returns log probabilities for upper limits and minima, keyed by row ID. Negate to obtain losses and aggregate each evidence kind separately. It skips point measurements and intervals. Keep the archived results intact. A saved CDF or a full-data fit cannot stand in for the training-only law.
+
+```python
+from benchmarks.wrapped_angular.mixture_tails import one_sided_scores
+
+scores = one_sided_scores(posterior, held_out)
+minima = held_out.reported_minimum | (held_out.lower_censored & ~held_out.interval)
+minimum_losses = [-scores[i] for i in held_out.row_ids[minima]]
+```
+
+For each event threshold on the log thickness scale, standardize it separately within each Gaussian component. Compute log sums of weight times the component CDF and survival probability, subtracting the log sum of weights. Keep the smaller probability's log `s` and derive the other log as `log1p(-exp(s))`. When `s ≤ −log(2)` the absolute sensitivity of this complement to error in `s` is at most one. Its relative sensitivity to absolute error in `s` is at most `1/log(2)`. This controls error propagation in exact arithmetic. It gives no universal floating-point accuracy guarantee. If the small probability underflows, the larger probability's log may round to zero. An unrepresentable small-tail log raises an error. The [numerical tests](../../tests/test_mixture_tails.py) include rare components, weight scaling, both minimum encodings and a synthetic held-out fit.
+
 For a comparison on identical field rows, use [the paired check](target-robustness.md#compare-holdouts-on-the-same-field-rows). [Sensitivity to individual eruptions](../../comparisons/README.md#does-one-eruption-change-the-comparison) can change the apparent ordering even with a common target set.
 
 Regenerate this report with `python -m benchmarks.wrapped_angular.field_validation --write` or score an earlier checkout with `--root PATH` without modifying it.
