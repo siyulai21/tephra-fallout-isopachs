@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-15 UTC at `c0ac0865d1f93a9714beee9418a02e36cd3aa298`.
 
-> Geographic fold 3 and the distal test share 51 of 52 targets. Recover station dates and loading conversions before dividing residuals by source. If blocked, bound the effect of the two unmatched targets.
+> The increase in median error persists on the shared 51 stations, even when all 33 TB sites are also omitted. Geographic fold 3’s density score depends on which stations count. Seek a station key for the two anonymous Spokane reports. If blocked, check the Wood traverse against original route logs.
 
 ## Evidence
 
@@ -16,17 +16,19 @@ For `MSH-JD1` and `MSH-JD21`, check the [Davis tables](../../../data/audits/moun
 
 Check the [fixed-mask summaries and observations](../../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/), [Montana conversion evidence](../../../data/audits/mount-st-helens-1980/reinspection/loading/), [loading reconstruction](../../../benchmarks/helens_loading.py) and [Wood source check](../../../data/audits/mount-st-helens-1980/reinspection/wood/) before assigning independence. In particular track `MSH-TB1` separately from `MSH-TBUNKNOWN`. Check the result after omitting `MSH-SW328` and `MSH-SW344` together.
 
-On 2026-12-15 UTC a [mathematical check](../../methods/target-robustness.md) separated uncertainty in a common multiplier, separate target edits and changes at the same sites across both tests. The [reader](../../../benchmarks/target_robustness.py) checks the [paired table receipt](../../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/receipt.json) and the station identifiers. An exchange of equal-depth station codes in one test can escape separate score checks. The artificial examples are available in the methods selection. With the paired table available, compare the full and shared sets under fixed forecasts. Check station dates and loading conversions before defending any cap or shared group. A bound on the influence of held depths cannot establish what happens when the same stations enter training.
+On 2026-12-15 UTC a [mathematical check](../../methods/target-robustness.md) separated uncertainty in a common multiplier, separate target edits and changes at the same sites across both tests. The [reader](../../../benchmarks/target_robustness.py) checks the [paired table receipt](../../../comparisons/wrapped-angular-covariance/idw-control/helens-fixed/receipt.json) and the station identifiers. An exchange of equal-depth station codes in one test can escape separate score checks. The artificial examples are available in the methods selection.
+
+The [16 December 2026 comparison](../../../comparisons/wrapped-angular-covariance/idw-control/HELENS-TARGETS.md) and [replay](../../../tests/test_helens_targets.py) isolate target changes from training. On the shared 51 records revised medians fall short at 51 and 50 sites. Removing one site reverses the geographic fold 3 density ranking in 9 of 52 cases. For `MSH-JD_UNKNOWN3` and `MSH-JD_UNKNOWN4`, the [digital station table](../../../data/sources/mount-st-helens-1980/MSH80_location-thickness.txt) lines 128–129 give a JD prefix, but [Fig. 336](../../../data/sources/mount-st-helens-1980/reinspection/pp1250-p583.png) credits Paul Weis near Spokane. The [timing reference](../../../data/sources/mount-st-helens-1980/reinspection/durant-chronology.csv) and [Weis account](../../../data/sources/mount-st-helens-1980/reinspection/pp1250-p587.png) cannot identify the observer for either depth.
 
 ## Next test
 
-Trace dates and conversion groups for the stations that distinguish the two distal comparisons.
+Can a dated station key identify who measured the two Spokane depths and whether they were adjusted?
 
-Start with the existing Montana loading audit. Join `code` in `helens-fixed/pairs.csv` to `id` in `reinspection/loading/sites.csv`. Use the [station lookup](../WORKFLOW.md#find-a-station-across-tables) with `--case mount-st-helens-1980` to check the same key in `reinspection/localities.csv`. Keep unmatched reports on both sides. Check source line, units and evidence for a shared conversion before grouping stations. A campaign window does not date each station. Inventory the report types actually matched. Look up dates and conversion groups in the original field records. A join on ID cannot supply missing dates. If only measured values match, restrict the comparison to those values. Separate the 51 shared stations from the two exceptions before comparing signed residuals. Geographic fold 3 and the distal test share 51 of 52 targets encoded as measurements. Report unique-site counts and trace the two differing stations. Ritzville fields B and C may overlap JD10 and JD9 at a later sampling date. Check independence before counting additional observations. Treat a loading calibration shared by stations as a group uncertainty. Check the partial-exposure and local-variance plans before proposing a new fit.
+Seek Weis’s 1980 written communication, the original Davis sheets and the compiler’s crosswalk. Reconcile the coordinates, surface, dates and correction history before assigning an observer or a shared compaction factor. For the Wood alternative check SW328 and SW344 against the dated road log. Keep the later Ritzville observations separate. Fields B and C might overlap JD10 and JD9. Check the partial-exposure and local-variance plans before proposing a new fit.
 
 ## Decision
 
-If the sign or size of the discrepancy rests on the two exceptions, report that dependence. Otherwise test whether the same bias occurs in any demonstrably independent part of the transect. A correction reducing a point residual need not repair a transect. Preserve the accepted readings if they survive reinspection. If only the partition of local variation changes, test whether held-out forecasts remain identical while volume moves. When calculation is blocked, select one unresolved station with an identifiable source and record what that search rules out.
+Require a direct station link before revising source groups. A prefix or a nearby timing record alone cannot settle the assignment. A correction reducing a point residual need not repair a transect. Preserve the accepted readings if they survive reinspection. If only the partition of local variation changes, test whether held-out forecasts remain identical while volume moves. When calculation is blocked, select one unresolved station with an identifiable source and record what that search rules out.
 
 ## Recovery
 

@@ -38,6 +38,16 @@ TRANSECTS = {
 }
 
 
+# Preserve the printed group for source joins. These sites have no confirmed
+# link to the collection window or correction for the numbered traverse.
+UNASSIGNED = {
+    "WH_UNKNOWN": "Unassigned Montana site",
+    "JD_UNKNOWN3": "Spokane area, observer and collection date unresolved",
+    "JD_UNKNOWN4": "Spokane area, observer and collection date unresolved",
+    "TBUNKNOWN": "Near Butte, traverse membership and collection date unresolved",
+}
+
+
 def checked(name, checksum):
     path = FOLDER / name
     if sha256(path.read_bytes()).hexdigest() != checksum:
@@ -63,6 +73,14 @@ def decide(row, source, group):
         if name in ("JD1", "JD21"):
             reason += (" The two loading columns round to zero. The original positive MM "
                        "entry takes precedence over the zero in Cutler Table A.1.")
+        elif name in ("JD_UNKNOWN3", "JD_UNKNOWN4"):
+            reason += (" USGS Professional Paper 1250, Fig. 336 credits Paul Weis near Spokane "
+                       "without a station key. The JD prefix does not establish the observer, "
+                       "date or a correction for compaction after rain.")
+        elif name == "TBUNKNOWN":
+            reason += (" The Butte location is consistent with the stated route endpoint. "
+                       "The gap from TB34 and lack of a station key leave the date and use "
+                       "of the Missoula loading conversion unresolved.")
         elif group == "TB":
             if name == "TB1":
                 reason += (" Missoula 3.2 mm reference, consistent with the mean of three "
@@ -114,7 +132,7 @@ def survey():
         group = next(key for key in TRANSECTS if label.startswith(key))
         site = f"RBW-{number:03}" if group == "RBW" else label
         cm = format(Decimal(mm) / 10, "f") if mm else ""
-        profile = "Unassigned Montana site" if label == "WH_UNKNOWN" else TRANSECTS[group]
+        profile = UNASSIGNED.get(label, TRANSECTS[group])
         row = record(f"MSH-{site}", site, lon, lat, cm, group,
                      f"IAVCEI {FIELD} line {number}, {label}, column MM. Durant et al. (2009), §3.1.",
                      profile)
