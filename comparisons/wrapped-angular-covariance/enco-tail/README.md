@@ -20,6 +20,32 @@ This retrospective analysis uses the [29-case revision](https://github.com/siyul
 
 The shapes driving probability and expectation differ. Among the retained components, a 192 km core, 300 km reach and eccentricity 0.98 carry 1.29% of the posterior weight and contribute 97.5% of the lower probability bound at the Earth-sized reference sphere. With the same core but 30 km reach and eccentricity 0.90, a family with only 0.0081% of the weight contributes 99.87% of the expected integral.
 
+## Can the largest simulations explain the upper limit?
+
+**Even replacing every simulated volume above 10,000 km³ with the smallest value in the sample leaves the 97.5th percentile at 267.45 km³.** Simply capping the 431 largest values at the volume of Earth would leave the percentile unchanged. The remaining simulations already put substantial weight on very large deposits.
+
+This retrospective check of 16 December 2026 keeps all 131,072 [archived draws](../../../eruptions/mocho-enco/results/wrapped-angular-covariance/earth-integrals.json) at equal weight. The 100 and 10,000 km³ thresholds come from the [earlier probability analysis](../enco-projection/README.md). They test the model’s behavior. Neither is a proposed geological limit. Each row is a separate calculation with the same sample size.
+
+| Values allowed to change | Count | Smallest attainable 97.5th percentile (km³, rounded) |
+|---|---:|---:|
+| None | 0 | 3,094.981 |
+| Above the volume of a sphere with Earth’s surface area | 431 | 1,774.512 |
+| Above 10,000 km³ | 2,685 | 267.449 |
+| Largest 4,215 | 4,215 | 100.018 |
+| Largest 4,216 | 4,216 | 99.998 |
+
+**Why these are sharp limits.** Order the original values from smallest to largest, starting at index zero. Changing $m$ values can move at most $m$ additional entries below any given value. The new entry at index $i$ is therefore at least the original entry at $i-m$ when $i\ge m$. The [archived calculation](../../../src/empirical_isopach/models/wrapped_angular/integrate.py) interpolates linearly at index $0.975(131072-1)=127794.225$. Move both neighboring indices down by $m$ and use the same interpolation fraction. Replacing the largest $m$ entries by the original minimum attains both bounds at once.
+
+In all, 7,493 draws exceed 100 km³. It takes **at least 4,216 replacements** to bring this percentile down to 100 km³ or less. The last step depends on the interpolation rule. Applying the 10,000 km³ test separately to the two equally sized populations gives minima of 260.45 and 279.18 km³. The [continuous model calculation](../enco-projection/README.md) separately places more than 2.8527% of probability between 100 (exclusive) and 10,000 km³ (inclusive). Moving only mass above that band cannot erase the mass inside it. The finite ranks describe these draws alone. A change in prior, weighting or sites requires a new comparison.
+
+**Could a different grid remove the numerical warning?** At each draw budget let $e$ be the maximum of $|V_\mathrm{coarse}/V_\mathrm{fine}-1|$ across paired fields. Monotonicity bounds the coarse percentile between $1-e$ and $1+e$ times the fine percentile, even if ranks change. The two final calculations used 32,768 and 131,072 draws respectively. Taking the highest possible earlier value and the lowest possible later one still forces an increase of at least **21.53%**, above the 12% tolerance. This checks the two archived rules only.
+
+The [replay](../../../tests/test_enco_tail.py) checks the [archived integration file’s digest](stratified.json), compares the shifted ranks with explicit substitutions in memory and checks both budgets. After seeing the first result we checked the ranks with decimal arithmetic and searched over replacement counts. Both checks agreed at the displayed precision. The archived integration file at [the starting revision](https://github.com/siyulai21/tephra-fallout-isopachs/blob/d55080f3a6fef91a60cb5b21b7d640970f33e47d/eruptions/mocho-enco/results/wrapped-angular-covariance/earth-integrals.json) matches the earlier study byte for byte. No simulation or refit is needed.
+
+~~~sh
+python -m pytest -q tests/test_enco_tail.py -k upper_rank
+~~~
+
 ## How far does the problem extend?
 
 The [full catalogue](posterior-tails.csv) records all 29 fitted mixtures and the two grids. These selected cases illustrate why finite draw maxima alone are insufficient. All volumes are bulk km³. Each expectation here conditions on the retained Gaussian mixture and uses the finer archived grid. Integration of the pointwise median, the median of whole-field integrals and the expected integral are distinct.
