@@ -28,7 +28,9 @@ python -IS scripts/research_brief.py --find "instrument saturation"
 python -IS scripts/research_brief.py --topic tambora --plans --changes
 ```
 
-Search by site, unit, method and aliases across topics. Check [other editions and open studies](STUDIES.md), including amendments and borrowed controls. A design can survive without its results. On a mismatch preserve both versions, use [checkpoints](CHECKPOINTS.md) to compare a trusted edition and defer affected decisions. Use `--partial` alone for other questions. Before a fit follow [recovery](CONTINUITY.md), including the [field inventory](FIELDS.md).
+Search by site, unit, method and aliases across topics. This search leaves individual case tables unopened. If the question turns on an observation, use [the station lookup](WORKFLOW.md#find-a-station-across-tables) in an authorized checkout. Begin with `python -IS scripts/research_sites.py --list` and preview the paths for one case.
+
+Check [other editions and open studies](STUDIES.md), including amendments and borrowed controls. A design can survive without its results. On a mismatch preserve both versions, use [checkpoints](CHECKPOINTS.md) to compare a trusted edition and defer affected decisions. Use `--partial` alone for other questions. Before a fit follow [recovery](CONTINUITY.md), including the [field inventory](FIELDS.md).
 
 For numerical work check disk space and [tested dependencies](../../requirements-tested.txt) in a fresh CPython 3.12 environment. Follow study-specific requirements. Distinguish broken evidence from scientific warnings in intact releases.
 

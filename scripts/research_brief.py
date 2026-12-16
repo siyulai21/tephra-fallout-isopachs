@@ -858,6 +858,11 @@ def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path
             print(_MISSING_GUIDE)
     print("The public search excludes private handovers. Check them separately where authorized.")
     print("Search aliases and open reviews too. Matches and missing entries do not establish status.")
+    print("This search leaves observation tables unopened.")
+    if available(root, "scripts/research_sites.py") and available(root, "data/datasets.json"):
+        print("Preview paths for an authorized case with python -IS scripts/research_sites.py --case SLUG --files")
+    else:
+        print("See docs/research/WORKFLOW.md for station lookup in an authorized checkout.")
 
 
 def main():

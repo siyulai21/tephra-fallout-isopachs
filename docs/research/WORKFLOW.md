@@ -41,6 +41,33 @@ Check what will leave the workspace **before publishing any research branch**, i
 
 For a [worked example of two verification levels](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md), the default Calbuco check uses the public feed and a discrepancy record. The optional local check re-reads a separately obtained Table S3. Record which level passed. If a transfer is blocked, respect the decision for the affected work. Preserve a [local handover](CONTINUITY.md#when-a-result-stays-local) where authorized. Continue with an independent question whose evidence and permissions are clear. Do not assume that a new representation or summary resolves the issue. A deleted remote reference cannot establish that a provider has erased the object.
 
+### Find a station across tables
+
+The agenda search covers handovers, registered designs and selected examples. A locality can be documented elsewhere. For director triage in a trusted checkout, the [station reader](../../scripts/research_sites.py) locates records in one current case without importing the scientific package or opening fit results. Do not use it for a blind reading outside its permitted evidence. Check the case, edition, local changes, restrictions and proposed paths first.
+
+~~~sh
+python -IS scripts/research_sites.py --list
+python -IS scripts/research_sites.py --case SLUG --files
+~~~
+
+Replace `SLUG` with a listed identifier. The second command reads the registry and checks path availability without opening the listed files. Select a case only if the evidence is in scope. Use `--registered-only` with any case command to omit nearby ledgers. In a restricted selection keep the reader with [research_brief.py](../../scripts/research_brief.py), the [registry](../../data/datasets.json) and the authorized files from the same revision. Neither the reader nor the full registry is required in the standard small handover.
+
+~~~sh
+python -IS scripts/research_sites.py --case SLUG --id EXACT_IDENTIFIER
+python -IS scripts/research_sites.py --case SLUG --find "place name"
+~~~
+
+1. Use `--id` for a complete case-sensitive key, with punctuation and leading zeros. It tests only `EvidenceID`, `evidence_id`, `id` and `record_id`. A file with none of them is explicitly skipped in this mode. Check each column's missing and repeated keys, and investigate one-to-many mappings before joining. Repeated entries count appearances after the first.
+2. Use `--find` for a source label, site name, profile, variant spelling or reference. This tests each CSV cell separately using the agenda's phrase rules. Accents, case and punctuation are relaxed. A digit block stays intact, so `AB-07` can match `AB07` but neither `AB-7` nor `AB-071`. A mention in a citation or an `accepted_id` cross-reference is a lead. It does not identify the station by itself. Check all variants and both directions of a link.
+3. Recover the matching columns at the stated physical lines. The logical CSV record counts the header as 1. A quoted newline changes the line numbers that follow it. Look up the **source's own** row key and unit before going back to its table or plate. Keep separate reported, fitting, pseudo, archive-only, excluded and duplicate records. Do not count matches, sites, samples and independent observations interchangeably.
+4. Preserve the query, scope, revision, changed paths, file digests and relevant identifiers with the study. `--json` returns the query, scope, paths, local file identities and hits. Record the revision and any local modifications separately. Keep source-dependent results within the authorized storage boundary. Recover missing files before drawing conclusions from a negative search.
+
+**Coverage.** The registered input and any separate reported table and audit come from `data/datasets.json`. The search includes available `localities.csv`, `sites.csv`, `section-register.csv`, `selection.csv` and `loading/sites.csv` relative to that audit. It lists absent candidates. These names are a discovery aid. Presence alone cannot authenticate a ledger. A newer or earlier audit, a paper, a different spelling, a supplementary table or an unregistered survey can supply other records.
+
+When an audit exists, the reader checks its named case hash against the reported file, or the input if no separate report is registered. It checks a top-level fitting hash when supplied, the recorded principal upper limits when present and the conversion from reported to fitting bytes when both tables exist. A directory exported without Git can still pass these checks. They cannot establish the source revision, coordinate accuracy, calibration, scientific validity or independence. Use the [scientific reader](../../src/empirical_isopach/core/audit.py), the case-specific source replay and the [release checks](../maintenance/README.md) as appropriate.
+
+A matching row can occur in both a published survey and its conversion study. Before testing a calibration, identify who collected the material, what was weighed, which records share an assumed factor and which dates or collection surfaces differ. Test disputed memberships separately. A common multiplier can change absolute prediction errors while leaving ratios between sites unchanged. Relative agreement can coexist with a serious bias in total deposition.
+
 ### Inspect the commits that will leave the workspace
 
 The [outgoing history reader](../../scripts/research_outgoing.py) works in a full Git checkout with Python 3.11 or newer and Git supporting `--no-lazy-fetch`. First verify the intended repository, remote ref and current upstream revision. The example assumes this is `origin/main` and it is an ancestor of the proposed head. Record both IDs before review.
