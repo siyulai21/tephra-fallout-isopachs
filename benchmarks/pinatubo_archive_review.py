@@ -1,10 +1,134 @@
 """Join station logs to archival map probes without duplicating a likelihood row."""
-import gzip
+
 import json
-import re
+
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import maximum_bipartite_matching
 
 from .pinatubo import csv_bytes, json_bytes, run
-from .pinatubo_offshore import AUDIT, REV, SRC, INPUT, read
+from .pinatubo_offshore import AUDIT, INPUT, REV, SRC, giant_box_events, read
+
+
+def _distances(points, sites):
+    """Great-circle distances in km on the same sphere for both catalogues."""
+    lon, lat = np.radians(points).T[:, :, None]
+    x, y = np.radians(sites).T
+    z = np.sin((lat - y) / 2) ** 2 + np.cos(lat) * np.cos(y) * np.sin((lon - x) / 2) ** 2
+    return 2 * 6371.0088 * np.arcsin(np.sqrt(np.clip(z, 0, 1)))
+
+
+def _one_omission(points, sites):
+    """Necessary error per location if all but one of each list can be aligned.
+
+    A common isometry preserves every distance between matched marks. Each
+    distance can change by at most twice the position error. For a proposed
+    pair, compare their two sorted lists of distances, including self. After
+    deleting one neighbour on either side the kth entry lies between the old
+    kth and (k+1)st. A gap between these intervals therefore rules out a pair
+    if it exceeds twice the error. Passing cannot identify a counterpart.
+    """
+    u = np.sort(_distances(points, points))[:, None, :]
+    v = np.sort(_distances(sites, sites))[None, :, :]
+    gaps = np.maximum(u[..., :-1] - v[..., 1:], v[..., :-1] - u[..., 1:])
+    return np.maximum(0.0, gaps.max(axis=2)) / 2
+
+
+def _capacity(cost, km):
+    match = maximum_bipartite_matching(csr_matrix(cost <= km), perm_type="column")
+    return int(np.count_nonzero(match >= 0))
+
+
+def _required(cost, count):
+    if not 1 <= count <= min(cost.shape) or not np.isfinite(cost).all():
+        raise ValueError("Invalid matching request")
+    values = np.unique(cost)
+    low, high = -1, len(values) - 1
+    while high - low > 1:
+        mid = (low + high) // 2
+        if _capacity(cost, values[mid]) >= count:
+            high = mid
+        else:
+            low = mid
+    return float(values[high])
+
+
+def survey_check():
+    """Test the 1996 open marks against the residual SO95 register. No new joins."""
+    events = {v[0]: v for casts in giant_box_events().values() for v in casts}
+    labelled = {"GIK" + r["station"] for r in read(SRC / "wiesner-wang-table-1.csv") if r["core"]}
+    marks = read(AUDIT / "survey-coverage/wiesner-1996-open-symbols.csv")
+    mark_ids = [r["figure_id"] for r in marks]
+    if (
+        (len(events), len(labelled), len(marks)) != (47, 10, 37)
+        or not labelled <= events.keys()
+        or len(set(mark_ids)) != len(marks)
+    ):
+        raise ValueError("SO95 survey inventory changed")
+    remaining = sorted(set(events) - labelled)
+    pts = np.array([[float(r["map_lon"]), float(r["map_lat"])] for r in marks])
+    sites = np.array([[float(events[k][7]), float(events[k][6])] for k in remaining])
+    station = remaining.index("GIK17943-1")
+    mark = mark_ids.index("WW-open-16")
+    if not np.isfinite(pts).all() or not np.isfinite(sites).all():
+        raise ValueError("Missing SO95 coordinate")
+    if tuple(sites[station]) != (117.55333, 18.95):
+        raise ValueError("Recheck the degree discrepancy at 17943")
+    result = {}
+    for role, offset in (("register", 0), ("western", -4)):
+        test = sites.copy()
+        test[station, 0] += offset
+        direct = _distances(pts, test)
+        gaps = _one_omission(pts, test)
+        # Nine southern marks compete for eight boxes. A complete assignment
+        # must connect at least one southern mark to a northern box.
+        south = pts[:, 1] < 12
+        north = test[:, 1] >= 12
+        result[role] = dict(
+            southern_marks=int(south.sum()),
+            southern_boxes=int((~north).sum()),
+            shortest_crossing_km=float(direct[south][:, north].min()),
+            within_15=_capacity(direct, 15),
+            within_41=_capacity(direct, 41),
+            required_36_km=_required(direct, 36),
+            required_37_km=_required(direct, 37),
+            nearest_16_km=float(direct[mark].min()),
+            nearest_16=remaining[direct[mark].argmin()],
+            lower_bound_36_km=_required(gaps, 36),
+            possible_pairs_at_50=_capacity(gaps, 50),
+        )
+    return result
+
+
+def _review_surface_links(review):
+    """Revise interpretations in the ledger while preserving historical query inputs."""
+    notes = {
+        "SO95-17921": "4 cm is the depth of ash below the surface.",
+        "SO95-17943": (
+            "Disputed position. Longitude is the historical query at 117.55333 E. "
+            "The detailed cruise maps, transit, depth and corrected 2005 plate favour "
+            "a location near 113.55333 E at the same latitude. Exact fix unknown."
+        ),
+        "SO95-17954": "46 cm recovery in the register versus 40 cm in digital event metadata.",
+        "SO95-17958": "11°37.1′ N in the station list and ash study versus 37.3′ in the box table.",
+        "SO95-17963": "Shipboard -1 was a net haul and -2 a box. The digital surface edition uses -1.",
+        "SO95-17965": "2 June in the cruise register versus 1 June in the digital edition.",
+        "WW-open-16": "Its nearest remaining registered box changes if 17943 moves west. No secure link.",
+        "W04-probe-14": "The 1998 SO132_22 cast lies about 0.20 km from WW-17923-1. Keep visits separate.",
+    }
+    for record in review:
+        key = record["id"]
+        if key.startswith("SO95-") and record["reading"] == "inspected_no_bed":
+            record["reading"] = "ash_column_dash"
+        if key in {"SO95-17953-2", "SO95-17953-3"}:
+            record["reading"] = "unresolved_surface_link"
+            record["decision"] = (
+                "One unsuffixed 17953 surface record shared between two candidate casts. "
+                "Digital metadata point to -2, box geometry to -3. "
+                "Use only the separate targeted readings for thickness."
+            )
+        if key in notes:
+            record["decision"] += " " + notes[key]
 
 
 def inventory():
@@ -12,13 +136,7 @@ def inventory():
     rows = {r["EvidenceID"]:r for r in read(INPUT)}
     old_marks = read(AUDIT/"survey-coverage/wiesner-1996-open-symbols.csv")
     marks = {r["figure_id"]:r for r in old_marks}
-    with gzip.open(SRC/"context/so95-events.html.gz","rt") as f:
-        raw_events = re.findall(r"<tr[^>]*>(.*?)</tr>", f.read(), re.S)
-    events = {}
-    for tr in raw_events:
-        v = re.findall(r"<td[^>]*>(.*?)</td>",tr,re.S)
-        if len(v)>8 and v[3]=="GKG":
-            events.setdefault(v[0][3:8],[]).append(v)
+    events = giant_box_events()
     review = []
     for site in parent["sites"]:
         site["original_id"] = site["id"]
@@ -93,6 +211,7 @@ def inventory():
             review.append(dict(id=site["id"], original_id=locator["evidence_id"], site=station,
                                reading=site["reading"], lon=site["longitude"], lat=site["latitude"],
                                reference=site["reference"], decision=site["inspection"]))
+    _review_surface_links(review)
     return {
         REV / "archive-probes.json": json_bytes(parent),
         REV / "marine-site-decisions.csv": csv_bytes(review[0], review),

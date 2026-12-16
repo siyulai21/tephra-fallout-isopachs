@@ -19,6 +19,12 @@ Two contemporary Smithsonian bulletins preserve preliminary cumulative reports, 
 
 PANGAEA provides the ship coordinates and cast descriptions. A station footprint can include several deployments. SO-140-03 has only an empty cast under that alias in the recovered event list. Its position agrees with the numbered dot in the corrected map. The measured 7 mm comes directly from the published bulk table. [SO132 events](https://www.pangaea.de/expeditions/events/SO132) · [SO140B events](https://www.pangaea.de/expeditions/events/SO140B) · [Station-by-station check](../../audits/Pinatubo-1991/marine-check.md)
 
+### Airfield conditions
+
+Read “dry accumulation” in the [preserved airfield table](casadevall-airfields.csv), RPLL and RPLS, as **mostly dry fall**. In [Casadevall and colleagues](https://pubs.usgs.gov/pinatubo/casa/index.html), the Airports section gives one 0.5–1 cm range for Ninoy Aquino and Sangley Point together. Appendix 1 reports rain when ash began falling at Manila at 1535 local (0735 UTC) on 15 June. Neither passage gives separate measurements of a dry bed on a specified surface at each facility. Keep the time window and shared reporting when using the [two upper limits](../../audits/Pinatubo-1991/README.md#airfields-and-distal-reports).
+
+**Correction to CTX-06.** The historical [context table](context/other-field-reports.csv) and [evidence ledger](../../audits/Pinatubo-1991/full-evidence.csv) say “Manila aircraft” and infer different surfaces and times. The Damage section describes grounded aircraft on 15–16 June but reports <0.5 cm for Manila without naming the measurement surface. Appendix 1, June 15, also lists about 1 cm over the Manila area from 1100 to 2100 UTC. Their relationship to the airport range is unresolved. Do not add these accounts as independent stations, average them or use them to tighten a facility limit.
+
 Facility coordinates come from OurAirports. Philippine populated-place positions and stable identifiers come from GeoNames under CC BY 4.0. They locate the schematic for the verification exercise. [OurAirports data](https://ourairports.com/data/) · [GeoNames data and attribution](https://www.geonames.org/export/) · [Named places used](context/geonames-luzon.csv)
 
 ## Other 1991 deposits
