@@ -13,16 +13,40 @@ from src.empirical_isopach.core.catalog import dataset_record, resolve_dataset
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_audited_selections_reproduce_exactly_and_detect_modified_input(tmp_path):
+@pytest.fixture
+def audit_copy(tmp_path):
+    """Copy only the original YTT review and its prepared inputs, then verify the copy."""
+    audit = Path('data/audits/YTT')
+    (tmp_path / audit).mkdir(parents=True)
+    for name in ('YTT_thickness_audit.xlsx', 'selection_rules.json', 'record_review.csv',
+                 'selection_manifest.csv', 'provenance.json'):
+        shutil.copyfile(ROOT / audit / name, tmp_path / audit / name)
+    for directory in ('history/2026-11-02', 'sensitivity'):
+        shutil.copytree(ROOT / audit / directory, tmp_path / audit / directory)
+    principal = Path('data/eruptions/YTT_tephra.csv')
+    (tmp_path / principal).parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / principal, tmp_path / principal)
+    # A missing dependency must fail before any deliberate corruption.
+    assert verify_inputs(tmp_path) == verify_inputs()
+    return tmp_path
+
+
+def test_audited_selections_reproduce_exactly_and_detect_modified_input(audit_copy):
     result = verify_inputs()
     assert result['audit_records'] == 88
     assert {name: case['measurements'] for name, case in result['cases'].items()} == {
         'principal': 46, 'without_maninjau': 44, 'without_u1445b': 45, 'without_md161': 41, 'with_u1448b': 47}
-    shutil.copytree(ROOT/'data', tmp_path/'data')
-    path = tmp_path/'data/eruptions/YTT_tephra.csv'
+    path = audit_copy/'data/eruptions/YTT_tephra.csv'
     path.write_text(path.read_text().replace(',measurement', ',measurement ', 1))
     with pytest.raises(ValueError, match='does not reproduce'):
-        verify_inputs(tmp_path)
+        verify_inputs(audit_copy)
+
+
+def test_historical_inputs_still_checked_in_the_isolated_copy(audit_copy):
+    old = audit_copy/'data/audits/YTT/history/2026-11-02/with_maninjau_45.csv'
+    old.write_bytes(old.read_bytes() + b'\n')
+    with pytest.raises(ValueError, match='Historical input changed: with_maninjau45'):
+        verify_inputs(audit_copy)
 
 
 def test_catalog_profile_is_not_applied_by_filename(tmp_path):
@@ -63,10 +87,9 @@ def test_reviewed_principal_uses_one_u1445_hole_and_preserves_source_values():
     )
 
 
-def test_review_membership_cannot_drift_from_selection_rules(tmp_path):
+def test_review_membership_cannot_drift_from_selection_rules(audit_copy):
     import csv
-    shutil.copytree(ROOT/'data', tmp_path/'data')
-    path = tmp_path/'data/audits/YTT/record_review.csv'
+    path = audit_copy/'data/audits/YTT/record_review.csv'
     with path.open() as f:
         rows = list(csv.DictReader(f))
     next(r for r in rows if r['record_id'] == 'N006')['principal'] = '1'
@@ -74,7 +97,7 @@ def test_review_membership_cannot_drift_from_selection_rules(tmp_path):
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
     with pytest.raises(ValueError, match='Review/selection disagreement'):
-        verify_inputs(tmp_path)
+        verify_inputs(audit_copy)
 
 
 def test_second_review_preserves_all_localities_and_replays_reported_bounds():

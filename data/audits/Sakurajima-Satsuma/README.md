@@ -1,6 +1,6 @@
 # Satsuma primary fallout evidence
 
-**Fifty measured thicknesses, five lower bounds and two upper bounds** enter the four models. There are at least two measured beds in every 45° sector from the Kitadake reference. The 202-row ledger covers all 65 field sections, all 132 archaeological sites and five additional literature records. Each accepted row has a unique site coordinate and an identifier that follows it into the fits. [Accepted data](../../eruptions/Sakurajima_Satsuma.csv) · [Full ledger](selection.csv) · [Source files and fingerprints](../../sources/sakurajima-satsuma/README.md)
+**Fifty measured thicknesses, five lower bounds and two upper bounds** enter the [published wrapped fit](../../../eruptions/sakurajima-satsuma/README.md). There are at least two measured beds in every 45° sector from the Kitadake reference. The 202-row ledger covers all 65 field sections, all 132 archaeological sites and five additional literature records. Each accepted row has a unique site coordinate and an identifier that follows it into the fit. [Reported data](../../inputs/sakurajima-satsuma-p14-reported.csv) · [Fitting input](../../inputs/sakurajima-satsuma-p14-fitting.csv) · [Source transcription](../../eruptions/Sakurajima_Satsuma.csv) · [Full ledger](selection.csv) · [Source files and fingerprints](../../sources/sakurajima-satsuma/README.md)
 
 ## What enters the fit
 

@@ -28,4 +28,4 @@ The search followed the citations and station names in the existing Koyaguchi, P
 
 ## Replay
 
-Run `python -m benchmarks.pinatubo`, then `python -m benchmarks.pinatubo_offshore` and `python -m benchmarks.pinatubo_archive_review`. The first replays the historical edition. The other two rebuild the revised input, locality decisions and archive queries. The original readings and their changes are keyed by evidence ID. [Audit provenance](provenance.json) · [Figure replay](../../../../benchmarks/pinatubo_review_figures.py) · [Wrapped verification and fit commands](../../../../benchmarks/wrapped_angular/README.md)
+Run `python -m benchmarks.verify_sources --case pinatubo-1991-layer-c` from the repository root. The three Pinatubo modules compare the earlier 208-site products, the revised 235-site input and its ledgers, then the marine decisions and archive probes. Each module writes only with `--prepare`. The original readings and changes are keyed by evidence ID. [Audit provenance](provenance.json) · [Figure replay](../../../../benchmarks/pinatubo_review_figures.py) · [Wrapped verification and fit commands](../../../../benchmarks/wrapped_angular/README.md)

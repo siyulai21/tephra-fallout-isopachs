@@ -53,7 +53,9 @@ The northern sector has one exact measurement, 14.15 km from the source. Beyond 
 
 ## Reproduction
 
-Run `python -m benchmarks.pinatubo` from the repository root to check the principal CSV and selection against the source transcripts. `python -m benchmarks.pinatubo_maps` rebuilds the reading sheets, and `python -m benchmarks.pinatubo_evidence` rebuilds the combined evidence inventory. [Case results](../../../eruptions/pinatubo-1991-layer-c/README.md) · [New eruption workflow](../../../docs/NEW_ERUPTION.md)
+Use `python -m benchmarks.pinatubo` for the 208-site input and `python -m pytest -q tests/test_pinatubo.py` to check the numbered maps, reading cards and data products. For the current 235-site analysis use the [revised audit](reaudit/README.md#replay) and [case results](../../../eruptions/pinatubo-1991-layer-c/README.md).
+
+To regenerate the original reading sheets use the [historical driver](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7708ecae30f743a011a2cf5d2050f4c16df753eb/benchmarks/pinatubo_maps.py) and its locator helper together in a disposable copy of that revision. The driver rewrites the visual guide. Keep the updated links in this edition. `python -m benchmarks.pinatubo_evidence` rebuilds the combined evidence inventory.
 
 Rebuild the observation maps and distance-by-bearing plot with `python -m benchmarks.pinatubo_coverage`. The figure records the input checksum and the number of observations from each environment.
 

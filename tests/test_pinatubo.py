@@ -4,6 +4,10 @@ import gzip
 import json
 from collections import Counter
 from hashlib import sha256
+from pathlib import Path
+import sys
+
+import pytest
 
 from benchmarks.pinatubo import AUDIT, INPUT, SOURCE, products
 
@@ -11,6 +15,39 @@ from benchmarks.pinatubo import AUDIT, INPUT, SOURCE, products
 def rows(path):
     with path.open(newline="") as stream:
         return list(csv.DictReader(stream))
+
+
+def test_offshore_edition_and_archive_are_checked_without_writing(monkeypatch, tmp_path):
+    from benchmarks.pinatubo import run
+    from benchmarks.pinatubo_archive_review import inventory
+    from benchmarks.pinatubo_offshore import INPUT as reviewed, REV, build
+    from benchmarks.verify_sources import datasets, plan
+
+    commands = [s.command for s in plan(datasets(), ["pinatubo-1991-layer-c"])]
+    assert [s for s in commands if s.startswith("pinatubo")] == [
+        "pinatubo", "pinatubo_offshore", "pinatubo_archive_review",
+    ]
+    outputs = {reviewed, *(REV / f for f in (
+        "hess-decisions.csv", "localities.csv", "principal-decisions.csv", "provenance.json",
+        "archive-probes.json", "marine-site-decisions.csv",
+    ))}
+    stale = tmp_path / "changed.csv"
+    stale.write_bytes(b"old")
+    monkeypatch.setattr(sys, "argv", ["check"])
+    original_open = Path.open
+
+    def read_only(path, mode="r", *args, **kwargs):
+        if any(flag in mode for flag in "wax+"):
+            pytest.fail(f"unexpected write to {path}")
+        return original_open(path, mode, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", read_only)
+    actual = {**build(), **inventory()}
+    assert actual.keys() == outputs
+    assert len(rows(reviewed)) == 235
+    run(lambda: actual, "revised evidence")
+    with pytest.raises(ValueError, match="Replay differs"):
+        run(lambda: {stale: b"new"}, "damaged copy")
 
 
 def test_input_replays_from_original_readings_and_units():

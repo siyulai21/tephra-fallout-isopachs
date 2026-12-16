@@ -38,7 +38,6 @@ No pseudo-points, arbitrary measurement-error bars, range midpoints, spatial wei
 
 ```sh
 python -m benchmarks.ytt
-tephra-isopachs compare YTT --output results/new-ytt
 ```
 
-The audit command verifies all 88 source rows, the principal CSV, four sensitivity inputs, their row manifest and provenance. Add `--prepare-only` to rebuild the reviewed files. The comparison command fits the four current model families. [YTT maps and results](../../../eruptions/ytt/README.md) · [Selection history](history/README.md)
+The audit command verifies all 88 source rows, the principal CSV, four sensitivity inputs, their row manifest and provenance. Add `--prepare-only` to rebuild the reviewed files. For the 109-site release use `python -m benchmarks.verify_sources --case ytt`. [YTT maps and results](../../../eruptions/ytt/README.md) · [Selection history](history/README.md)
