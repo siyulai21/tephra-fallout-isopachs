@@ -22,7 +22,7 @@ Reviewed 15 December 2026 for this synthetic question only. [When visits or resu
 
 ## Next test
 
-Test whether visiting sites together changes the value of distant stations.
+Test whether shared visits or skipped stations on a survey route change the value of distant stations.
 
 Distinguish an unknown **rate** shared by a route from an unrecorded **visit decision** shared by its sites. Give every site the same marginal visit chance in both versions. Keep known and hidden route status separate. First use two invented stations with a known cutoff and report every detection. If no limits survive, one detection can establish that a companion really was searched. Compare the probability of a completely blank route with the product of marginal probabilities. Derive the joint depth and status likelihood and seek a counterexample to independent-site ordering. If a site can be skipped within a route, test that sensitivity too.
 

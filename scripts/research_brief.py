@@ -9,6 +9,7 @@ from io import StringIO
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 import unicodedata
@@ -242,17 +243,25 @@ class Study:
     def state(self, root: Path) -> str:
         """Read only a public design in this checkout. Do not follow symbolic links."""
         path = root
-        for part in self.design.split("/"):
-            path = path / part
-            if path.is_symlink():
-                return "symbolic link skipped"
         try:
-            if not path.is_file():
-                return "absent here"
-            checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+            for part in self.design.split("/"):
+                path = path / part
+                info = path.lstat()
+                if stat.S_ISLNK(info.st_mode):
+                    return "symbolic link skipped"
+            if not stat.S_ISREG(info.st_mode):
+                return "non-file skipped"
+            digest = hashlib.sha256()
+            with path.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(65536), b""):
+                    digest.update(chunk)
+        except FileNotFoundError:
+            return "absent here"
+        except NotADirectoryError:
+            return "non-file skipped"
         except OSError:
             return "unreadable"
-        return "matches here" if checksum == self.sha256 else "differs here"
+        return "matches here" if digest.hexdigest() == self.sha256 else "differs here"
 
 
 def register_line(data: bytes, count: int) -> str:
@@ -316,7 +325,19 @@ def registered(
     return plans
 
 
-def cited_plans(topic: Topic, plans: list[Study]) -> list[Study]:
+def warn_editions(plans: list[Study], selected: set[Study]):
+    """Flag other registrations without adding an uncited edition to the selection."""
+    paths = {p.design for p in selected}
+    for line, plan in enumerate(plans, 2):
+        if plan.design in paths and plan not in selected:
+            print(
+                f"Outside this selection, study-register.csv line {line} has another revision. "
+                f"Check its scope with --find {plan.design}",
+                file=sys.stderr,
+            )
+
+
+def cited_plans(topic: Topic, plans: list[Study], *, warn=True) -> list[Study]:
     """Recover exact pinned citations even when their Markdown formatting changes.
 
     Count a literal citation conservatively, including reference definitions
@@ -326,7 +347,10 @@ def cited_plans(topic: Topic, plans: list[Study]) -> list[Study]:
     urls = {
         u.rstrip(".,;:!*") for u in re.findall(r"""(?<![\w/.?=+&-])(https://[^\s<>)\]"'`#]+)""", topic.text)
     }
-    return [p for p in plans if p.topic != topic.name and p.location() in urls]
+    cited = [p for p in plans if p.topic != topic.name and p.location() in urls]
+    if warn:
+        warn_editions(plans, {p for p in plans if p.topic == topic.name}.union(cited))
+    return cited
 
 
 def show_plan(plan: Study, root: Path):
@@ -341,6 +365,33 @@ def show_studies(topic: Topic, plans: list[Study], root: Path = ROOT):
             show_plan(plan, root)
 
 
+def show_triage(topic: Topic, plans: list[Study], root: Path, *, detail: bool):
+    """Report design bytes in a reduced checkout. Links to other topics do not change filing."""
+    print(
+        f"   Missing Evidence links {len(topic.missing)}/{len(topic.evidence)}, "
+        f"other missing paths {len(topic.missing_steps)}, external Evidence links unverified {topic.external}."
+    )
+    for heading, selected in (
+        ("Filed here", {p for p in plans if p.topic == topic.name}),
+        ("Cited here and filed elsewhere", set(cited_plans(topic, plans, warn=detail))),
+    ):
+        if not selected:
+            if heading == "Filed here":
+                print("   No designs filed here.")
+            continue
+        groups: dict[str, list[str]] = {}
+        # Strict register validation excludes embedded newlines and blank records.
+        for line, plan in enumerate(plans, 2):
+            if plan in selected:
+                key = plan.state(root)
+                groups.setdefault(key, []).append(f"{line} [{plan.topic}] {plan.study}")
+        print("   " + heading + " · " + ", ".join(f"{k} {len(v)}" for k, v in groups.items()))
+        if detail:
+            for state, designs in groups.items():
+                for name in designs:
+                    print(f"      {state} · {name}")
+
+
 def searchable(text: str) -> str:
     """Ignore capitalization, combining accents and punctuation in aliases."""
     decomposed = unicodedata.normalize("NFD", text.casefold())
@@ -350,6 +401,9 @@ def searchable(text: str) -> str:
 
 # Selected short checks with explicit prerequisites. Keep paths fixed so
 # that availability never probes a result path from a free-form query.
+_CALBUCO = "comparisons/wrapped-angular-covariance/calibration/calbuco-2015/"
+_QUALIFIERS = _CALBUCO + "qualifiers/"
+_ENCO = "comparisons/wrapped-angular-covariance/enco-convex-volume/"
 _INSTRUMENT = "comparisons/wrapped-angular-covariance/calibration/instrument/"
 _ASH = "data/audits/aniakchak-1931/ash/"
 _FOLDS = "comparisons/wrapped-angular-covariance/fold-independence/"
@@ -420,14 +474,28 @@ EXAMPLES = (
         "extent",
         "Does perfect contour overlap identify the better map?",
         "contour_error.py",
-        ("benchmarks/contour_check.py",),
+        (),
+    ),
+    (
+        "Synthetic",
+        "extent",
+        "Can an independent calculation certify the contour counterexample?",
+        "contour_check.py",
+        (),
     ),
     (
         "Synthetic",
         "extent",
         "Which error limits depend on variation within a pixel?",
         "paired_isopachs.py",
-        ("benchmarks/paired_check.py",),
+        (),
+    ),
+    (
+        "Synthetic",
+        "extent",
+        "Do enumerated pixel cases agree with the spatial error bounds?",
+        "paired_check.py --quick",
+        ("benchmarks/paired_isopachs.py",),
     ),
     (
         "Synthetic",
@@ -437,6 +505,40 @@ EXAMPLES = (
         (),
     ),
     ("Synthetic", "numerics", "Can two grids both miss a positive patch?", "polar_area.py", ()),
+    (
+        "Synthetic",
+        "volume",
+        "Can a Gaussian log-amplitude rule out a proposed mean and quantile?",
+        "wrapped_angular/enco_quantile_share.py",
+        (),
+    ),
+    (
+        "Historical",
+        "volume",
+        "What probability of a volume contrast is forced by the Enco tail bounds?",
+        "wrapped_angular/enco_coupling.py",
+        (_ENCO + "decisions.csv",),
+    ),
+    (
+        "Historical",
+        "andes",
+        "Which Calbuco comparison uses the signed limits?",
+        "calbuco_signed_results.py --tables-only",
+        (
+            "data/audits/calbuco-2015/wrapped-sensitivity.csv",
+            _CALBUCO + "sources/README.md",
+            _CALBUCO + "ledger/decisions.csv",
+            _QUALIFIERS + "PLAN.md",
+        )
+        + tuple(
+            _QUALIFIERS + key + ".csv"
+            for key in ("cases", "rings", "probes", "historical", "contrasts", "interaction")
+        )
+        + tuple(
+            _QUALIFIERS + "fits/" + key + "-p12.json"
+            for key in ("inherited", "upper", "lower", "signed", "extra", "extra-public")
+        ),
+    ),
     (
         "Historical",
         "tambora",
@@ -477,7 +579,7 @@ EXAMPLES = (
 # Keep each experiment beside the proposed test in the short guide. The
 # identifier is the executable filename without flags. Search even if a
 # reduced handover omits the script, but only list the example commands
-# in --available after checking the same prerequisites as before.
+# in --available after checking their individual prerequisites.
 _SHORT = "docs/research/SHORT.md"
 _THREE = "A three-site calculation with no case files"
 GUIDES = {
@@ -492,6 +594,11 @@ GUIDES = {
     "instrument_audit": "Check what a correct volume can hide",
     "ordinal_audit": "Check what a correct volume can hide",
     "lattice_loss": "Choose the cost before combining levels",
+    "calbuco_signed_results": "Check a claim about the Calbuco deposit",
+    "enco_coupling": "Audit an implication of two historical models",
+    "enco_quantile_share": "Check whether two reported volume summaries can coexist",
+    "contour_check": "Check what a perfect isopach can hide",
+    "paired_check": "Check what a perfect isopach can hide",
     "contour_error": "Check what a perfect isopach can hide",
     "paired_isopachs": "Check what a perfect isopach can hide",
     "nested_isopachs": "Move the footprint while retaining every coarse knot",
@@ -566,6 +673,26 @@ CONCEPTS = {
     "instrument_audit": ("instrument saturation", "clipping", "regional error"),
     "ordinal_audit": ("grid shifts", "alignment sensitivity", "grid stability"),
     "lattice_loss": ("spatial price", "false alarm", "pooled overlap", "area costs"),
+    "calbuco_signed_results": (
+        "Van Eaton",
+        "opposed limits",
+        "Calbuco 2015",
+        "Table S3",
+        "V-Cz.9",
+        "V-Cz.17",
+        "V-Cz.18",
+        "V-Cz.19",
+        "V-Cz.n.a.1",
+        "V-Cz.n.a.2",
+        "V-CAL002",
+        "V-CAL022",
+        "V-CAL039",
+        "V-CAL044",
+    ),
+    "enco_coupling": ("couplings", "volume ratio", "survival bounds", "normalized volume"),
+    "enco_quantile_share": ("Enco", "mean volume", "volume quantile", "log amplitude"),
+    "contour_check": ("perfect overlap", "radial maps", "independent contour check"),
+    "paired_check": ("pixel variation", "contour maps", "enumeration"),
     "contour_error": ("perfect overlap", "footprint error", "unsampled levels"),
     "nested_isopachs": (
         "equal areas",
@@ -655,7 +782,11 @@ def choices(root: Path, topics: list[Topic]) -> list[str]:
             notes.append(f"    {guide_link(GUIDES[key])}")
             count += 1
     if not count:
-        notes.append("No complete example in this short list. Choose a question from an available handover.")
+        notes.append("No complete example in this short list. The agenda can still support original work.")
+        notes.append(
+            "Read Next test and Decision for a feasible topic. Identify one assumption you can test "
+            "with a derivation or a synthetic counterexample. Record what still needs observations."
+        )
     if available(root, _SHORT):
         notes.append(f"With the agenda alone, try the three-site calculation in {guide_link(_THREE)}.")
     else:
@@ -694,6 +825,7 @@ def find_related(topics: list[Topic], plans: list[Study], query: str, root: Path
     """Search the briefs, register and example index without reading outcomes."""
     contains = matcher(query)
     matches = [p for p in plans if any(contains(t) for t in (p.topic, p.study, p.next_check, p.design))]
+    warn_editions(plans, set(matches))
     hits = examples = 0
     for topic in topics:
         linked = [p for p in matches if p.topic == topic.name]
@@ -755,13 +887,22 @@ def main():
     parser.add_argument(
         "--plans", action="store_true", help="Show registered designs, including work on separate branches"
     )
+    parser.add_argument(
+        "--triage",
+        action="store_true",
+        help="Summarize coverage of registered designs offline. Add --topic NAME for CSV lines and titles.",
+    )
     args = parser.parse_args()
+    if args.triage and (
+        args.available or args.check_register or args.find is not None or args.plans or args.changes
+    ):
+        parser.error("Use --triage alone or with --topic NAME. Inspect other modes separately.")
     if args.find is not None and args.changes:
         parser.error("Select a matching topic first, then use --changes with that topic.")
     if (args.available or args.check_register) and (args.plans or args.changes):
         parser.error("Use --available or --check-register separately from --plans and --changes.")
     try:
-        topics = agenda(partial=args.partial or args.available or args.check_register)
+        topics = agenda(partial=args.partial or args.available or args.check_register or args.triage)
     except (OSError, ValueError) as exc:
         hint = (
             " For a deliberately reduced copy use --partial or --available."
@@ -772,12 +913,12 @@ def main():
     if args.available:
         print("\n".join(choices(ROOT, topics)))
         return
-    if args.topic and args.topic not in {t.name for t in topics}:
+    if args.topic is not None and args.topic not in {t.name for t in topics}:
         parser.error("Choose one of " + ", ".join(t.name for t in topics))
     plans = []
-    if args.plans or args.find is not None or args.check_register:
+    if args.plans or args.find is not None or args.check_register or args.triage:
         try:
-            plans = registered(topics, require_receipt=args.check_register)
+            plans = registered(topics, require_receipt=args.check_register or args.triage)
         except (OSError, ValueError, csv.Error) as exc:
             parser.error(
                 f"{exc}. Inspect docs/research/study-register.csv or use --partial alone to read the agenda."
@@ -785,7 +926,12 @@ def main():
     if args.check_register:
         print("Register matches this agenda. Check revision, authority and study status separately.")
         return
-    if args.partial:
+    if args.triage:
+        print(
+            "Local coverage only. Directories can be incomplete. "
+            "A matching design hash leaves study status unverified."
+        )
+    elif args.partial:
         print(
             "Partial checkout. Only direct local links are checked for presence. "
             "Directories can be incomplete. Verify the full tree before release. "
@@ -799,15 +945,18 @@ def main():
         return
     comparisons = {}
     for rank, topic in enumerate(topics, 1):
-        if args.topic:
-            if topic.name != args.topic:
-                continue
+        if args.topic and topic.name != args.topic:
+            continue
+        if args.topic and not args.triage:
             print(topic.text.rstrip())
         else:
             print(f"{rank}. {topic.name}  [{topic.reviewed}]  {topic.title}")
             if topic.checkpoint:
                 print(f"   {topic.checkpoint}")
             print(f"   {topic.action}")
+        if args.triage:
+            show_triage(topic, plans, ROOT, detail=bool(args.topic))
+            continue
         if args.partial:
             print(f"   Absent local evidence links: {len(topic.missing)} of {len(topic.evidence)}.")
             if args.topic:
@@ -830,6 +979,12 @@ def main():
                 for plan in cited_plans(topic, plans):
                     print(f"   Linked from this handover, filed under {plan.topic}")
                     show_plan(plan, ROOT)
+    if args.triage:
+        print(
+            "\nRead docs/research/SESSION.md. Check open reviews and authorized private handovers. "
+            "Use --partial --topic NAME --plans separately for warnings, versions and evidence paths."
+        )
+        return
     print(
         "\nRead docs/research/SESSION.md. Check local changes, open reviews and scientific warnings separately."
     )

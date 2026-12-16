@@ -2,7 +2,7 @@
 
 [Session brief](SESSION.md) · [Agenda](README.md) · [File list](short-session.paths) · [Continuity](CONTINUITY.md)
 
-For a separate [independent reading](REVIEW.md), supply the question and permitted evidence alone with the applicable instructions. Every general selection below can reveal expected results.
+For a separate [independent reading](REVIEW.md), supply the question and permitted evidence alone with the applicable instructions. Before the director opens any general selection, check [open independent readings](SESSION.md#open-first-readings) in the verified edition. Every general selection below can reveal expected results. An earlier edition may lack this list.
 
 Use this route when a full checkout, scientific environment or Git history would consume most of a session. It supports research triage, source work and independently checkable calculations. All tasks still depend on the session’s permissions. A source snapshot alone cannot show a live calculation, unmerged review or later correction. Where authorized, [verify any separately retained handover](CONTINUITY.md#check-a-separately-retained-handover). The public packet and search leave private work outside their checks.
 
@@ -92,6 +92,10 @@ python -IS scripts/research_packet.py --verify "$file" --sha256 "$expected" --di
 
 Use absolute paths when the working directory has changed. The tool checks the ZIP digest first and compares the bytes of **every selected file and receipt** with its counterpart in a quiet directory. It stops on missing or edited files and refuses symbolic links in their relative paths. It leaves drafts alone and does not discover extra files, check the installed environment, authenticate a sender or assess whether code is safe. Prefer a fresh extraction for computation. Preserve edits separately and review any differences before relying on them.
 
+With this version of `research_packet.py`, exit 0 means the requested checks completed without a reported difference. Exit 1 from `--compare-to` or `--compare-packet` means a completed comparison found differences. Read the final summary and check both scopes. Exit 2 signals a usage, input or verification error. Older readers may exit 1 on a damaged file. Treat a traceback, interrupted output, or missing comparison summary as an incomplete check, even if a packet hash appeared first.
+
+A packet check and a [private handover check](CONTINUITY.md#check-a-separately-retained-handover) answer different questions. A damaged result outside the selection can leave the packet check green. Keep the last trusted revision and the latest authorized private receipt separately. Check both before using a result that depends on both. An old collection checked against its own old receipt can match perfectly after an accidental rollback.
+
 ## Select a feasible question
 
 Use Python 3.11 or 3.12 with its standard library. Read the instructions and [session brief](SESSION.md). Then run
@@ -104,13 +108,19 @@ python -IS scripts/research_brief.py --partial --topic tambora --plans
 
 A reduced copy cannot show work retained privately elsewhere. If you have access to authorized local notes, [check them separately](CONTINUITY.md#when-a-result-stays-local) before repeating an investigation. Keep them outside the public packet.
 
-The second command looks for a **selection** of small checks in agenda order. It only tests for files. It never runs their code or checks for results.
+When expected gaps make the full list hard to read, try `python -IS scripts/research_brief.py --triage --topic volume`. Omit `--topic volume` for all topics. The compact view requires a matching complete register receipt. It keeps each checkpoint and opening action and counts missing direct paths. For one topic, the numbers beside design titles are [CSV line numbers](study-register.csv) in this edition. A study with two registered revisions at one path has two entries. A match is local to that design file.
+
+Read the full topic before deciding. Designs cited by exact registered links from the handover but filed elsewhere are counted separately. The summary cannot tell which are required amendments. Check them in context. Absence from a selection says nothing about availability elsewhere. When a reader predates this command, use the three commands above.
+
+The `--available` command checks for the listed files of each example in this guide, in agenda order. It checks every program in [the expanded selection](short-session.paths). One, `ordinal_audit`, serves as an import in this selection. It only appears as an independent command with its separate archive and four tables present. A complete checkout has many other experiments. Presence alone cannot establish whether a command works, whether its inputs are intact or whether anyone has tried the next scientific test. Read the study and check the edition before running any command.
+
+An empty example list still leaves the [scientific agenda](README.md). Read **Next test** and **Decision** in a promising handover. Look for a claim you can challenge without data that are missing. For instance, if a [survey calculation](work/volume.md) assumes independent visits, derive the probability of a route with no reports when visits are shared. Keep marginal effort fixed. Check whether the distinction affects the scientific choice. First look for a previous answer, including authorized local work. A counterexample can settle whether a ranking follows from the assumptions. It cannot tell you which survey mechanism held at an eruption.
 
 Follow the section link below the command for the assumptions, checks and follow-up question. To find related work, search a displayed phrase or method name with `python -IS scripts/research_brief.py --partial --find "named subset"` or `python -IS scripts/research_brief.py --partial --find report_selection`. Both find the same example even in an agenda without the program. The index includes selected concepts such as `conditional independence`, `same counts`, `count distribution` and `asymmetric loss`. It does not search method text or study results. Read the topic before undertaking the test and add `--plans` to its command to check related designs.
 
 If an important design is missing, first check the register and its immutable link. If that evidence cannot be reached, choose the most useful local question and identify what would change the decision. The [three-site calculation](#a-three-site-calculation-with-no-case-files) fits even the agenda alone.
 
-Use the third command with the short name of the most consequential feasible topic. `--partial` still requires a complete agenda, all handovers and valid metadata. With `--plans` the register must be present too. It reports missing direct Evidence paths and lists other missing local links by section. The focused plan list includes explicitly cited registered editions filed elsewhere, even when the handover’s own plans are present. Check the status of each required amendment before evaluating a claim. Existing directories can be incomplete. A path marked absent may be a missing file in the export, a stale link or an unmerged study. Check the named revision and open reviews. [Study instructions](STUDIES.md) explain how to find work that exists elsewhere.
+Use `--partial --topic tambora --plans` with the short name of the most consequential feasible topic in place of `tambora`. `--partial` still requires a complete agenda, all handovers and valid metadata. With `--plans` the register must be present too. It reports missing direct Evidence paths and lists other missing local links by section. The focused plan list includes explicitly cited registered editions filed elsewhere, even when the handover’s own plans are present. Check the status of each required amendment before evaluating a claim. Existing directories can be incomplete. A path marked absent may be a missing file in the export, a stale link or an unmerged study. Check the named revision and open reviews. [Study instructions](STUDIES.md) explain how to find work that exists elsewhere.
 
 If you also have an authorized copy of registered designs, check the required topic with `python -IS scripts/research_designs.py --topic numerics --verify FOLDER`. Replace `numerics` and `FOLDER` with your topic and the path to the separate copy. Follow the [recovery instructions](STUDIES.md#recover-a-registered-design-without-its-branch). The agenda includes this checker. It does not bundle that collection or establish when the designs were first used.
 
@@ -275,7 +285,7 @@ For a short independent check use [the scores](../../comparisons/wrapped-angular
 
 ### Field examples in the expanded selection
 
-The following checks use case records. They require the default larger selection or the complete repository. The agenda and methods selections omit them.
+These checks ship with the default larger selection. Most use case records. The final example tests a synthetic volume calculation and needs only its own program. The agenda and methods selections omit these programs.
 
 ### Check a claim about the Calbuco deposit
 
@@ -284,6 +294,8 @@ Use `python -IS scripts/research_brief.py --partial --topic andes --plans`. Read
 ~~~sh
 python -IS benchmarks/calbuco_signed_results.py --tables-only
 ~~~
+
+Search `python -IS scripts/research_brief.py --partial --find Cz.19` or use `CAL022`. The aliases cover the ten entries in this design. Check the [decision ledger](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/decisions.csv) for the row identifier and any qualifiers before joining to the station predictions. Preserve leading zeros. The index cannot find every station in the ledger.
 
 Use the [station predictions](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/probes.csv) and [six completed fits](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md). Require eight directed contrasts, 30 annuli and 60 probe records. Compare `signed` with `extra` and explain why that −0.08343% change and the earlier +41.61% test cannot identify the effect of one station. The text packet omits the figure. Read `probes.csv` for the same values. A fresh `--write-new NEW_DIRECTORY` without `--tables-only` can regenerate the illustration and tables outside the packet.
 
