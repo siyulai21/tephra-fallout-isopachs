@@ -13,7 +13,7 @@ After checking the handover's independent digest, run `python -IS scripts/resear
 | Selection | First check with standard Python | What else is needed |
 |---|---|---|
 | `--agenda-only` | `python -IS scripts/research_brief.py --partial --plans` and the [three-site example](#a-three-site-calculation-with-no-case-files) | Obtain linked evidence and larger proofs separately. |
-| `--methods` | Agenda plus the [contour comparison](#check-what-a-perfect-isopach-can-hide), [joint report calculations](#check-a-named-pattern-against-the-survey-count), [sensor comparison](#check-what-a-correct-volume-can-hide) with [area costs](#choose-the-cost-before-combining-levels), [uncertain targets](#check-the-same-change-in-two-test-sets) and [survey reporting](#distinguish-an-unvisited-site-from-a-missing-result) | Omits field examples, raw simulation draws and figures. |
+| `--methods` | Agenda plus the [contour comparison](#check-what-a-perfect-isopach-can-hide), [joint report calculations](#check-a-named-pattern-against-the-survey-count), [sensor comparison](#check-what-a-correct-volume-can-hide) with [area costs](#choose-the-cost-before-combining-levels), [uncertain targets](#check-the-same-change-in-two-test-sets), [survey reporting](#distinguish-an-unvisited-site-from-a-missing-result) and [paired visits](#test-what-a-second-visit-reveals) | Omits field examples, raw simulation draws and figures. |
 | Default expanded selection | All the above plus the field examples below | The historical observations and derived records have source and reuse terms. |
 | Full repository | Use the [session checks](SESSION.md) without `--partial` | Study branches, live reviews and restricted sources may still be absent. |
 
@@ -61,7 +61,7 @@ To carry the agenda plus the mathematical notes, their programs and the artifici
 
 **For an agenda without the worked examples**, add `--agenda-only` to both commands. This smaller selection contains standing instructions, topic handovers, the register, the Python readers, the full file list for reference and project credits. It omits benchmark programs, case inputs, fit records and the candidate inventory. It still contains scientific writing and references. Review the contents for the intended use. Inspect `MANIFEST.json` for the actual selection. `--sha256` alone verifies either version against the expected digest.
 
-The complete list can name up to 144 paths. File limits are 512 KiB per selected source and 2 MiB for the entire archive including receipts. For a newer selection use its matching trusted reader. An older reader may reject unfamiliar paths or a longer list.
+The complete list can name up to 160 paths. File limits are 512 KiB per selected source and 2 MiB for the entire archive including receipts. For a newer selection use its matching trusted reader. An older reader may reject unfamiliar paths or a longer list.
 
 Both commands print the revision and SHA-256. Preserve the digest separately with the handover. The tool reads ordinary text blobs from the selected commit. It disables lazy fetching, ignores Git replacement objects and uncommitted changes, checks each object ID, and records the source paths, modes, sizes and hashes in `MANIFEST.json`. It writes an uncompressed ZIP in fixed order with a placeholder date. The commit identifies the edition. The archive contains no Git history, private working files, live calculation state or permission to use an external source. Review selected content and access terms before any transfer. A complete export is for local use by authorized researchers.
 
@@ -282,6 +282,22 @@ python -IS benchmarks/wrapped_angular/volume_effort.py
 The first uses the two Python programs alone. A manufactured study has two local minima. Confirm that the better one is near a shift of 4.8566 noise standard deviations. The second also requires the [exposed synthetic fields](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/fields.csv) and [survey design](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/PLAN.md). It verifies 270 surveys, 90 gains, 360 pairs and 72 checks of possible reporting rates. [Findings and limitations](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/README.md). The full checkout adds the image and a separate numerical integration.
 
 For a short independent check use [the scores](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/surveys.csv) at layout 72437, truth 1 and mask `all`. Compare the `minimum` column. Why do `complete` and `omitted` agree exactly while `visits` and `sparse` differ by 0.08588 nats? The latter pair has the same expected number of measured depths. Name the possible causes of a blank under each rule. Then decide which claims would survive if the chance of a visit depended on the outcome at the previous station. Check [current work](work/volume.md) before designing a new experiment.
+
+### Test what a second visit reveals
+
+Suppose a crew searches each of two sites with probability one half. It reports every depth above the threshold. Nothing tells you whether a blank site was searched. If the other site supplied a measurement, when would the blank be evidence of a non-detection?
+
+~~~sh
+python -IS benchmarks/paired_visits.py
+python -IS benchmarks/paired_certificate.py
+python -IS benchmarks/visit_order.py 2/3 7/18 1/2
+python -IS benchmarks/visit_order.py 2/3 7/18 14/27
+python -IS benchmarks/visit_order.py --examples
+~~~
+
+Use the [two-site comparison](../methods/paired-visits.md). Compare the rows for independent visits and for visiting both or neither. Predict the sign of A minus B if you also recorded which sites the crew visited. The second command checks that the preference changes exactly once as the chance of visiting both rises from zero to one half. The shift is chosen before any report and can have more than one optimum.
+
+Try the [general rule](../methods/visit-order.md) even with just `visit_order.py`. Keep each visit chance at two thirds. The next two commands start from the same joint probability of 7/18. Why does 14/27 guarantee greater expected separation for unequal matching shifts, while 1/2 need not? Which comparison concerns two search schedules **within** one pair of sites and which compares two **different** pairs? The final command needs all three scripts. It bounds the minima for four examples without scientific packages. Look up [the open question](work/volume.md) before proposing a new survey design.
 
 ### Field examples in the expanded selection
 
