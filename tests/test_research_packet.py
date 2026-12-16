@@ -227,6 +227,9 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
         ("contour_check", "All independent mixture checks passed"),
         ("paired_isopachs", "(1/6, 1/2)"),
         ("paired_check", "Independent corner checks passed"),
+        ("paired_visits", "Joint example h = 0.47568"),
+        ("paired_certificate", "0.460068 < Pr(both visits) < 0.460069"),
+        ("visit_order", "Either order or an exact tie"),
         ("nested_isopachs", "intersection 3/5408 IoU 3/2701"),
         ("polar_area", "Absolute within 1 square unit. Relative exceeds 5%."),
         ("report_moments", "7/64"),
@@ -241,7 +244,7 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
         ("wrapped_angular/lattice_loss", "+0.011972 +0.011646 0.795813 0.804579 -0.008766"),
     ]:
         name = "benchmarks/" + script + ".py"
-        flags = ["--quick"] if script == "paired_check" else []
+        flags = {"paired_check": ["--quick"], "visit_order": ["2/3", "7/18", "1/2"]}.get(script, [])
         command = " ".join(["python", "-IS", name, *flags])
         assert command in {line.strip() for line in (work / "START-HERE.txt").read_text().splitlines()}
         report = subprocess.check_output(
@@ -443,7 +446,12 @@ def test_distinguish_a_missing_survey_from_an_earlier_edition(repo):
     packet.build(root, revision, agenda_only=True)
     # Simulate an edition whose reader did not yet offer the new study.
     reader = root / packet.BRIEF
-    reader.write_text(reader.read_text().replace("volume_effort.py", "older_example.py"))
+    source.write_text("".join(n for n in prior if n.strip() not in packet.PAIRS))
+    reader.write_text(
+        reader.read_text()
+        .replace("volume_effort.py", "older_example.py")
+        .replace("paired_visits.py", "older_example.py")
+    )
     old = record()
     for methods in (True, False):
         body = packet.build(root, old, methods=methods)
@@ -451,6 +459,86 @@ def test_distinguish_a_missing_survey_from_an_earlier_edition(repo):
         with zipfile.ZipFile(io.BytesIO(body)) as z:
             assert ("benchmarks/wrapped_angular/volume_detection.py" in z.namelist()) == (not methods)
             assert b"volume_effort.py" not in z.read("START-HERE.txt")
+
+
+def test_distinguish_a_missing_paired_search_from_an_earlier_edition(repo):
+    root, record = repo
+    source = root / packet.LIST
+    names = set(source.read_text().splitlines())
+    assert packet.PAIRS <= names
+    for omitted in (packet.PAIRS, {"benchmarks/paired_certificate.py"}):
+        source.write_text("".join(p + "\n" for p in sorted(names - omitted)))
+        revision = record()
+        with pytest.raises(ValueError, match="Reconcile"):
+            packet.build(root, revision, methods=True)
+        with pytest.raises(ValueError, match="Incomplete portable paired visits"):
+            packet.build(root, revision)
+        packet.build(root, revision, agenda_only=True)
+    reader = root / packet.BRIEF
+    reader.write_text(reader.read_text().replace("paired_visits.py", "older_example.py"))
+    # A partial selection remains invalid even without the guide entry.
+    with pytest.raises(ValueError, match="Incomplete portable paired visits"):
+        packet.build(root, record())
+    source.write_text("".join(p + "\n" for p in sorted(names - packet.PAIRS)))
+    old = record()
+    for methods in (True, False):
+        body = packet.build(root, old, methods=methods)
+        assert packet.packet_index(body)[0] == old
+        with zipfile.ZipFile(io.BytesIO(body)) as z:
+            assert packet.SURVEY <= set(z.namelist())
+            assert not packet.PAIRS.intersection(z.namelist())
+            assert b"paired_visits.py" not in z.read("START-HERE.txt")
+
+
+@pytest.mark.parametrize(
+    "omitted",
+    [
+        {"benchmarks/paired_visits.py"},
+        set(packet.PAIRS),
+        {"benchmarks/wrapped_angular/volume_effort.py"},
+        {"benchmarks/paired_check.py"},
+    ],
+)
+def test_methods_inventory_detects_omissions_even_with_consistent_manifest(repo, omitted):
+    root, record = repo
+    original = packet.build(root, record(), methods=True)
+    out = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(original)) as src, zipfile.ZipFile(out, "w") as dst:
+        for item in src.infolist():
+            if item.filename in omitted:
+                continue
+            raw = src.read(item)
+            if item.filename == "MANIFEST.json":
+                manifest = json.loads(raw)
+                manifest["files"] = [r for r in manifest["files"] if r["path"] not in omitted]
+                raw = json.dumps(manifest).encode()
+            dst.writestr(item, raw)
+    with pytest.raises(ValueError, match="scope"):
+        packet.packet_index(out.getvalue())
+
+
+def test_revision_check_reports_scope_mismatch_without_accepting_other_scopes(repo, tmp_path):
+    root, record = repo
+    revision = record()
+    archive = tmp_path / "guide.zip"
+    packet.publish(archive, packet.build(root, revision, agenda_only=True))
+    args = [
+        sys.executable,
+        "-IS",
+        str(root / "scripts/research_packet.py"),
+        "--verify",
+        str(archive),
+        "--revision",
+        revision,
+    ]
+    for flags, scope in (([], "expanded"), (["--methods"], "methods")):
+        result = subprocess.run(args + flags, capture_output=True, text=True, cwd=tmp_path)
+        assert result.returncode == 2
+        assert f"Cannot verify the {scope}" in result.stderr
+        assert "--agenda-only" in result.stderr and "Traceback" not in result.stderr
+        assert packet.digest(archive.read_bytes()) not in result.stdout
+    report = subprocess.check_output(args + ["--agenda-only"], text=True, cwd=tmp_path)
+    assert packet.digest(archive.read_bytes()) in report
 
 
 def test_previous_edition_without_separate_checkpoint_guide(repo):

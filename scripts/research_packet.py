@@ -116,10 +116,19 @@ SURVEY = frozenset(
         "comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/receipt.json",
     }
 )
-METHODS = BASE_METHODS | SURVEY
+PAIRS = frozenset(
+    {
+        "benchmarks/paired_certificate.py",
+        "benchmarks/paired_visits.py",
+        "benchmarks/visit_order.py",
+        "docs/methods/paired-visits.md",
+        "docs/methods/visit-order.md",
+    }
+)
+METHODS = BASE_METHODS | SURVEY | PAIRS
 BRIEF = "scripts/research_brief.py"
 # A small text handover must not grow into a source or results archive.
-MAX_PATHS = 144
+MAX_PATHS = 160
 MAX_MEMBER = 512 * 1024
 MAX_PACKET = 2 * 1024**2
 AGENDA = "docs/research/README.md"
@@ -162,6 +171,7 @@ def selection(raw):
                 or name in (DESIGNS, HANDOVER)
                 or name in CASE_EXAMPLE
                 or name in METHOD_NOTES
+                or name in PAIRS
                 or name.startswith(
                     ("docs/research/", "benchmarks/", "comparisons/", "data/audits/", "data/sources/")
                 )
@@ -240,6 +250,26 @@ def offers_survey(names, brief):
     )
 
 
+def offers_pairs(names, brief):
+    # A new guide can still advertise a study after losing all of its files.
+    return bool(PAIRS.intersection(names)) or b"paired_visits.py" in brief
+
+
+def required_methods(names, brief):
+    if offers_pairs(names, brief):
+        return METHODS
+    return BASE_METHODS | SURVEY if offers_survey(names, brief) else BASE_METHODS
+
+
+def check_studies(names, included, brief):
+    selected = set(names)
+    paired = offers_pairs(names, brief)
+    if offers_survey(names, brief) or paired:
+        checked(SURVEY <= included & selected, "Incomplete portable survey selection for this scope")
+    if paired:
+        checked(PAIRS <= included & selected, "Incomplete portable paired visits selection for this scope")
+
+
 def build(root, revision, *, agenda_only=False, methods=False):
     checked(not (agenda_only and methods), "Choose one packet scope")
     check_revision(root, revision)
@@ -248,15 +278,15 @@ def build(root, revision, *, agenda_only=False, methods=False):
         agenda = agenda_files(root, revision, names)
         if methods:
             brief = content(root, BRIEF, entries(root, revision, [BRIEF])[BRIEF])
-            required = METHODS if offers_survey(names, brief) else BASE_METHODS
+            required = required_methods(names, brief)
             checked(required <= set(names), "Reconcile short list and portable methods")
             names = sorted(set(agenda) | required)
         else:
             names = agenda
     listing = entries(root, revision, names)
     bodies = {k: content(root, k, listing[k]) for k in sorted(names)}
-    if not agenda_only and offers_survey(names, bodies[BRIEF]):
-        checked(SURVEY <= set(names), "Incomplete portable survey selection")
+    if not agenda_only:
+        check_studies(names, set(names), bodies[BRIEF])
     receipt = {
         "schema": "tephra-session-v1",
         "commit": revision,
@@ -302,6 +332,12 @@ def build(root, revision, *, agenda_only=False, methods=False):
                 "  python -IS benchmarks/wrapped_angular/volume_detection.py\n"
                 "  python -IS benchmarks/wrapped_angular/volume_effort.py --controls\n"
                 "  python -IS benchmarks/wrapped_angular/volume_effort.py\n"
+            )
+        if "benchmarks/paired_visits.py" in listing:
+            scope += (
+                "  python -IS benchmarks/paired_visits.py\n"
+                "  python -IS benchmarks/paired_certificate.py\n"
+                "  python -IS benchmarks/visit_order.py 2/3 7/18 1/2\n"
             )
     recovery = "Check a separate authorized copy with python -IS scripts/research_designs.py --topic NAME --verify FOLDER\n"
     role = (
@@ -438,8 +474,8 @@ def packet_index(body):
         )
         names = set(selection(saved.read(LIST)))
         included = set(actual)
-        if scope != "agenda" and offers_survey(names, saved.read(BRIEF)):
-            checked(SURVEY <= included, "Incomplete portable survey selection for this scope")
+        if scope != "agenda":
+            check_studies(names, included, saved.read(BRIEF))
         if scope == "expanded":
             checked(included == names, "Expanded scope must contain the complete list")
         else:
@@ -447,12 +483,14 @@ def packet_index(body):
             if scope == "agenda":
                 checked(included == agenda, "Agenda scope disagrees with selected paths")
             else:
-                # Some earlier editions had fewer methods. Only recognize an
-                # explicit subset of portable examples alongside a full agenda.
-                checked(
-                    agenda < included and included - agenda <= METHODS,
-                    "Methods scope disagrees with selected paths",
-                )
+                # Before the survey exercise some editions had fewer methods.
+                # Check the complete methods selection for later editions.
+                brief = saved.read(BRIEF)
+                expected = required_methods(names, brief)
+                valid = agenda < included and included - agenda <= expected and included <= names
+                if offers_survey(names, brief) or offers_pairs(names, brief):
+                    valid = valid and included == agenda | expected
+                checked(valid, "Methods scope disagrees with selected paths")
     return revision, scope, {k: (r["mode"], r["sha256"]) for k, r in actual.items()}
 
 
@@ -615,7 +653,15 @@ def main():
             if args.build:
                 publish(args.build, body)
             else:
-                verify(args.verify, digest(body))
+                try:
+                    verify(args.verify, digest(body))
+                except (ValueError, OSError) as error:
+                    scope = "agenda" if args.agenda_only else "methods" if args.methods else "expanded"
+                    p.error(
+                        f"Cannot verify the {scope} handover. {error}. Check the revision and original scope. "
+                        "Repeat --methods or --agenda-only if used to build it. "
+                        "Do not rely on a mismatched packet."
+                    )
         else:
             body = verify(args.verify, args.sha256)
         if args.directory is not None:

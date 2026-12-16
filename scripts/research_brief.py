@@ -430,6 +430,27 @@ EXAMPLES = (
         + ("benchmarks/wrapped_angular/volume_detection.py", _REPORTS + "effort/PLAN.md")
         + tuple(_REPORTS + "effort/" + k + ".csv" for k in ("surveys", "gains", "gaps", "caps")),
     ),
+    (
+        "Synthetic",
+        "volume",
+        "Can visiting stations together change which survey is best?",
+        "paired_visits.py",
+        (),
+    ),
+    (
+        "Synthetic",
+        "volume",
+        "Where does the preferred pair of sites change?",
+        "paired_certificate.py",
+        ("benchmarks/paired_visits.py",),
+    ),
+    (
+        "Synthetic",
+        "volume",
+        "When do joint visits always improve separation within a pair?",
+        "visit_order.py 2/3 7/18 1/2",
+        (),
+    ),
     ("Synthetic", "helens", "Can the same depth changes turn two rankings?", "target_robustness.py", ()),
     (
         "Synthetic",
@@ -583,6 +604,9 @@ EXAMPLES = (
 _SHORT = "docs/research/SHORT.md"
 _THREE = "A three-site calculation with no case files"
 GUIDES = {
+    "paired_visits": "Test what a second visit reveals",
+    "paired_certificate": "Test what a second visit reveals",
+    "visit_order": "Test what a second visit reveals",
     "volume_detection": "Test how the source of information changes with a free parameter",
     "volume_effort": "Distinguish an unvisited site from a missing result",
     "report_moments": "Check a named pattern against the survey count",
@@ -612,6 +636,9 @@ GUIDES = {
 # Index concepts explicitly. Never scrape method text, private files, named source
 # tables, code or protected outputs to answer a search in the public handover.
 CONCEPTS = {
+    "paired_visits": ("shared routes", "paired searches", "missing visits", "itinerary", "hidden visits"),
+    "paired_certificate": ("design reversal", "two global minima", "joint visit probability"),
+    "visit_order": ("visit order", "simultaneous visits", "coordinated searches", "independent visits"),
     "report_moments": (
         "conditional independence",
         "continuous check",
