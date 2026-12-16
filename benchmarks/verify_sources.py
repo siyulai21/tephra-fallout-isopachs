@@ -56,6 +56,8 @@ CHECKS = (
     Check("liquine_registration --verify", MOCHO),
     Check("mocho_airfall --verify", MOCHO),
     Check("pinatubo", ("pinatubo-1991-layer-c",)),
+    Check("pinatubo_offshore", ("pinatubo-1991-layer-c",)),
+    Check("pinatubo_archive_review", ("pinatubo-1991-layer-c",)),
     Check("ilopango", ("ilopango-tbj",)),
     Check("ilopango_total_airfall", ("ilopango-tbj",)),
     Check("sakurajima_historical --verify", ("sakurajima-bunmei", "sakurajima-anei")),

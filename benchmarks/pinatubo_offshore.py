@@ -1,7 +1,6 @@
 """Replay the Layer C re-audit from the frozen visual survey and field transcriptions."""
 import csv
 import gzip
-import json
 import math
 import re
 from collections import Counter
@@ -9,6 +8,8 @@ from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
+
+from .pinatubo import csv_bytes, json_bytes, run
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data/sources/pinatubo-1991"
@@ -21,13 +22,6 @@ INPUT = OLD.with_name("Pinatubo_1991_layer_C_reviewed.csv")
 def read(p):
     with p.open(newline="") as f:
         return list(csv.DictReader(f))
-
-
-def write(path, rows):
-    with path.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def degrees(dms):
@@ -137,7 +131,6 @@ def build():
         "Author's reconstruction of the original Pinatubo ash completely mixed by large Scolicia. The 0–8 cm X-ray window is not the bed. Hess parenthesizes the disturbed 5.5–6 cm thickness at this station; keep it as a field check. The reconstructed point assumes the original bed is correctly identified.",
         name="SO114-4 (Wetzel 404)", xy=(float(locator["longitude"]), float(locator["latitude"])))
     core.update(principal_evidence_id="W08-404", decision="Wetzel Fig. 5B resolves original thickness at the same station; questioned Hess repeat retained for comparison.")
-    write(REV/"hess-decisions.csv",hess_log)
     with gzip.open(SRC/"context/so95-events.html.gz","rt") as f:
         events={}
         for tr in re.findall(r"<tr[^>]*>(.*?)</tr>",f.read(),re.S):
@@ -174,12 +167,11 @@ def build():
                            field_decision=change.get("interpretation") or earlier["decision"],
                            earlier_position_basis=earlier.get("position_evidence", ""),
                            source_locator="source-notes.md" if change else "../"+earlier["verification"]))
-    write(REV/"localities.csv",ledger)
-    write(INPUT,list(rows.values()))
-    write(REV/"principal-decisions.csv",changes)
+    accepted = list(rows.values())
+    table = csv_bytes(accepted[0], accepted)
     kinds=Counter(r["Kind"] for r in rows.values())
     assert len({(r["Lon"],r["Lat"]) for r in rows.values()})==len(rows)
-    audit=dict(cases={"principal":dict(file=INPUT.relative_to(ROOT).as_posix(),sha256=sha256(INPUT.read_bytes()).hexdigest(),
+    audit=dict(cases={"principal":dict(file=INPUT.relative_to(ROOT).as_posix(),sha256=sha256(table).hexdigest(),
                   definition="June 15 climactic Layer C and its correlated marine fallout, including co-ignimbrite ash, in bulk centimetres.",counts=kinds)},
                source_inputs_sha256={p.relative_to(ROOT).as_posix():sha256(p.read_bytes()).hexdigest()
                     for p in (OLD, AUDIT/"full-evidence.csv", SRC/"hess-table-1.csv", SRC/"context/so95-events.html.gz",
@@ -187,9 +179,14 @@ def build():
                               REV/"quimbo-pits.csv", REV/"quimbo-farms.csv", REV/"so95-surface.csv", REV/"source-manifest.csv")},
                preceding_sha256=sha256(OLD.read_bytes()).hexdigest(),
                principal_limits=[dict(evidence_id=r["evidence_id"],interpreted_upper_cm=r["point_or_bound_cm"]) for r in changes if r["kind"]=="upper_limit"])
-    (REV/"provenance.json").write_text(json.dumps(audit,indent=2)+"\n")
-    print(len(rows),dict(kinds),audit["cases"]["principal"]["sha256"])
+    return {
+        INPUT: table,
+        REV / "localities.csv": csv_bytes(ledger[0], ledger),
+        REV / "principal-decisions.csv": csv_bytes(changes[0], changes),
+        REV / "hess-decisions.csv": csv_bytes(hess_log[0], hess_log),
+        REV / "provenance.json": json_bytes(audit),
+    }
 
 
-if __name__=="__main__":
-    build()
+if __name__ == "__main__":
+    run(build, __doc__)

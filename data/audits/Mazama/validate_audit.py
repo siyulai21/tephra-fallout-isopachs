@@ -1,4 +1,4 @@
-"""Independently check Mazama source cells, decisions, inputs and retained identities."""
+"""Check the Mazama workbook and decisions through the 300-row edition without writing."""
 import argparse
 import csv
 from collections import Counter
@@ -6,7 +6,6 @@ import hashlib
 import json
 import math
 import subprocess
-import sys
 from pathlib import Path
 
 import openpyxl
@@ -23,12 +22,14 @@ def digest(path):
 def historical_checks(file, revision):
     records = json.loads((HERE / file).read_text())
     for path, expected in records.items():
-        content = subprocess.check_output(['git', 'show', f'{revision}:{path}'], cwd=ROOT)
+        content = subprocess.check_output(['git', '--no-lazy-fetch', 'show', f'{revision}:{path}'], cwd=ROOT)
         assert hashlib.sha256(content).hexdigest() == expected, (revision, path)
     return len(records)
 
 
-def main(published=False):
+def main(history=False):
+    if not __debug__:
+        raise RuntimeError('This audit requires Python assertions. Run without -O.')
     manifest_file = SOURCES / 'source-manifest.json'
     manifest = json.loads(manifest_file.read_text())
     assert len({s['file'] for s in manifest}) == len(manifest)
@@ -45,8 +46,6 @@ def main(published=False):
         assert path.stat().st_size == s['bytes'], s['file']
         assert digest(path) == s['sha256'], s['file']
         checked_payloads.append(s['file'])
-    historic = historical_checks('historical-input-result-hashes.json', '41b8f2f')
-    previous = historical_checks('pre-revision-hashes.json', '0a53d02')
     raw = json.loads((HERE / 'buckland2020-cells.json').read_text())
     wb = openpyxl.load_workbook(SOURCES / 'buckland2020-esm1.xlsx', data_only=True, read_only=True)
     fields = list(raw[0])[:15]
@@ -203,16 +202,6 @@ def main(published=False):
     assert digest(ROOT / 'data/eruptions/Mazama_reviewed.csv') == expected
     for f, sha in provenance['audit_artifacts'].items():
         assert digest(HERE / f) == sha, f
-    registry = json.loads((ROOT / 'data/datasets.json').read_text())['datasets']
-    registered = next(r for r in registry if r['slug'] == 'mazama')
-    assert ROOT/'data'/registered['file'] == current_path
-    assert ROOT/'data'/registered['audit'] == HERE/'principal-ranges/provenance.json'
-    outputs = ['revised-locality-ledger.csv', 'buckland2020-cells.json', 'buckland2020-293-localities.csv', 'additional-localities.csv', 'bounds-and-ranges.csv', 'occurrences-and-traces.csv', 'supplied-row-crosswalk.csv', 'buckland2022-input-comparison.csv', 'compilation-bibliography.csv', 'audit-summary.json', 'LOCALITIES.md', 'primary-source-work-queue.csv']
-    before = {name: digest(HERE / name) for name in outputs}
-    subprocess.run([sys.executable, str(HERE / 'build_audit.py')], cwd=ROOT, check=True, capture_output=True)
-    subprocess.run([sys.executable,'-m','benchmarks.mazama_primary_ranges'], cwd=ROOT, check=True, capture_output=True)
-    assert before == {name: digest(HERE / name) for name in outputs}
-    assert digest(current_path) == mapped['input_sha256'] and digest(decisions_path) == mapped['ledger_sha256']
     queue = list(csv.DictReader((HERE / 'primary-source-work-queue.csv').open()))
     queued = {i for r in queue for i in r['record_ids'].split(';')}
     assert queued == {r['record_id'] for r in rows[:293] if r['verification'] in ('compilation_checked_primary_pending','young_compiled_table_read_original_observer_pending')}
@@ -229,49 +218,19 @@ def main(published=False):
         selected = [r for r in facies if r['distance_from_vent_km'] and float(r['distance_from_vent_km']) > km]
         assert tuple(sum(r['revised_use'] == k for r in selected) for k in ('measurement','lower_limit','upper_limit')) == kind_counts
     assert {r['record_id'] for r in facies if r['original_S1_deposit_code'] == 'S' and r['revised_use'] != 'omitted'} == {'B2020-106'}
-    models = []
-    if published:
-        case = ROOT/'eruptions/mazama/results'
-        for name in ('report.json','directional/extent/report.json','spherical-mixture/extent/report.json','nested-isopachs/footprints/report.json'):
-            report = json.loads((case/name).read_text())
-            assert report.get('input', report)['input_sha256'] == digest(current_path), name
-            models.append(str((case/name).relative_to(ROOT)))
-    result = dict(audit_date='2026-11-24', source_payloads_hash_verified=len(checked_payloads),
-                  source_payloads_bundled=sum(s.get('bundled',True) for s in manifest),
-                  original_payloads_in_verified_acquisition_record=len(originals['sources_verified']),
-                  linked_only_sources_not_locally_reverified=linked_only_missing,
-                  historical_revision='41b8f2f', historical_files_hash_verified=historic,
-                  previous_github_revision='0a53d02', previous_release_files_hash_verified=previous,
-                  independently_compared_source_cells=count, unique_source_records=293,
-                  unique_revised_records=len(current_decisions), additional_records=len(current_decisions)-293, supplied_rows=52,
-                  candidate_matches=45, excluded_pseudo_rows=7, principal_observations=len(current),
-                  principal_point_values=counts['measurement'], principal_intervals=counts['interval'],
-                  principal_lower_bounds=counts['lower_limit'], principal_upper_bounds=counts['upper_limit'],
-                  input_sha256=digest(current_path),
-                  preceding_facies_audit=dict(records=len(rows),observations=len(accepted),input_sha256=expected),
-                  missing_decimal_coordinates=sum(not r['latitude'] for r in current_decisions.values()),
-                  original_observer_pending_in_queue=len(queued), compilation_only_original_records=sum(r['verification']=='compilation_checked_primary_pending' for r in rows[:293]), deterministic_rebuild=True,
-                  derived_output_sha256=before, published_model_input_checks=models,
-                  primary_audit_complete=False,
-                  test_and_navigation_results='The current case results/release.json records the independent checks on all five fits.',
-                  visual_source_checks=['Lemke1975 Table4 scan', 'Crandell1967 Table1 p.8', 'Buckley1970 p.101 fractions', 'Yu2006 Fig.2 qualitative only', 'Morgan2023 Tables S1-S2 core identities and coordinates', 'Munroe2018 Table1 lake positions', 'LacCore GLAD GSL00 hole4A position sheet', 'Walsh2017 Table1 Rainier lake coordinates', 'Wan1995 printed p.60 core TT063-13', 'Dallimore2008 p.1348 core MD02-2494 coordinates', 'Saban2023 pp.37,66,76,95,99,103: bed boundaries, site positions and conflicting summaries',
-                      'Young 1990 Table 1.1, Appendix 1a–d and four numbered section maps',
-                      'Ruby Mountains primary basal ash and overlying reworked ash in the Overland and Soldier cores',
-                      'Great Salt Lake hole 4A section 2H-2 and expedition position sheet',
-                      'Lyman Lake composite airfall and younger slopewash units',
-                      'Fish Lake Valley peat-core plots, trench section and hand-auger records',
-                      'Patterson, Lily and Dead Horse Lake core stratigraphy',
-                      'Carp Lake core logs and Egan 2015 radiocarbon and ice-age tables',
-                      'Jensen glass assignments, Evans central core charts and Larsen Jenny Lake supplement Fig. S3 photographs',
-                      'Beierle 1997 Johnson, Frederick, Upper Kananaskis, lake and bog core lithologies',
-                      'Gowan 2007 Fig. 2.4; Brown and Horrelt individual core boundaries and Fig. 2 age columns',
-                      'Shuman 2009 Fig. 7c Foy A photo matched to the core registry, and Mehringer Fig. 15 Sheep Mountain Bog and field archive',
-                      'GSC 76-7 and 88-7 site and lithology records, Dyck and McCallum observer date lists'])
-    (HERE / 'validation.json').write_text(json.dumps(result, indent=2) + '\n')
-    print(json.dumps({k: v for k, v in result.items() if k != 'derived_output_sha256'}, indent=2))
+
+    # This independent cross-check stops at the historical 300-row source.
+    # The present registry and published fit use the later Young revision.
+    print(f'{count} workbook cells, {len(rows)} earlier ledger entries, '
+          f'{len(current_decisions)} locality decisions, {len(current)} principal rows')
+    print(f'{len(checked_payloads)} originals rehashed, {len(linked_only_missing)} available by reference only')
+    if history:
+        first = historical_checks('historical-input-result-hashes.json', '41b8f2f28ac8b1c877810b782005ff243e101c63')
+        second = historical_checks('pre-revision-hashes.json', '0a53d0211f2ac9cfc9fbeaff95217fc0d319a18b')
+        print(f'{first} and {second} items verified in Git history')
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--published', action='store_true')
-    main(**vars(p.parse_args()))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--history', action='store_true', help='Also verify two earlier sets in full local Git history.')
+    main(**vars(parser.parse_args()))

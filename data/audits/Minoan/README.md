@@ -34,4 +34,4 @@ The earlier PANGAEA catalogue is only a cross-check. It contains differences in 
 
 Coordinates and units follow the source. The vent reference is 25.396° E, 36.404° N. The original Minoan vent position remains uncertain. [GVP Santorini](https://volcano.si.edu/volcano.cfm?vn=212040)
 
-Verify the workbook, row manifest and five reviewed input tables with `python -m benchmarks.minoan`. Add `--prepare-only` to rebuild them. Run `tephra-isopachs compare Minoan --output results/new-minoan` for all four fits. The published case combines Plinian and co-ignimbrite fallout in one deposit. [Current Minoan maps and results](../../../eruptions/minoan/README.md)
+Verify the earlier workbook, row manifest and five reviewed input tables with `python -m benchmarks.minoan`. Add `--prepare-only` to rebuild them. Check the 168-site release with `python -m benchmarks.verify_sources --case minoan`. The published case combines Plinian and co-ignimbrite fallout in one deposit. [Current Minoan maps and results](../../../eruptions/minoan/README.md)

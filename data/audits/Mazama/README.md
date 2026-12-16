@@ -1,10 +1,10 @@
 # Mazama field evidence
 
-The registered dataset has **304 localities**. Young’s overprinted map symbols now resolve sections 95, 134 and 150 as separate thick pumice observations. It also includes the **5 mm** ash bed in the central Bolan Lake core. [Young’s reviewed centroids and section decisions](young-marker-review/README.md) · [Bolan Lake field evidence](principal-ranges/README.md#bolan-lake-addition)
+The [wrapped fit](../../../eruptions/mazama/README.md) uses **304 localities** from the climactic airborne deposit, including co-ignimbrite ash. See the current [reported](../../inputs/mazama-young-sections-reported.csv) and [fitting](../../inputs/mazama-young-sections-fitting.csv) tables. Young’s overprinted map symbols now resolve sections 95, 134 and 150 as separate thick pumice observations. It also includes the **5 mm** ash bed in the central Bolan Lake core. [Young’s reviewed centroids and section decisions](young-marker-review/README.md) · [Bolan Lake field evidence](principal-ranges/README.md#bolan-lake-addition)
 
-All five published models use **300 distinct localities** from the climactic airborne deposit, including co-ignimbrite ash. The audit retains 46 point thicknesses, 29 two-sided ranges, 129 lower limits and 96 upper limits. The locality register explains which of the 872 evidence records contributed a likelihood and why. [Locality register](LOCALITIES.md) · [Model input](../../eruptions/Mazama_primary_ranges.csv) · [Five-method comparison](../../../eruptions/mazama/README.md)
+The [300-locality edition](../../eruptions/Mazama_primary_ranges.csv) retained 46 point thicknesses, 29 two-sided ranges, 129 lower limits and 96 upper limits. Its [register](LOCALITIES.md) explains which of 872 evidence records contributed and why.
 
-The 293 original Buckland supplement entries retain their workbook row identities. The current audit reviews all 71 primary-coded entries and traces the source readings behind the two-sided intervals. The starting project table supplied 45 candidate field matches and seven contour-construction points. The original source descriptions and earlier decisions remain traceable by evidence ID. [Current field decisions](principal-ranges/README.md) · [Source readings and figures](principal-ranges/source-notes.md) · [Original source manifest](../../sources/mazama/README.md)
+The 293 original Buckland supplement entries retain their workbook row identities. The current audit reviews all 71 primary-coded entries and traces the source readings behind the two-sided intervals. The starting project table supplied 45 candidate field matches and seven contour-construction points. The original source descriptions and earlier decisions remain traceable by evidence ID. [Earlier field decisions and additions](principal-ranges/README.md) · [Source readings and figures](principal-ranges/source-notes.md) · [Original source manifest](../../sources/mazama/README.md)
 
 The earlier facies review distinguishes primary beds from redistributed ash and enclosing sediment packages. Young’s measured upper-pumice sections, the radiocarbon crosswalk, lake cores and registered field maps document the physical basis of individual constraints. The source queue identifies original observer records still outstanding. [Distal field evidence](distal-review/FIELD_EVIDENCE.md) · [Young’s sections](YOUNG_AND_FIELD_SECTIONS.md) · [Dated cores](DATED_SECTIONS.md) · [Great Basin records](GREAT_BASIN.md) · [Source search and gaps](SEARCH_AND_GAPS.md)
 
@@ -108,13 +108,8 @@ Felker Lake is now an occurrence record: the 2011 primary text reports microprob
 
 ## Reproduction and checks
 
-From the repository root, rebuild the underlying field inventory, reproduce its facies selection, and derive the 300-observation edition and locality register in that order.
+Check the current edition with `python -m benchmarks.verify_sources --case mazama` and `python -m benchmarks.wrapped_angular.verify --case mazama`. See the [304-site source review](young-marker-review/README.md#position-and-reproduction) and [fit receipt](../../../eruptions/mazama/results/wrapped-angular-covariance/report.json).
 
-```sh
-python data/audits/Mazama/build_audit.py
-python -m benchmarks.mazama
-python -m benchmarks.mazama_primary_ranges
-python -m benchmarks.wrapped_angular.verify --case mazama
-```
+For the underlying inventory through **300** observations, run `python data/audits/Mazama/validate_audit.py` with `openpyxl` and Python assertions enabled. The read-only check compares 4,395 cells, decisions and source hashes. Here 67 of 222 originals are bundled. [Acquisition receipts](original-payload-verification.json) cover the rest. Add `--history` with full local Git history to check two earlier sets.
 
-The independent workbook checker reads 4,395 cells, replays the source decisions, and verifies the current input and map against their hashes. With a full Git history and `openpyxl` installed, run `python data/audits/Mazama/validate_audit.py --published`. It checks the preserved acquisition receipts for 222 payloads and rehashes the originals available in the checkout. [Field validation](validation.json) · [Source acquisition hashes](original-payload-verification.json) · [Current model checks](../../../eruptions/mazama/results/wrapped-angular-covariance/report.json)
+The [historical validation](validation.json) covers the old publication layout. To reproduce it, use the [original checker](https://github.com/siyulai21/tephra-fallout-isopachs/blob/4404188b370afee9e4c4afaaca63ab024da78435/data/audits/Mazama/validate_audit.py) with `--published` in a disposable full checkout at that revision. It rewrites audit products.

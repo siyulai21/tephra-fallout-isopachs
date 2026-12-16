@@ -3,7 +3,8 @@ import gzip
 import json
 import re
 
-from .pinatubo_offshore import AUDIT, REV, SRC, INPUT, read, write
+from .pinatubo import csv_bytes, json_bytes, run
+from .pinatubo_offshore import AUDIT, REV, SRC, INPUT, read
 
 
 def inventory():
@@ -92,9 +93,11 @@ def inventory():
             review.append(dict(id=site["id"], original_id=locator["evidence_id"], site=station,
                                reading=site["reading"], lon=site["longitude"], lat=site["latitude"],
                                reference=site["reference"], decision=site["inspection"]))
-    (REV/"archive-probes.json").write_text(json.dumps(parent,indent=2)+"\n")
-    write(REV/"marine-site-decisions.csv",review)
-    return parent
+    return {
+        REV / "archive-probes.json": json_bytes(parent),
+        REV / "marine-site-decisions.csv": csv_bytes(review[0], review),
+    }
 
-if __name__=="__main__":
-    inventory()
+
+if __name__ == "__main__":
+    run(inventory, __doc__)

@@ -35,8 +35,8 @@ The crop registration matches surviving black print after masking the coloured a
 
 ```sh
 python data/audits/Mazama/young-marker-review/check_source_plate.py "/path/to/Young-1990.pdf"
-python -m benchmarks.mazama_young_centroids
+python -m benchmarks.mazama_young_centroids --verify
 python -m benchmarks.principal_input_figures --verify mazama
 ```
 
-The 304-site source contains 47 measurements, 132 geological lower limits, 96 upper limits and 29 two-sided ranges. The published model results use the 300-site input. The intervening 301-site Bolan Lake edition and its field evidence have an immutable revision. [Current input figures](../../../../eruptions/mazama/observations/README.md) · [Release identities](provenance.json) · [301-site release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/580afd31154844b33a211f2a9ccb22b4c74d7c2f/eruptions/mazama)
+The 304-site source contains 47 measurements, 132 geological lower limits, 96 upper limits and 29 two-sided ranges. The [published wrapped fit](../../../../eruptions/mazama/results/wrapped-angular-covariance/report.json) uses all 304 sites. The intervening 301-site Bolan Lake edition and its field evidence have an immutable revision. [Current input figures](../../../../eruptions/mazama/observations/README.md) · [Release identities](provenance.json) · [301-site release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/580afd31154844b33a211f2a9ccb22b4c74d7c2f/eruptions/mazama)

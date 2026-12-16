@@ -273,17 +273,19 @@ def products():
             AUDIT/"coverage.csv":csv_bytes(coverage[0].keys(),coverage),AUDIT/"provenance.json":json_bytes(audit)}
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--prepare",action="store_true",help="Regenerate the four reviewed audit files")
-    args=p.parse_args()
-    for path, content in products().items():
+def run(reconstruct, description):
+    """Verify exact products by default. Only explicit preparation can replace them."""
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--prepare", action="store_true", help="Regenerate the reviewed audit files")
+    args = parser.parse_args()
+    files = reconstruct()
+    for path, content in files.items():
         if args.prepare:
             path.write_bytes(content)
-        elif path.read_bytes()!=content:
-            raise ValueError(f"Replay differs: {path.relative_to(ROOT)}")
-    print("Verified Pinatubo source conversions, site decisions, coordinates, coverage and accepted input.")
+        elif path.read_bytes() != content:
+            raise ValueError(f"Replay differs: {path}")
+    print("Prepared" if args.prepare else "Verified", len(files), "files.", description)
 
 
-if __name__=="__main__":
-    main()
+if __name__ == "__main__":
+    run(products, __doc__)
