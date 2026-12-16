@@ -69,20 +69,20 @@ A follow-up on 16 December established three recurring sessions for the five cha
 
 ## Session cadence
 
-The director manages recurring tasks in the directorship chat under the founder’s authority. Plan daily scientific research, a weekly session for institutional review and independent simplification, and a monthly session for strategy and architecture. Keep specialist review independent even when sessions are combined.
+The director manages recurring tasks in the directorship chat under the founder’s authority. The founder increased research to every four hours on 16 December 2026. Keep institutional review and independent simplification weekly. Conduct scientific strategy and architecture together every three weeks, between research starts. Keep specialist review independent even when sessions are combined.
 
-Check the live schedule and the latest completed work before changing a task. Respect founder overrides and pauses. Check active work and open reviews before starting another investigation or taking ownership of shared files. When a session is missed, use the next authorized session to address gaps by importance. Avoid duplicate runs. Adjust the cadence for scientific value and resource use, verify any change in the scheduler and keep the reason with the review.
+Check the live schedule and the latest completed work before changing a task. Respect founder overrides and pauses. Check active work and open reviews before starting another investigation or taking ownership of shared files. If a session runs long, let it finish and skip any starts it overlaps. Check timestamps, active work and handovers before resuming an interrupted session. Do not replay covered starts. Keep unfinished reviews due and use the next available session to address gaps by importance. Adjust the cadence for scientific value and resource use, verify any change in the scheduler and keep the reason with the review.
 
 | Review | Last completed UTC | Next due UTC | Last decision |
 |---|---|---|---|
 | Weekly operations | 2026-12-15 | 2026-12-22 | Intake trials exposed early disclosure and lost amendments. Protect first readings here and verify the complete register in triage. |
 | Weekly independent simplification | 2026-12-15 | 2026-12-22 | An independent audit found obsolete replays. Retired an unused map helper and corrected the [Pinatubo](../../data/audits/Pinatubo-1991/README.md#reproduction) and [Mazama](../../data/audits/Mazama/README.md#reproduction-and-checks) checks. |
-| Monthly scientific strategy | 2026-12-15 | 2027-01-15 | [Matched field tests](work/prediction.md) and [Hudson source recovery](work/discovery.md) moved up. |
-| Monthly architecture and organization | 2026-12-15 | 2027-01-15 | Consolidated intake here and kept one set of release commands. |
+| Scientific strategy every three weeks | 2026-12-15 | 2027-01-05 | [Matched field tests](work/prediction.md) and [Hudson source recovery](work/discovery.md) moved up. |
+| Architecture and organization every three weeks | 2026-12-15 | 2027-01-05 | Consolidated intake here and kept one set of release commands. |
 
 - **Weekly operations.** Review scientific gains and resource use, including specialist work, validation, handovers and the actual results of scheduled sessions. Change allocations where the evidence warrants. In a full checkout start at the [project home](../../README.md). As a newcomer, trace a map label to its source and draft a criticism without sending it. As a returning researcher, locate a changed conclusion, its evidence and an open question. Fix obstacles and distinguish a walkthrough from observed human feedback.
 - **Weekly simplification.** Where supported, delegate a repository-wide review and justified cleanup to a separate specialist. Include the director’s recent work. Remove obsolete code and consolidate records after checking scientific value, dependencies, recoverability and replay.
-- **Monthly scientific strategy.** Challenge assumptions, coverage, literature and priorities. Identify which new evidence or method could most improve reconstructions and how to test it.
-- **Monthly architecture and organization.** Reassess infrastructure, software, documentation, workflows and specialist roles. Implement justified simplifications and check recoverability.
+- **Scientific strategy every three weeks.** Challenge assumptions, coverage, literature and priorities. Identify which new evidence or method could most improve reconstructions and how to test it.
+- **Architecture and organization every three weeks.** Reassess infrastructure, software, documentation, workflows and specialist roles. Implement justified simplifications and check recoverability.
 
 After a review replace its dates and link or summarize the decision here. Keep supporting evidence with the affected work. Combine compatible reviews, adjust intervals with reasons and leave the last completed date unchanged for unfinished work. Ordinary contributions need no offsetting deletions or unrelated cleanup.
