@@ -4,6 +4,8 @@ In the [two-site example](paired-visits.md) each site has a 50% chance of a visi
 
 [Exact rule and numerical examples](../../benchmarks/visit_order.py) · [Tests](../../tests/test_visit_order.py) · [Two separate optima](paired-visits.md#a-separate-check-with-two-global-optima)
 
+**When a survey has several pairs**, fitting one scale for the entire deposit changes the question. A [four-station calculation](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/routes/README.md#why-the-single-pair-result-changes-with-a-shared-scale) reverses the preference even though each pair separately follows the rule below.
+
 ## What is being compared?
 
 At each of two labelled sites, the potential log thickness above a known log cutoff, in units of a common noise standard deviation, is normal with variance one. The readings are independent with means $m_i$ under the truth and $x_i=n_i+h$ under the rival. Both sites have the same visit probability $v$ with $0<v<1$. The joint probability of visiting both is $t$. This fixes the visit law, independent of the readings and common to the two hypotheses. Report each positive reading exactly when visited. All other entries are blank, including an entire blank pair. Actual visit indicators are hidden. Each design's law is known to the observer.

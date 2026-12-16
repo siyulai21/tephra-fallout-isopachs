@@ -129,3 +129,19 @@ def test_hudson_pooled_range_and_late_non_recovery_are_not_fit_events():
         assert entries[key]["accepted_id"] == "H91-PM" and not entries[key]["kind"]
     for code in ("G01", "LA20", "R01", "R02", "CV2", "CV3", "FR1", "FR2", "FR3", "FR4"):
         assert not entries["H91-"+code]["kind"]
+
+
+def test_hudson_repeat_codes_and_missing_drives():
+    source = ROOT / "data/sources/hudson-1991/lake_core_measurements.csv"
+    assert sha256(source.read_bytes()).hexdigest() == "065c25b49c7d3842880420cbe9bc1be6cacfd6023bb4a2a7037bcf9c2750b00a"
+    rows = [r for r in read_csv(source) if r["Core_ID"].strip()]
+    lake = {r["Core_ID"].replace(" ", ""): r for r in rows}
+    assert len(lake) == len(rows) == 40
+    base = {k for k in lake if not k.endswith("a")}
+    repeats = {k[:-1] for k in lake if k.endswith("a")}
+    zero = {k for k in base if all(lake[k][f"Thickness {j} (mm)"] == "0" for j in range(1, 5))}
+    assert len(base) == 36 and zero == repeats == {"LS05", "LLP03", "LM01", "LM06"}
+    date = "Date of collection (dd/mm/yyyy)"
+    for k in repeats:
+        assert lake[k][date] == lake[k + "a"][date]
+        assert float(lake[k + "a"]["Mean thickness (mm)"]) > 0

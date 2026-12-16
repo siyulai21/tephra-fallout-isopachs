@@ -16,7 +16,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 |---|---|
 | [Calbuco and Chaitén](work/andes.md) | Reconcile seven bounds with the smooth Calbuco field. Separate the effects of recording a limit, visiting a site and preserving a bed. |
 | [Tambora 1815](work/tambora.md) | The supplied survey mixes qualitative evidence and measured depths. A deep-basin core has substantial leverage. Recover primary records and test a source-based revision. |
-| [Enco and physically possible volumes](work/volume.md) | Paired visits can change which survey is best. Does that hold for the three large synthetic layouts under a shared thickness scale? |
+| [Enco and physically possible volumes](work/volume.md) | The survey ranking survives all tested adjacent pairings on eight rings. Check what happens when a failed recovery prompts another visit. |
 | [Incomplete sections](work/exposure.md) | A component, an eroded bed and an instrument limit imply different information. Can paired forecasts distinguish the effects of modelling them differently? |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. The revised medians underpredict at least 50 of 51 shared beds in each test. Resolve conflicting provenance near Spokane before grouping stations. |
 | [Fuji and other Japanese deposits](work/japan.md) | The 93-site Hōei fit puts 58% of its median-map volume inside the nearest station. Can western sections test that extrapolation? |

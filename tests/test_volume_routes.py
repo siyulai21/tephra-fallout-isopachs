@@ -1,4 +1,5 @@
 """Check the grouped survey against visit histories and univariate quadrature."""
+import csv
 from itertools import combinations
 from math import erfc, exp, fsum, log, pi, sqrt
 
@@ -105,3 +106,27 @@ def test_all_summaries_and_sixth_ring():
             for metric in ("minimum", "fixed"):
                 delta = rows[191411, name][metric] - rows[333667, name][metric]
                 assert delta > r.MARGIN if name[-1] == "1" else delta < -r.MARGIN
+
+
+def test_one_scale_for_two_routes_can_reverse_the_single_pair_preference():
+    def scores(n):
+        m = np.zeros_like(n)
+        pairs = np.arange(len(n)).reshape(1, -1, 2)
+        singles = np.arange(len(n)).reshape(1, -1, 1)
+        return [r.profile(r.Survey(m, n, g, law))[1][0]
+                for law, g in (("one", pairs), ("together", pairs), ("logged", singles))]
+
+    identical = scores([1, 1, -1, -1])
+    assert identical[0] == pytest.approx(identical[2], abs=1e-9)
+    assert identical[0] > identical[1]
+    n = [1.1, .9, -.9, -1.1]
+    for pair in (n[:2], n[2:]):
+        assert scores(pair)[:2] == pytest.approx([.00249757, .00408909], abs=5e-9)
+    assert scores(n)[:2] == pytest.approx([.81230580, .58500547], abs=5e-9)
+
+
+def test_route_figure():
+    from benchmarks.wrapped_angular import volume_routes_figure as plot
+
+    with (r.HERE / "ranges.csv").open(newline="", encoding="ascii") as stream:
+        assert plot.draw(csv.DictReader(stream)) == (r.HERE / "routes.svg").read_bytes()
