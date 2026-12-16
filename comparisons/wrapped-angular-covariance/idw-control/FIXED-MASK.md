@@ -1,6 +1,6 @@
 # Mount St. Helens 1980 under the same geographic holdouts
 
-[Protocol](HELENS-PROTOCOL.md) · [Earlier two releases](HELENS.md) · [Designs](helens-fixed/designs.csv) · [Folds](helens-fixed/folds.csv) · [Station pairs](helens-fixed/pairs.csv) · [Checks](helens-fixed/numerics.csv) · [Receipt](helens-fixed/receipt.json)
+[Protocol](HELENS-PROTOCOL.md) · [Earlier two releases](HELENS.md) · [Designs](helens-fixed/designs.csv) · [Folds](helens-fixed/folds.csv) · [Station pairs](helens-fixed/pairs.csv) · [Shared targets and field uncertainty](HELENS-TARGETS.md) · [Checks](helens-fixed/numerics.csv) · [Receipt](helens-fixed/receipt.json)
 
 **Including the new records worsens typical relative error in the remote eastern deposit under the point policy.** The result is concentrated in one geographic fold. The median errors and the full predictive distributions give different assessments of the change.
 

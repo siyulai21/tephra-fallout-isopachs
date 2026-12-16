@@ -17,9 +17,9 @@ The [Smithsonian Global Volcanism Program, volcano 321050](https://volcano.si.ed
 | 55–70 DZ20 | 16 | 15 | One zero. DZ20_2_DZ20_1 is a single position with one measurement. |
 | 71–90 and 148 WH | 21 | 21 | Twenty summer Hays entries and WH_UNKNOWN in Montana. The latter lies outside the Hays routes and its collector is unresolved. |
 | 91–102 DZ21 | 12 | 12 | Second Dzurisin profile. |
-| 103–129 JD | 27 | 26 | Davis transect, including two very thin positive measurements and one explicit zero. |
+| 103–129 JD | 27 | 26 | Davis series with two thin traces and one zero. The observers for two [Spokane sites](reinspection/README.md#what-changed-in-the-earlier-evidence) remain unidentified. |
 | 130–147 SW | 18 | 15 | Wood transect. Three explicit zeros. |
-| 149–181 TB | 33 | 33 | Missoula traverse, mainly loading-derived local thickness estimates. |
+| 149–181 TB | 33 | 33 | Mainly loading-derived estimates on the Missoula traverse. The [Butte conversion](reinspection/loading/README.md) is uncertain. |
 | 182–190 CAREY | 9 | 9 | Local thickness series without loading columns. |
 | 191–192 MORTON and MOSSYROCK | 2 | 2 | Western localities, independently plausible blast-cloud fallout. |
 | 193–240 ZERO1–ZERO48 | 48 | 0 | Uncertain field provenance. Preserved in the ledger. |
@@ -31,7 +31,7 @@ The [reported](../../inputs/mount-st-helens-1980-durant-2009-reported.csv) and [
 
 The MSH vent in line 5 is 46.19919064° N, 122.1889974° W. The separate IAVCEI volcano reference and GVP give 46.20° N, 122.18° W, about 0.7 km away. Use the location in the station file to maintain that survey's origin. Read the LAT and LONG values in decimal degrees. The source leaves the original map datum unspecified. A WGS84 northern UTM zone 10–12 check against the accompanying eastings and northings agrees within 9.8 m throughout. This tests transcription and axis order. [Durant et al. (2009), §3.1 and Table 5](https://doi.org/10.1029/2008JB005756) describe reconstructing locations from field maps, often road maps, so coordinate digits overstate field precision. The closest fitted pair, RBW lines 35 and 37, differs by 358 m and has distinct thicknesses of 34 and 65 mm. No source identifies a duplicate measurement.
 
-CAREY1 at 10.38 km is the nearest point and the largest value, 200 mm. The June profile also reaches 180 mm at ASW6_25_3. Neither comes from a contour. At the far end, TBUNKNOWN lies 746 km east at a resolved position. Its label and location are consistent with the southern extension toward Butte in Durant's Table 5, beyond the main Missoula profile. It is a single 1 mm equivalent with limited support. The eight-sector tally gives 87 sites NE, 85 E, six SE, one N and one NW. Empty bearings and the gap inside 10 km have no measured boundary. The all-bearing field can extrapolate far beyond the sampled lobe.
+CAREY1 at 10.38 km is the nearest point and the largest value, 200 mm. The June profile also reaches 180 mm at ASW6_25_3. Neither comes from a contour. At the far end, TBUNKNOWN lies 746 km east at a resolved position. Its label and location are consistent with the southern extension toward Butte in Durant's Table 5, beyond the main Missoula profile. The table supplies 1 mm. Whether the survey team applied the Missoula conversion here is unknown. The eight-sector tally gives 87 sites NE, 85 E, six SE, one N and one NW. Empty bearings and the gap inside 10 km have no measured boundary. The all-bearing field can extrapolate far beyond the sampled lobe.
 
 ## Reading the field evidence
 
