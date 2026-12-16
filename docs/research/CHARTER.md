@@ -99,11 +99,11 @@ Simplification is primarily a periodic maintenance responsibility, not a constra
 
 Determine an appropriate recurring schedule for:
 
-* Approximately daily scientific research: Investigations, methodological development, knowledge accumulation, and integration of contributions.
+* Scientific research a few times a day: Investigations, methodological development, knowledge accumulation, and integration of contributions.
 * Approximately weekly institutional review: Research efficiency, resource allocation, departmental collaboration, scientific quality, and human accessibility.
 * Approximately weekly independent simplification review: Repository-wide cleanup and consolidation, preferably delegated to an independent specialist reviewer.
-* Approximately monthly strategic scientific review: Fundamental assumptions, research priorities, methodological limitations, and opportunities for major advances.
-* Approximately monthly architectural and organizational review: Repository architecture, infrastructure, documentation, departments, and workflows.
+* Strategic scientific review every three weeks: Fundamental assumptions, research priorities, methodological limitations, and opportunities for major advances.
+* Architectural and organizational review every three weeks: Repository architecture, infrastructure, documentation, departments, and workflows.
 
 Establish and manage the repository's scheduled tasks in this directorship chat using supported scheduling mechanisms. Determine and revise their frequencies according to scientific needs, authorized resources, and institutional experience.
 
