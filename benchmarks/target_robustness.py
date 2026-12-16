@@ -60,6 +60,37 @@ def eligible(rows, indices):
     return set(ids)
 
 
+def report_extreme(reports, side, indices=None):
+    """Reduce compatible depths to one endpoint per report for a *single* comparison.
+
+    Each (before, after, low, high) represents [low, high] intersected with (0, infinity).
+    Use 0 and None for open tails. Depths vary independently within the reports.
+    The optional indices select reports subject to a further multiplicative calibration.
+    Return (pairs, scalable_indices) for factors, switches or separate. A remote tail
+    has a constant extremum at every finite scale and must stay out of scalable_indices.
+    """
+    if side not in ("lower", "upper"):
+        raise ValueError("Choose the lower or upper product")
+    reports = tuple(reports)
+    selected = eligible(reports, indices)
+    rows, scalable = [], []
+    for i, (before, after, low, high) in enumerate(reports):
+        a, b = positive(before), positive(after)
+        if type(low) not in (int, F) or low < 0 or (high is not None and positive(high) < low):
+            raise ValueError("Invalid depth interval")
+        # For b > a the ratio decreases with depth. A common calibration
+        # multiplies both endpoints and therefore preserves the choice.
+        depth = high if (b > a) == (side == "lower") else low
+        if depth is None:
+            depth = max(a, b)
+        elif not depth:
+            depth = min(a, b)
+        elif i in selected:
+            scalable.append(i)
+        rows.append(Pair(a, b, depth))
+    return tuple(rows), tuple(scalable)
+
+
 def separate(rows, factor=None, indices=None):
     """Sharp bounds on the product, allowing each selected target its own scale."""
     ids = eligible(rows, indices)

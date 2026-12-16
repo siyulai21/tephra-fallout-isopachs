@@ -44,6 +44,28 @@ Below both forecasts the ratio is $b_i/a_i$. Above both it is $a_i/b_i$. Between
 
 `factors` returns the knots and products. `switches` returns exact isolated ties where detected, whole intervals of equality and brackets for isolated roots. In a plateau `None` means the domain extends to zero or infinity, excluding the endpoint. Between opposite signs the exponent is nonzero, so exact bisection encloses just one root. The default 40 bisections reduce the **local knot spacing** by a factor of $2^{40}$ unless equality is reached first. Do not infer a fixed decimal accuracy. Inspect the signs around a tie before claiming a reversal.
 
+## What if the depth itself is a range?
+
+A reported limit can tell us whether a comparison is **sensitive** to the missing depth. This calculation asks what the error difference could be **if** each report described the same positive quantity as both predictions. It says nothing about the probability of the reported event. A genuine zero has no finite logarithm. Keep the original event score for evaluating the forecasts.
+
+Give `report_extreme` one tuple `(earlier, later, low, high)` per station, with exact positive predictions. Use equal bounds for a measured depth, `0` for the open end toward zero and `None` for no finite upper bound. Use integers or `Fraction` throughout. The bounds include their finite positive endpoints. If a field limit is strict, the closed calculation bounds the error but a boundary tie may be unattainable.
+
+For any positive multiplier $s$, the ratio $q_i$ decreases with depth when $b_i>a_i$ and increases when $b_i<a_i$. So its minimum always takes the same end of the range, even if the calibration changes. Take the opposite end for its maximum. The positive depths can vary separately, so the product of the selected extremes is attainable. At zero or infinity the relevant constant value is already attained at a finite depth in the tail. A computational stand-in at the smaller or larger prediction carries that **fixed ratio**. It is never itself scaled or interpreted as a reading. The witnessing depth can vary with $s$. A finite recorded endpoint, even one far beyond both predictions, can cross a forecast under calibration and must remain eligible.
+
+~~~python
+from fractions import Fraction as F
+from benchmarks.target_robustness import report_extreme, separate, switches
+
+reports = [(4, 2, 3, 4), (2, 4, 2, F(5, 2))]
+rows, ids = report_extreme(reports, "lower")
+print(switches(rows, ids))                  # one multiplier for both ranges
+print(separate(rows, F(11, 10), ids)[0])    # smallest product with separate scales
+~~~
+
+For these invented reports the unscaled product lies between $36/25$ and $4$. Under one multiplier the first depth always stays greater than the second. The two ratios use the same increasing function and its reciprocal, so the product cannot fall below one. Its minimum reaches one for $s\le 2/3$ or $s\ge 8/5$. With separate multipliers the nearest tie occurs when $3/B=(5/2)B$, at $B=\sqrt{6/5}$. At $B=1.1$ the later predictions can already win.
+
+Always pass the returned indices with the pairs. Use `"lower"` for a possible decrease through one and `"upper"` for a possible increase. When using `switches` for separate scales, use the same choice for `mode`. Reversing the predictions reciprocates the product and exchanges its extremes. This reduction addresses one comparison at a time. Two studies may require incompatible depths at the same station.
+
 ## How many sites would have to change?
 
 For one sample, a replacement divides $Q$ by a gain equal to the initial station ratio divided by its smallest attainable value. A deletion divides $Q$ by the original station ratio alone. Deletion also changes the number of terms, which leaves the test against one unchanged provided a target remains. For a given count the largest gains give the smallest remaining product by exchange. `minimum_changes` returns a shortest list reaching $Q\le1$, or `None` if there is no such list. An empty list means the baseline already meets the criterion.
