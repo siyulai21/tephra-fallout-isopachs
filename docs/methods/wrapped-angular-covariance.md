@@ -52,7 +52,7 @@ The marginal quantile solver finishes unconverged Newton iterations by bisecting
 
 The principal bulk volume integrates the pointwise median primary thickness over the physical Earth. Integrated pointwise quartiles accompany that estimate. A separate 95% interval integrates coherent fields, each with one set of coefficients. The whole-field interval uses two independent populations refined from 256 to as many as 65,536 draws per population when smaller runs remain unstable. Both interval endpoints and the median must stabilize under spatial integration, sampling refinement and comparison of the populations. The volume computation uses positive quadrature in disk annuli. The published map is also integrated on its polar grid and checked with independently scrambled coordinates. The recorded annulus at the farthest station exposes the contribution beyond the survey. [Earth integrals](../../src/empirical_isopach/models/wrapped_angular/integrate.py) · [Alternative distal laws](wrapped-volume.md)
 
-[Contour eligibility and four global volume estimates](wrapped-volume.md) · [Current maps and thickness–√area plots](../../eruptions/README.md)
+[Contour eligibility and four global volume estimates](wrapped-volume.md) · [Simulation precision for the whole-field quantiles](quantile-ranks.md) · [Current maps and thickness–√area plots](../../eruptions/README.md)
 
 ## All-bearing continuation
 

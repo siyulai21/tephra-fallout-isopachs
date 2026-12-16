@@ -2,7 +2,6 @@
 
 import itertools
 from fractions import Fraction as F
-from math import prod
 
 import pytest
 
@@ -11,6 +10,7 @@ from benchmarks.target_robustness import (
     factors,
     minimum_changes,
     point_masks,
+    report_extreme,
     separate,
     shared_change,
     switches,
@@ -26,6 +26,54 @@ def product(rows, scales):
         new = max(row.after / depth, depth / row.after)
         score *= new / old
     return score
+
+
+def test_shared_calibration_keeps_interval_order_but_separate_scales_can_reverse_it():
+    reports = [(4, 2, 3, 4), (2, 4, 2, F(5, 2))]
+    lower, free = report_extreme(reports, "lower")
+    upper, other = report_extreme(reports, "upper")
+    assert free == other == (0, 1)
+    assert product(lower, (1, 1)) == F(36, 25)
+    assert product(upper, (1, 1)) == 4
+    assert switches(lower, free) == (("plateau", None, F(2, 3)), ("plateau", F(8, 5), None))
+    (root,) = switches(lower, free, mode="lower")
+    assert root[0] == "bracket" and root[1] ** 2 < F(6, 5) < root[2] ** 2
+    assert separate(lower, F(11, 10), free)[0] < 1
+    assert separate(lower, F(11, 10), [0])[0] > 1
+
+
+def test_intervals_and_open_tails_by_independent_positive_witnesses():
+    reports = [(4, 2, 0, 6), (2, 4, 1, None), (2, 4, 0, 3), (4, 2, 1, 6), (3, 3, 0, None)]
+    for scale in [F(1, 100), F(2, 3), F(1), F(5, 2), F(100)]:
+        candidates = []
+        for i, (a, b, lo, hi) in enumerate(reports):
+            s = scale if i != 3 else 1
+            # Test finite positive witnesses beyond both predictions on each open tail.
+            left = s * lo if lo else min(F(1, 1000), s * (hi or 1))
+            right = s * hi if hi else max(1000, s * lo)
+            candidates.append([Pair(a, b, y) for y in (left, (left + right) * F(1, 2), right)])
+        totals = [product(rows, [1] * len(rows)) for rows in itertools.product(*candidates)]
+        for side, expected in (("lower", min(totals)), ("upper", max(totals))):
+            rows, ids = report_extreme(reports, side, [0, 1, 2, 4])
+            assert product(rows, [scale if i in ids else 1 for i in range(len(rows))]) == expected
+
+
+def test_finite_endpoint_can_leave_a_constant_tail():
+    rows, free = report_extreme([(1, 4, 8, None)], "upper")
+    assert free == (0,)
+    assert product(rows, [1]) == F(1, 4)
+    assert product(rows, [F(1, 8)]) == 4
+    assert report_extreme([(1, 4, 8, None)], "lower")[1] == ()
+
+
+def test_bad_report_specifications():
+    for lo, hi in [(0, 0), (-1, 2), (4, 2), (None, 4), (False, 1), (1, True), (0.0, 1), (1, 2.0)]:
+        with pytest.raises(ValueError):
+            report_extreme([(1, 2, lo, hi)], "lower")
+    with pytest.raises(ValueError):
+        report_extreme([(1, 2, 1, 2)], "both")
+    with pytest.raises(ValueError):
+        report_extreme([], "upper")
 
 
 def test_common_cannot_win_but_independent_can():
