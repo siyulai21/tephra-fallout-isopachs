@@ -14,7 +14,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 
 | Investigation | Why it is here |
 |---|---|
-| [Calbuco and Chaitén](work/andes.md) | Reconcile seven bounds with the smooth Calbuco field. Separate the effects of recording a limit, visiting a site and preserving a bed. |
+| [Calbuco and Chaitén](work/andes.md) | Three opposed limits share a date with a later Calbuco pulse. Seek field logs that distinguish the timing, surface and reporting rule at those sites. |
 | [Tambora 1815](work/tambora.md) | The supplied survey mixes qualitative evidence and measured depths. A deep-basin core has substantial leverage. Recover primary records and test a source-based revision. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
 | [Incomplete sections](work/exposure.md) | A component, an eroded bed and an instrument limit imply different information. Can paired forecasts distinguish the effects of modelling them differently? |

@@ -27,6 +27,8 @@ Use this record to challenge decisions. The linked protocol or case contains the
 
 ## Cases that should change how we reason
 
+- Check screening for the quantity being reported. In the [Calbuco seven-site comparison](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/withheld/SCREEN.md) one omitted component exceeded the entire retained estimate for two smooth-field tails. Bounding all omitted components supported the joint probability for observed thickness limits. A large retained weight alone cannot establish the accuracy of a rare event.
+
 - In the [Calbuco validation reconstruction](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/compiler/README.md), removing a site from the fit did not remove its influence on assignment. Compare preprocessing and training membership after changing the held-out response. Distinguish this from an ordinary test of whether the fitted model itself uses that row.
 
 - [Pollena component forecasts](../../comparisons/wrapped-angular-covariance/enco-pollena-fractions/README.md) change rank when eight nearby sections receive the weight of one group. Identify which layer was preserved and report both site and spatial-group results. Check this on separate surveys with independent evidence for what was lost before adopting a model of missing fractions.
