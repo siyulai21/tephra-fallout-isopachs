@@ -2,9 +2,11 @@
 
 Reviewed 2026-12-15 UTC at `1e0506663a75a5dbf99e20ca11a9e3d68c47f699`.
 
-> The sum can be identifiable while the phases remain uncertain. Test joint prediction of unseen sections using mixed stratigraphic resolution. If the field totals are ambiguous, test changing winds and incomplete coverage on known synthetic deposits.
+> Changing winds gave a joint model an advantage in exact synthetic examples. A broad tail spoiled volume coverage. Seek a verified distal phase reading with a complete time window, or test the value of that measurement under more flexible transport.
 
 ## Evidence
+
+The [wind experiment](../../../comparisons/phase-fields/winds/README.md) at `b5a98eff5b9d59f3898d6c82b98f938896f65e2e` on 17 December 2026 UTC completed the [planned](../../../comparisons/phase-fields/winds/PLAN.md) comparison of mixed observations in 3,072 synthetic fits. Joint fields beat independently drawn spatial fractions for whole-section forecasts with 90° and 180° turns in the assumed family. Changing the fraction pattern at fixed total reversed the advantage. A broad tail improved joint contour overlap relative to free fractions but the joint 90% volume interval contained truth in only one of 32 surveys at each scale prior. Moving 31.2% of B’s volume into A beyond the proximal region can preserve every measurement. The [independent checks](../../../comparisons/phase-fields/winds/READINGS.md) also show why an alternating survey gives away which sites share a phase. No field validation or reassessment of the earlier partial-exposure fits.
 
 The [Pinatubo check](../../../comparisons/phase-fields/pinatubo/README.md) at `7ddbb3ab705a50b291c406e3ff848805cfdb33cc` on 17 December 2026 UTC shows why model tests should include observations during an unfinished phase. A recorded thickness can cover every named unit yet miss later deposition. Vary this separately from omitting a phase or swapping two station identities. This field check does not revisit older fits.
 
@@ -26,9 +28,9 @@ For `MSH-JD1` and `MSH-JD21`, check the [Davis tables](../../../data/audits/moun
 
 ## Next test
 
-Can phase information at **other sites** improve prediction of an entire deposit?
+Does a well-correlated distal phase reading improve the total more than another cumulative reading?
 
-Compare jointly fitted latent phase-specific spatial fields with a total field times nonnegative phase fractions summing to one. Predict each reading at its own coordinates using the sum over the units it represents. Vary phase geometry, shared information, preservation and attribution. Keep unknown or missing layers distinct from zero. Assess identifiability of cumulative volume separately from the phase volumes. Compare cumulative isopachs, volume and uncertainty against known synthetic deposits, then compare predictions at complete withheld sections.
+Compare equal-cost surveys on new synthetic deposits, allowing unknown wind bearings, a broad contribution and changes of phase association. Select the revealed layer independently by ray. Withhold the sampling key and keep all related measurements together. Check the effect on total and phase uncertainty, volume and isopachs. The first experiment already tests fixed alternating assignments and a two-lobe library. Do not tune to those results and count a replay as validation.
 
 The [Fuji benchmark](../../../comparisons/phase-fields/FIELD.md#a-difficult-benchmark-at-fuji) offers independent phase fits, a cumulative-only model and borrowed distal thinning as comparisons. Distinguish an arithmetic subtotal from a second measurement. The 2015 estimates are masses, with no known true volume. A controlled test can mask distal phase labels while preserving verified totals.
 
@@ -43,6 +45,8 @@ Seek known intervals of fallout from the same catch area. Record traceability to
 A total derived from the partial reading cannot calibrate its missing share. Require a separate measurement with comparable time and area support, and propagate shared error. In the earlier exchange study, a reversal under a single station exchange warrants a test of source identity and numerical screening. Preserve the primary field evidence even where the later compilation differs. Keep exposed components, eroded sections and externally fixed detection limits separate. Success on these development surveys alone cannot validate a common reporting mechanism. The [trials handover](trials.md) covers the completed [artificial grid experiment](https://github.com/siyulai21/tephra-fallout-isopachs/blob/65791515a3148ad4d25ac2ebab6773ec5580df87/comparisons/wrapped-angular-covariance/calibration/instrument/lattice/PLAN.md). For the reverse question in the [constituent study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/1a37aad281a9b7c69b27182871650302335166a4/comparisons/wrapped-angular-covariance/reverse-fractions/PROTOCOL.md), the sum is known and linked depths are withheld. Neither experiment calibrates natural preservation.
 
 ## Recovery
+
+Run `python -m benchmarks.phase_wind_study --verify` for the [3,072 fits](../../../comparisons/phase-fields/winds/scores.csv) and `python -m pytest -q tests/test_phase_winds.py` for targeted controls. Check the [paired decisions](../../../comparisons/phase-fields/winds/comparisons.csv), including failures and warnings, before extending the model.
 
 Run `python -m benchmarks.phase_fields` for all 28 cases in the [design](../../../comparisons/phase-fields/PLAN.md) and `python -m pytest -q tests/test_phase_fields.py` for rank, coverage and failure checks.
 
