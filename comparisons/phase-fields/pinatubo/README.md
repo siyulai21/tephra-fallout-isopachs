@@ -1,6 +1,6 @@
 # Pinatubo 1991 · Which beds can be added?
 
-**One photographed road section west of the Marella River gives about 39.5–42 cm through the climax and about 45.5–50 cm including two later ash beds.** The photograph is dated 12 July, while ash was still being emitted. Water moved material between the later beds. No section checked here establishes a final 1991 primary fallout thickness. The [235-site reconstruction](../../../data/audits/Pinatubo-1991/README.md) continues to represent Layer C.
+**One photographed road section west of the Marella River gives about 39.5–42 cm through the climax and about 45.5–50 cm including two later ash beds.** The photograph is dated 12 July, while ash was still being emitted. Water moved material between the later beds. No section checked here establishes a final 1991 primary fallout thickness. The [235-site reconstruction](../../../data/audits/Pinatubo-1991/README.md) targets climactic fallout, including Layer C on land and correlated bulk ash offshore. [The marine contacts](../distal/READINGS.md#can-a-marine-bed-be-assigned-to-an-eruptive-phase) limit how closely the two sequences can be matched.
 
 [Photographs](../../../data/sources/pinatubo-1991/context/paladio-figure-4.jpg) · [Section arithmetic](subtotals.csv) · [First readings](READINGS.md) · [Design](PLAN.md) · [Source search](#which-records-could-resolve-this) · [Replay](#replay)
 
