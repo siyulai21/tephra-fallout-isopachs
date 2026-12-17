@@ -14,7 +14,7 @@ Read top to bottom for a starting order. First address new evidence that threate
 
 | Investigation | Why it is here |
 |---|---|
-| [Tambora 1815](work/tambora.md) | The supplied survey mixes qualitative evidence and measured depths. Resolve T84-27 against cruise records or test the bed attribution at Snellius 174. |
+| [Tambora 1815](work/tambora.md) | One paired land sample preserves 20 cm of a single phase. Resolve four more land groups outside the supplied survey, including a distance mismatch at TB-080. |
 | [Calbuco and Chaitén](work/andes.md) | Adding ash alone cannot resolve the two thin-site discrepancies. Test how selecting sites after seeing the map affects the result. Reopen timing with new field evidence. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
 | [Incomplete sections](work/exposure.md) | A component, an eroded bed and an instrument limit imply different information. Can paired forecasts distinguish the effects of modelling them differently? |
