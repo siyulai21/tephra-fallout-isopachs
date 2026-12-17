@@ -6,7 +6,7 @@
 
 | Case and current scope | What to recover or test next |
 |---|---|
-| [Mazama](#mazama) · 304 sites, climactic airfall including co-ignimbrite ash | Test two event windows. Check contacts at Mount Bachelor, then trace lower-unit correlations among the other sections. |
+| [Mazama](#mazama) · 304 sites, climactic airfall including co-ignimbrite ash | [Section sums and six sensitivity fits](../mazama/README.md). Seek the original Mount Bachelor contact depths and dated regional ties. |
 | [Pinatubo](#pinatubo) · 235 sites, 15 June Layer C | Check repeated sections across the two surveys and find comparable full packages including D. |
 | [Tambora](#tambora) · 26 compiled sites, intended primary fallout | Recover station keys and phase readings on the 1989 sheets. Check April attribution and the top of F-5. |
 | [Aira](#aira) · 178 sites, opening Ōsumi pumice fall | Follow 17 sections with later ash into the wider Aira-Tn record. |
@@ -32,7 +32,7 @@ Three other sections with both beds are linked to Upper Kirk Road (047) and Moun
 
 [Young (1990)](https://ethos.bl.uk/OrderDetails.do?uin=uk.bl.ethos.315541), p. 78, grouped the pumices in the climactic succession. The key on p. 299 distinguishes joined (J), minimum (+), thin or reworked (T) and maximum pumice and lithic clast sizes (MP, ML). The inventory codes T as `trace` for lookup only. A T, a blank and a printed zero stay distinct. [Buckland et al. (2024)](https://doi.org/10.30909/vol.07.02.853869), Fig. 7 and §6, propose at least two substantial precursory Plinian eruptions for eastern and northern lower pumice (ELPU, NLPU). Keep the timing and correlations open. A wider precursor-plus-climax reconstruction needs separate fields and an explicit rule for which distal beds it contains.
 
-At Mount Bachelor, [Buckland et al. (2020)](https://doi.org/10.1007/s00445-020-1362-1), [Sheet1 row 58](../../../data/sources/mazama/buckland2020-esm1.xlsx), report 56 cm fall and 8 cm overlying fine ash, 64 cm in all. The [2024 supplement](../../../data/sources/mazama/buckland2024-s1.xlsx), Table S1 G5, G8 and G9, distinguishes 44 cm UPU, a divider and 12 cm lower pumice. The current minimum is 44 cm. Verify the wall, divider, cap and soil transition before inferring either a 52 cm or a 64 cm climactic total.
+At Mount Bachelor, [Buckland et al. (2020)](https://doi.org/10.1007/s00445-020-1362-1), [Sheet1 row 58](../../../data/sources/mazama/buckland2020-esm1.xlsx), report 56 cm fall and 8 cm overlying fine ash, 64 cm in all. The [2024 supplement](../../../data/sources/mazama/buckland2024-s1.xlsx), Table S1 G5, G8 and G9, distinguishes 44 cm UPU, a divider and 12 cm lower pumice. The [same pit in the 2020 photograph](../mazama/CONTACTS.md#mount-bachelor) gives 7.6 cm for the ash and a conditional 51.6 cm subtotal with UPU. The released minimum remains 44 cm. The later arrow and fine-ash sample assignment require the original contact log.
 
 ## Pinatubo
 

@@ -8,6 +8,8 @@ The 293 original Buckland supplement entries retain their workbook row identitie
 
 The earlier facies review distinguishes primary beds from redistributed ash and enclosing sediment packages. Young’s measured upper-pumice sections, the radiocarbon crosswalk, lake cores and registered field maps document the physical basis of individual constraints. The source queue identifies original observer records still outstanding. [Distal field evidence](distal-review/FIELD_EVIDENCE.md) · [Young’s sections](YOUNG_AND_FIELD_SECTIONS.md) · [Dated cores](DATED_SECTIONS.md) · [Great Basin records](GREAT_BASIN.md) · [Source search and gaps](SEARCH_AND_GAPS.md)
 
+The [eruption-window study](../../../comparisons/phase-fields/mazama/README.md) tests adding lower pumice to the upper-bed measurements. At [Mount Bachelor](../../../comparisons/phase-fields/mazama/CONTACTS.md#mount-bachelor) the 2020 photograph labels 7.6 cm of fine ash. Counting that layer with 44 cm of upper pumice gives a candidate 51.6 cm minimum. Check the divider and cap endpoints before amending the released observation. At [Upper Kirk Road](../../../comparisons/phase-fields/mazama/CONTACTS.md#upper-kirk-road) the later sketch disagrees with Young 047.
+
 ## Deliverables
 
 | Artifact | Contents |
