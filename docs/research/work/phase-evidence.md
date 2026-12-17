@@ -1,6 +1,6 @@
 # Which observations cover every fallout phase of an eruption?
 
-Reviewed 2026-12-17 UTC at `832cab01df6ae3354708e09fcddd714e44f2740a`.
+Reviewed 2026-12-17 UTC at `a5d71676cb7877dbe5a11e6d1aced6be358ed41a`.
 
 > A fitted unit can omit entire phases, and an archive labelled whole sequence can contain subtotals. Seek original section logs that distinguish both. If the Hōei station keys remain unavailable, follow the Pinatubo repeat surveys or the earlier Tambora units.
 
