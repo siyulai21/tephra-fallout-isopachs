@@ -12,6 +12,7 @@ import io
 import json
 from math import cos, radians, sin
 from pathlib import Path
+import re
 from statistics import median
 from zipfile import ZipFile
 
@@ -158,6 +159,19 @@ def summarize(sections):
             yield result
 
 
+def same_walls(sections):
+    """Use a common denominator to isolate the increment from the two ashes."""
+    for row, values in sections:
+        if row["direct"] != "lower_limit" or row["four_beds"] != "plain":
+            continue
+        b, l, d, u = map(number, values)
+        result = dict(section=row["section"])
+        for label, added in (("lower", l), ("ashes", b+d), ("all_three", l+b+d)):
+            result[label+"_cm"] = show(added)
+            result[label+"_pct"] = show(100*Fraction(added)/Fraction(u))
+        yield result
+
+
 def classify(bearing):
     offset = (bearing+22.5) % 360
     return GROUPS[0 if offset < 90 else 1 if offset < 180 else 2]
@@ -218,6 +232,114 @@ def groups(sites):
                        ge_25pct_max=len(members)-status.count("no"))
 
 
+def matches(sites):
+    """Nearest radius in the opposite group. Retain non-matches and reused partners."""
+    eligible = [(row, v) for row, v in sites
+                if row["status"] == "plain" and row["interior"] in ("NNE", "ESE")]
+    for row, (l, u) in eligible:
+        distance = Fraction(row["distance_km"])
+
+        def key(site):
+            partner = site[0]
+            r = Fraction(partner["distance_km"])
+            # Minimizing this ratio also minimizes absolute log distance.
+            return max(r/distance, distance/r), partner["section"]
+
+        other = min((s for s in eligible if s[0]["interior"] != row["interior"]), key=key)
+        ratio, partner = key(other)
+        lp, up = other[1]
+        difference = 100*(Fraction(number(l))/Fraction(number(u))-Fraction(number(lp))/Fraction(number(up)))
+        if row["interior"] == "NNE":
+            difference = -difference
+        yield dict(query_group=row["interior"], query=row["section"], partner=partner,
+                   radius_ratio=show(ratio), within_10pct=int(ratio <= Fraction(11, 10)),
+                   ese_minus_nne_pp=show(difference))
+
+
+def field_check(reported):
+    """Inspect cell identities and support without moving material between walls."""
+    with ZipFile(B20) as book:
+        old = dict(sheet_rows(book, "Sheet1"))
+    with ZipFile(B24) as book:
+        new = dict(sheet_rows(book, "Table S1 - Sample information"))
+    obs = inventory.index(reported, "EvidenceID")
+    for n, fragment, limit in ((33, "first is 1mm, second is 2cm", 2),
+                               (58, "56cm of Mazama fall with 8cm", 44),
+                               (84, "lower 4.9cm", 4.9), (115, "primary ashfall (1cm)", 1)):
+        source = old[n]
+        target = obs[f"B2020-{int(source['A']):03d}"]
+        if (target["Site"] != source["B"] or fragment not in source["O"]
+                or target["Kind"] != "lower_limit" or float(target["Limit_cm"]) != limit):
+            raise ValueError(f"Check 2020 Sheet1 row {n}")
+    for n, field_id, wording in ((5, "061", "44cm of UPU"), (8, "064", "divider ash"),
+                                 (9, "065", "12cm of lower pumice"),
+                                 (12, "086", "augered base"), (13, "087", "augered base"),
+                                 (14, "088", "35-40cm of UPU")):
+        sample = new[n]
+        target = obs["B2020-046" if n < 12 else "B2024-UKR"]
+        if (sample["D"] != "MZ18"+field_id or wording not in sample["G"]
+                or sample["F"] != target["Site"]
+                or float(sample["B"]) != float(target["Lat"])
+                or float(sample["C"]) != float(target["Lon"])):
+            raise ValueError(f"Check 2024 Table S1 row {n}")
+    if (float(obs["B2024-UKR"]["Limit_cm"]) != 35 or
+            obs["B2024-UKR"]["Kind"] != "lower_limit" or "20cm of reworked" not in new[14]["G"]):
+        raise ValueError("Upper Kirk Road support changed")
+    mb = old[58]
+    if (float(mb["D"]) != float(new[5]["B"]) or float(mb["E"]) != float(new[5]["C"])
+            or int(mb["G"]) != 64):
+        raise ValueError("Check the historical Mount Bachelor tie")
+    return obs, new
+
+
+def links(sections, reported):
+    obs, new = field_check(reported)
+    marks = inventory.index(inventory.rows(MARKERS), "evidence_id")
+    for row, (_, l, _, u) in sections:
+        if not row["related"]:
+            continue
+        target = obs[row["related"]]
+        mark = marks[row["section"]]
+        out = dict(section=row["section"], linked=row["related"])
+        for name, prefix in (("registered", ""), ("anchor", "upper_kirk_anchor_")):
+            position = (float(mark[prefix+"longitude"]), float(mark[prefix+"latitude"]))
+            _, _, metres = GEOD.inv(*position, float(target["Lon"]), float(target["Lat"]))
+            out[name+"_km"] = f"{metres/1000:.3f}"
+        # The later UKR records measure U but do not give an independent L thickness.
+        mb = row["related"] == "B2020-046"
+        ulo, uhi = map(Decimal, re.match(r"(\d+)-(\d+)cm", new[14]["G"]).groups())
+        if mb:
+            ulo = uhi = Decimal(new[5]["G"].split("cm")[0])
+        out["later_minus_young_U_min_cm"] = show(ulo-number(u))
+        out["later_minus_young_U_max_cm"] = show(uhi-number(u))
+        out["later_minus_young_L_cm"] = show(Decimal(new[9]["G"].split("cm")[0])-number(l)) if mb else ""
+        yield out
+
+
+def bulk_fraction(high, endmember, yield_ratio):
+    """Two pure sources, zero high markers in the Plinian source.
+
+    yield_ratio is recovered, counted grains per unit volume of deposited
+    co-ignimbrite ash divided by the corresponding Plinian quantity.
+    """
+    if not 0 <= high <= endmember <= 1 or endmember == 0 or yield_ratio <= 0:
+        raise ValueError("Check measured proportion, control and relative grain yield")
+    return high/(high+yield_ratio*(endmember-high))
+
+
+def mixing():
+    # Young (1990), pp. 128 and 302–303. Summaries concern the same evidence.
+    # Never input the inferred share to the thickness ledger.
+    for label, observed in (("Vowell", 30), ("Bugaboo", 28), ("Calgary", 20), ("Glacier_Park", 24),
+                            ("body", 21), ("appendix", 25), ("equal_panels", Fraction(102, 4))):
+        for control in (35, 40):
+            row = dict(summary=label, assumed_high_endmember_pct=control)
+            for name, factor in (("half", Fraction(1, 2)), ("equal", 1), ("double", 2)):
+                value = bulk_fraction(Fraction(observed, 100), Fraction(control, 100), factor)
+                row[f"conditional_pct_yield_{name}"] = show(100*value)
+            yield row
+
+
 def save(name, rows, destination):
     stream = io.StringIO()
     writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
@@ -239,9 +361,13 @@ def run(destination=None):
     sections = list(read_sections(reported))
     save("sections.csv", [row for row, _ in sections], destination)
     save("sensitivity.csv", list(summarize(sections)), destination)
+    save("same-walls.csv", list(same_walls(sections)), destination)
     sites = list(directional(sections))
     save("directions.csv", [row for row, _ in sites], destination)
     save("groups.csv", list(groups(sites)), destination)
+    save("matches.csv", list(matches(sites)), destination)
+    save("links.csv", list(links(sections, reported)), destination)
+    save("mixing.csv", list(mixing()), destination)
 
 
 if __name__ == "__main__":
