@@ -27,6 +27,7 @@ OPTIONAL = {
         "CONTINUITY.md",
         "DECISIONS.md",
         "FIELDS.md",
+        "PLAN.md",
         "REVIEW.md",
         "SHORT.md",
         "STUDIES.md",

@@ -1,6 +1,6 @@
 # Start with a small selection of public files
 
-[Session brief](SESSION.md) · [Agenda](README.md) · [File list](short-session.paths) · [Continuity](CONTINUITY.md)
+[Session brief](SESSION.md) · [Research plan](PLAN.md) · [Agenda](README.md) · [File list](short-session.paths) · [Continuity](CONTINUITY.md)
 
 For a separate [independent reading](REVIEW.md), supply the question and permitted evidence alone with the applicable instructions. Before the director opens any general selection, check [open independent readings](SESSION.md#open-first-readings) in the verified edition. Every general selection below can reveal expected results. An earlier edition may lack this list.
 

@@ -144,6 +144,7 @@ def test_unexamined_edition_is_not_current(tmp_path, history):
     [
         "AGENTS.md",
         "docs/research/CHARTER.md",
+        "docs/research/PLAN.md",
         "docs/research/SESSION.md",
         "docs/research/WORKFLOW.md",
         "docs/research/CHECKPOINTS.md",
@@ -164,11 +165,11 @@ def test_selected_edition_uses_working_input_bytes(tmp_path, history, name):
     assert [r["path"] for r in report["guidance"]["files"] if r["state"] != "matches"] == [name]
 
 
-def test_charter_editions_and_missing_working_copy(tmp_path, history):
+@pytest.mark.parametrize("name", ["docs/research/CHARTER.md", "docs/research/PLAN.md"])
+def test_guidance_editions_and_missing_working_copy(tmp_path, history, name):
     before, _, _ = history
-    name = "docs/research/CHARTER.md"
     assert verified(recover(tmp_path, listing(main=before), against="main"))
-    current = save(tmp_path, {name: b"Director manages the schedule.\n"}, "founder approves charter")
+    current = save(tmp_path, {name: b"Review the evidence.\n"}, "add research guidance")
     tips = listing(main=current)
     assert verified(recover(tmp_path, tips, against="main"))
 
@@ -181,7 +182,7 @@ def test_charter_editions_and_missing_working_copy(tmp_path, history):
     path = tmp_path / name
     path.write_bytes(b"Earlier instructions.\n")
     check_mismatch("different bytes")
-    path.rename(tmp_path / "old-charter")
+    path.rename(tmp_path / "old-guidance")
     check_mismatch("no regular working file")
 
 
