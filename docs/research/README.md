@@ -10,7 +10,7 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
-**Active investigation.** At equal cost, when does measuring a named distal phase help more than another total? Test uncertain attribution and variable winds without revealing the phase through the survey design. [Mazama](../../comparisons/phase-fields/mazama/README.md) shows that a different event window can move predictions far beyond the changed sections. The [wind experiment](../../comparisons/phase-fields/winds/README.md) shows how a wrong split can overturn a gain. Use new cases for a new test.
+**Active investigation.** Can the [two Tambora trench logs](work/phase-evidence.md#next-test) be tied to the same sites, contacts and fallout phases? Check primary profiles and survey ties before combining readings. A [distal survey experiment](../../comparisons/phase-fields/distal/README.md) shows that a correctly named layer can mislead a fit when broad ash is assigned to the wrong phase. An alternative is to test the model on geographically withheld complete sections.
 
 **Other opportunities.** The remaining rows list options in approximate priority order. Field recovery across all phases and joint modelling can each move forward independently. The [plan](PLAN.md) gives their milestones. A registered design alone does not imply active work.
 
@@ -18,8 +18,8 @@ First address new evidence that threatens a released conclusion, an integrity fa
 
 | Investigation | Why it is here |
 |---|---|
-| [Jointly model phase fields and the full deposit](work/exposure.md) | What does a distal phase measurement add beyond a total? Test flexible winds and broad tails without revealing phase assignments through the survey design. |
 | [Recover fallout observations across all phases](work/phase-evidence.md) | Trace the two Tambora trench logs. Seek the Mount Bachelor contact depths and dated Pinatubo station records. |
+| [Jointly model phase fields and the full deposit](work/exposure.md) | Source attribution changed the value of one layer at fixed total. Compare forecasts on complete sections with independent phase markers. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
 | [Tambora 1815](work/tambora.md) | A change of vent cannot reconcile five land distances. Check the station register and whether two northwest trench records describe different walls and phases. |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. The revised medians underpredict at least 50 of 51 shared beds in each test. Resolve conflicting provenance near Spokane before grouping stations. |
