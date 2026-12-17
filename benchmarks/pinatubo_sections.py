@@ -194,6 +194,16 @@ def marella(groups, photos):
                            worst_m=f"{score:.2f}", **dict(zip(anchors, mapping, strict=True)))
 
 
+def san_felipe(groups):
+    """A post-screen counterexample. The nearby control pairs are themselves tentative."""
+    xy = {m.key: complex(*local_xy(m)) for f in ("P6", "P7") for m in groups[f]}
+    north = xy["P6-069"] - xy["P7-071"]
+    south = xy["P6-097"] - xy["P7-074"]
+    for controls, shift in (("none", 0), ("north", north), ("south", south), ("both", (north+south)/2)):
+        predicted = xy["P7-072"] + shift
+        yield dict(controls=controls, **{k: f"{abs(xy[k]-predicted):.1f}" for k in ("P6-077", "P6-078")})
+
+
 def subtotals(survey):
     """Conditional arithmetic within a printed section or K marker. Never combine survey maps."""
     for r in survey:
@@ -236,7 +246,7 @@ def products():
     survey = list(seasons())
     return {**comparisons(groups), "photo-links.csv": photos,
             "seasons.csv": survey, "marella.csv": list(marella(groups, photos)),
-            "subtotals.csv": list(subtotals(survey))}
+            "subtotals.csv": list(subtotals(survey)), "san-felipe.csv": list(san_felipe(groups))}
 
 
 def run(output=None):

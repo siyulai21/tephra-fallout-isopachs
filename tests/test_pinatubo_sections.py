@@ -51,6 +51,8 @@ def test_position_screen_and_pixel_sensitivity():
 
 def test_photo_windows_and_local_offsets():
     data = study.products()
+    assert [float(r["P6-077"]) < float(r["P6-078"]) for r in data["san-felipe.csv"]] == [
+        False, True, True, True]
     for panel, count in zip(study.PHOTOS, [(5, 4), (5, 2), (1, 0), (10, 3)], strict=True):
         c = [r for r in data["photo-links.csv"] if r["panel"] == panel and r["frame"] in ("P7", "P2")]
         assert (len(c), sum(r["strict"] for r in c)) == count
@@ -75,3 +77,11 @@ def test_scoped_arithmetic():
     assert [r["cm"] for r in sums if r["record"] == "K-31"] == ["16.8", "17.8"]
     assert [r["cm"] for r in sums if r["record"] == "K-39"] == [">12.4"]
     assert not any(r["record"].startswith("P") for r in sums)
+
+    # Dropping all other cross-map requirements still supplies no later reading.
+    targets = {r["record"] for r in sums if r["record"].startswith("K-")}
+    groups = study.marks()
+    for frame in ("K1", "K2"):
+        close = {a.key: b.label for a, b, d, *_ in study.match(groups[frame], groups["P13"])
+                 if a.key in targets and d <= 800}
+        assert close == {"K-31": "dash", "K-38": "dash", "K-42": "dash"}
