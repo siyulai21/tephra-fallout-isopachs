@@ -10,13 +10,19 @@ Match the 26 nonblank numeric entries **including zero** of [Kandlbauer and Spar
 
 | Supplied line | Likely identity | Supplied → printed | Consequence |
 |---|---|---|---|
-| 22 | T84-27 | 118.8° E → 117.8° E | 111.0 km west. The paper also says T83-27 in the prose. Resolve the station key in the cruise and core log before replacement. |
+| 22 | T84-27 | 118.8° E → 117.8° E | 111.0 km west. Despite T83-27 in the 2014 prose, the 2013 table confirms T84-27 at 117.8° E. Both core forms lack positions. [Station evidence](marine/README.md) |
 | 24 | Snellius 167 | 7.20° S → 7.82° S | 68.6 km south. Both the cruise latitude of 7°49.5′ S and the listed 110 km vent distance support the vicinity of 7.82° S. |
 | 27 | Ternate | 0.01 cm → 0 cm | Neither is a measured point. No perceived dust in the Stewart account gives no quantitative observation limit. |
 
 Lines 28–29 remain excluded pseudo-observations. The audit retains the vent and 11 nonnumeric localities as well. No historical input is inserted or corrected by the [replay](../../../benchmarks/tambora_archive.py). The [legacy fit](legacy/README.md) is a controlled perturbation of the released interpretation. The source decisions below govern what to investigate for a future edition.
 
+## What Tyro recovered in 1984–85
+
+The [marine audit](marine/README.md) links the four modern rows to competing box and piston operations. A depth match can narrow the choice of samples. It cannot transfer an undisturbed surface or a sharp boundary from one core to another. See [the land section](marine/EVIDENCE.md#tandjung-sarokaja) for a separate 20 cm component reported outside the supplied survey.
+
 ## What the cruise recovered
+
+The original Snellius expedition sampled this region in 1930, more than half a century before Tyro.
 
 ![Station groups north of the Lesser Sunda Islands and four relative-position diagrams showing logged tracks, interpolated wire positions and compilation offsets](stations.png)
 
@@ -30,7 +36,7 @@ Van Riel's clock time for the wire sounding is a way of locating the ship during
 | 172 | 22 cm × 60% = 13.2 cm, reported 13 | Uncertain base and possible other ash. Distinguish a failed recovery at 700 m. |
 | 173 | 15 cm × 80% = 12 cm | The bottom of the ash is uncertain. |
 | 180 | 42 cm × 60% = 25.2 cm, reported 25 | Coarse basal ash at about 5,100 m depth. Consider basin focusing, turbidity transport and possible Sangeang Api admixture. |
-| 174 | Approximately 3 cm | A distinct layer bracketed by Globigerina ooze, including at most about 1 mm above. Test its stratigraphic assignment separately. |
+| 174 | Approximately 3 cm | A distinct layer bracketed by Globigerina ooze, including at most about 1 mm above. [The age remains conditional](marine/EVIDENCE.md#earlier-and-neighbouring-evidence). |
 | 175 | 25 cm × 12% = 3 cm | Mixed core, lower contact unresolved. |
 | 179 | Estimated 3 cm | Mainly in the upper 10 cm of a longer sample. Check the composition of the upper 35 cm, other volcanic contributions and possible transport. |
 
