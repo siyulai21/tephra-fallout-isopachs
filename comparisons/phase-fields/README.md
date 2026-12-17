@@ -4,6 +4,8 @@
 
 [Design](PLAN.md) · [All 28 results](ranges.csv) · [Calculation](../../benchmarks/phase_fields.py) · [From measurements to a field experiment](FIELD.md) · [Evidence across 31 targets](sources/README.md)
 
+The [spatial follow-up](winds/README.md) removes whole sectors and changes the wind between phases. With identical total thickness everywhere, changing the split between layers reverses the forecast comparison. A separate counterexample hides 31.2% of one phase’s volume from the survey.
+
 The target proposed by the founder is the **whole primary airborne deposit**. A proximal observer may distinguish a single layer where a distal observer sees only the combined bed. Use each observation for what it actually measures. In compatible bulk thickness units, for a defined event window,
 
 $$
