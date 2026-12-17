@@ -11,7 +11,8 @@ from .phase_wind_maps import contours
 
 SD = .30
 CUTS = (.5, 1, 2, 4, 8, 16, 32)
-DESIGNS = {"main": (45, CUTS), "floor": (45, (.125, .25) + CUTS), "angles": (30, CUTS)}
+DESIGNS = {"main": (45, CUTS), "floor": (45, (.125, .25) + CUTS),
+           "angles": (30, CUTS), "nested": (15, CUTS)}
 # A policy is the intended measurement, actual name error and assumed name error.
 POLICIES = {
     "none": ("none", 0, 0),
@@ -34,14 +35,15 @@ class Deposit:
     da: float | np.ndarray
     db: float | np.ndarray
     tail: float | np.ndarray
-    transfer: bool = False
+    transfer: bool | np.ndarray = False
+    broad_turn: float = 40
 
     def terms(self):
         a = self.height * self.share
         b = self.height * (1 - self.share)
         return ((a, self.la, self.da, .65),
                 (b * (1 - self.tail), self.lb, self.db, .65),
-                (b * self.tail, 36, self.db + 40, .45))
+                (b * self.tail, 36, self.db + self.broad_turn, .45))
 
     def fields(self, radius, bearing):
         """Columns correspond to locations, including for a single candidate."""
@@ -49,8 +51,9 @@ class Deposit:
             radius, bearing, np.asarray(length)[..., None], np.asarray(axis)[..., None], tilt)
             for h, length, axis, tilt in self.terms())
         total = a + b + broad
-        return {"A": a + broad if self.transfer else a,
-                "B": b if self.transfer else b + broad, "T": total}
+        transfer = np.asarray(self.transfer)[..., None]
+        return {"A": np.where(transfer, a + broad, a),
+                "B": np.where(transfer, b, b + broad), "T": total}
 
     def volume(self):
         return sum(h * unit_volume(length, tilt) for h, length, _, tilt in self.terms())
@@ -70,10 +73,16 @@ WORLDS = {
 }
 
 
-def library(step):
+FOLLOWUP = dict(WORLDS, drift=Deposit(112, .65, 10, 9, 270, 90, .12, True, 130))
+
+
+def library(step, either=False):
     bearings = range(0, 360, step)
-    grid = product((64, 112), (.35, .65), (6, 10), (9, 15), bearings, bearings, (0, .12))
-    return Deposit(*np.array(list(grid)).T)
+    transfers = (False, True) if either else (False,)
+    grid = product((64, 112), (.35, .65), (6, 10), (9, 15), bearings, bearings, (0, .12),
+                   transfers)
+    *params, owner = np.array(list(grid)).T
+    return Deposit(*params, owner.astype(bool))
 
 
 def draw(repeat, ray, key):
@@ -151,8 +160,8 @@ class Forecasts:
         for row, (arm, p, assumed) in enumerate(POLICIES.values()):
             prob = actual[arm, p]
             mixture[row, self.spans[arm, assumed]] = prob
-            misses.append({"total": prob[0], "phase": prob[0] + prob[len(prob)//2],
-                           "none": None}[arm])
+            below = prob[0] + prob[len(prob)//2] if arm == "phase" else prob[0]
+            misses.append(None if arm == "none" else below)
         return checked(mixture), misses
 
 

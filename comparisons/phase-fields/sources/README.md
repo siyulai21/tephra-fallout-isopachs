@@ -7,7 +7,7 @@
 | Case and current scope | What to recover or test next |
 |---|---|
 | [Mazama](#mazama) · 304 sites, climactic airfall including co-ignimbrite ash | [Section sums and six sensitivity fits](../mazama/README.md). Seek the original Mount Bachelor contact depths and dated regional ties. |
-| [Pinatubo](#pinatubo) · 235 sites, 15 June Layer C | Check repeated sections across the two surveys and find comparable full packages including D. |
+| [Pinatubo](#pinatubo) · 235 sites, 15 June climax | Check repeated sections including D. Separate land Layer C from [offshore bulk beds](../distal/READINGS.md#can-a-marine-bed-be-assigned-to-an-eruptive-phase). |
 | [Tambora](#tambora) · 26 compiled sites, intended primary fallout | Recover station keys and phase readings on the 1989 sheets. Check April attribution and the top of F-5. |
 | [Aira](#aira) · 178 sites, opening Ōsumi pumice fall | Follow 17 sections with later ash into the wider Aira-Tn record. |
 | [Kikai–Akahoya](#kikaiakahoya) · 187 sites, opening Unit A | Seek later primary ash, starting at Miyawaki. Resolve current deposits and nested layers separately. |

@@ -6,6 +6,8 @@
 
 The [spatial follow-up](winds/README.md) removes whole sectors and changes the wind between phases. With identical total thickness everywhere, changing the split between layers reverses the forecast comparison. A separate counterexample hides 31.2% of one phase’s volume from the survey.
 
+The [distal survey experiment](distal/README.md) asks whether to measure one more total or one named layer at the same site. A correct name can mislead a model that assigns broad ash to the wrong phase. Letting either phase carry that ash helps some deposits and hurts others.
+
 The target proposed by the founder is the **whole primary airborne deposit**. A proximal observer may distinguish a single layer where a distal observer sees only the combined bed. Use each observation for what it actually measures. In compatible bulk thickness units, for a defined event window,
 
 $$
