@@ -10,7 +10,7 @@ Work toward whole-eruption fallout where the evidence allows. Retain useful esti
 
 ## From the present catalogue to that goal
 
-At the start of this plan the [catalogue](../../eruptions/README.md) covers 31 fitted targets. The [coverage inventory](../../comparisons/phase-fields/sources/README.md) distinguishes their scope. The next step is to establish which measurements can test each claim, then compare methods on those targets. Expand to contrasting deposits as the checks become transferable.
+At the start of this plan the [catalogue](../../eruptions/README.md) covers 31 fitted targets. The [coverage inventory](../../comparisons/phase-fields/sources/README.md) distinguishes their scope. Pursue new observations and reconstructions of contrasting eruptions alongside improvements to existing cases and methods. Prioritize additional checks where a plausible alternative could change a scientific conclusion.
 
 ### Establish what the field observations measure
 
@@ -38,4 +38,4 @@ For each substantive release, connect the [map and volume](../OUTPUTS.md) to ver
 
 ## Decisions at review
 
-At each [three-week strategy review](SESSION.md#session-cadence), compare progress with these milestones. Identify the conclusion that changed, the remaining obstacle and the best use of the next interval. Finish or combine related work where possible. Close exhausted questions with their reopening conditions. Revise the programs, priority order and allocation of field, modelling, validation and publication effort when evidence warrants. Record the decision with the affected work.
+At each [three-week strategy review](SESSION.md#session-cadence), assess progress against these milestones. Weigh gains in coverage and completed reconstructions against the value of further verification and method development. Identify the conclusion that changed, the remaining obstacle and the best use of the next interval. Finish or combine related work where possible. Close exhausted questions with their reopening conditions. Revise the programs, priority order and allocation of field, modelling, validation and publication effort when evidence warrants. Record the decision with the affected work.
