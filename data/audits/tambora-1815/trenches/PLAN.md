@@ -1,0 +1,27 @@
+# Do two northwest Tambora sections measure the same falls?
+
+17 December 2026 UTC, starting at `40b86145e3329dd706da507480a4b8ccec813694`. This follows the [land audit](../land/README.md#two-measured-sections-worth-following). The field reading is retrospective. The director knows both subtotals and the bed arithmetic, the approximate orientation conflict in the pit coordinates, the new grid evidence and past sensitivity results. Separate readers see only assigned publications. Preserve their first answers before reconciliation. Commit this design before computing joint tolerances or new model results. No withheld observations or validation claim.
+
+## Evidence and tests
+
+Target preserved, primary atmospheric fallout in April 1815. Also record earlier material, identifiable local components and possible later falls separately. Exclude substrate, currents, post-event soil and inferred missing depths. Check for repeated surveys, disturbance and differences of reference surface. No digitization from graphics. Only use printed numbers with a site and a direct measurement or explicit contacts. Look for field records, named sections and other observations in the English and Indonesian literature. Share original research, factual readings, identifiers and public citations only. Source copies and private working notes stay outside version control.
+
+* Abrams and Sigurdsson (2007), pp. 354–357, measured column of Fig. 5. The road depths from the soil up are 2.26, 2.21, 2.05, 2.02 and 1.82 m, corresponding to F-1 through F-4. Check against the prose, labelled station, alternatives and timing. File SHA-256 `ddc8a63c2927329c828bf1e758a476ee51d4ad6aec6901f133e467a52ec43241`.
+* Haribuana, in Geria (2015), pp. 86–93, T7S1 above G. The F, E and D beds are 2, 16 and 6 cm. Check regional and local names separately. File SHA-256 `97c89e9305da98da5763de5bd0494c5bbc04218ddd55e4235901ecefe813cdc1`.
+* Does the agreement of the two 24 cm sums extend to the individual beds? Compare the ordered ash, pumice and ash with F-1, F-2 and F-3. Test all contiguous sums, including the whole interval. Allow ±0.5 cm on each printed road depth and each individual square thickness. Respect shared contacts. Find the smallest common allowance that admits equality. This tests rounding alone. Real lateral variation, preservation and different phase correlations remain possible even on the same survey line.
+* Require a named link or unique geometrical tie for station identity. Check the p. 74 pit pair against the reported 20 m east displacement with WGS84, allowing ±0.05″ per printed coordinate and ±0.5 m on length. Test distance even without direction. Include the 2013 grid offsets (Haribuana pp. 128–130, issue SHA-256 `0d740cdb094a7f1679052a2b85258b8dcee5d9787ea18dcac3cbc96d8a0f0641`). Check the transfer of spacing, grid origin, excavation dimensions and campaign before using any offset. Keep suggested ties separate from surveyed locations.
+
+## Conditional leverage on the provisional map
+
+Which matters more for integrated volume and vent thickness, including a northwest minimum, its stratigraphic scope or its approximate position? Use the current wrapped model, accelerated arithmetic, on the [legacy](../legacy/PLAN.md) factorial-00 and factorial-15 backgrounds. Refit both actual controls because the engine has changed. Retain their original choices and vent, excluding both pseudo-rows. The supplied file SHA-256 is `76a07a260bdc4b6430b5c0034075a3be91f7c7f762f6d1f46d985fc9ae7883cf`. Engine SHA-256 `b8386d0b16fff5a6691693b8c6bed21c1d54f09f32267de7d75e75a8035dc722`.
+
+Each intervention adds **one** bulk minimum under explicit assumptions, fitted at its threshold per repository convention. Use the published locality on p. 82 rounded to 0.01° (117.85° E, 8.17° S) as the same regional proxy for either reading. This is an experimental placement. Never assign this coordinate to a wall or combine two partial sections. No phase multiplier or completions.
+
+| Reading | Main case | Broader or weaker assumptions |
+|---|---|---|
+| Gully | 39 cm for F-2 through F-4 | 44 cm including all basal ash in April, 36 cm for the two pumices only |
+| Square | 24 cm for all three local falls | 22 cm without basal ash, 16 cm for pumice alone |
+
+That gives 14 centre cases including controls. On factorial-15 also shift each main case 1 km north, east, south and west (WGS84 direct) for eight more fits, a sensitivity scale well beyond the reported house spacings. This is neither a location estimate nor an error model.
+
+For all 22 record membership, numerical evidence fingerprint, posterior checks, vent median and integral of the pointwise median over Earth. Reuse the legacy integration rules, including a finer rule above 1% discrepancy. Record failures and investigate before retrying. Do not rank a failed fit. If interrupted preserve partial results against the full design. Compare percentage changes to the control on each background, and within each section to its main case for the scope and displacement tests. Flag absolute changes exceeding 10% in either outcome as material here, checking volume crossings and signs with the previous quadrature too. A difference between the two main cases mixes site and scope. It cannot identify the missing bed, the better survey or the true volume. A negligible effect would still leave the phase observations useful. No change to released inputs or fits.
