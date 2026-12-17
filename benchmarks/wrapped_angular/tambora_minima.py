@@ -10,9 +10,11 @@ from benchmarks.tambora_archive import digest, encode
 from benchmarks.tambora_trenches import change, check_inputs, records
 from src.empirical_isopach.models.wrapped_angular.geometry import Continuation, DEFAULT_CONTINUATION
 from src.empirical_isopach.models.wrapped_angular.regional import Posterior
+from .tambora_joint import condition, cross_covariance
 from .tambora_trenches import AUDIT, BACKGROUNDS, inputs, legacy
 
 PLAN = "a77d08e99c61e6d95b06a4ddd8097978be9a7ba5bec76978ecb5737fb8976325"
+JOINT = "d04cfe920838698d7f4bb21b9dc0d214c837eb4efe159369dfd40665a5b56199"
 
 
 def bounds(vent, bed, limit, median):
@@ -50,13 +52,18 @@ def posterior(control, model):
     return p
 
 
-def calculate():
-    if digest(AUDIT / "MINIMA.md") != PLAN:
+def calculate(joint=False):
+    if digest(AUDIT / "MINIMA.md") != PLAN or digest(AUDIT / "JOINT.md") != JOINT:
         raise ValueError("Check the follow-up design")
     fits = records(AUDIT / "fits.csv")
     check_inputs(fits)
-    pairs = [(row, data) for row, (key, data) in zip(fits, inputs(), strict=True)
-             if key["position"] in ("", "centre")]
+    pairs = []
+    for row, (key, data) in zip(fits, inputs(), strict=True):
+        if key["position"] not in ("", "centre"):
+            continue
+        if any(row[k] != key[k] for k in ("background", "scope", "position", "evidence")):
+            raise ValueError("Current central evidence differs. Check the pinned numerical environment.")
+        pairs.append((row, data))
     origin = np.zeros((1, 2))
     for name in BACKGROUNDS:
         (baseline, control), *rest = [(r, data) for r, data in pairs if r["background"] == name]
@@ -72,26 +79,35 @@ def calculate():
         for row, augmented in rest:
             if model != geometry(augmented, row):
                 raise ValueError("Different geometry across thresholds")
-            bed = p.distribution(augmented.xy[augmented.reported_minimum], noise=True)
+            site = augmented.xy[augmented.reported_minimum]
+            bed = p.distribution(site, noise=True)
             median, limit = float(row["vent_cm"]), int(row["minimum_cm"])
+            check = bounds(vent, bed, limit, median)
+            if joint:
+                pair = condition(vent, bed, cross_covariance(p, site), limit, check, median)
+                yield dict(background=name, scope=row["scope"], minimum_cm=limit,
+                           event_pct=change(pair["event_vent_cm"], local), **pair)
+                continue
             yield dict(background=name, scope=row["scope"], minimum_cm=limit,
                        omit_vent_cm=original, location_vent_cm=local, point_vent_cm=median,
                        location_pct=change(local, original), point_pct=change(median, local),
                        predicted_bed_cm=math.exp(bed.quantile(.5)[0]),
-                       **bounds(vent, bed, limit, median))
+                       **check)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Write into a new file instead of comparing.")
-    output = parser.parse_args().output
+    parser.add_argument("--joint", action="store_true")
+    args = parser.parse_args()
+    output = args.output
     with legacy.using_numerics("accelerated"):
-        rows = list(calculate())
+        rows = list(calculate(args.joint))
     if output:
         with output.open("xb") as stream:
             stream.write(encode(rows))
         return
-    saved = records(AUDIT / "minima.csv")
+    saved = records(AUDIT / ("joint.csv" if args.joint else "minima.csv"))
     for actual, expected in zip(rows, saved, strict=True):
         for k, v in actual.items():
             if isinstance(v, (str, bool)):
@@ -99,7 +115,8 @@ def main():
                     raise ValueError(f"Changed comparison at {k}")
             elif not math.isclose(v, float(expected[k]), rel_tol=1e-7, abs_tol=1e-8):
                 raise ValueError(f"Changed result at {k}")
-    print(f"Checked {len(rows)} exceedance bounds in both location-only mixtures.")
+    label = "joint medians" if args.joint else "marginal bounds"
+    print(f"Checked {len(rows)} {label} across both location-only mixtures.")
 
 
 if __name__ == "__main__":

@@ -13,6 +13,11 @@ from .wrapped_angular import tambora_numeric as numeric
 from .wrapped_angular.tambora_trenches import AUDIT, DESIGN, READINGS, design
 
 BEDS = "0f4ddcbe35877b50d9c2fa928d722f6d3c512d16ccc6db948bd0731b093ffd84"
+OUTPUTS = {
+    "fits.csv": "68662368ebcdc3c8bda3fbb6f4d72b38c272993d3e53e292d2f9246eb2f013e4",
+    "minima.csv": "93e53ad4a41109bb2201ca5030f12228e65f98c27de8e470ba0cf12efcd24de3",
+    "joint.csv": "a2f1e0825ecb8975f039b1d611e000132ee8ca58d23016d5ac6eb1064b1d51d9",
+}
 
 
 def records(path):
@@ -158,6 +163,25 @@ def contrasts(rows):
                        and (abs(volume) > 10) == (abs(prior) > 10))
 
 
+def check_minima(fits):
+    """Check reported ranks and brackets without fitting a posterior."""
+    centre = [row for row in fits if row["position"] == "centre"]
+    for fit, m, j in zip(centre, records(AUDIT / "minima.csv"), records(AUDIT / "joint.csv"), strict=True):
+        if any(fit[k] != m[k] or m[k] != j[k] for k in ("background", "scope", "minimum_cm")):
+            raise ValueError("Changed location-only comparison")
+        p, rank = float(m["exceedance"]), float(m["rank"])
+        gap = max(p / 2 - rank, rank - (1 - p / 2))
+        event = float(j["event_vent_cm"])
+        if not (0 < p <= 1 and 0 <= rank <= 1 and abs(gap - float(m["outside_by"])) < 1e-10
+                and m["excluded"] == str(gap > 1e-4)
+                and float(m["lower_cm"]) - .001 <= event <= float(m["upper_cm"]) + .001
+                and abs(change(event, m["location_vent_cm"]) - float(j["event_pct"])) < 1e-8
+                and m["point_vent_cm"] == fit["vent_cm"]
+                and abs(change(j["conditional_point_cm"], fit["vent_cm"])) <= .1
+                and 0 <= float(j["order_error"]) <= 1e-7):
+            raise ValueError("Check exceedance diagnostic")
+
+
 def verify(write=False):
     if digest(AUDIT / "PLAN.md") != DESIGN:
         raise ValueError("Changed study design")
@@ -165,10 +189,15 @@ def verify(write=False):
     checks = list(blocks(g[:3], t))
     azimuth, metres, lo, hi = pit_geometry()
     print(f"Joint allowance {max(r['required_cm'] for r in checks)} cm. "
-          f"Pit displacement {metres:.3f} m at {azimuth:.2f}°, enclosed by [{lo:.3f}, {hi:.3f}] m. "
+          f"Pit displacement {metres:.3f} m at {azimuth:.2f}°, "
+          f"enclosed by [{math.floor(lo*100)/100}, {math.ceil(hi*100)/100}] m. "
           f"Conditional T7S1 offset {offsets()} m east, south.")
+    for filename, expected in OUTPUTS.items():
+        if digest(AUDIT / filename) != expected:
+            raise ValueError(f"Unreviewed model output in {filename}")
     fits = records(AUDIT / "fits.csv")
     check_inputs(fits)
+    check_minima(fits)
     effects = list(contrasts(fits))
     for name, rows in (("contacts.csv", checks), ("contrasts.csv", effects)):
         path = AUDIT / name
