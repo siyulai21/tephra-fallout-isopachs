@@ -9,9 +9,13 @@ from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
 import io
+import json
+from math import cos, radians, sin
 from pathlib import Path
 from statistics import median
 from zipfile import ZipFile
+
+from pyproj import Geod
 
 from . import phase_sources as inventory
 from .andes_reclus_patice import rows as sheet_rows
@@ -29,6 +33,9 @@ COLUMNS = ("basal_ash", "lower_pumice", "divider_ash", "upper_pumice")
 LEVELS = (10, 25, 50)
 NUMERIC = ("positive", "minimum")
 JOINED = ("joined", "joined_min")
+GEOD = Geod(ellps="WGS84")
+ORIGIN = (-122.1, 42.95)
+GROUPS = ("NNE", "ESE", "other")
 
 
 def verify_inputs():
@@ -151,6 +158,66 @@ def summarize(sections):
             yield result
 
 
+def classify(bearing):
+    offset = (bearing+22.5) % 360
+    return GROUPS[0 if offset < 90 else 1 if offset < 180 else 2]
+
+
+def boundary_km(bearing, distance_km):
+    """Distance to the closest sector ray in the local equidistant plane."""
+    def gap(edge):
+        delta = radians(bearing-edge)
+        return distance_km*(abs(sin(delta)) if cos(delta) > 0 else 1)
+    return min(map(gap, (-22.5, 67.5, 157.5)))
+
+
+def locate(marker, prefix=""):
+    lon, lat = (float(marker[prefix+k]) for k in ("longitude", "latitude"))
+    azimuth, _, metres = GEOD.inv(*ORIGIN, lon, lat)
+    return azimuth % 360, metres/1000
+
+
+def directional(sections):
+    origins = json.loads((inventory.MAZAMA/"young1990-georeferencing.json").read_text())
+    if tuple(origins["alternate_origin_lon_lat"]["catalogue_vent"]) != ORIGIN:
+        raise ValueError("Unexpected reference point")
+    markers = inventory.index(inventory.rows(MARKERS), "evidence_id")
+    for row, values in sections:
+        if row["direct"] != "lower_limit" or row["pumices"] not in ("plain", "minimum"):
+            continue
+        mark = markers[row["section"]]
+        az, distance = locate(mark)
+        other, _ = locate(mark, "upper_kirk_anchor_")
+        radius = float(mark["alternate_registration_max_displacement_km"])
+        gap = boundary_km(az, distance)
+        secure = gap > radius
+        pct = 100*Fraction(number(values[1]))/Fraction(number(values[-1]))
+        out = dict(section=row["section"], status=row["pumices"], bearing_deg=f"{az:.3f}",
+                   distance_km=f"{distance:.3f}", baseline=classify(az), anchor=classify(other),
+                   boundary_km=f"{gap:.3f}", shift_km=f"{radius:.3f}",
+                   interior=classify(az) if secure else "edge",
+                   extra_pct=show(pct) if row["pumices"] == "plain" else "",
+                   extra_ge_25pct=row["extra_ge_25pct"])
+        yield out, values[1::2]
+
+
+def groups(sites):
+    for method in ("baseline", "anchor", "interior"):
+        for group in GROUPS + ("edge",):
+            members = [(r, v) for r, v in sites if r[method] == group]
+            if not members:
+                continue
+            plain = [(number(l), number(u)) for r, (l, u) in members if r["status"] == "plain"]
+            status = [r["extra_ge_25pct"] for r, _ in members]
+            yield dict(method=method, group=group, plain=len(plain),
+                       plain_ge_25pct=sum(4*l >= u for l, u in plain),
+                       median_extra_cm=show(median(l for l, _ in plain)) if plain else "",
+                       median_extra_pct=show(median(100*Fraction(l)/Fraction(u)
+                                                    for l, u in plain)) if plain else "",
+                       including_minima=len(members), ge_25pct_min=status.count("yes"),
+                       ge_25pct_max=len(members)-status.count("no"))
+
+
 def save(name, rows, destination):
     stream = io.StringIO()
     writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
@@ -172,6 +239,9 @@ def run(destination=None):
     sections = list(read_sections(reported))
     save("sections.csv", [row for row, _ in sections], destination)
     save("sensitivity.csv", list(summarize(sections)), destination)
+    sites = list(directional(sections))
+    save("directions.csv", [row for row, _ in sites], destination)
+    save("groups.csv", list(groups(sites)), destination)
 
 
 if __name__ == "__main__":
