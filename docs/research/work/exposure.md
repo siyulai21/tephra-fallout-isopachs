@@ -1,10 +1,12 @@
-# How much can an incomplete section tell us about the whole fall?
+# Can jointly fitted phase fields recover the whole fall from incomplete sections?
 
 Reviewed 2026-12-15 UTC at `1e0506663a75a5dbf99e20ca11a9e3d68c47f699`.
 
-> The total can be identifiable without knowing the individual phases. Test whether retaining a layer's identity improves whole-deposit predictions at unseen sites. Distinguish a known component from an eroded remnant or an instrument limit.
+> The sum can be identifiable while the phases remain uncertain. Test joint prediction of unseen sections using mixed stratigraphic resolution. If the field totals are ambiguous, test changing winds and incomplete coverage on known synthetic deposits.
 
 ## Evidence
+
+The [field proposal](../../../comparisons/phase-fields/FIELD.md) at `832cab01df6ae3354708e09fcddd714e44f2740a` adds the Hōei comparison on 17 December 2026 UTC. Some [reported totals](../../../data/audits/fuji-hoei-revision/magill-review/whole-sequence.csv) are suspect. Use [phase evidence recovery](phase-evidence.md) to check the field interpretation. This addition does not revisit the other partial-exposure studies below.
 
 On 17 December 2026 UTC the [phase comparison](../../../comparisons/phase-fields/README.md) at `ed1bfaa5b0d3d6f68c2fab421fe423ef44be1a21` tested the founder's proposal to infer cumulative thickness from a sum of latent phase fields. In a known two-shape family, separated partial readings and a distal total admit 0.5413–0.5838 km³. An additional proximal phase reading fixes the volume. A wrong phase label also gives a unique, biased answer. Allowing an unobserved proximal component removes the upper bound. This is a synthetic development result. No eruption fit changed.
 
@@ -23,6 +25,10 @@ For `MSH-JD1` and `MSH-JD21`, check the [Davis tables](../../../data/audits/moun
 ## Next test
 
 Can phase information at **other sites** improve prediction of an entire deposit?
+
+Compare jointly fitted latent phase-specific spatial fields with a total field times nonnegative phase fractions summing to one. Predict each reading at its own coordinates using the sum over the units it represents. Vary phase geometry, shared information, preservation and attribution. Keep unknown or missing layers distinct from zero. Assess identifiability of cumulative volume separately from the phase volumes. Compare cumulative isopachs, volume and uncertainty against known synthetic deposits, then compare predictions at complete withheld sections.
+
+The [Fuji benchmark](../../../comparisons/phase-fields/FIELD.md#a-difficult-benchmark-at-fuji) offers independent phase fits, a cumulative-only model and borrowed distal thinning as comparisons. Distinguish an arithmetic subtotal from a second measurement. The 2015 estimates are masses, with no known true volume. A controlled test can mask distal phase labels while preserving verified totals.
 
 Use the [field proposal](../../../comparisons/phase-fields/FIELD.md) to design a Pollena spatial test. Withhold all layers, totals and related readings at each target group. Compare phase sums to a single field respecting lower bounds, a complete training reference and the released convention. Include uncertain assignment and erosion. Freeze group membership, scores, decision criteria and numerical controls before fitting. The known Pollena profiles are development evidence. Independent validation needs fresh sections.
 

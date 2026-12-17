@@ -15,7 +15,8 @@ Read top to bottom for a starting order. First address new evidence that threate
 | Investigation | Why it is here |
 |---|---|
 | [Calbuco and Chaitén](work/andes.md) | Adding ash alone cannot resolve the two thin-site discrepancies. Test how selecting sites after seeing the map affects the result. Reopen timing with new field evidence. |
-| [Incomplete sections and phase fields](work/exposure.md) | Use the whole airborne deposit as the target. Can known phases at other locations improve predictions of complete Pollena sections held out by geographical group? |
+| [Recover fallout observations across all phases](work/phase-evidence.md) | Audit whole-deposit coverage and search for missing beds, starting with contradictory Hōei totals, the Mazama eruption window or Pinatubo repeat surveys. |
+| [Jointly model phase fields and the full deposit](work/exposure.md) | Can phase-specific and cumulative readings at different sites recover whole-deposit isopachs and volume? Compare latent fields with a total and spatially varying fractions. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
 | [Tambora 1815](work/tambora.md) | A change of vent cannot reconcile five land distances. Check the station register and whether two northwest trench records describe different walls and phases. |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. The revised medians underpredict at least 50 of 51 shared beds in each test. Resolve conflicting provenance near Spokane before grouping stations. |
