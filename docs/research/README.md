@@ -14,8 +14,8 @@ Read top to bottom for a starting order. First address new evidence that threate
 
 | Investigation | Why it is here |
 |---|---|
-| [Calbuco and Chaitén](work/andes.md) | Three opposed limits share a date with a later Calbuco pulse. Seek field logs that distinguish the timing, surface and reporting rule at those sites. |
-| [Tambora 1815](work/tambora.md) | The supplied survey mixes qualitative evidence and measured depths. A deep-basin core has substantial leverage. Recover primary records and test a source-based revision. |
+| [Tambora 1815](work/tambora.md) | The supplied survey mixes qualitative evidence and measured depths. Resolve T84-27 against cruise records or test the bed attribution at Snellius 174. |
+| [Calbuco and Chaitén](work/andes.md) | Adding ash alone cannot resolve the two thin-site discrepancies. Test how selecting sites after seeing the map affects the result. Reopen timing with new field evidence. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
 | [Incomplete sections](work/exposure.md) | A component, an eroded bed and an instrument limit imply different information. Can paired forecasts distinguish the effects of modelling them differently? |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. The revised medians underpredict at least 50 of 51 shared beds in each test. Resolve conflicting provenance near Spokane before grouping stations. |
