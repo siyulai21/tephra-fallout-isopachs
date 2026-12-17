@@ -6,7 +6,7 @@ The 1707 eruption produced a sequence of deposits. **Ho-Ia**, later called **A**
 
 ## Evidence to check before a refit
 
-* [Miyaji and Magill survey correspondence](magill-review/README.md). Measured plot axes resolve the centimetre convention despite inconsistent KML labels. Whole-sequence values require a separate check. The original matrix mixes individual phases, aggregates, incomplete totals and occurrence symbols.
+* [Miyaji and Magill survey correspondence](magill-review/README.md). Measured plot axes help resolve the centimetre convention despite inconsistent KML labels. The [whole-sequence check](whole-check/README.md) finds close numerical matches for TKGH01 and ASAH02 in two older sections. The group boundaries conflict. Preserve the possible links without assigning missing phases.
 * [Miyaji 1984 survey](miyaji-review/README.md). The marks include 75 local and eight regional readings assigned to Ho-Ia, 44 surviving whole deposits, qualitative occurrences and particle observations. These are counts of marks before checking repetition or stratigraphy.
 * [Dainichido and Speedway](nihon-review/README.md). Direct section data give 17 and 3.5 cm of A. The latter corrects a rounded 4 cm. Several later phase allocations conflict between the reference table and loading plots.
 * [GSJ logs](gsj-review/README.md). Nine candidate depths and seven alternatives need checks against illustrated sections, mixed horizons and positions. A maximum clast length or the thickness of an entire composite bed cannot substitute for A.
@@ -47,6 +47,8 @@ python -m benchmarks.pacific_hoei_tsuya_area --verify
 python -m benchmarks.pacific_opening_relief --verify
 python -m benchmarks.pacific_hoei_groups --verify
 python -m benchmarks.pacific_hoei_columns --verify
+python -m benchmarks.pacific_hoei_totals --verify
+python -m benchmarks.pacific_hoei_contacts --verify
 python -m benchmarks.pacific_hoei_hongo --verify
 python -m benchmarks.pacific_hoei_southern --verify
 python -m benchmarks.pacific_hoei_yubune --verify
