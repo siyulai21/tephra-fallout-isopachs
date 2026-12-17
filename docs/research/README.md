@@ -10,21 +10,21 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
-**Active investigation.** Calbuco report selection is the current priority. Establish which sites could have been chosen and test the effect of choosing them after seeing the map. If the field rules remain unknown, close the test with explicit conditional results and a reason to reopen it.
+**Active investigation.** Recover the scope of Hōei fallout measurements. At TKGH01 a sum of phases already exceeds the apparent whole deposit. Seek the original station key, bed boundaries and measurement conventions before interpreting the totals. Use the Pinatubo repeat surveys if this evidence remains inaccessible.
 
-**Other opportunities.** The rows after Calbuco list options in approximate priority order. Field recovery across all phases and joint modelling can each move forward independently. The [plan](PLAN.md) gives their milestones. A registered design alone does not imply active work.
+**Other opportunities.** The remaining rows list options in approximate priority order. Field recovery across all phases and joint modelling can each move forward independently. The [plan](PLAN.md) gives their milestones. A registered design alone does not imply active work.
 
 First address new evidence that threatens a released conclusion, an integrity failure, a risk of evidence loss or a ready independent review. Choose the highest-impact feasible test after checking for intervening work. An available primary record may outrank a long calculation. A protected experiment can wait while other science proceeds.
 
 | Investigation | Why it is here |
 |---|---|
-| [Calbuco and Chaitén](work/andes.md) | Adding ash alone cannot resolve the two thin-site discrepancies. Test how selecting sites after seeing the map affects the result. Reopen timing with new field evidence. |
 | [Recover fallout observations across all phases](work/phase-evidence.md) | Audit whole-deposit coverage and search for missing beds, starting with contradictory Hōei totals, the Mazama eruption window or Pinatubo repeat surveys. |
 | [Jointly model phase fields and the full deposit](work/exposure.md) | Can phase-specific and cumulative readings at different sites recover whole-deposit isopachs and volume? Compare latent fields with a total and spatially varying fractions. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
 | [Tambora 1815](work/tambora.md) | A change of vent cannot reconcile five land distances. Check the station register and whether two northwest trench records describe different walls and phases. |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. The revised medians underpredict at least 50 of 51 shared beds in each test. Resolve conflicting provenance near Spokane before grouping stations. |
 | [Fuji and other Japanese deposits](work/japan.md) | The 93-site Hōei development fit puts 58% of its median-map volume inside the nearest station. The release covers 69 sites. Can western sections test that extrapolation? |
+| [Calbuco and Chaitén](work/andes.md) | Calbuco selection matters under all tested reporting scenarios. Reopen with field rules or visit records. Seek a key linking the western Chaitén example data to field sections. |
 | [Salak Orange Tuff](work/salak.md) | The table search is closed until a new listing, mirror, field citation or change of access appears. Test the alternative sources against independent geology and check the units in the published calculation. |
 | [St Vincent, La Palma and Martinique](work/atlantic.md) | Island observations can leave most fallout offshore. Check whether mapped stations, distance tables and layer descriptions agree before extending their reach. |
 | [Alaska](work/alaska.md) | Multiple distinct eruptions allow controlled tests of narrow surveys, vent choice and noncomparable archives. |
