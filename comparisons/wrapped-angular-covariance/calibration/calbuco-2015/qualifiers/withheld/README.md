@@ -46,6 +46,8 @@ The [closest opposing pair](../../ledger/opposites.csv) is 6.382 km apart but 63
 
 **Next evidence.** Seek original logs or dated photographs at Cz.19, Cz.n.a.1 and Cz.n.a.2. Do the hours place the measurements on the same side of the 30 April pulse? Was the same surface sampled and what established a trace or minimum? Independent documentation of measurement protocol and bed identity would discriminate better than more digits in these scores.
 
+The [30 April follow-up](../../timing/README.md) found airborne ash before the third pulse and could not date the visits. With the training data fixed, [adding material alone](../../timing/CEILING.md) leaves the probability of these three reports at most about 5.70 per million. This limit depends on both low readings remaining upper bounds and on reported amounts never decreasing.
+
 ## How the probabilities were checked
 
 The [design](PLAN.md) was committed at `0934005b1681e0d4585637b902bf7207e021a833`. We held all 205 positions fixed for the crosswind-polar continuation and prior, then trained on 137 exact log depths, 60 intervals and the Cz.17 upper limit. V-CAL002 and V-Cz.18 remain outside this experiment. The [builder](../../../../../../benchmarks/wrapped_angular/calbuco_qualifiers.py) checks the signed edition. We joined by ID and original CSV row because the engine reorders sites. S3 and input row numbers differ.
