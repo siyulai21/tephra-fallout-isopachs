@@ -22,6 +22,7 @@ HANDOVER = "scripts/research_handover.py"
 REVIEW = "docs/research/REVIEW.md"
 CHECKPOINTS = "docs/research/CHECKPOINTS.md"
 CHARTER = "docs/research/CHARTER.md"
+RESEARCH_PLAN = "docs/research/PLAN.md"
 # Preserve the instructions selected at each edition, including older handovers.
 COMPANIONS = {
     DESIGNS: "design reader",
@@ -29,6 +30,7 @@ COMPANIONS = {
     CHECKPOINTS: "checkpoint guide",
     HANDOVER: "handover checker",
     CHARTER: "owner charter",
+    RESEARCH_PLAN: "research plan",
 }
 REQUIRED = frozenset(
     {

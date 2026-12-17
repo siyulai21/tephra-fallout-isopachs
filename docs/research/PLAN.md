@@ -1,0 +1,41 @@
+# Research plan for tephra fallout reconstruction
+
+Adopted 17 December 2026 UTC under the [founder’s charter](CHARTER.md). The director maintains this plan. The [agenda](README.md#choose-a-question) identifies active work and other opportunities. Each linked handover holds the evidence, decision and next test.
+
+## What a reader should ultimately be able to do
+
+Choose an eruption, identify which airborne material fell, and reconstruct its thickness, extent and bulk volume. Trace a map or estimate back to the field sections that support it. See where the answer depends on missing beds, unsampled directions, extrapolation or assumptions about preservation. Reproduce it, challenge a correlation and find out which conclusions would change.
+
+Work toward whole-eruption fallout where the evidence allows. Retain useful estimates for named units. A single phase can be well measured while the volume of the whole deposit remains unknown.
+
+## From the present catalogue to that goal
+
+At the start of this plan the [catalogue](../../eruptions/README.md) covers 31 fitted targets. The [coverage inventory](../../comparisons/phase-fields/sources/README.md) distinguishes their scope. The next step is to establish which measurements can test each claim, then compare methods on those targets. Expand to contrasting deposits as the checks become transferable.
+
+### Establish what the field observations measure
+
+Recover section identities, contacts, units, survey histories and original qualifiers. Search across all phases, distances and receiving regions. Start with a contradiction that can change a reconstruction, such as the [Hōei phase subtotals](work/phase-evidence.md) or the boundary between precursor and climactic fallout at Mazama.
+
+**Milestone.** Publish a traceable account for one eruption separating complete local deposits, components, ambiguous packages and losses. Show which assignments affect the result. Where a full deposit cannot be supported, retain the narrower estimate, the limiting evidence and the specific record that would resolve it. Apply the same test to a contrasting archive before generalizing.
+
+### Test how sampling and reporting affect apparent accuracy
+
+A forecast can look worse when investigators select disagreements after seeing a map. Compare fixed and retrospective selection on the same simulated [Calbuco surveys](work/andes.md), including the refits. Check a small case by enumeration. This depends on a defensible set of eligible sites and reporting rules.
+
+**Milestone.** Estimate how much choosing sites after seeing the map changes the frequency of large discrepancies in each survey scenario. Reserve fresh reports for independent validation. If those rules cannot be recovered, report conditional sensitivity and close that test pending new evidence. Carry the controls into [geographically withheld predictions](work/prediction.md) and test whether they expose systematic errors in another eruption.
+
+### Estimate whole deposits and their uncertainty
+
+Compare [joint phase fields](work/exposure.md) with a total field and varying phase fractions, separate phase fits and cumulative models. Use known synthetic deposits to test identifiability, changes in wind and missed layers while field recovery proceeds. Compare predicted totals at entire withheld groups of verified sections. Keep uncertainty in the phase split visible.
+
+**Milestone.** Determine when the added complexity improves predictions of whole sections and when only the sum is identifiable. Test volume and footprint separately against known targets, including broad deposits that a restrictive prior could suppress. Keep [Enco’s unstable volume interval](work/volume.md) qualified until independent evidence or a tested physical constraint supports a revision. A new default needs independent evidence across contrasting surveys and a clear account of failures.
+
+### Make the evidence reproducible and open to criticism
+
+For each substantive release, connect the [map and volume](../OUTPUTS.md) to versioned observations, assumptions, uncertainties and replay checks. Preserve older editions and keep restricted material private. Invite corrections with the site identifier, source and competing interpretation.
+
+**Milestone.** From a published case, independently trace a disputed reading to its source and reproduce its effect on a reported result. Check that a reader can locate the uncertainty and [suggest a correction](../../CONTRIBUTING.md) without running a model. Use observed difficulties to guide the next improvement.
+
+## Decisions at review
+
+At each [three-week strategy review](SESSION.md#session-cadence), compare progress with these milestones. Identify the conclusion that changed, the remaining obstacle and the best use of the next interval. Finish or combine related work where possible. Close exhausted questions with their reopening conditions. Revise the programs, priority order and allocation of field, modelling, validation and publication effort when evidence warrants. Record the decision with the affected work.

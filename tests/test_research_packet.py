@@ -392,6 +392,7 @@ def test_separate_review_entry_precedes_director_activity(repo, tmp_path):
             assert "results/research/READINGS.md" not in full.namelist()
             assert full.read(packet.CHECKPOINTS) == (root / packet.CHECKPOINTS).read_bytes()
             assert full.read(packet.CHARTER) == (root / packet.CHARTER).read_bytes()
+            assert full.read(packet.RESEARCH_PLAN) == (root / packet.RESEARCH_PLAN).read_bytes()
             review = full.read(packet.REVIEW)
             assert review == (root / packet.REVIEW).read_bytes()
             assert b"before comparison" in review and b"research_brief.py" not in review
@@ -413,7 +414,9 @@ def test_explicit_local_check_survives_offline_and_excludes_private_material(rep
     (separate / "README.md").write_text("unpublished handover sentinel")
     current = record()
     prior = root / packet.LIST
-    prior.write_text(prior.read_text().replace(packet.HANDOVER + "\n", "").replace(packet.CHARTER + "\n", ""))
+    newer = {packet.HANDOVER, packet.CHARTER, packet.RESEARCH_PLAN}
+    prior.write_text("".join(line for line in prior.read_text().splitlines(keepends=True)
+                             if line.strip() not in newer))
     old = record()
     for options in (dict(agenda_only=True), dict(methods=True), {}):
         for revision in (current, old):
@@ -421,8 +424,8 @@ def test_explicit_local_check_survives_offline_and_excludes_private_material(rep
             assert b"unpublished handover sentinel" not in data
             assert packet.packet_index(data)[0] == revision
             with zipfile.ZipFile(io.BytesIO(data)) as z:
-                assert (packet.HANDOVER in z.namelist()) is (revision == current)
-                assert (packet.CHARTER in z.namelist()) is (revision == current)
+                for path in newer:
+                    assert (path in z.namelist()) is (revision == current)
                 assert (b"authorized local handover" in z.read("START-HERE.txt")) is (revision == current)
                 if revision == current:
                     assert z.read(packet.HANDOVER) == (root / packet.HANDOVER).read_bytes()
@@ -586,6 +589,7 @@ def test_support_an_edition_before_separate_design_copies(repo, tmp_path):
         (packet.CHECKPOINTS, "checkpoint guide"),
         (packet.HANDOVER, "handover checker"),
         (packet.CHARTER, "owner charter"),
+        (packet.RESEARCH_PLAN, "research plan"),
     ],
 )
 def test_reject_missing_guidance_where_selected(repo, tmp_path, entry, kind):

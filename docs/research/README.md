@@ -2,7 +2,7 @@
 
 **To direct one authorized session, start with [the brief](SESSION.md).** The research question is how thick the fallout was, where it went and how much fell. A precise integral can depend on a misidentified bed or an implausible extrapolation.
 
-[Scientific workflow](WORKFLOW.md) · [Decisions and evidence](DECISIONS.md) · [Recovery after interruption](CONTINUITY.md) · [Separate studies](STUDIES.md) · [Proposed field fits](FIELDS.md) · [Field intake](../NEW_ERUPTION.md) · [Publication](../maintenance/README.md)
+[Research plan](PLAN.md) · [Scientific workflow](WORKFLOW.md) · [Decisions and evidence](DECISIONS.md) · [Recovery after interruption](CONTINUITY.md) · [Separate studies](STUDIES.md) · [Proposed field fits](FIELDS.md) · [Field intake](../NEW_ERUPTION.md) · [Publication](../maintenance/README.md)
 
 Study register · 80 designs · SHA-256 `162e613747a426082f4d5c83064cc863b345f741d2944721e8963b1fe084cb1f`
 
@@ -10,7 +10,11 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
-Read top to bottom for a starting order. First address new evidence that threatens a released conclusion, an integrity failure, a risk of evidence loss or a ready independent review. Choose the highest-impact feasible test after checking for intervening work. An available primary record may outrank a long calculation. A protected experiment can wait while other science proceeds.
+**Active investigation.** Calbuco report selection is the current priority. Establish which sites could have been chosen and test the effect of choosing them after seeing the map. If the field rules remain unknown, close the test with explicit conditional results and a reason to reopen it.
+
+**Other opportunities.** The rows after Calbuco list options in approximate priority order. Field recovery across all phases and joint modelling can each move forward independently. The [plan](PLAN.md) gives their milestones. A registered design alone does not imply active work.
+
+First address new evidence that threatens a released conclusion, an integrity failure, a risk of evidence loss or a ready independent review. Choose the highest-impact feasible test after checking for intervening work. An available primary record may outrank a long calculation. A protected experiment can wait while other science proceeds.
 
 | Investigation | Why it is here |
 |---|---|
@@ -20,8 +24,8 @@ Read top to bottom for a starting order. First address new evidence that threate
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
 | [Tambora 1815](work/tambora.md) | A change of vent cannot reconcile five land distances. Check the station register and whether two northwest trench records describe different walls and phases. |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. The revised medians underpredict at least 50 of 51 shared beds in each test. Resolve conflicting provenance near Spokane before grouping stations. |
-| [Fuji and other Japanese deposits](work/japan.md) | The 93-site Hōei fit puts 58% of its median-map volume inside the nearest station. Can western sections test that extrapolation? |
-| [Salak Orange Tuff](work/salak.md) | The table search has an explicit reopening condition. Test the alternative sources against independent geology and check the units in the published calculation. |
+| [Fuji and other Japanese deposits](work/japan.md) | The 93-site Hōei development fit puts 58% of its median-map volume inside the nearest station. The release covers 69 sites. Can western sections test that extrapolation? |
+| [Salak Orange Tuff](work/salak.md) | The table search is closed until a new listing, mirror, field citation or change of access appears. Test the alternative sources against independent geology and check the units in the published calculation. |
 | [St Vincent, La Palma and Martinique](work/atlantic.md) | Island observations can leave most fallout offshore. Check whether mapped stations, distance tables and layer descriptions agree before extending their reach. |
 | [Alaska](work/alaska.md) | Multiple distinct eruptions allow controlled tests of narrow surveys, vent choice and noncomparable archives. |
 | [Reclus R1](work/reclus.md) | The map and graph disagree and the dates test different horizons. Resolve which Benítez holes and beds can share one history. |
@@ -41,7 +45,7 @@ Run `python -m benchmarks.research_status --verify` to check current packet iden
 
 ## Maintain the agenda
 
-Update only affected handovers. Keep detailed ledgers, protocols, decisions and outcomes at their scientific home, with links from the handover. Use an existing topic as a model. When adding a new topic, include its file in the [short-session selection](short-session.paths) so that a partial checkout can still read the full agenda. Each file in `work/` has one link in the table above, a question as its title, and a line ``Reviewed YYYY-MM-DD UTC at `FULL_COMMIT`.`` Cite the full 40-character **already existing** revision examined. If the new evidence is in the same change, commit the evidence first or identify the starting revision and new files explicitly. No self-referential commit is needed.
+When priorities change, update the active investigation above. Keep a small number of related questions active. Record completed, deferred or discontinued work and its reopening evidence with the affected handover. Keep detailed ledgers, protocols, decisions and outcomes at their scientific home, with links from the handover. Use an existing topic as a model. When adding a new topic, include its file in the [short-session selection](short-session.paths) so that a partial checkout can still read the full agenda. Each file in `work/` has one link in the table above, a question as its title, and a line ``Reviewed YYYY-MM-DD UTC at `FULL_COMMIT`.`` Cite the full 40-character **already existing** revision examined. If the new evidence is in the same change, commit the evidence first or identify the starting revision and new files explicitly. No self-referential commit is needed.
 
 The `Reviewed` revision is the starting point for `--changes`. A limited study, an editorial edit or a new mathematical example can be worth adding while other evidence remains unchecked. **Keep the previous review line in that case.** Date the scoped finding separately in Evidence, link its exact inputs and identify what remains unexamined. To advance the review, check the intervening evidence changes against the earlier review, account for affected conclusions and follow the [integration procedure](SHORT.md#bring-a-partial-contribution-back). Advancing the date can otherwise hide a change that predates the new study.
 
