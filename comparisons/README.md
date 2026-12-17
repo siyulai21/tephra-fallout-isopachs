@@ -70,6 +70,8 @@ The [matched comparison on 17 eruptions](wrapped-angular-covariance/local-direct
 
 ## Field evidence and sensitivity
 
+[When do separate phases constrain the whole deposit?](phase-fields/README.md) A synthetic comparison with known thinning shapes shows how a second phase reading can fix total volume, and how a wrong label can still fit every reading. The [field proposal](phase-fields/FIELD.md) distinguishes this example from predictions for real eruptions.
+
 | Eruption | What the study tests |
 |---|---|
 | Aira and Shikotsu | How alternative field readings, distal cores and geographic coverage affect their respective fits. [Aira field decisions](../eruptions/aira-osumi/README.md#sensitivity-to-field-decisions) · [Shikotsu field decisions](../eruptions/shikotsu-1/README.md#sensitivity-to-field-decisions) |

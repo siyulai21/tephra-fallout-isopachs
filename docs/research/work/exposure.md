@@ -2,9 +2,11 @@
 
 Reviewed 2026-12-15 UTC at `1e0506663a75a5dbf99e20ca11a9e3d68c47f699`.
 
-> An artificial sensor ceiling has a known reporting law. An incomplete bed can have several. If comparable paired measurements are unavailable, bound the missing fraction under explicit preservation assumptions.
+> The total can be identifiable without knowing the individual phases. Test whether retaining a layer's identity improves whole-deposit predictions at unseen sites. Distinguish a known component from an eroded remnant or an instrument limit.
 
 ## Evidence
+
+On 17 December 2026 UTC the [phase comparison](../../../comparisons/phase-fields/README.md) at `ed1bfaa5b0d3d6f68c2fab421fe423ef44be1a21` tested the founder's proposal to infer cumulative thickness from a sum of latent phase fields. In a known two-shape family, separated partial readings and a distal total admit 0.5413–0.5838 km³. An additional proximal phase reading fixes the volume. A wrong phase label also gives a unique, biased answer. Allowing an unobserved proximal component removes the upper bound. This is a synthetic development result. No eruption fit changed.
 
 [Observation convention](../../methods/reported-minimum-fitting.md) · [Four-law results](../../../comparisons/wrapped-angular-covariance/partial-exposure/README.md) · [Matched rows](../../../comparisons/wrapped-angular-covariance/partial-exposure/overlap.csv) · [Davis stations](../../../data/audits/mount-st-helens-1980/cutler-review.csv) · [Pollena masking study](../../../comparisons/wrapped-angular-covariance/enco-pollena-fractions/README.md)
 
@@ -20,7 +22,11 @@ For `MSH-JD1` and `MSH-JD21`, check the [Davis tables](../../../data/audits/moun
 
 ## Next test
 
-Can paired partial and final collections establish what fraction was missing?
+Can phase information at **other sites** improve prediction of an entire deposit?
+
+Use the [field proposal](../../../comparisons/phase-fields/FIELD.md) to design a Pollena spatial test. Withhold all layers, totals and related readings at each target group. Compare phase sums to a single field respecting lower bounds, a complete training reference and the released convention. Include uncertain assignment and erosion. Freeze group membership, scores, decision criteria and numerical controls before fitting. The known Pollena profiles are development evidence. Independent validation needs fresh sections.
+
+For the distinct preservation question, can paired partial and final collections establish what fraction was missing?
 
 Seek known intervals of fallout from the same catch area. Record traceability to a station, collector geometry, exposure times, disturbance, units and any conversions. Check whether the total was itself inferred from the partial reading. A part and a total containing it have shared measurement error. Verify comparability before calculating a difference. If identifiable, compare the distribution of increments conditional on exposure time with assumptions behind treating every partial collection as a threshold. If no independent total is available, state which reporting mechanisms remain compatible.
 
@@ -29,6 +35,8 @@ Seek known intervals of fallout from the same catch area. Record traceability to
 A total derived from the partial reading cannot calibrate its missing share. Require a separate measurement with comparable time and area support, and propagate shared error. In the earlier exchange study, a reversal under a single station exchange warrants a test of source identity and numerical screening. Preserve the primary field evidence even where the later compilation differs. Keep exposed components, eroded sections and externally fixed detection limits separate. Success on these development surveys alone cannot validate a common reporting mechanism. The [trials handover](trials.md) covers the completed [artificial grid experiment](https://github.com/siyulai21/tephra-fallout-isopachs/blob/65791515a3148ad4d25ac2ebab6773ec5580df87/comparisons/wrapped-angular-covariance/calibration/instrument/lattice/PLAN.md). For the reverse question in the [constituent study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/1a37aad281a9b7c69b27182871650302335166a4/comparisons/wrapped-angular-covariance/reverse-fractions/PROTOCOL.md), the sum is known and linked depths are withheld. Neither experiment calibrates natural preservation.
 
 ## Recovery
+
+Run `python -m benchmarks.phase_fields` for all 28 cases in the [design](../../../comparisons/phase-fields/PLAN.md) and `python -m pytest -q tests/test_phase_fields.py` for rank, coverage and failure checks.
 
 Run `python -IS benchmarks/wrapped_angular/partial_archive.py`, then `python -S -m benchmarks.wrapped_angular.partial_report`. Expect 116 verified fits, 29 baseline comparisons, 2,653 baseline predictions and eleven tables. These checks need no fitted-model installation. To recover an original calculation, use the [separate engine, study and input revisions](../../../comparisons/wrapped-angular-covariance/partial-exposure/RECOVERY.md). Keep the 328-site Chaitén edition distinct from the later coastal tests. Run `python -S -m benchmarks.wrapped_angular.partial_exchange_report` to check all 16 station fits and eight original controls.
 
