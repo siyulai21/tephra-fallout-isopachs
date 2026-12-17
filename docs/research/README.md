@@ -14,9 +14,9 @@ Read top to bottom for a starting order. First address new evidence that threate
 
 | Investigation | Why it is here |
 |---|---|
-| [Tambora 1815](work/tambora.md) | One paired land sample preserves 20 cm of a single phase. Resolve four more land groups outside the supplied survey, including a distance mismatch at TB-080. |
 | [Calbuco and Chaitén](work/andes.md) | Adding ash alone cannot resolve the two thin-site discrepancies. Test how selecting sites after seeing the map affects the result. Reopen timing with new field evidence. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
+| [Tambora 1815](work/tambora.md) | A change of vent cannot reconcile five land distances. Check the station register and whether two northwest trench records describe different walls and phases. |
 | [Incomplete sections](work/exposure.md) | A component, an eroded bed and an instrument limit imply different information. Can paired forecasts distinguish the effects of modelling them differently? |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. The revised medians underpredict at least 50 of 51 shared beds in each test. Resolve conflicting provenance near Spokane before grouping stations. |
 | [Fuji and other Japanese deposits](work/japan.md) | The 93-site Hōei fit puts 58% of its median-map volume inside the nearest station. Can western sections test that extrapolation? |
