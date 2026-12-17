@@ -24,7 +24,6 @@ SIGNED = window.ROOT / "eruptions/mazama/results/wrapped-angular-covariance/post
 MB = "B2020-046"
 LAT = window.ORIGIN[1]
 SIZES = dict(base=0, cap=1, omit=1, half=1, plain=78, pairs=97)
-OUT = window.STUDY / "influence"
 
 
 def digest(path):
@@ -131,9 +130,73 @@ def calculate(case, folder):
         raise ValueError("Numerical checks failed")
 
 
+def summarize(context, estimates):
+    _, sections, _, _, ids = context
+    groups = {r["section"]: r["interior"] for r, _ in window.directional(sections)
+              if r["status"] == "plain"}
+    direct = {r["section"] for r, _ in sections if r["direct"] == "lower_limit"}
+    if len(direct) != 106 or list(groups.values()).count("NNE") != 52 or list(groups.values()).count("ESE") != 20:
+        raise ValueError("Check sample membership")
+    for case, predicted in estimates.items():
+        if case == "base":
+            continue
+        shift = 100*(predicted/estimates["base"]-1)
+        if case == "signed":
+            shift = np.round(shift, 6) + 0.0  # suppress sub-resolution signed zeros
+        changed = changes(case, sections) if case != "signed" else {}
+        altered = np.isin(ids, list(changed))
+        other = ~altered & ~np.isin(ids, list(direct))
+        extreme = int(np.abs(shift).argmax())
+        result = dict(case=case, mb_pct=window.show(shift[ids == MB].item()),
+                      max_site=ids[extreme] if shift[extreme] else "",
+                      max_signed_pct=window.show(shift[extreme]))
+        for g in ("ESE", "NNE"):
+            use = [groups.get(k) == g for k in ids]
+            result[g+"_median_pct"] = window.show(np.median(shift[use]))
+        for name, mask in (("changed", altered), ("unchanged", ~altered), ("outside", other)):
+            result[name] = int(mask.sum())
+            result[name+"_ge10"] = int(np.sum(np.abs(shift[mask]) >= 10))
+            result[name+"_max_abs_pct"] = window.show(np.max(np.abs(shift[mask]))) if mask.any() else ""
+        yield result
+
+
+def collect(folder, output):
+    context = prepare()
+    _, _, original, meta, ids = context
+    signed = predict(packet.read(SIGNED, meta), original.xy)
+    receipts = []
+    estimates = {"signed": signed}
+    for case in SIZES:
+        data, alt = variant(case, context)
+        record = json.loads((folder / f"{case}.json").read_text())
+        keys = dict(case=case, input_sha256=alt["input_sha256"], engine_sha256=ENGINE, plan_sha256=PLAN)
+        if any(record[k] != v for k, v in keys.items()) or set(record["median_cm"]) != set(ids):
+            raise ValueError(f"Different calculation for {case}")
+        checks = record["checks"]
+        values = np.array([record["median_cm"][k] for k in ids])
+        if not checks["passed"] or not np.all(np.isfinite(values) & (values > 0)):
+            raise ValueError(f"Inspect failed case {case}")
+        estimates[case] = values
+        receipts.append(dict(case=case, count=len(data.xy), input_sha256=keys["input_sha256"],
+                             **{k: format(v, ".10g") for k, v in checks.items() if k != "passed"}))
+    if np.max(np.abs(signed/estimates["base"]-1)) > .01:
+        raise ValueError("Baseline differs from published field by more than 1%")
+    rows = [dict(site=k, **{c+"_cm": format(v[i], ".10g") for c, v in estimates.items()})
+            for i, k in enumerate(ids)]
+    window.save("refits.csv", receipts, output)
+    window.save("medians.csv", sorted(rows, key=lambda r: r["site"]), output)
+    window.save("influence.csv", list(summarize(context, estimates)), output)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fit", choices=list(SIZES), required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--fit", choices=list(SIZES))
+    mode.add_argument("--output", type=Path)
+    mode.add_argument("--verify", action="store_true")
     parser.add_argument("--scratch", type=Path, required=True)
     args = parser.parse_args()
-    calculate(args.fit, args.scratch)
+    if args.fit:
+        calculate(args.fit, args.scratch)
+    else:
+        collect(args.scratch, args.output)
