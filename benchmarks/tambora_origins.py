@@ -94,6 +94,30 @@ def bound(geod, excess, local):
     raise ValueError("Origin bound unresolved")
 
 
+def land_limit():
+    """Bound the actual five-rectangle minimum, globally and within 5 km."""
+    sites = np.array(list(LAND.values()))
+    h = .005 / 16
+    ticks = np.arange(-15, 16, 2) * h
+    centres = sites[:, None, :2] + np.array(list(product(ticks, repeat=2)))
+
+    def excess(points):
+        distances = distance(GEOD, points, centres.reshape(-1, 2))
+        errors = np.abs(distances.reshape(len(points), len(sites), -1) - sites[:, 2, None])
+        return errors.min(axis=2).max(axis=1) - .5 - 112 * sqrt(2) * h
+
+    lo, _, _ = bound(GEOD, excess, False)
+    # Test a fixed local example on the true corners. Each site independently
+    # takes the corner closest to its stated radius. No disk margin here.
+    point = np.array([[118.03007, -8.24958]])
+    corners = sites[:, None, :2] + .005 * QUAD
+    values = distance(GEOD, point, corners.reshape(-1, 2)).reshape(len(sites), 4)
+    hi = np.abs(values - sites[:, 2, None]).min(axis=1).max() - .5
+    if distance(GEOD, point, np.array([VENT]))[0, 0] >= 5 - PAD:
+        raise ValueError("Local example out of range")
+    return lo, ceil((hi + PAD) * 1000) / 1000
+
+
 def scenarios():
     for mode in ("round", "sphere", "trunc", "wide", "fixed", "double"):
         for omit in ("", *LAND):
