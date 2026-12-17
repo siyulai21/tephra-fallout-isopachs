@@ -16,6 +16,10 @@ Match the 26 nonblank numeric entries **including zero** of [Kandlbauer and Spar
 
 Lines 28–29 remain excluded pseudo-observations. The audit retains the vent and 11 nonnumeric localities as well. No historical input is inserted or corrected by the [replay](../../../benchmarks/tambora_archive.py). The [legacy fit](legacy/README.md) is a controlled perturbation of the released interpretation. The source decisions below govern what to investigate for a future edition.
 
+## What the five land groups can establish
+
+The [land investigation](land/README.md) distinguishes a 20 cm component at Sarokaja, a paired F4 and F5 entry, three unassigned intervals and two further trench leads. The [distance test](land/DISTANCES.md) rules out a common origin for all five under ordinary rounding. Two [modern shoreline comparisons](land/GEOGRAPHY.md) give opposite warnings about accepting or dismissing a coastal position. These groups remain outside the survey.
+
 ## What Tyro recovered in 1984–85
 
 The [marine audit](marine/README.md) links the four modern rows to competing box and piston operations. A depth match can narrow the choice of samples. It cannot transfer an undisturbed surface or a sharp boundary from one core to another. See [the land section](marine/EVIDENCE.md#tandjung-sarokaja) for a separate 20 cm component reported outside the supplied survey.

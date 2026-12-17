@@ -1,0 +1,17 @@
+# Can the reported land samples constrain Tambora fallout?
+
+17 December 2026 UTC. Start at `47402b9c36b9471e08cb28b13976c6a4cf18408d`. This is a continuation of the [source audit](../marine/EVIDENCE.md). The director has seen the table, distances to the working vent, the TB-080 discrepancy and the Sarokaja section. Save this design before the joint origin calculations. There is no withheld model test.
+
+## Field question
+
+For April 1815 atmospheric fallout, test each land group in [Kandlbauer, Carey and Sparks (2013), Table 1](https://link.springer.com/article/10.1007/s00445-013-0708-3/tables/1) against a keyed primary exposure. The table could describe the entire fall, one or more components, a sample window or material affected by redistribution. Require demonstrable location and sample identity, units, phase coverage, contacts and evidence of primary deposition. Retain the strongest defensible quantity and uncertainty, counting a shared section once. Reject silent repairs, including conversion of a missing layer number to a thickness or use of a regional fraction as a local multiplier. Inspect all rows and distinguish the four sea cores already audited.
+
+Search by author, sample key, island and local spelling. Follow collection and cataloguing, theses, publications and supplements including Indonesian sources. Seek other sections, duplicates and failures. Record unavailable originals. No extraction from maps is planned. Separate readers get only the guide on the starting revision and scoped evidence. Preserve their first answers, shared evidence, prior exposure and disagreement. Recheck consequential claims against the source. Keep licensed copies and working notes private. Release only original analysis, factual comparisons and reproducible checks with public references.
+
+## Distance question
+
+Could a different common point of origin account for the land distances? Test all five groups and every deletion of one group, then compare with the four marine rows from the same table and the pooled set. First check the working vent. For the primary test allow the origin anywhere on Earth. Also test a local origin within 5 km of the working vent, deliberately wider than a typical summit displacement within the caldera. Report dependence on removing a row without choosing a correction.
+
+Use WGS84 inverse geodesics. Start with the printed centres and allow half a unit on either side of each coordinate and whole-kilometre distance, including the final displayed decimal of the two coarser marine longitudes. For a conservative exclusion one may enclose each site rectangle by a disk. Minimize the largest excess in km over the allowed distances across sites. Bound the optimum to 0.02 km or tighter, giving the search region, mathematical lower bound and a checkable example. Positive lower bound excludes a shared origin under those allowances. A pass under a relaxation alone is inconclusive. To show compatibility give a witness within the actual printed bins. Never treat a witness as a reconstructed vent or station.
+
+Check dependence on spherical distances (6,371 km), truncation of printed coordinates toward zero, and whole distances allowed twice the rounding tolerance. Preserve alternative explanations including map estimates, variable reference points and transcription. No precision test can validate the sediment or identify which field to change. Keep the provisional survey, released fits and numbers fixed. Any new reconstruction needs a separate design.

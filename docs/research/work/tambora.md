@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-14 UTC at `0410624460a645d9ec723548c8d86e5e3dfd5b5b`.
 
-> The original sampling paper gives five land groups outside the supplied crosswalk. One apparent 20 cm value matches a single phase. Resolve phase coverage and location at the other four before changing the survey.
+> The five land groups cannot share a distance origin under ordinary rounding. Seek a station register for TB-080 and TB141/142. Compare two separate northwest trench records before using either to constrain April fallout.
 
 ## Evidence
 
@@ -12,13 +12,17 @@ The 26 original point values remain provisional. A secondary compilation explain
 
 On 17 December 2026 UTC the [marine comparison](../../../data/audits/tambora-1815/marine/README.md) starting at `d58405d997cc4577d3ee34569b709ee93193eb9b` recovered **T84-27 at 117.8° E** in the 2013 paper despite T83-27 in the 2014 prose and 118.8° E in the supplied input. Neither ship form has coordinates. Timing favours the west if both cores shared a location. Depth is inconclusive. T84-42 identifies three operations. Two have matching depths at T84-37. At G6.5 a sharp contact belongs to the box and possible redistribution remains unresolved. Snellius 174 has a bed with a plausible assignment but no independent date. Keep the mixed equivalents at 175 and 179 distinct.
 
-The same [station audit](../../../data/audits/tambora-1815/marine/EVIDENCE.md#tandjung-sarokaja) traced TB-144/145 to Tandjung Sarokaja. The two F-5 units total 20 cm. This is a candidate minimum for preserved April fallout. We have yet to reconcile the earlier layers, the full set of land groups or the historical accounts. No input or fit changed.
+The same [station audit](../../../data/audits/tambora-1815/marine/EVIDENCE.md#tandjung-sarokaja) traced TB-144/145 to Tandjung Sarokaja. The two F-5 units total 20 cm. This is a candidate minimum for preserved April fallout. We have yet to reconcile the earlier layers or the historical accounts. No input or fit changed.
+
+On 17 December 2026 UTC the [five-group audit](../../../data/audits/tambora-1815/land/README.md) at `3394afdd9f14391a1218ef4d323dbb68e6ddbf32` found **no additional complete land total**. With WGS84 and ordinary rounding the best possible worst distance discrepancy is 2.635–2.647 km, even with the origin anywhere. Only omitting TB-080 permits the remaining four to agree. Both satellite editions show water across the TB141/142 rounding square and some land at TB-108. [Modern geography](../../../data/audits/tambora-1815/land/GEOGRAPHY.md) cannot reconstruct earlier shores. This result leaves the supplied survey, the historical accounts and their sensitivity studies unchanged.
 
 ## Next test
 
-Which of TB141/142, TB-080, TB-093 and TB-108 can supply distinct local constraints on April fallout?
+Which contacts and sites, if any, are shared by Museum Gully line 1 and T7S1 at Situs Tambora?
 
-Start with [Table 1](https://link.springer.com/article/10.1007/s00445-013-0708-3/tables/1) and [Sigurdsson and Carey (1989)](https://doi.org/10.1007/BF01073515). Seek the keyed field sections and sample catalogue, including the original work at Rhode Island and Indonesian geological archives. Check what the distance origin was. TB-080 is listed at 44 km and lies about 37 km from the working vent. Resolve F-4 and F-5 separately. Test prior ash, water transport and flow deposits. Check overlaps with named historic localities and between paired samples. If records fail, trace Moressa and Bima in the April–May 1815 *Java Government Gazette* nos. 166 and 169 against the related ship narrative.
+The [two trench records](../../../data/audits/tambora-1815/land/README.md#two-measured-sections-worth-following) give a 44 cm vertical interval attributed to F1–F4 and 24 cm of named beds. Seek survey ties, profiles and correlation of basal ash and upper pumice beneath the first current. Keep timing, reworking and missing phases open. A common elevation proves little.
+
+Reopen the four unresolved groups with new evidence such as the NGS 3390-86 field register, an accession list, the 1992 dispersal chapter or original coordinates and distance conventions. Check distinct points against named historic localities. Without new field material, trace Moressa and Bima in the April–May 1815 *Java Government Gazette* nos. 166 and 169 against the related ship narrative.
 
 ## Decision
 
@@ -26,6 +30,6 @@ Require a site-specific total or a justified bound based on local primary fall. 
 
 ## Recovery
 
-Run `python -m benchmarks.verify_sources --case tambora` including the [marine replay](../../../benchmarks/tambora_marine.py). The [edition record](../../../data/audits/tambora-1815/marine/REVIEW.md) identifies the scans needed for independent source checks.
+Run `python -m benchmarks.verify_sources --case tambora` for the [marine](../../../benchmarks/tambora_marine.py) and [land](../../../benchmarks/tambora_land.py) replays with the existing evidence and sensitivity checks. The [marine](../../../data/audits/tambora-1815/marine/REVIEW.md) and [land](../../../data/audits/tambora-1815/land/REVIEW.md) records identify the sources for independent checks.
 
 Run `python -S -m benchmarks.wrapped_angular.tambora_effects` from a clean checkout for the 25 stored profiles and their inputs. Use `python -S -m benchmarks.wrapped_angular.tambora_account_review` to check 14 additional profiles, two reused fits and all matched contrasts. No fit is needed. [Recovery details](../../../data/audits/tambora-1815/legacy/README.md#model-and-replay) and [reading instructions](../../../data/sources/tambora-1815/README.md) distinguish the public evidence from separately licensed scans. Keep a future survey revision separate from the original input, historical trials and provisional comparisons.

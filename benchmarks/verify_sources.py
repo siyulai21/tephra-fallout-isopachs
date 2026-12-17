@@ -71,6 +71,7 @@ SENSITIVITY = (
     Check("tambora_archive --verify", ("tambora",)),
     Check("tambora_readings", ("tambora",)),
     Check("tambora_marine", ("tambora",)),
+    Check("tambora_land", ("tambora",)),
     Check("wrapped_angular.tambora_effects", ("tambora",)),
     Check("tajogaite_profiles --verify", ("tajogaite-2021",)),
     Check("tajogaite_sensitivity --verify", ("tajogaite-2021",)),
