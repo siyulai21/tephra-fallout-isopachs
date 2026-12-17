@@ -21,13 +21,23 @@ A component can also be a valid lower bound on the full thickness. Use its stron
 
 ## Where to test these distinctions
 
-These are leads from existing audits. None authorizes a new observation or reclassification.
+See the [inventory of 31 targets](sources/README.md) for section links at Mazama, Pinatubo, Aira and Kikai–Akahoya. These leads do not change an accepted observation. [Buckland et al. (2022)](https://doi.org/10.1007/s00445-022-01593-1), Background, describe how Plinian and co-PDC contributions merge distally. Such a bed is **undifferentiated**. To call it **cumulative**, check which phases reached that site and whether the entire local interval survived and was measured.
 
 * **[Tambora 1815](../../data/audits/tambora-1815/land/README.md).** TB-144/145 provides 20 cm assigned to F-5. The earlier units remain unresolved for the total. TB141/142 names F4 and F5 without establishing that the reported number is the complete sum of both layers. Test whether F-1 predates the target window. Keep the F-1 through F-4 grouping in the Museum Gully account separate from a full 1815 total. Search for field registers and printed values before returning to the 1989 maps. Under the [map protocol](../../docs/methods/map-digitization.md), a legible station value on a phase map can constrain that phase after georeferencing and identity checks. Do not sample hand-drawn contours as observations or force nearby marks on different sheets to be the same exposure.
 * **[Millennium Eruption, B-Tm](../../data/audits/B-Tm/two-phase/README.md).** The target already includes both phases. The Yuanchi basal opening and upper falls illustrate why a missing base, mud interbeds and overlapping reports must survive the conversion. A reassignment from a later event is a correlation hypothesis.
 * **[Ilopango TBJ](../../data/audits/Ilopango-TBJ/field-logs/README.md).** At stop 6 a basal 3 cm, T2 at 150 cm and T1 airfall at 52 cm support at least 205 cm. The upper package includes 10 m of flow. Verify contacts before using the individual measurements. Do not also count 205 cm.
 * **[Mazama](../../data/audits/Mazama/README.md).** Upper Kirk Road gives 35–40 cm of upper pumice. The 20 cm above includes redistributed pumice and soil. The phase interval is more specific than a statement about the total.
 * **[Minoan eruption](../../data/audits/Minoan/occurrence-review/README.md).** Phase A readings and cores with separate Plinian and co-ignimbrite thicknesses allow a direct comparison with the current combined-fallout treatment. Confirm which sections are complete and remove identified flow contributions before addition.
+
+## A difficult benchmark at Fuji
+
+[Miyaji et al. (2011)](https://doi.org/10.1016/j.jvolgeores.2011.06.013) and [Magill et al. (2015)](https://doi.org/10.1007/s00445-015-0967-2) provide a 17-unit Hōei case with different dispersal directions. Their data overlap. The [published plots](../../data/audits/fuji-hoei-revision/magill-review/README.md) give 353 phase locations with 352 measured values and 101 whole-sequence marks. The [69-site release](../../data/audits/fuji-1707/README.md) targets the opening fall alone.
+
+Check the [whole-sequence labels](../../data/audits/fuji-hoei-revision/magill-review/whole-sequence.csv) first. DND and SBS03 have all 17 individual readings and compatible totals at plot precision. At ASAH02 the apparent total matches A alone in spite of grouped labels. At TKGH01 the apparent 15.33 cm total falls below the 23.05 cm sum of A, D, E and F by 7.20 cm **after** allowing for plot rounding. These are thickness equivalents using the authors' density. Recheck the original units, station links and missing beds. A compatible sum checks consistency and cannot count as a separate validation observation.
+
+The [2015 paper](../../data/sources/fuji-1707/s00445-015-0967-2.pdf#page=13), p. 13, Fig. 9 and Table 4, makes a useful comparison. In units of 10¹² kg, its one-exponential phase fits give 0.70, whole-sequence inversion 1.69 and separate phase inversions 2.09. Using distal information from the whole deposit for C–Q gives 2.52, with two segments fitted to A and B. These are competing mass estimates. None establishes the true fallout volume.
+
+For a new development test, compare independent phase fits, a cumulative-only fit, a shared distal slope and the two joint parameterizations below. Report which observations each method can use. Include matched-information controls and keep mass and bulk volume distinct. Remove phase labels distally only where the retained sum is defensible. Hold out entire survey groups separately. Identify loss of precision in the total and in the split under competing phase correlations, different wind directions and alternative spatial regularization. A model can predict totals while its phase volumes remain indeterminate.
 
 ## A tractable next comparison
 

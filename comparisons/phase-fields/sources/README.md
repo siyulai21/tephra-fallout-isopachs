@@ -1,0 +1,84 @@
+# Which parts of the eruption have we measured?
+
+**Many more beds are in the archives than in the fits.** Of 138 Mazama sections in Young's Appendix 1, 100 have separate positive thicknesses for both pumice units. Of 52 linked Pinatubo markers, only four pass a same-survey check for three positive layers. These are different problems. At Mazama the lower unit may belong to earlier eruptions. At Pinatubo the main obstacles are matching exposures, survey timing and coverage of the later fall.
+
+[All 31 targets](catalogue.csv) · [Study design](PLAN.md) · [How to model these observations](../FIELD.md) · [Synthetic test of joint reconstruction](../README.md)
+
+| Case and current scope | What to recover or test next |
+|---|---|
+| [Mazama](#mazama) · 304 sites, climactic airfall including co-ignimbrite ash | Test two event windows. Check contacts at Mount Bachelor, then trace lower-unit correlations among the other sections. |
+| [Pinatubo](#pinatubo) · 235 sites, 15 June Layer C | Check repeated sections across the two surveys and find comparable full packages including D. |
+| [Tambora](#tambora) · 26 compiled sites, intended primary fallout | Recover station keys and phase readings on the 1989 sheets. Check April attribution and the top of F-5. |
+| [Aira](#aira) · 178 sites, opening Ōsumi pumice fall | Follow 17 sections with later ash into the wider Aira-Tn record. |
+| [Kikai–Akahoya](#kikaiakahoya) · 187 sites, opening Unit A | Seek later primary ash, starting at Miyawaki. Resolve current deposits and nested layers separately. |
+
+The [catalogue](catalogue.csv) pairs each registered target with **reported** site roles at `d91b629c43adb30643edba1c69fd8537bbff4cff` on 17 December 2026. It excludes eight rows marked pseudo. The 4,231 entries comprise 3,003 measurements, 637 minima, 315 intervals, 250 upper limits and 26 Tambora entries without a kind field. Where no separate reported file exists the same file supplies both digests. The released fits use every minimum once at its endpoint. The [source qualifier](../../../docs/methods/reported-minimum-fitting.md) survives. A minimum can reflect several causes. A measurement can cover just one bed. Neither count measures the number of complete eruption sections.
+
+Other demonstrably restricted targets include [Fuji's first ~1.5 hours](../../../data/audits/fuji-1707/README.md), [El Chichón B](../../../data/audits/el-chichon-1982/README.md), [Askja D](../../../data/audits/askja-1875/README.md), [Taupō Rn-C](../../../data/audits/taupo-232/README.md), [Cordón Caulle A–F](../../../data/audits/cordon-caulle-2011/README.md) and [Hudson Phase II](../../../data/audits/hudson-1991/README.md). The rest of the catalogue has no implied clearance. A combined target like [B-Tm](../../../data/audits/B-Tm/two-phase/README.md) still needs a bed-by-bed check of each section.
+
+## Mazama
+
+[Young's 138 sections](young.csv) · [Transcription](../../../data/audits/Mazama/young1990-appendix1.csv) · [Marker decisions](../../../data/audits/Mazama/young-marker-review/README.md) · [Current audit](../../../data/audits/Mazama/README.md)
+
+All **106** directly retained Appendix IDs use only upper pumice (UPU) as a minimum for primary climactic fallout. Of these, 85 have a plain upper thickness and 21 carry a source plus sign. Young's separate Newberry record `Y1990-C-NEW` contributes a 3 cm vitric cap. The distant sites in Table 1.1 have separate numbering.
+
+| Separate readings in one section | All sections | Fitted under Young's Appendix ID |
+|---|---:|---:|
+| Plain positive lower and upper | 81 | 78 |
+| Plain positive lower, upper minimum | 18 | 18 |
+| Both minima | 1 | 1 |
+
+Three other sections with both beds are linked to Upper Kirk Road (047) and Mount Bachelor (103, 128). The links guard against duplicates. Their exact reoccupation is uncertain. Seventeen sections have plain positive thicknesses for all four beds including the basal and divider ashes. At 001 the recorded sequence is 0.75, 26, 1 and 136 cm. Only 136 enters the current fit. At 086 the joined 1,200+ cm appears in both pumice columns and supplies **one** combined reading at most.
+
+[Young (1990)](https://ethos.bl.uk/OrderDetails.do?uin=uk.bl.ethos.315541), p. 78, grouped the pumices in the climactic succession. The key on p. 299 distinguishes joined (J), minimum (+), thin or reworked (T) and maximum pumice and lithic clast sizes (MP, ML). The inventory codes T as `trace` for lookup only. A T, a blank and a printed zero stay distinct. [Buckland et al. (2024)](https://doi.org/10.30909/vol.07.02.853869), Fig. 7 and §6, propose at least two substantial precursory Plinian eruptions for eastern and northern lower pumice (ELPU, NLPU). Keep the timing and correlations open. A wider precursor-plus-climax reconstruction needs separate fields and an explicit rule for which distal beds it contains.
+
+At Mount Bachelor, [Buckland et al. (2020)](https://doi.org/10.1007/s00445-020-1362-1), [Sheet1 row 58](../../../data/sources/mazama/buckland2020-esm1.xlsx), report 56 cm fall and 8 cm overlying fine ash, 64 cm in all. The [2024 supplement](../../../data/sources/mazama/buckland2024-s1.xlsx), Table S1 G5, G8 and G9, distinguishes 44 cm UPU, a divider and 12 cm lower pumice. The current minimum is 44 cm. Verify the wall, divider, cap and soil transition before inferring either a 52 cm or a 64 cm climactic total.
+
+## Pinatubo
+
+[Marker joins](koyaguchi.csv) · [A, B and D records and numbered plates](../../../data/audits/Pinatubo-1991/other-phases/README.md) · [C1 and C2](../../../data/sources/pinatubo-1991/koyaguchi-figure-3.csv) · [Layer C decisions](../../../data/audits/Pinatubo-1991/selection.csv)
+
+The fitted edition is Layer C. The archive also has 100 entries for A (12 June morning), 199 for B (later on 12 June to 15 June) and 67 for D (about six weeks following the climax). Of 366 entries, 196 give single positive numbers and 61 have unresolved labels or marker assignments. Several figures revisit the same observations. The number of independent sites remains undetermined.
+
+[Koyaguchi, Figure 3](https://pubs.usgs.gov/pinatubo/koya/index.html) distinguishes June readings by Listanco in parentheses from December readings. Erosion and compaction had reduced some C2 thicknesses by December. The [A and B transcription](../../../data/sources/pinatubo-1991/context/precursor-thickness.csv) links 104 entries to 52 C markers. K-11 may repeat P2-CAB-2. The other 51 C entries comprise 40 measurements, seven minima and four upper bounds. Only seven markers have positive single A and B readings. K-26 and K-41 mix survey seasons in C. K-39 has a C2 minimum, giving C greater than 9.6 cm.
+
+The four remaining markers pass the [planned screen](PLAN.md). The last column is an exploratory calculation after seeing the matches. All readings here are in mm.
+
+| Marker | Survey | A | B | C1 | C2 | (A + B) / (C1 + C2) |
+|---|---|---:|---:|---:|---:|---:|
+| K-28 | December | 20 | 50 | 160 | 150 | 22.6% |
+| K-31 | December | 10 | 5 | 75 | 78 | 9.8% |
+| K-38 | June | 7 | 20 | 70 | 85 | 17.4% |
+| K-42 | December | 3 | 25 | 67 | 105 | 16.3% |
+
+At K-28 the 31 cm C measurement already includes C1 and C2. A and B together add 7 cm **if** the exposure and bulk states agree. This gives no independent total, no D reading and no regional correction. The screen selects positive readable thicknesses. It cannot measure how often either early phase was deposited. Check the [photographed sections](../../../data/sources/pinatubo-1991/context/phase-photo-sections.csv) against the mapped records before adding other markers.
+
+## Tambora
+
+The [land audit](../../../data/audits/tambora-1815/land/README.md) found no new complete April column among the five additional groups. At Tandjung Sarokaja, 20 cm belongs to F-5 alone. At TB141/142 two phase names fail to specify what the thickness includes. F-1 may predate April. Return to the field registers, keyed logs and [Sigurdsson and Carey (1989)](https://doi.org/10.1007/BF01073515) for the missing F-1 to F-4 station series. For any field still missing after that search, recover legible **site labels** under the [map protocol](../../../docs/methods/map-digitization.md). Isopach lines cannot generate new stations. No new map values were digitized here.
+
+## Aira
+
+[Opening versus later units](aira.csv) · [Table 1 transcription](../../../data/sources/aira-osumi/kawai-miyake-table1.csv) · [Site decisions](../../../data/audits/aira-osumi/README.md)
+
+[Kawai and Miyake (1999)](https://doi.org/10.5575/geosoc.105.597), Table 1, has 24 stations. Thirteen enter under their own IDs. Site 7 links to G012. Sites 08–24 have later AT3 and AT4 thicknesses, including one AT4 range. Only 08, 09 and 11 have numerical AT2 readings. Keep non-recognition separate from a blank or zero. At Nitta (09) the accepted opening reading is 5 cm. The same table lists 20, 25 and 25 cm in later columns. Check the correlation and possible repeat R021 before using these as separate airborne contributions.
+
+## Kikai–Akahoya
+
+[Component availability](kikai.csv) · [Section rows](../../../data/audits/kikai-akahoya/sections.csv) · [Locality decisions](../../../data/audits/kikai-akahoya/localities.csv) · [Miyawaki](../../../data/audits/kikai-akahoya/README.md#additional-field-record-from-miyawaki)
+
+[Haruta et al. (2026)](https://doi.org/10.1016/j.jvolgeores.2026.108541), Supplement 2, has **397** entries on nine component sheets, 227 totals and 142 survey checks. This corrects the case guide's description of the 766 entries. The 38 tk8 readings are nested within A4a. Among 186 fitted Haruta outcrops, 110 have only A4b on the component sheets and nine have no component row. A missing sheet entry establishes no absence. At Nagahama 2 (2022102602), A1 was reworked. The retained 14 cm minimum comes from 1 + 3 + 10 cm of primary beds in a 73 cm section. The separate Miyawaki excavation gives a 10 cm opening fall (Vc) and a 30 cm later ash (Va) separated by sand. Confirm ash origin and preservation across the excavation before combining the beds.
+
+## Checks and limits
+
+This is a review of existing evidence. The two readers had access to prior interpretations. The Mazama reader identified the Mount Bachelor discrepancy but lacked the thesis. The Japanese reader identified the Kikai counting error. The director checked the original thesis, both Mount Bachelor supplements, the Pinatubo Figure 3 caption and plates, the Aira transcription and all Kikai workbook row keys against the ledger. The Japanese breakdowns and Pinatubo percentages extend the descriptive checks after inspection. The readers and director share source material. Agreement gives no independent validation.
+
+Use the study revision for an exact replay. The [program](../../../benchmarks/phase_sources.py) checks the registry against both versions of each site list, the Young section links and upper thicknesses, C sublayer sums and qualifiers, and Japanese source membership. Run from the repository root with Python 3.12. Use `--output` with a new directory to compare a later release. The first command below only compares files.
+
+```sh
+python -IS benchmarks/phase_sources.py
+python -m pytest -q tests/test_phase_sources.py
+python -m benchmarks.verify_sources --case mazama --case pinatubo-1991-layer-c --case tambora --case aira-osumi --case kikai-akahoya
+```
+
+The private 363-page thesis matched the [manifest](../../../data/sources/mazama/source-manifest.csv). Using [the extractor](../../../data/audits/Mazama/extract_young_field_tables.py) with an authorized copy and a fresh output reproduced all 295 lines on PDF pp. 313–320 byte for byte (CSV SHA-256 `e238cca1cd915ad7415952d66a931eff9865fd66fa1b6ae7a468dfbab5406deb`). Only derived classifications, checks and observations about the existing evidence are added. No new source files, accepted sites, model estimates or validation scores.

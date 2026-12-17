@@ -8,7 +8,7 @@
 |---:|---:|---:|---:|---:|
 | 187 | 159 | 18 | 0 | 10 |
 
-The survey reconciles 766 records from nine component sheets and checks an additional excavation at Miyawaki. Local minima preserve incomplete sums. Ten intervals allow for uncertain emplacement of A2.
+The survey reconciles 766 records across eleven data sheets. The nine component sheets supply 397 entries, including 38 nested tk8 readings. The other two supply 227 totals and 142 survey checks. The [component inventory](../../comparisons/phase-fields/sources/kikai.csv) groups fitted outcrops by the sheets that record them. The Miyawaki excavation is separate. Local minima preserve incomplete sums. Ten intervals allow for uncertain emplacement of A2.
 
 [Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Field audit](../../data/audits/kikai-akahoya/README.md) · [Sources](../../data/sources/kikai-akahoya/README.md) · [Observation atlas and site index](observations/README.md)
 
