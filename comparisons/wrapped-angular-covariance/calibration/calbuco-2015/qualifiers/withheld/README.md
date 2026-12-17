@@ -8,6 +8,8 @@
 
 [Source and station audit](../../ledger/README.md) · [Likelihood ratio calculation](ratio.json) · [Direct integration](conditional.json) · [Screening counterexample and bound](SCREEN.md) · [Replay](#replay)
 
+The [selection follow-up](../selection/README.md) varies every sign and refits the map. It compares the named sites with a search across eight or ten sites under explicit hypothetical reporting rules.
+
 ## What was actually recorded?
 
 **Contains data supplied by UKRI.** [Van Eaton et al. (2016)](https://doi.org/10.1002/2016GL068076), Table S3 and companion sheets, [BGS accession 114389 and file hashes](../../sources/), [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The [crosswalk](../../ledger/REPLAY.md) uses [Mingari et al. v1](https://doi.org/10.5281/zenodo.7259531), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The signed experiment restores eight qualifiers on the older 205-site input, keeping its coordinates, intervals, unresolved CAL093 scale and other choices fixed.
