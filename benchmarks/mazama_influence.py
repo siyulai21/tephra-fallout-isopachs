@@ -1,0 +1,139 @@
+"""Change only the nominated Mazama minima and query the original 304 sites."""
+import argparse
+import csv
+from decimal import Decimal
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import numpy as np
+
+from benchmarks import mazama_window as window
+from src.empirical_isopach.core.audit import audited_data
+from src.empirical_isopach.core.fitting import fitting_bytes
+from src.empirical_isopach.core.numerics import using_numerics
+from src.empirical_isopach.models.wrapped_angular import packet
+from src.empirical_isopach.models.wrapped_angular.fitting import fit
+from src.empirical_isopach.models.wrapped_angular.report import engine_sha256, numerical_checks
+
+PLAN = "11e0126f2bc3df6e97eea749f8c7d01b7198e7ab4eed489d1ea98fd221af0e0e"
+ENGINE = "b8386d0b16fff5a6691693b8c6bed21c1d54f09f32267de7d75e75a8035dc722"
+ARCHIVE = "4cb441f5ecd578d95d557d0ef683f4c8ef45e8fb33db0c68532d131e72a58723"
+SIGNED = window.ROOT / "eruptions/mazama/results/wrapped-angular-covariance/posterior.npz"
+MB = "B2020-046"
+LAT = window.ORIGIN[1]
+SIZES = dict(base=0, cap=1, omit=1, half=1, plain=78, pairs=97)
+OUT = window.STUDY / "influence"
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def prepare():
+    window.verify_inputs()
+    if digest(window.STUDY / "INFLUENCE.md") != PLAN or digest(SIGNED) != ARCHIVE:
+        raise ValueError("Changed design or original posterior")
+    rows = window.inventory.rows(window.REPORTED)
+    sections = list(window.read_sections(rows))
+    original, meta = audited_data(window.FITTING)
+    if tuple(meta["vent_lonlat"]) != window.ORIGIN or len(original.xy) != len(rows):
+        raise ValueError("Changed survey support")
+    ids = np.array([rows[i-2]["EvidenceID"] for i in original.row_ids])
+    if len(set(ids)) != 304 or np.count_nonzero(ids == MB) != 1:
+        raise ValueError("Check row identifiers")
+    return rows, sections, original, meta, ids
+
+
+def changes(case, sections):
+    if case in ("plain", "pairs"):
+        kinds = ("plain", "minimum") if case == "pairs" else ("plain",)
+        result = {r["section"]: r["pumices_cm"] for r, _ in sections
+                  if r["direct"] == "lower_limit" and r["pumices"] in kinds}
+    elif case == "base":
+        result = {}
+    else:
+        result = {MB: dict(cap="51.6", half="25.8", omit=None)[case]}
+    if len(result) != SIZES[case]:
+        raise ValueError(f"Check members of {case}")
+    return result
+
+
+def variant(case, context):
+    rows, sections, original, meta, ids = context
+    changed = changes(case, sections)
+    if not changed:
+        return original, meta
+    updated = []
+    for row in rows:
+        key = row["EvidenceID"]
+        if key in changed:
+            if row["Kind"] != "lower_limit" or (key == MB and Decimal(row["Limit_cm"]) != 44):
+                raise ValueError(f"Unexpected source at {key}")
+            if changed[key] is None:
+                continue
+            row = dict(row, Limit_cm=changed[key], Evidence="Development scenario " + case,
+                       Qualification="Conditional stress test only")
+        updated.append(row)
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "scenario.csv"
+        with path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(updated)
+        model = Path(tmp) / "fitting.csv"
+        model.write_bytes(fitting_bytes(path))
+        data, alt = audited_data(model)
+    # Canonical ordering can change. Reconcile by EvidenceID after conversion.
+    index = {updated[i-2]["EvidenceID"]: j for j, i in enumerate(data.row_ids)}
+    keep = np.array([k in index for k in ids])
+    ix = [index[k] for k in ids[keep]]
+    if (len(ix) != len(data.xy) or len(ix) != 304-int(case == "omit")
+            or tuple(alt["vent_lonlat"]) != window.ORIGIN):
+        raise ValueError("Unexpected spatial support")
+    for key in ("xy", "reported_minimum", "censored", "lower_censored", "log_sd", "interval_log_upper"):
+        np.testing.assert_array_equal(getattr(original, key)[keep], getattr(data, key)[ix])
+    expected = [np.log(float(changed[k])) if k in changed else v
+                for k, v in zip(ids[keep], original.log_value[keep])]
+    np.testing.assert_allclose(data.log_value[ix], expected, atol=1e-14, rtol=0)
+    if set(ids[~keep]) != {k for k, v in changed.items() if v is None}:
+        raise ValueError("Different omission")
+    return data, alt
+
+
+def predict(deposit, xy):
+    values = np.exp(deposit.quantiles(xy, (.5,))[0])
+    if not np.all(np.isfinite(values) & (values > 0)):
+        raise ValueError("Check predicted thicknesses")
+    return values
+
+
+def calculate(case, folder):
+    context = prepare()
+    data, meta = variant(case, context)
+    mode = packet.effective_mode(data.xy, LAT)
+    if mode != "crosswind-polar" or engine_sha256() != ENGINE:
+        raise ValueError("Check computational edition and geometry")
+    with using_numerics("accelerated"):
+        post, _, _, details = fit(data, LAT, continuation=mode)
+        if (post.source is not None or details["training_rows"] != data.row_ids.tolist()
+                or post.numerical_backend != "accelerated" or details["continuation"] != mode):
+            raise ValueError("Check training")
+        checks = numerical_checks(details)
+        values = predict(post, context[2].xy)
+    item = dict(case=case, input_sha256=meta["input_sha256"], engine_sha256=ENGINE,
+                plan_sha256=PLAN, checks=checks, median_cm=dict(zip(context[4], values)))
+    folder.mkdir(exist_ok=True, parents=True)
+    (folder / f"{case}.json").write_text(json.dumps(item, allow_nan=False, sort_keys=True)+"\n")
+    print(case, checks, flush=True)
+    if not checks["passed"]:
+        raise ValueError("Numerical checks failed")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fit", choices=list(SIZES), required=True)
+    parser.add_argument("--scratch", type=Path, required=True)
+    args = parser.parse_args()
+    calculate(args.fit, args.scratch)
