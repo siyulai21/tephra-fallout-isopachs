@@ -6,6 +6,8 @@
 
 **Follow-up.** A [retrospective prediction study](withheld/README.md) removed the seven opposed reports together. Even allowing for local variation and scatter, their joint probability was about 3.81 × 10⁻¹⁴. The sites were selected after seeing these profiles. The [individual probabilities](withheld/probabilities.svg) and field dates show where to check the interpretation.
 
+In a [conditional selection study](selection/README.md), allowing seven disagreements anywhere among the eight sites raised the model probability about 105 times compared with requiring them at the seven named sites. The reporting protocol remains unknown.
+
 ## One survey, two different quantities
 
 The study covers the mapped fallout of the 22–23 April pulses combined. It uses the [original sites](../../../../../data/audits/calbuco-2015/README.md) and inherited model, including its assumptions about the unobserved sector. Integrating the pointwise median gives one number per fitted surface. The integral of a pointwise quartile does not in general give that quartile of the **total**. All volumes below refer to the integrated maps, in km³.

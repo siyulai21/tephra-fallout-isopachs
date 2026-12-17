@@ -20,9 +20,9 @@ Recover section identities, contacts, units, survey histories and original quali
 
 ### Test how sampling and reporting affect apparent accuracy
 
-A forecast can look worse when investigators select disagreements after seeing a map. Compare fixed and retrospective selection on the same simulated [Calbuco surveys](work/andes.md), including the refits. Check a small case by enumeration. This depends on a defensible set of eligible sites and reporting rules.
+A forecast can look worse when investigators select disagreements after seeing a map. The [Calbuco comparison](work/andes.md) quantified the effect across hypothetical reporting rules. Its interpretation depends on which panel one would have fixed in advance. Seek records of planned visits, missed detections and thresholds for tests on other deposits.
 
-**Milestone.** Estimate how much choosing sites after seeing the map changes the frequency of large discrepancies in each survey scenario. Reserve fresh reports for independent validation. If those rules cannot be recovered, report conditional sensitivity and close that test pending new evidence. Carry the controls into [geographically withheld predictions](work/prediction.md) and test whether they expose systematic errors in another eruption.
+**Milestone.** The conditional Calbuco test is complete pending new field evidence. Carry the controls into [geographically withheld predictions](work/prediction.md) and test whether they expose systematic errors in another eruption. Compare fixed and retrospective selections on the same surveys, repeating any refits. Reserve fresh reports for independent validation.
 
 ### Estimate whole deposits and their uncertainty
 

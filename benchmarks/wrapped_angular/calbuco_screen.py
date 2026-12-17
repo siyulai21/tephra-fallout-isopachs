@@ -44,21 +44,22 @@ def log_box_factor(u):
     return np.where(u < 1e-4, u**2 / 6, x + np.log(-np.expm1(-2 * x) / (2 * x)))
 
 
-def tilt(mean, cov):
+def tilt(mean, cov, signs=None):
     # A nonnegative choice suffices for an upper bound. Optimization only tightens it.
+    # For a batch of different sign patterns, keep t in the original coordinates.
     t = np.zeros_like(mean)
     for _ in range(4):
         for i in range(cov.shape[0]):
-            t[:, i] = np.maximum(0, t[:, i] - (mean[:, i] + t @ cov[i]) / cov[i, i])
+            sign = 1 if signs is None else signs[:, i]
+            step = t[:, i] - (mean[:, i] + t @ cov[i]) / cov[i, i]
+            t[:, i] = sign * np.maximum(0, sign * step)
     scale = np.sqrt(2 * np.pi / np.linalg.inv(cov).diagonal())
-    cap = -np.log(np.maximum(1, t * scale)).sum(axis=1)
+    cap = -np.log(np.maximum(1, abs(t) * scale)).sum(axis=1)
     return t, (t * (mean + .5 * t @ cov)).sum(axis=1) + cap
 
 
-def bounds(data, group, log_prior, selections):
-    """Bound all shapes at once. Each selection indexes one-sided rows in data."""
-    x = np.flatnonzero(~data.censored | data.interval)
-    y = np.flatnonzero(data.censored & ~data.interval)
+def box(data, group, log_prior, x, y):
+    """Density tangent over exact and interval rows x, Gaussian prediction at y."""
     variance = group.independent**2 + data.log_sd**2 + 1e-9 + 1e-11 * data.censored
     cov = group.gram + np.diag(variance)
     chol = np.linalg.cholesky(cov[np.ix_(x, x)])
@@ -69,17 +70,26 @@ def bounds(data, group, log_prior, selections):
     alpha = cho_solve((chol, True), dx.T).T
     const = (-.5 * len(x) * np.log(2 * np.pi) - np.log(chol.diagonal()).sum()
              - .5 * (alpha * dx).sum(axis=1) + np.log(width).sum() + log_prior + np.log(group.prior))
-    sign = np.where(data.lower_censored[y], 1, -1)
-    cross = cov[np.ix_(y, x)] * sign[:, None]
+    cross = cov[np.ix_(y, x)]
     gain = cho_solve((chol, True), cross.T).T
-    mean = sign * (group.mean[:, y] - data.log_value[y]) + dx @ gain.T
-    residual = cov[np.ix_(y, y)] * np.outer(sign, sign) - gain @ cross.T
+    mean = group.mean[:, y] - data.log_value[y] + dx @ gain.T
+    residual = cov[np.ix_(y, y)] - gain @ cross.T
+    return const, -alpha[:, interval], width, mean, gain[:, interval], residual
+
+
+def bounds(data, group, log_prior, selections):
+    """Bound all shapes at once. Each selection indexes one-sided rows in data."""
+    x = np.flatnonzero(~data.censored | data.interval)
+    y = np.flatnonzero(data.censored & ~data.interval)
+    const, tangent, width, mean, gain, residual = box(data, group, log_prior, x, y)
+    sign = np.where(data.lower_censored[y], 1, -1)
     result = {}
     for key, rows in selections.items():
         ix = np.flatnonzero(np.isin(y, rows))
         require("One-sided rows", len(ix) == len(rows) > 0)
-        t, log_cap = tilt(mean[:, ix], residual[np.ix_(ix, ix)])
-        slope = -alpha[:, interval] + t @ gain[ix][:, interval]
+        directions = np.broadcast_to(sign[ix], (len(mean), len(ix)))
+        t, log_cap = tilt(mean[:, ix], residual[np.ix_(ix, ix)], directions)
+        slope = tangent + t @ gain[ix]
         result[key] = const + log_cap + log_box_factor(abs(slope * width / 2)).sum(axis=1)
     return result
 
