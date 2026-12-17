@@ -35,6 +35,21 @@ def test_extremes_and_extra_reading():
     assert np.allclose(phase.limits(*phase.system("bridge", "phases", 0)), phase.TRUTH.ravel())
 
 
+def test_coincident_volume_width_and_reversed_extrema():
+    # Distal totals fix the sum. Moving one coefficient by one representable
+    # step exposed a roundoff reversal on one solver build.
+    w, m, lo, hi = phase.system("distal", "bounds", 0)
+    m[2, 1] = np.nextafter(m[2, 1], 0.)
+    low, high = phase.limits(w, m, lo, hi)
+    assert phase.width_percent(w @ low, w @ high) == "0.0000"
+    v = phase.TARGET
+    assert phase.width_percent(np.nextafter(v, np.inf), v) == "0.0000"
+    assert phase.width_percent(v, v * 1.1) == "10.0000"
+    for invalid in (v - 1e-10, np.nan, np.inf):
+        with pytest.raises(ValueError, match="volume interval"):
+            phase.width_percent(v, invalid)
+
+
 def test_roster_and_failure_controls():
     data = {(r["design"], r["method"], r["tolerance_pct"]): r for r in phase.results()}
     expected = set(product(phase.DESIGNS, ["phases", "bounds", "as_total"], [0, 10]))

@@ -112,6 +112,16 @@ def verify_area():
             raise ValueError("Spherical area mismatch")
 
 
+def width_percent(vmin, vmax):
+    """Report the span without a signed zero for coincident LP extrema."""
+    width = vmax - vmin
+    # Independent solves can reverse a tie by a few ulps. Reject a larger
+    # reversal well inside the separate 1e-8 km³ vertex check.
+    if not np.isfinite(width) or width < -1e-12:
+        raise ValueError("Invalid finite volume interval")
+    return f"{100 * max(0., width) / TARGET:.4f}"
+
+
 def results():
     verify_area()
     for design in DESIGNS:
@@ -134,7 +144,7 @@ def results():
                            status=status, covers=int(covers),
                            low_km3=f"{vmin:.9f}" if feasible else "",
                            high_km3=f"{vmax:.9f}" if high is not None else "",
-                           width_pct=f"{100 * (vmax - vmin) / TARGET:.4f}" if high is not None else "")
+                           width_pct=width_percent(vmin, vmax) if high is not None else "")
 
 
 def table():
