@@ -80,6 +80,14 @@ python -IS benchmarks/calbuco_thresholds.py --workbooks "$WORKBOOKS"
 python -m benchmarks.wrapped_angular.calibration_calbuco_study --verify --workbooks "$WORKBOOKS"
 ~~~
 
+### Check source identity across projection releases
+
+The first automated checks on [PR 230](https://github.com/siyulai21/tephra-fallout-isopachs/pull/230) rejected both numerical background hashes. Substituting pyproj 3.7.2 with PROJ 9.5.1 for pyproj 3.8.0 with PROJ 9.8.1 in the reference environment reproduced the exact mismatch. Of 394 projected coordinate entries, 344 differed by at most $6.38\times10^{-12}$ km. All other background arrays matched. The original CSV bytes were identical.
+
+The tests now authenticate the survey bytes and the 197-row background separately, including its header and original row order. Background SHA-256 is `37d708f55ce4ff7c538eacd29089926902e7c3990526dbabe07b3aa5988e50c9`. They also project those rows separately in the current environment and require exact numerical agreement with the subset of each survey. The reference numerical fingerprint stays in both receipts. For byte comparisons use the reference stack.
+
+Rerunning both rosters with only pyproj changed preserved the retained component identities and all 1,280 disagreement masks. Every pattern probability, tail estimate and ratio differed by less than $5 \times 10^{-12}$ in relative terms. Neither the program nor the reference results changed to resolve the test failure.
+
 ## Separate likelihood calculation
 
 A specialist saw the design and the existing engine, with no access to the new estimates or branching implementation. They fitted the same 197-site support separately to the historical signs and each single reversal. After seeing that reversing row 19 produced eight disagreements, we extended that check to all single reversals of 211. The 16 distinct full patterns include all nine contributors found by enumeration. The other 18 fits covered background, both directions of row 19 and 15 seven-site subsets. All passed regional checks with four scrambles each at powers 13 and 14. The largest log discrepancy when adding the probabilities of complementary branches was below 0.000074. The specialist's local manifest SHA-256 was `ba58e76d93b046fdde0287c895f8a456facdfd37238e76589aff2c688a0822ab`.

@@ -84,10 +84,21 @@ def test_signed_tilts_equal_separately_reflected_orthants():
 
 
 @pytest.mark.parametrize("case,d,n_tail", [("signed", 8, 9), ("extra", 10, 176)])
-def test_saved_survey_and_tail_arithmetic(case, d, n_tail):
+def test_saved_survey_and_tail_arithmetic(case, d, n_tail, tmp_path):
     data, keep, take = study.split(case)
     record = json.loads((study.FOLDER / f"{case}.json").read_text())
-    assert record["background_sha256"] == study.design.evidence_fingerprint(data.subset(keep))
+    # Freeze the source bytes across platforms. PROJ versions can round x,y differently,
+    # so check numerical identity against a separate projection in this same runtime.
+    blob = study.design.scenarios()[0][case][0]
+    assert sha256(blob).hexdigest() == record["input_sha256"] == study.HASHES[case]
+    lines = blob.splitlines(keepends=True)
+    assert len(lines) == len(data.xy) + 1
+    raw = lines[0] + b"".join(lines[i - 1] for i in sorted(data.row_ids[keep]))
+    assert sha256(raw).hexdigest() == "37d708f55ce4ff7c538eacd29089926902e7c3990526dbabe07b3aa5988e50c9"
+    rebuilt = study.design.read_bytes(raw, tmp_path)
+    fingerprint = study.design.evidence_fingerprint
+    assert fingerprint(rebuilt) == fingerprint(data.subset(keep))
+    assert record["background_sha256"] == "3dc24800e7d6c94330bf656353cc4bd43cd648449182f7b550f0112e45e9826c"
     assert record["sites"] == study.SITES[:d] and len(take) == d
     assert record["named_s3"] == [11, 21, 22, 23, 32, 48, 53]
     assert record["flags"] == []
