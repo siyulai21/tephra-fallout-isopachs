@@ -47,6 +47,10 @@ A separate analyst received the method note and public engine without the new es
 
 From the full checkout with the [tested dependencies](../../../../../requirements-tested.txt), use one arithmetic thread. The numerical inputs and previous results are checked by digest. A matching Python 3.12.14 environment reproduced both files. For other numerical libraries compare fingerprints, diagnostics and log probabilities under the plan before drawing conclusions.
 
+The initial Python 3.11 membership test failed on the training hash. Changing only pyproj 3.8.0 (PROJ 9.8.1) to pyproj 3.7.2 (PROJ 9.5.1) reproduced it. The signed file and every array except projected coordinates agreed. All 205 projected positions changed by at most 6.38 × 10⁻⁹ m. The older projection gave training SHA-256 `775ac7064668e8c98cd0e6b49ce8f35f42987a69fa0ad8f9f7203b8bba053dfb`. Membership now checks every shared row and numerical array within the installation. The ratio replay still requires the exact archived fingerprint. A regression test moves one coordinate to its adjacent floating-point value and confirms rejection.
+
+As a sensitivity check, running only the conditional calculation with Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1, pandas 3.1.2 and pyproj 3.7.2 retained the same ordered components. Both regional checks passed. The two pooled log probabilities differed from the archived ones by less than 9 × 10⁻¹³. This result does not authorize replacing the reference inputs.
+
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 ref=comparisons/wrapped-angular-covariance/calibration/calbuco-2015/timing

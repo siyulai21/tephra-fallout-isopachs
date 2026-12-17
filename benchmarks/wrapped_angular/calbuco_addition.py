@@ -33,18 +33,24 @@ def edition():
     return records
 
 
-def prepare():
-    ref, _ = edition()
+def membership():
+    """Reconstruct the signed roster before checking platform-specific projected bytes."""
     data, keep, held = study.split()
-    train = data.subset(keep)
     pair = held[[1, 2]]
     ix = np.sort(np.concatenate((keep, pair)))
     joint = data.subset(ix)
-    require("Changed training data", evidence_fingerprint(train) == ref["training_sha256"])
     require("Changed sites", data.row_ids[pair].tolist() == [18, 19])
     require("Changed events", counts(joint) == (137, 3, 0, 60))
     require("Other held sites entered", not set(held[[0, 3, 4, 5, 6]]) & set(ix))
     return data, keep, joint, np.flatnonzero(np.isin(ix, keep))
+
+
+def prepare():
+    ref, _ = edition()
+    data, keep, joint, positions = membership()
+    require("Training fingerprint changed. Check the input and PROJ version against the reference environment.",
+            evidence_fingerprint(data.subset(keep)) == ref["training_sha256"])
+    return data, keep, joint, positions
 
 
 def integrate(model, z, screen_mass, power, offset):

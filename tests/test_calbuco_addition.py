@@ -41,11 +41,23 @@ def test_plackett(a, b, rho):
 
 
 def test_seven_stay_out_and_only_two_enter_numerator():
-    data, keep, joint, positions = study.prepare()
+    data, keep, joint, positions = study.membership()
     assert len(data.xy) == 205 and len(joint.xy) == 200 and len(keep) == len(positions) == 198
-    np.testing.assert_array_equal(joint.row_ids[positions], data.row_ids[keep])
+    for key, values in vars(data).items():
+        np.testing.assert_array_equal(getattr(joint, key)[positions], values[keep])
     assert set(data.row_ids) - set(data.row_ids[keep]) == {9, 18, 19, 20, 28, 43, 48}
     assert set(joint.row_ids) - set(data.row_ids[keep]) == {18, 19}
+
+
+def test_numerical_replay_rejects_adjacent_float_in_projection(monkeypatch):
+    data, keep, joint, positions = study.membership()
+    local = study.evidence_fingerprint(data.subset(keep))
+    monkeypatch.setattr(study, "edition", lambda: ({"training_sha256": local}, None))
+    monkeypatch.setattr(study, "membership", lambda: (data, keep, joint, positions))
+    assert study.prepare()[0] is data
+    data.xy[keep[0], 0] = np.nextafter(data.xy[keep[0], 0], np.inf)
+    with pytest.raises(ValueError, match="Training fingerprint changed"):
+        study.prepare()
 
 
 def test_reported_ceiling_and_decision():
