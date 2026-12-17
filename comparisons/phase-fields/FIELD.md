@@ -43,6 +43,8 @@ For a new development test, compare independent phase fits, a cumulative-only fi
 
 ## A tractable next comparison
 
+The [synthetic wind comparison](winds/README.md) tests the missing-sector design before applying it to field records. A thin broad component improved the joint model’s contour overlap relative to free fractions while the joint volume interval missed in 31 of 32 surveys. Keep a volume check separate. Record how the survey chose its layers. Systematic alternation can reveal which sites share a phase even when the names are removed.
+
 Start with [Pollena](../../data/audits/vesuvius-pollena-472/README.md), where the [existing reader](../../benchmarks/wrapped_angular/enco_pollena_components.py) traces 37 sections classified complete and 86 other sections to the main sequence and late ash cells. The metre convention was inferred. Review it and the erosion flags before use. These data and the [earlier component comparisons](../wrapped-angular-covariance/enco-pollena-fractions/README.md) have been seen. They are development material.
 
 1. **Ask a spatial prediction question.** Can known phases at *other locations* improve recovery of a whole bed at an unseen location? Exclude entire geographical groups with every coordinate duplicate, layer, sum and derivative. No target component is revealed. This differs from completing a partly observed target. Keep masked-known totals and naturally incomplete sections separate. Select a design and bind the exact data, groups, comparisons, scoring rules, priors and numerical tolerances before fitting.

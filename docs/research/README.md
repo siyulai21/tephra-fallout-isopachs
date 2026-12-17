@@ -10,7 +10,7 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
-**Active investigation.** Test whether spatial phase information improves estimates of the whole fall on a known synthetic deposit with changing winds. Compare joint fields, spatial fractions and a cumulative-only fit before using field totals of uncertain scope. [Pinatubo](../../comparisons/phase-fields/pinatubo/README.md) has a convincing map match with an early interrupted final unit. At [Hōei](../../data/audits/fuji-hoei-revision/whole-check/README.md) the proposed totals cross phase boundaries. Reopen those links with keyed records.
+**Active investigation.** Check which [Mazama sections](../../comparisons/phase-fields/sources/README.md#mazama) distinguish an earlier eruption from a phase of the climactic fallout. Trace the distal records to the same time window. The [synthetic wind experiment](../../comparisons/phase-fields/winds/README.md) found that a wrong split can overturn a whole-deposit prediction and a broad tail can spoil volume coverage. A securely identified distal layer could test the split directly.
 
 **Other opportunities.** The remaining rows list options in approximate priority order. Field recovery across all phases and joint modelling can each move forward independently. The [plan](PLAN.md) gives their milestones. A registered design alone does not imply active work.
 
@@ -18,8 +18,8 @@ First address new evidence that threatens a released conclusion, an integrity fa
 
 | Investigation | Why it is here |
 |---|---|
-| [Jointly model phase fields and the full deposit](work/exposure.md) | Can phase-specific and cumulative readings at different sites recover whole-deposit isopachs and volume? Compare latent fields with a total and spatially varying fractions. |
 | [Recover fallout observations across all phases](work/phase-evidence.md) | Check the Mazama eruption window and the distal bed assignments. For Pinatubo prioritize dated station records and the missing column drawings. |
+| [Jointly model phase fields and the full deposit](work/exposure.md) | What does a distal phase measurement add beyond a total? Test flexible winds and broad tails without revealing phase assignments through the survey design. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
 | [Tambora 1815](work/tambora.md) | A change of vent cannot reconcile five land distances. Check the station register and whether two northwest trench records describe different walls and phases. |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. The revised medians underpredict at least 50 of 51 shared beds in each test. Resolve conflicting provenance near Spokane before grouping stations. |
