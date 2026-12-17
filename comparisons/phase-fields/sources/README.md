@@ -42,7 +42,7 @@ The fitted edition is Layer C. The archive also has 100 entries for A (12 June m
 
 [Koyaguchi, Figure 3](https://pubs.usgs.gov/pinatubo/koya/index.html) distinguishes June readings by Listanco in parentheses from December readings. Erosion and compaction had reduced some C2 thicknesses by December. The [A and B transcription](../../../data/sources/pinatubo-1991/context/precursor-thickness.csv) links 104 entries to 52 C markers. K-11 may repeat P2-CAB-2. The other 51 C entries comprise 40 measurements, seven minima and four upper bounds. Only seven markers have positive single A and B readings. K-26 and K-41 mix survey seasons in C. K-39 has a C2 minimum, giving C greater than 9.6 cm.
 
-The four remaining markers pass the [planned screen](PLAN.md). The last column is an exploratory calculation after seeing the matches. All readings here are in mm.
+The four remaining markers pass the [planned screen](PLAN.md). The table preserves the original transcription in mm and an exploratory ratio. **Read with the [section audit](../pinatubo/README.md).** A fresh reading favours **15 mm** for K-31 B, raising the ratio from 9.8% to **16.3%**. Keep 5 mm as an alternative. K-42 A is more likely 3 than 5 mm. Neither choice changes the four markers or their fitted C.
 
 | Marker | Survey | A | B | C1 | C2 | (A + B) / (C1 + C2) |
 |---|---|---:|---:|---:|---:|---:|
@@ -51,7 +51,7 @@ The four remaining markers pass the [planned screen](PLAN.md). The last column i
 | K-38 | June | 7 | 20 | 70 | 85 | 17.4% |
 | K-42 | December | 3 | 25 | 67 | 105 | 16.3% |
 
-At K-28 the 31 cm C measurement already includes C1 and C2. A and B together add 7 cm **if** the exposure and bulk states agree. This gives no independent total, no D reading and no regional correction. The screen selects positive readable thicknesses. It cannot measure how often either early phase was deposited. Check the [photographed sections](../../../data/sources/pinatubo-1991/context/phase-photo-sections.csv) against the mapped records before adding other markers.
+At K-28 the 31 cm C measurement already includes C1 and C2. A and B together add 7 cm **if** the exposure and bulk states agree. This gives no independent total, no D reading and no regional correction. The screen selects positive readable thicknesses. It cannot measure how often either early phase was deposited. The [photograph comparison](../pinatubo/README.md) finds an early interrupted D sequence at Marella. None of these four markers has a verified D measurement.
 
 ## Tambora
 

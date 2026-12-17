@@ -1,5 +1,7 @@
 # Pinatubo climactic fallout audit
 
+**Looking for the whole eruption?** The [section and survey comparison](../../../comparisons/phase-fields/pinatubo/README.md) traces earlier and later beds, paired maps and photographs. The strongest A–D photograph predates the end of ashfall. The fit remains restricted to C.
+
 **Current review, 16 December 2026.** The revised input contains 235 localities. [Coring discrepancies](reaudit/source-notes.md#which-core-was-inspected) qualify the 24 November fit. It includes offshore ranges, terrestrial pumice minima, and source-specific limits at cores without a visible bed. The 208-site audit below documents the previous edition. [Current source audit](reaudit/README.md) · [Current locality ledger](reaudit/localities.csv)
 
 [Offshore sensitivity](reaudit/README.md#which-offshore-records-affect-the-reconstruction) shows how the distribution of volume changes when reports are omitted or reinterpreted. The most influential of four indirect reports is the reconstruction at SO132-47.

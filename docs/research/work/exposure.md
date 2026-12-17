@@ -6,6 +6,8 @@ Reviewed 2026-12-15 UTC at `1e0506663a75a5dbf99e20ca11a9e3d68c47f699`.
 
 ## Evidence
 
+The [Pinatubo check](../../../comparisons/phase-fields/pinatubo/README.md) at `7ddbb3ab705a50b291c406e3ff848805cfdb33cc` on 17 December 2026 UTC shows why model tests should include observations during an unfinished phase. A recorded thickness can cover every named unit yet miss later deposition. Vary this separately from omitting a phase or swapping two station identities. This field check does not revisit older fits.
+
 The [field proposal](../../../comparisons/phase-fields/FIELD.md) at `832cab01df6ae3354708e09fcddd714e44f2740a` adds the Hōei comparison on 17 December 2026 UTC. Some [reported totals](../../../data/audits/fuji-hoei-revision/magill-review/whole-sequence.csv) are suspect. Use [phase evidence recovery](phase-evidence.md) to check the field interpretation. This addition does not revisit the other partial-exposure studies below.
 
 On 17 December 2026 UTC the [phase comparison](../../../comparisons/phase-fields/README.md) at `ed1bfaa5b0d3d6f68c2fab421fe423ef44be1a21` tested the founder's proposal to infer cumulative thickness from a sum of latent phase fields. In a known two-shape family, separated partial readings and a distal total admit 0.5413–0.5838 km³. An additional proximal phase reading fixes the volume. A wrong phase label also gives a unique, biased answer. Allowing an unobserved proximal component removes the upper bound. This is a synthetic development result. No eruption fit changed.
