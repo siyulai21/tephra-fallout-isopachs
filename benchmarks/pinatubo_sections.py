@@ -5,6 +5,8 @@ from collections import defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
 from io import StringIO
+from itertools import permutations
+from math import cos, hypot, radians, sin
 from pathlib import Path
 import re
 
@@ -157,11 +159,84 @@ def seasons():
         raise ValueError("Unmatched Koyaguchi entries")
 
 
+def local_xy(mark):
+    az, _, d = GEOD.inv(*VENT, *mark.xy)
+    return d * sin(radians(az)), d * cos(radians(az))
+
+
+def worst_offset(left, right, translate):
+    """Largest raw or leave-one-out residual, in a vent-centred plane."""
+    shifts = [(u - x, v - y) for (x, y), (u, v) in zip(left, right, strict=True)]
+    if not translate:
+        return max(hypot(x, y) for x, y in shifts)
+    sx, sy = map(sum, zip(*shifts))
+    n = len(shifts)
+    return max(hypot(n*x - sx, n*y - sy) / (n-1) for x, y in shifts)
+
+
+def marella(groups, photos):
+    """Explore relative layout within the wide 4B window, conditional on equal rosters."""
+    sites = {r["marker"] for r in photos if r["panel"] == "4B"}
+    xy = {m.key: local_xy(m) for f in ("P7", "P3", "P6", "P13") for m in groups[f] if m.key in sites}
+    anchors = sorted(k for k in xy if k.startswith("P7-"))
+    target = anchors.index("P7-096")
+    for frame in ("P3", "P6", "P13"):
+        rivals = sorted(k for k in xy if k.startswith(frame + "-"))
+        if len(anchors) != 5 or len(rivals) != 5:
+            raise ValueError("Recheck the two 4B rosters")
+        for shift in (False, True):
+            scores = sorted((worst_offset([xy[k] for k in anchors], [xy[k] for k in p], shift), p)
+                            for p in permutations(rivals))
+            different = next(i for i, (_, p) in enumerate(scores) if p[target] != scores[0][1][target])
+            for rank in sorted({0, 1, different}):
+                score, mapping = scores[rank]
+                yield dict(frame=frame, adjustment="leave_one_out" if shift else "none", rank=rank+1,
+                           worst_m=f"{score:.2f}", **dict(zip(anchors, mapping, strict=True)))
+
+
+def subtotals(survey):
+    """Conditional arithmetic within a printed section or K marker. Never combine survey maps."""
+    for r in survey:
+        if not r["positive_same_season"] and r["marker"] != "K-39":
+            continue
+        a, b, c1, c2 = (r[k + "_mm"].strip("()") for k in ("A", "B", "C1", "C2"))
+        options = [(a, b, "archive")]
+        if r["marker"] == "K-31":
+            options.append((a, "15", "alternative B"))
+        if r["marker"] == "K-42":
+            options.append(("5", b, "alternative A"))
+        for av, bv, option in options:
+            mm = sum(int(v.lstrip(">")) for v in (av, bv, c1, c2))
+            yield dict(record=r["marker"], scope="A+B+C1+C2", reading=option,
+                       cm=(">" if c2.startswith(">") else "") + f"{mm/10:g}",
+                       basis=f"{av}+{bv}+{c1}+{c2} mm", limit="marker only, no D")
+
+    # Figure 4 caption, in cm. The two D beds flank a water-reworked deposit of unknown thickness.
+    for panel, scope, ranges, qualifier, limit in (
+        ("4A", "A+B", [(0.8, 0.8), (0.4, 0.4)], "caption", "C present but unmeasured"),
+        ("4B", "A+B+C", [(4, 4), (2.5, 5), (33, 33)], "about", "through C only"),
+        ("4B", "A+B+C+D1", [(4, 4), (2.5, 5), (33, 33), (3, 4)], "about", "to water break"),
+        ("4B", "A+B+C+D1+D2", [(4, 4), (2.5, 5), (33, 33), (3, 4), (3, 4)], "about",
+         "skip reworked layer, early photo"),
+        ("4C", "B+C", [(23, 23), (31, 31)], "caption", "A and D unknown"),
+        ("4D", "B+C", [(10, 10), (18, 18)], "about", "A unknown, D visible"),
+    ):
+        def display(lo, hi):
+            return f"{lo:g}" if lo == hi else f"{lo:g}–{hi:g}"
+
+        yield dict(record=panel, scope=scope, reading=qualifier,
+                   cm=display(*map(sum, zip(*ranges))),
+                   basis="+".join(display(*p) for p in ranges) + " cm", limit=limit)
+
+
 def products():
     verify_inputs()
     groups = marks()
-    return {**comparisons(groups), "photo-links.csv": list(photo_candidates(groups)),
-            "seasons.csv": list(seasons())}
+    photos = list(photo_candidates(groups))
+    survey = list(seasons())
+    return {**comparisons(groups), "photo-links.csv": photos,
+            "seasons.csv": survey, "marella.csv": list(marella(groups, photos)),
+            "subtotals.csv": list(subtotals(survey))}
 
 
 def run(output=None):
