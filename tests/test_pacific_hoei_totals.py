@@ -56,6 +56,18 @@ def test_all_alignment_choices_and_order_free_witness():
     assert float(hs[32]["measured_axis_cm"]) > float(stations[13]["lower_cm"])
 
 
+def test_tkgh_subset_depends_on_the_position_of_the_missing_f():
+    panels, _ = totals.plots.ps_panels(totals.plots.records())
+    hs = totals.interval(20, 5500, totals.HS_WIDTH)
+    results = Counter()
+    for d, omit in product(range(2), range(23)):
+        beds = totals.measured(panels, d, omit, [18])[18]
+        subsets = tuple(totals.compatible_subsets(beds, hs))
+        results["F" in beds, subsets] += 1
+        assert subsets == (("DEF",) if omit > 8 else ())
+    assert results == {(True, ("DEF",)): 28, (True, ()): 16, (False, ()): 2}
+
+
 def test_map_competition_and_ambiguity():
     geo = table("neighbours")
     assert len(geo) == 64
@@ -108,6 +120,17 @@ def test_grouped_profiles_and_basal_alternatives():
         ("T1", "group_only", "True"), ("T6", "separate", "True")]
     assert results[-1]["labels"] == "8 2 10 3 35 80"
     assert results[-1]["path"] == "1 4 5 6 8 9"
+    # A necessary condition before sharing contacts. Two endpoints can move at most four pixels apart.
+    t6 = contacts.columns.sections(contacts.columns.load())["T6"]
+    drawn = contacts.bands(t6)
+    paths = [(1, *tail) for tail in combinations(range(2, 10), 5)]
+    labels = [8, 2, 10, 3, 35, 80]
+    assert [p for p in paths if all(abs(drawn[k-1]-v)*t6.ruler <= 800
+                                    for k, v in zip(p, labels, strict=True))] == [(1, 4, 5, 6, 8, 9)]
+    # Exploratory rounding counterexample. The source does not report 9.7 cm.
+    t1 = contacts.columns.sections(contacts.columns.load())["T1"]
+    shifted = contacts.contact_shift([1, Fraction("9.7"), 15, 35], contacts.bands(t1), [1, 2, 3, 4], t1.ruler)
+    assert shifted == Fraction("1.93225")
 
 
 @pytest.mark.parametrize("audit", [totals, contacts])
