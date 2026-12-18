@@ -141,7 +141,8 @@ def evaluate(rows, case, law, x, t):
 def run():
     t0, printed = readings()
     outlines, graph = taal_geometry.compare(t0, printed)
-    tables = dict(map=outlines, plot=graph, rounding=rounding(np.sqrt(printed), t0),
+    tables = dict(map=outlines, plot=graph, directions=taal_geometry.directions(),
+                  rounding=rounding(np.sqrt(printed), t0),
                   corners=corners(printed, t0))
     rows = defaultdict(list)
     for case in ["direct45", "direct40", "direct50", "omit", "bands45", "bands40", "bands50"]:

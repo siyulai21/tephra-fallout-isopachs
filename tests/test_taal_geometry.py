@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from benchmarks.taal_geometry import areas, calibrate, compare
+from benchmarks.taal_geometry import areas, calibrate, compare, directions
 
 
 def test_bar_and_ticks_represent_ground_length_separately():
@@ -23,3 +23,12 @@ def test_scale_checks_distinguish_map_and_plot():
     assert (outlines.stress_min > 1.7*printed[::-1][:3]).all()
     assert max(abs(graph.printed_residual_px)) < 1.2
     assert max(abs(graph.summed_residual_px)) > 170
+
+
+def test_directional_axes_and_radius_convention():
+    rows = directions()
+    assert len(rows) == 8
+    assert min(rows.half_km/rows.text_km) > 1.7
+    assert max(abs(rows.divided_km/rows.text_km-1)) < .021
+    assert max(rows.max_residual_px) < 2.
+    assert min(rows.samples) == 8

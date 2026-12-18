@@ -33,12 +33,55 @@ NORTH = [92.5, 186.5, 281, 375.5, 469.5, 563.5, 658, 752.5, 846.5, 941, 1035.5, 
 TICKS = [126, 242, 359, 476.5, 594.5, 710.5, 827.5, 945]
 CROSSES = [152.4, 190., 246.6, 287.6, 319.2, 405.8, 488.2]
 
+# Fig. 5, object 137. Axis ticks and measured blue-line row centres at
+# 11 equally spaced distances per window. One downwind sample is obscured.
+PANELS = [
+    ("downwind", [60.5, 304.5, 547.5, 792.5, 1036.5, 1279.5, 1523],
+     [29, 84.5, 142, 199, 254.5, 311.5, 368.5, 424.5], 50, 3, [
+         (2, 10, 1.40, [92.8, 98.6, 106.5, 110.1, 115.7, 121.2, 127., 133., 137.9, np.nan, 147.6]),
+         (25, 240, 9.49, [182.8, 204.6, 226.7, 248.5, 270.2, 292.5, 314.4, 335.9, 357.5, 379.5, 401.3]),
+     ]),
+    ("crosswind", [66, 309.5, 553, 798, 1041.5, 1285, 1528],
+     [527.5, 579.5, 633.5, 687.5, 740.5, 794, 847.5, 900], 10, 2, [
+         (.5, 5, 1.28, [548.4, 551.2, 554.5, 557.5, 561., 564., 567.3, 570.9, 573.5, 576.9, 580.6]),
+         (10, 48, 1.50, [611.3, 634., 656.8, 680.5, 703.6, 725.7, 748.6, 771.8, 794.6, 817.2, 840.1]),
+     ]),
+]
+
 
 def calibrate(pixels, values):
     line = np.polyfit(pixels, values, 1)
     if np.max(np.abs((np.polyval(line, pixels)-values)/line[0])) > 1.:
         raise ValueError("Scale residual exceeds a pixel")
     return np.poly1d(line)
+
+
+def directions(rgb=None):
+    """Horizontal spans for a factor of two on a log10 plot, in labelled km."""
+    rows = []
+    for axis, xt, yt, step, top, windows in PANELS:
+        scale = calibrate(xt, step*np.arange(len(xt)))
+        depth = calibrate(yt, top-np.arange(len(yt)))
+        for start, end, reported, trace in windows:
+            u = np.rint((np.linspace(start, end, 11)-scale[0])/scale[1]).astype(int)
+            v = np.array(trace)
+            if rgb is not None:
+                indices = np.arange(round(yt[0]), round(yt[-1]))
+                for column, expected in zip(u, v, strict=True):
+                    pixels = rgb[indices, column].astype(float)
+                    weight = pixels[:, 2]-pixels[:, 0]
+                    weight[weight < 25.] = 0.
+                    centre = np.average(indices, weights=weight) if weight.any() else np.nan
+                    np.testing.assert_allclose(centre, expected, atol=.25, rtol=0., equal_nan=True)
+            for trim in [0, 1]:
+                keep = np.isfinite(v) & (np.abs(np.arange(len(v))-5) <= 5-trim)
+                x, z = scale(u[keep]), depth(v[keep])
+                slope, b = np.polyfit(x, z, 1)
+                half = -np.log10(2.)/slope
+                rows.append(dict(axis=axis, window_start=start, window_end=end, trim=trim,
+                                 samples=len(x), max_residual_px=max(abs((slope*x+b-z)/depth[1])),
+                                 half_km=half, divided_km=half/np.sqrt(np.pi), text_km=reported))
+    return pd.DataFrame(rows)
 
 
 def areas(points):
@@ -92,7 +135,7 @@ def verify_source(folder, depths, printed):
         raise ValueError("Table 3 units")
     np.testing.assert_array_equal(np.array([r[1:] for r in rows[1:3]], float), [depths, printed])
     with TemporaryDirectory() as tmp:
-        for page, kind, suffix in [(10, "-png", "png"), (12, "-j", "jpg")]:
+        for page, kind, suffix in [(10, "-png", "png"), (11, "-j", "jpg"), (12, "-j", "jpg")]:
             prefix = Path(tmp)/"image"
             subprocess.run(["pdfimages", "-f", str(page), "-l", str(page), kind,
                             str(pdf.resolve()), str(prefix)], check=True)
@@ -116,6 +159,10 @@ def verify_source(folder, depths, printed):
                     print("Fraction near colour", round(np.mean(near), 3))
                     if np.mean(near) < .80:
                         raise ValueError("Inspect occlusions and contour keys")
+            elif page == 11:
+                if rgb.shape != (977, 2053, 3):
+                    raise ValueError("Direction plot dimensions changed")
+                directions(rgb)
             else:
                 if rgb.shape != (1660, 2053, 3):
                     raise ValueError("Plot dimensions changed")
