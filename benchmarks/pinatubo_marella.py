@@ -11,6 +11,7 @@ from hashlib import sha256
 from io import StringIO
 import json
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -21,7 +22,7 @@ from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.core.numerics import using_numerics
-from src.empirical_isopach.models.wrapped_angular import packet
+from src.empirical_isopach.models.wrapped_angular import packet, regional
 from src.empirical_isopach.models.wrapped_angular.field import RegionalField
 from src.empirical_isopach.models.wrapped_angular.geometry import DEFAULT_CONTINUATION, Continuation
 from src.empirical_isopach.models.wrapped_angular.regional import Posterior
@@ -42,7 +43,8 @@ INPUTS = {
 WINDOWS = {"core": (1., 22.5), "expanded": (2., 30.), "outer": (4., 45.)}
 CORE = {"K-27", "P7-091"}
 OUTER = CORE | {"K-28", *(f"P7-{i:03d}" for i in range(93, 98))}
-PANELS = ("all", "drop_core", "drop_outer")
+ABLATIONS = {"independent_all": "all", "independent_outer": "drop_outer"}
+PANELS = ("all", "drop_core", "drop_outer", *ABLATIONS)
 METRICS = ["field_cm", "bed_cm", "reach28", "reach31"]
 
 
@@ -101,21 +103,32 @@ def samples(frame, window, coarse):
     return use
 
 
-def predict(post, xy, archived=None):
+def predict(post, xy, archived=None, independent=False):
     """Marginal predictions for a primary field and a new reading with local scatter."""
     field = RegionalField.from_fit(post)
+    if independent:
+        extra = np.empty((len(post.weights), 1))
+        for gid, (indices, *_) in post.geometry.items():
+            group = post.groups[gid]
+            if group.fraction != 0.:
+                raise ValueError("Shared noise left in the independent fit")
+            extra[indices] = group.noise**2
     chunks = []
     for i in range(0, len(xy), 64):
         positions = xy[i:i+64]
-        regional = np.exp(field.distribution(positions).quantile(.5))
+        latent = field.distribution(positions)
+        median = np.exp(latent.quantile(.5))
         bed = post.distribution(positions, True)
+        if independent:
+            np.testing.assert_allclose(bed.means, latent.means, rtol=0., atol=1e-7)
+            np.testing.assert_allclose(bed.variances, latent.variances+extra, rtol=0., atol=1e-7)
         sd = np.sqrt(bed.variances)
-        results = dict(field_cm=regional, bed_cm=np.exp(bed.quantile(.5)))
+        results = dict(field_cm=median, bed_cm=np.exp(bed.quantile(.5)))
         for depth in (28, 31):
             results[f"reach{depth}"] = bed.weights @ ndtr((bed.means-np.log(depth))/sd)
         if archived is not None:
             saved = np.exp(archived.distribution(positions).quantile(.5))
-            results["archive_error_cm"] = abs(saved-regional)
+            results["archive_error_cm"] = abs(saved-median)
         chunks.append(pd.DataFrame(results))
     return pd.concat(chunks, ignore_index=True)
 
@@ -134,30 +147,42 @@ def heldout(post, data, sites):
 
 def one_fit(args):
     panel, power = args
+    selection = ABLATIONS.get(panel, panel)
     data, meta, sites = evidence()
     vent = meta["vent_lonlat"]
-    selected = training(data, sites, panel)
+    selected = training(data, sites, selection)
     # Perturb every removed response without touching positions or the selected sites.
     omit = ~np.isin(data.row_ids, selected.row_ids)
     changed = replace(data, log_value=data.log_value + 2.*omit)
     changed_sites = membership(sites.assign(Thickness=999., Limit_cm=999.), vent)
-    replay = training(changed, changed_sites, panel)
+    replay = training(changed, changed_sites, selection)
     for key in vars(selected):
         np.testing.assert_array_equal(getattr(selected, key), getattr(replay, key))
     layout, xy = grid(vent)
     axis = EarthDomain.wgs84(vent[1]).axis_scale
     geometry = Continuation.from_training(DEFAULT_CONTINUATION, selected.xy, axis, selected.xy)
     with using_numerics("accelerated"):
-        post = Posterior.fit(selected, vent[1], power=power, continuation=geometry)
+        # Only in a worker process. Rebuild the entire proposal under the nested prior.
+        options = ((0., 1., 1.),) if panel in ABLATIONS else regional.ARCHIVES
+        with patch.object(regional, "ARCHIVES", options):
+            post = Posterior.fit(selected, vent[1], power=power, continuation=geometry)
         saved = packet.read(PACKET / "posterior.npz", meta).regional if args == ("all", 12) else None
-        values = predict(post, xy, saved)
-        scores = heldout(post, data, sites).assign(power=power) if panel == "drop_outer" else None
+        values = predict(post, xy, saved, panel in ABLATIONS)
+        scores = None
+        if selection == "drop_outer":
+            scores = heldout(post, data, sites).assign(power=power, panel=panel)
     receipt = post.detail["corrections"]
     if [r["seed"] for r in receipt] != [176989, 817849] or not all(r["power"] == power for r in receipt):
         raise ValueError("Check numerical settings")
+    mass = dict(independent=0., km3=0., km30=0., km300=0.)
+    for gid, (indices, *_) in post.geometry.items():
+        g = post.groups[gid]
+        mass[f"km{g.length:g}" if g.fraction else "independent"] += post.weights[indices].sum()
+    np.testing.assert_allclose(sum(mass.values()), 1., atol=1e-12, rtol=0.)
     info = dict(panel=panel, power=power, train=len(selected.xy), continuation=geometry.mode,
                 screen_mass=post.detail["screen_mass_retained"], ess1=receipt[0]["relative_ess"],
-                ess2=receipt[1]["relative_ess"], archive_max_cm=values.get("archive_error_cm", pd.Series()).max())
+                ess2=receipt[1]["relative_ess"], archive_max_cm=values.get("archive_error_cm", pd.Series()).max(),
+                proposed=post.detail["proposed"], **mass)
     return pd.concat([layout, values[METRICS]], axis=1).assign(panel=panel, power=power), info, scores
 
 
@@ -182,10 +207,30 @@ def summarize(grid_values):
                 checks.append(dict(**pooled, coarse_count=len(y), grid_change=coarse_delta,
                                    power_change=power_delta, passed=max(coarse_delta, power_delta) <= tolerance))
                 if panel != "all" and field.endswith("cm"):
-                    change = x/grid_values[("all", 13)].loc[use, field] - 1.
-                    responses.append(dict(**pooled, smallest_change=change.min(), largest_change=change.max(),
+                    reference = ABLATIONS.get(panel, "all")
+                    change = x/grid_values[(reference, 13)].loc[use, field] - 1.
+                    responses.append(dict(**pooled, reference=reference,
+                                          smallest_change=change.min(), largest_change=change.max(),
                                           count_20pct=int((change.abs() >= .2).sum())))
     return pd.DataFrame(rows), pd.DataFrame(checks), pd.DataFrame(responses)
+
+
+def gaps(grids):
+    rows = []
+    for alt, original in ABLATIONS.items():
+        for power in (12, 13):
+            x, y = grids[(original, power)], grids[(alt, power)]
+            pd.testing.assert_frame_equal(x[["km", "bearing"]], y[["km", "bearing"]])
+            use = samples(x, "core", False)
+            before = abs(x.bed_cm - x.field_cm)[use]
+            after = abs(y.bed_cm - y.field_cm)[use]
+            change = (y.reach28-x.reach28)[use]
+            rows.append(dict(reference=original, panel=alt, power=power, count=len(before),
+                             min_gap_cm=before.min(), max_gap_cm=before.max(),
+                             min_independent_cm=after.min(), max_independent_cm=after.max(),
+                             halved=int(((before > 0) & (after <= .5*before)).sum()),
+                             min_change_p28=change.min(), max_change_p28=change.max()))
+    return pd.DataFrame(rows)
 
 
 def calculate(jobs):
@@ -197,17 +242,22 @@ def calculate(jobs):
     values = pd.concat(grids.values(), ignore_index=True)
     diagnostics = pd.DataFrame([r[1] for r in results])
     comparisons = pd.concat([r[2] for r in results if r[2] is not None], ignore_index=True)
-    if (len(values) != 629*6 or len(comparisons) != 16 or set(comparisons.id) != OUTER
+    if (len(values) != 629*10 or len(comparisons) != 32 or set(comparisons.id) != OUTER
+            or comparisons.duplicated(["panel", "power", "id"]).any()
             or not np.isfinite(values[METRICS]).all().all()
-            or not np.isfinite(comparisons.log_score).all()
+            or not np.isfinite(comparisons.select_dtypes("number")).all().all()
             or not (values.reach31 <= values.reach28).all()):
         raise ArithmeticError("Incomplete forecast roster")
+    reference = comparisons[comparisons.panel == "drop_outer"].set_index(["power", "id"])
+    comparisons["score_change"] = comparisons.log_score - reference.loc[
+        pd.MultiIndex.from_frame(comparisons[["power", "id"]]), "log_score"].to_numpy()
+    comparisons["power_change"] = comparisons.groupby(["panel", "id"]).log_score.transform(np.ptp)
     ranges, checks, changes = summarize(grids)
     diagnostics["passed"] = (diagnostics[["ess1", "ess2"]].min(axis=1) > .05)
     diagnostics.loc[0, "passed"] &= diagnostics.loc[0, "archive_max_cm"] <= .01
     return dict(roster=sites[["EvidenceID", "row", "km", "bearing", "core", "expanded", "outer"]],
                 fits=diagnostics, nodes=values, ranges=ranges, precision=checks,
-                changes=changes, withheld=comparisons)
+                changes=changes, withheld=comparisons, gaps=gaps(grids))
 
 
 def main():
@@ -227,7 +277,8 @@ def main():
         else:
             pd.testing.assert_frame_equal(pd.read_csv(path), pd.read_csv(StringIO(content)), rtol=0., atol=2e-6)
     warnings = sum(sum(~tables[key].passed) for key in ("fits", "precision"))
-    print(f"Six fits, {len(tables['nodes'])} node forecasts, 16 held readings, {warnings} warnings")
+    warnings += (tables["withheld"].power_change > .01).sum()
+    print(f"Ten fits, {len(tables['nodes'])} node forecasts, 32 held predictions, {warnings} warnings")
 
 
 if __name__ == "__main__":

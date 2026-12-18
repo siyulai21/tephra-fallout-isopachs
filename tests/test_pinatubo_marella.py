@@ -42,8 +42,8 @@ def test_survival_includes_bed_scatter(monkeypatch):
 
 def test_removals_by_identity_and_reported_minima():
     data, _, sites = study.evidence()
-    for panel, remove in zip(study.PANELS, [set(), study.CORE, study.OUTER], strict=True):
-        selected = study.training(data, sites.iloc[::-1], panel)
+    for panel, remove in zip(study.PANELS, [set(), study.CORE, study.OUTER, set(), study.OUTER], strict=True):
+        selected = study.training(data, sites.iloc[::-1], study.ABLATIONS.get(panel, panel))
         assert len(selected.xy) == 235-len(remove)
         assert set(sites.EvidenceID[~sites.row.isin(selected.row_ids)]) == remove
     scores = study.heldout(ConstantFit(), data, sites).set_index("id")
