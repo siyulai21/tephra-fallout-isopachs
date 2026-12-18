@@ -1,11 +1,13 @@
 """Known integrals, feasible controls and adverse results for the Taal audit."""
 from math import e, inf, log
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
 from benchmarks.taal_laws import (
-    FACTOR, Profile, envelope, exponential_segment, interpolate, log_fits, relative, weibull, witness,
+    FACTOR, Profile, envelope, exponential_segment, interpolate, log_fits, relative,
+    select_solution, weibull, witness,
 )
 from benchmarks.taal_volume import HOME, check_or_write, readings, run, tolerance
 from benchmarks.taal_plot import figure
@@ -56,6 +58,35 @@ def test_gradient_and_grid_boundary():
     fit = weibull(x, t)
     assert fit.params[1] == pytest.approx(5.)
     assert relative(np.log(fit.params[1:]), x, t)[1][0] > 0.
+
+
+def test_failed_line_search_tie_and_materially_better_failed_search():
+    t, a = readings()
+    x = np.sqrt(a)
+    bounds = np.log([[1., 20.], [.2, 20.]])
+    p = np.log([1.732713557, .42237007296])
+    loss = relative(p, x, t)[0]
+    failed = SimpleNamespace(success=False, x=p)
+    near = SimpleNamespace(success=True, x=p+2.e-8)
+    assert 0 < relative(near.x, x, t)[0]-loss < 1.e-12
+    for trials in [[failed, near], [near, failed]]:
+        solved = select_solution(trials, x, t, bounds, .19)
+        assert max(abs(relative(solved, x, t)[1])) <= 1.e-9
+        np.testing.assert_allclose(solved, p, atol=1.e-8, rtol=0.)
+    worse = SimpleNamespace(success=True, x=p+.01)
+    for trials in [[failed], [failed, worse]]:
+        with pytest.raises(ArithmeticError, match="No converged"):
+            select_solution(trials, x, t, bounds, .19)
+    with pytest.raises(ArithmeticError, match="No converged"):
+        select_solution([worse], x, t, bounds, loss)
+
+
+def test_reject_stationarity_failure_at_wrong_bound():
+    t, a = readings()
+    bounds = np.log([[5., 20.], [.2, 20.]])
+    wrong = SimpleNamespace(success=True, x=bounds[:, 0])
+    with pytest.raises(ArithmeticError, match="stationarity"):
+        select_solution([wrong], np.sqrt(a), t, bounds, 7.)
 
 
 def test_order_and_bounds():

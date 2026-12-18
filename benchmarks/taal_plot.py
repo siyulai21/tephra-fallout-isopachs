@@ -21,11 +21,11 @@ def figure(directory):
            '<g font-family="DejaVu Sans, sans-serif">']
 
     def label(x, y, text, size=16, color=ink, weight=400, anchor="start"):
-        out.append(f'<text x="{x}" y="{y}" fill="{color}" font-weight="{weight}" '
+        out.append(f'<text x="{x:.3f}" y="{y}" fill="{color}" font-weight="{weight}" '
                    f'font-size="{size}" text-anchor="{anchor}">{escape(text)}</text>')
 
     def line(x, y, a, b, color=grid, width=1, dash="none"):
-        out.append(f'<line x1="{x}" y1="{y}" x2="{a}" y2="{b}" stroke="{color}" '
+        out.append(f'<line x1="{x:.3f}" y1="{y}" x2="{a:.3f}" y2="{b:.3f}" stroke="{color}" '
                    f'stroke-width="{width}" stroke-dasharray="{dash}"/>')
 
     label(34, 39, "TAAL   /   JANUARY 2020", 16, soft, 700)

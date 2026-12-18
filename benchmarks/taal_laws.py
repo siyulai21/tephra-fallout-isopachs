@@ -9,7 +9,7 @@ from math import exp, expm1, inf, log
 import numpy as np
 from scipy.integrate import quad
 from scipy.ndimage import minimum_filter
-from scipy.optimize import brentq, minimize
+from scipy.optimize import brentq, least_squares, minimize
 
 FACTOR = 1.e-5
 
@@ -151,6 +151,50 @@ def relative(params, x, t):
     return residual @ residual, grad, log(amp)-peak
 
 
+def select_solution(trials, x, t, bounds, grid_minimum):
+    """Resolve roundoff ties using convergence and first-order conditions."""
+    # A failed line search can land a few ulps below a converged solution.
+    # Recompute at the returned points, retaining failed fits as competitors.
+    low, high = bounds.T
+    best = grid_minimum
+    eligible = []
+    for trial in trials:
+        p = trial.x
+        if not (np.all(p >= low) and np.all(p <= high)):
+            raise ArithmeticError("Invalid Weibull parameters")
+        loss, gradient, _ = relative(p, x, t)
+        if not np.isfinite(loss):
+            raise ArithmeticError("Nonfinite Weibull error")
+        best = min(best, loss)
+        residual = np.max(abs(p-np.clip(p-gradient, low, high)))
+        if trial.success and np.isfinite(residual):
+            eligible.append((loss, residual, p))
+    tied = [item for item in eligible if item[0] <= best+1.e-12]
+    if not tied:
+        raise ArithmeticError("No converged Weibull fit matches the best loss")
+    p = min(tied, key=lambda item: item[1])[2].copy()
+    # Function differences hit machine precision before the free derivatives
+    # vanish. Solve the free score equations and recheck all bounds and signs.
+    free = (p > low) & (p < high)
+
+    def score(z):
+        candidate = p.copy()
+        candidate[free] = z
+        return relative(candidate, x, t)[1][free]
+
+    if free.any():
+        refined = least_squares(score, p[free], bounds=(low[free], high[free]),
+                                gtol=1.e-13, xtol=1.e-13, ftol=1.e-13)
+        if not refined.success:
+            raise ArithmeticError("Unresolved Weibull score")
+        p[free] = refined.x
+    loss, gradient, _ = relative(p, x, t)
+    residual = np.max(abs(p-np.clip(p-gradient, low, high)))
+    if not (residual <= 1.e-9 and loss <= best+1.e-12):
+        raise ArithmeticError("Weibull stationarity or loss check failed")
+    return p
+
+
 def weibull(x, t, lower=5., resolution=32):
     """Scan the box including its edges, then refine distinct grid basins."""
     bounds = np.log([[lower, 20.], [.2, 20.]])
@@ -169,11 +213,9 @@ def weibull(x, t, lower=5., resolution=32):
     trials = [minimize(lambda p: relative(p, x, t)[:2], seed, jac=True, bounds=bounds,
                        method="L-BFGS-B", options=dict(gtol=1.e-11, ftol=1.e-15, maxls=50))
               for seed in guesses]
-    best = min(trials, key=lambda fit: fit.fun)
-    if not best.success:
-        raise ArithmeticError(best.message)
-    _, _, logtheta = relative(best.x, x, t)
-    scale, n = np.exp(best.x)
+    solution = select_solution(trials, x, t, bounds, loss.min())
+    _, _, logtheta = relative(solution, x, t)
+    scale, n = np.exp(solution)
     return Profile("weibull", (exp(logtheta), scale, n))
 
 
