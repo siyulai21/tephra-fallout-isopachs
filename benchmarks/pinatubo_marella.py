@@ -1,0 +1,234 @@
+"""Check the Marella section against the Pinatubo field without assigning a station.
+
+See comparisons/phase-fields/pinatubo/marella/PLAN.md. This module writes only
+development diagnostics and does not add the additional section to any fit.
+"""
+
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
+from hashlib import sha256
+from io import StringIO
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.special import ndtr
+
+from benchmarks.pinatubo import GEOD, ROOT
+from src.Laea import make_laea_transform
+from src.empirical_isopach.core.audit import audited_data
+from src.empirical_isopach.core.earth import EarthDomain
+from src.empirical_isopach.core.numerics import using_numerics
+from src.empirical_isopach.models.wrapped_angular import packet
+from src.empirical_isopach.models.wrapped_angular.field import RegionalField
+from src.empirical_isopach.models.wrapped_angular.geometry import DEFAULT_CONTINUATION, Continuation
+from src.empirical_isopach.models.wrapped_angular.regional import Posterior
+
+SLUG = "pinatubo-1991-layer-c"
+OUT = ROOT / "comparisons/phase-fields/pinatubo/marella"
+PACKET = ROOT / "eruptions" / SLUG / "results/wrapped-angular-covariance"
+LEDGER = ROOT / "data/audits/Pinatubo-1991/reaudit/localities.csv"
+FITTING = ROOT / "data/inputs" / f"{SLUG}-field-review-fitting.csv"
+REPORTED = FITTING.with_name(f"{SLUG}-field-review-reported.csv")
+INPUTS = {
+    LEDGER: "3c4e2992297c6fa95f029e18f1b127313bea26f8f1e1067791548927e59bcab0",
+    FITTING: "f2726bad82f67bfc76cb74c83e6fa2499b36d9a25cfcc04e7cb9626a1d292aed",
+    REPORTED: "2f895e0a143a0097a651cd25458059eff7c1b4e939ac70193b2b64a53ef4e8e8",
+    PACKET / "posterior.npz": "2a361ff85d91ed1cff9d71a8a8ce16249914347a1a75902741b08018c84de022",
+    PACKET / "report.json": "19b5708a6b56cb5009e14ddc8db18c688673f38d0bb004fc3ecc752b7833a27f",
+}
+WINDOWS = {"core": (1., 22.5), "expanded": (2., 30.), "outer": (4., 45.)}
+CORE = {"K-27", "P7-091"}
+OUTER = CORE | {"K-28", *(f"P7-{i:03d}" for i in range(93, 98))}
+PANELS = ("all", "drop_core", "drop_outer")
+METRICS = ["field_cm", "bed_cm", "reach28", "reach31"]
+
+
+def inside(km, bearing, window):
+    radial, angular = WINDOWS[window]
+    return (abs(km-12.) <= radial) & (abs(bearing-225.) <= angular)
+
+
+def membership(rows, vent):
+    lon, lat = (np.full(len(rows), c) for c in vent)
+    az, _, m = GEOD.inv(lon, lat, rows.Lon.to_numpy(), rows.Lat.to_numpy())
+    sites = rows.assign(km=m/1000., bearing=az % 360.)
+    for key in WINDOWS:
+        sites[key] = inside(sites.km, sites.bearing, key)
+    return sites
+
+
+def evidence():
+    for path, digest in INPUTS.items():
+        if sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Check source edition at {path}")
+    data, meta = audited_data(FITTING)
+    report = json.loads((PACKET / "report.json").read_text())
+    np.testing.assert_array_equal(data.row_ids, report["fit"]["training_rows"])
+    ledger = pd.read_csv(LEDGER)
+    raw = pd.read_csv(REPORTED)
+    pd.testing.assert_frame_equal(ledger[raw.columns], raw)
+    np.testing.assert_array_equal(pd.read_csv(FITTING).EvidenceID, raw.EvidenceID)
+    if len(raw) != 235 or not raw.EvidenceID.is_unique or data.log_sd.any():
+        raise ValueError("Pinatubo roster or log errors changed")
+    table = membership(raw.assign(row=raw.index+2), meta["vent_lonlat"])
+    if set(table.EvidenceID[table.core]) != CORE or set(table.EvidenceID[table.outer]) != OUTER:
+        raise ValueError("Revisit withholding design")
+    return data, meta, table
+
+
+def training(data, table, panel):
+    omitted = {"all": [], "drop_core": table.row[table.core], "drop_outer": table.row[table.outer]}[panel]
+    return data.subset(~np.isin(data.row_ids, omitted))
+
+
+def grid(vent):
+    r, a = np.meshgrid(np.arange(8., 16.01, .5), np.arange(180., 270.01, 2.5), indexing="ij")
+    r, a = r.ravel(), a.ravel()
+    lon, lat, _ = GEOD.fwd(np.full(len(r), vent[0]), np.full(len(r), vent[1]), a, r*1000.)
+    forward = make_laea_transform(*vent)[0]
+    return pd.DataFrame(dict(km=r, bearing=a)), np.column_stack(forward.transform(lon, lat))
+
+
+def samples(frame, window, coarse):
+    use = inside(frame.km, frame.bearing, window)
+    if coarse:
+        # Align to 225 degrees and include both endpoints of the narrow window.
+        boundary = WINDOWS[window][1]
+        use &= (frame.km % 1 == 0) & ((frame.bearing % 5 == 0) | (abs(frame.bearing-225.) == boundary))
+    return use
+
+
+def predict(post, xy, archived=None):
+    """Marginal predictions for a primary field and a new reading with local scatter."""
+    field = RegionalField.from_fit(post)
+    chunks = []
+    for i in range(0, len(xy), 64):
+        positions = xy[i:i+64]
+        regional = np.exp(field.distribution(positions).quantile(.5))
+        bed = post.distribution(positions, True)
+        sd = np.sqrt(bed.variances)
+        results = dict(field_cm=regional, bed_cm=np.exp(bed.quantile(.5)))
+        for depth in (28, 31):
+            results[f"reach{depth}"] = bed.weights @ ndtr((bed.means-np.log(depth))/sd)
+        if archived is not None:
+            saved = np.exp(archived.distribution(positions).quantile(.5))
+            results["archive_error_cm"] = abs(saved-regional)
+        chunks.append(pd.DataFrame(results))
+    return pd.concat(chunks, ignore_index=True)
+
+
+def heldout(post, data, sites):
+    """Keep minima on the event scale, distinct from measured-bed log densities."""
+    target = data.subset(np.isin(data.row_ids, sites.row[sites.outer])).reported_bounds()
+    rows = sites.set_index("row").loc[target.row_ids]
+    np.testing.assert_array_equal(rows.Kind == "lower_limit", target.lower_censored)
+    obs = post.distribution(target.xy, True, target.log_sd)
+    lo, centre, hi = np.exp(obs.quantiles([.05, .50, .95]))
+    return pd.DataFrame(dict(id=rows.EvidenceID, kind=rows.Kind, value_cm=np.exp(target.log_value),
+                             low_cm=lo, bed_cm=centre, high_cm=hi, log_score=obs.score(target),
+                             scale=np.where(target.lower_censored, "log survival", "log density")))
+
+
+def one_fit(args):
+    panel, power = args
+    data, meta, sites = evidence()
+    vent = meta["vent_lonlat"]
+    selected = training(data, sites, panel)
+    # Perturb every removed response without touching positions or the selected sites.
+    omit = ~np.isin(data.row_ids, selected.row_ids)
+    changed = replace(data, log_value=data.log_value + 2.*omit)
+    changed_sites = membership(sites.assign(Thickness=999., Limit_cm=999.), vent)
+    replay = training(changed, changed_sites, panel)
+    for key in vars(selected):
+        np.testing.assert_array_equal(getattr(selected, key), getattr(replay, key))
+    layout, xy = grid(vent)
+    axis = EarthDomain.wgs84(vent[1]).axis_scale
+    geometry = Continuation.from_training(DEFAULT_CONTINUATION, selected.xy, axis, selected.xy)
+    with using_numerics("accelerated"):
+        post = Posterior.fit(selected, vent[1], power=power, continuation=geometry)
+        saved = packet.read(PACKET / "posterior.npz", meta).regional if args == ("all", 12) else None
+        values = predict(post, xy, saved)
+        scores = heldout(post, data, sites).assign(power=power) if panel == "drop_outer" else None
+    receipt = post.detail["corrections"]
+    if [r["seed"] for r in receipt] != [176989, 817849] or not all(r["power"] == power for r in receipt):
+        raise ValueError("Check numerical settings")
+    info = dict(panel=panel, power=power, train=len(selected.xy), continuation=geometry.mode,
+                screen_mass=post.detail["screen_mass_retained"], ess1=receipt[0]["relative_ess"],
+                ess2=receipt[1]["relative_ess"], archive_max_cm=values.get("archive_error_cm", pd.Series()).max())
+    return pd.concat([layout, values[METRICS]], axis=1).assign(panel=panel, power=power), info, scores
+
+
+def summarize(grid_values):
+    rows, checks, responses = [], [], []
+    for panel in PANELS:
+        fine = grid_values[(panel, 13)]
+        repeat = grid_values[(panel, 12)]
+        for window in WINDOWS:
+            use = samples(fine, window, False)
+            coarse = samples(fine, window, True)
+            if not (coarse <= use).all() or not use.any():
+                raise ValueError("Non-nested grid")
+            for field in METRICS:
+                x = fine.loc[use, field]
+                y = fine.loc[coarse, field]
+                coarse_delta = max(abs(x.min()-y.min()), abs(x.max()-y.max()))
+                power_delta = abs(x-repeat.loc[use, field]).max()
+                tolerance = .5 if field.endswith("cm") else .02
+                pooled = dict(panel=panel, window=window, field=field)
+                rows.append(dict(**pooled, count=len(x), low=x.min(), high=x.max()))
+                checks.append(dict(**pooled, coarse_count=len(y), grid_change=coarse_delta,
+                                   power_change=power_delta, passed=max(coarse_delta, power_delta) <= tolerance))
+                if panel != "all" and field.endswith("cm"):
+                    change = x/grid_values[("all", 13)].loc[use, field] - 1.
+                    responses.append(dict(**pooled, smallest_change=change.min(), largest_change=change.max(),
+                                          count_20pct=int((change.abs() >= .2).sum())))
+    return pd.DataFrame(rows), pd.DataFrame(checks), pd.DataFrame(responses)
+
+
+def calculate(jobs):
+    _, _, sites = evidence()
+    tasks = [(panel, power) for power in (12, 13) for panel in PANELS]
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        results = list(pool.map(one_fit, tasks))
+    grids = dict(zip(tasks, (r[0] for r in results), strict=True))
+    values = pd.concat(grids.values(), ignore_index=True)
+    diagnostics = pd.DataFrame([r[1] for r in results])
+    comparisons = pd.concat([r[2] for r in results if r[2] is not None], ignore_index=True)
+    if (len(values) != 629*6 or len(comparisons) != 16 or set(comparisons.id) != OUTER
+            or not np.isfinite(values[METRICS]).all().all()
+            or not np.isfinite(comparisons.log_score).all()
+            or not (values.reach31 <= values.reach28).all()):
+        raise ArithmeticError("Incomplete forecast roster")
+    ranges, checks, changes = summarize(grids)
+    diagnostics["passed"] = (diagnostics[["ess1", "ess2"]].min(axis=1) > .05)
+    diagnostics.loc[0, "passed"] &= diagnostics.loc[0, "archive_max_cm"] <= .01
+    return dict(roster=sites[["EvidenceID", "row", "km", "bearing", "core", "expanded", "outer"]],
+                fits=diagnostics, nodes=values, ranges=ranges, precision=checks,
+                changes=changes, withheld=comparisons)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument("--verify", action="store_true")
+    parser.add_argument("--jobs", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--output", type=Path, default=OUT)
+    args = parser.parse_args()
+    tables = calculate(args.jobs)
+    for name, frame in tables.items():
+        path = args.output / (name+".csv")
+        content = frame.to_csv(index=False, float_format="%.8f", lineterminator="\n")
+        if args.write:
+            path.write_text(content, encoding="utf-8")
+        else:
+            pd.testing.assert_frame_equal(pd.read_csv(path), pd.read_csv(StringIO(content)), rtol=0., atol=2e-6)
+    warnings = sum(sum(~tables[key].passed) for key in ("fits", "precision"))
+    print(f"Six fits, {len(tables['nodes'])} node forecasts, 16 held readings, {warnings} warnings")
+
+
+if __name__ == "__main__":
+    main()
