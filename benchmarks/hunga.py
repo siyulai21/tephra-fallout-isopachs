@@ -154,6 +154,8 @@ def build(rows):
         fitting = fitting_bytes(path)
     inventory = json_bytes(dict(schema="tephra-archive-evidence-v1", sites=archive, scenarios=[]))
     audit = dict(cases=dict(principal=dict(definition=DEFINITION, sha256=sha256(reported).hexdigest())),
+                 principal_limits=[dict(evidence_id="HT76", interpreted_upper_cm=1.5,
+                                        interpretation=REVISIONS[44][1])],
                  fitting_sha256=sha256(fitting).hexdigest(), rows_reviewed=len(ledger),
                  rows_fitted=len(obs), vent_lonlat=VENT, reported_events=Counter(o["Kind"] for o in obs),
                  supplement_sha256=DOCUMENT, land_sha256=sha256(csv_bytes(FIELDS, rows)).hexdigest(),

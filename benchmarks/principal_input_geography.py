@@ -16,6 +16,7 @@ from src.empirical_isopach.visualization.deposit_maps import regular_axes
 from src.empirical_isopach.visualization.shorelines import ASSETS as SHORELINE_ASSETS
 from src.empirical_isopach.visualization.shorelines import TIERS, index, island_provenance, local_mask
 from src.empirical_isopach.visualization.shorelines import water_provenance
+from benchmarks import hunga_geography
 
 ROOT = Path(__file__).resolve().parents[1]
 PLACES = ROOT / "src/empirical_isopach/assets/ne_10m_places.csv.gz"
@@ -46,6 +47,8 @@ def shoreline_provenance():
         sources["la_palma"] = island_provenance()
     if ATLAS_CASE.get() == "calbuco-2015":
         sources["calbuco"] = water_provenance()
+    if ATLAS_CASE.get() == "hunga-2022":
+        sources["tonga"] = hunga_geography.provenance()
     return sources
 
 
@@ -58,7 +61,13 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
     tier = shoreline_tier(bounds, resolution)
     mask = local_mask(x, y, vent, tier, la_palma=ATLAS_CASE.get() == LA_PALMA,
                       calbuco=ATLAS_CASE.get() == "calbuco-2015")
-    rgb = terrain_rgb(lon, lat, mask, x, y)
+    if ATLAS_CASE.get() == "hunga-2022":
+        from src.empirical_isopach.visualization.relief import elevation, shade
+        z = elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
+        hunga_geography.apply(lon, lat, mask, z)
+        rgb = shade(z, mask, x, y)
+    else:
+        rgb = terrain_rgb(lon, lat, mask, x, y)
     dx, dy = (x[1] - x[0]) / 2, (y[1] - y[0]) / 2
     ax.imshow(rgb, extent=(x[0]-dx, x[-1]+dx, y[0]-dy, y[-1]+dy),
               origin="lower", interpolation="nearest", zorder=0)
