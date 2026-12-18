@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from scipy.integrate import quad
 
-from benchmarks.wrapped_angular.survey_extent import assess, radial_integral, Footprint
+from benchmarks.wrapped_angular.survey_extent import assess, radial_integral, Footprint, thin_regions
 from src.empirical_isopach.visualization.deposit_field import PolarField
 
 
@@ -54,3 +54,45 @@ def test_collinear_and_vent_stations():
     assert Footprint.from_sites(xy).area == 0.
     with pytest.raises(ValueError, match="outside"):
         assess(constant_disk(), xy * 2., np.ones(3, bool))
+
+
+@pytest.mark.parametrize("log10_cm", [-1., 0., .01])
+def test_thin_partition_excludes_plateaus_at_threshold(log10_cm):
+    field = constant_disk()
+    field.log10_cm[:] = log10_cm
+    sites = np.array([[-1., 4.], [1., 4.], [1., 8.], [-1., 8.]])
+    stats = assess(field, sites, np.ones(4, bool))
+    got = thin_regions(field, sites, stats)
+    rate = 1.e-5 * 10**log10_cm if log10_cm < 0 else 0.
+    assert got["thin_inside_hull_km3"] == pytest.approx(8 * rate)
+    assert got["thin_between_km3"] == pytest.approx((65 * np.pi - 8) * rate)
+    assert got["thin_beyond_farthest_km3"] == pytest.approx(35 * np.pi * rate)
+    assert got["area_ge_1cm_km2"] == pytest.approx(100 * np.pi if log10_cm >= 0 else 0.)
+
+
+def test_thin_rings_split_at_farthest_site_and_both_radial_crossings():
+    r = np.arange(4.)
+    field = PolarField(r, np.tile([1., -1., 1., -1.], (8, 1)).T, 1.)
+    sites = np.array([[0., 1.2]])
+    stats = assess(field, sites, np.array([True]))
+    got = thin_regions(field, sites, stats)
+
+    def volume(a, b):
+        return 2.e-5 * np.pi * quad(lambda x: x * 10**np.interp(x, r, field.log10_cm[:, 0]),
+                                   a, b, points=[1.])[0]
+
+    assert got["area_ge_1cm_km2"] == pytest.approx(np.pi * (.5**2 + 2.5**2 - 1.5**2))
+    assert got["thin_inside_hull_km3"] == 0.
+    assert got["thin_between_km3"] == pytest.approx(volume(.5, 1.2), rel=1.e-11)
+    assert got["thin_beyond_farthest_km3"] == pytest.approx(volume(1.2, 1.5) + volume(2.5, 3.), rel=1.e-11)
+
+
+def test_thin_sector_includes_periodic_seam():
+    # A triangular wave in log thickness. Half the disk is thin, including half of
+    # the last sector. The average thickness in that half is 0.9 / log(10) cm.
+    field = PolarField(np.array([0., 1.]), np.array([[-1., 1.], [-1., 1.]]), 1.)
+    sites = np.array([[0., .5]])
+    got = thin_regions(field, sites, assess(field, sites, np.array([True])))
+    assert got["area_ge_1cm_km2"] == pytest.approx(np.pi / 2)
+    assert got["thin_km3"] == pytest.approx(1.e-5 * .5 * np.pi * .9 / np.log(10.), rel=1.e-9)
+    assert got["thin_beyond_farthest_fraction"] == pytest.approx(.75 * .9 / 9.9)
