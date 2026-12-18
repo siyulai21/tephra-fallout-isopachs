@@ -38,6 +38,8 @@ Number proximity is unsafe. On p. 265, Table 6 note 2 of the 1989 paper groups 1
 
 ## Two measured sections worth following
 
+**Follow-up, 17 December 2026 UTC.** The [measured columns and contact comparison](../trenches/README.md) resolve the individual Gully readings and test both survey ties. The initial leads below describe the evidence available before that comparison.
+
 These leads came from separate literature searches. They are outside the five-group test. Both descriptions place the work around 640 m elevation on the northwest slope. A shared height or village does not prove that two walls coincide.
 
 * **Museum Gully, line 1, 10 m station.** [Abrams and Sigurdsson (2007)](https://doi.org/10.1016/j.jvolgeores.2006.11.008), pp. 352–354 and [356–357, Fig. 5](https://people.uncw.edu/abramsl/Abrams-Sigurdsson-volgeo-07.pdf#page=5), describe trench contacts below the road at 1.82 m (surge over fall) and 2.26 m (fall over pre-eruption clay). The difference is **0.44 m of section assigned to F1 through F4**. These are described outcrop depths, distinct from the radar time conversions and the separate 18–20 m view in Fig. 2. Retain the vertical interval, including possible earlier ash. Its thickness normal to bedding, full April content and later ash preservation remain unresolved.

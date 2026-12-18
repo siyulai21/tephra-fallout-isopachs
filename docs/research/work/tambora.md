@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-14 UTC at `0410624460a645d9ec723548c8d86e5e3dfd5b5b`.
 
-> The five land groups cannot share a distance origin under ordinary rounding. Seek a station register for TB-080 and TB141/142. Compare two separate northwest trench records before using either to constrain April fallout.
+> The Gully supports 39 cm of April components. Keep the two walls separate. Seek original survey control, the station register or a primary historical depth account.
 
 ## Evidence
 
@@ -16,11 +16,11 @@ The same [station audit](../../../data/audits/tambora-1815/marine/EVIDENCE.md#ta
 
 On 17 December 2026 UTC the [five-group audit](../../../data/audits/tambora-1815/land/README.md) at `3394afdd9f14391a1218ef4d323dbb68e6ddbf32` found **no additional complete land total**. With WGS84 and ordinary rounding the best possible worst distance discrepancy is 2.635–2.647 km, even with the origin anywhere. Only omitting TB-080 permits the remaining four to agree. Both satellite editions show water across the TB141/142 rounding square and some land at TB-108. [Modern geography](../../../data/audits/tambora-1815/land/GEOGRAPHY.md) cannot reconstruct earlier shores. This result leaves the supplied survey, the historical accounts and their sensitivity studies unchanged.
 
+On 17 December 2026 UTC the [northwest sections](../../../data/audits/tambora-1815/trenches/README.md) at `c6e81fe87016e87e52d440cde8ae6a0190914832` yielded seven readings. Museum Gully has 5, 16, 3 and 20 cm. The basal 5 cm may predate April. T7S1 has 2, 16 and 6 cm. Opposite ash discrepancies cancel. A later grid suggests an offset relative to an unidentified origin. The pit pair contradicts the reported displacement even with rounding. Never impute the top pumice by subtraction. In the [model comparison](../../../data/audits/tambora-1815/trenches/CHECKS.md), point minima lowered the vent while event-only conditioning raised it in all twelve central cases. No release change.
+
 ## Next test
 
-Which contacts and sites, if any, are shared by Museum Gully line 1 and T7S1 at Situs Tambora?
-
-The [two trench records](../../../data/audits/tambora-1815/land/README.md#two-measured-sections-worth-following) give a 44 cm vertical interval attributed to F1–F4 and 24 cm of named beds. Seek survey ties, profiles and correlation of basal ash and upper pumice beneath the first current. Keep timing, reworking and missing phases open. A common elevation proves little.
+Can the earliest depth at Bima or Moressa be attributed to a specific place and interval? Reopen the [trench comparison](../../../data/audits/tambora-1815/trenches/EVIDENCE.md) with a surveyed grid or original Geria 2009 wall log, a marker of the basal ash, or evidence of later fallout such as F-6 above S-1. Keep Doro Bente B28U18 separate.
 
 Reopen the four unresolved groups with new evidence such as the NGS 3390-86 field register, an accession list, the 1992 dispersal chapter or original coordinates and distance conventions. Check distinct points against named historic localities. Without new field material, trace Moressa and Bima in the April–May 1815 *Java Government Gazette* nos. 166 and 169 against the related ship narrative.
 
@@ -29,6 +29,8 @@ Reopen the four unresolved groups with new evidence such as the NGS 3390-86 fiel
 Require a site-specific total or a justified bound based on local primary fall. Never add a phase twice. Revisit the marine assignment with a new deployment or sample ledger, the 12 November 1984 ship track, a core log or bed-specific evidence of origin and retention. The [design](../../../data/audits/tambora-1815/marine/PLAN.md) and [depth extension](../../../data/audits/tambora-1815/marine/DEPTH.md) are complete.
 
 ## Recovery
+
+The Tambora replay also checks [seven beds and 22 development fits](../../../data/audits/tambora-1815/trenches/CHECKS.md#replay). Use the two optional posterior commands there to reproduce the probability bounds and event medians.
 
 Run `python -m benchmarks.verify_sources --case tambora` for the [marine](../../../benchmarks/tambora_marine.py) and [land](../../../benchmarks/tambora_land.py) replays with the existing evidence and sensitivity checks. The [marine](../../../data/audits/tambora-1815/marine/REVIEW.md) and [land](../../../data/audits/tambora-1815/land/REVIEW.md) records identify the sources for independent checks.
 

@@ -18,6 +18,8 @@ Lines 28–29 remain excluded pseudo-observations. The audit retains the vent an
 
 ## What the five land groups can establish
 
+Two [northwest sections](trenches/README.md) now supply seven local bed readings. The Museum Gully log supports 39 cm for F-2 through F-4 and another 5 cm of potentially older ash. The three entries at T7S1 total 24 cm. Neither supplies a complete April thickness or a surveyed tie to the historical foot proxy. [Conditional fits](trenches/CHECKS.md) show why the treatment of a partial depth matters at the vent.
+
 The [land investigation](land/README.md) distinguishes a 20 cm component at Sarokaja, a paired F4 and F5 entry, three unassigned intervals and two further trench leads. The [distance test](land/DISTANCES.md) rules out a common origin for all five under ordinary rounding. Two [modern shoreline comparisons](land/GEOGRAPHY.md) give opposite warnings about accepting or dismissing a coastal position. These groups remain outside the survey.
 
 ## What Tyro recovered in 1984–85
