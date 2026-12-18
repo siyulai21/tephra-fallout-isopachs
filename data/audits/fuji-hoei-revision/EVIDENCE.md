@@ -1,6 +1,6 @@
 # Re-examining the evidence for Fuji's Hōei opening fallout
 
-The 1707 eruption produced a sequence of deposits. **Ho-Ia**, later called **A**, is the opening white pumice fall. Reconstructing that phase requires separating observations of the same exposure, checking units of measurement and testing whether the lowest preserved layer actually represents the first fallout. The [earlier signed case](../fuji-1707/README.md) remains available unchanged while these questions are reviewed.
+The 1707 eruption produced a sequence of deposits. **Ho-Ia**, later called **A**, is the opening white pumice fall. Reconstructing that phase requires separating observations of the same exposure, checking units of measurement and testing whether the lowest preserved layer actually represents the first fallout. These comparisons use the [earlier 4 cm edition](../fuji-1707/README.md). The [current reconstruction](../fuji-1707/speedway/README.md) adopts the tabulated 3.5 cm at Speedway and retains the original vent and site membership.
 
 [New source readings](../../sources/fuji-hoei-revision/README.md) · [Existing station matrix](../fuji-1707/layer-table.csv) · [Original source files](../../sources/fuji-1707/README.md)
 

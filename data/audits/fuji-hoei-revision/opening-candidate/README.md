@@ -1,6 +1,6 @@
 # A source candidate for Fuji’s 1707 opening white pumice fall
 
-**98 measured stations**, from 2.42 to 125.96 km from the interpreted opening point. These constrain preserved **Ho-Ia**, later termed **A**, at outcrops. The active [69-site release](../../fuji-1707/README.md) remains in place. The [paired study](../opening-study/README.md) retained the 93-site core as a development reconstruction because the volume depends strongly on the assumed vent.
+**98 measured stations**, from 2.42 to 125.96 km from the interpreted opening point. These constrain preserved **Ho-Ia**, later termed **A**, at outcrops. This candidate was compared with the [original 69-site release](../../fuji-1707/README.md). The [later 69-site edition](../../fuji-1707/speedway/README.md) adopts the Speedway correction alone. The [paired study](../opening-study/README.md) retained the 93-site core as a development reconstruction because the volume depends strongly on the assumed vent.
 
 [Ledger](localities.csv) · [Changes](changes.csv) · [Reported table](../../../inputs/fuji-1707-ho-ia-revision-reported.csv) · [Fitting table](../../../inputs/fuji-1707-ho-ia-revision-fitting.csv) · [Unfitted sites](archive-sites.json) · [Checksums](receipt.json)
 

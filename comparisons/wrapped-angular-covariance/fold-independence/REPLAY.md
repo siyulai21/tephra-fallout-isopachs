@@ -4,6 +4,8 @@
 
 All commands assume the root of the study checkout and the same input edition. No original field data need to be downloaded. Record the full Git revision. The [first plan](https://github.com/siyulai21/tephra-fallout-isopachs/commit/44eba16a042de78f2c9918e0b94dc0ae0d5e2c35) preceded the [direct scripts](https://github.com/siyulai21/tephra-fallout-isopachs/commit/d67ce8850e35fcda19e6349fea3a5d5ebfc80b60). The [collective design](https://github.com/siyulai21/tephra-fallout-isopachs/commit/b48dce9dcc4922a84c77d00cc72bd7b9f7ea3178) came during that experiment. The [portable comparison](https://github.com/siyulai21/tephra-fallout-isopachs/commit/2009b72d15dae878b191cbd0c98dcda41e62f288) followed the first census and preceded repetition of the perturbations on the second installation. These tests diagnose a known rule in a historical catalogue.
 
+For the two checks below use [03ab85fc](https://github.com/siyulai21/tephra-fallout-isopachs/tree/03ab85fc0ffcedf40027d333d0c6ead04f1fcde5). Both replay there with the original registry and all 31 sets of partitions. The later [Speedway correction](../../../data/audits/fuji-1707/speedway/README.md) changes the registry and Fuji partition digest even though the membership is identical. The `--tambora` example still runs on its own.
+
 ## Read the saved evidence
 
 ~~~bash
