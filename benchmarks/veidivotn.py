@@ -25,7 +25,7 @@ FITTING = BASE.with_name(BASE.name + "-fitting.csv")
 DOCUMENT = "7265051914286900fdacdaabd994068ba31662df7fe0c94b4793d6c89d4a35be"
 FIELDS = ("section", "latitude", "longitude", "distance_km", "thickness_cm", "comment")
 GEOD = Geod(ellps="WGS84")
-VENT = (-18.81, 64.11)
+VENT = (-18.811, 64.118)  # Fig. 1 caption, point used by the field authors
 DEFINITION = ("Veiðivötn 1477 CE, preserved basaltic primary fallout across units, "
               "Payet–Clerc et al. (2026), Table S.1 with Askja, southern soils and "
               "Daðastaðaleiti. Exclude reworked ash, the silicic "
@@ -74,10 +74,14 @@ def source_check(rows):
                       or int(r["section"]) >= 32])
     sphere = solve(geod=Geod(a=6371000, f=0))
     residual = np.abs(errors(p))
-    if (tuple(p.round(2)) != VENT or np.median(residual) > 1
+    if (offset(VENT) > 1 or np.median(residual) > 1
             or residual.max() > 3 or offset(proximal) > 2):
         raise ValueError("Recheck distance assumptions and effective vent")
-    return dict(inversion_lonlat=p.round(5).tolist(), median_abs_km=round(float(np.median(residual)), 3),
+    direct = np.abs(errors(VENT))
+    return dict(caption_offset_km=round(offset(VENT), 3),
+                caption_median_abs_km=round(float(np.median(direct)), 3),
+                caption_max_abs_km=round(float(direct.max()), 3),
+                inversion_lonlat=p.round(5).tolist(), median_abs_km=round(float(np.median(residual)), 3),
                 max_abs_km=round(float(residual.max()), 3), sphere_shift_km=round(offset(sphere), 3),
                 proximal_shift_km=round(offset(proximal), 3),
                 max_leave_one_out_km=round(max(offset(solve(np.arange(len(rows)) != i))

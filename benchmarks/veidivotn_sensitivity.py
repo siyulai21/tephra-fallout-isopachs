@@ -20,7 +20,7 @@ from src.empirical_isopach.models.wrapped_angular.packet import effective_mode, 
 from src.empirical_isopach.models.wrapped_angular.report import digest, engine_sha256, numerical_checks
 
 ENGINE = "6aa38834e898f125e9d373b9a7b13b995472c4d0d5d2625573f7e304bc316abb"
-INPUT = "4786d10f347843064a4bdcff18e509f7515cf529ba544056ebda89ec2d6f52ab"
+INPUT = "d385f0fb8bc7ed3163a68bac332f1e6a782012cf04a9d26d7eb72a2e8b2ab450"
 PACKET = ROOT / "eruptions" / SLUG / "results/wrapped-angular-covariance"
 OMIT = {
     "omit-5": {"V1477-05"},

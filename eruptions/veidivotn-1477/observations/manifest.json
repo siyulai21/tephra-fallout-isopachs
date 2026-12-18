@@ -1,16 +1,16 @@
 {
   "input": "data/inputs/veidivotn-1477-payet-clerc-2026-fitting.csv",
-  "input_sha256": "4786d10f347843064a4bdcff18e509f7515cf529ba544056ebda89ec2d6f52ab",
+  "input_sha256": "d385f0fb8bc7ed3163a68bac332f1e6a782012cf04a9d26d7eb72a2e8b2ab450",
   "presentation": {
     "title": "Vei\u00f0iv\u00f6tn, 1477 CE",
     "age": "1477 CE",
     "target": "Basaltic primary fallout across units",
     "age_source": "https://doi.org/10.1007/s00445-026-01966-w"
   },
-  "projection": "+proj=laea +lat_0=64.11 +lon_0=-18.81 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "projection": "+proj=laea +lat_0=64.118 +lon_0=-18.811 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
   "vent_lonlat": [
-    -18.81,
-    64.11
+    -18.811,
+    64.118
   ],
   "reported_counts": {
     "Lower limit": 5,
@@ -21,10 +21,10 @@
   "n_rows": 43,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -42.30462231287867,
-    -73.52804138581915,
-    227.6562032000692,
-    277.37938605959505
+    -42.25620694902354,
+    -74.41972714183979,
+    227.7036556972924,
+    276.48968110691993
   ],
   "colour_limits_cm": [
     0.5,
@@ -56,10 +56,10 @@
     {
       "file": "detail-01.png",
       "bounds_km": [
-        -38.708136713129385,
-        -69.93155578606986,
-        209.0848847955754,
-        61.89538038720739
+        -38.65950961923367,
+        -70.8230298120499,
+        209.1328631787079,
+        61.006912364122
       ],
       "input_rows": [
         2,
@@ -91,10 +91,10 @@
     {
       "file": "detail-02.png",
       "bounds_km": [
-        47.42998425787815,
-        64.39211011682833,
-        220.09894936350014,
-        269.822132223026
+        47.476036523679305,
+        63.50397194757898,
+        220.14607360394655,
+        268.9320990135741
       ],
       "input_rows": [
         8,
@@ -120,15 +120,15 @@
     }
   ],
   "row_sources": "data/audits/veidivotn-1477/localities.csv",
-  "row_sources_sha256": "b9139dbb31c851fe0f4d966ea5591283d4f8784e9f144d4899c686c3e8c94601",
+  "row_sources_sha256": "2436aee3b5c6ab0b37acea6554b8443fe0aa5c32dbf6435a95041597ca83e318",
   "reported_input": "data/inputs/veidivotn-1477-payet-clerc-2026-reported.csv",
-  "reported_input_sha256": "a66701a93cc03553cca9c5cfa22d1437835266fe2460be3b5053c190e9b467f4",
+  "reported_input_sha256": "d48dc21d60cbc8e87f799bec48fed487e829582e53e2cfaf6425648f46e88180",
   "audit": "data/audits/veidivotn-1477/provenance.json",
-  "audit_sha256": "462625c87edbd80fb04688e61925b1d6f0bb0403656255e727eb5bfb812c29dd",
+  "audit_sha256": "f000388f3eb9ece77b904ebe5f532f586e340b1a9847855a6665db9df37d1c7f",
   "files_sha256": {
-    "overview.png": "5681a0b57b64dbd782078261cb27fa6e93eef3401318f1c7cd84fcb81bc36b7a",
-    "detail-01.png": "4cac5a767bf4a6b6a51d1dcbc848825c45e91bc296895d59dc5b25fb88fc1a57",
-    "detail-02.png": "928590b25840bee2b389afca7587cc5c0765c338f2979e321720eb19d34a3ce1",
+    "overview.png": "c00ea3d705a2518b1b92cefa847aaede06bc6371853e46ffcea065ebdfb7d4a2",
+    "detail-01.png": "c15535ee52e04f5ca4d730e11b9171442a383cc1f9f9127d8c4d175a3fbbb0a3",
+    "detail-02.png": "68b8cb41e120750eed82f0e1e8af4627f134456a4b60621547d145abd69e5e31",
     "sites.csv": "8c4533f97c29d4023804c053a54b5c143980d8e383c6ece3534f8493f1b284dc",
     "README.md": "4c6ae22fcb64a26782e16715be239b6db71a2986684cff42635e349eaf95df8d"
   }
