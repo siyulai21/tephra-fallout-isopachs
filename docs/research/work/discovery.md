@@ -2,11 +2,13 @@
 
 Reviewed 2026-12-14 UTC at `1f556dd8a558bb99d3c3dc19f8ed3ac86a24fc33`.
 
-> Novarupta has a provisional reconstruction across all three episodes. Check how the original study integrated the area beyond 1 cm or seek matched Cotopaxi field sections.
+> The Novarupta layer comparison points to missing coverage within the survey radius. Seek offshore sections and the original area records or check Cotopaxi for linked outcrops.
 
 ## Evidence
 
-**Novarupta, 18 December 2026 UTC, `a67cb299ca27cfd6d77d9fb4fd6d100d259a7ccf`.** The [1912 reconstruction](../../../eruptions/novarupta-1912/README.md) uses 72 of [104 ledger entries](../../../data/audits/novarupta-1912/localities.csv). We recovered the nine Figure 20 sections, additional USGS sections including Katmai village and Lethe Hills, a subset of Table 3a and soil, marine and historical observations. See the [design](../../../data/audits/novarupta-1912/DESIGN.md), [frozen roster](../../../data/audits/novarupta-1912/ROSTER.md) and [remaining primary archive leads](../../../data/audits/novarupta-1912/README.md#search-limits-and-verification). The complete register of 382 sections and the original printed Table 3a remain outstanding.
+**Novarupta, 18 December 2026 UTC, `a67cb299ca27cfd6d77d9fb4fd6d100d259a7ccf`.** The [1912 reconstruction](../../../eruptions/novarupta-1912/README.md) uses 72 of [104 ledger entries](../../../data/audits/novarupta-1912/localities.csv). We recovered the nine Figure 20 sections, additional USGS sections including Katmai village and Lethe Hills, a subset of Table 3a and soil, marine and historical observations. See the [design](../../../data/audits/novarupta-1912/DESIGN.md), [frozen roster](../../../data/audits/novarupta-1912/ROSTER.md) and [remaining primary archive leads](../../../data/audits/novarupta-1912/README.md#search-limits-and-verification). The complete register of 382 sections remains outstanding.
+
+**Printed survey and volume check, 18 December 2026 UTC, `428a2a12036cc5f214032843652b98a5210c56dc`.** All 30 [Table 3a entries](../../../data/audits/novarupta-1912/README.md#the-printed-stations) match the recovered scan. Check K-889 at S82 for a possible component depth and the base of S81 and S83. Figure 12 and pp. 670–672 also lead to C and D in section 14. Compare its contacts and location with the existing profiles before summing. [Table 7 and Appendix 1](../../../comparisons/novarupta-1912/READINGS.md) confirm the 7% entry. The cumulative 1 cm footprint on Figure 2 disagrees with the text. No new observation or field validation.
 
 **Hunga, 18 December 2026 UTC, `84116b58621a595342452865ac26597f299edbeb`.** The [15 January reconstruction](../../../eruptions/hunga-2022/README.md) uses 58 island positions and TM-6. The [field audit](../../../data/audits/hunga-2022/README.md) reconciles [71 land rows](../../../data/sources/hunga-2022/land.csv), [12 TAN2206 returns](../../../data/sources/hunga-2022/cores.csv) and [one western core](../../../data/audits/hunga-2022/localities.csv). The [21 fits](../../../data/audits/hunga-2022/sensitivity.csv) show that including Neiafu at 0.01 cm reverses the effect of using nine earlier marine cap estimates. The [comparison](../../../data/audits/hunga-2022/RESULTS.md) retains both readings. Other survey leads remain open.
 
@@ -31,7 +33,7 @@ West Java now has a [separate Salak investigation](salak.md) and [map ledger](..
 
 ## Next test
 
-Audit the [thin distal volume](../../../data/audits/novarupta-1912/RESULTS.md#how-much-fallout-is-thinner-than-1-cm) in Fierstein and Nathenson's original integrations. Separate thickness below a level from volume outside its contour. Resolve Table 7, account for mixing between episodes and use the regional evidence to test the tail. Keep published contours as comparisons.
+Test the gap between the [Novarupta survey hull and its outer radius](../../../comparisons/novarupta-1912/README.md#where-to-look-for-a-discrepancy) with crosswind sections and identified marine cores. Check original area sheets against Figure 2 before adopting either cumulative footprint.
 
 If a field register or the earlier thesis becomes available, match station IDs, coordinates and contacts to the [recovered logs](../../../data/audits/novarupta-1912/PLATE.md). Check S81–83 and the Lethe Hills position. Verify whether fall A–H survived at each site and whether anyone measured the cumulative total independently.
 
@@ -41,7 +43,7 @@ Alternatively check whether the original Cotopaxi field sheets connect the thick
 
 ## Decision
 
-Publish Novarupta provisionally and flag the distal disagreement. Preserve the sample-only layers separately for phase modelling. Keep the three questionable Gulf beds out of the principal fit. The [sensitivity tests](../../../data/audits/novarupta-1912/RESULTS.md) show why near equality in volume alone cannot settle a field choice.
+Publish Novarupta provisionally. Adopt the printed Table 3a readings and the [comparison of accumulated layer volumes](../../../comparisons/novarupta-1912/README.md). Decline to adjust the exterior to match a whole volume. Preserve the sample-only layers separately for phase modelling. Keep the three questionable Gulf beds out of the principal fit. The [sensitivity tests](../../../data/audits/novarupta-1912/RESULTS.md) show why near equality in volume alone cannot settle a field choice.
 
 Publish Veiðivötn provisionally and retain the model. The station evidence justifies a map but preservation and the large area differences limit inference. Publish Hunga provisionally for the 15 January event. Retain the Neiafu occurrence and defer the numerical depth pending an area and collection method. Reconsider the TAN2206 caps with specific evidence for atmospheric origin and retention.
 

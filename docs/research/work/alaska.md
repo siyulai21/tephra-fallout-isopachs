@@ -6,6 +6,8 @@ Reviewed 2026-12-18 UTC at `f8a75ce66628b250f79f56bb618107c5d55526d0`.
 
 ## Evidence
 
+**Katmai 1912, 18 December 2026 UTC, `428a2a12036cc5f214032843652b98a5210c56dc`.** [Printed station check](../../../data/audits/novarupta-1912/README.md#the-printed-stations). Hidden Harbor has a 26 cm entry beside a sample from the top of FGH. Omitting it predicts 70.6 cm. Seek its complete profile before interpreting the error. [Offshore coverage](../../../comparisons/novarupta-1912/README.md) within 643 km now has priority for distinguishing competing volume estimates. No recovered log yet changes a principal input.
+
 **Novarupta, 18 December 2026 UTC, `a67cb299ca27cfd6d77d9fb4fd6d100d259a7ccf`.** [New 1912 case](../../../eruptions/novarupta-1912/README.md). The [marine joins](../../../data/audits/novarupta-1912/README.md#shelikof-strait) match duplicate cruise records without duplicating stations. Including 7 cm at BB20 as a measurement moves the 1 cm contour toward that core from 638 to 790 km. A no-loss upper limit gives 620 km. Keep the bed out until local deposition, recovery and concentration can be distinguished. Seek the original Nayudu logs and reconcile Menard C-7 and Yaquina casts 37 and 39.
 
 [Field reconstruction roster](../FIELDS.md) · [Crater Peak June, August and September](../../../data/audits/spurr-1992/README.md) · [Fixed masks and forecast rules](../../../data/audits/spurr-1992/FORECAST-PLAN.md) · [Redoubt event audit](../../../data/audits/redoubt-2009/README.md) · [Aniakchak T1 evidence](../../../data/audits/aniakchak-1931/README.md) · [Prefit protocol](../../../data/audits/aniakchak-1931/PROTOCOL.md) · [T2 review](../../../data/audits/aniakchak-1931/T2.md)
