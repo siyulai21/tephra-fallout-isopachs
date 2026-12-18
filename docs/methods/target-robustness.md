@@ -106,8 +106,8 @@ Compare three ways of withholding observations within each eruption. Each uses t
 | First minus second | Eruptions | Shared rows | Measurements | Measured error change | Compatible change on all rows |
 |---|---:|---:|---:|---:|---:|
 | Distal − geographic | 31 | 1,069 | 807 | −0.01113 | −0.05646 to +0.13867 |
-| Quadrants − geographic | 30 | 4,108 | 2,907 | +0.62301 | +0.46691 to +0.63813 |
-| Distal − quadrants | 30 | 1,038 | 777 | −0.78961 | −0.88479 to −0.58491 |
+| Quadrants − geographic | 30 | 4,108 | 2,907 | +0.62323 | +0.46707 to +0.63829 |
+| Distal − quadrants | 30 | 1,038 | 777 | −0.79022 | −0.88524 to −0.58537 |
 
 In this edition Hudson lacks quadrant forecasts. Of 1,069 distal–geographic pairs, 72 have identical training membership, including 60 of the 807 measurements. Another 315 measured targets have equal training counts but different members. The [event scores](../../comparisons/README.md#does-one-eruption-change-the-comparison) depend strongly on Pinatubo. So do the depth bounds. Without that survey, the pooled interval becomes −0.11344 to −0.01049. Leaving out the Campanian Ignimbrite instead gives +0.04416 to +0.23412.
 
@@ -115,7 +115,7 @@ As a stress test use `--paired 1.05` to let each measured depth `t` range from `
 
 On the same comparison within surveys with measurements fixed, 14 favour geographic at every compatible depth, ten favour distal, four allow both signs and three tie throughout. Two reverse the measured-only ordering throughout. Laacher See moves from −0.08064 on 15 measurements to +0.04456 through +0.10693 on 38 records. Mocho–Pirehueico moves from +0.23635 on seven to −0.00458 through −0.00093 on eight. Recheck influential measurements and classes before inferring a general advantage. No row was removed from a released fit.
 
-The archive combines 26 surveys under `wrapped-angular-dilution-v3` and five under `wrapped-angular-local-direction-v6` across eight engine digests. Inspect `protocols` before generalizing. The distal–quadrant bounds span −1.07189 to −0.72435 on 850 pairs in the first group and −0.03886 to +0.04553 on 188 in the second. Survey composition changes with protocol, so this comparison cannot isolate a software effect.
+The archive combines 26 surveys under `wrapped-angular-dilution-v3` and five under `wrapped-angular-local-direction-v6` across nine engine digests. Inspect `protocols` before generalizing. The distal–quadrant bounds span −1.07245 to −0.72490 on 850 pairs in the first group and −0.03886 to +0.04553 on 188 in the second. Survey composition changes with protocol, so this comparison cannot isolate a software effect.
 
 These are retrospective diagnostics on overlapping data, conditional on the reported units, qualifiers and archived predictions. A held depth can be a training datum elsewhere. Changing its recorded value throughout the analysis would require new fits.
 

@@ -40,7 +40,7 @@ For each substantive release, connect the [map and volume](../OUTPUTS.md) to ver
 
 Work back from what a reader can download. Compare accepted inputs and methods with prior field audits, development fits and negative results. Begin with the [scope of each volume](../../comparisons/principal-volumes.csv), then reconcile source corrections with the affected reconstructions. A reliable site correction can proceed while alternative vent locations or phase models remain under study.
 
-**Milestone.** Trace a correction from its source through accepted data, regenerated maps, validation and volume estimates to the atlas and catalogue. Show the effect relative to the previous edition. In [dedicated sessions](SESSION.md#session-cadence) revisit older work as well as recent findings. Check which consequential improvements are still missing and why.
+**Milestone.** Trace a correction from its source through accepted data, regenerated maps, validation and volume estimates to the atlas and catalogue. The [Fuji Speedway release](../../data/audits/fuji-1707/speedway/README.md) completed this first comparison on 18 December 2026. The next challenge is to separate [restored limits from changes to survey membership](work/andes.md#decision) and show their effects on prediction as well as volume. In [dedicated sessions](SESSION.md#session-cadence) revisit older work as well as recent findings. Check which consequential improvements are still missing and why.
 
 ## Decisions at review
 

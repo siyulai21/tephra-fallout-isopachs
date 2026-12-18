@@ -205,11 +205,12 @@ def test_matched_catalogue_and_influence():
     qg = results["quadrants-geographic"]
     assert "hudson-1991" not in qg["surveys"] and len(qg["surveys"]) == 30
     assert qg["pooled"]["n"] == 4108 and qg["pooled"]["point"] == 2907
+    assert qg["pooled"]["point_loss"] == pytest.approx(.4127143363)
     assert qg["sensitivity"]["minimum_loss"]["equal_eruption"] < 0 < qg["pooled"]["minimum_loss"]
     assert min(qg["sensitivity"]["point_loss"]["omit_eruption"].values()) > 0
     assert qg["measured_training_size"]["larger"]["point_loss"] < 0
     dq = results["distal-quadrants"]
-    assert dq["pooled"]["n"] == 1038 and dq["pooled"]["point_loss"] == pytest.approx(-.286485784)
+    assert dq["pooled"]["n"] == 1038 and dq["pooled"]["point_loss"] == pytest.approx(-.2868409714)
     v6 = dq["protocols"]["wrapped-angular-local-direction-v6"]
     assert v6["lo"] < 0 < v6["hi"]
 

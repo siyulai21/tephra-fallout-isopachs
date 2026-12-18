@@ -223,9 +223,9 @@ def test_published_aggregates_independently_from_measured_pairs():
     assert min(int(r["train_measured"]) for r in slots if r["status"] == "passed") == 2
 
 
-def test_superseded_helens_and_registry_can_be_read_offline(tmp_path, monkeypatch):
+@pytest.mark.parametrize("slug,count", [("mount-st-helens-1980", 180), ("fuji-1707", 69)])
+def test_superseded_cases_and_registry_can_be_read_offline(tmp_path, monkeypatch, slug, count):
     frozen = json.loads((ic.BASE / "manifest.json").read_text())
-    slug = "mount-st-helens-1980"
     entries = [dict(path="data/datasets.json", sha256=frozen["registry_sha256"]),
                *(frozen["cases"][slug][key] for key in ic.FILES)]
 
@@ -241,7 +241,7 @@ def test_superseded_helens_and_registry_can_be_read_offline(tmp_path, monkeypatc
         assert ic.digest(data) == item["sha256"]
         assert data == (ic.BASE / "baseline" / item["path"]).read_bytes()
     report = json.loads((ic.BASE / "baseline" / frozen["cases"][slug]["report.json"]["path"]).read_bytes())
-    assert report["observations"]["sites"] == report["observations"]["measured"] == 180
+    assert report["observations"]["sites"] == report["observations"]["measured"] == count
 
 
 def test_matched_helens_forecasts_and_training_set_changes():

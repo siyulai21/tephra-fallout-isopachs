@@ -4,7 +4,7 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 ## Catalogue results
 
-Across **31 eruptions and 4,231 accepted observations**, the geographic tests include 3,029 records scored as measurements and 637 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.403 and nominal 95% intervals cover 90.7%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 30 of 31 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+Across **31 eruptions and 4,231 accepted observations**, the geographic tests include 3,029 records scored as measurements and 637 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.402 and nominal 95% intervals cover 90.7%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 30 of 31 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
 
 **[Enco’s conditional interval](../eruptions/mocho-enco/README.md#volumes-and-geographic-prediction) is unstable.** Its upper endpoint changed by 26.2% on the last refinement. The largest difference between the two integration rules for individual draws was 1.84%. The separate integrals of the pointwise median and quartile maps passed. When comparing cases, use the mapped component named on each page. Several reconstructions cover only a single fall bed.
 
@@ -64,7 +64,7 @@ The isopach atlas gives the count of records inside the outer contour and identi
 
 No other single eruption reverses any of these four signs. On measured beds the difference is +0.02175 if each eruption counts once and −0.05854 if each of the 77 combinations of eruption and two test folds counts once. Weighting changes what the average describes.
 
-The quadrant comparison gives a useful contrast. Holding out an angular quadrant scores **0.41242 nats worse** than geographic blocks on 2,907 shared measured beds. That sign survives every single-eruption omission. But on the 469 targets where the quadrant fit retained more training records, its score is 0.14017 nats better. The designs change which sites can inform the predictions. These comparisons do not isolate the effect of distance or measure volume accuracy.
+The quadrant comparison gives a useful contrast. Holding out an angular quadrant scores **0.41271 nats worse** than geographic blocks on 2,907 shared measured beds. That sign survives every single-eruption omission. But on the 469 targets where the quadrant fit retained more training records, its score is 0.14017 nats better. The designs change which sites can inform the predictions. These comparisons do not isolate the effect of distance or measure volume accuracy.
 
 [Reproduce the comparison and test the effect of uncertain depths](../docs/methods/target-robustness.md#compare-holdouts-on-the-same-field-rows)
 

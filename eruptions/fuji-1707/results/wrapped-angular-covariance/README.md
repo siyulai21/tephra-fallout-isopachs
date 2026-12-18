@@ -2,7 +2,7 @@
 
 **Eruption age** 16 December 1707 · **Mapped fallout** Opening Plinian fall, Unit A. [Dating reference](https://doi.org/10.1007/s00445-015-0967-2)
 
-The whole-Earth median thickness map integrates to **0.243 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **0.159–0.399 km³**. Coherent whole-deposit draws give a conditional 95% interval of **0.13–1.16 km³**.
+The whole-Earth median thickness map integrates to **0.244 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **0.159–0.4 km³**. Coherent whole-deposit draws give a conditional 95% interval of **0.13–1.21 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
@@ -18,6 +18,6 @@ Solid isopachs show median thickness in centimetres. Contours carry numbers wher
 
 ## Geographic validation
 
-The equal-block geographic negative log score is 1.266. For the 95% preserved-bed intervals, mean coverage is 89.8% for held-out point records. Each geographic block with point records has equal weight in this mean. Point records include any reported minima fitted at their lower bounds.
+The equal-block geographic negative log score is 1.255. For the 95% preserved-bed intervals, mean coverage is 89.8% for held-out point records. Each geographic block with point records has equal weight in this mean. Point records include any reported minima fitted at their lower bounds.
 
 [Fit and numerical checks](report.json) · [Held-out predictions](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Archive predictions](archive-probes.json) · [Artifact checksums](artifacts.json)

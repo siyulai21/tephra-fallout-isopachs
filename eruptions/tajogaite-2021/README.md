@@ -24,6 +24,8 @@ The [584 source records](../../data/audits/tajogaite-2021/localities.csv) includ
 
 The map integrals use pointwise thickness quantiles. The conditional interval uses spatially coherent draws. Its upper endpoint changed from about 597 to 181, 280 and 279 km³ with increasing draw counts. The final refinement meets the numerical criterion. It cannot validate the distal decay.
 
+In a [development test](../../comparisons/wrapped-angular-covariance/partial-exposure/README.md), fitting the 20 partial sums as lower bounds raises the median integral by quadrature from 0.14055 to 0.16360 km³ (+16.4%). Of the 0.0231 km³ increase, 0.0208 lies beyond 30 km, outside the survey. This contrast mostly measures how the model extends the deposit offshore.
+
 The geographic forecasts cover 260 of 262 measured beds in their nominal 95% intervals. The table weights populated folds equally. The 20 partial sums enter training as points at their reported minima. In validation each minimum contributes a one-sided exceedance score, averaging 0.225. The original packet also reports coverage across all points fitted at their recorded amounts, including minima.
 
 [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Local interpolation comparisons](../../comparisons/wrapped-angular-covariance/idw-control/README.md#separate-editions)

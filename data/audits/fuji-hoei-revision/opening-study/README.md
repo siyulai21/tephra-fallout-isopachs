@@ -2,6 +2,8 @@
 
 **Keep the 93-site core as a development reconstruction.** Its geographic prediction loss is lower than that of the 69-site release, but almost the same improvement occurs by moving the original survey to a different vent. The volume is much less robust. Moving just that vent more than doubles the integrated median thickness. Only 11.6% of the core's integrated median lies in the measured convex hull. The exercises here cannot establish the mass near the craters or justify changing the public reconstruction by predictive score.
 
+Throughout this study, “release” means the [4 cm Speedway edition](../../fuji-1707/README.md). The [later 3.5 cm edition](../../fuji-1707/speedway/README.md) keeps all 69 stations.
+
 This is a study of preserved **A**, correlated with Ho-Ia. It excludes the rest of the eruption. The **98-site candidate** is the larger source survey used to define individual alternatives. Its name in the tables does not indicate a preferred release.
 
 [Registered protocol](PROTOCOL.md) · [Source ledger](../opening-candidate/README.md) · [Geographic support](support.csv) · [Alternatives](alternatives.json) · [Computational receipt](results/receipt.json)

@@ -10,7 +10,9 @@
 
 The [335 source records](../../data/audits/calbuco-2015/localities.csv) cover field surveys, urban reports, lakes and the volcanic flanks. The vent lies at 72.618° W, 41.330° S. Accepted sites reach from 6.13 to 509.10 km geodesically. All lie within about 121° of bearing. A southwestern occurrence lacks a reliable depth. **A 239° gap leaves the crosswind extent poorly constrained.**
 
-The two field feeds reverse the order of the endpoint columns. Both endpoints of each range enter the likelihood. A separate printed station table swaps latitude and longitude headings. After reconciliation, 22 of its 24 rows repeat stations in the later archive. We keep the 0.2 cm entry at lowercase c1 separately from the 18 cm at uppercase C1. Nine nominal 0.01 cm readings in the Reckziegel series remain trace candidates. The [source decisions](../../data/audits/calbuco-2015/README.md) explain how their treatment differs from that of two equally thin readings in another survey.
+The two field feeds reverse the order of the endpoint columns. Both endpoints of each range enter the likelihood. A separate printed station table swaps latitude and longitude headings. After reconciliation, 22 of its 24 rows repeat stations in the later archive. We keep the 0.2 cm entry at lowercase c1 separately from the 18 cm at uppercase C1. Nine nominal 0.01 cm readings in the Reckziegel series remain trace candidates. In the Van Eaton survey, Cz.19 and Cz.n.a.1 are each **less than 0.01 cm**.
+
+**Source correction pending in the fit.** The counts and scores here describe the released input. [Van Eaton et al., Table S3](https://doi.org/10.1002/2016GL068076) gives limits for eight of its 145 points. The [station comparison](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/README.md) also identifies two fitted deposits described as non-primary and a tenfold disagreement at CAL093. [BGS accession 114389](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md). Contains data supplied by UKRI.
 
 [Reported and fitting CSV](../../data/inputs/calbuco-2015-two-pulses-observations.csv) · [Field audit](../../data/audits/calbuco-2015/README.md) · [Sources](../../data/sources/calbuco-2015/README.md) · [Observation atlas and site index](observations/README.md)
 
@@ -22,7 +24,9 @@ The two field feeds reverse the order of the endpoint columns. Both endpoints of
 
 Pointwise quantile maps and whole-deposit draws give different summaries. About **57.5%** of the median-map volume lies outside the site hull, including **40.8%** beyond the farthest fitted radius. The [spatial calculation](../../comparisons/survey-extent.md) uses equal-area radii. The model draws condition on the chosen continuation and source decisions.
 
-Across individual measured sites, 137 of 145 geographic forecasts cover the reading in their nominal 95% intervals. The table weights the four folds equally. The packet's combined geographic score of 1.824 includes the 60 interval events.
+In [development refits](../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) the median field integrates to 0.59282 km³ by quadrature. Respecting the four upper limits while fitting the four minima at face value reduces it to 0.58575 km³. Adding the two excluded upper limits gives 0.58562 km³. At seven of the eight sites, the middle 50% of the smooth field remains entirely on the wrong side of the reported limit. A small volume change can conceal local disagreement.
+
+Across sites treated as measured, 137 of 145 geographic forecasts cover the recorded value in their nominal 95% intervals. The table weights the four folds equally. The packet's combined geographic score of 1.824 includes the 60 interval events.
 
 [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 

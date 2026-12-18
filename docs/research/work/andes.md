@@ -2,9 +2,11 @@
 
 Reviewed 2026-12-14 UTC at `702e398e265a5748898009f3b3743ba6684a215d`.
 
-> Choosing sites after seeing the map greatly raises the conditional chance of seven Calbuco disagreements. The field procedure remains unknown. Reopen with dated visit and reporting records. Meanwhile check the Chaitén example archive for a link to the western field sections.
+> Eight nominal Calbuco measurements are limits. Rebuild the input with the signed observations and check two non-primary records separately. The selection study still needs dated visit and reporting records. If blocked, look for a station key to the western Chaitén sections.
 
 ## Evidence
+
+**Publication check, 18 December 2026 UTC at `e5d4cb76db2e5d986fa842d535989231c435eeaa`.** Both [UKRI workbooks](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/manifest.json) matched and reproduced the [station decisions](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/decisions.csv). The [case page](../../../eruptions/calbuco-2015/README.md) and [audit](../../../data/audits/calbuco-2015/README.md) now qualify the 205-site fit. The [sign experiment](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) retains V-CAL020 and V-CAL087 despite explicit non-primary descriptions. The 183-site alternative bundles these with 22 other exclusions. Neither comparison isolates their effect. Contains data supplied by UKRI.
 
 [Field audit](../../../data/audits/chaiten-2008/README.md) · [Western evidence](../../../data/audits/chaiten-2008/west/CHECKLIST.md) · [Before inclusion](../../../data/audits/chaiten-2008/west/challenge/README.md) · [Seven sensitivity fits](../../../data/audits/chaiten-2008/west/influence/README.md) · [Lake comparison](../../../data/audits/chaiten-2008/teo/influence/README.md) · [Calbuco](../../../data/audits/calbuco-2015/README.md)
 
@@ -36,7 +38,11 @@ Check the [eight-site](../../../comparisons/wrapped-angular-covariance/calibrati
 
 ## Next test
 
-Can a station key connect the western Chaitén example data to an observed bed and its original section?
+How much does primary-bed selection change Calbuco after restoring its source limits?
+
+Start with the 205 reports. Keep four minima in the reported table and score them as exceedances. Fit them at face value and censor four upper bounds. Add V-Cz.18 and V-CAL002 as separate upper bounds. Test removing V-CAL020 and V-CAL087 on the same background. Check V-CAL028–030, the extra endpoint at V-CAL052 and the two unit readings at V-CAL093 separately. Compare scores on shared targets and show the changes in the atlas. Distinguish a correction in reporting from a change in support. The [source ledger](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/README.md) identifies the conflicts.
+
+For Chaitén, can a station key connect the western example data to an observed bed and its original section?
 
 **Replay.** The [six verified fits](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) show a −1.16% shift in the integral of the median map after restoring eight bounds. At seven sites the central half of the smooth distribution is entirely on the wrong side of the threshold. This does not show how often such a field could give the reported observations. Separate the smooth field, local variation, independent errors and sampling history. The expanded packet supports the table check below. It cannot estimate a new joint probability.
 
@@ -54,7 +60,7 @@ For Sacarosa, keep [the western log comparison](https://github.com/siyulai21/tep
 
 ## Decision
 
-For Calbuco check the signs and independently resolve units, overlap and primary emplacement before changing any input. Use the full registered numerical rule for the two-site comparison. The primary PP and UU cases and the two mixed cases PU and UP require the finer integration at power 13 regardless of effect size. Also repeat both endpoints of each prespecified total or single-site change of at least 10% at power 12. Keep unresolved flags for failed checks, sign changes and shifts over one percentage point. Use the design for the remaining checks. A small change cannot validate a transcription.
+Adopt the clear signs for the next versioned Calbuco survey. Defer replacing the 205-site fit until the primary-bed decisions are explicit and their influence checked. A working interpretation with alternatives suffices for unresolved units. The absence of a visit protocol limits inference about selection but need not delay the correction. Keep the sign-only comparison provisional. Use the full registered numerical rule for the two-site comparison. The primary PP and UU cases and the two mixed cases PU and UP require the finer integration at power 13 regardless of effect size. Also repeat both endpoints of each prespecified total or single-site change of at least 10% at power 12. Keep unresolved flags for failed checks, sign changes and shifts over one percentage point. Use the design for the remaining checks. A small change cannot validate a transcription.
 
 A trajectory reaching the locality, a dry regional interval and a later ash cover each leave open the amount that survived in place. Revise the interpretation if direct evidence establishes a collection window, exposed substrate, layer identity or local transport history. Retain competing scenarios while those are unknown. If blocked, test Calbuco's lake assignments against the original sections and coordinates, including trace conventions.
 
