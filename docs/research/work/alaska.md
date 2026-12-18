@@ -6,6 +6,8 @@ Reviewed 2026-12-18 UTC at `f8a75ce66628b250f79f56bb618107c5d55526d0`.
 
 ## Evidence
 
+**Novarupta, 18 December 2026 UTC, `a67cb299ca27cfd6d77d9fb4fd6d100d259a7ccf`.** [New 1912 case](../../../eruptions/novarupta-1912/README.md). The [marine joins](../../../data/audits/novarupta-1912/README.md#shelikof-strait) match duplicate cruise records without duplicating stations. Including 7 cm at BB20 as a measurement moves the 1 cm contour toward that core from 638 to 790 km. A no-loss upper limit gives 620 km. Keep the bed out until local deposition, recovery and concentration can be distinguished. Seek the original Nayudu logs and reconcile Menard C-7 and Yaquina casts 37 and 39.
+
 [Field reconstruction roster](../FIELDS.md) · [Crater Peak June, August and September](../../../data/audits/spurr-1992/README.md) · [Fixed masks and forecast rules](../../../data/audits/spurr-1992/FORECAST-PLAN.md) · [Redoubt event audit](../../../data/audits/redoubt-2009/README.md) · [Aniakchak T1 evidence](../../../data/audits/aniakchak-1931/README.md) · [Prefit protocol](../../../data/audits/aniakchak-1931/PROTOCOL.md) · [T2 review](../../../data/audits/aniakchak-1931/T2.md)
 
 Crater Peak has 12, 24 and 32 observations. Each gap exceeds 300°. The [actual training counts in nested masks](../../../data/audits/spurr-1992/SPLIT-DESIGN.md) fail the usual validation guard. Redoubt includes repeated mass aliquots and mixtures of events. Aniakchak has 37 T1 observations comprising 24 single readings, seven ranges and six minima. The [registered geometry comparison](../../../data/audits/aniakchak-1931/plan.csv) identifies a change of mode when using the generic vent.
