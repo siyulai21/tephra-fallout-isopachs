@@ -25,6 +25,8 @@ Recover the extent, thickness and bulk volume of identified fallout units. Follo
 
 ## Run and publish
 
+For each consequential finding, [decide what to publish](docs/research/WORKFLOW.md#from-findings-to-published-products). Carry justified changes through the affected data, methods, reconstructions, volume estimates, catalogue and atlas. Show qualifications where readers encounter the result. Check outstanding publication work alongside new research and reserve [dedicated sessions](docs/research/SESSION.md#session-cadence) for it. Report discoveries, actual product changes and unfinished work separately.
+
 Use the registry slug in case directories and the audited edition and table role in dataset filenames. Link current data and results from their catalogues using the shared publication conventions. For figure-only changes, redraw from the signed grids and check the contour labels at all three scales. [Cleanup and map review](docs/maintenance/README.md)
 
 Run a registered eruption or an accepted CSV in a fresh ignored destination.

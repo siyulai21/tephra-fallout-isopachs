@@ -97,6 +97,21 @@ Even with zero flags, read the diff and commit messages and check sources, reuse
 - Keep a protected experiment sealed until its declared completeness and identity checks pass. Use count-only readers when supplied. No partial scoring, model choice by interim results or replacement of incomplete outcomes with favorable ones. If a protocol is compromised, disclose when and how, label the evidence accordingly and design a genuinely independent follow-up.
 - Before changing a general method, assess failures as well as gains across contrasting real surveys and independent known targets. Show the effect on previous conclusions, physics, uncertainty and reproducibility. A conditional improvement on one problematic eruption supports investigation. A change to the default needs evidence at its intended scope and recorded independent critique.
 
+## From findings to published products
+
+Compare each consequential result with the current release. Decide separately for findings that can stand on their own. Record the decision with the affected study or [topic](README.md#maintain-the-agenda), including the evidence, reason and what remains to be done.
+
+| Decision | What follows |
+|---|---|
+| Adopt | Apply the correction or improvement. Link the revised product and the edition it supersedes. |
+| Publish provisionally | Put the qualified result or alternative beside the relevant estimate. State what limits its use and what would justify promotion. |
+| Defer | Identify the specific missing evidence, computation or permission, the affected product and the next feasible step. |
+| Do not adopt | Preserve the counterevidence, reason and any condition that would reopen the decision. |
+
+The publication specialist traces dependencies and checks the release with the director. Follow changed observations through the registry, fitting and reported tables, observation plates, reconstructions, validation, volumes, case pages, catalogue and atlas. For method changes identify every affected case. Regenerate dependent outputs, inspect maps, verify checksums and test reproducibility. If only interpretation changes, update the relevant products and check that the underlying numbers stayed fixed. Preserve earlier editions and the independence of reserved tests.
+
+During a [dedicated session](SESSION.md#session-cadence), compare past audits and experiments with what a reader can download today. Include older work outside the active agenda. Prioritize consequential errors and ready improvements, implement what is justified and leave unfinished items with the affected topics. A merged investigation can still have publication work outstanding.
+
 ## Review and leave a usable record
 
 Keep the primary record beside the evidence. The following is a compact outline, with fields combined when appropriate. A study's existing protocol, receipt and README can supply most of it by link.

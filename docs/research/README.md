@@ -10,6 +10,8 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
+**Publication work.** Check [what is due](SESSION.md#session-cadence) and weigh [unfinished integration](WORKFLOW.md#from-findings-to-published-products) alongside new investigations. Start with the [Fuji Speedway correction](work/japan.md#decision) and its downstream effects. Keep the current decision with the topic.
+
 **Active investigation.** Seek [independently marked fallout sections](work/phase-evidence.md#next-test) with dated contacts and a measured cumulative bed. At [St Vincent](../../comparisons/phase-fields/st-vincent/README.md) a named layer became more useful when nearby sums disappeared, even as forecasts worsened. At [Marella](../../comparisons/phase-fields/pinatubo/marella/README.md) and [Pollena](../../comparisons/phase-fields/pollena/README.md), apparent advantages also depended on geography. Prioritize a new survey with actual cumulative observations or [recovery records from repeated sampling](work/volume.md#next-test).
 
 **Other opportunities.** The remaining rows list options in approximate priority order. Field recovery across all phases and joint modelling can each move forward independently. The [plan](PLAN.md) gives their milestones. A registered design alone does not imply active work.
