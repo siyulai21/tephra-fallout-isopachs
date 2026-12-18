@@ -10,7 +10,7 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
-**Active investigation.** Can a [joint phase model predict geographically withheld complete sections](work/exposure.md#next-test)? Seek independent phase markers and a documented complete interval. Pollena offers a development test. Two [Tambora profiles](../../data/audits/tambora-1815/trenches/README.md) show why treating a named subset as a point or as an exceedance can give opposite vent responses. The [distal experiment](../../comparisons/phase-fields/distal/README.md) also warns that even a correctly named layer can mislead a fit if broad ash is assigned to the wrong phase.
+**Active investigation.** Seek [independently marked fallout sections](work/phase-evidence.md#next-test) with evidence for the top, base and observation interval. The [Pollena geographic test](../../comparisons/phase-fields/pollena/README.md) found that two sites 1.83 km apart accounted for most of the gain from adding proximal main beds. Both spatial models underpredicted the sole distant pair. Look for records that could test a distant split or distinguish a complete local fall from a partial collection. If the necessary logs are unavailable, investigate [how recovery conditions affected repeat sampling](work/volume.md#next-test).
 
 **Other opportunities.** The remaining rows list options in approximate priority order. Field recovery across all phases and joint modelling can each move forward independently. The [plan](PLAN.md) gives their milestones. A registered design alone does not imply active work.
 
@@ -18,7 +18,7 @@ First address new evidence that threatens a released conclusion, an integrity fa
 
 | Investigation | Why it is here |
 |---|---|
-| [Jointly model phase fields and the full deposit](work/exposure.md) | Compare forecasts on complete sections. Include named layers, point minima and threshold information separately. |
+| [Jointly model phase fields and the full deposit](work/exposure.md) | Test a new survey across separated bearings and distances. Distinguish gains in partition from gains in total thickness. |
 | [Recover fallout observations across all phases](work/phase-evidence.md) | Seek the Mount Bachelor contact depths and dated Pinatubo station records. Check for later ash and pumice after the first current. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
 | [Tambora 1815](work/tambora.md) | Trace the Bima and Moressa accounts. Reopen the trench question with original survey control and the five land distances with a station register. |

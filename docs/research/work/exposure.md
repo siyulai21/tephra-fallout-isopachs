@@ -2,9 +2,11 @@
 
 Reviewed 2026-12-15 UTC at `1e0506663a75a5dbf99e20ca11a9e3d68c47f699`.
 
-> The value of a distal layer depended on which phase carried the broad ash. Seek marked distal sections with a complete exposure window. If unavailable, use known complete Pollena sections for a geographic development test.
+> At Pollena, two neighbouring sites accounted for most of the main-bed gain. The joint model did not clear the criterion for total forecasts. Seek separated sections with independently marked phases, or compare the Hōei group labels with their source records.
 
 ## Evidence
+
+**18 December 2026 UTC, `8a1cb5d0aa2e067140a673e938949d0bd822ca5e`.** The [Pollena comparison](../../../comparisons/phase-fields/pollena/README.md) withheld 15 groups of 37 paired sections in turn. [Joint fields and spatial fractions](../../../comparisons/phase-fields/pollena/contrasts.csv) differed by less than 0.006 in average log-total CRPS with main or ash visible. Resolving every training sum into parts improved split forecasts. The [additional exclusions](../../../comparisons/phase-fields/pollena/gains.csv) almost eliminated the main-bed improvement when scoring outside the two southern groups. [Independent checks](../../../comparisons/phase-fields/pollena/CHECKS.md) distinguish the 37 targets from 37 raw pairs flagged N. One fixed-assignment split failed [numerical refinement](../../../comparisons/phase-fields/pollena/precision.csv). A second method supported the cumulative result. This is development evidence. No re-evaluation of other surveys or release change.
 
 **17 December 2026 UTC, `c6e81fe87016e87e52d440cde8ae6a0190914832`.** In [two Tambora surveys](../../../data/audits/tambora-1815/trenches/CHECKS.md#why-the-vent-changed), placing a named subset at its minimum lowered the vent while conditioning on exceedance raised it in all twelve central comparisons, with geometry fixed. A partial bed, an externally fixed threshold and a named phase need distinct controls. The two walls lack measured full-event totals. This is a diagnostic, with no validation or change to the fitting rule.
 
@@ -32,13 +34,13 @@ For `MSH-JD1` and `MSH-JD21`, check the [Davis tables](../../../data/audits/moun
 
 ## Next test
 
-Can phase information improve forecasts of geographically withheld, complete sections when the source of broad ash is uncertain?
+Can phase measurements improve total forecasts across a gap in distance and bearing, away from the best sampled sector?
 
 Seek independently marked beds with a recorded time window and a checked total. Keep contact ambiguity, absent layers, duration and competing source assignments separate. Compare models with fixed and uncertain assignment, a total field with varying fractions, and a cumulative-only reference. Predeclare complete groups and score totals separately from splits. Keep arithmetic sums with their components. The synthetic distal comparison is closed pending a different observation mechanism or fresh evidence.
 
 The [Fuji benchmark](../../../comparisons/phase-fields/FIELD.md#a-difficult-benchmark-at-fuji) offers independent phase fits, a cumulative-only model and borrowed distal thinning as comparisons. Distinguish an arithmetic subtotal from a second measurement. The 2015 estimates are masses, with no known true volume. A controlled test can mask distal phase labels while preserving verified totals.
 
-Use the [field proposal](../../../comparisons/phase-fields/FIELD.md) to design a Pollena spatial test. Withhold all layers, totals and related readings at each target group. Compare phase sums to a single field respecting lower bounds, a complete training reference and the released convention. Include uncertain assignment and erosion. Freeze group membership, scores, decision criteria and numerical controls before fitting. The known Pollena profiles are development evidence. Independent validation needs fresh sections.
+The [Pollena design](../../../comparisons/phase-fields/pollena/PLAN.md), [extra controls](../../../comparisons/phase-fields/pollena/CONTROL.md) and [follow-up](../../../comparisons/phase-fields/pollena/FOLLOWUP.md) are complete. Reopen with new evidence, especially paired sites between Monteforte and Ariano or records distinguishing primary from reworked ash. Where possible seek a second eruption with a known deposition interval. The [field proposal](../../../comparisons/phase-fields/FIELD.md) covers design choices. A new test should separate preparation and evaluation regions, use the same geographic exclusions across models and check the integral with different proposals from the start.
 
 For the distinct preservation question, can paired partial and final collections establish what fraction was missing?
 
@@ -49,6 +51,8 @@ Seek known intervals of fallout from the same catch area. Record traceability to
 A total derived from the partial reading cannot calibrate its missing share. Require a separate measurement with comparable time and area support, and propagate shared error. In the earlier exchange study, a reversal under a single station exchange warrants a test of source identity and numerical screening. Preserve the primary field evidence even where the later compilation differs. Keep exposed components, eroded sections and externally fixed detection limits separate. Success on these development surveys alone cannot validate a common reporting mechanism. The [trials handover](trials.md) covers the completed [artificial grid experiment](https://github.com/siyulai21/tephra-fallout-isopachs/blob/65791515a3148ad4d25ac2ebab6773ec5580df87/comparisons/wrapped-angular-covariance/calibration/instrument/lattice/PLAN.md). For the reverse question in the [constituent study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/1a37aad281a9b7c69b27182871650302335166a4/comparisons/wrapped-angular-covariance/reverse-fractions/PROTOCOL.md), the sum is known and linked depths are withheld. Neither experiment calibrates natural preservation.
 
 ## Recovery
+
+Follow [Pollena replay](../../../comparisons/phase-fields/pollena/README.md#reproduce) for 3,367 [primary scores](../../../comparisons/phase-fields/pollena/scores.csv), 878 [follow-up scores](../../../comparisons/phase-fields/pollena/challenge.csv) and the [geographic comparison](../../../comparisons/phase-fields/pollena/geography.png). Check the [synthetic integration failure](../../../tests/test_pollena_challenge.py) before generalizing small improvements.
 
 Run `python -m benchmarks.distal_study --verify` and `python -m pytest -q tests/test_distal_study.py` for 5,376 [policy scores](../../../comparisons/phase-fields/distal/trials.csv), 96 crossed rows, means, contrasts and the figure. The nested bearing grid, changed source assignment and signed errors are follow-ups. Each rotation shares some locations and errors with others.
 
