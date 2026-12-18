@@ -1,6 +1,8 @@
 """Checks on the Marella windows, forecast target and withholding unit."""
 
 import numpy as np
+import pandas as pd
+import pytest
 from scipy.stats import norm
 
 from benchmarks import pinatubo_marella as study
@@ -53,3 +55,40 @@ def test_removals_by_identity_and_reported_minima():
     exact = scores[scores.scale == "log density"]
     assert len(exact) == 5
     np.testing.assert_allclose(exact.log_score, norm.logpdf(np.log(exact.value_cm), np.log(28.), .4))
+
+
+def test_decision_changes_even_below_precision_tolerance():
+    grid = study.grid((120.345455, 15.142857))[0]
+    trials = {}
+    for power, sign in ((12, 1.), (13, -1.)):
+        for panel in ("all", "drop_core", "drop_outer"):
+            field = {"all": 20., "drop_core": 24.+sign*.1, "drop_outer": 16.}[panel]
+            trials[panel, power] = grid.assign(bed_cm=20., field_cm=field, reach28=.05+sign*.001,
+                                               reach31=np.where(grid.bearing == 205., .07, .049))
+    _, checks, changes = study.summarize(trials)
+    a = checks[(checks.panel == "drop_core") & (checks.window == "core")]
+    for field in ("field_cm", "reach28"):
+        assert (a[a.field == field].power_flips == 95).all()
+        assert not a[a.field == field].passed.any()
+    boundary = a[a.field == "reach31"]
+    assert (boundary.regular_count == 30).all()
+    assert (boundary.center_change == 0.).all()
+    assert (boundary.regular_change > .02).all()
+    assert boundary.grid_decision_change.all()
+    assert study.response_flag(pd.Series([24., 16., 23.999]), pd.Series([20.]*3)).tolist() == [True, True, False]
+    slow = changes[(changes.panel == "drop_outer") & (changes.field == "field_cm")]
+    assert (slow[slow.window == "core"].count_20pct == 95).all()
+
+
+def test_split_pairs_match_archived_editions():
+    from benchmarks import pinatubo_marella_folds as folds
+
+    blocks = folds.splits()
+    assert sum(len(test.xy) for _, test, _, _ in blocks) == 529
+    events = pd.read_csv(study.OUT / "events.csv")
+    np.testing.assert_allclose(events.independent_log_score-events.default_log_score, events.gain,
+                               rtol=0., atol=2e-8)
+    summary = folds.summarize(events)
+    pd.testing.assert_frame_equal(summary, pd.read_csv(study.OUT / "folds.csv"), rtol=0., atol=2e-8)
+    with pytest.raises(ValueError, match="Incomplete"):
+        folds.summarize(events.iloc[:-1])

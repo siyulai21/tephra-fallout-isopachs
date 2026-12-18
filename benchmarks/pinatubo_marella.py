@@ -26,6 +26,7 @@ from src.empirical_isopach.models.wrapped_angular import packet, regional
 from src.empirical_isopach.models.wrapped_angular.field import RegionalField
 from src.empirical_isopach.models.wrapped_angular.geometry import DEFAULT_CONTINUATION, Continuation
 from src.empirical_isopach.models.wrapped_angular.regional import Posterior
+from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
 
 SLUG = "pinatubo-1991-layer-c"
 OUT = ROOT / "comparisons/phase-fields/pinatubo/marella"
@@ -179,39 +180,66 @@ def one_fit(args):
         g = post.groups[gid]
         mass[f"km{g.length:g}" if g.fraction else "independent"] += post.weights[indices].sum()
     np.testing.assert_allclose(sum(mass.values()), 1., atol=1e-12, rtol=0.)
+    numerical = numerical_checks(post.detail)
     info = dict(panel=panel, power=power, train=len(selected.xy), continuation=geometry.mode,
+                ep_max=numerical["max_ep_residual"], scramble_range=numerical["log_evidence_scramble_range"],
+                native_pass=numerical["passed"],
                 screen_mass=post.detail["screen_mass_retained"], ess1=receipt[0]["relative_ess"],
                 ess2=receipt[1]["relative_ess"], archive_max_cm=values.get("archive_error_cm", pd.Series()).max(),
                 proposed=post.detail["proposed"], **mass)
     return pd.concat([layout, values[METRICS]], axis=1).assign(panel=panel, power=power), info, scores
 
 
+def response_flag(x, reference):
+    # Test the inclusive boundary before division, allowing arithmetic roundoff.
+    delta = 5. * (x-reference).abs()
+    return (delta >= reference) | np.isclose(delta, reference, atol=0., rtol=1e-14)
+
+
 def summarize(grid_values):
     rows, checks, responses = [], [], []
-    for panel in PANELS:
-        fine = grid_values[(panel, 13)]
-        repeat = grid_values[(panel, 12)]
+    for (panel, power), fine in grid_values.items():
+        repeat = grid_values[(panel, 25-power)]
+        pd.testing.assert_frame_equal(fine[["km", "bearing"]], repeat[["km", "bearing"]])
         for window in WINDOWS:
             use = samples(fine, window, False)
-            coarse = samples(fine, window, True)
-            if not (coarse <= use).all() or not use.any():
+            centered = samples(fine, window, True)
+            regular = use & (fine.km % 1 == 0) & ((fine.bearing-225.+WINDOWS[window][1]) % 5 == 0)
+            if not (centered <= use).all() or not regular.any():
                 raise ValueError("Non-nested grid")
             for field in METRICS:
+                key = dict(panel=panel, power=power, window=window, field=field)
                 x = fine.loc[use, field]
-                y = fine.loc[coarse, field]
-                coarse_delta = max(abs(x.min()-y.min()), abs(x.max()-y.max()))
-                power_delta = abs(x-repeat.loc[use, field]).max()
-                tolerance = .5 if field.endswith("cm") else .02
-                pooled = dict(panel=panel, window=window, field=field)
-                rows.append(dict(**pooled, count=len(x), low=x.min(), high=x.max()))
-                checks.append(dict(**pooled, coarse_count=len(y), grid_change=coarse_delta,
-                                   power_change=power_delta, passed=max(coarse_delta, power_delta) <= tolerance))
-                if panel != "all" and field.endswith("cm"):
-                    reference = ABLATIONS.get(panel, "all")
-                    change = x/grid_values[(reference, 13)].loc[use, field] - 1.
-                    responses.append(dict(**pooled, reference=reference,
-                                          smallest_change=change.min(), largest_change=change.max(),
-                                          count_20pct=int((change.abs() >= .2).sum())))
+                other = repeat.loc[use, field]
+                masks = [centered, regular]
+                rows.append(dict(**key, count=len(x), low=x.min(), high=x.max()))
+                if field.endswith("cm"):
+                    tolerance = .5
+                    flags, again = x*0, other*0
+                    if panel != "all":
+                        reference = ABLATIONS.get(panel, "all")
+                        base = grid_values[(reference, power)].loc[use, field]
+                        change = (x-base)/base
+                        flags = response_flag(x, base)
+                        again = response_flag(other, grid_values[(reference, 25-power)].loc[use, field])
+                        responses.append(dict(**key, reference=reference,
+                                              smallest_change=change.min(), largest_change=change.max(),
+                                              count_20pct=int(flags.sum())))
+                else:
+                    tolerance = .02
+                    flags = (x > .95).astype(int) - (x < .05).astype(int)
+                    again = (other > .95).astype(int) - (other < .05).astype(int)
+                coarser = [fine.loc[m, field] for m in masks]
+                delta = [max(abs(x.min()-y.min()), abs(x.max()-y.max())) for y in coarser]
+                # Compare extrema of the decision labels too. Tiny numerical
+                # differences can change a strict tail or an inclusive response.
+                changed = any(set(flags[m[use]]) != set(flags) for m in masks)
+                flips = int((flags != again).sum())
+                power_delta = (x-other).abs().max()
+                checks.append(dict(**key, center_count=len(coarser[0]), regular_count=len(coarser[1]),
+                                   center_change=delta[0], regular_change=delta[1], power_change=power_delta,
+                                   grid_decision_change=changed, power_flips=flips,
+                                   passed=max(*delta, power_delta) <= tolerance and not (changed or flips)))
     return pd.DataFrame(rows), pd.DataFrame(checks), pd.DataFrame(responses)
 
 
@@ -276,7 +304,7 @@ def main():
             path.write_text(content, encoding="utf-8")
         else:
             pd.testing.assert_frame_equal(pd.read_csv(path), pd.read_csv(StringIO(content)), rtol=0., atol=2e-6)
-    warnings = sum(sum(~tables[key].passed) for key in ("fits", "precision"))
+    warnings = sum(sum(~tables[key].passed) for key in ("fits", "precision")) + (~tables["fits"].native_pass).sum()
     warnings += (tables["withheld"].power_change > .01).sum()
     print(f"Ten fits, {len(tables['nodes'])} node forecasts, 32 held predictions, {warnings} warnings")
 
