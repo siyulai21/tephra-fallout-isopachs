@@ -2,9 +2,11 @@
 
 Reviewed 2026-12-17 UTC at `a5d71676cb7877dbe5a11e6d1aced6be358ed41a`.
 
-> Look for contacts that distinguish a missing layer from a changed phase assignment. Seek Mazama sample depths, phase-resolved distal evidence or dated Pinatubo revisits.
+> Pinatubo section 3 records one climactic bed in seven samples. Seek the dated field log and station key before treating it as new. Prioritize Mazama contact depths or independently observed distal phases if that key remains unavailable.
 
 ## Evidence
+
+**Marella, 18 December 2026 UTC, `9548586075f5965497f05512c3b00ee06504a7bb`.** The [contact review](../../../comparisons/phase-fields/pinatubo/marella/EVIDENCE.md) recovers 28 cm of preserved C. Two [registered sites](../../../data/audits/Pinatubo-1991/reaudit/localities.csv), K-27 and P7-091, fit the nominal geographic description. The [position test](../../../comparisons/phase-fields/pinatubo/marella/roster.csv) cannot establish identity. At section 17 a flow precedes another centimetre of fall. Inspect the beds above any proposed stopping contact. No new evidence for a complete A–D section or change to other eruptions.
 
 **Tambora, 17 December 2026 UTC, `c6e81fe87016e87e52d440cde8ae6a0190914832`.** The [northwest logs](../../../data/audits/tambora-1815/trenches/README.md) have matching 24 cm subtotals and 16 cm pumice, yet the ash thicknesses disagree under rounding. Retain F-2 to F-4 as 39 cm of April components at the Gully. Keep the three T7S1 entries local. Search for later airborne deposits including patchy F-6. A regional profile cannot complete a specific wall.
 
@@ -26,9 +28,13 @@ For any selected eruption, define the event window and included airborne units f
 
 ## Decision
 
+Keep the Marella report separate unless the site and contacts can be reconciled. The sample sequence supports the combined C reading. An assumed break at a sample edge cannot supply independent lower and upper thicknesses.
+
 Keep a phase, a subset, a verified complete deposit and an undifferentiated bed distinct. Preserve attribution alternatives, ranges, minima, shared contacts and repeated measurements. A nearby exposure, a survey blank or an isopach cannot supply the missing thickness. Require credible local deposition and preservation before using a lower bound. Keep unit-specific estimates labelled as such. A new full-deposit reconstruction needs its own source decisions, uncertainty analysis and comparisons before any release change.
 
 ## Recovery
+
+The [Marella checks](../../../comparisons/phase-fields/pinatubo/marella/CHECKS.md) cover ten local fits and the wider test. Run `python -m benchmarks.pinatubo_marella --verify` in a full checkout. The field paper requires separate access. Revisit the failed searches for KAK and 1101 when an original drawing or field log becomes available.
 
 For Mazama see [replay](../../../comparisons/phase-fields/mazama/README.md#replay), [reader comparisons](../../../comparisons/phase-fields/mazama/READINGS.md) and the [six-case design](../../../comparisons/phase-fields/mazama/INFLUENCE.md). The station results are development evidence. A coherent broader-event edition would also require reassessing other stations, including the distal archive.
 

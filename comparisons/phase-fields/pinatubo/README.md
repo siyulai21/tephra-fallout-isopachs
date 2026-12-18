@@ -6,6 +6,8 @@
 
 ## What is preserved at Marella?
 
+The later [Marella section study](marella/README.md) checks a different report of 28 cm of preserved C. The site tie is uncertain. The [stratigraphy](marella/EVIDENCE.md) also shows 1 cm of fall above a flow elsewhere. Keep each wall and observation date distinct.
+
 Read the upper right panel of [Paladio-Melosantos et al. (1996), Figure 4B](https://pubs.usgs.gov/pinatubo/paladio/index.html). The caption gives the thicknesses. The photograph locates the contacts. Work up from the base.
 
 | Material | Reported cm | Sum of selected beds, cm |
