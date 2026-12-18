@@ -2,9 +2,11 @@
 
 Reviewed 2026-12-14 UTC at `1f556dd8a558bb99d3c3dc19f8ed3ac86a24fc33`.
 
-> Hunga has 59 usable positions. A patchy dusting far beyond them can change the inferred volume by 46%. Seek the collection method or check episode identities at Novarupta.
+> Novarupta has a provisional reconstruction across all three episodes. Check how the original study integrated the area beyond 1 cm or seek matched Cotopaxi field sections.
 
 ## Evidence
+
+**Novarupta, 18 December 2026 UTC, `a67cb299ca27cfd6d77d9fb4fd6d100d259a7ccf`.** The [1912 reconstruction](../../../eruptions/novarupta-1912/README.md) uses 72 of [104 ledger entries](../../../data/audits/novarupta-1912/localities.csv). We recovered the nine Figure 20 sections, additional USGS sections including Katmai village and Lethe Hills, a subset of Table 3a and soil, marine and historical observations. See the [design](../../../data/audits/novarupta-1912/DESIGN.md), [frozen roster](../../../data/audits/novarupta-1912/ROSTER.md) and [remaining primary archive leads](../../../data/audits/novarupta-1912/README.md#search-limits-and-verification). The complete register of 382 sections and the original printed Table 3a remain outstanding.
 
 **Hunga, 18 December 2026 UTC, `84116b58621a595342452865ac26597f299edbeb`.** The [15 January reconstruction](../../../eruptions/hunga-2022/README.md) uses 58 island positions and TM-6. The [field audit](../../../data/audits/hunga-2022/README.md) reconciles [71 land rows](../../../data/sources/hunga-2022/land.csv), [12 TAN2206 returns](../../../data/sources/hunga-2022/cores.csv) and [one western core](../../../data/audits/hunga-2022/localities.csv). The [21 fits](../../../data/audits/hunga-2022/sensitivity.csv) show that including Neiafu at 0.01 cm reverses the effect of using nine earlier marine cap estimates. The [comparison](../../../data/audits/hunga-2022/RESULTS.md) retains both readings. Other survey leads remain open.
 
@@ -29,15 +31,17 @@ West Java now has a [separate Salak investigation](salak.md) and [map ledger](..
 
 ## Next test
 
-Look for the 1912 Novarupta field register and identify the Katmai village and Lethe Hills sections independently.
+Audit the [thin distal volume](../../../data/audits/novarupta-1912/RESULTS.md#how-much-fallout-is-thinner-than-1-cm) in Fierstein and Nathenson's original integrations. Separate thickness below a level from volume outside its contour. Resolve Table 7, account for mixing between episodes and use the regional evidence to test the tail. Keep published contours as comparisons.
 
-Match the logs to Fig. 20 and the earlier thesis using station numbers, coordinates, units and contacts. Check whether fall A–H was preserved at each site and whether a complete total was independently measured. Keep interrupted sections and repeated descriptions distinct. If a register cannot be found, inventory the labelled observations and control points before considering digitization.
+If a field register or the earlier thesis becomes available, match station IDs, coordinates and contacts to the [recovered logs](../../../data/audits/novarupta-1912/PLATE.md). Check S81–83 and the Lethe Hills position. Verify whether fall A–H survived at each site and whether anyone measured the cumulative total independently.
 
 Alternatively check whether the original Cotopaxi field sheets connect the thickness readings for Layers 3 and 5 to named outcrops.
 
 [Biass and Bonadonna (2011)](https://doi.org/10.1007/s00445-010-0404-5), pp. 74–75 and Appendix 2, give two leads on the same surveys. Table 9 lists **largest lithics** under 19 and 25 outcrop IDs, with 15 IDs in common. For example CP001 occurs in both, CP009 only in the first and CP002 only in the second. Check the full CP series against earlier publications, theses and field supplements. Figure 2 gives separate maps of thickness in cm. Inventory the annotated dots, contour labels and ambiguous associations on each panel independently. Do the identities, sampling directions and coordinate control support a crosswalk? A shared ID across layers can identify one section at different times. It cannot transfer a thickness between beds. Table order or equal counts cannot establish the map links.
 
 ## Decision
+
+Publish Novarupta provisionally and flag the distal disagreement. Preserve the sample-only layers separately for phase modelling. Keep the three questionable Gulf beds out of the principal fit. The [sensitivity tests](../../../data/audits/novarupta-1912/RESULTS.md) show why near equality in volume alone cannot settle a field choice.
 
 Publish Veiðivötn provisionally and retain the model. The station evidence justifies a map but preservation and the large area differences limit inference. Publish Hunga provisionally for the 15 January event. Retain the Neiafu occurrence and defer the numerical depth pending an area and collection method. Reconsider the TAN2206 caps with specific evidence for atmospheric origin and retention.
 
@@ -46,6 +50,8 @@ Close the Taal replay. Reopen with an original polygon and its area field, the a
 Admit a candidate survey to field audit when the event, location, measurement type and source identity are reconstructible. Document a useful negative search and the condition to reopen it. If only contours survive, keep a publication-level comparison separate from site observations. A fallback is to verify a disputed Alaskan sample against its source logs. For the Pink and Brown units at Half Cone in [DGGS PR 126](https://doi.org/10.14509/30839), check the [Alaska handover](alaska.md) and the three Anchor Point controls before beginning. Read the [original analysis](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/PROTOCOL.md), [external sample check](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/EXTERNAL.md) and [analytical standards](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/STANDARDS.md) in order.
 
 ## Recovery
+
+For Novarupta see [checks and replay](../../../data/audits/novarupta-1912/RESULTS.md#checks-and-replay), including 42 comparisons, eight follow-up transect runs and the grid integration. Check the public USGS plate and hashes before attempting new contacts.
 
 For Hunga follow the [source and model replay](../../../data/audits/hunga-2022/RESULTS.md#replay). Expect 84 field rows and 59 fitted positions.
 

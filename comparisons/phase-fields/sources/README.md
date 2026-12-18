@@ -2,7 +2,7 @@
 
 **Many more beds are in the archives than in the fits.** Of 138 Mazama sections in Young's Appendix 1, 100 have separate positive thicknesses for both pumice units. Of 52 linked Pinatubo markers, only four pass a same-survey check for three positive layers. These are different problems. At Mazama the lower unit may belong to earlier eruptions. At Pinatubo the main obstacles are matching exposures, survey timing and coverage of the later fall.
 
-[All 34 targets](catalogue.csv) · [Study design](PLAN.md) · [How to model these observations](../FIELD.md) · [Synthetic test of joint reconstruction](../README.md)
+[All 35 targets](catalogue.csv) · [Study design](PLAN.md) · [How to model these observations](../FIELD.md) · [Synthetic test of joint reconstruction](../README.md)
 
 | Case and current scope | What to recover or test next |
 |---|---|
@@ -12,7 +12,9 @@
 | [Aira](#aira) · 178 sites, opening Ōsumi pumice fall | Follow 17 sections with later ash into the wider Aira-Tn record. |
 | [Kikai–Akahoya](#kikaiakahoya) · 187 sites, opening Unit A | Seek later primary ash, starting at Miyawaki. Resolve current deposits and nested layers separately. |
 
-The [catalogue](catalogue.csv) pairs each registered target with **reported** site roles through the addition of [Hunga 2022](../../../eruptions/hunga-2022/README.md) on 18 December 2026. It excludes eight rows marked pseudo. The 4,370 entries comprise 3,091 measurements, 658 minima, 335 intervals, 260 upper limits and 26 Tambora entries without a kind field. Where no separate reported file exists the same file supplies both digests. The released fits use every minimum once at its endpoint. The [source qualifier](../../../docs/methods/reported-minimum-fitting.md) survives. A minimum can reflect several causes. A measurement can cover just one bed. Neither count measures the number of complete eruption sections.
+The [catalogue](catalogue.csv) pairs each registered target with **reported** site roles through the addition of [Novarupta 1912](../../../eruptions/novarupta-1912/README.md) on 18 December 2026. It excludes eight rows marked pseudo. The 4,442 entries comprise 3,151 measurements, 667 minima, 338 intervals, 260 upper limits and 26 Tambora entries without a kind field. Where no separate reported file exists the same file supplies both digests. The released fits use every minimum once at its endpoint. The [source qualifier](../../../docs/methods/reported-minimum-fitting.md) survives. A minimum can reflect several causes. A measurement can cover just one bed. Neither count measures the number of complete eruption sections.
+
+[Novarupta](../../../data/audits/novarupta-1912/README.md) combines three episodes. The [nine profiles](../../../data/audits/novarupta-1912/episodes.csv) give measured layer sums and the [sample index](../../../data/sources/novarupta-1912/stations.csv) identifies horizons that were selected for chemical analysis. Treating the isolated layers as cumulative endpoints [worsens prediction at four other profiles](../../../data/audits/novarupta-1912/RESULTS.md). Test phase-specific predictions with repeated sections grouped and settling lags explicit.
 
 [Hunga](../../../data/audits/hunga-2022/README.md) targets the 15 January plume across stages. The tsunami sand at HT117 separates a surviving package from possible earlier losses. Stage descriptions and a field total at one hill cannot supply independent observations. Seek matched logs at undisturbed surfaces nearby.
 

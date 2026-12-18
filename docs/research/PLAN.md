@@ -10,7 +10,7 @@ Aim to reconstruct the entire primary airfall deposit across all phases of one e
 
 ## From the present catalogue to that goal
 
-The [catalogue](../../eruptions/README.md) has grown from 31 to 34 fitted targets since adoption. The [coverage inventory](../../comparisons/phase-fields/sources/README.md) distinguishes their scope. Pursue new observations and reconstructions of contrasting eruptions alongside improvements to existing cases and methods. Prioritize additional checks where a plausible alternative could change a scientific conclusion.
+The [catalogue](../../eruptions/README.md) has grown from 31 to 35 fitted targets since adoption. The [coverage inventory](../../comparisons/phase-fields/sources/README.md) distinguishes their scope. Pursue new observations and reconstructions of contrasting eruptions alongside improvements to existing cases and methods. Prioritize additional checks where a plausible alternative could change a scientific conclusion.
 
 ### Expand worldwide coverage
 
@@ -22,7 +22,9 @@ Compare the catalogue with [candidate surveys](work/discovery.md) in regions wit
 
 **18 December 2026.** [Veiðivötn 1477](../../eruptions/veidivotn-1477/README.md) adds a contrasting cumulative basaltic survey in an already represented country. Up to 32 proximal layers are reported together. The [thickness comparison](../../data/audits/veidivotn-1477/RESULTS.md) locates a volume deficit above 2 cm. The next survey adds an island setting in the South Pacific.
 
-**18 December 2026.** [Hunga 2022](../../eruptions/hunga-2022/README.md) adds Tonga. The island totals and one western core leave two thirds of median volume beyond the survey. The [distal tests](../../data/audits/hunga-2022/RESULTS.md) show why a distant occurrence with a known collection method would matter. Seek keyed [Novarupta sections](work/discovery.md#next-test) to compare summed episodes with cumulative fallout.
+**18 December 2026.** [Hunga 2022](../../eruptions/hunga-2022/README.md) adds Tonga. The island totals and one western core leave two thirds of median volume beyond the survey. The [distal tests](../../data/audits/hunga-2022/RESULTS.md) show why a distant occurrence with a known collection method would matter.
+
+**18 December 2026.** [Novarupta 1912](../../eruptions/novarupta-1912/README.md) adds the full three-episode target. The [test of selected layer endpoints](../../data/audits/novarupta-1912/RESULTS.md) reinforces the need for a phase-aware comparison on genuinely cumulative sections. The inferred share of thin fallout exceeds published estimates under common assumptions. Check distal integration and examine [Cotopaxi](work/discovery.md#next-test) for linked sections in the Andes.
 
 ### Establish what the field observations measure
 
