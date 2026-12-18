@@ -2,11 +2,13 @@
 
 Reviewed 2026-12-14 UTC at `702e398e265a5748898009f3b3743ba6684a215d`.
 
-> Eight nominal Calbuco measurements are limits. Rebuild the input with the signed observations and check two non-primary records separately. The selection study still needs dated visit and reporting records. If blocked, look for a station key to the western Chaitén sections.
+> The Calbuco primary release corrects station roles and lowers median-map volume 4.1%. Reopen with field instructions for the seven dustings or evidence of undisturbed cover at CAL006. Otherwise seek a key to the western Chaitén sections.
 
 ## Evidence
 
-**Publication check, 18 December 2026 UTC at `e5d4cb76db2e5d986fa842d535989231c435eeaa`.** Both [UKRI workbooks](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/manifest.json) matched and reproduced the [station decisions](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/decisions.csv). The [case page](../../../eruptions/calbuco-2015/README.md) and [audit](../../../data/audits/calbuco-2015/README.md) now qualify the 205-site fit. The [sign experiment](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) retains V-CAL020 and V-CAL087 despite explicit non-primary descriptions. The 183-site alternative bundles these with 22 other exclusions. Neither comparison isolates their effect. Contains data supplied by UKRI.
+**Primary edition, 18 December 2026 UTC at `7ee6d681d7551b88fbe7c376c4aed7c986d8b958`.** [Both field readings, alternatives and replay](../../../data/audits/calbuco-2015/primary/README.md) · [Input](../../../data/inputs/calbuco-2015-primary-reported.csv) · [Maps and results](../../../eruptions/calbuco-2015/README.md). Contains data supplied by UKRI. All ten clear signs enter. CAL020 and CAL087 move to the archive and Cz.18 and CAL002 enter. In [16 fits](../../../data/audits/calbuco-2015/primary/sensitivity.csv) removing the two non-primary reports changes volume by only +0.006% after restoring the signs. Changing the seven tentative points to upper bounds shifts the revised volume by −3.0%. The tenfold CAL093 conflict shifts it by under 0.2%. [Forecasts at 136 common measurements](../../../data/audits/calbuco-2015/primary/matched.csv) improved by 0.075 nats on average, with changed training. The earlier source and selection studies below concern the original edition.
+
+**Publication check, 18 December 2026 UTC at `e5d4cb76db2e5d986fa842d535989231c435eeaa`.** Both [UKRI workbooks](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/manifest.json) matched and reproduced the [station decisions](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/decisions.csv). The [earlier case page](https://github.com/siyulai21/tephra-fallout-isopachs/blob/386a8fb7f7222a65d96ef79d29ab0f33e3f326d0/eruptions/calbuco-2015/README.md) and [first audit](../../../data/audits/calbuco-2015/README.md) qualified the original fit. The [sign experiment](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) retains V-CAL020 and V-CAL087 despite explicit non-primary descriptions. The 183-site alternative bundles these with 22 other exclusions. Neither comparison isolates their effect. Contains data supplied by UKRI.
 
 [Field audit](../../../data/audits/chaiten-2008/README.md) · [Western evidence](../../../data/audits/chaiten-2008/west/CHECKLIST.md) · [Before inclusion](../../../data/audits/chaiten-2008/west/challenge/README.md) · [Seven sensitivity fits](../../../data/audits/chaiten-2008/west/influence/README.md) · [Lake comparison](../../../data/audits/chaiten-2008/teo/influence/README.md) · [Calbuco](../../../data/audits/calbuco-2015/README.md)
 
@@ -38,9 +40,9 @@ Check the [eight-site](../../../comparisons/wrapped-angular-covariance/calibrati
 
 ## Next test
 
-How much does primary-bed selection change Calbuco after restoring its source limits?
+Can dated field notes distinguish measured dustings from nominal codes at CAL073–079?
 
-Start with the 205 reports. Keep four minima in the reported table and score them as exceedances. Fit them at face value and censor four upper bounds. Add V-Cz.18 and V-CAL002 as separate upper bounds. Test removing V-CAL020 and V-CAL087 on the same background. Check V-CAL028–030, the extra endpoint at V-CAL052 and the two unit readings at V-CAL093 separately. Compare scores on shared targets and show the changes in the atlas. Distinguish a correction in reporting from a change in support. The [source ledger](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/README.md) identifies the conflicts.
+Check for new site-specific evidence of the reporting convention or an original surface at CAL006. A regional account covering three pulses cannot settle these questions. Retain both CAL093 scales until a dated log or correction resolves them. The revised survey remains a combined two-pulse estimate.
 
 For Chaitén, can a station key connect the western example data to an observed bed and its original section?
 
@@ -60,11 +62,15 @@ For Sacarosa, keep [the western log comparison](https://github.com/siyulai21/tep
 
 ## Decision
 
-Adopt the clear signs for the next versioned Calbuco survey. Defer replacing the 205-site fit until the primary-bed decisions are explicit and their influence checked. A working interpretation with alternatives suffices for unresolved units. The absence of a visit protocol limits inference about selection but need not delay the correction. Keep the sign-only comparison provisional. Use the full registered numerical rule for the two-site comparison. The primary PP and UU cases and the two mixed cases PU and UP require the finer integration at power 13 regardless of effect size. Also repeat both endpoints of each prespecified total or single-site change of at least 10% at power 12. Keep unresolved flags for failed checks, sign changes and shifts over one percentage point. Use the design for the remaining checks. A small change cannot validate a transcription.
+Adopt the revised 205-site survey. Keep the uncertain scale, accumulation and sign interpretations provisional. Preserve the earlier forecasts and all trace exclusions. Defer a whole-eruption claim and any change to fitting policy. High measured coverage partly reflects moving difficult points into the appropriate limit categories. A new reporting study needs visit records.
+
+Keep the sign-only comparison provisional. Use the full registered numerical rule for the two-site comparison. The primary PP and UU cases and the two mixed cases PU and UP require the finer integration at power 13 regardless of effect size. Also repeat both endpoints of each prespecified total or single-site change of at least 10% at power 12. Keep unresolved flags for failed checks, sign changes and shifts over one percentage point. Use the design for the remaining checks. A small change cannot validate a transcription.
 
 A trajectory reaching the locality, a dry regional interval and a later ash cover each leave open the amount that survived in place. Revise the interpretation if direct evidence establishes a collection window, exposed substrate, layer identity or local transport history. Retain competing scenarios while those are unknown. If blocked, test Calbuco's lake assignments against the original sections and coordinates, including trace conventions.
 
 ## Recovery
+
+Use the [primary replay](../../../data/audits/calbuco-2015/primary/README.md#replay) to check the revised evidence and fit. Start the older comparisons below with the [original edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/386a8fb7f7222a65d96ef79d29ab0f33e3f326d0/eruptions/calbuco-2015) where a historical packet is required.
 
 For selection, the [standard Python calculation](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/selection/REPLAY.md#check-the-result-without-a-fit) needs only the two pattern tables. Expect ratios of 104.63 and 462.28. A full checkout can reproduce the signed and expanded surveys separately. Run `python -m pytest -q tests/test_calbuco_selection.py` for analytical and table checks.
 

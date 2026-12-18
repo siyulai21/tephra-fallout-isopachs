@@ -6,7 +6,7 @@ Use the study code and the [frozen-data setup](../enco-tail/reproduce.md#restore
 
 ## The two incoming cases
 
-Use the original signed inputs and packets. The [posterior table](posterior.csv) records their input and posterior SHA-256 values alongside those of the historical cases. Calbuco and Tajogaite used the [original implementation](https://github.com/siyulai21/tephra-fallout-isopachs/tree/8d94fc059fb97d7c1b5330801848731edc29dcab). The study tested the [integrated implementation](https://github.com/siyulai21/tephra-fallout-isopachs/tree/5570b366e13399526e18171dbd93b0278c415418) against the prototype and a full scalar Calbuco calculation. Its engine digest was `4e300b4163de971313831be811a5fd9cfca8abf7d96df1abc9ec26512f74e571`.
+Use the original signed inputs and packets. The [primary Calbuco release](../../../data/audits/calbuco-2015/primary/README.md) has the same site count but different membership. Recover both prior packets from the commit below in a checkout with history. The [posterior table](posterior.csv) records their input and posterior SHA-256 values alongside those of the historical cases. Calbuco and Tajogaite used the [original implementation](https://github.com/siyulai21/tephra-fallout-isopachs/tree/8d94fc059fb97d7c1b5330801848731edc29dcab). The study tested the [integrated implementation](https://github.com/siyulai21/tephra-fallout-isopachs/tree/5570b366e13399526e18171dbd93b0278c415418) against the prototype and a full scalar Calbuco calculation. Its engine digest was `4e300b4163de971313831be811a5fd9cfca8abf7d96df1abc9ec26512f74e571`.
 
 ~~~sh
 packets="$work/incoming"
@@ -14,8 +14,10 @@ for slug in calbuco-2015 tajogaite-2021
 do
   source_dir="eruptions/$slug/results/wrapped-angular-covariance"
   mkdir -p "$packets/$slug"
-  cp "$source_dir/report.json" "$source_dir/posterior.npz" \
-     "$source_dir/earth-integrals.json" "$packets/$slug/"
+  for name in report.json posterior.npz earth-integrals.json
+  do
+    git show "386a8fb7f7222a65d96ef79d29ab0f33e3f326d0:$source_dir/$name" > "$packets/$slug/$name" || exit 1
+  done
 done
 ~~~
 

@@ -10,7 +10,7 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
-**Publication work.** Check [what is due](SESSION.md#session-cadence) and weigh [unfinished integration](WORKFLOW.md#from-findings-to-published-products) alongside new investigations. The [Fuji Speedway correction](work/japan.md#decision) has reached the atlas. Next compare [Calbuco’s recovered thresholds and non-primary deposits](work/andes.md#decision) with the 205-site release. Keep the current decision with the topic.
+**Publication work.** Check [what is due](SESSION.md#session-cadence) and weigh [unfinished integration](WORKFLOW.md#from-findings-to-published-products) alongside new investigations. The [Fuji Speedway correction](work/japan.md#decision) and [Calbuco primary survey](work/andes.md#decision) have reached the atlas. Prioritize missing whole deposits and [worldwide coverage](PLAN.md#expand-worldwide-coverage) alongside remaining source audits. Keep the current decision with the topic.
 
 **Active investigation.** Seek [independently marked fallout sections](work/phase-evidence.md#next-test) with dated contacts and a measured cumulative bed. At [St Vincent](../../comparisons/phase-fields/st-vincent/README.md) a named layer became more useful when nearby sums disappeared, even as forecasts worsened. At [Marella](../../comparisons/phase-fields/pinatubo/marella/README.md) and [Pollena](../../comparisons/phase-fields/pollena/README.md), apparent advantages also depended on geography. Prioritize a new survey with actual cumulative observations or [recovery records from repeated sampling](work/volume.md#next-test).
 
@@ -26,7 +26,7 @@ First address new evidence that threatens a released conclusion, an integrity fa
 | [Tambora 1815](work/tambora.md) | Trace the Bima and Moressa accounts. Reopen the trench question with original survey control and the five land distances with a station register. |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. The revised medians underpredict at least 50 of 51 shared beds in each test. Resolve conflicting provenance near Spokane before grouping stations. |
 | [Fuji and other Japanese deposits](work/japan.md) | The 93-site Hōei development fit puts 58% of its median-map volume inside the nearest station. The release covers 69 sites. Can western sections test that extrapolation? |
-| [Calbuco and Chaitén](work/andes.md) | Which Calbuco limits and primary beds should enter the next fit? Reserve the selection question for field rules or visit records. Seek a key to the western Chaitén sections. |
+| [Calbuco and Chaitén](work/andes.md) | Calbuco’s revised 205 sites reduce median-map volume by 4.1%. Seek the dusting convention and a record of cover at CAL006. Seek a key to the western Chaitén sections. |
 | [Salak Orange Tuff](work/salak.md) | The table search is closed until a new listing, mirror, field citation or change of access appears. Test the alternative sources against independent geology and check the units in the published calculation. |
 | [St Vincent, La Palma and Martinique](work/atlantic.md) | Island observations can leave most fallout offshore. Check whether mapped stations, distance tables and layer descriptions agree before extending their reach. |
 | [Alaska](work/alaska.md) | Multiple distinct eruptions allow controlled tests of narrow surveys, vent choice and noncomparable archives. |
