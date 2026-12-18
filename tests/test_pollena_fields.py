@@ -71,3 +71,32 @@ def test_threshold_gaussian_and_empirical_score():
     x, w = np.array([4., 1., 3.]), np.array([.1, .5, .4])
     expected = w @ abs(x-2.) - .5*w @ abs(x[:, None]-x) @ w
     assert abs(score(x, w, 2.)["crps"]-expected) < 1e-12
+
+
+def test_geography_and_hidden_readings():
+    from benchmarks.pollena_study import FOLDS, forecasts, observations, positions, support, survey
+
+    sites, _, _ = survey()
+    assert support(sites).nearest_km.min() > 1.
+    assert sites.block[sites.source_id.isin([111, 147, 151, 231])].eq(94).all()
+    for group in FOLDS:
+        target = sites[(sites.block == group) & sites.paired]
+        train = sites[(sites.block != group) & sites.paired]
+        hidden = sites.copy()
+        hidden.loc[hidden.block == group, ["main_cm", "ash_cm", "total_cm"]] = 999
+        hidden = positions(hidden)
+        np.testing.assert_array_equal(hidden.block, sites.block)
+        other = hidden[(hidden.block != group) & hidden.paired]
+        assert other.equals(train)
+        for panel in ("main", "ash", "sector"):
+            y, unit, _ = observations(train, panel)
+            altered = other.copy()
+            for code, column in [(1, "main_cm"), (-1, "ash_cm"), (0, "total_cm")]:
+                altered.loc[unit != code, column] = 999
+            np.testing.assert_array_equal(observations(altered, panel)[0], y)
+        if group == 94:
+            left = forecasts(train, target, "main", 472, 7)
+            right = forecasts(other, hidden.loc[target.index], "main", 472, 7)
+            for a, b in zip(left, right, strict=True):
+                np.testing.assert_array_equal(a[2].total, b[2].total)
+                np.testing.assert_array_equal(a[2].weight, b[2].weight)
