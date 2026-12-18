@@ -12,7 +12,8 @@ from benchmarks.veidivotn import (
 )
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.earth import EarthDomain, earth_cells
+from src.empirical_isopach.core.earth import EarthDomain
+from benchmarks.wrapped_angular.median_field import footprint, rings as median_rings
 from src.empirical_isopach.core.numerics import using_numerics
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.integrate import RULES
@@ -70,43 +71,18 @@ def inputs(name):
     return data, meta
 
 
-def footprint(radius, log_cm, level):
-    """Area above a level, integrating all crossings in log thickness vs LAEA radius."""
-    y = log_cm - np.log(level)
-    if (len(radius) != len(y) or np.any(np.diff(radius) <= 0)
-            or not np.isfinite(y).all() or np.any(y[-1] >= 0)):
-        raise ValueError("Check radial samples and the outermost boundary")
-    # Constant extension inward to the origin. Integrate each linear segment
-    # including separated islands. Each angular sample carries 2π/n radians.
-    r = np.r_[0., radius][:, None]
-    a, b = np.vstack((y[:1], y[:-1])), y
-    change = (a >= 0) != (b >= 0)
-    t = np.divide(a, a - b, out=np.zeros_like(a), where=change)
-    cross = r[:-1] + t * np.diff(r, axis=0)
-    low = np.where(a >= 0, r[:-1], cross)
-    high = np.where(b >= 0, r[1:], cross)
-    return float(np.pi * np.mean(np.sum(high**2 - low**2, axis=0)))
-
-
 def integrate_median(deposit, data, lat, rule, seed):
     domain = EarthDomain.wgs84(lat)
     last = float(domain.rho(data.xy).max())
     edges = np.unique([0., 3., 30., 300., last, domain.rho_max])
-    order, angles, phase = rule
-    volume, remote, surface = 0., 0., 0.
+    volume, remote = 0., 0.
     rings, logs = [], []
-    for low, (xy, area) in zip(edges[:-1], earth_cells(domain, edges, order, angles, 8., phase), strict=True):
-        y = np.concatenate([deposit.quantiles(xy[i:i+96], [.5], prior_seed=seed)[0]
-                            for i in range(0, len(xy), 96)])
-        dv = float(np.exp(y) @ area * 1e-5)
+    for low, radius, log_field, dv in median_rings(deposit, domain, edges, rule, seed):
         volume += dv
         if low >= 300:
             remote += dv
-        surface += area.sum()
-        rings.append(domain.rho(xy[::angles]))
-        logs.append(y.reshape(order, angles))
-    if not np.isclose(surface, np.pi*domain.rho_max**2, rtol=5e-6) or not np.isfinite(volume):
-        raise ArithmeticError("Invalid global integral")
+        rings.append(radius)
+        logs.append(log_field)
     radius, field = np.concatenate(rings), np.vstack(logs)
     return dict(km3=volume, beyond_300_km3=remote, area_1_km2=footprint(radius, field, 1.),
                 area_10_km2=footprint(radius, field, 10.))
