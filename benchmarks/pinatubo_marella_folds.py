@@ -57,12 +57,12 @@ def splits():
     return tasks
 
 
-def evaluate(task):
-    train, test, published, latitude = task
+def evaluate(args):
+    (train, test, published, latitude), powers = args
     diagnostics, events = [], []
     bounded = test.reported_bounds()
     np.testing.assert_array_equal(bounded.lower_censored & ~bounded.interval, published.Kind == "lower_limit")
-    for power in POWERS:
+    for power in powers:
         # The archived log scores at minima are densities. First replay them,
         # then score the original observation under that very same posterior.
         rows = published[["design", "fold", "EvidenceID", "Kind"]].copy()
@@ -123,22 +123,35 @@ def main():
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--verify", action="store_true")
     parser.add_argument("--jobs", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--refine", action="store_true", help="Replay four sensitive folds at power 14")
     parser.add_argument("--output", type=Path, default=OUT)
     args = parser.parse_args()
     tasks = splits()
+    if args.refine:
+        flagged = {("geographic", 2), ("geographic", 3), ("quadrants", 3), ("distal", 0)}
+        tasks = [t for t in tasks if (t[2].design.iloc[0], t[2].fold.iloc[0]) in flagged]
+        if len(tasks) != 4:
+            raise ValueError("Missing refinement group")
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-        runs = list(pool.map(evaluate, tasks))
+        runs = list(pool.map(evaluate, [(task, (14,) if args.refine else POWERS) for task in tasks]))
     events, fits = [pd.concat(group, ignore_index=True) for group in zip(*runs, strict=True)]
-    summary = summarize(events)
-    for name, table in (("events", events), ("folds", summary), ("fold-fits", fits)):
+    if args.refine:
+        if len(events) != 217 or events.isna().any().any() or not np.isfinite(events.select_dtypes("number")).all().all():
+            raise ValueError("Incomplete refinement")
+        tables = [("refined-events", events), ("refined-fits", fits)]
+    else:
+        summary = summarize(events)
+        tables = [("events", events), ("folds", summary), ("fold-fits", fits)]
+    for name, table in tables:
         path = args.output / (name+".csv")
         content = table.to_csv(index=False, float_format="%.10g", lineterminator="\n")
         if args.write:
             path.write_text(content, encoding="utf-8")
         else:
             pd.testing.assert_frame_equal(pd.read_csv(path), pd.read_csv(StringIO(content)), rtol=0., atol=2e-6)
-    warnings = summary[summary.power == 13].sensitive.sum()
-    print(f"{len(fits)} fits, {(~fits.passed).sum()} failed checks, {warnings} sensitive forecasts")
+    print(f"{len(fits)} fits, {(~fits.passed).sum()} failed checks")
+    if not args.refine:
+        print(f"{summary[summary.power == 13].sensitive.sum()} sensitive forecasts")
 
 
 if __name__ == "__main__":
