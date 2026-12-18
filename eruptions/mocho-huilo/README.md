@@ -20,6 +20,8 @@ The MC9A target is the principal pumice bed. The site audit separates the later 
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 33 of 35 fall inside their 95% predictive intervals.
 
+**Do not interpret the posterior mean as the size of this eruption.** Under the [full model](../../comparisons/wrapped-angular-covariance/enco-convex-events/README.md), fields exceeding a million km³ account for over 99% of that mean. The [mean](../../comparisons/wrapped-angular-covariance/enco-huilo/README.md) exceeds 26,121 km³ for the full model and falls below 11.292 km³ for the stored approximation. These extreme extrapolations make the mean unreliable. The table reports the integral of median thickness and a conditional interval from the stored fit. The mean comparison cannot establish the accuracy of either.
+
 [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
