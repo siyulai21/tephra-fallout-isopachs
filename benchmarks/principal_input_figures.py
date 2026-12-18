@@ -71,6 +71,7 @@ NEAR_VENT = {
     "minoan": ("Santorini and Therasia field sections", (-12., -12., 13., 12.)),
     "b-tm": ("Changbaishan–Tianchi area", (-47., -21., 71., 62.)),
     "ilopango-tbj": ("Lake Ilopango area", (-109., -48., 99., 80.)),
+    "novarupta-1912": ("Katmai, Shelikof Strait and Kodiak", (-107., -105., 199., 65.)),
     "pinatubo-1991-layer-c": ("Mount Pinatubo area", (-42., -48., 52., 45.)),
 }
 # Give the nearby offshore and inland plates their own index when their numbers
@@ -118,6 +119,16 @@ class IndexBox:
 
 def align_detail_panels(slug, xy, panels):
     """Separate rows that span a regional frame while retaining existing plate numbers."""
+    if slug == "novarupta-1912":
+        # Separate the vent logs and tight Kodiak soil clusters from remote Gulf stations.
+        frames = [(-98., 39., -77., 57.), (-47., 6., -13., 39.), (-11., -12., 16., 15.),
+                  (11., -32., 43., -12.8), (47., -13., 77., 9.), (45., -43., 87., -14.),
+                  (82., -12., 122., 31.), (123., -20., 190., 34.), (89., -42., 122., -24.),
+                  (55., -95., 127., -45.), (145., -63., 173., -38.), (154., -92., 178., -64.),
+                  (51., 157., 83., 178.), (47., 80., 118., 145.), (180., 120., 210., 145.),
+                  (558., 240., 613., 284.), (57., -296., 137., -212.), (383., -51., 426., -9.)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
     if slug == "hunga-2022":
         # Retain full island outlines around the close pairs. A single Haʻapai
         # panel would put several labels over the same fraction of a kilometre.
@@ -655,6 +666,9 @@ def packet(record):
                      "input_rows": [rows[i]["input_row"] for i in panel.indices]}
                     for number, panel in enumerate(panels, 1)],
     }
+    if slug == "novarupta-1912":
+        from benchmarks.novarupta_terrain import provenance
+        manifest["basemap_relief"]["alaska"] = provenance()
     region = regional_view(slug, xy, panels)
     if region:
         if splits:
@@ -725,6 +739,10 @@ def case_page(record, manifest, directory):
                  f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-30 and GLO-90]({COPERNICUS}) · "
                  "[Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · "
                  f"[{WATER_CREDIT}](https://doi.org/10.5281/zenodo.7254221)")
+    if record["slug"] == "novarupta-1912":
+        shore = ("Bay, village and bearing-based locations are approximate. Some land sections plot "
+                 "offshore. [Position checks](../../../data/audits/novarupta-1912/README.md#positions) · "
+                 "[Terrain grids and credit](../../../data/sources/novarupta-1912/README.md#relief) · " + shore)
     if record["slug"] == "hunga-2022":
         box_description = ("Boxes A and B lead to enlarged island indexes. "
                            "Plate 01 shows the western sediment core. ")

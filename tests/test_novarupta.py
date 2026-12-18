@@ -1,0 +1,166 @@
+"""Field joins, observation semantics and controls on the Novarupta development case."""
+from collections import Counter
+from math import exp, log, pi
+
+import numpy as np
+import pandas as pd
+from PIL import Image
+import pytest
+
+from benchmarks import novarupta as nova
+from benchmarks import novarupta_sensitivity as study
+from benchmarks import novarupta_terrain as terrain
+from benchmarks.novarupta_plate import plates
+from benchmarks.wrapped_angular.thin_fallout import bounds, report
+
+
+def by_id(case):
+    entries = study.readings(case)
+    index = {r["EvidenceID"]: r for r in entries}
+    assert len(index) == len(entries)
+    return index
+
+
+def test_ledger_and_episode_sums():
+    for path, data in nova.build().items():
+        assert path.read_bytes() == data
+    totals = nova.read_csv(nova.AUDIT / "episodes.csv")
+    assert len(totals) == 9
+    for row in totals:
+        amount = sum(float(row[k] or 0) for k in ("AB_cm", "CDE_cm", "FGH_cm"))
+        assert amount == pytest.approx(float(row["sum_cm"]), abs=.002)
+    survey = by_id("principal")
+    assert Counter(r["Kind"] for r in survey.values()) == dict(measurement=60, lower_limit=9, interval=3)
+    assert not {"T8", "T9", "AMA", "S76H", "BB20", "P-KIZHUYAK"} & survey.keys()
+    assert [float(survey[k]["Thickness"]) for k in ("S8", "S9", "K192")] == [129, 24, 19]
+
+
+def test_bracketed_cores_and_relocated_positions():
+    rows = by_id("principal")
+    assert float(rows["656K2"]["Limit_cm"]) == 1
+    assert float(rows["657K1"]["Thickness"]) == 17
+    assert float(rows["662K1"]["Thickness"]) == 2
+    assert float(rows["650K1"]["Lat"]) == pytest.approx(57 + 55/60)
+    assert float(rows["651K1"]["Lon"]) == pytest.approx(-153 - 52.6/60)
+    assert float(rows["P-SHARATIN"]["Lat"]) == pytest.approx(57.458095)
+    assert float(rows["P-MARKA"]["Thickness"]) == 26
+    assert float(by_id("mixed-cap")["657K1"]["Thickness"]) == 25
+    assert float(by_id("focus")["BB20"]["Thickness"]) == 7
+
+
+def test_selected_layer_samples_count_once():
+    rows = by_id("endpoints")
+    extra = rows.keys() - by_id("principal").keys()
+    assert len(extra) == 13 and all(rows[k]["Kind"] == "lower_limit" for k in extra)
+    assert extra.isdisjoint({"S70E", "S70H", "S76H"})
+    assert float(rows["S70EH"]["Limit_cm"]) == 20
+    assert rows.keys() - by_id("distinct").keys() == {"S37H", "S84H"}
+    assert rows.keys() - by_id("withhold-endpoints").keys() == study.PROFILES
+    assert by_id("land-no-soils").keys() == by_id("land").keys() & by_id("no-soils").keys()
+
+
+def test_fitted_challenges_have_matching_inputs_and_stable_integrals():
+    cases = pd.read_csv(nova.AUDIT / "sensitivity.csv", index_col="run")
+    assert tuple(cases.index) == study.CASES and len(cases) == 42
+    assert cases.regional_pass.all()
+    for name, row in cases.iterrows():
+        sample, meta = study.inputs(name)
+        assert row.sites == len(sample.xy)
+        assert row.input_sha256 == meta["input_sha256"]
+    for name in study.FIXED:
+        pair = cases.loc[[name.removesuffix("-polar"), name]]
+        assert pair.input_sha256.nunique() == 1
+        assert list(pair["mode"]) == ["local-direction", "crosswind-polar"]
+    bands = [k + "_km3" for k in study.BANDS]
+    np.testing.assert_allclose(cases[bands].sum(axis=1), cases.km3)
+    for field in ["km3", *bands, "area_1_km2", "area_10_km2"]:
+        tol = .002 if field.endswith("_km2") else .00001
+        np.testing.assert_allclose(cases[field], cases["coarse_" + field], rtol=tol)
+    assert cases.at["focus", "km3"] > 1.2 * cases.at["principal", "km3"]
+    assert cases.at["land-no-soils", "area_10_km2"] > 1.5 * cases.at["principal", "area_10_km2"]
+
+
+def test_same_four_sections_withheld_across_treatments():
+    probes = pd.read_csv(nova.AUDIT / "site-checks.csv").set_index(["run", "id"])
+    assert probes.index.is_unique
+    assert len(probes) == len(study.CASES) * len(study.TESTS)
+    survey = by_id("principal")
+    errors = pd.read_csv(nova.AUDIT / "withheld.csv")
+    factors = {}
+    for name, group in errors.groupby("run"):
+        assert set(group.id) == study.PROFILES and len(group) == 4
+        assert study.PROFILES.isdisjoint(by_id(name))
+        for r in group.itertuples():
+            probe = probes.loc[name, r.id]
+            assert not probe.included and probe.median_cm == r.predicted_cm
+            assert float(survey[r.id]["Thickness"]) == r.observed_cm
+            assert r.abs_log_error == pytest.approx(abs(log(r.predicted_cm / r.observed_cm)))
+            assert r.twofold_miss and 2 * r.predicted_cm < r.observed_cm
+        factors[name] = exp(group.abs_log_error.mean())
+    assert factors == pytest.approx({"withhold": 4.7683, "withhold-endpoints": 16.4029,
+                                    "withhold-endpoints-polar": 16.5804, "withhold-no-minima": 18.047},
+                                   abs=.0001)
+
+
+def test_log_cards_retain_pixels_and_terrain_dimensions():
+    assert len(nova.read_csv(nova.AUDIT / "picks.csv")) == len(nova.read_csv(nova.SOURCE / "contacts.csv")) == 83
+    names = set()
+    for name, image in plates():
+        names.add(name)
+        with Image.open(nova.AUDIT / "logs" / name) as saved:
+            assert image.size == saved.size
+            # Ignore the header and labels, which depend on the local font renderer.
+            if name != "numbered.png":
+                box = (30, 88, 662, image.height - 8)
+                assert image.crop(box).tobytes() == saved.convert("RGB").crop(box).tobytes()
+    assert names == {"numbered.png", *(f"S{i}.png" for i in range(1, 10))}
+    assert terrain.layers().keys() == terrain.WINDOWS.keys()
+    for key, (w, s, e, n, dx, dy) in terrain.WINDOWS.items():
+        assert terrain.layers()[key].shape == (round((n-s)*dy), round((e-w)*dx))
+
+
+def test_thin_volume_handles_plateaus_and_repeated_crossings():
+    # The threshold itself is excluded, including a constant cell of positive area.
+    assert bounds([0, 2], [[0], [0]], 1., 2) == pytest.approx([0, 0])
+    assert bounds([0, 2], [[-1], [-1]], .1, 2) == pytest.approx([0, 0])
+    # T = exp(|r-1| - 1/2). On (1/2, 3/2) the contributions at 1±u combine.
+    exact = 4 * pi * (1 - exp(-.5)) * 1.e-5
+    field = np.array([[.5], [-.5], [.5]]) / log(10.)
+    assert bounds([0, 1, 2], field, 1., 2) == pytest.approx([exact, exact])
+    with pytest.raises(ValueError):
+        bounds([0, 2, 1], field, 1., 1)
+
+
+def test_periodic_envelopes_tighten_and_bracket_direct_quadrature():
+    # Two equal angular sectors. Each sweeps log T from -1 to 1 or back.
+    field = np.array([[-1, 1], [-1, 1]]) / log(10.)
+    exact = 2 * pi * (1 - exp(-1)) * 1.e-5
+    low, high = bounds([0, 2], field, 1., 2)
+    a, b = bounds([0, 2], field, 1., 16)
+    assert low < a < exact < b < high
+    checked = report(study.PACKET, subdivisions=4, check_order=4)
+    lo, hi = checked["below_km3"]
+    assert 6.57 < lo < checked["gauss_below_km3"] < hi < 6.68
+    assert checked["gauss_map_km3"] == pytest.approx(20.5300878282)
+    assert checked["fraction_of_map"][0] > .32
+
+
+def test_crossings_and_conditional_upper_limit():
+    from benchmarks.novarupta_reach import CASES, LEVELS, RAYS, inputs
+
+    runs = pd.read_csv(nova.AUDIT / "reach.csv")
+    assert set(runs.run) == set(CASES)
+    assert set(runs.anchor) == set(RAYS)
+    assert set(runs.cm) == set(LEVELS)
+    assert runs.regional_pass.all()
+    assert (runs.outer_km.isna() == (runs.segments == 0)).all()
+    for name, group in runs.groupby("run"):
+        assert set(group.input_sha256) == {inputs(name)[1]["input_sha256"]}
+    rays = runs.pivot(index=["run", "anchor", "cm"], columns="stride", values="outer_km")
+    assert rays.shape == (96, 2)
+    np.testing.assert_allclose(rays[1], rays[2], atol=.022, equal_nan=True)
+    assert rays[1].loc["endpoints", :, 100].isna().all()
+    assert rays[1].loc["principal", :, 100].notna().all()
+    distance = rays[1].xs(("BB20", 1), level=("anchor", "cm"))
+    assert distance["upper"] < distance["principal"] < distance["focus"]
+    assert runs[runs.run == "upper"].km3.iloc[0] == pytest.approx(20.0217, abs=.0001)

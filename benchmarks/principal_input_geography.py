@@ -16,7 +16,7 @@ from src.empirical_isopach.visualization.deposit_maps import regular_axes
 from src.empirical_isopach.visualization.shorelines import ASSETS as SHORELINE_ASSETS
 from src.empirical_isopach.visualization.shorelines import TIERS, index, island_provenance, local_mask
 from src.empirical_isopach.visualization.shorelines import water_provenance
-from benchmarks import hunga_geography
+from benchmarks import hunga_geography, novarupta_terrain
 
 ROOT = Path(__file__).resolve().parents[1]
 PLACES = ROOT / "src/empirical_isopach/assets/ne_10m_places.csv.gz"
@@ -61,10 +61,14 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
     tier = shoreline_tier(bounds, resolution)
     mask = local_mask(x, y, vent, tier, la_palma=ATLAS_CASE.get() == LA_PALMA,
                       calbuco=ATLAS_CASE.get() == "calbuco-2015")
-    if ATLAS_CASE.get() == "hunga-2022":
+    if ATLAS_CASE.get() in {"hunga-2022", "novarupta-1912"}:
         from src.empirical_isopach.visualization.relief import elevation, shade
-        z = elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
-        hunga_geography.apply(lon, lat, mask, z)
+        span = max(np.ptp(x), np.ptp(y))
+        z = elevation(lon, lat, mask >= 0, span)
+        if ATLAS_CASE.get() == "hunga-2022":
+            hunga_geography.apply(lon, lat, mask, z)
+        else:
+            novarupta_terrain.apply(lon, lat, z, span)
         rgb = shade(z, mask, x, y)
     else:
         rgb = terrain_rgb(lon, lat, mask, x, y)

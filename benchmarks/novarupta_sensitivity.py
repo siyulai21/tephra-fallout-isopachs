@@ -38,9 +38,10 @@ CHANGE = {
     "harbor-table": {"S8": "9.5"},
     "harbor-history": {"S8": "139.7"},
 }
+FIXED = ("endpoints-polar", "distinct-polar", "withhold-endpoints-polar")
 CASES = ("principal", "land", "no-soils", "land-no-soils", "no-shelikof", "no-gulf",
          "no-minima", "no-indexed", "position-nine", "register", "polar", "narrow", "without-H",
-         "endpoints", "distinct", "withhold", "withhold-endpoints", "withhold-no-minima", *OMIT, *CHANGE)
+         "endpoints", "distinct", "withhold", "withhold-endpoints", "withhold-no-minima", *OMIT, *CHANGE, *FIXED)
 TESTS = ("S1", "S2", "S4", "S5", "S6", "S7", "S8", "S9", "S81", "PP45", "P-KIZHUYAK",
          "K192", "P-SHUYAK", "646K1", "656K2", "657K1", "BB5", "BB17", "BB20", "KAT", "SEL")
 BANDS = ("inside_30", "band_30_100", "band_100_200", "band_200_300", "band_300_500", "beyond_500")
@@ -53,6 +54,7 @@ def move(site, xy):
 def readings(name):
     if name not in CASES:
         raise ValueError(name)
+    name = name.removesuffix("-polar")
     sites = {r["id"]: r for r in read_csv(LEDGER)}
     rows = {r["EvidenceID"]: r for r in read_csv(REPORTED)}
     omit = set(OMIT.get(name, ()))
@@ -119,7 +121,8 @@ def inputs(name):
 def evaluate(name, packet):
     return evaluate_run(name, packet, *inputs(name), expected=INPUT, fitting=FITTING,
                         ledger=LEDGER, tests=TESTS, cuts=(30., 100., 200., 300., 500.),
-                        labels=tuple(k + "_km3" for k in BANDS), levels=(1, 10), extra_edges=(3.,))
+                        labels=tuple(k + "_km3" for k in BANDS), levels=(1, 10), extra_edges=(3.,),
+                        continuation="crosswind-polar" if name in FIXED else None)
 
 
 def tables(records):
@@ -131,6 +134,11 @@ def tables(records):
         if (row["run"] != name or row["input_sha256"] != meta["input_sha256"]
                 or row["engine"] != ENGINE or row["sites"] != len(sample.xy)):
             raise ValueError("Wrong sensitivity result")
+        if name in FIXED:
+            paired = records[CASES.index(name.removesuffix("-polar"))]
+            if (row["input_sha256"] != paired["input_sha256"] or row["mode"] != "crosswind-polar"
+                    or paired["mode"] != "local-direction"):
+                raise ValueError("Invalid control for local direction")
         coarse, fine = row["estimates"]
         summary.append(dict(run=name, sites=row["sites"], mode=row["mode"], regional_pass=row["checks"]["passed"],
                             **fine, **{"coarse_" + k: v for k, v in coarse.items()},

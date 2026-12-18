@@ -1,5 +1,7 @@
 """Number the public-domain USGS logs and expose every pick without painting over the source."""
 import argparse
+from hashlib import sha256
+from math import comb
 from io import BytesIO
 from pathlib import Path
 
@@ -60,10 +62,55 @@ def plates():
     yield "numbered.png", marked
 
 
+def contact(paths, index):
+    parts = paths[index]["items"]
+    if index in (3282, 3294):
+        return parts[1][1].y
+    bounds = paths[index]["rect"]
+    if bounds.height < .016:
+        return (bounds.y0 + bounds.y1) / 2
+    if index not in (3323, 3329, 3427, 3428):
+        raise ValueError("Unexpected irregular contact")
+    # Intersect the irregular paths near their mid-width. Allow the curved
+    # margin to contribute its control points only through the Bézier curve.
+    mid = (bounds.x0 + bounds.x1) / 2
+    points = []
+    for _, *controls in parts:
+        n = len(controls) - 1
+        for i in range(1001):
+            t = i / 1000
+            points.append([sum(comb(n, j) * t**j * (1-t)**(n-j) * p[axis]
+                               for j, p in enumerate(controls)) for axis in (0, 1)])
+    return min(points, key=lambda xy: abs(xy[0] - mid))[1]
+
+
+def verify_document(pdf):
+    import pymupdf  # Optional. Only needed for direct verification of the source vectors.
+    if sha256(pdf.read_bytes()).hexdigest() != "e2fdedb34c0ab3166e0a1d057876d28157f7a7d7ae455401eee13f5c4a41c57c":
+        raise ValueError("Different edition of PP1791")
+    with pymupdf.open(pdf) as document:
+        page = document[65]
+        paths = page.get_drawings()
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(4, 4), clip=pymupdf.Rect(32, 239, 570, 748))
+    if pix.samples != Image.open(SOURCE / "figure-20.png").convert("RGB").tobytes():
+        raise ValueError("Different source pixels. Use PyMuPDF 1.26.6.")
+    ticks = [round(contact(paths, i), 5) for i in (4087, 4088, 4089)]
+    if ticks != [404.31839, 435.37671, 467.05670]:
+        raise ValueError("Check ruler scale")
+    for r, control in zip(read_csv(SOURCE / "contacts.csv"), read_csv(AUDIT / "picks.csv"), strict=True):
+        for side in ("base", "top"):
+            y = contact(paths, int(control[side + "_path"]))
+            if r["section"] != control["section"] or f"{y:.4f}" != r[side + "_pt"]:
+                raise ValueError(f"Check {side} of {r}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Create absent plates")
+    parser.add_argument("--pdf", type=Path, help="Check every contact and the ruler on the original page")
     args = parser.parse_args()
+    if args.pdf:
+        verify_document(args.pdf)
     for name, image in plates():
         path = AUDIT / "logs" / name
         if args.write and not path.exists():

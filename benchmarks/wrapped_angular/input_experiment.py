@@ -49,9 +49,9 @@ def integrate_median(deposit, data, lat, rule, seed, cuts, labels, levels, extra
 
 
 def evaluate_run(name, packet, sample, meta, *, expected, fitting, ledger, tests,
-                 cuts, labels, levels, extra_edges=()):
+                 cuts, labels, levels, extra_edges=(), continuation=None, diagnostic=None):
     vent = meta["vent_lonlat"]
-    mode = effective_mode(sample.xy, vent[1])
+    mode = effective_mode(sample.xy, vent[1]) if continuation is None else continuation
     if name == "principal":
         report = json.loads((packet / "report.json").read_bytes())
         if (report["input_sha256"] != expected or report["engine_sha256"] != ENGINE
@@ -80,8 +80,11 @@ def evaluate_run(name, packet, sample, meta, *, expected, fitting, ledger, tests
     cm = np.exp(deposit.quantiles(xy, [.25, .5, .75], prior_seed=81119)).T
     if not np.isfinite(cm).all() or np.any(cm <= 0) or np.any(np.diff(cm, axis=1) < 0):
         raise ArithmeticError("Invalid predictions")
-    return dict(run=name, engine=ENGINE, input_sha256=meta["input_sha256"], mode=mode,
-                sites=len(sample.xy), checks=checks, estimates=estimates, cm=cm.tolist())
+    row = dict(run=name, engine=ENGINE, input_sha256=meta["input_sha256"], mode=mode,
+               sites=len(sample.xy), checks=checks, estimates=estimates, cm=cm.tolist())
+    if diagnostic is not None:
+        row["diagnostic"] = diagnostic(deposit, sample, vent, sites)
+    return row
 
 
 def run(description, packet, cases, evaluate, tables, fitting, expected):
