@@ -2,9 +2,16 @@
 
 Reviewed 2026-12-14 UTC at `1f556dd8a558bb99d3c3dc19f8ed3ac86a24fc33`.
 
-> The Taal map supports running sums of the area entries while the volume plot follows individual entries. Reopen with the GIS area definitions or dated sections. Independently seek the Cotopaxi field key or an Alaskan log.
+> Veiðivötn adds a cumulative basaltic survey. In Tonga 69 numeric thicknesses reduce to 60 coordinate pairs before any check of preservation. Seek station links to timed sections or inspect the Novarupta register.
 
 ## Evidence
+
+**Veiðivötn, 18 December 2026 UTC, `44e53e3757da69d0fcd33b3573ccaa84ea23d930`.** Added the [1477 basaltic fall](../../../eruptions/veidivotn-1477/README.md). The [43 sites](../../../data/audits/veidivotn-1477/README.md) in four sources include five minima and two discontinuous beds. [Volume by thickness](../../../data/audits/veidivotn-1477/RESULTS.md) shows that outer extrapolation alone cannot explain disagreement with published contours. Reopen the [older surveys](../../../data/audits/veidivotn-1477/SEARCH.md) if original station keys, unit logs or reliable map control become available.
+
+**Two independent searches, 18 December 2026 UTC, starting at `5bf8efaea6dc53b94b464d7e84c4f16c39cd042b`.** Checked the following primary records separately after specialist review. These are leads for a field audit. Earlier leads below remain unreviewed.
+
+* **Hunga Tonga–Hunga Haʻapai, 15 January 2022.** [Kelly et al. (2024)](https://doi.org/10.1007/s00445-024-01744-6), [Supplemental Table 1](https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-024-01744-6/MediaObjects/445_2024_1744_MOESM2_ESM.xlsx), SHA-256 `17c7be236b688f4248a9dd699eeb0c4d6ec5e8e364140e5377af4bc3982adb66`. In Hunga_Deposits rows 6–76 take numeric column I in cm and group by unrounded D and E. There are 69 numeric records at 60 pairs, including 49 at 42 pairs on Tongatapu. Check row 6 for a near-zero calibration assumption. Read S–U on sampling, disturbance and collection surface. Counts do not yet distinguish repeated samples from observations of different beds.
+* **Novarupta 1912.** Hildreth and Fierstein, [USGS Professional Paper 1791](https://www.arlis.org/docs/vol1/D/795250655.pdf#page=67), Alaska archive SHA-256 `e2fdedb34c0ab3166e0a1d057876d28157f7a7d7ae455401eee13f5c4a41c57c`. Printed p. 87 reports 382 sections. Fig. 21, p. 51 gives 23 cm for A–H at Katmai village. Fig. 45, p. 72 near Lethe Hills gives about 96 cm by adding C+D, E, F+G and H (13, 9, about 70 and 4 cm). Episode I ignimbrite underneath does not supply its fall depth. Defer these sections until their positions and identities can be checked against Fig. 20, the [1989 thesis](https://dggs.alaska.gov/pubs/id/27791) or [1992 survey](https://pubs.usgs.gov/publication/70017062). No keyed register recovered.
 
 **Taal, 18 December 2026 UTC, `c2d7ab138062bc9a8600c253daac1b75a803c5fc`.** The [publication comparison](../../../comparisons/taal-2020/README.md) finds the area discrepancy on three contours using two scales. A boat proxy partly supports the tabulated 45 cm, with conflicting map and text labels. The [station leads](../../../comparisons/taal-2020/EVIDENCE.md) include four layers at Talisay. No original area file or matched survey register was recovered. This scoped study leaves earlier leads below unreviewed.
 
@@ -20,17 +27,23 @@ West Java now has a [separate Salak investigation](salak.md) and [map ledger](..
 
 ## Next test
 
-Check whether the original Cotopaxi field sheets connect the thickness readings for Layers 3 and 5 to named outcrops.
+Audit the Hunga table against the dated sections in [Wu et al. (2026)](https://doi.org/10.1016/j.epsl.2026.120041), Fig. 1 and Supplementary Table S1. Check HT117_tot at Nomuka-iki on tsunami sand for truncation. Trace the 4 versus 4.5 cm readings, the time and the sampled material. Confirm each station link independently before assigning totals or phases. A preserved 15 January bed cannot by itself establish a December–January total. The crosswalk remains open.
+
+Alternatively check whether the original Cotopaxi field sheets connect the thickness readings for Layers 3 and 5 to named outcrops.
 
 [Biass and Bonadonna (2011)](https://doi.org/10.1007/s00445-010-0404-5), pp. 74–75 and Appendix 2, give two leads on the same surveys. Table 9 lists **largest lithics** under 19 and 25 outcrop IDs, with 15 IDs in common. For example CP001 occurs in both, CP009 only in the first and CP002 only in the second. Check the full CP series against earlier publications, theses and field supplements. Figure 2 gives separate maps of thickness in cm. Inventory the annotated dots, contour labels and ambiguous associations on each panel independently. Do the identities, sampling directions and coordinate control support a crosswalk? A shared ID across layers can identify one section at different times. It cannot transfer a thickness between beds. Table order or equal counts cannot establish the map links.
 
 ## Decision
+
+Publish Veiðivötn provisionally and retain the model. The station evidence justifies a map but preservation and the large area differences limit inference. Prioritize Hunga as a new geographic setting. Defer fitting it pending review of station identities, totals, reworking and units.
 
 Close the Taal replay. Reopen with an original polygon and its area field, the actual fit input, or dated section logs. Preserve reported thicknesses without assigning personal pins or town centres. Compare the outer area both to the last entry and to the sum before using other published curves.
 
 Admit a candidate survey to field audit when the event, location, measurement type and source identity are reconstructible. Document a useful negative search and the condition to reopen it. If only contours survive, keep a publication-level comparison separate from site observations. A fallback is to verify a disputed Alaskan sample against its source logs. For the Pink and Brown units at Half Cone in [DGGS PR 126](https://doi.org/10.14509/30839), check the [Alaska handover](alaska.md) and the three Anchor Point controls before beginning. Read the [original analysis](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/PROTOCOL.md), [external sample check](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/EXTERNAL.md) and [analytical standards](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/STANDARDS.md) in order.
 
 ## Recovery
+
+For Veiðivötn follow the [field and numerical replay](../../../data/audits/veidivotn-1477/RESULTS.md#reproduce). Use separate work directories for the two source editions.
 
 Run `python -m benchmarks.taal_volume --verify` and `python -m benchmarks.taal_plot` for [14 tables and one chart](../../../comparisons/taal-2020/CHECKS.md). The optional image check requires separately retrieved originals.
 
