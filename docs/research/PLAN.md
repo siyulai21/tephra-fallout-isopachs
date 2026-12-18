@@ -6,11 +6,17 @@ Adopted 17 December 2026 UTC. Revised 18 December under the [founder’s charter
 
 Choose an eruption, identify which airborne material fell, and reconstruct its thickness, extent and bulk volume. Trace a map or estimate back to the field sections that support it. See where the answer depends on missing beds, unsampled directions, extrapolation or assumptions about preservation. Reproduce it, challenge a correlation and find out which conclusions would change.
 
-Work toward whole-eruption fallout where the evidence allows. Retain useful estimates for named units. A single phase can be well measured while the volume of the whole deposit remains unknown.
+Aim to reconstruct the entire primary airfall deposit across all phases of one eruption. Retain useful estimates for named units when the whole deposit remains uncertain. The geographic extent of a map and the phases it represents are separate questions.
 
 ## From the present catalogue to that goal
 
 At the start of this plan the [catalogue](../../eruptions/README.md) covers 31 fitted targets. The [coverage inventory](../../comparisons/phase-fields/sources/README.md) distinguishes their scope. Pursue new observations and reconstructions of contrasting eruptions alongside improvements to existing cases and methods. Prioritize additional checks where a plausible alternative could change a scientific conclusion.
+
+### Expand worldwide coverage
+
+Compare the catalogue with [candidate surveys](work/discovery.md) in regions with few reconstructions. Look for explosive eruptions with recoverable thickness observations in local-language field reports, supplementary tables and maps of measured sites. Check names and ages to distinguish a new event from another survey or phase of a known eruption.
+
+**Milestone.** [Recover observations](../NEW_ERUPTION.md) for an eruption missing from the catalogue. Reconstruct the isopachs and estimate the volume independently with the repository’s standard methods. Publish the case and validation results in the catalogue and add its map to the atlas. Keep comparisons with published contours and interpolated fields separate from the fit. At review, distinguish newly represented eruptions and regions from improved phase coverage of existing events.
 
 ### Establish what the field observations measure
 
