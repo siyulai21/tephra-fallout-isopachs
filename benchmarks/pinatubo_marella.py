@@ -299,7 +299,8 @@ def main():
     tables = calculate(args.jobs)
     for name, frame in tables.items():
         path = args.output / (name+".csv")
-        content = frame.to_csv(index=False, float_format="%.8f", lineterminator="\n")
+        precision = "%.14g" if name == "fits" else "%.8f"
+        content = frame.to_csv(index=False, float_format=precision, lineterminator="\n")
         if args.write:
             path.write_text(content, encoding="utf-8")
         else:

@@ -82,6 +82,7 @@ def test_decision_changes_even_below_precision_tolerance():
 
 def test_split_pairs_match_archived_editions():
     from benchmarks import pinatubo_marella_folds as folds
+    from benchmarks.pinatubo_marella_plot import figure
 
     blocks = folds.splits()
     assert sum(len(test.xy) for _, test, _, _ in blocks) == 529
@@ -92,3 +93,11 @@ def test_split_pairs_match_archived_editions():
     pd.testing.assert_frame_equal(summary, pd.read_csv(study.OUT / "folds.csv"), rtol=0., atol=2e-8)
     with pytest.raises(ValueError, match="Incomplete"):
         folds.summarize(events.iloc[:-1])
+
+    original = pd.read_csv(study.PACKET / "heldout.csv.gz")
+    joined = events[events.power == 12].merge(original, on=folds.KEYS, validate="one_to_one")
+    assert len(joined) == 529
+    minimum = joined[joined.Kind == "lower_limit"]
+    assert len(minimum) == 65
+    np.testing.assert_allclose(minimum.default_log_score, np.log1p(-minimum.cdf), atol=1e-7, rtol=0.)
+    assert figure(study.OUT) == (study.OUT / "comparison.svg").read_text(encoding="utf-8")
