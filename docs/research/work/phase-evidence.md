@@ -6,6 +6,8 @@ Reviewed 2026-12-17 UTC at `a5d71676cb7877dbe5a11e6d1aced6be358ed41a`.
 
 ## Evidence
 
+**Taal lead, 18 December 2026 UTC, `c2d7ab138062bc9a8600c253daac1b75a803c5fc`.** The [Talisay section](../../../comparisons/taal-2020/EVIDENCE.md#which-deposit-was-recorded) gives 40 mm across four layers. Tagaytay reportedly lacks the basal layer. Seek matched locations, contacts and collection times before inferring phase totals or an absence. Subsequent ashfall leaves the interval open. This scoped comparison leaves the catalogue and earlier leads untouched.
+
 **Marella, 18 December 2026 UTC, `9548586075f5965497f05512c3b00ee06504a7bb`.** The [contact review](../../../comparisons/phase-fields/pinatubo/marella/EVIDENCE.md) recovers 28 cm of preserved C. Two [registered sites](../../../data/audits/Pinatubo-1991/reaudit/localities.csv), K-27 and P7-091, fit the nominal geographic description. The [position test](../../../comparisons/phase-fields/pinatubo/marella/roster.csv) cannot establish identity. At section 17 a flow precedes another centimetre of fall. Inspect the beds above any proposed stopping contact. No new evidence for a complete A–D section or change to other eruptions.
 
 **Tambora, 17 December 2026 UTC, `c6e81fe87016e87e52d440cde8ae6a0190914832`.** The [northwest logs](../../../data/audits/tambora-1815/trenches/README.md) have matching 24 cm subtotals and 16 cm pumice, yet the ash thicknesses disagree under rounding. Retain F-2 to F-4 as 39 cm of April components at the Gully. Keep the three T7S1 entries local. Search for later airborne deposits including patchy F-6. A regional profile cannot complete a specific wall.

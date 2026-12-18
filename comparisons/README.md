@@ -14,6 +14,10 @@ Across **31 eruptions and 4,231 accepted observations**, the geographic tests in
 
 The [La Palma study](../eruptions/tajogaite-2021/README.md) illustrates why local bed predictions and whole-Earth volume need separate evaluation. Geographic intervals cover 260 of 262 measurements. The primary median still falls below all 14 readings within 1 km and assigns 86.5% of the integrated volume to the region beyond the farthest fitted site. At [Calbuco](../eruptions/calbuco-2015/README.md) three points remain for training when the main lobe is withheld.
 
+## Reading published contour areas
+
+The [January 2020 Taal comparison](taal-2020/README.md) checks a published map against its fitted curve. The outer contour encloses about 8,600 km², close to the sum of seven entries. The plot uses the last entry alone, about 3,865 km². See how that choice and the thickness assumed inside the first contour affect three volume estimates. Taal remains outside the fitted catalogue.
+
 ## Where predictions fail
 
 These investigations keep the [29-eruption edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4) fixed so changes to the catalogue do not change the comparisons.

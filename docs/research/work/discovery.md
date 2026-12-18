@@ -2,9 +2,11 @@
 
 Reviewed 2026-12-14 UTC at `1f556dd8a558bb99d3c3dc19f8ed3ac86a24fc33`.
 
-> The Cotopaxi appendix labels largest lithics. It cannot assign thicknesses by table order. If the field key is missing, look for an independent Alaska log or recheck sample identities with the relevant controls.
+> The Taal map supports running sums of the area entries while the volume plot follows individual entries. Reopen with the GIS area definitions or dated sections. Independently seek the Cotopaxi field key or an Alaskan log.
 
 ## Evidence
+
+**Taal, 18 December 2026 UTC, `c2d7ab138062bc9a8600c253daac1b75a803c5fc`.** The [publication comparison](../../../comparisons/taal-2020/README.md) finds the area discrepancy on three contours using two scales. A boat proxy partly supports the tabulated 45 cm, with conflicting map and text labels. The [station leads](../../../comparisons/taal-2020/EVIDENCE.md) include four layers at Talisay. No original area file or matched survey register was recovered. This scoped study leaves earlier leads below unreviewed.
 
 [Catalogue](../../../eruptions/README.md) · [Survey extent](../../../comparisons/survey-extent.md) · [Source workflow](../../NEW_ERUPTION.md) · [Existing source index](../../../data/inputs/README.md)
 
@@ -24,8 +26,12 @@ Check whether the original Cotopaxi field sheets connect the thickness readings 
 
 ## Decision
 
+Close the Taal replay. Reopen with an original polygon and its area field, the actual fit input, or dated section logs. Preserve reported thicknesses without assigning personal pins or town centres. Compare the outer area both to the last entry and to the sum before using other published curves.
+
 Admit a candidate survey to field audit when the event, location, measurement type and source identity are reconstructible. Document a useful negative search and the condition to reopen it. If only contours survive, keep a publication-level comparison separate from site observations. A fallback is to verify a disputed Alaskan sample against its source logs. For the Pink and Brown units at Half Cone in [DGGS PR 126](https://doi.org/10.14509/30839), check the [Alaska handover](alaska.md) and the three Anchor Point controls before beginning. Read the [original analysis](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/PROTOCOL.md), [external sample check](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/EXTERNAL.md) and [analytical standards](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e3f162bee48d3b2b1f24b300d109f7b0a339529e/data/audits/half-cone-400-bp/anchor-point/STANDARDS.md) in order.
 
 ## Recovery
+
+Run `python -m benchmarks.taal_volume --verify` and `python -m benchmarks.taal_plot` for [14 tables and one chart](../../../comparisons/taal-2020/CHECKS.md). The optional image check requires separately retrieved originals.
 
 Run `python -m benchmarks.verify_sources --list` and check the [site evidence worksheet](../../../templates/SITE_EVIDENCE.md). A tractable result is a complete inventory of an archive's spreadsheet columns, coordinate system, survey overlap, source rights, number of candidate observations and the missing decision-critical field. Preserve public locators even when extraction is blocked.
