@@ -11,7 +11,7 @@ python -m benchmarks.taal_plot
 python -m pytest -q tests/test_taal_geometry.py tests/test_taal_laws.py
 ```
 
-Use `python -m benchmarks.taal_volume --write --output results/taal-replay` for a separate copy. The [driver](../../benchmarks/taal_volume.py) verifies the exact [input](levels.csv), recomputes all 14 tables and compares numbers with relative tolerance 2 × 10⁻⁷ and absolute tolerance 10⁻⁸. It checks integration and search differences against an absolute 10⁻⁷ km³. The [graphic](../../benchmarks/taal_plot.py) regenerates from two verified tables. Tested with Python 3.12.14, NumPy 2.4.6, SciPy 1.18.1, pandas 3.1.1, Pillow 13.0.0 and pyproj 3.8.0. Calculation and plot revision `ad0653f4209c39169cfa78fedb68aee7359e7077`.
+Use `python -m benchmarks.taal_volume --write --output results/taal-replay` for a separate copy. The [driver](../../benchmarks/taal_volume.py) verifies the exact [input](levels.csv), recomputes all 14 tables and compares numbers with relative tolerance 2 × 10⁻⁷ and absolute tolerance 10⁻⁸. It checks integration and search differences against an absolute 10⁻⁷ km³. The [graphic](../../benchmarks/taal_plot.py) regenerates from two verified tables. Tested with Python 3.12.14, NumPy 2.4.6, SciPy 1.18.1, pandas 3.1.1, Pillow 13.0.0 and pyproj 3.8.0. Calculation and plot revision `fc4a19ac6e2c9bd4fc66a0867d22818340d08685`.
 
 ## Check the source graphics
 
@@ -43,6 +43,14 @@ For area A in km², x = √A in km, thickness T in cm, bulk km³ = 10⁻⁵ ∫ 
 - With λ in 5–20 km and n in 0.2–20 the direct 45 cm fit hits λ = 5, n = 0.58458. Lowering the λ floor to 1 yields λ = 1.733 and 0.16251 km³ instead of 0.09040. Raising it to 10 yields 0.05251. The bands fit at 45 cm has λ = 6.227 and n = 0.42958. A preliminary calculation fixing λ at 5 was unsuitable for this case. All reported fits search over both parameters. In the scale table `cap_100_cm` is the clipping depth that brings the fitted integral to 0.100 km³, likewise 78, 81 and 84 in thousandths of a km³. Blanks mean the unrestricted curve already falls short. For bands at 45 cm the 0.100 comparison requires a cap about 10.47 m high. This is a property of that curve.
 
 [Level predictions](results/predictions.csv) and [volumes](results/volumes.csv) retain every case. The central direct estimates miss Fig. 6's 0.056797, 0.041502 and 0.09042 by −3.42, −22.71 and −1.76 units of the last printed place. All three **fail** the specified exactness check despite differences below 0.06%. The power result even rounds to 0.041 instead of 0.042 at three decimals. No [common rounding of x](results/rounding.csv) to zero through four decimals meets all three criteria. Among [128 corners](results/corners.csv) at ±0.005 km² the exponential range reaches the printed value. The power range ends at 0.041483. Corners are a sensitivity check, without a global bound on rounding. We did not reproduce the uncertainty draws or tune for a match.
+
+## Reproducibility correction
+
+On the first review revision `6ac7b148c298a549182f09cebe7458c516e4dfcc`, the [branch test](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/50253207434) stopped at an abnormal line search for direct45 with λ floor 1 and the finer grid. The [merge trial](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/50253265459) on identical content passed. With `OPENBLAS_CORETYPE=Sandybridge` and `Prescott` we reproduced failures on direct40 and direct50 respectively. The original selection chose the lowest reported error even when a failed line search beat a converged fit by around 10⁻¹⁶.
+
+The revised replay recomputes each loss, including failed trials, and compares against the grid minimum. Among converged fits within 10⁻¹² of the best value it chooses the smallest projected gradient. It refines the free derivatives with bounded least squares and requires projected gradient at most 10⁻⁹ in log parameters while retaining the loss check. A failed search with a materially better minimum blocks the result. Selecting by convergence alone proved insufficient for one boundary case. The direction of the derivative at each bound matters.
+
+The 11 focused tests, including deliberately failed trials and a wrong boundary, passed separately with `OPENBLAS_CORETYPE` set to Haswell, Sandybridge, Prescott, SkylakeX, Nehalem and CORE2 on the same host. These are dispatch choices on one computer. All 14 tables passed under each setting. Regeneration changed no total by more than 2.2 × 10⁻¹⁰ km³. We regenerated the four affected tables and the chart, keeping the original scientific and replay tolerances.
 
 ## How far can the values move?
 
