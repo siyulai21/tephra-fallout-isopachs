@@ -75,9 +75,12 @@ The following are additional descriptive results under the same rules. They are 
 
 | Edition | Design | Measured | Wrapped bed | Arithmetic IDW | Geometric IDW | Constant |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [Calbuco 2015](additional/calbuco-2015-082379dba0d4/) | Geographic | 145 | 0.9843 | 1.5567 | 1.3729 | 2.3655 |
+| [Calbuco 2015, original](additional/calbuco-2015-082379dba0d4/) | Geographic | 145 | 0.9843 | 1.5567 | 1.3729 | 2.3655 |
 | | Quadrants | 145 | 1.9448 | 2.9328 | 2.5933 | 1.7099 |
 | | Distal | 33 | 0.9657 | 2.0439 | 1.5897 | 2.7947 |
+| [Calbuco 2015, primary](additional/calbuco-2015-337d8d3a0568/) | Geographic | 137 | 0.8782 | 1.5219 | 1.3284 | 2.3852 |
+| | Quadrants | 137 | 1.9030 | 2.9340 | 2.5919 | 1.6913 |
+| | Distal | 31 | 1.0852 | 2.2298 | 1.7509 | 2.9823 |
 | [St. Helens, 206 sites](additional/mount-st-helens-1980-220e8829c503/) | Geographic | 180 | 2.1443 | 1.3264 | 1.0244 | 1.7043 |
 | | Quadrants | 180 | 2.9762 | 1.6732 | 1.3013 | 1.0268 |
 | | Distal | 52 | 3.5412 | 2.3497 | 1.2927 | 2.3754 |
@@ -88,7 +91,8 @@ The following are additional descriptive results under the same rules. They are 
 | | Quadrants | 69 | 1.1321 | 1.0521 | 1.0638 | 1.0488 |
 | | Distal | 18 | 1.3991 | 1.0270 | 0.8159 | 1.3200 |
 
-- **Calbuco.** Quadrant 0 has only three training positions, 141 direct measurements and 60 test intervals. Bed error on those measurements is 5.173, with 137 predictions below half. Each of the other two occupied quadrants holds out only two direct readings. Equal-fold averages mask this imbalance. The constant is competitive.
+- **Calbuco, primary.** [Source corrections](../../../data/audits/calbuco-2015/primary/README.md) change the measured targets. In quadrant 0 the three training positions still leave all 133 measured depths underpredicted, 129 by over a factor of two. Bed log error is 5.067 against 1.872 for geometric IDW. Rebuild this edition with `PYTHON=python sh comparisons/wrapped-angular-covariance/idw-control/replay-release.sh calbuco-2015`.
+- **Calbuco, original.** Quadrant 0 has only three training positions, 141 direct measurements and 60 test intervals. Bed error on those measurements is 5.173, with 137 predictions below half. Each of the other two occupied quadrants holds out only two direct readings. Equal-fold averages mask this imbalance. The constant is competitive.
 - **St. Helens.** All three scores exceed the three deterministic alternatives. Geographic error in centimetres favours the bed over IDW, with 1.80 cm against 2.34 and 1.89. Small absolute misses can still be severe on the relative scale in thin deposits. See [paired evidence and training changes](HELENS.md). In a subsequent [controlled refit](FIXED-MASK.md), adding the eligible minima as points and intervals as intervals to the same revised training masks raises geographic error from 1.766 to 2.144. Most deterioration occurs in the remote eastern deposit.
 - **Tajogaite.** Geographic scores on Shatto's 253 direct totals and Bonadonna's nine are 0.592 and 0.611 for the bed. At the 14 directly measured sites within 1 km, bed error 0.522 and primary error 1.133 compare with arithmetic 0.610 and geometric 0.597. At 23 sites at least 10 km away, bed error rises to 1.394. In quadrant 2 the wrapped bed loses to both controls on 43 measured targets. See the [support table](additional/tajogaite-2021-e6b56d96e9bb/support.csv) and [field and volume checks](../../../data/audits/tajogaite-2021/SENSITIVITY.md).
 

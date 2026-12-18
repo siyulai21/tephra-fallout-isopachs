@@ -3,11 +3,13 @@ from collections import Counter
 import csv
 from io import StringIO
 import json
+import gzip
+import math
 
 from benchmarks import andes_calbuco as old
 from benchmarks import andes_calbuco_primary as case
 from benchmarks import andes_calbuco_comparison as study
-from benchmarks.european_airfall import read_csv
+from benchmarks.european_airfall import ROOT, read_csv
 from src.empirical_isopach.core.archive import load_inventory
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import dataset_record
@@ -77,3 +79,44 @@ def test_comparisons_vary_the_intended_records_only():
         assert arms[name].keys() <= main.keys()
         assert {k for k, r in main.items() if arms[name].get(k) != r} == keys
     assert len(study.sites()) == 207
+
+
+def test_published_source_contrasts_and_common_targets():
+    study.verify({p: read_csv(case.AUDIT / p) for p in ("sensitivity.csv", "medians-cm.csv")})
+    old_rows = {r["EvidenceID"]: r for r in read_csv(old.INPUT)}
+    shared = {r["EvidenceID"] for r in read_csv(case.REPORTED)
+              if r["Kind"] == "measurement" and r["EvidenceID"] in old_rows
+              and all(r[k] == old_rows[r["EvidenceID"]][k] for k in ("Kind", "Thickness", "Lon", "Lat"))}
+    rows = read_csv(case.AUDIT / "matched.csv")
+    assert {r["evidence_id"] for r in rows} == shared
+    assert len(shared) == len(rows) == 136
+    assert [r["evidence_id"] for r in rows if r["old_fold"] != r["primary_fold"]] == ["V-CAL040"]
+    assert sum(int(r["old_covered95"]) for r in rows) == 133
+    assert sum(int(r["primary_covered95"]) for r in rows) == 134
+
+
+def test_calbuco_forecasts_and_simulation_ranks_match_the_new_packet():
+    # The old control is separately replayable. Recompute the new columns from signed files in a shallow clone.
+    release = ROOT / "eruptions/calbuco-2015/results/wrapped-angular-covariance"
+    report = json.loads((release / "report.json").read_bytes())
+    draws = json.loads((release / "earth-integrals.json").read_bytes())["joint_volume"]["final_draws_km3"]
+    pooled = sorted(x for population in draws for x in population)
+    ranks = [r for r in read_csv(case.AUDIT / "precision.csv") if r["edition"] == "primary"]
+    assert len(ranks) == 3
+    for r in ranks:
+        assert int(r["draws"]) == len(pooled)
+        for side in ("low", "high"):
+            assert float(r[side + "_km3"]) == pooled[int(r[side + "_rank"]) - 1]
+    table = read_csv(case.AUDIT / "sensitivity.csv")
+    main, = [r for r in table if r["arm"] == "primary"]
+    assert main["sha256"] == report["input_sha256"]
+    assert float(main["median_km3"]) == json.loads((release / "earth-integrals.json").read_bytes())["volumes_km3"][1]
+    intervals = read_csv(case.AUDIT / "intervals.csv")
+    assert {r["evidence_id"] for r in intervals if not r["primary_delta"]} == {"V-CAL006", "V-CAL052"}
+    with gzip.open(release / "heldout.csv.gz", "rt") as stream:
+        predicted = {(int(r["row_id"]), r["design"]): float(r["log_score"]) for r in csv.DictReader(stream)}
+    records = dict(enumerate(read_csv(case.REPORTED), 2))
+    expected = {r["EvidenceID"]: predicted[i, "geographic"] - predicted[i, "distal"] for i, r in records.items()
+                if r["Kind"] == "interval" and (i, "distal") in predicted}
+    assert {r["evidence_id"]: float(r["primary_delta"]) for r in intervals if r["primary_delta"]} == expected
+    assert math.isclose(sum(expected.values()), 3.615239032334)

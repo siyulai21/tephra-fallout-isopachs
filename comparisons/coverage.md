@@ -15,7 +15,7 @@ These quantities describe the survey and the particular partitions. Neither esti
 
 ## Which observations?
 
-The 3,029 records scored as measurements include [Tambora’s 26 points](../eruptions/tambora/README.md). The supplied table lacks a `Kind` field. Its inclusion flags led to point scores while the source audit remains pending. The other 3,003 are classified as measurements in the [reported inventory](phase-fields/sources/README.md). This distinction affects how to interpret the scores. It leaves the holdouts and denominators unchanged.
+The 3,021 records scored as measurements include [Tambora’s 26 points](../eruptions/tambora/README.md). The supplied table lacks a `Kind` field. Its inclusion flags led to point scores while the source audit remains pending. The other 2,995 are classified as measurements in the [reported inventory](phase-fields/sources/README.md). This distinction affects how to interpret the scores. It leaves the holdouts and denominators unchanged.
 
 The fit report's `coverage95_exact` uses **point records**, including a reported minimum fitted at its lower bound. A point comparison at that bound does not check whether an unknown greater thickness was covered. The [catalogue](../eruptions/README.md) uses **records scored as measurements** for coverage and scores minima separately as exceedances. Upper limits and intervals are excluded from both coverage rates. They remain in the appropriate event scores. Counts refer to geographic validation only.
 
@@ -35,11 +35,11 @@ For each population the two rates differ mathematically in 29 surveys and give d
 
 | Weighting across the 31 surveys | Measured beds | Points including minima |
 |---|---:|---:|
-| Equal populated blocks within each survey, then equal surveys | 90.74% | 89.51% |
-| Equal rows within each survey, then equal surveys | 91.04% | 89.63% |
-| All eligible rows pooled across surveys | 2,748/3,029 (90.72%) | 3,273/3,666 (89.28%) |
+| Equal populated blocks within each survey, then equal surveys | 90.88% | 89.56% |
+| Equal rows within each survey, then equal surveys | 91.17% | 89.68% |
+| All eligible rows pooled across surveys | 2,746/3,021 (90.90%) | 3,274/3,665 (89.33%) |
 
-The catalogue's 90.7% is the first measured value rounded to one decimal. The last measured value happens to round to the same number. Do not treat that agreement as a check on weighting. The difference between populations also changes the conditioning sets. The 637 minima are mixed with measurements during fitting.
+The catalogue's 90.9% is the first measured value rounded to one decimal. The last measured value happens to round to the same number. Do not treat that agreement as a check on weighting. The difference between populations also changes the conditioning sets. The 644 minima are mixed with measurements during fitting.
 
 ## Reproduce or recover a previous release
 

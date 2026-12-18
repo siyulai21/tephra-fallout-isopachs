@@ -1,5 +1,6 @@
 """Calbuco public-policy sensitivity, PLAN.md. Contains data supplied by UKRI."""
 import argparse
+from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -164,6 +165,55 @@ def matched(control, primary):
     return rows
 
 
+def interval_deltas(control, primary):
+    """Trace the changed distal minus geographic interval scores, including the two lost targets."""
+    from benchmarks.wrapped_angular.field_validation import checked_inputs
+
+    merged = {}
+    for label, path, folder in (("old", old.INPUT, control), ("primary", new.FITTING, primary)):
+        _, _, forecasts = checked_inputs({"file": path.name, "slug": old.SLUG}, path.parent, folder)
+        records = dict(enumerate(read_csv(path), 2))
+        scores = {}
+        for row in forecasts:
+            if row["design"] in ("distal", "geographic") and row["kind"] == "interval":
+                r = records[int(row["row_id"])]
+                key = tuple(r[k] for k in ("EvidenceID", "Lon", "Lat", "Lower_cm", "Upper_cm"))
+                pair = scores.setdefault(key, {})
+                if row["design"] in pair or r["Kind"] != "interval":
+                    raise ValueError(f"Check paired rows for {key[0]}")
+                pair[row["design"]] = row
+        for key, pair in scores.items():
+            if "distal" in pair:
+                result = merged.setdefault(key, dict(evidence_id=key[0], old_block="", primary_block="",
+                                                     old_delta="", primary_delta=""))
+                result[label + "_block"] = pair["geographic"]["fold"]
+                result[label + "_delta"] = (float(pair["geographic"]["log_score"])
+                                            - float(pair["distal"]["log_score"]))
+    return [merged[key] for key in sorted(merged)]
+
+
+def precision(control, primary):
+    """Exploratory simulation ranges for the two fixed posteriors at all five stopping budgets."""
+    from benchmarks.wrapped_angular.calibration_ranks import quantile_ranks
+
+    rows = []
+    for name, path, folder in (("old", old.INPUT, control), ("primary", new.FITTING, primary)):
+        report = json.loads((folder / "report.json").read_bytes())
+        raw = (folder / "earth-integrals.json").read_bytes()
+        if (report["input_sha256"] != sha256(path.read_bytes()).hexdigest()
+                or report["artifacts_sha256"]["earth-integrals.json"] != sha256(raw).hexdigest()):
+            raise ValueError("Check input and draw identities")
+        joint = json.loads(raw)["joint_volume"]
+        draws = np.sort(np.asarray(joint["final_draws_km3"]).ravel())
+        for p, value in zip(joint["probabilities"], joint["quantiles_km3"], strict=True):
+            i, j = quantile_ranks(len(draws), Fraction(str(p)), targets=6, budgets=5)
+            if not (1 <= i < j <= len(draws) and np.isclose(np.quantile(draws, p), value)):
+                raise ValueError("Check order statistics")
+            rows.append(dict(edition=name, probability=p, draws=len(draws), estimate_km3=value,
+                             low_rank=i, high_rank=j, low_km3=draws[i-1], high_km3=draws[j-1]))
+    return rows
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
@@ -182,6 +232,7 @@ if __name__ == "__main__":
             tables = summarize(args.summarize)
             verify(tables)
         else:
-            tables = {"matched.csv": matched(*args.matched)}
+            tables = {"matched.csv": matched(*args.matched), "precision.csv": precision(*args.matched),
+                      "intervals.csv": interval_deltas(*args.matched)}
         for filename, data in tables.items():
             (new.AUDIT / filename).write_bytes(csv_bytes(list(data[0]), data))

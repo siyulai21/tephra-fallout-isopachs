@@ -4,7 +4,7 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 ## Catalogue results
 
-Across **31 eruptions and 4,231 accepted observations**, the geographic tests include 3,029 records scored as measurements and 637 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.402 and nominal 95% intervals cover 90.7%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 30 of 31 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+Across **31 eruptions and 4,231 accepted observations**, the geographic tests include 3,021 records scored as measurements and 644 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.398 and nominal 95% intervals cover 90.9%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 30 of 31 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
 
 **[Enco’s conditional interval](../eruptions/mocho-enco/README.md#volumes-and-geographic-prediction) is unstable.** Its upper endpoint changed by 26.2% on the last refinement. The largest difference between the two integration rules for individual draws was 1.84%. The separate integrals of the pointwise median and quartile maps passed. When comparing cases, use the mapped component named on each page. Several reconstructions cover only a single fall bed.
 
@@ -53,18 +53,20 @@ The isopach atlas gives the count of records inside the outer contour and identi
 
 ### Does one eruption change the comparison?
 
-**Pinatubo changes the sign of all four average score differences.** For the same 1,069 distal targets, compare the predictions made when holding out the distal band with those made when holding out a geographic block. Each row counts once within its evidence type. Positive differences in negative log score favour geographic holdout. The last column removes a survey from evaluation only.
+**Omitting Pinatubo reverses three of the four average score differences.** For the same 1,069 distal targets, compare the predictions made when holding out the distal band with those made when holding out a geographic block. Each row counts once within its evidence type. Positive differences in negative log score favour geographic holdout. The last column removes a survey from evaluation only.
 
 | Field evidence | Targets | Eruptions | Distal minus geographic (nats) | Without Pinatubo |
 |---|---:|---:|---:|---:|
-| Measured bed | 807 | 31 | +0.03283 | −0.01763 |
-| Reported minimum | 46 | 11 | +0.06768 | −0.11502 |
-| Upper limit | 104 | 14 | −0.04926 | +0.01745 |
-| Interval | 112 | 18 | +0.27624 | −0.00503 |
+| Measured bed | 805 | 31 | +0.04406 | −0.00615 |
+| Reported minimum | 47 | 12 | +0.05925 | −0.11987 |
+| Upper limit | 107 | 15 | −0.04647 | +0.01849 |
+| Interval | 110 | 18 | +0.29038 | +0.00576 |
 
-No other single eruption reverses any of these four signs. On measured beds the difference is +0.02175 if each eruption counts once and −0.05854 if each of the 77 combinations of eruption and two test folds counts once. Weighting changes what the average describes.
+No other single eruption reverses any sign. The interval comparison without Pinatubo was −0.00503 in the [earlier edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/386a8fb7f7222a65d96ef79d29ab0f33e3f326d0/comparisons/README.md). It is now slightly positive after the [Calbuco revision](../data/audits/calbuco-2015/primary/README.md#did-the-forecasts-improve). Revised forecasts on 17 unchanged ranges explain the shift. Either CAL067 or Cz.n.a.5 alone outweighs the net difference. Treat this as a near tie.
 
-The quadrant comparison gives a useful contrast. Holding out an angular quadrant scores **0.41271 nats worse** than geographic blocks on 2,907 shared measured beds. That sign survives every single-eruption omission. But on the 469 targets where the quadrant fit retained more training records, its score is 0.14017 nats better. The designs change which sites can inform the predictions. These comparisons do not isolate the effect of distance or measure volume accuracy.
+On measured beds the difference is +0.03141 if each eruption counts once and −0.05156 if each of the 77 combinations of eruption and two test folds counts once. Weighting changes what the average describes.
+
+The quadrant comparison gives a useful contrast. Holding out an angular quadrant scores **0.41282 nats worse** than geographic blocks on 2,899 shared measured beds. That sign survives every single-eruption omission. But on the 469 targets where the quadrant fit retained more training records, its score is 0.13976 nats better. The designs change which sites can inform the predictions. These comparisons do not isolate the effect of distance or measure volume accuracy.
 
 [Reproduce the comparison and test the effect of uncertain depths](../docs/methods/target-robustness.md#compare-holdouts-on-the-same-field-rows)
 
