@@ -29,6 +29,8 @@ def catalogue_row(record):
     folder = result_home(record)
     report = json.loads((folder / "report.json").read_text())
     deposit = json.loads((folder / "deposit.json").read_text())
+    if deposit["presentation"] != record["presentation"]:
+        raise ValueError(f"{record['slug']} map and registry describe different releases")
     volume = pd.read_csv(folder / "volume-methods/volume-methods.csv").query("principal").set_index("method")
     q25, centre, q75 = deposit["thickness_band"]["volumes_km3"]
     lo, hi = report["conditional_interval95_km3"]
@@ -67,6 +69,8 @@ def catalogue_row(record):
         "outer_target_met": deposit["outer_contour"]["target_met"],
         "innermost_contour_cm": deposit["inner_contour"]["level_cm"],
         "inner_records_in_vent_footprint": deposit["inner_contour"]["inside"],
+        "mapped_fallout": record["presentation"]["target"],
+        "source_audit_pending": not record.get("audit"),
     }
 
 
@@ -81,13 +85,16 @@ def catalogue_page(records, rows):
         "[Three-scale isopach atlas](../comparisons/wrapped-angular-covariance/three-scale-atlas.pdf) · "
         "[Volume and validation table](../comparisons/principal-volumes.csv) · "
         "[Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)", "",
+        "**What fell?** Read the named unit beside each estimate. Whole-Earth integration refers to the "
+        "map area. A volume for one layer covers only that part of the eruption. Even a combined target "
+        "can include partial sections. [Which phases are represented?](../comparisons/phase-fields/sources/README.md)", "",
         "[Survey extent](../comparisons/survey-extent.md) shows how much volume lies beyond the field sites. "
         "The last two columns test geographic predictions at points classified as measurements. "
         "These include thicknesses converted from mass loading in some surveys. "
         "[Separate scores for minima](../comparisons/field-validation.csv) use exceedance probabilities. "
         "Each populated block has equal weight. See [coverage counts and the effect of different weights]"
         "(../comparisons/coverage.md). Case packets retain their original scores across fitted event types.", "",
-        "| Eruption | Age | Observations | Maps | Whole-Earth median map (km³) | "
+        "| Eruption and mapped fallout | Age | Observations | Maps | Whole-Earth median map (km³) | "
         "Q25–Q75 map integrals (km³) | Measured negative log score ↓ | Measured 95% coverage |",
         "|---|---|---:|---|---:|---:|---:|---:|",
     ]
@@ -98,9 +105,10 @@ def catalogue_page(records, rows):
         score = row["geographic_measured_negative_log_score"]
         score_label = f"{score:.3f}" if pd.notna(score) else "—"
         coverage_label = f"{coverage:.1%}" if pd.notna(coverage) else "—"
-        status = "" if record.get("audit") else " (source audit pending)"
+        status = " (source audit pending)" if row["source_audit_pending"] else ""
         lines.append(
-            f"| [{info['title']}]({slug}/README.md){status} | {info['age']} | {row['observations']} | "
+            f"| [{info['title']}]({slug}/README.md){status}<br>{row['mapped_fallout']} | "
+            f"{info['age']} | {row['observations']} | "
             f"[Isopachs]({slug}/results/{FAMILY}/deposit.png) · "
             f"[Observation atlas]({slug}/observations/README.md) | {volume(row['median_map_km3'])} | "
             f"{volume(row['q25_map_km3'])}–{volume(row['q75_map_km3'])} | "
@@ -117,7 +125,9 @@ def input_page(records):
         "Download the observations as reported in the field or as used in the fit. "
         "The fitting table treats a reported minimum as a point at that value. "
         "The two tables share the same site order. Where one table serves both roles, it appears once.", "",
-        "| Eruption | Download | Field evidence |", "|---|---|---|",
+        "The mapped fallout identifies the reconstruction target. Check the field evidence for "
+        "incomplete sections and later beds before combining thicknesses.", "",
+        "| Eruption and mapped fallout | Download | Field evidence |", "|---|---|---|",
     ]
     for record in records:
         slug = record["slug"]
@@ -136,8 +146,9 @@ def input_page(records):
                         ROOT / "data" / audit)
             evidence = f"[Field audit](../{page.relative_to(ROOT / 'data').as_posix()})"
         else:
-            evidence = f"[Inclusion flags]({case}#principal-thickness-dataset)"
-        lines.append(f"| [{record['presentation']['title']}]({case}) | {files} | {evidence} |")
+            evidence = f"[Inclusion flags]({case}#principal-thickness-dataset) · Source audit pending"
+        info = record["presentation"]
+        lines.append(f"| [{info['title']}]({case})<br>{info['target']} | {files} | {evidence} |")
     lines.extend(["", "[CSV format](../README.md#csv-schema) · [Dataset registry](../datasets.json) · "
                   "[Field audits](../audits/README.md) · [Earlier editions](../eruptions/README.md)"])
     return "\n".join(lines) + "\n"
@@ -147,10 +158,13 @@ def comparison_summary(rows):
     frame = pd.DataFrame(rows)
     count = len(frame)
     passed = frame[["map_numerics_passed", "draw_numerics_passed", "all_geographic_folds_passed"]].all(axis=1)
+    pending = frame.loc[frame.source_audit_pending, "geographic_measured_n"].sum()
+    note = (f"Of the records scored as measurements, {pending:,} come from surveys awaiting a source audit. "
+            if pending else "")
     return (
         f"Across **{count} eruptions and {frame.observations.sum():,} accepted observations**, "
-        f"the geographic tests include {frame.geographic_measured_n.sum():,} measured beds and "
-        f"{frame.geographic_minimum_n.sum():,} reported minima. At measured beds, the mean negative log "
+        f"the geographic tests include {frame.geographic_measured_n.sum():,} records scored as measurements and "
+        f"{frame.geographic_minimum_n.sum():,} reported minima. {note}For the measurement group, the mean negative log "
         f"score is {frame.geographic_measured_negative_log_score.mean():.3f} and nominal 95% intervals cover "
         f"{frame.geographic_measured_coverage95.mean():.1%}. Each populated fold and then each eruption "
         "receives equal weight. Minima are scored separately as exceedances. "
@@ -200,11 +214,10 @@ def render_atlas(records, destination):
 def write_tables(*, atlas=True):
     from .survey_extent import table, write_report
 
-    all_rows = []
     records = sorted(datasets(), key=lambda r: r["slug"])
-    for record in records:
-        row = catalogue_row(record)
-        all_rows.append(row)
+    # Reject mismatched release descriptions before replacing any case table.
+    all_rows = [catalogue_row(record) for record in records]
+    for record, row in zip(records, all_rows, strict=True):
         pd.DataFrame([row]).to_csv(result_home(record).parent / "principal-volumes.csv", index=False)
     pd.DataFrame(all_rows).to_csv(SUMMARY, index=False)
     CASE_INDEX.write_text(catalogue_page(records, all_rows), encoding="utf-8")

@@ -178,7 +178,8 @@ def read_table(path):
     return table
 
 
-def check_summary(slug, folder, catalogue, report, deposit):
+def check_summary(record, folder, catalogue, report, deposit):
+    slug = record["slug"]
     local = read_table(member(folder, "principal-volumes.csv"))
     if set(local) != {slug}:
         raise ValueError("Case volume summary belongs to a different eruption")
@@ -188,9 +189,15 @@ def check_summary(slug, folder, catalogue, report, deposit):
         raise ValueError("Case and catalogue columns disagree")
     for key, value in row.items():
         other = catalogue[key]
-        if value != other and (key in ("eruption", "input_sha256", "contour_screen")
+        if value != other and (key in ("eruption", "input_sha256", "contour_screen",
+                                       "mapped_fallout", "source_audit_pending")
                                or float(value) != float(other)):
             raise ValueError(f"Case and catalogue disagree for {key}")
+    if (deposit["presentation"] != record["presentation"]
+            or row.get("mapped_fallout") != record["presentation"]["target"]):
+        raise ValueError("Volume summary, map and registry must identify the same mapped fallout")
+    if row.get("source_audit_pending") != str(not record.get("audit")):
+        raise ValueError("Volume summary disagrees with source audit status")
     if (row["input_sha256"] != report["input_sha256"]
             or int(row["observations"]) != report["observations"]["sites"]):
         raise ValueError("Volume summary refers to another input")
@@ -222,6 +229,8 @@ def inspect(record, root, extent, verify, catalogue=None):
     deposit = document(folder, "deposit.json")
     probe = document(folder, "archive-probes.json")
     inventory = check_sources(record, data, obs, receipt["identity"], probe)
+    if obs["presentation"] != record["presentation"]:
+        raise ValueError("Observation atlas and registry descriptions disagree")
     fit_hash = obs["input_sha256"]
     for label, doc in (("fit", receipt["identity"]), ("report", report),
                        ("volume laws", volume), ("map", deposit), ("survey extent", extent)):
@@ -240,7 +249,7 @@ def inspect(record, root, extent, verify, catalogue=None):
         raise ValueError("Missing case README.md")
     if catalogue is None:
         catalogue = read_table(member(root, "comparisons/principal-volumes.csv"))[slug]
-    check_summary(slug, folder.parent, catalogue, report, deposit)
+    check_summary(record, folder.parent, catalogue, report, deposit)
     for path, hashes in ((atlas, obs["files_sha256"]), (folder, receipt["artifacts_sha256"]),
                          (laws, volume["artifacts_sha256"])):
         check_files(path, hashes, verify)

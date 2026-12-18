@@ -4,11 +4,11 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 ## Catalogue results
 
-Across **31 eruptions and 4,231 accepted observations**, the geographic tests include 3,029 measured beds and 637 reported minima. At measured beds, the mean negative log score is 1.403 and nominal 95% intervals cover 90.7%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 30 of 31 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+Across **31 eruptions and 4,231 accepted observations**, the geographic tests include 3,029 records scored as measurements and 637 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.403 and nominal 95% intervals cover 90.7%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 30 of 31 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
 
 **[Enco’s conditional interval](../eruptions/mocho-enco/README.md#volumes-and-geographic-prediction) is unstable.** Its upper endpoint changed by 26.2% on the last refinement. The largest difference between the two integration rules for individual draws was 1.84%. The separate integrals of the pointwise median and quartile maps passed. When comparing cases, use the mapped component named on each page. Several reconstructions cover only a single fall bed.
 
-[Geographic coverage](coverage.md) distinguishes 95% intervals evaluated at measured beds from those evaluated at every fitted point. Equal block and equal row weights put the measured result on opposite sides of 95% in three of the 31 surveys.
+[Geographic coverage](coverage.md) distinguishes 95% intervals evaluated on records scored as measurements from those evaluated at every fitted point. Equal block and equal row weights put the measured result on opposite sides of 95% in three of the 31 surveys.
 
 [Survey extent](survey-extent.md) partitions each median-map volume by the convex hull and the distance to the farthest observation. The hull can span large gaps. Geographic holdouts test prediction away from the training sites.
 

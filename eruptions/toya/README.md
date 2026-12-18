@@ -16,7 +16,7 @@ The 62 GSJ ash localities are reconciled with original sections and core logs. T
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **41.1** | 27.5–63 | 22.4–121 | 1.318 | 94.1% |
 
-The median and quartile thickness maps integrate over Earth. The conditional volume interval comes from coherent whole-deposit draws. Geographic holdouts are spatial blocks. Across individual held-out measurements, 42 of 45 fall inside their 95% predictive intervals. The 3 reported minima have a geographic one-sided negative log score of 0.422 on average. [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+The median and quartile thickness maps integrate over Earth. The conditional volume interval comes from coherent whole-deposit draws. Geographic holdouts are spatial blocks. Across individual held-out measurements, 42 of 45 fall inside their 95% predictive intervals. The 3 reported minima have a geographic one-sided negative log score of 0.422 on average. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 

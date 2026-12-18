@@ -4,6 +4,8 @@
 
 The accepted edition includes the 5 mm bed at Bolan Lake. The review of Young’s site positions registers 358 cm at section 95, 75 cm at 134 and a minimum of 2,000 cm at 150. Sections 97 and 116 retain their own readings at the reviewed positions. [Bolan Lake audit](../../data/audits/Mazama/principal-ranges/README.md#bolan-lake-addition)
 
+**Which pumice counts?** All 106 sites retained directly from [Young’s Appendix 1](../../comparisons/phase-fields/sources/README.md#mazama) use the upper pumice alone as a minimum. Parts of the lower pumice may predate the climax. In a [sensitivity test](../../comparisons/phase-fields/mazama/README.md#how-far-does-changing-the-inputs-reach), adding the lower pumice at 97 paired sections shifted the fitted median by at least 10% at 35 of the other 207 sites. At [Mount Bachelor](../../comparisons/phase-fields/mazama/CONTACTS.md#mount-bachelor) the accepted minimum is 44 cm. Counting the overlying ash would give 51.6 cm if the contact and attribution hold.
+
 ## Principal thickness dataset
 
 | Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |

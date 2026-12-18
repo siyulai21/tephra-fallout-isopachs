@@ -26,7 +26,7 @@ The [profile influence study](../../comparisons/wrapped-angular-covariance/field
 
 The last two columns give equal weight to each geographic fold, using only the 180 measurements. Pooling sites gives 129 of 180 inside the predictive intervals. The fit report also scores the 20 minima as points and the six intervals as events, giving 2.709 across event types and 70.4% coverage among all fitted points. Scoring minima separately as exceedances gives a mean negative log score of 1.725. In the distal test only **18 of 52** measurements fall in their 95% predictive intervals. At 48 of 52 sites the median bed prediction is below half the measured thickness.
 
-[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Survey extent](../../comparisons/survey-extent.md)
+[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Survey extent](../../comparisons/survey-extent.md)
 
 ## Isopachs at three scales
 

@@ -24,7 +24,7 @@ Pointwise quantile maps and whole-deposit draws give different summaries. About 
 
 Across individual measured sites, 137 of 145 geographic forecasts cover the reading in their nominal 95% intervals. The table weights the four folds equally. The packet's combined geographic score of 1.824 includes the 60 interval events.
 
-[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 

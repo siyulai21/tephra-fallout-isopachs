@@ -20,7 +20,7 @@ The MC5 audit reconciles 31 workbook entries and 14 further section checks. At t
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 17 of 26 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The single held-out minimum has a one-sided negative log score of 0.108. The measured-bed score is 2.157.
 
-[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 **The model has a severe upper-tail problem.** Before screening and sampling, its expected integrated volume exceeds 268,800 km³. Components removed during screening account for at least 175,900 km³ of that expectation. The [joint likelihood audit](../../comparisons/wrapped-angular-covariance/enco-tilt/pirehueico.md) traces the failure to model extrapolations in remote, poorly constrained directions. These figures diagnose the model. They cannot be read as estimates of this deposit, or used to infer the error in the median map or the 95% interval above.
 

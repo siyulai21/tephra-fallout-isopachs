@@ -1,5 +1,7 @@
 """Keep source replay coverage explicit and stale evidence visible after restarts."""
 
+import csv
+
 import pytest
 
 from benchmarks.research_status import (
@@ -216,9 +218,14 @@ def test_station_counts_cannot_hide_a_missing_or_misplaced_row(tmp_path, change)
         check_rows(tmp_path, obs, fit, laws, extent)
 
 
-@pytest.mark.parametrize("failure", ["swapped", "no rows", "wrong case", "silent warning", "wrong volume", "hash"])
+@pytest.mark.parametrize("failure", [
+    "swapped", "no rows", "wrong case", "silent warning", "wrong volume", "hash",
+    "wrong target", "wrong audit", "wrong map", "different scopes", "missing scope",
+])
 def test_volume_summary_must_match_the_case_catalogue_and_receipts(tmp_path, failure):
-    deposit = dict(integration_passed=True, thickness_band=dict(passed=True, volumes_km3=[2.0, 3.0, 5.0]))
+    record = dict(slug="case", presentation=dict(target="Opening fall, Unit A"))
+    deposit = dict(integration_passed=True, thickness_band=dict(passed=True, volumes_km3=[2.0, 3.0, 5.0]),
+                   presentation=record["presentation"].copy())
     report = dict(observations=dict(sites=3), input_sha256="a" * 64,
                   conditional_interval95_km3=[1.0, 6.0], draw_checks_passed=False,
                   validation=dict(geographic=dict(all_folds_passed=True)))
@@ -226,27 +233,40 @@ def test_volume_summary_must_match_the_case_catalogue_and_receipts(tmp_path, fai
                median_map_km3="3", q25_map_km3="2", q75_map_km3="5",
                draw_lower95_km3="1", draw_upper95_km3="6", map_numerics_passed="True",
                draw_numerics_passed="False", all_geographic_folds_passed="True",
-               geographic_measured_coverage95="1")
+               geographic_measured_coverage95="1", mapped_fallout="Opening fall, Unit A",
+               source_audit_pending="True")
     catalogue = dict(row, geographic_measured_coverage95="1.0")
     path = tmp_path / "principal-volumes.csv"
 
     def write():
-        path.write_text(",".join(row) + "\n" + ",".join(row.values()) + "\n")
+        with path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(row))
+            writer.writeheader()
+            writer.writerow(row)
 
     write()
-    check_summary("case", tmp_path, catalogue, report, deposit)
+    check_summary(record, tmp_path, catalogue, report, deposit)
     if failure == "no rows":
         path.write_text(",".join(row) + "\n")
     elif failure == "swapped":
         catalogue["median_map_km3"] = "6"
+    elif failure == "wrong map":
+        deposit["presentation"]["target"] = "Full eruption"
+    elif failure == "different scopes":
+        catalogue["mapped_fallout"] = "Late fall"
+    elif failure == "missing scope":
+        del row["mapped_fallout"], catalogue["mapped_fallout"]
+        write()
     else:
         field, value = {
             "wrong case": ("eruption", "another"),
             "silent warning": ("draw_numerics_passed", "True"),
             "wrong volume": ("q25_map_km3", "0.2"),
             "hash": ("input_sha256", "b" * 64),
+            "wrong target": ("mapped_fallout", "Full eruption"),
+            "wrong audit": ("source_audit_pending", "False"),
         }[failure]
         row[field] = catalogue[field] = value
         write()
     with pytest.raises(ValueError):
-        check_summary("case", tmp_path, catalogue, report, deposit)
+        check_summary(record, tmp_path, catalogue, report, deposit)

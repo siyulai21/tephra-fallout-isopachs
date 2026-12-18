@@ -8,7 +8,7 @@ import pytest
 
 from benchmarks.wrapped_angular import field_validation as fv
 from benchmarks.wrapped_angular.field_validation import REPORT, ROOT, holdout_summary, input_kinds, render
-from benchmarks.wrapped_angular.catalogue import SUMMARY
+from benchmarks.wrapped_angular.catalogue import SUMMARY, catalogue_row
 
 
 def test_source_minimum_uses_survival_probability_not_point_density():
@@ -34,6 +34,13 @@ def test_source_minimum_uses_survival_probability_not_point_density():
 
 def test_published_field_validation_replays_archived_predictions():
     assert (ROOT / REPORT).read_text(encoding="utf-8") == render(ROOT)
+
+
+def test_catalogue_refuses_to_relabel_an_existing_map():
+    record, _, _ = next(fv.catalogue(ROOT))
+    changed = dict(record, presentation=dict(record["presentation"], target="Different fallout"))
+    with pytest.raises(ValueError, match="map and registry"):
+        catalogue_row(changed)
 
 
 def test_catalogue_uses_geographic_field_qualifiers_only():

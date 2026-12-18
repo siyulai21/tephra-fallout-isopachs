@@ -24,7 +24,7 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 **The model predicts physically impossible fallout far beyond the survey.** Of 131,072 [simulated volumes](results/wrapped-angular-covariance/earth-integrals.json), 431 exceed the volume of a sphere with Earth’s surface area. Even giving all 431 the smallest simulated value leaves the 97.5th percentile at about **1,775 km³**. This [sensitivity check](../../comparisons/wrapped-angular-covariance/enco-tail/README.md#can-the-largest-simulations-explain-the-upper-limit) leaves the published draws intact. The model can fit nearby beds while predicting impossible growth far from the volcano. More draws cannot resolve this extrapolation problem. Most of the median map volume also lies outside the [survey hull](../../comparisons/survey-extent.md). See the [transport comparison plan](../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) for two experimental alternatives.
 
-[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 

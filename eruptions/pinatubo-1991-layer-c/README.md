@@ -4,6 +4,10 @@
 
 This case follows the climactic Layer C fall, from measured sections in Luzon to thicknesses and bounds in the South China Sea. The closest accepted thickness is 26 cm at a site 8.7 km southwest of the vent.
 
+**How complete is Layer C?** Only four of [52 linked markers](../../comparisons/phase-fields/sources/README.md#pinatubo) have positive A, B, C1 and C2 readings from the same survey season. None of the four has a verified D reading. Offshore, a bulk bed can include ash of uncertain phase. At [SO-132-13](../../comparisons/phase-fields/distal/READINGS.md) the authors report 31 mm of bulk ash and just 1 mm of basal unit I. The fit uses the bulk bed once.
+
+The 235 records include 43 offshore reports. [Omitting four indirect reports](../../data/audits/Pinatubo-1991/reaudit/README.md#which-offshore-records-affect-the-reconstruction) in a sensitivity test lowered the integral of the median map from 5.42 to 4.73 km³. That contrast measures dependence on those readings. It cannot separate the phases.
+
 ## Principal thickness dataset
 
 | Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |

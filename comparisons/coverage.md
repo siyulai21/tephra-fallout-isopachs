@@ -15,7 +15,9 @@ These quantities describe the survey and the particular partitions. Neither esti
 
 ## Which observations?
 
-The fit report's `coverage95_exact` uses **point records**, including a reported minimum fitted at its lower bound. A point comparison at that bound does not check whether an unknown greater thickness was covered. The [catalogue](../eruptions/README.md) uses **measured beds** for coverage and scores minima separately as exceedances. Upper limits and intervals are excluded from both coverage rates. They remain in the appropriate event scores. Counts refer to geographic validation only.
+The 3,029 records scored as measurements include [Tambora’s 26 points](../eruptions/tambora/README.md). The supplied table lacks a `Kind` field. Its inclusion flags led to point scores while the source audit remains pending. The other 3,003 are classified as measurements in the [reported inventory](phase-fields/sources/README.md). This distinction affects how to interpret the scores. It leaves the holdouts and denominators unchanged.
+
+The fit report's `coverage95_exact` uses **point records**, including a reported minimum fitted at its lower bound. A point comparison at that bound does not check whether an unknown greater thickness was covered. The [catalogue](../eruptions/README.md) uses **records scored as measurements** for coverage and scores minima separately as exceedances. Upper limits and intervals are excluded from both coverage rates. They remain in the appropriate event scores. Counts refer to geographic validation only.
 
 | Survey and population | Block 0 | Block 1 | Block 2 | Block 3 | Equal blocks | Equal rows |
 |---|---:|---:|---:|---:|---:|---:|
