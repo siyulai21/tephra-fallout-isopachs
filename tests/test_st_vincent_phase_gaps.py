@@ -1,4 +1,6 @@
 """Identity, support and information controls for the early-unit comparison."""
+from hashlib import sha256
+
 import numpy as np
 import pandas as pd
 
@@ -71,3 +73,21 @@ def test_independent_exclusion_and_order_effects():
     np.testing.assert_allclose(result.phase_mean, 3.5)
     np.testing.assert_allclose(result.sum_mean, 5.5)
     np.testing.assert_allclose(result.interaction, 5.)
+
+
+def test_predictions_against_independent_midpoint_grid():
+    grid = study.OUT/"grid.csv"
+    assert sha256(grid.read_bytes()).hexdigest() == "06c44c4336dc8cbfa4ae5deb1bf631690fea44b2113985b7ee6946c24ea9f8bd"
+    reference = pd.read_csv(grid).set_index(["gap_m", "near", "law", "S1"])
+    assert reference.index.is_unique and len(reference) == 96
+    sites = study.survey()
+    for group, gap, train, test in study.folds(sites):
+        if group != 58:
+            continue
+        for near, mask in [("U1", "u1"), ("U2", "u2"), ("both", "near_pairs")]:
+            xy, depths = study.observations(sites, train, test, mask)
+            for law in ("joint", "fractions"):
+                result = study.predict(xy, *depths, law=law)
+                expected = reference.reindex([(gap, near, law, i) for i in test])
+                np.testing.assert_allclose([result.log_sum, result.log_ratio], expected.to_numpy().T,
+                                           atol=1.e-7, rtol=0.)
