@@ -2,7 +2,7 @@
 
 **Eruption age** 22–23 April 2015 · **Mapped fallout** Combined airfall from the first two pulses. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
 
-The whole-Earth median thickness map integrates to **0.593 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **0.372–1.03 km³**. Coherent whole-deposit draws give a conditional 95% interval of **0.373–3.22 km³**.
+The whole-Earth median thickness map integrates to **0.568 km³** of bulk airfall. The integrals of the pointwise 25th and 75th percentile maps are **0.356–0.991 km³**. Coherent whole-deposit draws give a conditional 95% interval of **0.357–3.49 km³**.
 
 ![Median thickness isopachs at proximal, intermediate and full-deposit scales](deposit.png)
 
@@ -18,6 +18,6 @@ Solid isopachs show median thickness in centimetres. Contours carry numbers wher
 
 ## Geographic validation
 
-The equal-block geographic negative log score is 1.824. For the 95% preserved-bed intervals, mean coverage is 93.7% for held-out point records. Each geographic block with point records has equal weight in this mean. Point records include any reported minima fitted at their lower bounds.
+The equal-block geographic negative log score is 1.773. For the 95% preserved-bed intervals, mean coverage is 95.2% for held-out point records. Each geographic block with point records has equal weight in this mean. Point records include any reported minima fitted at their lower bounds.
 
 [Fit and numerical checks](report.json) · [Held-out predictions](heldout.csv.gz) · [Site fits](measured-sites.csv.gz) · [Archive predictions](archive-probes.json) · [Artifact checksums](artifacts.json)

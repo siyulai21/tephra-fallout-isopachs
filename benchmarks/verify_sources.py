@@ -37,6 +37,7 @@ CHECKS = (
     Check("japanese_caldera_airfall --verify", JAPAN),
     Check("askja_airfall --verify", ("askja-1875",)),
     Check("andes_calbuco --verify", ("calbuco-2015",)),
+    Check("andes_calbuco_primary --verify", ("calbuco-2015",)),
     Check("andes_calbuco_water --verify", ("calbuco-2015",)),
     Check("tajogaite_airfall --verify", ("tajogaite-2021",)),
     Check("tajogaite_shoreline --verify", ("tajogaite-2021",)),

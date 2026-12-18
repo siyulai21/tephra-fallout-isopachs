@@ -699,7 +699,9 @@ def case_page(record, manifest, directory):
                  "[Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · "
                  "[IGN source and processing](../../../data/sources/tajogaite-2021/README.md#terrain-and-placement)")
     if record["slug"] == "calbuco-2015":
-        shore = ("The lake district uses a WorldCover permanent-water mask. "
+        shore = ("Contains data supplied by UKRI. "
+                 "See the [Table S3 and companion readings](../../../data/audits/calbuco-2015/primary/README.md). "
+                 "The lake district uses a WorldCover permanent-water mask. "
                  "See the [core site and shoreline comparison](../../../data/audits/calbuco-2015/WATER.md). "
                  f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-30 and GLO-90]({COPERNICUS}) · "
                  "[Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · "

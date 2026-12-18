@@ -39,7 +39,7 @@ Averaging cases first within each of 23 source systems gives −0.0882 and +0.02
 | Revised Mount St. Helens | 180 | 2 to 169 | +1.3030 | +1.6346 |
 | Tajogaite | 262 | 43 to 86 | −0.4035 | −0.4583 |
 
-At [Calbuco](../../../../eruptions/calbuco-2015/README.md) two regions with two measured targets each receive two thirds of the weight. The 141-target region has just three training observations. Equal regions give a ratio of 70.5 between individual weights and a reciprocal sum of squared weights of 8.94. This measures concentration, without accounting for spatial dependence. Both scores describe real failures under different amounts of training information. Neither surveys geographic area uniformly.
+In the [first Calbuco edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/386a8fb7f7222a65d96ef79d29ab0f33e3f326d0/eruptions/calbuco-2015/README.md) two regions with two measured targets each receive two thirds of the weight. The 141-target region has just three training observations. Equal regions give a ratio of 70.5 between individual weights and a reciprocal sum of squared weights of 8.94. This measures concentration, without accounting for spatial dependence. Both scores describe real failures under different amounts of training information. Neither surveys geographic area uniformly.
 
 For future tests report the two targets side by side, preserve training counts and separate forecast coverage from typical error. A volume decision also requires independent information about unsurveyed ground.
 

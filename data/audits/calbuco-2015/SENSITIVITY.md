@@ -1,6 +1,6 @@
 # Calbuco 2015 · what controls the extrapolation?
 
-**These are historical sensitivities of the 205-site edition.** Treating nine nominal trace values as measured depths reduces the integral of the pointwise median map by 37.5%. Restoring two ambiguous 1 cm readings as measurements raises it by 41.6%. In these comparisons the effects dwarf that of removing six proximal lake beds. Both 1 cm reports actually carry an upper bound in the [recovered source](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md). Preserve the scenarios as tests of the transcription choices. They cannot establish which material was primary. [Station decisions](README.md)
+**These are sensitivities of the original 205 sites.** For the changed membership see the [primary edition](primary/README.md). Treating nine nominal trace values as measured depths reduces the integral of the pointwise median map by 37.5%. Restoring two ambiguous 1 cm readings as measurements raises it by 41.6%. In these comparisons the effects dwarf that of removing six proximal lake beds. Both 1 cm reports actually carry an upper bound in the [recovered source](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md). Preserve the scenarios as tests of the transcription choices. They cannot establish which material was primary. [Station decisions](README.md)
 
 [Model checks and ray probes](wrapped-sensitivity.csv) · [Bearing and range partition](direction/partition.csv) · [Radial rings](direction/rings.csv) · [Geometry and checksums](direction/direction.json) · [Site ledger](localities.csv)
 
@@ -59,7 +59,7 @@ All 160 sampled rings (18,720 quadrature nodes) passed, with maximum sampled bea
 
 ## Replay
 
-[Fit script](../../../benchmarks/andes_calbuco_sensitivity.py) · [Geometry script](../../../benchmarks/andes_calbuco_direction.py) · [Reference results](../../../eruptions/calbuco-2015/results/wrapped-angular-covariance/README.md).
+[Fit script](../../../benchmarks/andes_calbuco_sensitivity.py) · [Geometry script](../../../benchmarks/andes_calbuco_direction.py) · [Reference results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/386a8fb7f7222a65d96ef79d29ab0f33e3f326d0/eruptions/calbuco-2015/results/wrapped-angular-covariance/README.md).
 
 All 14 surveys resolve to `crosswind-polar` (`wrapped-angular-dilution-v3`). There is insufficient directional support for the default local continuation. An early checkpoint for the trace experiment printed the requested mode, `wrapped-angular-local-direction-v6`, in its protocol field. The fit already used the automatic fallback. The correction replaced that label and recorded the realized continuation after independently reconstructing the training geometry. The numerical results did not change. The replay checks the realized mode per survey, rather than hard-coding it in the fit. Both the regional numerical and Earth integration checks passed for each row. The alternative fits skip joint draws, renderings and held-out validation. All effects here are conditional on the same field model and the specified evidence choices.
 
@@ -79,13 +79,14 @@ On another Linux runner the header then failed strict equality after allowance f
 
 A local inverse result may differ by $10^{-10}$ degrees or $10^{-10}$ km. Even the angular allowance at Earth's largest integration radius corresponds to less than 0.023 mm of arc on a circle with that radius. Each nonzero difference is reported. Station identities, order, reading classes, vent, fixed radii, file digests and integration rules stay exact. Local bearings still drive the independent geometry and mass checks above.
 
-A full replay uses the [signed packet](../../../eruptions/calbuco-2015/results/wrapped-angular-covariance/report.json) for the principal and refits the other 13 tables. Recover its engine from history so later incidental source changes do not invalidate the digest. Run in a fresh scratch directory and keep the working checkout intact.
+A full replay uses the [signed packet](https://github.com/siyulai21/tephra-fallout-isopachs/blob/386a8fb7f7222a65d96ef79d29ab0f33e3f326d0/eruptions/calbuco-2015/results/wrapped-angular-covariance/report.json) for the principal and refits the other 13 tables. Recover its engine from history so later incidental source changes do not invalidate the digest. Run in a fresh scratch directory and keep the working checkout intact.
 
 ```sh
 work=$(mktemp -d)
 git archive 8d94fc059fb97d7c1b5330801848731edc29dcab src data/datasets.json | tar -x -C "$work"
 export PYTHONPATH="$work:$PWD" OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-principal=eruptions/calbuco-2015/results/wrapped-angular-covariance
+git archive 386a8fb7f7222a65d96ef79d29ab0f33e3f326d0 eruptions/calbuco-2015/results/wrapped-angular-covariance | tar -x -C "$work"
+principal="$work/eruptions/calbuco-2015/results/wrapped-angular-covariance"
 .venv/bin/python -P -m benchmarks.andes_calbuco_direction --principal "$principal" --verify
 .venv/bin/python -P -m benchmarks.andes_calbuco_sensitivity --principal "$principal" --output "$work/run.csv"
 cmp "$work/run.csv" data/audits/calbuco-2015/wrapped-sensitivity.csv

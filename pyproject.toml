@@ -24,6 +24,7 @@ include = ["src*"]
 
 [tool.setuptools.data-files]
 "share/tephra-fallout-isopachs/audits/calbuco-2015" = ["data/audits/calbuco-2015/*.*"]
+"share/tephra-fallout-isopachs/audits/calbuco-2015/primary" = ["data/audits/calbuco-2015/primary/*.*"]
 "share/tephra-fallout-isopachs/audits/tajogaite-2021" = ["data/audits/tajogaite-2021/*.*"]
 "share/tephra-fallout-isopachs/audits/tajogaite-2021/figures" = ["data/audits/tajogaite-2021/figures/*.*"]
 "share/tephra-fallout-isopachs/sources/calbuco-2015" = ["data/sources/calbuco-2015/*.*"]

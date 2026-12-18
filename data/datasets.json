@@ -856,10 +856,21 @@
         "target": "Combined airfall from the first two pulses",
         "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
       },
-      "file": "inputs/calbuco-2015-two-pulses-observations.csv",
-      "audit": "audits/calbuco-2015/provenance.json",
+      "file": "inputs/calbuco-2015-primary-fitting.csv",
+      "reported_file": "inputs/calbuco-2015-primary-reported.csv",
+      "audit": "audits/calbuco-2015/primary/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/calbuco-2015/archive-sites.json"
+      "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
+      "previous_inputs": [
+        {
+          "file": "inputs/calbuco-2015-two-pulses-observations.csv",
+          "audit": "audits/calbuco-2015/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/calbuco-2015/archive-sites.json",
+          "sha256": "2ff3db38a8990ee30e47d4ffaf07261c30d164395f04deae9857fc4d2f75217b",
+          "revision": "386a8fb7f7222a65d96ef79d29ab0f33e3f326d0"
+        }
+      ]
     },
     {
       "name": "Tajogaite eruption, La Palma",

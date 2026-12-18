@@ -139,7 +139,7 @@ def test_distinct_map_layers_and_coverage(slug, count, key):
 
 
 def test_measured_coverage_excludes_ranges_and_minima_and_discloses_large_calbuco_fold():
-    for slug, checks in ((CALBUCO, ((137, 145), (85, 145))), (PALMA, ((260, 262), (253, 262)))):
+    for slug, checks in ((CALBUCO, ((135, 137), (83, 137))), (PALMA, ((260, 262), (253, 262)))):
         rec = case(slug)
         source = rows(ROOT / "data" / rec.get("reported_file", rec["file"]))
         with gzip.open(release(slug) / "heldout.csv.gz", "rt") as h:
@@ -154,9 +154,9 @@ def test_measured_coverage_excludes_ranges_and_minima_and_discloses_large_calbuc
             assert sum(0.025 <= float(r["cdf"]) <= 0.975 for r in test) == covered
         if slug == CALBUCO:
             largest = [r for r in test if r["fold"] == "0"]
-            assert len(largest) == 141
-            assert sum(float(r["cdf"]) > 0.975 for r in largest) == 60
+            assert len(largest) == 133
+            assert sum(float(r["cdf"]) > 0.975 for r in largest) == 54
             ratios = [
                 float(r["bed_median_cm"]) / float(source[int(r["row_id"]) - 2]["Thickness"]) for r in largest
             ]
-            assert max(ratios) < 1.0 and sum(r < 0.5 for r in ratios) == 137
+            assert max(ratios) < 1.0 and sum(r < 0.5 for r in ratios) == 129
