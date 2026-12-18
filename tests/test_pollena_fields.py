@@ -100,3 +100,32 @@ def test_geography_and_hidden_readings():
             for a, b in zip(left, right, strict=True):
                 np.testing.assert_array_equal(a[2].total, b[2].total)
                 np.testing.assert_array_equal(a[2].weight, b[2].weight)
+
+
+def test_missing_scores_cannot_pass():
+    import pandas as pd
+    from benchmarks.pollena_study import OUT, check
+
+    with pytest.raises(ArithmeticError):
+        score(np.array([1.]), np.array([np.nan]), 0.)
+    rows = pd.read_csv(OUT / "scores.csv")
+    index = rows[rows.block == 94].index[0]
+    rows.loc[index, "crps"] = np.nan
+    with pytest.raises(ArithmeticError, match="before aggregation"):
+        check(rows, 0)
+
+
+def test_wrapped_held_response_invariance():
+    from dataclasses import replace
+    from benchmarks.pollena_study import survey, wrapped
+
+    sites, data, latitude = survey()
+    target = sites[(sites.block == 94) & sites.paired]
+    train = sites[sites.block != 94]
+    perturbed = data.log_value.copy()
+    perturbed[np.isin(data.row_ids, sites[sites.block == 94].fitting_row)] += 2.
+    for rows in (train, train[train.paired]):
+        base = wrapped(rows, target, data, latitude)
+        changed = wrapped(rows, target, replace(data, log_value=perturbed), latitude)
+        for key in ("weights", "means", "variances"):
+            np.testing.assert_array_equal(getattr(base, key), getattr(changed, key))

@@ -163,7 +163,8 @@ def score(values, weights, actual):
     order = np.argsort(values)
     x, w = values[order], weights[order]
     cdf = np.cumsum(w)
-    if not np.isfinite(x).all() or abs(cdf[-1]-1.) > 1e-9 or w.min() < 0.:
+    if (not np.isfinite(x).all() or not np.isfinite(w).all() or not np.isfinite(actual)
+            or abs(cdf[-1]-1.) > 1e-9 or w.min() < 0.):
         raise ArithmeticError("Invalid forecast")
     crps = w @ (np.abs(x-actual) - x*(2*cdf-w-1))
     lo, med, hi = x[np.searchsorted(cdf, [.05, .5, .95])]

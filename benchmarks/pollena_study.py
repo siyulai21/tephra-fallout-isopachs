@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from io import StringIO
 from pathlib import Path
 
 import numpy as np
@@ -47,6 +48,8 @@ def survey():
         if path.read_bytes() != content:
             raise ValueError(f"Changed primary evidence at {path}")
     table, data, latitude = source_table(ROOT)
+    if latitude != VENT[1] or np.any(data.log_sd) or set(data.row_ids) != set(table.fitting_row):
+        raise ValueError("Recheck vent, measurement uncertainty and wrapped row mapping")
     sites = positions(table)
     pairs = sites[sites.paired]
     if (tuple(sorted(pairs.block.unique())) != FOLDS or sum(pairs.block == 94) != 23 or
@@ -169,6 +172,9 @@ def experiment(args):
 
 def check(rows, stage):
     """Return both per-target and group-average precision checks, without dropping failures."""
+    if (not np.isfinite(rows[METRICS + ["efficiency", "low", "median", "high"]]).all().all()
+            or not np.isfinite(rows.loc[rows.assignment != "none", "prob_ash"]).all()):
+        raise ArithmeticError("Non-finite entry before aggregation")
     index = KEYS + ["block", "source_id"]
     first, second = (rows[rows.power == power].set_index(index).sort_index() for _, power in RUNS[stage])
     if not first.index.is_unique or not first.index.equals(second.index):
@@ -271,7 +277,6 @@ def main():
             path.write_text(csv, encoding="utf-8")
         else:
             expected = pd.read_csv(path, keep_default_na=False)
-            from io import StringIO
             pd.testing.assert_frame_equal(expected, pd.read_csv(StringIO(csv), keep_default_na=False),
                                           atol=2e-7, rtol=0.)
     checks = tables["precision"].drop_duplicates(KEYS, keep="last")
