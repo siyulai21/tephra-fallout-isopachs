@@ -20,6 +20,8 @@ $$
 
 The second term counts whole columns thinner than the anchor. Integrating $A(t)$ from zero to $t_*$ would also count the base of every thicker column, adding $10^{-5} t_* A(t_*)$ km³. The [Novarupta comparison](../../comparisons/novarupta-1912/README.md#three-ways-to-count-a-centimetre) uses both quantities to test whether separate layer curves could sum to the mapped deposit.
 
+To compare the same thickness across cases, first check the anchor. For example, at a 2 cm anchor the exponential integral includes columns between 1 and 2 cm. At a 0.5 cm anchor it omits the mapped columns between 0.5 and 1 cm. The [Novarupta and catalogue comparison](../../comparisons/novarupta-1912/EXPONENTIAL.md) takes both cases into account.
+
 Each estimate uses the same mapped core at the outer anchor. A whole-profile sensitivity retains the mapped core inside the thickest selected contour and integrates its reanchored law through the fitted and distal parts. The case tables give both versions and the fitted coefficients.
 
 | Thinning law | Estimation and extrapolation |

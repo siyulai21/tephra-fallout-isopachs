@@ -18,6 +18,8 @@ The chart partitions the volume under each median thickness map. The green area 
 
 Compare the same physical threshold, keeping the [mapped unit](../eruptions/README.md) in view. Deposit scale, the choice of layers and whether the survey missed a lobe can all affect the result. A large share alone diagnoses neither bias nor error. Light grey shows the rest of the map volume, including thick material outside the survey.
 
+**What if the map thins exponentially beyond the selected contours?** In the [18 December comparison](novarupta-1912/EXPONENTIAL.md), 33 of 34 targets with both estimates have less volume in beds below 1 cm under the exponential. The Millennium Eruption is the exception. The charts above use the direct integral throughout.
+
 ## What to check in the field
 
 A long downwind survey can reach the distal tail and still miss most of the deposit across wind. At [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md), compare how far the survey extends east with the coverage of the western flank. At [Enco](../eruptions/mocho-enco/README.md), the western gap and the short overall reach both matter. At [Pinatubo](../eruptions/pinatubo-1991-layer-c/README.md), a large offshore survey still leaves a gap near the vent.

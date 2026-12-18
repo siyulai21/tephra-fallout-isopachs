@@ -6,6 +6,8 @@
 
 **Keep the 20.53 km³ map provisional.** This comparison rules out one explanation for a difference between estimates. It cannot tell us how thick the deposit actually was. Both studies extrapolate across large gaps and share field evidence. The published layer curves may be wrong, particularly offshore. The map combines fresh reports with old soils and marine beds. Their preservation and bulk volumes may differ.
 
+**How much does extrapolation matter?** Using the last exponential slope from our own contours reduces the volume in beds thinner than 1 cm from 6.62 to 2.73 km³. It replaces thin parts inside the survey radius as well. The [same-map comparison](EXPONENTIAL.md) accounts for most of the thin-volume gap while exposing a shortfall in thicker beds.
+
 ## Three ways to count a centimetre
 
 Consider a place with a 3 cm bed. It contributes nothing to the volume in thin places. Its first centimetre contributes to the second measure below and the remaining two to the third. A 0.5 cm bed contributes 0.5 to both the first and second measures and zero to the third.
