@@ -1,0 +1,135 @@
+{
+  "input": "data/inputs/veidivotn-1477-payet-clerc-2026-fitting.csv",
+  "input_sha256": "d385f0fb8bc7ed3163a68bac332f1e6a782012cf04a9d26d7eb72a2e8b2ab450",
+  "presentation": {
+    "title": "Vei\u00f0iv\u00f6tn, 1477 CE",
+    "age": "1477 CE",
+    "target": "Basaltic primary fallout across units",
+    "age_source": "https://doi.org/10.1007/s00445-026-01966-w"
+  },
+  "projection": "+proj=laea +lat_0=64.118 +lon_0=-18.811 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -18.811,
+    64.118
+  ],
+  "reported_counts": {
+    "Lower limit": 5,
+    "Measured": 21,
+    "Range": 15,
+    "Upper limit": 2
+  },
+  "n_rows": 43,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -42.25620694902354,
+    -74.41972714183979,
+    227.7036556972924,
+    276.48968110691993
+  ],
+  "colour_limits_cm": [
+    0.5,
+    550.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "d29630255f21cdbe0172a61c6f92c9c2bb87aa01065bdb64ed465430936912c9"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -38.65950961923367,
+        -70.8230298120499,
+        209.1328631787079,
+        61.006912364122
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        20,
+        21,
+        22,
+        23,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        47.476036523679305,
+        63.50397194757898,
+        220.14607360394655,
+        268.9320990135741
+      ],
+      "input_rows": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        24,
+        25,
+        26,
+        41,
+        42,
+        43,
+        44
+      ]
+    }
+  ],
+  "row_sources": "data/audits/veidivotn-1477/localities.csv",
+  "row_sources_sha256": "2436aee3b5c6ab0b37acea6554b8443fe0aa5c32dbf6435a95041597ca83e318",
+  "reported_input": "data/inputs/veidivotn-1477-payet-clerc-2026-reported.csv",
+  "reported_input_sha256": "d48dc21d60cbc8e87f799bec48fed487e829582e53e2cfaf6425648f46e88180",
+  "audit": "data/audits/veidivotn-1477/provenance.json",
+  "audit_sha256": "f000388f3eb9ece77b904ebe5f532f586e340b1a9847855a6665db9df37d1c7f",
+  "files_sha256": {
+    "overview.png": "c00ea3d705a2518b1b92cefa847aaede06bc6371853e46ffcea065ebdfb7d4a2",
+    "detail-01.png": "c15535ee52e04f5ca4d730e11b9171442a383cc1f9f9127d8c4d175a3fbbb0a3",
+    "detail-02.png": "68b8cb41e120750eed82f0e1e8af4627f134456a4b60621547d145abd69e5e31",
+    "sites.csv": "8c4533f97c29d4023804c053a54b5c143980d8e383c6ece3534f8493f1b284dc",
+    "README.md": "4c6ae22fcb64a26782e16715be239b6db71a2986684cff42635e349eaf95df8d"
+  }
+}

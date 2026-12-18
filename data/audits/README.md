@@ -39,5 +39,6 @@ An audit traces a published measurement or bound to a site, records its units an
 | Tajogaite 2021 | Field totals and early partial sums on La Palma. [Evidence](tajogaite-2021/README.md) · [Matched land area and extrapolation](tajogaite-2021/SENSITIVITY.md) |
 | Tambora | [Likely place names, original sources and unresolved field choices](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |
 | Taupō | Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |
+| Veiðivötn 1477 | [43 field sites and five separate records](veidivotn-1477/README.md) from the 1477 basaltic fall. [Provisional reconstruction](../../eruptions/veidivotn-1477/README.md). |
 | Vesuvius, Pollena | Partial sums, inferred spreadsheet units, distal controls and conflicting VEI assessments. [Field audit](vesuvius-pollena-472/README.md) |
 | Youngest Toba Tuff | Site readings and conditional archive bounds across the full survey. [Field audit](YTT/second-review/README.md) · [Earlier selection](YTT/README.md) |

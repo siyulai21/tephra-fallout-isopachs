@@ -126,7 +126,7 @@ def relief_provenance():
         source["regional_assets_sha256"] = sha256(JAPAN_RECEIPT.read_bytes()).hexdigest()
     if ATLAS_CASE.get() in {"toya", "cordon-caulle-2011"}:
         source["regional_assets_sha256"] = sha256(TOYA_CAULLE_RECEIPT.read_bytes()).hexdigest()
-    if ATLAS_CASE.get() == "askja-1875":
+    if ATLAS_CASE.get() in {"askja-1875", "veidivotn-1477"}:
         source["regional_assets_sha256"] = sha256(ICELAND_RECEIPT.read_bytes()).hexdigest()
     if ATLAS_CASE.get() == "aniakchak-1931-t1":
         source["regional_assets_sha256"] = sha256(ALASKA_RECEIPT.read_bytes()).hexdigest()
@@ -177,7 +177,7 @@ def elevation(lon, lat, valid, span):
     european = [t for t in european_inventory()["tiles"] if t["case"] == slug] if slug in EUROPEAN_CASES else []
     regional = [t for t in caldera_inventory()["tiles"] if t["case"] == slug]
     regional += [t for t in toya_caulle_inventory()["tiles"] if t["case"] == slug]
-    if slug == "askja-1875":
+    if slug in {"askja-1875", "veidivotn-1477"}:
         regional += iceland_inventory()["tiles"]
     if slug == "aniakchak-1931-t1":
         regional += alaska_inventory()["tiles"]

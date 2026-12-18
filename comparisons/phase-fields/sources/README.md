@@ -2,7 +2,7 @@
 
 **Many more beds are in the archives than in the fits.** Of 138 Mazama sections in Young's Appendix 1, 100 have separate positive thicknesses for both pumice units. Of 52 linked Pinatubo markers, only four pass a same-survey check for three positive layers. These are different problems. At Mazama the lower unit may belong to earlier eruptions. At Pinatubo the main obstacles are matching exposures, survey timing and coverage of the later fall.
 
-[All 32 targets](catalogue.csv) · [Study design](PLAN.md) · [How to model these observations](../FIELD.md) · [Synthetic test of joint reconstruction](../README.md)
+[All 33 targets](catalogue.csv) · [Study design](PLAN.md) · [How to model these observations](../FIELD.md) · [Synthetic test of joint reconstruction](../README.md)
 
 | Case and current scope | What to recover or test next |
 |---|---|
@@ -12,9 +12,11 @@
 | [Aira](#aira) · 178 sites, opening Ōsumi pumice fall | Follow 17 sections with later ash into the wider Aira-Tn record. |
 | [Kikai–Akahoya](#kikaiakahoya) · 187 sites, opening Unit A | Seek later primary ash, starting at Miyawaki. Resolve current deposits and nested layers separately. |
 
-The [catalogue](catalogue.csv) pairs each registered target with **reported** site roles through the addition of [Aniakchak T1](../../../eruptions/aniakchak-1931-t1/README.md) on 18 December 2026. It excludes eight rows marked pseudo. The 4,268 entries comprise 3,019 measurements, 650 minima, 316 intervals, 257 upper limits and 26 Tambora entries without a kind field. Where no separate reported file exists the same file supplies both digests. The released fits use every minimum once at its endpoint. The [source qualifier](../../../docs/methods/reported-minimum-fitting.md) survives. A minimum can reflect several causes. A measurement can cover just one bed. Neither count measures the number of complete eruption sections.
+The [catalogue](catalogue.csv) pairs each registered target with **reported** site roles through the addition of [Veiðivötn 1477](../../../eruptions/veidivotn-1477/README.md) on 18 December 2026. It excludes eight rows marked pseudo. The 4,311 entries comprise 3,040 measurements, 655 minima, 331 intervals, 259 upper limits and 26 Tambora entries without a kind field. Where no separate reported file exists the same file supplies both digests. The released fits use every minimum once at its endpoint. The [source qualifier](../../../docs/methods/reported-minimum-fitting.md) survives. A minimum can reflect several causes. A measurement can cover just one bed. Neither count measures the number of complete eruption sections.
 
-The new Alaska case covers only the opening fall. The [T2 logs](../../../data/audits/aniakchak-1931/T2.md) include bombs and incomplete sections. Adding their depths to T1 would mix depositional processes and intervals.
+[Veiðivötn](../../../data/audits/veidivotn-1477/README.md) includes the basaltic fall across units. The 2023–24 field survey identifies up to 32 proximal layers, then reports one deposit per section. Five lack the top. The 43-site fit keeps these minima and adds independent marker horizons. Seek the unit logs before modelling individual phases or treating each site as complete.
+
+[Aniakchak T1](../../../eruptions/aniakchak-1931-t1/README.md) covers only the opening fall. The [T2 logs](../../../data/audits/aniakchak-1931/T2.md) include bombs and incomplete sections. Adding their depths to T1 would mix depositional processes and intervals.
 
 Other demonstrably restricted targets include [Fuji's first ~1.5 hours](../../../data/audits/fuji-1707/README.md), [El Chichón B](../../../data/audits/el-chichon-1982/README.md), [Askja D](../../../data/audits/askja-1875/README.md), [Taupō Rn-C](../../../data/audits/taupo-232/README.md), [Cordón Caulle A–F](../../../data/audits/cordon-caulle-2011/README.md) and [Hudson Phase II](../../../data/audits/hudson-1991/README.md). The rest of the catalogue has no implied clearance. A combined target like [B-Tm](../../../data/audits/B-Tm/two-phase/README.md) still needs a bed-by-bed check of each section.
 

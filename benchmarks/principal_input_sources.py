@@ -8,6 +8,7 @@ AUDITS = ROOT / "data/audits"
 # These are the row-level ledgers for the registered editions. Source IDs already in
 # the fitting table take precedence. The two older manifests expose their CSV row.
 SURVEY_LABELS = {
+    "veidivotn-1477": "",
     "aniakchak-1931-t1": "Nicholson (2003), App. A and Fig. 10",
     "calbuco-2015": "",
     "tajogaite-2021": "",

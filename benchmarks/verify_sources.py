@@ -36,6 +36,7 @@ CHECKS = (
     Check("toya_caulle_airfall --verify", TOYA_CAULLE),
     Check("japanese_caldera_airfall --verify", JAPAN),
     Check("askja_airfall --verify", ("askja-1875",)),
+    Check("veidivotn", ("veidivotn-1477",)),
     Check("aniakchak_1931_replay", ("aniakchak-1931-t1",)),
     Check("andes_calbuco --verify", ("calbuco-2015",)),
     Check("andes_calbuco_primary --verify", ("calbuco-2015",)),

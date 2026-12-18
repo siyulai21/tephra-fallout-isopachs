@@ -10,7 +10,7 @@ Aim to reconstruct the entire primary airfall deposit across all phases of one e
 
 ## From the present catalogue to that goal
 
-The [catalogue](../../eruptions/README.md) has grown from 31 to 32 fitted targets since adoption. The [coverage inventory](../../comparisons/phase-fields/sources/README.md) distinguishes their scope. Pursue new observations and reconstructions of contrasting eruptions alongside improvements to existing cases and methods. Prioritize additional checks where a plausible alternative could change a scientific conclusion.
+The [catalogue](../../eruptions/README.md) has grown from 31 to 33 fitted targets since adoption. The [coverage inventory](../../comparisons/phase-fields/sources/README.md) distinguishes their scope. Pursue new observations and reconstructions of contrasting eruptions alongside improvements to existing cases and methods. Prioritize additional checks where a plausible alternative could change a scientific conclusion.
 
 ### Expand worldwide coverage
 
@@ -18,7 +18,9 @@ Compare the catalogue with [candidate surveys](work/discovery.md) in regions wit
 
 **Milestone.** [Recover observations](../NEW_ERUPTION.md) for an eruption missing from the catalogue. Reconstruct the isopachs and estimate the volume independently with the repository’s standard methods. Publish the case and validation results in the catalogue and add its map to the atlas. Keep comparisons with published contours and interpolated fields separate from the fit. At review, distinguish newly represented eruptions and regions from improved phase coverage of existing events.
 
-**18 December 2026.** [Aniakchak 1931](../../eruptions/aniakchak-1931-t1/README.md) adds Alaska and a new eruption to the catalogue and atlas. This completes the first geographic milestone for a named unit. Most of the upper tail depends on territory beyond the observations. T2 and later fallout remain open. For the next addition seek a contrasting setting with a cumulative survey, especially where independent phase records survive.
+**18 December 2026.** [Aniakchak 1931](../../eruptions/aniakchak-1931-t1/README.md) adds Alaska and a new eruption to the catalogue and atlas. This completes the first geographic milestone for a named unit. Most of the upper tail depends on territory beyond the observations. T2 and later fallout remain open.
+
+**18 December 2026.** [Veiðivötn 1477](../../eruptions/veidivotn-1477/README.md) adds a contrasting cumulative basaltic survey in an already represented country. Up to 32 proximal layers are reported together. The [thickness comparison](../../data/audits/veidivotn-1477/RESULTS.md) locates a volume deficit above 2 cm. Next seek a newly represented region with independently timed sections and cumulative field records. [Tonga](work/discovery.md#next-test) has both leads.
 
 ### Establish what the field observations measure
 
