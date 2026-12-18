@@ -29,3 +29,27 @@ A third reader received [the design](PLAN.md), the guide and an artificial 7 cm 
 To reproduce the check, integrate over the training log ratio z. Multiply its Gaussian density by the Gaussian density of U at log(7) minus the ash offset at z. Normalize by this integral. At each z condition the two processes separately and integrate over the new ratio for the expected log sum. The reader used direct quadrature, Simpson refinement and a Gaussian check for joint log ash. The director used an independent scalar integral and compared the 16,384-draw calculation with all twelve entries. Maximum differences were below 0.00005 for log density and 0.00013 for either mean. See [tests](../../../tests/test_pollena_fields.py).
 
 Why include extra controls? Write F(z) = log(1 + exp(z)). The joint law's log total is U + F(z) − F(m) − w(z−m). The extra term is nonnegative by convexity. At the manufactured target its prior mean is 0.12933 with broader ash and 0.11020 with broader main, also reproduced by the director with 120-point Gaussian quadrature. Even before seeing named readings this changes predicted totals. The [supplement](CONTROL.md) compares information within each law.
+
+## How a numerical check passed with the wrong answer
+
+A fourth reader reviewed the design, supplement, both programs and tests at `1ccbd1600df6edfae35e2b743aaa0362bd8042f7` without seeing survey results. One thread, eight minutes. First critique `f2ce4ca582b05ecf301e10289662a0c0787bc0477093a7763f1de78d52fdb328`.
+
+At (12, 0) km show 3 cm of main alone. At (27, 0) show a 100 cm total. Score the ordinary joint mixture at (29, 0) against a 30 cm sum and a main/ash ratio of two. This is a deliberately difficult synthetic case.
+
+| Calculation | Log-total CRPS | Log-ratio CRPS |
+|---|---:|---:|
+| Local proposal, 32,768 | 0.352940 | 0.699670 |
+| Local proposal, 65,536 | 0.353471 | 0.702562 |
+| Conditional quadrature | 0.375389 | 0.630193 |
+| [Second proposal](FOLLOWUP.md), 65,536 | 0.375173 | 0.633781 |
+
+Both refined local runs gave effective weight counts above 1%. They agree closely while the last total score misses by 0.0219. The first-order fit can give too little probability to an important region. With sums alone, the derivative of the extra term at m vanishes. A stationary point there need not be a mode. The original algorithm then samples the prior and still applies its nonlinear correction.
+
+The director reproduced the scores and [implemented a separate integral](../../../tests/test_pollena_challenge.py). Condition on the first log main and both fields at the second site. For each second-site ratio, its sum fixes U. Integrate the conditional target's ratio by Gaussian quadrature for the total, then the squared CDF on either side of the observed value (use survival above it). Two quadrature orders agree within 0.000001. This verifies a synthetic reference. It gives no error bound for Pollena.
+
+### Field checks
+
+- The reviewer also found that averaging could silently skip a missing score. All primary scores and applicable probabilities were finite. Added rejections for invalid weights, targets and entries before aggregation. The complete replay preserved the numbers.
+- The wrapped mixture uses the training coordinates for direction, a fixed summit latitude of 40.821° and zero additional log error at all 123 sites. Perturbing all held log thicknesses in block 94 by +2 left weights, means and variances identical with and without the natural minima. Tests also perturb hidden cells, check the 15 training sets and compare joint total predictions and weights at the largest group. The study conditions on having two recorded positive components for scoring. It does not predict which sites would be paired.
+- Three fraction-law ratio checks in the main mask exceeded 0.05 at one or more sites, triggering the planned refinement of the **whole mask**. In the refined runs the joint ratio with broader ash fixed failed at ID 234 (absolute change 0.06764). See [both rounds](precision.csv). Leave that comparison unresolved. The [follow-up](challenge.csv) gives 1.02558 and 1.02358 there. Keep the original failure visible.
+- Across the repeated comparisons at the original distance, the largest change of group-mean CRPS between methods was under 0.0015. Maximum individual changes were 0.01294 for totals and 0.03770 or less for splits. The largest absolute change in broader-ash probability was below 0.005. Second-method refinements differed by under 0.008 per site, including the wider exclusions. The effective fraction stayed above 0.23. These are numerical checks of selected comparisons, with the same underlying data and kernels. No field result establishes that the true split, timing or sampled territory is known.

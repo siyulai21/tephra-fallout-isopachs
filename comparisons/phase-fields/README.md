@@ -8,6 +8,8 @@ The [spatial follow-up](winds/README.md) removes whole sectors and changes the w
 
 The [distal survey experiment](distal/README.md) asks whether to measure one more total or one named layer at the same site. A correct name can mislead a model that assigns broad ash to the wrong phase. Letting either phase carry that ash helps some deposits and hurts others.
 
+The [Pollena field comparison](pollena/README.md) withheld 15 geographic groups. Revealing parts of other sections helped at two southern sites in particular. Joint fields and a total field with spatially varying fractions gave similar whole-section scores. Check the [map and per-group gains](pollena/README.md#where-the-extra-information-helped) before generalizing.
+
 The target proposed by the founder is the **whole primary airborne deposit**. A proximal observer may distinguish a single layer where a distal observer sees only the combined bed. Use each observation for what it actually measures. In compatible bulk thickness units, for a defined event window,
 
 $$
