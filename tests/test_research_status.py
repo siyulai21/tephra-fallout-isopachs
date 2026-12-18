@@ -150,12 +150,19 @@ def test_receipt_must_cover_every_declared_plate():
     dict(inside_nearest_fraction=0.9, inside_nearest_km3=9),
     dict(inside_nearest_fraction=-0.1, inside_nearest_km3=-1),
     dict(outside_measured_hull_fraction=1.01, outside_measured_hull_km3=10.1),
+    dict(thin_fraction=.5), dict(thin_km3="NaN"), dict(thin_between_km3=1.5),
+    dict(thin_inside_hull_km3=-1, thin_between_km3=4),
+    dict(thin_beyond_farthest_fraction=.21, thin_beyond_farthest_km3=2.1, thin_between_km3=.9),
+    dict(area_ge_1cm_km2=700000), dict(area_ge_1cm_km2=-1), dict(thin_max_change_fraction="nan"),
 ])
 def test_extent_screen_checks_the_denominator_shares_and_nested_regions(change):
     row = dict(grid_km3="10", inside_nearest_fraction="0.15", inside_nearest_km3="1.5",
                beyond_farthest_fraction="0.2", beyond_farthest_km3="2",
                outside_hull_fraction="0.6", outside_hull_km3="6.00000000001",
-               outside_measured_hull_fraction="0.7", outside_measured_hull_km3="7")
+               outside_measured_hull_fraction="0.7", outside_measured_hull_km3="7",
+               thin_fraction=".4", thin_km3="4", thin_inside_hull_km3="1", thin_between_km3="2",
+               thin_beyond_farthest_fraction=".1", thin_beyond_farthest_km3="1",
+               area_ge_1cm_km2="150000", thin_max_change_fraction="2e-6")
     deposit = dict(median_map_volume_km3=10.0)
     assert check_extent(row, deposit) == (0.6, 0.2)
     with pytest.raises(ValueError):

@@ -88,7 +88,8 @@ def catalogue_page(records, rows):
         "**What fell?** Read the named unit beside each estimate. Whole-Earth integration refers to the "
         "map area. A volume for one layer covers only that part of the eruption. Even a combined target "
         "can include partial sections. [Which phases are represented?](../comparisons/phase-fields/sources/README.md)", "",
-        "[Survey extent](../comparisons/survey-extent.md) shows how much volume lies beyond the field sites. "
+        "[Survey extent](../comparisons/survey-extent.md) shows how much volume lies beyond the field sites "
+        "and where [beds thinner than 1 cm](../comparisons/survey-extent.md#is-thin-fallout-always-far-away) contribute most. "
         "The last two columns test geographic predictions at points classified as measurements. "
         "These include thicknesses converted from mass loading in some surveys. "
         "[Separate scores for minima](../comparisons/field-validation.csv) use exceedance probabilities. "

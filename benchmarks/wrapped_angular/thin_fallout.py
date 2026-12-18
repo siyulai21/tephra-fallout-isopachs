@@ -7,22 +7,12 @@ import numpy as np
 
 from src.empirical_isopach.visualization.deposit_field import digest, read_grid
 
-from .survey_extent import TAU, radial_integral
+from .survey_extent import TAU, radial_integral, sublevel_pieces
 
 
 def restricted(r, values, mask, cutoff):
     """Integrate r exp(values) where mask < cutoff, both linear in each radial cell."""
-    below = mask < cutoff
-    change = below[1:] != below[:-1]
-    fraction = np.zeros_like(mask[:-1])
-    np.divide(cutoff - mask[:-1], np.diff(mask, axis=0), out=fraction, where=change)
-    crossing = r[:-1, None] + fraction * np.diff(r)[:, None]
-    y = values[:-1] + fraction * np.diff(values, axis=0)
-    a = np.where(below[:-1], r[:-1, None], crossing)
-    b = np.where(below[1:], r[1:, None], crossing)
-    ya = np.where(below[:-1], values[:-1], y)
-    yb = np.where(below[1:], values[1:], y)
-    return radial_integral(a, b, ya, yb).sum()
+    return radial_integral(*sublevel_pieces(r, values, mask, cutoff)).sum()
 
 
 def bounds(radii, log10_cm, level_cm, subdivisions):

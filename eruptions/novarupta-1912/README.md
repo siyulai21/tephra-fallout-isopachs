@@ -4,7 +4,7 @@
 
 The median map gives a provisional **20.5 km³ of bulk fallout**. About 6 km³ lies beyond 500 km. A single 7 cm bed in a seafloor depression would raise the estimate to 24.9 km³ if all that ash had fallen directly there. We exclude it pending evidence on sediment focusing.
 
-**The outer deposit disagrees with the published layer estimates.** The map puts about 32.3% of the volume where total thickness is below 1 cm. Under common thickness and volume definitions, this exceeds the reported maximum of about 14% for any individual layer. Summing layers alone cannot explain the gap. The [calculation and assumptions](../../data/audits/novarupta-1912/RESULTS.md#how-much-fallout-is-thinner-than-1-cm) show why we regard the extrapolation as unresolved.
+**The map puts 32.3% of its volume in beds thinner than 1 cm.** Adding the four published layers on the same bulk basis would give at most about 10.5% from their reported volumes. Even inside the radius of the farthest site the map assigns more to thin beds than those curves allow worldwide. The [comparison of estimates](../../comparisons/novarupta-1912/README.md) accounts for overlap, rounding and survey omissions. Both estimates depend on how far the ash extended offshore.
 
 ## Principal thickness dataset
 
@@ -14,7 +14,7 @@ The median map gives a provisional **20.5 km³ of bulk fallout**. About 6 km³ l
 
 We combine all three explosive episodes and delayed settling, excluding ignimbrite, surges, collapse mud and later transport. At each exposure we sum the distinct preserved fall beds once. Some sections end within the deposit. We use those minima at their reported depths. A sample deliberately cut from one thin ash horizon has a different meaning. [See the logs and picked boundaries](../../data/audits/novarupta-1912/PLATE.md) and the [station decisions](../../data/audits/novarupta-1912/README.md).
 
-The survey joins 55 land locations, including 17 soil profiles, to 12 shelf cores and five Gulf of Alaska stations. Fresh estimates, compacted soil horizons and seabed deposits retain differences in preservation. Primary origin, location and the completeness of some published totals remain uncertain.
+The survey joins 55 land locations, including 17 soil profiles, to 12 shelf cores and five Gulf of Alaska stations. Fresh estimates, compacted soil horizons and seabed deposits retain differences in preservation. Primary origin, location and the completeness of some published totals remain uncertain. At [Hidden Harbor](../../data/audits/novarupta-1912/README.md#the-printed-stations) the printed 26 cm could represent only the upper fall package.
 
 [Observation atlas and site index](observations/README.md) · [Reported CSV](../../data/inputs/novarupta-1912-airfall-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-airfall-fitting.csv) · [Source register](../../data/sources/novarupta-1912/README.md)
 

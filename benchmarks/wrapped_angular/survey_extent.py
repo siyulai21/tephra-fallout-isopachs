@@ -73,22 +73,58 @@ def radial_integral(left, right, y0, y1):
     return distance * np.exp(np.maximum(y0, y1)) * centre
 
 
-def radial_cdf(radii, log_cm):
-    """Cumulative volume on parallel rays. Break each ray at all grid knots."""
-    annuli = radial_integral(radii[:-1, None], radii[1:, None], log_cm[:-1], log_cm[1:])
+def sublevel_pieces(r, values, mask, cutoff):
+    """Clip each radial cell to mask < cutoff and interpolate values at both ends."""
+    below = mask < cutoff
+    change = below[1:] != below[:-1]
+    fraction = np.zeros_like(mask[:-1], dtype=float)
+    np.divide(cutoff - mask[:-1], np.diff(mask, axis=0), out=fraction, where=change)
+    crossing = r[:-1, None] + fraction * np.diff(r)[:, None]
+    y = values[:-1] + fraction * np.diff(values, axis=0)
+    a = np.where(below[:-1], r[:-1, None], crossing)
+    b = np.where(below[1:], r[1:, None], crossing)
+    ya = np.where(below[:-1], values[:-1], y)
+    yb = np.where(below[1:], values[1:], y)
+    return a, b, ya, yb
+
+
+def radial_cdf(radii, log_cm, pieces=None):
+    """Cumulative volume on parallel rays, optionally restricted to part of each cell."""
+    if pieces is None:
+        r = np.broadcast_to(radii[:, None], log_cm.shape)
+        left, right = r[:-1], r[1:]
+        y0, y1 = log_cm[:-1], log_cm[1:]
+    else:
+        left, right, y0, y1 = pieces
+    annuli = radial_integral(left, right, y0, y1)
     cumulative = np.vstack([np.zeros(log_cm.shape[1]), annuli.cumsum(axis=0)])
     j = np.arange(log_cm.shape[1])
 
     def through(distance):
         r = np.broadcast_to(distance, j.shape)
         k = (np.searchsorted(radii, r, side="right") - 1).clip(0, len(radii) - 2)
-        a = radii[k]
-        t = (r - a) / (radii[k + 1] - a)
-        y0 = log_cm[k, j]
-        y1 = y0 + t * (log_cm[k + 1, j] - y0)
-        return cumulative[k, j] + radial_integral(a, r, y0, y1)
+        a = left[k, j]
+        r = np.clip(r, a, right[k, j])
+        t = (r - radii[k]) / (radii[k + 1] - radii[k])
+        y = log_cm[k, j] + t * (log_cm[k + 1, j] - log_cm[k, j])
+        return cumulative[k, j] + radial_integral(a, r, y0[k, j], y)
 
     return cumulative[-1], through
+
+
+def angular_rays(field, bounds, order):
+    """Log thickness along all rays for one angular node in each sector."""
+    width = np.diff(bounds)
+    nodes, weights = roots_legendre(order)
+    for node, wt in zip(nodes, weights, strict=True):
+        theta = bounds[:-1] + (.5 + .5 * node) * width
+        w = .5 * wt * width
+        angular = theta * (len(field.angles) / TAU)
+        idx = np.floor(angular).astype(int)
+        t = angular - idx
+        y = field.log10_cm
+        ray = (1. - t) * y[:, idx % y.shape[1]] + t * y[:, (idx + 1) % y.shape[1]]
+        yield theta, w, ray * np.log(10.)
 
 
 def integrate_regions(field, sites, measured, order):
@@ -103,18 +139,9 @@ def integrate_regions(field, sites, measured, order):
     # An active edge changes only at a hull vertex. Split there as well as
     # at angular grid lines. This handles very narrow and off-centre hulls.
     bounds = np.unique(np.r_[field.angles, hulls[0].angles, hulls[1].angles, TAU])
-    width = np.diff(bounds)
-    nodes, weights = roots_legendre(order)
     integrals = np.zeros(7)
-    for node, wt in zip(nodes, weights, strict=True):
-        theta = bounds[:-1] + (.5 + .5 * node) * width
-        w = .5 * wt * width
-        angular = theta * (len(field.angles) / TAU)
-        idx = np.floor(angular).astype(int)
-        t = angular - idx
-        y = field.log10_cm
-        ray = (1. - t) * y[:, idx % y.shape[1]] + t * y[:, (idx + 1) % y.shape[1]]
-        total, cdf = radial_cdf(r, ray * np.log(10.))
+    for theta, w, ray in angular_rays(field, bounds, order):
+        total, cdf = radial_cdf(r, ray)
         amounts = [total, cdf(distance.min()), total - cdf(distance.max())]
         for hull in hulls:
             a, b = hull.cut(theta, r[-1])
@@ -160,6 +187,56 @@ def assess(field, sites, measured):
     )
 
 
+def thin_regions(field, sites, stats):
+    """Partition the volume with total thickness < 1 cm by survey region."""
+    r, y = field.radii, field.log10_cm
+    hull = Footprint.from_sites(sites)
+    far = stats["farthest_radius_km"]
+    # Within a sector, no radial knot changes side of the threshold.
+    following = np.roll(y, -1, axis=1)
+    i, j = np.where((y < 0) != (following < 0))
+    crossings = (j + y[i, j] / (y[i, j] - following[i, j])) * TAU / y.shape[1]
+    bounds = np.unique(np.r_[field.angles, hull.angles, crossings, TAU])
+
+    def integrate(order):
+        sums = np.zeros(4)
+        for theta, w, ray in angular_rays(field, bounds, order):
+            pieces = sublevel_pieces(r, ray, ray, 0.)
+            volume, cdf = radial_cdf(r, ray, pieces)
+            a, b = hull.cut(theta, r[-1])
+            # Area of the complementary thick intervals, even for detached rings.
+            lo, hi = pieces[:2]
+            area = .5 * ((lo - r[:-1, None]) * (lo + r[:-1, None])
+                         + (r[1:, None] - hi) * (r[1:, None] + hi)).sum(axis=0)
+            sums += np.array([volume, cdf(b) - cdf(a), cdf(far), area]) @ w
+        thin, inside, within = sums[:3] * 1.e-5
+        return np.array([thin, inside, within - inside, thin - within, sums[3]])
+
+    total = stats["grid_km3"]
+    coarse = integrate(3)
+    for order in (6, 12, 24, 48):
+        fine = integrate(order)
+        change = np.abs(fine - coarse)
+        error = change[:4].max() / total
+        if error < 1.e-5 and change[4] < 1.e-5 * max(fine[4], 1.):
+            break
+        coarse = fine
+    else:
+        raise ArithmeticError(f"Thin volume or threshold area did not converge ({change=})")
+    thin, inside, between, beyond, area = fine
+    parts = fine[1:4]
+    regions = np.array([total - stats["outside_hull_km3"],
+                        stats["outside_hull_km3"] - stats["beyond_farthest_km3"],
+                        stats["beyond_farthest_km3"]])
+    if (not np.isfinite(fine).all() or min(parts) < -1.e-9 * total
+            or max(parts - regions) > 1.e-5 * total or thin + 1.e-5 * area > 1.00001 * total):
+        raise ArithmeticError("Inconsistent thin and total volumes")
+    return dict(area_ge_1cm_km2=area, thin_km3=thin, thin_inside_hull_km3=inside,
+                thin_between_km3=between, thin_beyond_farthest_km3=beyond,
+                thin_fraction=thin / total, thin_beyond_farthest_fraction=beyond / total,
+                thin_order=order, thin_max_change_fraction=error)
+
+
 def case_result(record, folder=None):
     folder = result_home(record) if folder is None else Path(folder)
     data, meta = audited_data(record["path"])
@@ -175,6 +252,7 @@ def case_result(record, folder=None):
     sites = data.xy * [1. / field.axis, field.axis]
     measured = ~(data.censored | data.reported_minimum)
     stats = assess(field, sites, measured)
+    stats.update(thin_regions(field, sites, stats))
     relative = stats["grid_km3"] / receipt["median_map_volume_km3"] - 1.
     if abs(relative) > 1.e-5:
         raise ArithmeticError(f"{record['slug']} total disagrees with the published grid by {relative}")
@@ -202,16 +280,21 @@ def independent_check(record, stats, power=19):
     hulls = [shapely.MultiPoint(pts).convex_hull for pts in (data.xy, data.xy[measured])]
     radii = np.hypot(data.xy[:, 0] / field.axis, data.xy[:, 1] * field.axis)
     expected = stats[["grid_km3", "inside_nearest_km3", "beyond_farthest_km3",
-                      "outside_hull_km3", "outside_measured_hull_km3"]].to_numpy(float)
+                      "outside_hull_km3", "outside_measured_hull_km3", "thin_km3",
+                      "thin_inside_hull_km3", "thin_between_km3", "thin_beyond_farthest_km3"]].to_numpy(float)
     # Uniform in log(1 + r/km). The Jacobian is r (1 + r) log(1 + R).
     k = np.log1p(field.radii[-1])
     for seed in (1807, 82279):
         a, u = qmc.Sobol(2, seed=seed).random_base2(power).T
         r = np.expm1(k * u)
         x, y = r * np.cos(TAU * a) * field.axis, r * np.sin(TAU * a) / field.axis
-        wt = 10.**field.at_xy(x, y) * (TAU * r * k * (r + 1.)) * 1.e-5
+        cm = 10.**field.at_xy(x, y)
+        wt = cm * (TAU * r * k * (r + 1.)) * 1.e-5
         estimate = [wt.mean(), wt[r < radii.min()].sum() / len(wt), wt[r > radii.max()].sum() / len(wt)]
-        estimate.extend(wt[~shapely.contains_xy(p, x, y)].sum() / len(wt) for p in hulls)
+        inside, measured = [shapely.contains_xy(p, x, y) for p in hulls]
+        thin, far = cm < 1., r > radii.max()
+        estimate.extend(wt[mask].sum() / len(wt) for mask in (
+            ~inside, ~measured, thin, thin & inside, thin & ~inside & ~far, thin & far))
         error = np.max(abs(estimate - expected)) / expected[0]
         if not np.isfinite(error) or error > .002:
             raise ArithmeticError(f"{record['slug']} independent integral differs by {error}")
@@ -222,6 +305,7 @@ def write_report(current):
     from .survey_extent_figure import plot
     current.to_csv(TABLE, index=False, float_format="%.12g", lineterminator="\n")
     plot(current, TABLE.with_suffix(".png"))
+    plot(current, TABLE.with_name("thin-fallout.png"), thin=True)
 
 
 def main():

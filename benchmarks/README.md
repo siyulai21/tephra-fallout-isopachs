@@ -25,6 +25,7 @@ For Cordón Caulle and Tōya, replay the published section and GIS tables, origi
 
 Use a clone with the cited revisions in its history. Each study includes commands to extract its own evidence under `results/`. Keep the fixed comparison separate from tests that use the live registry.
 
+- [Compare Novarupta layer integrals, coherent draws and survey omissions](../comparisons/novarupta-1912/README.md#reproduce-the-comparison)
 - [Reconstruct geographic partitions and refit the Hudson clusters](../comparisons/wrapped-angular-covariance/calibration/field/README.md#reproduce), [check shared locations](../comparisons/wrapped-angular-covariance/calibration/overlap/README.md#reproduce) and [classify each measured forecast by its training geometry](../comparisons/wrapped-angular-covariance/calibration/extrapolation/README.md#reproduce).
 - [Test spatial quadrature on analytic contours and circular-lens overlaps](../comparisons/wrapped-angular-covariance/calibration/resolution/README.md#verification-and-replay).
 - [Reproduce the upper-tail diagnostics](../comparisons/wrapped-angular-covariance/enco-tail/reproduce.md), including separate checks of sampling, spatial integration and mixture screening.

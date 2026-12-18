@@ -10,7 +10,7 @@ Across **35 eruptions and 4,442 accepted observations**, the geographic tests in
 
 [Geographic coverage](coverage.md) distinguishes 95% intervals evaluated on records scored as measurements from those evaluated at every fitted point. Equal block and equal row weights put the measured result on opposite sides of 95% in three of the 35 surveys.
 
-[Survey extent](survey-extent.md) partitions each median-map volume by the convex hull and the distance to the farthest observation. The hull can span large gaps. Geographic holdouts test prediction away from the training sites.
+[Survey extent](survey-extent.md) partitions each median-map volume by the convex hull and the distance to the farthest observation. The [thin fallout comparison](survey-extent.md#is-thin-fallout-always-far-away) splits the material in beds below 1 cm across the same regions. The hull can span large gaps. Geographic holdouts test prediction away from the training sites.
 
 The [La Palma study](../eruptions/tajogaite-2021/README.md) illustrates why local bed predictions and whole-Earth volume need separate evaluation. Geographic intervals cover 260 of 262 measurements. The primary median still falls below all 14 readings within 1 km and assigns 86.5% of the integrated volume to the region beyond the farthest fitted site. At [Calbuco](../eruptions/calbuco-2015/README.md) three points remain for training when the main lobe is withheld.
 
@@ -84,7 +84,7 @@ The [matched comparison on 17 eruptions](wrapped-angular-covariance/local-direct
 
 | Eruption | What the study tests |
 |---|---|
-| Novarupta | [Layer and marine tests](../data/audits/novarupta-1912/RESULTS.md) show a near-vent prediction failure and an unresolved difference in the volume below 1 cm (32% on the map against at most about 14% from published layers under common definitions). |
+| Novarupta | [Layer and marine tests](../data/audits/novarupta-1912/RESULTS.md) show a near-vent prediction failure. The [published layers](novarupta-1912/README.md) allow at most about 10.5% of the volume in beds below 1 cm on a common basis. The map gives 32.3%, with a discrepancy even inside the farthest site radius. |
 | Aira and Shikotsu | How alternative field readings, distal cores and geographic coverage affect their respective fits. [Aira field decisions](../eruptions/aira-osumi/README.md#sensitivity-to-field-decisions) · [Shikotsu field decisions](../eruptions/shikotsu-1/README.md#sensitivity-to-field-decisions) |
 | Aso-4 | Moving Hole 795A to its archived position and withholding the Shatsky or northern Okinawa Trough bed. [Core positions and omission tests](wrapped-angular-covariance/aso-occurrences/README.md) |
 | Tōya and Aso-4 | How a continuous bed, a patch-bearing sample, a peat-hosted ceiling and two independent beds change local thickness and contour reach. [Five core records and matched refits](wrapped-angular-covariance/core-reinspection/README.md) |

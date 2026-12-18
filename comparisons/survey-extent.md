@@ -6,6 +6,18 @@ The chart partitions the volume under each median thickness map. The green area 
 
 [Download the volumes, fractions and checks](survey-extent.csv) · [Read the field audits and maps](../eruptions/README.md)
 
+## Is thin fallout always far away?
+
+**Eight of the 35 maps place more than half their bulk volume where thickness is below 1 cm.** In four of them over half the volume is both thin and beyond the farthest station. The distinction matters when deciding whether to search the existing survey region for missing layers or look farther afield.
+
+![Volume below 1 cm as a share of each median map, split inside the survey hull, between hull and farthest site, and farther away](thin-fallout.png)
+
+* At [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md) the thin share is 76.9%. Over half the map volume is thin and **inside** the survey hull. At [Pinatubo](../eruptions/pinatubo-1991-layer-c/README.md) 34.8% of the Layer C volume is thin but just 1.5% is both thin and beyond the survey radius.
+* At [Enco](../eruptions/mocho-enco/README.md) the concern runs the other way. Of the 55.0% beyond the survey radius, about 41.6 percentage points are **at least** 1 cm thick. This map diagnostic is separate from Enco’s unstable draw interval.
+* [Novarupta](novarupta-1912/README.md) puts 32.3% below 1 cm and 22.4% both below 1 cm and beyond the farthest site. Even the portion of thin volume within that radius challenges a published estimate from separate layers.
+
+Compare the same physical threshold, keeping the [mapped unit](../eruptions/README.md) in view. Deposit scale, the choice of layers and whether the survey missed a lobe can all affect the result. A large share alone diagnoses neither bias nor error. Light grey shows the rest of the map volume, including thick material outside the survey.
+
 ## What to check in the field
 
 A long downwind survey can reach the distal tail and still miss most of the deposit across wind. At [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md), compare how far the survey extends east with the coverage of the western flank. At [Enco](../eruptions/mocho-enco/README.md), the western gap and the short overall reach both matter. At [Pinatubo](../eruptions/pinatubo-1991-layer-c/README.md), a large offshore survey still leaves a gap near the vent.
@@ -18,6 +30,7 @@ The hull is a generous description of survey extent. It can bridge seas, inacces
 - Positions are in the same vent-centred Lambert azimuthal equal-area chart as the field, with its two axis scales removed. Radius is in kilometres in that disk. It differs from geodesic distance, particularly for distant marine records. Neither the vent nor an assumed zero is added to the hull.
 - Repeated coordinates count once for geometry. The all-site hull uses every admitted position. The measured hull excludes upper limits, intervals and minima fitted as points. Fewer than three noncollinear positions enclose zero area. All masks use the **same** fitted field.
 - `inside_nearest` measures the central gap. It can overlap the hull when field sites surround the vent. `beyond_farthest` is a subset of `outside_hull`. The CSV also reports the two hull areas, unique positions, radii and quadrature checks. These masks need not correspond to mapped contour lines.
+- `area_ge_1cm_km2` is the whole area at or above 1 cm, including detached portions. `thin_km3` integrates only where the bed is strictly thinner. The three parts are `thin_inside_hull_km3`, `thin_between_km3` outside the hull through the farthest site radius, and `thin_beyond_farthest_km3`. Use `thin_fraction` and `thin_beyond_farthest_fraction` for the two columns at right.
 
 ## Calculation and replay
 
@@ -25,8 +38,10 @@ The [calculation](../benchmarks/wrapped_angular/survey_extent.py) verifies the i
 
 Angular Gauss–Legendre quadrature splits at both map bearings and hull vertices. It refines from order 3 to 6, 12, 24 or 48 until each volume changes by less than $10^{-5}$ of the total and both hull areas agree with the polygon calculation to that relative tolerance. The total must independently agree with the published map integral within $10^{-5}$ relative.
 
+For the thin partition split sectors additionally where a radial knot crosses 1 cm. Clip each radial interval at the log-thickness crossing before accumulating a volume along the ray. Intersect that cumulative integral with the all-site hull and farthest radius. The same refinement orders and volume tolerance apply to the thin volume and its three parts. Require area change below $10^{-5}$ times the larger of the footprint and 1 km². See `thin_order` and `thin_max_change_fraction` for the final angular order and largest volume change as a fraction of total. Use `--write` to refresh both charts and the table after a release change.
+
 ```sh
 python -m benchmarks.wrapped_angular.survey_extent --verify --cross-check
 ```
 
-The optional cross-check integrates with two independent scrambled Sobol sequences of 524,288 points each, sampling uniformly in bearing and log of one plus radius in kilometres and restoring the area weights. It interpolates in the original map coordinates and tests polygon membership using GEOS. Each difference must be within 0.2% of the total map volume. The purpose is to check the spatial calculation, separate from evaluating the fit against held-out observations.
+The optional cross-check integrates with two independent scrambled Sobol sequences of 524,288 points each, sampling uniformly in bearing and log of one plus radius in kilometres and restoring the area weights. It interpolates in the original map coordinates and tests polygon membership using GEOS. Each volume difference, including each of the three parts below 1 cm, must be within 0.2% of the total map volume. The purpose is to check the spatial calculation, separate from evaluating the fit against held-out observations.

@@ -24,7 +24,7 @@ Compare the catalogue with [candidate surveys](work/discovery.md) in regions wit
 
 **18 December 2026.** [Hunga 2022](../../eruptions/hunga-2022/README.md) adds Tonga. The island totals and one western core leave two thirds of median volume beyond the survey. The [distal tests](../../data/audits/hunga-2022/RESULTS.md) show why a distant occurrence with a known collection method would matter.
 
-**18 December 2026.** [Novarupta 1912](../../eruptions/novarupta-1912/README.md) adds the full three-episode target. The [test of selected layer endpoints](../../data/audits/novarupta-1912/RESULTS.md) reinforces the need for a phase-aware comparison on genuinely cumulative sections. The inferred share of thin fallout exceeds published estimates under common assumptions. Check distal integration and examine [Cotopaxi](work/discovery.md#next-test) for linked sections in the Andes.
+**18 December 2026.** [Novarupta 1912](../../eruptions/novarupta-1912/README.md) adds the full three-episode target. The [test of selected layer endpoints](../../data/audits/novarupta-1912/RESULTS.md) reinforces the need for a phase-aware comparison on genuinely cumulative sections. The [printed layer curves](../../comparisons/novarupta-1912/README.md) cannot reproduce the median map by changing only its exterior. Seek crosswind evidence inside the survey radius, use the [thin volume comparison](../../comparisons/survey-extent.md#is-thin-fallout-always-far-away) to prioritize other coverage gaps and examine [Cotopaxi](work/discovery.md#next-test) for linked sections in the Andes.
 
 ### Establish what the field observations measure
 

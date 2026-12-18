@@ -125,7 +125,8 @@ def check_extent(row, deposit):
     # Allow integration round-off at zero or one as in survey_extent.assess.
     tol = 1.0e-9
     fractions = {}
-    for region in ("inside_nearest", "beyond_farthest", "outside_hull", "outside_measured_hull"):
+    for region in ("inside_nearest", "beyond_farthest", "outside_hull", "outside_measured_hull",
+                   "thin", "thin_beyond_farthest"):
         f = float(row[region + "_fraction"])
         ratio = float(row[region + "_km3"]) / total
         if not (-tol <= f <= 1 + tol and abs(ratio - f) <= tol):
@@ -136,6 +137,17 @@ def check_extent(row, deposit):
     if (far > outside + tol or outside > fractions["outside_measured_hull"] + tol
             or far + fractions["inside_nearest"] > 1 + tol):
         raise ValueError("Inconsistent survey regions")
+    # The three thin contributions share one quadrature. The corresponding
+    # total regions and the 1 cm area are subject to integration tolerance.
+    parts = (float(row["thin_inside_hull_km3"]) / total, float(row["thin_between_km3"]) / total,
+             fractions["thin_beyond_farthest"])
+    regions = (1 - outside, outside - far, far)
+    area = float(row["area_ge_1cm_km2"])
+    if not (abs(sum(parts) - fractions["thin"]) <= tol
+            and all(-tol <= t <= v + 1.e-5 for t, v in zip(parts, regions, strict=True))
+            and area >= 0 and fractions["thin"] + 1.e-5 * area / total <= 1.00001
+            and 0 <= float(row["thin_max_change_fraction"]) <= 1.e-5):
+        raise ValueError("Inconsistent thin volume, area or survey partition")
     return outside, far
 
 
