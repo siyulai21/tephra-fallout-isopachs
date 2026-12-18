@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 from benchmarks import veidivotn as field
+from benchmarks import veidivotn_bands as bands
 from benchmarks import veidivotn_sensitivity as study
 
 
@@ -63,3 +64,87 @@ def test_all_crossings_contribute_to_footprint():
     assert study.footprint([1., 2., 3.], y, 10.) == 0
     with pytest.raises(ValueError, match="outermost"):
         study.footprint([1., 2., 3.], -y, 1.)
+
+
+def test_monotone_area_rectangles_and_constant_patches():
+    # An 8 cm uniform patch over 2 km² and one 3 cm patch over 1 km².
+    levels = np.array([2., 4., 6.])
+    vols = bands.increments(np.array([8., 3.]), np.array([2., 1.]), levels)
+    np.testing.assert_allclose(vols * 1.e5, [6., 5., 4., 4.])
+    lo, hi = bands.limits(np.array([3., 2., 1.]), levels)
+    assert lo[0] < vols[1] < hi[0]
+    assert bands.decision([.6, .7], 1., 2.) == "below"
+    assert bands.decision([2.4, 2.5], 1., 2.) == "above"
+    assert bands.decision([.4, .8], 1., 2.) == "unresolved"
+    with pytest.raises(ValueError, match="ordering"):
+        bands.limits(np.array([3., 4., 1.]), levels)
+
+
+def test_map_comparison_withholds_each_proposed_match():
+    sections = field.read_csv(field.SOURCE)
+    checks = field.read_csv(field.AUDIT / "figure-check.csv")
+    xy = np.array([[float(r["x_px"] or "nan"), float(r["y_px"] or "nan")] for r in checks])
+    stations = np.array([[1., float(r["latitude"]), float(r["longitude"])] for r in sections])
+    panels = np.array([r["panel"] for r in checks])
+    conflicts = set()
+    for i, (source, row) in enumerate(zip(sections, checks, strict=True)):
+        assert row["section"] == source["section"]
+        assert row["table_cm"] == source["thickness_cm"]
+        seen = np.isfinite(xy[:, 0]) & (panels == panels[i])
+        train = seen & (np.arange(len(xy)) != i)
+        predicted = stations[i] @ np.linalg.lstsq(stations[train], xy[train], rcond=None)[0]
+        delta = np.linalg.norm(xy - predicted, axis=1)
+        order = np.argsort(np.where(seen, delta, np.inf))
+        assert order[0] + 1 == int(row["nearest_section"])
+        np.testing.assert_allclose(delta[order[:2]], [float(row["distance_px"]), float(row["second_px"])],
+                                   atol=.05001)
+        if not seen[i]:
+            assert i + 1 == 15
+            continue
+        assert order[0] == i
+        if row["table_cm"].startswith(">"):
+            continue  # An unqualified label cannot resolve a strict minimum.
+        a, b = (list(map(float, row[k].split("-"))) for k in ("table_cm", "candidate_label"))
+        if max(min(a), min(b)) > min(max(a), max(b)):
+            conflicts.add(f"V1477-{i+1:02d}")
+    assert conflicts == study.OMIT["omit-map-conflicts"]
+
+
+def test_released_comparisons_match_the_input_and_area_tables():
+    for folder in (field.AUDIT, field.AUDIT / "inferred"):
+        runs = field.read_csv(folder / "sensitivity.csv")
+        assert [r["run"] for r in runs] == list(study.CASES)
+        assert all(r["regional_pass"] == "True" and r["mode"] == "crosswind-polar" for r in runs)
+        sites = field.read_csv(folder / "site-checks.csv")
+        assert [(r["run"], r["id"]) for r in sites] == [
+            (name, site) for name in ("principal", "survey") for site in study.TESTS]
+        for r in sites:
+            assert 0 < float(r["q25_cm"]) <= float(r["median_cm"]) <= float(r["q75_cm"])
+        for r in runs:
+            for key in ("km3", "area_1_km2", "area_10_km2"):
+                assert float(r[key]) == pytest.approx(float(r["coarse_" + key]), rel=.01)
+            if folder == field.AUDIT:
+                sample, meta = study.inputs(r["run"])
+                assert meta["input_sha256"] == r["input_sha256"]
+                assert len(sample.xy) == int(r["sites"])
+
+    summary = field.read_csv(field.AUDIT / "sensitivity.csv")
+    study_rows = field.read_csv(field.AUDIT / "bands.csv")
+    contours = field.read_csv(bands.LEVELS)
+    assert len(study_rows) == len(contours) + 1
+    for row, level in zip(study_rows[:-1], contours, strict=True):
+        assert float(row["upper_cm"]) == float(level["thickness_cm"])
+        assert float(row["published_area_at_upper_km2"]) == float(level["area_km2"])
+    for previous, row in zip(study_rows[:-2], study_rows[1:-1], strict=True):
+        assert row["lower_cm"] == previous["upper_cm"]
+        width = (float(row["upper_cm"]) - float(row["lower_cm"])) * 1e-5
+        lo, hi = (width * float(r["published_area_at_upper_km2"]) for r in (row, previous))
+        assert float(row["min_published_km3"]) == pytest.approx(lo)
+        assert float(row["max_published_km3"]) == pytest.approx(hi)
+        assert row["comparison"] == bands.decision(
+            [float(row[k]) for k in ("release_km3", "refined_km3")], lo, hi)
+    integral = json.loads((study.PACKET / "earth-integrals.json").read_bytes())["volumes_km3"][1]
+    assert float(summary[0]["km3"]) == pytest.approx(integral)
+    assert [r["comparison"] for r in study_rows] == ["open", "above", "unresolved"] + ["below"] * 7 + ["open"]
+    for resolution in ("coarse_km3", "release_km3", "refined_km3"):
+        assert sum(float(r[resolution]) for r in study_rows) == pytest.approx(integral, rel=1e-5)
