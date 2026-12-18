@@ -1,5 +1,7 @@
 # Pinatubo climactic fallout audit
 
+**Marella follow-up, 18 December 2026.** [Rosi et al. section 3](../../../comparisons/phase-fields/pinatubo/marella/EVIDENCE.md) gives 28 cm of preserved C in seven samples. Its overlap with the earlier surveys is uncertain. The [geographic test](../../../comparisons/phase-fields/pinatubo/marella/README.md) keeps it outside training. A change in the local scatter assumption shifts the mapped median substantially even when both models can predict this bed. The published evidence and fits remain unchanged.
+
 **Looking for the whole eruption?** The [section and survey comparison](../../../comparisons/phase-fields/pinatubo/README.md) traces earlier and later beds, paired maps and photographs. The strongest A–D photograph predates the end of ashfall. The fit remains restricted to C.
 
 **Current review, 16 December 2026.** The revised input contains 235 localities. [Coring discrepancies](reaudit/source-notes.md#which-core-was-inspected) qualify the 24 November fit. It includes offshore ranges, terrestrial pumice minima, and source-specific limits at cores without a visible bed. The 208-site audit below documents the previous edition. [Current source audit](reaudit/README.md) · [Current locality ledger](reaudit/localities.csv)

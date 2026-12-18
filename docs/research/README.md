@@ -10,7 +10,7 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
-**Active investigation.** Seek [independently marked fallout sections](work/phase-evidence.md#next-test) with evidence for the top, base and observation interval. The [Pollena geographic test](../../comparisons/phase-fields/pollena/README.md) found that two sites 1.83 km apart accounted for most of the gain from adding proximal main beds. Both spatial models underpredicted the sole distant pair. Look for records that could test a distant split or distinguish a complete local fall from a partial collection. If the necessary logs are unavailable, investigate [how recovery conditions affected repeat sampling](work/volume.md#next-test).
+**Active investigation.** Seek [independently marked fallout sections](work/phase-evidence.md#next-test) with exposure dates and secure upper and lower contacts. The [Marella study](../../comparisons/phase-fields/pinatubo/marella/README.md) found a 28 cm climactic bed and a reversal in model ranking at the same five sites as the gap in nearby observations widened. The [Pollena comparison](../../comparisons/phase-fields/pollena/README.md) also found little support for extrapolating from nearby sites to distant ones. Prioritize a new survey with a distant split or [recovery records from repeated sampling](work/volume.md#next-test).
 
 **Other opportunities.** The remaining rows list options in approximate priority order. Field recovery across all phases and joint modelling can each move forward independently. The [plan](PLAN.md) gives their milestones. A registered design alone does not imply active work.
 
