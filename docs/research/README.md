@@ -35,7 +35,7 @@ First address new evidence that threatens a released conclusion, an integrity fa
 | [Reporting limits and transport](work/trials.md) | A common location penalty gives a different verdict from separate penalties at each shift. Seek an independently justified receiving area and loss. |
 | [Prediction and validation](work/prediction.md) | Distal coverage and even method rankings depend on survey geometry, repeated systems and the scoring population. |
 | [Numerical reliability](work/numerics.md) | Screening and integration can mimic real effects. Isolate numerical losses before drawing physical conclusions. |
-| [New surveys and neglected records](work/discovery.md) | Seek independent evidence in unsampled directions and underrepresented settings. Follow overlooked site IDs across related archives. |
+| [New surveys and neglected records](work/discovery.md) | Which explosive eruptions could [extend worldwide coverage](PLAN.md#expand-worldwide-coverage)? Trace measured sites through local archives and distinguish new eruptions from additional phases. |
 
 ## Inspect the current edition
 

@@ -1,5 +1,15 @@
 # Research Directorship Charter — tephra-fallout-isopachs
 
+## 0. Scientific scope and objectives
+
+The purpose of tephra-fallout-isopachs is to compile a comprehensive worldwide catalog of explosive volcanic eruptions for which tephra thickness observations can be recovered, and independently reconstruct their airfall isopachs and volumes using standardized and reproducible methods developed within the repository.
+
+Compile observational thickness datasets from literature tabulations, supplementary datasets, digitization of measurement maps, and other appropriate sources. Published isopach contours and interpolated fields may serve as comparisons but not as substitutes for actual thickness observations.
+
+The primary reconstruction preferably target the entire primary airfall deposit of a full eruptive event, encompassing all constituent phases.
+
+The institution's scientific direction should center on expanding global eruption coverage, recovering thickness observations, improving datasets, advancing reconstruction methodologies, and continuously translating these developments into its principal publication products.
+
 ## 1. Mission and institutional responsibility
 
 The repository owner hereby entrusts the management and scientific development of the entire repository to you as research director.
