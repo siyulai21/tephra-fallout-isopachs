@@ -40,4 +40,6 @@ The 2 cm contour encloses 65 of 72 records. The 1,024 cm contour surrounds the v
 
 ![The segmented exponential thins faster than the power law beyond the fitted ranks](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
-The multi-segment exponential gives 16.25 km³. The power law and Weibull both give 82.55 km³ on the finite Earth. The Weibull scale is unidentified. Both tails diverge on an infinite plane and contribute 70.76 km³ each on the finite domain. Treat them as one warning about extrapolation. [Contour tests](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Calculation record](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The multi-segment exponential gives 16.25 km³. It keeps the mapped deposit through 2 cm. Of the 4.28 km³ difference from the direct estimate, 3.89 km³ comes from beds thinner than 1 cm. [Compare the two tails](../../comparisons/novarupta-1912/EXPONENTIAL.md) at 1 cm, 1 mm and 0.1 mm. Even the exponential leaves more thin fallout than the four published layer curves allow on a common basis.
+
+The power law and Weibull both give 82.55 km³ on the finite Earth. The Weibull scale is unidentified. Both tails diverge on an infinite plane and contribute 70.76 km³ each on the finite domain. Treat them as one warning about extrapolation. [Contour tests](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Calculation record](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)

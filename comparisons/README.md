@@ -10,7 +10,7 @@ Across **35 eruptions and 4,442 accepted observations**, the geographic tests in
 
 [Geographic coverage](coverage.md) distinguishes 95% intervals evaluated on records scored as measurements from those evaluated at every fitted point. Equal block and equal row weights put the measured result on opposite sides of 95% in three of the 35 surveys.
 
-[Survey extent](survey-extent.md) partitions each median-map volume by the convex hull and the distance to the farthest observation. The [thin fallout comparison](survey-extent.md#is-thin-fallout-always-far-away) splits the material in beds below 1 cm across the same regions. The hull can span large gaps. Geographic holdouts test prediction away from the training sites.
+[Survey extent](survey-extent.md) partitions each median-map volume by the convex hull and the distance to the farthest observation. The [thin fallout comparison](survey-extent.md#is-thin-fallout-always-far-away) splits the material in beds below 1 cm across the same regions. An [exponential continuation](novarupta-1912/EXPONENTIAL.md) gives less thin fallout in 33 of 34 comparable targets. The hull can span large gaps. Geographic holdouts test prediction away from the training sites.
 
 The [La Palma study](../eruptions/tajogaite-2021/README.md) illustrates why local bed predictions and whole-Earth volume need separate evaluation. Geographic intervals cover 260 of 262 measurements. The primary median still falls below all 14 readings within 1 km and assigns 86.5% of the integrated volume to the region beyond the farthest fitted site. At [Calbuco](../eruptions/calbuco-2015/README.md) three points remain for training when the main lobe is withheld.
 
