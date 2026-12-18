@@ -8,7 +8,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Aniakchak 1931 | [Opening T1 survey](aniakchak-1931/README.md) with 37 candidate measurements, ranges and minima. [Vent and station checks](aniakchak-1931/POSITION.md) · [Why T2 stays separate](aniakchak-1931/T2.md) |
 | Askja | 136 Sparks readings, two later rim sections and position checks. [Field audit](askja-1875/README.md) |
 | Aso-4 | Japanese field sections, Lake Biwa and marine cores extending to Shatsky Rise. [Field audit](Aso-4/occurrence-review/README.md) · [Ulleung Basin](Aso-4/ulleung/README.md) · [U1429B](Aso-4/u1429/README.md) |
-| Calbuco 2015 | Two explosive pulses, overlapping feeds, traces and [lake stations](calbuco-2015/WATER.md). [Field audit](calbuco-2015/README.md) |
+| Calbuco 2015 | Two explosive pulses, overlapping feeds, traces and [lake stations](calbuco-2015/WATER.md). [Primary edition](calbuco-2015/primary/README.md) · [Original survey](calbuco-2015/README.md) |
 | Changbaishan (B-Tm) | The two phases of the Millennium Eruption, compiler tables, Sun and Miyamoto sections, peat and marine archives. [Two-phase field audit](B-Tm/two-phase/README.md) · [Earlier selections](B-Tm/README.md) |
 | Campanian Ignimbrite | Mediterranean and eastern beds, multilingual source searches and mapped symbols. [Field audit](Campanian-Ignimbrite/occurrence-review/README.md) · [Earlier map-symbol audit](Campanian-Ignimbrite/northern-flank/README.md) |
 | El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) |
