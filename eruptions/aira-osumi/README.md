@@ -4,6 +4,8 @@
 
 The opening fall of Aira’s VEI 7 eruption left at least 40 m of pumice at two outcrops in southern Kyushu. At Eguchihama on the opposite coast the bed is 2 cm thick. This reconstruction follows the opening fall from the inferred vent near present Sakurajima. The later Aira-Tn ash and the eruption’s pyroclastic flows are separate deposits. [GSJ magnitude classification, Table 7](https://www.gsj.jp/data/ASIA/PDF/GSJ_MAP_ASIA-E_HZD02_2016_D.pdf#page=7) · [Field and map audit](../../data/audits/aira-osumi/README.md)
 
+[Kawai and Miyake’s Table 1](../../comparisons/phase-fields/sources/README.md#aira) gives later AT3 and AT4 thicknesses at 17 of 24 stations. At Nitta (09), only the 5 cm opening bed enters this fit. Adding the later 20, 25 and 25 cm would require checking their origin and the possible duplicate R021.
+
 ## Principal thickness dataset
 
 | Accepted observations | Measured thicknesses | Reported minima | Upper limits | Ranges |

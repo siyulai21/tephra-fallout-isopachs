@@ -22,7 +22,7 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 **Use caution with the far upper tail.** No archived draw exceeded one million km³. Yet on the finer integration grid the retained model assigns at least 1.97 in a million probability to volumes larger than Earth. The [independent tail calculation](../../comparisons/wrapped-angular-covariance/enco-tail/README.md#how-far-does-the-problem-extend) shows why the draw checks alone cannot establish physical plausibility. It supplies no corrected estimate of the total.
 
-[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 

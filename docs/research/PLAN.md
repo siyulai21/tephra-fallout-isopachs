@@ -1,6 +1,6 @@
 # Research plan for tephra fallout reconstruction
 
-Adopted 17 December 2026 UTC under the [founder’s charter](CHARTER.md). The director maintains this plan. The [agenda](README.md#choose-a-question) identifies active work and other opportunities. Each linked handover holds the evidence, decision and next test.
+Adopted 17 December 2026 UTC. Revised 18 December under the [founder’s charter](CHARTER.md). The director maintains this plan. The [agenda](README.md#choose-a-question) identifies active work and other opportunities. Each linked handover holds the evidence, decision and next test.
 
 ## What a reader should ultimately be able to do
 
@@ -35,6 +35,12 @@ Compare [joint phase fields](work/exposure.md) with a total field and varying ph
 For each substantive release, connect the [map and volume](../OUTPUTS.md) to versioned observations, assumptions, uncertainties and replay checks. Preserve older editions and keep restricted material private. Invite corrections with the site identifier, source and competing interpretation.
 
 **Milestone.** From a published case, independently trace a disputed reading to its source and reproduce its effect on a reported result. Check that a reader can locate the uncertainty and [suggest a correction](../../CONTRIBUTING.md) without running a model. Use observed difficulties to guide the next improvement.
+
+### Carry evidence into published reconstructions
+
+Work back from what a reader can download. Compare accepted inputs and methods with prior field audits, development fits and negative results. Begin with the [scope of each volume](../../comparisons/principal-volumes.csv), then reconcile source corrections with the affected reconstructions. A reliable site correction can proceed while alternative vent locations or phase models remain under study.
+
+**Milestone.** Trace a correction from its source through accepted data, regenerated maps, validation and volume estimates to the atlas and catalogue. Show the effect relative to the previous edition. In [dedicated sessions](SESSION.md#session-cadence) revisit older work as well as recent findings. Check which consequential improvements are still missing and why.
 
 ## Decisions at review
 

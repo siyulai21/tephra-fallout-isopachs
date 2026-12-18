@@ -26,7 +26,7 @@ The map integrals use pointwise thickness quantiles. The conditional interval us
 
 The geographic forecasts cover 260 of 262 measured beds in their nominal 95% intervals. The table weights populated folds equally. The 20 partial sums enter training as points at their reported minima. In validation each minimum contributes a one-sided exceedance score, averaging 0.225. The original packet also reports coverage across all points fitted at their recorded amounts, including minima.
 
-[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Local interpolation comparisons](../../comparisons/wrapped-angular-covariance/idw-control/README.md#separate-editions)
+[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Local interpolation comparisons](../../comparisons/wrapped-angular-covariance/idw-control/README.md#separate-editions)
 
 ## Isopachs at three scales
 

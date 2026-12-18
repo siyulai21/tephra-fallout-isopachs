@@ -12,6 +12,10 @@ Miyaji et al. provide 96 locations in a multilayer survey. The thickness audit c
 
 [Reported CSV](../../data/inputs/fuji-1707-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-unit-a-fitting.csv) · [Field audit](../../data/audits/fuji-1707/README.md) · [Sources](../../data/sources/fuji-1707/README.md) · [Observation atlas and site index](observations/README.md)
 
+**Source correction awaiting republication.** At Fuji Speedway (SPEED, HO-A-028), [Miyaji et al. (2011), Table 2, p. 232](../../data/audits/fuji-hoei-revision/nihon-review/README.md) give **3.5 cm** for Unit A. The released fit uses the rounded 4 cm map label. In the [one-site sensitivity test](#sensitivity-to-field-decisions) the median integral changes from 0.24388 to 0.24420 km³.
+
+Two larger uncertainties remain. The two thickest readings, 60 cm at MK-4 and 50 cm at MK-2, may belong to [later Ho-Ib](../../data/audits/fuji-hoei-revision/opening-candidate/README.md). In [development fits](../../data/audits/fuji-hoei-revision/opening-profiles/README.md#the-same-93-stations-at-five-origins), moving the assumed vent 818 m with the same 69 sites raised the median integral from 0.244 to 0.545 km³. Almost all of the increase lay inside the nearest site. With 93 sites the change reversed direction.
+
 ## Volumes and geographic prediction
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
@@ -20,7 +24,7 @@ Miyaji et al. provide 96 locations in a multilayer survey. The thickness audit c
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 62 of 69 fall inside their 95% predictive intervals.
 
-[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
@@ -53,6 +57,6 @@ Each refit uses the same wrapped model. The table integrates the median field by
 | Omit Tokyo-Hongo | 68 | 0.201 | 97.6 | 70 |
 | Omit Ichihara | 68 | 0.258 | 94.3 | 85 |
 | Omit the thickest exposure | 68 | 0.287 | 118 | 80 |
-| Use the alternate 3.5 cm at SPEED | 69 | 0.244 | 94.3 | 80 |
+| Use the tabulated 3.5 cm at SPEED | 69 | 0.244 | 94.3 | 80 |
 
 [All sensitivity refits](../../data/audits/fuji-1707/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/audits/fuji-1707/localities.csv) · [Omitted site inventory](../../data/audits/fuji-1707/archive-sites.json)

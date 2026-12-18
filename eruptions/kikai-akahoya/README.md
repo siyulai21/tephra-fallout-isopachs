@@ -8,7 +8,7 @@
 |---:|---:|---:|---:|---:|
 | 187 | 159 | 18 | 0 | 10 |
 
-The survey reconciles 766 records across eleven data sheets. The nine component sheets supply 397 entries, including 38 nested tk8 readings. The other two supply 227 totals and 142 survey checks. The [component inventory](../../comparisons/phase-fields/sources/kikai.csv) groups fitted outcrops by the sheets that record them. The Miyawaki excavation is separate. Local minima preserve incomplete sums. Ten intervals allow for uncertain emplacement of A2.
+The survey reconciles 766 records across eleven data sheets. The nine component sheets supply 397 entries, including 38 nested tk8 readings. The other two supply 227 totals and 142 survey checks. The [component inventory](../../comparisons/phase-fields/sources/kikai.csv) groups fitted outcrops by the sheets that record them. The Miyawaki excavation is separate. Local minima preserve incomplete sums. Of 186 fitted outcrops in the survey, 110 have component entries only for A4b and nine have no component entry. Missing entries do not establish absence.
 
 [Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Field audit](../../data/audits/kikai-akahoya/README.md) · [Sources](../../data/sources/kikai-akahoya/README.md) · [Observation atlas and site index](observations/README.md)
 
@@ -20,7 +20,7 @@ The survey reconciles 766 records across eleven data sheets. The nine component 
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 139 of 159 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The 18 held-out minima have a mean one-sided negative log score of 0.990. The measured-bed score is 0.847.
 
-[Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
@@ -41,7 +41,7 @@ The 2 cm outer contour encloses 179 of 187 sites (95.7%). The 128 cm innermost c
 
 The survey-majority screen retains 19 contour ranks. The power law assigns 226 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
-The target is the opening Plinian A sequence. It excludes Unit B currents, later Akahoya ash, tsunami deposits and reworked material. In ten sections the smaller total excludes ambiguous A2 and the larger includes it. The resulting bulk volume describes a portion of the VEI 7 event.
+The target is the opening Plinian A sequence. It excludes Unit B currents, later Akahoya ash, tsunami deposits and reworked material. Ten intervals allow for uncertain emplacement of A2 and, at some sites, discrepancies between measured totals and component sums. At [Komoriko](../../data/audits/kikai-akahoya/README.md#which-beds-enter) the 94.5–134.5 cm interval accounts for 5 cm of A2 and a further 35 cm missing from the component sheets. The resulting bulk volume describes a portion of the VEI 7 event.
 
 ## Sensitivity to field decisions
 

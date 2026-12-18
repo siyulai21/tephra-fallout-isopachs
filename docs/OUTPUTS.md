@@ -2,6 +2,8 @@
 
 The eruption catalogue, case pages and figures use the registered full eruption name and age. Each case and figure identifies the mapped fallout unit or phases. The case page links the age reference, observations, field audit, geographic predictions and volume calculations. [Eruption catalogue](../eruptions/README.md)
 
+In the [volume and validation table](../comparisons/principal-volumes.csv) and each case CSV, `mapped_fallout` gives the unit or phases targeted by the fit. A whole-Earth integral of one layer still represents just that layer. `source_audit_pending` is true when the registry has no accepted audit for the fitting table. A false value says that an audit is registered. Check its evidence for incomplete sections, uncertain correlations and alternative readings. The [phase inventory](../comparisons/phase-fields/sources/README.md) illustrates these distinctions at a specific revision.
+
 ## Read the map and its volume
 
 `deposit.png` shows solid median isopachs of equal line weight at proximal, intermediate and full-deposit scales on shaded DEM relief. Each view uses the same doubling levels in centimetres. The outermost level is the thickest power of two enclosing at least 90% of modeled observation records, with a 1 cm minimum. When coverage falls short at 1 cm, the caption gives the count at that floor. The innermost level is the thickest doubling level whose connected median footprint contains both the vent coordinate and at least one modeled observation.
@@ -29,4 +31,4 @@ The median volume integrates the median primary thickness over Earth, including 
 | `measured-sites.csv.gz`, `archive-probes.json` | Site fits and location-specific archive predictions |
 | `artifacts.json` | Signed hashes for the native outputs |
 
-Lower geographic negative log scores indicate better held-out prediction. The result packet averages 95% preserved-bed coverage across geographic blocks containing point events. These include reported minima fitted as points. The catalogue uses measured beds only. See the [counts and both weightings](../comparisons/coverage.md). A numerical warning identifies an unresolved fit, quadrature, or draw check. [Validation](VALIDATION.md)
+Lower geographic negative log scores indicate better held-out prediction. The result packet averages 95% preserved-bed coverage across geographic blocks containing point events. These include reported minima fitted as points. The catalogue uses records scored as measurements, including provisional points at Tambora. It scores minima separately. See the [counts and both weightings](../comparisons/coverage.md). A numerical warning identifies an unresolved fit, quadrature, or draw check. [Validation](VALIDATION.md)

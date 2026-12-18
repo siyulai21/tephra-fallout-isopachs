@@ -4,6 +4,8 @@
 
 **Provisional source evidence.** The released survey enters 26 rows as points according to the supplied inclusion flags. The [site-by-site review](../../data/audits/tambora-1815/README.md) identifies two coordinate discrepancies, a non-detection without a numerical limit, assigned dust depths and several marine mixtures. The volume interval is conditional on the original choices. The [25 alternative surveys and controls](../../data/audits/tambora-1815/legacy/README.md) quantify sensitivity to some of these decisions. No revised edition has been adopted.
 
+**Which phases are included?** The [land review](../../comparisons/phase-fields/sources/README.md#tambora) assigns the 20 cm at Tandjung Sarokaja to F-5 alone. F-1 may predate April. The current survey cannot establish a complete April total at each locality.
+
 ## Principal thickness dataset
 
 | Accepted observations | Fitted as points | Reported minima | Upper limits | Ranges |
