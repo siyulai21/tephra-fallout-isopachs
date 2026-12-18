@@ -34,7 +34,7 @@ DECISIONS = {
     5: "Subtract Package 7. Soil to cap with possible losses around flow.",
     6: "Till to cap. Read 375 as C alone.",
     7: "Soil to cap. Exclude Katmai collapse mud.",
-    8: "Whole profile to soil. Table 3a may describe FGH only or lose digits.",
+    8: "Whole profile to soil. Printed 9.5 cm likely covers FGH only.",
     9: "Prefer Table 3a whole and polar location to scaled profile and approximate map.",
 }
 
@@ -122,15 +122,17 @@ def profiles(sums):
         if n in ("8", "9"):
             yield record("T" + n, r["site"], xy, ref, val, DECISIONS[int(n)], linked=key)
             continue
-        reason = "Provisional indexed profile value."
+        reason = "Printed profile value. Cumulative scope provisional."
         if n == "63":
             xy = (-155.77773, 58.55593)
             reason += " Brooks Camp north bank proxy."
         if n == "66":
             xy = (-153.4305556, 59.3627778)
             reason += " GNIS 1412553 island proxy."
-        if n in ("81", "82", "83"):
-            reason += " Check leading digits and layer scope against scan."
+        if n == "82":
+            reason += " K-889 at top of FGH. Check whether 26 cm covers only FGH."
+        if n in ("81", "83"):
+            reason += " Top sample. Check basal coverage."
         yield record(key, r["site"], xy, ref, val, reason, cm=val, km=r["km"])
 
 
