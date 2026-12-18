@@ -8,6 +8,7 @@ from benchmarks.taal_laws import (
     FACTOR, Profile, envelope, exponential_segment, interpolate, log_fits, relative, weibull, witness,
 )
 from benchmarks.taal_volume import HOME, check_or_write, readings, run, tolerance
+from benchmarks.taal_plot import figure
 
 
 def test_units_power_log_limit_and_omitted_core():
@@ -90,6 +91,7 @@ def test_necessary_conditions_reject_and_retain_controls():
 def test_public_tables_and_opposite_decisions():
     tables = run()
     check_or_write(tables, HOME/"results", write=False)
+    assert figure(HOME/"results") == (HOME/"comparison.svg").read_text(encoding="utf-8")
     assert not tables["rounding"].match.any()
     assert len(tables["volumes"]) == 21
     a = tables["alternatives"]
