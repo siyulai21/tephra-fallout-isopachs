@@ -1,6 +1,6 @@
 """Check the two-slope volume interpretation for the accumulated 1912 fall packages."""
 from dataclasses import dataclass
-from math import exp, log
+from math import exp, log, sqrt
 
 
 @dataclass(frozen=True)
@@ -61,9 +61,26 @@ def aggregate(sign=0, *, printed=False):
     return result
 
 
+def fixed_area(area):
+    """Necessary thin km³ limits if the cumulative 1 cm footprint is given in km².
+
+    Any footprint of that area can hold at most the thickest area from each
+    layer. The opposite bound follows by subtracting the base from the cap.
+    """
+    x = sqrt(area)
+    lower = [limit(name, -1) for name in LAYERS]
+    if any(x < c.join for c in lower):
+        raise ValueError("This check only integrates beyond each lower profile's break")
+    least = sum(tail(c.distal, c.k1, x) for c in lower)
+    most = aggregate(1)
+    return least, min(most["thin"], most["cap"] - area * 1.e-5)
+
+
 if __name__ == "__main__":
     for name, (curve, split, _) in LAYERS.items():
         print(name, curve.evaluate(split))
     print("Printed breaks", aggregate(printed=True))
     for sign in (-1, 0, 1):
         print("Continuous", sign, aggregate(sign))
+    for area in (120000., 218922., 305739.152788):
+        print("Necessary range with area", area, fixed_area(area))

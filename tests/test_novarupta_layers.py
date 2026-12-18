@@ -9,7 +9,7 @@ from scipy.integrate import quad
 
 from benchmarks import novarupta_draws as draws
 from benchmarks import novarupta_omissions as omit
-from benchmarks.novarupta_layers import Curve, LAYERS, aggregate, limit
+from benchmarks.novarupta_layers import Curve, LAYERS, aggregate, fixed_area, limit
 from benchmarks.wrapped_angular.thin_fallout import bounds, report
 
 
@@ -31,6 +31,18 @@ def test_continuous_examples_match_both_tables(layer, example, split_volumes, ou
         assert abs(got[key] - target) < .005
     for key, target, half in zip(("total", "thin", "fraction"), outputs, (.05, .005, .005), strict=True):
         assert abs(got[key] - target) < half
+    # Appendix 1 gives bulk volumes in bands, before composition corrections.
+    edges, bins = {"A": ([10], (2.64, 2.46)), "B": ([10], (.81, 1.51)),
+                   "CDE": ([100, 10, 1], (1.03, .68, .79, .20)),
+                   "FGH": ([100, 10], (.60, 2.46, 3.99))}[layer]
+    limits = [0., *(max(log(example.proximal / h) / example.k, log(example.distal / h) / example.k1)
+                     for h in edges), np.inf]
+
+    def dv(x):
+        return 2.e-5 * x * max(example.proximal * exp(-example.k * x), example.distal * exp(-example.k1 * x))
+
+    for a, b, target in zip(limits[:-1], limits[1:], bins, strict=True):
+        assert abs(quad(dv, a, b)[0] - target) < .005
     for key in ("total", "area", "cap", "excess", "thin"):
         assert limit(layer, -1).evaluate()[key] <= got[key] <= limit(layer, 1).evaluate()[key]
 
@@ -77,6 +89,11 @@ def test_inside_radius_lower_bound_survives_numerical_and_rounding_errors():
     assert max(edge.max(), y[i:].max()) < 0
     interior, _ = bounds(np.r_[r[:i], 643.], np.vstack((y[:i], edge)), 1., 16)
     assert interior > 2.006 > aggregate(1)["thin"]
+    least, most = fixed_area(row.area_ge_1cm_km2)
+    assert .124 < least < .126 and 1.382 < most < 1.383
+    assert fixed_area(120000.)[1] == aggregate(1)["thin"]
+    with pytest.raises(ValueError, match="break"):
+        fixed_area(1.)
     assert low - row.beyond_farthest_km3 > aggregate(1)["thin"]
     assert row.grid_km3 - low - 1.e-5 * row.area_ge_1cm_km2 < aggregate(-1)["excess"]
 
