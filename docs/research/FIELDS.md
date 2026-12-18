@@ -16,6 +16,8 @@ At [Chaitén](../../data/audits/chaiten-2008/README.md) two different editions h
 
 For [Aniakchak 1931](../../data/audits/aniakchak-1931/README.md), the 37-site reconstruction covers the opening T1 fall. Six mapped incomplete beds enter the fit at their recorded minima, with the qualifiers preserved for scoring. Seven ranges retain their endpoints. The separate [sensitivity study](../../data/audits/aniakchak-1931/PROTOCOL.md) has a different checkpoint format and its own comparison rules. Verify the full principal packet here, then check the study separately.
 
+The [published Aniakchak edition](../../eruptions/aniakchak-1931-t1/README.md) uses the same field register with updated relief and coverage wording. Check its [release comparison](../../data/audits/aniakchak-1931/reconstruction/README.md) before rebuilding the historical development fit.
+
 ## Check available evidence
 
 **Check the scope first.** None of the [three reduced packets](SHORT.md#pick-the-smallest-useful-handover) supports this check. The expanded packet includes a roster for identifying editions. It omits the reader and many inputs. The agenda and methods packets omit the roster too. Missing files there cannot establish a missing study or justify a refit. Use `python -IS scripts/research_brief.py --available` for other tests.

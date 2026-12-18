@@ -84,7 +84,7 @@ def test_signed_tilts_equal_separately_reflected_orthants():
 
 
 @pytest.mark.parametrize("case,d,n_tail", [("signed", 8, 9), ("extra", 10, 176)])
-def test_saved_survey_and_tail_arithmetic(case, d, n_tail, tmp_path):
+def test_saved_survey_and_tail_arithmetic(case, d, n_tail, tmp_path, calbuco_metadata_engine):
     data, keep, take = study.split(case)
     record = json.loads((study.FOLDER / f"{case}.json").read_text())
     # Freeze the source bytes across platforms. PROJ versions can round x,y differently,

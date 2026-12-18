@@ -1,0 +1,128 @@
+{
+  "input": "data/inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv",
+  "input_sha256": "69bab496f43c9160735d64292ce56d1470679de5419417c392bc6d983209f73a",
+  "presentation": {
+    "title": "Aniakchak, 1931 T1",
+    "age": "May 1931",
+    "target": "Opening magmatic fall, unit T1",
+    "age_source": "https://scholarworks.alaska.edu/uaf_grad_geosci/91"
+  },
+  "projection": "+proj=laea +lat_0=56.90548045 +lon_0=-158.21179797 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -158.21179797,
+    56.90548045
+  ],
+  "reported_counts": {
+    "Lower limit": 6,
+    "Measured": 24,
+    "Range": 7
+  },
+  "n_rows": 37,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -7.822044031476089,
+    -9.342336186846076,
+    16.583606861356003,
+    12.4618473981782
+  ],
+  "colour_limits_cm": [
+    0.1,
+    164.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "a5549f66324225ab872432474d96e1ba261ee90ae65d48a5eb5a570310ee42db"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -7.729873571773941,
+        -6.553899691036207,
+        2.811348573652748,
+        12.369676938476053
+      ],
+      "input_rows": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        17,
+        18,
+        19,
+        23,
+        30,
+        31,
+        32,
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        2.811348573652748,
+        -9.095725948563949,
+        16.336996623073876,
+        8.176016527440721
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        33
+      ]
+    }
+  ],
+  "row_sources": "data/audits/aniakchak-1931/localities.csv",
+  "row_sources_sha256": "6a58fd4bcbc72b5d8a213121fae2c83450147b0e933dab4e4a7741db2bb33e00",
+  "reported_input": "data/inputs/aniakchak-1931-t1-nicholson-2003-reported.csv",
+  "reported_input_sha256": "782780f98ecfab66a33efd7dd0309d2a711219622252a3ad1310837832ce1444",
+  "audit": "data/audits/aniakchak-1931/provenance.json",
+  "audit_sha256": "f3af76ae7191bb923ca71183ce2607cfe1e4a2f37c20525170557e7f2eb2de63",
+  "files_sha256": {
+    "overview.png": "be376382d87af303c86b32e5c2f9a2bd6dece172567d4cbc2dbd098b5e18f3a0",
+    "detail-01.png": "7b4fb59b50a383f64a91c979431d72c25c81788886d1552d518af300003602eb",
+    "detail-02.png": "d5dbaed4ebce9109a5c2f96feff3e486150549c312d47192e4cc2af047b13b60",
+    "sites.csv": "1a57b45b9fcb5aaf3c47284a1cd43fd6a3bd24e83b214bdfdf9dad3511090bcb",
+    "README.md": "b7a202965c363cb5a4c357ef67de27dff8942f1fed619d9b4cd1627037435eb2"
+  }
+}

@@ -47,11 +47,13 @@ The [survey receipt](surveys-sources.json) covers Fuji, Kikai, Taupō, Hudson, M
 
 The [coastal survey receipt](coastal-sources.json) covers Calbuco, the Chaitén area and La Palma. Calbuco uses 1″ GLO-30 at spans up to 25 km where the lake crop covers the panel, then 3″ GLO-90 up to 65 km. For the two southern Andean cases wider views can use the existing Cordón Caulle regional tiles. La Palma uses 1″, 3″ and 15″ at observation map spans up to 25, 75 and 365 km. Two adjacent Copernicus tiles include land west of 18° W. The relief may predate the 2021 deltas. The [local water layers](../shorelines/README.md#regional-water-masks) apply only to the map imagery.
 
+The [Alaska receipt](alaska-sources.json) covers Aniakchak. Four Copernicus GLO-90 tiles supply the caldera view. At this latitude the native grid has 4.5″ longitude and 3″ latitude spacing. The display resamples it onto a 3″ grid. NOAA ETOPO 2022 supplies the wider 15″ grid and the background under the fine crop. This modern relief locates preserved sections. It cannot recover the 1931 crater surface.
+
 After downloading the named source rasters, rebuild from the repository root.
 
 ```sh
 assets=src/empirical_isopach/assets/relief
-for receipt in surveys mexico iceland coastal
+for receipt in surveys mexico iceland coastal alaska
 do
     python -m benchmarks.build_isopach_relief /path/to/geotiffs \
         --manifest "$assets/$receipt-sources.json" --output "$assets/$receipt-sources.json"

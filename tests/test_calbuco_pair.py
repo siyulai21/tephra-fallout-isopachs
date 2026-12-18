@@ -16,7 +16,19 @@ def grid():
     return p.prepare()[0]
 
 
-def test_cases_round_trip_without_fitting(grid, monkeypatch):
+def test_historical_runners_reject_other_engines(grid):
+    from benchmarks.wrapped_angular import calbuco_selection, calbuco_withheld
+
+    assert p.fit.report.engine_sha256() != p.design.ENGINE
+    with pytest.raises(ValueError, match="registered revision"):
+        p.identity("PP", 12, *grid["PP"])
+    with pytest.raises(ValueError, match="Engine changed"):
+        calbuco_selection.split("signed")
+    with pytest.raises(ValueError, match="Engine edition"):
+        calbuco_withheld.split()
+
+
+def test_cases_round_trip_without_fitting(grid, monkeypatch, calbuco_metadata_engine):
     # Metadata checks do not run a fit. Exercise the explicit thread guard
     # before round-tripping the supported environment without relying on CI.
     for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
@@ -30,6 +42,7 @@ def test_cases_round_trip_without_fitting(grid, monkeypatch):
         for name, (blob, data) in grid.items():
             for power in (12, 13):
                 ident = p.identity(name, power, blob, data)
+                assert ident["engine_sha256"] == calbuco_metadata_engine
                 assert ident["case"] == p.REUSE.get(name, name)
                 assert json.loads(json.dumps(ident, allow_nan=False)) == ident
                 assert sum(ident["events"]) == len(data.xy)
