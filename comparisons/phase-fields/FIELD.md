@@ -43,6 +43,8 @@ For a new development test, compare independent phase fits, a cumulative-only fi
 
 ## A tractable next comparison
 
+The [St Vincent experiment](st-vincent/README.md) varied access to phase readings and to sums separately. At a 4 km gap, U2 improved predictions of U1 + U2 and worsened predictions of the split. Use both scores and a control without the phase observations. A future survey with independently measured cumulative beds could test whether the same result holds with real differences in stratigraphic resolution. The St Vincent targets were constructed from positive pairs.
+
 The [synthetic wind comparison](winds/README.md) tests the missing-sector design before applying it to field records. A thin broad component improved the joint model’s contour overlap relative to free fractions while the joint volume interval missed in 31 of 32 surveys. Keep a volume check separate. Record how the survey chose its layers. Systematic alternation can reveal which sites share a phase even when the names are removed.
 
 The [Pollena geographic test](pollena/README.md) is complete. The [source check](pollena/CHECKS.md) revisited the metre convention, erosion flags and assignment of the main and late ash packages. The [earlier comparison](../wrapped-angular-covariance/enco-pollena-fractions/README.md) revealed part of each target. Here the target was entirely hidden. The spatial fraction and joint models gave similar total scores. Use the following design questions for new material. The 37 paired Pollena sections and 86 other observations remain development evidence.
