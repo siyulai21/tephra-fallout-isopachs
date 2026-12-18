@@ -72,6 +72,8 @@ Distinguish new findings from changes actually incorporated into published produ
 
 **Cost and checks.** About 52 minutes before transfer and remote checks. Six bounded specialist searches and one informed critique. Fitting and sensitivity work took 60.4 CPU minutes including repeat fits, graphics and catalogue 5.9, selected checks about 10. Scratch occupied about 2 GiB. Specialist CPU, billing and token totals unavailable. The large distal discrepancy and matched prediction failure justify the comparisons. Check printed versus PDF pages before fitting and inspect the finest terrain early. A citation correction required a second release fit and three alternative fits. Coarse relief required another render. The 61 source checks, 35 release packets, installed wheel, original 3,270 tests and nine new tests passed. Earlier atlas pages reproduced in order.
 
+**Portability follow-up.** The first remote checks stopped at the locality ledger. The reported and fitting files reproduced unchanged. Adding 50 nanometres to the computed distances changed the sign on nine displayed zeros. Standardized just the rounded zeros, refreshed the atlas source digest and added two round-trip tests. Check the final upstream run before reusing the result. Local replay with the runner's Python 3.11 packages brought scratch to about 2.5 GiB.
+
 ### Scientific integration and publication, 18 December 2026 UTC
 
 The first dedicated pass follows the [charter](CHARTER.md) and the target and audit labels added at `5e86bbd168290157a71577ca4e365d4b4b815959`. It completes the [plan’s first publication milestone](PLAN.md#carry-evidence-into-published-reconstructions). The previous [Taal decision](work/discovery.md#decision) stands.

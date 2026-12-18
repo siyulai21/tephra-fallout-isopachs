@@ -35,6 +35,26 @@ def test_ledger_and_episode_sums():
     assert [float(survey[k]["Thickness"]) for k in ("S8", "S9", "K192")] == [129, 24, 19]
 
 
+@pytest.mark.parametrize("offset", [-5.e-8, 5.e-8])
+def test_round_trip_noise_cannot_change_zero_residuals(monkeypatch, offset):
+    # Perturb inverse distances in metres, well below the 0.1 m display precision.
+    original = nova.GEOD
+
+    class ShiftedDistance:
+        fwd = original.fwd
+
+        def inv(self, *args):
+            az, back, distance = original.inv(*args)
+            return az, back, distance + offset
+
+    monkeypatch.setattr(nova, "GEOD", ShiftedDistance())
+    path = nova.AUDIT / "localities.csv"
+    assert nova.build()[path] == path.read_bytes()
+    offsets = {r["id"]: r["distance_residual_km"] for r in nova.read_csv(path)}
+    assert "-0.0000" not in offsets.values()
+    assert offsets["S2"] == "0.0000" and offsets["S66"] == "-2.1528"
+
+
 def test_bracketed_cores_and_relocated_positions():
     rows = by_id("principal")
     assert float(rows["656K2"]["Limit_cm"]) == 1

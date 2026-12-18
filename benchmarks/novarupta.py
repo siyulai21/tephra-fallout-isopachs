@@ -57,9 +57,12 @@ def position(row):
 def record(key, site, xy, ref, raw, reason, *, cm="", linked="", hold="", km=""):
     lon, lat = xy
     az, _, metres = GEOD.inv(*VENT, lon, lat)
+    # Round-trip geodesics can land a few nanometres on either side of zero.
+    # Keep the sign of a real offset, but give a zero residual one spelling.
+    residual = (round(metres / 1000 - float(km), 4) or 0.) if km else None
     return dict(id=key, site=site, latitude=f"{lat:.7f}", longitude=f"{lon:.7f}", reported_cm=raw,
                 distance_km=f"{metres/1000:.4f}", bearing_deg=f"{az%360:.3f}",
-                distance_residual_km=f"{metres/1000-float(km):.4f}" if km else "",
+                distance_residual_km=f"{residual:.4f}" if residual is not None else "",
                 reference=ref, decision=reason, accepted_id=key if cm else linked,
                 adopted_cm=cm, archive=hold)
 
@@ -268,8 +271,11 @@ def main():
     for path, payload in build().items():
         if args.write and not path.exists():
             path.write_bytes(payload)
-        if path.read_bytes() != payload:
-            raise ValueError(f"Check Novarupta evidence at {path}")
+        published = path.read_bytes()
+        if published != payload:
+            lines = zip(published.splitlines(keepends=True), payload.splitlines(keepends=True))
+            line = next((i for i, (a, b) in enumerate(lines, 1) if a != b), "file length")
+            raise ValueError(f"Check Novarupta evidence at {path}, first mismatch at {line}")
     print("Novarupta verified, 104 ledger entries, 72 accepted sites")
 
 
