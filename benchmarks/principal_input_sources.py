@@ -9,6 +9,7 @@ AUDITS = ROOT / "data/audits"
 # the fitting table take precedence. The two older manifests expose their CSV row.
 SURVEY_LABELS = {
     "hunga-2022": "",
+    "novarupta-1912": "",
     "veidivotn-1477": "",
     "aniakchak-1931-t1": "Nicholson (2003), App. A and Fig. 10",
     "calbuco-2015": "",
