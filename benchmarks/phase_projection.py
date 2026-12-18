@@ -74,11 +74,49 @@ class Forecast:
     log_ratio: np.ndarray
 
 
-def predict(xy, first, second, total, *, law, length=3., trend=-1., order=80, degree=40):
+def _phase_first(depths, mu, k, m, ell, a, b, order, degree):
+    """Joint law only. All observed log components are Gaussian.
+
+    Condition on those first. X and Z now covary. The remaining log sums
+    are a Gaussian linear part plus a residual orthogonal to both fields.
+    """
+    unit, obs = np.nonzero(np.isfinite(depths[:2]))
+    keep = np.isnan(depths[:2]).all(axis=0)
+    slope = (unit == 0) - b[obs]
+    mean = mu[obs] - a[obs] + (unit == 0)*m[obs]
+    rows = np.ix_(obs, obs)
+    covariance = k[rows] + np.outer(slope, slope)*ell[rows]
+    cross = np.vstack([k[keep][:, obs], ell[keep][:, obs]*slope])
+    coef = cho_solve(cho_factor(covariance), cross.T).T
+    dx, dz = np.split(coef @ (np.log(depths[unit, obs])-mean), 2)
+    n = len(dx)
+    update = coef @ cross.T
+    kx = k[np.ix_(keep, keep)] - update[:n, :n]
+    kz = ell[np.ix_(keep, keep)] - update[n:, n:]
+    xz = -update[:n, n:]
+    mz = m[keep] + dz
+    ac, bc, gc = softplus_moments(mz, kz, order, degree)
+    my = mu[keep] + dx + ac - a[keep] - b[keep]*dz
+    d = bc - b[keep]
+    ky = kx + xz*d + (xz*d).T + np.outer(d, d)*kz + gc
+    zy = xz.T + kz*d
+    known = np.isfinite(depths[2, keep])
+    yhat, zhat = my[~known], mz[~known]
+    if known.any():
+        alpha = cho_solve(cho_factor(ky[np.ix_(known, known)]),
+                          np.log(depths[2, keep][known])-my[known])
+        yhat += ky[np.ix_(~known, known)] @ alpha
+        zhat += zy[np.ix_(~known, known)] @ alpha
+    return Forecast(np.flatnonzero(keep)[~known], yhat, zhat)
+
+
+def predict(xy, first, second, total, *, law, length=3., trend=-1., order=80, degree=40,
+            phase_first=False):
     """Use positive cm or NaN. A blank triplet requests a new prediction.
 
     Resolve complete pairs exactly, then project onto the log of each
-    remaining observation using moments conditional on the pairs.
+    remaining observation using moments conditional on the pairs. With
+    phase_first under the joint law condition on all log phases instead.
     """
     if law not in ("joint", "fractions") or length <= 0:
         raise ValueError("Check law and correlation length")
@@ -98,6 +136,14 @@ def predict(xy, first, second, total, *, law, length=3., trend=-1., order=80, de
     q = int(law == "joint")
     mu, k, m, ell = processes(xy, length, trend)
     a, b, g = softplus_moments(m, ell, order, degree)
+    if phase_first:
+        if not q:
+            raise ValueError("Only the joint law has Gaussian log phases")
+        if (one | two).any():
+            forecast = _phase_first(depths, mu, k, m, ell, a, b, order, degree)
+            if not np.isfinite([forecast.log_sum, forecast.log_ratio]).all():
+                raise ArithmeticError("Invalid conditioned means")
+            return forecast
 
     # With two depths, Z and X are observed without inversion or sampling.
     log_first, log_second = np.log(depths[:2, pair])

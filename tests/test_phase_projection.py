@@ -73,3 +73,40 @@ def test_fraction_split_does_not_change_total_and_mixed_changes_can_matter():
         two = predict(xy, empty, [1., n, n, n], [n, 4., 4., n], law=law)
         assert abs(one.log_sum[0]-two.log_sum[0]) > 1.e-5
         assert one.log_ratio[0] < two.log_ratio[0]
+
+
+def test_phase_first_against_one_observation_integral():
+    # Log U1 is affine in X and Z. Work in the bivariate law of log U1
+    # and the target ratio, then average the nonlinear part of the sum.
+    xy = np.array([[2.1, -1.], [3., .8]])
+    mu, k, m, ell = processes(xy, 3., -1.)
+    n = np.nan
+    for depth in [.02, 40.]:
+        def avg(f, mean, var):
+            return quad(lambda t: norm.pdf(t)*f(mean+t*np.sqrt(var)), -12., 12.)[0]
+
+        def soft(z):
+            return np.logaddexp(z, 0.)
+
+        a = [avg(soft, v, s) for v, s in zip(m, ell.diagonal())]
+        b = [avg(expit, v, s) for v, s in zip(m, ell.diagonal())]
+        variance = k[0, 0]+(1-b[0])**2*ell[0, 0]
+        alpha = (np.log(depth)-mu[0]+a[0]-m[0])/variance
+        cov = ell[0, 1]*(1-b[0])
+        z = m[1]+cov*alpha
+        y = mu[1]+k[0, 1]*alpha+avg(soft, z, ell[1, 1]-cov**2/variance)-a[1]-b[1]*(z-m[1])
+        args = xy, [depth, n], [n, n], [n, n]
+        out = predict(*args, law="joint", phase_first=True)
+        np.testing.assert_allclose([out.log_sum[0], out.log_ratio[0]], [y, z], atol=1.e-9, rtol=0.)
+        assert abs(predict(*args, law="joint").log_sum[0]-y) > 1.e-3
+
+
+def test_full_gaussian_update_matches_separate_pair_conditioning():
+    xy = np.array([[1., -2.], [2., 0.], [-3., 2.], [0., 0.], [1., 2.]])
+    n = np.nan
+    for value in [n, 4.]:
+        args = (xy, [1., 3., n, n, n], [8., .5, n, n, n], [n, n, value, n, n])
+        a = predict(*args, law="joint", phase_first=True)
+        b = predict(*args, law="joint")
+        np.testing.assert_array_equal(a.index, b.index)
+        np.testing.assert_allclose([a.log_sum, a.log_ratio], [b.log_sum, b.log_ratio], atol=1.e-11, rtol=0.)

@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 
 from benchmarks import st_vincent_phase_gaps as study
+from benchmarks.st_vincent_crossed import crossed, effects
 
 
 def test_every_group_member_defines_the_buffer():
@@ -53,3 +54,20 @@ def test_score_deletion_and_group_weighting(monkeypatch):
     np.testing.assert_allclose(result.by_site, [.0625, 0.])
     np.testing.assert_allclose(result.min_deleted, [-.075, 0.])
     assert not result.passes.any()
+
+
+def test_independent_exclusion_and_order_effects():
+    sites = study.survey()
+    for _, p, s, train, test in crossed(sites):
+        d2 = ((study.points(sites)[:, None]-study.points(sites.loc[test]))**2).sum(axis=2)
+        np.testing.assert_array_equal(train, sites.index[d2.min(axis=1) > np.where(sites.near, p, s)**2])
+    # At one group use gains D11=0, D41=1, D14=3, D44=9.
+    rows = []
+    for p, s, gain in [(1, 1, 0.), (4, 1, 1.), (1, 4, 3.), (4, 4, 9.)]:
+        for panel in ["omit"]+[f"{m}_u{u}" for m in ("joint", "first", "fractions") for u in (1, 2)]:
+            rows.append(dict(phase_gap_m=p*1000, sum_gap_m=s*1000, group=1, panel=panel,
+                             sum_loss=10. if panel == "omit" else 10.-gain))
+    result = effects(pd.DataFrame(rows))
+    np.testing.assert_allclose(result.phase_mean, 3.5)
+    np.testing.assert_allclose(result.sum_mean, 5.5)
+    np.testing.assert_allclose(result.interaction, 5.)
