@@ -2,9 +2,11 @@
 
 Reviewed 2026-12-17 UTC at `a5d71676cb7877dbe5a11e6d1aced6be358ed41a`.
 
-> Check the phase contacts and station ties in the two Tambora trench logs. Reopen Mazama with sample depths or phase-resolved distal evidence, Pinatubo with a dated revisit or the original column keys.
+> Look for contacts that distinguish a missing layer from a changed phase assignment. Seek Mazama sample depths, phase-resolved distal evidence or dated Pinatubo revisits.
 
 ## Evidence
+
+**Tambora, 17 December 2026 UTC, `c6e81fe87016e87e52d440cde8ae6a0190914832`.** The [northwest logs](../../../data/audits/tambora-1815/trenches/README.md) have matching 24 cm subtotals and 16 cm pumice, yet the ash thicknesses disagree under rounding. Retain F-2 to F-4 as 39 cm of April components at the Gully. Keep the three T7S1 entries local. Search for later airborne deposits including patchy F-6. A regional profile cannot complete a specific wall.
 
 **Offshore Pinatubo, 17 December 2026 UTC, `c4a727db4545b391f49cc0cc28293c8ecf03f71f`.** At SO-132-13 the [Wiesner table](../../../data/sources/pinatubo-1991/wiesner-2004-table-1.csv) has 31 mm bulk and blank component columns. The [corrected Fig. 6 caption](https://doi.org/10.1007/s00445-005-0421-y) on p. 494 records 1 mm of unit I. The [source check](../../../comparisons/phase-fields/distal/READINGS.md#can-a-marine-bed-be-assigned-to-an-eruptive-phase) finds a gradational contact. Do not count a 30 mm residual as an independent observation. The [climactic target](../../../data/audits/Pinatubo-1991/reaudit/localities.csv) retains one reading here. A measured profile and pulse markers could resolve the split. No re-audit of the other marine groups.
 
@@ -18,9 +20,7 @@ The [source inventory](../../../comparisons/phase-fields/sources/README.md) chec
 
 ## Next test
 
-Do the sections at Museum Gully and Situs Tambora constrain the same earlier falls?
-
-Follow the [two sections](tambora.md#next-test) down to the contacts beneath the first current. Seek a fresh reading before showing an interpretation. Check each bed, the sediment between beds, survey position and original logging scale before comparing a total interval with a sum of named falls. A source that revisits the same sections cannot independently validate the sum.
+Where can independently marked phases be checked against a complete atmospheric fall? Prioritize dated sections with field evidence for the top and base and an independently documented exposure interval. For the [geographic test](exposure.md#next-test), preserve separate observation groups for shared walls and subsamples. The [Tambora follow-up](tambora.md#next-test) needs new primary material.
 
 For any selected eruption, define the event window and included airborne units first. Search across all phases and distances, including local archives, co-ignimbrite ash, mixed beds, exposure limits and the ends of cores. Follow [field intake](../../NEW_ERUPTION.md) and the [site worksheet](../../../templates/SITE_EVIDENCE.md). Prioritize a missing phase, spatial gap or ambiguous cumulative record that could change the estimate. Record negative searches and the evidence needed to reopen them.
 

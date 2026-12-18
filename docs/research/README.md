@@ -10,7 +10,7 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
-**Active investigation.** Can the [two Tambora trench logs](work/phase-evidence.md#next-test) be tied to the same sites, contacts and fallout phases? Check primary profiles and survey ties before combining readings. A [distal survey experiment](../../comparisons/phase-fields/distal/README.md) shows that a correctly named layer can mislead a fit when broad ash is assigned to the wrong phase. An alternative is to test the model on geographically withheld complete sections.
+**Active investigation.** Can a [joint phase model predict geographically withheld complete sections](work/exposure.md#next-test)? Seek independent phase markers and a documented complete interval. Pollena offers a development test. Two [Tambora profiles](../../data/audits/tambora-1815/trenches/README.md) show why treating a named subset as a point or as an exceedance can give opposite vent responses. The [distal experiment](../../comparisons/phase-fields/distal/README.md) also warns that even a correctly named layer can mislead a fit if broad ash is assigned to the wrong phase.
 
 **Other opportunities.** The remaining rows list options in approximate priority order. Field recovery across all phases and joint modelling can each move forward independently. The [plan](PLAN.md) gives their milestones. A registered design alone does not imply active work.
 
@@ -18,10 +18,10 @@ First address new evidence that threatens a released conclusion, an integrity fa
 
 | Investigation | Why it is here |
 |---|---|
-| [Recover fallout observations across all phases](work/phase-evidence.md) | Trace the two Tambora trench logs. Seek the Mount Bachelor contact depths and dated Pinatubo station records. |
-| [Jointly model phase fields and the full deposit](work/exposure.md) | Source attribution changed the value of one layer at fixed total. Compare forecasts on complete sections with independent phase markers. |
+| [Jointly model phase fields and the full deposit](work/exposure.md) | Compare forecasts on complete sections. Include named layers, point minima and threshold information separately. |
+| [Recover fallout observations across all phases](work/phase-evidence.md) | Seek the Mount Bachelor contact depths and dated Pinatubo station records. Check for later ash and pumice after the first current. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
-| [Tambora 1815](work/tambora.md) | A change of vent cannot reconcile five land distances. Check the station register and whether two northwest trench records describe different walls and phases. |
+| [Tambora 1815](work/tambora.md) | Trace the Bima and Moressa accounts. Reopen the trench question with original survey control and the five land distances with a station register. |
 | [Mount St Helens 1980](work/helens.md) | Improved proximal evidence removed a large peak but exposed substantial distal failures. The revised medians underpredict at least 50 of 51 shared beds in each test. Resolve conflicting provenance near Spokane before grouping stations. |
 | [Fuji and other Japanese deposits](work/japan.md) | The 93-site Hōei development fit puts 58% of its median-map volume inside the nearest station. The release covers 69 sites. Can western sections test that extrapolation? |
 | [Calbuco and Chaitén](work/andes.md) | Calbuco selection matters under all tested reporting scenarios. Reopen with field rules or visit records. Seek a key linking the western Chaitén example data to field sections. |
