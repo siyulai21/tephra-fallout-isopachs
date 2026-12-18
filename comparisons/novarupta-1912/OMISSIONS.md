@@ -1,0 +1,9 @@
+# Do the incompatible thicknesses depend on one evidence choice?
+
+18 December 2026 UTC. Exploratory extension of the [draw comparison](DRAWS.md) after its results. The [sensitivity study](../../data/audits/novarupta-1912/RESULTS.md) already supplies most of these totals. A close whole volume may hide the same failure within the deposit. Test the most important competing survey explanations on the median before recommending a new extrapolation experiment.
+
+* Reuse the principal fit and omit KAT, then all six historical reports. Historical depths are temporally closer to the eruption but sometimes approximate. Removing them gave a total close to the 1992 estimate.
+* Omit marine and soil records together. The earlier near equality in volume hides opposing changes in coverage.
+* Omit just S82. The original printed 26 cm is confirmed but its stratigraphic scope is in doubt. Also repeat omission of the 13 profiles contributed only by Table 3a. Keep S8 and S9 once at their principal values in every fit. Report the median prediction at S82, distinguishing fitted from omitted. A twofold discrepancy would merit follow-up. It cannot decide the identity of the bed.
+
+Use accelerated fits and the [previous definitions](../../benchmarks/novarupta_sensitivity.py) at `fea776a7dbccc85af3688a57fa5afac9869ffbed`. Use the same two integrated-volume checks, requiring agreement with archived final totals and areas to relative $10^{-6}$ where available. Integrate the first centimetre and excess directly from model medians, refining the angular and radial rules. Require changes smaller than 0.5% of total and consistent decisions under both rules, or report the affected result as unresolved. Compare to the same two outer limits as in the draw check. No omitted site provides independent validation and no evidence is admitted or excluded by agreement with published fits.
