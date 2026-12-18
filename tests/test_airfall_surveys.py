@@ -57,6 +57,47 @@ def test_complete_register_and_fitting_events(slug):
                 assert model[key] == entry[key]
 
 
+def test_speedway_replaces_only_the_thickness_and_its_citation():
+    from src.empirical_isopach.core.audit import audited_data
+
+    data = ROOT / "data"
+    current = next(r for r in datasets() if r["slug"] == "fuji-1707")
+    previous, = current["previous_inputs"]
+    for edition in (current, previous):
+        obs, meta = audited_data(data / edition["file"])
+        assert len(obs.xy) == 69 and meta["audit"]["file"] == edition["audit"]
+    for key in ("reported_file", "file"):
+        old = data / previous[key]
+        assert sha256(old.read_bytes()).hexdigest() == "62b6f88ae0919ba448aaaeee09d16715c7cd094d1e869c4401c101915c7a9d8a"
+        pairs = zip(read_csv(old), read_csv(data / current[key]), strict=True)
+        (before, after), = [(a, b) for a, b in pairs if a != b]
+        assert (before["EvidenceID"], before["Thickness"]) == ("HO-A-028", "4")
+        assert "Table 2 p. 232" in after["Reference"]
+        assert after == dict(before, Thickness="3.5", Reference=after["Reference"])
+    audit = (data / current["audit"]).parent
+    site, = [r for r in read_csv(audit / "localities.csv") if r["site"] == "SPEED"]
+    assert (site["kml_label"], site["source_value_cm"], site["value_cm"]) == ("4kg/m^2", "4", "3.5")
+    east, = [r for r in read_csv(audit / "sector-support.csv") if (r["sector"], r["level_cm"]) == ("E", "4")]
+    assert (east["count"], east["farthest_id"]) == ("39", "HO-A-052")
+
+
+def test_speedway_comparison_uses_both_editions_at_equal_draw_counts():
+    audit = ROOT / "data/audits/fuji-1707/speedway"
+    rows = read_csv(audit / "refinement.csv")
+    grouped = {}
+    for value, suffix in (("4", ""), ("3.5", "-speedway")):
+        path = ROOT / f"data/inputs/fuji-1707-unit-a{suffix}-fitting.csv"
+        digest = sha256(path.read_bytes()).hexdigest()
+        steps = [r for r in rows if r["speedway_cm"] == value and r["input_sha256"] == digest]
+        assert [int(r["draws_per_population"]) for r in steps] == [4096, 16384]
+        grouped[value] = steps[-1]
+    assert len(rows) == 4
+    gap = abs(float(grouped["4"]["upper95_km3"]) - float(grouped["3.5"]["upper95_km3"]))
+    assert gap < 0.001
+    for row in grouped.values():
+        assert gap < abs(float(row["upper95_first_km3"]) - float(row["upper95_second_km3"]))
+
+
 def test_mocho_appendix_and_duplicate_outcrops():
     rows = [row for unit, start, end, count, _ in MOCHO.values() for row in survey(unit, start, end, count)]
     assert len(rows) == 214

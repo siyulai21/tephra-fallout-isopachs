@@ -682,11 +682,23 @@
         "target": "Opening Plinian fall, Unit A",
         "age_source": "https://doi.org/10.1007/s00445-015-0967-2"
       },
-      "file": "inputs/fuji-1707-unit-a-fitting.csv",
-      "reported_file": "inputs/fuji-1707-unit-a-reported.csv",
-      "audit": "audits/fuji-1707/provenance.json",
+      "file": "inputs/fuji-1707-unit-a-speedway-fitting.csv",
+      "reported_file": "inputs/fuji-1707-unit-a-speedway-reported.csv",
+      "audit": "audits/fuji-1707/speedway/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/fuji-1707/archive-sites.json"
+      "archive_evidence": "audits/fuji-1707/archive-sites.json",
+      "previous_inputs": [
+        {
+          "file": "inputs/fuji-1707-unit-a-fitting.csv",
+          "reported_file": "inputs/fuji-1707-unit-a-reported.csv",
+          "audit": "audits/fuji-1707/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/fuji-1707/archive-sites.json",
+          "sha256": "62b6f88ae0919ba448aaaeee09d16715c7cd094d1e869c4401c101915c7a9d8a",
+          "reported_sha256": "62b6f88ae0919ba448aaaeee09d16715c7cd094d1e869c4401c101915c7a9d8a",
+          "revision": "03ab85fc0ffcedf40027d333d0c6ead04f1fcde5"
+        }
+      ]
     },
     {
       "name": "Mount St. Helens eruption",

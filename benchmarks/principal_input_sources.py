@@ -25,6 +25,7 @@ SURVEY_LABELS = {
 }
 LEDGERS = {
     **{slug: f"{slug}/localities.csv" for slug in SURVEY_LABELS},
+    "fuji-1707": "fuji-1707/speedway/localities.csv",
     "mount-st-helens-1980": "mount-st-helens-1980/reinspection/localities.csv",
     "sakurajima-anei": "Sakurajima-historical/anei/localities.csv",
     "cordon-caulle-2011": "cordon-caulle-2011/localities.csv",
@@ -113,6 +114,8 @@ def provenance_reader(slug):
                 label = "Sparks et al. (1981), Fig. 10a"
             if identity == "ASK-0761":
                 label = "Meara (2011), Fig. 5.15"
+            if identity == "HO-A-028":
+                label = "Miyaji et al. (Nihon 2011), Table 2"
             if identity == "HO-A-072":
                 label = "Miyaji (2011) / Magill (2015)"
             if identity == "KA-MIY88":

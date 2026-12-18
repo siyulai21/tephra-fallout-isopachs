@@ -39,6 +39,7 @@ Use the local sources and registrations to reconstruct the decisions before chec
 python -m benchmarks.askja_airfall --verify
 python -m benchmarks.chichon_airfall --verify
 python -m benchmarks.fuji_airfall --verify
+python -m benchmarks.fuji_speedway --verify
 python -m benchmarks.helens_airfall --verify
 python -m benchmarks.helens_reinspection --verify --figures
 python -m benchmarks.helens_davis

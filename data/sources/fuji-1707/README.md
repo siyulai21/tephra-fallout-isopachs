@@ -2,6 +2,8 @@
 
 The [Unit A audit](../../audits/fuji-1707/README.md) resolves a discrepancy between the units in the publisher's placemark labels and the readings reported for the same stations. The [source receipt](upstream.json) records retrieval on 12 December 2026, original URLs, byte counts and SHA-256 checksums. The `preserved` flag identifies originals held locally. All material needed by the replay is local.
 
+For the [current Speedway edition](../../audits/fuji-1707/speedway/README.md), [Miyaji et al. (Nihon University, 2011)](https://nihon-u.repo.nii.ac.jp/records/2003942), pp. 220 and 232, identify the matching section and give 3.5 cm for basal A. See the [transcription and checks](../../audits/fuji-hoei-revision/nihon-review/README.md) for the separate receipt and evidence.
+
 ## Original station files
 
 Miyaji, Kan'no, Kanamaru and Mannen (2011), [High-resolution reconstruction of the Hoei eruption (AD 1707) of Fuji volcano, Japan](https://doi.org/10.1016/j.jvolgeores.2011.06.013), *Journal of Volcanology and Geothermal Research* 207, 113–129. Read the [publisher's original Supplement 2 KMZ](1-s2.0-S0377027311001879-mmc2.kmz) as a ZIP. The phase A station file is `suppl2_A_pntdata.kml` (internal document name `101204A.kml`). The archive is unchanged. Each of 16 point files gives the same 96 loc-ids, original locality strings and geographic coordinates. The archive also holds contour geometry. Unit J has contours only. The [literal layer table](../../audits/fuji-1707/layer-table.csv) retains the labels from every available point file, including grouped readings, zeros, presence marks and missing values.

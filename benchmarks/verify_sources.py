@@ -42,6 +42,7 @@ CHECKS = (
     Check("tajogaite_shoreline --verify", ("tajogaite-2021",)),
     Check("chichon_airfall --verify", ("el-chichon-1982",)),
     Check("fuji_airfall --verify", ("fuji-1707",)),
+    Check("fuji_speedway --verify", ("fuji-1707",)),
     Check("helens_airfall --verify", ("mount-st-helens-1980",)),
     Check("helens_reinspection --verify", ("mount-st-helens-1980",)),
     Check("helens_davis", ("mount-st-helens-1980",)),

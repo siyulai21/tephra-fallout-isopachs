@@ -52,7 +52,7 @@ def review(slug):
             "without-Ichihara": (["HO-A-076"], {}),
             "without-proximal-maximum": (["HO-A-040"], {}),
             "without-SPEED": (["HO-A-028"], {}),
-            "SPEED-alternate-reading": ([], {"HO-A-028": ("measurement", 3.5, "")}),
+            "SPEED-map-label": ([], {"HO-A-028": ("measurement", 4, "")}),
         }
     records = [r for r in read_csv(ROOT / "data/audits" / slug / "localities.csv") if r["kind"]]
 
