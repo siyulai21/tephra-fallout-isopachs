@@ -10,7 +10,7 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
-**Active investigation.** Seek [independently marked fallout sections](work/phase-evidence.md#next-test) with exposure dates and secure upper and lower contacts. The [Marella study](../../comparisons/phase-fields/pinatubo/marella/README.md) found a 28 cm climactic bed and a reversal in model ranking at the same five sites as the gap in nearby observations widened. The [Pollena comparison](../../comparisons/phase-fields/pollena/README.md) also found little support for extrapolating from nearby sites to distant ones. Prioritize a new survey with a distant split or [recovery records from repeated sampling](work/volume.md#next-test).
+**Active investigation.** Seek [independently marked fallout sections](work/phase-evidence.md#next-test) with dated contacts and a measured cumulative bed. At [St Vincent](../../comparisons/phase-fields/st-vincent/README.md) a named layer became more useful when nearby sums disappeared, even as forecasts worsened. At [Marella](../../comparisons/phase-fields/pinatubo/marella/README.md) and [Pollena](../../comparisons/phase-fields/pollena/README.md), apparent advantages also depended on geography. Prioritize a new survey with actual cumulative observations or [recovery records from repeated sampling](work/volume.md#next-test).
 
 **Other opportunities.** The remaining rows list options in approximate priority order. Field recovery across all phases and joint modelling can each move forward independently. The [plan](PLAN.md) gives their milestones. A registered design alone does not imply active work.
 
@@ -18,7 +18,7 @@ First address new evidence that threatens a released conclusion, an integrity fa
 
 | Investigation | Why it is here |
 |---|---|
-| [Jointly model phase fields and the full deposit](work/exposure.md) | Test a new survey across separated bearings and distances. Distinguish gains in partition from gains in total thickness. |
+| [Jointly model phase fields and the full deposit](work/exposure.md) | Vary the coverage of sums and individual phases separately. Check omission as well as literal use of a layer. |
 | [Recover fallout observations across all phases](work/phase-evidence.md) | Seek the Mount Bachelor contact depths and dated Pinatubo station records. Check for later ash and pumice after the first current. |
 | [Enco and physically possible volumes](work/volume.md) | Keeping only the final depth can reverse the survey ranking. Seek the order and triggers of repeat drives and test for shared recovery conditions. |
 | [Tambora 1815](work/tambora.md) | Trace the Bima and Moressa accounts. Reopen the trench question with original survey control and the five land distances with a station register. |

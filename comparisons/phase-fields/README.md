@@ -10,6 +10,8 @@ The [distal survey experiment](distal/README.md) asks whether to measure one mor
 
 The [Pollena field comparison](pollena/README.md) withheld 15 geographic groups. Revealing parts of other sections helped at two southern sites in particular. Joint fields and a total field with spatially varying fractions gave similar whole-section scores. Check the [map and per-group gains](pollena/README.md#where-the-extra-information-helped) before generalizing.
 
+The [St Vincent test](st-vincent/README.md) uses 58 sections with two early beds. Treating a known layer as part of the deposit beat using it as the sum. Whether it helped relative to leaving it out depended on the distance to the remaining sums. The [chart](st-vincent/gaps.svg) shows why larger gains can coexist with larger errors.
+
 The target proposed by the founder is the **whole primary airborne deposit**. A proximal observer may distinguish a single layer where a distal observer sees only the combined bed. Use each observation for what it actually measures. In compatible bulk thickness units, for a defined event window,
 
 $$

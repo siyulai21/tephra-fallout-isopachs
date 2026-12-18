@@ -2,9 +2,11 @@
 
 Reviewed 2026-12-15 UTC at `1e0506663a75a5dbf99e20ca11a9e3d68c47f699`.
 
-> At Pollena, two neighbouring sites accounted for most of the main-bed gain. The joint model did not clear the criterion for total forecasts. Seek separated sections with independently marked phases, or compare the Hōei group labels with their source records.
+> At St Vincent the value of a layer depended on which sums remained nearby. Seek independently measured cumulative sections with dated contacts, or compare Hōei group labels with their source records.
 
 ## Evidence
+
+**18 December 2026 UTC, `a4d757c3c6a170185b8201471bfd33245d0acb2f`.** The [St Vincent study](../../../comparisons/phase-fields/st-vincent/README.md) matched 58 accepted U1 and U2 [pairs](../../../comparisons/phase-fields/st-vincent/sites.csv). Across [19 geographic groups](../../../comparisons/phase-fields/st-vincent/splits.csv), both models beat treating a visible layer as the sum. Neither consistently beat omission. [Varying the gaps separately](../../../comparisons/phase-fields/st-vincent/effects.csv) showed how much of the apparent improvement came from loss of nearby sums. Resolving every training pair improved the base split score, with a reversal at 4 km for a shorter spatial scale. [Source and numerical checks](../../../comparisons/phase-fields/st-vincent/CHECKS.md) support retaining this as a development comparison of early beds only. No independent validation, volume or change to earlier studies.
 
 **18 December 2026 UTC, `8a1cb5d0aa2e067140a673e938949d0bd822ca5e`.** The [Pollena comparison](../../../comparisons/phase-fields/pollena/README.md) withheld 15 groups of 37 paired sections in turn. [Joint fields and spatial fractions](../../../comparisons/phase-fields/pollena/contrasts.csv) differed by less than 0.006 in average log-total CRPS with main or ash visible. Resolving every training sum into parts improved split forecasts. The [additional exclusions](../../../comparisons/phase-fields/pollena/gains.csv) almost eliminated the main-bed improvement when scoring outside the two southern groups. [Independent checks](../../../comparisons/phase-fields/pollena/CHECKS.md) distinguish the 37 targets from 37 raw pairs flagged N. One fixed-assignment split failed [numerical refinement](../../../comparisons/phase-fields/pollena/precision.csv). A second method supported the cumulative result. This is development evidence. No re-evaluation of other surveys or release change.
 
@@ -34,7 +36,9 @@ For `MSH-JD1` and `MSH-JD21`, check the [Davis tables](../../../data/audits/moun
 
 ## Next test
 
-Can phase measurements improve total forecasts across a gap in distance and bearing, away from the best sampled sector?
+Do phase readings improve forecasts where independently measured sums are sparse, when the entire deposit is known to be present?
+
+The [St Vincent design](../../../comparisons/phase-fields/st-vincent/PLAN.md) and [follow-up](../../../comparisons/phase-fields/st-vincent/FOLLOWUP.md) are complete. Reopen with dated common surfaces, late-unit contacts or independent evidence for the disputed reading at 28. For a new survey, fix a preparation region and untouched evaluation groups. Vary the gaps in phase and cumulative coverage separately. Compare absolute errors and both controls, including omission. Score complete deposits and splits independently.
 
 Seek independently marked beds with a recorded time window and a checked total. Keep contact ambiguity, absent layers, duration and competing source assignments separate. Compare models with fixed and uncertain assignment, a total field with varying fractions, and a cumulative-only reference. Predeclare complete groups and score totals separately from splits. Keep arithmetic sums with their components. The synthetic distal comparison is closed pending a different observation mechanism or fresh evidence.
 
@@ -51,6 +55,8 @@ Seek known intervals of fallout from the same catch area. Record traceability to
 A total derived from the partial reading cannot calibrate its missing share. Require a separate measurement with comparable time and area support, and propagate shared error. In the earlier exchange study, a reversal under a single station exchange warrants a test of source identity and numerical screening. Preserve the primary field evidence even where the later compilation differs. Keep exposed components, eroded sections and externally fixed detection limits separate. Success on these development surveys alone cannot validate a common reporting mechanism. The [trials handover](trials.md) covers the completed [artificial grid experiment](https://github.com/siyulai21/tephra-fallout-isopachs/blob/65791515a3148ad4d25ac2ebab6773ec5580df87/comparisons/wrapped-angular-covariance/calibration/instrument/lattice/PLAN.md). For the reverse question in the [constituent study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/1a37aad281a9b7c69b27182871650302335166a4/comparisons/wrapped-angular-covariance/reverse-fractions/PROTOCOL.md), the sum is known and linked depths are withheld. Neither experiment calibrates natural preservation.
 
 ## Recovery
+
+Use [St Vincent replay](../../../comparisons/phase-fields/st-vincent/README.md#reproduce) for 9,716 [main predictions](../../../comparisons/phase-fields/st-vincent/forecasts.csv), 2,320 [follow-up predictions](../../../comparisons/phase-fields/st-vincent/crossed.csv) and the [chart](../../../comparisons/phase-fields/st-vincent/gaps.svg). The [independent calculation](../../../comparisons/phase-fields/st-vincent/grid.csv) checks one group before any model comparison.
 
 Follow [Pollena replay](../../../comparisons/phase-fields/pollena/README.md#reproduce) for 3,367 [primary scores](../../../comparisons/phase-fields/pollena/scores.csv), 878 [follow-up scores](../../../comparisons/phase-fields/pollena/challenge.csv) and the [geographic comparison](../../../comparisons/phase-fields/pollena/geography.png). Check the [synthetic integration failure](../../../tests/test_pollena_challenge.py) before generalizing small improvements.
 
