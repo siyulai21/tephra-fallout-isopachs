@@ -1,0 +1,74 @@
+{
+  "sources": [
+    {
+      "file": "ETOPO_2022_v1_15s_N60W165_surface.tif",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60W165_surface.tif",
+      "arcseconds": 15,
+      "sha256": "2dd12c7c67a5889889f0b23acc7cc7a7aa9f8b7df1021d664e85a314bbf087c0"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N56_00_W158_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N56_00_W158_00_DEM/Copernicus_DSM_COG_30_N56_00_W158_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "9efafaa6db38382b6c8a0c862a05df477e57afdf07531b0cefc01a6c93218842"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N56_00_W159_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N56_00_W159_00_DEM/Copernicus_DSM_COG_30_N56_00_W159_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "368334102d0b2f23b27094e821c942ddcced42d32dafd64234a15eaf37a830cf"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N57_00_W158_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N57_00_W158_00_DEM/Copernicus_DSM_COG_30_N57_00_W158_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "2ad9f0a846f89c0ab2e50e912168a5615753507a6aa7cd0813cd80310872d2a5"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N57_00_W159_00_DEM.tif",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N57_00_W159_00_DEM/Copernicus_DSM_COG_30_N57_00_W159_00_DEM.tif",
+      "arcseconds": 3,
+      "sha256": "e9ac168ee5638bea2c76b0927475dab0b165e7caa126a28fed73440004971d09"
+    }
+  ],
+  "tiles": [
+    {
+      "case": "aniakchak-1931-t1",
+      "view": "caldera",
+      "file": "aniakchak-caldera.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        -158.95,
+        56.4,
+        -157.45,
+        57.45
+      ],
+      "sources": [
+        "ETOPO_2022_v1_15s_N60W165_surface.tif",
+        "Copernicus_DSM_COG_30_N56_00_W158_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N56_00_W159_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N57_00_W158_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N57_00_W159_00_DEM.tif"
+      ],
+      "sha256": "18909c37b3007c7f39849c083df57d7c2dff8608c042980d877ad2015572583a"
+    },
+    {
+      "case": "aniakchak-1931-t1",
+      "view": "peninsula",
+      "file": "aniakchak-peninsula.npz",
+      "key": "elevation",
+      "arcseconds": 15,
+      "bounds": [
+        -162,
+        55,
+        -154,
+        59
+      ],
+      "sources": [
+        "ETOPO_2022_v1_15s_N60W165_surface.tif"
+      ],
+      "sha256": "1e12f0ad0ad0932fe83a15b24cff54969e51ec7f689baa7625e7f0dbac08aed9"
+    }
+  ]
+}

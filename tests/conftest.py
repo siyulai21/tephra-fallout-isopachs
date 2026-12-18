@@ -1,9 +1,28 @@
-"""Use a single HiGHS worker for all linear programs in the same test process."""
+"""Test fixtures for the numerical suite."""
 
 from importlib.util import find_spec
+import json
 import warnings
 
 import pytest
+
+
+@pytest.fixture
+def calbuco_metadata_engine(monkeypatch):
+    """Exercise source and metadata checks without issuing a historical fit receipt.
+
+    The engine hash includes every relief inventory. Keep the numerical runners
+    sealed to their original revision. Only these metadata tests construct a
+    design for the actual runtime. No fit or stored receipt uses that design.
+    """
+    from benchmarks.wrapped_angular import calbuco_qualifiers as design
+    from src.empirical_isopach.models.wrapped_angular import report
+
+    saved = json.loads((design.STUDY / "withheld/ratio.json").read_bytes())
+    assert saved["engine_sha256"] == design.ENGINE
+    runtime = report.engine_sha256()
+    monkeypatch.setattr(design, "ENGINE", runtime)
+    return runtime
 
 
 @pytest.fixture(scope="session", autouse=True)

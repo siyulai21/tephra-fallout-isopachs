@@ -40,7 +40,7 @@ def test_plackett(a, b, rho):
     assert check.plackett(a, b, rho, 64) == pytest.approx(np.log(expected), abs=1e-9)
 
 
-def test_seven_stay_out_and_only_two_enter_numerator():
+def test_seven_stay_out_and_only_two_enter_numerator(calbuco_metadata_engine):
     data, keep, joint, positions = study.membership()
     assert len(data.xy) == 205 and len(joint.xy) == 200 and len(keep) == len(positions) == 198
     for key, values in vars(data).items():
@@ -49,7 +49,7 @@ def test_seven_stay_out_and_only_two_enter_numerator():
     assert set(joint.row_ids) - set(data.row_ids[keep]) == {18, 19}
 
 
-def test_numerical_replay_rejects_adjacent_float_in_projection(monkeypatch):
+def test_numerical_replay_rejects_adjacent_float_in_projection(monkeypatch, calbuco_metadata_engine):
     data, keep, joint, positions = study.membership()
     local = study.evidence_fingerprint(data.subset(keep))
     monkeypatch.setattr(study, "edition", lambda: ({"training_sha256": local}, None))

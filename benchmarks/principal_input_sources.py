@@ -8,6 +8,7 @@ AUDITS = ROOT / "data/audits"
 # These are the row-level ledgers for the registered editions. Source IDs already in
 # the fitting table take precedence. The two older manifests expose their CSV row.
 SURVEY_LABELS = {
+    "aniakchak-1931-t1": "Nicholson (2003), App. A and Fig. 10",
     "calbuco-2015": "",
     "tajogaite-2021": "",
     "askja-1875": "",
@@ -25,6 +26,7 @@ SURVEY_LABELS = {
 }
 LEDGERS = {
     **{slug: f"{slug}/localities.csv" for slug in SURVEY_LABELS},
+    "aniakchak-1931-t1": "aniakchak-1931/localities.csv",
     "calbuco-2015": "calbuco-2015/primary/localities.csv",
     "fuji-1707": "fuji-1707/speedway/localities.csv",
     "mount-st-helens-1980": "mount-st-helens-1980/reinspection/localities.csv",

@@ -4,11 +4,11 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 ## Catalogue results
 
-Across **31 eruptions and 4,231 accepted observations**, the geographic tests include 3,021 records scored as measurements and 644 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.398 and nominal 95% intervals cover 90.9%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 30 of 31 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+Across **32 eruptions and 4,268 accepted observations**, the geographic tests include 3,045 records scored as measurements and 650 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.413 and nominal 95% intervals cover 90.9%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 31 of 32 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
 
 **[Enco’s conditional interval](../eruptions/mocho-enco/README.md#volumes-and-geographic-prediction) is unstable.** Its upper endpoint changed by 26.2% on the last refinement. The largest difference between the two integration rules for individual draws was 1.84%. The separate integrals of the pointwise median and quartile maps passed. When comparing cases, use the mapped component named on each page. Several reconstructions cover only a single fall bed.
 
-[Geographic coverage](coverage.md) distinguishes 95% intervals evaluated on records scored as measurements from those evaluated at every fitted point. Equal block and equal row weights put the measured result on opposite sides of 95% in three of the 31 surveys.
+[Geographic coverage](coverage.md) distinguishes 95% intervals evaluated on records scored as measurements from those evaluated at every fitted point. Equal block and equal row weights put the measured result on opposite sides of 95% in three of the 32 surveys.
 
 [Survey extent](survey-extent.md) partitions each median-map volume by the convex hull and the distance to the farthest observation. The hull can span large gaps. Geographic holdouts test prediction away from the training sites.
 
@@ -53,20 +53,20 @@ The isopach atlas gives the count of records inside the outer contour and identi
 
 ### Does one eruption change the comparison?
 
-**Omitting Pinatubo reverses three of the four average score differences.** For the same 1,069 distal targets, compare the predictions made when holding out the distal band with those made when holding out a geographic block. Each row counts once within its evidence type. Positive differences in negative log score favour geographic holdout. The last column removes a survey from evaluation only.
+**Omitting Pinatubo reverses three of the four average score differences.** For the same 1,079 distal targets, compare the predictions made when holding out the distal band with those made when holding out a geographic block. Each row counts once within its evidence type. Positive differences in negative log score favour geographic holdout. The last column removes a survey from evaluation only.
 
 | Field evidence | Targets | Eruptions | Distal minus geographic (nats) | Without Pinatubo |
 |---|---:|---:|---:|---:|
-| Measured bed | 805 | 31 | +0.04406 | −0.00615 |
-| Reported minimum | 47 | 12 | +0.05925 | −0.11987 |
+| Measured bed | 809 | 32 | +0.04259 | −0.00742 |
+| Reported minimum | 52 | 13 | +0.14442 | −0.01121 |
 | Upper limit | 107 | 15 | −0.04647 | +0.01849 |
-| Interval | 110 | 18 | +0.29038 | +0.00576 |
+| Interval | 111 | 19 | +0.28583 | +0.00338 |
 
-No other single eruption reverses any sign. The interval comparison without Pinatubo was −0.00503 in the [earlier edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/386a8fb7f7222a65d96ef79d29ab0f33e3f326d0/comparisons/README.md). It is now slightly positive after the [Calbuco revision](../data/audits/calbuco-2015/primary/README.md#did-the-forecasts-improve). Revised forecasts on 17 unchanged ranges explain the shift. Either CAL067 or Cz.n.a.5 alone outweighs the net difference. Treat this as a near tie.
+No other single eruption reverses any sign. The interval comparison without Pinatubo was −0.00503 in the [earlier edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/386a8fb7f7222a65d96ef79d29ab0f33e3f326d0/comparisons/README.md). It reached +0.00576 after the [Calbuco revision](../data/audits/calbuco-2015/primary/README.md#did-the-forecasts-improve). Revised forecasts on 17 unchanged ranges explain the shift. Either CAL067 or Cz.n.a.5 alone outweighs the net difference. [Aniakchak](../eruptions/aniakchak-1931-t1/README.md) adds one interval and five minima. The interval comparison remains close to zero without Pinatubo. The five minima alone contribute +0.945 nats on average. Take particular care with [two thin eastern sections](../docs/methods/target-robustness.md#two-minima-southeast-of-main-crater).
 
-On measured beds the difference is +0.03141 if each eruption counts once and −0.05156 if each of the 77 combinations of eruption and two test folds counts once. Weighting changes what the average describes.
+On measured beds the difference is +0.02250 if each eruption counts once and −0.05010 if each of the 80 combinations of eruption and two test folds counts once. Weighting changes what the average describes.
 
-The quadrant comparison gives a useful contrast. Holding out an angular quadrant scores **0.41282 nats worse** than geographic blocks on 2,899 shared measured beds. That sign survives every single-eruption omission. But on the 469 targets where the quadrant fit retained more training records, its score is 0.13976 nats better. The designs change which sites can inform the predictions. These comparisons do not isolate the effect of distance or measure volume accuracy.
+The quadrant comparison gives a useful contrast. Holding out an angular quadrant scores **0.40889 nats worse** than geographic blocks on 2,923 shared measured beds. That sign survives every single-eruption omission. But on the 477 targets where the quadrant fit retained more training records, its score is 0.13995 nats better. The designs change which sites can inform the predictions. These comparisons do not isolate the effect of distance or measure volume accuracy.
 
 [Reproduce the comparison and test the effect of uncertain depths](../docs/methods/target-robustness.md#compare-holdouts-on-the-same-field-rows)
 
@@ -75,6 +75,8 @@ The quadrant comparison gives a useful contrast. Holding out an angular quadrant
 The [matched comparison on 17 eruptions](wrapped-angular-covariance/local-direction/README.md) shows where a dense inner survey resolves a local direction. It includes the 12–14 cm Pinatubo contours, the Minoan inner sector tests, the 23 new An-ei localities and the checks on the distal volume tail.
 
 ## Field evidence and sensitivity
+
+[Aniakchak’s opening fall](../data/audits/aniakchak-1931/reconstruction/README.md) shows how a few near-source measurements affect distant extrapolation. Removing six incomplete sections raises the median-map integral by 94%. About 70% of the increase lies beyond the farthest original station. The [ash assignments](../data/audits/aniakchak-1931/ash/FIELD.md) also affect the main bearing.
 
 [When do separate phases constrain the whole deposit?](phase-fields/README.md) A synthetic comparison with known thinning shapes shows how a second phase reading can fix total volume, and how a wrong label can still fit every reading. The [field proposal](phase-fields/FIELD.md) distinguishes this example from predictions for real eruptions.
 

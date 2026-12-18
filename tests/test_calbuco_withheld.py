@@ -18,7 +18,7 @@ def records():
     return [json.loads((study.FOLDER / name).read_text()) for name in ("ratio.json", "conditional.json")]
 
 
-def test_named_reports_and_control():
+def test_named_reports_and_control(calbuco_metadata_engine):
     record, _ = records()
     data, keep, take = study.split()
     training, held = data.subset(keep), data.subset(take)
