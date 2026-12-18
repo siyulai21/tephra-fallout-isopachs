@@ -15,7 +15,7 @@ These quantities describe the survey and the particular partitions. Neither esti
 
 ## Which observations?
 
-The 3,066 records scored as measurements include [Tambora’s 26 points](../eruptions/tambora/README.md). The supplied table lacks a `Kind` field. Its inclusion flags led to point scores while the source audit remains pending. The other 3,040 are classified as measurements in the [reported inventory](phase-fields/sources/README.md). This distinction affects how to interpret the scores. It leaves the holdouts and denominators unchanged.
+The 3,117 records scored as measurements include [Tambora’s 26 points](../eruptions/tambora/README.md). The supplied table lacks a `Kind` field. Its inclusion flags led to point scores while the source audit remains pending. The other 3,091 are classified as measurements in the [reported inventory](phase-fields/sources/README.md). This distinction affects how to interpret the scores. It leaves the holdouts and denominators unchanged.
 
 The fit report's `coverage95_exact` uses **point records**, including a reported minimum fitted at its lower bound. A point comparison at that bound does not check whether an unknown greater thickness was covered. The [catalogue](../eruptions/README.md) uses **records scored as measurements** for coverage and scores minima separately as exceedances. Upper limits and intervals are excluded from both coverage rates. They remain in the appropriate event scores. Counts refer to geographic validation only.
 
@@ -30,17 +30,17 @@ The fit report's `coverage95_exact` uses **point records**, including a reported
 
 Ilopango block 3 contains 42 records, including four measured beds and 34 minima. One uncovered measurement lowers the mean across four blocks by 6.25 percentage points. Pooling the 65 measurements instead lowers coverage by 1.54 points. At Minoan, the direction of the weighting effect changes with the eligible population.
 
-## Results for the 33 principal surveys
+## Results for the 34 principal surveys
 
 For each population the two rates differ mathematically in 31 surveys and give different one-decimal percentages in 28. The largest absolute point discrepancy is 4.06 percentage points at Toba. For measured beds the largest is 6.10 points at Veiðivötn. The measured rate crosses 95% when changing weights at [Changbaishan](../eruptions/b-tm/README.md), Ilopango and Minoan. Being on one side of 95% in a finite, clustered survey is insufficient by itself to establish calibration or miscalibration.
 
-| Weighting across the 33 surveys | Measured beds | Points including minima |
+| Weighting across the 34 surveys | Measured beds | Points including minima |
 |---|---:|---:|
-| Equal populated blocks within each survey, then equal surveys | 90.74% | 89.51% |
-| Equal rows within each survey, then equal surveys | 91.16% | 89.63% |
-| All eligible rows pooled across surveys | 2,787/3,066 (90.90%) | 3,324/3,721 (89.33%) |
+| Equal populated blocks within each survey, then equal surveys | 91.01% | 89.82% |
+| Equal rows within each survey, then equal surveys | 91.42% | 89.94% |
+| All eligible rows pooled across surveys | 2,838/3,117 (91.05%) | 3,378/3,775 (89.48%) |
 
-The catalogue’s 90.7% uses equal block and survey weights. Pooling rows gives 90.9%. The difference between populations also changes the conditioning sets. The 655 minima are mixed with measurements during fitting.
+The catalogue’s 91.0% uses equal block and survey weights. Pooling rows gives 91.0% to one decimal place. The difference between populations also changes the conditioning sets. The 658 minima are mixed with measurements during fitting.
 
 ## Reproduce or recover a previous release
 
@@ -50,6 +50,6 @@ Run from the repository root with standard Python.
 python -S -m benchmarks.wrapped_angular.coverage_weights --verify
 ```
 
-The checker matches archived geographic forecasts and partitions, verifies fold-specific and published 50% and 95% point rates, and independently compares measurement counts and rates to [the field table](field-validation.csv). The CSV has one row per held-out block and one `all` row per packet. Its `edition` column separates the 33 principal surveys, four Campanian alternatives and two historical reference packets. Only principal packets use the matching current registry to classify measurements and minima. Empty fields represent unavailable classifications or rates. Never aggregate alternate versions as additional eruptions.
+The checker matches archived geographic forecasts and partitions, verifies fold-specific and published 50% and 95% point rates, and independently compares measurement counts and rates to [the field table](field-validation.csv). The CSV has one row per held-out block and one `all` row per packet. Its `edition` column separates the 34 principal surveys, four Campanian alternatives and two historical reference packets. Only principal packets use the matching current registry to classify measurements and minima. Empty fields represent unavailable classifications or rates. Never aggregate alternate versions as additional eruptions.
 
 The [previous release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/fd8fa3ac62dad78de1dd1559d26f337f230c4199) described the block mean as a fraction of the records. This correction revises the [page generator](../src/empirical_isopach/visualization/deposit.py), 35 results pages and the two dependent receipt hashes per packet. The original model, observations, forecast files, fit identifiers, numerical summaries, maps and volume calculations are unchanged. The [fixed Campanian](wrapped-angular-covariance/campanian-flank/reference/README.md) and [Chaitén](wrapped-angular-covariance/chaiten-west/before/README.md) comparison copies retain the original text. Read their percentages as block means. For signed historical studies use the specified source revision and manifest, including the [original transport references](wrapped-angular-covariance/transport-normalization/RECOVERY.md).

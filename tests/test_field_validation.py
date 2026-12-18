@@ -185,34 +185,34 @@ def test_matched_catalogue_and_influence():
     results = fv.paired(ROOT)
     dg = results["distal-geographic"]
     overall = dg["pooled"]
-    assert len(dg["surveys"]) == 33
+    assert len(dg["surveys"]) == 34
     categories = ("point", "minimum", "upper", "interval", "same_train")
-    assert [overall[k] for k in categories] == [817, 52, 107, 114, 72]
+    assert [overall[k] for k in categories] == [831, 52, 107, 115, 72]
     assert dg["measured_training_size"]["same"]["n"] == 60
     for comparison in results.values():
         assert sum(g["n"] for g in comparison["measured_training_size"].values()) == comparison["pooled"]["point"]
         assert sum(g["n"] for g in comparison["protocols"].values()) == comparison["pooled"]["n"]
-    assert (overall["lo"], overall["hi"]) == pytest.approx((-.0437323401, .1607581985))
-    assert overall["point_error"] == pytest.approx(-.0046617535)
-    assert dg["cells"] == 82 and dg["equal_cell_point_loss"] == pytest.approx(-.0472659874)
-    for field, delta in [("point_loss", .0417397908), ("minimum_loss", .1444164733),
-                         ("upper_loss", -.0464661400), ("interval_loss", .2789770668)]:
+    assert (overall["lo"], overall["hi"]) == pytest.approx((-.0459832348, .1565292904))
+    assert overall["point_error"] == pytest.approx(-.0080347754)
+    assert dg["cells"] == 85 and dg["equal_cell_point_loss"] == pytest.approx(-.0508303892)
+    for field, delta in [("point_loss", .0374096257), ("minimum_loss", .1444164733),
+                         ("upper_loss", -.0464661400), ("interval_loss", .2790944566)]:
         assert overall[field] == pytest.approx(delta)
         cases = dg["sensitivity"][field]["omit_eruption"]
         reversals = [] if field == "interval_loss" else ["pinatubo-1991-layer-c"]
         assert [slug for slug, x in cases.items() if delta * x < 0] == reversals
     assert dg["sensitivity"]["lo"]["omit_eruption"]["pinatubo-1991-layer-c"] < 0
-    assert dg["sensitivity"]["hi"]["omit_eruption"]["pinatubo-1991-layer-c"] == pytest.approx(.0158934511)
+    assert dg["sensitivity"]["hi"]["omit_eruption"]["pinatubo-1991-layer-c"] == pytest.approx(.0135034202)
     assert dg["sensitivity"]["lo"]["omit_eruption"]["campanian-ignimbrite"] > 0
     qg = results["quadrants-geographic"]
-    assert "hudson-1991" not in qg["surveys"] and len(qg["surveys"]) == 32
-    assert qg["pooled"]["n"] == 4188 and qg["pooled"]["point"] == 2944
-    assert qg["pooled"]["point_loss"] == pytest.approx(.4079046952)
+    assert "hudson-1991" not in qg["surveys"] and len(qg["surveys"]) == 33
+    assert qg["pooled"]["n"] == 4247 and qg["pooled"]["point"] == 2995
+    assert qg["pooled"]["point_loss"] == pytest.approx(.4167970294)
     assert qg["sensitivity"]["minimum_loss"]["equal_eruption"] < 0 < qg["pooled"]["minimum_loss"]
     assert min(qg["sensitivity"]["point_loss"]["omit_eruption"].values()) > 0
     assert qg["measured_training_size"]["larger"]["point_loss"] < 0
     dq = results["distal-quadrants"]
-    assert dq["pooled"]["n"] == 1059 and dq["pooled"]["point_loss"] == pytest.approx(-.2745840750)
+    assert dq["pooled"]["n"] == 1074 and dq["pooled"]["point_loss"] == pytest.approx(-.2836239554)
     v6 = dq["protocols"]["wrapped-angular-local-direction-v6"]
     assert v6["n"] == 198
     assert (v6["lo"], v6["hi"]) == pytest.approx((.0208197758, .1431290533))
@@ -227,7 +227,7 @@ def test_depth_stress_changes_bounds_only():
         fv.paired(ROOT, F(99, 100))
     result = fv.paired(ROOT, F(21, 20))["distal-geographic"]
     s = result["sensitivity"]
-    assert result["pooled"]["point_loss"] == pytest.approx(.0417397908)
-    assert result["pooled"]["point_error"] == pytest.approx(-.0046617535)
-    assert s["hi"]["omit_eruption"]["pinatubo-1991-layer-c"] == pytest.approx(.0306822910)
-    assert s["lo"]["omit_eruption"]["campanian-ignimbrite"] == pytest.approx(.0397440116)
+    assert result["pooled"]["point_loss"] == pytest.approx(.0374096257)
+    assert result["pooled"]["point_error"] == pytest.approx(-.0080347754)
+    assert s["hi"]["omit_eruption"]["pinatubo-1991-layer-c"] == pytest.approx(.0286571647)
+    assert s["lo"]["omit_eruption"]["campanian-ignimbrite"] == pytest.approx(.0356277560)

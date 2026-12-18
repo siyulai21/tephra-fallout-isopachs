@@ -82,6 +82,10 @@ CONTEXT_INDEX = {
 # Field transects tens of metres apart cannot be indexed individually on
 # the same overview as sites in another drainage more than 100 km away.
 CATCHMENTS = {
+    "hunga-2022": [
+        ("A", "Tongatapu, nearby islands and ʻEua", (-2., -96., 53., -47.)),
+        ("B", "Southern Haʻapai", (54., 5., 84., 65.)),
+    ],
     "hudson-1991": [
         ("B", "Northern lake transects", (67.35, -38.8, 68.25, -37.1)),
         ("C", "Chile Chico lake transects", (85.95, -70.5, 87.65, -68.45)),
@@ -114,6 +118,16 @@ class IndexBox:
 
 def align_detail_panels(slug, xy, panels):
     """Separate rows that span a regional frame while retaining existing plate numbers."""
+    if slug == "hunga-2022":
+        # Retain full island outlines around the close pairs. A single Haʻapai
+        # panel would put several labels over the same fraction of a kilometre.
+        frames = [(-86., -17., -81., -12.), (1., -74., 17.5, -54.),
+                  (17.6, -74.4, 36.1, -61.2), (19.8, -81., 31., -74.8),
+                  (37.9, -53.3, 40.7, -50.5), (36., -60.7, 38.8, -57.9),
+                  (41., -93.6, 49., -83.6), (62.7, 7.8, 67.2, 12.3),
+                  (58.5, 27., 64.5, 34.), (77., 29., 79.7, 31.5), (63.5, 57.7, 66.7, 61.)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
     if slug == "toya":
         # The four Towada road cuts are only a few kilometres apart on a regional plate.
         towada = ((xy >= (5., -240.)) & (xy <= (14., -227.))).all(axis=1)
@@ -577,6 +591,11 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
             else:
                 rights += "\n" + WATER_CREDIT
                 fig.text(.975, .031 if overview else .006, WATER_CREDIT, ha="right", fontsize=6.3, color=MUTED)
+        if ATLAS_CASE.get() == "hunga-2022":
+            attribution = "ETOPO / Copernicus GLO-30 · GSHHG / WorldCover 2021"
+            dem = "Copernicus GLO-30 with regional " + SOURCE
+            rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30") + "\n" + WATER_CREDIT
+            fig.text(.975, .031 if overview else .006, WATER_CREDIT, ha="right", fontsize=6.3, color=MUTED)
         fig.text(.975, .012 if overview else .069, attribution,
                  ha="right", fontsize=8, color=MUTED)
         fig.savefig(path, dpi=160, facecolor="white",
@@ -706,6 +725,15 @@ def case_page(record, manifest, directory):
                  f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-30 and GLO-90]({COPERNICUS}) · "
                  "[Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · "
                  f"[{WATER_CREDIT}](https://doi.org/10.5281/zenodo.7254221)")
+    if record["slug"] == "hunga-2022":
+        box_description = ("Boxes A and B lead to enlarged island indexes. "
+                           "Plate 01 shows the western sediment core. ")
+        shore = ("The island groups use the 2021 permanent-water classification and GLO-30 relief. "
+                 "Small coastal changes during the eruption are unresolved. "
+                 "[Shoreline checks](../../../data/sources/hunga-2022/README.md#island-maps) · "
+                 f"[NOAA ETOPO]({DOI}) · [Copernicus DEM]({COPERNICUS}) · "
+                 "[GSHHG](https://doi.org/10.5281/zenodo.7007502) · "
+                 f"[{WATER_CREDIT}](https://doi.org/10.5281/zenodo.7254221)")
     lines = [f"# {presentation['title']} · Observation atlas", "", case_summary(presentation), "",
              f'All {manifest["n_rows"]} accepted rows have a symbol at their registered coordinates on the overview '
              "and a labelled reading on one numbered detail plate. " + box_description +
@@ -739,6 +767,9 @@ def case_page(record, manifest, directory):
             prior, local = split["original_detail"], split["regional_detail"]
             lines += [f'Sites previously grouped in [Detail {prior:02}](detail-{prior:02}.png) '
                       f'now have a separate [Detail {local:02}](detail-{local:02}.png) inside Box {field_index["label"]}.', ""]
+    if not region and manifest.get("catchment_indexes"):
+        lines += ["## Island detail indexes", ""]
+    if region or manifest.get("catchment_indexes"):
         for view in manifest.get("catchment_indexes", []):
             links = ", ".join(f'[{n:02}](detail-{n:02}.png)' for n in view["detail_numbers"])
             lines += [f'### Box {view["label"]} · {view["title"]}', "",
