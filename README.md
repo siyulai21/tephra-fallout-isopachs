@@ -12,7 +12,7 @@ We aim to map primary airfall from every phase of each eruption. The [Millennium
 | Browse the mapped footprint and two closer views of each deposit | [Isopach atlas (PDF)](comparisons/wrapped-angular-covariance/three-scale-atlas.pdf) |
 | Download site thicknesses and see which readings entered the fit | [Accepted datasets](data/inputs/README.md) |
 | Compare volumes, geographic prediction and field sensitivities | [Cross-eruption results](comparisons/README.md) |
-| See which volume estimates depend most on extrapolation | [Survey extent and unsampled fallout](comparisons/survey-extent.md) |
+| Find thin beds and see which estimates depend most on extrapolation | [Survey extent and unsampled fallout](comparisons/survey-extent.md) |
 | Fit a new eruption | [Intake and publication workflow](docs/NEW_ERUPTION.md) |
 | Explore the goals or suggest a correction | [Research plan](docs/research/PLAN.md) · [Contributing](CONTRIBUTING.md) |
 | Continue the research | [Session brief](docs/research/SESSION.md) · [Priorities and handovers](docs/research/README.md) · [Decisions and evidence](docs/research/DECISIONS.md) |

@@ -18,6 +18,8 @@ $$
 V=10^{-5}\int_{T_m\ge t_*}T_m(s)\,dA+10^{-5}\int_{x_*}^{X}2x f(x)\,dx.
 $$
 
+The second term counts whole columns thinner than the anchor. Integrating $A(t)$ from zero to $t_*$ would also count the base of every thicker column, adding $10^{-5} t_* A(t_*)$ km³. The [Novarupta comparison](../../comparisons/novarupta-1912/README.md#three-ways-to-count-a-centimetre) uses both quantities to test whether separate layer curves could sum to the mapped deposit.
+
 Each estimate uses the same mapped core at the outer anchor. A whole-profile sensitivity retains the mapped core inside the thickest selected contour and integrates its reanchored law through the fitted and distal parts. The case tables give both versions and the fitted coefficients.
 
 | Thinning law | Estimation and extrapolation |
