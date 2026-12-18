@@ -1,10 +1,12 @@
 # Where and why do forecasts miss thick deposits?
 
-Reviewed 2026-12-15 UTC at `c0ac0865d1f93a9714beee9418a02e36cd3aa298`.
+Reviewed 2026-12-18 UTC at `f8a75ce66628b250f79f56bb618107c5d55526d0`.
 
 > The origin audit and fixed-origin forecasts answer separate questions. Preserve the matched holdouts. If both investigations are already covered, identify the averaging geometry in the Kostenki excavation records.
 
 ## Evidence
+
+**Aniakchak T1, 18 December 2026 UTC.** The [32-survey comparison](../../methods/target-robustness.md#compare-holdouts-on-the-same-field-rows) now allows both signs for distal versus geographic absolute log error even after leaving out Pinatubo. For six local-direction surveys, distal versus quadrant error is positive across all admissible beds. Removing either 52 or 53 from scoring suffices to lose the positive lower bound. Both are measured minima. [Matched predictions](../../../data/audits/aniakchak-1931/reconstruction/holdouts.csv) also miss the complete eastern section at 51. Check a new independent setting for thin marginal lobes before generalizing. Keep score deletion separate from refitting.
 
 **Calbuco, 18 December 2026 UTC at `7ee6d681d7551b88fbe7c376c4aed7c986d8b958`.** The [revised paired comparison](../../../comparisons/README.md#does-one-eruption-change-the-comparison) reverses three signs on removing Pinatubo. Ranges now give a near tie. Two separate calculations traced the change to revised forecasts for [17 common intervals](../../../data/audits/calbuco-2015/primary/intervals.csv). Removing the two reclassified ranges from scoring alone pushes the other way. Compare [matched targets](../../../data/audits/calbuco-2015/primary/README.md#did-the-forecasts-improve) before inferring any method advantage.
 

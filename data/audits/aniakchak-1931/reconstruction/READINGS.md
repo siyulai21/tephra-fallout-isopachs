@@ -44,6 +44,16 @@ Distances use the WGS84 inverse from the principal origin to B1 columns D and E 
 
 **Unresolved chronology.** Browne et al. (2022), [PR126 Appendix F](https://dggs.alaska.gov/webpubs/data/pr126_Appendix-F.zip), SHA-256 `9d17049e72be00a3b4ec4a1ed9202cf831be4e68d80add149c01fa7fe21bb94f`. In `pr126-appendix_f_FeTi_oxides_data.csv` count the header as 1. Rows 176–187 place 97ANB-45f in the basal few centimetres. The separate 97ANB-45a (167–175) comes from 47–50 cm above the base. Rows 188–200 place 98ANB-65a in the basal 10 cm. Names, descriptions and coordinates support the links to B1 rows 18 and 28. But Appendix F's `emp_analysis_date` (11 November 1993 and 15/18 April 1995 respectively) predates the 1997 and 1998 collection years in B1 column B. Retain the discrepancy. These repeated oxide analyses describe sampling windows. They supply neither a T1 boundary nor a reliable minimum.
 
+## Reproduce the sample check
+
+With the two public downloads available locally, run the [optional source check](../../../../benchmarks/aniakchak_1931_basal.py) from the repository root.
+
+```sh
+python -IS benchmarks/aniakchak_1931_basal.py /path/to/pp1810_appendixB_tablesB1B2.xlsx /path/to/pr126_Appendix-F.zip
+```
+
+The check authenticates the files before opening their contents, reconstructs the eleven B1 rows using the stored concentrations, checks the basal descriptions, then reports both chronology conflicts. Without the source files the [table tests](../../../../tests/test_aniakchak_1931_reconstruction.py) can check sample identity and chemical separation only. The USGS concentration subset is attributed above. This supplement retains factual findings and local replay instructions. Source pages, analyses of individual crystals and institutional copies stay outside the release.
+
 ## What could change the result
 
 Searches for the 1931 opening ash, AC-05, Meshik, Port Heiden and Ugashik in AVO, USGS, DGGS, NPS and indexed historical reports, including Russian-language ashfall terms, yielded no additional located measurement isolated to T1. The complete [2011 article](https://doi.org/10.1016/j.jvolgeores.2011.08.002) was unavailable in this check. Seek the original trench and acquisition logs for 97ANB-45 and 98ANB-65, explicit subunit boundaries and the field books for the thin eastern and southwestern ash. Do not infer a T1 depth from undivided May ash, an oxide analysis or an unlabelled symbol.

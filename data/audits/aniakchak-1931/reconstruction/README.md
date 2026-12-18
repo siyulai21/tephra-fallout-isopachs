@@ -4,6 +4,37 @@
 
 [Field readings and sample crosswalk](READINGS.md) · [Signed protocol](../PROTOCOL.md) · [Incomplete-section test](DISTANCE.md) · [Study inputs](../plan.csv) · [Conditional volume draws](../../../../eruptions/aniakchak-1931-t1/results/wrapped-angular-covariance/earth-integrals.json)
 
+## What moves the map?
+
+The [field comparisons](../PROTOCOL.md) integrate each median field by direct whole-Earth quadrature. Interpolating the released grid gives a median integral 0.025% higher. The direction below is the first circular moment of volume in the same 1.5–10 km annulus about Main Crater, clockwise from north. Direction describes deposition. Inferring wind would require additional evidence.
+
+| Choice | Bulk km³ | Bearing | Reason for review |
+|---|---:|---:|---|
+| 37 sites, Main Crater | 0.04600 | 6.1° | Principal |
+| Same sites and origin, polar continuation | 0.04573 | 6.1° | Control |
+| Omit the 0–2 cm section at 62 | 0.04557 | 7.3° | |
+| Omit six incomplete beds | 0.08943 | 5.6° | Volume |
+| Omit the ice section at 45 | 0.04554 | 6.5° | |
+| Omit five ash-only assignments | 0.11536 | 323.6° | Volume and direction |
+| Omit three repaired positions | 0.06041 | 8.0° | Volume |
+| Generic GVP vent | 0.06142 | 13.0° | Volume against both controls |
+| AVO vent | 0.04463 | 7.5° | |
+| Rim midpoint | 0.04935 | 4.0° | |
+| Short ray from site 16 | 0.04424 | 8.2° | |
+| Basin centroid | 0.04735 | 5.2° | |
+| Omit 64 | 0.04517 | 6.7° | |
+| Omit 39 and 44 | 0.04454 | 7.0° | |
+| Admit site 15 | 0.04628 | 5.9° | |
+| Tick-based positions for 52 and 66 | 0.04592 | 6.2° | |
+| Use single labels for seven ranges | 0.04604 | 6.3° | |
+| Transform survey and vent from NAD27 | 0.04603 | 4.0° | |
+
+**Ash and incomplete sections.** Retain the [author's assignments](../ash/FIELD.md). Dropping 66 and AC-02 through AC-05 leaves the outer radius at 15.53 km but increases the [largest bearing gap](../plan.csv) from 53.07° to 142.51°. The integral increases 151% and the bearing turns 42.5° westward. The first moment strength falls from 0.581 to 0.304 while the second falls from 0.305 to 0.077. No direction is suppressed. The shift persists at 3–10 km (42.4°). Changing the ash correlation also removes nearly all evidence in a sector, so the change cannot adjudicate the correlation. Dropping all minima shortens the radius to 11.05 km and opens the gap to 59.29°. Its 94% volume increase comes with only a 0.5° change of bearing. The two omissions overlap at 66.
+
+**Repairs and vent.** Retain the [corrected positions](../POSITION.md). Removing 47, 52 and 66 changes the radius to 13.36 km and increases volume by 31%. Repositioning the two map estimates using ticks changes volume by less than 1%. The plausible Main Crater alternatives move the integral by at most 7.3%. The generic GVP location is 3.81 km away and loses directional support. It changes the integral by 33.5% overall and 34.3% against the common polar control. The continuation change alone gives −0.6%. The fixed annulus turns only 6.9° under GVP. Moving the annulus with the origin gives −15.9°, a different spatial comparison. Decline the generic location for this unit.
+
+**Central conflict.** The 0–1 km disk contains 0.00084 km³ in the principal fit, 1.8% of its integral. Every scenario predicts a substantial thickness at 38, with medians from 14.0 to 34.3 cm. The [wall non-detection](READINGS.md) challenges local use of the map even though that disk contributes little volume. In contrast, 50 has a disputed location and predictions of 0.55–1.58 cm. Neither site supplies a calibrated upper bound. Keep the archive predictions available as probes. No fit treats them as tests of measured thickness.
+
 ## How much of the estimate depends on extrapolation?
 
 ![Removing all six incomplete sections nearly doubles the integral. In the largest model draws almost all the volume lies beyond 30 km.](distance.png)
@@ -46,3 +77,50 @@ Can we publish a qualified reconstruction of the opening fall at Main Crater? Us
 1. Replay the first tier with the reference backend at `e86ccf319455058f8f9499b52595e6a2e7630ddb`, the signed design with the specified engine. Check the ten runs before spending time on the second tier. Retain failures. Run the eight remaining contrasts if the first tier can be verified.
 2. Run the current release independently with the accelerated backend, preserving the registered survey and the nine masks. The engine digest now covers revised coverage wording and will also cover relief for Alaska. Check that only presentation changed in the engine sources. Compare the principal quartile and median integrals with the reference. Investigate relative changes above 0.1% and any change of effective mode or numerical verdict. Repeat the same sensitivity tiers on the release backend and check the registered flags, interpreting discrepancies before use.
 3. Publish the unit if the observations and reconstruction replay, documenting field conflicts and material sensitivity beside the volume. Separate field uncertainty from numerical failures. Withhold claims about unsupported regions or phases. In particular test the central disk against the evidence at the crater wall. For prediction, report the original scores and distinguish measured beds, ranges and threshold events. No test establishes the true volume or total 1931 fall.
+
+## Numerical comparison
+
+Each backend completed the ten first-tier and eight second-tier runs. Each run passed the regional, whole-Earth and both local integration checks. Both implementations returned the planned modes. Only the forced control and GVP use the polar continuation. All 54 map integrals agree across backends to relative differences below 3 × 10⁻¹³. The largest absolute discrepancy in the primary bearing shifts is below 3 × 10⁻¹² degrees. None of the review flags changed.
+
+| Implementation | Integrals, moments, signatures and diagnostics | Paired comparisons | Quartiles and median at 102 locations per run |
+|---|---|---|---|
+| Signed reference | [Volumes](reference-volumes.csv) | [Changes](reference-changes.csv) | [Probes](reference-positions.csv) |
+| Release with accelerated arithmetic | [Volumes](accelerated-volumes.csv) | [Changes](accelerated-changes.csv) | [Probes](accelerated-positions.csv) |
+
+The 18 comparisons include the additional common-mode control for GVP. Each probe file has 1,836 rows. The largest relative difference among the location quantiles is below 7 × 10⁻¹². `primary_target` records the signed inventory status, including for probes whose interpretation has since changed. The [field supplement](READINGS.md) identifies those cases. The release uses the archived all-site posterior for the principal study row. The reference recomputes it from the survey.
+
+## Replay
+
+The [release question](https://github.com/siyulai21/tephra-fallout-isopachs/commit/9290f4a4) and [distance follow-up](https://github.com/siyulai21/tephra-fallout-isopachs/commit/7b9ed804) retain their original timing in Git. Use the [tested environment](../../../../requirements-tested.txt), one thread per process and a fresh directory. Run from the source root at `223748418dfdd6a92066a80de3eba708e3ca0be4` for the release engine and new diagnostics. The reference runner uses its own exported source. Its engine matches the baseline in the [protocol](../PROTOCOL.md). The release engine changes the coverage caption, relief renderer and Alaska inventory. The model and integration code are unchanged.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_THREAD_LIMIT=1
+export MPLBACKEND=Agg
+d=$(mktemp -d)
+case_dir=eruptions/aniakchak-1931-t1/results/wrapped-angular-covariance
+sha256sum -c data/audits/aniakchak-1931/prefit.sha256
+python -m benchmarks.aniakchak_1931 --verify --sensitivity-dir "$d/variants"
+mkdir "$d/ref"
+git archive e86ccf319455058f8f9499b52595e6a2e7630ddb -- benchmarks src data/datasets.json \
+    data/audits/aniakchak-1931 data/inputs/aniakchak-1931-t1-nicholson-2003-*.csv \
+    data/sources/aniakchak-1931-t1 data/sources/spurr-1992/us_noaa_alaska.tif | tar -x -C "$d/ref"
+packet="$PWD/$case_dir"
+for tier in first all
+do
+    for check in '' --verify
+    do
+        (cd "$d/ref" && python -m benchmarks.aniakchak_1931_study --backend reference \
+            --inputs "$d/variants" --output "$d/reference" --tier "$tier" $check) || exit 1
+        python -m benchmarks.aniakchak_1931_study --backend accelerated --principal-packet "$packet" \
+            --inputs "$d/variants" --output "$d/accelerated" --tier "$tier" $check || exit 1
+    done
+done
+python -m benchmarks.aniakchak_1931_distance --output "$d/bands.csv"
+python -m benchmarks.aniakchak_1931_draws --output "$d/draws.csv"
+python -m benchmarks.aniakchak_1931_holdouts --output "$d/holdouts.csv"
+python -m benchmarks.aniakchak_1931_distance_figure --output "$d/distance.png"
+```
+
+The figure reads the two published summary tables. Compare new outputs in scratch before replacing any table. Study files are the `all-*.csv` exports with the backend name in place of `all`. The [strict byte check and platform diagnostic](../README.md#replay) apply to the source rebuild. For a fresh independent calculation of the principal fit use `tephra-isopachs fit aniakchak-1931-t1 --numerics accelerated --output "$d/new-fit"` and `tephra-isopachs volumes aniakchak-1931-t1 --fit "$d/new-fit"`. Compare numeric fields and numerical checks as well as input and engine hashes. Archive identities can vary with the computing environment.
+
+The [release tests](../../../../tests/test_aniakchak_1931_reconstruction.py) check a uniform 1 cm field against exact ring areas, the two omission orders, draw alignment, sample identities, partitions, run list, bearings and numerical agreement. The tests use the signed tables and archived forecasts. They cannot reproduce primary field evidence or independently validate the fitted volume.

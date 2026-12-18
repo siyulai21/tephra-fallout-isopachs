@@ -1,6 +1,6 @@
 # Which forecast tests can sparse Alaskan surveys support?
 
-Reviewed 2026-12-14 UTC at `213cefa5f1558daf8d22789a8350749520d1c097`.
+Reviewed 2026-12-18 UTC at `f8a75ce66628b250f79f56bb618107c5d55526d0`.
 
 > The June distal test repeats a geographic block with no measured point target. Use the separate location masks. If those are unavailable, seek a continuous basal section near Aniakchak AC-05.
 
@@ -20,13 +20,15 @@ Check June Crater Peak’s 12 single-location forecasts against their own frozen
 
 For a field investigation, look for the basal ash near AC-05 in a continuous section toward site 30. A primary log crossing the later T2 contacts or an original sieve and dispersal worksheet would justify revisiting the assignment or summary. Another interpolation through the same profiles carries little independent information.
 
-Verify locations 2 and 3, snow at 9 and 10, eligible training counts and mask identities. Compare each forecast type to its actual field constraint. Report buffer, angle and distance support. The Aniakchak principal fit passed the [roster checks](../FIELDS.md) on 14 December UTC. If available, match every held, trained and excluded location to the [nine fixed tests](../../../data/audits/aniakchak-1931/validation-masks.csv). The distal fold contains four measurements, one range and five minima. Compare interval calibration on measured thicknesses with the distinct probabilities for the other reports. If no packet is available, reconstruct the Aniakchak station-to-vent rays.
+Verify locations 2 and 3, snow at 9 and 10, eligible training counts and mask identities. Compare each forecast type to its actual field constraint. Report buffer, angle and distance support. At Aniakchak seek field books for 51–53 or a continuous basal bed beyond the measured radius. For the [probable T1 occurrences](../../../data/audits/aniakchak-1931/reconstruction/READINGS.md) check the trench boundaries and conflicting dates before inferring any thickness.
 
 Before extending the [Cobweb comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/ef24790a4a65edefb31095c0211c14efebd4f50b/data/audits/half-cone-400-bp/cobweb/PROTOCOL.md), read the [prior exposure record](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0e1e936b8062ee6a8a233631bda5d3370c58073f/data/audits/half-cone-400-bp/cobweb/PRIOR.md). Identify shared specimens and distinguish a new source from a retrospective reassessment.
 
 ## Decision
 
-Keep the separate validation targets distinct. Success within a narrow swath cannot establish an off-axis volume. At Aniakchak use the registered common-mode control before attributing a change to vent displacement. If time is limited, pursue a primary section record for Redoubt 068, 130 or 131.
+Publish [Aniakchak T1](../../../eruptions/aniakchak-1931-t1/README.md) provisionally. All nine [fixed tests](../../../data/audits/aniakchak-1931/validation-masks.csv) matched the release, including excluded records. With the distal ten withheld, the model misses a 2.8 cm bed and assigns under 0.4% probability to reaching either eastern 1 cm minimum. The [field tests](../../../data/audits/aniakchak-1931/reconstruction/README.md) show a 34% volume increase for the generic vent even at common continuation. Removing the five ash assignments has a larger effect and opens a 143° gap. Retain the event-specific origin, reported qualifiers and correlation warning. The central extrapolation conflicts with the crater-wall record. Leave later fallout outside the estimate.
+
+Keep the separate validation targets distinct. Success within a narrow swath cannot establish an off-axis volume. If time is limited, pursue a primary section record for Redoubt 068, 130 or 131.
 
 ## Recovery
 

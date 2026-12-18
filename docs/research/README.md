@@ -10,7 +10,7 @@ Check the complete list with `python -IS scripts/research_brief.py --check-regis
 
 ## Choose a question
 
-**Publication work.** Check [what is due](SESSION.md#session-cadence) and weigh [unfinished integration](WORKFLOW.md#from-findings-to-published-products) alongside new investigations. The [Fuji Speedway correction](work/japan.md#decision) and [Calbuco primary survey](work/andes.md#decision) have reached the atlas. Prioritize missing whole deposits and [worldwide coverage](PLAN.md#expand-worldwide-coverage) alongside remaining source audits. Keep the current decision with the topic.
+**Publication work.** Check [what is due](SESSION.md#session-cadence) and weigh [unfinished integration](WORKFLOW.md#from-findings-to-published-products) alongside new investigations. [Aniakchak T1](work/alaska.md#decision) joins the [Fuji Speedway correction](work/japan.md#decision) and [Calbuco primary survey](work/andes.md#decision) in the atlas. Prioritize missing whole deposits and [worldwide coverage](PLAN.md#expand-worldwide-coverage) alongside remaining source audits. Keep the current decision with the topic.
 
 **Active investigation.** Seek [independently marked fallout sections](work/phase-evidence.md#next-test) with dated contacts and a measured cumulative bed. At [St Vincent](../../comparisons/phase-fields/st-vincent/README.md) a named layer became more useful when nearby sums disappeared, even as forecasts worsened. At [Marella](../../comparisons/phase-fields/pinatubo/marella/README.md) and [Pollena](../../comparisons/phase-fields/pollena/README.md), apparent advantages also depended on geography. Prioritize a new survey with actual cumulative observations or [recovery records from repeated sampling](work/volume.md#next-test).
 
