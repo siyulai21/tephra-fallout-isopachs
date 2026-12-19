@@ -1,0 +1,50 @@
+# Somma–Vesuvius, 1631 eruption
+
+**Eruption age** 16 December 1631 CE (onset) · **Mapped fallout** Primary fallout including late ash and tentative Monticchio bed. [Dating reference](https://doi.org/10.1016/0377-0273(93)90106-2)
+
+## Principal thickness dataset
+
+| Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 73 | 22 | 51 | 0 | 0 |
+
+Twenty sections preserve thicknesses for both the main sequence and late ash. At 47 only the main sequence is quantified, at four only ash. Each partial reading bounds the total from below. The reconstruction adds one archaeological exposure and one tentative lake bed. It excludes lahars and pyroclastic density currents. Workbook units are inferred from the accompanying paper.
+
+[Reported CSV](../../data/inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-1631-airfall-fitting.csv) · [Field audit](../../data/audits/vesuvius-1631/README.md) · [Sources](../../data/sources/vesuvius-1631/README.md) · [Observation atlas and site index](observations/README.md)
+
+## Volumes and geographic prediction
+
+| Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
+|---|---:|---:|---:|---:|---:|
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **1.11** | 0.413–3.98 | 0.311–4,573 | 1.268 | 97.2% |
+
+**Provisional.** Excluding the tentative 1 cm Monticchio bed lowers the median-map integral to **0.749 km³**. Withholding the partial sections raises it to 1.77 km³. The map places 92.2% of its volume outside the survey hull. Treat this as an extrapolation experiment. The eruption's total remains poorly constrained.
+
+**The upper tail is physically implausible.** The published run passes its internal numerical checks, yet 62 of 32,768 coherent volumes exceed one million km³. A second build with identical inputs and splits gave the same mapped integral to 12 significant digits but an upper endpoint of 5,432 km³. Neither endpoint is a defensible geological bound. The quartile columns integrate separate pointwise maps. [Sensitivity, replay and draw counts](../../data/audits/vesuvius-1631/README.md#sensitivity-and-replay)
+
+Geographic blocks have equal weight. All 22 measured beds lie in their 95% predictive intervals, with mean block score 1.055. Minima enter the fit at the stated thickness. Their one-sided exceedance score is 0.862. In the distal test the mapped medians **underpredict all eight measurements** despite 8/8 interval coverage. Only seven of eleven minima are reached. A [dispersed transport](../../docs/methods/dispersed-transport.md) trial reduced the mean log shortfall from 0.994 to 0.800 but missed the same eight beds. We retain the standard map.
+
+[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Posterior and atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631)
+
+## Isopachs at three scales
+
+![Median thickness contours and measured sites at Vesuvius in 1631](results/wrapped-angular-covariance/deposit.png)
+
+The 4 cm contour encloses 72 of 73 sites. The connected 16 cm footprint contains the vent and one site. Most records lie north and east. The survey extends from 5.6 to 100.1 km, with no intermediate section between Bracigliano (23.9 km) and the lake. The model has little directional support over the bay. About 30.2% of the volume lies beyond even the lake radius. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey extent](../../comparisons/survey-extent.csv)
+
+## Thickness–√area extrapolations
+
+![Median map thickness against square root of area and three extrapolations](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+
+| Bulk volume calculation | km³ |
+|---|---:|
+| Whole-Earth integration | 1.11 |
+| Multi-segment exponential | 0.790 |
+| Power law | 650 |
+| Weibull | 0.786 |
+
+Only five ranks between 6.73 and 13.45 cm pass the site-bracketing screen. Keeping the same 0.243 km³ core, one exponential segment adds 0.547 km³ beyond the last selected rank, against 0.867 km³ on the map. The difference is entirely in the extrapolated region. The power law diverges on an infinite plane and gives about 650 km³ from the tail alone on a finite Earth. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+
+[Rosi et al. (1993), Fig. 11 and column dynamics](https://doi.org/10.1016/0377-0273(93)90106-2) discuss roughly 0.07–0.21 km³ for the Plinian deposit. [Mastrolorenzo et al. (2010), 1631 row](https://doi.org/10.1029/2009JB006871) list 1.25 km³ for total fallout, including 1.1 on land, with 0.15 for density currents on land separately. The comparisons differ in phase coverage, geography and extrapolation. Numerical proximity to one estimate cannot validate this map.
+
+**Beds thinner than 1 cm account for 65% of the 0.321 km³ gap.** The [direct integral](../../comparisons/survey-extent.csv) assigns 0.3635 km³ to these beds. The exponential assigns 0.1543 km³. For a check, use $x=\sqrt{A}$ in km and the [fitted rate](results/wrapped-angular-covariance/volume-methods/volume-methods.json) $k=0.02284067$ per km. Anchor to 6.72717 cm at $x=49.00359$ km. The 1 cm crossing is $b=49.00359+\ln(6.72717)/k=132.458$ km. Integrating $2x\exp[-k(x-b)]$ from $b$ to the square root of Earth's area gives $2\times10^{-5}(b/k+1/k^2)$ km³ to the reported precision. Each method uses its own 1 cm crossing. The remaining 35% arises in thicker beds.

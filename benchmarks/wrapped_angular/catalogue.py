@@ -9,6 +9,7 @@ import pandas as pd
 
 from benchmarks.wrapped_angular.field_validation import REPORT as FIELD_VALIDATION, case_rows, render as field_validation
 
+from scripts.release_artifacts import RELEASE as ATLAS_RELEASE
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.models.wrapped_angular.packet import FAMILY
 from src.empirical_isopach.thickness_area.estimates import FAMILIES
@@ -17,7 +18,6 @@ ROOT = Path(__file__).resolve().parents[2]
 SUMMARY = ROOT / "comparisons/principal-volumes.csv"
 CASE_INDEX = ROOT / "eruptions/README.md"
 ATLAS = ROOT / "comparisons/wrapped-angular-covariance/three-scale-atlas.pdf"
-RELEASES = "https://github.com/siyulai21/tephra-fallout-isopachs/releases"
 INPUTS = ROOT / "data/inputs/README.md"
 COMPARISONS = ROOT / "comparisons/README.md"
 
@@ -83,8 +83,8 @@ def catalogue_page(records, rows):
         "# Eruption catalogue", "",
         "Each case links the accepted observations, available field evidence, all-site wrapped isopachs at three scales, "
         "geographic holdouts and four bulk-volume calculations. "
-        f"[Three-scale isopach atlas]({RELEASES}/download/artifacts-latest/{ATLAS.name}) · "
-        f"[Posterior files]({RELEASES}/tag/artifacts-latest) · "
+        f"[Three-scale isopach atlas]({ATLAS_RELEASE}{ATLAS.name}) · "
+        "[Posterior files](../README.md#restore-the-published-files) · "
         "[Volume and validation table](../comparisons/principal-volumes.csv) · "
         "[Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)", "",
         "**What fell?** Read the named unit beside each estimate. Whole-Earth integration refers to the "
@@ -185,14 +185,14 @@ def write_atlas(records):
         staged.replace(ATLAS)
 
 
-def render_atlas(records, destination):
+def render_atlas(records, destination, *, replacement=None):
     from matplotlib import pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
 
     title = "All-site wrapped angular covariance isopach atlas"
     with PdfPages(destination, metadata={"Title": title, "CreationDate": None, "ModDate": None}) as pdf:
         for record in records:
-            folder = result_home(record)
+            folder = replacement[1] if replacement and record["slug"] == replacement[0] else result_home(record)
             receipt = json.loads((folder / "deposit.json").read_text())
             outer, inner = receipt["outer_contour"], receipt["inner_contour"]
             caption = f"{outer['level_cm']:g} cm outer level covers {outer['inside']} of {outer['accepted_rows']} modeled records"

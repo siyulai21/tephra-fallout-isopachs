@@ -16,13 +16,25 @@ New dataset filenames take the form `<slug>-<edition>-<role>.csv` under `data/in
 
 ## Releasing fitted files
 
-When a fit or atlas changes, update [the release checksums](../../scripts/release-artifacts.sha256) and compare every posterior with its case's `artifacts.json`. Preserve the previous edition. Check redistribution rights for the attachments and the source tree at the target revision. Include `SHA256SUMS` with the release, using the flat asset names. Check the release state, names, sizes and digests with `gh release view artifacts-latest --json isDraft,assets` and test the public links. A [local replay](../../README.md#restore-the-published-files) can succeed using Git history even while an upload is missing.
+When a fit or atlas changes, update [the release checksums](../../scripts/release-artifacts.sha256) and compare every posterior with its case's `artifacts.json`. Preserve the previous edition. Check redistribution rights for the attachments and the source tree at the target revision. Include `SHA256SUMS` with the release, using the flat asset names. Check the release state, names, sizes and digests with `gh release view "$TAG" --json isDraft,assets` and test the public links. A [local replay](../../README.md#restore-the-published-files) can succeed using Git history even while an upload is missing.
 
 ### Upload without a personal token
 
 The [draft uploader](../../.github/workflows/upload-release-assets.yml) uses a short-lived repository token on GitHub's runner. Its first push from the approved cleanup revision rebuilds the two historical bundles for [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258). The release targets stay at `8f623984`. Rerunning that job resumes partial uploads after checking names, sizes and SHA-256 values.
 
-For later editions the owner can dispatch the workflow on `main`. Use an existing draft targeting a full commit SHA and a reviewed, unexpired Actions artifact from this repository at that commit. The artifact must contain one flat set of `<slug>-posterior.npz`, `three-scale-atlas.pdf` or `tephra-benchmarks-comparisons.tar.gz` files and a sorted `SHA256SUMS` in the format produced by GNU `sha256sum`. Check transfer rights, verify the artifact against the fitted receipts and compute the SHA-256 of the checksum file independently before dispatch.
+For subsequent cases use the existing workflow in two stages. The first job has read-only repository access. The second uses a temporary GitHub Actions token on `main`. Both require the repository owner to dispatch. No browser login or personal upload token is needed when the repository connection can dispatch and read runs and manage releases.
+
+1. Review the branch, dataset, rights and atlas dependencies. Dispatch on the reviewed branch. Use the run's full head SHA as the target of a **new** draft release. Keep the branch at that revision during dispatch.
+
+```sh
+gh workflow run upload-release-assets.yml --ref "$BRANCH" -f build_case="$SLUG"
+gh run view "$RUN_ID" --json headSha,conclusion
+gh run download "$RUN_ID" --dir "$FRESH_DIRECTORY"
+```
+
+2. Check the run and both artifact IDs, archive digests and member names. If GitHub's storage host is inaccessible to the CLI, use the GitHub connector's download-workflow-artifact operation on the same IDs and verify each ZIP against the API digest. Review `case-review-<attempt>` with the posterior from `release-assets-<attempt>` copied back as `posterior.npz`. Check the fit, maps, forecasts, atlas, receipts, file sizes, input identity and any differences from local builds. Preserve the entire reviewed packet from one build. Adaptive draw counts can differ. Record the atlas and case hashes in the manifest and map the edition in [the restoration script](../../scripts/release_artifacts.py). Leave earlier posterior URLs intact.
+
+3. Dispatch the upload on `main` with the numeric **release-assets** artifact ID and draft ID. Use only the reviewed, unexpired artifact from this repository at the draft's exact commit. The artifact must contain one flat set of `<slug>-posterior.npz`, `three-scale-atlas.pdf` or `tephra-benchmarks-comparisons.tar.gz` files and a sorted `SHA256SUMS` in the format produced by GNU `sha256sum`. Check transfer rights, verify the artifact against the fitted receipts and compute the SHA-256 of the checksum file independently before dispatch.
 
 ```sh
 gh workflow run upload-release-assets.yml --ref main \
@@ -30,7 +42,7 @@ gh workflow run upload-release-assets.yml --ref main \
   -f manifest_sha256="$REVIEWED_SHA256SUMS_DIGEST"
 ```
 
-The [upload script](../../scripts/upload_release_assets.py) stops on extra or conflicting files. It cannot read files from a local checkout during a remote dispatch. Publish separately after checking the draft. Keep older editions recoverable.
+The [upload script](../../scripts/upload_release_assets.py) stops on extra or conflicting files. It cannot read files from a local checkout during a remote dispatch. Check the returned draft ID, tag, target, asset sizes and hashes, then publish separately. Include the tag and target SHA explicitly when updating a draft. Verify public downloads with an empty destination. Keep older editions recoverable. [Example build](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/50472935664) · [Example upload](https://github.com/siyulai21/tephra-fallout-isopachs/actions/runs/50473876310)
 
 ## Checking a map
 

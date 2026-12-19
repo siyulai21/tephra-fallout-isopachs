@@ -4,7 +4,9 @@ from hashlib import sha256
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from urllib.error import HTTPError, URLError
@@ -13,7 +15,10 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).with_name("release-artifacts.sha256")
 SOURCE = "f9da69d001011a9e3653ea4afd4e78e09833502c"
-RELEASE = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/"
+DOWNLOADS = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/"
+RELEASE = DOWNLOADS + "artifacts-vesuvius-1631/"
+# Each earlier posterior stays on its original release when the atlas gains a plate.
+POSTERIORS = {"vesuvius-1631-posterior.npz": RELEASE}
 ATLAS = "comparisons/wrapped-angular-covariance/three-scale-atlas.pdf"
 
 
@@ -69,7 +74,9 @@ def _fetch(url, name):
 
 def _download(name, digest):
     try:
-        data = _fetch(RELEASE + artifact_name(name), name)
+        asset = artifact_name(name)
+        base = RELEASE if name == ATLAS else POSTERIORS.get(asset, DOWNLOADS + "artifacts-latest/")
+        data = _fetch(base + asset, name)
     except HTTPError as error:
         if error.code != 404:
             raise
@@ -125,10 +132,51 @@ def ensure_artifacts(*, offline=False, case=None):
     return len(records)
 
 
+def build_case(slug, output):
+    """Stage the reviewed numerical packet separately from the public asset candidates."""
+    import json
+    from benchmarks.wrapped_angular.catalogue import render_atlas, result_home
+    from src.empirical_isopach.core.catalog import datasets
+    from src.empirical_isopach.models.wrapped_angular.report import verified_release
+    from src.empirical_isopach.thickness_area.estimates import verified_estimates
+    from scripts.upload_release_assets import digest
+
+    records = sorted(datasets(), key=lambda r: r["slug"])
+    if not re.fullmatch("[a-z0-9][a-z0-9-]*", slug) or sum(r["slug"] == slug for r in records) != 1:
+        raise ValueError("Expected one registered eruption")
+    output.mkdir(parents=True, exist_ok=False)
+    packet, assets = output / "packet", output / "assets"
+    assets.mkdir()
+    subprocess.run([sys.executable, "-m", "src.empirical_isopach.cli", "fit", slug,
+                    "--numerics", "accelerated",
+                    "--output", str(packet.resolve())], check=True, cwd=ROOT)
+    identity = json.loads((packet / "artifacts.json").read_bytes())["identity"]
+    if not verified_release(packet, identity) or not verified_estimates(packet, packet / "volume-methods"):
+        raise ValueError("Invalid case packet")
+    for record in records:
+        folder = packet if record["slug"] == slug else result_home(record)
+        receipt = json.loads((folder / "deposit.json").read_bytes())
+        if (receipt["presentation"] != record["presentation"]
+                or digest(folder / "deposit.png") != receipt["figure_sha256"]):
+            raise ValueError(f"Review the map for {record['slug']}")
+    render_atlas(records, assets / "three-scale-atlas.pdf", replacement=(slug, packet))
+    shutil.move(packet / "posterior.npz", assets / f"{slug}-posterior.npz")
+    manifest = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(assets.iterdir()))
+    (assets / "SHA256SUMS").write_bytes(manifest.encode("ascii"))
+    print(manifest, "Manifest SHA-256", digest(assets / "SHA256SUMS"))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Use only existing files and local Git history")
     parser.add_argument("--case", help="Restore only this eruption's posterior, for example b-tm")
+    parser.add_argument("--build-case", help="Stage a fresh fit and release assets for review")
+    parser.add_argument("--output", type=Path, help="New directory for a build")
     args = parser.parse_args()
+    if args.build_case is not None or args.output is not None:
+        if not args.build_case or not args.output or args.offline or args.case:
+            parser.error("Use --build-case SLUG --output NEW_DIRECTORY alone")
+        build_case(args.build_case, args.output)
+        raise SystemExit
     count = ensure_artifacts(offline=args.offline, case=args.case)
     print(f"Release files verified: {count}")

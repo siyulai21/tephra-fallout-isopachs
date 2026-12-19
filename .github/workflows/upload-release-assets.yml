@@ -7,17 +7,21 @@ on:
     paths: [.github/workflows/upload-release-assets.yml]
   workflow_dispatch:
     inputs:
+      build_case:
+        description: Registered case slug for a read-only build. Leave empty to upload a reviewed artifact.
+        type: string
+        required: false
       draft_id:
         description: Existing draft release ID
-        required: true
+        required: false
         type: string
       artifact_id:
         description: Actions artifact ID from this repository at the draft's target commit
-        required: true
+        required: false
         type: string
       manifest_sha256:
         description: Reviewed SHA-256 of the artifact's SHA256SUMS file
-        required: true
+        required: false
         type: string
 
 permissions: {}
@@ -27,12 +31,53 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.build_case != '' &&
+      github.repository == 'siyulai21/tephra-fallout-isopachs' &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    env:
+      CASE_SLUG: ${{ inputs.build_case }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Fit the registered survey and render all plates
+        run: |
+          python -m pip install .
+          python -m scripts.release_artifacts --build-case "$CASE_SLUG" --output "$RUNNER_TEMP/review"
+      - name: Preserve the numerical results and maps for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: case-review-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/review/packet/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Stage only the posterior, atlas and checksums for separate approval
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-assets-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/review/assets/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
   upload:
     if: >-
       github.repository == 'siyulai21/tephra-fallout-isopachs' &&
       github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
       ((github.event_name == 'push' && github.event.before == '8f623984bf8c596f35e70b124e285d4f5ca36ef8') ||
-       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+       (github.event_name == 'workflow_dispatch' && inputs.build_case == '' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
