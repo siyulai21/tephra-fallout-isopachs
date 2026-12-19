@@ -34,7 +34,7 @@ def inputs_from(rows, expected=None):
     return data, meta
 
 
-def integrate_median(deposit, data, lat, rule, seed, cuts, labels, levels, extra_edges):
+def integrate_median(deposit, data, lat, rule, seed, cuts, labels, levels, extra_edges, radial=None):
     domain = EarthDomain.wgs84(lat)
     last = float(domain.rho(data.xy).max())
     edges = np.unique([0., *extra_edges, *cuts, last, domain.rho_max])
@@ -44,12 +44,14 @@ def integrate_median(deposit, data, lat, rule, seed, cuts, labels, levels, extra
         volumes[np.searchsorted(cuts, low, side="right")] += dv
         radii.append(radius)
         logs.append(field)
-    areas = {f"area_{k}_km2": footprint(np.concatenate(radii), np.vstack(logs), k) for k in levels}
-    return dict(km3=volumes.sum(), **dict(zip(labels, volumes, strict=True)), **areas)
+    r, y = np.concatenate(radii), np.vstack(logs)
+    areas = {f"area_{k}_km2": footprint(r, y, k) for k in levels}
+    detail = radial(r, y, domain.rho_max) if radial is not None else {}
+    return dict(km3=volumes.sum(), **dict(zip(labels, volumes, strict=True)), **areas, **detail)
 
 
 def evaluate_run(name, packet, sample, meta, *, expected, fitting, ledger, tests,
-                 cuts, labels, levels, extra_edges=(), continuation=None, diagnostic=None):
+                 cuts, labels, levels, extra_edges=(), continuation=None, diagnostic=None, radial=None):
     vent = meta["vent_lonlat"]
     mode = effective_mode(sample.xy, vent[1]) if continuation is None else continuation
     if name == "principal":
@@ -67,7 +69,7 @@ def evaluate_run(name, packet, sample, meta, *, expected, fitting, ledger, tests
             or deposit.numerical_backend != "accelerated"):
         raise ValueError("Check model and spatial support")
     checks = numerical_checks(diag)
-    estimates = [integrate_median(deposit, sample, vent[1], rule, seed, cuts, labels, levels, extra_edges)
+    estimates = [integrate_median(deposit, sample, vent[1], rule, seed, cuts, labels, levels, extra_edges, radial)
                  for rule, seed in zip(RULES, (67957, 81119), strict=True)]
     if name == "principal":
         volumes = json.loads((packet / "earth-integrals.json").read_bytes())
