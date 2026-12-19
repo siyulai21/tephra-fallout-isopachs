@@ -6,6 +6,8 @@ Reviewed 2026-12-18 UTC at `f8a75ce66628b250f79f56bb618107c5d55526d0`.
 
 ## Evidence
 
+**Distal thinning, 19 December 2026 UTC, `746a0855fedc264e7eeeba0d2ac788b268bc4a41`.** The [design](../../../comparisons/distal-tails/PLAN.md) kept the published splits. The [results](../../../comparisons/distal-tails/README.md) favour the direct median map over a last exponential slope at the same area ranks in 22 of 33 [paired surveys](../../../comparisons/distal-tails/surveys.csv), with three clear reversals and eight small differences. Four [An-ei documentary depths](../../../data/sources/sakurajima-historical/field-accounts.csv) explain much of the mean increase. [Checked units and omissions](../../../comparisons/distal-tails/ANEI.md) leave the direction unchanged. At Novarupta the penalty fell from 0.947 to 0.095 for the same beds in [geographic blocks](../../../comparisons/distal-tails/geographic-sites.csv). Excluding [KAT, Katalla](../../../data/audits/novarupta-1912/localities.csv) from scoring alone reduces the latter to 0.031. The [records](../../../comparisons/distal-tails/sites.csv) are development evidence. Keep the diagnostic and test on planned transects with known recovery before selecting a continuation. The separate source location investigation below remains open.
+
 **Novarupta, 18 December 2026 UTC, `a67cb299ca27cfd6d77d9fb4fd6d100d259a7ccf`.** [Four jointly omitted sections](../../../data/audits/novarupta-1912/withheld.csv) are all underpredicted by over a factor of two even though nominal 95% intervals cover 95% of measurements in the geographic tests. Adding 13 endpoints for purposefully selected layers raised the typical factor from 4.77 to 16.40. The [fixed directional control](../../../data/audits/novarupta-1912/FOLLOWUP.md) gave 16.58. This is a development example. Keep matched targets and distinguish layer selection from truncation.
 
 **Hunga, 18 December 2026 UTC, `84116b58621a595342452865ac26597f299edbeb`.** All 51 measured beds are inside their 95% geographic prediction intervals, yet [held-out exceedance probabilities](../../../eruptions/hunga-2022/results/wrapped-angular-covariance/heldout.csv.gz) for the HT104 and HT117_tot minima are 2.94% and 3.30%. Keep the [separate scores](../../../comparisons/field-validation.csv). This is a [development check](../../../data/audits/hunga-2022/RESULTS.md#prediction-and-numerical-checks) in a narrow distance band. It leaves distal performance untested.
@@ -63,6 +65,8 @@ Keep the [origin audit](https://github.com/siyulai21/tephra-fallout-isopachs/blo
 Persistent misses across independent settings motivate a challenge to the observation or transport law. Concentration in one system calls for a source-specific review before generalization. If existing tests answer this, predeclare an independent transfer test on a new survey before reading the forecasts. Hold new predictions private until the relevant design allows scoring.
 
 ## Recovery
+
+For the distal predictions use `python -S -m benchmarks.distal_tail_replay --show novarupta-1912` on the study edition. See [reconstruction and sensitivity checks](../../../comparisons/distal-tails/REPLAY.md) and the [score replay](../../../benchmarks/distal_tail_replay.py).
 
 For Pinatubo follow the [split replay](../../../comparisons/phase-fields/pinatubo/marella/CHECKS.md). The nine published splits give 529 predictions per model at each power. Four groups have an additional precision check. Keep the local test separate.
 

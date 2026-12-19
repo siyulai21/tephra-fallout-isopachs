@@ -18,7 +18,7 @@ The chart partitions the volume under each median thickness map. The green area 
 
 Compare the same physical threshold, keeping the [mapped unit](../eruptions/README.md) in view. Deposit scale, the choice of layers and whether the survey missed a lobe can all affect the result. A large share alone diagnoses neither bias nor error. Light grey shows the rest of the map volume, including thick material outside the survey.
 
-**What if the map thins exponentially beyond the selected contours?** In the [18 December comparison](novarupta-1912/EXPONENTIAL.md), 33 of 34 targets with both estimates have less volume in beds below 1 cm under the exponential. The Millennium Eruption is the exception. The charts above use the direct integral throughout.
+**What if the map thins exponentially beyond the selected contours?** In the [18 December comparison](novarupta-1912/EXPONENTIAL.md), 33 of 34 targets with both estimates have less volume in beds below 1 cm under the exponential. The Millennium Eruption is the exception. The charts above use the direct integral throughout. A [test at distant stations](distal-tails/README.md) compares both methods on training maps fitted without those stations. It shows why the effect on local predictions can differ from the effect on total volume.
 
 ## What to check in the field
 

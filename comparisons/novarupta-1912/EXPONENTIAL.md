@@ -33,6 +33,8 @@ The exception is [the Millennium Eruption](../../eruptions/b-tm/README.md). The 
 
 **Adopt the comparison. Keep both estimates.** The contrast recurs across maps fit by the same method. It cannot show whether the mapped tails are too heavy or the exponential tails too light. Test the predicted area of thin beds using independent, geographically balanced surveys with known detection limits and bed completeness. A thickness–area law alone predicts no azimuth. Agreement with a published total is insufficient for selecting a continuation or a phase model.
 
+**Follow-up.** In a [geographic test](../distal-tails/README.md#novarupta-at-the-same-17-beds), we kept the training map’s spatial ordering and changed the outer thinning curve. The exponential increased error at every measured bed in the farthest quarter of Novarupta’s survey. This uses a different slope from the full-map comparison above. It tests forecasts at sampled places, leaving the true area of thin fallout unresolved.
+
 ## Calculation and checks
 
 [Exploratory plan and prior exposure](TAIL-PLAN.md) · [Code](../../benchmarks/novarupta_exponential.py) · [Tests](../../tests/test_novarupta_exponential.py)

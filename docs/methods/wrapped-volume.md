@@ -32,6 +32,10 @@ Each estimate uses the same mapped core at the outer anchor. A whole-profile sen
 
 The selected contours are correlated outputs of one spatial fit. Rank prediction measures the extrapolation of the fitted shape. Geographic holdouts score predictions at observations. Coherent posterior draws give conditional volume uncertainty for the wrapped model. Differences among fitted tails and survey screens measure sensitivity to those choices. [Tephra thinning laws and Weibull formulation](https://doi.org/10.1130/G32769.1)
 
+## Can the curve predict thickness at a particular place?
+
+An area law leaves the locations of the columns unspecified. One [development comparison](../../comparisons/distal-tails/README.md) keeps the ordering of the direct median map. At a site with mapped thickness $t<t_*$, use $x=\sqrt{A(t)}$ in the reanchored final exponential. This retains the nested shapes and changes the labels on their boundaries. Provided no thin level occupies positive area, the resulting map has [the intended volume](../../comparisons/distal-tails/CHECKS.md). A better fit at sampled points can still give a poorer whole-deposit integral.
+
 ## Reproduce a case
 
 ```sh

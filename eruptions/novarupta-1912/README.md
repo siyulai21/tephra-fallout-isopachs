@@ -30,6 +30,8 @@ A separate stress test exposes a weakness near the vent. Withhold sections S5–
 
 [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
+**How far can the map predict?** When we withheld the farthest 18 sites, the median map underestimated 16 of 17 measured beds. Applying the training map’s last exponential slope at the same area ranks increased all 17 errors. Both missed the Seldovia minimum. [Compare the same beds under two sampling patterns](../../comparisons/distal-tails/README.md#novarupta-at-the-same-17-beds). Only the approximate Katalla depth was below 1 cm. Those sites cannot settle how much thin ash fell offshore.
+
 ## Isopachs at three scales
 
 ![Median Novarupta fallout thickness from the dome to the Gulf of Alaska](results/wrapped-angular-covariance/deposit.png)

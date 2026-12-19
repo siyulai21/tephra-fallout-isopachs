@@ -90,6 +90,8 @@ def catalogue_page(records, rows):
         "can include partial sections. [Which phases are represented?](../comparisons/phase-fields/sources/README.md)", "",
         "[Survey extent](../comparisons/survey-extent.md) shows how much volume lies beyond the field sites "
         "and where [beds thinner than 1 cm](../comparisons/survey-extent.md#is-thin-fallout-always-far-away) contribute most. "
+        "A [distal field test](../comparisons/distal-tails/README.md) compares the direct map with exponential "
+        "thinning at the same sites after withholding the farthest quarter of each survey. "
         "The last two columns test geographic predictions at points classified as measurements. "
         "These include thicknesses converted from mass loading in some surveys. "
         "[Separate scores for minima](../comparisons/field-validation.csv) use exceedance probabilities. "

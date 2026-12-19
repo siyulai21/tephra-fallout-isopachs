@@ -22,6 +22,8 @@ In geographic holdouts the mean negative log score is 2.289. Equal-block 95% cov
 
 [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field comparisons and tail analysis](../../data/audits/aniakchak-1931/reconstruction/README.md)
 
+In a [separate test on distant sites](../../comparisons/distal-tails/README.md), the exponential changed just one of four predictions for measured beds. At [station 51](../../data/audits/aniakchak-1931/T1.csv) the direct map predicted 0.00175 cm against 2.8 cm in T1. The exponential gave still less. Both methods missed this eastern deposit when the outer sites were withheld.
+
 ## Isopachs at three scales
 
 ![Median T1 isopachs and sites on the Alaska Peninsula](results/wrapped-angular-covariance/deposit.png)
