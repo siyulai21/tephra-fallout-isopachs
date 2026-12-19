@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 from ...core.distributions import Marginals
 from ...core.numerics import BACKENDS, current_backend, using_numerics
-from .geometry import Continuation, basis, transported_mean
+from .geometry import DISPERSED, Continuation, basis, transported_mean
 from .source import coordinates, log_shape, taper
 from .source_prior import sample_prior, prior_quantile
 
@@ -78,7 +78,13 @@ class RegionalField:
                 eig, vec = np.linalg.eigh(g.covariance)
                 if eig.min() < -1.0e-8:
                     raise ArithmeticError("Indefinite regional coefficient covariance")
-                noise = rng.normal(size=(len(rows), len(eig))) @ (vec * np.sqrt(np.maximum(eig, 0.0))).T
+                root = vec * np.sqrt(np.maximum(eig, 0.0))
+                if self.continuation.mode == DISPERSED:
+                    # A symmetric square root makes seeded draws invariant to
+                    # eigenvector signs and rotations in repeated eigenspaces.
+                    # Retain the original factor for archived protocols.
+                    root = root @ vec.T
+                noise = rng.normal(size=(len(rows), len(eig))) @ root.T
                 fields.append((pop, selected, g.design, g.shape[rows], g.beta[rows] + noise))
 
         return CoherentFields(self.axis, self.covariance, count, fields, self.continuation)

@@ -9,7 +9,7 @@ from src.empirical_isopach.core.earth import EarthDomain
 from ...core.numerics import REFERENCE
 from .geometry import (
     ALL_BEARING, TWO_REACH, DEFAULT_CONTINUATION, LOCAL_DIRECTION, LOCAL_MODES, NORMALIZED_TRANSPORT,
-    TAPERED_ADVECTION, Continuation,
+    TAPERED_ADVECTION, DISPERSED, Continuation,
 )
 from .field import Coefficients, RegionalField, Deposit, CoherentFields
 
@@ -27,14 +27,15 @@ PROTOCOL_V4 = "wrapped-angular-two-reach-v4"
 PROTOCOL_V6 = "wrapped-angular-local-direction-v6"
 PROTOCOL_V7 = "wrapped-angular-normalized-transport-v7"
 PROTOCOL_V8 = "wrapped-angular-tapered-advection-v8"
-LOCAL_PROTOCOLS = (PROTOCOL_V6, PROTOCOL_V7, PROTOCOL_V8)
+PROTOCOL_V9 = "wrapped-angular-dispersed-transport-v9"
+LOCAL_PROTOCOLS = (PROTOCOL_V6, PROTOCOL_V7, PROTOCOL_V8, PROTOCOL_V9)
 
 
 def effective_mode(xy, latitude, continuation=DEFAULT_CONTINUATION):
     """Resolve the mode of an all-site fit from its own training survey.
 
     A local slope is inactive without two-direction support. In that case
-    the default fit writes the equivalent polar representation. The two
+    the default fit writes the equivalent polar representation. The
     experimental transport means remain distinct even without local support.
     """
     if continuation != LOCAL_DIRECTION:
@@ -44,6 +45,8 @@ def effective_mode(xy, latitude, continuation=DEFAULT_CONTINUATION):
 
 
 def protocol(mode):
+    if mode == DISPERSED:
+        return PROTOCOL_V9
     if mode == NORMALIZED_TRANSPORT:
         return PROTOCOL_V7
     if mode == TAPERED_ADVECTION:
