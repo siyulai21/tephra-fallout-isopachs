@@ -18,6 +18,20 @@ New dataset filenames take the form `<slug>-<edition>-<role>.csv` under `data/in
 
 When a fit or atlas changes, update [the release checksums](../../scripts/release-artifacts.sha256) and compare every posterior with its case's `artifacts.json`. Preserve the previous edition. Check redistribution rights for the attachments and the source tree at the target revision. Include `SHA256SUMS` with the release, using the flat asset names. Check the release state, names, sizes and digests with `gh release view artifacts-latest --json isDraft,assets` and test the public links. A [local replay](../../README.md#restore-the-published-files) can succeed using Git history even while an upload is missing.
 
+### Upload without a personal token
+
+The [draft uploader](../../.github/workflows/upload-release-assets.yml) uses a short-lived repository token on GitHub's runner. Its first push from the approved cleanup revision rebuilds the two historical bundles for [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258). The release targets stay at `8f623984`. Rerunning that job resumes partial uploads after checking names, sizes and SHA-256 values.
+
+For later editions the owner can dispatch the workflow on `main`. Use an existing draft targeting a full commit SHA and a reviewed, unexpired Actions artifact from this repository at that commit. The artifact must contain one flat set of `<slug>-posterior.npz`, `three-scale-atlas.pdf` or `tephra-benchmarks-comparisons.tar.gz` files and a sorted `SHA256SUMS` in the format produced by GNU `sha256sum`. Check transfer rights, verify the artifact against the fitted receipts and compute the SHA-256 of the checksum file independently before dispatch.
+
+```sh
+gh workflow run upload-release-assets.yml --ref main \
+  -f draft_id="$DRAFT_ID" -f artifact_id="$ARTIFACT_ID" \
+  -f manifest_sha256="$REVIEWED_SHA256SUMS_DIGEST"
+```
+
+The [upload script](../../scripts/upload_release_assets.py) stops on extra or conflicting files. It cannot read files from a local checkout during a remote dispatch. Publish separately after checking the draft. Keep older editions recoverable.
+
 ## Checking a map
 
 Inspect all three scales of the rendered plate. Check the outer contour and its site count, whether the selected lines cross the proximal and intermediate views, and whether the terrain and shorelines resolve the relevant geography. Site symbols must preserve the fitted semantics, including reported minima as points. Check the median and quartile integrals on the same domain and retain warnings. [Map and volume definitions](../OUTPUTS.md) · [Review criteria](../ADDING_METHOD.md#visual-and-geological-review-of-isopachs)
