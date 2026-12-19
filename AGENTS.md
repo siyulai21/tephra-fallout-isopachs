@@ -1,3 +1,16 @@
+# MANDATORY STARTUP OVERRIDE (READ FIRST)
+
+Before reading any other file or starting any task, run:
+```sh
+gh issue list --label supervisor-directive --state open --json number,title,body
+
+
+⚬ If any supervisor-directive issue is open, it overrides PLAN.md, SESSION.md, and all prior handovers. Execute it immediately and include Closes #<number> in your PR body.
+⚬ Never modify docs/research/CHARTER.md, .github/workflows/supervisor-gate.yml, or .github/workflows/gemini-supervisor.yml.
+⚬ Do not open audit/comparison-only PRs while supervisor-gate or gemini-pr-review flags a mission quota or src/ deficit.
+
+---
+
 # Working on tephra-fallout-isopachs
 
 **Assigned an independent reading?** Follow the [review instructions](docs/research/REVIEW.md) and only your assignment. General intake can reveal the answer.
