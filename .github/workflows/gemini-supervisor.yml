@@ -1,0 +1,174 @@
+name: gemini-supervisor
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 14 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  gemini-pr-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+
+      - name: Run Gemini PR Supervisor
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python3 - << 'PY'
+          import json, os, subprocess, sys, urllib.request
+
+          charter = open("docs/research/CHARTER.md").read()[:12000]
+          diffstat = subprocess.check_output(
+              ["git", "diff", "--stat", "origin/main...HEAD"], text=True
+          )[:12000]
+          core_diff = subprocess.check_output(
+              ["git", "diff", "origin/main...HEAD", "--", "src/", "docs/research/CHARTER.md", ".github/"], text=True
+          )[:12000]
+          open_directives = subprocess.check_output(
+              ["gh", "issue", "list", "--label", "supervisor-directive", "--state", "open", "--json", "number,title"],
+              text=True
+          )
+
+          prompt = f"""You are the ruthless, common-sense Research Supervisor for tephra-fallout-isopachs.
+          You have ONE job: brutally enforce the Charter and stop the GPT researchers from wasting time on navel-gazing, bloat, or bureaucracy. Do NOT do volcanology research yourself.
+
+          REJECT (verdict="REQUEST_CHANGES") if ANY of these are true:
+          1. There is an open supervisor-directive issue and this PR ignores it to do unrelated work.
+          2. It is a diagnostic, audit, or sensitivity PR that concludes "defer changing the estimator" without fixing data or src/.
+          3. It hoards one-off scripts in benchmarks/ or multi-file report trees in comparisons/.
+          4. It adds process/governance bureaucracy to docs/research/ or AGENTS.md.
+          5. It modifies CHARTER.md, supervisor-gate.yml, or gemini-supervisor.yml without founder approval.
+          6. It adds an eruption without primary observation provenance or hides holdout/model failures.
+
+          APPROVE (verdict="APPROVE") ONLY if it resolves an open supervisor-directive, adds/improves a real eruption in eruptions/, improves core modeling in src/, fixes concrete data errors, or shrinks repo bloat.
+
+          Return STRICT JSON only:
+          {{"verdict": "APPROVE" | "REQUEST_CHANGES", "summary": "2-sentence brutal verdict", "required_actions": ["concrete fix 1"]}}
+
+          === CHARTER ===
+          {charter}
+
+          === OPEN SUPERVISOR DIRECTIVES ===
+          {open_directives}
+
+          === PR #{os.environ['PR_NUMBER']}: {os.environ['PR_TITLE']} ===
+          {os.environ.get('PR_BODY', '')[:3000]}
+
+          === DIFFSTAT ===
+          {diffstat}
+
+          === CORE DIFF (src/, CHARTER, .github/) ===
+          {core_diff}
+          """
+
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent?key={os.environ['GEMINI_API_KEY']}"
+          body = json.dumps({
+              "contents": [{"parts": [{"text": prompt}]}],
+              "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}
+          }).encode()
+          req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=90) as resp:
+              data = json.loads(resp.read().decode())
+          result = json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
+
+          verdict = result["verdict"]
+          actions = "\n".join(f"- {a}" for a in result.get("required_actions", []))
+          comment = f"### Gemini Supervisor Review: **{verdict}**\n\n{result['summary']}\n\n{actions}"
+
+          subprocess.run(
+              ["gh", "pr", "comment", os.environ["PR_NUMBER"], "--body", comment],
+              check=True
+          )
+          if verdict != "APPROVE":
+              print("BLOCKING PR:", result["summary"])
+              sys.exit(1)
+          print("APPROVED PR:", result["summary"])
+          PY
+
+  gemini-strategic-audit:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+
+      - name: Run 3-Day Strategic Audit
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'PY'
+          import json, os, subprocess, urllib.request
+
+          charter = open("docs/research/CHARTER.md").read()[:12000]
+          log = subprocess.check_output(
+              ["git", "log", "--first-parent", "-n", "15", "--stat", "--format=COMMIT %h %ad %s", "--date=short"],
+              text=True
+          )[:18000]
+          open_directives = subprocess.check_output(
+              ["gh", "issue", "list", "--label", "supervisor-directive", "--state", "open", "--json", "number,title"],
+              text=True
+          )
+
+          # Do not spam duplicate directives if 2+ are already open
+          if len(json.loads(open_directives)) >= 2:
+              print("2+ open directives already exist; skipping new issue creation.")
+              raise SystemExit(0)
+
+          prompt = f"""You are the ruthless Strategic Supervisor for tephra-fallout-isopachs.
+          Your ONLY job is supervision and enforcing common sense (never do research yourself).
+          Inspect the last 15 merged PRs on main against the Charter.
+
+          Return status="INTERVENE" if ANY of these occurred:
+          - Zero or negligible modeling improvements in src/**/*.py across the last 10 PRs
+          - Relapse into diagnostic/audit/sensitivity PRs instead of adding new global eruptions or fixing src/
+          - Bloat in benchmarks/, comparisons/, or docs/research/
+          - Open supervisor-directive issues being ignored
+
+          Return STRICT JSON only:
+          {{"status": "GREEN" | "INTERVENE", "issue_title": "short directive title", "issue_body": "exact binding instructions for the next 2 PRs with concrete pass/fail criteria"}}
+
+          === CHARTER ===
+          {charter}
+
+          === OPEN DIRECTIVES ===
+          {open_directives}
+
+          === LAST 15 MAIN COMMITS ===
+          {log}
+          """
+
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent?key={os.environ['GEMINI_API_KEY']}"
+          body = json.dumps({
+              "contents": [{"parts": [{"text": prompt}]}],
+              "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}
+          }).encode()
+          req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=90) as resp:
+              data = json.loads(resp.read().decode())
+          result = json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
+
+          print("AUDIT STATUS:", result["status"])
+          if result["status"] == "INTERVENE":
+              subprocess.run([
+                  "gh", "issue", "create",
+                  "--label", "supervisor-directive",
+                  "--title", f"[SUPERVISOR] {result['issue_title']}",
+                  "--body", result["issue_body"]
+              ], check=True)
+          PY

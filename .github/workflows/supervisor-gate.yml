@@ -1,0 +1,130 @@
+name: supervisor-gate
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  enforce-hard-invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - name: Enforce repository hard invariants
+        run: |
+          python3 - << 'PY'
+          import os, subprocess, sys
+
+          MAX_FILE_BYTES = 2 * 1024 * 1024        # 2 MB hard ceiling on any added/modified file
+          MAX_STUDY_FILES = 5                     # max files added/modified in benchmarks/ or comparisons/
+          MAX_STUDY_NET_LINES = 300               # max net lines added in benchmarks/ or comparisons/
+          MAX_GOV_BYTES = 35_000                  # 35 KB target cap on AGENTS.md + docs/research/*.md
+          MIN_MISSION_RATIO_10 = 6                # >= 6 of last 10 main PRs must touch src/*.py or eruptions/
+
+          base = "origin/main"
+          diff_names = subprocess.check_output(
+              ["git", "diff", "--name-only", "--diff-filter=ACMR", f"{base}...HEAD"], text=True
+          ).splitlines()
+          numstat = subprocess.check_output(
+              ["git", "diff", "--numstat", f"{base}...HEAD"], text=True
+          ).splitlines()
+
+          errors = []
+          total_net_lines = 0
+          study_net_lines = 0
+
+          for line in numstat:
+              parts = line.split("\t")
+              if len(parts) == 3:
+                  ins = int(parts[0]) if parts[0].isdigit() else 0
+                  dele = int(parts[1]) if parts[1].isdigit() else 0
+                  total_net_lines += (ins - dele)
+                  if parts[2].startswith(("benchmarks/", "comparisons/")):
+                      study_net_lines += (ins - dele)
+
+          is_net_cleanup = total_net_lines < 0
+
+          # 1. Ban any added/modified file > 2 MB
+          for path in diff_names:
+              if os.path.isfile(path):
+                  sz = os.path.getsize(path)
+                  if sz > MAX_FILE_BYTES:
+                      errors.append(
+                          f"BINARY_BLOAT: {path} is {sz/1e6:.2f} MB (limit: 2.00 MB). Host in GitHub Releases."
+                      )
+
+          # 2. Classify whether PR advances core modeling (src/) or eruption catalog (eruptions/)
+          touches_core_model = any(
+              p.startswith("src/") and p.endswith(".py") and "/assets/" not in p
+              for p in diff_names
+          )
+          touches_catalog = any(
+              p.startswith("eruptions/") and p.endswith("README.md") and p != "eruptions/README.md"
+              for p in diff_names
+          )
+          advances_mission = touches_core_model or touches_catalog
+
+          # 3. Cap one-off study bloat in benchmarks/ and comparisons/
+          study_files = [p for p in diff_names if p.startswith(("benchmarks/", "comparisons/"))]
+          if not advances_mission and not is_net_cleanup:
+              if len(study_files) > MAX_STUDY_FILES:
+                  errors.append(
+                      f"STUDY_BLOAT: {len(study_files)} files in benchmarks/ or comparisons/ "
+                      f"(limit: {MAX_STUDY_FILES}) without touching src/**/*.py or an eruption case."
+                  )
+              if study_net_lines > MAX_STUDY_NET_LINES:
+                  errors.append(
+                      f"STUDY_BLOAT: +{study_net_lines} net lines in benchmarks/ or comparisons/ "
+                      f"(limit: +{MAX_STUDY_NET_LINES}) without touching src/**/*.py or an eruption case."
+                  )
+
+          # 4. Governance size ratchet: if > 35 KB, forbid ANY increase; if <= 35 KB, forbid crossing 35 KB
+          def gov_size_at(ref):
+              files = subprocess.check_output(
+                  ["git", "ls-tree", "-r", "--name-only", ref, "AGENTS.md", "docs/research"], text=True
+              ).splitlines()
+              total = 0
+              for f in files:
+                  if f == "AGENTS.md" or (f.startswith("docs/research/") and f.endswith(".md") and f.count("/") == 2):
+                      sz = subprocess.check_output(["git", "cat-file", "-s", f"{ref}:{f}"], text=True).strip()
+                      total += int(sz)
+              return total
+
+          base_gov = gov_size_at(base)
+          head_gov = gov_size_at("HEAD")
+          if head_gov > MAX_GOV_BYTES and head_gov > base_gov:
+              errors.append(
+                  f"GOVERNANCE_BLOAT: AGENTS.md + docs/research/*.md grew from {base_gov} to {head_gov} bytes "
+                  f"(cap: {MAX_GOV_BYTES} bytes). Shrink governance docs instead of growing them."
+              )
+
+          # 5. Rolling 10-PR mission ratio on main (exempt net-cleanup PRs)
+          recent = subprocess.check_output(
+              ["git", "log", "--first-parent", "-n", "10", "--format=%H", base], text=True
+          ).splitlines()
+          mission_count = 0
+          for h in recent:
+              changed = subprocess.check_output(
+                  ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "-m", "--first-parent", h], text=True
+              ).splitlines()
+              if any((p.startswith("src/") and p.endswith(".py") and "/assets/" not in p)
+                     or (p.startswith("eruptions/") and p != "eruptions/README.md") for p in changed):
+                  mission_count += 1
+
+          if not advances_mission and not is_net_cleanup and mission_count < MIN_MISSION_RATIO_10:
+              errors.append(
+                  f"MISSION_QUOTA_BLOCKED: Only {mission_count}/10 recent main PRs advanced src/ or eruptions/ "
+                  f"(minimum: {MIN_MISSION_RATIO_10}/10). Audit/comparison-only PRs are blocked."
+              )
+
+          if errors:
+              print("SUPERVISOR GATE FAILED:")
+              for e in errors:
+                  print("  -", e)
+              sys.exit(1)
+          print(f"SUPERVISOR GATE PASSED (mission ratio: {mission_count}/10, gov bytes: {head_gov}, net lines: {total_net_lines}).")
+          PY
