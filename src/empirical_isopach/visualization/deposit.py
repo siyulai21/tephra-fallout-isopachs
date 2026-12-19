@@ -13,7 +13,7 @@ from .deposit_field import (
     PolarField, digest, doubling_levels, open_field, read_grid, write_map_grid,
 )
 from .deposit_integrals import within_cells
-from .deposit_maps import frames, plate
+from .deposit_maps import frames, plate, proximal_half_width
 from .maps import boundary_points
 from .style import case_summary
 from .thickness_band import checked_band, median_trials
@@ -108,7 +108,8 @@ def publish_plate(folder, data, meta, name, receipt, *, field=None):
         receipt.pop("presentation", None)
     for key in ("land_sha256", "historical_input"):
         receipt.pop(key, None)
-    half = receipt["near_bounds_km"][2]
+    half = proximal_half_width(receipt["near_bounds_km"][2], np.asarray(receipt["full_bounds_km"]))
+    receipt["near_bounds_km"] = [-half, -half, half, half]
     inner_cm = receipt["inner_contour"]["level_cm"]
     receipt["near_half_width_km"] = half
     outer_cm = receipt["outer_contour"]["level_cm"]

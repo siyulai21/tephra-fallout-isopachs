@@ -2,7 +2,7 @@
 
 **Many more beds are in the archives than in the fits.** Of 138 Mazama sections in Young's Appendix 1, 100 have separate positive thicknesses for both pumice units. Of 52 linked Pinatubo markers, only four pass a same-survey check for three positive layers. These are different problems. At Mazama the lower unit may belong to earlier eruptions. At Pinatubo the main obstacles are matching exposures, survey timing and coverage of the later fall.
 
-[All 35 targets](catalogue.csv) · [Study design](PLAN.md) · [How to model these observations](../FIELD.md) · [Synthetic test of joint reconstruction](../README.md)
+[All 36 targets](catalogue.csv) · [Study design](PLAN.md) · [How to model these observations](../FIELD.md) · [Synthetic test of joint reconstruction](../README.md)
 
 | Case and current scope | What to recover or test next |
 |---|---|
@@ -12,7 +12,9 @@
 | [Aira](#aira) · 178 sites, opening Ōsumi pumice fall | Follow 17 sections with later ash into the wider Aira-Tn record. |
 | [Kikai–Akahoya](#kikaiakahoya) · 187 sites, opening Unit A | Seek later primary ash, starting at Miyawaki. Resolve current deposits and nested layers separately. |
 
-The [catalogue](catalogue.csv) pairs each registered target with **reported** site roles through the addition of [Novarupta 1912](../../../eruptions/novarupta-1912/README.md) on 18 December 2026. It excludes eight rows marked pseudo. The 4,442 entries comprise 3,151 measurements, 667 minima, 338 intervals, 260 upper limits and 26 Tambora entries without a kind field. Where no separate reported file exists the same file supplies both digests. The released fits use every minimum once at its endpoint. The [source qualifier](../../../docs/methods/reported-minimum-fitting.md) survives. A minimum can reflect several causes. A measurement can cover just one bed. Neither count measures the number of complete eruption sections.
+The [catalogue](catalogue.csv) pairs each registered target with **reported** site roles through the addition of [El Reventador](../../../eruptions/reventador-2002/README.md) on 19 December 2026. It excludes eight rows marked pseudo. The 4,510 entries comprise 3,216 measurements, 667 minima, 339 intervals, 262 upper limits and 26 Tambora entries without a kind field. Where no separate reported file exists the same file supplies both digests. The released fits use every minimum once at its endpoint. The [source qualifier](../../../docs/methods/reported-minimum-fitting.md) survives. A minimum can reflect several causes. A measurement can cover just one bed. Neither count measures the number of complete eruption sections.
+
+[El Reventador](../../../data/audits/reventador-2002/README.md) illustrates a timing problem. A layer measured on 3 November can omit ash still settling on 4–5 November. Correcting rain compaction cannot recover the missing time interval. S8 has several sample times and only one field depth. The three A1 columns describe the same layer at different compaction states. Enter one per site.
 
 [Novarupta](../../../data/audits/novarupta-1912/README.md) combines three episodes. The [nine profiles](../../../data/audits/novarupta-1912/episodes.csv) give measured layer sums and the [sample index](../../../data/sources/novarupta-1912/stations.csv) identifies horizons that were selected for chemical analysis. Treating the isolated layers as cumulative endpoints [worsens prediction at four other profiles](../../../data/audits/novarupta-1912/RESULTS.md). Test phase-specific predictions with repeated sections grouped and settling lags explicit.
 

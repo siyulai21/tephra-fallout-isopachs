@@ -12,6 +12,8 @@ Read the numbers on the isopachs as centimetres. Each panel tries every visible 
 
 `deposit.json` records both contour limits, the observation count at the outer level, the observations in the innermost vent-connected footprint, all three frames and their visible levels, DEM resolution and the median-map volume. Each view also records the thickness, map coordinates and angle of every printed label in `contour_labels`. The contours continue through unsurveyed areas according to the fitted model. Use `support.json.gz` to inspect station bracketing, support gaps and alternative screens. [Contour support](methods/supported-isopachs.md)
 
+Sparse surveys can put even the nearest observations far from the vent. When the proposed close-up would span the full map or more, the atlas uses 40% of the longer full-map dimension for the vent view. El Reventador illustrates this adjustment. It changes the framing only.
+
 Upper limits use downward triangles on both the isopach and observation maps. An ochre outline identifies an interpreted upper limit on the isopach maps. Ranges use squares and the vent uses a star. Circles show measured thicknesses and the numerical values of fitted minima on isopach maps. The observation atlas shows reported minima with upward triangles and retains their ≥ qualifiers in the site tables. [Observation and fitting policy](methods/reported-minimum-fitting.md)
 
 The median volume integrates the median primary thickness over Earth, including thinner fallout beyond the plotted footprint. The pointwise quartile integrals use the same domain. The conditional 95% whole-deposit interval follows coherent draws from the fitted field. All values are bulk volume. [Whole-deposit calculation](methods/wrapped-volume.md)

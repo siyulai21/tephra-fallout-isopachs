@@ -1,0 +1,42 @@
+# El Reventador on 3 November 2002
+
+**Adopt 68 localities for the ash layer seen during 3–6 November.** They include 65 site depths, two upper limits and a facility range. The layer can include several falls. Weather and elapsed time vary across the survey. Use the map as a provisional reconstruction of preserved thickness during the emergency. A full-event or uniform dry volume would need better evidence near the cone, under the eastern cloud and through time.
+
+[Case](../../../eruptions/reventador-2002/README.md) · [Observation maps](../../../eruptions/reventador-2002/observations/README.md) · [Ledger](localities.csv) · [Source and credit](../../sources/reventador-2002/README.md) · [Design](DESIGN.md) · [Fit roster](ROSTER.md) · [Results](RESULTS.md)
+
+## Survey
+
+[Le Pennec et al. (2026)](https://doi.org/10.1016/j.jsames.2026.105997), section 4.1, Figs. 2 and 7 and [Appendix A](https://ars.els-cdn.com/content/image/1-s2.0-S0895981126000490-mmc1.pdf) identify 69 stations. I used A1 on pp. 1–2 for the day and mean raw thickness at each site. Divide mm by ten. The authors report over 350 determinations, averaging six, maximum twelve per site. No per-site sampling variances are inferred. Samples taken at different times at S8 in Quito Tennis (A2) give no additional increments. The last sample ID also conflicts with the printed day. Preserve the A1 mean once.
+
+- **3 November, S1–8.** The parenthesized 3, 4 and 2 mm in Fig. 7a are outside reports. Accept them as attributed, possibly early, without assuming the main survey protocol. The three Quito measurements are distinct. Although the methods place the team's survey on 4–6 November beyond 50 km, A1 explicitly dates these records earlier. S4 and S5 are reported zeroes at the northern and southern margins. Retain as [inspection locations](archive-sites.json). No positive detection threshold is given.
+- **4 November, S9–36.** Twelve dry, fourteen partly wet and two fully rain-compacted. Retain S14 and S15 as <0.5 mm, hence <0.05 cm, without inferring zero or using midpoints. Ash was still settling.
+- **5 November, S37–47, and 6 November, S48–69.** All fully rain-compacted by A1. The team saw falling aggregates on the fifth. The last day's traverse includes the 33.7 mm maximum at S53. Sampling follows geography as well as time. No routing log establishes which absences went unrecorded or whether one reading changed the next stop. Blank map areas carry no limits.
+
+## Positions
+
+The A1 crater is WGS84 UTM 17S (872041, 9991024). Use 17N for the three starred pairs S4, S37 and S38. Project S1–3 in **18S** despite the blanket zone 17 note. The literal reading puts them 678, 662 and 695 km away in the Pacific. The adjacent zone places them 21.92, 7.76 and 49.50 km away, consistent with their plotted bearings in [Fig. 2d](https://ars.els-cdn.com/content/image/1-s2.0-S0895981126000490-gr2_lrg.jpg) and printed 22, 8 and 50 km. Keep extended 17S elsewhere. All numerical coordinates come from A1. The maps check interpretation only.
+
+In the common crater grid, 66 of 69 distances round to the printed km. The ledger also gives WGS84 geodesic distances. S36 and S68 lie 88.55 and 61.49 grid km away, versus 79 and 59 printed. For S36 changing the easting to 794287 would nearly fit the distance but move it about 10 km east of the plotted site. For S68 the published coordinates fall between S67 and S69. Distance-matching edits move it north of S67. Retain both positions. S5 is off the map and remains uncertain at 134.71 versus 124 km. Changing its northing to 9929916 would bring it inside the frame, contrary to the caption. No digit edits.
+
+[Rebuild](../../../benchmarks/reventador.py) with `python -m benchmarks.reventador`. Add `--pdf PATH` to verify the transcription against the locally acquired supplement. A separate reader extracted all positions using PROJ and another reconstructed all thickness columns. The director verified both against A1, the map and independently parsed records. Matching source readings establish transcription reliability. They do not establish field accuracy.
+
+## Beyond the survey
+
+**Adopt SEQU once.** The [USGS photograph and caption](https://www.usgs.gov/media/images/quito-intl-airport-during-eruption-reventador), [airport guide, p. 1](https://volcanoes.usgs.gov/vsc/file_mngr/file-110/Advice_for_Airport_Operators.pdf#page=1) and [Volentik and Houghton, Fig. 2c](https://doi.org/10.1007/s00445-015-0923-1) support 3–5 mm at the old Mariscal Sucre airport. Use 3 November from the event and caption despite a 2 November photo date. The airport reference point was 00°08′28″ S, 078°29′19″ W ([AIP SEQU, 22 November 2007, AD 2.2 row 1](https://charts.ec.ivao.aero/src/charts/SEQU_AIP.pdf#page=1), [DGAC report, p. 16](https://www.aviacioncivil.gob.ec/wp-content/uploads/downloads/2023/08/07-AIRBUS-A-340-600-2.pdf#page=16)). A 3,120 m runway alone allows roughly 1.6 km of displacement from its centre. The source gives no exact sampling spot. S7 lies 1.29 km from the reference point, about 1.2 km west of the runway. Keep both, check dependence by dropping SEQU in the raw fit.
+
+The 4 mm in [Leonard et al., 2005, section 3.6, p. 17](https://www.c4e.dr.civildefence.govt.nz/assets/Uploads/documents/research/GNS-SR2005-20-Ecuador-volcano-impacts.pdf) and [Barnard, 2009, pp. 121–123](https://hdl.handle.net/10092/3688) shares reporting history. The 2 cm description around the new airport lacks an identifiable site. Neither adds a row.
+
+**Defer the ice pit.** [Cáceres et al., El Glaciar 15 del Antizana, Año 2002](https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers13-12/010044648.pdf#page=7), chapter 2, section 2.1a and Cuadros 2.2 and 2.5 (pp. 1, 3, 5), report a sharp ash interval at 183–187 cm attributed to the first explosion. The 5,740 m pit matches the 5,738 m GPS entry at 17M 0818139 9946346. Assume WGS84 for the test. On 4 May 2003, 182 days later, melt, impurity, redistribution and hard ice above the layer complicate interpretation. Try 40 mm once as a challenge. Do not infer a fresh value, a minimum or limits at 5,244 and 5,300 m. The indexed Spanish text was accessible. Verify the original sheets and section before reconsideration.
+
+**Keep the Cayambe disagreement visible.** [OPS, 2004, section 3.2.4, p. 31](https://www.paho.org/sites/default/files/2020-03/EfectVolcRev.pdf) gives a municipal 3–4 cm estimate. S37 has only **1.5 mm** observed, 5 mm loose. Its 818018, 4522 pair falls within 7 m of [municipal monument V122](https://municipiocayambe.gob.ec/images/ley_transparencia/Geodesica/CAYAMBE/VERTICE1YV122.pdf#page=2) after accounting for false northing. A zone error is unlikely to explain this. Seek the municipal locality, units and timing. Decline an order-of-magnitude adjustment, another point at the town centre or a Quito-wide mean.
+
+## Review record
+
+Separate searches for outlying reports and a fresh check of the airport history preceded admission. The director checked the original references or indexed extracts, coordinate systems and competing interpretations. SHA-256 commitments to the first private records allow later comparison without transferring source materials.
+
+| Reading | SHA-256 |
+| --- | --- |
+| A1 positions, file manifest | b8e9e29b664094701799d95686108ba9dda3102aafe371e64602d0fae7faea97 |
+| Thickness and state | 7d1a6bfcc46a1d19940c79ed4e78257d7aad88dfe88918c6f75926b772f0fb85 |
+| Additional deposits | 13b767bf784195dfbf09574b798ea67ee33b666befa25ede600bdb57f32631cb |
+| Airport | d019dc1c2676ab57802ad3916d497adc7603b030c036da3a50305d1a4900acdb |

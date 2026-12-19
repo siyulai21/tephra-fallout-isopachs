@@ -151,6 +151,14 @@ def panel(ax, field, data, meta, bounds, levels, palette, outer_cm, inner_cm, *,
     return handles, view
 
 
+def proximal_half_width(near_half, full):
+    """Keep sparse distant stations from making the close-up wider than the full outline."""
+    span = max(full[2:] - full[:2])
+    # If the survey-based window fails, reserve 40% of the full span for
+    # the vent view. The geometric middle scale still has room to expand.
+    return span / 5 if 2 * near_half >= span else near_half
+
+
 def intermediate_half_width(near_half, full):
     """Keep a vent-centred middle view between the two published map scales."""
     far_half = max(abs(full))

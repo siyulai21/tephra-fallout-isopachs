@@ -1,0 +1,205 @@
+{
+  "input": "data/inputs/reventador-2002-survey-observations.csv",
+  "input_sha256": "56e9dbcdcd5e7f9776d864a22c07cc1b522f86519c72792e7f90779775b960dd",
+  "presentation": {
+    "title": "El Reventador (Ecuador)",
+    "age": "3 November 2002",
+    "target": "Ash fall observed 3\u20136 November, mixed compaction",
+    "age_source": "https://doi.org/10.1016/j.jsames.2026.105997"
+  },
+  "projection": "+proj=laea +lat_0=-0.08106969 +lon_0=-77.6584668 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -77.6584668,
+    -0.08106969
+  ],
+  "reported_counts": {
+    "Measured": 65,
+    "Range": 1,
+    "Upper limit": 2
+  },
+  "n_rows": 68,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -114.84652922097533,
+    -67.73813512836341,
+    15.577847303733298,
+    23.42979160422483
+  ],
+  "colour_limits_cm": [
+    0.05,
+    3.37
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "5b06ec943d6a5e089236db43f962743921d168fdc5fcc5ad8d882320a56178fc"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -109.53514826776598,
+        -62.42675417515406,
+        -68.46341426449348,
+        -17.0692810195045
+      ],
+      "input_rows": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        30,
+        31
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -64.7684813703226,
+        -35.14834021992012,
+        -47.16900041759231,
+        -17.0692810195045
+      ],
+      "input_rows": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -28.32019357035797,
+        -44.903924991311314,
+        -7.155034461116964,
+        -17.0692810195045
+      ],
+      "input_rows": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -96.75764059652427,
+        -17.0692810195045,
+        -63.28491957773193,
+        9.915615572938687
+      ],
+      "input_rows": [
+        5,
+        6,
+        7,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        69
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        -63.28491957773193,
+        -17.0692810195045,
+        -44.515147506194175,
+        16.94888578022558
+      ],
+      "input_rows": [
+        36,
+        37,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -5.0,
+        -13.5,
+        14.0,
+        4.0
+      ],
+      "input_rows": [
+        3
+      ]
+    }
+  ],
+  "row_sources": "data/audits/reventador-2002/localities.csv",
+  "row_sources_sha256": "cc46b322752fb0605594228043906545fe5fd2809d112391c5e572437d798f8a",
+  "audit": "data/audits/reventador-2002/provenance.json",
+  "audit_sha256": "5a350fd61de00a828822f37b21d5c5108908b5298b264981d15d96f8e5ba02c0",
+  "files_sha256": {
+    "overview.png": "ca881d5e5dc940deb83b458c7a23524e03e6873d8e580efed70d40a780bf19ee",
+    "detail-01.png": "6421e07c53a8dd61630f94361c5927ae6c0034d7e2f919ab0ab8baa9bf0d8958",
+    "detail-02.png": "878c260b39899e80d5bf523a36285a657836191bf547c6648711910d7a15135d",
+    "detail-03.png": "77863afa8b5b24e6b31ce4e19d32d88f86b1ee930dcd5817ddcbf6e38f1981f3",
+    "detail-04.png": "64972e44e6834f2973317735304aa45f2e5983922e25da3440b08a530aa421d8",
+    "detail-05.png": "e5bb9e2b4ebd168cb7a14493a8727642e172c8bc2e5cb8afd049391ff814b08b",
+    "detail-06.png": "e5856bdae98d2b10e12a0e06e425427098884211c17d45ebe640d82a1dd76fb3",
+    "sites.csv": "4cf79df5f2d10a02acee55894e5710a664bc730d1203a352c18de17617ffdb9d",
+    "README.md": "01a7bd8fe34b98b608ade6c8188f1a7b64bcf72110bbebfe8b932d4a791a8ee6"
+  }
+}

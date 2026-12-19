@@ -8,9 +8,10 @@ To check all entries and the crater against a separately acquired copy with Popp
 
 ## Relief
 
-The [observation atlas](../../../eruptions/reventador-2002/observations/README.md) uses [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) at 3″ for detail frames up to 45 km across and [NOAA ETOPO 2022](https://doi.org/10.25921/fd45-gt74) at 15″ for the overview and locator insets up to 365 km across. The grids show modern relief. They do not reconstruct the November 2002 crater surface or change the fitted observations. GSHHG supplies the water mask.
+The [observation atlas](../../../eruptions/reventador-2002/observations/README.md) and [isopachs](../../../eruptions/reventador-2002/README.md#isopachs-at-three-scales) use [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) at 3″ in the detailed views and [NOAA ETOPO 2022](https://doi.org/10.25921/fd45-gt74) at 15″ for the observation overview and locator insets. GSHHG supplies the water mask. The relief represents modern terrain.
 
-The [receipt](terrain.json) gives the six GeoTIFF URLs, SHA-256 digests and WGS84 crop windows. The [rebuild](../../../benchmarks/reventador_terrain.py) mosaics each source across the equator at native spacing, clips negative heights to sea level and rounds to metres. The [grids](relief.npz) store Copernicus posts from the northwest corner and ETOPO values at cell centres. The renderer uses bilinear interpolation and requires a single crop to cover the frame. To verify the sources and both arrays, put the six files in one directory and run `python -m benchmarks.reventador_terrain FOLDER` with GDAL and NumPy. Add `--write` only to create absent files.
+The [receipt](../../../src/empirical_isopach/assets/relief/ecuador-sources.json) gives the six GeoTIFF URLs, SHA-256 digests, crop windows and derived array hashes. Rebuild with the [regional builder](../../../benchmarks/build_isopach_relief.py), setting both `--manifest` and `--output` to this receipt in a separate build copy. Bounds enclose pixel edges. Shifting the 3″ window edges half a cell northwest preserves the native posts across both seams. The rounded heights in the common coverage agree exactly with a separate native mosaic. Elevations below sea level are clipped to zero. The grids have no role in fitting.
+
 
 NOAA National Centers for Environmental Information (2022). [ETOPO 2022 15 Arc-Second Global Relief Model](https://doi.org/10.25921/fd45-gt74). Surface elevation grids accessed 19 December 2026 under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 

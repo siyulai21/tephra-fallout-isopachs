@@ -6,7 +6,7 @@ import numpy as np
 
 from src.empirical_isopach.visualization.contour_limits import inner_contour, outer_contour
 from src.empirical_isopach.visualization.deposit_field import PolarField
-from src.empirical_isopach.visualization.deposit_maps import intermediate_half_width
+from src.empirical_isopach.visualization.deposit_maps import intermediate_half_width, proximal_half_width
 
 
 def test_off_centre_full_frame_keeps_three_distinct_scales():
@@ -14,6 +14,16 @@ def test_off_centre_full_frame_keeps_three_distinct_scales():
     mid = intermediate_half_width(60, full)
     assert 120 < 2 * mid < 158
     assert intermediate_half_width(10, full) == np.sqrt(10 * 110.1)
+
+
+def test_sparse_cluster_wider_than_the_full_outline():
+    full = np.array([-73.67, -27.77, 13.08, 13.15])
+    span = max(full[2:] - full[:2])
+    for requested in (span/2, 70., 100.):
+        half = proximal_half_width(requested, full)
+        assert 0 < half < intermediate_half_width(half, full) < span/2
+        assert proximal_half_width(half, full) == half
+    assert proximal_half_width(15., full) == 15.
 
 
 def observations(xy):

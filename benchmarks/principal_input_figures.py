@@ -674,9 +674,6 @@ def packet(record):
     if slug == "novarupta-1912":
         from benchmarks.novarupta_terrain import provenance
         manifest["basemap_relief"]["alaska"] = provenance()
-    if slug == "reventador-2002":
-        from benchmarks.reventador_terrain import provenance
-        manifest["basemap_relief"]["ecuador"] = provenance()
     region = regional_view(slug, xy, panels)
     if region:
         if splits:
