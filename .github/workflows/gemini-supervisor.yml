@@ -54,7 +54,7 @@ jobs:
           5. It modifies CHARTER.md, supervisor-gate.yml, or gemini-supervisor.yml without founder approval.
           6. It adds an eruption without primary observation provenance or hides holdout/model failures.
 
-          APPROVE (verdict="APPROVE") ONLY if it resolves an open supervisor-directive, adds/improves a real eruption in eruptions/, improves core modeling in src/, fixes concrete data errors, or shrinks repo bloat.
+          APPROVE (verdict="APPROVE") ONLY if it resolves an open supervisor-directive, adds a new eruption in eruptions/, substantively expands an existing eruption with newly recovered primary observations (e.g., missed literature, marine cores, missing phases) and updates its published results, improves core modeling in src/, fixes a material data error, or shrinks repo bloat.
 
           Return STRICT JSON only:
           {{"verdict": "APPROVE" | "REQUEST_CHANGES", "summary": "2-sentence brutal verdict", "required_actions": ["concrete fix 1"]}}
