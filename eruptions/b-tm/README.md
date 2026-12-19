@@ -39,6 +39,8 @@ The three continuations use 38 shared contour ranks selected using majority cove
 
 ![Changbaishan (Paektu) Millennium Eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
+This is the only case in the [December comparison](../../comparisons/novarupta-1912/EXPONENTIAL.md#is-the-effect-general) where the main exponential gives more volume in beds below 1 cm. On the [reduced training survey](../../comparisons/distal-tails/README.md) the exponential changed only four of 22 distant measurement predictions. The mean error difference was below 0.001 in natural log units.
+
 ## Evidence and checks
 
 The west flank thins rapidly away from the source. In the earlier northwestern omission study, the fit predicted a preserved bed of 7.07 cm at Quanyang against its conditional 0.64 cm ceiling. The archive evidence matters to the position of that flank. [Archived northwestern holdout](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7708ecae30f743a011a2cf5d2050f4c16df753eb/comparisons/wrapped-angular-covariance/crosswind/btm-northwest.csv)

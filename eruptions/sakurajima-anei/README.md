@@ -22,6 +22,8 @@ The preceding 97-observation fit integrated to 3.67 km³. The map and pointwise 
 
 The geographic score and coverage are the original packet metrics and include fitted minima as points. The field-validation table scores the five minima separately as exceedances. Coverage for measured beds alone is 86.4% across the geographic folds. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out forecasts](results/wrapped-angular-covariance/heldout.csv.gz) · [Field validation](../../comparisons/field-validation.csv)
 
+**The distant records matter.** Withholding the farthest quarter removes all five quantitative accounts beyond Kyushu. The direct map then predicts less than 0.0004 cm at each place. Extending the training survey’s final exponential slope puts still less ash there. The [historical evidence check](../../comparisons/distal-tails/ANEI.md) traces the units, accumulation surfaces and influence of the four point depths and one range.
+
 ## Isopachs at three scales
 
 ![Median P2 fallout in centimetres at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)

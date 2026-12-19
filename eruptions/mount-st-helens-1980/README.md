@@ -30,6 +30,8 @@ The last two columns give equal weight to each geographic fold, using only the 1
 
 [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Survey extent](../../comparisons/survey-extent.md)
 
+**A different result on the outer survey.** With the farthest quarter of stations withheld, the direct map underestimated 50 of 52 measurements. The [spatial exponential comparison](../../comparisons/distal-tails/README.md) raised predictions at all 52 and reduced error at those 50. Large misses remain. The reduced survey gives a slightly larger volume under the exponential, while the complete survey gives a smaller one.
+
 ## Isopachs at three scales
 
 ![Median thickness isopachs of Mount St. Helens eruption at three scales](results/wrapped-angular-covariance/deposit.png)
