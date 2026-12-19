@@ -75,10 +75,10 @@ jobs:
           {core_diff}
           """
 
-          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={os.environ['GEMINI_API_KEY']}"
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key={os.environ['GEMINI_API_KEY']}"
           body = json.dumps({
               "contents": [{"parts": [{"text": prompt}]}],
-              "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}
+              "generationConfig": {"responseMimeType": "application/json"}
           }).encode()
           req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
           with urllib.request.urlopen(req, timeout=90) as resp:
