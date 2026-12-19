@@ -68,16 +68,24 @@ include = ["src*"]
 "share/tephra-fallout-isopachs/sources/taupo-232" = ["data/sources/taupo-232/*.*", "data/sources/taupo-232/SHA256SUMS"]
 "share/tephra-fallout-isopachs/sources/vesuvius-pollena-472" = ["data/sources/vesuvius-pollena-472/*.*"]
 "share/tephra-fallout-isopachs/audits/cordon-caulle-2011" = ["data/audits/cordon-caulle-2011/*.*"]
-"share/tephra-fallout-isopachs/sources/cordon-caulle-2011" = ["data/sources/cordon-caulle-2011/*.*"]
+# Local copies of linked originals must stay outside source and wheel distributions.
+"share/tephra-fallout-isopachs/sources/cordon-caulle-2011" = [
+    "data/sources/cordon-caulle-2011/README.md",
+    "data/sources/cordon-caulle-2011/upstream.json",
+]
 "share/tephra-fallout-isopachs/audits/toya" = ["data/audits/toya/*.*"]
-"share/tephra-fallout-isopachs/sources/toya" = ["data/sources/toya/*.*"]
+"share/tephra-fallout-isopachs/sources/toya" = [
+    "data/sources/toya/README.md",
+    "data/sources/toya/*.csv",
+    "data/sources/toya/*.json",
+    "data/sources/toya/fall-points.zip",
+    "data/sources/toya/kakuwa-fig1b.png",
+]
 "share/tephra-fallout-isopachs/audits/toya/figures" = ["data/audits/toya/figures/*.*"]
 "share/tephra-fallout-isopachs/sources/aira-osumi" = ["data/sources/aira-osumi/*.*"]
-"share/tephra-fallout-isopachs/sources/aira-osumi/figures" = ["data/sources/aira-osumi/figures/*.pdf"]
 "share/tephra-fallout-isopachs/audits/aira-osumi" = ["data/audits/aira-osumi/*.*"]
 "share/tephra-fallout-isopachs/audits/aira-osumi/figures" = ["data/audits/aira-osumi/figures/*.*"]
 "share/tephra-fallout-isopachs/sources/shikotsu-1" = ["data/sources/shikotsu-1/*.*"]
-"share/tephra-fallout-isopachs/sources/shikotsu-1/figures" = ["data/sources/shikotsu-1/figures/*.pdf"]
 "share/tephra-fallout-isopachs/audits/shikotsu-1" = ["data/audits/shikotsu-1/*.*"]
 "share/tephra-fallout-isopachs/audits/shikotsu-1/figures" = ["data/audits/shikotsu-1/figures/*.*"]
 "share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite" = ["data/audits/Campanian-Ignimbrite/*.json", "data/audits/Campanian-Ignimbrite/*.csv", "data/audits/Campanian-Ignimbrite/README.md"]

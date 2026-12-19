@@ -1,4 +1,5 @@
 """The published files may leave Git, but a replay still requires their exact bytes."""
+from glob import glob
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -6,6 +7,11 @@ import subprocess
 from urllib.error import HTTPError, URLError
 
 import pytest
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10 uses pytest’s TOML dependency.
+    import tomli as tomllib
 
 from scripts import release_artifacts as release
 
@@ -16,6 +22,27 @@ def checkout(tmp_path, monkeypatch):
     target = tmp_path / release.ATLAS
     target.parent.mkdir(parents=True)
     return target
+
+
+def test_distribution_excludes_locally_restored_papers(tmp_path):
+    private = [
+        "aira-osumi/figures/kobayashi1983.pdf", "shikotsu-1/figures/kakuwa2013.pdf",
+        "cordon-caulle-2011/Pistolesi-ESM1.docx", "toya/Machida-Table1.pdf",
+        "mazama/buckland2024.pdf", "mazama/buckland2024-s2.docx", "mazama/crawford2025.pdf",
+        "mazama/davies2024.pdf", "mazama/jensen2021.pdf", "mazama/rabett2019.pdf",
+    ]
+    public = ["cordon-caulle-2011/upstream.json", "toya/field-records.csv"]
+    for name in private + public:
+        path = tmp_path / "data/sources" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    with (release.ROOT / "pyproject.toml").open("rb") as stream:
+        packages = tomllib.load(stream)["tool"]["setuptools"]["data-files"]
+    included = {
+        tmp_path / path for patterns in packages.values() for pattern in patterns
+        for path in glob(pattern, root_dir=tmp_path, recursive=True)
+    }
+    assert included == {tmp_path / "data/sources" / name for name in public}
 
 
 def test_manifest_and_names():
