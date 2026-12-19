@@ -3,7 +3,7 @@
 Before reading any other file or starting any task, run:
 ```sh
 gh issue list --label supervisor-directive --state open --json number,title,body
-
+```
 
 ⚬ If any supervisor-directive issue is open, it overrides PLAN.md, SESSION.md, and all prior handovers. Execute it immediately and include Closes #<number> in your PR body.
 ⚬ Never modify docs/research/CHARTER.md, .github/workflows/supervisor-gate.yml, or .github/workflows/gemini-supervisor.yml.
