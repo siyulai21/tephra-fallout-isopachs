@@ -28,7 +28,9 @@ CROSSWIND_POLAR = "crosswind-polar"
 LOCAL_DIRECTION = "local-direction"
 NORMALIZED_TRANSPORT = "normalized-transport"
 TAPERED_ADVECTION = "tapered-advection"
-LOCAL_MODES = (LOCAL_DIRECTION, NORMALIZED_TRANSPORT, TAPERED_ADVECTION)
+DISPERSED = "dispersed-transport"
+INCREMENT_FACTOR = 10.0
+LOCAL_MODES = (LOCAL_DIRECTION, NORMALIZED_TRANSPORT, TAPERED_ADVECTION, DISPERSED)
 # Integrate a uniform prior on the fraction of thickness contributed at the source.
 _fraction_nodes, _fraction_weights = np.polynomial.legendre.leggauss(3)
 SOURCE_FRACTIONS = (_fraction_nodes + 1.0) / 2.0
@@ -190,13 +192,19 @@ def transported_mean(xy, axis, scale, continuation=Continuation()):
     reach, e, a = np.array(SHAPES).T
     alpha = 1 / (reach * (1 - e))
     along = (np.sin(a)[:, None] * p[:, 0] + np.cos(a)[:, None] * p[:, 1]) * rim
-    mean = (
-        np.log(100.0)
-        + np.log1p(alpha[:, None] * q)
-        - np.log1p(alpha[:, None] * scale)
-        - 3 * np.log(q / scale)
-        - alpha[:, None] * ((q - scale) - e[:, None] * along)
-    )
+    if continuation.mode == DISPERSED:
+        # Nonnegative path loss, with a unit-mean exponential distribution
+        # of attenuation rates. Use r²/(q+s) to resolve q-s near the vent.
+        depth = alpha[:, None] * (r2 / (q + scale)) * (1.0 - e[:, None] * along / q)
+        mean = np.log(100.0) - 2.0 * np.log(q / scale) - np.log1p(depth)
+    else:
+        mean = (
+            np.log(100.0)
+            + np.log1p(alpha[:, None] * q)
+            - np.log1p(alpha[:, None] * scale)
+            - 3 * np.log(q / scale)
+            - alpha[:, None] * ((q - scale) - e[:, None] * along)
+        )
     if continuation.mode == NORMALIZED_TRANSPORT:
         # Change the amplitude prior, preserving all spatial derivatives.
         # The spherical and dilution corrections still act on each shape.
@@ -323,4 +331,15 @@ def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=
             envelope = (length / np.hypot(radius, length))**m
             weight = continuation.support * (local**m - h**m) * envelope / m
             columns.extend((weight * np.cos(m * theta), weight * np.sin(m * theta)))
-    return np.column_stack(columns)
+    design = np.column_stack(columns)
+    if continuation.mode == DISPERSED:
+        # Bound the prior lognormal multiplier of a within-field ratio.
+        # In the unsampled central disk the radial terms can be nonzero at the vent.
+        origin = np.zeros(design.shape[1])
+        origin[0] = 4.0
+        boundary = continuation.inner_radius_km**2
+        origin[1:1 + len(BANDS)] = amplitude / np.sqrt(3.0) * (boundary / (boundary + BANDS**2))**3
+        delta = design - origin
+        squared = np.sum(delta**2, axis=1, keepdims=True)
+        design = origin + delta / np.sqrt(1.0 + squared / (2.0 * np.log(INCREMENT_FACTOR)))
+    return design
