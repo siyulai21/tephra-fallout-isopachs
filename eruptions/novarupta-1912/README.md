@@ -26,6 +26,8 @@ With equal weight per populated geographic block, nominal 95% intervals cover 95
 
 A separate stress test exposes a weakness near the vent. Withhold sections S5–8 together and all four predictions fall short by more than half. Adding isolated E and H samples as though their depths were usable cumulative endpoints worsens the typical error factor from 4.8 to 16.4. [Compare the inputs and predictions](../../data/audits/novarupta-1912/RESULTS.md).
 
+**What if each ash depth informs only its own layer?** The [three-field study](../../comparisons/phase-fields/novarupta/README.md) added 13 locations in a separate near-vent test. Layer H became easier to predict nearby. Typical error for cumulative depth at 12 sites fell only from a factor of 2.02 to 1.97. Across the four-section gap it rose from 2.92 to 3.09. The [station audit](../../data/audits/novarupta-1912/LAYERS.md) explains why the two Katmai River section numbers remain separate and why the Mount Cerberus column awaits a scale check.
+
 ![How the same observations affect near-vent prediction and volume by distance](../../data/audits/novarupta-1912/comparison.png)
 
 [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)

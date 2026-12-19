@@ -28,6 +28,7 @@ Use a clone with the cited revisions in its history. Each study includes command
 - [Separate the exponential tail from beds thinner than 1 cm on the same maps](../comparisons/novarupta-1912/EXPONENTIAL.md#calculation-and-checks)
 - [Compare rain corrections, near-vent observations and outer predictions for El Reventador](../data/audits/reventador-2002/DISTAL.md#reproduction)
 - [Recheck Cotopaxi section links and the two transects](../data/audits/cotopaxi/README.md#replay)
+- [Check Novarupta’s three additive thickness fields, sector exclusions and integration over unknown shares](../comparisons/phase-fields/novarupta/README.md#reproduce)
 - [Compare Novarupta layer integrals, coherent draws and survey omissions](../comparisons/novarupta-1912/README.md#reproduce-the-comparison)
 - [Reconstruct geographic partitions and refit the Hudson clusters](../comparisons/wrapped-angular-covariance/calibration/field/README.md#reproduce), [check shared locations](../comparisons/wrapped-angular-covariance/calibration/overlap/README.md#reproduce) and [classify each measured forecast by its training geometry](../comparisons/wrapped-angular-covariance/calibration/extrapolation/README.md#reproduce).
 - [Test spatial quadrature on analytic contours and circular-lens overlaps](../comparisons/wrapped-angular-covariance/calibration/resolution/README.md#verification-and-replay).

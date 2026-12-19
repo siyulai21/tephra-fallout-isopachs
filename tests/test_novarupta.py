@@ -68,6 +68,14 @@ def test_bracketed_cores_and_relocated_positions():
     assert float(by_id("focus")["BB20"]["Thickness"]) == 7
 
 
+def test_katmai_river_sections_have_distinct_identities_at_one_position():
+    sites = {r["id"]: r for r in nova.read_csv(nova.AUDIT / "localities.csv")}
+    a, b = sites["S7"], sites["S76H"]
+    assert a["accepted_id"] == "S7" and not b["accepted_id"]
+    assert (a["latitude"], a["longitude"]) == (b["latitude"], b["longitude"])
+    assert "K-1089" in b["reference"] and b["reported_cm"] == "5"
+
+
 def test_selected_layer_samples_count_once():
     rows = by_id("endpoints")
     extra = rows.keys() - by_id("principal").keys()
