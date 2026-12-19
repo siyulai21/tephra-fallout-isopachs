@@ -11,7 +11,9 @@ An audit traces a published measurement or bound to a site, records its units an
 | Calbuco 2015 | Two explosive pulses, overlapping feeds, traces and [lake stations](calbuco-2015/WATER.md). [Primary edition](calbuco-2015/primary/README.md) · [Original survey](calbuco-2015/README.md) |
 | Changbaishan (B-Tm) | The two phases of the Millennium Eruption, compiler tables, Sun and Miyamoto sections, peat and marine archives. [Two-phase field audit](B-Tm/two-phase/README.md) · [Earlier selections](B-Tm/README.md) |
 | Campanian Ignimbrite | Mediterranean and eastern beds, multilingual source searches and mapped symbols. [Field audit](Campanian-Ignimbrite/occurrence-review/README.md) · [Earlier map-symbol audit](Campanian-Ignimbrite/northern-flank/README.md) |
+| Cotopaxi | [Paired sections in two separate eruptions](cotopaxi/README.md), 43 map depths and two later transect candidates. Held for rights and coordinate checks. |
 | El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) |
+| El Reventador 2002 | [Survey and airport evidence](reventador-2002/README.md) · [Compaction, near-vent sensitivity and distal forecasts](reventador-2002/RESULTS.md) |
 | Fuji | Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Current field audit](fuji-1707/speedway/README.md) · [Original survey](fuji-1707/README.md) |
 | Fuji, three earlier scoria falls | [Ōsawa](fuji-osawa/README.md) · [S-18](fuji-s18/README.md) · [S-22](fuji-s22/README.md). Each audit distinguishes measured beds, limits, interpreted sections and successive changes in correlation. |
 | Grímsvötn and Hekla | [Paired hollows and crests, transects and quadrats](grimsvotn-2011/README.md). These observations describe preservation at small scales and are excluded from the fallout fits. |

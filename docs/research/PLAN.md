@@ -10,7 +10,7 @@ Aim to reconstruct the entire primary airfall deposit across all phases of one e
 
 ## From the present catalogue to that goal
 
-The [catalogue](../../eruptions/README.md) has grown from 31 to 35 fitted targets since adoption. The [coverage inventory](../../comparisons/phase-fields/sources/README.md) distinguishes their scope. Pursue new observations and reconstructions of contrasting eruptions alongside improvements to existing cases and methods. Prioritize additional checks where a plausible alternative could change a scientific conclusion.
+The [catalogue](../../eruptions/README.md) has grown from 31 to 36 fitted targets since adoption. The [coverage inventory](../../comparisons/phase-fields/sources/README.md) distinguishes their scope. Pursue new observations and reconstructions of contrasting eruptions alongside improvements to existing cases and methods. Prioritize additional checks where a plausible alternative could change a scientific conclusion.
 
 ### Expand worldwide coverage
 
@@ -26,6 +26,8 @@ Compare the catalogue with [candidate surveys](work/discovery.md) in regions wit
 
 **18 December 2026.** [Novarupta 1912](../../eruptions/novarupta-1912/README.md) adds the full three-episode target. The [test of selected layer endpoints](../../data/audits/novarupta-1912/RESULTS.md) reinforces the need for a phase-aware comparison on genuinely cumulative sections. The [printed layer curves](../../comparisons/novarupta-1912/README.md) cannot reproduce the median map by changing only its exterior. Seek crosswind evidence inside the survey radius, use the [thin volume comparison](../../comparisons/survey-extent.md#is-thin-fallout-always-far-away) to prioritize other coverage gaps and examine [Cotopaxi](work/discovery.md#next-test) for linked sections in the Andes.
 
+**19 December 2026.** [El Reventador 2002](../../eruptions/reventador-2002/README.md) adds Ecuador, with a regional 68-site survey, step-by-step field evidence, a provisional mixed-compaction volume and geographic tests. [Cotopaxi](../../data/audits/cotopaxi/README.md) now has paired section readings. Additional plate rights or an original register and a check on inferred positions are needed before fitting.
+
 ### Establish what the field observations measure
 
 Recover section identities, contacts, units, survey histories and original qualifiers. Search across all phases, distances and receiving regions. Start with a contradiction that can change a reconstruction, such as the [Hōei phase subtotals](work/phase-evidence.md) or the boundary between precursor and climactic fallout at Mazama.
@@ -39,6 +41,8 @@ A forecast can look worse when investigators select disagreements after seeing a
 **Milestone.** The conditional Calbuco test is complete pending new field evidence. Carry the controls into [geographically withheld predictions](work/prediction.md) and test whether they expose systematic errors in another eruption. Compare fixed and retrospective selections on the same surveys, repeating any refits. Reserve fresh reports for independent validation.
 
 **19 December 2026.** The [distal comparison](../../comparisons/distal-tails/README.md) found that the last exponential slope often compounds underprediction. Changing which neighbours are missing sharply reduced the difference at the same 17 Novarupta beds. Those sites include just one measured bed under 1 cm. Prioritize complete survey logs and geographically distributed thin sections over further slope tuning on these splits. Keep the comparison of planned and retrospectively selected sites open.
+
+[El Reventador](../../data/audits/reventador-2002/RESULTS.md) extends this test. Keeping the same direct core, an exponential reduces the whole estimate by 5.3%. It improves six of 14 outer predictions under withholding, yet every measured bed remains overpredicted. Seek surveys with preserved sampling routes and section timing.
 
 ### Estimate whole deposits and their uncertainty
 

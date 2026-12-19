@@ -11,6 +11,7 @@ These are the original publications, station tables, workbooks and figures used 
 | Changbaishan (B-Tm) | Yang compilation, Costa phase table, Hokkaido sections, Greenland particle series and Sihailongwan chronology. [Source collection](b-tm/README.md) |
 | Campanian Ignimbrite | Original S2 file, phase-resolved table, marine stations and field records. [Source collection](campanian-ignimbrite/README.md) |
 | El Chichón | Carey’s 1982 B-fall thickness file, vent, wind record and cross-checks on other reports. [Source collection](el-chichon-1982/README.md) |
+| El Reventador 2002 | [Appendix A1 transcription, source checks and relief](reventador-2002/README.md) · [Site decisions](../audits/reventador-2002/README.md) |
 | Fuji | Hōei survey, multilayer point files, inversion supplement and unit checks. [Source collection](fuji-1707/README.md) |
 | Fuji, Ōsawa, S-18 and S-22 | GSJ locality registers, crater surveys, measured sections and [numbered plate reviews](fuji-holocene/README.md) with [historical cross-checks](fuji-holocene/history/README.md). |
 | Grímsvötn and Hekla | Field worksheets, grain measurements and printed distributions. [Icelandic preservation studies](grimsvotn-2011/README.md) |
