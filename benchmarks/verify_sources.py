@@ -39,6 +39,7 @@ CHECKS = (
     Check("veidivotn", ("veidivotn-1477",)),
     Check("hunga", ("hunga-2022",)),
     Check("novarupta", ("novarupta-1912",)),
+    Check("reventador", ("reventador-2002",)),
     Check("aniakchak_1931_replay", ("aniakchak-1931-t1",)),
     Check("andes_calbuco --verify", ("calbuco-2015",)),
     Check("andes_calbuco_primary --verify", ("calbuco-2015",)),

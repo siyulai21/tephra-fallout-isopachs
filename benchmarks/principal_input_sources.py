@@ -10,6 +10,7 @@ AUDITS = ROOT / "data/audits"
 SURVEY_LABELS = {
     "hunga-2022": "",
     "novarupta-1912": "",
+    "reventador-2002": "",
     "veidivotn-1477": "",
     "aniakchak-1931-t1": "Nicholson (2003), App. A and Fig. 10",
     "calbuco-2015": "",
