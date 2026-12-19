@@ -9,11 +9,13 @@ from benchmarks import novarupta_triplet as study
 from benchmarks.phase_allocation import Conditional
 
 
-def estimates(model, method, fold, diagnostics, refine):
+def estimates(model, method, fold, diagnostics, refine, student):
     proposal = model.proposal()
-    runs = [model.sequence(proposal, seed) for seed in range(20261219, 20261223)]
+    first = 20261223 if student else 20261219
+    runs = [model.sequence(proposal, seed, student=student) for seed in range(first, first+4)]
     prior = None
-    for step in range(1, (refine or 16) + 1):
+    limit = 64 if student else (refine or 16)
+    for step in range(1, limit + 1):
         values = [next(run) for run in runs]
         if step not in (1, 4, 16, 64, 256):
             continue
@@ -37,7 +39,7 @@ def estimates(model, method, fold, diagnostics, refine):
     return pooled, passed
 
 
-def run(refine=0):
+def run(refine=0, *, student=False):
     sites = study.sites()
     mu, c, k = study.components(sites, .5, 8.)
     cov = np.kron(k, c)
@@ -50,7 +52,7 @@ def run(refine=0):
         for method in ("paired", "layers"):
             obs = study.training(sites, omit, "main", method)
             law = Conditional(mu.ravel(), cov, obs, ids)
-            forecasts, ok = estimates(law, method, fold, diagnostics, refine)
+            forecasts, ok = estimates(law, method, fold, diagnostics, refine, student)
             for key, group, y in study.targets(sites, held):
                 i, layer = divmod(key, 4)
                 pred = forecasts[ids.index(i)]
@@ -69,12 +71,14 @@ def run(refine=0):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Create missing tables")
-    parser.add_argument("--refine-gap", action="store_true", help="Apply REFINEMENT.md to both gap folds")
+    plan = parser.add_mutually_exclusive_group()
+    plan.add_argument("--student", action="store_true", help="Check the heavy-tailed proposal in TAILS.md")
+    plan.add_argument("--refine-gap", action="store_true", help="Apply REFINEMENT.md to both gap folds")
     args = parser.parse_args()
-    rows, diagnostics = run(64 if args.refine_gap else 0)
+    rows, diagnostics = run(64 if args.refine_gap else 0, student=args.student)
     if args.refine_gap and not all(r["passed"] for r in rows):
         rows, diagnostics = run(256)
-    suffix = "-gap" if args.refine_gap else ""
+    suffix = "-student" if args.student else ("-gap" if args.refine_gap else "")
     for name, data in (("allocation", rows), ("integration", diagnostics)):
         filename = name + suffix + ".csv"
         path = study.OUT / filename
@@ -91,6 +95,12 @@ def main():
     failed = {(p["method"], p["fold"]) for p in rows if not p["passed"]}
     n = 2 if args.refine_gap else 66
     print(f"{len(failed)} of {n} integrations unresolved", sorted(failed))
+    if not suffix:
+        if failed != {("paired", "gap"), ("layers", "gap")}:
+            raise ValueError("The original run should reproduce both gap failures")
+        print("Do not score the original run alone. See REFINEMENT.md and TAILS.md.")
+    elif failed:
+        raise ArithmeticError("Unresolved integrations prevent interpretation")
 
 
 if __name__ == "__main__":

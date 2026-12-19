@@ -9,7 +9,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve
 from scipy.optimize import minimize
-from scipy.special import logsumexp, ndtri
+from scipy.special import gammaincinv, logsumexp, ndtri
 from scipy.stats import qmc
 
 
@@ -105,28 +105,48 @@ class Conditional:
         if not all(np.isfinite(r.fun) and np.isfinite(r.jac).all() for r in fits) or grad > 1.e-5:
             raise ArithmeticError("Check convergence at both starts")
         mode = min(fits, key=lambda r: r.fun).x
-        j = a.jacobian(a.logs(mode[None, :])[0])
-        scale = np.linalg.cholesky(np.linalg.inv(j.T @ self.precision @ j))
+        x = a.logs(mode[None, :])[0]
+        j = a.jacobian(x)
+        gn = j.T @ self.precision @ j
+        # Two starts can coincide at a saddle. The exact Hessian also has
+        # a log-sum-exp curvature term from every residual allocation.
+        hessian = gn.copy()
+        score = self.precision @ (x - self.mean)
+        for fields, columns in a.blocks:
+            r = a.ratio[columns]
+            shares = np.exp(x[r] - a.base[r])
+            hessian[columns, columns] -= score[fields].sum() * (np.diag(shares) - np.outer(shares, shares))
+        if np.linalg.eigvalsh(hessian).min() <= 0.:
+            raise ArithmeticError("Require positive curvature at the proposed mode")
+        scale = np.linalg.cholesky(np.linalg.inv(gn))
         return Proposal(mode, scale, grad, max(abs(fits[0].x - fits[1].x)))
 
-    def draw(self, proposal, normal):
+    def draw(self, proposal, normal, divisor=None):
+        """For a multivariate t(8) divide each row by a common sqrt(chi-square / 8)."""
         d = len(proposal.mode)
-        z = proposal.mode + normal[:, :d] @ proposal.scale.T
+        eps = normal[:, :d]
+        if divisor is not None:
+            eps = eps / divisor[:, None]
+        z = proposal.mode + eps @ proposal.scale.T
         offset = self.allocation.logs(z) - self.mean
         # Drop normalization constants common to all draws at this fold.
-        log_weight = .5 * ((normal[:, :d]**2).sum(axis=1) - (offset * (offset @ self.precision)).sum(axis=1))
+        r2 = (eps**2).sum(axis=1)
+        penalty = .5*r2 if divisor is None else .5*(8+d)*np.log1p(r2/8.)
+        log_weight = penalty - .5*(offset * (offset @ self.precision)).sum(axis=1)
         pred = self.target + offset @ self.coef.T + normal[:, d:] @ self.chol.T
         parts = pred.reshape(len(pred), -1, 3)
         return log_weight, np.concatenate((logsumexp(parts, axis=2, keepdims=True), parts), axis=2)
 
-    def sequence(self, proposal, seed, block=8192):
+    def sequence(self, proposal, seed, block=8192, *, student=False):
         """Yield cumulative estimates, ESS fraction and largest normalized weight."""
-        sobol = qmc.Sobol(len(proposal.mode)+len(self.target), scramble=True, seed=seed)
+        dimensions = len(proposal.mode)+len(self.target)
+        sobol = qmc.Sobol(dimensions + int(student), scramble=True, seed=seed)
         count = 0
         top, mass, square, weighted = -np.inf, 0., 0., 0.
         while True:
-            u = sobol.random(block)
-            logw, values = self.draw(proposal, ndtri(np.clip(u, 1e-15, 1.-1e-15)))
+            u = np.clip(sobol.random(block), 1e-15, 1.-1e-15)
+            divisor = np.sqrt(gammaincinv(4., u[:, -1])/4.) if student else None
+            logw, values = self.draw(proposal, ndtri(u[:, :dimensions]), divisor)
             level = max(top, logw.max())
             scale = np.exp(top - level)
             w = np.exp(logw - level)
