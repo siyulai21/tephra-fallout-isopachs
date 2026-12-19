@@ -1,6 +1,6 @@
 # Eruption catalogue
 
-Each case links the accepted observations, available field evidence, all-site wrapped isopachs at three scales, geographic holdouts and four bulk-volume calculations. [Three-scale isopach atlas](../comparisons/wrapped-angular-covariance/three-scale-atlas.pdf) · [Volume and validation table](../comparisons/principal-volumes.csv) · [Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)
+Each case links the accepted observations, available field evidence, all-site wrapped isopachs at three scales, geographic holdouts and four bulk-volume calculations. [Three-scale isopach atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/three-scale-atlas.pdf) · [Posterior files](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest) · [Volume and validation table](../comparisons/principal-volumes.csv) · [Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)
 
 **What fell?** Read the named unit beside each estimate. Whole-Earth integration refers to the map area. A volume for one layer covers only that part of the eruption. Even a combined target can include partial sections. [Which phases are represented?](../comparisons/phase-fields/sources/README.md)
 

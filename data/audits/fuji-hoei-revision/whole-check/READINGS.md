@@ -4,7 +4,7 @@
 
 ## What the readers knew
 
-Six separate assignments used the [reader guide](../../../../docs/research/REVIEW.md) at `92bf90055cc7bf8e9840216f2339a9018cb17469` and the specified evidence only. Each reader saved the design and answer before comparison. They had instructions, selectors, input hashes and no inherited proposed results, except that the assignment on matching included the first design and its prior exposure. The director had seen the earlier results. The requests and findings below preserve the scientific content in condensed form. The digests identify the original working notes in temporary storage. Recovery relies on the cited evidence.
+Six separate assignments used the [reader guide](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/REVIEW.md) at `92bf90055cc7bf8e9840216f2339a9018cb17469` and the specified evidence only. Each reader saved the design and answer before comparison. They had instructions, selectors, input hashes and no inherited proposed results, except that the assignment on matching included the first design and its prior exposure. The director had seen the earlier results. The requests and findings below preserve the scientific content in condensed form. The digests identify the original working notes in temporary storage. Recovery relies on the cited evidence.
 
 ### Readings before comparison
 

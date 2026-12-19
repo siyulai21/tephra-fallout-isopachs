@@ -12,7 +12,7 @@
 | [Localities](../../../../data/audits/Pinatubo-1991/reaudit/localities.csv) | `3c4e2992297c6fa95f029e18f1b127313bea26f8f1e1067791548927e59bcab0` |
 | [Reported](../../../../data/inputs/pinatubo-1991-layer-c-field-review-reported.csv) | `2f895e0a143a0097a651cd25458059eff7c1b4e939ac70193b2b64a53ef4e8e8` |
 | [Fitting](../../../../data/inputs/pinatubo-1991-layer-c-field-review-fitting.csv) | `f2726bad82f67bfc76cb74c83e6fa2499b36d9a25cfcc04e7cb9626a1d292aed` |
-| [Posterior](../../../../eruptions/pinatubo-1991-layer-c/results/wrapped-angular-covariance/posterior.npz) | `2a361ff85d91ed1cff9d71a8a8ce16249914347a1a75902741b08018c84de022` |
+| [Posterior](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/pinatubo-1991-layer-c-posterior.npz) | `2a361ff85d91ed1cff9d71a8a8ce16249914347a1a75902741b08018c84de022` |
 | [Report](../../../../eruptions/pinatubo-1991-layer-c/results/wrapped-angular-covariance/report.json) | `19b5708a6b56cb5009e14ddc8db18c688673f38d0bb004fc3ecc752b7833a27f` |
 
 ## Geographic comparison

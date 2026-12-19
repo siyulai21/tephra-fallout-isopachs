@@ -21,7 +21,7 @@ To regenerate separately, use an empty existing directory with `--write --output
 
 ## Design and critique
 
-18 December 2026 UTC. The [reader guide](../../../../docs/research/REVIEW.md) at `c91544d281076a596eb21e624b75cf55b92fc2ff` has SHA-256 `632f559bdd1ef2742766bd417ffda3ee5fd9bdcdb225969c4129370bea712a0c`. Separate readers used one thread each and private directories, with no external searches, wider intake or comparison until saving their answers. All knew their assignments. The first three had no proposed answer. The director knew the field paper, earlier survey and published reconstruction. The last two reviews were informed. Protected first notes can be checked only if the same authorized storage persists.
+18 December 2026 UTC. The [reader guide](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/REVIEW.md) at `c91544d281076a596eb21e624b75cf55b92fc2ff` has SHA-256 `632f559bdd1ef2742766bd417ffda3ee5fd9bdcdb225969c4129370bea712a0c`. Separate readers used one thread each and private directories, with no external searches, wider intake or comparison until saving their answers. All knew their assignments. The first three had no proposed answer. The director knew the field paper, earlier survey and published reconstruction. The last two reviews were informed. Protected first notes can be checked only if the same authorized storage persists.
 
 | Question and allowed evidence | Limit | First answer SHA-256 |
 |---|---|---|

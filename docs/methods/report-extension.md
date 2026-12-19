@@ -2,7 +2,7 @@
 
 In the [eight-site exercise](report-refitting.md) all distributions on seven sites or fewer are known exactly. Is that enough to tell a forecaster which side of a threshold is more likely at site 8, after seeing the other seven? **Even positive association leaves some predictions ambiguous.** In this example conditional independence given a common reporting probability fixes these predictions. Some survey error probabilities still vary.
 
-[Exact bounds and certificates](../../benchmarks/report_extension.py) · [Checks](../../tests/test_report_refitting.py) · [Short-session guide](../research/SHORT.md)
+[Exact bounds and certificates](../../benchmarks/report_extension.py) · [Checks](../../tests/test_report_refitting.py) · [Portable checks](../../scripts/README.md#research-packets)
 
 All numbers are for invented binary reports. The mathematics concerns population laws. The integer $m$ below measures the strength of a symmetry assumption. It has no interpretation as a target sample size or a count of independent validation stations. Location, preservation and survey practice can make exchangeability implausible for fallout observations.
 

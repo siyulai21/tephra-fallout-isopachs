@@ -55,7 +55,12 @@ def check_digest(path, expected):
 
 
 def prepare(check_engine=True):
-    check_digest(lm.DEST / "PROTOCOL.md", PROTOCOL)
+    # The release moved one hyperlink. Recover the exact signed protocol bytes.
+    document = (lm.DEST / "PROTOCOL.md").read_bytes()
+    link = b"https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/tajogaite-2021-posterior.npz"
+    original = b"../../../../eruptions/tajogaite-2021/results/wrapped-angular-covariance/posterior.npz"
+    if document.count(link) != 1 or lm.digest(document.replace(link, original)) != PROTOCOL:
+        raise ValueError("Digest changed for PROTOCOL.md")
     check_digest(lm.DEST / "design.json", DESIGN)
     design = json.loads((lm.DEST / "design.json").read_bytes())
     tables = lm.scenario_tables()

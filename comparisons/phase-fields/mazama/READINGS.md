@@ -2,7 +2,7 @@
 
 17 December 2026 UTC · [Study](README.md) · [Contacts and sources](CONTACTS.md) · [Calculations](PLAN.md)
 
-The director had seen the prior audit. Each specialist had a separate context, neutral question and one private scratch directory. No general intake, network searches, publication or comparison with others before returning a saved answer. Each checked the designated inputs and recorded exposure. All used the [reader guide](../../../docs/research/REVIEW.md) from the starting edition `febf6efc49972f56b71230302cf3ca97a7669d7f` or its unchanged text in a study commit. One thread each. Stop on input mismatch, answer or budget. The numbers in parentheses below are time and scratch ceilings. The following condensation, source locators and tests preserve the checks without circulating the private copies. The notes themselves may expire.
+The director had seen the prior audit. Each specialist had a separate context, neutral question and one private scratch directory. No general intake, network searches, publication or comparison with others before returning a saved answer. Each checked the designated inputs and recorded exposure. All used the [reader guide](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/REVIEW.md) from the starting edition `febf6efc49972f56b71230302cf3ca97a7669d7f` or its unchanged text in a study commit. One thread each. Stop on input mismatch, answer or budget. The numbers in parentheses below are time and scratch ceilings. The following condensation, source locators and tests preserve the checks without circulating the private copies. The notes themselves may expire.
 
 ## First readings
 

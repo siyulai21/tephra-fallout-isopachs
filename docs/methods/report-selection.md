@@ -2,7 +2,7 @@
 
 **A model can make seven particular discrepancies more likely and seven or more discrepancies anywhere less likely.** This remains possible when every six-site distribution is identical in two models, including the continuous measurements, with positive dependence between reports. Agreement on all seven-site distributions forces the two differences to have the same sign for the fixed targets below.
 
-[What the sites share](joint-reports.md) · [Exact calculation](../../benchmarks/report_selection.py) · [Enumeration tests](../../tests/test_report_selection.py) · [Short sessions](../research/SHORT.md)
+[What the sites share](joint-reports.md) · [Exact calculation](../../benchmarks/report_selection.py) · [Enumeration tests](../../tests/test_report_selection.py) · [Portable checks](../../scripts/README.md#research-packets)
 
 ## State what was eligible first
 

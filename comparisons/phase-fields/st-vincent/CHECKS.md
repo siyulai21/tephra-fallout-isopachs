@@ -39,7 +39,7 @@ The largest absolute change in a joint log-sum forecast was 0.0871 at site 36 wi
 
 ## Independent calculations
 
-Each reader received the [reading guide](../../../docs/research/REVIEW.md) (SHA-256 `632f559bdd1ef2742766bd417ffda3ee5fd9bdcdb225969c4129370bea712a0c`), the stated evidence alone and a separate private return location. All used fresh contexts and one CPU each. No general intake, prior answers or cross-reader comparison. The design and exposure were recorded before the calculation. The interpretations below preserve the first findings and the director's reconciliation on 18 December. The digests identify the saved scratch notes while retained. The notes themselves are outside Git. The source teams overlap and all reviewers share evidence.
+Each reader received the [reading guide](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/REVIEW.md) (SHA-256 `632f559bdd1ef2742766bd417ffda3ee5fd9bdcdb225969c4129370bea712a0c`), the stated evidence alone and a separate private return location. All used fresh contexts and one CPU each. No general intake, prior answers or cross-reader comparison. The design and exposure were recorded before the calculation. The interpretations below preserve the first findings and the director's reconciliation on 18 December. The digests identify the saved scratch notes while retained. The notes themselves are outside Git. The source teams overlap and all reviewers share evidence.
 
 | First question and stop | Allowed inputs | First return, SHA-256 of note |
 |---|---|---|

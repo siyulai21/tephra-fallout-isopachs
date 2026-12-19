@@ -9,7 +9,8 @@ We aim to map primary airfall from every phase of each eruption. The [Millennium
 | To explore | Start here |
 |---|---|
 | Compare eruptions or open a case | [Eruption catalogue](eruptions/README.md) |
-| Browse the mapped footprint and two closer views of each deposit | [Isopach atlas (PDF)](comparisons/wrapped-angular-covariance/three-scale-atlas.pdf) |
+| Browse the mapped footprint and two closer views of each deposit | [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/three-scale-atlas.pdf) |
+| Restore the fitted posterior files | [Published files and checksums](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest) · [Restore locally](#restore-the-published-files) |
 | Download site thicknesses and see which readings entered the fit | [Accepted datasets](data/inputs/README.md) |
 | Compare volumes, geographic prediction and field sensitivities | [Cross-eruption results](comparisons/README.md) |
 | Find thin beds and see which estimates depend most on extrapolation | [Survey extent and unsampled fallout](comparisons/survey-extent.md) |
@@ -20,3 +21,9 @@ We aim to map primary airfall from every phase of each eruption. The [Millennium
 The wrapped angular covariance model fits a single thickness field to proximal and distal observations. Its principal volume integrates the median thickness over Earth. Three additional calculations extrapolate thinning with the square root of enclosed area using multi-segment exponential, power-law and Weibull fits. Each case shows the four volumes alongside the observation coverage and geological limitations. [Model](docs/methods/wrapped-angular-covariance.md) · [Reading the maps and volumes](docs/OUTPUTS.md)
 
 **Reading the estimates.** The widest view shows the mapped footprint. Check the [named fallout units](comparisons/phase-fields/sources/README.md) to see which phases contribute to each volume. The geometric survey coverage, held-out field scores and numerical checks address different uncertainties. [Enco’s draw interval](eruptions/mocho-enco/README.md#volumes-and-geographic-prediction) fails a stability check and its upper tail includes physically impossible volumes.
+
+## Restore the published files
+
+Run `python scripts/release_artifacts.py` from the repository root before using a published posterior or rebuilding the atlas. It checks [SHA-256 digests](scripts/release-artifacts.sha256), restores missing files from local Git history when possible and otherwise downloads from [artifacts-latest](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest). If GitHub reports a missing asset, it tries the same bytes at the pinned historical revision. Use `--offline` to forbid downloads. The 36 posterior files and atlas occupy about 467 MB. A different local fit is never overwritten. The source verification suite also restores required files.
+
+The [benchmark and comparison archive](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-archive) preserves both trees at `f9da69d0`. Download the tarball and SHA256SUMS together, verify with `sha256sum -c SHA256SUMS` and extract in a separate empty directory. The active verification modules and linked scientific comparisons remain available here.

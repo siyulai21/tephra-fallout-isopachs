@@ -104,7 +104,7 @@ For example, on two unit pixels below 1 on both maps, with inclusive contours, c
 
 ## Reproduce or challenge the result
 
-From a trusted checkout or the [portable methods selection](../research/SHORT.md) run
+From a trusted checkout or the [portable methods selection](../../scripts/README.md#research-packets) run
 
 ~~~sh
 python -IS benchmarks/paired_isopachs.py

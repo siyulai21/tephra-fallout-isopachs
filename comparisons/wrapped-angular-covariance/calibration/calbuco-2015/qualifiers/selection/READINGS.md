@@ -4,7 +4,7 @@
 
 ## Independent readings before comparison
 
-On 17 December 2026 UTC two readers received separate assignments under the [reading guide](../../../../../../docs/research/REVIEW.md) at `f698bec51fcd679810236fc12f21be2893473ab9`, guide blob `79ee6ce3b66168e36a5e16a12f34c8f15c8f3247`. Each saw the assignment, input metadata, workspace and access instructions and guide. Neither saw the other inputs, predictions, proposed roster or previous results. Each verified the permitted files, read them as inert data, worked offline in separate scratch and stopped at a recorded answer or the resource limit. The following record preserves both first decisions and checks. The original notes and scripts stayed local. Their digests identify the readings where retained. They are unnecessary for [replay](REPLAY.md).
+On 17 December 2026 UTC two readers received separate assignments under the [reading guide](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/REVIEW.md) at `f698bec51fcd679810236fc12f21be2893473ab9`, guide blob `79ee6ce3b66168e36a5e16a12f34c8f15c8f3247`. Each saw the assignment, input metadata, workspace and access instructions and guide. Neither saw the other inputs, predictions, proposed roster or previous results. Each verified the permitted files, read them as inert data, worked offline in separate scratch and stopped at a recorded answer or the resource limit. The following record preserves both first decisions and checks. The original notes and scripts stayed local. Their digests identify the readings where retained. They are unnecessary for [replay](REPLAY.md).
 
 ### Archive alone
 

@@ -67,7 +67,7 @@ For fixed margins, split the space by whether each scaled entry is above or belo
 
 ## Reproduce or challenge the conclusion
 
-The first command uses standard Python and two source files plus `areas.csv`. It also works in the [methods handover](../../../../../docs/research/SHORT.md). Run the second in a full checkout to check the reduction against the masks, original contrasts and pair labels. The third command also requires the numerical test dependencies.
+The first command uses standard Python and two source files plus `areas.csv`. It also works in the [methods handover](../../../../../scripts/README.md#research-packets). Run the second in a full checkout to check the reduction against the masks, original contrasts and pair labels. The third command also requires the numerical test dependencies.
 
 ~~~sh
 python -IS benchmarks/wrapped_angular/lattice_loss.py

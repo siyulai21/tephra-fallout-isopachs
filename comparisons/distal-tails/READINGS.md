@@ -1,6 +1,6 @@
 # What was checked separately?
 
-Four bounded readings for the [distal comparison](PLAN.md) started from `24e9d95317c3ce30685e9559d4566783a4ee9435`. Each reader received the [review guide](../../docs/research/REVIEW.md), a question and specified evidence in a fresh context, recorded a design and saved a first answer before comparison. The director knew the earlier results. All readers shared sources or model assumptions with the study. These checks establish arithmetic or interpretation, leaving independent field validation open.
+Four bounded readings for the [distal comparison](PLAN.md) started from `24e9d95317c3ce30685e9559d4566783a4ee9435`. Each reader received the [review guide](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/REVIEW.md), a question and specified evidence in a fresh context, recorded a design and saved a first answer before comparison. The director knew the earlier results. All readers shared sources or model assumptions with the study. These checks establish arithmetic or interpretation, leaving independent field validation open.
 
 ## Membership and observation type
 

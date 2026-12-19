@@ -48,7 +48,7 @@ For the field comparison [replay the ranks and constraints](../../../comparisons
 
 From the repository root run `python -S -m benchmarks.wrapped_angular.calibration_footprint_summary --output comparisons/wrapped-angular-covariance/calibration/historical --verify`. To replay all 288 mixture problems, use the [frozen environment and verification command](../../../comparisons/wrapped-angular-covariance/calibration/identifiability/mixtures/README.md#reproduce). The stored examples and bounds can be checked without repeating the search or fitting a field.
 
-For the contour ranking run `python -IS benchmarks/contour_error.py` and `python -IS benchmarks/contour_check.py`. These work in the [portable methods selection](../SHORT.md). Expect a perfect three-level fit with a 21.20% excess and a competitor with 3.11%.
+For the contour ranking run `python -IS benchmarks/contour_error.py` and `python -IS benchmarks/contour_check.py`. These work in the [portable methods selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/SHORT.md). Expect a perfect three-level fit with a 21.20% excess and a competitor with 3.11%.
 
 For the paired bounds run `python -IS benchmarks/paired_isopachs.py` and `python -IS benchmarks/paired_check.py --quick`. Check the two ranges `(0, 1/3]` and `(1/6, 1/2)` and the 3,100 independent calls.
 

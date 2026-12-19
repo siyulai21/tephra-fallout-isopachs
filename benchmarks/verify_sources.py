@@ -1,4 +1,4 @@
-"""Run the same non-writing field checks in a checkout and in CI."""
+"""Restore missing release artifacts and replay field checks in a checkout or CI."""
 
 import argparse
 from dataclasses import dataclass
@@ -17,6 +17,7 @@ class Check:
 
     command: str
     cases: tuple[str, ...]
+    needs_posterior: bool = False
 
     def argv(self):
         return (sys.executable, "-m", "benchmarks." + self.command.split()[0], *self.command.split()[1:])
@@ -81,7 +82,7 @@ SENSITIVITY = (
     Check("tambora_land", ("tambora",)),
     Check("tambora_trenches", ("tambora",)),
     Check("wrapped_angular.tambora_effects", ("tambora",)),
-    Check("tajogaite_profiles --verify", ("tajogaite-2021",)),
+    Check("tajogaite_profiles --verify", ("tajogaite-2021",), needs_posterior=True),
     Check("tajogaite_sensitivity --verify", ("tajogaite-2021",)),
     Check("helens_wood --verify --fit", ("mount-st-helens-1980",)),
     Check("wrapped_angular.toya_caulle_sensitivity --verify", TOYA_CAULLE),
@@ -90,7 +91,8 @@ SENSITIVITY = (
     Check("wrapped_angular.minoan_occurrences verify", ("minoan",)),
     Check("wrapped_angular.campanian_occurrences verify", ("campanian-ignimbrite",)),
     Check("wrapped_angular.aso_occurrences verify", ("aso-4",)),
-    *(Check(f"wrapped_angular.core_reinspection {s} --verify", (s,)) for s in ("toya", "aso-4")),
+    *(Check(f"wrapped_angular.core_reinspection {s} --verify", (s,), needs_posterior=True)
+      for s in ("toya", "aso-4")),
 )
 # Explicit exception for the supplied study with no registered audit.
 PENDING = frozenset({"tambora"})
@@ -135,6 +137,10 @@ def main():
         p.error("Run without Python optimization. Replay requires assertions.")
     records = datasets()
     checks = list(plan(records, args.case))
+    if not args.list and any(check.needs_posterior for check in checks):
+        from scripts.release_artifacts import ensure_artifacts
+
+        ensure_artifacts()
     pending = PENDING.intersection(args.case) if args.case else PENDING
     for slug in sorted(pending):
         print(f"{slug}: accepted source audit pending. Check the provisional crosswalk and sensitivity separately.", flush=True)

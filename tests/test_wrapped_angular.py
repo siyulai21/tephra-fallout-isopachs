@@ -203,7 +203,7 @@ def test_independent_volume_normalization_and_joint_fields():
     np.testing.assert_allclose(joint["quantiles_km3"], 7 * one_cm, rtol=5.0e-6)
 
 
-def test_resume_requires_complete_matching_receipts(tmp_path):
+def test_resume_requires_complete_matching_receipts(tmp_path, published_artifacts):
     import json
     from src.empirical_isopach.models.wrapped_angular.report import (
         verified_release,
@@ -224,7 +224,7 @@ def test_resume_requires_complete_matching_receipts(tmp_path):
     assert not verified_release(tmp_path, identity)
 
 
-def test_redrawing_three_scales_keeps_the_complete_release_replayable(tmp_path):
+def test_redrawing_three_scales_keeps_the_complete_release_replayable(tmp_path, published_artifacts):
     from pathlib import Path
     from shutil import copytree
     from src.empirical_isopach.core.audit import audited_data

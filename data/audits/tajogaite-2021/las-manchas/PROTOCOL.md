@@ -31,7 +31,7 @@ Use the published reference engine at `8d94fc059fb97d7c1b5330801848731edc29dcab`
 
 | Published artifact | SHA-256 |
 |---|---|
-| [Posterior](../../../../eruptions/tajogaite-2021/results/wrapped-angular-covariance/posterior.npz) | `b8ae24bef100febcc9de6e018999ac505168af2768ab2f1a2a588cf417c81f73` |
+| [Posterior](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/tajogaite-2021-posterior.npz) | `b8ae24bef100febcc9de6e018999ac505168af2768ab2f1a2a588cf417c81f73` |
 | [Integral](../../../../eruptions/tajogaite-2021/results/wrapped-angular-covariance/earth-integrals.json) | `ed32a722786d23c0093154c07a67613d3fbecf29544abc882530bd251a18fee8` |
 | [Receipt](../../../../eruptions/tajogaite-2021/results/wrapped-angular-covariance/report.json) | `b1412ad8d5ea61b4e046e5375051fe8c0662e433476397e35c15c87ed5e43e7e` |
 

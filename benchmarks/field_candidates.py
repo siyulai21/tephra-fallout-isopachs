@@ -15,7 +15,6 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-ROSTER = ROOT / "docs/research/field-candidates.json"
 FIELDS = ("file", "reported_file", "audit", "archive_evidence")
 
 
@@ -40,7 +39,7 @@ def evidence_fields(entry):
     return FIELDS
 
 
-def roster(path=ROSTER):
+def roster(path):
     doc = json.loads(path.read_bytes())
     require(doc["schema"] == 1, "Unknown roster format")
     out = {}
@@ -259,6 +258,7 @@ def inspect(entry, roots):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--roster", required=True, type=Path, help="Trusted JSON inventory for the edition being checked")
     ap.add_argument("--case", help="Limit to one named case")
     action = ap.add_mutually_exclusive_group()
     action.add_argument("--stage", type=Path, help="Write one case to a new scratch directory")
@@ -278,7 +278,7 @@ def main():
     )
     args = ap.parse_args()
     try:
-        all_cases = roster()
+        all_cases = roster(args.roster)
         if (args.stage or args.preflight) and not args.case:
             ap.error("Use --case with --stage or --preflight")
         if args.require_all and not args.results:

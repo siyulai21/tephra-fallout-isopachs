@@ -39,7 +39,7 @@ def repo(tmp_path, monkeypatch):
         ).strip()
 
     git("init", "-q", "--object-format=sha1", "--template=")
-    for name in packet.selection((packet.ROOT / packet.LIST).read_bytes()):
+    for name in packet.selection((packet.ROOT / packet.AGENDA).read_text(), methods=True):
         (base / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(packet.ROOT / name, base / name)
     (base / "docs/research/never-added-to-list.md").write_text("not in selection")
@@ -56,14 +56,14 @@ def test_literal_snapshot_is_reproducible_and_checkable_without_git(repo, tmp_pa
     rev = record()
     (root / "AGENTS.md").write_text("uncommitted draft")
     (root / "private.txt").write_text("untracked")
-    (root / packet.LIST).write_text("private.txt")
+    (root / packet.AGENDA).write_text("[Draft](work/private.md)")
     expected = packet.build(root, rev)
     assert packet.build(root, rev) == expected
     with zipfile.ZipFile(io.BytesIO(expected)) as z:
         assert z.read("REVISION").decode().strip() == rev
         manifest = json.loads(z.read("MANIFEST.json"))
         assert manifest["commit"] == rev
-        paths = packet.selection(z.read(packet.LIST))
+        paths = packet.selection(z.read(packet.AGENDA).decode())
         assert set(paths) == {e["path"] for e in manifest["files"]}
         assert set(paths) | {"START-HERE.txt", "REVISION", "MANIFEST.json"} == set(z.namelist())
         assert "docs/research/never-added-to-list.md" not in paths
@@ -114,21 +114,19 @@ def test_require_regular_committed_content(repo):
 
 def test_agenda_alone_replays_without_case_files_or_private_notes(repo, tmp_path):
     root, record = repo
-    # A tree with only guidance is sufficient even when the example
-    # manifest refers to study objects that this session cannot read.
-    for path in packet.selection((root / packet.LIST).read_bytes()):
+    # No method examples are necessary to recover the agenda.
+    for path in packet.selection((root / packet.AGENDA).read_text(), methods=True):
         if path.startswith(("data/", "eruptions/", "benchmarks/", "comparisons/")):
             (root / path).rename(tmp_path / path.replace("/", "--"))
     (root / "results/research").mkdir(parents=True)
     (root / "results/research/README.md").write_text("private sentinel")
     revision = record()
     with pytest.raises(ValueError, match="Files missing"):
-        packet.build(root, revision)
-    data = packet.build(root, revision, agenda_only=True)
+        packet.build(root, revision, methods=True)
+    data = packet.build(root, revision)
     assert data == packet.build(root, revision, agenda_only=True) and b"private sentinel" not in data
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         assert b"Agenda only" in z.read("START-HERE.txt")
-        assert "docs/research/field-candidates.json" not in z.namelist()
         assert not any(
             p.startswith(("results/", "data/", "eruptions/", "benchmarks/", "comparisons/"))
             for p in z.namelist()
@@ -143,26 +141,22 @@ def test_agenda_alone_replays_without_case_files_or_private_notes(repo, tmp_path
         }
         folder = tmp_path / "isolated"
         z.extractall(folder)
-    r = subprocess.run(
-        [sys.executable, "-IS", "scripts/research_brief.py", "--partial", "--plans"],
-        cwd=folder,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    assert "Partial checkout" in r.stdout and "design absent here" in r.stdout
+    assert packet.check_directory(folder, data) == len(manifest["files"]) + 3
     assert not (folder / ".git").exists() and not (folder / "results").exists()
 
 
-def test_agenda_and_manifest_disagreement_fails_closed(repo):
+def test_agenda_links_select_only_regular_topic_files(repo):
     root, record = repo
     page = root / packet.AGENDA
     page.write_text(page.read_text() + "[Unexpected](work/unfiled.md)\n")
-    with pytest.raises(ValueError, match="Reconcile"):
-        packet.build(root, record(), agenda_only=True)
-    page.write_text(page.read_text() + "[Duplicate](work/unfiled.md)\n")
-    with pytest.raises(ValueError, match="agenda link"):
-        packet.build(root, record(), agenda_only=True)
+    with pytest.raises(ValueError, match="Files missing"):
+        packet.build(root, record())
+    (root / "docs/research/work/unfiled.md").write_text("new handover")
+    page.write_text(page.read_text() + "[A second link](work/unfiled.md#details)\n")
+    body = packet.build(root, record())
+    assert "docs/research/work/unfiled.md" in packet.packet_index(body)[2]
+    with pytest.raises(ValueError, match="agenda links"):
+        packet.selection("No topics")
 
 
 @pytest.mark.parametrize(
@@ -186,20 +180,19 @@ def test_agenda_and_manifest_disagreement_fails_closed(repo):
     ],
 )
 def test_disallow_expansion_and_surprise_content(unsafe):
-    # A full release list can make every bad path fail the length test first.
-    data = "\n".join(sorted(packet.REQUIRED)) + "\n"
-    message = "Duplicate selection" if unsafe == "AGENTS.md" else "Unexpected handover path"
-    with pytest.raises(ValueError, match=message):
-        packet.selection((data + unsafe + "\n").encode())
+    links = "[Volume](work/volume.md)\n"
+    # General links can never expand the packet. Invalid topic paths fail closed.
+    assert packet.selection(links + f"[Outside]({unsafe})") == packet.selection(links)
+    with pytest.raises(ValueError, match="Unexpected topic path"):
+        packet.selection(links + f"[Bad](work/{unsafe})")
 
 
-def test_selection_path_budget_is_independent_of_the_field_list():
-    names = sorted(packet.REQUIRED)
-    names.extend(f"docs/research/note-{i}.md" for i in range(packet.MAX_PATHS - len(names)))
-    body = ("\n".join(names) + "\n").encode()
-    assert packet.selection(body) == names
+def test_selection_path_budget_includes_the_optional_methods():
+    count = packet.MAX_PATHS - len(packet.REQUIRED) - len(packet.METHODS)
+    body = "".join(f"[Topic](work/note-{i}.md)\n" for i in range(count))
+    assert len(packet.selection(body, methods=True)) == packet.MAX_PATHS
     with pytest.raises(ValueError, match="selection length"):
-        packet.selection(body + b"docs/research/extra.md\n")
+        packet.selection(body + "[Extra](work/extra.md)\n", methods=True)
     assert packet.MAX_MEMBER == 512 * 1024 and packet.MAX_PACKET == 2 * 1024**2
 
 
@@ -253,13 +246,12 @@ def test_methods_only_checks_invented_inputs(repo, tmp_path):
         assert key in report
         if script == "report_refitting":
             assert "regional slopes at loss 11 or higher for costs 2, 3, 4 -4 0 4" in report
-    # Removing a required example from the list fails without blocking a plain agenda.
-    names = (root / packet.LIST).read_text()
-    (root / packet.LIST).write_text(names.replace("benchmarks/report_moments.py\n", ""))
+    # Removing a required example fails without blocking a plain agenda.
+    (root / "benchmarks/report_moments.py").rename(root / "moved.py")
     revision = record()
-    with pytest.raises(ValueError, match="Reconcile"):
+    with pytest.raises(ValueError, match="Files missing"):
         packet.build(root, revision, methods=True)
-    packet.build(root, revision, agenda_only=True)
+    packet.build(root, revision)
 
 
 @pytest.mark.parametrize("scope", [{}, {"agenda_only": True}, {"methods": True}])
@@ -290,29 +282,10 @@ def test_recheck_a_returned_copy_against_known_archive(repo, tmp_path, scope):
     assert f"{count} selected files and receipts match" in result
     assert "Extra files" in result
     guide = (copy / "START-HERE.txt").read_text()
-    assert "research_brief.py --available" in guide
-    assert "research_designs.py --topic NAME --verify FOLDER" in guide
-    assert (copy / "scripts/research_designs.py").is_file()
-    assert not (copy / "scripts/research_history.py").exists()
-    scanner = subprocess.run(
-        [sys.executable, "-IS", "scripts/research_designs.py", "--verify", str(tmp_path / "absent")],
-        cwd=copy,
-        text=True,
-        capture_output=True,
-    )
-    assert scanner.returncode == 2 and "regular folder" in scanner.stderr
-    choices = subprocess.check_output(
-        [sys.executable, "-IS", "scripts/research_brief.py", "--available"], cwd=copy, text=True
-    )
-    assert "three-site calculation" in choices
-    assert ("Historical /" in choices) == (not scope)
-    assert ("Synthetic /" in choices) == (not scope.get("agenda_only"))
-    assert ("field roster" in choices) == (not scope)
-    # Strict reads keep failing on incomplete data even after identifying examples.
-    strict = subprocess.run(
-        [sys.executable, "-IS", "scripts/research_brief.py"], cwd=copy, capture_output=True, text=True
-    )
-    assert strict.returncode and "--partial or --available" in strict.stderr
+    assert packet.AGENDA in guide and (copy / packet.AGENDA).is_file()
+    assert ("with synthetic methods" in guide) == bool(scope.get("methods"))
+    assert "authorized local handover" in guide and (copy / packet.HANDOVER).is_file()
+    assert "AGENTS.md" in guide and (copy / "AGENTS.md").is_file()
     (copy / "docs/research/SESSION.md").rename(copy / "saved.md")
     with pytest.raises(ValueError, match="SESSION"):
         packet.check_directory(copy, body)
@@ -368,129 +341,24 @@ def test_no_indirection_when_rechecking_packet(repo, tmp_path):
     assert not (target / "other").exists()
 
 
-def test_separate_review_entry_precedes_director_activity(repo, tmp_path):
-    root, record = repo
-    revision = record()
-    for name, options in [
-        ("agenda", dict(agenda_only=True)),
-        ("methods", dict(methods=True)),
-        ("expanded", {}),
-    ]:
-        body = packet.build(root, revision, **options)
-        changed = io.BytesIO()
-        dst = tmp_path / name
-        with zipfile.ZipFile(io.BytesIO(body)) as full, zipfile.ZipFile(changed, "w") as short:
-            text = full.read("START-HERE.txt").decode("ascii")
-            assert text.index(packet.REVIEW) < text.index("Read AGENTS.md") < text.index("Open first readings")
-            assert text.index("--check-register") < text.index("--verify")
-            if "python -IS" in text:
-                assert text.index("Open first readings") < text.index("python -IS")
-            session = full.read("docs/research/SESSION.md")
-            assert session.index(b"Open first readings") < session.index(b"research_brief.py")
-            assert b"SESSION.md#open-first-readings" in full.read("AGENTS.md")
-            assert b"results/research/READINGS.md" in session
-            assert "results/research/READINGS.md" not in full.namelist()
-            assert full.read(packet.CHECKPOINTS) == (root / packet.CHECKPOINTS).read_bytes()
-            assert full.read(packet.CHARTER) == (root / packet.CHARTER).read_bytes()
-            assert full.read(packet.RESEARCH_PLAN) == (root / packet.RESEARCH_PLAN).read_bytes()
-            review = full.read(packet.REVIEW)
-            assert review == (root / packet.REVIEW).read_bytes()
-            assert b"before comparison" in review and b"research_brief.py" not in review
-            full.extractall(dst)
-            for entry in full.infolist():
-                if entry.filename != packet.REVIEW:
-                    short.writestr(entry, full.read(entry))
-        with pytest.raises(ValueError, match="listed review instructions"):
-            packet.check_directory(dst, changed.getvalue())
-        (dst / packet.REVIEW).write_text("unreviewed replacement")
-        with pytest.raises(ValueError, match="REVIEW"):
-            packet.check_directory(dst, body)
-
-
-def test_explicit_local_check_survives_offline_and_excludes_private_material(repo):
+@pytest.mark.parametrize("methods", [False, True])
+def test_review_warning_precedes_director_activity_and_excludes_private_material(repo, methods):
     root, record = repo
     separate = root / "results/research"
     separate.mkdir(parents=True)
-    (separate / "README.md").write_text("unpublished handover sentinel")
-    current = record()
-    prior = root / packet.LIST
-    newer = {packet.HANDOVER, packet.CHARTER, packet.RESEARCH_PLAN}
-    prior.write_text("".join(line for line in prior.read_text().splitlines(keepends=True)
-                             if line.strip() not in newer))
-    old = record()
-    for options in (dict(agenda_only=True), dict(methods=True), {}):
-        for revision in (current, old):
-            data = packet.build(root, revision, **options)
-            assert b"unpublished handover sentinel" not in data
-            assert packet.packet_index(data)[0] == revision
-            with zipfile.ZipFile(io.BytesIO(data)) as z:
-                for path in newer:
-                    assert (path in z.namelist()) is (revision == current)
-                assert (b"authorized local handover" in z.read("START-HERE.txt")) is (revision == current)
-                if revision == current:
-                    assert z.read(packet.HANDOVER) == (root / packet.HANDOVER).read_bytes()
-
-
-def test_distinguish_a_missing_survey_from_an_earlier_edition(repo):
-    root, record = repo
-    source = root / packet.LIST
-    # Even losing every entry specific to the effort study should be visible.
-    names = source.read_text().splitlines(keepends=True)
-    prior = [
-        n for n in names if "/diffuse/reporting/effort/" not in n and not n.endswith("/volume_effort.py\n")
-    ]
-    assert len(names) - len(prior) == 7
-    source.write_text("".join(prior))
+    (separate / "READINGS.md").write_text("unpublished handover sentinel")
     revision = record()
-    with pytest.raises(ValueError, match="Reconcile"):
-        packet.build(root, revision, methods=True)
-    with pytest.raises(ValueError, match="Incomplete portable survey"):
-        packet.build(root, revision)
-    packet.build(root, revision, agenda_only=True)
-    # Simulate an edition whose reader did not yet offer the new study.
-    reader = root / packet.BRIEF
-    source.write_text("".join(n for n in prior if n.strip() not in packet.PAIRS))
-    reader.write_text(
-        reader.read_text()
-        .replace("volume_effort.py", "older_example.py")
-        .replace("paired_visits.py", "older_example.py")
-    )
-    old = record()
-    for methods in (True, False):
-        body = packet.build(root, old, methods=methods)
-        assert packet.packet_index(body)[0] == old
-        with zipfile.ZipFile(io.BytesIO(body)) as z:
-            assert ("benchmarks/wrapped_angular/volume_detection.py" in z.namelist()) == (not methods)
-            assert b"volume_effort.py" not in z.read("START-HERE.txt")
-
-
-def test_distinguish_a_missing_paired_search_from_an_earlier_edition(repo):
-    root, record = repo
-    source = root / packet.LIST
-    names = set(source.read_text().splitlines())
-    assert packet.PAIRS <= names
-    for omitted in (packet.PAIRS, {"benchmarks/paired_certificate.py"}):
-        source.write_text("".join(p + "\n" for p in sorted(names - omitted)))
-        revision = record()
-        with pytest.raises(ValueError, match="Reconcile"):
-            packet.build(root, revision, methods=True)
-        with pytest.raises(ValueError, match="Incomplete portable paired visits"):
-            packet.build(root, revision)
-        packet.build(root, revision, agenda_only=True)
-    reader = root / packet.BRIEF
-    reader.write_text(reader.read_text().replace("paired_visits.py", "older_example.py"))
-    # A partial selection remains invalid even without the guide entry.
-    with pytest.raises(ValueError, match="Incomplete portable paired visits"):
-        packet.build(root, record())
-    source.write_text("".join(p + "\n" for p in sorted(names - packet.PAIRS)))
-    old = record()
-    for methods in (True, False):
-        body = packet.build(root, old, methods=methods)
-        assert packet.packet_index(body)[0] == old
-        with zipfile.ZipFile(io.BytesIO(body)) as z:
-            assert packet.SURVEY <= set(z.namelist())
-            assert not packet.PAIRS.intersection(z.namelist())
-            assert b"paired_visits.py" not in z.read("START-HERE.txt")
+    body = packet.build(root, revision, methods=methods)
+    assert b"unpublished handover sentinel" not in body
+    assert packet.packet_index(body)[0] == revision
+    with zipfile.ZipFile(io.BytesIO(body)) as full:
+        text = full.read("START-HERE.txt").decode("ascii")
+        assert text.index("Assigned independent reading") < text.index("Read AGENTS.md")
+        if methods:
+            assert text.index("Read AGENTS.md") < text.index("python -IS")
+        assert "results/research/READINGS.md" not in full.namelist()
+        for name in (packet.HANDOVER, packet.CHARTER, packet.RESEARCH_PLAN):
+            assert full.read(name) == (root / name).read_bytes()
 
 
 @pytest.mark.parametrize(
@@ -505,6 +373,12 @@ def test_distinguish_a_missing_paired_search_from_an_earlier_edition(repo):
 def test_methods_inventory_detects_omissions_even_with_consistent_manifest(repo, omitted):
     root, record = repo
     original = packet.build(root, record(), methods=True)
+    for name in omitted:
+        (root / name).rename(root / Path(name).name)
+    new_revision = record()
+    with pytest.raises(ValueError, match="Files missing"):
+        packet.build(root, new_revision, methods=True)
+    packet.build(root, new_revision)
     out = io.BytesIO()
     with zipfile.ZipFile(io.BytesIO(original)) as src, zipfile.ZipFile(out, "w") as dst:
         for item in src.infolist():
@@ -534,65 +408,18 @@ def test_revision_check_reports_scope_mismatch_without_accepting_other_scopes(re
         "--revision",
         revision,
     ]
-    for flags, scope in (([], "expanded"), (["--methods"], "methods")):
-        result = subprocess.run(args + flags, capture_output=True, text=True, cwd=tmp_path)
-        assert result.returncode == 2
-        assert f"Cannot verify the {scope}" in result.stderr
-        assert "--agenda-only" in result.stderr and "Traceback" not in result.stderr
-        assert packet.digest(archive.read_bytes()) not in result.stdout
-    report = subprocess.check_output(args + ["--agenda-only"], text=True, cwd=tmp_path)
-    assert packet.digest(archive.read_bytes()) in report
+    result = subprocess.run(args + ["--methods"], capture_output=True, text=True, cwd=tmp_path)
+    assert result.returncode == 2
+    assert "Cannot verify the methods" in result.stderr
+    assert "--methods" in result.stderr and "Traceback" not in result.stderr
+    assert packet.digest(archive.read_bytes()) not in result.stdout
+    for flags in ([], ["--agenda-only"]):
+        report = subprocess.check_output(args + flags, text=True, cwd=tmp_path)
+        assert packet.digest(archive.read_bytes()) in report
 
 
-def test_previous_edition_without_separate_checkpoint_guide(repo):
-    root, record = repo
-    prior = root / packet.LIST
-    prior.write_text(prior.read_text().replace(packet.CHECKPOINTS + "\n", ""))
-    revision = record()
-    for options in (dict(agenda_only=True), dict(methods=True), {}):
-        body = packet.build(root, revision, **options)
-        with zipfile.ZipFile(io.BytesIO(body)) as z:
-            assert packet.CHECKPOINTS not in z.namelist()
-        assert packet.packet_index(body)[0] == revision
-
-
-def test_backward_compatibility_before_review_instructions(repo):
-    root, record = repo
-    prior = root / packet.LIST
-    prior.write_text(prior.read_text().replace(packet.REVIEW + "\n", ""))
-    revision = record()
-    for options in (dict(agenda_only=True), dict(methods=True), {}):
-        with zipfile.ZipFile(io.BytesIO(packet.build(root, revision, **options))) as z:
-            assert packet.REVIEW not in z.namelist()
-            assert packet.REVIEW not in z.read("START-HERE.txt").decode("ascii")
-            assert len(packet.members(z)) == len(z.namelist())
-
-
-def test_support_an_edition_before_separate_design_copies(repo, tmp_path):
-    root, record = repo
-    prior = root / packet.LIST
-    prior.write_text(prior.read_text().replace(packet.DESIGNS + "\n", ""))
-    revision = record()
-    body = packet.build(root, revision, agenda_only=True)
-    with zipfile.ZipFile(io.BytesIO(body)) as z:
-        assert packet.DESIGNS not in z.namelist()
-        assert packet.DESIGNS not in z.read("START-HERE.txt").decode("ascii")
-        copy = tmp_path / "prior"
-        z.extractall(copy)
-        assert packet.check_directory(copy, body) == len(z.namelist())
-
-
-@pytest.mark.parametrize(
-    "entry,kind",
-    [
-        (packet.DESIGNS, "design reader"),
-        (packet.CHECKPOINTS, "checkpoint guide"),
-        (packet.HANDOVER, "handover checker"),
-        (packet.CHARTER, "owner charter"),
-        (packet.RESEARCH_PLAN, "research plan"),
-    ],
-)
-def test_reject_missing_guidance_where_selected(repo, tmp_path, entry, kind):
+@pytest.mark.parametrize("entry", [packet.HANDOVER, packet.CHARTER, packet.RESEARCH_PLAN, packet.AGENDA])
+def test_reject_missing_guidance_where_selected(repo, tmp_path, entry):
     root, record = repo
     body = packet.build(root, record(), agenda_only=True)
     dest = io.BytesIO()
@@ -602,7 +429,7 @@ def test_reject_missing_guidance_where_selected(repo, tmp_path, entry, kind):
         for item in full.infolist():
             if item.filename != entry:
                 short.writestr(item, full.read(item))
-    with pytest.raises(ValueError, match=f"listed {kind}"):
+    with pytest.raises(ValueError, match="Incomplete"):
         packet.check_directory(copy, dest.getvalue())
 
 
@@ -614,7 +441,7 @@ def test_comparing_a_returned_selection_detects_independent_edits(repo, tmp_path
     old = root / "docs/research/work/volume.md"
     # A cleanly applicable insertion somewhere else must not mask this edit.
     old.write_text(old.read_text() + "\nAn intervening result.\n")
-    earlier = root / "docs/research/STUDIES.md"
+    earlier = root / "docs/research/DECISIONS.md"
     earlier.rename(root / "moved.md")
     outside = "docs/research/never-added-to-list.md"
     (root / outside).write_text("Unrelated")
@@ -638,8 +465,8 @@ def test_comparing_a_returned_selection_detects_independent_edits(repo, tmp_path
     monkeypatch.setattr(packet, "git", tree_only)
     source, count, changes = packet.compare(root, data, rev)
     assert source == start and len(calls) == 2 and count > 10
-    expected = {"docs/research/work/volume.md": "content changed", "docs/research/STUDIES.md": "absent"}
-    if not scope.get("agenda_only"):
+    expected = {"docs/research/work/volume.md": "content changed", "docs/research/DECISIONS.md": "absent"}
+    if scope.get("methods"):
         expected[example] = "content changed"
     assert changes == expected
     path = tmp_path / "original.zip"
@@ -658,7 +485,7 @@ def test_comparing_a_returned_selection_detects_independent_edits(repo, tmp_path
     assert f"0 of {count} selected paths differ" in same
     run = subprocess.run([*delta, rev], text=True, cwd=tmp_path, capture_output=True)
     assert run.returncode == 1 and f"{len(changes)} of {count} selected paths differ" in run.stdout
-    assert "STUDIES.md  absent" in run.stdout and "volume.md  content changed" in run.stdout
+    assert "DECISIONS.md  absent" in run.stdout and "volume.md  content changed" in run.stdout
     assert outside not in run.stdout and "AGENTS.md" not in run.stdout
     assert all(q not in run.stdout for q in ("An intervening result", "Unrelated", "Later analysis"))
     assert (root / "AGENTS.md").read_text() == "Uncommitted instructions"
@@ -688,12 +515,12 @@ def test_compare_with_a_symlink_directory_and_changed_mode(repo, tmp_path):
             text=True,
         ).strip()
 
-    git("update-index", "--chmod=+x", "scripts/research_brief.py")
+    git("update-index", "--chmod=+x", "scripts/research_handover.py")
     rev = git("commit-tree", git("write-tree"), "-m", "Replacement")
     assert packet.compare(root, data, rev)[-1] == {
         "AGENTS.md": "not a regular file",
         "docs/research/SESSION.md": "not a regular file",
-        "scripts/research_brief.py": "mode changed",
+        "scripts/research_handover.py": "mode changed",
     }
 
 
@@ -701,12 +528,12 @@ def test_pair_of_packets_without_checkout_or_git(repo, tmp_path, monkeypatch):
     root, record = repo
     a = record()
     x = packet.build(root, a, methods=True)
-    source = root / "docs/research/SHORT.md"
+    source = root / "docs/research/SESSION.md"
     with source.open("a") as f:
         f.write("\nLater instructions with background material.\n")
     guide = root / "docs/research/work/volume.md"
     guide.chmod(0o755)
-    reader = root / "scripts/research_brief.py"
+    reader = root / "scripts/research_handover.py"
     reader.chmod(0o755)
     with reader.open("a") as f:
         f.write("\nraise SystemExit('must not import')\n")
@@ -716,9 +543,9 @@ def test_pair_of_packets_without_checkout_or_git(repo, tmp_path, monkeypatch):
     first, second, n, changes = packet.compare_packets(x, y)
     assert first == (a, "methods") and second == (b, "methods")
     assert changes == {
-        "docs/research/SHORT.md": "content differs",
+        "docs/research/SESSION.md": "content differs",
         "docs/research/work/volume.md": "mode differs",
-        "scripts/research_brief.py": "content and mode differ",
+        "scripts/research_handover.py": "content and mode differ",
     }
     work = tmp_path / "offline"
     work.mkdir()
@@ -764,24 +591,22 @@ def test_pair_distinguishes_one_sided_selection_from_a_changed_file(repo):
     h = record()
     guide = packet.build(root, h, agenda_only=True)
     methods = packet.build(root, h, methods=True)
-    full = packet.build(root, h)
     first, second, _, changes = packet.compare_packets(guide, methods)
     assert first == (h, "agenda") and second == (h, "methods")
     assert changes == {name: "second only" for name in packet.METHODS}
     assert packet.compare_packets(methods, guide)[3] == {name: "first only" for name in packet.METHODS}
-    assert packet.compare_packets(methods, full)[1] == (h, "expanded")
-    # A selected name can appear for the first time in a new list, or drop out.
-    path = root / packet.LIST
-    old = "benchmarks/paired_isopachs.py"
-    new = "benchmarks/polar_sensitivity_demo.py"
-    (root / new).write_text("raise SystemExit('do not run')\n")
-    path.write_text(path.read_text().replace(old, new))
+    # A topic can first appear in a later agenda or leave the list.
+    path = root / packet.AGENDA
+    old = "docs/research/work/volume.md"
+    new = "docs/research/work/sensitivity.md"
+    (root / new).write_text("New topic")
+    path.write_text(path.read_text().replace("work/volume.md", "work/sensitivity.md"))
     h2 = record()
     later = packet.build(root, h2)
-    assert packet.compare_packets(full, later)[3] == {
+    assert packet.compare_packets(guide, later)[3] == {
         old: "first only",
         new: "second only",
-        packet.LIST: "content differs",
+        packet.AGENDA: "content differs",
     }
     # New commits can have identical selected source files.
     (root / "docs/research/never-added-to-list.md").write_text("Unselected change")
@@ -825,7 +650,6 @@ def test_pair_validates_declared_scope_without_using_current_agenda(repo):
     rev = record()
     agenda = packet.build(root, rev, agenda_only=True)
     methods = packet.build(root, rev, methods=True)
-    expanded = packet.build(root, rev)
 
     def relabel(body, scope):
         out = io.BytesIO()
@@ -837,23 +661,8 @@ def test_pair_validates_declared_scope_without_using_current_agenda(repo):
                 new.writestr(i, raw)
         return out.getvalue()
 
-    for body, claim in (
-        (methods, "agenda"),
-        (agenda, "methods"),
-        (expanded, "methods"),
-        (methods, "expanded"),
-        (expanded, "agenda"),
-    ):
+    (root / packet.AGENDA).write_text("Unreadable current edition")
+    assert packet.compare_packets(agenda, methods)[0] == (rev, "agenda")
+    for body, claim in ((methods, "agenda"), (agenda, "methods"), (methods, "expanded")):
         with pytest.raises(ValueError, match="scope"):
             packet.compare_packets(agenda, relabel(body, claim))
-
-    # A reduced edition can predate more studies and a separate review page.
-    names = (root / packet.LIST).read_text().splitlines()
-    keep = [x for x in names if x not in (packet.REVIEW, packet.DESIGNS)]
-    (root / packet.LIST).write_text("\n".join(keep) + "\n")
-    other = packet.build(root, record(), agenda_only=True)
-    assert packet.compare_packets(agenda, other)[3] == {
-        packet.LIST: "content differs",
-        packet.DESIGNS: "first only",
-        packet.REVIEW: "first only",
-    }

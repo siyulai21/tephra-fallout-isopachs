@@ -6,7 +6,7 @@
 
 ## First reading, 18 December 2026 UTC
 
-The independent assignment asked for explicit whole-fall thicknesses in cm, especially in proximal sections, with competing readings and a check of units, scope and qualifiers. It named no candidate values. One fresh reader received the [guide](../../../docs/research/REVIEW.md), the four public Payet–Clerc et al. sources below and no other study material. No prior answer, communication, network access, fitting or comparison before return. The reader had seven minutes, one CPU and 50 MB of separate scratch space. Stop on a hash mismatch or ambiguous scope. Require exact agreement for transcription and unit conversion, no photo scaling or contour inference. A point needs an explicit thickness and no evidence of incompleteness.
+The independent assignment asked for explicit whole-fall thicknesses in cm, especially in proximal sections, with competing readings and a check of units, scope and qualifiers. It named no candidate values. One fresh reader received the [guide](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/REVIEW.md), the four public Payet–Clerc et al. sources below and no other study material. No prior answer, communication, network access, fitting or comparison before return. The reader had seven minutes, one CPU and 50 MB of separate scratch space. Stop on a hash mismatch or ambiguous scope. Require exact agreement for transcription and unit conversion, no photo scaling or contour inference. A point needs an explicit thickness and no evidence of incompleteness.
 
 | Input | SHA-256 of reading copy |
 |---|---|

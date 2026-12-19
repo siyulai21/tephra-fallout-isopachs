@@ -59,7 +59,7 @@ If a cumulative 1 cm footprint of area $M$ is specified, even the thickest $M$ k
 
 ## Review record
 
-18 December 2026 UTC. The first five assignments began separately with the [reader guide](../../docs/research/REVIEW.md) at `fea776a7dbccc85af3688a57fa5afac9869ffbed` and only the question and sources identified below. Each used one numerical thread, private scratch and a saved design before inspection. No prior project estimates or shared drafts. The two literature readers could follow public citations and thus saw some of the same evidence. SHA-256 values identify the saved answers before comparison. This page preserves the substantive readings and the director's reconciliation. The private working files, scans and tracings are outside Git. Retrieval of those files in another session is unconfirmed.
+18 December 2026 UTC. The first five assignments began separately with the [reader guide](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/REVIEW.md) at `fea776a7dbccc85af3688a57fa5afac9869ffbed` and only the question and sources identified below. Each used one numerical thread, private scratch and a saved design before inspection. No prior project estimates or shared drafts. The two literature readers could follow public citations and thus saw some of the same evidence. SHA-256 values identify the saved answers before comparison. This page preserves the substantive readings and the director's reconciliation. The private working files, scans and tracings are outside Git. Retrieval of those files in another session is unconfirmed.
 
 | Assignment and stopping rule | First result and subsequent check | Answer SHA-256 |
 |---|---|---|

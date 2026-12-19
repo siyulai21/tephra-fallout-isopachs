@@ -12,13 +12,7 @@ import json
 from pathlib import Path
 import re
 import stat
-import sys
-
-if __package__:
-    from .research_brief import matcher
-else:
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from research_brief import matcher
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "data/datasets.json"
@@ -34,6 +28,33 @@ MAX_BYTES = 8 * 1024**2
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def searchable(text: str) -> str:
+    """Ignore capitalization, combining accents and punctuation in aliases."""
+    decomposed = unicodedata.normalize("NFD", text.casefold())
+    letters = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return " ".join("".join(c if c.isalnum() else " " for c in letters).split())
+
+
+def matcher(query: str):
+    """For a numeric query, allow separators at transitions between letters and digits.
+
+    Preserve digit blocks (including leading zeroes) and require whole
+    outside tokens. S-22 then matches S22 but not 'sites 229'. A name
+    without digits still supports an ordinary substring search.
+    """
+    phrase = searchable(query)
+    if not phrase:
+        raise ValueError("Supply a name, location, method or study term")
+    if not any(c.isdecimal() for c in phrase):
+        return lambda text: phrase in searchable(text)
+    runs = re.findall(r"[^\d ]+|\d+", phrase)
+    pattern = [r"(?<!\S)", re.escape(runs[0])]
+    for last, item in zip(runs, runs[1:]):
+        pattern.extend((" ?" if last.isdecimal() != item.isdecimal() else " ", re.escape(item)))
+    needle = re.compile("".join(pattern) + r"(?!\S)")
+    return lambda text: needle.search(searchable(text)) is not None
 
 
 def path_for(value, folder, suffix):

@@ -71,7 +71,7 @@ to obtain the radial log rate. The two factors vary in opposite directions. Boun
 
 ## Check the arithmetic two ways
 
-Run the following from the repository root or from the [portable methods selection](../research/SHORT.md). Both commands work with the Python standard library, without survey files, fits or network access.
+Run the following from the repository root or from the [portable methods selection](../../scripts/README.md#research-packets). Both commands work with the Python standard library, without survey files, fits or network access.
 
 ~~~sh
 python -IS benchmarks/contour_error.py
