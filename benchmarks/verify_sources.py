@@ -27,7 +27,7 @@ JAPAN = ("aira-osumi", "shikotsu-1")
 MOCHO = ("mocho-neltume", "mocho-pirehueico", "mocho-huilo", "mocho-enco")
 TOYA_CAULLE = ("toya", "cordon-caulle-2011")
 SURVEYS = ("askja-1875", "el-chichon-1982", "fuji-1707", "mount-st-helens-1980", "hudson-1991",
-           "kikai-akahoya", "vesuvius-pollena-472", "taupo-232", *MOCHO)
+           "kikai-akahoya", "vesuvius-pollena-472", "vesuvius-1631", "taupo-232", *MOCHO)
 # Source replay and field sensitivity are distinct. The names are explicit so
 # removing a check or adding an edition without replay is visible in review.
 CHECKS = (
@@ -58,7 +58,7 @@ CHECKS = (
     Check("helens_wood --verify", ("mount-st-helens-1980",)),
     Check("hudson_airfall --verify", ("hudson-1991",)),
     Check("kikai_airfall --verify", ("kikai-akahoya",)),
-    Check("mediterranean_airfall --verify", ("vesuvius-pollena-472",)),
+    Check("mediterranean_airfall --verify", ("vesuvius-pollena-472", "vesuvius-1631")),
     Check("nz_airfall --verify", ("taupo-232",)),
     Check("fontijn_airfall --verify", MOCHO),
     Check("liquine_registration --verify", MOCHO),

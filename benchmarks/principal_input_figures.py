@@ -57,6 +57,7 @@ NEAR_VENT = {
     "mount-st-helens-1980": ("Mount St. Helens and the Cascades", (-31., -26., 60., 49.)),
     "taupo-232": ("Eastern shore of Lake Taupō", (-7.5, -17.5, 11.65, 4.)),
     "kikai-akahoya": ("Kikai caldera and the northern rim islands", (-6., -5., 16., 6.)),
+    "vesuvius-1631": ("Somma–Vesuvius and the Campanian Plain", (-6., -11., 26., 19.)),
     "vesuvius-pollena-472": ("Vesuvius and the Campanian Plain", (-7.5, -5.5, 24., 20.)),
     "fuji-1707": ("Hōei craters and the eastern flank", (-4., -6., 13.4, 10.)),
     "toya": ("Tōya caldera and southern Hokkaido", (-94., -110., 105., 82.)),
@@ -607,8 +608,10 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
             else:
                 rights += "\n" + WATER_CREDIT
                 fig.text(.975, .031 if overview else .006, WATER_CREDIT, ha="right", fontsize=6.3, color=MUTED)
-        if ATLAS_CASE.get() == "hunga-2022":
+        if ATLAS_CASE.get() in {"hunga-2022", "vesuvius-1631"}:
             attribution = "ETOPO / Copernicus GLO-30 · GSHHG / WorldCover 2021"
+            if ATLAS_CASE.get() == "vesuvius-1631":
+                attribution = attribution.replace("GLO-30", "GLO-30/90")
             dem = "Copernicus GLO-30 with regional " + SOURCE
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30") + "\n" + WATER_CREDIT
             fig.text(.975, .031 if overview else .006, WATER_CREDIT, ha="right", fontsize=6.3, color=MUTED)
@@ -744,6 +747,10 @@ def case_page(record, manifest, directory):
                  f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-30 and GLO-90]({COPERNICUS}) · "
                  "[Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · "
                  f"[{WATER_CREDIT}](https://doi.org/10.5281/zenodo.7254221)")
+    if record["slug"] == "vesuvius-1631":
+        shore = ("Monticchio uses the 2021 permanent-water class and GLO-30. The lake correlation is tentative. "
+                 "[Position and terrain checks](../../../data/sources/vesuvius-1631/README.md) · "
+                 f"[{WATER_CREDIT}](https://doi.org/10.5281/zenodo.7254221) · " + shore)
     if record["slug"] == "reventador-2002":
         shore = ("[Terrain grids and credit](../../../data/sources/reventador-2002/README.md#relief) · " + shore)
     if record["slug"] == "novarupta-1912":

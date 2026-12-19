@@ -15,7 +15,10 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).with_name("release-artifacts.sha256")
 SOURCE = "f9da69d001011a9e3653ea4afd4e78e09833502c"
-RELEASE = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/"
+DOWNLOADS = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/"
+RELEASE = DOWNLOADS + "artifacts-vesuvius-1631/"
+# Each earlier posterior stays on its original release when the atlas gains a plate.
+POSTERIORS = {"vesuvius-1631-posterior.npz": RELEASE}
 ATLAS = "comparisons/wrapped-angular-covariance/three-scale-atlas.pdf"
 
 
@@ -71,7 +74,9 @@ def _fetch(url, name):
 
 def _download(name, digest):
     try:
-        data = _fetch(RELEASE + artifact_name(name), name)
+        asset = artifact_name(name)
+        base = RELEASE if name == ATLAS else POSTERIORS.get(asset, DOWNLOADS + "artifacts-latest/")
+        data = _fetch(base + asset, name)
     except HTTPError as error:
         if error.code != 404:
             raise

@@ -49,6 +49,8 @@ def shoreline_provenance():
         sources["calbuco"] = water_provenance()
     if ATLAS_CASE.get() == "hunga-2022":
         sources["tonga"] = hunga_geography.provenance()
+    if ATLAS_CASE.get() == "vesuvius-1631":
+        sources["monticchio"] = hunga_geography.provenance(ATLAS_CASE.get())
     return sources
 
 
@@ -61,12 +63,12 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
     tier = shoreline_tier(bounds, resolution)
     mask = local_mask(x, y, vent, tier, la_palma=ATLAS_CASE.get() == LA_PALMA,
                       calbuco=ATLAS_CASE.get() == "calbuco-2015")
-    if ATLAS_CASE.get() in {"hunga-2022", "novarupta-1912"}:
+    if ATLAS_CASE.get() in hunga_geography.WINDOWS or ATLAS_CASE.get() == "novarupta-1912":
         from src.empirical_isopach.visualization.relief import elevation, shade
         span = max(np.ptp(x), np.ptp(y))
         z = elevation(lon, lat, mask >= 0, span)
-        if ATLAS_CASE.get() == "hunga-2022":
-            hunga_geography.apply(lon, lat, mask, z)
+        if ATLAS_CASE.get() in hunga_geography.WINDOWS:
+            hunga_geography.apply(lon, lat, mask, z, case=ATLAS_CASE.get())
         else:
             novarupta_terrain.apply(lon, lat, z, span)
         rgb = shade(z, mask, x, y)
