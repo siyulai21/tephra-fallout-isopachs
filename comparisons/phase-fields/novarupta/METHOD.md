@@ -1,6 +1,6 @@
 # Three log-Gaussian components observed at different resolutions
 
-[Study and field results](README.md) · [Fixed process and holdouts](PLAN.md) · [Numerical implementation](../../../benchmarks/phase_allocation.py)
+[Study and field results](README.md) · [Fixed process and holdouts](PLAN.md) · [Numerical implementation](../../../src/empirical_isopach/models/phase_allocation.py)
 
 ## Fast comparison
 
