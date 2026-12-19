@@ -116,8 +116,10 @@ def profiles(sums):
         key = "S" + n
         xy = polar(r)
         if group != "profile":
-            yield record(key + group, r["site"], xy, ref, val, f"Layer {group} only. Sampled horizon.",
-                         linked="S7" if n == "76" else "")
+            reason = f"Layer {group} only. Sampled horizon."
+            if n == "76":
+                reason += " Separate section number from S7 at the same rounded position. Possible overlap."
+            yield record(key + group, r["site"], xy, ref, val, reason)
             continue
         if n in ("8", "9"):
             yield record("T" + n, r["site"], xy, ref, val, DECISIONS[int(n)], linked=key)
