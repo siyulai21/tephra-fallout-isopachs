@@ -1,6 +1,6 @@
 # Research plan for tephra fallout reconstruction
 
-Adopted 17 December 2026 UTC. Revised 18 December under the [founder’s charter](CHARTER.md). The director maintains this plan. The [agenda](README.md#choose-a-question) identifies active work and other opportunities. Each linked handover holds the evidence, decision and next test.
+Adopted 17 December 2026 UTC. Revised 19 December under the [founder’s charter](CHARTER.md). The director maintains this plan. The [agenda](README.md#choose-a-question) identifies active work and other opportunities. Each linked handover holds the evidence, decision and next test.
 
 ## What a reader should ultimately be able to do
 
@@ -37,6 +37,8 @@ Recover section identities, contacts, units, survey histories and original quali
 A forecast can look worse when investigators select disagreements after seeing a map. The [Calbuco comparison](work/andes.md) quantified the effect across hypothetical reporting rules. Its interpretation depends on which panel one would have fixed in advance. Seek records of planned visits, missed detections and thresholds for tests on other deposits.
 
 **Milestone.** The conditional Calbuco test is complete pending new field evidence. Carry the controls into [geographically withheld predictions](work/prediction.md) and test whether they expose systematic errors in another eruption. Compare fixed and retrospective selections on the same surveys, repeating any refits. Reserve fresh reports for independent validation.
+
+**19 December 2026.** The [distal comparison](../../comparisons/distal-tails/README.md) found that the last exponential slope often compounds underprediction. Changing which neighbours are missing sharply reduced the difference at the same 17 Novarupta beds. Those sites include just one measured bed under 1 cm. Prioritize complete survey logs and geographically distributed thin sections over further slope tuning on these splits. Keep the comparison of planned and retrospectively selected sites open.
 
 ### Estimate whole deposits and their uncertainty
 
