@@ -27,7 +27,7 @@ Intervals below are the 2.5th to 97.5th percentiles in centimetres. The regional
 | Tomakomai BT1, about 1 cm bed | 32.6 (20.9–52.4) | 32.8 (11.3–94.7) | 21.8 (8.5–54.4) | 32.2 (20.5–51.4) |
 | Naganuma NGA-1, conditional ≤65 cm | 31.2 (19.7–52.4) | 32.0 (10.5–97.6) | 21.2 (8.5–55.6) | 21.5 (8.6–56.1) |
 
-Tomakomai lies 10.6 km from Machida station 3a at Karumai (T013) and 12.8 km from station 3b at Ninomiya (T014). Each reports 30 cm. BT1 and NGA-1 lie 45.1 km apart. The original model’s preserved-bed interval at BT1 was 11.3–94.7 cm. With the rest of the revised input and BT1 withheld, it is 11.1–94.5 cm. The discrepancy calls for a local preservation or small-scale fallout explanation that the available logs cannot distinguish. The 65 cm Naganuma ceiling allows a regional fallout thickness below 65 cm. Treating it as a measured 65 cm ashfall would imply a different physical observation. [Machida et al., Table 1](../../../data/sources/toya/Machida-Table1.pdf) · [All point and bed predictions](toya-refits.csv)
+Tomakomai lies 10.6 km from Machida station 3a at Karumai (T013) and 12.8 km from station 3b at Ninomiya (T014). Each reports 30 cm. BT1 and NGA-1 lie 45.1 km apart. The original model’s preserved-bed interval at BT1 was 11.3–94.7 cm. With the rest of the revised input and BT1 withheld, it is 11.1–94.5 cm. The discrepancy calls for a local preservation or small-scale fallout explanation that the available logs cannot distinguish. The 65 cm Naganuma ceiling allows a regional fallout thickness below 65 cm. Treating it as a measured 65 cm ashfall would imply a different physical observation. [Machida et al., Table 1](https://doi.org/10.4116/jaqua.26.129) · [All point and bed predictions](toya-refits.csv)
 
 ## Sensitivity of the contours
 

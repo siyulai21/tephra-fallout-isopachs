@@ -18,7 +18,7 @@ Verify authorization, limits, local handovers, active work, branch, HEAD, remote
 
 [PR #257](https://github.com/siyulai21/tephra-fallout-isopachs/pull/257) on opt-in layer allocation is suspended. Complete [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258) first in one cleanup PR with both release archives, tracking and governance cleanup, repaired links and passing CI. Then [#259](https://github.com/siyulai21/tephra-fallout-isopachs/issues/259) requires two PRs. Implement and benchmark the core model fix first. After it merges, add the qualifying new eruption and close #259 with that second PR. No diagnostic-only PRs. See [targets and evidence](PLAN.md).
 
-[PR #261](https://github.com/siyulai21/tephra-fallout-isopachs/pull/261) fixes fresh replay and prepares [release storage](../../README.md#restore-the-published-files). Upload returned HTTP 401. Check draft assets first. Verify both releases before merge. Keep six Mazama documents private. Archive source `f9da69d0`, 2,466 files. Two specialists checked archive integrity and replay failure modes.
+[PR #261](https://github.com/siyulai21/tephra-fallout-isopachs/pull/261) fixes fresh replay and prepares [release storage](../../README.md#restore-the-published-files). Upload returned HTTP 401. Check draft assets first. Verify both releases before merge. Keep the six Mazama documents and four linked originals for Aira, Shikotsu, Tōya and Cordón Caulle private. Archive source `f9da69d0`, 2,466 files. Two specialists checked archive integrity and replay failure modes.
 
 ## Session cadence
 
