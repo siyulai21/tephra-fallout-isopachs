@@ -6,6 +6,8 @@ That distinction matters at [Novarupta](#novarupta-at-the-same-17-beds). On the 
 
 [Survey results](surveys.csv) · [All 1,123 test sites](sites.csv) · [Design](PLAN.md) · [Checks by separate readers](READINGS.md) · [Reproduce the comparison or look up a station](REPLAY.md)
 
+A later [dispersed transport experiment](../../docs/methods/dispersed-transport.md) refits the spatial model on these same splits. See the [results by survey](transport.csv) for direct and dispersed forecasts and full-survey volume intervals.
+
 ## Changing the curve while keeping the geography
 
 A volume calculation by itself cannot tell us how much ash fell at a village. We kept the shapes of the direct map’s contours and changed the thickness assigned to each. For a site with mapped thickness $t$, measure the entire area $A(t)$ in km² with at least that much fallout. Keep the map down to the thinnest eligible contour $t_*$. For thinner sites, follow the last fitted exponential slope $k$ on the log-thickness plot against square root of area.

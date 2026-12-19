@@ -14,11 +14,11 @@ Verify authorization, limits, local handovers, active work, branch, HEAD, remote
 
 ## Handover on 19 December 2026 UTC
 
-[PR #254](https://github.com/siyulai21/tephra-fallout-isopachs/pull/254) merged at `031d6b6b`. The [Novarupta study](../../data/audits/novarupta-1912/LAYERS.md) separates Katmai River section IDs. The 72-site input and maps stand. Isolated ash helped predict nearby H but failed the whole-deposit criterion. No protected field test opened.
+[PR #261](https://github.com/siyulai21/tephra-fallout-isopachs/pull/261) merged at `64fc7558`. Both [releases](../../README.md#restore-the-published-files) were published and verified. Keep the six Mazama documents and four linked originals for Aira, Shikotsu, Tōya and Cordón Caulle private. [PR #257](https://github.com/siyulai21/tephra-fallout-isopachs/pull/257) stays suspended.
 
-[PR #257](https://github.com/siyulai21/tephra-fallout-isopachs/pull/257) on opt-in layer allocation is suspended. Complete [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258) first in one cleanup PR with both release archives, tracking and governance cleanup, repaired links and passing CI. Then [#259](https://github.com/siyulai21/tephra-fallout-isopachs/issues/259) requires two PRs. Implement and benchmark the core model fix first. After it merges, add the qualifying new eruption and close #259 with that second PR. No diagnostic-only PRs. See [targets and evidence](PLAN.md).
+[Directive #259](https://github.com/siyulai21/tephra-fallout-isopachs/issues/259) A implements [dispersed transport](../methods/dispersed-transport.md) as a sensitivity option. Map bias −0.741 → −0.487, bed coverage 732 → 750 of 848. Both methods missed all six extended synthetic totals. Keep current maps and estimates. Two specialists checked splits and the analytic bound. Replayed 35 distal splits per mode, 35 candidate volumes and synthetic controls on up to four local CPUs. Source, numerical, navigation, installed data and test checks passed. No new field evidence or protected readings.
 
-[PR #261](https://github.com/siyulai21/tephra-fallout-isopachs/pull/261) fixes fresh replay and prepares [release storage](../../README.md#restore-the-published-files). Upload returned HTTP 401. Check draft assets first. Verify both releases before merge. Keep the six Mazama documents and four linked originals for Aira, Shikotsu, Tōya and Cordón Caulle private. Archive source `f9da69d0`, 2,466 files. Two specialists checked archive integrity and replay failure modes.
+After A merges, B must add a major explosive eruption outside North America, Japan and Iceland with at least 50 primary thickness observations. [Verify and publish the case](PLAN.md), then close #259 through B. No diagnostic-only PRs.
 
 ## Session cadence
 

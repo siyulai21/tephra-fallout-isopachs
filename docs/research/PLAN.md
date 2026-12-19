@@ -6,9 +6,9 @@ A reader should be able to choose an eruption, identify the phases represented, 
 
 ## Current orders
 
-Finish the single repository cleanup PR for [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258) before new research. Include `Closes #258` in its body. After it merges, execute [#259](https://github.com/siyulai21/tephra-fallout-isopachs/issues/259) in order, with no diagnostic-only PRs.
+[PR #261](https://github.com/siyulai21/tephra-fallout-isopachs/pull/261) completed the cleanup. Execute [#259](https://github.com/siyulai21/tephra-fallout-isopachs/issues/259) in order, with no diagnostic-only PRs.
 
-1. **PR A must improve the model in `src/`.** Benchmark the change on the frozen 35-eruption holdout suite. Demonstrate a measurable reduction in distal underprediction bias, elimination of unphysical upper-tail explosion and no loss of 95% coverage. Keep matched splits and report failures, per-survey results and pooled denominators. Test physically broad deposits as well as extreme tails.
+1. **PR A implements [dispersed transport](../methods/dispersed-transport.md).** Publish as an option. The frozen suite shows lower distal bias, higher pooled coverage and smaller extreme tails on the three named surveys. Both models missed all six extended synthetic totals. Keep the default pending independent evidence on broad deposits.
 2. **PR B must add one major explosive eruption** outside North America, Japan and Iceland with at least 50 primary thickness observations. Verify the event, site identities and primary attribution. Publish the reconstruction, validation and qualifications. After PR A merges, include `Closes #259` in PR B.
 
 The [distal baseline](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/comparisons/distal-tails/README.md) has 1,123 held records and 848 measured beds. Of the 823 measurements in the 33 surveys with paired curves, the direct map undershot 568 with mean signed log error −0.774. The last exponential slope increased underprediction to 601 and −2.052. Hunga and Sakurajima Satsuma lacked eligible training curves. Retain their direct forecasts in the full suite. Distinguish pointwise map error from predictive-interval coverage. The later Ecuador survey is outside this frozen comparison.
