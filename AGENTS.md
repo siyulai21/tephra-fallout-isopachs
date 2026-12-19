@@ -23,7 +23,7 @@ Work only in an authorized session within current resource, access and approval 
 
 ## Scientific scope
 
-Expand the [worldwide catalogue](docs/research/CHARTER.md#0-scientific-scope-and-objectives) of explosive eruptions with recoverable thickness observations. Prefer a reconstruction of primary airfall across all phases of one eruption. If the evidence supports only a narrower target, name the included units and record what is missing. Follow [field intake](docs/NEW_ERUPTION.md) and the [scientific workflow](docs/research/WORKFLOW.md).
+Expand the [worldwide catalogue](docs/research/CHARTER.md#1-mission) of explosive eruptions with recoverable thickness observations. Prefer a reconstruction of primary airfall across all phases of one eruption. If the evidence supports only a narrower target, name the included units and record what is missing. Follow [field intake](docs/NEW_ERUPTION.md) and the [scientific workflow](docs/research/WORKFLOW.md).
 
 The released [wrapped angular covariance model](docs/methods/wrapped-angular-covariance.md) fits every accepted observation, including near-vent records, in one all-bearing likelihood. The [three thickness–area laws](docs/methods/wrapped-volume.md) use this fitted field. Challenge assumptions in separate studies with frozen evidence, criteria and validation targets. Protect withheld tests from tuning.
 
