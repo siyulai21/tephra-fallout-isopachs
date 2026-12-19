@@ -185,14 +185,14 @@ def write_atlas(records):
         staged.replace(ATLAS)
 
 
-def render_atlas(records, destination):
+def render_atlas(records, destination, *, replacement=None):
     from matplotlib import pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
 
     title = "All-site wrapped angular covariance isopach atlas"
     with PdfPages(destination, metadata={"Title": title, "CreationDate": None, "ModDate": None}) as pdf:
         for record in records:
-            folder = result_home(record)
+            folder = replacement[1] if replacement and record["slug"] == replacement[0] else result_home(record)
             receipt = json.loads((folder / "deposit.json").read_text())
             outer, inner = receipt["outer_contour"], receipt["inner_contour"]
             caption = f"{outer['level_cm']:g} cm outer level covers {outer['inside']} of {outer['accepted_rows']} modeled records"
