@@ -83,14 +83,18 @@ def geometry(stations):
     return radius, direction, radius[:, None] * direction
 
 
-def prior(stations, rho, length, order, degree):
+def components(stations, rho, length):
     r, direction, xy = geometry(stations)
     k = (.15 + .25 * (direction @ direction.T) + .20 * np.eye(len(r))
          + .40 * np.exp(-.5 * (cdist(xy, xy) / length)**2))
     mu = np.column_stack((np.log(100.) - 1.5 * np.log((1 + r) / 11), np.tile(np.log([6., 8.]), (len(r), 1))))
     sd = np.array([1.5, .65, .65])
     c = np.outer(sd, sd) * np.array([[1., rho, rho], [rho, 1., rho**2], [rho, rho**2, 1.]])
-    return moments(mu, c, k, order, degree)
+    return mu, c, k
+
+
+def prior(stations, rho, length, order, degree):
+    return moments(*components(stations, rho, length), order, degree)
 
 
 def folds(stations, buffer):
