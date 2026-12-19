@@ -1,6 +1,6 @@
 # Cross-eruption results
 
-Browse the fitted isopachs together or open a case for its observations, geological interpretation and thickness–area plot. [Isopach atlas (PDF)](wrapped-angular-covariance/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+Browse the fitted isopachs together or open a case for its observations, geological interpretation and thickness–area plot. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
 ## Catalogue results
 

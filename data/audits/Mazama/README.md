@@ -25,7 +25,7 @@ The [eruption-window study](../../../comparisons/phase-fields/mazama/README.md) 
 | [Unquantified occurrences](occurrences-and-traces.csv) | Traces, cryptotephras, tentative signals and records without thickness |
 | [2022 reuse comparison](buckland2022-input-comparison.csv) | Later model-input table, including changed 1 cm values; not independent field evidence |
 | [Bibliography](compilation-bibliography.csv) | Complete transcribed S1 reference list; a citation is not a claim of verification |
-| [Source manifest](../../sources/mazama/source-manifest.csv) | Download URLs, byte counts and SHA-256 hashes of 222 retrieved source payloads, including 67 bundled originals and 155 linked with their checksums |
+| [Source manifest](../../sources/mazama/source-manifest.csv) | Download URLs, byte counts and SHA-256 hashes of 222 retrieved source payloads, including 61 bundled originals and 161 linked with their checksums |
 | [Search and remaining work](SEARCH_AND_GAPS.md) | Search scope, additional leads, failed retrievals and priority unresolved records |
 | [Data dictionary](DATA_DICTIONARY.md) | Quantity, evidence, coordinate and decision semantics |
 

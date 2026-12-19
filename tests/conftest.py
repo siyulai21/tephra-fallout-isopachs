@@ -7,6 +7,14 @@ import warnings
 import pytest
 
 
+@pytest.fixture(scope="session")
+def published_artifacts():
+    """Restore the signed files once for tests that replay a published fit."""
+    from scripts.release_artifacts import ensure_artifacts
+
+    ensure_artifacts()
+
+
 @pytest.fixture
 def calbuco_metadata_engine(monkeypatch):
     """Exercise source and metadata checks without issuing a historical fit receipt.

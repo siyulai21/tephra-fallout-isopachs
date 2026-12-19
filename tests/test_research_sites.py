@@ -89,8 +89,7 @@ def run(root, *args, ok=True):
 def cli(tmp_path):
     example(tmp_path)
     (tmp_path / "scripts").mkdir()
-    for name in ("research_sites.py", "research_brief.py"):
-        shutil.copyfile(sites.ROOT / "scripts" / name, tmp_path / "scripts" / name)
+    shutil.copyfile(sites.__file__, tmp_path / "scripts/research_sites.py")
     return tmp_path
 
 
@@ -338,15 +337,8 @@ def test_only_metadata_needed_to_list_scope(tmp_path):
         sites.locate(root, CASE, phrase="Creek")
 
 
-def test_no_agenda_match_still_gives_a_local_route(tmp_path, capsys):
-    from scripts.research_brief import find_related
-
-    # Even a malformed registry must stay unopened by the general search.
-    put(tmp_path, sites.REGISTRY, "bad registry")
-    find_related([], [], "A07", tmp_path)
-    text = capsys.readouterr().out
-    assert "WORKFLOW.md" in text and "research_sites.py" not in text
-    put(tmp_path, "scripts/research_sites.py", "raise AssertionError")
-    find_related([], [], "A07", tmp_path)
-    text = capsys.readouterr().out
-    assert "research_sites.py --case SLUG --files" in text and "tables unopened" in text
+def test_numeric_aliases_preserve_token_boundaries_and_leading_zeroes():
+    contains = sites.matcher("A07")
+    assert contains("A-07") and contains("A 07")
+    for other in ("A-7", "A-070", "LA07", "A 07b"):
+        assert not contains(other)

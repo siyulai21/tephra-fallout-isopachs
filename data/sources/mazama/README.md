@@ -2,7 +2,7 @@
 
 [Audit](../../audits/Mazama/README.md) · [CSV manifest](source-manifest.csv) · [JSON manifest](source-manifest.json)
 
-The inventory identifies 222 original payloads by source, byte count and SHA-256. GitHub carries 67 original files. The other 155 have source locators and checksums, including the user-supplied full Young thesis. Each site’s page, table or figure appears in the [locality ledger](../../audits/Mazama/revised-locality-ledger.csv). Public web-only field checks are also identified in the ledger.
+The inventory identifies 222 original payloads by source, byte count and SHA-256. The repository includes 61 original files and links to 161 others, including the Young thesis. The [audit](../../audits/Mazama/validate_audit.py) checks the size and checksum of every bundled file and any linked copy present under its listed name. Each site’s page, table or figure appears in the [locality ledger](../../audits/Mazama/revised-locality-ledger.csv). Public web-only field checks are also identified in the ledger.
 
 | Original source | Contents | Publication handling |
 |---|---|---|
@@ -34,9 +34,9 @@ The inventory identifies 222 original payloads by source, byte count and SHA-256
 | [buckland2022-esm3.xlsx](<buckland2022-esm3.xlsx>) | Buckland et al.2022; Modelling transport and deposition of distal Mazama ash | Bundled original. |
 | [buckland2022.html](<buckland2022.html>) | Buckland et al.2022; Modelling transport and deposition of distal Mazama ash | Bundled original. |
 | [buckland2024-s1.xlsx](<buckland2024-s1.xlsx>) | Buckland et al.2024; Complex precursory activity | Bundled original. |
-| [buckland2024-s2.docx](<buckland2024-s2.docx>) | Buckland et al.2024; Complex precursory activity | Bundled original. |
+| [buckland2024-s2.docx](<https://www.jvolcanica.org/ojs/index.php/volcanica/article/download/241/467>) | Buckland et al.2024; Complex precursory activity | Source-linked original and acquisition checksum. |
 | [buckland2024.html](<buckland2024.html>) | Buckland et al.2024; Complex precursory activity | Bundled original. |
-| [buckland2024.pdf](<buckland2024.pdf>) | Buckland et al.2024; Complex precursory activity | Bundled original. |
+| [buckland2024.pdf](<https://doi.org/10.30909/vol.07.02.853869>) | Buckland et al.2024; Complex precursory activity | Source-linked original and acquisition checksum. |
 | [buckland2024.xml](<buckland2024.xml>) | Buckland et al.2024; Complex precursory activity | Bundled original. |
 | [buckley1969.pdf](<https://www.cambridge.org/core/services/aop-cambridge-core/content/view/59FDF8D76E95310FDBBED4678BDD8B02/S0033822200064444a.pdf/div-class-title-isotopes-radiocarbon-measurements-vii-div.pdf>) | Buckley JD, Willis EH (1969) Isotopes’ Radiocarbon Measurements VII. Radiocarbon 11:53–105. https://doi.org/10.1017/S0033822200064444 | Source-linked original and acquisition checksum. |
 | [buckley1970.pdf](<https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9FF5EBA7DF6C340CBEA9FC2726BEEA83/S0033822200036225a.pdf/isotopes_radiocarbon_measurements_viii.pdf>) | Buckley and Willis1970; Isotopes Radiocarbon Measurements VIII | Source-linked original and acquisition checksum. |
@@ -54,12 +54,12 @@ The inventory identifies 222 original payloads by source, byte count and SHA-256
 | [crandell1967.pdf](<crandell1967.pdf>) | Crandell and Mullineaux1967; Volcanic hazards at Mount Rainier, Washington; USGS Bulletin1238 | Bundled original. |
 | [crater-lake-2832-pamphlet.pdf](<https://pubs.usgs.gov/sim/2832/>) | USGS SIM 2832 Crater Lake geologic map, source control and vent interpretation | Source-linked original and acquisition checksum. |
 | [crater-lake-geology.zip](<https://pubs.usgs.gov/sim/2832/>) | Bacon, Ramsey and Dutton, USGS SIM 2832 Crater Lake geologic map GIS | Source-linked original and acquisition checksum. |
-| [crawford2025.pdf](<crawford2025.pdf>) | Crawford et al.2025 western Canada tephra profiles | Bundled original. |
+| [crawford2025.pdf](<https://doi.org/10.1016/j.geomorph.2025.110003>) | Crawford et al.2025 western Canada tephra profiles | Source-linked original and acquisition checksum. |
 | [csd-cores.csv](<https://cse.umn.edu/csd/data-distribution>) | University of Minnesota Continental Scientific Drilling Facility, LacCore published collection inventory | Source-linked original and acquisition checksum. |
 | [cummings2014.pdf](<https://doi.org/10.4236/jwarp.2014.619158>) | Cummings, Weatherford and Mowbray 2014, Hydrogeology of pumice-hosted fens in the Winema-Fremont National Forest | Source-linked original and acquisition checksum. |
 | [cummings2016.pdf](<https://www.scirp.org/pdf/jwarp_2016102613224003.pdf>) | Weatherford and Cummings 2016, Ground- and surface-water interactions at Round Meadow, diagrams and vibracores | Source-linked original and acquisition checksum. |
 | [dallimore2008.pdf](<https://paleo.ulaval.ca/wp-content/uploads/2011/06/Dallimore_et_al_2008.pdf>) | Dallimore et al.2008 Effingham Inlet MD02-2494 | Source-linked original and acquisition checksum. |
-| [davies2024.pdf](<davies2024.pdf>) | Davies et al.2024; Greenland early-mid Holocene cryptotephra | Bundled original. |
+| [davies2024.pdf](<https://doi.org/10.1016/j.quascirev.2024.108707>) | Davies et al.2024; Greenland early-mid Holocene cryptotephra | Source-linked original and acquisition checksum. |
 | [duncan2025-pangaea.txt](<duncan2025-pangaea.txt>) | Duncan et al.2025 LLCore2 pollen dataset and core coordinates | Bundled original. |
 | [dyck1965.pdf](<https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0E4F1EC28309EA93739F1A114995E5CC/S0033822200037061a.pdf/div-class-title-geological-survey-of-canada-radiocarbon-dates-iv-div.pdf>) | Dyck W, Fyles JG, Blake W (1965) Geological Survey of Canada radiocarbon dates IV. Radiocarbon 7:24–46 | Source-linked original and acquisition checksum. |
 | [dyck1966.pdf](<https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4066347C0FA1B11BA2FF8FB1CCCB4CB8/S0033822200000072a.pdf/div-class-title-geological-survey-of-canada-radiocarbon-dates-v-div.pdf>) | Dyck W, Lowdon J, Fyles JG, Blake W (1966) Geological Survey of Canada radiocarbon dates V. Radiocarbon 8:96–127 | Source-linked original and acquisition checksum. |
@@ -93,7 +93,7 @@ The inventory identifies 222 original payloads by source, byte count and SHA-256
 | [jensen2019-supp3.xlsx](<https://ars.els-cdn.com/content/image/1-s2.0-S1040618218311911-mmc3.xlsx>) | Jensen et al. (2019), supplementary workbook, Tables S1–S5 | Source-linked original and acquisition checksum. |
 | [jensen2021-chemistry.xlsx](<https://ars.els-cdn.com/content/image/1-s2.0-S0277379121004492-mmc1.xlsx>) | Jensen et al. 2021, Supplementary Data 1, glass compositions and standards | Source-linked original and acquisition checksum. |
 | [jensen2021-profiles.xlsx](<https://ars.els-cdn.com/content/image/1-s2.0-S0277379121004492-mmc2.xlsx>) | Jensen et al. 2021, Supplementary Data 2, site stratigraphy and original count profiles | Source-linked original and acquisition checksum. |
-| [jensen2021.pdf](<jensen2021.pdf>) | Jensen et al.2021; Northeastern North America tephrostratigraphic framework | Bundled original. |
+| [jensen2021.pdf](<https://doi.org/10.1016/j.quascirev.2021.107242>) | Jensen et al.2021; Northeastern North America tephrostratigraphic framework | Source-linked original and acquisition checksum. |
 | [johnson1994.pdf](<johnson1994.pdf>) | Johnson, Clausnitzer, Mehringer and Oliver1994; Biotic and abiotic processes of eastside ecosystems; PNW-GTR-322 | Bundled original. |
 | [koote1982.pdf](<https://archive.org/download/DTIC_ADA151998/DTIC_ADA151998.pdf>) | Roll ed. 1982, Kootenai Canyon Archaeology, 1979 LAURD final mitigation report. DTIC ADA151998. | Source-linked original and acquisition checksum. |
 | [ksnea-stream.json](<ksnea-stream.json>) | USGS GNIS 1518469 Damnation Creek | Bundled original. |
@@ -186,7 +186,7 @@ The inventory identifies 222 original payloads by source, byte count and SHA-256
 | [plss-walker5.json](<plss-walker5.json>) | BLM Willamette Meridian 27S 10E, section 5: original parcel polygon | Bundled original. |
 | [pringle2001-facies.pdf](<https://www.dnr.wa.gov/Publications/ger_psrc01_pringle_scott.pdf>) | Pringle & Scott (2001), postglacial volcanism and the Puget Lowland | Source-linked original and acquisition checksum. |
 | [rabett2019.html](<rabett2019.html>) | Rabett et al.2019; Balsam Creek kettle-lake palaeoenvironment | Bundled original. |
-| [rabett2019.pdf](<rabett2019.pdf>) | Rabett et al.2019; Balsam Creek kettle-lake palaeoenvironment | Bundled original. |
+| [rabett2019.pdf](<https://doi.org/10.5334/oq.54>) | Rabett et al.2019; Balsam Creek kettle-lake palaeoenvironment | Source-linked original and acquisition checksum. |
 | [ridley2008.pdf](<https://depts.washington.edu/pnwcesu/reports/J9W88030002_Final_Report_1.pdf>) | Spooner, Brubaker and Foit 2008, Ridley Lake, North Cascades | Source-linked original and acquisition checksum. |
 | [riedel2001-usgs.html](<riedel2001-usgs.html>) | Riedel, Pringle and Schuster2001 USGS author abstract | Bundled original. |
 | [royse1964-metadata.html](<https://pubs.usgs.gov/ds/2006/182/source_metadata/TechRep111/TechRep111.html>) | Royse 1964 technical report 111, station navigation and original sampling, as catalogued by USGS | Source-linked original and acquisition checksum. |

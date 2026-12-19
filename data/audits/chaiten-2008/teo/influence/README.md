@@ -32,7 +32,7 @@ Run the offline verification and tests from the repository root.
 .venv/bin/python -m pytest -q tests/test_andes_chaiten_teo_effect.py tests/test_andes_chaiten_lake_result.py
 ```
 
-Full regeneration requires the two production packets, the current checkout with the [comparison driver](../../../../../benchmarks/andes_chaiten_teo_effect.py), and the source revisions below. The [coastal archive](../../../../../comparisons/wrapped-angular-covariance/chaiten-coast/README.md) contains just the four packet files needed from that release. Set `LAKE` to the directory containing `artifacts.json`, `report.json`, `earth-integrals.json` and `posterior.npz` from the tabulated 330-site release. The intended published location is `eruptions/chaiten-2008/results/wrapped-angular-covariance`. For a fresh production replay use the 330-site entry in the [field roster](../../../../../docs/research/field-candidates.json) with source `6760597b19909550764943401e9cfb32dd9c3ef4`.
+Full regeneration requires the two production packets, the current checkout with the [comparison driver](../../../../../benchmarks/andes_chaiten_teo_effect.py), and the source revisions below. The [coastal archive](../../../../../comparisons/wrapped-angular-covariance/chaiten-coast/README.md) contains just the four packet files needed from that release. Set `LAKE` to the directory containing `artifacts.json`, `report.json`, `earth-integrals.json` and `posterior.npz` from the tabulated 330-site release. The intended published location is `eruptions/chaiten-2008/results/wrapped-angular-covariance`. For a fresh production replay use the 330-site entry in the [field roster](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/field-candidates.json) with source `6760597b19909550764943401e9cfb32dd9c3ef4`.
 
 ```bash
 set -eu
@@ -42,17 +42,18 @@ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLBACKEND=Agg
 work=$(mktemp -d)
 if test -z "${LAKE:-}"
 then
-    "$py" -m benchmarks.field_candidates --case chaiten-2008 --stage "$work/source"
+    git show f9da69d0:docs/research/field-candidates.json > "$work/roster.json"
+    "$py" -m benchmarks.field_candidates --roster "$work/roster.json" --case chaiten-2008 --stage "$work/source"
     git archive 6760597b19909550764943401e9cfb32dd9c3ef4 src | tar -x -C "$work/source"
     LAKE="$work/field/chaiten-2008"
     (
         cd "$work/source"
         export PYTHONPATH="$PWD:$root"
-        "$py" -P -m benchmarks.field_candidates --case chaiten-2008 --preflight
+        "$py" -P -m benchmarks.field_candidates --roster "$work/roster.json" --case chaiten-2008 --preflight
         "$py" -P -m src.empirical_isopach.cli fit chaiten-2008 \
             --numerics accelerated --resume --output "$LAKE"
     )
-    "$py" -m benchmarks.field_candidates --case chaiten-2008 --results "$work/field" --require-all
+    "$py" -m benchmarks.field_candidates --roster "$work/roster.json" --case chaiten-2008 --results "$work/field" --require-all
 fi
 "$py" - "$LAKE" <<'PY'
 import json, sys

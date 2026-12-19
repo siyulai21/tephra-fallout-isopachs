@@ -35,6 +35,31 @@ def test_case_plan_keeps_shared_checks():
     assert "verify_btm_two_phase" not in commands
 
 
+@pytest.mark.parametrize("case", ["toya", "aso-4", "tajogaite-2021", "hudson-1991"])
+def test_source_replay_restores_artifacts_once_only_for_checks_using_a_posterior(monkeypatch, case):
+    from subprocess import CompletedProcess
+
+    from benchmarks import verify_sources
+    from scripts import release_artifacts
+
+    events = []
+
+    def run(command, cwd):
+        events.append(command[2])
+        return CompletedProcess(command, 0)
+
+    monkeypatch.setattr(verify_sources.subprocess, "run", run)
+    monkeypatch.setattr(release_artifacts, "ensure_artifacts", lambda: events.append("restore"))
+    argv = ["verify_sources", "--case", case]
+    monkeypatch.setattr(verify_sources.sys, "argv", [*argv, "--list"])
+    verify_sources.main()
+    assert events == []
+    monkeypatch.setattr(verify_sources.sys, "argv", argv)
+    verify_sources.main()
+    expected = [] if case == "hudson-1991" else ["restore"]
+    assert events == expected + [check.argv()[2] for check in plan(datasets(), [case])]
+
+
 def test_recovery_detects_damaged_receipts_and_missing_files(tmp_path):
     member = tmp_path / "forecast"
     member.write_bytes(b"validated")
@@ -50,7 +75,7 @@ def test_recovery_detects_damaged_receipts_and_missing_files(tmp_path):
         check_files(tmp_path, {"../wrong": "0"}, verify=False)
 
 
-def test_catalogue_status_includes_warnings_without_hiding_checked_cases():
+def test_catalogue_status_includes_warnings_without_hiding_checked_cases(published_artifacts):
     records = datasets()
     result = status(records)
     assert not result["errors"]
@@ -183,7 +208,7 @@ def test_bad_survey_structure_cannot_report_consistent_cases(tmp_path, body):
     assert not report["cases"] and list(report["errors"]) == ["extent"]
 
 
-def test_archive_drift_is_a_case_error_even_in_the_fast_reader(monkeypatch):
+def test_archive_drift_is_a_case_error_even_in_the_fast_reader(monkeypatch, published_artifacts):
     from benchmarks import research_status
 
     records = datasets()

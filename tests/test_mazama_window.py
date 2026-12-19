@@ -1,6 +1,8 @@
 """Reproduce the Mazama section checks and challenge their interpretation."""
 from collections import Counter
 from fractions import Fraction
+from hashlib import sha256
+import json
 from statistics import median
 
 import pytest
@@ -18,6 +20,32 @@ def test_replay(tmp_path):
     assert len(list(tmp_path.glob("*.csv"))) == 8
     for f in tmp_path.glob("*.csv"):
         assert f.read_bytes() == (mw.STUDY / f.name).read_bytes()
+
+
+def test_linked_article_still_checks_edition(tmp_path, monkeypatch):
+    for name in ("ROOT", "STUDY", "SOURCE"):
+        monkeypatch.setattr(mw, name, tmp_path)
+    article = tmp_path / "buckland2024.pdf"
+    workbook = tmp_path / "buckland2024-s1.xlsx"
+    workbook.write_bytes(b"workbook")
+    digest = sha256(b"article").hexdigest()
+    (tmp_path / "inputs.sha256").write_text(
+        f"{digest}  {article.name}\n{sha256(workbook.read_bytes()).hexdigest()}  {workbook.name}\n")
+    manifest = tmp_path / "source-manifest.json"
+    manifest.write_text(json.dumps([dict(file=article.name, sha256=digest, bundled=False, url="https://example.org")]))
+    mw.verify_inputs()
+    article.write_bytes(b"article")
+    mw.verify_inputs()
+    article.write_bytes(b"wrong edition")
+    with pytest.raises(ValueError, match="Check source edition"):
+        mw.verify_inputs()
+    article.unlink()
+    workbook.unlink()
+    with pytest.raises(FileNotFoundError):
+        mw.verify_inputs()
+    manifest.write_text("[]")
+    with pytest.raises(ValueError, match="Missing source receipt"):
+        mw.verify_inputs()
 
 
 def test_sections_and_disjoint_beds():

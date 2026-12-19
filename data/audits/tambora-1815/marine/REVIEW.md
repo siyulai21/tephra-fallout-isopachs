@@ -25,7 +25,7 @@ Searches included author and thesis catalogues, the [NIOZ series](https://imis.n
 
 ## Independent readings
 
-Each reader used only the [assignment guide](../../../../docs/research/REVIEW.md) at `d58405d997cc4577d3ee34569b709ee93193eb9b` inside the project. Readers used separate directories, wrote designs and saved answers without feedback or project results. The first three knew their keys and the target eruption. The first two received the 2013 DOI and could see that publication. Later shared links to expedition sources contained no proposed answer. Public search snippets can expose later interpretations. The director knew earlier work. Reading an interim T summary before its author finished appending sources did not change the assignment. The comparison below uses the completed return. No reader supplied a second field observation.
+Each reader used only the [assignment guide](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/REVIEW.md) at `d58405d997cc4577d3ee34569b709ee93193eb9b` inside the project. Readers used separate directories, wrote designs and saved answers without feedback or project results. The first three knew their keys and the target eruption. The first two received the 2013 DOI and could see that publication. Later shared links to expedition sources contained no proposed answer. Public search snippets can expose later interpretations. The director knew earlier work. Reading an interim T summary before its author finished appending sources did not change the assignment. The comparison below uses the completed return. No reader supplied a second field observation.
 
 | Assignment and limits | First answer and subsequent check |
 |---|---|

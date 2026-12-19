@@ -18,7 +18,7 @@ def publication():
     return Path(__file__).resolve().parents[1] / "eruptions/tambora/results/wrapped-angular-covariance"
 
 
-def test_retagging_a_release_cannot_change_the_model(tmp_path):
+def test_retagging_a_release_cannot_change_the_model(tmp_path, published_artifacts):
     copytree(publication(), tmp_path, dirs_exist_ok=True)
     info = compare.load(tmp_path, "artifacts.json")["identity"]
     assert verified_release(tmp_path, info)
@@ -46,7 +46,7 @@ def test_retagging_a_release_cannot_change_the_model(tmp_path):
     assert not verified_release(tmp_path, changed)
 
 
-def test_current_real_packets_self_consistent():
+def test_current_real_packets_self_consistent(published_artifacts):
     folder = publication()
     report, identity, sources, view = compare.signed(folder, REFERENCE)
     assert view.deposit.numerical_backend == REFERENCE
@@ -57,7 +57,7 @@ def test_current_real_packets_self_consistent():
         compare.signed(folder, "accelerated")
 
 
-def test_a_different_engine_during_calculation_preserves_completed_release(tmp_path, monkeypatch):
+def test_a_different_engine_during_calculation_preserves_completed_release(tmp_path, monkeypatch, published_artifacts):
     from src.empirical_isopach.core.catalog import resolve_dataset
     from src.empirical_isopach.models.wrapped_angular import report
 

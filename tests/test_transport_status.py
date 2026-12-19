@@ -47,7 +47,7 @@ def test_writer_beats_stale_receipt_and_lock_file_alone_is_never_a_writer(tmp_pa
     assert status.inspect(other, {})["state"] == "partial"
 
 
-def test_real_receipt_is_compared_with_expected_history_and_settings():
+def test_real_receipt_is_compared_with_expected_history_and_settings(published_artifacts):
     # The same publication reader handles any edition. Use a live catalogue
     # record to test it even if the catalogue later gains new observations.
     folder = status.ROOT / "eruptions/mocho-enco/results/wrapped-angular-covariance"

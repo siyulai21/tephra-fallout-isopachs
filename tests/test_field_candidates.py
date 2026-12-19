@@ -1,5 +1,6 @@
 """An older, missing or only partly copied field must not satisfy a planned case."""
 
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -10,11 +11,35 @@ import pytest
 from benchmarks import field_candidates as fc
 
 
+def fixture_entry(record):
+    """Use the audit's expected CSV digests, with synthetic model identifiers for tests."""
+    data = fc.ROOT / "data"
+    audit = json.loads((data / record["audit"]).read_bytes())
+    hashes = {k: sha256((data / record[k]).read_bytes()).hexdigest() for k in ("audit", "archive_evidence")}
+    hashes["file"] = audit["fitting_sha256"]
+    original = audit["cases"][record["audit_case"]]["sha256"]
+    entry = dict(
+        revision="a" * 40, input_revision="b" * 40, engine_sha256="c" * 64,
+        record=record, sites=audit["rows_fitted"], sha256=hashes, numerical_backend="reference",
+        protocol="test", continuation="local-direction",
+    )
+    if "reported_file" in record:
+        hashes["reported_file"] = original
+    else:
+        assert hashes["file"] == original
+        entry["shared_csv"] = True
+    if "validation_design" in record:
+        entry.update(validation_sha256="d" * 64, continuation="crosswind-polar")
+    return entry
+
+
 def example():
-    return fc.roster()["fuji-s22"]
+    from benchmarks import pacific_fuji as fuji
+
+    return fixture_entry(fuji.registry("fuji-s22"))
 
 
-def test_first_field_roster_agrees_with_audit_generators():
+def test_explicit_roster_checks_the_audited_csvs_and_site_order(tmp_path):
     from benchmarks import pacific_fuji as fuji
     from benchmarks import spurr_1992 as spurr
     from benchmarks import st_vincent_airfall as stv
@@ -24,8 +49,10 @@ def test_first_field_roster_agrees_with_audit_generators():
     for figure in spurr.DATE:
         rec = spurr.registry(figure)
         expected[rec["slug"]] = rec
-    entries = fc.roster()
-    assert set(expected) <= entries.keys()
+    roster = tmp_path / "examples.json"
+    roster.write_text(json.dumps(dict(schema=1, candidates=[fixture_entry(rec) for rec in expected.values()])))
+    entries = fc.roster(roster)
+    assert set(expected) == entries.keys()
     for slug, rec in expected.items():
         assert entries[slug]["record"] == rec
     for entry in entries.values():
@@ -43,7 +70,8 @@ def test_aniakchak_preserves_each_incomplete_bed_and_interval():
 
     from benchmarks import aniakchak_1931 as alaska
 
-    entry = fc.roster()["aniakchak-1931-t1"]
+    datasets = json.loads((fc.ROOT / "data/datasets.json").read_bytes())["datasets"]
+    entry = fixture_entry(next(r for r in datasets if r["slug"] == "aniakchak-1931-t1"))
     assert entry["record"] == alaska.registry()
     raw = fc.inputs(entry, fc.ROOT / "data")
 
@@ -68,7 +96,13 @@ def test_identify_the_lake_panel_even_when_counts_tie():
     import csv
     import io
 
-    entry = fc.roster()["chaiten-2008"]
+    from benchmarks import andes_chaiten_teo as teo
+
+    entry = fixture_entry(dict(
+        file=f"inputs/{teo.FITTING.name}", reported_file=f"inputs/{teo.REPORTED.name}",
+        audit="audits/chaiten-2008/teo/provenance.json", audit_case="principal",
+        archive_evidence="audits/chaiten-2008/teo/archive-sites.json",
+    ))
     assert entry["sites"] == 330
     bodies = fc.inputs(entry, fc.ROOT / "data")
     for kind in ("file", "reported_file"):
@@ -88,8 +122,7 @@ def test_standalone_no_history_no_results_or_packages(tmp_path):
     p.mkdir()
     script = Path(fc.__file__)
     shutil.copyfile(script, p / script.name)
-    roster = tmp_path / "docs/research/field-candidates.json"
-    roster.parent.mkdir(parents=True)
+    roster = tmp_path / "roster.json"
     roster.write_text(json.dumps({"schema": 1, "candidates": [entry]}))
     data = tmp_path / "data"
     for k in fc.FIELDS:
@@ -98,6 +131,9 @@ def test_standalone_no_history_no_results_or_packages(tmp_path):
         shutil.copyfile(fc.ROOT / "data" / entry["record"][k], dest)
     before = set(tmp_path.rglob("*"))
     cmd = [sys.executable, "-IBS", str(p / script.name)]
+    missing = subprocess.run(cmd, cwd=tmp_path, capture_output=True, text=True)
+    assert missing.returncode == 2 and "--roster" in missing.stderr
+    cmd += ["--roster", str(roster)]
     done = subprocess.run(cmd, cwd=tmp_path, capture_output=True, text=True, check=True)
     assert "134 sites" in done.stdout and "No result packets inspected" in done.stdout
     assert len(done.stdout.splitlines()) == 2
@@ -110,7 +146,9 @@ def test_standalone_no_history_no_results_or_packages(tmp_path):
 
 
 def test_one_csv_only_when_explicit(tmp_path):
-    entry = fc.roster()["soufriere-st-vincent-2021-u1"]
+    from benchmarks import st_vincent_airfall as stv
+
+    entry = fixture_entry(stv.registry("U1"))
     assert entry["sites"] == 59
     fc.stage(entry, tmp_path / "single", fc.ROOT / "data")
     assert set(fc.inputs(entry, tmp_path / "single/data")) == {"file", "audit", "archive_evidence"}

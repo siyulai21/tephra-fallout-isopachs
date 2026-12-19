@@ -2,7 +2,7 @@
 
 **Three sites can have independent pairs and still disagree on the chance of three simultaneous detections.** This matters when checking whether a reconstructed field could give a pattern of upper limits, lower limits or other binary reports. The chance of a joint event depends on what the sites share.
 
-[Synthetic exercise without dependencies](../research/SHORT.md#a-three-site-calculation-with-no-case-files) · [Exact calculator](../../benchmarks/report_moments.py) · [Independent checks](../../tests/test_report_moments.py)
+[Synthetic exercise without dependencies](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/SHORT.md#a-three-site-calculation-with-no-case-files) · [Exact calculator](../../benchmarks/report_moments.py) · [Independent checks](../../tests/test_report_moments.py)
 
 This is a mathematical diagnostic developed on invented inputs. It neither fits a tephra deposit nor changes the [treatment of reported bounds](reported-minimum-fitting.md). The formulas below give sharp bounds **within a stated class of laws**. They are identification limits for fixed probabilities. They do not incorporate uncertainty in those probabilities.
 

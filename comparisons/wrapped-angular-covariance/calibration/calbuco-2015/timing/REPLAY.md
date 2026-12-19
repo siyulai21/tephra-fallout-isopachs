@@ -27,7 +27,7 @@ The [reader](../../../../../benchmarks/calbuco_timing.py) targets these exact ed
 
 ## Independent readings
 
-The field and chronology readers worked separately from `42ebb04f81be26b7c279e78c25a317ccce2affdc` before comparison, with a neutral [reading guide](../../../../../docs/research/REVIEW.md) and no prediction scores. The airport reader knew the [field plan](PLAN.md) at `7e251c37157104fc92e40e17dd4c02331a406eec` and recalled the onset provisionally. The director knew the earlier prediction failures. The following fingerprints identify the first answers if the temporary records survive. They are unnecessary for replay.
+The field and chronology readers worked separately from `42ebb04f81be26b7c279e78c25a317ccce2affdc` before comparison, with a neutral [reading guide](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/REVIEW.md) and no prediction scores. The airport reader knew the [field plan](PLAN.md) at `7e251c37157104fc92e40e17dd4c02331a406eec` and recalled the onset provisionally. The director knew the earlier prediction failures. The following fingerprints identify the first answers if the temporary records survive. They are unnecessary for replay.
 
 | Question and exposure | First finding and check | First answer SHA-256 |
 |---|---|---|

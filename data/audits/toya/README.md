@@ -28,7 +28,7 @@ The core review records the positions, stratigraphic and chemical evidence, alte
 
 Table 1 prints its coordinates to 0.1 arcminute and does not state a datum. For matching stations the input follows GSJ’s JGD2000 geometry. Decimal places retained from the GIS describe its encoding.
 
-The compiler’s rounded display value of 1 at ODP1150A, zeros at traces, and midranges at Towada never enter as measured thicknesses. The original fall table distinguishes ash fall, pumice fall and pyroclastic flow. Primary ash-and-pumice fall stations in the widespread ash layer remain in the input. [Original Table 1](../../sources/toya/Machida-Table1.pdf) · [Kudo](https://doi.org/10.9795/bullgsj.69.31) · [Watanabe](https://doi.org/10.4116/jaqua.30.19) · [Anden coast](https://doi.org/10.4116/jaqua.36.183) · [Hachimori gazetteer search](https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%85%AB%E5%B3%B0%E7%94%BA%E5%85%AB%E6%A3%AE)
+The compiler’s rounded display value of 1 at ODP1150A, zeros at traces, and midranges at Towada never enter as measured thicknesses. The original fall table distinguishes ash fall, pumice fall and pyroclastic flow. Primary ash-and-pumice fall stations in the widespread ash layer remain in the input. [Table 1, pp. 132–133](https://doi.org/10.4116/jaqua.26.129) · [Kudo](https://doi.org/10.9795/bullgsj.69.31) · [Watanabe](https://doi.org/10.4116/jaqua.30.19) · [Anden coast](https://doi.org/10.4116/jaqua.36.183) · [Hachimori gazetteer search](https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%85%AB%E5%B3%B0%E7%94%BA%E5%85%AB%E6%A3%AE)
 
 ## Marine station positions
 

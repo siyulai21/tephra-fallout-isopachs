@@ -42,7 +42,7 @@ def test_survival_includes_bed_scatter(monkeypatch):
     np.testing.assert_allclose(pred.reach31, norm.sf(np.log(31./28.)/.4))
 
 
-def test_removals_by_identity_and_reported_minima():
+def test_removals_by_identity_and_reported_minima(published_artifacts):
     data, _, sites = study.evidence()
     for panel, remove in zip(study.PANELS, [set(), study.CORE, study.OUTER, set(), study.OUTER], strict=True):
         selected = study.training(data, sites.iloc[::-1], study.ABLATIONS.get(panel, panel))
@@ -80,7 +80,7 @@ def test_decision_changes_even_below_precision_tolerance():
     assert (slow[slow.window == "core"].count_20pct == 95).all()
 
 
-def test_split_pairs_match_archived_editions():
+def test_split_pairs_match_archived_editions(published_artifacts):
     from benchmarks import pinatubo_marella_folds as folds
     from benchmarks.pinatubo_marella_plot import figure
 

@@ -4,7 +4,7 @@
 
 This is an exploratory test with invented log thicknesses. The [earlier survey study](../../comparisons/wrapped-angular-covariance/volume-prior/diffuse/reporting/effort/README.md) used independent visits. An independent critique proposed the two examples here after seeing those results. We knew the reversal before designing the additional comparisons. No measurements, costs or route assignments from an actual eruption enter this test.
 
-[Short exercise](../research/SHORT.md#test-what-a-second-visit-reveals) · [Calculation](../../benchmarks/paired_visits.py) · [Proof of the crossing](#why-there-is-just-one-crossing) · [Which schedules always improve separation?](visit-order.md) · [Checks](../../tests/test_paired_visits.py)
+[Short exercise](https://github.com/siyulai21/tephra-fallout-isopachs/blob/f9da69d001011a9e3653ea4afd4e78e09833502c/docs/research/SHORT.md#test-what-a-second-visit-reveals) · [Calculation](../../benchmarks/paired_visits.py) · [Proof of the crossing](#why-there-is-just-one-crossing) · [Which schedules always improve separation?](visit-order.md) · [Checks](../../tests/test_paired_visits.py)
 
 ## The decision
 

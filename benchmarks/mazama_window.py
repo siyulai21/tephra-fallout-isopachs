@@ -42,7 +42,16 @@ GROUPS = ("NNE", "ESE", "other")
 def verify_inputs():
     for line in (STUDY / "inputs.sha256").read_text(encoding="utf-8").splitlines():
         digest, path = line.split("  ")
-        if sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+        source = ROOT / path
+        # Only the article is linked. The calculations still require its S1 workbook.
+        if source == SOURCE / "buckland2024.pdf":
+            manifest = json.loads((SOURCE / "source-manifest.json").read_text(encoding="utf-8"))
+            if not any(row["file"] == source.name and not row["bundled"] and row["url"]
+                       and row["sha256"] == digest for row in manifest):
+                raise ValueError(f"Missing source receipt for {path}")
+            if not source.exists():
+                continue
+        if sha256(source.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Check source edition of {path}")
 
 

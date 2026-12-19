@@ -27,10 +27,22 @@ CAULLE_COLUMNS = ["station", "UTM", "A", "B", "C", "D", "E", "F", "G", "H", "K1"
                   "K3", "K4", "K5", "K tot", "A-B", "C-D", "B-F", "C-F", "A-F"]
 
 
-def caulle():
-    folder = SOURCE / CAULLE
+CAULLE_TABLE_SHA256 = "bd80ee4f6437458d59156178ab52f27cc84f2711c61babe3af869b7eab05208b"
+TOYA_TABLE_SHA256 = "fa070f25a004d81decaa9673a5d66fbae41fc7eb1d8bcd5730528e01176af564"
+
+
+def station_table(folder, transcription):
     receipt = json.loads((folder / "upstream.json").read_text())
     source = folder / "Pistolesi-ESM1.docx"
+    if not source.exists():
+        # Published transcription, checked against the unmodified publisher
+        # table before the original moved to private storage.
+        if sha256(transcription.read_bytes()).hexdigest() != CAULLE_TABLE_SHA256:
+            raise ValueError("Pistolesi transcription has changed")
+        rows = read_csv(transcription)
+        if len(rows) != receipt["rows"] or list(rows[0]) != CAULLE_COLUMNS:
+            raise ValueError("Unexpected Unit I transcription layout")
+        return rows
     if sha256(source.read_bytes()).hexdigest() != receipt["sha256"]:
         raise ValueError("Pistolesi Table ESM1 has changed")
     with ZipFile(source) as archive:
@@ -38,15 +50,21 @@ def caulle():
     table, = doc.findall(".//{*}tbl")
     cells = [["".join(cell.itertext()).strip() for cell in line.findall("{*}tc")]
              for line in table.findall("{*}tr")]
-    if len(cells) != 98 or cells[1][2:] != CAULLE_COLUMNS[2:]:
+    if len(cells) != receipt["rows"] + 2 or cells[1][2:] != CAULLE_COLUMNS[2:]:
         raise ValueError("Unexpected Unit I table layout")
+    rows = [dict(zip(CAULLE_COLUMNS, values, strict=True)) for values in cells[2:]]
+    if sha256(csv_bytes(CAULLE_COLUMNS, rows)).hexdigest() != CAULLE_TABLE_SHA256:
+        raise ValueError("Pistolesi table and recorded transcription disagree")
+    return rows
+
+
+def caulle():
+    transcription = station_table(SOURCE / CAULLE, ROOT / "data/audits" / CAULLE / "layer-table.csv")
     references = {"1": "Vent area", "2": "Río Gol Gol", "3": "Paso Cardenal Samoré", "4": "Lago Espejo",
                   "5": "Villa La Angostura", "6": "San Carlos de Bariloche", "7": "Ingeniero Jacobacci"}
     transforms = {zone: Transformer.from_crs(32700 + zone, 4326, always_xy=True) for zone in (18, 19)}
-    rows, transcription = [], []
-    for number, values in enumerate(cells[2:], 3):
-        c = dict(zip(CAULLE_COLUMNS, values, strict=True))
-        transcription.append(c)
+    rows = []
+    for number, c in enumerate(transcription, 3):
         zone, _, east, north = re.fullmatch(r"(18|19)([GH]) (\d+) (\d+)", c["UTM"]).groups()
         lon, lat = transforms[int(zone)].transform(int(east), int(north))
         station, _, key_section = c["station"].partition(" (")
@@ -163,9 +181,21 @@ def build(slug):
     stem = ROOT / "data/inputs" / f"{slug}-{edition}"
     files = publication_files(slug, vent, target, rows, Path(f"{stem}-reported.csv"), Path(f"{stem}-fitting.csv"))
     files.update({ROOT / "data/audits" / slug / name: value for name, value in extra.items()})
+    receipt = ROOT / "data/audits" / slug / "provenance.json"
+    data = json.loads(files[receipt])
+    # The original source inventory identifies the audited edition, including
+    # linked originals. Verify any locally supplied copy before retaining its hash.
+    hashes = data["source_sha256"]
     if slug == TOYA:
-        receipt = ROOT / "data/audits" / slug / "provenance.json"
-        data = json.loads(files[receipt])
+        name, digest = "Machida-Table1.pdf", TOYA_TABLE_SHA256
+    else:
+        name = "Pistolesi-ESM1.docx"
+        digest = json.loads((SOURCE / slug / "upstream.json").read_text())["sha256"]
+    if name in hashes and hashes[name] != digest:
+        raise ValueError(f"Source checksum mismatch for {name}")
+    hashes[name] = digest
+    data["source_sha256"] = dict(sorted(hashes.items()))
+    if slug == TOYA:
         data["principal_limits"] = [
             dict(evidence_id=r["id"], interpreted_upper_cm=float(r["value_cm"]),
                  derivation=r["decision"], qualifications="Conditional on local retention within the reported host or spot.")
@@ -176,7 +206,7 @@ def build(slug):
             "reported_sha256": "efdc3652815848066c7f45596c1d47b376e9dbde430224c24573ad596bbd2a66",
             "fitting_sha256": "a0e474c7e1cc58ed2febf487b18ac36315ef7d0478d2147473c93dc79a8b1c9e",
         }
-        files[receipt] = json_bytes(data)
+    files[receipt] = json_bytes(data)
     return files
 
 
@@ -190,6 +220,10 @@ if __name__ == "__main__":
         stations = read_csv(SOURCE / TOYA / "cruise-stations.csv")
         candidates = [(r["id"], float(r["x_px"]), float(r["y_px"]), r["station"], r["role"]) for r in stations]
         review(TOYA, "kakuwa-fig1b.png", candidates, (0, 0, 490, 630), "md179")
+    if not (SOURCE / CAULLE / "Pistolesi-ESM1.docx").exists():
+        print("Cordón Caulle uses the verified 96-row transcription. Original DOCX absent.")
+    if not (SOURCE / TOYA / "Machida-Table1.pdf").exists():
+        print("Tōya uses the field records. Original Table 1 PDF absent.")
     for case in CASES:
         for path, content in build(case).items():
             if args.verify:

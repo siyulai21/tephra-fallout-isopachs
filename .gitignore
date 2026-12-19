@@ -43,3 +43,13 @@ eruptions/**/predictions.csv
 
 # Synchronization for native fits and derived volume publications.
 .wrapped-publication.lock
+
+# Linked primary documents with recorded digests and local replay paths
+/data/sources/aira-osumi/figures/kobayashi1983.pdf
+/data/sources/shikotsu-1/figures/kakuwa2013.pdf
+/data/sources/cordon-caulle-2011/Pistolesi-ESM1.docx
+/data/sources/toya/Machida-Table1.pdf
+
+# Published fits and map book, restored by scripts/release_artifacts.py
+/eruptions/*/results/wrapped-angular-covariance/posterior.npz
+/comparisons/wrapped-angular-covariance/three-scale-atlas.pdf

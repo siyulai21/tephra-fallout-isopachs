@@ -28,7 +28,17 @@ def test_caldera_inputs_replay_and_spatial_coverage():
         originals = {"aira-osumi": ("kobayashi1983.pdf", "5576df3d0db7890a5895e2f6fae9f43cf7f85613d43d212908f1aa360f63f90f"),
                      "shikotsu-1": ("kakuwa2013.pdf", "6a09f361a1ec0b9e69ffa40b3d891aa46b1541dedb984b07126f114cd7d16558")}
         filename, expected = originals[slug]
-        assert sha256((SOURCE / slug / "figures" / filename).read_bytes()).hexdigest() == expected
+        original = SOURCE / slug / "figures" / filename
+        guide = (SOURCE / slug / "README.md").read_text(encoding="utf-8")
+        assert filename in guide and expected in guide
+        if original.exists():
+            assert sha256(original.read_bytes()).hexdigest() == expected
+        # The exact field map or panel remains a compulsory cross-check.
+        panel, digest = {
+            "aira-osumi": ("kobayashi-fig3.png", "c0a2f489cd59c15378da2d3f918c91bcbbef13de9e1519417e00fc1796f1e609"),
+            "shikotsu-1": ("kakuwa-fig1b.png", "66afa5e15aa93388245cdd4cb0d7421f5f91c57e0e5e748dd6739833cad37a79"),
+        }[slug]
+        assert sha256((SOURCE / slug / panel).read_bytes()).hexdigest() == digest
 
 
 def accepted(slug):

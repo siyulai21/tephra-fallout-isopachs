@@ -406,7 +406,7 @@ def test_later_sections_and_roof_disagreements():
         assert actual["refilled_without_dsm_cm"] < actual["recovered_cm"]
 
 
-def test_saved_perturbations_and_profile_disclosure():
+def test_saved_perturbations_and_profile_disclosure(published_artifacts):
     source = audit.AUDIT / "wrapped-sensitivity.csv"
     sensitivity.run(source, partition.DEFAULT, verify=True)
     results = table("wrapped-sensitivity", "scenario")
@@ -427,7 +427,7 @@ def test_saved_perturbations_and_profile_disclosure():
             assert path.read_bytes() == raw, path
 
 
-def test_common_support_full_projection_and_outer_tail():
+def test_common_support_full_projection_and_outer_tail(published_artifacts):
     summary = json.loads((audit.AUDIT / "common-footprint.json").read_text())
     partition.verify(summary)
     rows = summary["masks"]

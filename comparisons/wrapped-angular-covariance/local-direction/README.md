@@ -1,6 +1,6 @@
 # When can a proximal survey resolve a different fallout direction?
 
-[Model equations](../../../docs/methods/wrapped-angular-covariance.md#local-direction) · [All 17 maps at three scales](../three-scale-atlas.pdf) · [Preceding release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/4466be6befe44652a3c1661bf16e89b79f32297e) · [Earlier gradient experiments](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ec45527bdf93d5ba8d27fa3d5dfe84da8e649c62/comparisons/wrapped-angular-covariance/source-gradient)
+[Model equations](../../../docs/methods/wrapped-angular-covariance.md#local-direction) · [All 17 maps at three scales](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/three-scale-atlas.pdf) · [Preceding release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/4466be6befe44652a3c1661bf16e89b79f32297e) · [Earlier gradient experiments](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ec45527bdf93d5ba8d27fa3d5dfe84da8e649c62/comparisons/wrapped-angular-covariance/source-gradient)
 
 **The clearest gain is at Santorini.** The proximal field resolves a thick east-southeastern sector and the 16 cm line loses its narrow waist. The independent tilt tested in [PR 102](https://github.com/siyulai21/tephra-fallout-isopachs/pull/102) produced an unsupported indentation at Pinatubo. The new rule preserves the smooth 13 cm line in the preceding release. The other survey with enough directional information to change the fit is the updated An-ei dataset. Its western reach changes modestly and several held-out scores worsen slightly.
 
@@ -87,7 +87,7 @@ An exterior gap is a held-out site at least 12 km away with no training site at 
 
 ## Three-scale review
 
-We inspected the [full atlas](../three-scale-atlas.pdf) together with the local diagnostic levels above. The native contour limits and locality symbols are identical in definition for every map. The paired panels preserve the underlying model values and put the two versions on common axes.
+We inspected the [full atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/three-scale-atlas.pdf) together with the local diagnostic levels above. The native contour limits and locality symbols are identical in definition for every map. The paired panels preserve the underlying model values and put the two versions on common axes.
 
 | Eruption | Proximal and intermediate views | Full deposit and limits |
 |---|---|---|

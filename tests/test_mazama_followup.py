@@ -29,7 +29,7 @@ def test_spot_labels():
     assert [r["row"] for r in rims if r["ppm"] > 2000] == [21, 82, 124, 171, 300, 316, 321, 336, 339]
 
 
-def test_scenarios_and_unchanged_sites():
+def test_scenarios_and_unchanged_sites(published_artifacts):
     receipts = table("refits.csv", "case")
     sites = table("medians.csv", "site")
     summaries = table("influence.csv", "case")
