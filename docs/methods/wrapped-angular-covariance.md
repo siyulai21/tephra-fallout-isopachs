@@ -2,6 +2,8 @@
 
 The model estimates primary fallout thickness across Earth. Thinning can change with distance and bearing. All accepted observations, including near-vent sections, condition the same wrapped field and thinning parameters. Each eruption uses the same likelihood and prior families. [Matched results and three-scale review](../../comparisons/README.md)
 
+For a sensitivity fit, [dispersed transport](dispersed-transport.md) changes the thinning kernel and limits growth of the spatial prior. It reduced distal bias on the development surveys but can miss broad deposits.
+
 ## Regional thickness
 
 Work in vent-centred WGS84 Lambert azimuthal equal-area coordinates. Rescale the two chart axes to the authalic disk. Write $r$ for the disk radius in km, $R$ for the authalic Earth radius, $u$ for the bearing, $s$ for a source scale and $q=\sqrt{s^2+r^2}$. The angular taper $h=(r/q)\sqrt{1-(r/2R)^2}$ removes the bearing singularities at the source and antipode.

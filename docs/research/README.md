@@ -4,9 +4,9 @@ Read the [startup override](../../AGENTS.md), [charter](CHARTER.md) and [open fi
 
 ## Choose a question
 
-Open supervisor directives take precedence. [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258) orders one cleanup PR before new research. [#259](https://github.com/siyulai21/tephra-fallout-isopachs/issues/259) then requires a tested model improvement in `src/` followed by a new eruption outside North America, Japan and Iceland with at least 50 primary thickness observations. Keep those PRs separate. Stop diagnostic-only PRs.
+Open supervisor directives take precedence. [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258) is complete. [#259](https://github.com/siyulai21/tephra-fallout-isopachs/issues/259) pairs [dispersed transport](../methods/dispersed-transport.md) with the subsequent [Vesuvius 1631 reconstruction](../../eruptions/vesuvius-1631/README.md).
 
-When these orders are resolved, prioritize evidence at risk, threatened conclusions and consequential reviews alongside outstanding publication work. Compare the value of a proposed check with improving the estimator or adding a survey. The following handovers identify open leads. Check dates, scope and subsequent work before acting.
+Prioritize evidence at risk, threatened conclusions and consequential reviews alongside outstanding publication work. Compare the value of a proposed check with improving the estimator or adding a survey. The following handovers identify open leads. Check dates, scope and subsequent work before acting.
 
 | Topic | Evidence needed or decision at stake |
 |---|---|

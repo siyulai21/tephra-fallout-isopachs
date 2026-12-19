@@ -45,6 +45,7 @@ LA_PALMA = "tajogaite-2021"
 COASTAL_CASES = SOUTHERN_ANDES | {LA_PALMA}
 SURVEY_REGIONS = {
     "vesuvius-pollena-472": "vesuvius",
+    "vesuvius-1631": "vesuvius",
     "fuji-1707": "fuji",
     "mount-st-helens-1980": "mount-st-helens",
     "taupo-232": "taupo",

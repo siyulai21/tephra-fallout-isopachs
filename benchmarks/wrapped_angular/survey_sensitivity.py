@@ -39,6 +39,26 @@ def review(slug):
         from benchmarks.helens_reinspection import sensitivity
 
         return sensitivity()
+    if slug == "vesuvius-1631":
+        from benchmarks.mediterranean_airfall import centimetres
+
+        rows = read_csv(ROOT / "data/audits" / slug / "localities.csv")
+        floor = {r["id"]: ("lower_limit", max(centimetres(r["main_m"]), centimetres(r["ash_m"])), "")
+                 for r in rows if r["main_m"] and r["ash_m"]}
+        points = ["DV1631-494", "SV-G3C", "DV1631-020", "DV1631-299", "DV1631-231", "TM23-1"]
+        return 1, points, {
+            "without-Monticchio": (["TM23-1"], {}),
+            "older-lake-thickness": ([], {"TM23-1": ("measurement", 0.9, "")}),
+            "without-villa": (["SV-G3C"], {}),
+            "without-Pila13": (["DV1631-494"], {}),
+            "without-lake-and-Pila13": (["TM23-1", "DV1631-494"], {}),
+            "without-T11bis": (["DV1631-020"], {}),
+            "without-Nola-Croce-S6": (["DV1631-231", "DV1631-232", "DV1631-233"], {}),
+            "without-ash-only": (select(slug, "source_class", "Late ash only"), {}),
+            "larger-component-floor": ([], floor),
+            "measured-beds-only": (select(slug, "kind", "lower_limit"), {}),
+            "Di-Vito-only": (["SV-G3C", "TM23-1"], {}),
+        }
     if slug == "vesuvius-pollena-472":
         return 4, ["DV472-028", "DV472-120", "DV472-387", "DV472-307"], {
             "measured-beds-only": (select(slug, "kind", "lower_limit"), {}),
@@ -168,7 +188,7 @@ def review(slug):
 
 
 CASES = (
-    "askja-1875", "el-chichon-1982", "vesuvius-pollena-472", "fuji-1707", "mount-st-helens-1980", "taupo-232",
+    "askja-1875", "el-chichon-1982", "vesuvius-pollena-472", "vesuvius-1631", "fuji-1707", "mount-st-helens-1980", "taupo-232",
     "kikai-akahoya", "hudson-1991", "mocho-neltume", "mocho-pirehueico", "mocho-huilo", "mocho-enco",
 )
 

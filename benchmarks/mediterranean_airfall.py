@@ -1,4 +1,4 @@
-"""Replay the Pollena primary-fall review from Di Vito et al.'s field database."""
+"""Replay the 472 and 1631 Somma–Vesuvius primary fallout surveys."""
 import argparse
 from collections import Counter
 from decimal import Decimal
@@ -116,25 +116,33 @@ def locality(number, cells):
     return row
 
 
-def build():
+def field_database():
     source = SOURCE / SLUG
     if sha256((source / "zenodo-10814860.json").read_bytes()).hexdigest() != METADATA_SHA:
         raise ValueError("Check the field definitions against the original Zenodo record")
     worksheet = sheet(source / "Dataset_2024.xlsx", 1, expected_sha256=BOOK_SHA)
     _, headings = next(worksheet)
-    rows, original = [], []
+    if [headings[k] for k in "IJKLM"] != ["1631_PRIM", "1631_ASH", "1631_SYN", "1631_POST", "EROSION_472"]:
+        raise ValueError("Check the event columns")
+    sites, original = [], []
     for number, cells in worksheet:
         if "A" in cells:
-            rows.append(locality(number, cells))
+            sites.append((number, cells))
         elif cells.keys() - set("NOPQRS"):
             raise ValueError(f"Unassigned field observation at row {number}")
-        raw = dict(workbook_row=number, parent_id=rows[-1]["source_id"])
+        raw = dict(workbook_row=number, parent_id=int(sites[-1][1]["A"]))
         raw.update({name.strip(): cells.get(col, "") for col, name in headings.items()})
         original.append(raw)
 
-    ids = {r["source_id"] for r in rows}
-    if ids != set(range(1, 576)) - {222, 310} or len(original) != 592:
+    ids = {int(cells["A"]) for _, cells in sites}
+    if ids != set(range(1, 576)) - {222, 310} or len(sites) != 573 or len(original) != 592:
         raise ValueError("Unexpected site list or continuation rows")
+    return sites, original
+
+
+def build():
+    sites, original = field_database()
+    rows = [locality(number, cells) for number, cells in sites]
     events = Counter(r["kind"] for r in rows)
     positions = {(r["longitude"], r["latitude"]) for r in rows if r["kind"]}
     if events != {"measurement": 37, "lower_limit": 86, "": 450} or len(positions) != 123:
@@ -147,11 +155,67 @@ def build():
     return files
 
 
+def locality_1631(number, cells):
+    site = int(cells["A"])
+    lon, lat = PROJECT.transform(float(cells["C"]), float(cells["D"]))
+    main, ash = (centimetres(cells.get(k)) for k in "IJ")
+    parts = [cm for cm in (main, ash) if cm is not None]
+    if any(cm <= 0 for cm in parts):
+        raise ValueError(f"Review non-positive primary thickness at {site}")
+    scope = {(False, False): "No primary reading", (True, False): "Main sequence only",
+             (False, True): "Late ash only", (True, True): "Main sequence and late ash"}
+    row = record(f"DV1631-{site:03d}", cells["B"], f"{lon:.9f}", f"{lat:.9f}",
+                 str(sum(parts)) if parts else "", scope[main is not None, ash is not None],
+                 f"Di Vito et al. (2024), Dataset row {number}, ID {site}, cols I/J",
+                 f"{cells['T']}, {cells['U']}")
+    row.update(workbook_row=number, source_id=site, utm33n_e_m=cells["C"], utm33n_n_m=cells["D"],
+               main_m=cells.get("I", ""), ash_m=cells.get("J", ""),
+               syn_lahar_m=cells.get("K", ""), post_lahar_m=cells.get("L", ""))
+    if not parts:
+        hold(row, "", "Only lahar information. No local primary bound." if cells.keys() & {"K", "L"}
+             else "No 1631 entry. No evidence of absence.")
+    elif len(parts) == 1:
+        missing_unit = "Main sequence" if main is None else "Late ash"
+        reason = f"{missing_unit} unreported. Use the preserved component as a minimum."
+        if site == 494:
+            reason += " Retain Pila13 as entered. The nearby lahar sections give no primary reading."
+        accept(row, "lower_limit", parts[0], reason)
+    else:
+        accept(row, "measurement", sum(parts), "Add the two disjoint preserved fallout components once.")
+    return row
+
+
+def build_1631():
+    sites, _ = field_database()
+    rows = [locality_1631(number, cells) for number, cells in sites]
+    villa = record("SV-G3C", "Villa Augustea, Somma Vesuviana", "14.424110", "40.875767",
+                   "~40", "Aggregate fallout", "Niihori et al. (2007), p. 131, §4.5 and Appendix 4-6",
+                   "G3C-Af, North Wall N6. Archaeological site position, not a surveyed wall coordinate.")
+    accept(villa, "measurement", 40, "Approximate total including about 5 cm of basal layers. "
+           "Use one section for the excavation. Exclude overlying mudflows.")
+    lake = record("TM23-1", "Lago Grande di Monticchio", "15.605699", "40.929600",
+                  "1", "Tentative 1631 correlation", "d’Oliveira et al. (2026), Table B.2, D.1.1 and PANGAEA.989981",
+                  "MONTI23-II, MON23-1 A01_40-41. Core top and base at 40 and 41 cm.")
+    accept(lake, "measurement", 1, "Measured bed. Assignment rests on stratigraphic position and "
+           "two glass analyses. Test omission and the older TM-1 reading separately.")
+    rows.extend((villa, lake))
+    events = Counter(r["kind"] for r in rows)
+    positions = {(r["longitude"], r["latitude"]) for r in rows if r["kind"]}
+    if events != {"measurement": 22, "lower_limit": 51, "": 502} or len(positions) != 73:
+        raise ValueError(f"Review the 1631 survey: {events}, {len(positions)} positions")
+    definition = ("Somma–Vesuvius, December 1631. Preserved primary fallout including late ash "
+                  "and a tentative distal lake bed. Excludes density currents and lahars.")
+    inputs = ROOT / "data/inputs"
+    return publication_files("vesuvius-1631", VENT, definition, rows,
+                             inputs / "vesuvius-1631-airfall-reported.csv",
+                             inputs / "vesuvius-1631-airfall-fitting.csv", source_dir=SOURCE / SLUG)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    for path, content in build().items():
+    for path, content in (build() | build_1631()).items():
         if args.verify:
             if path.read_bytes() != content:
                 raise ValueError(f"Source replay differs at {path}")

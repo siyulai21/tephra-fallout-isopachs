@@ -154,3 +154,45 @@ def joint_volumes(deposit, data, latitude, counts=(256, 1024, 4096, 16384, 65536
         refinement=history,
         final_draws_km3=values[-1].tolist(),
     )
+
+
+def log_volume_mean_bound(regional):
+    """Upper bound on log E[volume in km³] for the retained dispersed mixture.
+
+    This integrates a radial envelope analytically, without field samples
+    or numerical area quadrature. A separate source excess is not included.
+    """
+    from scipy.special import logsumexp
+    from .geometry import DISPERSED, INCREMENT_FACTOR, SHAPES, basis
+
+    if regional.continuation.mode != DISPERSED:
+        raise ValueError("The volume bound requires dispersed transport")
+    reaches = np.array(SHAPES)[:, 0]
+    radius = np.sqrt(2.0 * np.log(INCREMENT_FACTOR))
+    bounds = np.full(len(regional.weights), np.nan)
+    for group in regional.groups:
+        scale = group.design[0]
+        # Angular dilution can only subtract. On extending the radial
+        # envelope to infinity, integrate q dq from the source scale.
+        ratio = scale / reaches[group.shape % len(reaches)]
+        integral = np.divide(np.log(ratio), ratio - 1.0, out=np.ones_like(ratio), where=ratio != 1)
+        volume = 2.0 * np.pi * scale**2 * integral / 1000.0  # vent reference 100 cm
+        vent = basis(np.zeros((1, 2)), regional.axis, *group.design,
+                     regional.covariance, regional.continuation)[0]
+        covariance = group.covariance
+        minimum = np.linalg.eigvalsh(covariance)[0]
+        if minimum < -1.e-8:
+            raise ArithmeticError("Indefinite regional coefficient covariance")
+        if minimum < 0:
+            # Dominate both the stored matrix and the sampler's PSD projection.
+            covariance = covariance - minimum * np.eye(len(vent))
+        cv = covariance @ vent
+        # Maximize the two variable terms in the lognormal moment
+        # separately over a ball of basis increments. The intercept cancels.
+        linear = np.linalg.norm((group.beta + cv)[:, 1:], axis=1)
+        eigenvalue = np.linalg.eigvalsh(covariance[1:, 1:])[-1]
+        bounds[group.index] = (np.log(volume) + group.beta @ vent + 0.5 * (vent @ cv)
+                               + radius * linear + 0.5 * radius**2 * eigenvalue)
+    if not np.isfinite(bounds).all():
+        raise ArithmeticError("Missing or nonfinite volume bound")
+    return float(logsumexp(bounds, b=regional.weights))

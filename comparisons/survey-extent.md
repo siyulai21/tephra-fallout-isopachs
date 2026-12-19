@@ -8,7 +8,7 @@ The chart partitions the volume under each median thickness map. The green area 
 
 ## Is thin fallout always far away?
 
-**Eight of the 36 maps place more than half their bulk volume where thickness is below 1 cm.** In four of them over half the volume is both thin and beyond the farthest station. The distinction matters when deciding whether to search the existing survey region for missing layers or look farther afield.
+**Eight of the 37 maps place more than half their bulk volume where thickness is below 1 cm.** In four of them over half the volume is both thin and beyond the farthest station. The distinction matters when deciding whether to search the existing survey region for missing layers or look farther afield.
 
 ![Volume below 1 cm as a share of each median map, split inside the survey hull, between hull and farthest site, and farther away](thin-fallout.png)
 
