@@ -1,0 +1,41 @@
+# El Reventador (Ecuador)
+
+**Eruption age** 3 November 2002 · **Mapped fallout** Ash fall observed 3–6 November, mixed compaction. [Dating reference](https://doi.org/10.1016/j.jsames.2026.105997)
+
+The median map gives a provisional **0.0844 km³ of bulk fallout**. About 71% of it lies within 50 km of the crater. Just three readings come from that region, all early reports from outside the main field team. The map estimates a mixed set of rain-compacted and loose deposits. The eastern cloud and the accumulation after each visit remain poorly known.
+
+## Principal thickness dataset
+
+| Accepted sites | Measurements | Minima | Upper limits | Ranges |
+|---:|---:|---:|---:|---:|
+| 68 | 65 | 0 | 2 | 1 |
+
+We use the mean layer depth at each visit and a 3–5 mm report from the old Quito airport. The two limits are <0.5 mm. The authors' loose and rain-compacted estimates describe alternative states of the same ash. Repeated samples from Quito cannot be summed. The 2002 paroxysm opened a much longer period of activity. This case excludes pyroclastic currents and subsequent eruptions.
+
+[Observation atlas and site index](observations/README.md) · [Reported and fitting CSV](../../data/inputs/reventador-2002-survey-observations.csv) · [Field audit](../../data/audits/reventador-2002/README.md) · [Source and credits](../../data/sources/reventador-2002/README.md)
+
+## Volumes and geographic prediction
+
+The pointwise lower and upper quartile maps integrate to **0.0451 and 0.329 km³**. Coherent deposit draws give a conditional 95% interval of **0.0432–1.18 km³**. Numerical checks passed. These calculations condition on the selected observations and model. They cannot establish how much the unmeasured eastern plume deposited.
+
+On 67 common survey sites the median map gives **0.0804 km³ as observed, 0.0875 km³ loose and 0.0452 km³ rain compacted**. The paper uses rain-compacted contours and adds a separate allowance for missing material. Its final 0.080 km³ and our field-based 0.0844 km³ describe different quantities. [Compare compaction, site selection and extrapolation](../../data/audits/reventador-2002/RESULTS.md).
+
+Only three early reports constrain the inner 50 km. Omitting the nearest (S2, 4 mm at 7.76 km) raises median volume from **0.0844 to 0.150 km³**. This sensitivity matters more than the 5.3% reduction from switching to an exponential tail. The original timing and a second section near S2 would help most.
+
+[![Volume sensitivity, rain-compacted contour areas and the 14 outer measurement predictions](../../data/audits/reventador-2002/comparison.png)](../../data/audits/reventador-2002/RESULTS.md)
+
+The equal-block geographic negative log score is 0.926. The 95% predictive intervals cover 89.2% of measured beds on average across blocks. When all 17 outer sites are withheld together, the median prediction exceeds every one of the 14 measured beds there. In an exploratory test the exponential continuation reduces error at six beds. All 14 remain too thick. Site spacing and the change from early to rain-affected readings may contribute.
+
+[Volume and validation table](results/principal-volumes.csv) · [Diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
+
+## Isopachs at three scales
+
+![The supported 1 cm outline extends west of El Reventador](results/wrapped-angular-covariance/deposit.png)
+
+Only the 1 cm level meets the display rules. It encloses the vent and **17 of 68 sites**, below the 90% target at the minimum level. The observation atlas above includes the thin sites beyond these frames at finer relief resolution. The bulk integral includes the thinner beds, which contribute 30.2% of the median estimate. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Grid and integration](results/wrapped-angular-covariance/deposit.json)
+
+## Thickness–√area extrapolations
+
+![Area ranks and four bulk volume estimates for the preserved ash](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+
+The segmented exponential gives **0.0799 km³**, 5.3% below direct integration. Both use the same 0.0698 km³ core down to 3.54 mm. Beyond that contour the direct field contributes 0.0145 km³ and the exponential 0.0100 km³. The power law gives 0.109 km³ in total and the Weibull 0.0814 km³. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Alternative estimates](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [All results](results/wrapped-angular-covariance/README.md)

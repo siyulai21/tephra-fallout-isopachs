@@ -119,6 +119,11 @@ class IndexBox:
 
 def align_detail_panels(slug, xy, panels):
     """Separate rows that span a regional frame while retaining existing plate numbers."""
+    if slug == "reventador-2002":
+        # Show the crater and the valley around the isolated S2 station.
+        frame = (-5., -13.5, 14., 4.)
+        return [Panel(frame, p.indices) if len(p.indices) == 1 and contains_bounds(frame, p.bounds)
+                else p for p in panels], []
     if slug == "novarupta-1912":
         # Separate the vent logs and tight Kodiak soil clusters from remote Gulf stations.
         frames = [(-98., 39., -77., 57.), (-47., 6., -13., 39.), (-11., -12., 16., 15.),
@@ -739,6 +744,8 @@ def case_page(record, manifest, directory):
                  f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-30 and GLO-90]({COPERNICUS}) · "
                  "[Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · "
                  f"[{WATER_CREDIT}](https://doi.org/10.5281/zenodo.7254221)")
+    if record["slug"] == "reventador-2002":
+        shore = ("[Terrain grids and credit](../../../data/sources/reventador-2002/README.md#relief) · " + shore)
     if record["slug"] == "novarupta-1912":
         shore = ("Bay, village and bearing-based locations are approximate. Some land sections plot "
                  "offshore. [Position checks](../../../data/audits/novarupta-1912/README.md#positions) · "

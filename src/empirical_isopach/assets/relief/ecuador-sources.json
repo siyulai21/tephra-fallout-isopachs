@@ -1,0 +1,80 @@
+{
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_30_N00_00_W078_00_DEM.tif",
+      "sha256": "06cca3602b37fd18a1827f92a1db47280a4c1789771aa7f363afc9df0efa11cc",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N00_00_W078_00_DEM/Copernicus_DSM_COG_30_N00_00_W078_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N00_00_W079_00_DEM.tif",
+      "sha256": "7281f957286fa11ef7068a10f035a2d80642a292c2a90bb2df3766b131695f63",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N00_00_W079_00_DEM/Copernicus_DSM_COG_30_N00_00_W079_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_S01_00_W078_00_DEM.tif",
+      "sha256": "72024053bd3fb7f33f9d989f0ecf6bad114f3279edd56739f345430f645a572f",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_S01_00_W078_00_DEM/Copernicus_DSM_COG_30_S01_00_W078_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_S01_00_W079_00_DEM.tif",
+      "sha256": "7d6e82079cc2afa4e14684431da25a81d182d6dcd7b2f1c37aa66c5f1b7ede43",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_S01_00_W079_00_DEM/Copernicus_DSM_COG_30_S01_00_W079_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N00W090_surface.tif",
+      "sha256": "2ccc323904068cf42d36be32d19cd68f8d47579dc4d502b8ed7955af8ffb5fd4",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N00W090_surface.tif",
+      "arcseconds": 15
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N15W090_surface.tif",
+      "sha256": "2e0f33efebcbe6cc50f3a6dc7c13c78f46e04f648b5f6f3a5ca180c8a5c2f35c",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N15W090_surface.tif",
+      "arcseconds": 15
+    }
+  ],
+  "tiles": [
+    {
+      "case": "reventador-2002",
+      "view": "survey",
+      "file": "ecuador-survey.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        -78.75041666666667,
+        -0.7495833333333334,
+        -77.25041666666667,
+        0.30041666666666667
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_30_N00_00_W078_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N00_00_W079_00_DEM.tif",
+        "Copernicus_DSM_COG_30_S01_00_W078_00_DEM.tif",
+        "Copernicus_DSM_COG_30_S01_00_W079_00_DEM.tif"
+      ],
+      "sha256": "d540fda8fe18bda7e3607f862404010f3476fc4dc264778795ce933421980361"
+    },
+    {
+      "case": "reventador-2002",
+      "view": "region",
+      "file": "ecuador-region.npz",
+      "key": "elevation",
+      "arcseconds": 15,
+      "bounds": [
+        -79.7,
+        -1.5,
+        -76.1,
+        1.0
+      ],
+      "sources": [
+        "ETOPO_2022_v1_15s_N00W090_surface.tif",
+        "ETOPO_2022_v1_15s_N15W090_surface.tif"
+      ],
+      "sha256": "8ba0e86501358538b9244f29a896480fa0a3596e56db5725b98895daa9d9415e"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import io
 import json
 from collections import Counter
 from hashlib import sha256
@@ -18,6 +19,35 @@ TABLES = ROOT / "comparisons/distal-tails"
 def rows(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
+
+
+CATALOGUE = "c897c1c606a274b4754ac311099af2300491dc23092285040a232805bde9a867"
+# Freeze membership independently of the experiment outputs at 24e9d953.
+DISTAL_CASES = frozenset("""
+aira-osumi aniakchak-1931-t1 askja-1875 aso-4 b-tm calbuco-2015 campanian-ignimbrite
+cordon-caulle-2011 el-chichon-1982 fuji-1707 hudson-1991 hunga-2022 ilopango-tbj kikai-akahoya
+laacher-see mazama minoan mocho-enco mocho-huilo mocho-neltume mocho-pirehueico
+mount-st-helens-1980 novarupta-1912 pinatubo-1991-layer-c sakurajima-anei sakurajima-bunmei
+sakurajima-satsuma shikotsu-1 tajogaite-2021 tambora taupo-232 toya veidivotn-1477
+vesuvius-pollena-472 ytt
+""".split())
+
+
+def study_roster():
+    """Permit new catalogue rows only if the original CSV is recoverable byte for byte."""
+    with (ROOT / "comparisons/principal-volumes.csv").open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        original = io.StringIO(newline="")
+        writer = csv.DictWriter(original, fieldnames=reader.fieldnames, lineterminator="\n")
+        writer.writeheader()
+        cases = {}
+        for row in reader:
+            if row["eruption"] in DISTAL_CASES:
+                cases[row["eruption"]] = row["input_sha256"]
+                writer.writerow(row)
+    if len(cases) != 35 or sha256(original.getvalue().encode()).hexdigest() != CATALOGUE:
+        raise ValueError("Use the catalogue identified in comparisons/distal-tails/PLAN.md")
+    return cases
 
 
 def check(row, expected):
@@ -118,8 +148,7 @@ def replay(folder, geographic=False, show=None):
     laws = rows(folder / ("geographic.csv" if geographic else "surveys.csv"))
     sites = rows(folder / ("geographic-sites.csv" if geographic else "sites.csv"))
     key = "block" if geographic else "eruption"
-    expected = (set("0123") if geographic else
-                {r["eruption"] for r in rows(ROOT / "comparisons/principal-volumes.csv")})
+    expected = set("0123") if geographic else set(study_roster())
     if Counter(q[key] for q in laws) != Counter(expected) or {q[key] for q in sites} != expected:
         raise ValueError("Incomplete survey or block roster")
     means, all_deltas, display = [], [], []

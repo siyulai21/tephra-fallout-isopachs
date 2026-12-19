@@ -2,6 +2,8 @@
 
 Use this study's edition of the repository. Its [design](PLAN.md) fixes the model, data and archived partitions. The two main programs are [map reconstruction](../../benchmarks/distal_maps.py) and [area ranks and scoring](../../benchmarks/distal_tails.py) at `7b789f2ff975aa2ac9c062c760f3eafe8c1e0800`. The [additional geographic blocks](GEOGRAPHY.md) use Novarupta only.
 
+Later catalogues can add surveys without changing this experiment. The [roster check](../../benchmarks/distal_tail_replay.py) selects the original 35 cases by name and verifies the full SHA-256 of the study catalogue reconstructed in its original order. It stops if an original row changes or disappears.
+
 ## Start with the published numbers
 
 From the repository root with standard Python 3.11 or later, run

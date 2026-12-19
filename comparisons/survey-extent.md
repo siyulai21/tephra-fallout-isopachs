@@ -8,11 +8,12 @@ The chart partitions the volume under each median thickness map. The green area 
 
 ## Is thin fallout always far away?
 
-**Eight of the 35 maps place more than half their bulk volume where thickness is below 1 cm.** In four of them over half the volume is both thin and beyond the farthest station. The distinction matters when deciding whether to search the existing survey region for missing layers or look farther afield.
+**Eight of the 36 maps place more than half their bulk volume where thickness is below 1 cm.** In four of them over half the volume is both thin and beyond the farthest station. The distinction matters when deciding whether to search the existing survey region for missing layers or look farther afield.
 
 ![Volume below 1 cm as a share of each median map, split inside the survey hull, between hull and farthest site, and farther away](thin-fallout.png)
 
 * At [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md) the thin share is 76.9%. Over half the map volume is thin and **inside** the survey hull. At [Pinatubo](../eruptions/pinatubo-1991-layer-c/README.md) 34.8% of the Layer C volume is thin but just 1.5% is both thin and beyond the survey radius.
+* At [El Reventador](../data/audits/reventador-2002/RESULTS.md), 30.2% is thin but only 5.6% is thin and beyond 119.7 km. The survey hull leaves 35.2% outside. The large gap near the vent matters too. Fully 20.2% of the volume sits inside the distance to the nearest station.
 * At [Enco](../eruptions/mocho-enco/README.md) the concern runs the other way. Of the 55.0% beyond the survey radius, about 41.6 percentage points are **at least** 1 cm thick. This map diagnostic is separate from Enco’s unstable draw interval.
 * [Novarupta](novarupta-1912/README.md) puts 32.3% below 1 cm and 22.4% both below 1 cm and beyond the farthest site. Even the portion of thin volume within that radius challenges a published estimate from separate layers.
 

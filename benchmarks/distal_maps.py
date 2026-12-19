@@ -1,13 +1,13 @@
 """Reconstruct the missing training-only median maps for the 35 archived distal splits."""
 
 import argparse
-import csv
 import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from benchmarks.distal_tail_replay import study_roster
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.numerics import using_numerics
@@ -20,19 +20,13 @@ from src.empirical_isopach.visualization.deposit_field import read_grid, sample_
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "comparisons/distal-tails"
 NOVARUPTA = "novarupta-1912"
-CATALOGUE = "c897c1c606a274b4754ac311099af2300491dc23092285040a232805bde9a867"
 ENGINE = "6aa38834e898f125e9d373b9a7b13b995472c4d0d5d2625573f7e304bc316abb"
 
 
 def roster():
-    catalogue = ROOT / "comparisons/principal-volumes.csv"
-    if digest(catalogue) != CATALOGUE or engine_sha256() != ENGINE:
-        raise ValueError("Use the catalogue and model identified in comparisons/distal-tails/PLAN.md")
-    with catalogue.open() as stream:
-        cases = {r["eruption"]: r["input_sha256"] for r in csv.DictReader(stream)}
-    if len(cases) != 35:
-        raise ValueError("Incomplete roster")
-    return cases
+    if engine_sha256() != ENGINE:
+        raise ValueError("Use the model identified in comparisons/distal-tails/PLAN.md")
+    return study_roster()
 
 
 def grid_path(destination, slug, block):
