@@ -19,7 +19,7 @@ Only work within current session, access, resource and review permissions. Prese
 
 ## Scientific scope
 
-Expand the worldwide catalogue of explosive eruptions using primary thickness observations. Reconstruct primary airfall across all phases where possible. Name the included units and gaps when only part of an eruption is recoverable. Improve statistical and physical models in `src/`. Observe the charter’s rolling ten-PR allocation of at least six substantial eruption or core model contributions and at most four audits, sensitivity studies or maintenance changes. A model failure allows at most one short note under 100 lines before implementing and benchmarking a candidate fix in `src/`. Respect stricter active directives.
+Expand the [worldwide catalogue](docs/research/CHARTER.md#1-mission) of explosive eruptions using primary thickness observations. Reconstruct primary airfall across all phases where possible. Name the included units and gaps when only part of an eruption is recoverable. Improve statistical and physical models in `src/`. Observe the charter’s rolling ten-PR allocation of at least six substantial eruption or core model contributions and at most four audits, sensitivity studies or maintenance changes. A model failure allows at most one short note under 100 lines before implementing and benchmarking a candidate fix in `src/`. Respect stricter active directives.
 
 ## Sources of truth
 

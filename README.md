@@ -24,6 +24,16 @@ The wrapped angular covariance model fits a single thickness field to proximal a
 
 ## Restore the published files
 
-Run `python scripts/release_artifacts.py` from the repository root before using a published posterior or rebuilding the atlas. It checks [SHA-256 digests](scripts/release-artifacts.sha256), restores missing files from local Git history when possible and otherwise downloads from [artifacts-latest](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest). If GitHub reports a missing asset, it tries the same bytes at the pinned historical revision. Use `--offline` to forbid downloads. The 36 posterior files and atlas occupy about 467 MB. A different local fit is never overwritten. The source verification suite also restores required files.
+Run `python scripts/release_artifacts.py` from the repository root before using a published posterior or rebuilding the atlas. It checks [SHA-256 digests](scripts/release-artifacts.sha256), restores missing files from local Git history when possible and otherwise downloads from [artifacts-latest](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest). If a release file is missing or belongs to another edition, the script also checks the pinned historical revision. Only bytes matching this checkout's digest are accepted. A different local fit is never overwritten.
+
+Use `python scripts/release_artifacts.py --case b-tm` for one posterior. Add `--offline` to restrict recovery to local files and Git objects. The complete set of 36 posterior files and the atlas occupies about 467 MB. The [replay commands](benchmarks/wrapped_angular/README.md) also restore the files they need.
 
 The [benchmark and comparison archive](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-archive) preserves both trees at `f9da69d0`. Download the tarball and SHA256SUMS together, verify with `sha256sum -c SHA256SUMS` and extract in a separate empty directory. The active verification modules and linked scientific comparisons remain available here.
+
+To reproduce the historical tarball from a full clone, run the following at the repository root with Git 2.56.1 and GNU gzip 1.13.
+
+```sh
+git archive --format=tar f9da69d001011a9e3653ea4afd4e78e09833502c benchmarks comparisons | gzip -n -4 | sha256sum
+```
+
+The expected digest is `23eb2d7b2147e48a15c801248e7e20ede62b9e7794a80c6f4993ad57fa39fa4b`.

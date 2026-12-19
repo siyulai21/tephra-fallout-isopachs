@@ -12,6 +12,7 @@ from benchmarks.wrapped_angular.catalogue import (
     input_page, result_home,
 )
 from benchmarks.wrapped_angular.volume_replay import verify_volumes
+from scripts.release_artifacts import ensure_artifacts
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.fitting import map_observation_policy
@@ -201,11 +202,12 @@ def verify_native(record):
     return row
 
 
-def verify(case=None):
+def verify(case=None, *, offline=False):
     verify_assets()
     records = sorted((r for r in datasets() if case is None or case == r["slug"]), key=lambda r: r["slug"])
     if not records:
         raise ValueError(f"Unknown published eruption {case}")
+    ensure_artifacts(case=case, offline=offline)
     rows = [verify_native(record) for record in records]
     if case is None:
         pd.testing.assert_frame_equal(pd.DataFrame(rows), pd.read_csv(SUMMARY))
@@ -217,4 +219,6 @@ def verify(case=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case")
-    verify(parser.parse_args().case)
+    parser.add_argument("--offline", action="store_true", help="Do not download missing release files")
+    args = parser.parse_args()
+    verify(args.case, offline=args.offline)

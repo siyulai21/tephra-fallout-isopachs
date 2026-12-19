@@ -14,6 +14,10 @@ Use the registry slug for each case directory and the registered title, age and 
 
 New dataset filenames take the form `<slug>-<edition>-<role>.csv` under `data/inputs/`. Give a revised audit its own edition name. Keep the filenames and bytes cited by existing receipts addressable. The registry's `published_paths` identifies earlier names for the same bytes. Refresh both catalogues with `python -m benchmarks.wrapped_angular.catalogue`, then check the links and the packaged data outside the checkout. [Accepted datasets](../../data/inputs/README.md)
 
+## Releasing fitted files
+
+When a fit or atlas changes, update [the release checksums](../../scripts/release-artifacts.sha256) and compare every posterior with its case's `artifacts.json`. Preserve the previous edition. Check redistribution rights for the attachments and the source tree at the target revision. Include `SHA256SUMS` with the release, using the flat asset names. Check the release state, names, sizes and digests with `gh release view artifacts-latest --json isDraft,assets` and test the public links. A [local replay](../../README.md#restore-the-published-files) can succeed using Git history even while an upload is missing.
+
 ## Checking a map
 
 Inspect all three scales of the rendered plate. Check the outer contour and its site count, whether the selected lines cross the proximal and intermediate views, and whether the terrain and shorelines resolve the relevant geography. Site symbols must preserve the fitted semantics, including reported minima as points. Check the median and quartile integrals on the same domain and retain warnings. [Map and volume definitions](../OUTPUTS.md) · [Review criteria](../ADDING_METHOD.md#visual-and-geological-review-of-isopachs)

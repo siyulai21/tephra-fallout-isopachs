@@ -67,17 +67,25 @@ def _fetch(url, name):
                 raise RuntimeError(f"Could not restore {name}") from error
 
 
-def _download(name):
+def _download(name, digest):
     try:
-        return _fetch(RELEASE + artifact_name(name), name)
+        data = _fetch(RELEASE + artifact_name(name), name)
     except HTTPError as error:
         if error.code != 404:
             raise
-        # A shallow checkout may precede release publication. The signed
-        # bytes also exist at the last public revision that tracked them.
-        print(f"Release asset missing. Using the pinned source for {name}", flush=True)
-        base = "https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs"
-        return _fetch(f"{base}/{SOURCE}/{name}", name)
+        reason = "missing"
+    else:
+        if sha256(data).hexdigest() == digest:
+            return data
+        reason = "SHA-256 mismatch"
+    # The moving release may be newer than the checkout. The archived
+    # revision is admissible only for the exact requested bytes.
+    print(f"Release asset {reason}. Checking the pinned source for {name}", flush=True)
+    base = "https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs"
+    data = _fetch(f"{base}/{SOURCE}/{name}", name)
+    if sha256(data).hexdigest() != digest:
+        raise ValueError(f"SHA-256 mismatch for {name}")
+    return data
 
 
 def _restore(name, digest, offline):
@@ -89,12 +97,10 @@ def _restore(name, digest, offline):
             raise ValueError(f"Local {name} differs from the release. Preserve it before restoring.")
         return
     data = _history(name)
-    if data is None:
+    if data is None or sha256(data).hexdigest() != digest:
         if offline:
-            raise FileNotFoundError(f"Missing local artifact {name}. Run python scripts/release_artifacts.py")
-        data = _download(name)
-    if sha256(data).hexdigest() != digest:
-        raise ValueError(f"SHA-256 mismatch for {name}")
+            raise FileNotFoundError(f"No matching local artifact {name}. Run python scripts/release_artifacts.py")
+        data = _download(name, digest)
     # A concurrent restore or a local fit must never be overwritten.
     with tempfile.NamedTemporaryFile(dir=target.parent) as temp:
         temp.write(data)
@@ -106,9 +112,14 @@ def _restore(name, digest, offline):
                 raise
 
 
-def ensure_artifacts(*, offline=False):
-    """Verify every release file, restoring missing ones from history or GitHub."""
+def ensure_artifacts(*, offline=False, case=None):
+    """Restore and verify a single posterior or the complete publication."""
     records = manifest()
+    if case is not None:
+        name = f"eruptions/{case}/results/wrapped-angular-covariance/posterior.npz"
+        if name not in records:
+            raise ValueError(f"No published posterior for {case}")
+        records = {name: records[name]}
     for name, digest in records.items():
         _restore(name, digest, offline)
     return len(records)
@@ -117,5 +128,7 @@ def ensure_artifacts(*, offline=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Use only existing files and local Git history")
+    parser.add_argument("--case", help="Restore only this eruption's posterior, for example b-tm")
     args = parser.parse_args()
-    print(f"Verified {ensure_artifacts(offline=args.offline)} release artifacts")
+    count = ensure_artifacts(offline=args.offline, case=args.case)
+    print(f"Release files verified: {count}")

@@ -1,6 +1,7 @@
 """The published files may leave Git, but a replay still requires their exact bytes."""
 from hashlib import sha256
 from io import BytesIO
+import json
 import subprocess
 from urllib.error import HTTPError, URLError
 
@@ -19,7 +20,14 @@ def checkout(tmp_path, monkeypatch):
 
 def test_manifest_and_names():
     records = release.manifest()
-    assert len(records) == 37
+    cases = json.loads((release.ROOT / "data/datasets.json").read_text(encoding="utf-8"))["datasets"]
+    expected = {}
+    for case in cases:
+        folder = f"eruptions/{case['slug']}/results/wrapped-angular-covariance"
+        receipt = json.loads((release.ROOT / folder / "artifacts.json").read_text(encoding="utf-8"))
+        expected[folder + "/posterior.npz"] = receipt["artifacts_sha256"]["posterior.npz"]
+    assert set(records) == set(expected) | {release.ATLAS}
+    assert {name: records[name] for name in expected} == expected
     assert len({release.artifact_name(path) for path in records}) == len(records)
     assert release.artifact_name("eruptions/mazama/results/wrapped-angular-covariance/posterior.npz") == "mazama-posterior.npz"
     with pytest.raises(ValueError):
@@ -49,7 +57,7 @@ def test_restore_checks_body_and_preserves_work(checkout, monkeypatch):
         calls.append(url)
         if len(calls) == 1:
             raise URLError("retry")
-        return BytesIO(b"bad" if len(calls) == 2 else published)
+        return BytesIO(b"bad" if len(calls) in (2, 3) else published)
 
     monkeypatch.setattr(release.time, "sleep", lambda _: None)
     monkeypatch.setattr(release, "urlopen", remote)
@@ -66,26 +74,58 @@ def test_restore_checks_body_and_preserves_work(checkout, monkeypatch):
     with pytest.raises(ValueError, match="differs"):
         release._restore(release.ATLAS, digest, False)
     assert checkout.read_bytes() == b"local"
-    assert calls == [release.RELEASE + "three-scale-atlas.pdf"] * 3
+    assert calls.count(release.RELEASE + "three-scale-atlas.pdf") == 3
+    assert len(calls) == 4
 
 
-def test_missing_asset_uses_only_the_pinned_historical_edition(checkout, monkeypatch):
+@pytest.mark.parametrize("missing", [True, False])
+def test_old_checkout_recovers_only_the_pinned_historical_edition(checkout, monkeypatch, missing):
     data = b"verified map"
     requested = []
 
-    def missing(url, timeout):
+    def remote(url, timeout):
         requested.append(url)
         if url.startswith(release.RELEASE):
-            raise HTTPError(url, 404, "missing", None, None)
+            if missing:
+                raise HTTPError(url, 404, "missing", None, None)
+            return BytesIO(b"newer edition")
         return BytesIO(data)
 
-    monkeypatch.setattr(release, "urlopen", missing)
+    monkeypatch.setattr(release, "urlopen", remote)
     release._restore(release.ATLAS, sha256(data).hexdigest(), False)
     assert requested == [
         release.RELEASE + "three-scale-atlas.pdf",
         f"https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/{release.SOURCE}/{release.ATLAS}",
     ]
     assert checkout.read_bytes() == data
+
+
+def test_new_checkout_does_not_accept_stale_git_copy(checkout, monkeypatch):
+    data = b"new edition"
+    calls = []
+    monkeypatch.setattr(release, "_history", lambda name: b"old edition")
+
+    def remote(url, timeout):
+        calls.append(url)
+        return BytesIO(data)
+
+    monkeypatch.setattr(release, "urlopen", remote)
+    digest = sha256(data).hexdigest()
+    with pytest.raises(FileNotFoundError, match="No matching local"):
+        release._restore(release.ATLAS, digest, True)
+    assert not calls and not checkout.exists()
+    release._restore(release.ATLAS, digest, False)
+    assert checkout.read_bytes() == data
+    assert calls == [release.RELEASE + "three-scale-atlas.pdf"]
+
+
+def test_restore_one_case_without_fetching_other_posteriors_or_atlas(checkout, monkeypatch):
+    paths = []
+    monkeypatch.setattr(release, "_restore", lambda name, digest, offline: paths.append((name, offline)))
+    assert release.ensure_artifacts(case="b-tm", offline=True) == 1
+    with pytest.raises(ValueError, match="No published posterior"):
+        release.ensure_artifacts(case="../b-tm")
+    assert paths == [("eruptions/b-tm/results/wrapped-angular-covariance/posterior.npz", True)]
 
 
 def test_refuse_redirected_path(checkout):

@@ -5,6 +5,8 @@ python -m benchmarks.wrapped_angular.verify
 python -m benchmarks.wrapped_angular.verify --case b-tm
 ```
 
+The second command restores only the Millennium Eruption posterior if missing. Add `--offline` to either command to use local files and Git history only. Before redrawing maps or rebuilding the atlas, [restore the published files](../../README.md#restore-the-published-files) with `python scripts/release_artifacts.py`.
+
 The replay verifies the saved run and input checksums, all-site training rows, both contour limits, the signed map grid, scale-specific terrain, conditional event types, geographic scoring, volume calculations and catalogue rows. `python -m benchmarks.wrapped_angular.catalogue` updates the eruption catalogue, three-scale atlas and case and repository volume tables from the registry and published packets.
 
 The catalogue generator also updates [survey extent](../../comparisons/survey-extent.md) and separates measured-bed validation from minimum exceedances. With unchanged deposit maps, use `python -m benchmarks.wrapped_angular.catalogue --tables-only` to keep the existing three-scale PDF. Independently check the spatial integration with `python -m benchmarks.wrapped_angular.survey_extent --verify --cross-check`.
