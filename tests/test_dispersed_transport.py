@@ -188,3 +188,24 @@ def test_published_transport_comparison_matches_frozen_sites_and_coverage():
     for slug in ("mocho-enco", "aniakchak-1931-t1", "veidivotn-1477"):
         old, new = reference.loc[slug], candidate.loc[slug]
         assert new.high < old.high and new.high/new["median"] < old.high/old["median"]
+
+
+def test_seeded_draws_ignore_eigenvector_signs_and_rotations(monkeypatch):
+    mode = Continuation(DISPERSED, upwind_variance=(1.,)*16)
+    group = Coefficients((12., 1., 1.), np.array([0]), np.array([0]),
+                         np.zeros((1, 3)), np.diag([1., 1., 4.]))
+    law = RegionalField(1., np.ones(1), [group], continuation=mode)
+    expected = law.coherent()
+    original = np.linalg.eigh
+
+    def alternate_eigenbasis(covariance):
+        values, vectors = original(covariance)
+        # The unit eigenspace has no preferred direction.
+        vectors[:, :2] = vectors[:, :2] @ np.array([[.6, -.8], [.8, .6]])
+        vectors[:, 2] *= -1
+        return values, vectors
+
+    monkeypatch.setattr(np.linalg, "eigh", alternate_eigenbasis)
+    actual = law.coherent()
+    for new, old in zip(actual.groups, expected.groups, strict=True):
+        np.testing.assert_allclose(new[-1], old[-1], atol=1.e-14)

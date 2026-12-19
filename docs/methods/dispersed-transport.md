@@ -27,13 +27,13 @@ Each row below uses **all** sites again, with the same Earth quadrature, two dra
 
 | Target | Released | Dispersed | Largest draw, released → dispersed |
 |---|---:|---:|---:|
-| Mocho Enco | 1.81 [0.524, 3,095]† | 2.91 [0.745, 28.26] | $9.34\times10^{18}$ → 1,853 |
-| Aniakchak 1931 T1 | 0.066 [0.0255, 1.88] | 0.116 [0.0346, 1.10] | $1.31\times10^{16}$ → 180 |
-| Veiðivötn 1477 | 10.23 [3.67, 56.46] | 12.27 [4.16, 50.14] | 583 → 321 |
+| Mocho Enco | 1.81 [0.524, 3,095]† | 2.93 [0.745, 30.63] | $9.34\times10^{18}$ → 639 |
+| Aniakchak 1931 T1 | 0.066 [0.0255, 1.88] | 0.115 [0.0344, 1.13] | $1.31\times10^{16}$ → 138 |
+| Veiðivötn 1477 | 10.23 [3.67, 56.46] | 12.24 [4.31, 51.76] | 583 → 299 |
 
-† Released Enco failed refinement. Its reported endpoint is unstable. All 35 candidate fits and draw sequences passed their numerical tests. Across surveys the median ratio of the upper endpoint to the median fell from 4.24 to 2.67. The ratio rose in five surveys and the absolute upper endpoint rose in 13. The largest of 237,568 final candidate draws was about 15,500 km³ at Hudson. Rare large multiples of the median remain. Geological plausibility does not follow from numerical stability.
+† Released Enco failed refinement. Its reported endpoint is unstable. All 35 candidate fits and draw sequences passed their numerical tests. Across surveys the median ratio of the upper endpoint to the median fell from 4.24 to 2.63. The ratio rose in five surveys and the absolute upper endpoint rose in 15. The largest of 249,856 final candidate draws was about 9,977 km³ at Sakurajima An-ei. Rare large multiples of the median remain. Geological plausibility does not follow from numerical stability.
 
-**Known totals expose a failure.** On the [synthetic controls](../../benchmarks/wrapped_angular/calibration_design.py), both methods covered the 21 km³ secondary lobe in the sector gap (seed 191411). Over three seeds and two survey extents the released intervals covered the diffuse 50 km³ field six times and the candidate five times. At seed 72437 the inspected candidate interval was 17.72–38.68 km³. [Doubling the broad component's scale](../../benchmarks/wrapped_angular/calibration_identifiability.py) at fixed central thickness raises the total to 121.31 km³. With identical sites, noise and detection rule, **both methods missed all six**. The candidate gave 18.45–39.61 km³ on that inspected layout. These paired scenarios share data-generating features. They cannot calibrate coverage rates.
+**Known totals expose a failure.** On the [synthetic controls](../../benchmarks/wrapped_angular/calibration_design.py), both methods covered the 21 km³ secondary lobe in the sector gap (seed 191411). Over three seeds and two survey extents the released intervals covered the diffuse 50 km³ field six times and the candidate five times. At seed 72437 the inspected candidate interval was 18.03–37.62 km³. [Doubling the broad component's scale](../../benchmarks/wrapped_angular/calibration_identifiability.py) at fixed central thickness raises the total to 121.31 km³. With identical sites, noise and detection rule, **both methods missed all six**. The candidate gave 18.64–38.70 km³ on that inspected layout. These paired scenarios share data-generating features. They cannot calibrate coverage rates.
 
 ## What prevents amplification?
 
@@ -82,7 +82,13 @@ Development began at `64fc7558` with fixed folds, two prior factors and a tapere
 | Inverse square | 2 | −0.558 | 595 | 736 | 17.02 / 0.78 / 43.93 |
 | Inverse square | 10 | −0.487 | 575 | 750 | 28.26 / 1.10 / 50.14 |
 
-The gamma trend uses $100(s/q)^3(1+\alpha q)/(1+\alpha s)$ and the ring uses $100s/q$, each multiplied by $(1+z/2)^{-2}$ with $\alpha=1/[L(1-e)]$. Gamma worsened coverage. Ring improved site scores but gave very large upper endpoints. A stronger inverse-square constraint ($F=2$) increased undershoots. We kept one global choice across all eruptions.
+The pilot table uses the original sampling factor throughout. The gamma trend uses $100(s/q)^3(1+\alpha q)/(1+\alpha s)$ and the ring uses $100s/q$, each multiplied by $(1+z/2)^{-2}$ with $\alpha=1/[L(1-e)]$. Gamma worsened coverage. Ring improved site scores but gave very large upper endpoints. A stronger inverse-square constraint ($F=2$) increased undershoots. We kept one global choice across all eruptions.
+
+### Reproducibility of coherent draws
+
+An Enco refit on a clean installation exposed a numerical sensitivity. Coefficient covariances differed by less than $3\times10^{-15}$, but the eigensolver chose different directions. With the original factor the largest draw changed from 1,853 to 911 km³. The upper endpoint changed from 28.26 to 28.34 km³. Replaying the same saved coefficients in both installations reproduced the second result.
+
+V9 now uses the symmetric square root $Q\sqrt{\Lambda}Q^T$ for $C=Q\Lambda Q^T$. This preserves the Gaussian law and removes dependence on eigenvector signs and rotations within equal eigenspaces. It changes the particular draws at a fixed seed. The full Enco refits agreed at the precision shown, including the maximum, with Python 3.12.14 and SciPy 1.18.1 on both installations (NumPy 2.4.6 with pandas 3.1.1 for the table, NumPy 2.5.5 with pandas 3.1.2 for the check). We reran all candidate volumes and synthetic controls with the symmetric factor. The shift from 28.26 to 30.63 km³ illustrates the remaining finite-sample uncertainty. Released protocols retain their original factor.
 
 ## Reproduce the comparison
 
@@ -104,6 +110,8 @@ do
   python -m benchmarks.compare_transport "results/transport/$mode-controls.csv" --transport "$mode" --controls
 done
 ```
+
+The released refits recovered all 1,123 archived CDF values within $3\times10^{-11}$ and the original fitting-scale log scores within $3\times10^{-10}$. Rescoring withheld minima as lower bounds changes the scoring rule for those 53 rows.
 
 The [table](../../comparisons/distal-tails/transport.csv) joins distal metrics to full-survey volume statistics by eruption and mode. `native_` uses the primary field evaluated exactly at a site. Weight survey means by `measured` to pool them. `nll` is the negative log density of observed **log** thickness. Qualifier columns sum event counts and losses. `passed` checks the numerical fit to training sites. `low`, `median`, `high`, `peak` and `mean_bound` are volumes in km³. `stable` checks refinement of full-survey draws. `peak` is the maximum over both final populations. The bound only applies to dispersed transport.
 
