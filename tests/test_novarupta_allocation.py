@@ -9,6 +9,7 @@ from scipy.optimize import check_grad
 from scipy.special import logsumexp
 from scipy.stats import multivariate_t
 
+from benchmarks import novarupta_allocation as comparison
 from benchmarks import novarupta_coherence as diagnostic
 from benchmarks import novarupta_triplet as study
 from src.empirical_isopach.models.phase_allocation import Allocation, Conditional, predict_layers
@@ -188,6 +189,24 @@ def test_complete_allocation_rosters_and_common_weight_scores():
     delta = (contrast.layers - contrast.paired).groupby("group").mean()
     assert delta["measured"] == pytest.approx(-.02481, abs=.00001)
     assert delta["gap"] == pytest.approx(.05485, abs=.00001)
+
+
+@pytest.mark.parametrize("method,expected", [
+    ("paired", [207.5411, 383.4533, 233.3929, 43.5800]),
+    ("layers", [181.8053, 361.7397, 221.1026, 43.6687]),
+])
+def test_package_replays_buffered_gap_and_separates_additive_means(method, expected):
+    sites = study.sites()
+    omitted = dict(study.folds(sites, 2.))[study.GAP]
+    ids = [i for i, s in enumerate(sites) if s.name in study.GAP]
+    assert tuple(sites[i].name for i in ids) == study.GAP
+    obs = study.training(sites, omitted, "main", method)
+    result = comparison.installed_forecast(sites, obs, ids)
+    saved = pd.read_csv(study.OUT / "allocation-student.csv")
+    log_totals = saved[(saved.method == method) & (saved.fold == "gap")].set_index("site").log_T
+    np.testing.assert_allclose(result.mean_log_cm[:, 0], log_totals.loc[list(study.GAP)], atol=1.e-6, rtol=0.)
+    np.testing.assert_allclose(result.mean_cm[:, 0], expected, atol=.001, rtol=0.)
+    assert result.checks[-1].samples == 131072 and result.checks[-1].depth_passed
 
 
 def test_installed_predictor_adds_mean_depths_and_matches_lognormal_solution():
