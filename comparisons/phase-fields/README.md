@@ -4,6 +4,8 @@
 
 [Design](PLAN.md) · [All 28 results](ranges.csv) · [Calculation](../../benchmarks/phase_fields.py) · [From measurements to a field experiment](FIELD.md) · [Evidence across 31 targets](sources/README.md)
 
+The [Novarupta experiment](novarupta/README.md) combines complete and truncated sections with isolated E and H readings. One ash layer became easier to predict nearby while four cumulative sections still escaped prediction. The [method note](novarupta/METHOD.md) shows how to condition on an observed total without assigning zero to missing layers.
+
 The [spatial follow-up](winds/README.md) removes whole sectors and changes the wind between phases. With identical total thickness everywhere, changing the split between layers reverses the forecast comparison. A separate counterexample hides 31.2% of one phase’s volume from the survey.
 
 The [distal survey experiment](distal/README.md) asks whether to measure one more total or one named layer at the same site. A correct name can mislead a model that assigns broad ash to the wrong phase. Letting either phase carry that ash helps some deposits and hurts others.
