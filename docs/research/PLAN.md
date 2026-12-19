@@ -50,6 +50,8 @@ Compare [joint phase fields](work/exposure.md) with a total field and varying ph
 
 **Milestone.** Determine when the added complexity improves predictions of whole sections and when only the sum is identifiable. Test volume and footprint separately against known targets, including broad deposits that a restrictive prior could suppress. Keep [Enco’s unstable volume interval](work/volume.md) qualified until independent evidence or a tested physical constraint supports a revision. A new default needs independent evidence across contrasting surveys and a clear account of failures.
 
+**19 December 2026.** [Three fields at Novarupta](../../comparisons/phase-fields/novarupta/README.md) now permit direct conditioning on positive measured sums, including partly resolved sections. Isolated ash improved nearby H forecasts but missed the criterion for whole deposits. Next compare a simpler layer trend across withheld regions of a different eruption. Retain [joint draws](../../comparisons/phase-fields/novarupta/METHOD.md) when adding components.
+
 ### Make the evidence reproducible and open to criticism
 
 For each substantive release, connect the [map and volume](../OUTPUTS.md) to versioned observations, assumptions, uncertainties and replay checks. Preserve older editions and keep restricted material private. Invite corrections with the site identifier, source and competing interpretation.
