@@ -9,9 +9,10 @@ from scipy.optimize import check_grad
 from scipy.special import logsumexp
 from scipy.stats import multivariate_t
 
+from benchmarks import novarupta_allocation as comparison
 from benchmarks import novarupta_coherence as diagnostic
 from benchmarks import novarupta_triplet as study
-from benchmarks.phase_allocation import Allocation, Conditional
+from src.empirical_isopach.models.phase_allocation import Allocation, Conditional, predict_layers
 from benchmarks.phase_triplet import moments
 
 
@@ -188,3 +189,92 @@ def test_complete_allocation_rosters_and_common_weight_scores():
     delta = (contrast.layers - contrast.paired).groupby("group").mean()
     assert delta["measured"] == pytest.approx(-.02481, abs=.00001)
     assert delta["gap"] == pytest.approx(.05485, abs=.00001)
+
+
+@pytest.mark.parametrize("method,expected", [
+    ("paired", [207.5411, 383.4533, 233.3929, 43.5800]),
+    ("layers", [181.8053, 361.7397, 221.1026, 43.6687]),
+])
+def test_package_replays_buffered_gap_and_separates_additive_means(method, expected):
+    sites = study.sites()
+    omitted = dict(study.folds(sites, 2.))[study.GAP]
+    ids = [i for i, s in enumerate(sites) if s.name in study.GAP]
+    assert tuple(sites[i].name for i in ids) == study.GAP
+    obs = study.training(sites, omitted, "main", method)
+    result = comparison.installed_forecast(sites, obs, ids)
+    saved = pd.read_csv(study.OUT / "allocation-student.csv")
+    log_totals = saved[(saved.method == method) & (saved.fold == "gap")].set_index("site").log_T
+    np.testing.assert_allclose(result.mean_log_cm[:, 0], log_totals.loc[list(study.GAP)], atol=1.e-6, rtol=0.)
+    np.testing.assert_allclose(result.mean_cm[:, 0], expected, atol=.001, rtol=0.)
+    assert result.checks[-1].samples == 131072 and result.checks[-1].depth_passed
+
+
+def test_installed_predictor_adds_mean_depths_and_matches_lognormal_solution():
+    # At 10 km the prior medians are 100, 6 and 8. The measured remainder
+    # is 25 - 5 - 4 = 16. Equal radius, opposite bearing.
+    result = predict_layers([10., 10.], [0., 180.], [[25., None, 5., 4.], [None]*4])
+    corr = .15 - .25 + .4*np.exp(-.5*(20/8)**2)
+    mu = np.log([100., 6., 8.])
+    mean = mu + corr*(np.log([16., 5., 4.])-mu)
+    expected = np.exp(mean + .5*(1.-corr**2)*np.square([1.5, .65, .65]))
+    assert result.target_indices.tolist() == [1]
+    assert result.checks[-1].depth_passed and result.checks[-1].passed
+    np.testing.assert_allclose(result.mean_cm[0], [expected.sum(), *expected], rtol=1e-12)
+    np.testing.assert_allclose(result.mean_log_cm[0, 1:], mean, atol=.001)
+
+
+def test_partially_resolved_sum_in_physical_coordinates():
+    # Check integration over unknown shares, including the lognormal mean shift.
+    mu, var = np.array([.7, -.3, 0.]), np.array([.8, 1.1, .7])
+    result = predict_layers([15., 10.], [90., 90.], [[None]*4, [5., None, None, 1.]],
+                            correlation=0., medians_cm=np.exp(mu), slopes=np.zeros(3), log_sd=np.sqrt(var))
+    k = .4 + .4*np.exp(-.5*(5/8)**2)
+
+    def density(w):
+        return np.exp(-.5*((np.log(w)-.7)**2/.8 + (np.log(4.-w)+.3)**2/1.1)) / (w*(4.-w))
+
+    def depth(w, j):
+        return np.exp(mu[j] + k*(np.log([w, 4.-w, 1.][j])-mu[j]) + .5*(1.-k*k)*var[j])
+
+    mass = quad(density, 0., 4.)[0]
+    expected = [quad(lambda w: depth(w, j)*density(w), 0., 4.)[0] / mass for j in range(3)]
+    assert result.target_indices.tolist() == [0]
+    assert result.checks[-1].ratios == 1
+    np.testing.assert_allclose(result.mean_cm[0], [sum(expected), *expected], rtol=.001)
+
+
+@pytest.mark.parametrize("row", [[0., None, None, None], [3., 1., 1., 1.],
+                                 [5., None, 4., 2.], [np.inf, None, None, None], [None]*4])
+def test_public_model_rejects_incompatible_or_empty_evidence(row):
+    with pytest.raises(ValueError):
+        predict_layers([1., 2.], [0., 90.], [row, [None]*4])
+
+
+def test_public_model_rejects_duplicate_positions_and_singular_coupling():
+    readings = [[None, None, None, 2.], [None]*4]
+    with pytest.raises(ValueError, match="position"):
+        predict_layers([5., 5.], [0., 360.], readings)
+    with pytest.raises(ValueError, match="correlation"):
+        predict_layers([5., 5.], [0., 180.], readings, correlation=1.)
+
+
+def test_unstable_depths_do_not_silently_inherit_log_precision(monkeypatch):
+    def unstable_depth(self, proposal, seed, block=8192, *, student=False, include_depth=False):
+        assert student and include_depth
+        while True:
+            yield np.array([[1.5, 0., 0., 0.]]), .5, .001, np.ones((1, 3)) * (seed % 2)
+
+    monkeypatch.setattr(Conditional, "sequence", unstable_depth)
+    result = predict_layers([1., 2.], [0., 90.], [[None, None, 1., None], [None]*4])
+    assert result.mean_cm is None and result.checks[-1].passed
+    assert not result.checks[-1].depth_passed
+
+
+def test_uncertain_log_prediction_fails_closed(monkeypatch):
+    def concentrated(self, proposal, seed, block=8192, *, student=False, include_depth=False):
+        while True:
+            yield np.array([[1.5, 0., 0., 0.]]), .001, .25, np.ones((1, 3))
+
+    monkeypatch.setattr(Conditional, "sequence", concentrated)
+    with pytest.raises(ArithmeticError, match="Unresolved"):
+        predict_layers([1., 2.], [0., 90.], [[None, None, 1., None], [None]*4])

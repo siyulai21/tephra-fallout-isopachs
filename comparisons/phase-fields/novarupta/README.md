@@ -2,7 +2,7 @@
 
 [1912 eruption and maps](../../../eruptions/novarupta-1912/README.md) · [Field evidence](../../../data/audits/novarupta-1912/LAYERS.md) · [Mathematics](METHOD.md) · [Study plan](PLAN.md) · [Reproduce](#reproduce)
 
-**The extra readings helped predict nearby Layer H. They did little for the whole deposit.** At 12 sites with cumulative thickness, adding isolated E and H readings improved seven forecasts. Typical error fell from a factor of 2.02 to 1.97. When we hid four southeastern sections together, all four forecasts were less than half the measured thickness. The extra readings made the average error worse.
+**The extra readings helped predict nearby Layer H. They did little for the whole deposit.** At 12 sites with cumulative thickness, adding isolated E and H readings improved seven forecasts. Typical error fell from a factor of 2.02 to 1.97. When we hid four southeastern sections together, all four forecasts on the log scale gave less than half the measured thickness. The extra readings made the average error worse.
 
 **Publish a research method. Defer a change to the reconstruction.** The [joint calculation](METHOD.md#conditioning-on-measured-sums) lets a layer constrain its own field while respecting measured sums. It addresses a mathematical failure of the faster approximation. The field evidence still falls short of the planned improvement. The catalogue keeps the provisional 72-site reconstruction and 20.5 km³ bulk volume. No new field volume was inferred here.
 
@@ -35,7 +35,9 @@ Loss is mean absolute natural log error. For minima use only positive log shortf
 | S7 Katmai River | 469 | 138 | 131 |
 | S8 Geographic Harbor | 129 | 34 | 34 |
 
-These are exponentiated mean log predictions. For instance S8 moved from 33.7 to 33.8 cm. The slight improvement leaves a large miss. Use the joint draws for additive summaries. Exponentiating the average log of each component and then adding targets a different quantity.
+These are exponentiated mean log predictions. S8 moved from 33.7 to 33.8 cm. The slight improvement leaves a large miss.
+
+**What if we need thicknesses that add up?** The [experimental package model](../../../src/empirical_isopach/models/README.md#experimental-allocation-of-observed-thickness) averages each component in cm under the same conditional distribution and sums those means. In S5–8 order, the paired arithmetic means are 208, 383, 233 and 44 cm. Including isolated layers gives 182, 362, 221 and 44 cm. Large possible depths have more influence on this summary. Both treatments still underestimate every section. This check followed the original forecast comparison and leaves its log scores unchanged.
 
 ## How much depends on geography?
 
@@ -54,7 +56,7 @@ The faster **affine projection** allowed a wider challenge. The graphic and cont
 
 ## Reproduce
 
-At revision `b57ee936f00691847401ba3d861e7f539545651c` or a compatible checkout, use the [tested stack](../../../requirements-tested.txt). Keep BLAS single-threaded. From the root run
+For the installed implementation use `637d722be3933d15db84933fe2e2f83f903f5649` or a compatible checkout. For the earlier benchmark alone use `b57ee936f00691847401ba3d861e7f539545651c`. Use the [tested stack](../../../requirements-tested.txt). Keep BLAS single-threaded. From the root run
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg

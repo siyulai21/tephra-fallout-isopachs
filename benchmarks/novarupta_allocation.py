@@ -6,15 +6,15 @@ import numpy as np
 from scipy.special import logsumexp
 
 from benchmarks import novarupta_triplet as study
-from benchmarks.phase_allocation import Conditional
+from src.empirical_isopach.models.phase_allocation import Conditional, predict_layers
 
 
-def estimates(model, method, fold, diagnostics, refine, student):
+def original_gaussian(model, method, fold, diagnostics, refine):
     proposal = model.proposal()
-    first = 20261223 if student else 20261219
-    runs = [model.sequence(proposal, seed, student=student) for seed in range(first, first+4)]
+    first = 20261219
+    runs = [model.sequence(proposal, seed) for seed in range(first, first+4)]
     prior = None
-    limit = 64 if student else (refine or 16)
+    limit = refine or 16
     for step in range(1, limit + 1):
         values = [next(run) for run in runs]
         if step not in (1, 4, 16, 64, 256):
@@ -39,11 +39,23 @@ def estimates(model, method, fold, diagnostics, refine, student):
     return pooled, passed
 
 
+def installed_forecast(sites, obs, ids):
+    """Use only the fold's training and target locations in the public API."""
+    keep = sorted({key//4 for key in obs} | set(ids))
+    rows = [[obs.get(4*i+j, np.nan) for j in range(4)] for i in keep]
+    forecast = predict_layers([sites[i].km for i in keep], [sites[i].az for i in keep], rows)
+    if [keep[i] for i in forecast.target_indices] != ids:
+        raise ValueError("Wrong forecast sites")
+    if forecast.mean_cm is not None:
+        np.testing.assert_allclose(forecast.mean_cm[:, 0], forecast.mean_cm[:, 1:].sum(axis=1))
+    return forecast
+
+
 def run(refine=0, *, student=False):
     sites = study.sites()
     mu, c, k = study.components(sites, .5, 8.)
     cov = np.kron(k, c)
-    rows, diagnostics = [], []
+    rows, diagnostics, depth_checks = [], [], []
     for held, omit in study.folds(sites, 2.):
         if refine and held != study.GAP:
             continue
@@ -51,8 +63,18 @@ def run(refine=0, *, student=False):
         fold = held[0] if len(held) == 1 else "gap"
         for method in ("paired", "layers"):
             obs = study.training(sites, omit, "main", method)
-            law = Conditional(mu.ravel(), cov, obs, ids)
-            forecasts, ok = estimates(law, method, fold, diagnostics, refine, student)
+            if student:
+                result = installed_forecast(sites, obs, ids)
+                forecasts, ok = result.mean_log_cm, result.checks[-1].passed
+                for c in result.checks:
+                    diagnostics.append(dict(method=method, fold=fold, samples=c.samples, ratios=c.ratios,
+                                            max_gradient=c.max_gradient, max_mode_change=c.max_mode_change,
+                                            ess_fraction_min=c.ess_fraction_min, weight_max=c.weight_max,
+                                            spread=c.spread, change=c.change, passed=int(c.passed)))
+                depth_checks.append((method, fold, result.checks[-1]))
+            else:
+                law = Conditional(mu.ravel(), cov, obs, ids)
+                forecasts, ok = original_gaussian(law, method, fold, diagnostics, refine)
             for key, group, y in study.targets(sites, held):
                 i, layer = divmod(key, 4)
                 pred = forecasts[ids.index(i)]
@@ -62,6 +84,11 @@ def run(refine=0, *, student=False):
                                  signed=error, loss=max(0., -error) if group == "minimum" else abs(error),
                                  passed=int(ok)))
         print(fold, "checked", flush=True)
+    if student:
+        missing = [(m, f) for m, f, c in depth_checks if not c.depth_passed]
+        print(f"Additive means unresolved in {len(missing)} of {len(depth_checks)} integrations", missing)
+        print("Largest log spread and change", max(c.depth_spread for _, _, c in depth_checks),
+              max(c.depth_change for _, _, c in depth_checks))
     size = 8 if refine else 74
     if len(rows) != size or len({(r["method"], r["fold"], r["group"], r["site"]) for r in rows}) != size:
         raise ValueError("Incomplete allocation comparison")
