@@ -62,6 +62,8 @@ def protocol(mode):
 
 def write(path, deposit, meta):
     reg = deposit.regional
+    if reg.continuation.reach is not None:
+        raise ValueError("Experimental angular reach cannot be saved as a released wrapped fit")
     if reg.continuation.flank is not None:
         raise ValueError("Experimental sparse flanks cannot be saved as a released wrapped fit")
     arrays = dict(

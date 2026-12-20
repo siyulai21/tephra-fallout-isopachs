@@ -1,6 +1,6 @@
 # Fallout models
 
-[Wrapped angular covariance](wrapped_angular/README.md) is the released reconstruction. The [sparse-flank experiment](sparse-flank.md) uses the angular coverage of training sites to change the wrapped prior. A separate first-passage model represents advection, diffusion and settling. It tests whether a single plume can explain the observations without a spatial covariance field. A displaced maximum is possible. One wind cannot describe multiple dispersal axes, a fissure or changing transport through a sequence.
+[Wrapped angular covariance](wrapped_angular/README.md) is the released reconstruction. The [sparse-flank experiment](sparse-flank.md) uses the angular coverage of training sites to change the wrapped prior. The [angular reach experiment](../../../docs/methods/angular-reach.md) changes regional distance scales only when training bearings leave a broad empty or sparsely sampled sector. A separate first-passage model represents advection, diffusion and settling. It tests whether a single plume can explain the observations without a spatial covariance field. A displaced maximum is possible. One wind cannot describe multiple dispersal axes, a fissure or changing transport through a sequence.
 
 ## First passage to the ground
 
