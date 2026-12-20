@@ -75,14 +75,13 @@ CHECKS = (
     Check("ytt", ("ytt",)),
     Check("minoan_occurrences", ("minoan",)),
     Check("aso_occurrence_evidence", ("aso-4",)),
-)
-SENSITIVITY = (
-    # Reconcile the old Tambora data without certifying the supplied points.
     Check("tambora_archive --verify", ("tambora",)),
-    Check("tambora_readings", ("tambora",)),
+    Check("tambora_readings --sequence", ("tambora",)),
     Check("tambora_marine", ("tambora",)),
     Check("tambora_land", ("tambora",)),
     Check("tambora_trenches", ("tambora",)),
+)
+SENSITIVITY = (
     Check("wrapped_angular.tambora_effects", ("tambora",)),
     Check("tajogaite_profiles --verify", ("tajogaite-2021",), needs_posterior=True),
     Check("tajogaite_sensitivity --verify", ("tajogaite-2021",)),
@@ -96,8 +95,7 @@ SENSITIVITY = (
     *(Check(f"wrapped_angular.core_reinspection {s} --verify", (s,), needs_posterior=True)
       for s in ("toya", "aso-4")),
 )
-# Explicit exception for the supplied study with no registered audit.
-PENDING = frozenset({"tambora"})
+PENDING = frozenset()
 
 
 def validate(records):

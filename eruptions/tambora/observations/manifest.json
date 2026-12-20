@@ -1,10 +1,10 @@
 {
-  "input": "data/inputs/tambora-supplied-observations.csv",
-  "input_sha256": "76a07a260bdc4b6430b5c0034075a3be91f7c7f762f6d1f46d985fc9ae7883cf",
+  "input": "data/inputs/tambora-1815-fitting.csv",
+  "input_sha256": "6252e09f2bc82c645411916dc4ed7a4429abb0d47032ec96efeef168a7332fb8",
   "presentation": {
     "title": "Mount Tambora eruption",
     "age": "April 1815 CE",
-    "target": "Primary tephra fallout",
+    "target": "Preserved fallout sequence including basal F-1",
     "age_source": "https://volcano.si.edu/volcano.cfm?vn=264040"
   },
   "projection": "+proj=laea +lat_0=-8.25 +lon_0=118.0 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,22 +13,21 @@
     -8.25
   ],
   "reported_counts": {
-    "Measured": 26
+    "Lower limit": 55,
+    "Measured": 12,
+    "Range": 1
   },
-  "n_rows": 26,
-  "pseudo_rows_omitted": [
-    28,
-    29
-  ],
+  "n_rows": 68,
+  "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -2019.8802607187695,
-    -556.1693103134528,
-    1598.0076042760788,
-    1686.4633613844758
+    -657.9822478924812,
+    -347.4681262023502,
+    223.6012032012436,
+    486.2920651175308
   ],
   "colour_limits_cm": [
-    0.01,
-    120.0
+    0.34395833,
+    65.0
   ],
   "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
   "basemap_relief": {
@@ -50,63 +49,15 @@
       "high": 1.5
     }
   },
-  "observations_without_evidence_id": 26,
+  "observations_without_evidence_id": 0,
   "details": [
     {
       "file": "detail-01.png",
       "bounds_km": [
-        -1802.7988860883734,
-        150.64861975541737,
-        -1173.2610856729495,
-        521.1164809954512
-      ],
-      "input_rows": [
-        19,
-        20
-      ]
-    },
-    {
-      "file": "detail-02.png",
-      "bounds_km": [
-        -575.946079417603,
-        -327.9645684450186,
-        -133.07446019058915,
-        182.60156498964756
-      ],
-      "input_rows": [
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18
-      ]
-    },
-    {
-      "file": "detail-03.png",
-      "bounds_km": [
-        -394.01970121705773,
-        1381.5796585920286,
-        -336.13349537714015,
-        1439.4658644319463
-      ],
-      "input_rows": [
-        23
-      ]
-    },
-    {
-      "file": "detail-04.png",
-      "bounds_km": [
-        -101.40562954527434,
-        -260.7719438034982,
-        1476.6348181130325,
-        1142.3370516741436
+        -657.9822478924812,
+        -347.4681262023502,
+        -42.94657118383241,
+        408.09253084229294
       ],
       "input_rows": [
         2,
@@ -114,22 +65,178 @@
         4,
         5,
         6,
+        7,
+        8,
+        9,
+        56,
+        57,
+        58,
+        59,
+        60,
+        63,
+        65,
+        66,
+        68
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -42.94657118383241,
+        -27.173320964315977,
+        -30.362269251872384,
+        -13.067985746816378
+      ],
+      "input_rows": [
+        11
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -41.71779909370421,
+        -7.5471011890247155,
+        -22.044419410943775,
+        17.63156963579917
+      ],
+      "input_rows": [
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
         21,
         22,
+        23,
         24,
+        54
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -29.26126619364355,
+        411.9999817473952,
+        -22.044419410943775,
+        426.1053169648948
+      ],
+      "input_rows": [
+        64
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        45.07487929687965,
+        -116.7667995906696,
+        103.66753718765604,
+        -97.23591362707748
+      ],
+      "input_rows": [
+        67,
+        69
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -22.044419410943775,
+        -18.622832045781085,
+        0.9947999255155575,
+        21.29684379716533
+      ],
+      "input_rows": [
         25,
         26,
-        27
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        52,
+        53,
+        55
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        1.9813547315215239,
+        -26.357241613201552,
+        35.28379566881607,
+        18.85219637262576
+      ],
+      "input_rows": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        72.23267960540248,
+        -29.24362613289611,
+        86.33801482290208,
+        -15.138290915396516
+      ],
+      "input_rows": [
+        61
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        149.309119831108,
+        327.74892800809397,
+        163.4144550486076,
+        341.85426322559357
+      ],
+      "input_rows": [
+        62
       ]
     }
   ],
+  "row_sources": "data/audits/tambora-1815/sequence/localities.csv",
+  "row_sources_sha256": "f0098ac229da483d801a64bafdd599b61f6bd355e0980356b586d30cca81c12f",
+  "reported_input": "data/inputs/tambora-1815-reported.csv",
+  "reported_input_sha256": "5711f1cff68d77b6123795accdc4d78b4bab9630372e908cb46f731e065a11e8",
+  "audit": "data/audits/tambora-1815/sequence/provenance.json",
+  "audit_sha256": "78870a85a466dfa0d912e05674456936b2a4e17845944e7fe4c6029202fcfb07",
   "files_sha256": {
-    "overview.png": "029c517c270c09e763de53a3d08137f16cc171602180db3c6681f24296ef75ec",
-    "detail-01.png": "2ee7ad6c04bb43bdb57754ee3a0333cdda5a302cbc58bea164e41f2a0ed5da20",
-    "detail-02.png": "d46eb4daa505266f69b135c02b8f6c80b634494b68ea0af9a6c2d7bcb677c287",
-    "detail-03.png": "56a29c821bbd6f447a0c6eaa3b0c2bda36d23da68cfbb2d0841bb4aaa6160bbf",
-    "detail-04.png": "d55fb2e39cc0d379a1f3f98e282cd985efc0040f4be97baa86f982ac4c0cfc53",
-    "sites.csv": "3430851b455dca3e6260387d737c30f60aa69b822ba608334118a43f9eff4680",
-    "README.md": "a68970931e46c901c8f1762cb3c227542a2952cea2d653e4b88d0466d4cced6e"
+    "overview.png": "276d11b8f58c8a1aea8b310b5a10e920499a1183c2625c98f51257abd5598cc3",
+    "detail-01.png": "91a0c893eb9e91e119fb631ae86bf0b290115917be88f11d528ad452dfad81b7",
+    "detail-02.png": "45020e227c9f761ce5e34f27ad026ea201f24ec5737d99e2234b707c6c0fbf5b",
+    "detail-03.png": "a063030190c91b221e707fe5f209df21b0fe252dd5b9fa6baf2ba69d43325922",
+    "detail-04.png": "004ca6c7b8a0f411e40dc23c97a14c7ac87b538549fdb7f74ef64810e1bf394f",
+    "detail-05.png": "e579d59caf5a6bc0cffafe05320fd3e6178051b6d5b89930e1115840513d1efb",
+    "detail-06.png": "c7b54bc9f5fb319a6f0b40908899c0f8c50ecf16590180b42f1f0ef945e52d2c",
+    "detail-07.png": "347c8c9b0bb4526262af47c1aabc2a3182faca67b960666505c97a93bfa1f851",
+    "detail-08.png": "569a9b013619f41ebb66a78e91ff4a849a765d8d92c92d3828f4d8c920c9ff9b",
+    "detail-09.png": "4d058a7be09748db3cc0be5e0f2c5d705565da81767ef239ab457126184e2c4f",
+    "sites.csv": "76c084747d003ab5ad9899eaa3eda6fed82d178badea6dc9055068e22b453346",
+    "README.md": "ebb126634df15419c538cb86c846599267eb843cb1db54edc05b8a4d3125702b"
   }
 }

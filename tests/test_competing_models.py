@@ -225,3 +225,18 @@ def test_paired_benchmark_snapshot():
     pd.testing.assert_series_equal(distal.loc["sparse-flank", METRICS],
                                    distal.loc["wrapped-angular-covariance", METRICS],
                                    check_names=False, check_exact=True)
+
+
+def test_tambora_benchmark_keeps_the_supplied_survey_and_ordered_splits():
+    source = Path("data/inputs/tambora-supplied-observations.csv")
+    masks = json.loads(Path("data/audits/tambora-1815/legacy/partitions.json").read_bytes())
+    table = pd.read_csv("comparisons/model-holdouts.csv")
+    original = table[table.eruption == "tambora"]
+    assert set(original.input_sha256) == {sha256(source.read_bytes()).hexdigest()}
+    assert len(masks) == 9 and len(original) == 3 * len(masks)
+    for row in original.itertuples():
+        block = masks[f"{row.design}-{row.fold}"]
+        ids = {key: block[key] for key in ("train", "test")}
+        assert row.split_sha256 == sha256(json.dumps(ids, sort_keys=True).encode()).hexdigest()
+        assert row.training == len(ids["train"])
+        assert row.withheld == row.measured == len(ids["test"])

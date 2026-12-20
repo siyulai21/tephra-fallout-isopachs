@@ -35,6 +35,8 @@ def original():
             path = ROOT / row["path"]
             data = path.read_bytes() if path.is_file() else b""
             historical = HERE / "baseline" / row["path"]
+            if slug == "tambora" and key != "input":
+                historical = ROOT / "data/audits/tambora-1815/legacy" / key
             if sha256(data).hexdigest() != row["sha256"] and historical.is_file():
                 data = historical.read_bytes()
             if sha256(data).hexdigest() != row["sha256"]:

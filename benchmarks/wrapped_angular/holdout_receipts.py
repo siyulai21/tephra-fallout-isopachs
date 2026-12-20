@@ -43,6 +43,10 @@ def receipt(path, expected):
 
 def published(root, slug, identity):
     path = root / "eruptions" / slug / "results/wrapped-angular-covariance/partitions.json"
+    # The standalone example also works in historical exports with the original path.
+    legacy = root / "data/audits/tambora-1815/legacy/partitions.json"
+    if slug == "tambora" and legacy.is_file():
+        path = legacy
     blocks = json.loads(checked(path, identity["split_sha256"]))
     require(identity["available"] == len(blocks), "Wrong number of available blocks")
     for key, b in blocks.items():

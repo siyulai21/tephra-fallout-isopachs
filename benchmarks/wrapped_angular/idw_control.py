@@ -76,7 +76,12 @@ def read_source(root, relative, expected=None):
     if path.is_absolute() or ".." in path.parts:
         raise ValueError("Source must be inside the repository")
     if expected:
-        for local in (root / path, BASE / "baseline" / path):
+        historical = BASE / "baseline" / path
+        # The 26-site packet also supplies the fold-independence example.
+        if (path.parent == Path("eruptions/tambora/results/wrapped-angular-covariance")
+                and path.name in FILES):
+            historical = ROOT / "data/audits/tambora-1815/legacy" / path.name
+        for local in (root / path, historical):
             if local.is_file():
                 current = local.read_bytes()
                 if digest(current) == expected:

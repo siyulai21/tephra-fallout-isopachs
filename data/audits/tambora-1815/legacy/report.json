@@ -1,0 +1,414 @@
+{
+  "protocol": "wrapped-angular-dilution-v3",
+  "family": "wrapped-angular-covariance",
+  "engine_sha256": "71397d82c99ed0e6de4766097745cf63617071fd3bca8d798c04aa1f9db056d2",
+  "dataset": "Tambora",
+  "input_sha256": "76a07a260bdc4b6430b5c0034075a3be91f7c7f762f6d1f46d985fc9ae7883cf",
+  "vent_lonlat": [
+    118.0,
+    -8.25
+  ],
+  "observation_model": "all-site",
+  "observations": {
+    "sites": 26,
+    "measured": 26,
+    "at_reported_minimum": 0,
+    "upper": 0,
+    "interval": 0
+  },
+  "fit": {
+    "proposed": 225792,
+    "refined": 11527,
+    "retained": 10083,
+    "screen_mass_retained": 0.9999900031016978,
+    "max_ep_residual": 0.0,
+    "corrections": [
+      {
+        "seed": 176989,
+        "power": 0,
+        "relative_ess": 1.0,
+        "log_evidence_correction": 0.0,
+        "largest_weight": 0.03861529463767697
+      }
+    ],
+    "covariance": "wrapped",
+    "continuation": "crosswind-polar",
+    "inner_radius_km": 15.56554547820485,
+    "upwind_variance_by_22_5_deg": [
+      0.013889040477406134,
+      0.0006634317680186408,
+      0.0071078970969225,
+      0.004937659795766658,
+      1.4527868474889516e-06,
+      0.001315299594881747,
+      0.02706873951008182,
+      0.005777381316524055,
+      0.0037978021524018857,
+      0.00018860752173843753,
+      0.00012695145368957217,
+      0.001136587066218886,
+      0.000882010326809235,
+      8.08528153427579e-05,
+      0.011424022930238698,
+      0.0008746173514445621
+    ],
+    "training_rows": [
+      20,
+      19,
+      18,
+      17,
+      16,
+      15,
+      14,
+      23,
+      13,
+      12,
+      11,
+      7,
+      10,
+      8,
+      9,
+      5,
+      2,
+      3,
+      6,
+      4,
+      22,
+      24,
+      21,
+      25,
+      27,
+      26
+    ]
+  },
+  "regional_numerics": {
+    "screen_retained": 0.9999900031016978,
+    "max_ep_residual": 0.0,
+    "min_relative_ess": 1.0,
+    "log_evidence_scramble_range": 0.0,
+    "passed": true
+  },
+  "prior_sensitivity": {
+    "covariance": "three-harmonic",
+    "check": {
+      "screen_retained": 0.9999900020619941,
+      "max_ep_residual": 0.0,
+      "min_relative_ess": 1.0,
+      "log_evidence_scramble_range": 0.0,
+      "passed": true
+    },
+    "rows": [
+      20,
+      19,
+      18,
+      17,
+      16,
+      15,
+      14,
+      23,
+      13,
+      12,
+      11,
+      7,
+      10,
+      8,
+      9,
+      5,
+      2,
+      3,
+      6,
+      4,
+      22,
+      24,
+      21,
+      25,
+      27,
+      26
+    ],
+    "primary_median_cm": [
+      0.08806528254984357,
+      0.33740827242743215,
+      4.6361643189583335,
+      6.016841297792124,
+      5.398968789933357,
+      6.981023791156497,
+      9.712060652585913,
+      0.08301864736727323,
+      12.498641588516607,
+      16.634398758292306,
+      29.329568085204595,
+      6.7474286957244685,
+      32.5039818139893,
+      34.62261445666538,
+      34.079582937977264,
+      46.14387690670491,
+      76.79319241975155,
+      60.479988923228206,
+      25.340437539448185,
+      39.13258856618293,
+      2.7313905562989493,
+      22.087672812042065,
+      3.482959711260596,
+      11.35821847829334,
+      0.027288135461584484,
+      0.059737220227701504
+    ],
+    "bed_log_score": [
+      -0.5106392137514186,
+      -0.5206271163833245,
+      -0.4096186861730886,
+      -0.4243096338416996,
+      -0.42918720603189264,
+      -0.49908539512047767,
+      -0.9478468063870218,
+      -0.5675708986403865,
+      -0.41026681327256886,
+      -0.6565004049995671,
+      -0.5336650206619677,
+      -0.6814686051063119,
+      -0.5295485202529573,
+      -0.6382310961680524,
+      -1.2232867077644238,
+      -0.484216557451568,
+      -0.5923763435448617,
+      -0.5484462307122322,
+      -0.5047494604638372,
+      -1.7044121181554903,
+      -0.47381572230111013,
+      -0.4393154454237127,
+      -0.47528320696100623,
+      -0.8539288416244855,
+      -1.0193191304863682,
+      -0.6750649976919787
+    ]
+  },
+  "validation": {
+    "geographic": {
+      "folds": [
+        {
+          "fold": 0,
+          "sites": 6,
+          "negative_log_score": 1.1761409400163287,
+          "coverage50_exact": 0.5,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900018636009,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 1.0,
+            "log_evidence_scramble_range": 0.0,
+            "passed": true
+          }
+        },
+        {
+          "fold": 1,
+          "sites": 7,
+          "negative_log_score": 1.2449083443300175,
+          "coverage50_exact": 0.8571428571428571,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900029356527,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 1.0,
+            "log_evidence_scramble_range": 0.0,
+            "passed": true
+          }
+        },
+        {
+          "fold": 2,
+          "sites": 6,
+          "negative_log_score": 1.4917654076898665,
+          "coverage50_exact": 0.6666666666666666,
+          "coverage95_exact": 0.8333333333333334,
+          "checks": {
+            "screen_retained": 0.9999900008231238,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 1.0,
+            "log_evidence_scramble_range": 0.0,
+            "passed": true
+          }
+        },
+        {
+          "fold": 3,
+          "sites": 7,
+          "negative_log_score": 1.4948439305433698,
+          "coverage50_exact": 0.5714285714285714,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900006790631,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 1.0,
+            "log_evidence_scramble_range": 0.0,
+            "passed": true
+          }
+        }
+      ],
+      "negative_log_score": 1.3519146556448958,
+      "coverage50_exact": 0.6488095238095237,
+      "coverage95_exact": 0.9583333333333334,
+      "all_folds_passed": true
+    },
+    "quadrants": {
+      "folds": [
+        {
+          "fold": 0,
+          "sites": 6,
+          "negative_log_score": 1.6520056864284232,
+          "coverage50_exact": 0.6666666666666666,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.999990001174344,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 1.0,
+            "log_evidence_scramble_range": 0.0,
+            "passed": true
+          }
+        },
+        {
+          "fold": 1,
+          "sites": 4,
+          "negative_log_score": 1.5934664040784225,
+          "coverage50_exact": 0.5,
+          "coverage95_exact": 0.75,
+          "checks": {
+            "screen_retained": 0.9999900015600801,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 1.0,
+            "log_evidence_scramble_range": 0.0,
+            "passed": true
+          }
+        },
+        {
+          "fold": 2,
+          "sites": 5,
+          "negative_log_score": 1.0959709912848947,
+          "coverage50_exact": 0.2,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900006762318,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 1.0,
+            "log_evidence_scramble_range": 0.0,
+            "passed": true
+          }
+        },
+        {
+          "fold": 3,
+          "sites": 11,
+          "negative_log_score": 1.3909340849159204,
+          "coverage50_exact": 0.8181818181818182,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900012387578,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 1.0,
+            "log_evidence_scramble_range": 0.0,
+            "passed": true
+          }
+        }
+      ],
+      "negative_log_score": 1.4330942916769152,
+      "coverage50_exact": 0.5462121212121211,
+      "coverage95_exact": 0.9375,
+      "all_folds_passed": true
+    },
+    "distal": {
+      "folds": [
+        {
+          "fold": 0,
+          "sites": 7,
+          "negative_log_score": 1.3224928052847353,
+          "coverage50_exact": 0.8571428571428571,
+          "coverage95_exact": 1.0,
+          "checks": {
+            "screen_retained": 0.9999900001875011,
+            "max_ep_residual": 0.0,
+            "min_relative_ess": 1.0,
+            "log_evidence_scramble_range": 0.0,
+            "passed": true
+          }
+        }
+      ],
+      "negative_log_score": 1.3224928052847353,
+      "coverage50_exact": 0.8571428571428571,
+      "coverage95_exact": 1.0,
+      "all_folds_passed": true
+    }
+  },
+  "independent_draw_integration": "Positive annular quadrature over physical Earth",
+  "conditional_interval95_km3": [
+    84.59949138834745,
+    227.19285010977566
+  ],
+  "joint_volume_refinement": [
+    {
+      "regional_draws_per_population": 256,
+      "quantiles_km3": [
+        87.13259002123067,
+        129.83847093420903,
+        217.03171024889298
+      ],
+      "population_quantiles_km3": [
+        [
+          84.49382832720075,
+          126.85351513340746,
+          215.0106601291433
+        ],
+        [
+          89.89133232582931,
+          132.73016544357702,
+          217.5981116431919
+        ]
+      ],
+      "split_relative_difference": [
+        0.061945868902937615,
+        0.04526124089328923,
+        0.011921997532440344
+      ],
+      "sample_refinement": null,
+      "maximum_field_quadrature_relative_difference": 9.138561070098916e-07,
+      "maximum_source_refinement_km3": 0.0
+    },
+    {
+      "regional_draws_per_population": 1024,
+      "quantiles_km3": [
+        84.59949138834745,
+        132.46003592725458,
+        227.19285010977566
+      ],
+      "population_quantiles_km3": [
+        [
+          84.19572331452494,
+          132.57348943516902,
+          227.4492425101728
+        ],
+        [
+          86.13126252489363,
+          132.24792310386786,
+          225.37596235893844
+        ]
+      ],
+      "split_relative_difference": [
+        0.022878851617248435,
+        0.00245784571189425,
+        0.009125639958443225
+      ],
+      "sample_refinement": [
+        0.029071770186861356,
+        0.020190972476670233,
+        0.04681868768959996
+      ],
+      "maximum_field_quadrature_relative_difference": 1.3828743541388633e-06,
+      "maximum_source_refinement_km3": 0.0
+    }
+  ],
+  "draw_checks_passed": true,
+  "artifacts_sha256": {
+    "posterior.npz": "14474b9832772e4d6fd8d8e32a0a50f5fffd99e17c8b51fc7a8e60b0c2e7babc",
+    "measured-sites.csv.gz": "9e41e54cf8d4ad202593cd62c26626a9d3d8b1baa9a1863455f98fdc14c44e64",
+    "heldout.csv.gz": "5e89e0794e14835bd09fa61040162fed12dec0ab7b240b39516c68799f9091ab",
+    "support.json.gz": "886c792f9ceccc6b4535d650405b19d66fcfa5853f882c761c980ef9ad815dbb",
+    "archive-probes.json": "7ce2350f9c6a836fa27463d193bd635ee4386510099a4c2df7faf7bbfab625cd",
+    "earth-integrals.json": "5c7703fc730116be58197dfcbde6a1c06623c8b0e5d0150ee3f1fb071084ff66",
+    "partitions.json": "8645ea83abe143c6dfd43fb9200eefeac7224aa1766c6ff253a0d0b33b78904a"
+  }
+}

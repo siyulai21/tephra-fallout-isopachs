@@ -211,3 +211,27 @@ def test_strict_separation_of_radius_and_net_change():
         r["ternate_omission_if_dust_in_pct"] < 2 and 10 < r["ternate_omission_if_dust_out_pct"]
         for r in study.interactions(data)
     )
+
+
+def test_sequence_stations_units_and_qualifiers():
+    from benchmarks import tambora_readings as tb
+
+    tb.rebuild()
+    sums = tb.phase_sums()
+    assert len(sums) == 62 and sum(amount > 0 for _, amount in sums.values()) == 50
+    assert sums["SC03"][0]["F1"] == 0
+    assert sums["SC10"][0]["F1"] == "<1" and sums["SC10"][1] == 14
+    assert sums["SC24"][1] == 4
+    assert sums["SC39"][1] - tb.phase_sums(drop_f1=True)["SC39"][1] == 9
+    assert tb.phase_sums("first_pick")["SC34"][1] == 20 and sums["SC34"][1] == 0
+    ledger, other, residuals = tb.sequence()
+    sites = {r["id"]: r for r in ledger}
+    assert {r["id"] for r in other}.isdisjoint(sites)
+    assert {k: float(sites[k]["cm"]) for k in ("SC01", "SC24", "GULLY", "SU-1B", "GeoB10065-7")} == {
+        "SC01": 26.8, "SC24": 46, "GULLY": 44, "SU-1B": 60, "GeoB10065-7": 3}
+    assert sites["T84-27"]["longitude"] == "117.800000"
+    assert sites["H07"]["kind"] == "interval" and sites["H07"]["upper_cm"] == "25.40"
+    assert sites["GR"]["kind"] == "lower_limit"
+    assert "Ternate" in {r["name"] for r in other} and "SN-174" not in sites
+    assert len([r for r in residuals if r["use"] == "check"]) == 15
+    assert max(float(r["metres"]) for r in residuals if r["use"] == "check") < 900

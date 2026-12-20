@@ -223,7 +223,7 @@ def test_published_aggregates_independently_from_measured_pairs():
     assert min(int(r["train_measured"]) for r in slots if r["status"] == "passed") == 2
 
 
-@pytest.mark.parametrize("slug,count", [("mount-st-helens-1980", 180), ("fuji-1707", 69)])
+@pytest.mark.parametrize("slug,count", [("mount-st-helens-1980", 180), ("fuji-1707", 69), ("tambora", 26)])
 def test_superseded_cases_and_registry_can_be_read_offline(tmp_path, monkeypatch, slug, count):
     frozen = json.loads((ic.BASE / "manifest.json").read_text())
     entries = [dict(path="data/datasets.json", sha256=frozen["registry_sha256"]),
@@ -233,14 +233,19 @@ def test_superseded_cases_and_registry_can_be_read_offline(tmp_path, monkeypatch
         raise AssertionError("Unexpected dependency on the Git object database")
 
     monkeypatch.setattr(ic.subprocess, "check_output", forbidden)
+    restored = {}
     for item in entries:
         local = tmp_path / item["path"]
         local.parent.mkdir(parents=True, exist_ok=True)
         local.write_text("replaced by later edition")
         data = ic.read_source(tmp_path, item["path"], item["sha256"])
         assert ic.digest(data) == item["sha256"]
-        assert data == (ic.BASE / "baseline" / item["path"]).read_bytes()
-    report = json.loads((ic.BASE / "baseline" / frozen["cases"][slug]["report.json"]["path"]).read_bytes())
+        saved = ic.BASE / "baseline" / item["path"]
+        if slug == "tambora" and local.name in ic.FILES:
+            saved = ic.ROOT / "data/audits/tambora-1815/legacy" / local.name
+        assert data == saved.read_bytes()
+        restored[local.name] = data
+    report = json.loads(restored["report.json"])
     assert report["observations"]["sites"] == report["observations"]["measured"] == count
 
 
