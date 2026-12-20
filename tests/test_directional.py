@@ -97,8 +97,8 @@ def test_radial_truncation_and_sector_omission_are_different():
     assert subset.feature_map.core == pytest.approx(1 + 6*24/11)
 
 
-def test_reventador_near_stationary_event_fit():
-    # Roundoff can mask the last Newton improvement on this small training set.
+def test_reventador_event_fit():
+    # This training set previously stalled the Laplace mode search.
     from src.empirical_isopach.core.audit import audited_data
     from src.empirical_isopach.core.catalog import resolve_dataset
     from src.empirical_isopach.models.wrapped_angular.validation import partitions

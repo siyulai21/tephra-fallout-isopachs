@@ -1,5 +1,7 @@
 # Directional thinning with turning and secondary lobes
 
+**Historical experiment.** To reproduce the Laplace results below, use [838658cf](https://github.com/siyulai21/tephra-fallout-isopachs/tree/838658cf1dbd0deab3b6a69d5b5d7d894b54c610). The current predictor uses [moment matching for limits and intervals](censored-gp.md).
+
 Use `directional-thinning` to test a directional reconstruction against the released wrapped field. The new [kernel](../../src/empirical_isopach/models/directional.py) improves average prediction on all three spatial tests. It follows the eastern Vesuvius beds and recovers a thick proximal lobe at Mount St. Helens. Some large lobes still extend into gaps. Use the comparison command below to check individual cases before interpreting a map.
 
 ## From a single maximum to local thickening
@@ -14,7 +16,7 @@ $$
 r_*=\frac{r}{\sqrt{(r/R)^2+w^2 F^{-2g(\theta)}}},\qquad q=\tfrac12\log(1+r_*^2/h^2).
 $$
 
-Set $F=3$ for the adjustment and $F=1$ for the neutral control. Each ray preserves radial order and both endpoints. Use $q$ in the [existing mean and slope](log-radius-gp.md#what-changes). The Matérn residual now has unit log standard deviation and coordinates $(q/(1.5L_r), w r e/(L_a\sqrt{r^2+(h/3)^2}))$. This smooths radial changes while permitting secondary maxima. Integrate in physical area. The [shared solver](../../src/empirical_isopach/models/log_radius.py) retains the [approximation error for isolated bounds](log-radius-gp.md). On El Reventador geographic fold 1, rounding masked a near-stationary Newton decrease. A negative directional derivative at the midpoint of a convex objective certifies a half step. Keep the original convergence threshold.
+Set $F=3$ for the adjustment and $F=1$ for the neutral control. Each ray preserves radial order and both endpoints. Use $q$ in the [existing mean and slope](log-radius-gp.md#what-changes). The Matérn residual now has unit log standard deviation and coordinates $(q/(1.5L_r), w r e/(L_a\sqrt{r^2+(h/3)^2}))$. This smooths radial changes while permitting secondary maxima. Integrate in physical area. The [original solver](https://github.com/siyulai21/tephra-fallout-isopachs/blob/838658cf1dbd0deab3b6a69d5b5d7d894b54c610/src/empirical_isopach/models/log_radius.py) retained the [approximation error for isolated bounds](log-radius-gp.md). On El Reventador geographic fold 1, rounding masked a near-stationary Newton decrease. A negative directional derivative at the midpoint of a convex objective certifies a half step. Keep the original convergence threshold.
 
 ## Matched development tests
 
