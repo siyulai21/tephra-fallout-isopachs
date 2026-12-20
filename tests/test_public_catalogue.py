@@ -92,6 +92,17 @@ def test_downloads_and_every_published_level():
         assert len(stations["geometry"]["coordinates"]) == len(accepted) == vent["properties"]["sites"]
         base = export.ROOT / "eruptions" / slug / "results/wrapped-angular-covariance"
         receipt = json.loads((base / "deposit.json").read_bytes())
+        properties = vent["properties"]
+        assert properties["median_map_km3"] == receipt["median_map_volume_km3"]
+        with (base / "volume-methods/volume-methods.csv").open(encoding="utf-8", newline="") as stream:
+            exponential = next(row for row in csv.DictReader(stream)
+                               if row["principal"] == "True" and row["method"] == "multi-segment exponential")
+        assert properties["contour_screen"] == exponential["screen"]
+        estimate = properties["multi_segment_exponential_km3"]
+        if exponential["volume_km3"]:
+            assert estimate == pytest.approx(float(exponential["volume_km3"]), rel=1e-12)
+        else:
+            assert estimate is None
         levels = receipt["map_views"]["full"]["visible_levels_cm"]
         assert [line["properties"]["cm"] for line in lines] == levels
         assert set(vent["properties"]["views"]) == set(receipt["map_views"])

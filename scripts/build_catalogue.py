@@ -159,10 +159,14 @@ def map_features(record, meta, rows, coverage):
         corners = meta["transform_inv"].transform(
             [left, left, right, right], [bottom, top, bottom, top], errcheck=True)
         views[name] = np.column_stack(corners).round(5).tolist()
+    exponential = coverage["multi_segment_exponential_km3"]
     yield feature(slug, "Point", meta["vent_lonlat"], title=presentation["title"],
                   age=presentation["age"], unit=coverage["mapped_fallout"],
                   assessment=assessment, review=review[2] if review else "See the linked field review.",
                   provisional=coverage["source_audit_pending"] == "True",
+                  median_map_km3=float(coverage["median_map_km3"]),
+                  multi_segment_exponential_km3=float(exponential) if exponential else None,
+                  contour_screen=coverage["contour_screen"],
                   gap_deg=round(float(coverage["gap_width_deg"]), 1),
                   gap_fraction=round(float(coverage["gap_volume_fraction"]), 4),
                   views=views, sites=len(rows), reported=record.get("reported_file") or record["file"])
