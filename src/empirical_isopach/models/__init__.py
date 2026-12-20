@@ -36,7 +36,7 @@ def wrapped_checks(fit):
 def registry(*additional: Model) -> dict[str, Model]:
     """Return a fresh registry. Callers can supply families without changing existing fitters."""
     from . import directional, log_radius, overlap, settling
-    from .wrapped_angular import flank, reach
+    from .wrapped_angular import anchored, flank, reach
     from .wrapped_angular.fitting import condition
     from .wrapped_angular.packet import FAMILY
 
@@ -45,6 +45,7 @@ def registry(*additional: Model) -> dict[str, Model]:
         Model(settling.FAMILY, "Experimental first-passage advection, diffusion and settling", settling.fit, settling.check),
         Model(flank.FAMILY, "Experimental wrapped thinning across sparsely observed flanks", flank.fit, wrapped_checks),
         Model(reach.FAMILY, "Experimental wrapped radial deformation across angular gaps", reach.fit, wrapped_checks),
+        Model(anchored.FAMILY, "Experimental wrapped continuation beyond sampled sectors", anchored.fit, wrapped_checks),
         Model(log_radius.FAMILY, "Experimental Gaussian process on log radius and bearing", log_radius.fit, log_radius.check),
         Model(directional.FAMILY, "Directional thinning with local angular covariance and gap adjustment", directional.fit, directional.check),
         Model(overlap.FAMILY, "Experimental Gaussian process with widening spatial footprints", overlap.fit, overlap.check),

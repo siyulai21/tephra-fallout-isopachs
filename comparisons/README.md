@@ -10,6 +10,8 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 The [sparse flank experiment](#sparse-flank-experiment) tests how far gaps between stations can explain fast thinning. [Wrapped versus advective settling](#wrapped-versus-advective-settling) compares two families on identical holdouts and checks their contour geometry for every eruption.
 
+[Anchored reach](../docs/methods/anchored-reach.md) preserves the last Vesuvius station inside 16 cm and shortens the northwest flank at Hudson. Across the [same holdouts](anchored-reach.csv) it reduces quadrant loss from 1.877 to 1.857 relative to Angular Reach. The published fit still does better at 1.827. Keep this continuation experimental.
+
 ## Catalogue results
 
 Across **38 eruptions and 4,698 accepted observations**, the geographic tests include 3,275 records scored as measurements and 821 reported minima. For the measurement group, the mean negative log score is 1.357 and nominal 95% intervals cover 91.7%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 37 of 38 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)

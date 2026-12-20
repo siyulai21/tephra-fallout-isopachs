@@ -10,6 +10,7 @@ from scipy.spatial.distance import cdist
 
 from .flank import Flank
 from .reach import AngularReach
+from .anchored import AnchoredReach
 
 SCALES = (3.0, 12.0, 48.0, 192.0)
 NOISES = (0.3, 0.55, 0.9, 1.4)
@@ -97,7 +98,7 @@ class Continuation:
     upwind_variance: tuple = ()
     support: float = 0.0
     flank: Flank | None = None
-    reach: AngularReach | None = None
+    reach: AngularReach | AnchoredReach | None = None
 
     def __post_init__(self):
         if self.reach is not None and (self.flank is not None or self.mode not in (LOCAL_DIRECTION, CROSSWIND_POLAR)):

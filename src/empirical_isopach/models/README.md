@@ -2,6 +2,8 @@
 
 [Wrapped angular covariance](wrapped_angular/README.md) is the released reconstruction. The [sparse-flank experiment](sparse-flank.md) uses the angular coverage of training sites to change the wrapped prior. The [angular reach experiment](../../../docs/methods/angular-reach.md) changes regional distance scales only when training bearings leave a broad empty or sparsely sampled sector. A separate first-passage model represents advection, diffusion and settling. It tests whether a single plume can explain the observations without a spatial covariance field. A displaced maximum is possible. One wind cannot describe multiple dispersal axes, a fissure or changing transport through a sequence.
 
+[Anchored reach](../../../docs/methods/anchored-reach.md) shortens the wrapped field beyond the observed distances in a broad angular gap. It preserves station predictions and peak thickness, but can still shrink a real unsampled lobe. Use `--model anchored-reach` for experimental benchmarks and map review.
+
 The [log-radius Gaussian process](../../../docs/methods/log-radius-gp.md) learns local changes in direction from thickness contrasts at different radii. It can recover secondary lobes and invent unsupported peaks. Use it for comparisons only.
 
 [Directional thinning](../../../docs/methods/directional-thinning.md) uses local angular covariance and a smoother core. It improves average measured prediction against wrapped and follows the eastern Vesuvius beds. Compare the neutral control before attributing a change to angular gaps. Unsupported peaks and uncertain thin tails preclude replacing the released volumes.
