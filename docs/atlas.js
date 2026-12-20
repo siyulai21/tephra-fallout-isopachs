@@ -243,6 +243,6 @@ fetch("catalogue.geojson")
   })
   .then(start)
   .catch(error => {
-    byId("status").textContent = "Map unavailable. Open this page over HTTP with Leaflet enabled, or use the catalogue and CSV links.";
+    byId("status").textContent = "Could not load the atlas. Reload the page or use the catalogue and CSV links.";
     console.error(error);
   });
