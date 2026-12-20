@@ -6,7 +6,9 @@ The [log-radius Gaussian process](../../../docs/methods/log-radius-gp.md) learns
 
 [Directional thinning](../../../docs/methods/directional-thinning.md) uses local angular covariance and a smoother core. It improves average measured prediction against wrapped and follows the eastern Vesuvius beds. Compare the neutral control before attributing a change to angular gaps. Unsupported peaks and uncertain thin tails preclude replacing the released volumes.
 
-Both experimental Gaussian processes now [match the moments of limits and intervals](../../../docs/methods/censored-gp.md). This corrects the influence of isolated limits. Both models fail visual review for sharp indentations and unsupported extensions.
+These two experimental Gaussian processes now [match the moments of limits and intervals](../../../docs/methods/censored-gp.md). This corrects the influence of isolated limits. Both models fail visual review for sharp indentations and unsupported extensions.
+
+[Gaussian overlap](../../../docs/methods/gaussian-overlap.md) shares information over widening distances. Compare its gap prior with the neutral control. It reduces sharp indentations but misses the distal Mount St. Helens thickening and undercovers held-out beds. Use `--model gaussian-overlap` for experimental benchmarks and map reviews only.
 
 ## First passage to the ground
 

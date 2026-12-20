@@ -5,7 +5,7 @@ scatter. Only documented events contribute to the likelihood. The model
 provides marginal distributions for comparison, not joint volume draws.
 """
 from dataclasses import dataclass
-from typing import Callable
+from typing import Callable, Protocol
 
 import numpy as np
 from scipy.linalg import cho_solve, cholesky, solve_triangular
@@ -21,6 +21,16 @@ SCALES = (.5, 2., 8., 32., 128., 512.)  # km
 RANGES = ((1.5, .9), (.8, .45))  # log distance and angular chord
 SCATTERS = (.2, .4, .8, 1.6)
 MASS_TOL = 1.e-6
+
+
+class _Design(Protocol):
+    """A GP mean and covariance evaluated on one set of positions."""
+    @property
+    def mean(self) -> np.ndarray: ...
+
+    def covariance(self, other) -> np.ndarray: ...
+
+    def variance(self) -> np.ndarray: ...
 
 
 @dataclass(frozen=True)
@@ -173,7 +183,7 @@ def _condition(data, mean, kernel, scatter):
 @dataclass(frozen=True)
 class LogRadiusGP:
     domain: EarthDomain
-    training: dict[tuple, _Features]
+    training: dict[tuple, _Design]
     components: dict[tuple, list[_Posterior]]
     weights: np.ndarray
     discarded_mass: float
@@ -199,7 +209,7 @@ def check(field):
                 and np.all(field.weights > 0))
 
 
-def fit(data, latitude, *, feature_map=_features):
+def fit(data, latitude, *, feature_map=_features, spatial_ranges=RANGES):
     """Use the same training-defined features for evidence and prediction."""
     if not len(data.xy):
         raise ValueError("Log-radius GP requires training observations")
@@ -209,7 +219,7 @@ def fit(data, latitude, *, feature_map=_features):
     domain = EarthDomain.wgs84(latitude)
     training, grid = {}, []
     for scale in SCALES:
-        for ranges in RANGES:
+        for ranges in spatial_ranges:
             key = (scale, ranges)
             features = training[key] = feature_map(data.xy, domain, scale, ranges)
             kernel = features.covariance(features)
