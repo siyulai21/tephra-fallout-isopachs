@@ -15,6 +15,7 @@ from .contour_limits import local_half_width
 from .maps import frame_bounds
 from .relief import COPERNICUS_CREDIT, isopach_terrain
 from .shorelines import IGN_CREDIT, detail, island_provenance, la_palma_vent, local_mask
+from .shorelines import VINCENT_CREDIT, st_vincent_provenance, st_vincent_vent
 from .shorelines import WATER_CREDIT, calbuco_vent, water_provenance
 from .style import INTERPRETED_UPPER_EDGE, OBSERVATION_MARKERS, case_subtitle
 
@@ -104,7 +105,10 @@ def draw_relief(ax, bounds, vent):
     lakes = calbuco_vent(vent)
     if lakes:
         shoreline["calbuco"] = water_provenance()
-    mask = local_mask(x, y, vent, shoreline["tier"], la_palma=use_ign, calbuco=lakes)
+    vincent = st_vincent_vent(vent)
+    if vincent:
+        shoreline["st_vincent"] = st_vincent_provenance()
+    mask = local_mask(x, y, vent, shoreline["tier"], la_palma=use_ign, calbuco=lakes, st_vincent=vincent)
     _, inverse, _ = make_laea_transform(*vent)
     longitude, latitude = inverse.transform(*np.meshgrid(x, y))
     image, dem = isopach_terrain(longitude, latitude, mask, x, y)
@@ -222,6 +226,8 @@ def plate(path, field, data, meta, name, receipt):
     credit = "NOAA ETOPO 2022 · GSHHG shorelines"
     if "la_palma" in views["full"]["shoreline"]:
         credit += f" · La Palma 2026 municipal union · {IGN_CREDIT}"
+    if "st_vincent" in views["full"]["shoreline"]:
+        credit += "\n" + VINCENT_CREDIT
     if "calbuco" in views["full"]["shoreline"]:
         credit += "\n" + WATER_CREDIT
     for resolution, metres in ((1, 30), (3, 90)):

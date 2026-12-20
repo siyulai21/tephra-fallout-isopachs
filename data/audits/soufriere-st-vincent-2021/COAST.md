@@ -6,7 +6,7 @@
 
 ## Map choice
 
-The full-resolution GSHHG polygon available to the original renderer (`f/11/10/1`) puts 15 of the 77 local Table S1 positions offshore. The mismatch concentrates on the east coast. Comparing independent representations of the island indicates a broad registration problem, separate from the west-facing river mouths.
+The full-resolution GSHHG polygon available to the original renderer (`f/11/10/1`) puts 16 of the 77 local Table S1 positions offshore. The mismatch concentrates on the east coast. Comparing independent representations of the island indicates a broad registration problem, separate from the west-facing river mouths.
 
 For each candidate outline, follow the main island exterior in WGS84 UTM 20N (EPSG 32620), sampling every 20 m from the first vertex of its normalised ring. Measure the shortest distance to any exterior segment in the comparison layer, including islets. These are **directed** geometric distances. They can be small in one direction when a thin river channel extends far inland in the other. They also depend on shoreline complexity and the starting point.
 

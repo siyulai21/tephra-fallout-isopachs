@@ -116,10 +116,14 @@ def survey_context(record, data, vent, axis):
     grid = (np.arange(400) - 199.5) * .1
     boxes = cells(np.column_stack([a.ravel() for a in np.meshgrid(grid, grid)]))
     palm, lake = shorelines.la_palma_vent(vent), shorelines.calbuco_vent(vent)
-    land = shorelines.local_mask(grid, grid, vent, "f", la_palma=palm, calbuco=lake).ravel()
+    vincent = shorelines.st_vincent_vent(vent)
+    land = shorelines.local_mask(grid, grid, vent, "f", la_palma=palm, calbuco=lake,
+                                 st_vincent=vincent).ravel()
     credits = ["GSHHG"]
     if palm:
         credits.append(shorelines.IGN_CREDIT)
+    if vincent:
+        credits.append(shorelines.VINCENT_CREDIT)
     if lake:
         credits.append(shorelines.WATER_CREDIT)
     sectors = []
@@ -171,6 +175,8 @@ def review(record, model, reference, output):
                 views[key] = view
                 if "la_palma" in view["shoreline"]:
                     credits.add(maps.IGN_CREDIT)
+                if "st_vincent" in view["shoreline"]:
+                    credits.add(maps.VINCENT_CREDIT)
                 if "calbuco" in view["shoreline"]:
                     credits.add(maps.WATER_CREDIT)
                 for resolution, metres in ((1, 30), (3, 90)):
