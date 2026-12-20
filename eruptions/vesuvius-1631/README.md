@@ -36,9 +36,9 @@ The 4 cm contour encloses 72 of 73 sites. The connected 16 cm footprint contains
 
 **Geological review.** The 16 cm line misses all 14 qualifying minima and two of three qualifying measurements. At intermediate scale the 8 cm lobe bends southeast beyond T97. Both the 4 and 8 cm contours reach farthest inside the survey gap. Compare the Somma rim and eastern transects with phase-specific accounts before inferring wind direction.
 
-### Direction and field support
-
 An [experimental change to the angular prior](../../comparisons/README.md#vesuvius-1631) turns the 4 cm tip toward the eastern sections and cuts southern reach to 22 km. It misses eight measurements and eight minima at 8 cm and retains an implausible volume tail. The published map remains provisional.
+
+### Direction and field support
 
 The largest gap between station bearings spans 213.9° clockwise from 125.6°. It accounts for **0.711 km³ (64.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
