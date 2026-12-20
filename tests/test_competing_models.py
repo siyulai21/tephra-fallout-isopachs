@@ -196,14 +196,12 @@ def test_missing_thickness_is_not_an_upwind_label(monkeypatch):
     assert sum(sum(cell["fitted"].values()) for cell in detail["sectors"]) == 3
 
 
-def test_paired_benchmark_snapshot():
-    # The 37-case development snapshot remains tied to its original input editions.
-    table = pd.read_csv("comparisons/model-holdouts.csv")
+def check_paired_snapshot(table, surveys, folds, families):
     keys = ["eruption", "design", "fold"]
-    assert table.eruption.nunique() == 37 and not table.duplicated([*keys, "model"]).any()
-    assert set(table.model) == {"wrapped-angular-covariance", "advective-settling", "sparse-flank"}
+    assert table.eruption.nunique() == surveys and not table.duplicated([*keys, "model"]).any()
+    assert set(table.model) == families
     groups = table.groupby(keys)
-    assert len(groups) == 312 and (groups.size() == 3).all()
+    assert len(groups) == folds and (groups.size() == len(families)).all()
     kinds = ["measured", "minimum", "upper", "interval"]
     identity = ["training", "withheld", "input_sha256", "split_sha256", *kinds]
     assert (groups[identity].nunique() == 1).all().all()
@@ -212,6 +210,12 @@ def test_paired_benchmark_snapshot():
         kind = "measured" if key.startswith("coverage") else key.removesuffix("_nll")
         assert (table[key].isna() == (table[kind] == 0)).all()
     assert np.isfinite(table[METRICS].fillna(0)).all().all()
+
+
+def test_paired_benchmark_snapshot():
+    # The 37-case development snapshot remains tied to its original input editions.
+    table = pd.read_csv("comparisons/model-holdouts.csv")
+    check_paired_snapshot(table, 37, 312, {"wrapped-angular-covariance", "advective-settling", "sparse-flank"})
     assert (table.groupby("model").withheld.sum() == 10202).all()
     primary = summary(table).loc["geographic"]
     assert primary.loc["wrapped-angular-covariance", "measured_nll"] == pytest.approx(1.36861, abs=1.e-5)
@@ -225,3 +229,22 @@ def test_paired_benchmark_snapshot():
     pd.testing.assert_series_equal(distal.loc["sparse-flank", METRICS],
                                    distal.loc["wrapped-angular-covariance", METRICS],
                                    check_names=False, check_exact=True)
+
+
+def test_angular_reach_snapshot():
+    # Frozen at 38 editions, with St Vincent and the expanded Tambora table.
+    table = pd.read_csv("comparisons/angular-reach.csv")
+    parent = "wrapped-angular-covariance"
+    check_paired_snapshot(table, 38, 320, {parent, "angular-reach"})
+    assert table.checks.all()
+    assert (table.groupby("model").withheld.sum() == 10461).all()
+    result = summary(table).measured_nll.unstack()
+    for name, expected in [(parent, [1.357208, 1.826885, 1.782532]),
+                           ("angular-reach", [1.362468, 1.876746, 1.752136])]:
+        np.testing.assert_allclose(result.loc[["geographic", "quadrants", "distal"], name], expected,
+                                   rtol=0., atol=1.e-6)
+    palm = table[table.eruption == "tajogaite-2021"].set_index(["model", "design", "fold"])
+    pd.testing.assert_frame_equal(palm.loc[parent], palm.loc["angular-reach"], check_exact=True)
+    # The apparent distal gain reverses without El Reventador.
+    distal = summary(table[table.eruption != "reventador-2002"]).loc["distal", "measured_nll"]
+    assert distal[parent] < distal["angular-reach"]

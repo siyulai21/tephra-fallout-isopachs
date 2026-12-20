@@ -9,6 +9,7 @@ from scipy.optimize import brentq
 from scipy.spatial.distance import cdist
 
 from .flank import Flank
+from .reach import AngularReach
 
 SCALES = (3.0, 12.0, 48.0, 192.0)
 NOISES = (0.3, 0.55, 0.9, 1.4)
@@ -96,8 +97,11 @@ class Continuation:
     upwind_variance: tuple = ()
     support: float = 0.0
     flank: Flank | None = None
+    reach: AngularReach | None = None
 
     def __post_init__(self):
+        if self.reach is not None and (self.flank is not None or self.mode not in (LOCAL_DIRECTION, CROSSWIND_POLAR)):
+            raise ValueError("Angular reach requires the unmodified wrapped parent")
         if self.flank is not None and self.mode not in (LOCAL_DIRECTION, CROSSWIND_POLAR):
             raise ValueError("Sparse flanks require the default wrapped geometry")
         if self.mode not in (*CONTINUATIONS, "finite-source"):
@@ -191,6 +195,8 @@ def transported_mean(xy, axis, scale, continuation=Continuation()):
     if continuation.mode == TWO_REACH:
         return two_reach_mean(xy, axis, scale, continuation)
     p = np.asarray(xy) * [1 / axis, axis]
+    if continuation.reach is not None:
+        p = continuation.reach.transform(p)
     r2 = np.sum(p * p, axis=1)
     q = np.sqrt(scale * scale + r2)
     rim = np.sqrt(np.maximum(0, 1 - r2 / (2 * 6371.007180918) ** 2))
@@ -296,6 +302,8 @@ def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=
     The reference spectrum is a fixed sensitivity with matching local variance.
     """
     points = np.asarray(xy) * [1.0 / axis, axis]
+    if continuation.reach is not None:
+        points = continuation.reach.transform(points)
     radius = np.linalg.norm(points, axis=1)
     square = radius[:, None] ** 2
     step = square / (square + BANDS**2) * (amplitude / np.sqrt(3.0))
