@@ -46,7 +46,7 @@ def registry(*additional: Model) -> dict[str, Model]:
         Model(flank.FAMILY, "Experimental wrapped thinning across sparsely observed flanks", flank.fit, wrapped_checks),
         Model(reach.FAMILY, "Experimental wrapped radial deformation across angular gaps", reach.fit, wrapped_checks),
         Model(log_radius.FAMILY, "Experimental Gaussian process on log radius and bearing", log_radius.fit, log_radius.check),
-        Model(directional.FAMILY, "Experimental monotone thinning with turning contours", directional.fit, directional.check),
+        Model(directional.FAMILY, "Directional thinning with local angular covariance and gap adjustment", directional.fit, directional.check),
         *additional,
     )
     result = {model.name: model for model in families}

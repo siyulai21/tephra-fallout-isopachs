@@ -5,6 +5,7 @@ scatter. Only documented events contribute to the likelihood. The model
 provides marginal distributions for comparison, not joint volume draws.
 """
 from dataclasses import dataclass
+from typing import Callable
 
 import numpy as np
 from scipy.linalg import cho_solve, cholesky, solve_triangular
@@ -27,25 +28,31 @@ class _Features:
     mean: np.ndarray
     linear: np.ndarray
     spatial: np.ndarray
+    amplitude: float = 1.25
 
     def covariance(self, other):
         # Matérn 5/2 in a Euclidean embedding, including at the angular seam.
         t = np.sqrt(5.) * cdist(self.spatial, other.spatial)
-        return self.linear @ other.linear.T + 1.25**2 * (1 + t + t*t/3) * np.exp(-t)
+        return self.linear @ other.linear.T + self.amplitude * other.amplitude * (1 + t + t*t/3) * np.exp(-t)
 
     def variance(self):
-        return np.sum(self.linear**2, axis=1) + 1.25**2
+        return np.sum(self.linear**2, axis=1) + self.amplitude**2
 
 
-def _features(xy, domain, scale, ranges):
+def _geometry(xy, domain):
     p = np.asarray(xy, float) * [1/domain.axis_scale, domain.axis_scale]
     r = np.linalg.norm(p, axis=1)
     if not np.isfinite(r).all() or np.any(r > domain.rho_max * (1 + 1.e-12)):
         raise ValueError("Expected coordinates on the physical Earth")
-    q = .5 * np.log1p((r/scale)**2)
     rim = 1 - (r/domain.rho_max)**2
     # Suppress roundoff at the collapsed antipodal circle.
-    v = p * (np.sqrt(np.where(rim > 1.e-14, rim, 0.)) / np.hypot(r, scale/3))[:, None]
+    return p, r, np.where(rim > 1.e-14, rim, 0.)
+
+
+def _features(xy, domain, scale, ranges):
+    p, r, rim = _geometry(xy, domain)
+    q = .5 * np.log1p((r/scale)**2)
+    v = p * (np.sqrt(rim) / np.hypot(r, scale/3))[:, None]
     linear = np.column_stack((np.full_like(r, 3.), 2.25*np.tanh(q/3), 1.5*v))
     spatial = np.column_stack((q/ranges[0], v/ranges[1]))
     return _Features(np.log(100.) - 2.75*q, linear, spatial)
@@ -115,7 +122,16 @@ def _condition(data, mean, kernel, scatter):
                 break
             step *= .5
         else:
-            raise ArithmeticError("No descent in log-radius GP mode search")
+            # A nearly stationary step can lose its entire decrease when
+            # recomputing the quadratic form. For convex loss, a negative
+            # derivative at the midpoint certifies descent up to that point.
+            # Retain the original convergence test on the next full step.
+            middle = alpha + .5*(proposal - alpha)
+            trial = evaluate(middle)
+            derivative = (middle + trial[1]) @ (kernel @ (middle - alpha))
+            if not (derivative < 0 and trial[0] <= value + 1.e-10*(1 + abs(value))):
+                raise ArithmeticError("No descent in log-radius GP mode search")
+            alpha, state = middle, trial
     else:
         raise ArithmeticError("Log-radius GP mode did not converge")
     evidence = -value - np.log(factor.diagonal()).sum()
@@ -131,11 +147,12 @@ class LogRadiusGP:
     components: dict[tuple, list[_Posterior]]
     weights: np.ndarray
     discarded_mass: float
+    feature_map: Callable
 
     def distribution(self, xy, noise=False, log_sd=0.):
         means, variances = [], []
         for key, components in self.components.items():
-            target = _features(xy, self.domain, *key)
+            target = self.feature_map(xy, self.domain, *key)
             cross = self.training[key].covariance(target)
             for posterior in components:
                 mu, var = posterior.predict(cross, target)
@@ -152,7 +169,8 @@ def check(field):
                 and np.all(field.weights > 0))
 
 
-def fit(data, latitude):
+def fit(data, latitude, *, feature_map=_features):
+    """Use the same training-defined features for evidence and prediction."""
     if not len(data.xy):
         raise ValueError("Log-radius GP requires training observations")
     if np.any(data.lower_censored & ~data.interval):
@@ -163,7 +181,7 @@ def fit(data, latitude):
     for scale in SCALES:
         for ranges in RANGES:
             key = (scale, ranges)
-            features = training[key] = _features(data.xy, domain, scale, ranges)
+            features = training[key] = feature_map(data.xy, domain, scale, ranges)
             kernel = features.covariance(features)
             for scatter in SCATTERS:
                 grid.append((key, _condition(data, features.mean, kernel, scatter)))
@@ -178,4 +196,4 @@ def fit(data, latitude):
         if retain:
             components.setdefault(key, []).append(posterior)
     return LogRadiusGP(domain, {k: training[k] for k in components}, components,
-                       weights[keep]/weights[keep].sum(), float(weights[~keep].sum()))
+                       weights[keep]/weights[keep].sum(), float(weights[~keep].sum()), feature_map)

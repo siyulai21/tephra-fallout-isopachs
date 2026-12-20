@@ -1,11 +1,10 @@
-"""Geometry, directional coverage and inference checks for monotone thinning."""
+"""Geometry, directional coverage and inference checks for directional thinning."""
 
 from dataclasses import replace
 
 import numpy as np
 import pytest
 from scipy.integrate import quad
-from scipy.optimize import approx_fprime
 
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.core.observations import Observations
@@ -39,35 +38,42 @@ def test_gap_convolution_matches_direct_integration_and_seam():
     np.testing.assert_array_equal(dt._gap_coefficients(np.arange(4)*np.pi/2), np.zeros(dt.BASIS_SIZE))
 
 
-def test_parameter_gradient_including_limits_and_duplicate_locations():
-    data = _mixed()
-    q, theta = dt._chart(data.xy, EarthDomain.wgs84(47.))
-    design = dt._design(q, theta, dt._gap_coefficients(theta[np.isfinite(q)]))
-    params = np.random.default_rng(130).normal(size=dt.N_COEFFICIENTS)*.3
-    sd = np.hypot(.63, data.log_sd)
-    _, analytic = dt._objective(params, design, data, sd)
-    numeric = approx_fprime(params, lambda x: dt._objective(x, design, data, sd)[0], 1.e-7)
-    np.testing.assert_allclose(analytic, numeric, atol=2.e-5)
-    _, slope = dt._profile(params, design)
-    jac = dt._jacobian(slope, design[1])
-    perturb = np.random.default_rng(71).normal(size=len(params))
-    diff = [dt._profile(params + delta*perturb, design)[0] for delta in [-1.e-5, 1.e-5]]
-    np.testing.assert_allclose((diff[1]-diff[0])/2.e-5, jac @ perturb, atol=1.e-7)
+def test_warp_increases_to_one_common_antipode_and_keeps_kernel_psd():
+    domain = EarthDomain.wgs84(57.)
+    adjust = np.log(3.)*dt._gap_coefficients(np.deg2rad([10., 20., 60.]))
+    geometry = dt.DirectionalGeometry(2., adjust)
+    r, angle = np.meshgrid(np.linspace(0., domain.rho_max, 101), np.arange(8)*np.pi/4)
+    xy = _xy(r.ravel(), angle.ravel(), domain)
+    features = geometry(xy, domain, 8., (.8, .45))
+    q = features.spatial[:, 0].reshape(r.shape)*1.5*.8
+    radius = np.hypot(8., 2.)*np.sqrt(np.expm1(2*q))
+    assert (np.diff(radius, axis=1) > 0).all()
+    np.testing.assert_allclose(radius[:, 0], 0.)
+    np.testing.assert_allclose(radius[:, -1], domain.rho_max)
+    assert radius[5, 1] > 2*radius[1, 1]
+    subset = geometry(xy.reshape(8, 101, 2)[:, ::25].reshape(-1, 2), domain, 8., (.8, .45))
+    matrix = subset.covariance(subset)
+    np.testing.assert_allclose(np.diag(matrix), subset.variance())
+    assert np.linalg.eigvalsh(matrix).min() > -1.e-10
+    for pole in (0, 4):
+        np.testing.assert_allclose(matrix[pole::5], np.tile(matrix[pole], (8, 1)), atol=1.e-11)
 
 
-def test_fit_and_uncertainty_contract():
+def test_training_only_geometry_and_rotation_equivariance_with_bounds():
     data = _mixed()
     model = registry()[dt.FAMILY]
     field = model.fit(data, 64.)
-    assert model.check(field) and not model.check(replace(field, converged=field.converged-1))
-    permuted = replace(data, reported_minimum=None).subset(np.arange(5, -1, -1))
-    other = dt.fit(permuted, 64.)
-    np.testing.assert_array_equal(field.coefficients, other.coefficients)
-    latent = field.distribution(data.xy)
+    assert model.check(field) and field.feature_map.core == 0.
+    axis = [field.domain.axis_scale, 1/field.domain.axis_scale]
+
+    def rotate(xy):
+        return ((xy/axis) @ np.array([[.6, -.8], [.8, .6]]))*axis
+
+    other = replace(data, xy=rotate(data.xy), reported_minimum=None).subset(np.arange(5, -1, -1))
+    test = np.array([[0., 0.], [20., 11.], [-8., -4.]])
+    np.testing.assert_allclose(dt.fit(other, 64.).distribution(rotate(test)).quantiles([.1, .5, .9]),
+                               field.distribution(test).quantiles([.1, .5, .9]), atol=1.e-9)
     observed = field.distribution(data.xy, True, data.log_sd)
-    np.testing.assert_array_equal(observed.means, latent.means)
-    np.testing.assert_allclose(observed.variances-latent.variances,
-                               (field.scatter**2 + data.log_sd**2)[None, :])
     assert np.isfinite(observed.score(data.reported_bounds())).all()
     with pytest.raises(ValueError, match="minimum"):
         dt.fit(data.reported_bounds(), 64.)
@@ -75,34 +81,31 @@ def test_fit_and_uncertainty_contract():
         dt.fit(data.subset([]), 64.)
     with pytest.raises(ValueError, match="factor"):
         dt.fit(data, 64., gap_factor=.5)
-    with pytest.raises(ValueError, match="physical Earth"):
-        field.distribution([[20000., 0.]])
 
 
-def test_median_decreases_on_every_ray_with_shared_endpoints():
-    field = dt.fit(_mixed(), -36.)
-    radii = np.r_[0., np.geomspace(.01, field.domain.rho_max, 100)]
-    theta, r = np.meshgrid(np.linspace(-np.pi, np.pi, 49), radii)
-    xy = _xy(r.ravel(), theta.ravel(), field.domain)
-    dist = field.distribution(xy)
-    z = dist.quantile(.5).reshape(theta.shape)
-    assert (np.diff(z, axis=0) < 0).all()
-    np.testing.assert_allclose(z[:, 0], z[:, -1], atol=1.e-12)
-    np.testing.assert_allclose(z[0], z[0, 0], atol=1.e-12)
-    np.testing.assert_allclose(z[-1], z[0, 0]-27.5*np.log(2.5), atol=1.e-12)
-    variance = dist.variances.reshape(theta.shape)
-    np.testing.assert_allclose(variance[0], variance[-1], atol=1.e-12)
-
-
-def test_radial_truncation_does_not_impose_a_gap():
+def test_radial_truncation_and_sector_omission_are_different():
     domain = EarthDomain.wgs84(32.)
     theta = np.arange(12)*np.pi/6
     data = Observations(_xy(np.linspace(1., 25., 12), theta, domain), 3+np.sin(theta),
                         np.zeros(12, bool), np.zeros(12), np.arange(12))
     base = dt.fit(data, 32., gap_factor=1.)
     adjusted = dt.fit(data, 32.)
-    np.testing.assert_array_equal(base.coefficients, adjusted.coefficients)
-    np.testing.assert_array_equal(base.factor, adjusted.factor)
-    # A held sector must not participate in the coverage calculation.
-    subset = dt.fit(data.subset(np.arange(6)), 32.)
-    assert np.linalg.norm(subset.adjustment) > 0
+    np.testing.assert_array_equal(base.weights, adjusted.weights)
+    np.testing.assert_array_equal(base.distribution(data.xy).means, adjusted.distribution(data.xy).means)
+    subset = dt.fit(data.subset(np.arange(6, 12)), 32.)
+    assert np.linalg.norm(subset.feature_map.adjustment) > 0
+    assert subset.feature_map.core == pytest.approx(1 + 6*24/11)
+
+
+def test_reventador_near_stationary_event_fit():
+    # Roundoff can mask the last Newton improvement on this small training set.
+    from src.empirical_isopach.core.audit import audited_data
+    from src.empirical_isopach.core.catalog import resolve_dataset
+    from src.empirical_isopach.models.wrapped_angular.validation import partitions
+
+    path = resolve_dataset("reventador-2002")
+    data, meta = audited_data(path)
+    _, train, test = next(row for row in partitions(data, meta, path) if row[0] == 1)
+    field = dt.fit(train, meta["vent_lonlat"][1])
+    assert dt.check(field)
+    assert np.isfinite(field.distribution(test.xy, True, test.log_sd).score(test.reported_bounds())).all()
