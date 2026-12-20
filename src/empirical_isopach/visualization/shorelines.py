@@ -27,6 +27,23 @@ WATER_CREDIT = ("© ESA WorldCover project 2021 / Contains modified Copernicus S
                 "(2021) processed by ESA WorldCover consortium")
 
 
+VINCENT_FILE = ASSETS / "st-vincent-worldcover-2020.bits.gz"
+VINCENT_SHA256 = "38e971ae095b58e5ba6c4a6f740e2c4d11cec243376d5b8522de9a54d98f4e98"
+VINCENT_BOX = (-61.32, 13.11, -61.06, 13.40)
+VINCENT_CREDIT = WATER_CREDIT.replace("2021", "2020")
+
+
+def st_vincent_vent(vent):
+    west, south, east, north = VINCENT_BOX
+    return bool(west < vent[0] < east and south < vent[1] < north)
+
+
+def st_vincent_provenance():
+    return dict(source=VINCENT_CREDIT, file=VINCENT_FILE.name, packed_sha256=VINCENT_SHA256,
+                bounds_lonlat=list(VINCENT_BOX), pixels_per_degree=WATER_STEP,
+                doi="https://doi.org/10.5281/zenodo.5571936", usage="Pre-eruption land mask for display")
+
+
 def calbuco_vent(vent):
     return bool(-72.68 < vent[0] < -72.56 and -41.39 < vent[1] < -41.27)
 
@@ -37,27 +54,39 @@ def water_provenance():
                 doi="https://doi.org/10.5281/zenodo.7254221", usage="Class 80 for map display only")
 
 
-@lru_cache(maxsize=1)
-def lake_grid():
-    packed = gzip.decompress(WATER_FILE.read_bytes())
-    if sha256(packed).hexdigest() != WATER_SHA256:
-        raise ValueError("Calbuco water mask differs from the 2021 WorldCover crop")
-    west, south, east, north = WATER_BOX
+@lru_cache(maxsize=2)
+def _worldcover_grid(path, digest, box):
+    packed = gzip.decompress(path.read_bytes())
+    if sha256(packed).hexdigest() != digest:
+        raise ValueError(f"WorldCover crop checksum differs: {path.name}")
+    west, south, east, north = box
     height, width = round((north - south) * WATER_STEP), round((east - west) * WATER_STEP)
     # Keep packed bits in memory. In each row the leftmost pixel occupies the high bit.
     return np.frombuffer(packed, dtype=np.uint8).reshape(height, width // 8)
 
 
+def st_vincent_grid():
+    return _worldcover_grid(VINCENT_FILE, VINCENT_SHA256, VINCENT_BOX)
+
+
+def lake_grid():
+    return _worldcover_grid(WATER_FILE, WATER_SHA256, WATER_BOX)
+
+
 def lake_mask(surface, lng, phi):
+    _worldcover_mask(surface, lng, phi, WATER_BOX, lake_grid, land_bit=0)
+
+
+def _worldcover_mask(surface, lng, phi, box, get_grid, *, land_bit):
     """Use the containing native cell, including the west and north edges only."""
-    west, south, east, north = WATER_BOX
+    west, south, east, north = box
     select = (lng >= west) & (lng < east) & (phi > south) & (phi <= north)
     if not select.any():
         return
-    grid = lake_grid()
+    grid = get_grid()
     ix = np.minimum(((lng[select] - west) * WATER_STEP).astype(int), grid.shape[1] * 8 - 1)
     iy = np.minimum(((north - phi[select]) * WATER_STEP).astype(int), len(grid) - 1)
-    surface[select] = (grid[iy, ix // 8] & (128 >> (ix % 8))) == 0
+    surface[select] = ((grid[iy, ix // 8] >> (7 - ix % 8)) & 1) == land_bit
 
 
 def la_palma_vent(vent):
@@ -125,7 +154,7 @@ def detail(bounds):
                 tier=tier,resolution=TIERS[tier],km_per_display_pixel=pixel,raster_long_side=901)
 
 
-def local_mask(x,y,vent,tier,*,la_palma=False,calbuco=False):
+def local_mask(x,y,vent,tier,*,la_palma=False,calbuco=False,st_vincent=False):
     xx,yy = np.meshgrid(x,y)
     _,inverse,_ = make_laea_transform(*vent)
     lon,lat = inverse.transform(xx,yy)
@@ -152,5 +181,7 @@ def local_mask(x,y,vent,tier,*,la_palma=False,calbuco=False):
         island_mask(surface, lng, phi)
     if calbuco:
         lake_mask(surface, lng, phi)
+    if st_vincent:
+        _worldcover_mask(surface, lng, phi, VINCENT_BOX, st_vincent_grid, land_bit=1)
     mask[ok] = surface
     return mask

@@ -61,3 +61,7 @@ do
         --manifest "$assets/$receipt-sources.json" --output "$assets/$receipt-sources.json"
 done
 ```
+
+## St Vincent
+
+[Provenance, licences, attribution and file hashes](st-vincent-sources.json) cover the 1″ island, 3″ survey and 15″ regional tiles. Copernicus elevation is a reference surface. The summit and fresh coastal deposits may have changed during the eruption. Preserve the source credits and conditions with all derived maps.

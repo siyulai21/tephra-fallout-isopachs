@@ -1,6 +1,8 @@
 # La Soufrière, St Vincent, April 2021
 
-The field source is the printed thickness column in Table S1. The [prefit protocol](../../audits/soufriere-st-vincent-2021/PROTOCOL.md) traces exceptions, partial records and the two units separately. The [upstream register](upstream.csv) has original public addresses, editions, byte counts and SHA-256 digests. Retrieved and checked on 14 December 2026. The register uses local cache names for the original downloads.
+The [registered sequence](../../audits/soufriere-st-vincent-2021/AIRFALL.md) combines Cole et al. Fig. 10e site readings and Fig. 3 captions, Frey et al. Table S1 totals and Constantinescu et al. Table S1 partial depths. Adaptations include station matching, conversion of mm to cm, adding disjoint observed layers at a site and preserving attribution and limits. Run `python -m benchmarks.st_vincent_sequence` for the offline replay.
+
+For the two separate early-unit studies, the field source is the printed thickness column in Table S1. The [prefit protocol](../../audits/soufriere-st-vincent-2021/PROTOCOL.md) traces exceptions, partial records and the two units separately. The [upstream register](upstream.csv) has original public addresses, editions, byte counts and SHA-256 digests. Retrieved and checked on 14 December 2026. The register uses local cache names for the original downloads.
 
 ## Reproduce the fitting inputs offline
 
@@ -75,3 +77,9 @@ The regional terrain checks use the publicly distributed [Copernicus DEM GLO-30]
 Produced using Copernicus WorldDEM™-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.
 
 The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-30. See the [Copernicus DEM licence, article 6](https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf) for terms on redistribution.
+
+## Display terrain for the principal reconstruction
+
+The [source inventory](../../../src/empirical_isopach/assets/relief/st-vincent-sources.json) identifies each of the three grids, all source hashes, the build command and the redistribution terms for adapted crops. The island uses the same N13 W062 GLO-30 tile as the site checks. The 3″ survey mosaic uses GLO-90 with NOAA ETOPO 2022 in an offshore tile. The regional 15″ tile uses ETOPO. The 2020 island outline above applies only to the map background.
+
+Produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.

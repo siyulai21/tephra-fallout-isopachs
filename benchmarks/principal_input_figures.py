@@ -24,10 +24,10 @@ from PIL import Image
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.visualization.relief import (
-    ATLAS_CASE, COPERNICUS, COPERNICUS_CREDIT, DOI, LA_PALMA, SOURCE, atlas_terrain, relief_provenance, verify_assets,
+    ATLAS_CASE, COPERNICUS, COPERNICUS_CREDIT, DOI, LA_PALMA, SOURCE, ST_VINCENT, atlas_terrain, relief_provenance, verify_assets,
 )
 from src.empirical_isopach.visualization.style import OBSERVATION_MARKERS, case_subtitle, case_summary
-from src.empirical_isopach.visualization.shorelines import IGN_CREDIT, WATER_CREDIT
+from src.empirical_isopach.visualization.shorelines import IGN_CREDIT, VINCENT_CREDIT, WATER_CREDIT
 from benchmarks.principal_input_geography import PLACES, base, graticule, locator, places, shoreline_provenance
 from benchmarks.principal_input_sources import provenance_reader
 
@@ -120,6 +120,11 @@ class IndexBox:
 
 def align_detail_panels(slug, xy, panels):
     """Separate rows that span a regional frame while retaining existing plate numbers."""
+    if slug == ST_VINCENT:
+        # Keep the isolated inland station on the same plate as its coastal neighbours.
+        south = np.flatnonzero((xy[:, 0] > 0) & (xy[:, 1] < -6.6))
+        panels = [panel for panel in panels if not np.isin(panel.indices, south).any()]
+        return panels + [Panel(tuple(padded_bounds(xy[south], .15)), south)], []
     if slug == "reventador-2002":
         # Show the crater and the valley around the isolated S2 station.
         frame = (-5., -13.5, 14., 4.)
@@ -598,7 +603,7 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
                    frameon=False, fontsize=9, labelcolor=INK, handletextpad=.27)
         attribution = f"Relief · {SOURCE}   |   Shores · GSHHG"
         rights, dem = COPERNICUS_CREDIT, SOURCE
-        if ATLAS_CASE.get() in {LA_PALMA, "calbuco-2015"}:
+        if ATLAS_CASE.get() in {LA_PALMA, "calbuco-2015", ST_VINCENT}:
             attribution = "ETOPO / Copernicus GLO-30/90 · GSHHG"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
             dem = relief_provenance()["source"]
@@ -606,8 +611,9 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
                 attribution += f" / La Palma 2026 · {IGN_CREDIT}"
                 rights += "\n" + IGN_CREDIT
             else:
-                rights += "\n" + WATER_CREDIT
-                fig.text(.975, .031 if overview else .006, WATER_CREDIT, ha="right", fontsize=6.3, color=MUTED)
+                water = VINCENT_CREDIT if ATLAS_CASE.get() == ST_VINCENT else WATER_CREDIT
+                rights += "\n" + water
+                fig.text(.975, .031 if overview else .006, water, ha="right", fontsize=6.3, color=MUTED)
         if ATLAS_CASE.get() in {"hunga-2022", "vesuvius-1631"}:
             attribution = "ETOPO / Copernicus GLO-30 · GSHHG / WorldCover 2021"
             if ATLAS_CASE.get() == "vesuvius-1631":
@@ -635,7 +641,7 @@ def packet(record):
     xy, rows, meta, ledger = audited_rows(record)
     bounds = padded_bounds(np.vstack((xy, [0, 0])), .09)
     slug = record["slug"]
-    split_narrow = slug in {"aira-osumi", "kikai-akahoya", "calbuco-2015", LA_PALMA}
+    split_narrow = slug in {"aira-osumi", "kikai-akahoya", "calbuco-2015", LA_PALMA, ST_VINCENT}
     panels, splits = align_detail_panels(slug, xy, detail_panels(xy, bounds, split_narrow=split_narrow))
     if slug in CONTEXT_INDEX:
         separate_near_vent_frames(xy, panels, NEAR_VENT[slug][1])
@@ -739,6 +745,11 @@ def case_page(record, manifest, directory):
                  f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-30 and GLO-90]({COPERNICUS}) · "
                  "[Regional GSHHG](https://doi.org/10.5281/zenodo.7007502) · "
                  "[IGN source and processing](../../../data/sources/tajogaite-2021/README.md#terrain-and-placement)")
+    if record["slug"] == ST_VINCENT:
+        shore = ("The island uses the pre-eruption 2020 permanent-water classification. "
+                 "[Fixed-site comparison](../../../data/audits/soufriere-st-vincent-2021/COAST.md) · "
+                 "[Terrain and credits](../../../src/empirical_isopach/assets/relief/st-vincent-sources.json) · "
+                 f"[{VINCENT_CREDIT}](https://doi.org/10.5281/zenodo.5571936) · GSHHG elsewhere.")
     if record["slug"] == "calbuco-2015":
         shore = ("Contains data supplied by UKRI. "
                  "See the [Table S3 and companion readings](../../../data/audits/calbuco-2015/primary/README.md). "

@@ -29,6 +29,25 @@ def test_relief_chooses_the_resolution_for_the_frame_span():
         np.testing.assert_allclose(elevation(lon, lat, valid, span), sample(tile, lon, lat), atol=.01)
 
 
+def test_st_vincent_native_heights_and_isopach_scales():
+    from src.empirical_isopach.visualization import relief
+
+    # Coincident posts from both native N13 W062 GeoTIFFs, including the north rim.
+    lon = -62 + np.array([984, 986, 984, 981, 864, 1092]) / 1200
+    lat = 14 - np.array([780, 782, 802, 880, 864, 864]) / 1200
+    valid = np.ones(len(lon), dtype=bool)
+    with relief.atlas_terrain("soufriere-st-vincent-2021"):
+        np.testing.assert_allclose(elevation(lon, lat, valid, 25), [1098, 1210, 726, 600, 0, 0], atol=.01)
+        np.testing.assert_allclose(elevation(lon, lat, valid, 90), [1096, 1205, 729, 601, 0, 0], atol=.01)
+
+    _, inverse, _ = make_laea_transform(-61.182506515, 13.33187371)
+    for span, spacing in [(25, 1), (90, 3), (300, 15)]:
+        axis = np.linspace(-span / 2, span / 2, 61)
+        lon, lat = inverse.transform(*np.meshgrid(axis, axis))
+        _, dem = relief.isopach_terrain(lon, lat, np.ones_like(lon), axis, axis)
+        assert dem["arcseconds"] == spacing and dem["file"].startswith("st-vincent-")
+
+
 def test_pinatubo_box_a_groups_the_near_vent_detail_plates():
     record = next(item for item in datasets() if item["slug"] == "pinatubo-1991-layer-c")
     xy, _, panels, manifest, _ = packet(record)
@@ -111,3 +130,20 @@ def test_atlas_land_relief_and_shoreline_share_the_full_lake_mask():
         assert len(ax.collections) == 1  # The outline follows the same land-water transition.
     finally:
         plt.close(figure)
+
+
+def test_st_vincent_shoreline_at_all_local_s1_positions():
+    from pyproj import Transformer
+    from benchmarks.st_vincent_shoreline import SRC
+    from src.empirical_isopach.visualization import shorelines
+
+    # Match the archived 2020 non-water bits and the independent fixed-site comparison.
+    assert shorelines.VINCENT_FILE.read_bytes() == (SRC / shorelines.VINCENT_FILE.name).read_bytes()
+    raw = np.genfromtxt(SRC / "constantinescu-s1.csv", delimiter=",", skip_header=1, usecols=(1, 2))[:77]
+    vent = (-61.182506515, 13.331873710)
+    to_geo = Transformer.from_crs(32620, 4326, always_xy=True)
+    forward, _, _ = make_laea_transform(*vent)
+    x, y = forward.transform(*to_geo.transform(*raw.T))
+    land = np.diag(local_mask(x, y, vent, "f", st_vincent=True))
+    assert np.flatnonzero(land == 0).tolist() == [3, 75]
+    assert np.count_nonzero(np.diag(local_mask(x, y, vent, "f")) == 0) == 16

@@ -1,0 +1,136 @@
+{
+  "description": "La Soufri\u00e8re, St Vincent. Display terrain for the observation and isopach maps. This surface model may predate the April 2021 eruption. It does not establish the crater shape or control the fitted field.",
+  "processing": "Outer pixel bounds in WGS84 degrees, ordered west, south, east, north. Sample source rasters in the listed order by bilinear interpolation with no vertical shift. Preserve native Copernicus pixel centres, floor negative elevations at zero, round heights to whole metres and store north to south. NOAA ETOPO 2022 backs the offshore N12 W061 quadrant absent from GLO-90. The shoreline mask sets water independently.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest src/empirical_isopach/assets/relief/st-vincent-sources.json --output src/empirical_isopach/assets/relief/st-vincent-sources.json",
+  "copernicus": {
+    "source": "Copernicus DEM GLO-30 Public and GLO-90",
+    "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+    "licence_sha256": "bb4a01dcd7f61acefa81c9ccd76af975e12096158169acf0d7b5c44c26c8701f",
+    "terms": "The public WorldDEM-30 and WorldDEM\u2122-90 licences permit adaptation and redistribution under articles 4\u20136. Subsequent distribution or display of these grids and maps must retain the following notices, bind subsequent users to the same obligations and imply no official endorsement.",
+    "credits": [
+      "produced using Copernicus WorldDEM-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "produced using Copernicus WorldDEM\u2122-90 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+    ],
+    "liability": [
+      "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+      "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-90."
+    ]
+  },
+  "etopo": {
+    "source": "NOAA National Centers for Environmental Information (2022). ETOPO 2022 15 Arc-Second Global Relief Model. NOAA National Centers for Environmental Information.",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "licence": "CC0 1.0",
+    "metadata": "https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/DEM/iso/xml/etopo_2022.xml",
+    "metadata_sha256": "08c1976b2587db27430cc64f60d147e25a38f4fc93f071ecb76a2167933c71d2"
+  },
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N13_00_W062_00_DEM.tif",
+      "sha256": "233bf0afebdbce59f86ebe26c1b039cca243a00a2a6d8773dcbea87981e11231",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N13_00_W062_00_DEM/Copernicus_DSM_COG_10_N13_00_W062_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N12_00_W062_00_DEM.tif",
+      "sha256": "fe9f914e380b2aaa4bbe8b6439b8229783b9df00fddd321a946a13e8d9d6b488",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N12_00_W062_00_DEM/Copernicus_DSM_COG_30_N12_00_W062_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N13_00_W061_00_DEM.tif",
+      "sha256": "4494946e4865ff158f5facbb37c0c673433da2c112be39a0847ddf67d588ce41",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N13_00_W061_00_DEM/Copernicus_DSM_COG_30_N13_00_W061_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N13_00_W062_00_DEM.tif",
+      "sha256": "e35ef1369dc8b76e9149a8668755a44725469c1d4c833cbcc9a96301537e8bb9",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N13_00_W062_00_DEM/Copernicus_DSM_COG_30_N13_00_W062_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N15W060_surface.tif",
+      "sha256": "ee27758ed885ed62aa5486f7023aed577e6127f129abb149ea1fa000c566766e",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N15W060_surface.tif",
+      "arcseconds": 15
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N15W075_surface.tif",
+      "sha256": "852cef327a959a812b522b3c92ac1869a2df196009209fe0c699c428f70453b5",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N15W075_surface.tif",
+      "arcseconds": 15
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N30W060_surface.tif",
+      "sha256": "f5b8f88320b6cf447a601819dda26faed70b6936e404f8e960a2098ab960306b",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N30W060_surface.tif",
+      "arcseconds": 15
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N30W075_surface.tif",
+      "sha256": "c259b483cbb01be468395046784da8f7968320175c53006d9661b2bd4d79e7f5",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N30W075_surface.tif",
+      "arcseconds": 15
+    }
+  ],
+  "tiles": [
+    {
+      "case": "soufriere-st-vincent-2021",
+      "view": "island",
+      "file": "st-vincent-island.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -61.60013888888889,
+        13.00013888888889,
+        -61.00013888888889,
+        13.700138888888889
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N13_00_W062_00_DEM.tif"
+      ],
+      "sha256": "4590987b3cb2e39f168fbf21c79f43f3ce3c5bec9a4272d54b3691848babd532"
+    },
+    {
+      "case": "soufriere-st-vincent-2021",
+      "view": "survey",
+      "file": "st-vincent-survey.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        -62.000416666666666,
+        12.000416666666666,
+        -60.000416666666666,
+        14.000416666666666
+      ],
+      "sources": [
+        "ETOPO_2022_v1_15s_N15W075_surface.tif",
+        "Copernicus_DSM_COG_30_N12_00_W062_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N13_00_W061_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N13_00_W062_00_DEM.tif"
+      ],
+      "sha256": "e2b83c311011147f3cccbf70f5368c3f6f2ac5ce80a324d1291b346b03173468"
+    },
+    {
+      "case": "soufriere-st-vincent-2021",
+      "view": "region",
+      "file": "st-vincent-region.npz",
+      "key": "elevation",
+      "arcseconds": 15,
+      "bounds": [
+        -65,
+        10,
+        -57,
+        17
+      ],
+      "sources": [
+        "ETOPO_2022_v1_15s_N15W060_surface.tif",
+        "ETOPO_2022_v1_15s_N15W075_surface.tif",
+        "ETOPO_2022_v1_15s_N30W060_surface.tif",
+        "ETOPO_2022_v1_15s_N30W075_surface.tif"
+      ],
+      "sha256": "9d075c8946a9c2ae9d7fc35b005fff57c97e13db9e8976f1577a28b52a8488d6"
+    }
+  ],
+  "accessed": "2026-12-20"
+}

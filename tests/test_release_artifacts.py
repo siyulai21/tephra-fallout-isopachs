@@ -165,10 +165,11 @@ def test_restore_uses_each_reviewed_edition(monkeypatch):
     requests = []
     data = b"reviewed"
     monkeypatch.setattr(release, "_fetch", lambda url, name: requests.append(url) or data)
-    for slug in ("vesuvius-1631", "vesuvius-pollena-472"):
+    for slug in ("soufriere-st-vincent-2021", "vesuvius-1631", "vesuvius-pollena-472"):
         path = f"eruptions/{slug}/results/wrapped-angular-covariance/posterior.npz"
         assert release._download(path, sha256(data).hexdigest()) == data
     assert requests == [
+        release.DOWNLOADS + "artifacts-soufriere-st-vincent-2021/soufriere-st-vincent-2021-posterior.npz",
         release.DOWNLOADS + "artifacts-vesuvius-1631/vesuvius-1631-posterior.npz",
         release.DOWNLOADS + "artifacts-latest/vesuvius-pollena-472-posterior.npz",
     ]

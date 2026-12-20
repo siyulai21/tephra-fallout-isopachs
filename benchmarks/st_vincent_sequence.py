@@ -1,7 +1,7 @@
 """Audit possible totals for the 2021 St Vincent tephra sequence.
 
-This is an evidence crosswalk. No map or partial sum enters any fit. The
-arithmetic tests condition on possible ties and preserve unresolved zeros.
+Keep the original arithmetic checks separate from the registered decisions.
+Replay the adopted totals and early-unit minima without fitting a field.
 """
 from __future__ import annotations
 
@@ -11,14 +11,19 @@ import csv
 from decimal import Decimal
 from hashlib import sha256
 from itertools import product
+import json
 from pathlib import Path
 import re
 
 import numpy as np
 
+from benchmarks import st_vincent_airfall as early, st_vincent_evidence as field, st_vincent_panels as maps
+from benchmarks.european_airfall import COLUMNS
 from benchmarks.st_vincent_sources import (
-    AUDIT, ROOT, SRC, csv_rows, json_bytes, upstream,
+    AUDIT, ROOT, SLUG, SRC, csv_rows, json_bytes, manifest, upstream,
 )
+from src.empirical_isopach.core.catalog import datasets
+from src.empirical_isopach.core.fitting import fitting_bytes
 
 
 DEST = AUDIT / "sequence"
@@ -365,6 +370,123 @@ def build():
             "exchanges.csv": csv_rows(exchanges(groups)), "checks.json": json_bytes(stats)}
 
 
+# Freeze the selections in AIRFALL.md independently of the adopted CSVs.
+MAP_TOTALS = {1, 2, 5, 6, 8, 9, 20, 21, 25, 28, 31, 33, 35, 38, 40, 41, 49, 51, 55, 68}
+CAPTIONS = {37: ("3e", "3.8", "C2-37"), 62: ("3c", "30", "C2-602")}
+FREY = {11: ("row 12", ["12"]), 15: ("rows 7, 8, 13 and 18", ["7", "8", "13", "18"])}
+
+
+def principal_rows(ledger):
+    """Check every adoption, including unused components, then rebuild the reported rows."""
+    stations = records(DEST / "stations.csv")
+    groups = group_labels(records(SRC / "cole-figure10.csv"))
+    overlap = records(AUDIT / "survey-overlap.csv")
+    xa = next(r for r in records(AUDIT / "panel-matches.csv") if r["mark"] == "C10e-XA")
+    if xa["possible_S1"] or xa["within_control_hull"] != "yes" or float(xa["nearest_m"]) <= 1000:
+        raise ValueError("Revisit the distinct western station XA")
+    # XA uses the panel-e register at its published 0.1 m resolution.
+    stations.append(dict(sample="", map_group="XA", e_single_mm=xa["map_mm"],
+                         E_m=xa["map_E_m"], N_m=xa["map_N_m"], kept_U1_cm="", kept_U2_cm=""))
+    vent = [f"{v:.9f}" for v in field.ORIGIN]
+    results = []
+    for s, row in zip(stations, ledger, strict=True):
+        sample, tag = s["sample"], s["map_group"]
+        i = int(sample.rstrip("*")) if sample else None
+        key = f"SVG-{i:02d}" if i else "SVG-XA"
+        name = early.site(i) if i else "Western inland mark · XA"
+        lon, lat = (f"{x:.8f}" for x in maps.LL.transform(float(s["E_m"]), float(s["N_m"])))
+        held = i in field.PAIRS or i in (73, 78, 79)
+        if i in field.PAIRS and row["decision"] != f"Possible repeat of {field.PAIRS[i]}.":
+            raise ValueError(f"Wrong possible repeat at {key}")
+        parts = {}
+        for unit in ("U1", "U2"):
+            raw = s.get(f"table_{unit}_cm", "")
+            cm = raw if not held and as_mm(raw) is not None else ""
+            if i == 28 and unit == "U1":
+                cm = str(number(groups[tag]["a"]) / 10)
+            if s[f"kept_{unit}_cm"] != cm:
+                raise ValueError(f"Different early component at {key} {unit}")
+            if cm:
+                parts[unit] = Decimal(cm)
+        subtotal = sum(parts.values(), Decimal(0))
+        kind = "measurement"
+        if i in MAP_TOTALS or i is None:
+            mark = groups[tag]["e"]
+            mm = number(mark, tentative=i in (2, 49, None))
+            if mm is None or mark["possible_S1"] != (str(i) if i else ""):
+                raise ValueError(f"Unresolved map total at {key}")
+            value = mm / 10
+            ref = f"Cole et al., Fig. 10e, C10e-{tag}, {mm} mm, doi:10.1144/SP539-2022-292"
+        elif i in CAPTIONS:
+            panel, cm, section = CAPTIONS[i]
+            if section not in s["nearby_context"].split():
+                raise ValueError(f"Missing section tie at {key}")
+            value = Decimal(cm)
+            ref = f"Cole et al., Fig. {panel} caption, {cm} cm, doi:10.1144/SP539-2022-292"
+        elif i in FREY:
+            label, ids = FREY[i]
+            linked = [r for r in overlap if r["work"] == "Frey S1" and r["nearest_S1"] == str(i)]
+            if [r["id"] for r in linked] != ids or {r["site"] for r in linked} != {early.NAMES[i]}:
+                raise ValueError(f"Different Frey locality at {key}")
+            value, = {Decimal(r["reported_total_cm"]) for r in linked}
+            ref = f"Frey et al., Table S1, {label}, doi:10.6084/m9.figshare.23179831.v1"
+        else:
+            kind, value = ("held", None) if held else ("lower_limit", subtotal)
+            units = "U1 and U2" if held else "+".join(parts)
+            ref = f"Constantinescu et al., Table S1, sample {sample}, {units}, doi:10.6084/m9.figshare.23507363.v1"
+        depth = "" if held else format(value.normalize(), "f")
+        copied = ("sample", "kept_U1_cm", "kept_U2_cm", "map_group", "e_single_mm")
+        expected = dict(id=key, site=name, longitude=lon, latitude=lat, reference=ref,
+                        kind=kind, value_cm=depth, **{k: s[k] for k in copied})
+        if not row["decision"] or any(row[k] != v for k, v in expected.items()):
+            raise ValueError(f"Different sequence decision at {key}")
+        if not held:
+            if value <= 0 or value < subtotal:
+                raise ValueError(f"Impossible total at {key}")
+            measured = kind == "measurement"
+            values = [key, name, lon, lat, depth if measured else "", *vent, kind,
+                      "" if measured else depth, "", "", ref]
+            results.append(dict(zip(COLUMNS, values, strict=True)))
+    return results
+
+
+def verify_principal():
+    """Replay the public extracts, registered source and fitting files, and signed evidence."""
+    for name, content in (field.build() | maps.build()).items():
+        if (AUDIT / name).read_bytes() != content:
+            raise ValueError(f"Different source comparison: {name}")
+    case, = [r for r in datasets() if r["slug"] == SLUG]
+    reported = ROOT / "data" / case["reported_file"]
+    ledger = records(AUDIT / "localities.csv")
+    rows = principal_rows(ledger)
+    if reported.read_bytes() != csv_rows(rows) or case["path"].read_bytes() != fitting_bytes(reported):
+        raise ValueError("Different registered St Vincent sequence observations")
+    inventory = json.loads((ROOT / "data" / case["archive_evidence"]).read_bytes())["sites"]
+    archive = json.loads((AUDIT / "u2/archive-sites.json").read_bytes())["sites"]
+    remaining = [r for r in archive if r["id"] not in ("SVG-U2-69", "SVG-U2-XA")]
+    for item, old in zip(inventory, remaining, strict=True):
+        old["id"] = old["id"].replace("SVG-U2-", "SVG-")
+        if old["id"] == "SVG-73":
+            old["reference"] = old["reference"].replace("U2,", "U1 and U2,")
+            old["inspection"] = ("Reported U1 2.5 cm and U2 10 cm. No corresponding station in Fig. 1 "
+                                 "or Cole Fig. 2. Possible ties to other stations would duplicate evidence.")
+        if old != item:
+            raise ValueError(f"Different archived evidence at {old['id']}")
+    receipt = json.loads((ROOT / "data" / case["audit"]).read_bytes())
+    names = ("localities.csv", "archive-sites.json", "sequence/stations.csv", "sequence/panels.csv")
+    expected = dict(rows_reviewed=len(ledger), rows_fitted=len(rows), archive_records=len(inventory),
+                    distinct_fitted_coordinates=len({(r["Lon"], r["Lat"]) for r in rows}),
+                    reported_events=Counter(r["Kind"] for r in rows),
+                    vent_lonlat=[round(v, 9) for v in field.ORIGIN],
+                    fitting_sha256=sha256(case["path"].read_bytes()).hexdigest(),
+                    audit_sha256={p: sha256((AUDIT / p).read_bytes()).hexdigest() for p in names},
+                    source_sha256={r["file"]: r["sha256"] for r in manifest()
+                                   if r["file"] in ("esp21.docx", "petro-tab.xlsx", "seq21-uea.pdf")})
+    if (any(receipt[k] != v for k, v in expected.items()) or
+            receipt["cases"][case["audit_case"]]["sha256"] != sha256(reported.read_bytes()).hexdigest()):
+        raise ValueError("Different St Vincent sequence receipt")
+
+
 def run(folder=DEST, write=False):
     if write:
         folder.mkdir(parents=True, exist_ok=True)
@@ -374,6 +496,8 @@ def run(folder=DEST, write=False):
             path.write_bytes(content)
         elif path.read_bytes() != content:
             raise ValueError(f"Different sequence evidence: {name}")
+    if folder == DEST:
+        verify_principal()
 
 
 if __name__ == "__main__":
@@ -387,4 +511,4 @@ if __name__ == "__main__":
     if args.cache:
         verify_photos(args.cache, args.fetch)
     run(write=args.write)
-    print("Checked map totals, station comparisons and photographic scale")
+    print("Checked map totals, station comparisons, photographic scale and registered sequence inputs")

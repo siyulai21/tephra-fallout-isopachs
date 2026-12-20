@@ -10,12 +10,12 @@ from matplotlib.ticker import MaxNLocator
 from matplotlib.transforms import Bbox
 import numpy as np
 
-from src.empirical_isopach.visualization.relief import ATLAS_CASE, LA_PALMA, terrain_rgb
+from src.empirical_isopach.visualization.relief import ATLAS_CASE, LA_PALMA, ST_VINCENT, terrain_rgb
 from src.Laea import make_laea_transform
 from src.empirical_isopach.visualization.deposit_maps import regular_axes
 from src.empirical_isopach.visualization.shorelines import ASSETS as SHORELINE_ASSETS
 from src.empirical_isopach.visualization.shorelines import TIERS, index, island_provenance, local_mask
-from src.empirical_isopach.visualization.shorelines import water_provenance
+from src.empirical_isopach.visualization.shorelines import st_vincent_provenance, water_provenance
 from benchmarks import hunga_geography, novarupta_terrain
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +45,8 @@ def shoreline_provenance():
     }
     if ATLAS_CASE.get() == LA_PALMA:
         sources["la_palma"] = island_provenance()
+    if ATLAS_CASE.get() == ST_VINCENT:
+        sources["st_vincent"] = st_vincent_provenance()
     if ATLAS_CASE.get() == "calbuco-2015":
         sources["calbuco"] = water_provenance()
     if ATLAS_CASE.get() == "hunga-2022":
@@ -62,7 +64,7 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
     lon, lat = inverse.transform(*np.meshgrid(x, y))
     tier = shoreline_tier(bounds, resolution)
     mask = local_mask(x, y, vent, tier, la_palma=ATLAS_CASE.get() == LA_PALMA,
-                      calbuco=ATLAS_CASE.get() == "calbuco-2015")
+                      calbuco=ATLAS_CASE.get() == "calbuco-2015", st_vincent=ATLAS_CASE.get() == ST_VINCENT)
     if ATLAS_CASE.get() in hunga_geography.WINDOWS or ATLAS_CASE.get() == "novarupta-1912":
         from src.empirical_isopach.visualization.relief import elevation, shade
         span = max(np.ptp(x), np.ptp(y))

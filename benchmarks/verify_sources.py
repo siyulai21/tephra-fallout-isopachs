@@ -38,6 +38,8 @@ CHECKS = (
     Check("japanese_caldera_airfall --verify", JAPAN),
     Check("askja_airfall --verify", ("askja-1875",)),
     Check("veidivotn", ("veidivotn-1477",)),
+    Check("st_vincent_airfall", ("soufriere-st-vincent-2021",)),
+    Check("st_vincent_sequence", ("soufriere-st-vincent-2021",)),
     Check("hunga", ("hunga-2022",)),
     Check("novarupta", ("novarupta-1912",)),
     Check("reventador", ("reventador-2002",)),

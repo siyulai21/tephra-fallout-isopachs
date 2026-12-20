@@ -6,7 +6,12 @@ import numpy as np
 
 from src.empirical_isopach.visualization.contour_limits import inner_contour, outer_contour
 from src.empirical_isopach.visualization.deposit_field import PolarField
-from src.empirical_isopach.visualization.deposit_maps import intermediate_half_width, proximal_half_width
+from src.empirical_isopach.visualization.deposit_maps import FMT, intermediate_half_width, proximal_half_width
+
+
+def test_fractional_kilometres_are_distinct_and_accurate():
+    assert [FMT(x) for x in (-3, -1.5, 0, 1.5, 3)] == ["-3", "-1.5", "0", "1.5", "3"]
+    assert [FMT(x) for x in (-1e-15, .3 * 3, 1500.)] == ["0", "0.9", "1,500"]
 
 
 def test_off_centre_full_frame_keeps_three_distinct_scales():
