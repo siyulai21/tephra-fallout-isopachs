@@ -21,6 +21,7 @@ from shapely.ops import linemerge
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import data_directory, datasets
 from src.empirical_isopach.visualization.deposit_field import read_grid
+from src.empirical_isopach.visualization.deposit_maps import colours, observation_bands
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -160,6 +161,10 @@ def map_features(record, meta, rows, coverage):
             [left, left, right, right], [bottom, top, bottom, top], errcheck=True)
         views[name] = np.column_stack(corners).round(5).tolist()
     exponential = coverage["multi_segment_exponential_km3"]
+    levels = deposit["map_views"]["full"]["visible_levels_cm"]
+    all_levels = deposit["levels_cm"]
+    palette = dict(zip(all_levels, colours(len(all_levels)), strict=True))
+    bands = observation_bands(levels, [palette[level] for level in levels])
     yield feature(slug, "Point", meta["vent_lonlat"], title=presentation["title"],
                   age=presentation["age"], unit=coverage["mapped_fallout"],
                   assessment=assessment, review=review[2] if review else "See the linked field review.",
@@ -169,7 +174,8 @@ def map_features(record, meta, rows, coverage):
                   contour_screen=coverage["contour_screen"],
                   gap_deg=round(float(coverage["gap_width_deg"]), 1),
                   gap_fraction=round(float(coverage["gap_volume_fraction"]), 4),
-                  views=views, sites=len(rows), reported=record.get("reported_file") or record["file"])
+                  views=views, observation_bands=bands, sites=len(rows),
+                  reported=record.get("reported_file") or record["file"])
 
     # Align compact attributes with the MultiPoint geometry, in source order.
     # A local download must still work when Pages serves only docs/.
@@ -181,7 +187,6 @@ def map_features(record, meta, rows, coverage):
         sites.append([row["site_id"], row["site_name"], KINDS.index(row["qualifier"]),
                       value, dois.index(row["source_doi"]), row["source_row"]])
     yield feature(slug, "MultiPoint", coords, sites=sites, dois=dois)
-    levels = deposit["map_views"]["full"]["visible_levels_cm"]
     for level, paths in contours(read_grid(grid), levels, meta["transform_inv"]):
         yield feature(slug, "MultiLineString", paths, cm=level)
 

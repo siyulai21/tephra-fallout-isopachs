@@ -20,7 +20,11 @@ Read the numbers on the isopachs as centimetres. Each panel tries every visible 
 
 Sparse surveys can put even the nearest observations far from the vent. When the proposed close-up would span the full map or more, the atlas uses 40% of the longer full-map dimension for the vent view. El Reventador illustrates this adjustment. It changes the framing only.
 
-Upper limits use downward triangles on both the isopach and observation maps. An ochre outline identifies an interpreted upper limit on the isopach maps. Ranges use squares and the vent uses a star. Circles show measured thicknesses and the numerical values of fitted minima on isopach maps. The observation atlas shows reported minima with upward triangles and retains their ≥ qualifiers in the site tables. [Observation and fitting policy](methods/reported-minimum-fitting.md)
+Upper limits use downward triangles on both the isopach and observation maps. An ochre outline identifies an interpreted upper limit on the isopach maps. Ranges use squares and the vent uses a star. Circles show measured thicknesses and the numerical values of fitted minima on isopach maps.
+
+Marker fills on the isopach maps follow the displayed contour breaks. For contours at 2, 4 and 8 cm, the key reads <2, 2–<4, 4–<8 and ≥8 cm. A value exactly at a break enters the thicker band. Bounds use the stated limit and ranges use their lower endpoint. All three scales and the interactive atlas share the same key for an eruption.
+
+The observation atlas shows reported minima with upward triangles and retains their ≥ qualifiers in the site tables. [Observation and fitting policy](methods/reported-minimum-fitting.md)
 
 The median volume integrates the median primary thickness over Earth, including thinner fallout beyond the plotted footprint. The pointwise quartile integrals use the same domain. The conditional 95% whole-deposit interval follows coherent draws from the fitted field. All values are bulk volume. [Whole-deposit calculation](methods/wrapped-volume.md)
 

@@ -11,6 +11,7 @@ from shapely.geometry import Polygon
 from empirical_isopach.core.catalog import data_directory, datasets
 from empirical_isopach.core.projection import make_laea_transform
 from empirical_isopach.visualization.deposit_field import read_grid
+from empirical_isopach.visualization.deposit_maps import UNDER, colours
 from scripts import build_catalogue as export
 
 
@@ -105,6 +106,12 @@ def test_downloads_and_every_published_level():
             assert estimate is None
         levels = receipt["map_views"]["full"]["visible_levels_cm"]
         assert [line["properties"]["cm"] for line in lines] == levels
+        bands = properties["observation_bands"]
+        assert [band["lower_cm"] for band in bands] == [None, *levels]
+        assert [band["upper_cm"] for band in bands] == [*levels, None]
+        all_levels = receipt["levels_cm"]
+        palette = dict(zip(all_levels, colours(len(all_levels)), strict=True))
+        assert [band["color"] for band in bands] == [UNDER, *(palette[level] for level in levels)]
         assert set(vent["properties"]["views"]) == set(receipt["map_views"])
         field = read_grid(base / "median-grid.npz")
         forward = make_laea_transform(*vent["geometry"]["coordinates"])[0]

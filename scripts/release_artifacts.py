@@ -16,12 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).with_name("release-artifacts.sha256")
 SOURCE = "f9da69d001011a9e3653ea4afd4e78e09833502c"
 DOWNLOADS = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/"
-RELEASE = DOWNLOADS + "artifacts-tambora-1815/"
+RELEASE = DOWNLOADS + "atlas-contour-bands/"
 # Each earlier posterior stays on its original release when the atlas gains a plate.
 POSTERIORS = {
     "vesuvius-1631-posterior.npz": DOWNLOADS + "artifacts-vesuvius-1631/",
     "soufriere-st-vincent-2021-posterior.npz": DOWNLOADS + "artifacts-soufriere-st-vincent-2021/",
-    "tambora-posterior.npz": RELEASE,
+    "tambora-posterior.npz": DOWNLOADS + "artifacts-tambora-1815/",
 }
 ATLAS = "comparisons/wrapped-angular-covariance/three-scale-atlas.pdf"
 
@@ -137,7 +137,7 @@ def ensure_artifacts(*, offline=False, case=None):
 
 
 def build_case(slug, output):
-    """Stage the reviewed numerical packet separately from the public asset candidates."""
+    """Stage release assets and their review inputs. Atlas-only builds reuse published plates."""
     import json
     from benchmarks.wrapped_angular.catalogue import render_atlas, result_home
     from src.empirical_isopach.core.catalog import datasets
@@ -146,25 +146,37 @@ def build_case(slug, output):
     from scripts.upload_release_assets import digest
 
     records = sorted(datasets(), key=lambda r: r["slug"])
-    if not re.fullmatch("[a-z0-9][a-z0-9-]*", slug) or sum(r["slug"] == slug for r in records) != 1:
-        raise ValueError("Expected one registered eruption")
+    atlas_only = slug == "atlas-only"
+    if not atlas_only and (not re.fullmatch("[a-z0-9][a-z0-9-]*", slug)
+                           or sum(r["slug"] == slug for r in records) != 1):
+        raise ValueError("Expected one registered eruption or atlas-only")
     output.mkdir(parents=True, exist_ok=False)
     packet, assets = output / "packet", output / "assets"
     assets.mkdir()
-    subprocess.run([sys.executable, "-m", "src.empirical_isopach.cli", "fit", slug,
-                    "--numerics", "accelerated",
-                    "--output", str(packet.resolve())], check=True, cwd=ROOT)
-    identity = json.loads((packet / "artifacts.json").read_bytes())["identity"]
-    if not verified_release(packet, identity) or not verified_estimates(packet, packet / "volume-methods"):
-        raise ValueError("Invalid case packet")
+    replacement = None
+    if atlas_only:
+        packet.mkdir()
+    else:
+        subprocess.run([sys.executable, "-m", "src.empirical_isopach.cli", "fit", slug,
+                        "--numerics", "accelerated",
+                        "--output", str(packet.resolve())], check=True, cwd=ROOT)
+        identity = json.loads((packet / "artifacts.json").read_bytes())["identity"]
+        if not verified_release(packet, identity) or not verified_estimates(packet, packet / "volume-methods"):
+            raise ValueError("Invalid case packet")
+        replacement = (slug, packet)
+    figures = {}
     for record in records:
-        folder = packet if record["slug"] == slug else result_home(record)
+        folder = packet if replacement and record["slug"] == slug else result_home(record)
         receipt = json.loads((folder / "deposit.json").read_bytes())
-        if (receipt["presentation"] != record["presentation"]
-                or digest(folder / "deposit.png") != receipt["figure_sha256"]):
+        checksum = digest(folder / "deposit.png")
+        if receipt["presentation"] != record["presentation"] or checksum != receipt["figure_sha256"]:
             raise ValueError(f"Review the map for {record['slug']}")
-    render_atlas(records, assets / "three-scale-atlas.pdf", replacement=(slug, packet))
-    shutil.move(packet / "posterior.npz", assets / f"{slug}-posterior.npz")
+        figures[record["slug"]] = checksum
+    render_atlas(records, assets / "three-scale-atlas.pdf", replacement=replacement)
+    if atlas_only:
+        (packet / "atlas-figures.json").write_text(json.dumps(figures, indent=2) + "\n")
+    else:
+        shutil.move(packet / "posterior.npz", assets / f"{slug}-posterior.npz")
     manifest = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(assets.iterdir()))
     (assets / "SHA256SUMS").write_bytes(manifest.encode("ascii"))
     print(manifest, "Manifest SHA-256", digest(assets / "SHA256SUMS"))
@@ -174,7 +186,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Use only existing files and local Git history")
     parser.add_argument("--case", help="Restore only this eruption's posterior, for example b-tm")
-    parser.add_argument("--build-case", help="Stage a fresh fit and release assets for review")
+    parser.add_argument("--build-case", help="Stage a fresh fit, or pass atlas-only to use the published figures")
     parser.add_argument("--output", type=Path, help="New directory for a build")
     args = parser.parse_args()
     if args.build_case is not None or args.output is not None:

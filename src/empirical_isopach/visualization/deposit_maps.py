@@ -5,6 +5,7 @@ import textwrap
 import matplotlib.pyplot as plt
 from matplotlib import colors
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 import numpy as np
 
@@ -63,9 +64,39 @@ def regular_axes(bounds, longest):
 
 
 def colours(count):
-    # The same colour always denotes the same thickness bracket, also below 0.5 cm.
+    # Keep colours keyed to the original doubling levels, including 0.5 cm.
     extra = [colors.to_hex(plt.get_cmap("cividis")(min(.9,.22+.07*i))) for i in range(max(0,count-len(PALETTE)))]
     return list(PALETTE[:count])+extra
+
+
+def contour_colours(levels, palette, outer_cm, inner_cm):
+    """Select the plotted levels and their colours for all frames on a plate."""
+    levels, palette = np.asarray(levels), np.asarray(palette)
+    if inner_cm is None:
+        return levels[:0], palette[:0]
+    shown = (levels >= outer_cm) & (levels <= inner_cm)
+    return levels[shown], palette[shown]
+
+
+def observation_bands(levels, palette):
+    """A value on a contour threshold belongs to the thicker band."""
+    edges = [None, *map(float, levels), None]
+    return [dict(lower_cm=lower, upper_cm=upper, color=color)
+            for lower, upper, color in zip(edges[:-1], edges[1:], [UNDER, *palette], strict=True)]
+
+
+def band_handles(levels, palette):
+    handles = []
+    for band in observation_bands(levels, palette):
+        lower, upper = band["lower_cm"], band["upper_cm"]
+        if lower is None:
+            label = f"<{upper:g}" if upper is not None else "All thicknesses"
+        elif upper is None:
+            label = f"≥{lower:g}"
+        else:
+            label = f"{lower:g}–<{upper:g}"
+        handles.append(Patch(facecolor=band["color"], edgecolor=INK, linewidth=.4, label=label))
+    return handles
 
 
 def plot_observations(ax, data, meta, levels, palette, bounds):
@@ -130,7 +161,7 @@ def panel(ax, field, data, meta, bounds, levels, palette, outer_cm, inner_cm, *,
     shoreline, dem = draw_relief(ax, bounds, meta["vent_lonlat"])
     x, y = regular_axes(bounds, 650 if full else 520)
     z = field.on_grid(x, y)
-    selected = levels[(levels >= outer_cm) & (levels <= inner_cm)] if inner_cm is not None else levels[:0]
+    selected, band_colours = contour_colours(levels, palette, outer_cm, inner_cm)
     tiers = np.log10(selected)
     finite = z[np.isfinite(z)]
     visible = tiers[(tiers > finite.min()) & (tiers < finite.max())] if len(finite) else np.array([])
@@ -138,7 +169,7 @@ def panel(ax, field, data, meta, bounds, levels, palette, outer_cm, inner_cm, *,
         lines = ax.contour(
             x, y, z, levels=visible, colors=INK, linewidths=.68, linestyles="solid", zorder=3,
         )
-    handles, count = plot_observations(ax, data, meta, levels, palette, bounds)
+    handles, count = plot_observations(ax, data, meta, selected, band_colours, bounds)
     ax.set(xlim=(bounds[0], bounds[2]), ylim=(bounds[1], bounds[3]), aspect="equal")
     visible_cm = selected[np.isin(tiers, visible)].tolist()
     labels = place_contour_labels(ax, lines, visible_cm, color=INK) if len(visible) else []
@@ -184,11 +215,13 @@ def plate(path, field, data, meta, name, receipt):
     palette = colours(len(levels))
     outer = receipt["outer_contour"]
     inner_cm = receipt["inner_contour"]["level_cm"]
+    selected, band_colours = contour_colours(levels, palette, outer["level_cm"], inner_cm)
+    bands = band_handles(selected, band_colours)
 
     height = 10.4 if np.ptp(full[[1, 3]]) >= .75 * np.ptp(full[[0, 2]]) else 9.6
     fig = plt.figure(figsize=(10, height), dpi=170)
     grid = fig.add_gridspec(2, 2, height_ratios=(1.25, 1), hspace=.32, wspace=.28,
-                           left=.075, right=.965, top=.865, bottom=.15)
+                           left=.075, right=.965, top=.865, bottom=.192 + .017 * ((len(bands) - 1) // 12))
     views = {}
     for key, bounds, ax in (
         ("full", full, fig.add_subplot(grid[0, :])),
@@ -208,8 +241,12 @@ def plate(path, field, data, meta, name, receipt):
         else:
             count = view["sites_in_frame"]
             label = f"{key.title()}  ·  {count} {'site' if count == 1 else 'sites'}"
-        ax.set_title(label, loc="left", fontsize=10, fontweight="bold", color=INK, pad=8)
-        ax.set_title(f"{view['dem']['arcseconds']}″ DEM", loc="right", fontsize=8, color="#4a6268", pad=9)
+        relief_label = f"{view['dem']['arcseconds']}″ DEM"
+        if main:
+            ax.set_title(f"{label}  ·  {relief_label}", fontsize=10, fontweight="bold", color=INK, pad=8)
+        else:
+            ax.set_title(label, loc="left", fontsize=10, fontweight="bold", color=INK, pad=8)
+            ax.set_title(relief_label, loc="right", fontsize=8, color="#4a6268", pad=9)
 
     presentation = receipt.get("presentation")
     title = presentation["title"] if presentation else name
@@ -224,6 +261,10 @@ def plate(path, field, data, meta, name, receipt):
     fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(.071, .071),
                frameon=False, ncol=min(5, len(handles)), fontsize=8,
                columnspacing=1.3, handletextpad=.45)
+    fig.legend(handles=bands, title="Observation thickness (cm)", alignment="left",
+               loc="lower left", bbox_to_anchor=(.071, .107), frameon=False,
+               ncol=min(12, len(bands)), fontsize=8, title_fontsize=8,
+               handlelength=1, columnspacing=1.1, handletextpad=.45)
     credit = "NOAA ETOPO 2022 · GSHHG shorelines"
     if "la_palma" in views["full"]["shoreline"]:
         credit += f" · La Palma 2026 municipal union · {IGN_CREDIT}"

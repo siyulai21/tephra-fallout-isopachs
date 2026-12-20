@@ -19,6 +19,7 @@ from src.empirical_isopach.visualization.deposit_maps import (
     colours,
     draw_relief,
     frames,
+    contour_colours,
     plot_observations,
     regular_axes,
 )
@@ -201,13 +202,12 @@ def survey_plate(record, reference, candidate, dest):
         x, y = regular_axes(bounds, 520)
         # The catalogues use a doubling series. The shared plot draws the same
         # levels on both surfaces, including every eligible innermost rank.
-        selected = levels[
-            (levels >= (outer if label == "Full deposit" else 0.5))
-            & (levels <= max(receipt["inner_contour"]["level_cm"], other["inner_contour"]["level_cm"]))
-        ]
+        inner = max(receipt["inner_contour"]["level_cm"], other["inner_contour"]["level_cm"])
+        selected, palette = contour_colours(levels, colours(len(levels)),
+                                            outer if label == "Full deposit" else .5, inner)
         lines(ax, f, x, y, selected, RELEASE_INK)
         lines(ax, g, x, y, selected, REVISED_INK, labels=True)
-        handles, count = plot_observations(ax, data, meta, levels, colours(len(levels)), bounds)
+        handles, count = plot_observations(ax, data, meta, selected, palette, bounds)
         style_map(ax, bounds)
         ax.set_title(f"{label} · {count} sites", loc="left", color=INK, fontweight="bold", fontsize=10)
     axes[0].set_ylabel("Northing (km)")
