@@ -26,7 +26,8 @@ UNDER = "#9cabb1"
 PALETTE = ("#137889", "#168f8c", "#40a488", "#77b477", "#b2b85f", "#d4ad46",
            "#e39541", "#dd7443", "#c8584a", "#ad4356", "#8b365c", "#70365f",
            "#563256", "#452945", "#38395c", "#2c4970", "#20577d", "#0c6681", "#08748b")
-FMT = FuncFormatter(lambda v, _: f"{v:,.0f}")
+# MaxNLocator may put ticks at fractional kilometres on small deposits.
+FMT = FuncFormatter(lambda v, _: f"{round(v, 8) or 0:,.10g}")
 
 
 def frames(field, data, outer_cm=FIRST_CM):
