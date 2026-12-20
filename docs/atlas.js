@@ -6,6 +6,12 @@ const colours = ["#007971", "#1369a9", "#5245a6", "#8d3783", "#b71b54",
                  "#c54a13", "#875500", "#3d6723", "#004f5b", "#293d80", "#552164"];
 const symbols = {measurement: "●", lower_limit: "▲", upper_limit: "▼", interval: "◆"};
 
+function formatVolume(km3) {
+  if (!Number.isFinite(km3)) return "Unavailable";
+  const digits = km3 >= 1000 ? {maximumFractionDigits: 0} : {maximumSignificantDigits: 3};
+  return km3.toLocaleString(undefined, digits) + "\u00a0km³";
+}
+
 function element(tag, text, style) {
   const node = document.createElement(tag);
   node.textContent = text;
@@ -147,6 +153,15 @@ function start(atlas) {
     byId("geology").open = false;
     byId("assessment").textContent = active.assessment;
     byId("review").textContent = active.review;
+    byId("volume-direct").textContent = formatVolume(active.median_map_km3);
+    byId("volume-exponential").textContent = formatVolume(active.multi_segment_exponential_km3);
+    const volumeNote = byId("volume-note");
+    const notes = {
+      "insufficient evidence": "Too few supported contours for the exponential fit.",
+      "site-brackets-only": "Exponential contour selection uses site brackets only."
+    };
+    volumeNote.textContent = notes[active.contour_screen] ?? "";
+    volumeNote.hidden = !volumeNote.textContent;
     byId("count").textContent = active.sites + " observations";
     byId("gap").textContent = "The widest gap between sampled bearings spans " + active.gap_deg +
       "°. It contains " + (100 * active.gap_fraction).toFixed(1) + "% of the modelled volume.";
