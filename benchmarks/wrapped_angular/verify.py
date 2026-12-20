@@ -196,7 +196,10 @@ def verify_native(record):
 
     verify_map(folder, data, meta, sources)
     verify_volumes(record)
-    row = catalogue_row(record)
+    from .catalogue import case_directions, support_page
+    directions = case_directions(record)
+    assert case_page == support_page(case_page, directions), record["slug"]
+    row = catalogue_row(record, directions)
     pd.testing.assert_frame_equal(pd.DataFrame([row]), pd.read_csv(folder.parent / "principal-volumes.csv"))
     print(f"{record['slug']}: {len(data.xy)} observations, {len(events)} held-out forecasts, three map scales", flush=True)
     return row

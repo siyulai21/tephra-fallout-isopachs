@@ -2,6 +2,8 @@
 
 Browse the fitted isopachs together or open a case for its observations, geological interpretation and thickness–area plot. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-vesuvius-1631/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
+[Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#direction-and-field-support) shows why a high coverage score can coexist with a poorly supported dispersal direction.
+
 ## Catalogue results
 
 Across **37 eruptions and 4,583 accepted observations**, the geographic tests include 3,264 records scored as measurements and 718 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.369 and nominal 95% intervals cover 91.3%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 36 of 37 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)

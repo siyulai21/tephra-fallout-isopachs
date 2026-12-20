@@ -18,11 +18,13 @@ Twenty sections preserve thicknesses for both the main sequence and late ash. At
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **1.11** | 0.413–3.98 | 0.311–4,573 | 1.268 | 97.2% |
 
-**Provisional.** Excluding the tentative 1 cm Monticchio bed lowers the median-map integral to **0.749 km³**. Withholding the partial sections raises it to 1.77 km³. The map places 92.2% of its volume outside the survey hull. Treat this as an extrapolation experiment. The eruption's total remains poorly constrained.
+**Provisional. The map fails geological review.** The 4 cm outline reaches 54 km south across an unsampled sector, slightly farther than due east. The 16 cm line misses 16 of 17 readings at or above that thickness, including several eastern sections. The 214° gap contains **0.711 km³ (64%)** of the mapped volume. The map and its integral remain available for comparison. The apparent southern reach cannot establish a dispersal axis. [Archived comparison and unsuccessful refits](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e29a6ed1cc2ad445d42151b2486d275f927f0f26/docs/methods/sector-covariance.md)
+
+Excluding the tentative 1 cm Monticchio bed lowers the median-map integral to **0.749 km³**. Withholding the partial sections raises it to 1.77 km³. The map places 92.2% of its volume outside the survey hull. Treat this as an extrapolation experiment. The eruption's total remains poorly constrained.
 
 **The upper tail is physically implausible.** The published run passes its internal numerical checks, yet 62 of 32,768 coherent volumes exceed one million km³. A second build with identical inputs and splits gave the same mapped integral to 12 significant digits but an upper endpoint of 5,432 km³. Neither endpoint is a defensible geological bound. The quartile columns integrate separate pointwise maps. [Sensitivity, replay and draw counts](../../data/audits/vesuvius-1631/README.md#sensitivity-and-replay)
 
-Geographic blocks have equal weight. All 22 measured beds lie in their 95% predictive intervals, with mean block score 1.055. Minima enter the fit at the stated thickness. Their one-sided exceedance score is 0.862. In the distal test the mapped medians **underpredict all eight measurements** despite 8/8 interval coverage. Only seven of eleven minima are reached. A [dispersed transport](../../docs/methods/dispersed-transport.md) trial reduced the mean log shortfall from 0.994 to 0.800 but missed the same eight beds. We retain the standard map.
+Geographic blocks have equal weight. All 22 measured beds lie in their 95% predictive intervals, with mean block score 1.055. Minima enter the fit at the stated thickness. Their one-sided exceedance score is 0.862. In the distal test the mapped medians **underpredict all eight measurements** despite 8/8 interval coverage. Only seven of eleven minima are reached. A [dispersed transport](../../docs/methods/dispersed-transport.md) trial reduced the mean log shortfall from 0.994 to 0.800 but missed the same eight beds. A sector covariance trial moved the main lobe east but missed 16 of 41 readings at or above 8 cm, up from three. Neither trial qualifies for adoption. The latter moves the longest 4 cm radius east to 97.5° and reduces the southern reach to 30 km, yet misses a cluster near Nola. Its measured geographic score improves to 1.024 while the quadrant score worsens from 1.265 to 1.319.
 
 [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Posterior and atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631)
 
@@ -30,7 +32,23 @@ Geographic blocks have equal weight. All 22 measured beds lie in their 95% predi
 
 ![Median thickness contours and measured sites at Vesuvius in 1631](results/wrapped-angular-covariance/deposit.png)
 
-The 4 cm contour encloses 72 of 73 sites. The connected 16 cm footprint contains the vent and one site. Most records lie north and east. The survey extends from 5.6 to 100.1 km, with no intermediate section between Bracigliano (23.9 km) and the lake. The model has little directional support over the bay. About 30.2% of the volume lies beyond even the lake radius. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey extent](../../comparisons/survey-extent.csv)
+The 4 cm contour encloses 72 of 73 sites. The connected 16 cm footprint contains the vent and one site. Most records lie north and east. The survey extends from 5.6 to 100.1 km, with no intermediate section between Bracigliano (23.9 km) and the lake. No fitted station lies in the 214° sector clockwise from T97 to Pila13 across the south and west. The longest 4 cm radius is 59.4 km towards 133.5° (southeast). At 8 cm the direction is 127.5° and at 16 cm it is 124.5°. [Observations, directions and phases](../../data/audits/vesuvius-1631/README.md#direction-and-proximal-fallout) About 30.2% of the volume lies beyond even the lake radius. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey extent](../../comparisons/survey-extent.csv)
+
+**Geological review.** The 16 cm line misses all 14 qualifying minima and two of three qualifying measurements. At intermediate scale the 8 cm lobe bends southeast beyond T97. Both the 4 and 8 cm contours reach farthest inside the survey gap. Compare the Somma rim and eastern transects with phase-specific accounts before inferring wind direction.
+
+### Direction and field support
+
+The largest gap between station bearings spans 213.9° clockwise from 125.6°. It accounts for **0.711 km³ (64.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 59.4 km | 133.5° | 0/21 | 0/40 | 0 | 0 |
+| 8 | 32.5 km | 127.5° | 3/14 | 0/27 | 6 | 0 |
+| 16 | 10.1 km | 124.5° | 2/3 | 14/14 | 0 | 0 |
+
+<!-- end of generated contour table -->
 
 ## Thickness–√area extrapolations
 

@@ -28,6 +28,25 @@ The quartile maps and median integrate over Earth. The conditional interval uses
 
 The 4 cm contour encloses 162 of 178 observations (91.0%). The 128 cm contour encloses the vent and 89 observations in one footprint. The thinner distal beds extend through Shikoku to Honshu. Their positions and field readings are visible in the observation atlas even outside the 4 cm contour. Only five sites sample the west and northwest sectors combined. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Coverage](../../data/audits/aira-osumi/coverage.csv)
 
+**Geological review. Defer interpreting the affected feature.** The cropped 8–128 cm arcs follow westward thinning, but two southeastern sites with at least 40 m have mapped medians near 5–6 m. The 128 cm loop follows thick Ōsumi beds, but the cropped 4–64 cm arcs place Sadowara’s 5 cm maximum inside 16 cm. Island beds constrain the southern side of the 4–128 cm loops, but the 4 cm tip east-southeast lies 189 km from the nearest station. Check the east-southeast reach against marine cores that distinguish opening pumice from later Aira ash.
+
+### Direction and field support
+
+The largest gap between station bearings spans 38.8° clockwise from 243.2°. It accounts for **0.131 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 248 km | 105.0° | 1/129 | 0/17 | 0 | 0 |
+| 8 | 198 km | 108.0° | 0/120 | 0/17 | 4 | 1 |
+| 16 | 157 km | 109.5° | 4/114 | 0/17 | 5 | 1 |
+| 32 | 124 km | 111.0° | 3/96 | 0/17 | 3 | 1 |
+| 64 | 96.5 km | 112.5° | 11/83 | 0/17 | 3 | 1 |
+| 128 | 73.4 km | 114.0° | 10/62 | 0/14 | 5 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Thickness versus square root of area for the Ōsumi fall, including extrapolation to the area of Earth](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

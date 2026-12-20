@@ -28,6 +28,22 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 The 1 cm outer contour encloses 47 of 63 sites (74.6%). The 1 cm display floor prevents 90% coverage. The 4 cm innermost contour encloses the vent and 14 sites in one footprint. Thirteen sites lie within 6 km of the vent. ECB-074 supplies an isolated west-southwest measurement. The northwestern sector is unsampled. The field east of the volcano is better constrained. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/el-chichon-1982/coverage.csv)
 
+**Geological review. Defer interpreting the affected feature.** The cropped 1–4 cm arcs track thinner beds north of the vent, but the 4 cm line leaves a 7 cm southwestern bed outside. The 4 cm loop encloses a 1.5 cm bed east of the vent, while the clipped 1–2 cm arcs cross sparsely sampled southwestern terrain. Eastern stations support the 2–4 cm loops, but the 1 cm line reaches 57 km south-southwest, 42 km from the nearest fitted site. Compare the 1 cm reach near 212° with and without ECB-074. The earlier sensitivity followed 244.2°.
+
+### Direction and field support
+
+The largest gap between station bearings spans 48.7° clockwise from 292.1°. It accounts for **0.00249 km³ (0.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 56.9 km | 211.5° | 3/49 | — | 1 | 0 |
+| 2 | 31.6 km | 97.5° | 7/34 | — | 4 | 0 |
+| 4 | 12.8 km | 114.0° | 5/16 | — | 3 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for El Chichón eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

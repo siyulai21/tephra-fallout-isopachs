@@ -36,6 +36,26 @@ Geographic forecasts cover 135 of 137 measurements at 95%. The table gives the f
 
 The 1 cm plotting floor encloses just **63 of 205** accepted observations. The 64 cm innermost contour encloses the vent and two sites in one footprint. The map integrates thinner fallout over Earth. See the [observation overview](observations/overview.png) for the more distant Argentine transects. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/calbuco-2015/primary/coverage.csv)
 
+**Geological review. Use this feature with caution.** The cropped 1–4 cm arcs and closed 8–32 cm loops trend northeast, but the unlabeled 64 cm loop contains only 55 and 58 cm readings. Northeastern transects constrain the 4–64 cm loops, while the clipped 1–2 cm arcs lack southwestern stations. The 1–64 cm loops close northeast before an off-map cluster where nearby surveys record 2 cm and 0.4–0.5 cm. Compare the two surveys near Cz.14 and Cz.15 before extending the northeastern 1 cm line.
+
+### Direction and field support
+
+The largest gap between station bearings spans 239.0° clockwise from 103.0°. It accounts for **0.0279 km³ (4.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 76.9 km | 43.5° | 11/66 | 4/4 | 3 | 9 |
+| 2 | 51.5 km | 43.5° | 6/57 | 1/1 | 1 | 6 |
+| 4 | 35.6 km | 43.5° | 3/46 | — | 0 | 0 |
+| 8 | 25 km | 43.5° | 4/33 | — | 1 | 1 |
+| 16 | 17.5 km | 43.5° | 4/18 | — | 0 | 1 |
+| 32 | 12 km | 43.5° | 0/3 | — | 0 | 0 |
+| 64 | 7.55 km | 43.5° | — | — | 2 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Calbuco](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

@@ -32,6 +32,23 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 The 8 cm outer contour encloses 40 of 42 sites (95.2%). The 64 cm innermost contour encloses the vent and 5 sites in one footprint. Twenty-eight of 42 sections lie northeast of the complex reference point. The western sector lacks fitted stations. The exact source within the complex and the thickness removed by currents are uncertain. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-enco/coverage.csv)
 
+**Geological review. Defer interpreting the affected feature.** The 8–32 cm lines cross the east and south edges and 64 cm excludes two northeast sites reporting 80 cm and a 150 cm minimum. The 32–64 cm loops point toward thick eastern sections, but the clipped 8–16 cm lines extend southeast beyond all 42 stations. All 8–64 cm ovals cross the unsampled west flank and 8 cm reaches 42 km south, 30 km past the southernmost station. Check for MC15C sections 20–45 km southeast and verify the adjacent northeast sections SD6-228 and SD6-230.
+
+### Direction and field support
+
+The largest gap between station bearings spans 262.9° clockwise from 130.4°. It accounts for **0.588 km³ (55.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 56.4 km | 126.0° | 0/36 | 0/1 | 3 | 0 |
+| 16 | 42.5 km | 126.0° | 0/23 | 0/1 | 10 | 0 |
+| 32 | 30.5 km | 124.5° | 1/12 | 1/1 | 3 | 0 |
+| 64 | 19.1 km | 124.5° | 4/8 | 1/1 | 1 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Mocho-Choshuenco, Enco eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

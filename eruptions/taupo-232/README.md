@@ -28,6 +28,23 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 The 1 cm outer contour encloses 89 of 147 sites (60.5%). The 1 cm display floor prevents 90% coverage. The 8 cm innermost contour encloses the vent and 3 sites in one footprint. Most measured sections lie east or south of the Lake Taupō source. The field west of the lake is extrapolated. Thin and censored sections extend beyond the mapped 1 cm footprint. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/taupo-232/coverage.csv)
 
+**Geological review. Use this feature with caution.** The 2–8 cm loops cross the unsampled lake west of the vent and the 1 cm arc exits north and south of the shore stations. The 2–8 cm loops narrow beside the lake and the northern 1 cm arc leaves the frame west of two 1.5 cm Palmer Mill Road beds. The 1 cm tip bends northwest beyond sampled ground while all three 1.5–2.5 cm Palmer Mill Road beds lie outside 2 cm to its east. Check the northern 1–2 cm turn against the Palmer Mill Road group and plausible vent positions for Rn-C.
+
+### Direction and field support
+
+The largest gap between station bearings spans 142.3° clockwise from 197.6°. It accounts for **0.0113 km³ (13.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 32.2 km | 349.5° | 12/88 | — | 5 | 0 |
+| 2 | 17.3 km | 162.0° | 19/55 | — | 4 | 1 |
+| 4 | 11.2 km | 165.0° | 8/14 | — | 1 | 2 |
+| 8 | 6.23 km | 165.0° | 0/1 | — | 2 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Taupō eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

@@ -30,6 +30,25 @@ The geographic score and coverage are the original packet metrics and include fi
 
 The 4 cm outline encloses 88 of 97 fitted sites. The 128 cm inner contour encloses the vent and 10 sites in the same footprint. The observation atlas shows the five distal measurements beyond Kyushu. The field between those accounts and Kyushu lies mainly below the plotted 4 cm level. Circles mark point thicknesses and fitted minima, squares mark ranges and the downward triangle marks the conditional ceiling. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map record](results/wrapped-angular-covariance/deposit.json) · [Contour support](results/wrapped-angular-covariance/support.json.gz)
 
+**Geological review. Defer interpreting the affected feature.** Only a corner of the 32 cm line and parts of the 64 cm loop show around the round 128 cm core, which misses the northeastern 1,000 cm P2-L09 bed. The 32–128 cm loops close near the island, but the 240 cm Ushine report lies between the 16 and 32 cm lines where thinner contours continue east. The 4–8 cm loops stretch east beyond the compact 16–128 cm core, with sparse western support and five distant Japanese records outside the frame. Verify northeast outcrop locations and the Ushine account against local relief and the much thinner neighboring sections.
+
+### Direction and field support
+
+The largest gap between station bearings spans 107.2° clockwise from 202.5°. It accounts for **0.0513 km³ (1.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 45.1 km | 79.5° | 0/75 | 0/2 | 4 | 0 |
+| 8 | 24.9 km | 84.0° | 2/67 | 0/1 | 7 | 0 |
+| 16 | 15.7 km | 87.0° | 7/40 | — | 12 | 2 |
+| 32 | 10 km | 90.0° | 4/27 | — | 10 | 1 |
+| 64 | 6.36 km | 93.0° | 4/18 | — | 6 | 2 |
+| 128 | 3.86 km | 96.0° | 5/11 | — | 4 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |

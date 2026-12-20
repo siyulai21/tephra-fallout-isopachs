@@ -28,6 +28,25 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 The 8 cm outer contour encloses 59 of 63 sites (93.7%). The 256 cm innermost contour encloses the vent and 8 sites in one footprint. Of 63 accepted sites, 33 lie north of the complex and 16 northeast. Coverage drops off sharply to the south. The complex reference point approximates the prehistoric vent. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-neltume/coverage.csv)
 
+**Geological review. Use this feature with caution.** The 128–256 cm contours extend north through thick pumice, while the 8–64 cm arcs wrap south past only two southern measurements. The 128–256 cm loops close northward, but the clipped 8–64 cm fan excludes the eastern 14 cm bed and 12–15 cm Cu1-5 interval. The 32–256 cm contours follow the northern survey. The 16 and 8 cm tips reach 88 and 112 km north of the vent, past the last sites at 64 km. Check the northern taper beyond the 63 cm outcrop and test the eastern edge against Cu1-5 and CLD163.
+
+### Direction and field support
+
+The largest gap between station bearings spans 128.9° clockwise from 132.7°. It accounts for **0.0839 km³ (2.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 113 km | 10.5° | 2/55 | 0/2 | 2 | 1 |
+| 16 | 89.5 km | 10.5° | 2/46 | 0/2 | 4 | 0 |
+| 32 | 69.3 km | 10.5° | 0/39 | 0/2 | 8 | 0 |
+| 64 | 52.1 km | 9.0° | 3/32 | 0/2 | 2 | 0 |
+| 128 | 36.8 km | 9.0° | 7/19 | 1/2 | 1 | 0 |
+| 256 | 22.1 km | 7.5° | 3/8 | 0/1 | 1 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Mocho-Choshuenco, Neltume eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

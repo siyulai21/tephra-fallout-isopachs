@@ -10,7 +10,10 @@ import pandas as pd
 from benchmarks.wrapped_angular.field_validation import REPORT as FIELD_VALIDATION, case_rows, render as field_validation
 
 from scripts.release_artifacts import RELEASE as ATLAS_RELEASE
+from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
+from src.empirical_isopach.visualization.deposit import direction_note, directional_summary
+from src.empirical_isopach.visualization.deposit_field import digest, read_grid
 from src.empirical_isopach.models.wrapped_angular.packet import FAMILY
 from src.empirical_isopach.thickness_area.estimates import FAMILIES
 
@@ -26,7 +29,31 @@ def result_home(record):
     return ROOT / "eruptions" / record["slug"] / "results" / FAMILY
 
 
-def catalogue_row(record):
+def case_directions(record):
+    folder = result_home(record)
+    receipt = json.loads((folder / "deposit.json").read_text())
+    data, meta = audited_data(record["path"])
+    grid = folder / "median-grid.npz"
+    if receipt["input_sha256"] != meta["input_sha256"] or digest(grid) != receipt["median_grid_sha256"]:
+        raise ValueError(f"{record['slug']}: station or grid edition mismatch")
+    return directional_summary(read_grid(grid), data, receipt["map_views"])
+
+
+def support_page(home, summary):
+    """Refresh only the generated contour table, keeping each geological reading."""
+    marker = "### Direction and field support\n"
+    heading = "## Thickness–√area extrapolations\n"
+    end = "<!-- end of generated contour table -->"
+    block = marker + "\n" + direction_note(summary) + "\n\n" + end
+    if marker in home:
+        before, rest = home.split(marker)
+        _, after = rest.split(end)
+        return before + block + after
+    before, after = home.split(heading, 1)
+    return before.rstrip() + "\n\n" + block + "\n\n" + heading + after
+
+
+def catalogue_row(record, directions=None):
     folder = result_home(record)
     report = json.loads((folder / "report.json").read_text())
     deposit = json.loads((folder / "deposit.json").read_text())
@@ -38,6 +65,8 @@ def catalogue_row(record):
     validation = report["validation"]["geographic"]
     field = next(row for row in case_rows(record, ROOT / "data", folder)
                  if row["design"] == "geographic" and row["fold"] == "mean")
+
+    gap = (directions or case_directions(record))["largest_gap"] or {}
 
     def numeric(key):
         # Keep empty strata missing and numeric even in a one-case CSV.
@@ -70,6 +99,10 @@ def catalogue_row(record):
         "outer_target_met": deposit["outer_contour"]["target_met"],
         "innermost_contour_cm": deposit["inner_contour"]["level_cm"],
         "inner_records_in_vent_footprint": deposit["inner_contour"]["inside"],
+        "gap_start_deg": gap.get("start_deg", float("nan")),
+        "gap_width_deg": gap.get("width_deg", float("nan")),
+        "gap_km3": gap.get("gap_km3", float("nan")),
+        "gap_volume_fraction": gap.get("fraction", float("nan")),
         "mapped_fallout": record["presentation"]["target"],
         "source_audit_pending": not record.get("audit"),
     }
@@ -94,20 +127,24 @@ def catalogue_page(records, rows):
         "and where [beds thinner than 1 cm](../comparisons/survey-extent.md#is-thin-fallout-always-far-away) contribute most. "
         "A [distal field test](../comparisons/distal-tails/README.md) compares the direct map with exponential "
         "thinning at the same sites after withholding the farthest quarter of each survey. "
+        "Gap volume is the share in the widest sector between fitted bearings. Blank sectors imply unknown "
+        "deposition. Open the gap link for the geological reading and station conflicts at each level. "
         "The last two columns test geographic predictions at points classified as measurements. "
         "These include thicknesses converted from mass loading in some surveys. "
         "[Separate scores for minima](../comparisons/field-validation.csv) use exceedance probabilities. "
         "Each populated block has equal weight. See [coverage counts and the effect of different weights]"
         "(../comparisons/coverage.md). Case packets retain their original scores across fitted event types.", "",
         "| Eruption and mapped fallout | Age | Observations | Maps | Whole-Earth median map (km³) | "
-        "Q25–Q75 map integrals (km³) | Measured negative log score ↓ | Measured 95% coverage |",
-        "|---|---|---:|---|---:|---:|---:|---:|",
+        "Q25–Q75 map integrals (km³) | Gap volume | Measured negative log score ↓ | Measured 95% coverage |",
+        "|---|---|---:|---|---:|---:|---:|---:|---:|",
     ]
     for record, row in zip(records, rows, strict=True):
         slug = record["slug"]
         info = record["presentation"]
         coverage = row["geographic_measured_coverage95"]
         score = row["geographic_measured_negative_log_score"]
+        gap = row["gap_volume_fraction"]
+        gap_label = f"{gap:.1%}" if pd.notna(gap) else "—"
         score_label = f"{score:.3f}" if pd.notna(score) else "—"
         coverage_label = f"{coverage:.1%}" if pd.notna(coverage) else "—"
         status = " (source audit pending)" if row["source_audit_pending"] else ""
@@ -117,6 +154,7 @@ def catalogue_page(records, rows):
             f"[Isopachs]({slug}/results/{FAMILY}/deposit.png) · "
             f"[Observation atlas]({slug}/observations/README.md) | {volume(row['median_map_km3'])} | "
             f"{volume(row['q25_map_km3'])}–{volume(row['q75_map_km3'])} | "
+            f"[{gap_label}]({slug}/README.md#isopachs-at-three-scales) | "
             f"{score_label} | {coverage_label} |"
         )
     lines.extend(["", "Ages in ka are in thousands of years. Calibrated BP ages use 1950 as their reference year. "
@@ -221,7 +259,12 @@ def write_tables(*, atlas=True):
 
     records = sorted(datasets(), key=lambda r: r["slug"])
     # Reject mismatched release descriptions before replacing any case table.
-    all_rows = [catalogue_row(record) for record in records]
+    summaries = [case_directions(record) for record in records]
+    all_rows = [catalogue_row(r, s) for r, s in zip(records, summaries, strict=True)]
+    homes = [result_home(record).parents[1] / "README.md" for record in records]
+    pages = [support_page(p.read_text(encoding="utf-8"), s) for p, s in zip(homes, summaries, strict=True)]
+    for path, page in zip(homes, pages, strict=True):
+        path.write_text(page, encoding="utf-8")
     for record, row in zip(records, all_rows, strict=True):
         pd.DataFrame([row]).to_csv(result_home(record).parent / "principal-volumes.csv", index=False)
     pd.DataFrame(all_rows).to_csv(SUMMARY, index=False)

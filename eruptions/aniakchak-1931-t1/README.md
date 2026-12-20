@@ -30,6 +30,24 @@ In a [separate test on distant sites](../../comparisons/distal-tails/README.md),
 
 The 1 cm contour encloses 33 of 37 sites (89.2%), one short of the 90% target at the plotting floor. The 16 cm contour encloses the vent and eight fitted sites in a single footprint. At station 38 the median is 28.5 cm. The wall non-detection challenges extrapolation within the caldera. Its detection limit and preservation history are unknown. [Contour support](results/wrapped-angular-covariance/support.json.gz)
 
+**Geological review. Defer interpreting the affected feature.** The clipped 1–16 cm arcs enclose wall station 38, where no T1 was identified despite a 28.5 cm prediction. Check preservation before inferring absence. The 1–8 cm lines exit north, while the 16 cm loop misses 41–49 cm beds at northeastern stations 42–44. Northern beds support the 1–16 cm trend, but the 1 cm line reaches 27 km north while missing eastern 1 cm minima at 52 and 53. Check preservation and detection limits at station 38 and compare northern reach under the five-site ash omission.
+
+### Direction and field support
+
+The largest gap between station bearings spans 53.1° clockwise from 164.2°. It accounts for **0.00104 km³ (2.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 27.1 km | 0.0° | 1/23 | 2/6 | 1 | 0 |
+| 2 | 21.1 km | 0.0° | 1/22 | 0/2 | 0 | 1 |
+| 4 | 16.1 km | 358.5° | 0/17 | 0/2 | 3 | 2 |
+| 8 | 12 km | 358.5° | 0/13 | — | 7 | 2 |
+| 16 | 8.33 km | 357.0° | 5/10 | — | 1 | 1 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk T1 estimates across thinning models](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

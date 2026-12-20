@@ -32,6 +32,23 @@ The 1 cm outer isopach encloses 207 of 235 modeled records. At the 1 cm minimum,
 
 The nearest station lies outside the high contours around the vent. The local direction rule retains the existing field here. The closest 13 cm crossing is 4.25 km away, compared with 2.61 km for the experimental tilt. These diagnostic levels exceed the 8 cm publication limit. [Compare the 12–14 cm contours](../../comparisons/wrapped-angular-covariance/local-direction/README.md#pinatubo)
 
+**Geological review. Defer interpreting the affected feature.** The cropped 4 and 8 cm arcs curve around the northeast flank, but the 8 cm line leaves several eastern 15–18 cm beds outside. The 8 cm loop closes offshore southwest near an 8.5–9 cm core, while the 1–4 cm arcs continue beyond the western and southern edges. The westward 1–8 cm fan misses a 3.1–3.4 cm interval just outside the 1 cm line 438 km west and a 1.3–1.6 cm bed off-panel 533 km west. Check how much of the western SO-140-04 and SO-132-07 beds belongs to Layer C and compare the eastern 8 cm boundary with complete sections.
+
+### Direction and field support
+
+The largest gap between station bearings spans 31.3° clockwise from 312.0°. It accounts for **0.118 km³ (2.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 457 km | 259.5° | 1/136 | 0/31 | 1 | 3 |
+| 2 | 335 km | 256.5° | 6/127 | 2/30 | 3 | 2 |
+| 4 | 207 km | 250.5° | 19/113 | 2/22 | 2 | 0 |
+| 8 | 78.7 km | 238.5° | 21/79 | 5/12 | 0 | 1 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |

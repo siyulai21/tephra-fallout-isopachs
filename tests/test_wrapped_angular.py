@@ -249,6 +249,17 @@ def test_redrawing_three_scales_keeps_the_complete_release_replayable(tmp_path, 
     }
     assert updated["near_half_width_km"] == half
     assert updated["map_views"]["proximal"]["bounds_km"] == receipt["near_bounds_km"]
+    if "directional_support" in updated:
+        assert updated["directional_support"]["contours"]
+    else:
+        # Confirm new editions use the same field without changing legacy replay.
+        current = dict(updated, directional_support=None)
+        fresh = deposit.publish_plate(folder, data, meta, "Tambora", current)
+        support = fresh["directional_support"]
+        assert support["largest_gap"]["gap_km3"] > 0
+        assert [r["level_cm"] for r in support["contours"]] == fresh["full_levels_cm"]
+        assert deposit.direction_note(support) in (folder / "README.md").read_text()
+        assert fresh["median_grid_sha256"] == updated["median_grid_sha256"]
 
 
 def test_outermost_isopach_uses_the_same_linewidth_as_inner_isopachs(monkeypatch):

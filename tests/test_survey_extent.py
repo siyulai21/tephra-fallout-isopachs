@@ -6,6 +6,7 @@ from scipy.integrate import quad
 
 from benchmarks.wrapped_angular.survey_extent import assess, radial_integral, Footprint, thin_regions
 from src.empirical_isopach.visualization.deposit_field import PolarField
+from src.empirical_isopach.visualization.deposit_integrals import largest_gap, within_cells
 
 
 @pytest.mark.parametrize("y0,y1", [(0., 0.), (2., 2.0000001), (3., -2.), (-200., 2.), (2., -200.)])
@@ -96,3 +97,29 @@ def test_thin_sector_includes_periodic_seam():
     assert got["area_ge_1cm_km2"] == pytest.approx(np.pi / 2)
     assert got["thin_km3"] == pytest.approx(1.e-5 * .5 * np.pi * .9 / np.log(10.), rel=1.e-9)
     assert got["thin_beyond_farthest_fraction"] == pytest.approx(.75 * .9 / 9.9)
+
+
+@pytest.mark.parametrize("bearings,start,width", [
+    ([45., 75., 122.], 122., 283.), ([321., 10., 321.], 10., 311.),
+    ([0., 180.], 0., 180.), ([90., 90.], 90., 360.),
+])
+def test_gap_volume_on_constant_disk(bearings, start, width):
+    angles = np.radians(bearings)
+    sites = np.vstack(([0., 0.], np.column_stack([np.sin(angles), np.cos(angles)])))
+    result = largest_gap(constant_disk(), sites)
+    assert result["start_deg"] == pytest.approx(start)
+    assert result["width_deg"] == pytest.approx(width)
+    assert result["fraction"] == pytest.approx(width/360.)
+    assert result["gap_km3"] == pytest.approx(.01*np.pi*width/360.)
+
+
+def test_gap_volume_follows_directional_thickness_across_seam():
+    field = constant_disk()
+    field.log10_cm[1:] += np.cos(field.angles)
+    sites = np.array([[1., 0.], [0., -1.], [-1., 0.]])
+    north = largest_gap(field, sites)
+    south = largest_gap(field, -sites)
+    assert north["fraction"] > .8
+    assert north["fraction"] + south["fraction"] == pytest.approx(1.)
+    assert north["gap_km3"] + north["remainder_km3"] == pytest.approx(within_cells(field)[0])
+    assert largest_gap(field, [[0., 0.]]) is None

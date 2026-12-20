@@ -8,11 +8,11 @@ import numpy as np
 
 from ..core.fitting import map_observation_policy
 from ..models.wrapped_angular.packet import FAMILY
-from .contour_limits import inner_contour, near_frame, outer_contour, near_levels, visible_levels
+from .contour_limits import contour_evidence, inner_contour, near_frame, outer_contour, near_levels, visible_levels
 from .deposit_field import (
     PolarField, digest, doubling_levels, open_field, read_grid, write_map_grid,
 )
-from .deposit_integrals import within_cells
+from .deposit_integrals import largest_gap, within_cells
 from .deposit_maps import frames, plate, proximal_half_width
 from .maps import boundary_points
 from .style import case_summary
@@ -73,7 +73,7 @@ def render_deposit(folder, data, meta, name):
         thickness_band=band, outer_contour=border, inner_contour=inner,
         posterior_checks_passed=report["draw_checks_passed"], full_bounds_km=bounds.tolist(),
         near_bounds_km=[-near, -near, near, near], reached_antipodal_rim=rim,
-        levels_cm=levels.tolist(), **checks,
+        levels_cm=levels.tolist(), directional_support=None, **checks,
     )
     rows = [
         dict(thickness_cm=cm, area_km2=a, sqrt_area_km=np.sqrt(a), coarse_area_km2=b,
@@ -89,6 +89,40 @@ def render_deposit(folder, data, meta, name):
     receipt["median_grid_sha256"] = digest(folder / "median-grid.npz")
     receipt["thickness_area_sha256"] = digest(folder / "thickness-area.csv")
     return publish_plate(folder, data, meta, name, receipt, field=field)
+
+
+def directional_summary(field, data, views):
+    sites = data.xy * [1./field.axis, field.axis]
+    return dict(largest_gap=largest_gap(field, sites), contours=contour_evidence(field, data, views))
+
+
+def direction_note(summary):
+    """Pair predictions with spatial support, including levels outside a cropped panel."""
+    gap = summary["largest_gap"]
+    if gap:
+        note = (f"The largest gap between station bearings spans {gap['width_deg']:.1f}° clockwise "
+                f"from {gap['start_deg']:.1f}°. It accounts for **{gap['gap_km3']:.3g} km³ "
+                f"({gap['fraction']:.1%})** of the median map. This is extrapolation. "
+                "A survey gap gives no evidence of zero deposition or wind direction.")
+    else:
+        note = "No off-vent bearing constrains the direction of fallout."
+    lines = [note]
+    if summary["contours"]:
+        lines.extend(["", "Inspect each contour at proximal, intermediate and full extent. "
+                      "Misses count readings at least as thick as the line where the mapped median is thinner. "
+                      "The longest radius uses the outermost crossing on each ray. A tied direction is left blank.",
+                      "", "| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | "
+                      "Thinner measurements inside | Limit or range conflicts |",
+                      "|---:|---:|---:|---:|---:|---:|---:|"])
+    for row in summary["contours"]:
+        bearing, reach = row["bearing_deg"], row["longest_radius_km"]
+        angle = "—" if bearing is None else f"{bearing:.1f}°"
+        distance = "—" if reach is None else f"{reach:.3g} km"
+        beds = f"{row['missed_measured']}/{row['measured']}" if row['measured'] else "—"
+        minima = f"{row['missed_minima']}/{row['minima']}" if row['minima'] else "—"
+        lines.append(f"| {row['level_cm']:g} | {distance} | {angle} | {beds} | {minima} | "
+                     f"{row['thinner_measured_inside']} | {row['limit_or_range_conflicts']} |")
+    return "\n".join(lines)
 
 
 def publish_plate(folder, data, meta, name, receipt, *, field=None):
@@ -116,6 +150,10 @@ def publish_plate(folder, data, meta, name, receipt, *, field=None):
     receipt["near_visible_levels_cm"] = visible_levels(field, half, near_levels(field, outer_cm, inner_cm))
     plate(folder / "deposit.png", field, data, meta, name, receipt)
     views = receipt["map_views"]
+    # A figure-only redraw of a legacy packet must not change its signed
+    # report. New fits and later redraws of them include directional support.
+    if "directional_support" in receipt:
+        receipt["directional_support"] = directional_summary(field, data, views)
     receipt.update(full_sites=views["full"]["sites_in_frame"], near_sites=views["proximal"]["sites_in_frame"],
                    near_shoreline=views["proximal"]["shoreline"], full_levels_cm=views["full"]["visible_levels_cm"],
                    figure_sha256=digest(folder / "deposit.png"))
@@ -171,9 +209,10 @@ def deposit_page(name, receipt, report):
         "[Four bulk volume estimates](volume-methods/volume-methods.csv) · "
         "[Contour selection](volume-methods/contour-selection.csv) · [Volume calculation details](volume-methods/volume-methods.json)",
         "",
-        "## Geographic validation",
-        "",
     ])
+    if summary := receipt.get("directional_support"):
+        lines.extend(["## Direction and field support", "", direction_note(summary), ""])
+    lines.extend(["## Geographic validation", ""])
     if validation:
         score = validation["negative_log_score"]
         coverage = validation["coverage95_exact"]

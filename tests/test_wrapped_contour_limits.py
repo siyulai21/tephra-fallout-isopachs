@@ -68,3 +68,31 @@ def test_vent_component_connects_across_the_periodic_bearing_seam():
     field = PolarField(np.arange(5), np.log10(thickness), 1.0)
     data = observations([[2.8 * np.sin(0.1), 2.8 * np.cos(0.1)], [0, -2]])
     assert inner_contour(field, data, outer_contour(field, data))["level_cm"] == 16
+
+
+def test_contour_evidence_on_qualifiers_and_distinct_frames():
+    from src.empirical_isopach.core.observations import Observations
+    from src.empirical_isopach.visualization.deposit import directional_summary, direction_note
+
+    # At 4 cm the north ray reaches 2 km. Other rays reach just 1 km.
+    field = PolarField(np.array([0., 1., 2., 3.]), np.log10(
+        [[16.]*4, [8., 4., 4., 4.], [4., 2., 2., 2.], [2., 1., 1., 1.]]), 1.)
+    data = Observations(
+        [[0, 2], [0, -2], [-2, 0], [0, 1], [0, 1], [0, 1], [0, -2], [0, 1]],
+        np.log([4., 4., 8., 2., 3., 2., 6., 1.]),
+        [False]*4 + [True]*4, np.zeros(8), np.arange(8),
+        lower_censored=[False]*5 + [True]*3,
+        interval_log_upper=np.log([np.nan]*5 + [6., 7., 2.]),
+        reported_minimum=[False, False, True] + [False]*5,
+    )
+    views = dict(proximal=dict(visible_levels_cm=[8]), full=dict(visible_levels_cm=[4, 8]))
+    result = directional_summary(field, data, views)
+    a, b = result["contours"]
+    assert a["views"] == ["full"] and b["views"] == ["proximal", "full"]
+    assert a["bearing_deg"] == 0. and a["longest_radius_km"] == 2.
+    assert a["measured"] == 2 and a["missed_measured"] == 1
+    assert a["minima"] == a["missed_minima"] == 1
+    assert a["limit_or_range_conflicts"] == 3 and a["thinner_measured_inside"] == 1
+    assert "1/2" in direction_note(result)
+    field.log10_cm[:] = field.log10_cm[:, :1]
+    assert directional_summary(field, data, views)["contours"][0]["bearing_deg"] is None

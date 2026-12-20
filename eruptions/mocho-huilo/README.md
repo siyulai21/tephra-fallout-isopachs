@@ -28,7 +28,26 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 ![Median thickness isopachs of Mocho-Choshuenco, Huilo eruption at three scales](results/wrapped-angular-covariance/deposit.png)
 
-The 16 cm outer contour encloses 35 of 37 sites (94.6%). The 512 cm innermost contour encloses the vent and 2 sites in one footprint. The western side has only a ceiling. The shared complex reference point approximates the vent. The volume depends on how the fit connects the high flank to more distant eastern and northern sites. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-huilo/coverage.csv)
+The 16 cm outer contour encloses 35 of 37 sites (94.6%). The 512 cm innermost contour encloses the vent and 2 sites in one footprint. Section 130106-05 records 13 cm about 6.7 km west. The 40 cm upper limit at 090406-2 lies about 9 km north, just west of the reference meridian. The shared complex reference point approximates the vent. The volume depends on how the fit connects the high flank to more distant eastern and northern sites. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-huilo/coverage.csv)
+
+**Geological review. Use this feature with caution.** The unlabeled 512 cm loop encloses both thick eastern flank sections, but the 256 cm line misses three 300–330 cm beds farther southeast. The 64–128 cm loops follow eastern outcrops, while the 16–32 cm arcs exit east and pass near a measured 13 cm bed west of the vent. All six loops close smoothly, but the southeast tip of the 16 cm contour lies about 29 km from the nearest station. Check the southeast thinning beyond the 90 cm section. Keep the western 13 cm measurement distinct from the northern 40 cm ceiling.
+
+### Direction and field support
+
+The largest gap between station bearings spans 128.9° clockwise from 132.7°. It accounts for **0.356 km³ (16.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 54.7 km | 102.0° | 0/33 | — | 0 | 0 |
+| 32 | 40.9 km | 102.0° | 2/22 | — | 1 | 0 |
+| 64 | 29.5 km | 103.5° | 0/18 | — | 1 | 0 |
+| 128 | 19.8 km | 103.5° | 0/14 | — | 4 | 0 |
+| 256 | 11.1 km | 103.5° | 3/4 | — | 0 | 0 |
+| 512 | 5.11 km | 102.0° | 0/1 | — | 0 | 0 |
+
+<!-- end of generated contour table -->
 
 ## Thickness–√area extrapolations
 
@@ -55,7 +74,7 @@ Each refit uses the same wrapped model. The table integrates the median field by
 | Omit the high-flank pair | 35 | 1.84 | 154 | 65 |
 | Omit type column E | 36 | 2.24 | 715 | 70 |
 | Omit Liquiñe | 36 | 2.23 | 716 | 70 |
-| Omit the western ceiling | 36 | 2.2 | 725 | 70 |
+| Omit the 40 cm ceiling at 090406-2 | 36 | 2.2 | 725 | 70 |
 | Assume a complete 3.1 cm host | 38 | 1.88 | 694 | 55 |
 
 [All sensitivity refits](../../data/audits/mocho-huilo/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/audits/mocho-huilo/localities.csv) · [Omitted site inventory](../../data/audits/mocho-huilo/archive-sites.json)

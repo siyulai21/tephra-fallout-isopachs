@@ -26,6 +26,24 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 The 8 cm outer isopach encloses 152 of 168 modeled records. The 128 cm innermost level encloses the vent and 6 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
 
+**Geological review. Defer interpreting the affected feature.** The round 64 cm line grazes the west and south edges, while 128 cm excludes minima of 600 cm northwest and 550 cm north. The 32–128 cm loops exclude thick western beds and clipped 8–16 cm arcs smooth over 5–59 cm readings under 4 km apart to the southeast. Stations obscure the 64–128 cm core, while the 8–32 cm ovals broaden southeast toward offshore cores but leave the 10 cm M11 bed outside 8 cm. Verify the fallout components at Troncal del Norte and site 169, then compare the 128 cm radius with the full set of proximal minima.
+
+### Direction and field support
+
+The largest gap between station bearings spans 19.3° clockwise from 201.9°. It accounts for **1.9 km³ (5.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 317 km | 139.5° | 3/53 | 0/71 | 5 | 0 |
+| 16 | 167 km | 144.0° | 8/34 | 1/63 | 18 | 1 |
+| 32 | 46.3 km | 183.0° | 5/10 | 8/58 | 11 | 1 |
+| 64 | 20.3 km | 228.0° | 3/3 | 25/43 | 0 | 2 |
+| 128 | 9.74 km | 228.0° | — | 18/21 | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |

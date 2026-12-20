@@ -38,6 +38,25 @@ The 1 cm outline encloses 270 of 282 observations. The 32 cm innermost contour e
 
 [Coastline, lava and position checks](../../data/audits/tajogaite-2021/POSITION.md) · [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/tajogaite-2021/coverage.csv)
 
+**Geological review. Defer interpreting the affected feature.** Only corners show 16 cm and the small 32 cm loop misses LP27 northeast of the vent, with 190 cm measured versus 28 cm mapped. The clipped 2–4 cm arcs and inner 8–32 cm loops follow both dispersal axes, but two 80 cm beds southwest lie outside 32 cm. Symbols obscure the inner 8–32 cm loops while 1–4 cm extend offshore southwest and four southern 0.1 cm sites fall inside 1 cm. Compare the northeast and southwest high beds by survey and check the southern 0.1 cm sites against the outer contour.
+
+### Direction and field support
+
+The largest gap between station bearings spans 13.3° clockwise from 273.3°. It accounts for **0.00407 km³ (2.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 19.1 km | 210.0° | 7/233 | 0/19 | 24 | 0 |
+| 2 | 10.1 km | 216.0° | 28/206 | 0/16 | 5 | 0 |
+| 4 | 5.85 km | 217.5° | 31/174 | 0/14 | 2 | 0 |
+| 8 | 3.57 km | 219.0° | 34/137 | 0/11 | 0 | 0 |
+| 16 | 2.11 km | 220.5° | 47/88 | 0/8 | 0 | 0 |
+| 32 | 0.662 km | 220.5° | 39/42 | 2/2 | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for the Tajogaite eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
