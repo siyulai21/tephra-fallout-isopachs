@@ -83,9 +83,21 @@ def source_mask(xy, source):
     return np.linalg.norm(coordinates(xy, source), axis=1) < 2.0
 
 
-def _fit_regional(data, latitude, target, survey_xy, covariance, bound_power, continuation):
+def condition(data, latitude, *, covariance="wrapped", bound_power=12, continuation=DEFAULT_CONTINUATION,
+              survey_xy=None):
+    """Fit the regional predictor from training data alone, without a target or map draws."""
+    if np.any(data.lower_censored & ~data.interval):
+        raise ValueError("Lower-only records must first use the public reported-minimum fitting policy")
+    if survey_xy is None:
+        survey_xy = data.xy
     geometry = Continuation.from_training(continuation, survey_xy, EarthDomain.wgs84(latitude).axis_scale, data.xy)
-    posterior = Posterior.fit(data, latitude, power=bound_power, covariance=covariance, continuation=geometry)
+    return Posterior.fit(data, latitude, power=bound_power, covariance=covariance, continuation=geometry)
+
+
+def _fit_regional(data, latitude, target, survey_xy, covariance, bound_power, continuation):
+    posterior = condition(data, latitude, covariance=covariance, bound_power=bound_power,
+                          continuation=continuation, survey_xy=survey_xy)
+    geometry = posterior.continuation
     regional = RegionalField.from_fit(posterior)
     bed = posterior.distribution(target.xy, True, target.log_sd)
     scores = dict(
@@ -110,8 +122,6 @@ def fit(
     data, latitude, *, target=None, covariance="wrapped", bound_power=12, continuation=DEFAULT_CONTINUATION,
 ):
     """Condition the same wrapped likelihood and thickness field on every accepted row."""
-    if np.any(data.lower_censored & ~data.interval):
-        raise ValueError("Lower-only records must first use the public reported-minimum fitting policy")
     target = data if target is None else target
     deposit, posterior, scores, diagnostics = _fit_regional(
         data, latitude, target, data.xy, covariance, bound_power, continuation,

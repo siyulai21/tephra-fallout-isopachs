@@ -1,10 +1,11 @@
-"""Reconstruct primary tephra fallout with wrapped angular covariance."""
+"""Reconstruct primary tephra fallout and compare model predictions."""
 
 import argparse
 from pathlib import Path
 import sys
 
-from .core.catalog import resolve_dataset
+from .core.catalog import datasets, resolve_dataset
+from .models import registry
 from .core.numerics import BACKENDS, REFERENCE
 from .models.wrapped_angular.geometry import CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, TWO_REACH
 from .models.wrapped_angular.packet import FAMILY
@@ -33,8 +34,19 @@ def main(argv=None):
     volumes.add_argument("csv", help="Registered eruption or original observations CSV")
     volumes.add_argument("--fit", required=True, type=Path, help="Directory containing the wrapped posterior")
     volumes.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
-    commands.add_parser("methods", help="Show the repository's reconstruction method")
-    if argv and not argv[0].startswith("-") and argv[0] not in {"fit", "global", "compare", "volumes", "methods"}:
+    models = registry()
+    commands.add_parser("methods", help="List prediction models")
+    bench = commands.add_parser("benchmark", help="Compare fresh model fits on common buffered holdouts")
+    bench.add_argument("--model", choices=tuple(models), action="append", help="Repeat to select models (default all)")
+    bench.add_argument("--case", action="append", help="Repeat a catalogue slug (default all eruptions)")
+    bench.add_argument("--reference", type=Path, help="Verify split identities against a checkout's eruptions directory")
+    bench.add_argument("--output", type=Path, required=True, help="New fold-score CSV")
+    view = commands.add_parser("review", help="Compare all-site contours with the published wrapped grid")
+    view.add_argument("case", help="Catalogue slug")
+    view.add_argument("--model", choices=tuple(models), required=True)
+    view.add_argument("--reference", type=Path, default=Path("eruptions"))
+    view.add_argument("--output", type=Path, required=True, help="Parent for a new case directory")
+    if argv and not argv[0].startswith("-") and argv[0] not in commands.choices:
         argv.insert(0, "compare")
     args = parser.parse_args(argv)
     if args.command in ("fit", "global", "compare"):
@@ -52,7 +64,25 @@ def main(argv=None):
         rows = calculate(resolve_dataset(args.csv), args.fit, output)
         print(rows.loc[rows.principal, ["method", "volume_km3", "screen"]].to_string(index=False))
     elif args.command == "methods":
-        print(f"{FAMILY}  ·  All-site wrapped angular covariance with all-bearing continuation")
+        for model in models.values():
+            print(f"{model.name}  ·  {model.description}")
+    elif args.command == "benchmark":
+        from .models.benchmark import benchmark
+
+        selected = [models[name] for name in dict.fromkeys(args.model or models)]
+        print(benchmark(selected, args.output, args.case, args.reference).to_string())
+    elif args.command == "review":
+        from .models.review import review
+
+        records = {r["slug"]: r for r in datasets()}
+        if args.case not in records:
+            parser.error("Unknown eruption slug")
+        report = review(records[args.case], models[args.model], args.reference, args.output)
+        for name in ("Published wrapped", args.model):
+            peak = report[name]["grid_peak"]
+            print(f"{name} grid peak {peak['cm']:.3g} cm at {peak['radius_km']:.3g} km from vent, "
+                  f"{peak['nearest_km']:.3g} km from nearest fitted row")
+        print("Diagnostic only. Inspect comparison.png and the survey, gaps and conflicts in support.json.")
     else:
         parser.print_help()
 

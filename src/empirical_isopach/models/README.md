@@ -26,3 +26,36 @@ Use all 37 registered fitting editions at `a3471f13`. Rebuild the existing linke
 - Use a log-normal bed mixture with 95% at the fitted residual scale and 5% at triple scale. Add reported log variance once. Approximate coefficient uncertainty with local linearization and responsibility-weighted curvature, conditional on scatter and the chosen mode. This can miss remote modes and give unreliable tails in unsampled directions.
 - Primary endpoint is mean measured negative log predictive density in log cm on geographic holdouts, smaller is better. Also check measured central 50% and 95% coverage, the log scores of minimum exceedances, upper limits and intervals separately, then quadrant and distal transfers. Average rows within eligible folds, folds within eruptions, then eruptions equally. Retain paired differences, counts and failures. Do not pool repeated schemes as independent evidence.
 - Give [geological review](../../../docs/ADDING_METHOD.md#visual-and-geological-review-of-isopachs) and prediction equal weight. Inspect every level of both all-site fits at full, intermediate and proximal scales, including the inner contours in context. Record unsupported lobes, maxima, geometry and conflicts. A predictive gain alone cannot justify replacement. No production volumes or changes to signed packets in this comparison.
+
+## Run a comparison
+
+Install the project and run from a checkout containing the reference grids and split receipts. Use an empty output path. Omitting both filters benchmarks all registered eruptions with both families. Limit BLAS and OpenMP to one thread per process for the catalogue run.
+
+```sh
+tephra-isopachs methods
+tephra-isopachs benchmark --reference eruptions --output folds.csv
+tephra-isopachs benchmark --case aira-osumi --model advective-settling --reference eruptions --output plume.csv
+tephra-isopachs review aira-osumi --model advective-settling --reference eruptions --output reviews
+```
+
+[Results and geological findings](../../../comparisons/README.md#wrapped-versus-advective-settling) include the numerical warnings. The CSV stores one record per family and fold. Blank scores mean no such evidence. The split digest hashes the JSON object of ordered training and test row lists with Python's `json.dumps(..., sort_keys=True)`. The accelerated backend uses the standard wrapped integration budget (power 12). The settling optimizer uses L-BFGS-B with bounds of ±30 on log vent cm, 0.05–2,000 km on effective height, 10⁻⁶–5 per km on the settling ratio and 0.08–4 on log-bed scatter. Wind components are unbounded. These are computational limits. An optimizer success can yield physically impossible thicknesses in an unsurveyed direction.
+
+`review` writes `comparison.png` and `support.json` under the eruption slug. The two rows share the full contour extent and the published close-ups. Symbols encode measured values and fitted minima, upper limits or range lower endpoints in doubling bins. The displayed range covers both models' usual levels. A contour shown for comparison can exclude the vent. The JSON counts missing levels, conflicting readings even outside the frames, the grid maximum and the nearest station. A null reach means the field never reaches the level. Radii use the equal-area chart. Inspect the peak even when the thickest plotted line looks unremarkable.
+
+The `survey` table separates fitted records and archive classes by compass octant at 0–5, 5–10 and 10–20 km. It excludes the vent and samples modern land at 100 m cell centres. An empty dictionary means no rows in that inventory. Current shorelines may differ substantially from the depositional setting. Archive probes can be correlated, selectively recorded or lack detection limits. Neither the land mask nor these counts enter training or scoring. See [interpreting gaps](../../../docs/ADDING_METHOD.md#when-does-a-gap-suggest-upwind).
+
+## Plug in another predictor
+
+Pass a `Model` with a unique name, description and fitting callable to `registry`. An optional fourth callable returns a numerical check flag. The fitter receives only the training Observations and vent latitude. The fitted object returns a `LogMixture` in natural-log cm at WGS84 LAEA coordinates in km. Request latent predictions by default. For preserved beds include scatter and supplied log standard deviations once. No volume sampler or map renderer is needed to compete.
+
+```python
+from empirical_isopach.models import Model, registry
+from empirical_isopach.models.benchmark import benchmark
+
+def compare(my_fit, output):
+    models = registry(Model("trial", "My transport hypothesis", my_fit))
+    return benchmark([models["wrapped-angular-covariance"], models["trial"]],
+                     output, cases=["aira-osumi"], reference="eruptions")
+```
+
+The released `fit` and `volumes` commands still use the wrapped joint field. Marginal predictions alone cannot establish uncertainty in an integrated volume.
