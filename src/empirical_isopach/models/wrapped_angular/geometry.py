@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from functools import lru_cache
+from math import comb
 
 import numpy as np
 from scipy.linalg import solve_triangular
@@ -29,13 +30,15 @@ LOCAL_DIRECTION = "local-direction"
 NORMALIZED_TRANSPORT = "normalized-transport"
 TAPERED_ADVECTION = "tapered-advection"
 DISPERSED = "dispersed-transport"
+SECTOR = "sector-covariance"
+DISPERSED_MODES = (DISPERSED, SECTOR)
 INCREMENT_FACTOR = 10.0
 LOCAL_MODES = (LOCAL_DIRECTION, NORMALIZED_TRANSPORT, TAPERED_ADVECTION, DISPERSED)
 # Integrate a uniform prior on the fraction of thickness contributed at the source.
 _fraction_nodes, _fraction_weights = np.polynomial.legendre.leggauss(3)
 SOURCE_FRACTIONS = (_fraction_nodes + 1.0) / 2.0
 FRACTION_WEIGHTS = _fraction_weights / 2.0
-POLAR = (CROSSWIND_POLAR, *LOCAL_MODES)
+POLAR = (CROSSWIND_POLAR, *LOCAL_MODES, SECTOR)
 CROSSWIND = ("crosswind-continuation", "crosswind-scales", *POLAR)
 ALL_BEARING = ("unweighted-dilution-mixture", "finite-angular-mixture", *CROSSWIND, TWO_REACH)
 ANGULAR_SUPPORT = ("upwind-continuation", *CROSSWIND, TWO_REACH)
@@ -192,7 +195,7 @@ def transported_mean(xy, axis, scale, continuation=Continuation()):
     reach, e, a = np.array(SHAPES).T
     alpha = 1 / (reach * (1 - e))
     along = (np.sin(a)[:, None] * p[:, 0] + np.cos(a)[:, None] * p[:, 1]) * rim
-    if continuation.mode == DISPERSED:
+    if continuation.mode in DISPERSED_MODES:
         # Nonnegative path loss, with a unit-mean exponential distribution
         # of attenuation rates. Use r²/(q+s) to resolve q-s near the vent.
         depth = alpha[:, None] * (r2 / (q + scale)) * (1.0 - e[:, None] * along / q)
@@ -282,6 +285,17 @@ def heat_weights(power):
     return np.sqrt(variance * v / v.sum())
 
 
+@lru_cache(maxsize=2)
+def sector_weights(power):
+    """Fourier feature weights for the positive kernel cos(delta / 2) ** (2 p)."""
+    # Two angular resolutions, just as for the wrapped heat spectrum. The
+    # m>0 sine and cosine pair combines both signs of the Fourier frequency.
+    order = {1.0: 8, 2.0: 4}[power]
+    spectrum = [comb(2 * order, order)]
+    spectrum.extend(2 * comb(2 * order, order - m) for m in range(1, order + 1))
+    return np.sqrt(np.array(spectrum) / 4**order)
+
+
 def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=Continuation()):
     """Seven cumulative radial transitions with a periodic angular covariance.
 
@@ -296,8 +310,15 @@ def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=
     h = radius / np.hypot(radius, scale) * rim
     theta = np.arctan2(points[:, 0], points[:, 1])
     if covariance == "wrapped":
-        amplitudes = heat_weights(float(power))
         reference_variance = 1.0 + sum(h ** (2 * m) / m ** (2 * power) for m in REFERENCE_ORDERS)
+        if continuation.mode == SECTOR:
+            # A broad transport core otherwise leaves only a dipole at
+            # proximal stations. Resolve local angular changes from the
+            # first radial band while preserving the radial variance target.
+            amplitudes = sector_weights(float(power))
+            h = radius / np.hypot(radius, BANDS[0]) * rim
+        else:
+            amplitudes = heat_weights(float(power))
         variance = sum(a * a * h ** (2 * m) for m, a in enumerate(amplitudes))
         match = np.sqrt(reference_variance / variance)
     elif covariance == "three-harmonic":
@@ -332,7 +353,7 @@ def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=
             weight = continuation.support * (local**m - h**m) * envelope / m
             columns.extend((weight * np.cos(m * theta), weight * np.sin(m * theta)))
     design = np.column_stack(columns)
-    if continuation.mode == DISPERSED:
+    if continuation.mode in DISPERSED_MODES:
         # Bound the prior lognormal multiplier of a within-field ratio.
         # In the unsampled central disk the radial terms can be nonzero at the vent.
         origin = np.zeros(design.shape[1])

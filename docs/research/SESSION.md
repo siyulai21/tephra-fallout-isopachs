@@ -12,13 +12,13 @@ Before summaries or history, protect any unexposed reader. Give only the neutral
 
 Verify authorization, limits, local handovers, active work, branch, HEAD, remote base and open reviews. Protect unrelated changes. Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the active assignment. Delegate bounded checks where supported. One integrator reconciles discrepancies and shared files.
 
-## Handover on 19 December 2026 UTC
+## Handover on 20 December 2026 UTC
 
-[PR #261](https://github.com/siyulai21/tephra-fallout-isopachs/pull/261) merged at `64fc7558`. Both [releases](../../README.md#restore-the-published-files) were published and verified. Keep the six Mazama documents and four linked originals for Aira, Shikotsu, Tōya and Cordón Caulle private. [PR #257](https://github.com/siyulai21/tephra-fallout-isopachs/pull/257) stays suspended.
+The [Vesuvius 1631 release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) merged in [#265](https://github.com/siyulai21/tephra-fallout-isopachs/pull/265). Directive #259 closed. Keep older assets, the six Mazama documents and four linked originals for Aira, Shikotsu, Tōya and Cordón Caulle under their existing access terms. The documents stay private. [PR #257](https://github.com/siyulai21/tephra-fallout-isopachs/pull/257) stays suspended.
 
-[Directive #259](https://github.com/siyulai21/tephra-fallout-isopachs/issues/259) A merged in [#262](https://github.com/siyulai21/tephra-fallout-isopachs/pull/262). B adds [Vesuvius 1631](../../eruptions/vesuvius-1631/README.md), 22 measurements and 51 minima. Retain the provisional median map, 1.11 km³ or 0.749 without Monticchio. Both transports undershoot eight of eight measured distal beds. The standard upper quantile varies by build. Seek original T11bis and Pila13 logs and independent lake attribution. No default change.
+[Review all contours](../ADDING_METHOD.md#visual-and-geological-review-of-isopachs) with equal weight on geology and prediction. The [37-plate review](../../comparisons/visual-review.md) finds Vesuvius places 64% of its mapped volume in a 214° survey gap. [Sector covariance](../methods/sector-covariance.md) improves eastern reach but misses the Nola group at 8 cm and deteriorates on circular controls. Keep it experimental. The released map fails geological review. Neither the inferred southern extension nor the volume tail is a physical constraint.
 
-Five bounded investigations, two complete builds, eleven field alternatives and a dispersed comparison. Up to four local CPUs and GitHub runners. Replayed field evidence, 37 packets and installed data. The [two-stage upload](../maintenance/README.md#upload-without-a-personal-token) used a temporary repository token. The [new release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) passed public download checks. Preserve older assets. No new protected reading. Check live directives before choosing the next case.
+Six specialist checks, three trial builds, twenty synthetic fits and follow-up refits used up to four local CPUs. Replayed observations, grid hashes, 37 packets and installed data. No evidence or release replacement. Next priorities include registering the [Somma rim section](../../data/audits/vesuvius-1631/README.md#direction-and-proximal-fallout), testing proximal and secondary thickening at Mount St. Helens, and checking the late ash against the Nola group. No new protected reading. Check live directives first.
 
 ## Session cadence
 

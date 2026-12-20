@@ -2,7 +2,7 @@
 
 [Case and maps](../../../eruptions/mocho-huilo/) · [Source search, bibliography and crosswalk](../../sources/mocho-choshuenco/) · [All 49 decisions](localities.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json)
 
-The main pumice fell 8,422–7,982 cal yr BP. Rawson et al. §3.2.1.3 and Table 6 give 2.2 km³. Exclude the overlying MC9B scoria. The 43 workbook entries and six additional checks yield 37 fitted sites. One western limit constrains the opposite side of a largely northern and eastern survey.
+The main pumice fell 8,422–7,982 cal yr BP. Rawson et al. §3.2.1.3 and Table 6 give 2.2 km³. Exclude the overlying MC9B scoria. The 43 workbook entries and six additional checks yield 37 fitted sites. SD6-136 records 13 cm on the western flank. SD6-174 gives a 40 cm ceiling north of the vent, 0.65 km west of its meridian.
 
 ## Thick flank beds and mixed deposits
 
@@ -10,7 +10,7 @@ Column C separates 166 cm of pumice from 10 cm of scoria. The field account repo
 
 At [Liquiñe T2](../../sources/mocho-choshuenco/liquine/) use the reported 10 cm pumice over a palaeosol. Only the position needed registration. At Carirriñe C-T17, the published contacts at 595.8 and 593 cm imply 2.8 cm while Table 4 gives 3.1 cm. The bed mixes scoria and pumice. No reliable boundary isolates MC9A and the full local preservation of that component is uncertain. Keep the core as a contextual record. The <20 cm in the later HT 08-03.1 description refers to another component.
 
-Refits remove the two thick sites together, E, Liquiñe or the western ceiling. A separate scenario assumes that the complete local fall fits within the larger 3.1 cm host at C-T17. That assumption is unverified.
+Refits remove the two thick sites together, E, Liquiñe or SD6-174 (historical scenario ID `without-western-ceiling`). A separate scenario assumes that the complete local fall fits within the larger 3.1 cm host at C-T17. That assumption is unverified.
 
 ## Replay
 

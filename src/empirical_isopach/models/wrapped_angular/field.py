@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 from ...core.distributions import Marginals
 from ...core.numerics import BACKENDS, current_backend, using_numerics
-from .geometry import DISPERSED, Continuation, basis, transported_mean
+from .geometry import DISPERSED_MODES, Continuation, basis, transported_mean
 from .source import coordinates, log_shape, taper
 from .source_prior import sample_prior, prior_quantile
 
@@ -79,7 +79,7 @@ class RegionalField:
                 if eig.min() < -1.0e-8:
                     raise ArithmeticError("Indefinite regional coefficient covariance")
                 root = vec * np.sqrt(np.maximum(eig, 0.0))
-                if self.continuation.mode == DISPERSED:
+                if self.continuation.mode in DISPERSED_MODES:
                     # A symmetric square root makes seeded draws invariant to
                     # eigenvector signs and rotations in repeated eigenspaces.
                     # Retain the original factor for archived protocols.

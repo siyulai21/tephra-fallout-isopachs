@@ -28,7 +28,7 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 ![Median thickness isopachs of Mocho-Choshuenco, Huilo eruption at three scales](results/wrapped-angular-covariance/deposit.png)
 
-The 16 cm outer contour encloses 35 of 37 sites (94.6%). The 512 cm innermost contour encloses the vent and 2 sites in one footprint. The western side has only a ceiling. The shared complex reference point approximates the vent. The volume depends on how the fit connects the high flank to more distant eastern and northern sites. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-huilo/coverage.csv)
+The 16 cm outer contour encloses 35 of 37 sites (94.6%). The 512 cm innermost contour encloses the vent and 2 sites in one footprint. Section 130106-05 records 13 cm about 6.7 km west. The 40 cm upper limit at 090406-2 lies about 9 km north, just west of the reference meridian. The shared complex reference point approximates the vent. The volume depends on how the fit connects the high flank to more distant eastern and northern sites. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-huilo/coverage.csv)
 
 ## Thickness–√area extrapolations
 
@@ -55,7 +55,7 @@ Each refit uses the same wrapped model. The table integrates the median field by
 | Omit the high-flank pair | 35 | 1.84 | 154 | 65 |
 | Omit type column E | 36 | 2.24 | 715 | 70 |
 | Omit Liquiñe | 36 | 2.23 | 716 | 70 |
-| Omit the western ceiling | 36 | 2.2 | 725 | 70 |
+| Omit the 40 cm ceiling at 090406-2 | 36 | 2.2 | 725 | 70 |
 | Assume a complete 3.1 cm host | 38 | 1.88 | 694 | 55 |
 
 [All sensitivity refits](../../data/audits/mocho-huilo/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/audits/mocho-huilo/localities.csv) · [Omitted site inventory](../../data/audits/mocho-huilo/archive-sites.json)

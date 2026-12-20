@@ -127,6 +127,34 @@ def angular_rays(field, bounds, order):
         yield theta, w, ray * np.log(10.)
 
 
+def largest_gap(field, sites, order=4):
+    """Bulk volume between the two most separated adjacent survey bearings.
+
+    Use physical equal-area east/north kilometres as in assess(). A station
+    at the vent has no bearing. Resolve exact ties by smallest start angle.
+    """
+    points = np.asarray(sites, float)
+    if points.ndim != 2 or points.shape[1] != 2 or not np.isfinite(points).all():
+        raise ValueError("Expected finite east/north coordinates")
+    off = points[np.any(points != 0., axis=1)]
+    if not len(off):
+        raise ValueError("No station bearing away from the vent")
+    angles = np.unique(np.arctan2(*off.T) % TAU)
+    widths = np.diff(np.r_[angles, angles[0] + TAU])
+    i = widths.argmax()
+    start, width = angles[i], widths[i]
+    end = (start + width) % TAU
+    bounds = np.unique(np.r_[field.angles, start, end, TAU])
+    volume = total = 0.
+    for theta, weights, log_cm in angular_rays(field, bounds, order):
+        radial, _ = radial_cdf(field.radii, log_cm)
+        terms = weights * radial
+        total += terms.sum()
+        volume += terms[(theta - start) % TAU < width].sum()
+    return dict(start_deg=np.degrees(start), width_deg=np.degrees(width),
+                gap_km3=volume * 1.e-5, fraction=volume / total)
+
+
 def integrate_regions(field, sites, measured, order):
     """Integrate the same bilinear log surface used to draw the isopachs."""
     r = field.radii

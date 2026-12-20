@@ -46,7 +46,7 @@ The [upload script](../../scripts/upload_release_assets.py) stops on extra or co
 
 ## Checking a map
 
-Inspect all three scales of the rendered plate. Check the outer contour and its site count, whether the selected lines cross the proximal and intermediate views, and whether the terrain and shorelines resolve the relevant geography. Site symbols must preserve the fitted semantics, including reported minima as points. Check the median and quartile integrals on the same domain and retain warnings. [Map and volume definitions](../OUTPUTS.md) · [Review criteria](../ADDING_METHOD.md#visual-and-geological-review-of-isopachs)
+Give the geological review of every contour at all three scales the same weight as predictive performance. Record both decisions before adoption. Check the outer contour and its site count, whether the selected lines cross the proximal and intermediate views, and whether the terrain and shorelines resolve the relevant geography. Site symbols must preserve the fitted semantics, including reported minima as points. Check the median and quartile integrals on the same domain and retain warnings. [Map and volume definitions](../OUTPUTS.md) · [Review criteria](../ADDING_METHOD.md#visual-and-geological-review-of-isopachs)
 
 The published map receipt links the signed median grid and DEM data. Replotting from an existing posterior preserves the fit and numerical integrals. Refresh the figure receipt and its dependent volume receipt when map bytes change. [Wrapped packet replay](../../benchmarks/wrapped_angular/README.md)
 

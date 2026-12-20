@@ -9,7 +9,7 @@ from src.empirical_isopach.core.earth import EarthDomain
 from ...core.numerics import REFERENCE
 from .geometry import (
     ALL_BEARING, TWO_REACH, DEFAULT_CONTINUATION, LOCAL_DIRECTION, LOCAL_MODES, NORMALIZED_TRANSPORT,
-    TAPERED_ADVECTION, DISPERSED, Continuation,
+    TAPERED_ADVECTION, DISPERSED, SECTOR, Continuation,
 )
 from .field import Coefficients, RegionalField, Deposit, CoherentFields
 
@@ -28,6 +28,7 @@ PROTOCOL_V6 = "wrapped-angular-local-direction-v6"
 PROTOCOL_V7 = "wrapped-angular-normalized-transport-v7"
 PROTOCOL_V8 = "wrapped-angular-tapered-advection-v8"
 PROTOCOL_V9 = "wrapped-angular-dispersed-transport-v9"
+PROTOCOL_V10 = "wrapped-angular-sector-covariance-v10"
 LOCAL_PROTOCOLS = (PROTOCOL_V6, PROTOCOL_V7, PROTOCOL_V8, PROTOCOL_V9)
 
 
@@ -45,6 +46,8 @@ def effective_mode(xy, latitude, continuation=DEFAULT_CONTINUATION):
 
 
 def protocol(mode):
+    if mode == SECTOR:
+        return PROTOCOL_V10
     if mode == DISPERSED:
         return PROTOCOL_V9
     if mode == NORMALIZED_TRANSPORT:
@@ -106,7 +109,7 @@ def write(path, deposit, meta):
 def read(path, meta):
     with np.load(path, allow_pickle=False) as f:
         version = str(f["protocol"])
-        if version in (PROTOCOL_V2, PROTOCOL_V3, PROTOCOL_V4, *LOCAL_PROTOCOLS):
+        if version in (PROTOCOL_V2, PROTOCOL_V3, PROTOCOL_V4, PROTOCOL_V10, *LOCAL_PROTOCOLS):
             continuation = Continuation(
                 str(f["continuation"]), float(f["inner_radius_km"]), tuple(f.get("upwind_variance", ())),
                 float(f["directional_support"]) if version in LOCAL_PROTOCOLS else 0.0,
