@@ -1,50 +1,61 @@
 # Mount Tambora eruption
 
-**Eruption age** April 1815 CE · **Mapped fallout** Primary tephra fallout. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=264040)
+**Eruption age** April 1815 CE · **Mapped fallout** Preserved fallout sequence including basal F-1. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=264040)
 
-**Provisional source evidence.** The released survey enters 26 rows as points according to the supplied inclusion flags. The [site-by-site review](../../data/audits/tambora-1815/README.md) identifies two coordinate discrepancies, a non-detection without a numerical limit, assigned dust depths and several marine mixtures. The volume interval is conditional on the original choices. The [25 alternative surveys and controls](../../data/audits/tambora-1815/legacy/README.md) quantify sensitivity to some of these decisions. No revised edition has been adopted.
+**The reconstructed deposit extends farthest west. Its thickness is poorly constrained both near the vent and offshore.** The median map integrates to **52.16 km³** of bulk fallout. It falls below 29 recorded minima, and half of its volume lies outside the survey hull. With all outer sites withheld, the nominal 95% predictive intervals cover just 6 of 12 measured beds. Treat the reconstruction as provisional.
 
-**Which phases are included?** The [land review](../../comparisons/phase-fields/sources/README.md#tambora) assigns the 20 cm at Tandjung Sarokaja to F-5 alone. F-1 may predate April. The current survey cannot establish a complete April total at each locality.
+[Field audit](../../data/audits/tambora-1815/sequence/README.md) · [Layer table](../../data/audits/tambora-1815/sequence/phase-register.csv) · [Locality ledger](../../data/audits/tambora-1815/sequence/localities.csv) · [Accompanying release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-tambora-1815)
 
 ## Principal thickness dataset
 
-| Accepted observations | Fitted as points | Reported minima | Upper limits | Ranges |
+| Accepted observations | Measured depths | Reported minima | Upper limits | Ranges |
 |---:|---:|---:|---:|---:|
-| 26 | 26 | 0 | 0 | 0 |
+| 68 | 12 | 55 | 0 | 1 |
 
-[Reported and fitting CSV](../../data/inputs/tambora-supplied-observations.csv) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/inputs/tambora-1815-reported.csv) · [Fitting CSV](../../data/inputs/tambora-1815-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Other localities](../../data/audits/tambora-1815/sequence/archive-sites.json)
+
+[Sigurdsson & Carey (1989)](https://doi.org/10.1007/BF01073515) give **122 station readings for F-1 through F-4**. Matching their [labels](../../data/sources/tambora-1815/phase-labels.csv) across the four maps yields 50 positions. Sum only disjoint falls with a common position. At Tandjung Sarokaja, 6.8 cm across F-2 to F-4 and 20 cm of F-5 yield a 26.8 cm minimum. At Gambah, use the 46 cm column in place of one 4 cm layer. Add three [Suhendro sections](https://doi.org/10.1007/s00445-021-01484-x), Museum Gully, eight historical localities and six marine cores. Currents, surge thickness and generic dust descriptions receive no fitted depths.
+
+F-1 could predate April. Erosion can remove early material, and late fine fallout is rarely measured separately. Core thicknesses assume event attribution and primary deposition. The fit uses one cumulative field with minima at their reported depths. Unobserved phases remain unknown. The field is neither an estimate for each phase nor a guaranteed lower bound.
 
 ## Volumes and geographic prediction
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **119** | 88.2–163 | 84.6–227 | 1.352 | 95.8% |
+| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **52.16** | 34.12–81.95 | 35.85–146.20 | 1.311 | 94.0% |
 
-The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
+The pointwise quartile maps and median use the same whole-Earth integral. The interval uses coherent deposit draws conditional on this model and evidence. It excludes uncertainty in layer matching, historical units, transport, date and preservation. The supplied 26-point edition integrated to 118.93 km³. Changing inputs and survey extent together prevents attributing the difference to a single correction. Omitting all 50 mapped sites from the new edition gives 63.42 km³. A stricter April selection gives 52.14 km³.
+
+| Held-out design | Measured beds | Negative log score ↓ | 95% coverage | Minima | Exceedance score ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 12 | 1.310 | 100% | 55 | 0.691 |
+| Quadrants | 12 | 1.415 | 100% | 55 | 0.664 |
+| Outer distance band | 12 | 3.837 | 50% | 4 | 1.948 |
+
+These [field scores](../../comparisons/field-validation.csv) weight populated folds equally and score each minimum as a one-sided event. The fit report above treats minima as points. All twelve measured depths fall in the outer band. Withholding it leaves only partial sections for training. All twelve exceed their forecast medians. Six exceed the 97.5th percentile, including four 2-inch Java and Madura accounts, Makassar and G6.5. Three of those Java reports share one letter. Geographic interpolation therefore gives weak guidance on distal extrapolation.
+
+[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Isopachs at three scales
 
-![Mount Tambora eruption. Solid median isopachs for April 1815 CE at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Tambora 1815 median isopachs from 2 to 16 cm with observations at full, proximal and intermediate scales](results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outer isopach encloses 21 of 26 modeled records. At the 1 cm minimum, coverage is below the 90% target. The 64 cm innermost level encloses the vent and 1 modeled record in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
+The 2 cm outer isopach encloses 67 of 68 records. The 16 cm innermost level encloses the vent and 46 modeled records in one connected footprint. Circles show measurements and fitted minima. The square marks a range. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
 
-**Geological review. Defer interpreting the affected feature.** The 64 cm loop misses Sanggar’s reported 90 cm and the clipped 32 cm arc encloses Bima’s 10 cm east of the vent. The 16–64 cm loops widen westward toward Lombok while the clipped 2–8 cm arcs have few southern checks. The 16–64 cm loops favour the sampled west, while 1–8 cm extend across a broad gap south and east of Sumbawa. Compare east and south contour distances across the existing alternatives for mixed marine ash and disputed coordinates.
+**Geological review. Provisional. The map smooths the thick proximal beds and spreads widely offshore.** The four contours are nested and smooth, without isolated islands or secondary maxima. At full scale the 2 and 4 cm arcs extend farthest toward Java. They look overly rounded offshore. The 2 cm arc reaches 322 km south and 260 km east with little evidence that far along those bearings. Sparse sampling alone cannot identify upwind. The 4 cm line misses four measured beds. The 8 cm line misses G6.5 and falls well short of the Banjuwangi range. At intermediate scale, the 16 cm lobe turns tightly around the vent and expands over the sea west of the peninsula. The proximal enlargement shows the sharp contrast with the eastern coast but much too little distinction among the western sites. The vent maximum of 22.5 cm cannot represent the 61–65 cm minima at SC38 and Oi Bura. No 32 cm contour forms. A westward trend is credible. Its precise width and the flattening of the proximal field remain unresolved.
 
 ### Direction and field support
 
-The largest gap between station bearings spans 59.1° clockwise from 286.5°. It accounts for **26.2 km³ (22.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 50.8° clockwise from 162.7°. It accounts for **5.15 km³ (9.9%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 910 km | 268.5° | 0/21 | — | 0 | 0 |
-| 2 | 723 km | 268.5° | 0/21 | — | 0 | 0 |
-| 4 | 565 km | 268.5° | 1/20 | — | 0 | 0 |
-| 8 | 430 km | 268.5° | 0/14 | — | 0 | 0 |
-| 16 | 312 km | 268.5° | 2/11 | — | 2 | 0 |
-| 32 | 199 km | 270.0° | 1/5 | — | 3 | 0 |
-| 64 | 52.9 km | 279.0° | 1/2 | — | 0 | 0 |
+| 2 | 605 km | 267.0° | 0/12 | 0/53 | 0 | 0 |
+| 4 | 465 km | 268.5° | 4/8 | 0/52 | 1 | 0 |
+| 8 | 337 km | 268.5° | 1/3 | 0/43 | 0 | 1 |
+| 16 | 197 km | 270.0° | 1/2 | 0/29 | 0 | 1 |
 
 <!-- end of generated contour table -->
 
@@ -52,17 +63,21 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | Bulk volume calculation | km³ |
 |---|---:|
-| Whole-Earth integration | 119 |
-| Multi-segment exponential | 108 |
-| Power law | 251 |
-| Weibull | 104 |
+| Whole-Earth integration | 52.16 |
+| Multi-segment exponential | 44.36 |
+| Power law | 1,090.83 |
+| Weibull | 36.52 |
 
-The three continuations use 19 shared contour ranks selected using majority coverage of contour perimeter. The finite-Earth power law assigns 159 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three continuations share seven ranks from 16 to 5.66 cm selected by majority perimeter coverage. All keep 22.79 km³ inside the outer anchor. Beyond it, the direct map contributes **29.37 km³**, compared with 21.57 for the exponential and 13.73 for the Weibull. The simpler exponential therefore assigns 7.80 km³ less on this same contour set. The finite-Earth power law adds 1,068 km³ and diverges on an infinite plane. Reject it as a physical estimate. These comparisons use the reconstructed contours and offer no independent validation.
 
-![Mount Tambora eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+[Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+
+![Thickness against square root of enclosed area and four integrated volumes](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 
-Sparse distal and offshore coverage leaves the total sensitive to the assumed thinning law.
+**Historical accounts have the most leverage among the source groups tested.** Withhold the four localities linked to the Besuki letter and the integral falls to 40.90 km³. Omit the timed Gresik minimum instead and it rises to 62.56 km³. Omitting both new offshore cores raises it to 58.22 km³. Reversing the four disputed map ties gives 51.87 km³. These are separate [sensitivity tests](../../data/audits/tambora-1815/sequence/README.md#sensitivity-of-the-refit), each changing the training data.
 
-[Site predictions](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebd5dd13128f67dbec5b852d226a8e69efb05461/eruptions/tambora)
+The [spatial breakdown](../../comparisons/survey-extent.csv) places 26.14 km³ beyond the convex hull and 12.89 km³ beyond the farthest site. Locations with less than 1 cm account for 13.07 km³. Those categories overlap. The historical dust reports at Bengkulu, Brunei and Banda and the Ternate non-detection remain useful qualitative checks without numerical limits.
+
+[Site predictions](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Supplied survey review](../../data/audits/tambora-1815/README.md) · [Previous publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/94afb26e94bf48daa4464db318cc2af074f64b4a/eruptions/tambora)

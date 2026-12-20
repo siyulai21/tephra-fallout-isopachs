@@ -10,6 +10,7 @@ AUDITS = ROOT / "data/audits"
 SURVEY_LABELS = {
     "soufriere-st-vincent-2021": "",
     "hunga-2022": "",
+    "tambora": "",
     "novarupta-1912": "",
     "reventador-2002": "",
     "vesuvius-1631": "",
@@ -32,6 +33,7 @@ SURVEY_LABELS = {
 }
 LEDGERS = {
     **{slug: f"{slug}/localities.csv" for slug in SURVEY_LABELS},
+    "tambora": "tambora-1815/sequence/localities.csv",
     "aniakchak-1931-t1": "aniakchak-1931/localities.csv",
     "calbuco-2015": "calbuco-2015/primary/localities.csv",
     "fuji-1707": "fuji-1707/speedway/localities.csv",
@@ -210,8 +212,6 @@ def provenance_reader(slug):
                          "K68": "Kobayashi (1968), Table 1", "I16": "Ikuta et al. (2016), Figs. 1 & 3",
                          "KAT": "Katsume, village inquiry", "IJI": "Ijichi, Tarumizu transect",
                          "MAT": "Matsuyama official report", "SHI": "Shii, Miyakonojō account"}[group]
-        elif slug == "tambora":
-            source = source or "Supplied Tambora CSV (row citation unavailable)"
         return identity, source or "Row citation unavailable", label
 
     return ledger, get

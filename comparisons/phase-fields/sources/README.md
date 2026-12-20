@@ -8,11 +8,11 @@
 |---|---|
 | [Mazama](#mazama) · 304 sites, climactic airfall including co-ignimbrite ash | [Section sums and six sensitivity fits](../mazama/README.md). Seek the original Mount Bachelor contact depths and dated regional ties. |
 | [Pinatubo](#pinatubo) · 235 sites, 15 June climax | Check repeated sections including D. Separate land Layer C from [offshore bulk beds](../distal/READINGS.md#can-a-marine-bed-be-assigned-to-an-eruptive-phase). |
-| [Tambora](#tambora) · 26 compiled sites, intended primary fallout | Recover station keys and phase readings on the 1989 sheets. Check April attribution and the top of F-5. |
+| [Tambora](#tambora) · 68 localities, preserved sequence | Recover keyed section logs, check early F-1 timing and locate the top of F-5. |
 | [Aira](#aira) · 178 sites, opening Ōsumi pumice fall | Follow 17 sections with later ash into the wider Aira-Tn record. |
 | [Kikai–Akahoya](#kikaiakahoya) · 187 sites, opening Unit A | Seek later primary ash, starting at Miyawaki. Resolve current deposits and nested layers separately. |
 
-The [catalogue](catalogue.csv) pairs each registered target with **reported** site roles through the addition of [El Reventador](../../../eruptions/reventador-2002/README.md) on 19 December 2026. It excludes eight rows marked pseudo. The 4,510 entries comprise 3,216 measurements, 667 minima, 339 intervals, 262 upper limits and 26 Tambora entries without a kind field. Where no separate reported file exists the same file supplies both digests. The released fits use every minimum once at its endpoint. The [source qualifier](../../../docs/methods/reported-minimum-fitting.md) survives. A minimum can reflect several causes. A measurement can cover just one bed. Neither count measures the number of complete eruption sections.
+The [catalogue](catalogue.csv) pairs each registered target with **reported** site roles through the Tambora replacement on 20 December 2026. Its 4,698 entries comprise 3,275 measurements, 821 minima, 340 intervals and 262 upper limits. Where no separate reported file exists the same file supplies both digests. The released fits use every minimum once at its endpoint. The [source qualifier](../../../docs/methods/reported-minimum-fitting.md) survives. A minimum can reflect several causes. A measurement can cover just one bed. Neither count measures the number of complete eruption sections.
 
 [El Reventador](../../../data/audits/reventador-2002/README.md) illustrates a timing problem. A layer measured on 3 November can omit ash still settling on 4–5 November. Correcting rain compaction cannot recover the missing time interval. S8 has several sample times and only one field depth. The three A1 columns describe the same layer at different compaction states. Enter one per site.
 
@@ -65,7 +65,7 @@ At K-28 the 31 cm C measurement already includes C1 and C2. A and B together add
 
 ## Tambora
 
-The [land audit](../../../data/audits/tambora-1815/land/README.md) found no new complete April column among the five additional groups. At Tandjung Sarokaja, 20 cm belongs to F-5 alone. At TB141/142 two phase names fail to specify what the thickness includes. F-1 may predate April. Return to the field registers, keyed logs and [Sigurdsson and Carey (1989)](https://doi.org/10.1007/BF01073515) for the missing F-1 to F-4 station series. For any field still missing after that search, recover legible **site labels** under the [map protocol](../../../docs/methods/map-digitization.md). Isopach lines cannot generate new stations. No new map values were digitized here.
+The [field edition](../../../data/audits/tambora-1815/sequence/README.md) recovers 122 station readings from four phase maps, matched to 50 positions. At Tandjung Sarokaja, add 20 cm of F-5 to 6.8 cm of F-2 to F-4. At Gambah the measured column supersedes a single phase. Keep missing falls open and test exclusion of potentially pre-April F-1. The [land audit](../../../data/audits/tambora-1815/land/README.md) explains the unresolved overlaps and contacts in the 2013 table.
 
 ## Aira
 

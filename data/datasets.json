@@ -97,13 +97,26 @@
       "presentation": {
         "title": "Mount Tambora eruption",
         "age": "April 1815 CE",
-        "target": "Primary tephra fallout",
+        "target": "Preserved fallout sequence including basal F-1",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=264040"
       },
-      "file": "inputs/tambora-supplied-observations.csv",
-      "published_paths": {
-        "file": "eruptions/Tambora_tephra.csv"
-      }
+      "file": "inputs/tambora-1815-fitting.csv",
+      "reported_file": "inputs/tambora-1815-reported.csv",
+      "audit": "audits/tambora-1815/sequence/provenance.json",
+      "audit_case": "principal",
+      "archive_evidence": "audits/tambora-1815/sequence/archive-sites.json",
+      "previous_inputs": [
+        {
+          "file": "inputs/tambora-supplied-observations.csv",
+          "audit": null,
+          "audit_case": null
+        },
+        {
+          "file": "eruptions/Tambora_tephra.csv",
+          "audit": null,
+          "audit_case": null
+        }
+      ]
     },
     {
       "name": "Aso-4",

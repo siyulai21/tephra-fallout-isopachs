@@ -18,7 +18,7 @@ def test_reported_roles(tables):
                                     "unqualified")) == row["sites"]
     cases = inv.index(tables["catalogue.csv"], "slug")
     assert cases["mazama"]["minima"] == 132
-    assert cases["tambora"]["unqualified"] == 26
+    assert [cases["tambora"][k] for k in ("points", "minima", "intervals", "unqualified")] == [12, 55, 1, 0]
 
 
 def test_sections_keep_units_apart(tables):

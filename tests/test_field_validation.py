@@ -188,36 +188,37 @@ def test_matched_catalogue_and_influence():
     assert len(dg["surveys"]) == 38
     assert dg["surveys"]["vesuvius-1631"]["minimum"] == 11
     assert dg["surveys"]["vesuvius-1631"]["lo"] == pytest.approx(.0666218006)
+    assert dg["surveys"]["tambora"]["point"] == 12
+    assert dg["surveys"]["tambora"]["minimum"] == 4
     categories = ("point", "minimum", "upper", "interval", "same_train")
-    assert [overall[k] for k in categories] == [881, 72, 109, 116, 72]
+    assert [overall[k] for k in categories] == [886, 76, 109, 117, 72]
     assert dg["measured_training_size"]["same"]["n"] == 60
     for comparison in results.values():
         assert sum(g["n"] for g in comparison["measured_training_size"].values()) == comparison["pooled"]["point"]
         assert sum(g["n"] for g in comparison["protocols"].values()) == comparison["pooled"]["n"]
-    assert (overall["lo"], overall["hi"]) == pytest.approx((-.0376338815, .1657871222))
-    assert overall["point_error"] == pytest.approx(.0089625843)
-    assert dg["cells"] == 96 and dg["equal_cell_point_loss"] == pytest.approx(.0520300023)
-    for field, delta in [("point_loss", .1047544921), ("minimum_loss", .0614975889),
-                         ("upper_loss", -.0124164462), ("interval_loss", .3175179494)]:
+    assert (overall["lo"], overall["hi"]) == pytest.approx((.0167263508, .2254462078))
+    assert overall["point_error"] == pytest.approx(.0742025715)
+    assert dg["cells"] == 97 and dg["equal_cell_point_loss"] == pytest.approx(.1590258098)
+    for field, delta in [("point_loss", .1405072567), ("minimum_loss", .1396070088),
+                         ("upper_loss", -.0124164462), ("interval_loss", .3376722690)]:
         assert overall[field] == pytest.approx(delta)
         cases = dg["sensitivity"][field]["omit_eruption"]
         reversals = {
             "upper_loss": ["aira-osumi", "pinatubo-1991-layer-c"],
-            "minimum_loss": ["aniakchak-1931-t1", "pinatubo-1991-layer-c"],
         }.get(field, [])
         assert [slug for slug, x in cases.items() if delta * x < 0] == reversals
     assert dg["sensitivity"]["lo"]["omit_eruption"]["pinatubo-1991-layer-c"] < 0
-    assert dg["sensitivity"]["hi"]["omit_eruption"]["pinatubo-1991-layer-c"] == pytest.approx(.0325799300)
+    assert dg["sensitivity"]["hi"]["omit_eruption"]["pinatubo-1991-layer-c"] == pytest.approx(.0965365868)
     assert dg["sensitivity"]["lo"]["omit_eruption"]["campanian-ignimbrite"] > 0
     qg = results["quadrants-geographic"]
     assert "hudson-1991" not in qg["surveys"] and len(qg["surveys"]) == 37
-    assert qg["pooled"]["n"] == 4533 and qg["pooled"]["point"] == 3167
-    assert qg["pooled"]["point_loss"] == pytest.approx(.4264655195)
+    assert qg["pooled"]["n"] == 4575 and qg["pooled"]["point"] == 3153
+    assert qg["pooled"]["point_loss"] == pytest.approx(.4286656253)
     assert qg["sensitivity"]["minimum_loss"]["equal_eruption"] < 0 < qg["pooled"]["minimum_loss"]
     assert min(qg["sensitivity"]["point_loss"]["omit_eruption"].values()) > 0
     assert qg["measured_training_size"]["larger"]["point_loss"] < 0
     dq = results["distal-quadrants"]
-    assert dq["pooled"]["n"] == 1147 and dq["pooled"]["point_loss"] == pytest.approx(-.2280954993)
+    assert dq["pooled"]["n"] == 1157 and dq["pooled"]["point_loss"] == pytest.approx(-.1918325072)
     v6 = dq["protocols"]["wrapped-angular-local-direction-v6"]
     assert v6["n"] == 217
     assert (v6["lo"], v6["hi"]) == pytest.approx((-.1098831805, .0408413337))
@@ -237,10 +238,10 @@ def test_depth_stress_changes_bounds_only():
         fv.paired(ROOT, F(99, 100))
     result = fv.paired(ROOT, F(21, 20))["distal-geographic"]
     s = result["sensitivity"]
-    assert result["pooled"]["point_loss"] == pytest.approx(.1047544921)
-    assert result["pooled"]["point_error"] == pytest.approx(.0089625843)
-    assert s["hi"]["omit_eruption"]["pinatubo-1991-layer-c"] == pytest.approx(.0484338977)
-    assert s["lo"]["omit_eruption"]["campanian-ignimbrite"] == pytest.approx(.0374299907)
+    assert result["pooled"]["point_loss"] == pytest.approx(.1405072567)
+    assert result["pooled"]["point_error"] == pytest.approx(.0742025715)
+    assert s["hi"]["omit_eruption"]["pinatubo-1991-layer-c"] == pytest.approx(.1127654796)
+    assert s["lo"]["omit_eruption"]["campanian-ignimbrite"] == pytest.approx(.0932857612)
 
 
 def test_refresh_preserves_field_notes_on_both_sides_of_contours():

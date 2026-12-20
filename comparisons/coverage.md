@@ -15,7 +15,7 @@ These quantities describe the survey and the particular partitions. Neither esti
 
 ## Which observations?
 
-The 3,177 records scored as measurements include [Tambora’s 26 points](../eruptions/tambora/README.md). The supplied table lacks a `Kind` field. Its inclusion flags led to point scores while the source audit remains pending. The other 3,151 are classified as measurements in the [reported inventory](phase-fields/sources/README.md). This distinction affects how to interpret the scores. It leaves the holdouts and denominators unchanged.
+All 3,275 measurements have an explicit role in the [reported inventory](phase-fields/sources/README.md). The new [Tambora survey](../eruptions/tambora/README.md) contributes 12 measured depths, 55 minima and one range. The earlier 26-point edition is excluded from these counts.
 
 The fit report's `coverage95_exact` uses **point records**, including a reported minimum fitted at its lower bound. A point comparison at that bound does not check whether an unknown greater thickness was covered. The [catalogue](../eruptions/README.md) uses **records scored as measurements** for coverage and scores minima separately as exceedances. Upper limits and intervals are excluded from both coverage rates. They remain in the appropriate event scores. Counts refer to geographic validation only.
 
@@ -32,15 +32,15 @@ Ilopango block 3 contains 42 records, including four measured beds and 34 minima
 
 ## Results for the 38 principal surveys
 
-For measurements the two rates differ mathematically in 32 surveys and give different one-decimal percentages in 28. Including minima increases these counts to 35 and 30. The largest absolute point discrepancy is 4.06 percentage points at Toba. For measured beds the largest is 6.10 points at Veiðivötn. The measured rate crosses 95% when changing weights at [Changbaishan](../eruptions/b-tm/README.md), Ilopango and Minoan. Being on one side of 95% in a finite, clustered survey is insufficient by itself to establish calibration or miscalibration.
+For measurements the two rates differ mathematically in 31 surveys and give different one-decimal percentages in 27. Including minima increases these counts to 35 and 29. The largest absolute point discrepancy is 4.06 percentage points at Toba. For measured beds the largest is 6.10 points at Veiðivötn. The measured rate crosses 95% when changing weights at [Changbaishan](../eruptions/b-tm/README.md), Ilopango and Minoan. Being on one side of 95% in a finite, clustered survey is insufficient by itself to establish calibration or miscalibration.
 
 | Weighting across the 38 surveys | Measured beds | Points including minima |
 |---|---:|---:|
-| Equal populated blocks within each survey, then equal surveys | 91.54% | 90.36% |
-| Equal rows within each survey, then equal surveys | 91.91% | 90.45% |
-| All eligible rows pooled across surveys | 3,000/3,289 (91.21%) | 3,644/4,055 (89.86%) |
+| Equal populated blocks within each survey, then equal surveys | 91.65% | 90.31% |
+| Equal rows within each survey, then equal surveys | 92.01% | 90.40% |
+| All eligible rows pooled across surveys | 2,987/3,275 (91.21%) | 3,682/4,096 (89.89%) |
 
-The catalogue’s 91.5% uses equal block and survey weights. Pooling rows gives 91.2% to one decimal place. The difference between populations also changes the conditioning sets. The 766 minima are mixed with measurements during fitting.
+The catalogue’s 91.7% uses equal block and survey weights. Pooling rows gives 91.2% to one decimal place. The difference between populations also changes the conditioning sets. The 821 minima are mixed with measurements during fitting.
 
 ## Reproduce or recover a previous release
 

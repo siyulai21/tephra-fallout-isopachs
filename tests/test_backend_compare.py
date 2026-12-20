@@ -13,9 +13,11 @@ from src.empirical_isopach.core.distributions import Marginals
 from src.empirical_isopach.core.numerics import REFERENCE
 from src.empirical_isopach.models.wrapped_angular.report import verified_release, write_manifest
 
+REFERENCE_CASE = "fuji-1707"
 
-def publication():
-    return Path(__file__).resolve().parents[1] / "eruptions/tambora/results/wrapped-angular-covariance"
+
+def publication(slug=REFERENCE_CASE):
+    return Path(__file__).resolve().parents[1] / "eruptions" / slug / "results/wrapped-angular-covariance"
 
 
 def test_retagging_a_release_cannot_change_the_model(tmp_path, published_artifacts):
@@ -46,8 +48,10 @@ def test_retagging_a_release_cannot_change_the_model(tmp_path, published_artifac
     assert not verified_release(tmp_path, changed)
 
 
-def test_current_real_packets_self_consistent(published_artifacts):
-    folder = publication()
+@pytest.mark.parametrize("slug", [REFERENCE_CASE, "tajogaite-2021"])
+def test_current_real_packets_self_consistent(published_artifacts, slug):
+    # Include a reference packet from before receipts named the numerical backend.
+    folder = publication(slug)
     report, identity, sources, view = compare.signed(folder, REFERENCE)
     assert view.deposit.numerical_backend == REFERENCE
     assert report["input_sha256"] == identity["input_sha256"]
@@ -73,7 +77,7 @@ def test_a_different_engine_during_calculation_preserves_completed_release(tmp_p
 
     monkeypatch.setattr(report, "_calculate", drifted)
     with pytest.raises(ValueError, match="changed during calculation"):
-        report.wrapped_dataset(resolve_dataset("tambora"), tmp_path)
+        report.wrapped_dataset(resolve_dataset(REFERENCE_CASE), tmp_path)
     assert all(p.read_bytes() == contents for p, contents in expected.items())
     assert not list(tmp_path.glob(".wrapped-fit-*"))
 

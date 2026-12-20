@@ -22,6 +22,8 @@ The [Vesuvius 1631 release](https://github.com/siyulai21/tephra-fallout-isopachs
 
 Three bounded source checks, 12 sensitivity refits, map review, source replay, installation and tests used up to four local CPUs plus GitHub build and upload runs. Public downloads matched the reviewed files. Check directives first. Preserve the [Somma rim and Nola leads](../../data/audits/vesuvius-1631/README.md#direction-and-proximal-fallout) and test angular contrast against hidden lobes and shoreline truncation.
 
+The founder requested a [Tambora field edition](../../eruptions/tambora/README.md). Its [release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-tambora-1815) targets the input commit `3663fe18`. Use the 68-site packet for current work and keep older benchmarks on their supplied 26 sites. The median map gives 52.16 km³ and falls below 29 of 55 minima. With the outer band withheld, nominal 95% prediction intervals cover six of twelve measured beds. Five bounded checks, 33 central fits and release verification used up to four local CPUs and GitHub Actions. Public downloads matched the reviewed files. Preserve [phase identities and sensitivities](../../data/audits/tambora-1815/sequence/README.md). Check for keyed logs and dated cores when new sources appear. Do not infer zeroes from unlabelled dots. No open reading or change in cadence.
+
 ## Session cadence
 
 Check live schedules, pauses and ownership before acting. Run several scientific sessions daily as authorized. Let an active session finish and skip overlapping starts. Never replay covered starts. Check timestamps and handovers before resuming. Directive priority or interruptions leave unfinished reviews due.

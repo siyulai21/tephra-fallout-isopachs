@@ -1,6 +1,8 @@
 # Tambora in 1815 • sources and readings
 
-[Evidence review](../../audits/tambora-1815/README.md) · [Complete source register](source-register.csv) · [Historical readings](historical.csv) · [Station log](snellius-positions.csv) · [Sediment evidence](snellius-sediments.csv) · [Compilation](KS2014-T1.csv)
+[Evidence review](../../audits/tambora-1815/README.md) · [Historical source register](source-register.csv) · [Historical readings](historical.csv) · [Station log](snellius-positions.csv) · [Sediment evidence](snellius-sediments.csv) · [Compilation](KS2014-T1.csv)
+
+[Field edition and attribution](../../audits/tambora-1815/sequence/README.md) · [Phase labels](phase-labels.csv) · [Repeated stations](phase-symbols.csv)
 
 ## From an unnamed table to a source hypothesis
 
