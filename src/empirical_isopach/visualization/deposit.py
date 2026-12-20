@@ -196,7 +196,8 @@ def deposit_page(name, receipt, report):
         "",
         "Solid isopachs show median thickness in centimetres. Contours carry numbers where there is room "
         "between observation symbols and neighboring lines. Circles show point thicknesses, including fitted minima. "
-        "Downward triangles show upper limits, and squares show ranges. "
+        "Downward triangles show upper limits, and squares show ranges. Marker fills use the plotted contour "
+        "breaks across all three frames. Ranges use their lower endpoint for colour. "
         f"{contour_note} The volume integral includes thinner fallout beyond the plotted footprint. {support}",
         "",
         "[Median thickness grid](median-grid.npz) · [Thickness and cumulative area](thickness-area.csv) · "

@@ -262,25 +262,33 @@ def test_redrawing_three_scales_keeps_the_complete_release_replayable(tmp_path, 
         assert fresh["median_grid_sha256"] == updated["median_grid_sha256"]
 
 
-def test_outermost_isopach_uses_the_same_linewidth_as_inner_isopachs(monkeypatch):
+def test_isopachs_use_uniform_lines_and_observations_use_plotted_breaks(monkeypatch):
+    from dataclasses import replace
     from types import SimpleNamespace
 
     from matplotlib import pyplot as plt
+    from matplotlib.colors import to_rgba_array
     from matplotlib.contour import QuadContourSet
 
     from src.empirical_isopach.visualization import deposit_maps
 
     data, meta = audited_data(resolve_dataset("tambora"))
+    measured = data.subset(np.flatnonzero(~data.censored)[:7])
+    measurements = [.25, .75, 1., 9., 10., 100., 2000.]
+    data = replace(measured, xy=np.zeros((7, 2)), log_value=np.log(measurements))
     field = SimpleNamespace(on_grid=lambda x, y: np.add.outer(y, x))
     bounds = np.array([-2., -2., 2., 2.])
-    levels = np.array([0.5, 1., 10., 100.])
+    levels = np.array([.5, 1., 10., 100., 1000.])
+    palette = deposit_maps.colours(len(levels))
     monkeypatch.setattr(deposit_maps, "draw_relief", lambda *_: ({}, {}))
 
     fig, ax = plt.subplots()
     try:
-        _, view = deposit_maps.panel(ax, field, data, meta, bounds, levels, deposit_maps.colours(len(levels)),
-                                     levels[1], levels[-1], full=True)
-        assert view["visible_levels_cm"] == levels[1:].tolist()
+        _, view = deposit_maps.panel(ax, field, data, meta, bounds, levels, palette,
+                                     levels[1], levels[-2], full=True)
+        assert view["visible_levels_cm"] == levels[1:-1].tolist()
+        fills = [deposit_maps.UNDER] * 2 + [palette[1]] * 2 + [palette[2]] + [palette[3]] * 2
+        np.testing.assert_allclose(ax.collections[1].get_facecolors(), to_rgba_array(fills))
         contour, = [artist for artist in ax.collections if isinstance(artist, QuadContourSet)]
         assert len(set(contour.get_linewidths())) == 1
     finally:

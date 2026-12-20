@@ -6,7 +6,6 @@ from pathlib import Path
 
 import contourpy
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
 import numpy as np
 from shapely import Polygon, get_parts
 from shapely.ops import linemerge
@@ -236,12 +235,13 @@ def review(record, model, reference, output):
                 ax.set_title(f"{name}   ·   {key}   ·   {view['sites_in_frame']}/{len(data.xy)} sites", fontsize=10)
             report[name] = dict(views=views, outer=border, inner_cm=top,
                                 **support(field, data, views, common))
-        fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(.05, .116), frameon=False,
+        fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(.05, .132), frameon=False,
                    ncol=len(handles), fontsize=9)
-        bins = [Patch(color=maps.UNDER, label="<0.5")]
-        bins.extend(Patch(color=c, label=f"≥{v:g}") for c, v in zip(palette, levels, strict=True))
+        shown, band_colours = maps.contour_colours(levels, palette, low, high)
+        bins = maps.band_handles(shown, band_colours)
         fig.legend(handles=bins, loc="lower left", bbox_to_anchor=(.05, .089), frameon=False,
-                   handlelength=1, columnspacing=1, ncol=len(bins), fontsize=8)
+                   handlelength=1, columnspacing=1, ncol=len(bins), fontsize=8,
+                   title="Observation thickness (cm)", title_fontsize=8, alignment="left")
         captions = []
         for name, border, top in zip(names, borders, tops, strict=True):
             span = f"{border['level_cm']:g}–{top:g} cm" if top else "no connected range"

@@ -2,9 +2,21 @@
 
 const byId = id => document.getElementById(id);
 const repo = "https://github.com/siyulai21/tephra-fallout-isopachs";
-const colours = ["#007971", "#1369a9", "#5245a6", "#8d3783", "#b71b54",
+const legacyColours = ["#007971", "#1369a9", "#5245a6", "#8d3783", "#b71b54",
                  "#c54a13", "#875500", "#3d6723", "#004f5b", "#293d80", "#552164"];
 const symbols = {measurement: "●", lower_limit: "▲", upper_limit: "▼", interval: "◆"};
+
+function bandLabel({lower_cm: lower, upper_cm: upper}) {
+  if (lower === null) return upper === null ? "All thicknesses" : "<" + upper;
+  return upper === null ? "≥" + lower : lower + "–<" + upper;
+}
+
+function swatch(color) {
+  const chip = element("span", "", "band-swatch");
+  chip.style.backgroundColor = color;
+  chip.setAttribute("aria-hidden", true);
+  return chip;
+}
 
 function formatVolume(km3) {
   if (!Number.isFinite(km3)) return "Unavailable";
@@ -46,6 +58,17 @@ function decode(atlas) {
       });
     }
   }
+  for (const event of cases.values()) {
+    // Allow an older cached catalogue to finish loading after an atlas update.
+    event.observation_bands ??= [null, ...event.lines.map(line => line.cm)].map((cm, i) => ({
+      lower_cm: cm, upper_cm: event.lines[i]?.cm ?? null,
+      color: i === 0 ? "#9cabb1" : legacyColours[(i - 1) % legacyColours.length]
+    }));
+    for (const row of event.rows) {
+      const cm = Number(row.qualifier === "interval" ? row.lower_cm : row.thickness_cm);
+      row.band = event.observation_bands.find(band => band.upper_cm === null || cm < band.upper_cm);
+    }
+  }
   return cases;
 }
 
@@ -61,8 +84,9 @@ function siteInfo(row) {
   const box = element("div", "");
   const value = {measurement: row.thickness_cm, lower_limit: "≥ " + row.thickness_cm,
     upper_limit: "≤ " + row.thickness_cm, interval: row.lower_cm + "–" + row.upper_cm};
-  box.append(element("b", row.site_name || row.site_id), document.createElement("br"),
-             element("span", value[row.qualifier] + " cm · " + row.qualifier.replace("_", " ")),
+  const reading = element("span", value[row.qualifier] + " cm · " + row.qualifier.replace("_", " "));
+  reading.prepend(swatch(row.band.color), " ");
+  box.append(element("b", row.site_name || row.site_id), document.createElement("br"), reading,
              document.createElement("br"), element("small", row.site_id + " · row " + row.source_row));
   if (row.source_doi) {
     const link = element("a", "Source DOI");
@@ -168,9 +192,15 @@ function start(atlas) {
     byId("case").href = repo + "/tree/main/eruptions/" + active.slug + "#isopachs-at-three-scales";
     byId("reported").href = repo + "/blob/main/data/" + active.reported;
     download(byId("download"), atlas.columns, active.rows, active.slug + "-observations.csv");
+    const bands = active.observation_bands;
+    byId("thickness-bands").replaceChildren(...bands.map(band => {
+      const item = element("li", bandLabel(band));
+      item.prepend(swatch(band.color));
+      return item;
+    }));
     byId("levels").replaceChildren();
     active.lines.forEach(({cm, paths}, i) => {
-      const color = colours[i % colours.length];
+      const color = bands[i + 1].color;
       const line = L.polyline(paths.map(path => path.map(position)),
         {color, weight: 2.5, smoothFactor: 0}).addTo(overlay);
       line.bindTooltip(cm + " cm", {sticky: true});
@@ -192,9 +222,15 @@ function start(atlas) {
     }
     for (const rows of groups.values()) {
       const site = rows[0];
-      const mixed = rows.some(r => r.qualifier !== site.qualifier);
-      const icon = L.divIcon({html: mixed ? "✚" : symbols[site.qualifier], className: "station", iconSize: [16, 16]});
-      const marker = L.marker(position([site.lon, site.lat]), {icon, keyboard: false, title: site.site_id});
+      const sameBand = rows.every(row => row.band === site.band);
+      const mixed = !sameBand || rows.some(row => row.qualifier !== site.qualifier);
+      const glyph = element("span", mixed ? "✚" : symbols[site.qualifier]);
+      if (sameBand) glyph.style.color = site.band.color;
+      const icon = L.divIcon({html: glyph, className: "station", iconSize: [16, 16]});
+      const description = sameBand ? bandLabel(site.band) + " cm" : "multiple thickness bands";
+      const marker = L.marker(position([site.lon, site.lat]), {
+        icon, keyboard: false, title: site.site_id + " · " + description
+      });
       marker.bindPopup(() => {
         const info = element("div", "");
         rows.forEach(row => info.append(siteInfo(row)));

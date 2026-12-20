@@ -3,6 +3,7 @@ from dataclasses import replace
 from hashlib import sha256
 
 import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgba_array
 import numpy as np
 from scipy.stats import norm
 
@@ -43,13 +44,17 @@ def test_minimum_has_point_likelihood_and_symbol_while_bounds_keep_their_events(
     try:
         bounds = [*points.xy.min(axis=0) - 1, *points.xy.max(axis=0) + 1]
         meta["interpreted_upper_limits"] = [{"row_id": 6}]
-        handles, count = plot_observations(ax, points, meta, [1, 5], ["blue", "red"], bounds)
+        handles, count = plot_observations(ax, points, meta, [1, 4], ["blue", "red"], bounds)
         assert count == 5 and [h.get_marker() for h in handles] == ["o", "v", "v", "s", "*"]
         np.testing.assert_allclose(ax.collections[0].get_offsets(), points.xy[:2])
         np.testing.assert_allclose(ax.collections[1].get_offsets(), points.xy[[2]])
         np.testing.assert_allclose(ax.collections[2].get_offsets(), points.xy[[4]])
         np.testing.assert_array_equal(ax.collections[1].get_paths()[0].vertices,
                                       ax.collections[2].get_paths()[0].vertices)
+        for collection in ax.collections[:3]:
+            assert np.all(collection.get_facecolors() == to_rgba_array("red"))
+        # The 2–6 cm interval takes the colour of its lower endpoint.
+        np.testing.assert_array_equal(ax.collections[3].get_facecolors(), to_rgba_array("blue"))
         ax.clear()
         observations(ax, points, meta=meta)
         np.testing.assert_allclose(ax.collections[0].get_offsets(), points.xy[:2])

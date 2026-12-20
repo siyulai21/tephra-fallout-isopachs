@@ -65,7 +65,10 @@
         <div class="rule">
           <label><input type="checkbox" id="show-sites" checked> <b id="count"></b></label>
           <p class="legend"><span>● Measured</span> <span>▲ Minimum</span> <span>▼ Upper limit</span> <span>◆ Interval</span> <span>✚ Mixed</span></p>
-          <p class="small">Select a site to see the reported value or bounds. Areas without sites have unknown deposition.</p>
+          <h2 class="label">Observation thickness · cm</h2>
+          <ul id="thickness-bands" aria-label="Observation thickness bands"></ul>
+          <p class="small">Colours follow the contour levels. Ranges use their lower endpoint.
+            Select a site to see its reported thickness or bounds. Areas without sites have unknown deposition.</p>
         </div>
         <a id="download" class="download">Download sites · CSV ↓</a>
         <div class="links"><a id="case">Case &amp; field review</a><a id="reported">Source table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits</a></div>
