@@ -32,7 +32,9 @@ The [log-radius GP](../methods/log-radius-gp.md) improves mean measured loss on 
 
 [Moment matching](../methods/censored-gp.md) improved upper-limit scores for both GPs but worsened range and minimum loss. The B-Tm spur grew and Hunga tails remain uncertain. Both failed visual review. Five reviewers, 1,280 field fits, 336 simulations, 38 map reviews, finer grids, omissions and package checks used local CPU and CI. Detailed results stay local.
 
-[Gaussian overlap](../methods/gaussian-overlap.md) cut sharp inward turns to 11/231 but missed the distal Mount St. Helens thickening and worsened prediction against both GPs. Keep wrapped releases and the Mocho-Enco draw warning. Test a distinct secondary lobe against independently surveyed flanks. Five specialist checks, 1,280 field fits, 336 simulations, 38 three-scale reviews, 11 refinements, omissions and replay used four local CPUs and CI. Fold tables and grids stay local. No open reading or schedule change.
+[Gaussian overlap](../methods/gaussian-overlap.md) cut sharp inward turns to 11/231 but missed the distal Mount St. Helens thickening and worsened prediction against both GPs. Keep wrapped releases and the Mocho-Enco draw warning. Five specialist checks, 1,280 field fits, 336 simulations, 38 three-scale reviews, 11 refinements, omissions and replay used four local CPUs and CI.
+
+The [regional correction](../methods/regional-overlap.md) recovers that lobe and improves distal coverage to 82.6% but worsens median bias and Mazama bends. Keep it opt-in. Test transfer across separate transects. Five bounded reviews, 1,280 field fits plus replay, 336 simulations, all 38 maps at three scales, 15 refinements and omissions used four local CPUs and CI. Grids and folds stay local. No open reading or cadence change.
 
 ## Session cadence
 
