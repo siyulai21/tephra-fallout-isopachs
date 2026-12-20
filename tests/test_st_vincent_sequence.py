@@ -71,6 +71,32 @@ def test_station_ties_and_reconsidered_labels():
     assert not mapped["S40"]["stable_nearest_panels"]
 
 
+def test_adopted_sequence_sources():
+    rows = seq.principal_rows(seq.records(seq.AUDIT / "localities.csv"))
+    assert len({(r["Lon"], r["Lat"]) for r in rows}) == len(rows) == 73
+    totals = [r for r in rows if r["Kind"] == "measurement"]
+    assert Counter(r["Reference"].split(", ")[1] for r in totals) == {
+        "Fig. 10e": 21, "Fig. 3e caption": 1, "Fig. 3c caption": 1, "Table S1": 2}
+    minima = [r for r in rows if r["Kind"] == "lower_limit"]
+    assert Counter(r["Reference"].split(", ")[3] for r in minima) == {"U1+U2": 43, "U1": 1, "U2": 4}
+    assert all(not r["Thickness"] and Decimal(r["Limit_cm"]) > 0 for r in minima)
+
+
+@pytest.mark.parametrize("key,change", [
+    ("SVG-16", dict(kind="measurement", value_cm="9")),
+    ("SVG-28", dict(kept_U1_cm="4")),
+    ("SVG-46", dict(decision="Possible repeat of 41.")),
+    ("SVG-62", dict(value_cm="28")),
+    ("SVG-78", dict(kind="measurement", value_cm="0.007")),
+    ("SVG-XA", dict(longitude="-61.236068")),
+])
+def test_reject_switched_evidence(key, change):
+    ledger = seq.records(seq.AUDIT / "localities.csv")
+    next(r for r in ledger if r["id"] == key).update(change)
+    with pytest.raises(ValueError, match=key):
+        seq.principal_rows(ledger)
+
+
 def test_pair_exchanges_preserve_totals():
     groups = seq.group_labels(seq.records(seq.SRC / "cole-figure10.csv"))
     rows = seq.exchanges(groups)
