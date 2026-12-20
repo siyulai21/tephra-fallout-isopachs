@@ -116,7 +116,8 @@ def catalogue_page(records, rows):
         "# Eruption catalogue", "",
         "Each case links the accepted observations, available field evidence, all-site wrapped isopachs at three scales, "
         "geographic holdouts and four bulk-volume calculations. "
-        f"[Three-scale isopach atlas]({ATLAS_RELEASE}{ATLAS.name}) · "
+        "[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · "
+        f"[Three-scale isopach atlas (PDF)]({ATLAS_RELEASE}{ATLAS.name}) · "
         "[Posterior files](../README.md#restore-the-published-files) · "
         "[Volume and validation table](../comparisons/principal-volumes.csv) · "
         "[Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)", "",

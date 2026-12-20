@@ -8,7 +8,8 @@ We aim to map primary airfall from every phase of each eruption. The [Millennium
 
 | To explore | Start here |
 |---|---|
-| Compare eruptions or open a case | [Eruption catalogue](eruptions/README.md) · [Interactive atlas](#quick-start) |
+| Explore isopachs, compare volume estimates and download site observations | [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) |
+| Compare eruptions or open a case | [Eruption catalogue](eruptions/README.md) |
 | Get all accepted observations in one table | [Master CSV](data/all-observations.csv) · [Field definitions](data/README.md#combined-observation-table) · [Citation](CITATION.cff) |
 | Browse the mapped footprint and two closer views of each deposit | [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-vesuvius-1631/three-scale-atlas.pdf) |
 | Restore the fitted posterior files | [First 36 posteriors](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest) · [Vesuvius 1631 and updated atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) · [Restore locally](#restore-the-published-files) |
@@ -38,9 +39,7 @@ python -c "from empirical_isopach.core.catalog import datasets; print(len(datase
 tephra-isopachs methods
 ```
 
-To explore the [interactive atlas](docs/index.html), run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` from the checkout and open [the local map](http://127.0.0.1:8000/). Select an eruption from the list or map, compare the three scales, toggle thickness levels and download observations. Each case links to its source table and geological review. The site works from the `docs/` directory on GitHub Pages. Leaflet and OpenStreetMap tiles load over the internet.
-
-The [combined CSV](data/all-observations.csv) and map use the current accepted inputs. Check each eruption’s mapped units before comparing deposits. Keep the full history for historical replays and follow the [reconstruction guide](docs/QUICKSTART.md) for new fits.
+The [combined CSV](data/all-observations.csv) uses the current accepted inputs. Check each eruption’s mapped units before comparing deposits. Keep the full history for historical replays and follow the [reconstruction guide](docs/QUICKSTART.md) for new fits.
 
 ## Restore the published files
 
