@@ -38,7 +38,7 @@ def identity(case, power, blob, data):
     paths = [
         Path(__file__),
         *[Path(m.__file__) for m in DRIVERS],
-        design.ROOT / "src/Laea.py",
+        design.ROOT / "src/empirical_isopach/core/projection.py",
         *design.SOURCES,
     ]
     return dict(

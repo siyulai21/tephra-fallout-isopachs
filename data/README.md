@@ -6,6 +6,21 @@ The source audits explain how published observations became model inputs. An evi
 
 For eruptions with one-sided reported minima, `reported_file` identifies the geological table and `file` identifies the fitting table. Both retain the source row order. [Preparing source and fitting tables](../docs/methods/reported-minimum-fitting.md)
 
+## Combined observation table
+
+[Download all observations](all-observations.csv) as UTF-8 CSV. This export includes each accepted record once, in eruption slug and reported table order. It excludes synthetic points, historical editions and archive-only records. Some rows describe a single phase, a derived constraint or a provisional interpretation. Use the [case catalogue](../eruptions/README.md) to check scope and uncertainty. Use the registered input for fitting.
+
+| Column | Meaning |
+|---|---|
+| `eruption_slug`, `site_id` | Joint record key. The ID is the evidence ID when supplied, otherwise `row-N` in this edition. Several records can share coordinates. |
+| `lat`, `lon` | WGS84 decimal degrees. |
+| `qualifier`, `thickness_cm` | A `measurement` gives the adopted thickness. A `lower_limit` or `upper_limit` gives the threshold in the indicated direction. Reported minima remain labelled even when fitted as points. |
+| `lower_cm`, `upper_cm` | Both endpoints for an `interval`. Its single thickness field stays empty. |
+| `site_name`, `source_row` | Site label where supplied and record number in the registered reported CSV, counting its header as 1. |
+| `source_doi` | One supporting publication, compilation or dataset identifier when established. Blank when unavailable or unresolved. Follow the source row and audit for additional contributors, qualifiers and attribution. |
+
+The [DOI lookup](observation-dois.json) groups evidence IDs by eruption, DOI and supporting repository path. It supplies citations missing from inputs and overrides ambiguous references, including blanks where only an ancillary DOI was available. Other records use the first DOI in the reported citation. Cite the [software](../CITATION.cff), the source studies and the revision used. See the [third-party notices](../THIRD_PARTY_NOTICES.md).
+
 ## CSV schema
 
 The required columns are `Lon`, `Lat`, `Thickness`, `Vent Lon` and `Vent Lat`.

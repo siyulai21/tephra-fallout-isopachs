@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.linalg import cho_solve, solve_triangular
 from scipy.special import logsumexp
-from src.empirical_isopach.core.earth import EarthDomain
+from ...core.earth import EarthDomain
 from ...core.likelihood import normal_log_event
 from ...core.distributions import Marginals
 from ...core.numerics import current_backend

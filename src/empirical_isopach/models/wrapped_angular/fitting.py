@@ -5,7 +5,8 @@ from hashlib import sha256
 from importlib.resources import files
 import numpy as np
 from scipy.special import logsumexp, stdtr
-from src.empirical_isopach.core.earth import EarthDomain
+from ... import __name__ as PACKAGE
+from ...core.earth import EarthDomain
 from .geometry import DEFAULT_CONTINUATION, LOCAL_MODES, Continuation
 from .field import RegionalField, Deposit
 from .regional import Posterior
@@ -30,7 +31,7 @@ def evidence_fingerprint(data):
 
 def source_for(meta, data=None):
     """Use independently mapped moments only when the fitting edition and registered vent match."""
-    ledger = files("src.empirical_isopach").joinpath("assets/wrapped-source-areas.json")
+    ledger = files(PACKAGE).joinpath("assets/wrapped-source-areas.json")
     candidates = [r for r in json.loads(ledger.read_text()) if np.array_equal(r["vent_lonlat"], meta["vent_lonlat"])]
     def geometry(row):
         return {key: value for key, value in row.items() if key not in {"numeric_evidence_sha256", "source_role"}}
@@ -68,7 +69,7 @@ def regional_source(source, continuation):
         return source
     role = source.get("source_role")
     if role is None and source.get("basis") == "event-envelope" and source.get("source_sha256"):
-        ledger = files("src.empirical_isopach").joinpath("assets/wrapped-source-areas.json")
+        ledger = files(PACKAGE).joinpath("assets/wrapped-source-areas.json")
         role = next((r.get("source_role") for r in json.loads(ledger.read_text())
                      if r.get("source_sha256") == source["source_sha256"]), None)
     if role == "outlet-locations":

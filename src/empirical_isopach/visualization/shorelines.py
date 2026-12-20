@@ -10,7 +10,7 @@ from zipfile import ZipFile
 import numpy as np
 import shapely
 
-from src.Laea import make_laea_transform
+from ..core.projection import make_laea_transform
 
 ASSETS = Path(__file__).parents[1]/"assets/shorelines"
 TIERS = {"f":"full","h":"high","i":"intermediate"}

@@ -7,7 +7,7 @@ import numpy as np
 from shapely.geometry import shape, Polygon
 from shapely import transform
 
-from src.Laea import make_laea_transform
+from ..core.projection import make_laea_transform
 from ..models.wrapped_angular.fitting import evidence_fingerprint, source_mask
 from ..models.wrapped_angular.source import coordinates
 
