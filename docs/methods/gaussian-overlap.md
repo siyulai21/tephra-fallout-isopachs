@@ -2,6 +2,8 @@
 
 **Keep this model experimental.** Widening the area over which sites share information removes most sharp indentations. It also erases part of a measured lobe at Mount St. Helens. The model fails both [adoption criteria](../ADDING_METHOD.md#visual-and-geological-review-of-isopachs). Keep the released wrapped reconstructions, volumes and warnings.
 
+The [regional correction](regional-overlap.md) recovers that lobe with nearby measurements but sharpens indentations elsewhere. The experiment is opt-in. The calculations below still use the original single window.
+
 ![At Aira the near-vent hook recedes. At Vesuvius the longest radius turns east. At Mount St. Helens a smooth outline excludes the distal transects.](gaussian-overlap.png)
 
 These are median fields in vent-centred equal-area coordinates. Only the [Aira](../../eruptions/aira-osumi/README.md) view crops the contours. At [Vesuvius](../../eruptions/vesuvius-1631/README.md) the tip is the farthest point on the 4 cm contour. At [Mount St. Helens](../../eruptions/mount-st-helens-1980/README.md) the numbers count missed beds among 104 measurements or stated minima of at least 1 cm. A minimum below the level leaves that site's membership uncertain.

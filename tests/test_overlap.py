@@ -35,10 +35,62 @@ def test_overlaps_are_inner_products_of_normalized_gaussian_windows():
     np.testing.assert_allclose(a.covariance(b), b.covariance(a).T)
 
 
+@pytest.mark.parametrize("transverse", [0., overlap.TRANSVERSE, overlap.RADIAL])
+def test_regional_overlap_matches_full_matrix_integration(transverse):
+    earth = EarthDomain.wgs84(67.)
+    radii = np.array([0., 21., 152., 298., 300., 300., 1600., earth.rho_max])
+    angles = np.deg2rad([90., 11., 350., 0., 2., 32., 35., 115.])
+    xy = _positions(radii, angles, earth)
+    geometry = overlap.OverlapGeometry(3., np.zeros(2), transverse)
+    a = geometry(xy, earth, 4., .4).regional
+    b = replace(geometry, transverse=.12)(xy[2:], earth, 4., .4).regional
+
+    def shape(chord, rate):
+        # Build the full ellipsoid in an orthonormal basis aligned with the ray.
+        axes = np.linalg.qr(chord[:, None], mode="complete")[0]
+        widths2 = 32.**2 + (.2*5.)**2 + (np.linalg.norm(chord)*np.array([.2, rate, rate]))**2
+        return (axes * widths2) @ axes.T
+
+    np.testing.assert_allclose(np.linalg.norm(a.chord, axis=1), radii)
+    gate = radii**2/(radii**2 + 5.**2 + 128.**2)
+    expected = np.empty((len(xy), len(xy)-2))
+    for i, j in np.ndindex(expected.shape):
+        x, y = a.chord[i], b.chord[j]
+        first, second = shape(x, transverse), shape(y, .12)
+        mid = (first + second)/2
+        weight = (np.linalg.det(first)*np.linalg.det(second))**.25 / np.sqrt(np.linalg.det(mid))
+        exponent = -.25*(x-y) @ np.linalg.solve(mid, x-y)
+        expected[i, j] = gate[i]*gate[j+2]*weight*np.exp(exponent)
+    np.testing.assert_allclose(a.covariance(b), expected, atol=1.e-11, rtol=1.e-11)
+    np.testing.assert_allclose(b.covariance(a), expected.T, atol=1.e-11, rtol=1.e-11)
+    gram = a.covariance(a)
+    np.testing.assert_allclose(np.diag(gram), gate**2, atol=1.e-11)
+    assert np.linalg.eigvalsh(gram).min() > -1.e-10
+
+
+def test_secondary_covariance_distinguishes_radial_and_transverse_separation():
+    earth = EarthDomain.wgs84(-12.)
+    xy = np.array([[0., 600.], [0., 720.], [120., 600.], [0., 0.]])
+    xy *= [earth.axis_scale, 1/earth.axis_scale]
+    geometry = overlap.OverlapGeometry(0., np.zeros(2), overlap.TRANSVERSE)
+    z = geometry(xy, earth, 2., .7)
+    original = replace(geometry, transverse=None)(xy, earth, 2., .7)
+    extra = z.covariance(z) - original.covariance(original)
+    np.testing.assert_array_equal(z.mean, original.mean)
+    np.testing.assert_array_equal(extra[-1], 0.)
+    np.testing.assert_allclose(np.diag(extra), z.variance()-original.variance())
+    assert extra[0, 1] > extra[0, 2] > 0.
+    for invalid in [-.01, .21, np.nan]:
+        with pytest.raises(ValueError, match="Transverse"):
+            overlap.fit(Observations(xy, np.ones(4), np.zeros(4, bool), np.zeros(4), np.arange(4)),
+                        -12., transverse=invalid)
+
+
+@pytest.mark.parametrize("transverse", [None, overlap.TRANSVERSE])
 @pytest.mark.parametrize("width", overlap.WIDTHS)
-def test_chord_poles_and_covariance(width):
+def test_chord_poles_and_covariance(width, transverse):
     earth = EarthDomain.wgs84(78.)
-    geometry = overlap.OverlapGeometry(4., np.array([.3, -.5]))
+    geometry = overlap.OverlapGeometry(4., np.array([.3, -.5]), transverse)
     r, az = np.meshgrid([0., .01, 4., 45., 1600., earth.rho_max], np.arange(12)*np.pi/6)
     x = _positions(r.ravel(), az.ravel(), earth)
     z = geometry(x, earth, 2., width)
@@ -108,7 +160,8 @@ def test_isolated_flank_bed_can_reverse_the_prior():
     assert thick.distribution(west).quantiles([.5]).item() > np.log(4.)
 
 
-def test_rotation_with_tied_points_limits_and_ranges():
+@pytest.mark.parametrize("transverse", [None, overlap.TRANSVERSE])
+def test_rotation_with_tied_points_limits_and_ranges(transverse):
     earth = EarthDomain.wgs84(63.)
     r = np.array([4., 4., 9., 14., 40.])
     theta = np.deg2rad([355., 355., 2., 20., 76.])
@@ -117,16 +170,18 @@ def test_rotation_with_tied_points_limits_and_ranges():
                         lower_censored=[0, 0, 0, 0, 1], reported_minimum=[0, 1, 0, 0, 0],
                         interval_log_upper=[np.nan]*4 + [np.log(2.)])
     model = registry()[overlap.FAMILY]
-    fit = model.fit(data, 63.)
+    options = {} if transverse is None else {"transverse": transverse}
+    fit = model.fit(data, 63., **options)
+    assert fit.feature_map.transverse == transverse
     assert model.check(fit)
     other = replace(data, xy=_positions(r, theta+1.4, earth), reported_minimum=None)
-    turned = model.fit(other.subset([4, 1, 3, 0, 2]), 63.)
+    turned = model.fit(other.subset([4, 1, 3, 0, 2]), 63., **options)
     levels = [.1, .5, .9]
     post = fit.distribution(data.xy, True, data.log_sd)
     q = turned.distribution(other.xy, True, other.log_sd).quantiles(levels)
     np.testing.assert_allclose(post.quantiles(levels), q, atol=1.e-9, rtol=0.)
     assert np.isfinite(post.score(data.reported_bounds())).all()
     with pytest.raises(ValueError, match="minimum"):
-        model.fit(data.reported_bounds(), 63.)
+        model.fit(data.reported_bounds(), 63., **options)
     with pytest.raises(ValueError, match="training"):
-        model.fit(data.subset([]), 63.)
+        model.fit(data.subset([]), 63., **options)

@@ -10,6 +10,8 @@ These two experimental Gaussian processes now [match the moments of limits and i
 
 [Gaussian overlap](../../../docs/methods/gaussian-overlap.md) shares information over widening distances. Compare its gap prior with the neutral control. It reduces sharp indentations but misses the distal Mount St. Helens thickening and undercovers held-out beds. Use `--model gaussian-overlap` for experimental benchmarks and map reviews only.
 
+For the [regional correction](../../../docs/methods/regional-overlap.md), call `overlap.fit(data, latitude, transverse=.08)` in Python. Use `.20` for the isotropic control. The correction improves distal interval coverage but worsens median bias and introduces sharp bends. The command-line default is unchanged.
+
 ## First passage to the ground
 
 Start particles at effective height $h$ above an absorbing plane. Assume constant horizontal wind $u$, downward velocity $w>0$ and diffusivity $D>0$. The first contact time has density
