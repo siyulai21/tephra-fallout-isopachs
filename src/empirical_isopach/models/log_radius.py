@@ -74,67 +74,97 @@ class _Posterior:
         return target.mean + self.alpha @ cross, np.maximum(variance, 0.)
 
 
-def _condition(data, mean, kernel, scatter):
-    """GPML algorithm 3.1 with backtracking, exact for point-only data.
+def _factor(kernel, root):
+    """Cholesky of I + sqrt(precision) K sqrt(precision), even for tied sites."""
+    matrix = root[:, None] * kernel * root
+    matrix.flat[::len(root)+1] += 1.
+    return cholesky(matrix, lower=True)
 
-    Work with f = mean + K alpha and factor I + sqrt(W) K sqrt(W).
-    This also supports repeated sites and events with zero curvature.
+
+def _event_sites(events, mean, covariance, sd):
+    """Parallel expectation propagation on departures from the point-conditioned mean.
+
+    Each site has factor exp(eta*x - tau*x²/2) up to a constant. Remove its
+    own contribution to get the cavity, then match the moments of that normal
+    times the event likelihood. No division by a site's precision is needed.
+    """
+    tau = np.zeros_like(mean)
+    eta = np.zeros_like(mean)
+    for iteration in range(500):
+        root = np.sqrt(tau)
+        factor = _factor(covariance, root)
+        z = solve_triangular(factor, root[:, None]*covariance, lower=True, check_finite=False)
+        marginal = covariance.diagonal() - np.einsum("ij,ij->j", z, z)
+        remaining = 1 - tau*marginal
+        if np.any(marginal < -1.e-9) or np.any(remaining <= 0):
+            raise ArithmeticError("Invalid cavity variance in log-radius GP")
+        variance = np.maximum(marginal, 0.) / remaining
+        shift = covariance @ eta - z.T @ (z @ eta)
+        alpha = eta - tau*shift
+        cavity = shift - variance*alpha
+
+        # Log probability derivatives w.r.t. the cavity mean give a tilted
+        # mean of cavity - variance*g and variance of variance*(1-variance*w).
+        loss, g, w = censored_terms(mean + cavity, events.log_value, np.hypot(sd, np.sqrt(variance)),
+                                    events.lower_censored, events.interval_log_upper)
+        denom = 1 - variance*w
+        if not np.all(denom > 0):
+            raise ArithmeticError("Invalid tilted variance in log-radius GP")
+        target_tau = w / denom
+        target_eta = (cavity*w - g) / denom
+        if len(mean) == 1:
+            return target_tau, target_eta, -loss[0]
+        # Test the undamped residuals, including sites that become uninformative.
+        if (np.all(np.abs(tau-target_tau) <= 1.e-8*(1 + np.abs(tau))) and
+                np.all(np.abs(eta-target_eta) <= 1.e-8*(1 + np.abs(eta)))):
+            # Gaussian normalizer plus the log ratio of each true event mass
+            # to the integral of its approximate site against its cavity.
+            log_z = .5*(np.log1p(variance*tau) - cavity*alpha).sum()
+            return tau, eta, log_z - np.log(factor.diagonal()).sum() - loss.sum()
+        # Near-duplicate limits can oscillate in parallel. Reduce the step
+        # for these slow cases without weakening the convergence test.
+        damping = 1. if iteration == 0 else (.6 if iteration < 60 else .25)
+        tau += damping*(target_tau - tau)
+        eta += damping*(target_eta - eta)
+    raise ArithmeticError("Log-radius GP event moments did not converge")
+
+
+def _condition(data, mean, kernel, scatter):
+    """Condition on points, then match moments for limits and intervals.
+
+    One event gives exact evidence and first two latent moments. Multiple
+    dependent events require an approximation. Predictions remain Gaussian
+    within each hyperparameter combination.
     """
     sd = np.hypot(scatter, data.log_sd)
-    precision = sd**-2
-    normalizer = np.log(sd) + .5*np.log(2*np.pi)
     event = data.censored
-    events = data.subset(event) if event.any() else None
-
-    def evaluate(alpha):
-        offset = kernel @ alpha
-        f = mean + offset
-        gradient = (f - data.log_value)*precision
-        loss = .5*(f - data.log_value)*gradient + normalizer
-        curvature = precision.copy()
-        if events is not None:
-            loss[event], gradient[event], curvature[event] = censored_terms(
-                f[event], events.log_value, sd[event], events.lower_censored, events.interval_log_upper)
-        return .5*(alpha @ offset) + loss.sum(), gradient, curvature, offset
-
-    alpha = np.zeros_like(mean)
-    state = evaluate(alpha)
-    for _ in range(50):
-        value, gradient, w, offset = state
-        root = np.sqrt(w)
-        matrix = root[:, None]*kernel*root
-        matrix.flat[::len(mean)+1] += 1.
-        factor = cholesky(matrix, lower=True)
-        b = w*offset - gradient
-        proposal = b - root*cho_solve((factor, True), root*(kernel @ b))
-        if events is None:
-            alpha = proposal
-            value = evaluate(alpha)[0]
-            break
-        step = proposal - alpha
-        if np.max(np.abs(kernel @ step)) < 1.e-8:
-            break
-        for _ in range(24):
-            trial = evaluate(alpha + step)
-            if trial[0] <= value + 1.e-13 * (1 + abs(value)):
-                alpha = alpha + step
-                state = trial
-                break
-            step *= .5
-        else:
-            # A nearly stationary step can lose its entire decrease when
-            # recomputing the quadratic form. For convex loss, a negative
-            # derivative at the midpoint certifies descent up to that point.
-            # Retain the original convergence test on the next full step.
-            middle = alpha + .5*(proposal - alpha)
-            trial = evaluate(middle)
-            derivative = (middle + trial[1]) @ (kernel @ (middle - alpha))
-            if not (derivative < 0 and trial[0] <= value + 1.e-10*(1 + abs(value))):
-                raise ArithmeticError("No descent in log-radius GP mode search")
-            alpha, state = middle, trial
-    else:
-        raise ArithmeticError("Log-radius GP mode did not converge")
-    evidence = -value - np.log(factor.diagonal()).sum()
+    point = ~event
+    precision = sd**-2
+    natural = precision*(data.log_value - mean)
+    # Eliminate point observations once. Iterate only over the smaller event
+    # block, preserving dependence between the limits.
+    points = kernel[np.ix_(point, point)] if event.any() else kernel
+    root = np.sqrt(precision[point])
+    factor = _factor(points, root)
+    b = natural[point]
+    alpha = b - root*cho_solve((factor, True), root*(points @ b))
+    offset = points @ alpha
+    residual = (mean[point] + offset) - data.log_value[point]
+    loss = .5*residual*(residual*precision[point]) + (np.log(sd[point]) + .5*np.log(2*np.pi))
+    evidence = -(.5*(alpha @ offset) + loss.sum()) - np.log(factor.diagonal()).sum()
+    if event.any():
+        cross = kernel[np.ix_(point, event)]
+        shift = cross.T @ alpha
+        z = solve_triangular(factor, root[:, None]*cross, lower=True)
+        cov = kernel[np.ix_(event, event)] - z.T @ z
+        tau, eta, log_z = _event_sites(data.subset(event), mean[event] + shift, cov, sd[event])
+        evidence += log_z
+        # Return the joint update in original order, relative to the prior.
+        precision[event] = tau
+        natural[event] = eta + tau*shift
+        root = np.sqrt(precision)
+        factor = _factor(kernel, root)
+        alpha = natural - root*cho_solve((factor, True), root*(kernel @ natural))
     if not np.isfinite(evidence):
         raise ArithmeticError("Nonfinite log-radius GP evidence")
     return _Posterior(scatter, alpha, root, factor, evidence)

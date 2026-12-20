@@ -19,7 +19,7 @@ from src.empirical_isopach.models import Model, registry, settling
 from src.empirical_isopach.models.benchmark import METRICS, check_reference, evaluate, scores, summary
 from src.empirical_isopach.models.review import Median, support
 from src.empirical_isopach.models.wrapped_angular import fitting
-from src.empirical_isopach.visualization.deposit_field import sample_field
+from src.empirical_isopach.visualization.deposit_field import PolarField, sample_field
 
 
 def mixed():
@@ -105,7 +105,35 @@ def test_recover_direction_and_flag_missing_contour():
     assert detail["contours"][0]["views"] == ["full"]
     assert detail["contours"][1]["views"] == []
     assert detail["contours"][1]["longest_radius_km"] is None
+    assert detail["contours"][1]["largest_loop_turns"] is None
     assert detail["grid_peak"]["radius_km"] > 0.
+
+
+def test_turns_separate_a_north_facing_indentation_from_a_convex_tip():
+    radii = np.linspace(0., 5., 101)
+    angles = np.arange(360)*np.pi/180
+
+    def turns(reach, scale=1.):
+        field = PolarField(radii*scale, 1 - radii[:, None]/reach, 1.2)
+        rows = support(field, mixed().subset(slice(1)), {}, [1.])["contours"]
+        return rows[0]["largest_loop_turns"]
+
+    circle = turns(np.full_like(angles, 2.05))
+    for row in circle:
+        assert row["max_inward_deg"] == 0.
+        assert row["inward_at"] is None
+        assert row["max_outward_deg"] == pytest.approx(360*row["arc_fraction"], abs=.05)
+
+    # A dimple straddling the angular seam. Rotating and rescaling preserves
+    # the turn, but moves the maximum from north to east.
+    notch = 2. - 1.75*np.cos(angles)
+    for north, east in zip(turns(notch), turns(np.roll(notch, 90), 2.), strict=True):
+        assert north["max_inward_deg"] > 45
+        assert north["inward_at"]["north_km"] == pytest.approx(.25, abs=.01)
+        assert north["inward_at"]["nearest_row"] == 2
+        assert east["inward_at"]["east_km"] == pytest.approx(.50, abs=.01)
+        assert east["max_inward_deg"] == pytest.approx(north["max_inward_deg"], abs=.5)
+        assert east["arc_km"] == pytest.approx(2*north["arc_km"])
 
 
 class Standard:

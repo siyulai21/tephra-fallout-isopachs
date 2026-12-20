@@ -4,9 +4,12 @@ from collections import Counter
 import json
 from pathlib import Path
 
+import contourpy
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 import numpy as np
+from shapely import Polygon, get_parts
+from shapely.ops import linemerge
 
 from ..core.audit import audited_data
 from ..core.archive import load_inventory, positions
@@ -43,6 +46,50 @@ def pair(record, model, reference):
     return data, meta, fields, receipt
 
 
+def _loop_turns(generator, level, sites, row_ids):
+    """Locate sharp indentations on the largest closed outline, independently of the fit."""
+    pieces = []
+    for path in generator.lines(np.log10(level)):
+        angle, radius = path.T
+        # Join pieces crossing north. Use the physical equal-area chart,
+        # without the axial stretch used for geographic display.
+        angle = np.where(np.abs(angle - 2*np.pi) < 1.e-12, 0., angle)
+        radius = np.where(angle == 0, np.round(radius, 9), radius)
+        pieces.append(np.column_stack((radius*np.sin(angle), radius*np.cos(angle))))
+    if not pieces:
+        return None
+    loops = get_parts(linemerge(pieces))
+    if not len(loops) or not all(line.is_ring for line in loops):
+        return None
+    outline = max((Polygon(line.coords) for line in loops), key=lambda p: p.area).exterior
+    xy = np.asarray(outline.coords)
+    if not outline.is_ccw:
+        xy = xy[::-1]
+    # Sample by distance around the loop so a crowded set of polar nodes
+    # cannot by itself create a sharper turn. Anchor the samples at maximum
+    # reach, independent of where the angular seam splits a lobe.
+    z = xy[:-1, 0] + 1j*xy[:-1, 1]
+    z = np.roll(z, -np.abs(z).argmax())
+    z = np.r_[z, z[0]]
+    arc = np.r_[0., np.cumsum(np.abs(np.diff(z)))]
+    p = np.interp(np.arange(500)*arc[-1]/500, arc, z)
+    result = []
+    for step in (10, 25):
+        before, after = p - np.roll(p, step), np.roll(p, -step) - p
+        turns = np.angle(after * before.conj(), deg=True)
+        i = turns.argmin()
+        inward = float(max(0., -turns[i]))
+        location = None
+        if inward:
+            centre = np.array([p[i].real, p[i].imag])
+            distance = np.linalg.norm(sites - centre, axis=1)
+            location = dict(east_km=float(centre[0]), north_km=float(centre[1]),
+                            nearest_row=int(row_ids[distance.argmin()]), nearest_km=float(distance.min()))
+        result.append(dict(arc_fraction=step/500, arc_km=float(step*arc[-1]/500),
+                           max_inward_deg=inward, max_outward_deg=float(turns.max()), inward_at=location))
+    return result
+
+
 def support(field, data, views, levels):
     """Check even levels absent on a plate. Distances are in the equal-area chart."""
     sites = data.xy * [1. / field.axis, field.axis]
@@ -53,8 +100,12 @@ def support(field, data, views, levels):
     peak = dict(cm=float(10.**field.log10_cm[i, j]), radius_km=float(r),
                 bearing_deg=float(np.degrees(angle)) if r else None,
                 nearest_row=int(data.row_ids[distance.argmin()]), nearest_km=float(distance.min()))
-    return dict(grid_peak=peak, largest_gap=largest_gap(field, sites),
-                contours=contour_evidence(field, data, views, levels=levels))
+    rows = contour_evidence(field, data, views, levels=levels)
+    lines = contourpy.contour_generator(x=np.r_[field.angles, 2*np.pi], y=field.radii,
+                                        z=np.column_stack((field.log10_cm, field.log10_cm[:, 0])))
+    for row in rows:
+        row["largest_loop_turns"] = _loop_turns(lines, row["level_cm"], sites, data.row_ids)
+    return dict(grid_peak=peak, largest_gap=largest_gap(field, sites), contours=rows)
 
 
 def flank_contrasts(data, axis, *, half_angle=45., radius_ratio=1.5, sparse_fraction=.1):

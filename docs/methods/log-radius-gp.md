@@ -1,5 +1,7 @@
 # A Gaussian process for changing fallout directions
 
+**Historical experiment.** To reproduce the Laplace results below, use [838658cf](https://github.com/siyulai21/tephra-fallout-isopachs/tree/838658cf1dbd0deab3b6a69d5b5d7d894b54c610). The current predictor uses [moment matching for limits and intervals](censored-gp.md).
+
 **Keep this model experimental.** The measured log score improves on average in each of three spatial tests. A second lobe emerges near the documented maximum east of Mount St. Helens. But the same flexibility puts an unsupported maximum southwest of Vesuvius and creates an offshore patch at Tajogaite. The model fails geological review. Keep the released reconstructions and their existing warnings.
 
 [Implementation](../../src/empirical_isopach/models/log_radius.py) · [Conditioning tests](../../tests/test_log_radius.py) · [Candidate folds](../../comparisons/log-radius-gp.csv) · [Frozen wrapped scores](../../comparisons/angular-reach.csv)
