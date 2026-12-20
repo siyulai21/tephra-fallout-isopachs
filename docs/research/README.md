@@ -15,7 +15,7 @@ Prioritize evidence at risk, threatened conclusions and consequential reviews al
 | [New surveys](work/discovery.md) | Find primary section registers beyond the current regions. Resolve Cotopaxi positions and station aliases. |
 | [Andes](work/andes.md) | Seek a key to western Chaitén sites and evidence of cover at Calbuco CAL006. |
 | [Salak](work/salak.md) | Reopen the table search on a new listing, mirror, field citation or change in access. Check source choice and units. |
-| [Tambora](work/tambora.md) | Verify Bima and Moressa accounts. Recover original trench control and the land station register. |
+| [Tambora](work/tambora.md) | [68-site edition](../../data/audits/tambora-1815/sequence/README.md). Seek keyed station logs, independent core ages and a secure Moressa location. |
 | [Atlantic islands](work/atlantic.md) | Reconcile station maps, distances and layers before inferring offshore fallout. |
 | [Reclus](work/reclus.md) | Match Benítez drill holes to dated horizons before combining the conflicting graph and map. |
 | [Phase evidence](work/phase-evidence.md) | Seek dated Pinatubo sections, Mount Bachelor contacts and independently measured whole beds. |

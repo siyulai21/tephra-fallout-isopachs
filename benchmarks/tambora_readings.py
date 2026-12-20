@@ -245,10 +245,26 @@ def sequence():
              f"Snellius station {key}, log p. {r['log_page']}, sediment pp. {r['pages']}",
              f"{r['evidence']} {r['reported_ash_cm']} cm. {r['qualification']}" if r["reported_ash_cm"]
              else r["qualification"], "attribution_uncertain")
-    for (key, ll), cm in zip(LAND.items(), (20.5, 11, 15, 13)):
-        omit(key, key, ll, KCS, f"{cm} cm. Unresolved overlap with mapped sections. See land audit.",
+    for key, cm in (("TB141/142", 20.5), ("TB-080", 11), ("TB-093", 15), ("TB-108", 13)):
+        omit(key, key, LAND[key][:2], KCS, f"{cm} cm. Unresolved overlap with mapped sections. See land audit.",
              "unresolved_horizon")
     return ledger, archive, errors + checks
+
+
+def phase_register(ledger, archive):
+    """Retain original units in wide form. The principal column is a separate lower bound."""
+    sites = {r["id"]: r for r in ledger + archive}
+    labels = {(r["station"], r["unit"]): r for r in rows(SOURCE / "phase-labels.csv")}
+    result = []
+    for key, (terms, amount) in phase_sums().items():
+        r = sites[key]
+        cells = [labels.get((key, k), {}) for k in ("F1", "F2", "F3", "F4")]
+        result.append(dict(id=key, longitude=r["longitude"], latitude=r["latitude"],
+                           **{k: c.get("raw", "") for k, c in zip(("F1_mm", "F2_cm", "F3_mm", "F4_cm"), cells)},
+                           map_min_cm=amount if terms else "", adopted_min_cm=r.get("cm", ""),
+                           competing_dots=" ".join(c["unit"] for c in cells if c.get("alternatives")),
+                           changed_tie=" ".join(c["unit"] for c in cells if c.get("first_pick", key) != key)))
+    return result
 
 
 def rebuild(write=False):
@@ -270,6 +286,7 @@ def rebuild(write=False):
         raise ValueError("Check new, lost or duplicated stations")
     save(SEQUENCE / "localities.csv", encode(ledger))
     save(SEQUENCE / "residuals.csv", encode(errors))
+    save(SEQUENCE / "phase-register.csv", encode(phase_register(ledger, archive)))
     save(SEQUENCE / "archive-sites.json", dump(dict(schema="tephra-archive-evidence-v1", sites=archive, scenarios=[])))
     out = []
     for r in ledger:
@@ -292,10 +309,98 @@ def rebuild(write=False):
     print("Tambora sequence", Counter(r["kind"] for r in ledger), len(archive), "archive positions")
 
 
+def private_plates(pdf, stars, columns, dest):
+    """Link local, licensed originals to mark-level inspection cards outside the checkout."""
+    from html import escape
+    from pathlib import Path
+    import shutil
+    import subprocess
+    import numpy as np
+    from .tambora_archive import ROOT
+
+    dest = Path(dest).resolve()
+    if dest.is_relative_to(ROOT.resolve()):
+        raise ValueError("Keep third-party plates outside the repository")
+    for path, expected in (
+        (pdf, "ae0d35e2319292383bb26b27c5d50d84854116d834525217261648c907f8d18f"),
+        (stars, "0c18c900e1e2d65daaebdec3681d05904c8388dbca91f85e630ad476bced1b49"),
+        (columns, "dae4e4ac29574d6230cd6dcb425ea870f601408858a714b6ae204b6f8fc4fcab"),
+    ):
+        if digest(Path(path)) != expected:
+            raise ValueError(f"Different plate edition: {Path(path).name}")
+    dest.mkdir(mode=0o700)
+    symbols = rows(SOURCE / "phase-symbols.csv")
+    labels = {(r["station"], r["unit"]): r for r in rows(SOURCE / "phase-labels.csv")}
+    ledger = {r["id"]: r for r in rows(SEQUENCE / "localities.csv")}
+    html = ['<!doctype html><meta charset="utf-8"><title>Tambora field evidence</title>',
+            '<style>body{font:17px system-ui;color:#123}article{display:inline-block;width:365px;'
+            'padding:1em;vertical-align:top}a{color:#075583}svg{display:block}section{overflow:auto;'
+            'max-height:75vh}div{image-rendering:pixelated}article:target{background:#ffecc8}</style>',
+            '<h1>Tambora · source inspection</h1>Private use only. Select a ring to check the original '
+            'pixels. Grey marks without a label supply no number. Dotted rings indicate projected positions.']
+
+    def panel(name, title, width, height, points, radius):
+        html.append(f'<h2 id="{name}">{title}</h2><a href="{name}.png">Unmarked original</a>'
+                    f'<section><svg width="{width}" height="{height}"><image href="{name}.png" '
+                    f'width="{width}" height="{height}"/>')
+        cards = []
+        for key, x, y, literal, projected in points:
+            marker = f"{key}-{name}"
+            colour = "#a70741" if literal else "#526779"
+            dash = ' stroke-dasharray="3 2"' if projected else ""
+            tag = key.removeprefix("SC")
+            html.append(f'<a href="#{marker}"><circle cx="{x}" cy="{y}" r="{radius}" fill="transparent" '
+                        f'stroke="{colour}" stroke-width="2"{dash}/><text x="{x + radius}" y="{y - radius}" '
+                        f'fill="{colour}" font-family="sans-serif" font-size="13" stroke="white" '
+                        f'stroke-width="3" paint-order="stroke">{tag}</text></a>')
+            r = ledger.get(key)
+            note = f'{r["cm"]} cm minimum. {r["decision"]}' if r else "Archive only."
+            cards.append(f'<article id="{marker}"><b>{marker}</b> · ({x:.1f}, {y:.1f})'
+                         f'<div style="width:360px;height:264px;background:url({name}.png) '
+                         f'{180-3*x}px {132-3*y}px / {3*width}px {3*height}px no-repeat"></div>'
+                         f'{escape(literal or "No assigned depth")}. {escape(note)} '
+                         f'<a href="#{name}">Panel</a></article>')
+        html.extend(["</svg></section>", *cards])
+
+    for unit, fig, page in (("F1", 3, 4), ("F2", 6, 7), ("F3", 8, 8), ("F4", 9, 10)):
+        subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", "300", "-gray", "-png",
+                        "-singlefile", str(Path(pdf).resolve()), str(dest / unit)], check=True)
+        ties = [s for s in symbols if s[unit + "_x"] and not (unit == "F1" and s["station"] == "SC24")]
+        origin = np.array([[float(s["F3_x"]), float(s["F3_y"]), 1] for s in ties])
+        target = np.array([[float(s[unit + "_x"]), float(s[unit + "_y"])] for s in ties])
+        affine = np.linalg.lstsq(origin, target, rcond=None)[0]
+        points = []
+        for s in symbols:
+            k = s["station"]
+            label = labels.get((k, unit))
+            projected = False
+            if s[unit + "_x"]:
+                x, y = float(s[unit + "_x"]), float(s[unit + "_y"])
+            elif label:
+                x, y = float(label["second_x"]), float(label["second_y"])
+            else:
+                projected = True
+                x, y = np.array([float(s["F3_x"]), float(s["F3_y"]), 1]) @ affine
+            literal = f'{label["raw"]} {label["scale"]}' if label else ""
+            points.append((k, x, y, literal, projected))
+        panel(unit, f"Sigurdsson &amp; Carey (1989) · Fig. {fig} · station symbols", 2475, 3271, points, 8)
+    shutil.copyfile(stars, dest / "map.png")
+    shutil.copyfile(columns, dest / "logs.png")
+    picks = [("1A", 220, 199), ("1B", 250, 250), ("3", 133, 387), ("2A", 487, 128), ("2B", 497, 126),
+             ("4", 404, 609), ("5", 607, 622), ("6", 229, 506), ("0", 500, 629)]
+    panel("map", "Suhendro et al. (2021) · Fig. 1B", 1200, 1198,
+          [(f"SU-{k}", x, y, "Fall section" if f"SU-{k}" in ledger else "", False) for k, x, y in picks], 20)
+    panel("logs", "Suhendro et al. (2021) · Fig. 3 · lower package", 1200, 841,
+          [(f"SU-{k}", x, y, ledger[f"SU-{k}"]["cm"] + " cm", False)
+           for k, x, y in (("1A", 20, 775), ("1B", 235, 784), ("3", 473, 798))], 18)
+    (dest / "index.html").write_text("\n".join(html), encoding="utf-8")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true")
     p.add_argument("--sequence", action="store_true")
+    p.add_argument("--plates", nargs=4, metavar=("PDF", "FIG1", "FIG3", "PRIVATE_DIR"))
     args = p.parse_args()
     content = encode(checks())
     dest = AUDIT / "conversions.csv"
@@ -303,8 +408,10 @@ def main():
         dest.write_bytes(content)
     if dest.read_bytes() != content:
         raise ValueError("Stale historical conversions")
-    if args.sequence:
+    if args.sequence or args.plates:
         rebuild(args.write)
+    if args.plates:
+        private_plates(*args.plates)
     print("37 locality decisions, 42 accounts and 8 conditional leads checked", sha256(content).hexdigest())
 
 

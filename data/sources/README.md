@@ -34,7 +34,7 @@ These are the original publications, station tables, workbooks and figures used 
 | Soufrière St Vincent 2021 | [Sequence totals, early units and distal loading](soufriere-st-vincent-2021/README.md) |
 | Spurr, Crater Peak | USGS tables and deposit maps, geodetic checks and dated accounts from Alaska. [June, August and September 1992](spurr-1992/README.md) |
 | Tajogaite 2021 | Ground survey, inspected field sections, early unit sums, ecological plots, shoreline and terrain. [Sources](tajogaite-2021/README.md) |
-| Tambora 1815 | [Historical accounts, Snellius cruise log, core recovery and compilation](tambora-1815/README.md) |
+| Tambora 1815 | [Four phase maps, historical accounts, cruise logs, core recovery and compilation](tambora-1815/README.md) |
 | Taupō | Smith’s original log register and cross-check against the mapped Rn-C bed. [Source collection](taupo-232/README.md) |
 | Veiðivötn 1477 | [Four site sources](veidivotn-1477/README.md) for the 1477 basaltic fall, including a whole-section table and independent profiles. |
 | Vesuvius, Pollena | Di Vito et al. locality compilation with separate columns for primary ash, main fallout and lahars. [Source collection](vesuvius-pollena-472/README.md) |

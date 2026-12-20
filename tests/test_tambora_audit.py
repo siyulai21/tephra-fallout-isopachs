@@ -235,3 +235,32 @@ def test_sequence_stations_units_and_qualifiers():
     assert "Ternate" in {r["name"] for r in other} and "SN-174" not in sites
     assert len([r for r in residuals if r["use"] == "check"]) == 15
     assert max(float(r["metres"]) for r in residuals if r["use"] == "check") < 900
+
+
+def test_tambora_challenge_edits_recover_the_recorded_numeric_inputs():
+    from hashlib import sha256
+    from benchmarks import tambora_readings as tb
+
+    edits = tb.rows(tb.SEQUENCE / "edits.csv")
+    results = tb.rows(tb.SEQUENCE / "sensitivity.csv")
+    columns = list(edits[0])[2:]
+    fitting = tb.rows(archive.ROOT / "data/inputs/tambora-1815-fitting.csv")
+    baseline = {r["EvidenceID"]: {c: r[c] for c in columns} for r in fitting}
+    assert {r["trial"] for r in results} == {"base", *(r["trial"] for r in edits)}
+    assert len(results) == 33
+    for result in results:
+        sample = baseline.copy()
+        for r in edits:
+            if r["trial"] != result["trial"]:
+                continue
+            key = r["EvidenceID"]
+            assert (key in sample) == (r["action"] in {"omit", "replace"})
+            if r["action"] == "omit":
+                del sample[key]
+            else:
+                assert r["action"] in {"add", "replace"}
+                sample[key] = {c: r[c] for c in columns}
+        assert len(sample) == int(result["sites"])
+        assert sha256(tb.encode(list(sample.values()))).hexdigest() == result["numeric_rows_sha256"]
+        ratio = float(result["median_km3"]) / float(results[0]["median_km3"])
+        assert float(result["change_pct"]) == pytest.approx(100 * (ratio - 1), abs=.0051)

@@ -1,5 +1,9 @@
 # Which 1815 Tambora depths represent fallout at identifiable sites?
 
+The [20 December field edition](../../../data/audits/tambora-1815/sequence/README.md) supersedes the principal data and fit described below. Adopt the 122 labels, other sections, six conditional marine readings and eight historical sites with explicit roles. Publish the cumulative reconstruction provisionally. Decline the power-law volume and separate votes for uncertain overlapping sections. Defer a phase-resolved reconstruction pending a benchmark with missing phases and held-out measured totals. Bima is verified in the 20 May gazette. Moressa stays unplaced. Independent dates for the offshore beds and the original station register could change the result. [Download the posterior and atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-tambora-1815).
+
+## Prior work
+
 Reviewed 2026-12-14 UTC at `0410624460a645d9ec723548c8d86e5e3dfd5b5b`.
 
 > The Gully supports 39 cm of April components. Keep the two walls separate. Seek original survey control, the station register or a primary historical depth account.
