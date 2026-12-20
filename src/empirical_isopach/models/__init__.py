@@ -34,14 +34,16 @@ def wrapped_checks(fit):
 
 
 def registry(*additional: Model) -> dict[str, Model]:
-    """Return a fresh registry. Callers can supply families without changing either fitter."""
+    """Return a fresh registry. Callers can supply families without changing existing fitters."""
     from . import settling
+    from .wrapped_angular import flank
     from .wrapped_angular.fitting import condition
     from .wrapped_angular.packet import FAMILY
 
     families = (
         Model(FAMILY, "All-site wrapped angular covariance with all-bearing continuation", condition, wrapped_checks),
         Model(settling.FAMILY, "Experimental first-passage advection, diffusion and settling", settling.fit, settling.check),
+        Model(flank.FAMILY, "Experimental wrapped thinning across sparsely observed flanks", flank.fit, wrapped_checks),
         *additional,
     )
     result = {model.name: model for model in families}

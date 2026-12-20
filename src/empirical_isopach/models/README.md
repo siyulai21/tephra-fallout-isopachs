@@ -1,6 +1,6 @@
 # Fallout models
 
-[Wrapped angular covariance](wrapped_angular/README.md) is the released reconstruction. The experimental competitor is a first-passage model of advection, diffusion and settling. It tests whether a single plume can explain the observations without a spatial covariance field. A displaced maximum is possible. One wind cannot describe multiple dispersal axes, a fissure or changing transport through a sequence.
+[Wrapped angular covariance](wrapped_angular/README.md) is the released reconstruction. The [sparse-flank experiment](sparse-flank.md) uses the angular coverage of training sites to change the wrapped prior. A separate first-passage model represents advection, diffusion and settling. It tests whether a single plume can explain the observations without a spatial covariance field. A displaced maximum is possible. One wind cannot describe multiple dispersal axes, a fissure or changing transport through a sequence.
 
 ## First passage to the ground
 
@@ -29,20 +29,24 @@ Use all 37 registered fitting editions at `a3471f13`. Rebuild the existing linke
 
 ## Run a comparison
 
-Install the project and run from a checkout containing the reference grids and split receipts. Use an empty output path. Omitting both filters benchmarks all registered eruptions with both families. Limit BLAS and OpenMP to one thread per process for the catalogue run.
+Install the project and run from a checkout containing the reference grids and split receipts. Use an empty output path. Omitting both filters benchmarks all registered eruptions with every registered family. Limit BLAS and OpenMP to one thread per process for the catalogue run.
 
 ```sh
 tephra-isopachs methods
 tephra-isopachs benchmark --reference eruptions --output folds.csv
 tephra-isopachs benchmark --case aira-osumi --model advective-settling --reference eruptions --output plume.csv
 tephra-isopachs review aira-osumi --model advective-settling --reference eruptions --output reviews
+tephra-isopachs benchmark --model sparse-flank --reference eruptions --output flank.csv
+tephra-isopachs review vesuvius-1631 --model sparse-flank --numerics accelerated --output reviews
 ```
 
-[Results and geological findings](../../../comparisons/README.md#wrapped-versus-advective-settling) include the numerical warnings. The CSV stores one record per family and fold. Blank scores mean no such evidence. The split digest hashes the JSON object of ordered training and test row lists with Python's `json.dumps(..., sort_keys=True)`. The accelerated backend uses the standard wrapped integration budget (power 12). The settling optimizer uses L-BFGS-B with bounds of ±30 on log vent cm, 0.05–2,000 km on effective height, 10⁻⁶–5 per km on the settling ratio and 0.08–4 on log-bed scatter. Wind components are unbounded. These are computational limits. An optimizer success can yield physically impossible thicknesses in an unsurveyed direction.
+[Results and geological findings](../../../comparisons/README.md#wrapped-versus-advective-settling) include the numerical warnings. The CSV stores one record per family and fold. Blank scores mean no such evidence. The split digest hashes the JSON object of ordered training and test row lists with Python's `json.dumps(..., sort_keys=True)`. The benchmark uses accelerated numerics with the standard wrapped integration budget (power 12). Select `--numerics accelerated` in `review` to match it. Otherwise the review uses the reference solver. The report identifies the candidate backend. The settling optimizer uses L-BFGS-B with bounds of ±30 on log vent cm, 0.05–2,000 km on effective height, 10⁻⁶–5 per km on the settling ratio and 0.08–4 on log-bed scatter. Wind components are unbounded. These are computational limits. An optimizer success can yield physically impossible thicknesses in an unsurveyed direction.
 
 `review` writes `comparison.png` and `support.json` under the eruption slug. The two rows share the full contour extent and the published close-ups. Symbols encode measured values and fitted minima, upper limits or range lower endpoints in doubling bins. The displayed range covers both models' usual levels. A contour shown for comparison can exclude the vent. The JSON counts missing levels, conflicting readings even outside the frames, the grid maximum and the nearest station. A null reach means the field never reaches the level. Radii use the equal-area chart. Inspect the peak even when the thickest plotted line looks unremarkable.
 
 The `survey` table separates fitted records and archive classes by compass octant at 0–5, 5–10 and 10–20 km. It excludes the vent and samples modern land at 100 m cell centres. An empty dictionary means no rows in that inventory. Current shorelines may differ substantially from the depositional setting. Archive probes can be correlated, selectively recorded or lack detection limits. Neither the land mask nor these counts enter training or scoring. See [interpreting gaps](../../../docs/ADDING_METHOD.md#when-does-a-gap-suggest-upwind).
+
+The [sparse-flank comparison](../../../comparisons/README.md#sparse-flank-experiment) includes a separate check of whether unusually thin beds occur more often in sparsely sampled directions. In `survey.flank_contrasts`, each measured location has a 90° window centred on its bearing. Read `log_ratio` as the natural log of its thickness divided by the exponentiated median log thickness of measured locations outside that window at comparable radii. The directional prior never sees these comparisons.
 
 ## Plug in another predictor
 

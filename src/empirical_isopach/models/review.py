@@ -10,6 +10,7 @@ import numpy as np
 
 from ..core.audit import audited_data
 from ..core.archive import load_inventory, positions
+from ..core.numerics import current_backend
 from ..visualization import shorelines
 from ..visualization.contour_limits import contour_evidence, inner_contour, outer_contour
 from ..visualization.deposit_integrals import largest_gap
@@ -56,6 +57,45 @@ def support(field, data, views, levels):
                 contours=contour_evidence(field, data, views, levels=levels))
 
 
+def flank_contrasts(data, axis, *, half_angle=45., radius_ratio=1.5, sparse_fraction=.1):
+    """Describe measured sections in sparse sectors. Never feed this selection into fitting.
+
+    Count each distinct off-vent location once, including bounds for coverage.
+    Compare only exact beds, collapsing repeats to a median on the log scale.
+    """
+    if not (0 < half_angle < 180 and radius_ratio >= 1 and 0 < sparse_fraction < 1):
+        raise ValueError("Invalid flank comparison window")
+    xy, inverse = np.unique(data.xy * [1. / axis, axis], axis=0, return_inverse=True)
+    inverse = inverse.ravel()
+    radii = np.linalg.norm(xy, axis=1)
+    degrees = np.degrees(np.arctan2(*xy.T))
+    off = radii > 0
+    n = int(off.sum())
+    measured = ~(data.censored | data.reported_minimum)
+    locations = np.unique(inverse[measured & off[inverse]])
+    log_cm = np.full(len(xy), np.nan)
+    for i in locations:
+        log_cm[i] = np.median(data.log_value[measured & (inverse == i)])
+    rows = []
+    for i in locations:
+        sector = np.abs((degrees - degrees[i] + 180.) % 360. - 180.) <= half_angle
+        comparable = (~sector & np.isfinite(log_cm) & (radii >= radii[i] / radius_ratio)
+                      & (radii <= radii[i] * radius_ratio))
+        count = int(comparable.sum())
+        if count < 5:
+            continue
+        occupied = int((sector & off).sum())
+        difference = float(log_cm[i] - np.median(log_cm[comparable]))
+        rows.append(dict(row_ids=sorted(data.row_ids[measured & (inverse == i)].tolist()),
+                         sector_locations=occupied, sparse=occupied <= sparse_fraction * n,
+                         compared_locations=count, log_ratio=difference))
+    return dict(off_vent_locations=n, half_angle_deg=half_angle, radius_ratio=radius_ratio,
+                sparse_fraction=sparse_fraction, measured_comparisons=rows,
+                note="Exploratory only. Count distinct off-vent locations over all distances. "
+                     "Compare median log cm at each measured location with at least five measured "
+                     "locations outside its sector in the same distance band. Exclude bounds from thickness.")
+
+
 def survey_context(record, data, vent, axis):
     """Contrast near-vent sectors at like distances without inferring survey effort or wind."""
     def cells(xy):
@@ -90,9 +130,11 @@ def survey_context(record, data, vent, axis):
                                 land_fraction=float(land[boxes == cell].mean()),
                                 fitted=dict(Counter(kinds[rows == cell].tolist())),
                                 archive=dict(Counter(readings[probes == cell].tolist()))))
-    return dict(sectors=sectors, archive_sha256=digest(path) if path else None, credits=credits,
-                note="45° sectors, vent excluded. Modern 100 m land grid for context only. "
-                     "Counts are records, not independent searches. Empty sectors give no wind or thickness constraint.")
+    return dict(sectors=sectors, flank_contrasts=flank_contrasts(data, axis),
+                archive_sha256=digest(path) if path else None, credits=credits,
+                note="The 45° sectors count records by distance band, vent excluded. "
+                     "Modern 100 m land grid for context only. Records may share a search. "
+                     "Empty sectors give no measured wind or thickness constraint.")
 
 
 def review(record, model, reference, output):
@@ -114,6 +156,7 @@ def review(record, model, reference, output):
     bounds["full"] = np.r_[full[:, :2].min(axis=0), full[:, 2:].max(axis=0)]
     names = ["Published wrapped", model.name]
     report = {"input_sha256": meta["input_sha256"], "grid_sha256": receipt["median_grid_sha256"],
+              "candidate_backend": current_backend().name,
               "survey": survey_context(record, data, meta["vent_lonlat"], fields[0].axis)}
     fig, axes = plt.subplots(2, 3, figsize=(17, 10.6))
     fig.subplots_adjust(top=.91, bottom=.19, left=.055, right=.99, wspace=.21, hspace=.34)
