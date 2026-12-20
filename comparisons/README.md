@@ -4,6 +4,8 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 [Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#direction-and-field-support) shows why a high coverage score can coexist with a poorly supported dispersal direction.
 
+[Wrapped versus advective settling](#wrapped-versus-advective-settling) compares two families on identical holdouts and checks their contour geometry for every eruption.
+
 ## Catalogue results
 
 Across **37 eruptions and 4,583 accepted observations**, the geographic tests include 3,264 records scored as measurements and 718 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.369 and nominal 95% intervals cover 91.3%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 36 of 37 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
@@ -101,3 +103,78 @@ The [matched comparison on 17 eruptions](wrapped-angular-covariance/local-direct
 The 201-observation Black Sea study tests the BSC_721 bed and the ceiling at 24-GC3. The 200-observation northern-flank study varies six archive bounds. An earlier Adriatic study tests a central core, and the transport study compares two continuations across thirteen surveys. Each study retains its matched inputs and predictions. [Black Sea](wrapped-angular-covariance/campanian-black-sea/README.md) · [Northern bounds](wrapped-angular-covariance/campanian-northern-bounds/README.md) · [Adriatic constraint](wrapped-angular-covariance/campanian-northern-evidence/README.md) · [Transport comparison](wrapped-angular-covariance/campanian-flank/README.md)
 
 Earlier catalogue editions remain available at their publication revisions. [Thirteen-eruption release](https://github.com/siyulai21/tephra-fallout-isopachs/blob/cab7c540/comparisons/README.md) · [Source-separated catalogue](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebe33d34d535d3bd768241a335cc8c00321a2c85/eruptions) · [Wrapped development revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/7708ecae30f743a011a2cf5d2050f4c16df753eb)
+
+## Wrapped versus advective settling
+
+**Keep wrapped as the default. Reject the single plume for reconstruction.** In this [frozen development comparison](../src/empirical_isopach/models/README.md#frozen-comparison-for-directive-268), the plume lost on measured geographic prediction in 34 of 37 eruptions. It also failed geological review. Neither model resolves the unsupported southern extension at Vesuvius. No published inputs, contours or volumes change.
+
+[All paired folds](model-holdouts.csv) · [Reproduce scores and maps](../src/empirical_isopach/models/README.md#run-a-comparison) · [Input editions](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a3471f13/data)
+
+Both models were trained afresh on the same buffered complements of 4,583 records. All 312 pairs matched the archived split IDs. The 10,202 test predictions per model reuse observations across designs. Average within each fold, then over eligible folds within each eruption, then equally across eruptions. The first four scores are negative log predictive densities in natural-log cm or negative log event probabilities, lower is better. Coverage refers only to measurements. Fit minima at threshold and score withheld minima as exceedances.
+
+| Holdout | Model | Measured | Minimum | Upper | Range | 50% coverage | 95% coverage |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Geographic | Wrapped | 1.369 | 1.672 | 0.919 | 2.785 | 50.5% | 91.3% |
+| Geographic | Plume | 1.999 | 2.304 | 0.825 | 4.285 | 37.5% | 79.4% |
+| Quadrants | Wrapped | 1.835 | 1.421 | 0.648 | 2.903 | 43.4% | 89.0% |
+| Quadrants | Plume | 2.387 | 1.778 | 1.217 | 4.373 | 29.9% | 75.3% |
+| Distal | Wrapped | 1.742 | 2.325 | 0.690 | 2.566 | 45.2% | 84.7% |
+| Distal | Plume | 2.275 | 2.440 | 0.350 | 3.377 | 32.2% | 80.5% |
+
+Of 148 geographic, 127 quadrant and 37 distal folds, six quadrant folds have no measurements. Hudson has no usable quadrant split. Eligible eruption counts in score-column order are 37/30/21/28, 36/30/21/27 and 37/15/16/22. The median paired geographic loss increase was 0.404. The plume improved at Mount St. Helens (−0.518), YTT (−0.281) and barely at Taupō (−0.004). Upper-limit scores improved in two designs. The plume won 10/36 quadrant and 9/37 distal measured comparisons.
+
+All 306 measured fold scores for wrapped reproduce archived predictions within 10⁻⁸. All wrapped folds passed numerical checks. Ten plume fits reached the 2,000 km effective height ceiling (Aso-4 six, YTT three, Campanian one), as did the full Aso-4 fit. All failures remain in the scores. The plume uses approximate local uncertainty. Neither the ceiling nor convergence establishes physical feasibility.
+
+### What a missing sector means
+
+**Aira follow-up after visual inspection.** The plume extends 4 cm due west to 59 km versus 31 km wrapped. At Eguchihama, [G025](../data/inputs/aira-osumi-field-review-fitting.csv) is 2 cm. Wrapped maps 2.9 cm and the plume 34.9 cm. At the five measurements within 45° of west the median plume prediction divided by observation is 4.26 across fitted sites, 7.96 when geographically withheld and 12.83 when withheld by quadrant. Wrapped gives 1.15, 1.73 and 0.56. These are descriptive ratios of paired site values. The models were frozen before this check.
+
+**[Vesuvius 1631](../data/audits/vesuvius-1631/README.md#direction-and-proximal-fallout).** Main transport turned from ESE to ENE. Late ash also reached north. West is plausibly upwind for the main fall, south could be crosswind, and ash was reported in Naples. The 214° gap cannot establish an ash-free sector. The workbook's 502 sites lacking primary readings have no reliable detection thresholds. The plume extrapolates an impossible grid peak of about 5 billion cm some 910 km south, 902 km from the nearest fitted site. Even wrapped misses 16 of 17 readings ≥16 cm.
+
+**[Tajogaite](../data/audits/tajogaite-2021/README.md#duplicate-doubtful-and-zero-readings).** At 10–20 km in 45° sectors, both north and west have no fitted row. The western sector is water and the northern sector land on the modern [IGN shoreline](../data/audits/tajogaite-2021/POSITION.md). North has 88 field reports of no bed, west none. A threshold for original fallout is unknown. The new review command tabulates these differences without making a wind classification.
+
+### All-site geological review
+
+Four readers examined the paired plates separately from scoring. We checked all 229 eruption-level combinations on both grids at full, intermediate and proximal scales, including inner loops in the wider deposit. The plume never reaches 46 levels across 20 cases. Its single direction often gives smooth but overly rounded outlines, lost turns or a displaced inner loop. Wrapped can also create unsupported vent rings and distal protrusions. No repeated oscillations or systematic contour breaks at shorelines stood out. These are in-sample map checks. A miss means a measured bed at least as thick as the contour lies outside, unless a minimum or range is specified.
+
+| Eruption | Main contrast from wrapped to plume, thickness in cm |
+|---|---|
+| Aira | The 4 cm tip swings from 105° to 94.5° and extends 248→468 km. At 64 cm the plume encloses 27 thinner readings versus three. |
+| Aniakchak T1 | The 8 cm oval excludes the vent and 16 cm disappears despite ten measurements ≥16. |
+| Askja | Rounded outlines replace the narrow eastern tongue. The shifted 64 cm loop misses 11/16 versus 4/16. |
+| Aso-4 | The plume loses the turn from SSE to ENE and all 8–64 cm loops. Its 1 cm outline reaches 4,290 km SE. |
+| B-Tm | The 64 cm loop shifts east, missing all six qualifying measurements and 13 minima. Wrapped also misses five and seven. |
+| Calbuco | The 1 cm lobe broadens NE. The plume loses 16 cm despite 18 thick beds. Wrapped's 64 encloses only two thinner measurements. |
+| Campanian | The eastern neck and SW shoulder disappear. Wrapped's 64 already misses all 14 qualifying measurements. |
+| Cordón Caulle | The rounder SE lobe at 2 encloses 13 thinner readings versus six. It gains one thick bed. |
+| El Chichón | The 1 cm lobe shifts from a doubtful SW extension to ESE. The plume loses 4 cm despite 16 qualifying measurements. |
+| Fuji | Eastern 1 cm reach shrinks 104→50 km, short of an eastern station. The vent-centred 32 and 64 cm loops vanish. |
+| Hudson | A narrower 8 cm fan misses 44/53 versus 31/53. Both miss the Laguna de los Flamencos cluster. |
+| Hunga | No stations within about 57 km. The rounder 2 cm loop cuts across Tongatapu, missing nine versus none. |
+| Ilopango | The outer fan turns south and 64–128 vanish. El Carmen's 120–190 maps to 132→54. |
+| Kikai | The 128 cm loop loses its connection to the vent and excludes three nearby minima ≥200. The 2 cm tip extends 210→312 km. |
+| Laacher See | Nearly circular contours replace the NE lobe. At 32 cm the plume conflicts with nine bounds or ranges versus one. |
+| Mazama | The plume encloses all qualifying 64 measurements but loses 128–1,024 and flattens thick rim minima. |
+| Minoan | The 32 cm reach expands 28→119 km yet still misses 9/11 measurements. The 64 cm loop moves east of the vent. |
+| Enco | The 8 cm tip extends 56→148 km into a 263° sampling gap. Observations end at 23 km. |
+| Huilo | The 512 cm loop moves off vent. Both 256 cm contours miss three ESE beds of 300–330. |
+| Neltume | The broader 128 cm loop encloses 18/19 versus 12/19, but also an 8 cm bed. The 256 cm oval shifts north. |
+| Pirehueico | Both point east. The displaced 128 cm loop misses 5/6 versus 1/6. |
+| Mount St. Helens | A displaced 4 cm oval captures 25/30 versus none for the tiny wrapped vent ring, with four bound or range conflicts. |
+| Novarupta | The plume smooths out the SW indentation and loses 128–1,024. At S6 a 637 cm bed maps to 665→117 cm. |
+| Pinatubo C | The 8 cm reach expands offshore 79→133 km, crossing ranges ending at 6.2 and 6.5. |
+| Reventador | The broader 1 cm oval excludes the vent. Misses fall 11→4 but it encloses two readings ≤0.3. |
+| An-ei | Wrapped jumps from 45 km at 4 to 199 km at 2. The plume cuts 2 to 51 km and loses 128. |
+| Bunmei | The 256 cm loop gains six thick measurements but also four thinner ones. The inner-to-outer turn disappears. |
+| Satsuma | The 32 cm axis swings from SSE to SSW over sparse water. Misses rise 7→12 of 15. |
+| Shikotsu | The 8 cm reach contracts 1,060→372 km and swings SE, missing marine core S189 at 28. |
+| Tajogaite | Rounder 32 cm contours recover 31/42 versus 3/42 but still miss SW minimum R18. |
+| Tambora | Broad WSW rings spread south offshore. The 64 cm loop vanishes despite 120 and 90 cm beds ESE. |
+| Taupō | The 1 cm loop fills the western gap, reducing misses 12→6 but enclosing 21 thinner measurements versus five. |
+| Tōya | The larger displaced 32 cm loop captures one of six thick beds versus none, still missing 80 cm NW. |
+| Veiðivötn | Straight NE ovals lose the proximal turn and 32–256. Neither point-source geometry resolves the fissure. |
+| Vesuvius 1631 | The nearly parallel 16 and 4 cm arcs close 3,732 and 3,826 km south. Wrapped reaches 10–59 km SE. Both fail. |
+| Pollena | The 8 cm tip contracts 64→39 km and misses Ariano at 12. The 128 cm loop detaches from the vent. |
+| YTT | Rounder 4 cm contours cut misses 26→9 of 54 but expand into the eastern gap. No 32–256 cm loops remain. |
+
+The clearest next test is whether a displaced maximum can be constrained using phase-specific transport and search evidence, then recover concealed downwind sites without projecting large peaks into data gaps. These surveyed examples remain development cases.

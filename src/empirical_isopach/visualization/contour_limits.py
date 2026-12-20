@@ -134,15 +134,16 @@ def near_frame(fields, data, *, limits=None):
     return float(best)
 
 
-def contour_evidence(field, data, views):
-    """Compare every visible level with actual readings on the entire median grid."""
+def contour_evidence(field, data, views, *, levels=None):
+    """Compare displayed levels (or a common comparison set) with all readings."""
     predicted = field.at_xy(*data.xy.T)
     if not np.isfinite(predicted).all():
         raise ValueError("A station has no mapped median")
     measured = ~(data.censored | data.reported_minimum)
     minimum = data.reported_minimum | (data.lower_censored & ~data.interval)
     upper = data.censored & ~data.lower_censored
-    levels = sorted({cm for view in views.values() for cm in view["visible_levels_cm"]})
+    if levels is None:
+        levels = sorted({cm for view in views.values() for cm in view["visible_levels_cm"]})
     rows = []
     for cm in levels:
         inside = predicted >= np.log10(cm) - 1.e-12
