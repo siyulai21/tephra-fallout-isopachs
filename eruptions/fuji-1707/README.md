@@ -34,6 +34,26 @@ The upper endpoint of the standard interval is sensitive to simulation depth. Th
 
 The 1 cm outer contour encloses 66 of 69 sites (95.7%). Only MK-4 (row 38), whose layer assignment is disputed, lies inside the vent-connected 64 cm contour. All accepted sites lie east of the source. Most are clustered along the eastern flank and the distal footprint depends on a small number of sections. Westward continuation is unconstrained. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/fuji-1707/coverage.csv)
 
+**Geological review. Use this feature with caution.** The 1–16 cm arcs leave the east frame and the nested 32–64 cm core has just one site inside 64 cm, disputed MK-4 at 60 cm. The 1–4 cm lines cross the east edge through dense sampling while the 8–64 cm loops crowd together on the unsampled west side. The 8–64 cm core blurs and the 1–4 cm tips look angular, with 1 cm reaching 41 km past Fujisawa and two thinner sites off frame. Check the MK-4 and MK-2 unit assignments and trace the 1 cm crossing between Fujisawa and Ichihara on the saved field.
+
+### Direction and field support
+
+The largest gap between station bearings spans 277.7° clockwise from 114.7°. It accounts for **0.0776 km³ (31.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 104 km | 87.0° | 1/67 | — | 0 | 0 |
+| 2 | 62.4 km | 87.0° | 2/59 | — | 1 | 0 |
+| 4 | 34.2 km | 87.0° | 4/48 | — | 2 | 0 |
+| 8 | 18.4 km | 85.5° | 10/36 | — | 2 | 0 |
+| 16 | 8.26 km | 79.5° | 5/14 | — | 0 | 0 |
+| 32 | 3.73 km | 73.5° | 5/7 | — | 0 | 0 |
+| 64 | 2.4 km | 76.5° | — | — | 1 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Mount Fuji Hōei eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

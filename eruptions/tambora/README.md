@@ -28,6 +28,26 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 The 1 cm outer isopach encloses 21 of 26 modeled records. At the 1 cm minimum, coverage is below the 90% target. The 64 cm innermost level encloses the vent and 1 modeled record in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
 
+**Geological review. Defer interpreting the affected feature.** The 64 cm loop misses Sanggar’s reported 90 cm and the clipped 32 cm arc encloses Bima’s 10 cm east of the vent. The 16–64 cm loops widen westward toward Lombok while the clipped 2–8 cm arcs have few southern checks. The 16–64 cm loops favour the sampled west, while 1–8 cm extend across a broad gap south and east of Sumbawa. Compare east and south contour distances across the existing alternatives for mixed marine ash and disputed coordinates.
+
+### Direction and field support
+
+The largest gap between station bearings spans 59.1° clockwise from 286.5°. It accounts for **26.2 km³ (22.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 910 km | 268.5° | 0/21 | — | 0 | 0 |
+| 2 | 723 km | 268.5° | 0/21 | — | 0 | 0 |
+| 4 | 565 km | 268.5° | 1/20 | — | 0 | 0 |
+| 8 | 430 km | 268.5° | 0/14 | — | 0 | 0 |
+| 16 | 312 km | 268.5° | 2/11 | — | 2 | 0 |
+| 32 | 199 km | 270.0° | 1/5 | — | 3 | 0 |
+| 64 | 52.9 km | 279.0° | 1/2 | — | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |

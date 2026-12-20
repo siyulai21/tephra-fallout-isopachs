@@ -30,6 +30,28 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 The 1 cm outer contour encloses 127 of 136 sites (93.4%). The 256 cm innermost contour encloses the vent and 6 sites in one footprint. The plume crossed eastern Iceland. Distal constraints end at the coast. The origin represents the middle of the mapped vent area on the north side of Öskjuvatn. The standard shoreline omits this small lake. The [survey control overlay](../../data/audits/askja-1875/controls.png) shows the water boundary and vent. Both the register and the vent inherit map registration error. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/askja-1875/coverage.csv)
 
+**Geological review. Use this feature with caution.** The cropped 4–128 cm arcs surround a 256 cm loop that misses 440–480 cm eastern beds yet encloses the 179–200 cm X1 interval. The 1–16 cm lines exit east. At 6 km along the plume, the 64 cm line misses two 66–70 cm beds amid crowded 32–256 cm loops. The 1–8 cm loops follow measured thinning to the east coast, while the unlabeled 16–256 cm loops crowd together near the vent. Check eastern rim registration and the 64–256 cm crossings against the mapped vent area and lake margin.
+
+### Direction and field support
+
+The largest gap between station bearings spans 88.4° clockwise from 139.5°. It accounts for **0.00927 km³ (3.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 153 km | 82.5° | 4/122 | 0/1 | 7 | 0 |
+| 2 | 118 km | 82.5° | 7/110 | 0/1 | 5 | 0 |
+| 4 | 86.4 km | 82.5° | 7/91 | 0/1 | 4 | 0 |
+| 8 | 56 km | 82.5° | 13/73 | 0/1 | 6 | 0 |
+| 16 | 29.7 km | 82.5° | 7/41 | 0/1 | 7 | 0 |
+| 32 | 12.1 km | 84.0° | 5/20 | 0/1 | 5 | 0 |
+| 64 | 3.27 km | 88.5° | 4/16 | 0/1 | 1 | 0 |
+| 128 | 2.07 km | 91.5° | 1/8 | 0/1 | 1 | 0 |
+| 256 | 1.4 km | 93.0° | 3/6 | — | 1 | 1 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Askja eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

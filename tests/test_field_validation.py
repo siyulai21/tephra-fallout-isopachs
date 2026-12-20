@@ -233,3 +233,14 @@ def test_depth_stress_changes_bounds_only():
     assert result["pooled"]["point_error"] == pytest.approx(.0110994192)
     assert s["hi"]["omit_eruption"]["pinatubo-1991-layer-c"] == pytest.approx(.0497470111)
     assert s["lo"]["omit_eruption"]["campanian-ignimbrite"] == pytest.approx(.0465243922)
+
+
+def test_refresh_preserves_field_notes_on_both_sides_of_contours():
+    from benchmarks.wrapped_angular.catalogue import support_page
+
+    heading = "## Thickness–√area extrapolations\n"
+    summary = dict(largest_gap=None, contours=[])
+    first = support_page("Local stratigraphy.\n\n" + heading + "Volume.", summary)
+    edited = first.replace(heading, "Late ash.\n\n" + heading)
+    assert support_page(edited, summary) == edited
+    assert "Local stratigraphy." in edited and "Late ash." in edited

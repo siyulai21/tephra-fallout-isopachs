@@ -26,6 +26,25 @@ The pointwise quartile and median thicknesses each integrate over Earth. The con
 
 The 8 cm contour encloses 279 of 292 observations (95.5%). The 256 cm contour encloses the vent and 29 observations in one connected footprint. The northeast and east sectors contain 246 sites. One site lies west and one northwest. Offshore thickness between the Pacific cores still depends on continuation. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/shikotsu-1/coverage.csv)
 
+**Geological review. Defer interpreting the affected feature.** The clipped 32–256 cm arcs open toward metre-scale beds east of the lake, with little control to the west. The 8–32 cm arcs leave the frame to the southeast and dense eastern stations obscure parts of the closed 64–256 cm loops. The 32–256 cm lines crowd Hokkaido while cores southeast of Japan record 28 cm outside 16 cm at PC2 and 15 cm outside 8 cm at PC3. Compare the 8–32 cm outlines with the existing four-core omission and check the 28 and 7 cm Pacific beds separately.
+
+### Direction and field support
+
+The largest gap between station bearings spans 72.2° clockwise from 209.2°. It accounts for **1.06 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 1.06e+03 km | 112.5° | 3/223 | 0/41 | 7 | 0 |
+| 16 | 636 km | 112.5° | 7/183 | 0/40 | 33 | 1 |
+| 32 | 324 km | 112.5° | 2/147 | 0/38 | 44 | 2 |
+| 64 | 142 km | 112.5° | 5/104 | 0/37 | 11 | 0 |
+| 128 | 77.7 km | 112.5° | 30/85 | 4/27 | 10 | 0 |
+| 256 | 46.6 km | 111.0° | 34/51 | 8/18 | 0 | 2 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Spfa-1 thickness versus square root of area with the three extrapolations to the area of Earth](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

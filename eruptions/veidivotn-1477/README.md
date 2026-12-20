@@ -28,6 +28,28 @@ The mean geographic negative log score is 2.126. Equal-block 95% coverage is 83.
 
 The 1 cm contour encloses 41 of 43 records. Only one fitted site shares the 256 cm footprint with the source. The median field cannot reproduce the contrast between 8–12 cm at 29-08-06 and 0.6–1.5 cm at C117, just 2.87 km apart. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Additional sites and published contour comparison](../../data/audits/veidivotn-1477/comparison.png)
 
+**Geological review. Defer interpreting the affected feature.** The 32–256 cm loops surround the fissure midpoint while the clipped 1–16 cm arcs place southern section 7’s 1–3 cm bed inside 8 cm. The 8–256 cm loops close inside clipped 1–4 cm arcs, with nearly 4 cm mapped at Askja’s 0.7 cm ceiling beside an 8–12 cm bed. The 1–2 cm loops extend offshore northeast, Kvísker’s eastern 10 cm bed lies between 4 and 8 cm and 16–256 cm crowd the vent. Compare the 1–8 cm reach with the existing discontinuous-bed omission and test how the fissure geometry affects the inner loops.
+
+### Direction and field support
+
+The largest gap between station bearings spans 138.8° clockwise from 164.9°. It accounts for **0.318 km³ (4.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 420 km | 54.0° | 0/21 | 0/5 | 0 | 2 |
+| 2 | 282 km | 58.5° | 3/17 | 0/5 | 1 | 3 |
+| 4 | 163 km | 66.0° | 5/11 | 0/5 | 0 | 2 |
+| 8 | 92.9 km | 72.0° | 1/3 | 0/5 | 1 | 2 |
+| 16 | 52.8 km | 73.5° | 0/1 | 0/5 | 1 | 0 |
+| 32 | 30.9 km | 73.5° | 0/1 | 0/4 | 0 | 0 |
+| 64 | 19.8 km | 72.0° | 0/1 | 0/1 | 0 | 0 |
+| 128 | 13.2 km | 70.5° | 0/1 | 0/1 | 0 | 0 |
+| 256 | 8.97 km | 72.0° | 0/1 | — | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Thickness and area of the basaltic fall with fitted thinning curves](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

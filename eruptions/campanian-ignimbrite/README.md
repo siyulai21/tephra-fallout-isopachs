@@ -26,6 +26,28 @@ In the weakest geographic holdout, the nominal 95% preserved-bed intervals cover
 
 The 2 cm outer isopach encloses 201 of 220 modeled records. The 512 cm innermost level encloses the vent and 2 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
 
+**Geological review. Defer interpreting the affected feature.** The cropped 32 cm arc and 64–512 cm loops extend west over water, while Trecase to the east lies outside 128 cm despite a 500 cm minimum. Between cropped 2–8 cm arcs and crowded 32–512 cm loops, the southwestern 16 cm bulge encloses both 30–35 cm beds and CET1’s conditional 4 cm ceiling. The 2–8 cm loops sweep northeast across the Balkans, while 16–512 cm lines cluster near Italy and 21–24 cm Mediterranean beds lie outside 4 cm. Compare the eastern pumice sections and southern ash cores separately to test how combining the two fallout phases affects direction.
+
+### Direction and field support
+
+The largest gap between station bearings spans 56.4° clockwise from 263.1°. It accounts for **8.19 km³ (2.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2.41e+03 km | 61.5° | 8/119 | 0/55 | 12 | 0 |
+| 4 | 1.81e+03 km | 64.5° | 24/83 | 1/54 | 7 | 0 |
+| 8 | 1.2e+03 km | 67.5° | 20/63 | 1/51 | 7 | 2 |
+| 16 | 471 km | 76.5° | 12/36 | 1/44 | 5 | 3 |
+| 32 | 80.7 km | 238.5° | 5/22 | 4/36 | 4 | 0 |
+| 64 | 39.7 km | 249.0° | 14/14 | 13/19 | 0 | 0 |
+| 128 | 24.3 km | 78.0° | 1/1 | 3/7 | 0 | 0 |
+| 256 | 16.1 km | 76.5° | — | 1/5 | 0 | 0 |
+| 512 | 10.2 km | 73.5° | — | 2/4 | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |

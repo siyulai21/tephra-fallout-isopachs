@@ -163,9 +163,9 @@ def log_volume_mean_bound(regional):
     or numerical area quadrature. A separate source excess is not included.
     """
     from scipy.special import logsumexp
-    from .geometry import DISPERSED_MODES, INCREMENT_FACTOR, SHAPES, basis
+    from .geometry import DISPERSED, INCREMENT_FACTOR, SHAPES, basis
 
-    if regional.continuation.mode not in DISPERSED_MODES:
+    if regional.continuation.mode != DISPERSED:
         raise ValueError("The volume bound requires dispersed transport")
     reaches = np.array(SHAPES)[:, 0]
     radius = np.sqrt(2.0 * np.log(INCREMENT_FACTOR))

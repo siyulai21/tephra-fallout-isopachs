@@ -40,6 +40,29 @@ A separate stress test exposes a weakness near the vent. Withhold sections S5–
 
 The 2 cm contour encloses 65 of 72 records. The 1,024 cm contour surrounds the vent and two records. Thinner distal fallout contributes to the integral. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Grid and volume checks](results/wrapped-angular-covariance/README.md)
 
+**Geological review. Defer interpreting the affected feature.** The unlabeled 1,024 cm core contains two minima, the 64 cm line encloses a 19 cm northeastern bed and the 4–128 cm arcs run off the panel. The 128–1,024 cm lines crowd the vent, while the 2–64 cm fan leaves the 74 cm Kukak Bay bed east of even the 32 cm contour. The 16 cm loop misses thick Kodiak sections and the 2–4 cm arcs bulge southeast, with part of the 2 cm line about 210 km from any station. Check the Kodiak and offshore sections separately along the southeast axis, distinguishing the three eastern 2 cm Gulf beds from the unsampled southern arc.
+
+### Direction and field support
+
+The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.348 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 471 km | 106.5° | 2/54 | 0/7 | 1 | 0 |
+| 4 | 323 km | 106.5° | 1/45 | 0/7 | 4 | 0 |
+| 8 | 194 km | 108.0° | 3/40 | 0/7 | 6 | 0 |
+| 16 | 107 km | 108.0° | 14/31 | 0/7 | 2 | 1 |
+| 32 | 63.4 km | 109.5° | 4/9 | 0/6 | 4 | 0 |
+| 64 | 39.4 km | 111.0° | 3/7 | 0/6 | 1 | 0 |
+| 128 | 25.8 km | 112.5° | 1/4 | 0/4 | 0 | 0 |
+| 256 | 17.3 km | 112.5° | 0/3 | 0/2 | 0 | 0 |
+| 512 | 11.4 km | 112.5° | 0/1 | 0/2 | 0 | 0 |
+| 1024 | 6.94 km | 112.5° | — | 0/1 | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![The segmented exponential thins faster than the power law beyond the fitted ranks](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

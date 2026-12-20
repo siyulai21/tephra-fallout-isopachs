@@ -10,7 +10,7 @@ from src.empirical_isopach.models.wrapped_angular import regional
 from src.empirical_isopach.models.wrapped_angular.field import Coefficients, RegionalField
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.geometry import (
-    DISPERSED, INCREMENT_FACTOR, LOCAL_DIRECTION, SCALES, SECTOR, SHAPES, TAPERED_ADVECTION,
+    DISPERSED, INCREMENT_FACTOR, LOCAL_DIRECTION, SCALES, SHAPES, TAPERED_ADVECTION,
     Continuation, basis, transported_mean,
 )
 from src.empirical_isopach.models.wrapped_angular.integrate import log_volume_mean_bound
@@ -127,8 +127,7 @@ def test_qualified_and_measured_targets_have_separate_denominators():
     assert result["minimum_loss_sum"] == 4.
 
 
-@pytest.mark.parametrize("mode", [DISPERSED, SECTOR])
-def test_replay_and_held_value_independence(tmp_path, monkeypatch, mode):
+def test_replay_and_held_value_independence(tmp_path, monkeypatch):
     monkeypatch.setattr(regional, "SCALES", (12.,))
     monkeypatch.setattr(regional, "GEOMETRIES", ((2., 1.),))
     monkeypatch.setattr(regional, "NOISES", (.55,))
@@ -140,9 +139,8 @@ def test_replay_and_held_value_independence(tmp_path, monkeypatch, mode):
     fields = []
     for log_y in (-3., 5.):
         test = Observations(xy, np.full(3, log_y), np.zeros(3, bool), np.zeros(3), np.arange(20, 23))
-        dep, _, _, diag = fit(train, 47., target=test, continuation=mode)
-        assert (diag.get("directional_support", 0.) > 0) == (mode == DISPERSED)
-        assert dep.regional.continuation.mode == mode
+        dep, _, _, diag = fit(train, 47., target=test, continuation=DISPERSED)
+        assert diag["directional_support"] > 0
         fields.append(dep)
     packet = tmp_path / "posterior.npz"
     meta = dict(vent_lonlat=[0., 47.], input_sha256="test")
@@ -153,8 +151,7 @@ def test_replay_and_held_value_independence(tmp_path, monkeypatch, mode):
         assert log_volume_mean_bound(other.regional) == pytest.approx(log_volume_mean_bound(fields[0].regional))
     with np.load(packet, allow_pickle=False) as data:
         wrong = dict(data)
-    assert str(wrong["protocol"]).endswith("-v10" if mode == SECTOR else "-v9")
-    wrong["continuation"] = LOCAL_DIRECTION if mode == DISPERSED else DISPERSED
+    wrong["continuation"] = LOCAL_DIRECTION
     np.savez(packet, **wrong)
     with pytest.raises(ValueError, match="protocol"):
         read(packet, meta)

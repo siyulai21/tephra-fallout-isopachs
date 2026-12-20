@@ -132,3 +132,35 @@ def near_frame(fields, data, *, limits=None):
         if counts==goals:
             break
     return float(best)
+
+
+def contour_evidence(field, data, views):
+    """Compare every visible level with actual readings on the entire median grid."""
+    predicted = field.at_xy(*data.xy.T)
+    if not np.isfinite(predicted).all():
+        raise ValueError("A station has no mapped median")
+    measured = ~(data.censored | data.reported_minimum)
+    minimum = data.reported_minimum | (data.lower_censored & ~data.interval)
+    upper = data.censored & ~data.lower_censored
+    levels = sorted({cm for view in views.values() for cm in view["visible_levels_cm"]})
+    rows = []
+    for cm in levels:
+        inside = predicted >= np.log10(cm) - 1.e-12
+        thick = data.log_value >= np.log(cm) - 1.e-12
+        # A range spanning this threshold is compatible with either side.
+        conflict = (upper & ~thick & inside) | (data.interval & (
+            (thick & ~inside) | ((data.interval_log_upper < np.log(cm) - 1.e-12) & inside)))
+        radius = field.outer_crossings(cm)
+        valid = np.isfinite(radius)
+        reach = float(np.nanmax(radius)) if valid.any() else None
+        peak = np.flatnonzero(np.isclose(radius, reach, atol=1.e-8, rtol=1.e-9)) if valid.any() else []
+        direction = float(np.degrees(field.angles[peak[0]])) if len(peak) == 1 else None
+        rows.append(dict(
+            level_cm=float(cm), views=[k for k, v in views.items() if cm in v["visible_levels_cm"]],
+            longest_radius_km=reach, bearing_deg=direction,
+            measured=int((measured & thick).sum()), missed_measured=int((measured & thick & ~inside).sum()),
+            minima=int((minimum & thick).sum()), missed_minima=int((minimum & thick & ~inside).sum()),
+            thinner_measured_inside=int((measured & ~thick & inside).sum()),
+            limit_or_range_conflicts=int(conflict.sum()),
+        ))
+    return rows

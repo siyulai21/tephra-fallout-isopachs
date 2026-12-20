@@ -30,6 +30,25 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 The 4 cm outer contour encloses 111 of 123 sites (90.2%). The 128 cm innermost contour encloses the vent and 1 site in one footprint. The northeast sector contains 83 observations. The sparse distal footprint depends on Ariano Irpino. Contours south and west of the deposit extrapolate beyond the surveyed fan. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/vesuvius-pollena-472/coverage.csv)
 
+**Geological review. Defer interpreting the affected feature.** The clipped 4–32 cm arcs skirt the 64–128 cm loops, with 15 cm mapped north of the vent at Sond_Palma7 against a 115 cm minimum. The clipped 4–16 cm arcs and closed 32–128 cm loops point northeast, but the Stir cluster of 50–115 cm minima lies outside 32 cm. Only Ariano’s 12 cm bed supports the 4–8 cm northeast extension beyond 25 km, with 16 cm between clusters and 32–128 cm crowded near the vent. Compare the Ariano omission, which shortens the sampled 4 cm reach by 35 km, and verify the Palma and Stir minima by group.
+
+### Direction and field support
+
+The largest gap between station bearings spans 222.6° clockwise from 105.6°. It accounts for **0.108 km³ (13.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 90 km | 63.0° | 0/37 | 2/75 | 0 | 0 |
+| 8 | 63.9 km | 63.0° | 0/37 | 1/69 | 0 | 0 |
+| 16 | 41.1 km | 63.0° | 1/35 | 3/60 | 1 | 0 |
+| 32 | 22.7 km | 64.5° | 1/9 | 18/33 | 0 | 0 |
+| 64 | 9.71 km | 61.5° | 3/4 | 15/16 | 0 | 0 |
+| 128 | 4.95 km | 57.0° | — | 0/1 | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Somma–Vesuvius, Pollena eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

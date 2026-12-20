@@ -32,6 +32,23 @@ The 4 cm outer contour encloses 114 of 123 sites (92.7%). The 32 cm innermost co
 
 The contour panel frames the 4 cm isopach. Four accepted observations lie outside that frame, including Perito Moreno. The [wider evidence map](../../data/audits/hudson-1991/argentina/field-context.png) shows all fitted locations and the Argentine survey. [Perito Moreno atlas detail](observations/detail-05.png) · [Source figure and readings](../../data/audits/hudson-1991/argentina/readings.md)
 
+**Geological review. Use this feature with caution.** Eight southeast sections constrain the 32 cm rim, but 4–16 cm sweep across the unsampled northwest and 4–8 cm leave the frame. The 16–32 cm loops follow the southeast transect, but 8 cm encloses the 5 cm Villa Cerro Castillo bed and 4 cm exits east. The 4–32 cm lines close southeast, but 7–8 cm beds near Los Antiguos lie outside 4 cm and four sites fall beyond the frame. Check the Chile Chico to Perito Moreno transect on a wider frame and compare these readings with the southern flank around Lake Jeinimeni.
+
+### Direction and field support
+
+The largest gap between station bearings spans 302.1° clockwise from 169.1°. It accounts for **2.16 km³ (50.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 123 km | 123.0° | 2/106 | — | 10 | 0 |
+| 8 | 87.4 km | 124.5° | 31/53 | — | 31 | 0 |
+| 16 | 63.3 km | 124.5° | 1/9 | — | 0 | 0 |
+| 32 | 45.9 km | 126.0° | 1/7 | — | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Cerro Hudson eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

@@ -2,7 +2,7 @@
 
 Browse the fitted isopachs together or open a case for its observations, geological interpretation and thickness–area plot. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-vesuvius-1631/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-[Geological review at all three scales](visual-review.md) pairs each plate with geographic predictions. [Vesuvius 1631](../docs/methods/sector-covariance.md) shows why a high coverage score can coexist with a poorly supported dispersal direction.
+[Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#direction-and-field-support) shows why a high coverage score can coexist with a poorly supported dispersal direction.
 
 ## Catalogue results
 

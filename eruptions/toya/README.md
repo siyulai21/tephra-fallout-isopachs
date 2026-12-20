@@ -24,6 +24,23 @@ The median and quartile thickness maps integrate over Earth. The conditional vol
 
 The 2 cm outer contour encloses 59 of 60 sites (98.3%). The 16 cm innermost contour encloses the vent and 23 sites in one footprint. The southern sector contains 31 of the 60 sites. The oceanic arms and the near-source field between scattered exposures extrapolate beyond the measured sections. The source is the midpoint of the mapped caldera rim’s bounding box. The full-deposit view contains all 60 sites. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/toya/coverage.csv)
 
+**Geological review. Defer interpreting the affected feature.** The 8 and 16 cm arcs clip the frame, with the eastern 1 cm Tomakomai bed and two nearby 30 cm sections all inside 16 cm. The clipped 2–8 cm arcs surround a closed 16 cm loop, but the western Matsumae Plateau core records 1–2 cm where the map gives nearly 7 cm. Southern sections support the 2–16 cm elongation, yet both 8–10 cm Onikobe beds fall beyond 4 cm and eastern Hiroo’s 30 cm falls outside 8 cm. Compare separate coastal and marine checks at Tomakomai and Matsumae and test the southern edge against the Onikobe pair.
+
+### Direction and field support
+
+The largest gap between station bearings spans 46.0° clockwise from 98.2°. It accounts for **7.03 km³ (17.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 522 km | 172.5° | 0/42 | 0/3 | 3 | 0 |
+| 4 | 409 km | 174.0° | 2/41 | 0/2 | 1 | 1 |
+| 8 | 304 km | 175.5° | 8/37 | 0/2 | 2 | 1 |
+| 16 | 196 km | 177.0° | 5/22 | — | 4 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Tōya caldera-forming eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

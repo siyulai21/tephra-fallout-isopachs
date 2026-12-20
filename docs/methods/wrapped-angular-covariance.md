@@ -2,7 +2,7 @@
 
 The model estimates primary fallout thickness across Earth. Thinning can change with distance and bearing. All accepted observations, including near-vent sections, condition the same wrapped field and thinning parameters. Each eruption uses the same likelihood and prior families. [Matched results and three-scale review](../../comparisons/README.md)
 
-For a sensitivity fit, [dispersed transport](dispersed-transport.md) changes the thinning kernel and limits growth of the spatial prior. It reduced distal bias on the development surveys but can miss broad deposits. The [sector covariance experiment](sector-covariance.md) tests whether a local thickness contrast can induce a spurious lobe across the vent. Both alternatives remain experimental.
+For a sensitivity fit, [dispersed transport](dispersed-transport.md) changes the thinning kernel and limits growth of the spatial prior. It reduced distal bias on the development surveys but can miss broad deposits.
 
 ## Regional thickness
 

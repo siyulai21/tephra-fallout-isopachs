@@ -6,7 +6,7 @@ import sys
 
 from .core.catalog import resolve_dataset
 from .core.numerics import BACKENDS, REFERENCE
-from .models.wrapped_angular.geometry import CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, SECTOR, TWO_REACH
+from .models.wrapped_angular.geometry import CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, TWO_REACH
 from .models.wrapped_angular.packet import FAMILY
 
 
@@ -19,7 +19,7 @@ def fit_arguments(parser):
                         help="Numerical implementation of the same model (default: %(default)s)")
     parser.add_argument("--archives", type=Path, help="Audited archive inventory for conditional predictions")
     parser.add_argument("--geometry", choices=(FAMILY,), help=argparse.SUPPRESS)
-    parser.add_argument("--transport", "--wrapped-continuation", choices=(CROSSWIND_POLAR, *LOCAL_MODES, SECTOR, TWO_REACH),
+    parser.add_argument("--transport", "--wrapped-continuation", choices=(CROSSWIND_POLAR, *LOCAL_MODES, TWO_REACH),
                         default=DEFAULT_CONTINUATION, help="Regional transport continuation (default: %(default)s)")
 
 

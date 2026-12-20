@@ -4,8 +4,9 @@ import numpy as np
 import pytest
 from scipy.integrate import quad
 
-from benchmarks.wrapped_angular.survey_extent import assess, radial_integral, Footprint, thin_regions, largest_gap
+from benchmarks.wrapped_angular.survey_extent import assess, radial_integral, Footprint, thin_regions
 from src.empirical_isopach.visualization.deposit_field import PolarField
+from src.empirical_isopach.visualization.deposit_integrals import largest_gap, within_cells
 
 
 @pytest.mark.parametrize("y0,y1", [(0., 0.), (2., 2.0000001), (3., -2.), (-200., 2.), (2., -200.)])
@@ -120,5 +121,5 @@ def test_gap_volume_follows_directional_thickness_across_seam():
     south = largest_gap(field, -sites)
     assert north["fraction"] > .8
     assert north["fraction"] + south["fraction"] == pytest.approx(1.)
-    with pytest.raises(ValueError, match="bearing"):
-        largest_gap(field, [[0., 0.]])
+    assert north["gap_km3"] + north["remainder_km3"] == pytest.approx(within_cells(field)[0])
+    assert largest_gap(field, [[0., 0.]]) is None

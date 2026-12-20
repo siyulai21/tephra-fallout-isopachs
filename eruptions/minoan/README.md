@@ -30,6 +30,26 @@ The 2 cm outer isopach encloses 154 of 168 modeled records. The 128 cm innermost
 
 The nearby survey resolves a thicker eastern and southeastern sector. At 6 km, the primary median is 131 cm toward 120° and 31 cm toward 300°. The maximum on this ring is at 109°. All 49 inner observations are reported minima. Even the directional fit misses high readings, and the contrast depends on the Bond and Sparks survey. Farther out, the 16 cm waist disappears while the western 2 cm reach expands from 142 to 170 km. [Matched maps and sector tests](../../comparisons/wrapped-angular-covariance/local-direction/README.md#minoan) · [Preceding fit to the same 168 sites](https://github.com/siyulai21/tephra-fallout-isopachs/tree/4466be6befe44652a3c1661bf16e89b79f32297e/eruptions/minoan)
 
+**Geological review. Defer interpreting the affected feature.** The 16–32 cm arcs leave the frame and the 64–128 cm loops reflect thicker eastern fallout, but the 250 cm minimum at Megalochori lies outside 128 cm. The 32–128 cm loops crowd the caldera while 4–16 cm extend off frame, leaving the 122 cm bed at TR172-1 south of 8 cm. The 16–128 cm loops exclude the 196 cm V10-50 bed east-southeast of Santorini and 2–8 cm widen toward an unsampled 2 cm tip 668 km east. Compare TR172-1 and V10-50 with nearby core logs for evidence of separate fallout phases or local sediment concentration.
+
+### Direction and field support
+
+The largest gap between station bearings spans 26.3° clockwise from 248.2°. It accounts for **0.551 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 669 km | 84.0° | 4/76 | 0/63 | 5 | 0 |
+| 4 | 515 km | 84.0° | 4/63 | 0/61 | 10 | 1 |
+| 8 | 364 km | 84.0° | 10/48 | 1/56 | 10 | 2 |
+| 16 | 147 km | 88.5° | 17/25 | 2/54 | 6 | 2 |
+| 32 | 27.7 km | 93.0° | 11/11 | 3/44 | 0 | 1 |
+| 64 | 13 km | 100.5° | 2/2 | 1/34 | 0 | 0 |
+| 128 | 6.32 km | 109.5° | 1/1 | 16/26 | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |

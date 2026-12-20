@@ -30,6 +30,23 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 The 16 cm outer contour encloses 27 of 30 sites (90.0%). The 128 cm innermost contour encloses the vent and 7 sites in one footprint. All fitted sites lie east of the complex reference point, which approximates the prehistoric vent. The western field depends on extrapolation. The broad volume interval reflects a long upper tail in the conditional draws. Argentine outcrops and the Carirriñe core extend the survey across the Andes. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-pirehueico/coverage.csv)
 
+**Geological review. Defer interpreting the affected feature.** The 128 cm loop reaches the eastern pumice sections, but all western turns are extrapolated and the 16–64 cm arcs exit east. The 64 cm loop closes in a gap 35 km east, while the clipped 16–32 cm band contains 6–9 cm readings on its northern side. The 64 cm line misses 75–80 cm beds 50–56 km east, the 16 cm tip reaches 97 km east, and thin LT-1A0 lies off-panel to the north. Recheck the eastern beds at 130207-12 and Cu15-1 against the northern sections before interpreting the smooth eastward taper.
+
+### Direction and field support
+
+The largest gap between station bearings spans 279.2° clockwise from 132.7°. It accounts for **0.331 km³ (11.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 97.4 km | 93.0° | 1/22 | 0/1 | 3 | 1 |
+| 32 | 63.8 km | 93.0° | 2/16 | 0/1 | 0 | 0 |
+| 64 | 35.2 km | 93.0° | 2/11 | — | 2 | 0 |
+| 128 | 18.1 km | 93.0° | 1/6 | — | 1 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Mocho-Choshuenco, Pirehueico eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

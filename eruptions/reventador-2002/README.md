@@ -34,6 +34,20 @@ The equal-block geographic negative log score is 0.926. The 95% predictive inter
 
 Only the 1 cm level meets the display rules. It encloses the vent and **17 of 68 sites**, below the 90% target at the minimum level. The observation atlas above includes the thin sites beyond these frames at finer relief resolution. The bulk integral includes the thinner beds, which contribute 30.2% of the median estimate. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Grid and integration](results/wrapped-angular-covariance/deposit.json)
 
+**Geological review. Defer interpreting the affected feature.** The sole 1 cm arc turns east of the vent and exits west and south, with only the 0.4 cm S2 reading to constrain its southeast side. Both 1 cm branches leave the western edge across an unsampled sector, and the two visible stations constrain only the southern and eastern sides. The 1 cm outline closes 66 km west and excludes 11 of 28 measurements of at least 1 cm, including western groups S31–34 and S39–43. Check S2 timing and compaction against the western groups and seek an independent section in the first 40 km west of the crater.
+
+### Direction and field support
+
+The largest gap between station bearings spans 209.5° clockwise from 284.1°. It accounts for **0.0103 km³ (12.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 66.1 km | 262.5° | 11/28 | — | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Area ranks and four bulk volume estimates for the preserved ash](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

@@ -40,6 +40,22 @@ The 1 cm contour encloses 78 of 206 sites (37.9%). The display floor prevents 90
 
 [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Physical comparisons and Ritzville transect](../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md)
 
+**Geological review. Defer interpreting the affected feature.** The 4 cm loop barely extends 3 km east and encloses one illustrated interval, leaving the 20 cm CAREY1 bed and 14–18 cm transect outside. The 1–2 cm arcs exit northeast, but the tiny 4 cm loop misses both eastern transects with 4.3–7.7 cm beds 34–50 km east. The 1 cm line ends 158 km east before the off-panel Ritzville maximum, and all 30 measurements of at least 4 cm lie outside the tiny 4 cm loop. Test the eastern transects and the off-panel 7 cm JD11 bed separately, keeping partial sections distinct from measurements.
+
+### Direction and field support
+
+The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.015 km³ (2.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 172 km | 66.0° | 37/89 | 2/15 | 2 | 0 |
+| 2 | 82.7 km | 61.5° | 13/52 | 5/7 | 2 | 0 |
+| 4 | 3.23 km | 79.5° | 30/30 | — | 0 | 1 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Mount St. Helens eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

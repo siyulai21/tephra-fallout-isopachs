@@ -24,6 +24,25 @@ The median and quartile thickness maps integrate over Earth. The conditional vol
 
 The 1 cm outer contour encloses 59 of 76 sites (77.6%). The 32 cm innermost contour encloses the vent and 2 sites in the same footprint. Seventy of 76 sections lie east or southeast of the source. The 1 cm display floor leaves some sub-centimetre sites outside the outer contour. The upwind outline has little field support. The full-deposit contour view contains 74 sites. The observation atlas locates all 76. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/cordon-caulle-2011/coverage.csv)
 
+**Geological review. Use this feature with caution.** The 1–16 cm arcs turn tightly around northwestern stations, while the southeastern 32 cm loop encloses 55 and 86 cm beds but misses a 38 cm bed. The 1–2 cm lines exit southeast, and the closed 4–32 cm loops place several 20–28 cm beds between 8 and 16 cm. The 1–32 cm plume follows southeastern stations, but the 1 cm tip lies about 33 km beyond them and the 2 cm loop misses PC-038’s 3 cm minimum. Check the 16–32 cm crossings along the southeastern transect and the unresolved zero entries near PC-GPS157.
+
+### Direction and field support
+
+The largest gap between station bearings spans 167.7° clockwise from 158.3°. It accounts for **0.0107 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 143 km | 124.5° | 7/62 | 0/1 | 3 | 0 |
+| 2 | 88.3 km | 126.0° | 2/41 | 1/1 | 6 | 0 |
+| 4 | 61 km | 127.5° | 0/34 | — | 5 | 0 |
+| 8 | 43.7 km | 129.0° | 1/19 | — | 2 | 0 |
+| 16 | 31.3 km | 130.5° | 9/17 | — | 0 | 0 |
+| 32 | 21.6 km | 130.5° | 3/5 | — | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Cordón Caulle 2011 eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

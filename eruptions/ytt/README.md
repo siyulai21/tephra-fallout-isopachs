@@ -26,6 +26,28 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 The 1 cm outer isopach encloses 98 of 109 modeled records. At the 1 cm minimum, coverage is below the 90% target. The 256 cm innermost level encloses the vent and 1 modeled record in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
 
+**Geological review. Defer interpreting the affected feature.** The 256 cm loop surrounds Lake Toba and 128 cm clips the southern corners, with only Haranggaol’s 250 cm minimum in view. Inside clipped 8–16 cm arcs the 32–256 cm loops look smooth, yet BAR94-25 northwest of Toba records 8–9 cm against 44 cm mapped. The 1–16 cm ovals extend northwest, but 10–12 cm at Tejpur and Morgaon fall outside 2 cm while 32–256 cm crowd Sumatra. Compare the Indian beds and western ocean cores by region and test whether the northern 1 cm limit shifts with those groups.
+
+### Direction and field support
+
+The largest gap between station bearings spans 68.0° clockwise from 81.9°. It accounts for **246 km³ (14.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 3.63e+03 km | 310.5° | 0/69 | 0/3 | 0 | 1 |
+| 2 | 2.93e+03 km | 310.5° | 7/68 | 0/3 | 1 | 3 |
+| 4 | 2.29e+03 km | 309.0° | 26/54 | 1/3 | 4 | 5 |
+| 8 | 1.72e+03 km | 309.0° | 17/34 | 0/2 | 6 | 2 |
+| 16 | 1.21e+03 km | 309.0° | 5/11 | 0/2 | 3 | 2 |
+| 32 | 755 km | 310.5° | 0/1 | 0/2 | 4 | 2 |
+| 64 | 430 km | 312.0° | — | 0/1 | 0 | 0 |
+| 128 | 239 km | 316.5° | — | 0/1 | 0 | 0 |
+| 256 | 91.7 km | 331.5° | — | — | 0 | 0 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 | Bulk volume calculation | km³ |

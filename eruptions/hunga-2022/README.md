@@ -30,6 +30,21 @@ With equal weight per populated geographic block, the mean negative log score is
 
 The 1 cm contour encloses about 49,310 km² and all stations. The 2 cm footprint includes 52 stations. The regional maps use generalized shorelines. Use the [island close-ups](observations/README.md#island-detail-indexes) to locate the field sections. The three views share the same stations because the entire survey occupies a narrow distance band. [Contour support](results/wrapped-angular-covariance/support.json.gz)
 
+**Geological review. Defer interpreting the affected feature.** Only fragments of 1 cm show, and 2 cm clips east while enclosing the conditional 1.5 cm ceiling on Tongatapu. The 2 cm loop passes between Tongatapu and thinner beds on ʻEua, while 1 cm clips east and south with only provisional core TM-6 to the west. The 1–2 cm ovals span a 147° northern sampling gap and 1 cm reaches 164 km east despite a 100 km survey radius. Check seabed records along the eastern and southern 1 cm rim and verify how the Neiafu roof dusting was measured.
+
+### Direction and field support
+
+The largest gap between station bearings spans 147.3° clockwise from 260.1°. It accounts for **0.487 km³ (23.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 170 km | 115.5° | 0/51 | 0/3 | 0 | 0 |
+| 2 | 102 km | 114.0° | 0/39 | 0/3 | 6 | 1 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Area curves showing too few consecutive supported contours for the three thinning laws](results/wrapped-angular-covariance/volume-methods/thickness-area.png)

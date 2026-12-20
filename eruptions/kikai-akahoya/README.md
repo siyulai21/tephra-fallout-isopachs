@@ -28,6 +28,26 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 The 2 cm outer contour encloses 179 of 187 sites (95.7%). The 128 cm innermost contour encloses the vent and 20 sites in one footprint. Most constraints are northeast of the caldera. The Smithsonian reference point near Satsuma Iwojima approximates a source in the western caldera. The exact vent is uncertain. The marine and southern sectors have little direct coverage. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/kikai-akahoya/coverage.csv)
 
+**Geological review. Defer interpreting the affected feature.** Only a southwest sliver of 16 cm shows, while 32–128 cm leave the frame with Heikenojo’s 73 cm bed inside 128 cm. The 128 cm line narrows beside the vent then bulges east beyond Takeshima, while the 2–64 cm arcs leave the frame across unsampled sea. The 32–128 cm core points east of thick Kyushu sections and 2–16 cm sweep offshore, with 2 cm reaching 101 km past the easternmost site. Seek Unit A marine sections east of Kyushu and check whether the assumed vent and Iwojima minima control the bend near the source.
+
+### Direction and field support
+
+The largest gap between station bearings spans 63.4° clockwise from 127.4°. It accounts for **0.191 km³ (4.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
+
+| cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 210 km | 72.0° | 3/152 | 0/18 | 2 | 0 |
+| 4 | 169 km | 72.0° | 6/140 | 0/18 | 3 | 0 |
+| 8 | 133 km | 70.5° | 6/122 | 0/18 | 2 | 0 |
+| 16 | 102 km | 70.5° | 12/90 | 1/12 | 2 | 0 |
+| 32 | 74.6 km | 70.5° | 24/53 | 3/10 | 0 | 0 |
+| 64 | 50.4 km | 70.5° | 7/14 | 0/4 | 0 | 0 |
+| 128 | 28.6 km | 69.0° | 0/5 | 0/4 | 2 | 2 |
+
+<!-- end of generated contour table -->
+
 ## Thickness–√area extrapolations
 
 ![Bulk airfall volume alternatives for Kikai–Akahoya eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
