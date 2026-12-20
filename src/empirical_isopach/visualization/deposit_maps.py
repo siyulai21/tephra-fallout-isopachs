@@ -8,7 +8,7 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter, MaxNLocator
 import numpy as np
 
-from src.Laea import make_laea_transform
+from ..core.projection import make_laea_transform
 from .contour_labels import place_contour_labels
 from .deposit_field import FIRST_CM
 from .contour_limits import local_half_width

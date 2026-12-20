@@ -8,8 +8,8 @@ import numpy as np
 from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter
-from src.Laea import make_laea_transform
-from src.empirical_isopach.core.earth import EarthDomain
+from ..core.projection import make_laea_transform
+from ..core.earth import EarthDomain
 from .style import INTERPRETED_UPPER_EDGE, OBSERVATION_MARKERS
 
 INK = "#183843"

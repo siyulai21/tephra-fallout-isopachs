@@ -13,137 +13,33 @@ dependencies = ["numpy>=2", "scipy>=1.12", "pandas>=2", "matplotlib>=3.8", "cont
 test = ["pytest>=8", "xlrd==2.0.2"]
 
 [project.scripts]
-tephra-isopachs = "src.empirical_isopach.cli:main"
+tephra-isopachs = "empirical_isopach.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["src*"]
+[tool.setuptools]
+package-dir = {"" = "src", "src" = "src", "empirical_isopach._data" = "data"}
+packages = [
+    "empirical_isopach", "empirical_isopach.core", "empirical_isopach.models",
+    "empirical_isopach.models.wrapped_angular", "empirical_isopach.thickness_area",
+    "empirical_isopach.visualization", "empirical_isopach._data", "src",
+]
+# Limit both wheels and source distributions to runtime resources. Restored
+# papers, supplements and local replay files can coexist with these paths.
+include-package-data = false
 
 [tool.setuptools.package-data]
-"src.empirical_isopach" = ["assets/*.geojson.gz", "assets/*.csv.gz", "assets/*.json", "assets/shorelines/*", "assets/relief/*.npz", "assets/relief/*.json"]
-
-[tool.setuptools.data-files]
-"share/tephra-fallout-isopachs/audits/reventador-2002" = ["data/audits/reventador-2002/provenance.json", "data/audits/reventador-2002/archive-sites.json"]
-"share/tephra-fallout-isopachs/audits/hunga-2022" = ["data/audits/hunga-2022/provenance.json", "data/audits/hunga-2022/archive-sites.json"]
-"share/tephra-fallout-isopachs/audits/novarupta-1912" = ["data/audits/novarupta-1912/provenance.json", "data/audits/novarupta-1912/archive-sites.json"]
-"share/tephra-fallout-isopachs/audits/aniakchak-1931" = ["data/audits/aniakchak-1931/provenance.json", "data/audits/aniakchak-1931/archive-sites.json"]
-"share/tephra-fallout-isopachs/audits/veidivotn-1477" = ["data/audits/veidivotn-1477/provenance.json", "data/audits/veidivotn-1477/archive-sites.json"]
-"share/tephra-fallout-isopachs/audits/calbuco-2015" = ["data/audits/calbuco-2015/*.*"]
-"share/tephra-fallout-isopachs/audits/calbuco-2015/primary" = ["data/audits/calbuco-2015/primary/*.*"]
-"share/tephra-fallout-isopachs/audits/tajogaite-2021" = ["data/audits/tajogaite-2021/*.*"]
-"share/tephra-fallout-isopachs/audits/tajogaite-2021/figures" = ["data/audits/tajogaite-2021/figures/*.*"]
-"share/tephra-fallout-isopachs/sources/calbuco-2015" = ["data/sources/calbuco-2015/*.*"]
-"share/tephra-fallout-isopachs/sources/tajogaite-2021" = ["data/sources/tajogaite-2021/*.*"]
-"share/tephra-fallout-isopachs/audits/askja-1875" = ["data/audits/askja-1875/*.*"]
-"share/tephra-fallout-isopachs/audits/el-chichon-1982" = ["data/audits/el-chichon-1982/*.*"]
-"share/tephra-fallout-isopachs/audits/fuji-1707" = ["data/audits/fuji-1707/*.*"]
-"share/tephra-fallout-isopachs/audits/fuji-1707/speedway" = ["data/audits/fuji-1707/speedway/*.*"]
-"share/tephra-fallout-isopachs/audits/hudson-1991" = ["data/audits/hudson-1991/*.*"]
-"share/tephra-fallout-isopachs/audits/hudson-1991/figures" = ["data/audits/hudson-1991/figures/*.*"]
-"share/tephra-fallout-isopachs/audits/kikai-akahoya" = ["data/audits/kikai-akahoya/*.*"]
-"share/tephra-fallout-isopachs/audits/mocho-enco" = ["data/audits/mocho-enco/*.*"]
-"share/tephra-fallout-isopachs/audits/mocho-huilo" = ["data/audits/mocho-huilo/*.*"]
-"share/tephra-fallout-isopachs/audits/mocho-neltume" = ["data/audits/mocho-neltume/*.*"]
-"share/tephra-fallout-isopachs/audits/mocho-pirehueico" = ["data/audits/mocho-pirehueico/*.*"]
-"share/tephra-fallout-isopachs/audits/mount-st-helens-1980" = ["data/audits/mount-st-helens-1980/*.*"]
-"share/tephra-fallout-isopachs/audits/mount-st-helens-1980/reinspection" = ["data/audits/mount-st-helens-1980/reinspection/*.*"]
-"share/tephra-fallout-isopachs/audits/mount-st-helens-1980/reinspection/davis" = ["data/audits/mount-st-helens-1980/reinspection/davis/*.*"]
-"share/tephra-fallout-isopachs/audits/mount-st-helens-1980/reinspection/figures" = ["data/audits/mount-st-helens-1980/reinspection/figures/*.*"]
-"share/tephra-fallout-isopachs/audits/mount-st-helens-1980/reinspection/loading" = ["data/audits/mount-st-helens-1980/reinspection/loading/*.*"]
-"share/tephra-fallout-isopachs/audits/mount-st-helens-1980/reinspection/wood" = ["data/audits/mount-st-helens-1980/reinspection/wood/*.*"]
-"share/tephra-fallout-isopachs/audits/taupo-232" = ["data/audits/taupo-232/*.*"]
-"share/tephra-fallout-isopachs/audits/vesuvius-1631" = ["data/audits/vesuvius-1631/provenance.json", "data/audits/vesuvius-1631/archive-sites.json"]
-"share/tephra-fallout-isopachs/audits/vesuvius-pollena-472" = ["data/audits/vesuvius-pollena-472/*.*"]
-"share/tephra-fallout-isopachs/sources/askja-1875" = ["data/sources/askja-1875/*.*", "data/sources/askja-1875/SHA256SUMS"]
-"share/tephra-fallout-isopachs/sources/el-chichon-1982" = ["data/sources/el-chichon-1982/*.*"]
-"share/tephra-fallout-isopachs/sources/fuji-1707" = ["data/sources/fuji-1707/*.*"]
-"share/tephra-fallout-isopachs/sources/hudson-1991" = ["data/sources/hudson-1991/*.*"]
-"share/tephra-fallout-isopachs/sources/kikai-akahoya" = ["data/sources/kikai-akahoya/*.*"]
-"share/tephra-fallout-isopachs/sources/mocho-choshuenco" = ["data/sources/mocho-choshuenco/*.*"]
-"share/tephra-fallout-isopachs/sources/mocho-choshuenco/fontijn" = ["data/sources/mocho-choshuenco/fontijn/*.*"]
-"share/tephra-fallout-isopachs/sources/mocho-choshuenco/liquine" = ["data/sources/mocho-choshuenco/liquine/*.*"]
-"share/tephra-fallout-isopachs/sources/mount-st-helens-1980" = ["data/sources/mount-st-helens-1980/*.*"]
-"share/tephra-fallout-isopachs/sources/mount-st-helens-1980/reinspection" = ["data/sources/mount-st-helens-1980/reinspection/*.*"]
-"share/tephra-fallout-isopachs/sources/mount-st-helens-1980/reinspection/loading" = ["data/sources/mount-st-helens-1980/reinspection/loading/*.*"]
-"share/tephra-fallout-isopachs/sources/mount-st-helens-1980/reinspection/wood" = ["data/sources/mount-st-helens-1980/reinspection/wood/*.*"]
-"share/tephra-fallout-isopachs/sources/taupo-232" = ["data/sources/taupo-232/*.*", "data/sources/taupo-232/SHA256SUMS"]
-"share/tephra-fallout-isopachs/sources/vesuvius-pollena-472" = ["data/sources/vesuvius-pollena-472/*.*"]
-"share/tephra-fallout-isopachs/audits/cordon-caulle-2011" = ["data/audits/cordon-caulle-2011/*.*"]
-# Local copies of linked originals must stay outside source and wheel distributions.
-"share/tephra-fallout-isopachs/sources/cordon-caulle-2011" = [
-    "data/sources/cordon-caulle-2011/README.md",
-    "data/sources/cordon-caulle-2011/upstream.json",
+empirical_isopach = [
+    "assets/*.geojson.gz", "assets/*.csv.gz", "assets/*.json",
+    "assets/README.md", "assets/relief/README.md", "assets/relief/*.npz", "assets/relief/*.json",
+    "assets/shorelines/README.md", "assets/shorelines/LICENSE.TXT", "assets/shorelines/COPYING.LESSERv3",
+    "assets/shorelines/index.json", "assets/shorelines/*.gz", "assets/shorelines/shore-*.zip",
 ]
-"share/tephra-fallout-isopachs/audits/toya" = ["data/audits/toya/*.*"]
-"share/tephra-fallout-isopachs/sources/toya" = [
-    "data/sources/toya/README.md",
-    "data/sources/toya/*.csv",
-    "data/sources/toya/*.json",
-    "data/sources/toya/fall-points.zip",
-    "data/sources/toya/kakuwa-fig1b.png",
+"empirical_isopach._data" = [
+    "datasets.json", "all-observations.csv", "observation-dois.json", "README.md", "inputs/*.csv", "eruptions/*.csv",
+    "audits/**/*provenance.json", "audits/**/archive-*.json",
+    "audits/**/cryptotephra-*.json", "audits/**/input.csv",
+    "sources/*/upstream.json", "sources/*/field-records.csv",
 ]
-"share/tephra-fallout-isopachs/audits/toya/figures" = ["data/audits/toya/figures/*.*"]
-"share/tephra-fallout-isopachs/sources/aira-osumi" = ["data/sources/aira-osumi/*.*"]
-"share/tephra-fallout-isopachs/audits/aira-osumi" = ["data/audits/aira-osumi/*.*"]
-"share/tephra-fallout-isopachs/audits/aira-osumi/figures" = ["data/audits/aira-osumi/figures/*.*"]
-"share/tephra-fallout-isopachs/sources/shikotsu-1" = ["data/sources/shikotsu-1/*.*"]
-"share/tephra-fallout-isopachs/audits/shikotsu-1" = ["data/audits/shikotsu-1/*.*"]
-"share/tephra-fallout-isopachs/audits/shikotsu-1/figures" = ["data/audits/shikotsu-1/figures/*.*"]
-"share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite" = ["data/audits/Campanian-Ignimbrite/*.json", "data/audits/Campanian-Ignimbrite/*.csv", "data/audits/Campanian-Ignimbrite/README.md"]
-"share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite/second-review" = ["data/audits/Campanian-Ignimbrite/second-review/*.json", "data/audits/Campanian-Ignimbrite/second-review/*.csv", "data/audits/Campanian-Ignimbrite/second-review/README.md"]
-"share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite/northern-flank" = ["data/audits/Campanian-Ignimbrite/northern-flank/*.json", "data/audits/Campanian-Ignimbrite/northern-flank/*.csv", "data/audits/Campanian-Ignimbrite/northern-flank/README.md"]
-"share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite/northern-bounds" = ["data/audits/Campanian-Ignimbrite/northern-bounds/*.json", "data/audits/Campanian-Ignimbrite/northern-bounds/*.csv", "data/audits/Campanian-Ignimbrite/northern-bounds/README.md"]
-"share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite/occurrence-review" = ["data/audits/Campanian-Ignimbrite/occurrence-review/*.json", "data/audits/Campanian-Ignimbrite/occurrence-review/*.csv", "data/audits/Campanian-Ignimbrite/occurrence-review/README.md"]
-"share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite/occurrence-review/aegean" = ["data/audits/Campanian-Ignimbrite/occurrence-review/aegean/*"]
-"share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite/black-sea" = ["data/audits/Campanian-Ignimbrite/black-sea/*.json", "data/audits/Campanian-Ignimbrite/black-sea/*.csv", "data/audits/Campanian-Ignimbrite/black-sea/README.md", "data/audits/Campanian-Ignimbrite/black-sea/core-sections.png"]
-"share/tephra-fallout-isopachs/audits/Campanian-Ignimbrite/black-sea/profiles" = ["data/audits/Campanian-Ignimbrite/black-sea/profiles/*"]
-"share/tephra-fallout-isopachs/sources/campanian-ignimbrite/black-sea" = ["data/sources/campanian-ignimbrite/black-sea/*.tsv", "data/sources/campanian-ignimbrite/black-sea/README.md"]
-"share/tephra-fallout-isopachs/sources/campanian-ignimbrite" = ["data/sources/campanian-ignimbrite/*.csv", "data/sources/campanian-ignimbrite/README.md"]
-"share/tephra-fallout-isopachs/audits/Laacher-See" = ["data/audits/Laacher-See/*.json", "data/audits/Laacher-See/*.csv", "data/audits/Laacher-See/README.md"]
-"share/tephra-fallout-isopachs/audits/Laacher-See/second-review" = ["data/audits/Laacher-See/second-review/*.json", "data/audits/Laacher-See/second-review/*.csv", "data/audits/Laacher-See/second-review/README.md"]
-"share/tephra-fallout-isopachs/sources/laacher-see" = ["data/sources/laacher-see/*.csv", "data/sources/laacher-see/*.xlsx", "data/sources/laacher-see/README.md"]
-"share/tephra-fallout-isopachs/audits/Sakurajima-historical/wrapped-sources" = ["data/audits/Sakurajima-historical/wrapped-sources/*.geojson"]
-"share/tephra-fallout-isopachs/audits/Sakurajima-historical/anei" = ["data/audits/Sakurajima-historical/anei/*.json"]
-"share/tephra-fallout-isopachs/audits/Sakurajima-historical/bunmei" = ["data/audits/Sakurajima-historical/bunmei/*.json"]
-"share/tephra-fallout-isopachs" = ["data/datasets.json", "data/README.md"]
-"share/tephra-fallout-isopachs/eruptions" = ["data/eruptions/*.csv"]
-"share/tephra-fallout-isopachs/inputs" = ["data/inputs/*.csv"]
-"share/tephra-fallout-isopachs/audits/B-Tm" = ["data/audits/B-Tm/*.json", "data/audits/B-Tm/*.csv", "data/audits/B-Tm/*.md"]
-"share/tephra-fallout-isopachs/audits/B-Tm/two-phase" = ["data/audits/B-Tm/two-phase/*.json", "data/audits/B-Tm/two-phase/*.csv", "data/audits/B-Tm/two-phase/*.md"]
-"share/tephra-fallout-isopachs/audits/B-Tm/two-phase/figures" = ["data/audits/B-Tm/two-phase/figures/*"]
-"share/tephra-fallout-isopachs/audits/YTT" = ["data/audits/YTT/*.xlsx", "data/audits/YTT/*.json", "data/audits/YTT/*.csv", "data/audits/YTT/*.md"]
-
-"share/tephra-fallout-isopachs/audits/YTT/second-review" = ["data/audits/YTT/second-review/*.json", "data/audits/YTT/second-review/*.csv", "data/audits/YTT/second-review/*.md"]
-"share/tephra-fallout-isopachs/audits/YTT/second-review/figures" = ["data/audits/YTT/second-review/figures/*"]
-"share/tephra-fallout-isopachs/audits/YTT/sensitivity" = ["data/audits/YTT/sensitivity/*.csv"]
-
-"share/tephra-fallout-isopachs/audits/Ilopango-TBJ/field-logs" = ["data/audits/Ilopango-TBJ/field-logs/*.json"]
-"share/tephra-fallout-isopachs/audits/Ilopango-TBJ/petapilla" = ["data/audits/Ilopango-TBJ/petapilla/*.json", "data/audits/Ilopango-TBJ/petapilla/*.csv", "data/audits/Ilopango-TBJ/petapilla/README.md"]
-"share/tephra-fallout-isopachs/audits/Ilopango-TBJ/reaudit" = ["data/audits/Ilopango-TBJ/reaudit/*.json"]
-"share/tephra-fallout-isopachs/audits/Ilopango-TBJ" = ["data/audits/Ilopango-TBJ/*.json", "data/audits/Ilopango-TBJ/*.csv", "data/audits/Ilopango-TBJ/*.png", "data/audits/Ilopango-TBJ/README.md"]
-"share/tephra-fallout-isopachs/audits/Sakurajima-Satsuma" = ["data/audits/Sakurajima-Satsuma/*.json", "data/audits/Sakurajima-Satsuma/*.csv", "data/audits/Sakurajima-Satsuma/*.png", "data/audits/Sakurajima-Satsuma/README.md"]
-"share/tephra-fallout-isopachs/audits/Pinatubo-1991/reaudit" = ["data/audits/Pinatubo-1991/reaudit/*.json"]
-"share/tephra-fallout-isopachs/audits/Pinatubo-1991" = ["data/audits/Pinatubo-1991/*.json"]
-"share/tephra-fallout-isopachs/audits/Minoan" = ["data/audits/Minoan/*.json", "data/audits/Minoan/*.csv", "data/audits/Minoan/README.md"]
-"share/tephra-fallout-isopachs/audits/Minoan/occurrence-review" = ["data/audits/Minoan/occurrence-review/*.csv", "data/audits/Minoan/occurrence-review/*.json", "data/audits/Minoan/occurrence-review/README.md"]
-"share/tephra-fallout-isopachs/audits/Minoan/occurrence-review/bond-1976" = ["data/audits/Minoan/occurrence-review/bond-1976/*"]
-"share/tephra-fallout-isopachs/audits/Minoan/occurrence-review/precursor" = ["data/audits/Minoan/occurrence-review/precursor/*"]
-"share/tephra-fallout-isopachs/audits/Minoan/occurrence-review/position-figures" = ["data/audits/Minoan/occurrence-review/position-figures/*"]
-"share/tephra-fallout-isopachs/audits/Aso-4" = ["data/audits/Aso-4/*.json", "data/audits/Aso-4/*.csv", "data/audits/Aso-4/*.xlsx", "data/audits/Aso-4/README.md"]
-"share/tephra-fallout-isopachs/audits/Aso-4/u1429" = ["data/audits/Aso-4/u1429/provenance.json", "data/audits/Aso-4/u1429/346_description_U1429B.XLSX", "data/audits/Aso-4/u1429/README.md"]
-"share/tephra-fallout-isopachs/audits/Aso-4/ulleung" = ["data/audits/Aso-4/ulleung/*.json", "data/audits/Aso-4/ulleung/*.csv", "data/audits/Aso-4/ulleung/README.md"]
-"share/tephra-fallout-isopachs/audits/Aso-4/occurrence-review" = ["data/audits/Aso-4/occurrence-review/*.json", "data/audits/Aso-4/occurrence-review/*.csv", "data/audits/Aso-4/occurrence-review/*.zip", "data/audits/Aso-4/occurrence-review/README.md"]
-"share/tephra-fallout-isopachs/audits/Aso-4/occurrence-review/yasuda" = ["data/audits/Aso-4/occurrence-review/yasuda/*"]
-"share/tephra-fallout-isopachs/audits/Aso-4/occurrence-review/mijiro" = ["data/audits/Aso-4/occurrence-review/mijiro/*"]
-"share/tephra-fallout-isopachs/audits/Aso-4/occurrence-review/ponyanbetsu" = ["data/audits/Aso-4/occurrence-review/ponyanbetsu/*"]
-"share/tephra-fallout-isopachs/audits/Aso-4/occurrence-review/core-images" = ["data/audits/Aso-4/occurrence-review/core-images/*"]
-"share/tephra-fallout-isopachs/audits/Mazama" = ["data/audits/Mazama/*.json", "data/audits/Mazama/*.csv", "data/audits/Mazama/*.md"]
-"share/tephra-fallout-isopachs/audits/Mazama/principal-ranges" = ["data/audits/Mazama/principal-ranges/*.json", "data/audits/Mazama/principal-ranges/*.csv", "data/audits/Mazama/principal-ranges/*.md"]
-"share/tephra-fallout-isopachs/audits/Mazama/young-marker-review" = ["data/audits/Mazama/young-marker-review/*.json", "data/audits/Mazama/young-marker-review/*.csv", "data/audits/Mazama/young-marker-review/*.md", "data/audits/Mazama/young-marker-review/*.png"]
-"share/tephra-fallout-isopachs/sources/ilopango-tbj" = ["data/sources/ilopango-tbj/*.xls", "data/sources/ilopango-tbj/*.csv", "data/sources/ilopango-tbj/README.md"]
-"share/tephra-fallout-isopachs/sources/sakurajima-satsuma" = ["data/sources/sakurajima-satsuma/*.xlsx", "data/sources/sakurajima-satsuma/*.csv", "data/sources/sakurajima-satsuma/*.json", "data/sources/sakurajima-satsuma/README.md"]
-"share/tephra-fallout-isopachs/sources/minoan" = ["data/sources/minoan/*.xlsx", "data/sources/minoan/*.tsv", "data/sources/minoan/README.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = ["src", "."]

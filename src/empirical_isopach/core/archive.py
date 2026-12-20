@@ -5,7 +5,7 @@ import re
 
 import numpy as np
 
-from src.Laea import make_laea_transform
+from .projection import make_laea_transform
 from .catalog import data_directory, dataset_record
 
 ELIGIBLE = {"cryptotephra_only","dispersed_no_continuous_bed","inspected_no_bed"}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tephra atlas · Fallout thickness and isopachs</title>
+  <meta name="description" content="Explore measured tephra thickness, reported limits and modelled isopachs. Download field observations for each eruption.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#world">
+      <svg width="46" height="40" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.6">
+          <path d="M2 27C6 9 31 -1 42 7S35 29 16 35C8 37 0 34 2 27Z"/>
+          <path d="M7 26C12 13 33 4 36 11S22 28 14 30C8 32 6 29 7 26Z"/>
+          <path d="M12 25C14 20 23 14 25 17S18 25 15 26Q11 27 12 25Z"/>
+        </g>
+        <circle cx="15" cy="23" r="2.5" fill="#ffab6d"/>
+      </svg>
+      Tephra atlas
+    </a>
+    <span id="totals"></span>
+    <nav><a href="https://github.com/siyulai21/tephra-fallout-isopachs/tree/main/eruptions">Catalogue</a>
+      <a href="https://github.com/siyulai21/tephra-fallout-isopachs">Project</a></nav>
+  </header>
+  <main>
+    <aside aria-label="Eruption catalogue">
+      <div id="overview">
+        <section>
+          <p class="label">Global catalogue</p>
+          <h1>Explore fallout</h1>
+          <p>Select a vent or an eruption to compare modelled thickness with field observations.</p>
+          <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, unit or year">
+        </section>
+        <div id="list" aria-label="Matching eruptions"></div>
+        <footer><a id="master" href="https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/main/data/all-observations.csv">Download all observations ↓</a> · <a href="https://github.com/siyulai21/tephra-fallout-isopachs/tree/main/data#combined-observation-table">CSV guide</a></footer>
+      </div>
+      <section id="detail" hidden>
+        <a class="back" href="#world">← All eruptions</a>
+        <p class="label" id="age"></p>
+        <h1 id="name" tabindex="-1"></h1>
+        <p id="unit"></p>
+        <p id="caution" hidden>Provisional input. The source audit is pending.</p>
+        <details id="geology">
+          <summary id="assessment"></summary>
+          <p id="review"></p>
+        </details>
+        <div class="label">Modelled median isopachs · cm</div>
+        <div id="levels" aria-label="Toggle contours by thickness"></div>
+        <p id="gap"></p>
+        <div class="rule">
+          <label><input type="checkbox" id="show-sites" checked> <b id="count"></b></label>
+          <p class="legend"><span>● Measured</span> <span>▲ Minimum</span> <span>▼ Upper limit</span> <span>◆ Interval</span> <span>✚ Mixed</span></p>
+          <p class="small">Select a site to see the reported value or bounds. Areas without sites have unknown deposition.</p>
+        </div>
+        <a id="download" class="download">Download sites · CSV ↓</a>
+        <div class="links"><a id="case">Case &amp; field review</a><a id="reported">Source table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits</a></div>
+      </section>
+      <div id="status" role="status">Loading the catalogue…</div>
+      <noscript>Enable JavaScript to view the map or download all observations above.</noscript>
+    </aside>
+    <section id="canvas" aria-label="Interactive map">
+      <div id="map" aria-label="Eruption locations and median thickness contours"></div>
+      <div id="scales" role="group" aria-label="Map extent" hidden>
+        <button data-frame="full">Footprint</button>
+        <button data-frame="intermediate">Regional</button>
+        <button data-frame="proximal">Vent</button>
+        <button data-frame="sites">All sites</button>
+      </div>
+      <div id="key"><span class="vent"></span> Eruption vent</div>
+    </section>
+  </main>
+</body>
+</html>

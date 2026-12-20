@@ -37,10 +37,10 @@ def test_distribution_excludes_locally_restored_papers(tmp_path):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.touch()
     with (release.ROOT / "pyproject.toml").open("rb") as stream:
-        packages = tomllib.load(stream)["tool"]["setuptools"]["data-files"]
+        patterns = tomllib.load(stream)["tool"]["setuptools"]["package-data"]["empirical_isopach._data"]
     included = {
-        tmp_path / path for patterns in packages.values() for pattern in patterns
-        for path in glob(pattern, root_dir=tmp_path, recursive=True)
+        tmp_path / "data" / path for pattern in patterns
+        for path in glob(pattern, root_dir=tmp_path / "data", recursive=True)
     }
     assert included == {tmp_path / "data/sources" / name for name in public}
 

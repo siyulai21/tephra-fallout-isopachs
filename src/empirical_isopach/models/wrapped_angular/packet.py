@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 import os
 import numpy as np
-from src.empirical_isopach.core.earth import EarthDomain
+from ...core.earth import EarthDomain
 from ...core.numerics import REFERENCE
 from .geometry import (
     ALL_BEARING, TWO_REACH, DEFAULT_CONTINUATION, LOCAL_DIRECTION, LOCAL_MODES, NORMALIZED_TRANSPORT,

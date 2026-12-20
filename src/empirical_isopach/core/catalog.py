@@ -1,12 +1,11 @@
 """Find bundled input data both in a checkout and an installed distribution."""
 import json
 from pathlib import Path
-import sys
 
 
 def data_directory():
-    candidates = [Path(__file__).parents[3]/"data",
-                  Path(sys.prefix)/"share/tephra-fallout-isopachs"]
+    package = Path(__file__).resolve().parents[1]
+    candidates = [package / "_data", package.parents[1] / "data"]
     for candidate in candidates:
         if (candidate/"datasets.json").exists():
             return candidate

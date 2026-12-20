@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from src.Laea import make_laea_transform
+from .projection import make_laea_transform
 
 
 @dataclass
