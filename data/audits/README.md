@@ -42,5 +42,6 @@ An audit traces a published measurement or bound to a site, records its units an
 | Tambora | [Likely place names, original sources and unresolved field choices](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |
 | Taupō | Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |
 | Veiðivötn 1477 | [43 field sites and five separate records](veidivotn-1477/README.md) from the 1477 basaltic fall. [Provisional reconstruction](../../eruptions/veidivotn-1477/README.md). |
+| Vesuvius, 1631 | [Field audit](vesuvius-1631/README.md) · [Section and core positions](../sources/vesuvius-1631/README.md). Main fallout, late ash and the tentative Monticchio bed. |
 | Vesuvius, Pollena | Partial sums, inferred spreadsheet units, distal controls and conflicting VEI assessments. [Field audit](vesuvius-pollena-472/README.md) |
 | Youngest Toba Tuff | Site readings and conditional archive bounds across the full survey. [Field audit](YTT/second-review/README.md) · [Earlier selection](YTT/README.md) |

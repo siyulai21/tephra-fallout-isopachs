@@ -1,4 +1,4 @@
-"""Check the field evidence behind the two European principal inputs."""
+"""Check the field evidence behind the European principal inputs."""
 
 from benchmarks.european_airfall import build, CASES, CI, LST, read_csv, ROOT
 from src.empirical_isopach.core.audit import audited_data
@@ -165,3 +165,37 @@ def test_world_occurrence_review_keeps_bed_contacts_and_secondary_facies_distinc
             assert hi == int(r["upper_cm"] if lo else r["value_cm"])
             assert not lo or lo == int(r["value_cm"])
     verify()
+
+
+def test_vesuvius_preserves_components_without_counting_secondary_deposits():
+    from benchmarks.mediterranean_airfall import build_1631, field_database, locality_1631
+
+    for path, content in build_1631().items():
+        assert path.read_bytes() == content
+    sites, rows = field_database()
+    assert len(sites) == 573 and len(rows) == 592
+    ledger = {int(c["A"]): locality_1631(n, c) for n, c in sites}
+    assert sum(bool(r["kind"]) for r in ledger.values()) == 71
+    assert sum(r["kind"] == "measurement" for r in ledger.values()) == 20
+    assert [i for i, r in ledger.items() if r["source_class"] == "Late ash only"] == [115, 383, 384, 387]
+    assert ledger[20]["value_cm"] == "14"  # 8 + 6, excluding 45 cm of lahar
+    assert ledger[318]["value_cm"] == "8"  # equal readings are separate deposits
+    assert ledger[115]["kind"] == ledger[494]["kind"] == "lower_limit"
+    assert ledger[115]["value_cm"] == "15" and ledger[494]["value_cm"] == "62"
+    assert not ledger[2]["kind"] and not ledger[2]["value_cm"]
+    accepted = read_csv(resolve_dataset("vesuvius-1631"))
+    assert len(accepted) == len({(r["Lon"], r["Lat"]) for r in accepted}) == 73
+    assert sum(bool(r["Reported_lower_limit_cm"]) for r in accepted) == 51
+    assert [(r["EvidenceID"], r["Thickness"]) for r in accepted[-2:]] == [("SV-G3C", "40"), ("TM23-1", "1")]
+
+
+def test_monticchio_is_water_only_in_the_local_override():
+    import numpy as np
+
+    from benchmarks.hunga_geography import apply
+
+    lon, lat = np.array([15.605699, 14.424110]), np.array([40.929600, 40.875767])
+    land, height = np.ones(2, dtype=bool), np.full(2, -1.)
+    apply(lon, lat, land, height, case="vesuvius-1631")
+    assert land.tolist() == [False, True]
+    assert 640 < height[0] < 665 and height[1] == -1.

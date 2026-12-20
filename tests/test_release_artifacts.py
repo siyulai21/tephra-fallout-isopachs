@@ -159,3 +159,25 @@ def test_refuse_redirected_path(checkout):
     checkout.symlink_to(checkout.with_suffix(".private"))
     with pytest.raises(ValueError, match="redirected"):
         release._restore(release.ATLAS, "0"*64, False)
+
+
+def test_restore_uses_each_reviewed_edition(monkeypatch):
+    requests = []
+    data = b"reviewed"
+    monkeypatch.setattr(release, "_fetch", lambda url, name: requests.append(url) or data)
+    for slug in ("vesuvius-1631", "vesuvius-pollena-472"):
+        path = f"eruptions/{slug}/results/wrapped-angular-covariance/posterior.npz"
+        assert release._download(path, sha256(data).hexdigest()) == data
+    assert requests == [
+        release.DOWNLOADS + "artifacts-vesuvius-1631/vesuvius-1631-posterior.npz",
+        release.DOWNLOADS + "artifacts-latest/vesuvius-pollena-472-posterior.npz",
+    ]
+
+
+def test_release_build_only_accepts_one_registered_case_in_a_new_folder(tmp_path):
+    for invalid in ("../b-tm", "unregistered-eruption", "b-tm --output"):
+        with pytest.raises(ValueError, match="registered eruption"):
+            release.build_case(invalid, tmp_path / "new")
+    assert not (tmp_path / "new").exists()
+    with pytest.raises(FileExistsError):
+        release.build_case("vesuvius-1631", tmp_path)

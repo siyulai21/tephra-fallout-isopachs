@@ -1,0 +1,276 @@
+{
+  "input": "data/inputs/vesuvius-1631-airfall-fitting.csv",
+  "input_sha256": "8248eebac0b95b2fa68944c1ca532069e4b921f30dca5f4ea826175fe9bb5721",
+  "presentation": {
+    "title": "Somma\u2013Vesuvius, 1631 eruption",
+    "age": "16 December 1631 CE (onset)",
+    "target": "Primary fallout including late ash and tentative Monticchio bed",
+    "age_source": "https://doi.org/10.1016/0377-0273(93)90106-2"
+  },
+  "projection": "+proj=laea +lat_0=40.821 +lon_0=14.426 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    14.426,
+    40.821
+  ],
+  "reported_counts": {
+    "Lower limit": 51,
+    "Measured": 22
+  },
+  "n_rows": 73,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -11.98239435463425,
+    -17.728672938975862,
+    108.54905800003966,
+    25.84841209949893
+  ],
+  "colour_limits_cm": [
+    1.0,
+    62.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "289cdc71f319bbb94c03040c0c331715ae60c684866804285d6982c2fef1c2e7"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    },
+    "monticchio": {
+      "file": "data/sources/vesuvius-1631/monticchio.npz",
+      "sha256": "890006d49be3423dd3e7c8d319af5411cfcf8ccbca131fcddc7589e4aff8d3af",
+      "receipt": "data/sources/vesuvius-1631/geography.json",
+      "receipt_sha256": "beed344313e68d856098241f61c6f9d5bd753899ec02ea31613d7f04357b3c66"
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        7.252275085784429,
+        -9.87738130601629,
+        16.489217712586253,
+        3.989943758037609
+      ],
+      "input_rows": [
+        12,
+        18,
+        19,
+        20,
+        21,
+        25,
+        29,
+        60,
+        61,
+        62,
+        63
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        23.79563333514412,
+        -0.10793938377868642,
+        23.96330008703041,
+        0.3950608718801902
+      ],
+      "input_rows": [
+        46,
+        47
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -4.907911484467409,
+        3.989943758037609,
+        17.751833083714214,
+        9.922479215233908
+      ],
+      "input_rows": [
+        7,
+        8,
+        11,
+        14,
+        15,
+        16,
+        17,
+        24,
+        26,
+        27,
+        30,
+        40,
+        45,
+        48,
+        50,
+        51,
+        54,
+        55,
+        56,
+        58,
+        59,
+        70,
+        71,
+        73
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -0.4802308886863153,
+        11.384583799038879,
+        1.4482723489884672,
+        13.313087036713661
+      ],
+      "input_rows": [
+        10
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        4.258902497561373,
+        9.993832991679074,
+        7.896500409797009,
+        12.902421210295099
+      ],
+      "input_rows": [
+        13,
+        28,
+        32,
+        35,
+        36,
+        37,
+        38,
+        41,
+        43,
+        44,
+        49,
+        52,
+        53,
+        65
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        5.647825549221652,
+        15.287749150128718,
+        6.532222036825257,
+        16.796386703563027
+      ],
+      "input_rows": [
+        9,
+        67
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        7.896500409797009,
+        10.327894038984358,
+        13.384274165614293,
+        16.94149256166305
+      ],
+      "input_rows": [
+        3,
+        4,
+        5,
+        6,
+        22,
+        23,
+        31,
+        33,
+        34,
+        39,
+        42,
+        57,
+        64,
+        66,
+        68,
+        69,
+        72
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        17.72115947353857,
+        11.839059815661255,
+        19.649662711213352,
+        13.767563053336037
+      ],
+      "input_rows": [
+        2
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        98.39172950669324,
+        11.762381294290142,
+        100.32023274436803,
+        13.690884531964924
+      ],
+      "input_rows": [
+        74
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Somma\u2013Vesuvius and the Campanian Plain",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -6.0,
+      -11.0,
+      26.0,
+      19.0
+    ],
+    "detail_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "observations": 72
+  },
+  "row_sources": "data/audits/vesuvius-1631/localities.csv",
+  "row_sources_sha256": "3932c00daede0612cd93b64444b02794cd8be64df8bd416c97e09919d277ffcc",
+  "reported_input": "data/inputs/vesuvius-1631-airfall-reported.csv",
+  "reported_input_sha256": "25729371ead657473919e49e9dd8c79d6de3d614f934952679b4231d4b86dcac",
+  "audit": "data/audits/vesuvius-1631/provenance.json",
+  "audit_sha256": "b337ca5794f2d0e75c09f8d14ba3e2d0c8e2e0de1fb2bf60a18282f9db314a43",
+  "files_sha256": {
+    "overview.png": "43fe43aa551bfbd14d8b19cb411f54b8676281748b45f84e6cbcd08fb36540c4",
+    "detail-01.png": "5617242c346ba242cbd602f28d68bcbc8db6ecc79db5acd16d460cd7f83074aa",
+    "detail-02.png": "c3aa02b12e4a8fd42e1f27c9cd3c1790717c0cc167504e018d071bb2f42be655",
+    "detail-03.png": "cd0b011e5a86430d43777f02cf4d0e022d2739b0c7104c0488898a467e8e945b",
+    "detail-04.png": "93766319c3433710c61e3fdde1a2708dd9a034f87666b8040f5f56e9a5fa8817",
+    "detail-05.png": "59dab17903d7256c7c14a3d75bc1c3590349504bd732c258ee6483b78191190d",
+    "detail-06.png": "ce1e46a68c1b013b349e81f8c7b08d3150946259787fc76dd3b5d79ec214ad33",
+    "detail-07.png": "66ea83ee8b01d0fdb372b1100dfe9d7f1b389b291f5d70c0335d4ba1559c5a23",
+    "detail-08.png": "d937512e983bc02ac1835fef97a34a216d2e253bbae803563645da3321b04f26",
+    "detail-09.png": "439af35006d8913dcd68c35931cf1cbc16fa3eeb50e601148adb7c9fef5d461a",
+    "near-vent.png": "47b2f165a5c43a6261599a3ed9c79972579e5937c664aa2ff46b5cc478e8cdfe",
+    "sites.csv": "b2095759b3327f0a7d812d940f8d034f7c7b12dd046086c5613d7c88e05e9c3d",
+    "README.md": "679fb882e8fcfcde835f3b2afcc7db68c96ec4919e2e3e1d99a1e9e14d2d4245"
+  }
+}
