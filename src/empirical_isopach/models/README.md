@@ -2,6 +2,8 @@
 
 [Wrapped angular covariance](wrapped_angular/README.md) is the released reconstruction. The [sparse-flank experiment](sparse-flank.md) uses the angular coverage of training sites to change the wrapped prior. The [angular reach experiment](../../../docs/methods/angular-reach.md) changes regional distance scales only when training bearings leave a broad empty or sparsely sampled sector. A separate first-passage model represents advection, diffusion and settling. It tests whether a single plume can explain the observations without a spatial covariance field. A displaced maximum is possible. One wind cannot describe multiple dispersal axes, a fissure or changing transport through a sequence.
 
+The [log-radius Gaussian process](../../../docs/methods/log-radius-gp.md) learns local changes in direction from thickness contrasts at different radii. It can recover secondary lobes and invent unsupported peaks. Use it for comparisons only.
+
 ## First passage to the ground
 
 Start particles at effective height $h$ above an absorbing plane. Assume constant horizontal wind $u$, downward velocity $w>0$ and diffusivity $D>0$. The first contact time has density
@@ -38,6 +40,7 @@ tephra-isopachs benchmark --case aira-osumi --model advective-settling --referen
 tephra-isopachs review aira-osumi --model advective-settling --reference eruptions --output reviews
 tephra-isopachs benchmark --model sparse-flank --reference eruptions --output flank.csv
 tephra-isopachs review vesuvius-1631 --model sparse-flank --numerics accelerated --output reviews
+tephra-isopachs benchmark --model log-radius-gp --reference eruptions --output gp.csv
 ```
 
 [Results and geological findings](../../../comparisons/README.md#wrapped-versus-advective-settling) include the numerical warnings. The CSV stores one record per family and fold. Blank scores mean no such evidence. The split digest hashes the JSON object of ordered training and test row lists with Python's `json.dumps(..., sort_keys=True)`. The benchmark uses accelerated numerics with the standard wrapped integration budget (power 12). Select `--numerics accelerated` in `review` to match it. Otherwise the review uses the reference solver. The report identifies the candidate backend. The settling optimizer uses L-BFGS-B with bounds of ±30 on log vent cm, 0.05–2,000 km on effective height, 10⁻⁶–5 per km on the settling ratio and 0.08–4 on log-bed scatter. Wind components are unbounded. These are computational limits. An optimizer success can yield physically impossible thicknesses in an unsurveyed direction.

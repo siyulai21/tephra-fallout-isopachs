@@ -248,3 +248,16 @@ def test_angular_reach_snapshot():
     # The apparent distal gain reverses without El Reventador.
     distal = summary(table[table.eruption != "reventador-2002"]).loc["distal", "measured_nll"]
     assert distal[parent] < distal["angular-reach"]
+
+
+def test_log_radius_snapshot_against_frozen_wrapped():
+    ref = pd.read_csv("comparisons/angular-reach.csv")
+    parent = "wrapped-angular-covariance"
+    table = pd.concat([ref[ref.model == parent], pd.read_csv("comparisons/log-radius-gp.csv")])
+    check_paired_snapshot(table, 38, 320, {parent, "log-radius-gp"})
+    assert table.checks.all()
+    result = summary(table).xs("log-radius-gp", level="model")
+    np.testing.assert_allclose(result.loc[["geographic", "quadrants", "distal"], "measured_nll"],
+                               [1.300418, 1.679591, 1.597576], rtol=0., atol=1.e-6)
+    # The improvement in aggregate loss coexists with poor distal coverage.
+    assert result.loc["distal", "coverage95"] == pytest.approx(.849591, abs=1.e-6)

@@ -4,6 +4,8 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 [Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#direction-and-field-support) shows why a high coverage score can coexist with a poorly supported dispersal direction.
 
+[Log-radius Gaussian process](../docs/methods/log-radius-gp.md) reduces average measured loss in all three designs on [320 matched holdouts](log-radius-gp.csv). It recovers a secondary lobe at Mount St. Helens but puts about 80% of the Vesuvius median volume into the unsampled sector and creates an offshore patch at Tajogaite. Keep it experimental.
+
 [Angular reach](../docs/methods/angular-reach.md) tested shorter regional distance scales across large gaps on [320 paired holdouts](angular-reach.csv). Keep it experimental. Geographic measured loss rises from 1.357 to 1.362 and quadrant loss from 1.827 to 1.877. The southern Vesuvius 4 cm radius shortens by 14 km but the 16 cm contour loses its last station.
 
 The [sparse flank experiment](#sparse-flank-experiment) tests how far gaps between stations can explain fast thinning. [Wrapped versus advective settling](#wrapped-versus-advective-settling) compares two families on identical holdouts and checks their contour geometry for every eruption.
