@@ -4,6 +4,8 @@
 
 The [log-radius Gaussian process](../../../docs/methods/log-radius-gp.md) learns local changes in direction from thickness contrasts at different radii. It can recover secondary lobes and invent unsupported peaks. Use it for comparisons only.
 
+[Directional thinning](../../../docs/methods/directional-thinning.md) makes thickness decrease on every ray while successive contours can turn. The comparison with an unadjusted control separates this shape constraint from a prior on broad angular gaps. It fails both geological and predictive review.
+
 ## First passage to the ground
 
 Start particles at effective height $h$ above an absorbing plane. Assume constant horizontal wind $u$, downward velocity $w>0$ and diffusivity $D>0$. The first contact time has density
