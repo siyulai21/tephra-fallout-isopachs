@@ -73,7 +73,7 @@ def render_deposit(folder, data, meta, name):
         thickness_band=band, outer_contour=border, inner_contour=inner,
         posterior_checks_passed=report["draw_checks_passed"], full_bounds_km=bounds.tolist(),
         near_bounds_km=[-near, -near, near, near], reached_antipodal_rim=rim,
-        levels_cm=levels.tolist(), **checks,
+        levels_cm=levels.tolist(), directional_support=None, **checks,
     )
     rows = [
         dict(thickness_cm=cm, area_km2=a, sqrt_area_km=np.sqrt(a), coarse_area_km2=b,
@@ -150,7 +150,10 @@ def publish_plate(folder, data, meta, name, receipt, *, field=None):
     receipt["near_visible_levels_cm"] = visible_levels(field, half, near_levels(field, outer_cm, inner_cm))
     plate(folder / "deposit.png", field, data, meta, name, receipt)
     views = receipt["map_views"]
-    receipt["directional_support"] = directional_summary(field, data, views)
+    # A figure-only redraw of a legacy packet must not change its signed
+    # report. New fits and later redraws of them include directional support.
+    if "directional_support" in receipt:
+        receipt["directional_support"] = directional_summary(field, data, views)
     receipt.update(full_sites=views["full"]["sites_in_frame"], near_sites=views["proximal"]["sites_in_frame"],
                    near_shoreline=views["proximal"]["shoreline"], full_levels_cm=views["full"]["visible_levels_cm"],
                    figure_sha256=digest(folder / "deposit.png"))
