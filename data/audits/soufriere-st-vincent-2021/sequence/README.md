@@ -1,5 +1,7 @@
 # Can a whole deposit be reconstructed from the St Vincent survey?
 
+The [subsequent principal edition](../AIRFALL.md) identifies which of these candidates were usable. The arithmetic below preserves the earlier screening decisions.
+
 [Early-unit study](../README.md) · [Station crosswalk](stations.csv) · [Map comparisons](panels.csv) · [Label exchanges](exchanges.csv) · [Checks](checks.json)
 
 **Whole-deposit observations exist. A complete primary-fallout depth generally cannot be recovered by adding the available units.** This supplementary audit was made after registration of U1 and U2. It leaves both surveys and all their registered contrasts unchanged. No positive late-unit number below is an additional measurement for either fit.

@@ -1,6 +1,6 @@
 # Cross-eruption results
 
-Browse the fitted isopachs together or open a case for its observations, geological interpretation and thickness–area plot. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-vesuvius-1631/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+Browse the fitted isopachs together or open a case for its observations, geological interpretation and thickness–area plot. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-soufriere-st-vincent-2021/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
 [Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#direction-and-field-support) shows why a high coverage score can coexist with a poorly supported dispersal direction.
 
@@ -8,11 +8,13 @@ The [sparse flank experiment](#sparse-flank-experiment) tests how far gaps betwe
 
 ## Catalogue results
 
-Across **37 eruptions and 4,583 accepted observations**, the geographic tests include 3,264 records scored as measurements and 718 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.369 and nominal 95% intervals cover 91.3%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 36 of 37 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+Across **38 eruptions and 4,656 accepted observations**, the geographic tests include 3,289 records scored as measurements and 766 reported minima. Of the records scored as measurements, 26 come from surveys awaiting a source audit. For the measurement group, the mean negative log score is 1.358 and nominal 95% intervals cover 91.5%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 37 of 38 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
 
 **[Enco’s conditional interval](../eruptions/mocho-enco/README.md#volumes-and-geographic-prediction) is unstable.** Its upper endpoint changed by 26.2% on the last refinement. The largest difference between the two integration rules for individual draws was 1.84%. The separate integrals of the pointwise median and quartile maps passed. When comparing cases, use the mapped component named on each page. Several reconstructions cover only a single fall bed.
 
-[Geographic coverage](coverage.md) distinguishes 95% intervals evaluated on records scored as measurements from those evaluated at every fitted point. Equal block and equal row weights put the measured result on opposite sides of 95% in three of the 37 surveys.
+**[St Vincent’s power law](../eruptions/soufriere-st-vincent-2021/README.md#thicknessarea-extrapolations) diverges on an infinite plane.** The Earth-limited value of 27.1 km³ is unsuitable as an estimate. The median map integrates to 0.0301 km³ and the outer contour depends strongly on partial sections.
+
+[Geographic coverage](coverage.md) distinguishes 95% intervals evaluated on records scored as measurements from those evaluated at every fitted point. Equal block and equal row weights put the measured result on opposite sides of 95% in three of the 38 surveys.
 
 [Survey extent](survey-extent.md) partitions each median-map volume by the convex hull and the distance to the farthest observation. The [thin fallout comparison](survey-extent.md#is-thin-fallout-always-far-away) splits the material in beds below 1 cm across the same regions. An [exponential continuation](novarupta-1912/EXPONENTIAL.md) gives less thin fallout in 33 of 34 comparable targets. The hull can span large gaps. Geographic holdouts test prediction away from the training sites.
 
@@ -61,20 +63,20 @@ The isopach atlas gives the count of records inside the outer contour and identi
 
 ### Does one eruption change the comparison?
 
-**Omitting Pinatubo now reverses only the upper-limit result.** Compare both forecasts on the same 1,159 outer observations. Positive differences in mean negative log score favour geographic blocks.
+**Omitting Pinatubo reverses the results for both minima and upper limits.** Compare both forecasts on the same 1,178 outer observations. Positive differences in mean negative log score favour geographic blocks.
 
 | Field evidence | Targets | Eruptions | Distal minus geographic (nats) | Without Pinatubo |
 | --- | ---: | ---: | ---: | ---: |
-| Measured bed | 870 | 37 | +0.10968 | +0.06535 |
-| Reported minimum | 64 | 15 | +0.17618 | +0.05273 |
+| Measured bed | 881 | 38 | +0.10475 | +0.06085 |
+| Reported minimum | 72 | 16 | +0.06150 | −0.05263 |
 | Upper limit | 109 | 16 | −0.01242 | +0.05541 |
 | Interval | 116 | 22 | +0.31752 | +0.05530 |
 
-In the [35-eruption comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/af441e4d30356151e8cd0dca38bda3932d498dd0/comparisons/README.md#does-one-eruption-change-the-comparison), measured beds gave +0.03754 overall and −0.01026 without Pinatubo. [El Reventador](../data/audits/reventador-2002/RESULTS.md) adds just 14 measured outer beds. All score worse in the distal test. Their combined difference of 61.85 nats accounts for 65% of the current net gap. Giving each eruption equal weight yields +0.13890. Weighting the 94 nonempty combinations of eruption and both test folds equally gives +0.06046.
+In the [35-eruption comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/af441e4d30356151e8cd0dca38bda3932d498dd0/comparisons/README.md#does-one-eruption-change-the-comparison), measured beds gave +0.03754 overall and −0.01026 without Pinatubo. [El Reventador](../data/audits/reventador-2002/RESULTS.md) adds just 14 measured outer beds. All score worse in the distal test. Their combined difference of 61.85 nats accounts for 67% of the current net gap. Giving each eruption equal weight yields +0.12775. Weighting the 96 nonempty combinations of eruption and both test folds equally gives +0.05203.
 
-Omitting Aira alone also reverses the upper-limit result. No other single omission reverses a sign. The 11 minima from [Vesuvius 1631](../eruptions/vesuvius-1631/README.md) average +0.31205. They change the minimum score difference without Pinatubo from −0.00432 to +0.05273.
+Omitting Aira also reverses the upper-limit result. Omitting Aniakchak alone just reverses the minimum result (−0.00443). No other single omission reverses a sign. The eight outer minima from [St Vincent](../eruptions/soufriere-st-vincent-2021/README.md) average −0.85599. They change the minimum difference without Pinatubo from +0.05273 to −0.05263. A held-out subtotal tests the probability of exceeding that depth, so this reversal says little about the missing upper units.
 
-Holding out an angular quadrant scores **0.42356 nats worse** than geographic blocks on 3,142 shared measured beds. That sign survives every single-eruption omission. On the 503 targets where the quadrant fit retained more training records, its score is 0.12797 nats better. These designs change which sites can inform predictions. They cannot isolate a distance effect or establish volume accuracy.
+Holding out an angular quadrant scores **0.42647 nats worse** than geographic blocks on 3,167 shared measured beds. That sign survives every single-eruption omission. On the 508 targets where the quadrant fit retained more training records, its score is 0.12877 nats better. These designs change which sites can inform predictions. They cannot isolate a distance effect or establish volume accuracy.
 
 [Reproduce the comparison and test the effect of uncertain depths](../docs/methods/target-robustness.md#compare-holdouts-on-the-same-field-rows)
 

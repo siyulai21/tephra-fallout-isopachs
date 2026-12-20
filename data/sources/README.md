@@ -31,7 +31,7 @@ These are the original publications, station tables, workbooks and figures used 
 | Sakurajima Satsuma | Archaeological and field records and the drawings used for individual readings. [Source collection](sakurajima-satsuma/README.md) |
 | Salak, West Java | Orange Tuff isopach and lithic maps, marker readings and radiocarbon table. [Source collection](salak-orange-tuff/README.md) |
 | Shikotsu | GSJ point layers, field crosswalks and distal core records. [Source collection](shikotsu-1/README.md) |
-| Soufrière St Vincent 2021 | [Island sections, componentry and distal loading](soufriere-st-vincent-2021/README.md) |
+| Soufrière St Vincent 2021 | [Sequence totals, early units and distal loading](soufriere-st-vincent-2021/README.md) |
 | Spurr, Crater Peak | USGS tables and deposit maps, geodetic checks and dated accounts from Alaska. [June, August and September 1992](spurr-1992/README.md) |
 | Tajogaite 2021 | Ground survey, inspected field sections, early unit sums, ecological plots, shoreline and terrain. [Sources](tajogaite-2021/README.md) |
 | Tambora 1815 | [Historical accounts, Snellius cruise log, core recovery and compilation](tambora-1815/README.md) |

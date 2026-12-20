@@ -16,9 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).with_name("release-artifacts.sha256")
 SOURCE = "f9da69d001011a9e3653ea4afd4e78e09833502c"
 DOWNLOADS = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/"
-RELEASE = DOWNLOADS + "artifacts-vesuvius-1631/"
+RELEASE = DOWNLOADS + "artifacts-soufriere-st-vincent-2021/"
 # Each earlier posterior stays on its original release when the atlas gains a plate.
-POSTERIORS = {"vesuvius-1631-posterior.npz": RELEASE}
+POSTERIORS = {
+    "vesuvius-1631-posterior.npz": DOWNLOADS + "artifacts-vesuvius-1631/",
+    "soufriere-st-vincent-2021-posterior.npz": RELEASE,
+}
 ATLAS = "comparisons/wrapped-angular-covariance/three-scale-atlas.pdf"
 
 

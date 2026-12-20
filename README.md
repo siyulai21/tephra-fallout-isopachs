@@ -10,8 +10,8 @@ We aim to map primary airfall from every phase of each eruption. The [Millennium
 |---|---|
 | Explore isopachs, compare volume estimates and download site observations | [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Eruption catalogue](eruptions/README.md) |
 | Get all accepted observations in one table | [Master CSV](data/all-observations.csv) · [Field definitions](data/README.md#combined-observation-table) · [Citation](CITATION.cff) |
-| Browse the mapped footprint and two closer views of each deposit | [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-vesuvius-1631/three-scale-atlas.pdf) |
-| Restore the fitted posterior files | [First 36 posteriors](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest) · [Vesuvius 1631 and updated atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) · [Restore locally](#restore-the-published-files) |
+| Browse the mapped footprint and two closer views of each deposit | [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-soufriere-st-vincent-2021/three-scale-atlas.pdf) |
+| Restore the fitted posterior files | [First 36 posteriors](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest) · [Vesuvius 1631](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) · [St Vincent and current atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-soufriere-st-vincent-2021) · [Restore locally](#restore-the-published-files) |
 | Download site thicknesses and see which readings entered the fit | [Accepted datasets](data/inputs/README.md) |
 | Compare volumes, geographic prediction and field sensitivities | [Cross-eruption results](comparisons/README.md) |
 | Compare physical and statistical fallout models on the same holdouts | [Sparse flanks](comparisons/README.md#sparse-flank-experiment) · [Wrapped versus advective settling](comparisons/README.md#wrapped-versus-advective-settling) · [Run a comparison](src/empirical_isopach/models/README.md#run-a-comparison) |
@@ -25,7 +25,9 @@ The wrapped angular covariance model fits a single thickness field to proximal a
 
 **Reading the estimates.** The widest view shows the mapped footprint. Check the [named fallout units](comparisons/phase-fields/sources/README.md) to see which phases contribute to each volume. The geometric survey coverage, held-out field scores and numerical checks address different uncertainties. [Enco’s draw interval](eruptions/mocho-enco/README.md#volumes-and-geographic-prediction) fails a stability check and its upper tail includes physically impossible volumes.
 
-[Vesuvius 1631](eruptions/vesuvius-1631/README.md) adds 73 thickness sites. Its median map depends strongly on the tentative Monticchio bed, and the upper volume tail remains physically implausible despite passing numerical checks.
+[La Soufrière, St Vincent, 2021](eruptions/soufriere-st-vincent-2021/README.md) combines 25 preserved sequence depths with 48 partial sections. The offshore footprint is poorly constrained.
+
+[Vesuvius 1631](eruptions/vesuvius-1631/README.md) has 73 thickness sites. Its median map depends strongly on the tentative Monticchio bed, and the upper volume tail remains physically implausible despite passing numerical checks.
 
 ## Quick start
 
@@ -41,9 +43,9 @@ tephra-isopachs methods
 
 ## Restore the published files
 
-Run `python scripts/release_artifacts.py` from the repository root before using a published posterior or rebuilding the atlas. It checks [SHA-256 digests](scripts/release-artifacts.sha256), restores missing files from local Git history when possible and otherwise downloads from [the Vesuvius release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) or [artifacts-latest](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest). If a release file is missing or belongs to another edition, the script also checks the pinned historical revision. Only bytes matching this checkout's digest are accepted. The script preserves differing local files. If you restored an older atlas, move that PDF to a separate directory before restoring this edition.
+Run `python scripts/release_artifacts.py` from the repository root before using a published posterior or rebuilding the atlas. It checks [SHA-256 digests](scripts/release-artifacts.sha256), restores missing files from local Git history when possible and otherwise downloads from [the St Vincent release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-soufriere-st-vincent-2021), [the Vesuvius release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) or [artifacts-latest](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest). If a release file is missing or belongs to another edition, the script also checks the pinned historical revision. Only bytes matching this checkout's digest are accepted. The script preserves differing local files. If you restored an older atlas, move that PDF to a separate directory before restoring this edition.
 
-Use `python scripts/release_artifacts.py --case b-tm` for one posterior. Add `--offline` to restrict recovery to local files and Git objects. The complete set of 37 posterior files and the atlas occupies about 513 MB. The [replay commands](benchmarks/wrapped_angular/README.md) also restore the files they need.
+Use `python scripts/release_artifacts.py --case b-tm` for one posterior. Add `--offline` to restrict recovery to local files and Git objects. The complete set of 38 posterior files and the atlas occupies about 542 MB. The [replay commands](benchmarks/wrapped_angular/README.md) also restore the files they need.
 
 The [benchmark and comparison archive](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-archive) preserves both trees at `f9da69d0`. Download the tarball and SHA256SUMS together, verify with `sha256sum -c SHA256SUMS` and extract in a separate empty directory. The active verification modules and linked scientific comparisons remain available here.
 
