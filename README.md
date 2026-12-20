@@ -8,8 +8,7 @@ We aim to map primary airfall from every phase of each eruption. The [Millennium
 
 | To explore | Start here |
 |---|---|
-| Explore isopachs, compare volume estimates and download site observations | [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) |
-| Compare eruptions or open a case | [Eruption catalogue](eruptions/README.md) |
+| Explore isopachs, compare volume estimates and download site observations | [Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Eruption catalogue](eruptions/README.md) |
 | Get all accepted observations in one table | [Master CSV](data/all-observations.csv) · [Field definitions](data/README.md#combined-observation-table) · [Citation](CITATION.cff) |
 | Browse the mapped footprint and two closer views of each deposit | [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-vesuvius-1631/three-scale-atlas.pdf) |
 | Restore the fitted posterior files | [First 36 posteriors](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest) · [Vesuvius 1631 and updated atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) · [Restore locally](#restore-the-published-files) |
@@ -29,7 +28,7 @@ The wrapped angular covariance model fits a single thickness field to proximal a
 
 ## Quick start
 
-A shallow clone downloads the current catalogue without its full history. Use Python 3.10 or newer in a fresh environment.
+Use Python 3.10 or newer in a fresh environment. Keep the full Git history for historical replays. [Reconstruction guide](docs/QUICKSTART.md)
 
 ```sh
 git clone --depth 1 https://github.com/siyulai21/tephra-fallout-isopachs.git
@@ -38,8 +37,6 @@ python -m pip install .
 python -c "from empirical_isopach.core.catalog import datasets; print(len(datasets()))"
 tephra-isopachs methods
 ```
-
-The [combined CSV](data/all-observations.csv) uses the current accepted inputs. Check each eruption’s mapped units before comparing deposits. Keep the full history for historical replays and follow the [reconstruction guide](docs/QUICKSTART.md) for new fits.
 
 ## Restore the published files
 
