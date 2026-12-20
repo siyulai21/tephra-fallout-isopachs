@@ -1,6 +1,7 @@
 """Cases where the spatial training mask can depend on a held-out report type."""
 
 import csv
+import json
 import math
 import numpy as np
 import pytest
@@ -187,7 +188,23 @@ def test_counts_and_example_use_raw_extent_and_supported_targets(capsys):
     assert totals(
         "collective.csv", "changed_blocks_when_supported", "lost_blocks", "held_target_block_changes"
     ) == (116, 24, 1564)
-    receipts.check_example()
+    from src.empirical_isopach.core.audit import audited_data
+    from src.empirical_isopach.models.wrapped_angular.validation import DESIGNS, partitions
+
+    source = receipts.ROOT / "data/inputs/tambora-supplied-observations.csv"
+    data, meta = audited_data(source)
+    masks = {f"{d}-{k}": {"train": train.row_ids.tolist(), "test": test.row_ids.tolist()}
+             for d in DESIGNS for k, train, test in partitions(data, meta, source, d)}
+    receipts.check_example(rebuilt=masks)
+    with (receipts.ROOT / "comparisons/model-holdouts.csv").open() as stream:
+        original = [r for r in csv.DictReader(stream) if r["eruption"] == "tambora"]
+    assert len(original) == 27
+    for r in original:
+        ids = masks[f"{r['design']}-{r['fold']}"]
+        assert r["split_sha256"] == receipts.digest(json.dumps(ids, sort_keys=True).encode())
+        assert r["input_sha256"] == meta["input_sha256"]
+        assert int(r["training"]) == len(ids["train"])
+        assert int(r["withheld"]) == int(r["measured"]) == len(ids["test"])
     out = capsys.readouterr().out
     assert "Line 4  118.72, -8.45  10 cm  added to training" in out
 

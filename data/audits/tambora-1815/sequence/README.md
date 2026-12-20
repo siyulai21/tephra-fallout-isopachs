@@ -12,7 +12,7 @@ Test separately with central fits on the same grid recipe. Drop F-1 and insepara
 
 [122 original values](../../../sources/tambora-1815/phase-labels.csv) · [62 positions](../../../sources/tambora-1815/phase-symbols.csv) · [68 locality decisions](localities.csv) · [Other evidence](archive-sites.json) · [Checksums](provenance.json)
 
-Rebuild with `python -m benchmarks.tambora_readings --sequence --write`. Omit `--write` to verify. The [reported data](../../../inputs/tambora-1815-reported.csv) preserve minima. The [fit](../../../inputs/tambora-1815-fitting.csv) uses their thresholds as point inputs with explicit flags. The uncertainty in the number of falls preserved, section ties and completeness is additional to the model interval. One cumulative field is fitted. No phase-specific field or missing depth is inferred here.
+Run `python -m benchmarks.verify_sources --case tambora` and `python -m pytest -q tests/test_tambora_audit.py` to check the source files, phase totals, site decisions, inputs and trial edits. The [input build at the release tag](https://github.com/siyulai21/tephra-fallout-isopachs/blob/3663fe1899fe53e0573865c5cce3868f44813dc4/benchmarks/tambora_readings.py) preserves the original derivation of the localities, controls and model inputs. In an export of **that revision**, run `python -m benchmarks.tambora_readings --sequence` to compare all reconstructed bytes. Add `--write` there to regenerate them. The [reported data](../../../inputs/tambora-1815-reported.csv) preserve minima. The [fit](../../../inputs/tambora-1815-fitting.csv) uses their thresholds as point inputs with explicit flags. The uncertainty in the number of falls preserved, section ties and completeness is additional to the model interval. One cumulative field is fitted. No phase-specific field or missing depth is inferred here.
 
 [Sigurdsson & Carey (1989)](https://doi.org/10.1007/BF01073515) pp. 246, 249, 250 and 252, Figs. 3, 6, 8 and 9, supply **22 F-1 readings in mm, 28 F-2 in cm, 35 F-3 in mm and 37 F-4 in cm**. The [earlier search](../land/REVIEW.md), the article tables, later papers and station-key searches for Tambora, Gambah, Medang, Moyo, TB and Sarokaja through 20 December found grain analyses and some linked groups, no complete coordinate and bed register. Reopen these joins if field logs surface. Use only numbers tied to station symbols. Omit contour levels and interpolations. SC codes label map positions in this edition. Their sharing across plates is an inference from repeated symbol geometry. Twelve positions have four labels, ten have three, sixteen have two, twelve have one and twelve have none. Keep even the explicit F-1 zero at SC03 and <1 mm at SC10. Neither imposes a ceiling on later falls. Blank units contribute no information.
 
@@ -69,11 +69,25 @@ For each original panel fit `[x y 1] B` to F-3 using shared clear centres, exclu
 
 ### Reproduce the source images privately
 
-Use a lawful copy of the [1989 paper](https://doi.org/10.1007/BF01073515) and publisher [Fig. 1](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-021-01484-x/MediaObjects/445_2021_1484_Fig1_HTML.png) (1200 × 1198) and [Fig. 3](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-021-01484-x/MediaObjects/445_2021_1484_Fig3_HTML.png) (1200 × 841). The [reader](../../../../benchmarks/tambora_readings.py) checks all three hashes before rendering via Poppler. Provide a new private directory outside the repository. Open its `index.html`, follow the numbered rings to the 3× reading cards and use the unmarked page links to inspect adjacent print, legends and Fig. 2. Projected rings are navigation aids only. Retain original rights on these local files.
+Use a lawful copy of the [1989 paper](https://doi.org/10.1007/BF01073515) and publisher [Fig. 1](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-021-01484-x/MediaObjects/445_2021_1484_Fig1_HTML.png) (1200 × 1198) and [Fig. 3](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-021-01484-x/MediaObjects/445_2021_1484_Fig3_HTML.png) (1200 × 841). The [reading cards](reading-cards.html) contain only our annotation overlay and local image references. Compare the PDF with its digest above and the two PNGs with SHA-256 `0c18c900e1e2d65daaebdec3681d05904c8388dbca91f85e630ad476bced1b49` and `dae4e4ac29574d6230cd6dcb425ea870f601408858a714b6ae204b6f8fc4fcab` respectively. Other sizes or page offsets can shift the readings.
+
+Set `SC_PDF`, `FIG1` and `FIG3` to those three files and `PRIVATE_DIR` to a new private directory outside the checkout. Run from the repository root with Poppler installed. Keep the original images and assembled pages private.
 
 ```sh
-python -m benchmarks.tambora_readings --plates "$SC_PDF" "$FIG1" "$FIG3" "$PRIVATE_DIR"
+set -eu
+umask 077
+mkdir "$PRIVATE_DIR"
+cp data/audits/tambora-1815/sequence/reading-cards.html "$PRIVATE_DIR/index.html"
+cp "$FIG1" "$PRIVATE_DIR/map.png"
+cp "$FIG3" "$PRIVATE_DIR/logs.png"
+for pair in F1:4 F2:7 F3:8 F4:10
+do
+    page=${pair#*:}
+    pdftoppm -f "$page" -l "$page" -r 300 -gray -png -singlefile "$SC_PDF" "$PRIVATE_DIR/${pair%:*}"
+done
 ```
+
+Open `index.html` locally. Select a numbered ring to inspect its 3× detail and follow the unmarked page links to inspect adjacent print, legends and Fig. 2. The 260 cards include unlabelled dots and excluded sections. Dotted rings indicate projected positions and serve only for navigation.
 
 ### Other leads checked
 

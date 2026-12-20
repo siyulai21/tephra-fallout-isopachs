@@ -9,6 +9,7 @@ from collections import Counter
 import csv
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,11 +44,16 @@ def receipt(path, expected):
 
 def published(root, slug, identity):
     path = root / "eruptions" / slug / "results/wrapped-angular-covariance/partitions.json"
-    # The standalone example also works in historical exports with the original path.
-    legacy = root / "data/audits/tambora-1815/legacy/partitions.json"
-    if slug == "tambora" and legacy.is_file():
-        path = legacy
-    blocks = json.loads(checked(path, identity["split_sha256"]))
+    raw = path.read_bytes()
+    expected = identity["split_sha256"]
+    if slug == "tambora" and digest(raw) != expected:
+        # The field edition superseded the original packet. Use the same
+        # pinned historical source as the distance-control comparison.
+        revision = "61df518fd05b28c0ea04cea0beaa04af0586c3d4"
+        raw = subprocess.check_output(["git", "cat-file", "blob",
+                                       f"{revision}:{path.relative_to(root).as_posix()}"], cwd=root)
+    require(digest(raw) == expected, f"Check the edition of {path}")
+    blocks = json.loads(raw)
     require(identity["available"] == len(blocks), "Wrong number of available blocks")
     for key, b in blocks.items():
         require(b["train"] and b["test"], "Empty released block " + key)
@@ -68,7 +74,7 @@ def read_one(study, slug, entry, plan):
     return result
 
 
-def check_example(root=ROOT, study=STUDY):
+def check_example(root=ROOT, study=STUDY, *, rebuilt=None):
     evidence = json.loads(checked(study / "evidence.json", FIRST))
     action = evidence["surveys"]["tambora"]
     result = read_one(study, "tambora", action, evidence["base"])
@@ -81,7 +87,13 @@ def check_example(root=ROOT, study=STUDY):
     admitted = {i for i, r in records.items() if not r["Pseudo"]}
     require(len(admitted) == identity["rows"] == 26 and len(records) == 28, "Unexpected Tambora size")
     key = "geographic-2"
-    archive = published(root, "tambora", identity)
+    if rebuilt is None:
+        archive = published(root, "tambora", identity)
+    else:
+        # Tests can reconstruct these ordered IDs even in a shallow checkout.
+        expected = "5dea11f5103d07b55f4c1e35b5b40f691d7ff5f77508ebaf433ff120c245e874"
+        require(digest(json.dumps(rebuilt, sort_keys=True).encode()) == expected, "Changed study folds")
+        archive = rebuilt
     tested = [i for k, b in archive.items() if k.startswith("geographic-") for i in b["test"]]
     require(Counter(tested) == Counter(admitted), "Geographic targets inconsistent with real records")
     require(

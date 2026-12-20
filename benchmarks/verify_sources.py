@@ -2,6 +2,8 @@
 
 import argparse
 from dataclasses import dataclass
+from hashlib import sha256
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -76,7 +78,7 @@ CHECKS = (
     Check("minoan_occurrences", ("minoan",)),
     Check("aso_occurrence_evidence", ("aso-4",)),
     Check("tambora_archive --verify", ("tambora",)),
-    Check("tambora_readings --sequence", ("tambora",)),
+    Check("tambora_readings", ("tambora",)),
     Check("tambora_marine", ("tambora",)),
     Check("tambora_land", ("tambora",)),
     Check("tambora_trenches", ("tambora",)),
@@ -128,6 +130,19 @@ def plan(records, requested=None):
             yield check
 
 
+def check_source_files(record, root=ROOT / "data"):
+    """Verify audits that supply a fitting digest and a data-relative file manifest."""
+    if not record.get("audit"):
+        return
+    audit = json.loads((root / record["audit"]).read_bytes())
+    if "fitting_sha256" not in audit or "files" not in audit:
+        return
+    for name, expected in [*audit["files"].items(), (record["file"], audit["fitting_sha256"])]:
+        path = (root / name).resolve()
+        if not path.is_relative_to(root.resolve()) or sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Check source edition for {record['slug']}: {name}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--case", action="append", metavar="SLUG", help="Only relevant checks. May be repeated.")
@@ -137,6 +152,10 @@ def main():
         p.error("Run without Python optimization. Replay requires assertions.")
     records = datasets()
     checks = list(plan(records, args.case))
+    if not args.list:
+        for record in records:
+            if not args.case or record["slug"] in args.case:
+                check_source_files(record)
     if not args.list and any(check.needs_posterior for check in checks):
         from scripts.release_artifacts import ensure_artifacts
 

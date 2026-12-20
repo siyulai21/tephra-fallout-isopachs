@@ -100,7 +100,7 @@ The following are additional descriptive results under the same rules. They are 
 
 ## Reproduce
 
-Run from the repository root with the repository Python environment active. The [baseline copy](baseline/README.md) retains the original registry and the superseded forecasts, partitions and reports for St Helens and Fuji. Normal verification works from a checkout with the current 206-site release and those historical data, including a shallow checkout. For future replacements beyond this bundle the verifier recovers a mismatching file from the Git blob at `61df518f`. A clone containing that commit is needed to check the pin independently with `--check-pin`. All SHA-256 comparisons for input archives use exact file bytes. Generated gzipped output is verified by decompressed bytes.
+Run from the repository root with the repository Python environment active. The [baseline copy](baseline/README.md) retains the original registry and the superseded forecasts, partitions and reports for St Helens and Fuji. The Tambora field edition superseded the original 26-site packet. Both verification commands now read its three historical files directly from Git at [61df518f](https://github.com/siyulai21/tephra-fallout-isopachs/tree/61df518fd05b28c0ea04cea0beaa04af0586c3d4). A shallow checkout can fetch that revision with `git fetch --no-tags --depth=1 origin 61df518fd05b28c0ea04cea0beaa04af0586c3d4`. All SHA-256 comparisons for input archives use exact file bytes. Generated gzipped output is verified by decompressed bytes.
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1

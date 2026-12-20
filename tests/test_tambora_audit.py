@@ -1,5 +1,6 @@
 """Protect distinct evidence classes and replay the registered Tambora contrasts offline."""
 
+from decimal import Decimal
 from fractions import Fraction
 import io
 import json
@@ -213,19 +214,53 @@ def test_strict_separation_of_radius_and_net_change():
     )
 
 
-def test_sequence_stations_units_and_qualifiers():
-    from benchmarks import tambora_readings as tb
+SEQUENCE = archive.AUDIT / "sequence"
 
-    tb.rebuild()
-    sums = tb.phase_sums()
-    assert len(sums) == 62 and sum(amount > 0 for _, amount in sums.values()) == 50
-    assert sums["SC03"][0]["F1"] == 0
-    assert sums["SC10"][0]["F1"] == "<1" and sums["SC10"][1] == 14
-    assert sums["SC24"][1] == 4
-    assert sums["SC39"][1] - tb.phase_sums(drop_f1=True)["SC39"][1] == 9
-    assert tb.phase_sums("first_pick")["SC34"][1] == 20 and sums["SC34"][1] == 0
-    ledger, other, residuals = tb.sequence()
+
+def test_sequence_stations_units_and_qualifiers():
+    from benchmarks.verify_sources import check_source_files
+
+    record, = [r for r in datasets() if r["slug"] == "tambora"]
+    audit = json.loads((SEQUENCE / "provenance.json").read_bytes())
+    assert len(audit["files"]) == 8 and "fitting_sha256" in audit
+    check_source_files(record)
+    ledger = archive.rows(SEQUENCE / "localities.csv")
+    other = json.loads((SEQUENCE / "archive-sites.json").read_bytes())["sites"]
+    residuals = archive.rows(SEQUENCE / "residuals.csv")
+    symbols = archive.rows(archive.SOURCE / "phase-symbols.csv")
+    labels = archive.rows(archive.SOURCE / "phase-labels.csv")
+    register = archive.rows(SEQUENCE / "phase-register.csv")
+    assert len(symbols) == len(register) == len({r["id"] for r in register}) == 62
+    assert [r["station"] for r in symbols] == [r["id"] for r in register]
+    assert len(labels) == 122 and len(ledger) == 68 and len(other) == 59
+    terms = {r["station"]: {} for r in symbols}
+    for unit, fig, scale, n in [("F1", "3", "mm", 22), ("F2", "6", "cm", 28),
+                               ("F3", "8", "mm", 35), ("F4", "9", "cm", 37)]:
+        readings = [r for r in labels if r["unit"] == unit]
+        assert len(readings) == len({r["station"] for r in readings}) == n
+        for r in readings:
+            assert (r["figure"], r["scale"]) == (fig, scale)
+            terms[r["station"]][unit+"_"+scale] = r["raw"]
+    assert terms["SC03"]["F1_mm"] == "0" and terms["SC10"]["F1_mm"] == "<1"
+    assert not terms["SC34"] and sum(r["first_pick"] != r["station"] for r in labels) == 4
     sites = {r["id"]: r for r in ledger}
+    assert len(sites) == 68 and sum(bool(v) for v in terms.values()) == 50
+    for row in register:
+        key = row["id"]
+        assert terms[key] == {k: v for k, v in row.items() if k.startswith("F") and v}
+        if not terms[key]:
+            assert key not in sites and row["map_min_cm"] == row["adopted_min_cm"] == ""
+            continue
+        minimum = sum(Decimal(v) / (10 if k.endswith("_mm") else 1)
+                      for k, v in terms[key].items() if v != "<1")
+        assert Decimal(row["map_min_cm"]) == minimum
+        adopted = {"SC01": minimum + 3 + 17, "SC24": round(60*(1041-400)/(1043-207))}.get(key, minimum)
+        assert Decimal(row["adopted_min_cm"]) == Decimal(sites[key]["cm"]) == adopted
+    report = archive.rows(archive.ROOT / "data" / record["reported_file"])
+    for r, obs in zip(ledger, report, strict=True):
+        depth = {"measurement": "Thickness", "lower_limit": "Limit_cm", "interval": "Lower_cm"}[r["kind"]]
+        assert [r[k] for k in ("id", "site", "longitude", "latitude", "kind", "cm", "upper_cm", "reference")] == [
+            obs[k] for k in ("EvidenceID", "Site", "Lon", "Lat", "Kind", depth, "Upper_cm", "Reference")]
     assert {r["id"] for r in other}.isdisjoint(sites)
     assert {k: float(sites[k]["cm"]) for k in ("SC01", "SC24", "GULLY", "SU-1B", "GeoB10065-7")} == {
         "SC01": 26.8, "SC24": 46, "GULLY": 44, "SU-1B": 60, "GeoB10065-7": 3}
@@ -237,14 +272,28 @@ def test_sequence_stations_units_and_qualifiers():
     assert max(float(r["metres"]) for r in residuals if r["use"] == "check") < 900
 
 
+def test_reading_cards_cover_each_symbol_without_embedding_source_images():
+    import re
+
+    html = (SEQUENCE / "reading-cards.html").read_text()
+    links = re.findall(r'href="#([^"]+)"', html)
+    ids = re.findall(r' id="([^"]+)"', html)
+    assert len(ids) == len(set(ids)) == 266 and set(links) == set(ids)
+    assert not re.search(r"https?://|file:|data:|<script", html, re.I)
+    assert set(re.findall(r"(\w+\.png)", html)) == {"F1.png", "F2.png", "F3.png", "F4.png", "map.png", "logs.png"}
+    for label in rows("phase-labels.csv"):
+        key = f"{label['station']}-{label['unit']}"
+        card = html.split(f'<article id="{key}">')[1].split('</article>')[0]
+        assert f">{label['raw'].replace('<', '&lt;')} {label['scale']}." in card
+
+
 def test_tambora_challenge_edits_recover_the_recorded_numeric_inputs():
     from hashlib import sha256
-    from benchmarks import tambora_readings as tb
 
-    edits = tb.rows(tb.SEQUENCE / "edits.csv")
-    results = tb.rows(tb.SEQUENCE / "sensitivity.csv")
+    edits = archive.rows(SEQUENCE / "edits.csv")
+    results = archive.rows(SEQUENCE / "sensitivity.csv")
     columns = list(edits[0])[2:]
-    fitting = tb.rows(archive.ROOT / "data/inputs/tambora-1815-fitting.csv")
+    fitting = archive.rows(archive.ROOT / "data/inputs/tambora-1815-fitting.csv")
     baseline = {r["EvidenceID"]: {c: r[c] for c in columns} for r in fitting}
     assert {r["trial"] for r in results} == {"base", *(r["trial"] for r in edits)}
     assert len(results) == 33
@@ -261,6 +310,6 @@ def test_tambora_challenge_edits_recover_the_recorded_numeric_inputs():
                 assert r["action"] in {"add", "replace"}
                 sample[key] = {c: r[c] for c in columns}
         assert len(sample) == int(result["sites"])
-        assert sha256(tb.encode(list(sample.values()))).hexdigest() == result["numeric_rows_sha256"]
+        assert sha256(archive.encode(list(sample.values()))).hexdigest() == result["numeric_rows_sha256"]
         ratio = float(result["median_km3"]) / float(results[0]["median_km3"])
         assert float(result["change_pct"]) == pytest.approx(100 * (ratio - 1), abs=.0051)
