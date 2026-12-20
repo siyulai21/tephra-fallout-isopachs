@@ -4,7 +4,7 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 [Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#direction-and-field-support) shows why a high coverage score can coexist with a poorly supported dispersal direction.
 
-[Wrapped versus advective settling](#wrapped-versus-advective-settling) compares two families on identical holdouts and checks their contour geometry for every eruption.
+The [sparse flank experiment](#sparse-flank-experiment) tests how far gaps between stations can explain fast thinning. [Wrapped versus advective settling](#wrapped-versus-advective-settling) compares two families on identical holdouts and checks their contour geometry for every eruption.
 
 ## Catalogue results
 
@@ -178,3 +178,96 @@ Four readers examined the paired plates separately from scoring. We checked all 
 | YTT | Rounder 4 cm contours cut misses 26→9 of 54 but expand into the eastern gap. No 32–256 cm loops remain. |
 
 The clearest next test is whether a displaced maximum can be constrained using phase-specific transport and search evidence, then recover concealed downwind sites without projecting large peaks into data gaps. These surveyed examples remain development cases.
+
+## Sparse flank experiment
+
+**Keep the new method experimental.** Sparse sectors with thin beds are informative. Treating every broad gap as a reason for faster thinning can also erase a real lobe. The [frozen candidate and controls](../src/empirical_isopach/models/sparse-flank.md) fail both the predictive and visual criteria. These 37 familiar surveys are development evidence. Keep the signed reconstructions, including the failure warning at Vesuvius.
+
+The model measures angular gaps across **all distances** in each training set. It lowers the prior median smoothly into the gaps and gives thin or thick observations room to change that prediction. It adds no artificial stations. A missing bearing, a short transect and a searched absence have different meanings.
+
+[Run the comparison](../src/empirical_isopach/models/README.md#run-a-comparison) · [All holdouts](model-holdouts.csv) · [Input editions](https://github.com/siyulai21/tephra-fallout-isopachs/tree/d6544b9b/data)
+
+### Prediction at withheld stations
+
+Compare `sparse-flank` with `wrapped-angular-covariance` on the same 312 buffered splits as above. Both passed the numerical checks on every fold. All input and ordered split hashes matched. Average losses first over records, then eligible folds within an eruption, then eruptions. Lower negative log scores are better. The last two columns give central interval coverage for measured beds.
+
+| Holdout | Model | Measured | Minimum | Upper | Range | 50% coverage | 95% coverage |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Geographic | Wrapped | 1.3686 | 1.672 | 0.919 | 2.785 | 50.5% | 91.3% |
+| Geographic | Sparse flank | 1.3691 | 1.587 | 0.867 | 2.769 | 51.0% | 90.8% |
+| Quadrants | Wrapped | 1.8352 | 1.421 | 0.648 | 2.903 | 43.4% | 89.0% |
+| Quadrants | Sparse flank | 1.8373 | 1.503 | 0.460 | 3.024 | 46.4% | 89.3% |
+| Distal | Wrapped | 1.7418 | 2.325 | 0.690 | 2.566 | 45.2% | 84.7% |
+| Distal | Sparse flank | 1.6962 | 2.214 | 0.598 | 2.456 | 46.4% | 84.9% |
+
+Measured geographic loss fell in 18/37 eruptions. The largest gain was Mount St. Helens (−0.197) and the largest loss Aniakchak (+0.218). Quadrant prediction improved in 14/36. Distal prediction improved in 17, worsened in 19 and tied at Tajogaite. Removing Reventador changes the mean distal difference from −0.0455 to +0.0138. These small mean changes mask large local discrepancies.
+
+**What if a few sections survive?** In an exploratory [distance-matched comparison](../src/empirical_isopach/models/sparse-flank.md#does-sparse-coverage-coincide-with-thin-beds), 53 of 63 measured locations in sparsely sampled 90° sectors had at most half the typical thickness elsewhere at similar distance, versus 449 of 1,702 other locations. The thin fraction was higher in 13 of 18 paired eruptions. The complete surveys defined the groups after the experiment. The geographic fits used only training rows. Neither Tajogaite nor Vesuvius 1631 contributes a sparse measured site to this subset. Vesuvius has no observation inside the gap.
+
+Restricting geographic scores to all 63 locations in their original 23 folds gives 1.980→1.833, improving in 11/18 eruptions. Both methods overpredict 16 of the 53 thin beds by at least a factor of two using held-out bed medians. With all sites in the fit, the candidate maps 36 of these 53 beds more closely in log thickness. Their mean absolute log error falls from 0.475 to 0.443. At Aira, Eguchihama (2 cm) maps to 2.92→2.99 cm with all sites. With its geographic block withheld, predictions rise to 13.8→20.8 cm. The candidate barely changes western 4 cm reach (31.0→31.2 km).
+
+**Tajogaite tests the shoreline distinction.** The largest bearing gap is 13.28° with all 282 records and remains 13.28° after withholding the outer quarter. Both fits revert to wrapped. The full posterior predictions at all stations match exactly and the distal score stays at 1.5674. In contrast, withholding geographic blocks creates gaps of 19–93° and withholding quadrants creates gaps of 94–97°. All eight measured scores get worse. Angular coverage must be measured again after splitting. A gap created by the experiment can mislead the model.
+
+### Vesuvius 1631
+
+The [field evidence](../data/audits/vesuvius-1631/README.md#direction-and-proximal-fallout) supports an eastern main fall, with late fallout also to the north. The 214° gap includes both likely crosswind and upwind ground. Neither side is a measured zero.
+
+| Contour | Longest bearing clockwise from north | Longest reach, km | Measured beds and minima missed |
+|---|---:|---:|---:|
+| 4 cm | 133.5°→96° | 59.4→52.6 | 0→0 of 61 |
+| 8 cm | 127.5°→93° | 32.5→33.4 | 3→16 of 41 |
+| 16 cm | 124.5°→93° | 10.1→18.8 | 16→8 of 17 |
+
+At 4 cm the eastern reach increases 50→52 km, while south contracts 54→22 and west 35→21. Omitting T97, T11bis and Monticchio one at a time still gives east/south reaches of 53/24, 51/21 and 46/22 km. Yet the candidate misses eight measurements and eight minima at 8 cm, including many northern sections. The median mapped thickness across the 23 sites named for Nola drops from 8.53 to 5.88 cm. Measured geographic loss improves 1.055→1.016 while minimum loss rises 0.862→0.865 and measured quadrant loss rises 1.265→1.275.
+
+**Volume sensitivity only.** Grid volume in the gap falls 0.711→0.390 km³ (64.0→43.7%). The candidate's Earth integrals of the lower quartile, median and upper quartile maps are 0.389, 0.893 and 2.399 km³. Refinement changes each by less than 0.0003%. The coherent 95% interval still spans 0.323–155 km³ and 15 of 131,072 simulations exceed a million km³. Numerical convergence gives no assurance of physical plausibility. Use the accelerated fit with `RegionalField.from_fit`, `Deposit(reg, None, reg.coherent())` and default `integrate` and `joint_volumes` budgets to reproduce this check.
+
+Applying the [thickness–area procedure](../docs/methods/wrapped-volume.md) to both median grids gives 1.111→0.893 km³ by direct integration, 0.790→0.468 exponential, 650→162 power and 0.786→0.446 Weibull. Both require the fallback based on site brackets alone. The selected band changes from five ranks (6.73–13.45 cm) to eight (5.66–19.03 cm). The differences include changes in contours and rank selection. No volume replacement is justified.
+
+### Sparse flank geological review
+
+Five readers examined paired maps separately from the scores. We checked all 222 combinations of eruption and displayed level on the two grids at full, intermediate and proximal scales, then searched the grids for detached peaks beyond the display limits. In-sample misses among 8,721 measured bed–level comparisons fell 1,269→1,247. Thinner measurements inside fell 691→663, missed minima rose 279→284 of 3,066, and upper or range conflicts fell 168→167. These counts reuse observations across nested levels.
+
+The prior can favour faster thinning while the fitted field expands. After refitting, median grid volume in the widest unsampled sector grew by over 10% in nine eruptions and fell by over 10% in eight. At Taupō it almost doubled (0.0113→0.0214 km³). The added variance also acts in sampled directions. Total grid volume ratios ranged from 0.59 at Reventador to 1.28 at Hunga. The principal thickness–area screens selected a band for 36 cases in each model, failing at Hunga in both. These are sensitivities to survey geometry and model assumptions.
+
+| Eruption | Main contrast from wrapped to sparse flank, thickness in cm |
+|---|---|
+| Aira | The 4 cm tip stays at 105° and 247–248 km, yet stations within 20° end at 62 km. Overprediction persists west at Eguchihama. |
+| Aniakchak T1 | The eastern 16 cm bend gains N03‑43 (48) and excludes N03‑14 (5.5). Two T1 non-detections remain inside 4 without calibrated limits. |
+| Askja | The 16 cm tip grows 30→33 km, gaining both 19 and 12 cm beds. ASK-D-113 (18 at 36.5 km) stays outside. |
+| Aso-4 | The 8 cm tip turns 94.5→106.5° toward KH76-2-7 (15). The 1 cm reach due south contracts 1,371→1,177 km, still largely extrapolated. |
+| B-Tm | Both bend from SE to east. Due east, 8 cm retreats 215→188 km. S67-J17 (9 at 89.5°) falls just outside. |
+| Calbuco | The unsupported vent peak jumps 207→331. The NE 1 cm tip grows 77→79 km, still missing three 2 cm beds at 96–107 km beyond the frame. |
+| Campanian | The 8 cm reach grows 1,204→1,243 km and takes in BAK1 (≤4). The apparent 128 cm reversal is a near tie between western and eastern tips. |
+| Cordón Caulle | The 16 cm lobe gains SE beds of 28.5 and 31. It also expands due east from 6.5 to 10.9 km without nearby support. |
+| El Chichón | At 1 cm the longest direction switches as SW reach contracts 57→51 km and eastern reach stays near 55. Only 46/63 records lie inside. |
+| Fuji | The eastern 4 cm line gains HO-A-052/053. The vent peak rises 213→220 metres. Only the nearest site (60 cm at 1.87 km) lies inside 64 cm. |
+| Hudson | The northern 4 cm reach grows 28→50 km. The nearest site is 36 km SE. The 302° gap's share of median volume rises 50.5→63.1%. |
+| Hunga | The new SE notch at 2 cm loses ten Tongatapu beds of 2–2.5. Beyond the plotted levels a detached 4 cm patch peaks 36 km from the nearest site. |
+| Ilopango | The outer SE turn leaves the round 128 cm loop almost unchanged. Both miss 18/21 qualifying minima including HS83-02 (≥600). |
+| Kikai | The 32 cm loop gains six NE beds of 38–53. The 2 cm reach contracts 210→203 km, still beyond the farthest site at 144 km. |
+| Laacher See | The 256 cm loop gains Gönnersdorf (345). The 1 cm tip still extends too far east, enclosing three ceilings of 0.5 while missing 3 farther north. |
+| Mazama | The 1,024 cm reach shrinks 4.1→3.4 km, losing two rim minima of 1,200 and 2,000. No station remains inside. The last supported level is 512. |
+| Minoan | Both turn from 109.5° at 128 cm to 84° at 2 cm. At about 44 km both reverse the contrast, mapping ≥37 WNW to 5.9 and 1 south to 11. |
+| Enco | The 64 cm tip turns 124.5→112.5°, gaining SD6-178 (110) and losing SD6-181 (70). The unsupported 8 cm reach due south shrinks 31→23 km. |
+| Huilo | The ESE 256 cm tip extends 11.1→12.8 km and still misses three 300–330 cm sections. Nearby 100 and 230 cm beds complicate widening. |
+| Neltume | The 128 and 256 cm loops detach north toward 500–800 cm sections. The peak moves 16.7 km from the vent. No section tests the first 6.8 km. |
+| Pirehueico | All tips stay at 93°. The 279° gap gains 0.062 km³ despite the lower vent peak. The 64 cm line still misses 80 and 75 cm readings east at 50–56 km. |
+| Mount St. Helens | The 1 cm tip grows ENE 172→194 km. Both 4 cm bullseyes miss all 30 qualifying measurements. Only 101/206 sites fit in the full frame. |
+| Novarupta | The ESE 8 cm tip extends 194→207 km, gaining Sharatin (16). Both 16 cm contours miss 14/31 qualifying measurements including Kodiak town (25.4). |
+| Pinatubo C | Both turn from 238.5° at 8 cm to 259.5° at 1 cm. Peaks near 16 fall short of 33 SW and 32 SE. Both miss an offshore range of 3.1–3.4 at 1 cm. |
+| Reventador | The detached 1 cm contour starts 18 km WSW and recovers three more beds. The western survey begins near 50 km. Vent thickness falls 55.6→0.58. |
+| An-ei | The 2 cm tip jumps from 199 to 464 km ENE. A ray at 58.5° crosses the line three times at 42, 85 and 332 km. Tanabe (3) still maps below 2. |
+| Bunmei | The 32 cm reach increases 16.9→18.9 km. A turn in the 128 cm core excludes both Loc.3 (250) and Loc.14 (≥250) just north. |
+| Satsuma | The 32 cm tip turns 169.5→162° and shortens 33→29 km, gaining Loc.52. Farther south GSJ-1C-07 (≥15) still maps below 9. |
+| Shikotsu | Both extend 8 cm about 1,060 km ESE. Beyond the plotted levels the isolated 512 cm patch loses both enclosed beds (843 and 685). |
+| Tajogaite | The same 1 cm lobe continues SW offshore. The 32 cm core still misses both 190 NE and 182 WSW. |
+| Tambora | The 32 cm tip turns 270→259.5° and extends 199→236 km, gaining a 45 cm section but still enclosing beds of 12 and 20 to its north. |
+| Taupō | A new western shoulder at 1–4 cm spreads over the lake. The 8 cm reach shrinks 6.2→2.6 km and loses RNC-007 (8.4). |
+| Tōya | The 16 cm tip turns 177→183° and grows 196→207 km, recovering Nakasato (20). Both map BT1 (1) and T013–014 (30 each) near 20 to the east. |
+| Veiðivötn | The 4 cm tip turns 66→79.5° and gains Kálfafell (4). Both map close NE sites (8–12 and 0.6–1.5) near 3.3. |
+| Vesuvius 1631 | The 4–16 cm tips turn east, but the 8 cm line cuts through Nola. A NW shoulder still reaches 17 km with little support. |
+| Pollena | A northern indentation cuts through Nola. At 16 cm the count of missed beds and minima rises 4→11, including Nola_Spiezia (≥20). |
+| YTT | The 256 cm loop turns from 331.5° to 346.5° with one proximal site in frame. The 4 cm line extends NW 2,290→2,364 km, still missing 24/54 measurements. |
+
+The next test should distinguish a thin flank supported by measurements or documented searches from a gap with unknown search effort. Hold out actual thin sections, hide a known downwind lobe and truncate transects at a coast. Require recovery of all three without sacrificing the proximal structure.

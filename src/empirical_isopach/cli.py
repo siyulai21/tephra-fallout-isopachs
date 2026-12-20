@@ -6,7 +6,7 @@ import sys
 
 from .core.catalog import datasets, resolve_dataset
 from .models import registry
-from .core.numerics import BACKENDS, REFERENCE
+from .core.numerics import BACKENDS, REFERENCE, using_numerics
 from .models.wrapped_angular.geometry import CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, TWO_REACH
 from .models.wrapped_angular.packet import FAMILY
 
@@ -44,6 +44,8 @@ def main(argv=None):
     view = commands.add_parser("review", help="Compare all-site contours with the published wrapped grid")
     view.add_argument("case", help="Catalogue slug")
     view.add_argument("--model", choices=tuple(models), required=True)
+    view.add_argument("--numerics", choices=tuple(BACKENDS), default=REFERENCE,
+                      help="Numerical backend for the candidate (use accelerated to match benchmark)")
     view.add_argument("--reference", type=Path, default=Path("eruptions"))
     view.add_argument("--output", type=Path, required=True, help="Parent for a new case directory")
     if argv and not argv[0].startswith("-") and argv[0] not in commands.choices:
@@ -77,7 +79,8 @@ def main(argv=None):
         records = {r["slug"]: r for r in datasets()}
         if args.case not in records:
             parser.error("Unknown eruption slug")
-        report = review(records[args.case], models[args.model], args.reference, args.output)
+        with using_numerics(args.numerics):
+            report = review(records[args.case], models[args.model], args.reference, args.output)
         for name in ("Published wrapped", args.model):
             peak = report[name]["grid_peak"]
             print(f"{name} grid peak {peak['cm']:.3g} cm at {peak['radius_km']:.3g} km from vent, "

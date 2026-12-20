@@ -14,7 +14,7 @@ We aim to map primary airfall from every phase of each eruption. The [Millennium
 | Restore the fitted posterior files | [First 36 posteriors](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-latest) · [Vesuvius 1631 and updated atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) · [Restore locally](#restore-the-published-files) |
 | Download site thicknesses and see which readings entered the fit | [Accepted datasets](data/inputs/README.md) |
 | Compare volumes, geographic prediction and field sensitivities | [Cross-eruption results](comparisons/README.md) |
-| Compare physical and statistical fallout models on the same holdouts | [Wrapped versus advective settling](comparisons/README.md#wrapped-versus-advective-settling) · [Run a comparison](src/empirical_isopach/models/README.md#run-a-comparison) |
+| Compare physical and statistical fallout models on the same holdouts | [Sparse flanks](comparisons/README.md#sparse-flank-experiment) · [Wrapped versus advective settling](comparisons/README.md#wrapped-versus-advective-settling) · [Run a comparison](src/empirical_isopach/models/README.md#run-a-comparison) |
 | Inspect contour direction, unsupported lobes and conflicts with measured beds | [Three-scale geological review](eruptions/README.md) |
 | Find thin beds and see which estimates depend most on extrapolation | [Survey extent and unsampled fallout](comparisons/survey-extent.md) |
 | Fit a new eruption | [Intake and publication workflow](docs/NEW_ERUPTION.md) |

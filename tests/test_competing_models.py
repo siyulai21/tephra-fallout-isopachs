@@ -201,9 +201,9 @@ def test_paired_benchmark_snapshot():
     table = pd.read_csv("comparisons/model-holdouts.csv")
     keys = ["eruption", "design", "fold"]
     assert table.eruption.nunique() == 37 and not table.duplicated([*keys, "model"]).any()
-    assert set(table.model) == {"wrapped-angular-covariance", "advective-settling"}
+    assert set(table.model) == {"wrapped-angular-covariance", "advective-settling", "sparse-flank"}
     groups = table.groupby(keys)
-    assert len(groups) == 312 and (groups.size() == 2).all()
+    assert len(groups) == 312 and (groups.size() == 3).all()
     kinds = ["measured", "minimum", "upper", "interval"]
     identity = ["training", "withheld", "input_sha256", "split_sha256", *kinds]
     assert (groups[identity].nunique() == 1).all().all()
@@ -216,3 +216,12 @@ def test_paired_benchmark_snapshot():
     primary = summary(table).loc["geographic"]
     assert primary.loc["wrapped-angular-covariance", "measured_nll"] == pytest.approx(1.36861, abs=1.e-5)
     assert primary.loc["advective-settling", "measured_nll"] == pytest.approx(1.99928, abs=1.e-5)
+    assert primary.loc["sparse-flank", "measured_nll"] == pytest.approx(1.369112, abs=1.e-6)
+    flank = table[table.model == "sparse-flank"]
+    assert flank.checks.all()
+    # The outer quarter at Tajogaite is withheld with full bearing coverage.
+    # Sparse flank must delegate to the unchanged wrapped fit on that design.
+    distal = table[(table.eruption == "tajogaite-2021") & (table.design == "distal")].set_index("model")
+    pd.testing.assert_series_equal(distal.loc["sparse-flank", METRICS],
+                                   distal.loc["wrapped-angular-covariance", METRICS],
+                                   check_names=False, check_exact=True)
