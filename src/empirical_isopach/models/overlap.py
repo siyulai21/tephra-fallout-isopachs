@@ -6,6 +6,7 @@ from scipy.spatial.distance import cdist
 
 from ..core.earth import EarthDomain
 from . import log_radius
+from .wrapped_angular.reach import AngularReach
 
 FAMILY = "gaussian-overlap"
 WIDTHS = (.7, .4)
@@ -86,10 +87,25 @@ class OverlapGeometry:
     core: float
     gap: np.ndarray
     transverse: float | None = None
+    reach: AngularReach | None = None
 
     def __call__(self, xy, domain, scale, width):
         p, r, rim = log_radius._geometry(xy, domain)
         h = np.hypot(self.core, scale)
+        # Keep the regional kernel in physical km. Stretching its short
+        # windows too would change the width of a supported transect.
+        regional = None
+        if self.transverse is not None:
+            physical = np.column_stack((p*np.sqrt(rim)[:, None], r*r/domain.rho_max))
+            t = REGIONAL_KM**2 + (RADIAL*h)**2 + (self.transverse*r)**2
+            gate = r*r/(r*r + h*h + (4*REGIONAL_KM)**2)
+            regional = _Regional(physical, r*r, t, RADIAL**2 - self.transverse**2, gate)
+        if self.reach is not None:
+            # Pull back the broad mean and covariance together. Applying
+            # the same feature map to train and query preserves a valid GP.
+            p = self.reach.transform(p)
+            r = np.linalg.norm(p, axis=1)
+            rim = np.where(rim > 0, np.maximum(0., 1 - (r/domain.rho_max)**2), 0.)
         q = .5*np.log1p((r/h)**2)
         # Relative to the vent, the 3D chord has length r and one shared
         # antipode. Compress long chords to retain correlation along a ray.
@@ -101,26 +117,22 @@ class OverlapGeometry:
         tilt = horizontal/np.hypot(r, h)[:, None]
         mean = np.log(100.) - 2.75*q - 2.75*np.log(2.)*(tilt @ self.gap)
         linear = np.column_stack((np.full_like(r, 3.), 2.25*np.tanh(q/3)))
-        # A second independent process can recover regional changes without
-        # introducing short-scale noise at the vent. Use uncompressed chords.
-        regional = None
-        if self.transverse is not None:
-            t = REGIONAL_KM**2 + (RADIAL*h)**2 + (self.transverse*r)**2
-            gate = r*r/(r*r + h*h + (4*REGIONAL_KM)**2)
-            regional = _Regional(chord, r*r, t, RADIAL**2 - self.transverse**2, gate)
         return _Footprints(mean, linear, tilt, centre, sigma, regional)
 
 
-def fit(data, latitude, *, gap_prior=True, transverse=None):
+def fit(data, latitude, *, gap_prior=True, transverse=None, angular_reach=False):
     """Fit on training rows only. The regional residual is off by default.
 
     Pass transverse=TRANSVERSE for the tested growth rate across a ray
     or transverse=RADIAL for the isotropic control. Both are experimental.
+    Optionally deform only the broad process in sparse angular sectors.
     """
     if transverse is not None and not 0 <= transverse <= RADIAL:
         raise ValueError("Transverse growth must lie between zero and radial growth")
-    p, r, rim = log_radius._geometry(data.xy, EarthDomain.wgs84(latitude))
+    domain = EarthDomain.wgs84(latitude)
+    p, r, rim = log_radius._geometry(data.xy, domain)
     bearings = np.arctan2(*p[(r > 0) & (rim > 0)].T)
     gap = _uncovered_moment(bearings) if gap_prior else np.zeros(2)
-    geometry = OverlapGeometry(r.min(initial=np.inf), gap, transverse)
+    reach = AngularReach.from_training(data.xy[rim > 0], domain) if angular_reach else None
+    geometry = OverlapGeometry(r.min(initial=np.inf), gap, transverse, reach)
     return log_radius.fit(data, latitude, feature_map=geometry, spatial_ranges=WIDTHS)

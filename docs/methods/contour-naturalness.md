@@ -2,7 +2,23 @@
 
 A smooth line can point the wrong way or put too much fallout beyond the survey. A detached lobe can have strong field support. Use the following checks alongside [bend counts and the three map views](../ADDING_METHOD.md#quantifying-contour-shape). Give the geological assessment and held-out prediction equal weight. The diagnostics locate features for inspection. None assigns a wind, clips a contour or changes a fit.
 
-![Four matched examples showing the southern extension at Aso-4, northwest extension at Hudson, recurrent indentation at Taupō and station-supported distal high at St. Helens.](contour-naturalness.png)
+## When to withhold a recommendation
+
+Use wrapped and original Angular Reach to **locate differences**. Both can be wrong. A bend, fork, abrupt turn, broad fan, displaced maximum or detached lobe calls for inspection. One measurement can support a high without establishing its shape. A blank sector gives no thickness. Check the observations, phases, topography and sampling opportunity.
+
+The review command writes `geological_screen` for each field. **Withhold** the fit from recommendation pending review if any of these patterns appears at $t\ge1$ cm. The first two require closed outlines at **both** $t$ and $2t$. Examine thinner lines separately.
+
+- **Repeated oscillations.** At each level a loop has at least three inward bends of ≥20° at both 1% and 2% of its perimeter, with at least 180° of total inward turning at 2%. Sum the magnitudes of the negative turns and divide by the chord step in samples to account for overlap. This protects an isolated, deep cleft between genuine lobes.
+- **Extreme extension.** At each level more than half the area lies in sectors with no sites and the longest radius exceeds four times the farthest surveyed radius anywhere. Check where the longest ray lies. The two extremes need not occur on the same flank.
+- **Reversed flanks.** Within one distance band $[r,1.5r]$, two 45° sectors with centres ≥90° apart each have at least two distinct locations. All readings at each of the thick locations establish ≥$2t$ yet their model medians are ≤$t/\sqrt{2}$. The thin locations establish ≤$t/2$ with medians ≥$t\sqrt{2}$. Use only the endpoint that proves the inequality. Repeats cannot add votes. Inspect the reported row IDs and check independence.
+
+**Inspect** still requires all three views, numerical checks and prediction tests. Repeat concerning cases on a finer grid, shift the sector boundaries and check phase-matched field evidence and site omissions. Keep missing or unstable results provisional. Record evidence for retaining a genuine irregularity. Reject a fit with a confirmed physical contradiction, even with excellent held-out loss. Recurrence across independent deposits rules out a general recommendation until corrected and retested. A clean screen cannot override geological objections.
+
+### Can these rules preserve real lobes?
+
+We used the [analytical calibration fields](../../benchmarks/wrapped_angular/calibration_design.py) at 1, 2, 4, …, 64 cm. Single, forked, secondary and diffuse deposits × three orientations × seven survey designs give 84 dependent controls. A single ≥45° inward bend at 2% would flag 42/84, as would a recurring 5% hull deficit. Multiple loops alone would flag 21. The combined screen withheld **0/84** intact fields and **84/84** fields distorted by evaluating thickness at $r(1+0.25\cos(12\theta))$.
+
+Rotating the field 180° against unchanged observations caught 53/84 reversals with point measurements alone. Allowing informative bounds raised detection to **70/84**. All 12 surveys missing the central sector and two count controls escaped. Decisions held on both 193 × 240 and 385 × 480 polar grids, using zero plus log-spaced radii from 0.01 km to the Earth chart rim. These are development challenges with an exploratory refinement, not estimates of performance on new eruptions. The width of a data gap cannot recover the missing wind evidence.
 
 ## How to read a comparison
 
@@ -29,7 +45,7 @@ Read `comparison.png` with `support.json`. Follow each line from the proximal vi
 
 We examined both three-scale comparison atlases, including the [regional residual](regional-overlap.md), against wrapped and original Angular Reach. We added the original single-window overlap and the two preferred fits as controls. For a fixed denominator use the **223 eruption–level pairs displayed by wrapped**, across all views. A method cannot drop a difficult level by changing its display limits. The atlas and paired review can show additional levels. Check 114 thinner levels separately at 0.1, 0.25 and 0.5 cm. These are exploratory comparisons on familiar inputs. Closely spaced contours and shared parent fits are dependent.
 
-[Counts by eruption and model](../../comparisons/contour-naturalness.csv) use two descriptive screens chosen after inspecting the maps. **Shift** counts resolved levels with redistribution ≥0.25 against **each** reference. The next column restricts that count to levels with no inward turn ≥45° anywhere at the 2% scale. **Recurrence** counts adjacent pairs with shared hull deficit ≥0.05 over eligible vent pairs. **Highs** counts detached components lacking a qualifying row over all detached components. The two references necessarily have zero shifts against themselves. The thresholds have no calibrated error probability.
+Counts by eruption and model use two descriptive screens chosen after inspecting the maps. **Shift** counts resolved levels with redistribution ≥0.25 against **each** reference. The next column restricts that count to levels with no inward turn ≥45° anywhere at the 2% scale. **Recurrence** counts adjacent pairs with shared hull deficit ≥0.05 over eligible vent pairs. **Highs** counts detached components lacking a qualifying row over all detached components. The two references necessarily have zero shifts against themselves. The thresholds have no calibrated error probability.
 
 | Field | Resolved / tested | Shift | Without deep bend | Recurrence | Highs without a row | Thin recurrence |
 |---|---:|---:|---:|---:|---:|---:|
@@ -43,10 +59,13 @@ We examined both three-scale comparison atlases, including the [regional residua
 | Directional, EP | 220/223 | 30 | 24 | 89/171 | 2/14 | 23/76 |
 | Gaussian overlap | 218/223 | 22 | 21 | 8/168 | 2/13 | 2/76 |
 | Regional overlap | 219/223 | 22 | 19 | 18/168 | 5/25 | 7/76 |
+| Regional overlap + Angular Reach | 219/223 | 24 | 21 | 18/170 | 5/23 | 7/76 |
 | Angular Reach + smooth narrow | 223/223 | 1 | 1 | 0/185 | 0/1 | 5/76 |
 | Angular Reach + transport trend | 223/223 | 1 | 1 | 0/185 | 0/1 | 4/76 |
 
-The Aso-4 advective fit failed numerical checks. The CSV retains that warning and its seven standard and three thin levels. The table excludes them. Regional overlap misses 64 cm at Aso-4 and Calbuco and 128 and 256 cm at YTT. Compare [held-out scores and coverage](regional-overlap.md#predictive-judgment) separately. The regional term improved outer-quarter measured loss from 1.851 to 1.783 against original overlap, yet 95% coverage reached only 82.6%.
+The screen withheld regional overlap with and without [Angular Reach](regional-overlap.md#angular-reach-on-the-broad-process) at Mazama and YTT for repeated oscillations. It also caught oscillations in each log-radius GP at two eruptions and each directional fit at four. Advective settling at Vesuvius 1631 triggered extreme extension at 4–8 and 8–16 cm. The 11 flagged fits excluding historical Laplace repeats retained their flags at 385 × 480. No survey triggered replicated reversal. Neither preferred method triggered a hold.
+
+The Aso-4 advective fit failed numerical checks. The table excludes its seven standard and three thin levels. Regional overlap misses 64 cm at Aso-4 and Calbuco and 128 and 256 cm at YTT. Compare [held-out scores and coverage](regional-overlap.md#predictive-judgment) separately. The regional term improved outer-quarter measured loss from 1.851 to 1.783 against original overlap, yet 95% coverage reached only 82.6%.
 
 ## What to inspect on the maps
 
@@ -61,6 +80,6 @@ The Aso-4 advective fit failed numerical checks. The CSV retains that warning an
 
 Use the unchanged fitted inputs at [a4bc19dc](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a4bc19dcf3d7bc6c3963df5642050fddae744615). Check each grid and input digest. Use the two published grids, [historical Laplace and EP fits](censored-gp.md#reproduce) and [regional overlap](regional-overlap.md) with transverse growth 0.08. Use accelerated numerics for the comparisons. Original Angular Reach falls back to wrapped on 17 surveys. Smooth narrow uses the primary grid at St. Helens and Calbuco where their crosswind fits coincide, and plain Angular Reach elsewhere. Standard grids have 193 radii and 240 bearings. The primary grid uses 720 bearings at St. Helens, Calbuco and Fuji, smooth narrow at the first two.
 
-For each field call `models.review.support(field, data, {}, levels)` with the sorted union of `visible_levels_cm` from wrapped’s `deposit.json` map views, then separately with the three thin levels. Match by eruption and cm. Use `models.naturalness.contrast(reference["footprint"], candidate["footprint"])` for each reference. Count `resolved` footprints, shifts, adjacent pairs with a recurring deficit value, highs and pockets as defined above. Blank cells mean unavailable. The `thin_` columns use the second call alone. Historical signed packets retain their original diagnostics.
+For each field call `models.review.support(field, data, {}, levels)` with the sorted union of `visible_levels_cm` from wrapped’s `deposit.json` map views, then separately with the three thin levels. Match by eruption and cm. Use `models.naturalness.contrast(reference["footprint"], candidate["footprint"])` for each reference. Count `resolved` footprints, shifts, adjacent pairs with a recurring deficit value, highs and pockets as defined above. Use the first call for the screen and the second for thin recurrence. Historical signed packets retain their original diagnostics.
 
 Rotating sector boundaries by 11.25°, 22.5° and 33.75° gives 22–23 regional shifts and 18–21 recurring pairs including the original partition. We refitted Aso-4, Hudson, An-ei, St. Helens, Shikotsu, YTT, Tajogaite, B-Tm, Pinatubo, Campanian and Taupō at 385 × 480. All 65 resolved regional levels retain their component and hole counts. The largest relative area change is 1.73% at St. Helens 2 cm. No recurrence classification changes in 53 eligible pairs. Grid stability leaves the geological uncertainty intact.

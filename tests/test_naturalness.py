@@ -7,7 +7,7 @@ import pytest
 from shapely import Polygon, Point
 
 from src.empirical_isopach.core.observations import Observations
-from src.empirical_isopach.models import naturalness, registry, review_models
+from src.empirical_isopach.models import naturalness, registry, comparison_models
 from src.empirical_isopach.models.review import support
 from src.empirical_isopach.visualization.deposit_field import PolarField
 
@@ -113,7 +113,7 @@ def test_recurring_cleft_requires_the_same_flank_of_the_vent_component():
 def test_regional_residual_is_opt_in_for_review():
     from src.empirical_isopach.models import overlap
     assert "regional-overlap" not in registry()
-    models = review_models()
+    models = comparison_models()
     assert models["regional-overlap"].fit.func == models["gaussian-overlap"].fit
     assert models["regional-overlap"].fit.keywords == {"transverse": overlap.TRANSVERSE}
 
@@ -151,3 +151,49 @@ def test_plain_angular_baseline_distinguishes_fit_and_signed_fallback(monkeypatc
     monkeypatch.setattr(review, "wrapped_checks", lambda fit: False)
     with pytest.raises(ValueError, match="numerical"):
         run([0., 10., 20., 30.])
+
+
+def test_measured_reversal_requires_replicated_ranges_and_unambiguous_limits():
+    # Four sites on opposing flanks. The high sector has a minimum,
+    # the low sector has an upper limit. Swap either qualifier to remove support.
+    from dataclasses import replace
+    data = Observations([[1., 0.], [1.1, 0.], [-1., 0.], [-1.1, 0.]],
+                        np.log([4., 3., .3, .4]), [False, False, False, True], np.zeros(4),
+                        np.arange(4), reported_minimum=[True, False, False, False])
+    theta = np.arange(240)*np.pi/120
+    field = PolarField(np.array([0., 1., 2.]), np.array([np.zeros(240), -np.sin(theta), -np.ones(240)]), 1.)
+    check = lambda d: naturalness._reversals(field, d, [1.])
+    case, = check(data)
+    assert case["thick_sector"] == "E" and case["thin_sector"] == "W"
+    assert case["thick_rows"] == [0, 1] and case["thin_rows"] == [2, 3]
+    assert not check(data.subset([0, 0, 2, 3]))
+    assert not check(replace(data, lower_censored=data.censored))
+    assert not check(replace(data, xy=data.xy * np.array([1., 1., 1.6, 1.6])[:, None]))
+
+
+@pytest.mark.parametrize("shape", ["single", "fork", "secondary", "diffuse"])
+def test_allow_physical_lobes_but_stop_oscillating_or_reversed_fields(shape):
+    from benchmarks.wrapped_angular import calibration_design as design
+    seed = design.SEEDS[0]
+    bearing = design.layout(seed)[0]
+    data = dict(design.surveys(shape, seed))["inspected"]
+    r = np.r_[0., np.geomspace(.01, design.EARTH.rho_max, 192)]
+    radius, angle = np.meshgrid(r, np.arange(240)*np.pi/120, indexing="ij")
+
+    def measure(rr, theta):
+        xy = design.polar(rr.ravel(), theta.ravel())
+        z = design.true_log_cm(shape, xy, bearing).reshape(rr.shape) / np.log(10.)
+        field = PolarField(r, z, design.EARTH.axis_scale)
+        return support(field, data, {}, 2.**np.arange(7))["geological_screen"]
+
+    assert measure(radius, angle)["disposition"] == "inspect"
+    assert measure(radius, angle+np.pi)["measured_reversals"]
+    assert measure(radius*(1+.25*np.cos(12*angle)), angle)["repeated_oscillation_cm"]
+
+
+def test_extreme_unobserved_extension_requires_a_repeated_level():
+    field = ellipse(6., 6.)
+    data = evidence([[.4, 0.], [.5, 0.]])
+    report = support(field, data, {}, [.5, 1., 2.])
+    assert report["geological_screen"]["extreme_extension_cm"] == [[1., 2.]]
+    assert support(field, data, {}, [.5, 1.])["geological_screen"]["disposition"] == "inspect"

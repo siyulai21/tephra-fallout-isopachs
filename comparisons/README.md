@@ -1,6 +1,6 @@
 # Cross-eruption results
 
-[Contour naturalness by eruption and method](contour-naturalness.csv) compares angular redistribution, recurring indentations, detached highs and enclosed thin pockets across 38 surveys. Read the [definitions, denominators and examples](../docs/methods/contour-naturalness.md) before interpreting the counts.
+[Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [regional overlap experiment](../docs/methods/regional-overlap.md#angular-reach-on-the-broad-process) for the effect on held-out predictions.
 
 [Angular Reach + transport trend](../docs/methods/angular-reach.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-transport-trend/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 

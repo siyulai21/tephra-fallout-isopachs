@@ -141,7 +141,8 @@ def test_gap_tilt_uses_training_angles_and_changes_only_the_mean():
     assert a.mean.sum() == pytest.approx(b.mean.sum())
 
 
-def test_isolated_flank_bed_can_reverse_the_prior():
+@pytest.mark.parametrize("options", [{}, dict(transverse=overlap.TRANSVERSE, angular_reach=True)])
+def test_isolated_flank_bed_can_reverse_the_prior(options):
     # Keep the other 15 measurements and all bearings fixed. A thick observation
     # on the sparse side must remain free to put that site inside the 4 cm line.
     earth = EarthDomain.wgs84(0.)
@@ -151,9 +152,9 @@ def test_isolated_flank_bed_can_reverse_the_prior():
     xy = np.vstack((east, west))
     values = np.r_[np.tile([64., 8., .5], 5), .5]
     data = Observations(xy, np.log(values), np.zeros(16, bool), np.zeros(16), np.arange(16))
-    thin = overlap.fit(data, 0.)
+    thin = overlap.fit(data, 0., **options)
     values[-1] = 32.
-    thick = overlap.fit(replace(data, log_value=np.log(values)), 0.)
+    thick = overlap.fit(replace(data, log_value=np.log(values)), 0., **options)
     assert thin.feature_map.gap[0] < 0
     np.testing.assert_array_equal(thin.feature_map.gap, thick.feature_map.gap)
     assert thin.distribution(west).quantiles([.5]).item() < np.log(4.)
@@ -185,3 +186,36 @@ def test_rotation_with_tied_points_limits_and_ranges(transverse):
         model.fit(data.reported_bounds(), 63., **options)
     with pytest.raises(ValueError, match="training"):
         model.fit(data.subset([]), 63., **options)
+
+
+def test_angular_correction_changes_broad_process_only():
+    earth = EarthDomain.wgs84(60.)
+    coords = _positions(10., np.deg2rad([35., 65., 100., 125., 153.]), earth)
+    reach = overlap.AngularReach.from_training(coords, earth)
+    assert reach is not None
+    old = overlap.OverlapGeometry(2., np.zeros(2), overlap.TRANSVERSE)
+    trial = replace(old, reach=reach)
+    r, az = np.meshgrid([0., 2., 40., 300., earth.rho_max], np.arange(12)*np.pi/6)
+    xy = _positions(r.ravel(), az.ravel(), earth)
+    a, b = [model(xy, earth, 2., .7) for model in (old, trial)]
+    np.testing.assert_array_equal(a.regional.covariance(a.regional), b.regional.covariance(b.regional))
+    assert b.mean[9*5+2] < a.mean[9*5+2]  # sparse west
+    assert not np.allclose(a.overlap(a), b.overlap(b))
+    gram = b.covariance(b)
+    np.testing.assert_allclose(np.diag(gram), b.variance())
+    assert np.linalg.eigvalsh(gram).min() > -1.e-10
+    for i in (0, 4):
+        np.testing.assert_allclose(gram[i::5], np.tile(gram[i], (12, 1)), atol=1.e-11)
+
+
+def test_regional_angular_correction_uses_only_its_training_rays():
+    earth = EarthDomain.wgs84(0.)
+    xy = _positions(20., np.arange(12)*np.pi/6, earth)
+    data = Observations(xy, np.linspace(-1., 1., 12), np.zeros(12, bool), np.zeros(12), np.arange(12))
+    regional = dict(transverse=overlap.TRANSVERSE)
+    old = overlap.fit(data, 0., **regional)
+    full = overlap.fit(data, 0., angular_reach=True, **regional)
+    assert full.feature_map.reach is None
+    np.testing.assert_array_equal(full.weights, old.weights)
+    subset = overlap.fit(data.subset(slice(6)), 0., angular_reach=True, **regional)
+    assert subset.feature_map.reach is not None

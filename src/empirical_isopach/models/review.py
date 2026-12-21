@@ -165,6 +165,8 @@ def _measure_loop(poly, sites, row_ids):
         turns = np.angle(after * before.conj(), deg=True)
         i, j = turns.argmin(), turns.argmax()
         by_scale[label] = dict(
+            # Overlapping chords count a concentrated turn about step times.
+            total_inward_deg=float(np.maximum(-turns, 0.).sum() / step),
             arc_fraction=step/500, arc_km=float(step*arc[-1]/500),
             max_inward_deg=max(0., -float(turns[i])), max_outward_deg=float(turns[j]),
             inward_at=location(i) if turns[i] < 0 else None, outward_at=location(j),
@@ -216,7 +218,7 @@ def support(field, data, views, levels):
                                      if loops else None)
     naturalness.transitions(rows, field)
     return dict(grid_peak=peak, largest_gap=largest_gap(field, sites), contours=rows,
-                geometry=geometry_summary(rows))
+                geometry=geometry_summary(rows), geological_screen=naturalness.screen(field, data, rows))
 
 
 def flank_contrasts(data, axis, *, half_angle=45., radius_ratio=1.5, sparse_fraction=.1):

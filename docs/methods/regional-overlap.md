@@ -71,6 +71,26 @@ These median fields have no coherent volume intervals. Direct Earth integrals di
 
 Across 37 eligible surveys, median ratios to regional direct volume are 0.726 for segmented exponential, 0.825 for Weibull and 7.44 for power law. Power-law tails diverge on an infinite plane in 32. Hunga has no eligible ranks. Retain the extrapolation warnings. Test whether evidence from distinct transects can constrain the spatial scale of a secondary lobe before letting local peaks influence an unsampled sector.
 
+## Angular Reach on the broad process
+
+Can a sparse-direction prior reduce unsupported spread without erasing a regional high? We fixed one variant before running the comparison. Apply [Angular Reach](angular-reach.md) to the broad mean and covariance at both training and prediction locations. Relearn the deformation from training bearings alone for every fold. A gap wider than 120° with zero or one interior bearing can activate it. Keep the tilt and the uncompressed regional windows in the model, with transverse growth 0.08. This preserves physical distances for local fluctuations. Reconditioning the sum can still expand a flank.
+
+The deformation activated on 21/38 complete surveys. The other 17 grids, including Tajogaite, matched exactly. At Hudson, 4 cm northwest reach fell from 34.0 to 19.3 km and southeast reach from 180.2 to 179.4 km. Both fits missed one of 106 qualifying measurements. At Vesuvius 1631 the 4 cm southern reach fell from 21.2 to 17.5 km. But the Aso-4 southern 1 cm reach remained 3,095 km and Reventador’s eastern 1 cm reach grew from 1.62 to 3.44 km. The [matched review](contour-naturalness.md#findings-across-38-eruptions) found 22 → 24 large directional shifts, unchanged deep bend counts (22 levels each) and persistent oscillations at Mazama and YTT.
+
+Repeat on the 38 surveys with the same 320 signed splits and 10,461 withheld predictions per method. All 640 fits passed numerical checks. Average within eruption, then across eruptions. These familiar surveys serve development.
+
+| Holdout | Measured negative log score, lower is better | Coverage of 95% interval |
+|---|---:|---:|
+| Geographic | 1.3860 → 1.3842 | 91.59% → 91.35% |
+| Quadrants | 1.7236 → 1.7638 | 92.09% → 91.06% |
+| Distal | 1.7827 → 1.7871 | 82.56% → 82.56% |
+
+**Decline general adoption.** The Hudson improvement does not carry over to sparse Aso-4. Quadrant prediction worsens and the geological objections persist. Both variants remain available for explicit comparison. Use a fresh destination.
+
+```sh
+tephra-isopachs benchmark --model regional-overlap --model regional-overlap+angular-reach --reference eruptions --output regional-angular.csv
+```
+
 ## Reproduce
 
 Use the [installed tools](../../src/empirical_isopach/models/README.md#run-a-comparison) with fresh destinations and the matching reference tree.

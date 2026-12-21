@@ -26,10 +26,14 @@ def _axes(area):
                 axis_deg=None if np.isclose(ratio, 1.) else bearing)
 
 
+def _bins(sites):
+    return np.floor(((np.degrees(np.arctan2(*sites.T)) + 22.5) % 360.) / 45.).astype(int)
+
+
 def _sectors(area, core, sites, witness):
     """Partition the polygon, including its interior voids, without filling radial gaps."""
     radii = np.linalg.norm(sites, axis=1)
-    bins = np.floor(((np.degrees(np.arctan2(*sites.T)) + 22.5) % 360.) / 45.)
+    bins = _bins(sites)
     edges = np.radians(45*np.arange(8) - 22.5)
     rays = 2.*np.linalg.norm(sh.get_coordinates(area), axis=1).max() * np.c_[np.sin(edges), np.cos(edges)]
     wedges = [sh.Polygon([(0., 0.), rays[i], rays[(i+1) % 8]]) for i in range(8)]
@@ -158,3 +162,71 @@ def transitions(rows, field):
         result["rays"] = int(valid.sum())
         if valid.any():
             result["spacing_km_p10_p50_p90"] = np.percentile(distance[valid], [10, 50, 90]).tolist()
+
+
+def _reversals(field, data, levels):
+    """Find a replicated reversal on observed flanks at comparable distance."""
+    sites, inverse = np.unique(data.xy, axis=0, return_inverse=True)
+    if len(sites) < 4 or not levels:
+        return []
+    # A location gets one vote, only when every reading there affirms
+    # the contrast. An upper limit can support a low, never a high.
+    inverse = inverse.ravel()
+    floor = np.where(data.censored & ~data.lower_censored, -np.inf, data.log_value)
+    ceiling = np.where(data.interval, data.interval_log_upper,
+                       np.where(data.lower_censored | data.reported_minimum, np.inf, data.log_value))
+    minimum, maximum = np.full(len(sites), np.inf), np.full(len(sites), -np.inf)
+    np.minimum.at(minimum, inverse, floor)
+    np.maximum.at(maximum, inverse, ceiling)
+    predicted = field.at_xy(*sites.T)*np.log(10.)
+    xy = sites * [1./field.axis, field.axis]
+    radii = np.linalg.norm(xy, axis=1)
+    bins = _bins(xy)
+    result = []
+    for cm in levels:
+        high = (minimum >= np.log(2*cm)) & (predicted <= np.log(cm/np.sqrt(2.))) & (radii > 0)
+        low = (maximum <= np.log(cm/2)) & (predicted >= np.log(cm*np.sqrt(2.))) & (radii > 0)
+        if high.sum() < 2 or low.sum() < 2:
+            continue
+        for start in np.unique(radii[high | low]):
+            band = (radii >= start) & (radii <= 1.5*start)
+            thick = np.flatnonzero(np.bincount(bins[band & high]) >= 2)
+            thin = np.flatnonzero(np.bincount(bins[band & low]) >= 2)
+            pair = next(((i, j) for i in thick for j in thin if 2 <= abs(i-j) <= 6), None)
+            if pair is not None:
+                i, j = pair
+
+                def rows(mask):
+                    return data.row_ids[mask[inverse]].tolist()
+
+                result.append(dict(level_cm=cm, inner_km=float(start),
+                                   thick_sector=SECTORS[i], thick_rows=rows(band & high & (bins == i)),
+                                   thin_sector=SECTORS[j], thin_rows=rows(band & low & (bins == j))))
+                break  # One witness set per level, never a count of independent tests.
+    return result
+
+
+def screen(field, data, rows):
+    """Flag severe patterns for adjudication. A clear screen cannot approve a model."""
+    standard = sorted((r for r in rows if r["level_cm"] >= 1.), key=lambda r: r["level_cm"])
+    farthest = float(np.linalg.norm(data.xy * [1./field.axis, field.axis], axis=1).max())
+    rough, remote = set(), set()
+    for row in standard:
+        f, cm = row["footprint"], row["level_cm"]
+        if f["status"] != "resolved":
+            continue
+        for loop in row["loop_metrics"]:
+            scales = loop["by_scale"]
+            if (min(scales[k]["inward_20"] for k in ("1pct", "2pct")) >= 3
+                    and scales["2pct"]["total_inward_deg"] >= 180.):
+                rough.add(cm)
+        if (farthest > 0 and f["empty_sector_fraction"] > .5
+                and row["longest_radius_km"] > 4*farthest):
+            remote.add(cm)
+
+    def pairs(flags):
+        return [[cm, 2*cm] for cm in sorted(flags) if 2*cm in flags]
+
+    evidence = dict(repeated_oscillation_cm=pairs(rough), extreme_extension_cm=pairs(remote),
+                    measured_reversals=_reversals(field, data, [r["level_cm"] for r in standard]))
+    return dict(disposition="withhold" if any(evidence.values()) else "inspect", **evidence)

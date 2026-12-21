@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 from .core.catalog import datasets, resolve_dataset
-from .models import SMOOTH_NARROW, registry, review_models, with_transport
+from .models import SMOOTH_NARROW, registry, comparison_models, with_transport
 from .core.numerics import BACKENDS, REFERENCE, using_numerics
 from .models.wrapped_angular.geometry import (
     CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, LOCALIZED_MODES, NARROW, TWO_REACH,
@@ -40,17 +40,17 @@ def main(argv=None):
     volumes.add_argument("csv", help="Registered eruption or original observations CSV")
     volumes.add_argument("--fit", required=True, type=Path, help="Directory containing the primary or historical fit")
     volumes.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
-    models = registry()
+    models = comparison_models()
     commands.add_parser("methods", help="List prediction models")
     bench = commands.add_parser("benchmark", help="Compare fresh model fits on common buffered holdouts")
     bench.add_argument("--model", choices=tuple(models), action="append",
-                       help="Repeat to select models (default all, or wrapped alone with --transport)")
+                       help="Repeat to select models (default suite excludes regional overlap variants)")
     bench.add_argument("--case", action="append", help="Repeat a catalogue slug (default all eruptions)")
     bench.add_argument("--reference", type=Path, help="Verify split identities against a checkout's eruptions directory")
     bench.add_argument("--output", type=Path, required=True, help="New fold-score CSV")
     view = commands.add_parser("review", help="Compare all-site contours with a reference field")
     view.add_argument("case", help="Catalogue slug")
-    view.add_argument("--model", choices=tuple(review_models()), required=True)
+    view.add_argument("--model", choices=tuple(models), required=True)
     view.add_argument("--numerics", choices=tuple(BACKENDS), default="accelerated",
                       help="Numerical backend for the candidate (use accelerated to match benchmark)")
     view.add_argument("--baseline", choices=(MODEL, FAMILY, ANGULAR), default=MODEL,
@@ -63,8 +63,8 @@ def main(argv=None):
     if argv and not argv[0].startswith("-") and argv[0] not in commands.choices:
         argv.insert(0, "compare")
     args = parser.parse_args(argv)
-    if args.command == "review":
-        models = review_models()
+    if args.command == "benchmark" and not args.model:
+        models = registry()
     if args.command in ("benchmark", "review") and args.transport:
         keys = (args.model or [ANGULAR if args.transport == TREND else FAMILY]) if args.command == "benchmark" else [args.model]
         try:
@@ -135,6 +135,8 @@ def main(argv=None):
         if report["candidate_checks_passed"] is False:
             print("Warning: candidate failed numerical checks.")
         for name in (report["baseline"], models[args.model].name):
+            if report[name]["geological_screen"]["disposition"] == "withhold":
+                print(f"Withhold {name} pending review of geological_screen in support.json")
             peak = report[name]["grid_peak"]
             print(f"{name} grid peak {peak['cm']:.3g} cm at {peak['radius_km']:.3g} km from vent, "
                   f"{peak['nearest_km']:.3g} km from nearest fitted row")
