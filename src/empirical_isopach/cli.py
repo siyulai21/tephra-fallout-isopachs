@@ -5,13 +5,14 @@ from pathlib import Path
 import sys
 
 from .core.catalog import datasets, resolve_dataset
-from .models import registry, with_transport
+from .models import SMOOTH_NARROW, registry, with_transport
 from .core.numerics import BACKENDS, REFERENCE, using_numerics
 from .models.wrapped_angular.geometry import (
-    CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, LOCALIZED_MODES, TWO_REACH,
+    CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, LOCALIZED_MODES, NARROW, TWO_REACH,
 )
 from .models.wrapped_angular.packet import FAMILY
-from .models.wrapped_angular.reach import TREND
+from .models.wrapped_angular.reach import TREND, FAMILY as ANGULAR
+from .publication import MODEL, PROTOCOLS
 
 
 def fit_arguments(parser):
@@ -19,12 +20,14 @@ def fit_arguments(parser):
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--name", help="Report and figure title")
     parser.add_argument("--resume", action="store_true", help="Reuse a verified matching fit and volume receipt")
-    parser.add_argument("--numerics", choices=tuple(BACKENDS), default=REFERENCE,
-                        help="Numerical implementation of the same model (default: %(default)s)")
+    parser.add_argument("--model", choices=(*PROTOCOLS, FAMILY, ANGULAR),
+                        help=f"Publication model (default {MODEL}). Second choice {SMOOTH_NARROW}")
+    parser.add_argument("--numerics", choices=tuple(BACKENDS),
+                        help="Default accelerated for the primary model, reference for historical wrapped fits")
     parser.add_argument("--archives", type=Path, help="Audited archive inventory for conditional predictions")
     parser.add_argument("--geometry", choices=(FAMILY,), help=argparse.SUPPRESS)
-    parser.add_argument("--transport", "--wrapped-continuation", choices=(CROSSWIND_POLAR, *LOCAL_MODES, TWO_REACH),
-                        default=DEFAULT_CONTINUATION, help="Regional transport continuation (default: %(default)s)")
+    parser.add_argument("--transport", "--wrapped-continuation", choices=(CROSSWIND_POLAR, *LOCAL_MODES, TWO_REACH, TREND),
+                        help="For Angular Reach specify its model explicitly. Bare narrow-transport selects wrapped")
 
 
 def main(argv=None):
@@ -33,9 +36,9 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command")
     fit_arguments(commands.add_parser("fit", aliases=["global"], help="Fit the whole-Earth fallout model"))
     fit_arguments(commands.add_parser("compare", help="Fit the model under the original output layout"))
-    volumes = commands.add_parser("volumes", help="Recalculate four bulk volumes from an existing wrapped fit")
+    volumes = commands.add_parser("volumes", help="Recalculate four bulk volumes from a verified fit")
     volumes.add_argument("csv", help="Registered eruption or original observations CSV")
-    volumes.add_argument("--fit", required=True, type=Path, help="Directory containing the wrapped posterior")
+    volumes.add_argument("--fit", required=True, type=Path, help="Directory containing the primary or historical fit")
     volumes.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
     models = registry()
     commands.add_parser("methods", help="List prediction models")
@@ -45,21 +48,23 @@ def main(argv=None):
     bench.add_argument("--case", action="append", help="Repeat a catalogue slug (default all eruptions)")
     bench.add_argument("--reference", type=Path, help="Verify split identities against a checkout's eruptions directory")
     bench.add_argument("--output", type=Path, required=True, help="New fold-score CSV")
-    view = commands.add_parser("review", help="Compare all-site contours with the published wrapped grid")
+    view = commands.add_parser("review", help="Compare all-site contours with a published grid")
     view.add_argument("case", help="Catalogue slug")
     view.add_argument("--model", choices=tuple(models), required=True)
-    view.add_argument("--numerics", choices=tuple(BACKENDS), default=REFERENCE,
+    view.add_argument("--numerics", choices=tuple(BACKENDS), default="accelerated",
                       help="Numerical backend for the candidate (use accelerated to match benchmark)")
+    view.add_argument("--baseline", choices=(MODEL, FAMILY), default=MODEL,
+                      help="Signed catalogue grid used as reference (default %(default)s)")
     view.add_argument("--reference", type=Path, default=Path("eruptions"))
     view.add_argument("--output", type=Path, required=True, help="Parent for a new case directory")
     for command in (bench, view):
         command.add_argument("--transport", choices=(*LOCALIZED_MODES, TREND),
-                             help="Experimental transport (transport-trend requires angular-reach)")
+                             help="Transport override for a base model (transport-trend requires angular-reach)")
     if argv and not argv[0].startswith("-") and argv[0] not in commands.choices:
         argv.insert(0, "compare")
     args = parser.parse_args(argv)
     if args.command in ("benchmark", "review") and args.transport:
-        keys = (args.model or [FAMILY]) if args.command == "benchmark" else [args.model]
+        keys = (args.model or [ANGULAR if args.transport == TREND else FAMILY]) if args.command == "benchmark" else [args.model]
         try:
             models = {key: with_transport(models[key], args.transport) for key in keys}
         except ValueError as exc:
@@ -67,13 +72,37 @@ def main(argv=None):
     if args.command in ("fit", "global", "compare"):
         from .models.wrapped_angular.report import wrapped_dataset
 
-        output = args.output / FAMILY if args.command == "compare" else args.output
-        wrapped_dataset(
-            resolve_dataset(args.csv), output, name=args.name, resume=args.resume,
-            archives=args.archives, continuation=args.transport, numerics=args.numerics,
-        )
+        from .publication.packet import fit_dataset
+
+        if args.model == ANGULAR and args.transport not in (TREND, NARROW):
+            parser.error("Use review for plain angular-reach, or choose transport-trend or narrow-transport")
+        method = SMOOTH_NARROW if (args.model == SMOOTH_NARROW or
+                                   (args.model == ANGULAR and args.transport == NARROW)) else MODEL
+        angular = (args.model in (*PROTOCOLS, ANGULAR) or args.transport == TREND or
+                   (args.command != "compare" and not (args.geometry or args.transport or args.model)))
+        mode = TREND if method == MODEL else NARROW
+        if angular and (args.geometry or args.model == FAMILY or args.transport not in (None, mode)):
+            parser.error("Conflicting primary and wrapped model options")
+        folder = method if angular else FAMILY
+        output = args.output / folder if args.command == "compare" else args.output
+        common = dict(name=args.name, resume=args.resume, archives=args.archives)
+        path = resolve_dataset(args.csv)
+        if angular:
+            fit_dataset(path, output, method=method, numerics=args.numerics or "accelerated", **common)
+        else:
+            if (output / "artifacts.json").is_file():
+                from .visualization.deposit import read_json
+                if read_json(output / "artifacts.json")["identity"].get("model") in PROTOCOLS:
+                    parser.error("Preserve the Angular Reach edition and use a fresh wrapped destination")
+            wrapped_dataset(path, output, continuation=args.transport or DEFAULT_CONTINUATION,
+                            numerics=args.numerics or REFERENCE, **common)
     elif args.command == "volumes":
-        from .thickness_area.estimates import calculate
+        from .visualization.deposit import read_json
+
+        if read_json(args.fit / "artifacts.json")["identity"].get("model") in PROTOCOLS:
+            from .publication.packet import calculate
+        else:
+            from .thickness_area.estimates import calculate
 
         output = args.output or args.fit / "volume-methods"
         rows = calculate(resolve_dataset(args.csv), args.fit, output)
@@ -93,7 +122,7 @@ def main(argv=None):
         if args.case not in records:
             parser.error("Unknown eruption slug")
         with using_numerics(args.numerics):
-            report = review(records[args.case], models[args.model], args.reference, args.output)
+            report = review(records[args.case], models[args.model], args.reference, args.output, baseline=args.baseline)
         if "crosswind_support" in report:
             counts = report["crosswind_support"]
             state = "Narrow transport active" if counts["active"] else "Original Angular Reach retained"
@@ -101,7 +130,7 @@ def main(argv=None):
                 state = "Broad transport trend active"
             print(f"{state} with {counts['distal_centres']} distal and {counts['inner_centres']} inner "
                   f"crosswind centres on {counts['bearings']} map bearings")
-        for name in ("Published wrapped", models[args.model].name):
+        for name in (report["baseline"], models[args.model].name):
             peak = report[name]["grid_peak"]
             print(f"{name} grid peak {peak['cm']:.3g} cm at {peak['radius_km']:.3g} km from vent, "
                   f"{peak['nearest_km']:.3g} km from nearest fitted row")

@@ -10,6 +10,9 @@ from ..core.distributions import LogMixture
 from ..core.observations import Observations
 
 
+SMOOTH_NARROW = "angular-reach+smooth-narrow"
+
+
 class FittedField(Protocol):
     """Return natural-log cm marginals on the source-centred WGS84 LAEA chart.
 
@@ -59,7 +62,13 @@ def registry(*additional: Model) -> dict[str, Model]:
     from .wrapped_angular.fitting import condition
     from .wrapped_angular.packet import FAMILY
 
+    from .wrapped_angular.geometry import NARROW
+
     families = (
+        Model(f"{reach.FAMILY}+{reach.TREND}", "Primary Angular Reach with a protected distal transport trend",
+              partial(reach.fit, transport=reach.TREND), wrapped_checks),
+        Model(SMOOTH_NARROW, "Second candidate, Angular Reach with smooth narrow transport",
+              partial(reach.fit, transport=NARROW), wrapped_checks),
         Model(FAMILY, "All-site wrapped angular covariance with all-bearing continuation", condition, wrapped_checks),
         Model(settling.FAMILY, "Experimental first-passage advection, diffusion and settling", settling.fit, settling.check),
         Model(flank.FAMILY, "Experimental wrapped thinning across sparsely observed flanks", flank.fit, wrapped_checks),

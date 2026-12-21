@@ -85,8 +85,8 @@ python -m benchmarks.andes_calbuco_primary --verify
 python -m benchmarks.andes_calbuco_comparison --verify
 python -m pytest -q tests/test_andes_calbuco_primary.py
 d=$(mktemp -d)
-tephra-isopachs fit data/inputs/calbuco-2015-two-pulses-observations.csv --output "$d/control"
-tephra-isopachs fit calbuco-2015 --output "$d/primary"
+tephra-isopachs fit --model wrapped-angular-covariance data/inputs/calbuco-2015-two-pulses-observations.csv --output "$d/control"
+tephra-isopachs fit --model wrapped-angular-covariance calbuco-2015 --output "$d/primary"
 python -m benchmarks.andes_calbuco_comparison --fit "$d/arms"
 ~~~
 

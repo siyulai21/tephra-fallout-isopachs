@@ -2,8 +2,7 @@
 
 const byId = id => document.getElementById(id);
 const repo = "https://github.com/siyulai21/tephra-fallout-isopachs";
-const legacyColours = ["#007971", "#1369a9", "#5245a6", "#8d3783", "#b71b54",
-                 "#c54a13", "#875500", "#3d6723", "#004f5b", "#293d80", "#552164"];
+const model = "angular-reach+transport-trend";
 const symbols = {measurement: "●", lower_limit: "▲", upper_limit: "▼", interval: "◆"};
 
 function bandLabel({lower_cm: lower, upper_cm: upper}) {
@@ -40,6 +39,7 @@ function decode(atlas) {
   const cases = new Map();
   for (const {geometry: g, properties: p} of atlas.features) {
     if (g.type === "Point") {
+      if (p.model !== model) throw new Error("The atlas and model editions differ. Reload the page.");
       cases.set(p.slug, {...p, vent: g.coordinates, lines: []});
     }
   }
@@ -59,11 +59,6 @@ function decode(atlas) {
     }
   }
   for (const event of cases.values()) {
-    // Allow an older cached catalogue to finish loading after an atlas update.
-    event.observation_bands ??= [null, ...event.lines.map(line => line.cm)].map((cm, i) => ({
-      lower_cm: cm, upper_cm: event.lines[i]?.cm ?? null,
-      color: i === 0 ? "#9cabb1" : legacyColours[(i - 1) % legacyColours.length]
-    }));
     for (const row of event.rows) {
       const cm = Number(row.qualifier === "interval" ? row.lower_cm : row.thickness_cm);
       row.band = event.observation_bands.find(band => band.upper_cm === null || cm < band.upper_cm);
@@ -174,22 +169,45 @@ function start(atlas) {
     byId("name").textContent = active.title;
     byId("unit").textContent = active.unit;
     byId("caution").hidden = !active.provisional;
-    byId("geology").open = false;
-    byId("assessment").textContent = active.assessment;
+    byId("geology").open = true;
     byId("review").textContent = active.review;
+    byId("warning").textContent = active.caution;
+    byId("warning").hidden = !active.caution;
+    const bends = byId("bends").querySelector("tbody");
+    bends.replaceChildren();
+    for (const [label, g] of [["Map", active.bends.geometry], ["Thin", active.bends.thin_geometry]]) {
+      const row = bends.insertRow();
+      const heading = element("th", label + " " + g.resolved + "/" + g.levels);
+      heading.scope = "row";
+      row.append(heading);
+      for (const n of [g.loops, g.inward, g.outward]) row.insertCell().textContent = n;
+    }
     byId("volume-direct").textContent = formatVolume(active.median_map_km3);
     byId("volume-exponential").textContent = formatVolume(active.multi_segment_exponential_km3);
+    byId("volume-power").textContent = formatVolume(active.power_law_km3);
+    byId("volume-weibull").textContent = formatVolume(active.weibull_km3);
     const volumeNote = byId("volume-note");
     const notes = {
-      "insufficient evidence": "Too few supported contours for the exponential fit.",
-      "site-brackets-only": "Exponential contour selection uses site brackets only."
+      "insufficient evidence": "Too few supported contours for extrapolation.",
+      "site-brackets-only": "Contour selection uses site brackets only."
     };
     volumeNote.textContent = notes[active.contour_screen] ?? "";
     volumeNote.hidden = !volumeNote.textContent;
     byId("count").textContent = active.sites + " observations";
     byId("gap").textContent = "The widest gap between sampled bearings spans " + active.gap_deg +
       "°. It contains " + (100 * active.gap_fraction).toFixed(1) + "% of the modelled volume.";
-    byId("case").href = repo + "/tree/main/eruptions/" + active.slug + "#isopachs-at-three-scales";
+    for (const design of ["geographic", "distal"]) {
+      const loss = active[design + "_measured_negative_log_score"];
+      const rate = active[design + "_measured_coverage95"];
+      byId(design + "-loss").textContent = Number.isFinite(loss) ? loss.toFixed(3) : "—";
+      const cell = byId(design + "-coverage");
+      cell.textContent = Number.isFinite(rate) ? (100 * rate).toFixed(1) + "%" : "—";
+      cell.classList.toggle("below", Number.isFinite(rate) && rate < 0.95);
+    }
+    const home = repo + "/tree/main/eruptions/" + active.slug;
+    byId("case").href = home;
+    byId("packet").href = home + "/results/" + active.model;
+    byId("observations").href = home + "/observations";
     byId("reported").href = repo + "/blob/main/data/" + active.reported;
     download(byId("download"), atlas.columns, active.rows, active.slug + "-observations.csv");
     const bands = active.observation_bands;
@@ -272,7 +290,7 @@ function start(atlas) {
   byId("status").hidden = true;
 }
 
-fetch("catalogue.geojson")
+fetch("catalogue.geojson", {cache: "no-cache"})
   .then(response => {
     if (!response.ok) throw new Error("Catalogue request failed");
     return response.json();

@@ -2,6 +2,53 @@
 
 **Eruption age** 22–23 April 2015 · **Mapped fallout** Combined airfall from the first two pulses. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
 
+## Primary reconstruction
+
+**[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 205 observations · **0.4528 km³** of bulk fallout on the median map.
+
+[Reported CSV](../../data/inputs/calbuco-2015-primary-reported.csv) · [Fitting CSV](../../data/inputs/calbuco-2015-primary-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/calbuco-2015/primary/provenance.json)
+
+Transects across the plume support a narrow lobe, but a 239° gap leaves the opposite flank uncertain. A separate 0.5 cm loop and sharp bends at 0.1 and 0.25 cm complicate interpretation of the combined first two pulses. **The 1 cm line encloses only 63/205 records.**
+
+![Calbuco 2015 eruption at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+
+The 1 cm outer contour encloses 63 of 205 accepted records. The largest gap between station bearings spans 239.0° clockwise from 103.0°. It accounts for **0.0274 km³ (6.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+### Geometry and prediction
+
+The median grid peaks at 272 cm at the vent. The nearest accepted site is 6.13 km from this peak. Check the [station predictions](results/angular-reach+transport-trend/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 7/7 | 7 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 4 | 4 (2) | 2 (2) | 0 (0) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+transport-trend/support.json) · [Each contour and its field support](results/angular-reach+transport-trend/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 137 | 1.529 | 98.1% | 7 | 1.937 |
+| Quadrants | 137 | 1.968 | 86.5% | 7 | 3.544 |
+| Outer distance band | 31 | 1.975 | 83.9% | 1 | 0.836 |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Map checks](results/angular-reach+transport-trend/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 0.4528 | 0.3526 | 1.108 | 1.108 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.263 and 0.84 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Reconstruction files](results/angular-reach+transport-trend/README.md)
+
+## Wrapped angular covariance archive
+
+The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
+
 ## Principal thickness dataset
 
 | Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
@@ -28,7 +75,7 @@ Pointwise quantile maps and whole-deposit draws give different summaries. About 
 
 Geographic forecasts cover 135 of 137 measurements at 95%. The table gives the four blocks equal weight. Among 136 unchanged measurements, coverage rose from 133 to 134. Five earlier misses ceased to count as measurements after their source signs were restored. The seven minima enter the fit at their lower bounds. Their separate geographic exceedance loss is 2.147 nats. At Cz.9 the forecast assigns just 1.6% probability to a depth above 3 cm. The packet's combined score of 1.773 includes all fitted events.
 
-[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 

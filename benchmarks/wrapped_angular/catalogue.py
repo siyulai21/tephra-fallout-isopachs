@@ -1,4 +1,4 @@
-"""Refresh the per-eruption and repository volume tables from the reviewed packets."""
+"""Refresh the archived wrapped tables without changing the primary reconstruction."""
 
 import json
 import os
@@ -9,7 +9,7 @@ import pandas as pd
 
 from benchmarks.wrapped_angular.field_validation import REPORT as FIELD_VALIDATION, case_rows, render as field_validation
 
-from scripts.release_artifacts import RELEASE as ATLAS_RELEASE
+from scripts.release_artifacts import ARCHIVE_RELEASE as ATLAS_RELEASE
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.visualization.deposit import direction_note, directional_summary
@@ -18,15 +18,30 @@ from src.empirical_isopach.models.wrapped_angular.packet import FAMILY
 from src.empirical_isopach.thickness_area.estimates import FAMILIES
 
 ROOT = Path(__file__).resolve().parents[2]
-SUMMARY = ROOT / "comparisons/principal-volumes.csv"
+SUMMARY = ROOT / "comparisons/wrapped-volumes.csv"
 CASE_INDEX = ROOT / "eruptions/README.md"
 ATLAS = ROOT / "comparisons/wrapped-angular-covariance/three-scale-atlas.pdf"
 INPUTS = ROOT / "data/inputs/README.md"
 COMPARISONS = ROOT / "comparisons/README.md"
+ARCHIVE_HEADING = "## Wrapped angular covariance archive"
 
 
 def result_home(record):
     return ROOT / "eruptions" / record["slug"] / "results" / FAMILY
+
+
+def split_archive(page):
+    """Require an unambiguous boundary before changing a mixed-edition page."""
+    before, after = page.split(f"\n{ARCHIVE_HEADING}\n")
+    return before + "\n", ARCHIVE_HEADING + "\n" + after
+
+
+def comparison_page(page, rows):
+    """Replace only the opening paragraph in the archived results section."""
+    heading = "\n## Catalogue results\n\n"
+    before, section = page.split(heading)
+    _, after = section.split("\n\n", 1)
+    return before + heading + comparison_summary(rows) + "\n" + after
 
 
 def case_directions(record):
@@ -113,13 +128,12 @@ def catalogue_page(records, rows):
         return f"{value:,.0f}" if value >= 1000 else f"{value:,.3g}"
 
     lines = [
-        "# Eruption catalogue", "",
-        "Each case links the accepted observations, available field evidence, all-site wrapped isopachs at three scales, "
-        "geographic holdouts and four bulk-volume calculations. "
-        "[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · "
+        ARCHIVE_HEADING, "",
+        "These earlier reconstructions use wrapped angular covariance. "
+        "Each case retains its wrapped isopachs, geographic holdouts and four bulk-volume calculations. "
         f"[Three-scale isopach atlas (PDF)]({ATLAS_RELEASE}{ATLAS.name}) · "
         "[Posterior files](../README.md#restore-the-published-files) · "
-        "[Volume and validation table](../comparisons/principal-volumes.csv) · "
+        "[Volume and validation table](../comparisons/wrapped-volumes.csv) · "
         "[Accepted datasets](../data/inputs/README.md) · [Map and volume conventions](../docs/OUTPUTS.md)", "",
         "**What fell?** Read the named unit beside each estimate. Whole-Earth integration refers to the "
         "map area. A volume for one layer covers only that part of the eruption. Even a combined target "
@@ -206,14 +220,14 @@ def comparison_summary(rows):
     note = (f"Of the records scored as measurements, {pending:,} come from surveys awaiting a source audit. "
             if pending else "")
     return (
-        f"Across **{count} eruptions and {frame.observations.sum():,} accepted observations**, "
-        f"the geographic tests include {frame.geographic_measured_n.sum():,} records scored as measurements and "
+        f"The wrapped archive covers **{count} eruptions and {frame.observations.sum():,} accepted observations**. "
+        f"The geographic tests include {frame.geographic_measured_n.sum():,} records scored as measurements and "
         f"{frame.geographic_minimum_n.sum():,} reported minima. {note}For the measurement group, the mean negative log "
         f"score is {frame.geographic_measured_negative_log_score.mean():.3f} and nominal 95% intervals cover "
         f"{frame.geographic_measured_coverage95.mean():.1%}. Each populated fold and then each eruption "
         "receives equal weight. Minima are scored separately as exceedances. "
         f"{passed.sum()} of {count} fits pass their map-integration, volume-draw and geographic-fold checks. "
-        "[Volume and validation table](principal-volumes.csv)\n"
+        "[Volume and validation table](wrapped-volumes.csv)\n"
     )
 
 
@@ -224,14 +238,22 @@ def write_atlas(records):
         staged.replace(ATLAS)
 
 
-def render_atlas(records, destination, *, replacement=None):
+def render_atlas(records, destination, *, replacement=None, primary=False):
+    """Render one edition from its own plates, with an optional newly fitted case."""
     from matplotlib import pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
 
-    title = "All-site wrapped angular covariance isopach atlas"
+    if primary:
+        from scripts.publish_catalogue import folder_for
+        from src.empirical_isopach.publication import LABELS, MODEL
+
+        title = f"{LABELS[MODEL]} isopach atlas"
+    else:
+        folder_for = result_home
+        title = "All-site wrapped angular covariance isopach atlas"
     with PdfPages(destination, metadata={"Title": title, "CreationDate": None, "ModDate": None}) as pdf:
         for record in records:
-            folder = replacement[1] if replacement and record["slug"] == replacement[0] else result_home(record)
+            folder = replacement[1] if replacement and record["slug"] == replacement[0] else folder_for(record)
             receipt = json.loads((folder / "deposit.json").read_text())
             outer, inner = receipt["outer_contour"], receipt["inner_contour"]
             caption = f"{outer['level_cm']:g} cm outer level covers {outer['inside']} of {outer['accepted_rows']} modeled records"
@@ -263,18 +285,19 @@ def write_tables(*, atlas=True):
     summaries = [case_directions(record) for record in records]
     all_rows = [catalogue_row(r, s) for r, s in zip(records, summaries, strict=True)]
     homes = [result_home(record).parents[1] / "README.md" for record in records]
-    pages = [support_page(p.read_text(encoding="utf-8"), s) for p, s in zip(homes, summaries, strict=True)]
+    sections = [split_archive(p.read_text(encoding="utf-8")) for p in homes]
+    pages = [prefix + support_page(archive, s)
+             for (prefix, archive), s in zip(sections, summaries, strict=True)]
+    index_prefix, _ = split_archive(CASE_INDEX.read_text(encoding="utf-8"))
+    comparisons = comparison_page(COMPARISONS.read_text(encoding="utf-8"), all_rows)
     for path, page in zip(homes, pages, strict=True):
         path.write_text(page, encoding="utf-8")
     for record, row in zip(records, all_rows, strict=True):
-        pd.DataFrame([row]).to_csv(result_home(record).parent / "principal-volumes.csv", index=False)
+        pd.DataFrame([row]).to_csv(result_home(record).parent / "wrapped-volumes.csv", index=False)
     pd.DataFrame(all_rows).to_csv(SUMMARY, index=False)
-    CASE_INDEX.write_text(catalogue_page(records, all_rows), encoding="utf-8")
+    CASE_INDEX.write_text(index_prefix + catalogue_page(records, all_rows), encoding="utf-8")
     INPUTS.write_text(input_page(records), encoding="utf-8")
-    before, section = COMPARISONS.read_text(encoding="utf-8").split("## Catalogue results\n\n", 1)
-    _, after = section.split("\n\n", 1)
-    COMPARISONS.write_text(before + "## Catalogue results\n\n" + comparison_summary(all_rows) + "\n" + after,
-                           encoding="utf-8")
+    COMPARISONS.write_text(comparisons, encoding="utf-8")
     (ROOT / FIELD_VALIDATION).write_text(field_validation(ROOT), encoding="utf-8", newline="\n")
     write_report(table())
     if atlas:

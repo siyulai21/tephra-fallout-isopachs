@@ -35,7 +35,7 @@
         <section>
           <p class="label">Global catalogue</p>
           <h1>Explore fallout</h1>
-          <p>Select a vent or an eruption to compare modelled thickness with field observations.</p>
+          <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/angular-reach.md#distal-transport-trend">Angular Reach with transport trend</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-transport-trend/three-scale-atlas.pdf">Three-scale atlas (PDF)</a></p>
           <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, unit or year">
         </section>
         <div id="list" aria-label="Matching eruptions"></div>
@@ -47,21 +47,43 @@
         <h1 id="name" tabindex="-1"></h1>
         <p id="unit"></p>
         <p id="caution" hidden>Provisional input. The source audit is pending.</p>
-        <details id="geology">
-          <summary id="assessment"></summary>
+        <p class="links"><a id="packet">Angular Reach with transport trend</a></p>
+        <details id="geology" open>
+          <summary id="assessment">Geological review</summary>
           <p id="review"></p>
+        </details>
+        <div class="label">Modelled median isopachs · cm</div>
+        <div id="levels" aria-label="Toggle contours by thickness"></div>
+        <details id="bends">
+          <summary>Contour bends and loops</summary>
+          <table class="checks">
+            <thead><tr><th scope="col">Levels</th><th scope="col">Loops</th><th scope="col">In ≥45°</th><th scope="col">Out ≥90°</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="small">Levels show resolved / tested. Bends count all loops using chords that span 2% of each loop on either side. Thin levels cover 0.1, 0.25 and 0.5 cm. Smooth contours can still extend beyond the evidence. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/ADDING_METHOD.md#quantifying-contour-shape">How bends are counted</a></p>
         </details>
         <div class="volumes">
           <h2 class="label">Bulk fallout volume</h2>
+          <p id="warning" hidden></p>
           <dl>
             <div><dt>Direct integration</dt><dd id="volume-direct"></dd></div>
             <div><dt>Exponential extrapolation</dt><dd id="volume-exponential"></dd></div>
+            <div><dt>Power law</dt><dd id="volume-power"></dd></div>
+            <div><dt>Weibull</dt><dd id="volume-weibull"></dd></div>
           </dl>
           <p class="small" id="volume-note" hidden></p>
+          <p class="small">The median map gives the primary estimate. The three extrapolations can diverge. No joint volume interval is available.</p>
+          <p id="gap"></p>
+          <table id="scores" class="checks">
+            <caption class="label">Withheld measured beds</caption>
+            <thead><tr><th scope="col">Holdout</th><th scope="col">Loss ↓</th><th scope="col">Coverage</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Geographic</th><td id="geographic-loss"></td><td id="geographic-coverage"></td></tr>
+              <tr><th scope="row">Distal</th><td id="distal-loss"></td><td id="distal-coverage"></td></tr>
+            </tbody>
+          </table>
+          <p class="small">Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.</p>
         </div>
-        <div class="label">Modelled median isopachs · cm</div>
-        <div id="levels" aria-label="Toggle contours by thickness"></div>
-        <p id="gap"></p>
         <div class="rule">
           <label><input type="checkbox" id="show-sites" checked> <b id="count"></b></label>
           <p class="legend"><span>● Measured</span> <span>▲ Minimum</span> <span>▼ Upper limit</span> <span>◆ Interval</span> <span>✚ Mixed</span></p>
@@ -71,7 +93,7 @@
             Select a site to see its reported thickness or bounds. Areas without sites have unknown deposition.</p>
         </div>
         <a id="download" class="download">Download sites · CSV ↓</a>
-        <div class="links"><a id="case">Case &amp; field review</a><a id="reported">Source table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits</a></div>
+        <div class="links"><a id="case">Eruption</a><a id="observations">Observation atlas</a><a id="reported">Source table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits</a></div>
       </section>
       <div id="status" role="status">Loading the catalogue…</div>
       <noscript>Enable JavaScript to view the map or download all observations above.</noscript>

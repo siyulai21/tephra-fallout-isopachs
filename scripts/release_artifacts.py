@@ -4,7 +4,6 @@ from hashlib import sha256
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,14 +15,15 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).with_name("release-artifacts.sha256")
 SOURCE = "f9da69d001011a9e3653ea4afd4e78e09833502c"
 DOWNLOADS = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/"
-RELEASE = DOWNLOADS + "atlas-contour-bands/"
+ARCHIVE_RELEASE = DOWNLOADS + "atlas-contour-bands/"
+RELEASE = DOWNLOADS + "atlas-transport-trend/"
 # Each earlier posterior stays on its original release when the atlas gains a plate.
 POSTERIORS = {
     "vesuvius-1631-posterior.npz": DOWNLOADS + "artifacts-vesuvius-1631/",
     "soufriere-st-vincent-2021-posterior.npz": DOWNLOADS + "artifacts-soufriere-st-vincent-2021/",
     "tambora-posterior.npz": DOWNLOADS + "artifacts-tambora-1815/",
 }
-ATLAS = "comparisons/wrapped-angular-covariance/three-scale-atlas.pdf"
+ATLAS = "comparisons/three-scale-atlas.pdf"
 
 
 def artifact_name(path):
@@ -139,10 +139,12 @@ def ensure_artifacts(*, offline=False, case=None):
 def build_case(slug, output):
     """Stage release assets and their review inputs. Atlas-only builds reuse published plates."""
     import json
-    from benchmarks.wrapped_angular.catalogue import render_atlas, result_home
+    from benchmarks.wrapped_angular.catalogue import render_atlas
     from src.empirical_isopach.core.catalog import datasets
-    from src.empirical_isopach.models.wrapped_angular.report import verified_release
-    from src.empirical_isopach.thickness_area.estimates import verified_estimates
+    from src.empirical_isopach.core.audit import audited_data
+    from src.empirical_isopach.core.numerics import using_numerics
+    from src.empirical_isopach.publication.packet import identity, verified, verified_volumes
+    from scripts.publish_catalogue import folder_for, read_reviews, reviewed_identity
     from scripts.upload_release_assets import digest
 
     records = sorted(datasets(), key=lambda r: r["slug"])
@@ -160,23 +162,27 @@ def build_case(slug, output):
         subprocess.run([sys.executable, "-m", "src.empirical_isopach.cli", "fit", slug,
                         "--numerics", "accelerated",
                         "--output", str(packet.resolve())], check=True, cwd=ROOT)
-        identity = json.loads((packet / "artifacts.json").read_bytes())["identity"]
-        if not verified_release(packet, identity) or not verified_estimates(packet, packet / "volume-methods"):
-            raise ValueError("Invalid case packet")
         replacement = (slug, packet)
+    reviews = read_reviews(records)
     figures = {}
     for record in records:
-        folder = packet if replacement and record["slug"] == slug else result_home(record)
+        folder = packet if replacement and record["slug"] == slug else folder_for(record)
+        _, meta = audited_data(record["path"])
+        with using_numerics("accelerated"):
+            if folder == packet:
+                expected = identity(record["path"], meta, record["name"])
+            else:
+                expected = reviewed_identity(folder, record, meta, reviews[record["slug"]])
+        if not verified(folder, expected) or not verified_volumes(folder, folder / "volume-methods"):
+            raise ValueError(f"Invalid primary release for {record['slug']}")
         receipt = json.loads((folder / "deposit.json").read_bytes())
         checksum = digest(folder / "deposit.png")
         if receipt["presentation"] != record["presentation"] or checksum != receipt["figure_sha256"]:
             raise ValueError(f"Review the map for {record['slug']}")
         figures[record["slug"]] = checksum
-    render_atlas(records, assets / "three-scale-atlas.pdf", replacement=replacement)
+    render_atlas(records, assets / "three-scale-atlas.pdf", replacement=replacement, primary=True)
     if atlas_only:
         (packet / "atlas-figures.json").write_text(json.dumps(figures, indent=2) + "\n")
-    else:
-        shutil.move(packet / "posterior.npz", assets / f"{slug}-posterior.npz")
     manifest = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(assets.iterdir()))
     (assets / "SHA256SUMS").write_bytes(manifest.encode("ascii"))
     print(manifest, "Manifest SHA-256", digest(assets / "SHA256SUMS"))

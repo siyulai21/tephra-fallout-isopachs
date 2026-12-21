@@ -2,6 +2,53 @@
 
 **Eruption age** 18 May 1980 · **Mapped fallout** Blast-cloud, sustained column and co-ignimbrite fallout. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
 
+## Primary reconstruction
+
+**[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 206 observations · **0.8408 km³** of bulk fallout on the median map.
+
+[Reported CSV](../../data/inputs/mount-st-helens-1980-reinspection-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-reinspection-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mount-st-helens-1980/reinspection/provenance.json)
+
+East of the vent, thickness increases from 0.5–0.6 cm at WH12 and DZ20_6 to more than 1.5 cm at JD8 and SW379 farther out. This supports the distal widening of the 1 cm lobe. SW379 still falls just outside the 1 cm line. At 0.1 cm there are two deep bends and the northern spur is uncertain. **The 1 cm line encloses only 102/206 records.**
+
+![Mount St. Helens eruption at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+
+The 1 cm outer contour encloses 102 of 206 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.0108 km³ (1.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+### Geometry and prediction
+
+The median grid peaks at 9.37 cm 0.172 km from the vent at 90.0° clockwise from north. The nearest accepted site is 2.44 km from this peak. Check the [station predictions](results/angular-reach+transport-trend/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 3/3 | 4 | 0 (0) | 0 (0) | 1 (1) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 4 (2) | 2 (1) | 1 (1) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+transport-trend/support.json) · [Each contour and its field support](results/angular-reach+transport-trend/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 180 | 1.619 | 90.9% | 20 | 1.247 |
+| Quadrants | 180 | 3.342 | 62.6% | 20 | 1.875 |
+| Outer distance band | 52 | 2.326 | 76.9% | 0 | — |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Map checks](results/angular-reach+transport-trend/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 0.8408 | 0.7543 | 9.716 | 0.7053 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.582 and 1.3 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Reconstruction files](results/angular-reach+transport-trend/README.md)
+
+## Wrapped angular covariance archive
+
+The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
+
 ## Principal thickness dataset
 
 | Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
@@ -28,7 +75,7 @@ The [profile influence study](../../comparisons/wrapped-angular-covariance/field
 
 The last two columns give equal weight to each geographic fold, using only the 180 measurements. Pooling sites gives 129 of 180 inside the predictive intervals. The fit report also scores the 20 minima as points and the six intervals as events, giving 2.709 across event types and 70.4% coverage among all fitted points. Scoring minima separately as exceedances gives a mean negative log score of 1.725. In the distal test only **18 of 52** measurements fall in their 95% predictive intervals. At 48 of 52 sites the median bed prediction is below half the measured thickness.
 
-[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Survey extent](../../comparisons/survey-extent.md)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Survey extent](../../comparisons/survey-extent.md)
 
 **A different result on the outer survey.** With the farthest quarter of stations withheld, the direct map underestimated 50 of 52 measurements. The [spatial exponential comparison](../../comparisons/distal-tails/README.md) raised predictions at all 52 and reduced error at those 50. Large misses remain. The reduced survey gives a slightly larger volume under the exponential, while the complete survey gives a smaller one.
 

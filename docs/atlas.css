@@ -37,6 +37,16 @@ footer { font-weight: 600; }
 .volumes dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; }
 .volumes dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .volumes p { margin: 4px 0 0; }
+.checks { width: 100%; margin-top: 14px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.checks caption { text-align: left; margin-bottom: 4px; }
+.checks td, .checks th { text-align: right; padding: 2px 0; }
+.checks th:first-child { text-align: left; }
+.checks tbody th { font-weight: 400; }
+.checks thead { border-bottom: 1px solid var(--line); }
+#warning, #scores .below { color: #993c17; font-weight: 650; }
+#bends, #warning { font-size: 13px; margin: 8px 0 12px; }
+#bends summary { cursor: pointer; color: var(--teal); }
+#bends .checks { font-size: 13px; margin-top: 6px; }
 #levels { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
 #levels button { padding: 5px 9px; min-width: 40px; background: white; border: 1px solid var(--line); border-top: 4px solid var(--stroke); border-radius: 4px; font-size: 14px; font-weight: 650; }
 #levels button[aria-pressed="false"] { color: #637477; border-color: var(--line); text-decoration: line-through; }

@@ -35,7 +35,7 @@ vesuvius-pollena-472 ytt
 
 def study_roster():
     """Permit new catalogue rows only if the original CSV is recoverable byte for byte."""
-    with (ROOT / "comparisons/principal-volumes.csv").open(encoding="utf-8", newline="") as stream:
+    with (ROOT / "comparisons/wrapped-volumes.csv").open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
         original = io.StringIO(newline="")
         writer = csv.DictWriter(original, fieldnames=reader.fieldnames, lineterminator="\n")

@@ -43,8 +43,18 @@ def check_reference(folder, meta, splits):
     folder = Path(folder)
     report = json.loads((folder / "report.json").read_bytes())
     raw = (folder / "partitions.json").read_bytes()
-    if (report["input_sha256"] != meta["input_sha256"] or
-            sha256(raw).hexdigest() != report["artifacts_sha256"]["partitions.json"]):
+    if "identity" in report:
+        from ..publication import MODEL, PROTOCOL
+
+        manifest = json.loads((folder / "artifacts.json").read_bytes())
+        identity = report["identity"]
+        if (identity != manifest["identity"] or identity["model"] != MODEL or identity["protocol"] != PROTOCOL
+                or sha256((folder / "report.json").read_bytes()).hexdigest() != manifest["artifacts_sha256"]["report.json"]):
+            raise ValueError(f"Changed primary reference in {folder}")
+    else:
+        identity = manifest = report
+    if (identity["input_sha256"] != meta["input_sha256"] or
+            sha256(raw).hexdigest() != manifest["artifacts_sha256"]["partitions.json"]):
         raise ValueError(f"Changed input or partition receipt in {folder}")
     reference = json.loads(raw)
     if reference.keys() != splits.keys() or any(
@@ -64,8 +74,12 @@ def evaluate(record, models: list[Model], reference=None):
     splits = {f"{design}-{k}": {"train": train.row_ids.tolist(), "test": test.row_ids.tolist()}
               for (design, k), (train, test) in folds.items()}
     if reference is not None:
-        check_reference(Path(reference) / record["slug"] / "results/wrapped-angular-covariance",
-                        meta, splits)
+        from ..publication import MODEL
+
+        results = Path(reference) / record["slug"] / "results"
+        primary = results / MODEL
+        # A pre-promotion checkout has only the archived wrapped partition record.
+        check_reference(primary if primary.exists() else results / "wrapped-angular-covariance", meta, splits)
     for (design, k), (train, test) in folds.items():
         if np.intersect1d(train.row_ids, test.row_ids).size:
             raise ValueError("Training and test overlap")

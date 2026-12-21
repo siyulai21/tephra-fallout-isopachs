@@ -2,6 +2,53 @@
 
 **Eruption age** 29 March 1875 · **Mapped fallout** Plinian pumice fall, layer D. [Dating reference](https://doi.org/10.1098/rsta.1981.0023)
 
+## Primary reconstruction
+
+**[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 136 observations · **0.3656 km³** of bulk fallout on the median map.
+
+[Reported CSV](../../data/inputs/askja-1875-sparks-layer-d-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-sparks-layer-d-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/askja-1875/provenance.json)
+
+Layer D reaches 2.0–2.1 cm at stations 093 and 101 in eastern Iceland. Nearby readings of 0.5 and 0.6 cm also lie inside the 1 cm contour. The survey ends at the coast, leaving the pointed offshore tip uncertain.
+
+![Askja eruption at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+
+The 1 cm outer contour encloses 130 of 136 accepted records. The largest gap between station bearings spans 88.4° clockwise from 139.5°. It accounts for **0.00927 km³ (2.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+### Geometry and prediction
+
+The median grid peaks at 1.14e+03 cm at the vent. The nearest accepted site is 0.91 km from this peak. Check the [station predictions](results/angular-reach+transport-trend/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 9/9 | 9 | 0 (0) | 0 (0) | 1 (1) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 3 (3) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+transport-trend/support.json) · [Each contour and its field support](results/angular-reach+transport-trend/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 134 | 1.472 | 89.2% | 1 | 2.417 |
+| Quadrants | 134 | 2.719 | 58.7% | 1 | 1.707 |
+| Outer distance band | 34 | 0.974 | 100.0% | 0 | — |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Map checks](results/angular-reach+transport-trend/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 0.3656 | 0.3102 | 9.755 | 5.947 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.29 and 0.494 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Reconstruction files](results/angular-reach+transport-trend/README.md)
+
+## Wrapped angular covariance archive
+
+The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
+
 ## Principal thickness dataset
 
 | Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
@@ -22,7 +69,7 @@ Two [later rim sections](../../data/audits/askja-1875/sections/README.md) add a 
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 112 of 134 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The single held-out minimum has a one-sided negative log score of 3.123. The measured-bed score is 1.536. X1 contributes one interval likelihood.
 
-[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 

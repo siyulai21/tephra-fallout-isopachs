@@ -1,5 +1,7 @@
 # Eruption maps and volumes
 
+The **[primary model](methods/angular-reach.md)** is `angular-reach+transport-trend`. The second candidate is `angular-reach+smooth-narrow`. Each case starts with the primary model and keeps the earlier wrapped reconstruction in a separate section. The [wrapped volume table](../comparisons/wrapped-volumes.csv), its coherent draws and [survey-extent calculations](../comparisons/survey-extent.md) describe that historical field only.
+
 The eruption catalogue, case pages and figures use the registered full eruption name and age. Each case and figure identifies the mapped fallout unit or phases. The case page links the age reference, observations, field audit, geographic predictions and volume calculations. [Eruption catalogue](../eruptions/README.md)
 
 In the [volume and validation table](../comparisons/principal-volumes.csv) and each case CSV, `mapped_fallout` gives the unit or phases targeted by the fit. A whole-Earth integral of one layer still represents just that layer. `source_audit_pending` is true when the registry has no accepted audit for the fitting table. A false value says that an audit is registered. Check its evidence for incomplete sections, uncertain correlations and alternative readings. The [phase inventory](../comparisons/phase-fields/sources/README.md) illustrates these distinctions at a specific revision.
@@ -16,7 +18,7 @@ The [directional integral](../src/empirical_isopach/visualization/deposit_integr
 
 Read the numbers on the isopachs as centimetres. Each panel tries every visible contour component. A number follows the line where the digits and their halo fit between observation symbols, the vent, other contours, other labels and the panel border. A crowded contour can be easier to read in the next closer view.
 
-`deposit.json` records both contour limits, the observation count at the outer level, the observations in the innermost vent-connected footprint, all three frames and their visible levels, DEM resolution and the median-map volume. Each view also records the thickness, map coordinates and angle of every printed label in `contour_labels`. The contours continue through unsurveyed areas according to the fitted model. Use `support.json.gz` to inspect station bracketing, support gaps and alternative screens. [Contour support](methods/supported-isopachs.md)
+`deposit.json` records both contour limits, the observation count at the outer level, the observations in the innermost vent-connected footprint, all three frames and their visible levels, DEM resolution and the median-map volume. Each view also records the thickness, map coordinates and angle of every printed label in `contour_labels`. The contours continue through unsurveyed areas according to the fitted model. Read `support.json` for the direction, conflicts, topology and [turns](ADDING_METHOD.md#quantifying-contour-shape) of every displayed level and the three thin levels. See `volume-methods/contour-selection.csv` for station bracketing and screens. [Contour support](methods/supported-isopachs.md)
 
 Sparse surveys can put even the nearest observations far from the vent. When the proposed close-up would span the full map or more, the atlas uses 40% of the longer full-map dimension for the vent view. El Reventador illustrates this adjustment. It changes the framing only.
 
@@ -26,7 +28,15 @@ Marker fills on the isopach maps follow the displayed contour breaks. For contou
 
 The observation atlas shows reported minima with upward triangles and retains their ≥ qualifiers in the site tables. [Observation and fitting policy](methods/reported-minimum-fitting.md)
 
-The median volume integrates the median primary thickness over Earth, including thinner fallout beyond the plotted footprint. The pointwise quartile integrals use the same domain. The conditional 95% whole-deposit interval follows coherent draws from the fitted field. All values are bulk volume. [Whole-deposit calculation](methods/wrapped-volume.md)
+The median volume integrates the median primary thickness over Earth, including thinner fallout beyond the plotted footprint. The pointwise quartile integrals use the same domain. The two preferred models supply marginal distributions. Integrating local quartiles describes the spread in thickness across the mapped region. **No joint volume interval is available.** Only the archived wrapped model provides coherent spatial draws. All values are bulk volume.
+
+### Numerical checks for the two preferred models
+
+Use the [regional mixture median](../src/empirical_isopach/publication/surface.py) on 193 radii and 240 bearings in the WGS84 equal-area chart. Increase to 720 bearings for an active crosswind component or if the largest gridding error against the continuous predictor at a station exceeds 0.002 log₁₀ cm. `sites.csv` pairs both predictions. This measures interpolation error at known locations. It cannot bound error offshore.
+
+Integrate the log-bilinear grid over Earth. Independently evaluate the latent 25th, 50th and 75th percentiles with two scrambled Sobol sequences, uniform in azimuth and in log(1 + radius / 50 km), including the polar area Jacobian. Double 4,096 points per sequence up to 32,768 while the larger of the relative spread between scrambles and the relative half-to-full change is at least 1% for any integral. The [receipt](../src/empirical_isopach/publication/maps.py) retains the trials. For each quartile average the two ratios to the corresponding median integral, then multiply by the directly integrated grid median. Shared sampling reduces variation when all three surfaces have a narrow footprint.
+
+Flag the median if it disagrees with the independent mean by ≥1.5%, the coarser grid by ≥2% or lower quadrature order by ≥0.1%, or if the independent median changes by ≥1%. Flag unordered quartiles or ratios changing by ≥1%. These checks test numerical reproducibility. They leave the field assumptions and extrapolation open to criticism.
 
 ## Thickness–√area extrapolations
 
@@ -36,11 +46,11 @@ The median volume integrates the median primary thickness over Earth, including 
 
 | File | Contents |
 |---|---|
-| `report.json` | Input identity, training row IDs, fit diagnostics, draw checks and grouped scores |
-| `posterior.npz` | Portable all-site wrapped field |
+| `report.json` | Input identity, training row IDs, active branch, interpolation check and held-out scores |
+| `support.json` | Counts by contour, three chord scales, gap volume and station conflicts |
 | `median-grid.npz` | Polar grid for map reproduction and area integration |
-| `partitions.json`, `heldout.csv.gz` | Training and held-out row IDs and predictive events |
-| `measured-sites.csv.gz`, `archive-probes.json` | Site fits and location-specific archive predictions |
+| `partitions.json`, `folds.csv` | Training and withheld IDs, separate losses and measured coverage |
+| `sites.csv`, `archive-probes.json` | Site fits and location-specific archive predictions |
 | `artifacts.json` | Signed hashes for the native outputs |
 
-Lower geographic negative log scores indicate better held-out prediction. The result packet averages 95% preserved-bed coverage across geographic blocks containing point events. These include reported minima fitted as points. The catalogue uses records scored as measurements, including only the 12 measured depths at Tambora. It scores minima separately. See the [counts and both weightings](../comparisons/coverage.md). A numerical warning identifies an unresolved fit, quadrature, or draw check. [Validation](VALIDATION.md)
+Lower negative log scores indicate better prediction. The catalogue averages eligible folds within each survey and then surveys. Coverage evaluates measured beds. Reported minima enter the fit at face value and have separate held-out exceedance scores. Ranges and upper limits retain event probabilities. [Validation](VALIDATION.md)

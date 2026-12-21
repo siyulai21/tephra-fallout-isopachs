@@ -51,7 +51,7 @@ Use the [tested stack](../../../requirements-tested.txt) with one BLAS thread. T
 work=$(mktemp -d)
 python -m benchmarks.hunga
 python -m benchmarks.principal_input_figures --verify hunga-2022
-tephra-isopachs fit hunga-2022 --numerics accelerated --output "$work/hunga-fit/wrapped-angular-covariance"
+tephra-isopachs fit --model wrapped-angular-covariance hunga-2022 --numerics accelerated --output "$work/hunga-fit/wrapped-angular-covariance"
 python -m benchmarks.hunga_sensitivity "$work/hunga-tests"
 python -m benchmarks.hunga_sensitivity "$work/hunga-tests" --export
 python -m benchmarks.hunga_comparison "$work/hunga-comparison.png"

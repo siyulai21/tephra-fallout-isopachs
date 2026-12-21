@@ -72,7 +72,7 @@ Use the [pinned environment](../../../requirements-tested.txt), CPython 3.12.14,
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 python -m benchmarks.veidivotn
-tephra-isopachs fit veidivotn-1477 --numerics accelerated --output results/v1477/wrapped-angular-covariance
+tephra-isopachs fit --model wrapped-angular-covariance veidivotn-1477 --numerics accelerated --output results/v1477/wrapped-angular-covariance
 python -m benchmarks.veidivotn_sensitivity results/v1477-runs
 python -m benchmarks.veidivotn_sensitivity results/v1477-runs --export
 python -m benchmarks.veidivotn_bands results/v1477-bands.csv

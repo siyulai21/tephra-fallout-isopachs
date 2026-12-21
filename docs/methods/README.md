@@ -1,6 +1,8 @@
 # Reconstruction and evidence protocols
 
-- [All-site wrapped angular covariance](wrapped-angular-covariance.md) and [thickness–area and whole-deposit volume](wrapped-volume.md).
+- [Angular Reach + transport trend](angular-reach.md) supplies the primary maps and volumes. [Angular Reach + smooth narrow](angular-reach.md#second-choice-smooth-narrow) is the second choice.
+- [Measure bends, concavities and separate loops](../ADDING_METHOD.md#quantifying-contour-shape) and [check the map integrals](../OUTPUTS.md#numerical-checks-for-the-two-preferred-models).
+- [Archived all-site wrapped angular covariance](wrapped-angular-covariance.md) and [thickness–area and whole-deposit volume](wrapped-volume.md).
 - [Contour support and eligibility](supported-isopachs.md).
 - [When matching isopachs misrank thickness maps](footprint-error.md), [what the scores guarantee](footprint-limits.md) and [sharp bounds from the full overlay](paired-isopachs.md).
 - [Area integration on polar grids](polar-area.md) and [identical areas with different footprints](nested-isopachs.md).

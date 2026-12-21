@@ -2,6 +2,53 @@
 
 **Eruption age** 4–5 June 2011 · **Mapped fallout** Unit I pumice and ash fallout (layers A–F). [Dating reference](https://doi.org/10.1007/s00445-014-0898-3)
 
+## Primary reconstruction
+
+**[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 76 observations · **0.5264 km³** of bulk fallout on the median map.
+
+[Reported CSV](../../data/inputs/cordon-caulle-2011-unit-i-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-unit-i-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cordon-caulle-2011/provenance.json)
+
+Unit I thins southeastward to 0.6 cm at Ingeniero Jacobacci. The 95% prediction intervals covered only 10 of 18 withheld distal measurements. Nineteen reported zeros lack detection limits and cannot locate the edge of the deposit. **The 1 cm line encloses only 59/76 records.**
+
+![Cordón Caulle 2011 eruption at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+
+The 1 cm outer contour encloses 59 of 76 accepted records. The largest gap between station bearings spans 167.7° clockwise from 158.3°. It accounts for **0.0104 km³ (2.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+### Geometry and prediction
+
+The median grid peaks at 137 cm at the vent. The nearest accepted site is 3.29 km from this peak. Check the [station predictions](results/angular-reach+transport-trend/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 2 (2) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+transport-trend/support.json) · [Each contour and its field support](results/angular-reach+transport-trend/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 75 | 1.566 | 83.6% | 1 | 7.263 |
+| Quadrants | 75 | 4.957 | 50.0% | 1 | 3.211 |
+| Outer distance band | 18 | 3.162 | 55.6% | 1 | 7.398 |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Map checks](results/angular-reach+transport-trend/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 0.5264 | 0.2951 | 0.6984 | 0.6984 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.337 and 0.943 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Reconstruction files](results/angular-reach+transport-trend/README.md)
+
+## Wrapped angular covariance archive
+
+The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
+
 ## Principal thickness dataset
 
 | Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
@@ -16,7 +63,7 @@ The 96 surveyed sections include 75 positive whole-unit thicknesses and a 3 cm m
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.632** | 0.391–1.17 | 0.355–4.88 | 1.672 | 84.2% |
 
-The median and quartile thickness maps integrate over Earth. The conditional volume interval comes from coherent whole-deposit draws. Geographic holdouts are spatial blocks. Across individual held-out measurements, 64 of 75 fall inside their 95% predictive intervals. The 1 reported minimum has a geographic one-sided negative log score of 9.189. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+The median and quartile thickness maps integrate over Earth. The conditional volume interval comes from coherent whole-deposit draws. Geographic holdouts are spatial blocks. Across individual held-out measurements, 64 of 75 fall inside their 95% predictive intervals. The 1 reported minimum has a geographic one-sided negative log score of 9.189. [Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 

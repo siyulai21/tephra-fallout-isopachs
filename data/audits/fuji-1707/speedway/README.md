@@ -49,8 +49,8 @@ python -m benchmarks.wrapped_angular.idw_control --verify --published fuji-1707
 python comparisons/wrapped-angular-covariance/idw-control/crosscheck.py --published fuji-1707
 mkdir -p results
 out=$(mktemp -d results/fuji-speedway.XXXXXX)
-tephra-isopachs fit data/inputs/fuji-1707-unit-a-fitting.csv --output "$out/control"
-tephra-isopachs fit fuji-1707 --output "$out/corrected"
+tephra-isopachs fit --model wrapped-angular-covariance data/inputs/fuji-1707-unit-a-fitting.csv --output "$out/control"
+tephra-isopachs fit --model wrapped-angular-covariance fuji-1707 --output "$out/corrected"
 python -m benchmarks.fuji_speedway --compare "$out/control" "$out/corrected" > "$out/refinement.csv"
 ```
 

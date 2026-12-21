@@ -257,6 +257,8 @@ def plate(path, field, data, meta, name, receipt):
     volume = receipt["median_map_volume_km3"]
     volume_text = f"{volume:,.0f}" if volume >= 1000 else f"{volume:,.3g}"
     caption = f"Median thickness (cm)  ·  {volume_text} km³ of bulk airfall"
+    if receipt.get("model_label"):
+        caption += "  ·  " + receipt["model_label"]
     fig.text(.075, .910 if presentation else .915, caption, color=INK, fontsize=10)
     fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(.071, .071),
                frameon=False, ncol=min(5, len(handles)), fontsize=8,

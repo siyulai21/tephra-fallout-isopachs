@@ -18,6 +18,7 @@ from ..visualization.contour_limits import contour_evidence, inner_contour, oute
 from ..visualization.deposit_integrals import largest_gap
 from ..visualization.deposit_field import digest, doubling_levels, read_grid, sample_field
 from ..visualization import deposit_maps as maps
+from . import SMOOTH_NARROW
 from .wrapped_angular import reach
 from .wrapped_angular.geometry import NARROW
 from .wrapped_angular.trend import TransportTrend
@@ -38,20 +39,48 @@ class Median:
         return np.concatenate([median(xy[i:i+256]) for i in range(0, len(xy), 256)]) / np.log(10.)
 
 
-def pair(record, model, reference):
-    data, meta = audited_data(record["path"])
-    folder = Path(reference) / record["slug"] / "results/wrapped-angular-covariance"
+def _baseline(record, reference, meta, baseline):
+    """Require the requested edition, including its grid identity, before fitting."""
+    from ..publication import MODEL, PROTOCOL
+    from .wrapped_angular.packet import FAMILY
+
+    if baseline is None:
+        baseline = MODEL
+    if baseline not in (MODEL, FAMILY):
+        raise ValueError(f"Unknown review baseline {baseline}")
+    folder = Path(reference) / record["slug"] / "results" / baseline
     receipt = json.loads((folder / "deposit.json").read_bytes())
     path = folder / "median-grid.npz"
     if receipt["input_sha256"] != meta["input_sha256"] or digest(path) != receipt["median_grid_sha256"]:
         raise ValueError("The reference grid does not match the catalogue edition")
+    with np.load(path, allow_pickle=False) as grid:
+        if str(grid["input_sha256"]) != meta["input_sha256"]:
+            raise ValueError("Wrong reference grid input")
+        sources = json.loads(str(grid["sources_json"]))
+    if baseline == MODEL:
+        if any(item.get("model") != MODEL or item.get("protocol") != PROTOCOL
+               for item in (receipt, sources)):
+            raise ValueError("Wrong reference model or protocol")
+        label = "Published transport trend"
+    else:
+        if receipt.get("family") != FAMILY or receipt.get("sources_sha256") != sources:
+            raise ValueError("Wrong wrapped reference or sources")
+        label = "Published wrapped"
+    # Crosswind counts in the comparison always refer to the fresh candidate.
+    receipt.pop("crosswind_support", None)
+    return read_grid(path), dict(receipt, baseline=label, baseline_model=baseline)
+
+
+def pair(record, model, reference, *, baseline=None):
+    data, meta = audited_data(record["path"])
+    reference_grid, receipt = _baseline(record, reference, meta, baseline)
     latitude = meta["vent_lonlat"][1]
     fit = model.fit(data, latitude)
     # Resolve narrow distal caps directly. At 400 km the usual 1.5° step
     # leaves more than 10 km between rays and can polygonize a curved tip.
-    bearings = 720 if isinstance(fit, reach.ProtectedReach) else 240
-    fields = [read_grid(path), sample_field(Median(fit), data, latitude, n_angles=bearings)]
-    if model.name in (f"{reach.FAMILY}+{NARROW}", f"{reach.FAMILY}+{reach.TREND}"):
+    bearings = max(len(reference_grid.angles), 720 if isinstance(fit, reach.ProtectedReach) else 240)
+    fields = [reference_grid, sample_field(Median(fit), data, latitude, n_angles=bearings)]
+    if model.name in (SMOOTH_NARROW, f"{reach.FAMILY}+{NARROW}", f"{reach.FAMILY}+{reach.TREND}"):
         support = fit.support if isinstance(fit, reach.ProtectedReach) else None
         receipt = dict(receipt, crosswind_support=dict(
             active=support is not None, bearings=bearings,
@@ -67,8 +96,18 @@ def pair(record, model, reference):
     return data, meta, fields, receipt
 
 
-def _loop_turns(generator, level, sites, row_ids):
-    """Locate sharp indentations on the largest closed outline, independently of the fit."""
+_STEPS = {"1pct": 5, "2pct": 10, "5pct": 25}  # out of 500 perimeter samples
+_FLAGS = {"inward_20": -20., "inward_45": -45., "outward_90": 90.}
+
+
+def _bend_count(turns, threshold):
+    """Count contiguous excursions on a circle, including one straddling the seam."""
+    mask = turns <= threshold if threshold < 0 else turns >= threshold
+    return 1 if mask.all() else int(np.count_nonzero(mask & ~np.roll(mask, 1)))
+
+
+def _loop_metrics(generator, level, sites, row_ids):
+    """Measure every closed boundary, largest by area first. Keep gaps explicit."""
     pieces = []
     for path in generator.lines(np.log10(level)):
         angle, radius = path.T
@@ -78,11 +117,16 @@ def _loop_turns(generator, level, sites, row_ids):
         radius = np.where(angle == 0, np.round(radius, 9), radius)
         pieces.append(np.column_stack((radius*np.sin(angle), radius*np.cos(angle))))
     if not pieces:
-        return None
+        return []
     loops = get_parts(linemerge(pieces))
     if not len(loops) or not all(line.is_ring for line in loops):
         return None
-    outline = max((Polygon(line.coords) for line in loops), key=lambda p: p.area).exterior
+    polygons = sorted((Polygon(line.coords) for line in loops), key=lambda p: -p.area)
+    return [_measure_loop(poly, sites, row_ids) for poly in polygons]
+
+
+def _measure_loop(poly, sites, row_ids):
+    outline = poly.exterior
     xy = np.asarray(outline.coords)
     if not outline.is_ccw:
         xy = xy[::-1]
@@ -94,21 +138,44 @@ def _loop_turns(generator, level, sites, row_ids):
     z = np.r_[z, z[0]]
     arc = np.r_[0., np.cumsum(np.abs(np.diff(z)))]
     p = np.interp(np.arange(500)*arc[-1]/500, arc, z)
-    result = []
-    for step in (10, 25):
+
+    def location(i):
+        centre = np.array([p[i].real, p[i].imag])
+        distance = np.linalg.norm(sites - centre, axis=1)
+        return dict(east_km=float(centre[0]), north_km=float(centre[1]),
+                    nearest_row=int(row_ids[distance.argmin()]), nearest_km=float(distance.min()))
+
+    by_scale = {}
+    for label, step in _STEPS.items():
         before, after = p - np.roll(p, step), np.roll(p, -step) - p
         turns = np.angle(after * before.conj(), deg=True)
-        i = turns.argmin()
-        inward = float(max(0., -turns[i]))
-        location = None
-        if inward:
-            centre = np.array([p[i].real, p[i].imag])
-            distance = np.linalg.norm(sites - centre, axis=1)
-            location = dict(east_km=float(centre[0]), north_km=float(centre[1]),
-                            nearest_row=int(row_ids[distance.argmin()]), nearest_km=float(distance.min()))
-        result.append(dict(arc_fraction=step/500, arc_km=float(step*arc[-1]/500),
-                           max_inward_deg=inward, max_outward_deg=float(turns.max()), inward_at=location))
-    return result
+        i, j = turns.argmin(), turns.argmax()
+        by_scale[label] = dict(
+            arc_fraction=step/500, arc_km=float(step*arc[-1]/500),
+            max_inward_deg=max(0., -float(turns[i])), max_outward_deg=float(turns[j]),
+            inward_at=location(i) if turns[i] < 0 else None, outward_at=location(j),
+            **{key: _bend_count(turns, threshold) for key, threshold in _FLAGS.items()},
+        )
+    return dict(area_km2=poly.area, perimeter_km=poly.length,
+                compactness=4*np.pi*poly.area/poly.length**2,
+                hull_loss=max(0., 1 - poly.area/poly.convex_hull.area), by_scale=by_scale)
+
+
+def geometry_summary(contours):
+    """Count bends, affected levels and main-loop flags without pooling arc lengths."""
+    resolved = [row["loop_metrics"] for row in contours if row["loop_metrics"]]
+    by_scale = {}
+    for label in _STEPS:
+        by_scale[label] = {}
+        for key in _FLAGS:
+            counts = [[loop["by_scale"][label][key] for loop in loops] for loops in resolved]
+            by_scale[label][key] = dict(bends=sum(map(sum, counts)), levels=sum(map(any, counts)),
+                                        main_levels=sum(row[0] > 0 for row in counts))
+    return dict(levels=len(contours), resolved_levels=len(resolved),
+                unresolved_levels=len(contours) - len(resolved),
+                missing_levels=sum(row["loop_metrics"] == [] for row in contours),
+                loops=sum(map(len, resolved)), multi_loop_levels=sum(len(row) > 1 for row in resolved),
+                by_scale=by_scale)
 
 
 def support(field, data, views, levels):
@@ -125,8 +192,13 @@ def support(field, data, views, levels):
     lines = contourpy.contour_generator(x=np.r_[field.angles, 2*np.pi], y=field.radii,
                                         z=np.column_stack((field.log10_cm, field.log10_cm[:, 0])))
     for row in rows:
-        row["largest_loop_turns"] = _loop_turns(lines, row["level_cm"], sites, data.row_ids)
-    return dict(grid_peak=peak, largest_gap=largest_gap(field, sites), contours=rows)
+        loops = _loop_metrics(lines, row["level_cm"], sites, data.row_ids)
+        row["loop_metrics"] = loops
+        # Keep the existing 2% and 5% list in its original order for consumers.
+        row["largest_loop_turns"] = ([loops[0]["by_scale"][s] for s in ("2pct", "5pct")]
+                                     if loops else None)
+    return dict(grid_peak=peak, largest_gap=largest_gap(field, sites), contours=rows,
+                geometry=geometry_summary(rows))
 
 
 def flank_contrasts(data, axis, *, half_angle=45., radius_ratio=1.5, sparse_fraction=.1):
@@ -213,10 +285,12 @@ def survey_context(record, data, vent, axis):
                      "Empty sectors give no measured wind or thickness constraint.")
 
 
-def review(record, model, reference, output):
+def review(record, model, reference, output, *, baseline=None):
     """Compare the union of qualified levels in common frames. Never publish a replacement."""
-    data, meta, fields, receipt = pair(record, model, reference)
     target = Path(output) / record["slug"]
+    if target.exists():
+        raise FileExistsError(target)
+    data, meta, fields, receipt = pair(record, model, reference, baseline=baseline)
     target.mkdir(parents=True, exist_ok=False)
     borders = [outer_contour(field, data) for field in fields]
     tops = [inner_contour(f, data, b)["level_cm"] for f, b in zip(fields, borders, strict=True)]
@@ -230,8 +304,9 @@ def review(record, model, reference, output):
               for k in ("full", "intermediate", "proximal")}
     full = np.stack([maps.frames(f, data, low)[0] for f in fields] + [bounds["full"]])
     bounds["full"] = np.r_[full[:, :2].min(axis=0), full[:, 2:].max(axis=0)]
-    names = ["Published wrapped", model.name]
+    names = [receipt["baseline"], model.name]
     report = {"input_sha256": meta["input_sha256"], "grid_sha256": receipt["median_grid_sha256"],
+              "baseline": names[0], "baseline_model": receipt["baseline_model"],
               "candidate_backend": current_backend().name,
               "survey": survey_context(record, data, meta["vent_lonlat"], fields[0].axis)}
     if "crosswind_support" in receipt:
@@ -257,7 +332,10 @@ def review(record, model, reference, output):
                     if view["dem"]["arcseconds"] == resolution:
                         credits.add(maps.COPERNICUS_CREDIT.replace("™-90", f"™-{metres}"))
                 ax.set_title(f"{name}   ·   {key}   ·   {view['sites_in_frame']}/{len(data.xy)} sites", fontsize=10)
+            thin = support(field, data, {}, (.1, .25, .5))
             report[name] = dict(views=views, outer=border, inner_cm=top,
+                                grid_shape=list(field.log10_cm.shape),
+                                thin_contours=thin["contours"], thin_geometry=thin["geometry"],
                                 **support(field, data, views, common))
         fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(.05, .132), frameon=False,
                    ncol=len(handles), fontsize=9)

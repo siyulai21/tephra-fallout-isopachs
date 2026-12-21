@@ -201,7 +201,7 @@ def test_extent_screen_checks_the_denominator_shares_and_nested_regions(change):
 def test_bad_survey_structure_cannot_report_consistent_cases(tmp_path, body):
     (tmp_path / "comparisons").mkdir()
     (tmp_path / "comparisons/survey-extent.csv").write_text(body)
-    (tmp_path / "comparisons/principal-volumes.csv").write_text(
+    (tmp_path / "comparisons/wrapped-volumes.csv").write_text(
         "eruption\n" + "".join(r["slug"] + "\n" for r in datasets())
     )
     report = status(datasets(), tmp_path, verify=True)
@@ -268,7 +268,7 @@ def test_volume_summary_must_match_the_case_catalogue_and_receipts(tmp_path, fai
                geographic_measured_coverage95="1", mapped_fallout="Opening fall, Unit A",
                source_audit_pending="True")
     catalogue = dict(row, geographic_measured_coverage95="1.0")
-    path = tmp_path / "principal-volumes.csv"
+    path = tmp_path / "wrapped-volumes.csv"
 
     def write():
         with path.open("w", newline="", encoding="utf-8") as stream:

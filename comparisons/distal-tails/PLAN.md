@@ -4,7 +4,7 @@ Development experiment, 18 December 2026 UTC. Before generating the alternatives
 
 ## Evidence and rivals
 
-Freeze `24e9d95317c3ce30685e9559d4566783a4ee9435`. Use **all 35** rows of [the volume catalogue](../principal-volumes.csv) (SHA-256 `c897c1c606a274b4754ac311099af2300491dc23092285040a232805bde9a867`), with the named deposits, accepted input hashes and registered vents at that revision. Use the exact `distal-0` training and test IDs in each published `partitions.json`. Check the buffer, linked and coincident exclusions. No new split or tuning. Check [qualifiers](../../docs/methods/reported-minimum-fitting.md) against the registered inputs.
+Freeze `24e9d95317c3ce30685e9559d4566783a4ee9435`. Use **all 35** rows of [the volume catalogue](../wrapped-volumes.csv) (SHA-256 `c897c1c606a274b4754ac311099af2300491dc23092285040a232805bde9a867`), with the named deposits, accepted input hashes and registered vents at that revision. Use the exact `distal-0` training and test IDs in each published `partitions.json`. Check the buffer, linked and coincident exclusions. No new split or tuning. Check [qualifiers](../../docs/methods/reported-minimum-fitting.md) against the registered inputs.
 
 A curved outer profile could put too much fallout too far away. Alternatively, imposing the last slope could suppress a real diffuse deposit or deepen a directional miss. A volume law has no azimuth. Test **one** spatial assumption. Keep the direct median map's ordering everywhere. At a cell or site with direct thickness $t<t_*$ cm assign
 

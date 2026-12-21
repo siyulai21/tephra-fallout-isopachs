@@ -1,0 +1,140 @@
+"""Exercise the primary edition independently of the wrapped archive."""
+
+import json
+import shutil
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from scripts import publish_catalogue as catalogue
+from src.empirical_isopach import cli
+from src.empirical_isopach.core.audit import audited_data
+from src.empirical_isopach.core.catalog import datasets
+from src.empirical_isopach.core.earth import EarthDomain
+from src.empirical_isopach.core.numerics import using_numerics
+from src.empirical_isopach.models import SMOOTH_NARROW
+from src.empirical_isopach.models.wrapped_angular import report as wrapped
+from src.empirical_isopach.publication import MODEL, packet, predictor
+from src.empirical_isopach.publication.maps import thickness_band
+from src.empirical_isopach.publication.surface import quantile_integrals
+from src.empirical_isopach.visualization.deposit_field import read_grid
+from src.empirical_isopach.visualization.deposit_integrals import within_cells
+
+
+def test_cli_primary_default_and_historical_opt_in(monkeypatch, tmp_path):
+    seen = []
+    monkeypatch.setattr(packet, "fit_dataset", lambda *a, **k: seen.append((k["method"], k["numerics"])))
+    monkeypatch.setattr(wrapped, "wrapped_dataset", lambda *a, **k: seen.append(("archive", k["numerics"])))
+    args = ["fit", "mazama", "--output", str(tmp_path)]
+    assert predictor().name == MODEL
+    cli.main(args)
+    cli.main(args + ["--model", MODEL])
+    cli.main(args + ["--model", "angular-reach", "--transport", "transport-trend"])
+    cli.main(args + ["--model", SMOOTH_NARROW])
+    cli.main(args + ["--model", "angular-reach", "--transport", "narrow-transport"])
+    cli.main(args + ["--model", "wrapped-angular-covariance"])
+    cli.main(["compare", *args[1:]])
+    assert seen == [(MODEL, "accelerated")]*3 + [(SMOOTH_NARROW, "accelerated")]*2 + [("archive", "reference")]*2
+    assert predictor(SMOOTH_NARROW).fit.keywords == {"transport": "narrow-transport"}
+    with pytest.raises(SystemExit):
+        cli.main(args + ["--model", MODEL, "--transport", "narrow-transport"])
+
+
+def test_equal_area_and_paired_quartiles():
+    class Constant:
+        def distribution(self, xy):
+            self.n = len(xy)
+            return self
+
+        def quantiles(self, qs):
+            return np.tile(np.log([.5, 1., 2.])[:, None], (1, self.n))
+
+    domain = EarthDomain.wgs84(66.)
+    trial = quantile_integrals(Constant(), domain, power=5)
+    assert trial["points_per_scramble"] > 32
+    assert trial["earlier_trials"][0]["points_per_scramble"] == 32
+    volume = 1e-5 * np.pi * domain.rho_max**2
+    np.testing.assert_allclose(np.asarray(trial["km3"])[:, 1], volume, rtol=.01)
+    band = thickness_band(trial, volume)
+    assert band["passed"]
+    np.testing.assert_allclose(band["volumes_km3"], volume*np.array([.5, 1., 2.]))
+    trial["km3"][0][2] *= 1.05
+    assert not thickness_band(trial, volume)["passed"]
+
+
+def test_refuse_mixed_editions_and_changed_splits(tmp_path):
+    record = next(r for r in datasets() if r["slug"] == "fuji-1707")
+    folder = tmp_path / "fit"
+    shutil.copytree(catalogue.folder_for(record), folder)
+    data, meta = audited_data(record["path"])
+    with using_numerics("accelerated"):
+        edition = packet.identity(record["path"], meta, record["name"])
+        saved = json.loads((folder / "artifacts.json").read_bytes())["identity"]
+        assert packet.verified(folder, saved)
+        # A future code revision must refit into a clean destination.
+        if saved["engine_sha256"] != edition["engine_sha256"]:
+            with pytest.raises(FileExistsError):
+                packet.fit_dataset(record["path"], folder, resume=True)
+        else:
+            assert packet.fit_dataset(record["path"], folder, resume=True)["identity"] == edition
+        assert not packet.verified(folder, dict(edition, model="wrapped-angular-covariance"))
+        with pytest.raises(FileExistsError):
+            packet.fit_dataset(record["path"], folder, resume=True, method=SMOOTH_NARROW)
+        scores = pd.read_csv(folder / "folds.csv")
+        scores.loc[0, "split_sha256"] = "changed"
+        with pytest.raises(ValueError, match="partition"):
+            packet.folds(record["path"], data, meta, record["slug"], signed=scores)
+    (folder / "volume-methods/volume-methods.json").write_text('{"protocol":"other"}')
+    with pytest.raises(FileExistsError, match="another model"):
+        packet.calculate(record["path"], folder, folder / "volume-methods")
+    (folder / "sites.csv").write_text("unrelated")
+    assert not packet.verified(folder, saved)
+    with pytest.raises(FileExistsError):
+        packet.fit_dataset(record["path"], folder, resume=True)
+
+
+def test_primary_publication_matches_each_map_and_case():
+    with using_numerics("accelerated"):
+        for path, expected in catalogue.build().items():
+            if path.suffix == ".csv":
+                from io import StringIO
+                pd.testing.assert_frame_equal(pd.read_csv(path), pd.read_csv(StringIO(expected)))
+            else:
+                assert path.read_text(encoding="utf-8") == expected, path
+    for record in datasets():
+        folder = catalogue.folder_for(record)
+        receipt = json.loads((folder / "deposit.json").read_bytes())
+        support = json.loads((folder / "support.json").read_bytes())
+        field = read_grid(folder / "median-grid.npz")
+        assert within_cells(field)[0] == pytest.approx(receipt["median_map_volume_km3"], rel=1e-10)
+        shown = {cm for v in receipt["map_views"].values() for cm in v["visible_levels_cm"]}
+        assert shown == {c["level_cm"] for c in support["contours"]}
+        assert {c["level_cm"] for c in support["thin_contours"]} == {.1, .25, .5}
+        data, _ = audited_data(record["path"])
+        sites = pd.read_csv(folder / "sites.csv")
+        np.testing.assert_array_equal(sites.row_id, data.row_ids)
+        mapped = field.at_xy(*data.xy.T)
+        np.testing.assert_allclose(mapped, np.log10(sites.interpolated_median_cm), atol=1e-9)
+        report = json.loads((folder / "report.json").read_bytes())
+        error = np.max(abs(mapped - np.log10(sites.regional_median_cm)))
+        assert error == pytest.approx(report["fit"]["station_max_error_log10_cm"], abs=1e-9)
+
+
+def test_preferred_models_share_the_same_development_splits():
+    keys = ["eruption", "design", "fold"]
+    trend = pd.read_csv("comparisons/transport-trend.csv").set_index(keys).sort_index()
+    smooth = pd.read_csv("comparisons/smooth-narrow.csv").set_index(keys).sort_index()
+    assert trend.index.is_unique and smooth.index.is_unique
+    assert len(trend) == len(smooth) == 320
+    assert set(trend.model) == {MODEL} and set(smooth.model) == {SMOOTH_NARROW}
+    fields = ["input_sha256", "split_sha256", "training", "withheld", "measured", "minimum", "upper", "interval"]
+    pd.testing.assert_frame_equal(trend[fields], smooth[fields])
+    assert trend.checks.all() and smooth.checks.all()
+    for scores, target in ((trend, 1.583), (smooth, 1.707)):
+        distal = scores.xs("distal", level="design")
+        assert distal.measured.sum() == 886
+        assert distal.measured_nll.mean() == pytest.approx(target, abs=5e-4)
+    crosswind = ["mount-st-helens-1980", "calbuco-2015"]
+    pd.testing.assert_frame_equal(trend.xs("distal", level="design").loc[crosswind].drop(columns="model"),
+                                  smooth.xs("distal", level="design").loc[crosswind].drop(columns="model"))

@@ -125,7 +125,7 @@ def direction_note(summary):
     return "\n".join(lines)
 
 
-def publish_plate(folder, data, meta, name, receipt, *, field=None):
+def publish_plate(folder, data, meta, name, receipt, *, field=None, wrapped_page=True):
     """Draw three views from the signed grid without recomputing the fit or integrals."""
     folder = Path(folder)
     grid = folder / "median-grid.npz"
@@ -158,7 +158,8 @@ def publish_plate(folder, data, meta, name, receipt, *, field=None):
                    near_shoreline=views["proximal"]["shoreline"], full_levels_cm=views["full"]["visible_levels_cm"],
                    figure_sha256=digest(folder / "deposit.png"))
     write_json(folder / "deposit.json", receipt)
-    (folder / "README.md").write_text(deposit_page(name, receipt, read_json(folder / "report.json")))
+    if wrapped_page:
+        (folder / "README.md").write_text(deposit_page(name, receipt, read_json(folder / "report.json")))
     return receipt
 
 

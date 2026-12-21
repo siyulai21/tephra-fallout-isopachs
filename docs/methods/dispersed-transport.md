@@ -1,6 +1,6 @@
 # Dispersed transport for distal fallout
 
-**Experimental, 19 December 2026.** The new fit reduced the size of distal errors and removed two sources of extreme amplification in the wrapped model. It still predicts too little at most distant stations. It can miss a broad deposit even when numerical checks pass. Use it for sensitivity analysis. The [published reconstructions](../../comparisons/principal-volumes.csv) keep their existing method and phase definitions.
+**Experimental, 19 December 2026.** The new fit reduced the size of distal errors and removed two sources of extreme amplification in the wrapped model. It still predicts too little at most distant stations. It can miss a broad deposit even when numerical checks pass. Use it for sensitivity analysis. The [published reconstructions](../../comparisons/wrapped-volumes.csv) keep their existing method and phase definitions.
 
 ## How much did predictions change?
 
