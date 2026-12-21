@@ -52,23 +52,28 @@ def test_observation_sources():
     assert export.source_doi({"Reference": "DOI: 10.1130/2018.2536(03)."}, {}) == "10.1130/2018.2536(03)"
 
 
+def test_only_inverse_projected_positions_allow_a_rounding_unit():
+    def build(*, corner=1., tip=2., station=3., volume=4.):
+        features = [
+            export.feature("case", "Point", [0., 0.], views={"full": [[corner, 0.]]}, median_map_km3=volume),
+            export.feature("case", "MultiPoint", [[station, 0.]]),
+            export.feature("case", "MultiLineString", [[[tip, 0.], [0., 1.]]]),
+        ]
+        return json.dumps({"features": features})
+
+    expected = build()
+    assert export.same_atlas(build(corner=1.00001, tip=1.99999), expected)
+    for change in (dict(corner=1.00002), dict(tip=2.00002), dict(station=3.00001), dict(volume=4.00001)):
+        assert not export.same_atlas(build(**change), expected)
+
+
 def test_downloads_and_every_published_level():
     table, geo = export.compile_catalogue()
     assert table == export.MASTER.read_bytes() and len(table) < 2_000_000
     summary = export.SUMMARY.read_bytes()
     assert len(summary) < 1_000_000
-    # Inverse projection may differ in the final decimal across PROJ builds.
+    assert export.same_atlas(summary, geo)
     atlas = json.loads(summary)
-    current = json.loads(geo)
-    assert atlas.keys() == current.keys()
-    for key in atlas.keys() - {"features"}:
-        assert atlas[key] == current[key]
-    for actual, expected in zip(atlas["features"], current["features"], strict=True):
-        assert actual["properties"] == expected["properties"]
-        assert actual["geometry"]["type"] == expected["geometry"]["type"]
-        for path, other in zip(actual["geometry"]["coordinates"],
-                               expected["geometry"]["coordinates"], strict=True):
-            np.testing.assert_allclose(path, other, atol=1.1e-5, rtol=0)
 
     records = {r["slug"]: r for r in datasets()}
     rows = list(csv.DictReader(StringIO(table.decode())))
@@ -128,6 +133,14 @@ def test_downloads_and_every_published_level():
         assert set(vent["properties"]["views"]) == set(receipt["map_views"])
         field = read_grid(base / "median-grid.npz")
         forward = make_laea_transform(*vent["geometry"]["coordinates"])[0]
+        for name, frame in receipt["map_views"].items():
+            left, bottom, right, top = frame["bounds_km"]
+            lon, lat = np.asarray(properties["views"][name]).T
+            # At five decimal places, forward projection should recover the
+            # original plot window to within one metre.
+            np.testing.assert_allclose(forward.transform(lon, lat),
+                                       [[left, left, right, right], [bottom, top, bottom, top]],
+                                       rtol=0, atol=.001)
         for line in lines:
             for path in line["geometry"]["coordinates"]:
                 lon, lat = np.asarray(path).T

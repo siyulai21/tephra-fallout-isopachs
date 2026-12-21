@@ -241,6 +241,34 @@ def compile_catalogue():
         geo, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode() + b"\n"
 
 
+def same_atlas(published, rebuilt):
+    """Allow one rounding unit only on coordinates derived by inverse projection."""
+    def matches(a, b):
+        xy = np.asarray(a)
+        return (xy.shape == np.shape(b) and xy.dtype.kind in "fiu"
+                and np.array_equal(xy, xy.round(5))
+                and np.allclose(xy, b, atol=1.1e-5, rtol=0))
+
+    # PROJ builds can place a coordinate on opposite sides of a rounding tie.
+    # Leave the original vents, station positions, metadata and results exact.
+    left, right = json.loads(published), json.loads(rebuilt)
+    try:
+        for a, b in zip(left["features"], right["features"], strict=True):
+            if b["geometry"]["type"] == "MultiLineString":
+                paths = a["geometry"].pop("coordinates")
+                expected = b["geometry"].pop("coordinates")
+                if not all(matches(u, v) for u, v in zip(paths, expected, strict=True)):
+                    return False
+            if "views" in b["properties"]:
+                views = a["properties"].pop("views")
+                frames = b["properties"].pop("views")
+                if views.keys() != frames.keys() or not all(matches(views[k], frames[k]) for k in frames):
+                    return False
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return False
+    return left == right
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Check both tracked files without writing")
@@ -250,7 +278,8 @@ def main():
         raise ValueError(f"Catalogue exceeds size limit ({len(table)} and {len(geo)} bytes)")
     for path, content in [(MASTER, table), (SUMMARY, geo)]:
         if args.verify:
-            if path.read_bytes() != content:
+            saved = path.read_bytes()
+            if saved != content and (path != SUMMARY or not same_atlas(saved, content)):
                 raise SystemExit(f"Stale export: {path}")
         else:
             path.write_bytes(content)
