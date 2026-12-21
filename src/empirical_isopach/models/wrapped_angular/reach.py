@@ -83,6 +83,76 @@ def _smooth(x):
     return t * t * (3. - 2. * t)
 
 
+def _distance(a, b):
+    return np.abs((a - b + np.pi) % TURN - np.pi)
+
+
+@dataclass(frozen=True)
+class CrosswindSupport:
+    """Measured high centres bracketed by thinner flanks at comparable range."""
+
+    far: np.ndarray  # bearings of repeated distal contrasts
+    near: np.ndarray  # (bearing, radius) of aligned inner contrasts
+
+    @classmethod
+    def from_training(cls, data, earth):
+        from .geometry import BANDS
+
+        # Bounds still condition both fields. They cannot certify a pair of
+        # measured flanks. Collapse repeats at one location for this test only.
+        keep = ~(data.censored | data.reported_minimum) & np.any(data.xy != 0., axis=1)
+        points, index = np.unique(data.xy[keep], axis=0, return_inverse=True)
+        if len(points) < 10:  # two disjoint transects of at least five sites
+            return None
+        index = index.ravel()
+        beds = data.log_value[keep]
+        values = np.array([np.median(beds[index == i]) for i in range(len(points))])
+        x, y = (points * [1 / earth.axis_scale, earth.axis_scale]).T
+        radius, theta = np.hypot(x, y), np.arctan2(x, y)
+        # A single anomalously thin site or a radial traverse cannot trigger
+        # a narrow lobe. Work one centre at a time to bound temporary storage.
+        # Keep inclusive cutoffs invariant to rotation and unit roundoff.
+        tol = 1.e-12
+        centres = []
+        for i, angle in enumerate(theta):
+            ratio = radius / radius[i]
+            flank = ((ratio >= 1 / 1.2 - tol) & (ratio <= 1.2 + tol)
+                     & (values <= values[i] - np.log(2.) + tol))
+            delta = (theta[flank] - angle + np.pi) % TURN - np.pi
+            if all(np.count_nonzero((side >= np.deg2rad(4.) - ANGLE_TOL)
+                                    & (side <= TURN / 16 + ANGLE_TOL)) >= 2
+                   for side in (delta, -delta)):
+                centres.append(i)
+
+        distant = radius >= 2 * BANDS[2] * (1. - tol)
+        distal = [i for i in centres if distant[i]]
+        repeated = [i for i in distal if any(
+            max(radius[i], radius[j]) >= (1.5 - tol) * min(radius[i], radius[j])
+            and _distance(theta[i], theta[j]) <= TURN / 24 + ANGLE_TOL for j in distal)]
+        if not repeated:
+            return None
+        far = theta[repeated]
+        inner = [i for i in centres if not distant[i]
+                 and np.any(_distance(theta[i], far) <= TURN / 16 + ANGLE_TOL)]
+        return cls(far, np.column_stack((theta[inner], radius[inner])))
+
+    def weight(self, theta, radius):
+        """Average smooth windows so dense traverses cannot steepen a shoulder."""
+        from .geometry import BANDS
+
+        def bearing(centre, edge):
+            return _smooth((edge - _distance(theta, centre)) / (TURN / 16))
+
+        outer = sum(bearing(t, TURN / 6) for t in self.far) / len(self.far)
+        outer *= _smooth(radius / (2 * BANDS[2]) - 1.)
+        if not len(self.near):
+            return outer
+        with np.errstate(divide="ignore"):
+            local = sum(bearing(t, TURN / 12) * _smooth(
+                (1. - np.abs(np.log2(radius / r))) / .75) for t, r in self.near) / len(self.near)
+        return outer + (1. - outer) * local
+
+
 @dataclass
 class _Pool:
     """A linear pool of predictive distributions, including censored events."""
@@ -133,6 +203,7 @@ class ProtectedReach:
     narrow: "Posterior"
     gaps: tuple[tuple[float, float], ...]
     earth: EarthDomain
+    support: CrosswindSupport
 
     def narrow_weight(self, xy):
         from .geometry import BANDS
@@ -142,9 +213,9 @@ class ProtectedReach:
         theta, r = np.arctan2(x, y), np.hypot(x, y)
         # Direction must disappear at the vent and at its antipode.
         local = _smooth(np.minimum(r, self.earth.rho_max - r) / BANDS[2])
-        weight = np.ones(len(r))
+        weight = self.support.weight(theta, r) * _smooth((self.earth.rho_max - r) / BANDS[2])
         for centre, width in self.gaps:
-            angle = np.abs((theta - centre + np.pi) % TURN - np.pi)
+            angle = _distance(theta, centre)
             strength = _smooth((width - TURN / 3) / (TURN / 6))
             # End the transition before the absolute angle wraps at pi.
             shoulder = min(TURN / 6, (TURN - width) / 2 - ANGLE_TOL)
@@ -171,18 +242,25 @@ def fit(data, latitude, *, transport=None):
     if not len(data.xy) or np.any(data.lower_censored & ~data.interval):
         raise ValueError("Supply training rows after applying the reported-minimum policy")
     earth = EarthDomain.wgs84(latitude)
-    reach = AngularReach.from_training(data.xy, earth)
     mode = transport or DEFAULT_CONTINUATION
-    if reach is None:
-        return condition(data, latitude, continuation=mode)
-    parent = Continuation.from_training(mode, data.xy, earth.axis_scale)
-    candidate = Posterior.fit(data, latitude, continuation=replace(parent, reach=reach))
     if mode == NARROW:
-        # Only actual empty arcs qualify. A radial cutoff or a gap spanning
-        # an intervening station cannot by itself suppress the distal model.
-        rays = AngularReach.directions(data.xy, earth)
-        gaps = tuple((a + width / 2, width) for a, width in zip(rays, np.diff(rays, append=rays[0] + TURN))
-                     if width > TURN / 3 + ANGLE_TOL)
-        if gaps:
-            return ProtectedReach(fit(data, latitude), candidate, gaps, earth)
-    return candidate
+        support = CrosswindSupport.from_training(data, earth)
+        original = fit(data, latitude)
+        if support is None:
+            return original
+
+    reach = AngularReach.from_training(data.xy, earth)
+    if reach is None:
+        candidate = condition(data, latitude, continuation=mode)
+    else:
+        parent = Continuation.from_training(mode, data.xy, earth.axis_scale)
+        candidate = Posterior.fit(data, latitude, continuation=replace(parent, reach=reach))
+    if mode != NARROW:
+        return candidate
+
+    # Actual empty arcs protect the original prediction even where the
+    # crosswind window overlaps the edge of a surveyed sector.
+    rays = AngularReach.directions(data.xy, earth)
+    gaps = tuple((a + width / 2, width) for a, width in zip(rays, np.diff(rays, append=rays[0] + TURN))
+                 if width > TURN / 3 + ANGLE_TOL)
+    return ProtectedReach(original, candidate, gaps, earth, support)

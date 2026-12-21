@@ -6,7 +6,7 @@ Browse the fitted isopachs together or open a case for its observations, geologi
 
 [Log-radius Gaussian process](../docs/methods/log-radius-gp.md) reduces average measured loss in all three designs on [320 matched holdouts](log-radius-gp.csv). It recovers a secondary lobe at Mount St. Helens but puts about 80% of the Vesuvius median volume into the unsampled sector and creates an offshore patch at Tajogaite. Keep it experimental.
 
-[Localized transport](../docs/methods/angular-reach.md) improves Angular Reach on the same 320 holdouts. Measured distal loss drops from 1.783 for published wrapped to 1.594. With a narrower component, all three wrapped predictors cover 40 of 52 withheld Mount St. Helens beds at nominal 95%, up from 18. Sharp indentations and extrapolation into survey gaps still prevent adoption.
+[Localized transport](../docs/methods/angular-reach.md) improves Angular Reach on the same 320 holdouts. Measured distal loss drops from 1.783 for published wrapped to 1.594. [Revised narrow transport for Angular Reach](../docs/methods/angular-reach.md#results-across-38-surveys) retains 40/52 distal St. Helens beds at nominal 95% coverage. Sharp inward turns ≥45° fall from 92 to zero across 233 levels, but mean distal loss rises from 1.547 to 1.707 against previous narrow. Keep both experimental.
 
 [Original Angular Reach](../docs/methods/angular-reach.md#original-angular-reach) tested shorter regional distance scales across large gaps on [320 paired holdouts](angular-reach.csv). Keep it experimental. Geographic measured loss rises from 1.357 to 1.362 and quadrant loss from 1.827 to 1.877. The southern Vesuvius 4 cm radius shortens by 14 km but the 16 cm contour loses its last station.
 

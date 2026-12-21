@@ -13,7 +13,7 @@ from src.empirical_isopach.core.observations import Observations
 from src.empirical_isopach.models import registry, with_transport
 from src.empirical_isopach.models.wrapped_angular import geometry, packet
 from src.empirical_isopach.models.wrapped_angular.field import Deposit, RegionalField
-from src.empirical_isopach.models.wrapped_angular.reach import AngularReach, ProtectedReach
+from src.empirical_isopach.models.wrapped_angular.reach import AngularReach, CrosswindSupport, ProtectedReach
 
 
 def rays(degrees, radius=1.):
@@ -201,6 +201,82 @@ def test_narrow_prior_resolves_distal_crosswind_contrasts():
     assert spread(geometry.NARROW, 2.) == pytest.approx(spread(geometry.LOCALIZED, 2.))
 
 
+def cross_sections(latitude=0., angle=0., radii=(24., 120., 240.)):
+    axis = EarthDomain.wgs84(latitude).axis_scale
+    azimuth = np.array([-60., -20., -10., 0., 10., 20., 60.]) + angle
+    xy = np.vstack([rays(azimuth, r) for r in radii]) * [axis, 1 / axis]
+    y = np.tile([1., 1., 1.5, 4., 1., 1.5, 1.], len(radii))
+    return Observations(xy, np.log(y), np.zeros(len(y), bool), np.zeros(len(y)), np.arange(len(y)))
+
+
+def test_crosswind_requires_replication_and_distinct_measured_flanks():
+    earth = EarthDomain.wgs84(0.)
+    data = cross_sections()
+    support = CrosswindSupport.from_training(data, earth)
+    assert len(support.far) == 2 and len(support.near) == 1
+    # Keep both centres, but remove one inner flank at the second distal ring.
+    partial = data.subset(np.arange(len(data.xy)) != 15)
+    duplicated = partial.subset(np.r_[np.arange(len(partial.xy)), 15, 15, 15])
+    minimum = replace(data, reported_minimum=data.row_ids == 15)
+    upper = replace(data, censored=data.row_ids == 15)
+    for invalid in (partial, duplicated, minimum, upper, cross_sections(radii=(40., 120., 135.)),
+                    replace(data, log_value=np.zeros(len(data.xy)))):
+        assert CrosswindSupport.from_training(invalid, earth) is None
+
+
+def test_support_rotates_across_seam_and_fades_out_of_unresolved_waist():
+    earth = EarthDomain.wgs84(46.)
+    azimuth = np.array([0., 0., 0., 0., 0., 0., 45., 90., 180.])
+    radius = np.array([0., 24., 60., 96., 144., 192., 240., 240., 240.])
+    for shift in (0., 179., -179., 265.):
+        d = cross_sections(46., shift)
+        d = d.subset(np.arange(len(d.xy))[::-1])
+        a = CrosswindSupport.from_training(d, earth)
+        weight = a.weight(np.deg2rad(azimuth + shift), radius)
+        np.testing.assert_allclose(weight[:6], [0., 1., 0., 0., .5, 1.], atol=1e-12)
+        assert 0. < weight[6] < 1. and np.all(weight[7:] == 0.)
+        b = CrosswindSupport.from_training(d.subset(d.row_ids >= 7), earth)
+        assert b.weight(np.deg2rad(azimuth + shift), radius)[1] == 0.
+
+
+def test_crosswind_inclusive_limits_are_rotation_invariant():
+    earth = EarthDomain.wgs84(46.)
+    for rotation in (0., 2., 4., 17., 171., 285.):
+        # Exactly the distance, contrast, angular and replication cutoffs.
+        angles = np.array([-22.5, -4., 0., 4., 22.5]) + rotation
+        xy = np.vstack((rays(angles, 96.), rays(angles + 15., 144.)))
+        xy *= [earth.axis_scale, 1 / earth.axis_scale]
+        y = np.log([2., 2., 4., 2., 2.] * 2)
+        obs = Observations(xy, y, np.zeros(10, bool), np.zeros(10), np.arange(10))
+        assert len(CrosswindSupport.from_training(obs, earth).far) == 2
+
+
+def test_st_helens_training_support_and_unresolved_surveys():
+    from src.empirical_isopach.models.wrapped_angular.validation import partitions
+
+    path = resolve_dataset("mount-st-helens-1980")
+    data, meta = audited_data(path)
+    earth = EarthDomain.wgs84(meta["vent_lonlat"][1])
+    _, train, withheld = next(iter(partitions(data, meta, path, "distal")))
+    assert (len(train.xy), len(withheld.xy)) == (154, 52)
+    support = CrosswindSupport.from_training(train, earth)
+    x, y = (withheld.xy * [1 / earth.axis_scale, earth.axis_scale]).T
+    # The new support test must retain the old distal distribution.
+    np.testing.assert_array_equal(support.weight(np.arctan2(x, y), np.hypot(x, y)), 1.)
+    # Full survey. Keep the measured secondary high near 41 km, return to
+    # the parent before the old 2 cm spur, and retain the distal fan only
+    # downwind. The old north-side notch gets a partial contribution.
+    full = CrosswindSupport.from_training(data, earth)
+    weights = full.weight(np.deg2rad([59., 69., 69., 225., 45.]),
+                          np.array([41., 90., 411., 411., 62.]))
+    np.testing.assert_array_equal(weights[:4], [1., 0., 1., 0.])
+    assert 0. < weights[4] < .5
+    for slug in ("vesuvius-1631", "hudson-1991", "tajogaite-2021"):
+        observations, metadata = audited_data(resolve_dataset(slug))
+        domain = EarthDomain.wgs84(metadata["vent_lonlat"][1])
+        assert CrosswindSupport.from_training(observations, domain) is None
+
+
 @pytest.mark.parametrize("family", ["angular-reach", "sparse-flank"])
 def test_localized_variant_fit_and_packet_guard(family, tmp_path, monkeypatch):
     from src.empirical_isopach.models.wrapped_angular import regional
@@ -213,6 +289,12 @@ def test_localized_variant_fit_and_packet_guard(family, tmp_path, monkeypatch):
     n = len(xy)
     obs = Observations(xy, np.linspace(1., -2., n), np.zeros(n, bool), np.zeros(n), np.arange(n))
     model = with_transport(registry()[family], geometry.NARROW)
+    if family == "angular-reach":
+        original = registry()[family].fit(obs, 0.)
+        fallback = model.fit(obs, 0.)
+        np.testing.assert_array_equal(fallback.distribution(xy).quantile(.5),
+                                      original.distribution(xy).quantile(.5))
+        obs = cross_sections()
     fit = model.fit(obs, 0.)
     assert model.name == family + "+narrow-transport"
     if family == "angular-reach":
@@ -248,9 +330,7 @@ def test_empty_sector_preserves_full_distribution_including_across_seam(monkeypa
     monkeypatch.setattr(regional, "ARCHIVES", ((0., 1., 1.),))
     earth = EarthDomain.wgs84(46.)
     axes = [earth.axis_scale, 1 / earth.axis_scale]
-    xy = rays(np.arange(-60., 61., 15.), 100.) * axes
-    n = len(xy)
-    data = Observations(xy, np.linspace(-1., 2., n), np.zeros(n, bool), np.zeros(n), np.arange(n))
+    data = cross_sections(46.)
     fitted = with_transport(registry()["angular-reach"], geometry.NARROW).fit(data, 46.)
     probes = rays([179., -179., 0., 30., 0.], [8., 500., 200., 200., 24.]) * axes
     w = fitted.narrow_weight(probes)
