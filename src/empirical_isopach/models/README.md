@@ -4,6 +4,8 @@
 
 For wrapped, Angular Reach and sparse flank, `benchmark` and `review` accept [localized transport](../../../docs/methods/angular-reach.md#localized-transport-for-the-wrapped-family). Use `--transport localized-transport` to let the dispersal direction vary with distance or `--transport narrow-transport` to also resolve narrower distal changes. The wrapped `fit` command supports both. With Angular Reach, narrow transport now requires [repeated crosswind contrasts](../../../docs/methods/angular-reach.md#where-narrow-transport-changes-angular-reach). Otherwise it returns original Angular Reach. Check activation in the review output. Gains in distal prediction vary by survey. Released defaults are unchanged.
 
+For Angular Reach alone, use [`--transport transport-trend`](../../../docs/methods/angular-reach.md#distal-transport-trend) to transfer broad distal changes where the narrow component lacks repeated crosswind support. The original prediction stays fixed in wide, sparsely sampled sectors of the trend fit. The score and map use the same regional median. This predictive mixture has no joint volume draws.
+
 The [log-radius Gaussian process](../../../docs/methods/log-radius-gp.md) learns local changes in direction from thickness contrasts at different radii. It can recover secondary lobes and invent unsupported peaks. Use it for comparisons only.
 
 [Directional thinning](../../../docs/methods/directional-thinning.md) uses local angular covariance and a smoother core. It improves average measured prediction against wrapped and follows the eastern Vesuvius beds. Compare the neutral control before attributing a change to angular gaps. Unsupported peaks and uncertain thin tails preclude replacing the released volumes.
