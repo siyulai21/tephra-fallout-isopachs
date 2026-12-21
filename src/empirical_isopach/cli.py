@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 from .core.catalog import datasets, resolve_dataset
-from .models import SMOOTH_NARROW, registry, comparison_models, with_transport
+from .models import SMOOTH_NARROW, registry, with_transport
 from .core.numerics import BACKENDS, REFERENCE, using_numerics
 from .models.wrapped_angular.geometry import (
     CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, LOCALIZED_MODES, NARROW, TWO_REACH,
@@ -40,11 +40,11 @@ def main(argv=None):
     volumes.add_argument("csv", help="Registered eruption or original observations CSV")
     volumes.add_argument("--fit", required=True, type=Path, help="Directory containing the primary or historical fit")
     volumes.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
-    models = comparison_models()
+    models = registry()
     commands.add_parser("methods", help="List prediction models")
     bench = commands.add_parser("benchmark", help="Compare fresh model fits on common buffered holdouts")
     bench.add_argument("--model", choices=tuple(models), action="append",
-                       help="Repeat to select models (default suite excludes regional overlap variants)")
+                       help="Repeat to select models (default all, or wrapped alone with --transport)")
     bench.add_argument("--case", action="append", help="Repeat a catalogue slug (default all eruptions)")
     bench.add_argument("--reference", type=Path, help="Verify split identities against a checkout's eruptions directory")
     bench.add_argument("--output", type=Path, required=True, help="New fold-score CSV")
@@ -63,8 +63,6 @@ def main(argv=None):
     if argv and not argv[0].startswith("-") and argv[0] not in commands.choices:
         argv.insert(0, "compare")
     args = parser.parse_args(argv)
-    if args.command == "benchmark" and not args.model:
-        models = registry()
     if args.command in ("benchmark", "review") and args.transport:
         keys = (args.model or [ANGULAR if args.transport == TREND else FAMILY]) if args.command == "benchmark" else [args.model]
         try:

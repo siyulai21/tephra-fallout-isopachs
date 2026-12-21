@@ -121,6 +121,19 @@ def _bend_count(turns, threshold):
     return 1 if mask.all() else int(np.count_nonzero(mask & ~np.roll(mask, 1)))
 
 
+def _inward_spacing(turns):
+    """Shortest arc between midpoints of distinct inward runs, in turns of the loop."""
+    mask = turns <= _FLAGS["inward_20"]
+    starts = np.flatnonzero(mask & ~np.roll(mask, 1))
+    if len(starts) < 2:
+        return None
+    ends = np.flatnonzero(mask & ~np.roll(mask, -1))
+    if ends[0] < starts[0]:  # Last run crosses the origin.
+        ends = np.roll(ends, -1)
+    midpoints = starts + .5*((ends - starts) % len(mask))
+    return float(np.diff(midpoints, append=midpoints[0] + len(mask)).min() / len(mask))
+
+
 def _polygons(generator, level):
     """Measure every closed boundary, largest by area first. Keep gaps explicit."""
     pieces = []
@@ -166,6 +179,7 @@ def _measure_loop(poly, sites, row_ids):
         i, j = turns.argmin(), turns.argmax()
         by_scale[label] = dict(
             # Overlapping chords count a concentrated turn about step times.
+            closest_inward_20_fraction=_inward_spacing(turns),
             total_inward_deg=float(np.maximum(-turns, 0.).sum() / step),
             arc_fraction=step/500, arc_km=float(step*arc[-1]/500),
             max_inward_deg=max(0., -float(turns[i])), max_outward_deg=float(turns[j]),

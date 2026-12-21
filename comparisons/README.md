@@ -1,6 +1,6 @@
 # Cross-eruption results
 
-[Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [regional overlap experiment](../docs/methods/regional-overlap.md#angular-reach-on-the-broad-process) for the effect on held-out predictions.
+[Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](../docs/methods/regional-overlap.md#angular-reach-on-the-broad-process) for the effects on held-out predictions.
 
 [Angular Reach + transport trend](../docs/methods/angular-reach.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-transport-trend/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
@@ -125,6 +125,8 @@ The 201-observation Black Sea study tests the BSC_721 bed and the ceiling at 24-
 Earlier catalogue editions remain available at their publication revisions. [Thirteen-eruption release](https://github.com/siyulai21/tephra-fallout-isopachs/blob/cab7c540/comparisons/README.md) · [Source-separated catalogue](https://github.com/siyulai21/tephra-fallout-isopachs/tree/ebe33d34d535d3bd768241a335cc8c00321a2c85/eruptions) · [Wrapped development revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/7708ecae30f743a011a2cf5d2050f4c16df753eb)
 
 ## Wrapped versus advective settling
+
+This archival comparison used the original plume. For the current experimental estimator see [controlling unsupported plume growth](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth).
 
 **Keep wrapped as the default. Reject the single plume for reconstruction.** In this [frozen development comparison](../src/empirical_isopach/models/README.md#frozen-comparison-for-directive-268), the plume lost on measured geographic prediction in 34 of 37 eruptions. It also failed geological review. Neither model resolves the unsupported southern extension at Vesuvius. No published inputs, contours or volumes change.
 

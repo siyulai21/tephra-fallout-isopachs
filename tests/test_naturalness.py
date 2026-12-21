@@ -7,7 +7,7 @@ import pytest
 from shapely import Polygon, Point
 
 from src.empirical_isopach.core.observations import Observations
-from src.empirical_isopach.models import naturalness, registry, comparison_models
+from src.empirical_isopach.models import naturalness
 from src.empirical_isopach.models.review import support
 from src.empirical_isopach.visualization.deposit_field import PolarField
 
@@ -110,14 +110,6 @@ def test_recurring_cleft_requires_the_same_flank_of_the_vent_component():
     assert deficit(Polygon(-small)) == pytest.approx(0.)
 
 
-def test_regional_residual_is_opt_in_for_review():
-    from src.empirical_isopach.models import overlap
-    assert "regional-overlap" not in registry()
-    models = comparison_models()
-    assert models["regional-overlap"].fit.func == models["gaussian-overlap"].fit
-    assert models["regional-overlap"].fit.keywords == {"transverse": overlap.TRANSVERSE}
-
-
 def test_plain_angular_baseline_distinguishes_fit_and_signed_fallback(monkeypatch):
     from src.empirical_isopach.models import Model, review
     from src.empirical_isopach.models.wrapped_angular import reach
@@ -197,3 +189,28 @@ def test_extreme_unobserved_extension_requires_a_repeated_level():
     report = support(field, data, {}, [.5, 1., 2.])
     assert report["geological_screen"]["extreme_extension_cm"] == [[1., 2.]]
     assert support(field, data, {}, [.5, 1.])["geological_screen"]["disposition"] == "inspect"
+
+
+def test_inward_run_spacing_wraps_at_the_seam():
+    from src.empirical_isopach.models.review import _inward_spacing
+    t = np.zeros(100)
+    t[[98, 99, 0, 1, 2]] = -30.
+    assert _inward_spacing(t) is None
+    t[[9, 10, 11, 52, 53]] = -20.
+    for j in range(len(t)):
+        assert _inward_spacing(np.roll(t, j)) == pytest.approx(.10)
+
+
+def test_separated_wind_lobes_merit_inspection_without_veto(monkeypatch):
+    from benchmarks.wrapped_angular import calibration_design as design
+    pulses = tuple(design.Pulse(12., 2, 36., offset, 0., 12.) for offset in [0., 120., 240.])
+    monkeypatch.setitem(design.FIELDS, "three", pulses)
+    seed = 760211
+    data = next(design.surveys("three", seed))[1]
+    r = np.r_[0., np.geomspace(.01, design.EARTH.rho_max, 192)]
+    radius, angle = np.meshgrid(r, np.arange(240)*np.pi/120, indexing="ij")
+    z = design.true_log_cm("three", design.polar(radius.ravel(), angle.ravel()), design.layout(seed)[0])
+    field = PolarField(r, z.reshape(radius.shape) / np.log(10.), design.EARTH.axis_scale)
+    screen = support(field, data, {}, 2.**np.arange(7))["geological_screen"]
+    assert screen["review_lobes_cm"]
+    assert screen["disposition"] == "inspect"

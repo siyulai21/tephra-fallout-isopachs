@@ -32,7 +32,40 @@ $$
 
 Use kilometres and natural logs of centimetres. Only the effective ratios are identifiable. In the WGS84 equal-area chart undo the axial stretch, giving displacement $x$ and radius $r$. For Earth continuation multiply only the wind term by $\sqrt{1-(r/r_{max})^2}$ so all bearings agree at the antipode. This is a regional transport law with a geometric continuation. Particle paths on a sphere and independent physical wind or column-height estimates are outside its scope.
 
+## Controlling unsupported plume growth
+
+The original plume can match one flank while putting an implausible peak far across a gap. The [geological screen](../../../docs/methods/contour-naturalness.md#when-to-withhold-a-recommendation) caught that failure at Vesuvius 1631. We changed the existing experimental `advective-settling` fit. The two publication choices stay fixed.
+
+The untapered planar first-contact density integrates to one. Its value at the vent is $(1+kh)\exp[-h(k-s)]/(2\pi h^2)$. Divide the fitted vent thickness by this density and convert cm to km to obtain a scale $V$ in km³. Add the following soft penalty to the original objective.
+
+$$
+\log V=\log T_0+\log(2\pi\,10^{-5})+2\log h+h(k-s)-\log(1+kh),\qquad
+P=\tfrac12(\log V/\log 100)^2+\tfrac12(h/100)^2.
+$$
+
+The log scale spans two orders of magnitude per standard deviation around 1 km³. A 100 km effective height scale discourages continental plateaus while allowing larger values. Both scales are assumptions. They use no published volume, test row or wind direction. Here $V$ is a regularizer on the parent law. Use the Earth integral for actual deposit volume. The [fit](settling.py) uses analytic gradients, Gauss–Newton curvature for log volume and exact curvature for log height’s added penalty. It retains the three starts, bounds and failure checks.
+
+Run the following command on [a4bc19dc](https://github.com/siyulai21/tephra-fallout-isopachs/tree/a4bc19dcf3d7bc6c3963df5642050fddae744615) and the revised code with separate outputs. Use the same 38 inputs and 320 verified folds, including failures, with 10,461 withheld predictions per version. Average eligible folds per eruption, then average eruptions. The middle column tests volume alone by omitting the added height penalty and its derivatives. That trial left Aso-4 at the ceiling, motivating the second penalty. These are development results.
+
+```sh
+tephra-isopachs benchmark --model advective-settling --reference eruptions --output settling.csv
+```
+
+| Measure | Original | Volume only | Both penalties |
+|---|---:|---:|---:|
+| Folds passing numerical checks | 310 | 310 | 320 |
+| Measured geographic loss ↓ | 1.998 | 1.985 | 1.971 |
+| Quadrant loss ↓ | 2.392 | 2.303 | 2.277 |
+| Distal loss ↓ | 2.391 | 2.392 | 2.425 |
+| 95% coverage, geographic / quadrant / distal | 79.3 / 74.9 / 79.0% | 79.8 / 75.9 / 78.5% | 80.2 / 75.7 / 77.5% |
+
+**Adopt both penalties for experimental settling.** All 38 complete fits now pass numerical checks. At Vesuvius the peak moves from 910 to 7 km from the vent. The southern 4 cm reach falls from 3,826 to 27 km, with 49 km east. At Aso-4 the height moves from the 2,000 km ceiling to 417 km. The 1 cm southern reach falls from 3,993 to 721 km and 8 and 16 cm lines reappear. Geographic loss there improves from 2.528 to 2.399, but distal loss rises from 3.148 to 3.403.
+
+**Keep the plume out of publication.** Across all three map scales the revised outlines remain overly round at Taupō and Tajogaite. Aira’s western 4 cm sector still reaches 61 km. Aniakchak T1 gains a displaced 16 cm loop without a qualifying station. YTT misses 24 of 54 measurements at 4 cm against nine before. Over all 223 matched levels, including the failed original fit, qualifying measurement misses rise from 1,201 to 1,245 of 8,633 repeated row–level comparisons. The benefit is specific to runaway extrapolation. Distal undercoverage and a single transport direction remain serious limitations.
+
 ## Frozen comparison for directive 268
+
+The following protocol describes the historical model before regularization.
 
 Use all 37 registered fitting editions at `a3471f13`. Rebuild the existing linked, buffered geographic, quadrant and outer-quarter splits, verify the row IDs against published partitions and fit both models afresh inside each eligible fold. Compare the current default wrapped continuation at its standard budget with the single plume. Keep thin or unsupported training sets and account for unavailable folds. No tuning on these holdouts. This is a development comparison on familiar surveys.
 
@@ -61,7 +94,7 @@ tephra-isopachs benchmark --model log-radius-gp --reference eruptions --output g
 
 `review` writes `comparison.png` and `support.json` under the eruption slug. The two rows share the full contour extent and the published close-ups. Symbols encode measured values and fitted minima, upper limits or range lower endpoints in doubling bins. The displayed range covers both models' usual levels. A contour shown for comparison can exclude the vent. The JSON counts missing levels, conflicting readings even outside the frames, the grid maximum and the nearest station. A null reach means the field never reaches the level. Radii use the equal-area chart. Inspect the peak even when the thickest plotted line looks unremarkable.
 
-In review or benchmark, select `--model regional-overlap` for the [regional residual](../../../docs/methods/regional-overlap.md) with transverse growth 0.08 or `--model regional-overlap+angular-reach` to deform its broad process in sparse directions. The original `gaussian-overlap` and default benchmark suite stay unchanged. The default baseline is the signed publication field. For `--baseline angular-reach` we verify the historical wrapped inputs and frames, then refit plain Angular Reach if its gap rule activates. In that case `grid_sha256` is null because this baseline is a fresh fit. Otherwise the baseline reuses the wrapped grid. Check `angular_reach_active` and the candidate’s numerical status.
+Use the [Python recipe](../../../docs/methods/regional-overlap.md#reproduce) for regional overlap. The default baseline is the signed publication field. For `--baseline angular-reach` we verify the historical wrapped inputs and frames, then refit plain Angular Reach if its gap rule activates. In that case `grid_sha256` is null because this baseline is a fresh fit. Otherwise the baseline reuses the wrapped grid. Check `angular_reach_active` and the candidate’s numerical status.
 
 Check `geological_screen` on both fields. Withhold a recommendation when flagged. Every fit still needs a three-scale review. Read [footprint, transition and field checks](../../../docs/methods/contour-naturalness.md) in `contours` and `thin_contours`. Each `footprint` records directions and component evidence. `from_thinner` compares neighbouring levels and `vs_baseline` compares the candidate against the reference at the same thickness.
 

@@ -11,7 +11,6 @@ from ..core.observations import Observations
 
 
 SMOOTH_NARROW = "angular-reach+smooth-narrow"
-REGIONAL_OVERLAP = "regional-overlap"
 
 
 class FittedField(Protocol):
@@ -83,16 +82,3 @@ def registry(*additional: Model) -> dict[str, Model]:
     if len(result) != len(families):
         raise ValueError("Model names must be unique")
     return result
-
-
-def comparison_models() -> dict[str, Model]:
-    """Include the two opt-in regional fits without changing the default suite."""
-    from . import overlap
-
-    regional = partial(overlap.fit, transverse=overlap.TRANSVERSE)
-    return registry(
-        Model(REGIONAL_OVERLAP, "Gaussian overlap with an anisotropic regional residual",
-              regional, overlap.check),
-        Model(REGIONAL_OVERLAP + "+angular-reach", "Angular Reach on the broad overlap process only",
-              partial(regional, angular_reach=True), overlap.check),
-    )

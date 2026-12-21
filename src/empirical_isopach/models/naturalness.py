@@ -210,7 +210,7 @@ def screen(field, data, rows):
     """Flag severe patterns for adjudication. A clear screen cannot approve a model."""
     standard = sorted((r for r in rows if r["level_cm"] >= 1.), key=lambda r: r["level_cm"])
     farthest = float(np.linalg.norm(data.xy * [1./field.axis, field.axis], axis=1).max())
-    rough, remote = set(), set()
+    indented, clustered, remote = set(), set(), set()
     for row in standard:
         f, cm = row["footprint"], row["level_cm"]
         if f["status"] != "resolved":
@@ -219,7 +219,11 @@ def screen(field, data, rows):
             scales = loop["by_scale"]
             if (min(scales[k]["inward_20"] for k in ("1pct", "2pct")) >= 3
                     and scales["2pct"]["total_inward_deg"] >= 180.):
-                rough.add(cm)
+                indented.add(cm)
+                # Separated wind lobes can have very high total curvature.
+                # Require a pair within the full span of the 5% chords.
+                if scales["2pct"]["closest_inward_20_fraction"] <= .10:
+                    clustered.add(cm)
         if (farthest > 0 and f["empty_sector_fraction"] > .5
                 and row["longest_radius_km"] > 4*farthest):
             remote.add(cm)
@@ -227,6 +231,8 @@ def screen(field, data, rows):
     def pairs(flags):
         return [[cm, 2*cm] for cm in sorted(flags) if 2*cm in flags]
 
-    evidence = dict(repeated_oscillation_cm=pairs(rough), extreme_extension_cm=pairs(remote),
+    evidence = dict(repeated_oscillation_cm=pairs(clustered), extreme_extension_cm=pairs(remote),
                     measured_reversals=_reversals(field, data, [r["level_cm"] for r in standard]))
-    return dict(disposition="withhold" if any(evidence.values()) else "inspect", **evidence)
+    review_lobes = [pair for pair in pairs(indented) if pair not in evidence["repeated_oscillation_cm"]]
+    return dict(disposition="withhold" if any(evidence.values()) else "inspect",
+                review_lobes_cm=review_lobes, **evidence)
