@@ -13,7 +13,7 @@ from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.numerics import using_numerics
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
-from src.empirical_isopach.models.wrapped_angular.geometry import DISPERSED, LOCAL_MODES
+from src.empirical_isopach.models.wrapped_angular.geometry import DISPERSED_MODES, LOCAL_MODES
 from src.empirical_isopach.models.wrapped_angular.integrate import joint_volumes, log_volume_mean_bound
 from src.empirical_isopach.models.wrapped_angular.packet import MapView
 from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
@@ -90,7 +90,7 @@ def volume(data, lat, mode):
     deposit, _, _, diag = fit(data, lat, continuation=mode)
     joint = joint_volumes(deposit, data, lat)
     low, centre, high = joint["quantiles_km3"]
-    upper = np.exp(log_volume_mean_bound(deposit.regional)) if mode == DISPERSED else np.nan
+    upper = np.exp(log_volume_mean_bound(deposit.regional)) if mode in DISPERSED_MODES else np.nan
     return dict(mean_bound=upper, low=low, median=centre, high=high, peak=np.max(joint["final_draws_km3"]),
                 draws_per_population=joint["refinement"][-1]["regional_draws_per_population"],
                 stable=joint["passed"], **numerical_checks(diag))

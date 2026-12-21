@@ -12,7 +12,7 @@ Before summaries or history, protect any unexposed reader. Give only the neutral
 
 Verify authorization, limits, local handovers, active work, branch, HEAD, remote base and open reviews. Protect unrelated changes. Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the active assignment. Delegate bounded checks where supported. One integrator reconciles discrepancies and shared files.
 
-## Handover on 20 December 2026 UTC
+## Handover on 21 December 2026 UTC
 
 The [Vesuvius 1631 release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) merged in [#265](https://github.com/siyulai21/tephra-fallout-isopachs/pull/265). Directive #259 closed. Keep older assets, the six Mazama documents and four linked originals for Aira, Shikotsu, Tōya and Cordón Caulle under their existing access terms. The documents stay private. [PR #257](https://github.com/siyulai21/tephra-fallout-isopachs/pull/257) stays suspended.
 
@@ -24,7 +24,7 @@ Three bounded source checks, 12 sensitivity refits, map review, source replay, i
 
 The founder requested a [Tambora field edition](../../eruptions/tambora/README.md). Its [release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-tambora-1815) targets the input commit `3663fe18`. Use the 68-site packet for current work and keep older benchmarks on their supplied 26 sites. The median map gives 52.16 km³ and falls below 29 of 55 minima. With the outer band withheld, nominal 95% prediction intervals cover six of twelve measured beds. Five bounded checks, 33 central fits and release verification used up to four local CPUs and GitHub Actions. Public downloads matched the reviewed files. Preserve [phase identities and sensitivities](../../data/audits/tambora-1815/sequence/README.md). Check for keyed logs and dated cores when new sources appear. Do not infer zeroes from unlabelled dots. No open reading or change in cadence.
 
-[Angular reach](../methods/angular-reach.md) turns the Vesuvius 4 cm tip to 117° but loses T56 at 16 cm. Geographic and quadrant losses rise. The distal gain depends on El Reventador. Only the paired plate and [scores](../../comparisons/angular-reach.csv) accompany the method.
+[Localized transport](../methods/angular-reach.md) improves all three measured scores with Angular Reach on 320 exposed folds. With narrow transport all three wrapped predictors cover 40/52 distal St. Helens beds instead of 18. Keep released maps and warnings. Angular Reach now retains all original southwest radii in the St. Helens gap. Ritzville remains thin and coverage drops on hidden quadrants. Test independent evidence for sampling access before treating gaps as upwind. Bounded reviews, 38 map comparisons, omissions, simulations, numerical replay and installation checks used four local CPUs and CI. Diagnostic grids and new folds stay local. No open reading or cadence change.
 
 The [log-radius GP](../methods/log-radius-gp.md) improves mean measured loss on all three designs but fails geological review. Keep it experimental. It recovers the secondary Mount St. Helens lobe yet sends all three Vesuvius tips southwest and creates a detached offshore patch at Tajogaite. Test whether a constrained radial trend can preserve supported secondary maxima without exporting them into gaps. Address isolated upper-limit bias before relying on Laplace weights. Four bounded reviews, 320 new holdouts, 66 synthetic fits, 38 paired maps, omissions and replay used up to four local CPUs. The [scores](../../comparisons/log-radius-gp.csv) and Vesuvius plate accompany the method. Other comparison grids stay local. No open reading or schedule change.
 
@@ -35,8 +35,6 @@ The [log-radius GP](../methods/log-radius-gp.md) improves mean measured loss on 
 [Gaussian overlap](../methods/gaussian-overlap.md) cut sharp inward turns to 11/231 but missed the distal Mount St. Helens thickening and worsened prediction against both GPs. Keep wrapped releases and the Mocho-Enco draw warning. Five specialist checks, 1,280 field fits, 336 simulations, 38 three-scale reviews, 11 refinements, omissions and replay used four local CPUs and CI.
 
 The [regional correction](../methods/regional-overlap.md) recovers that lobe and improves distal coverage to 82.6% but worsens median bias and Mazama bends. Keep it opt-in. Test transfer across separate transects. Five bounded reviews, 1,280 field fits plus replay, 336 simulations, all 38 maps at three scales, 15 refinements and omissions used four local CPUs and CI. Grids and folds stay local. No open reading or cadence change.
-
-[Anchored reach](../methods/anchored-reach.md) preserves T56 and the Hudson peak. Keep it experimental. With both southwest Aso cores withheld it halves already low predictions. Test independently documented survey opportunity before penalizing gaps. Four reviewers, 320 training sets, 180 synthetic fits, 223 contours, omissions and replay used four local CPUs and CI. Grids and draws stay local. No reading or cadence change.
 
 ## Session cadence
 

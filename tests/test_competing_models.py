@@ -278,24 +278,6 @@ def test_angular_reach_snapshot():
     assert distal[parent] < distal["angular-reach"]
 
 
-def test_anchored_reach_snapshot_against_both_parents():
-    ref = pd.read_csv("comparisons/angular-reach.csv")
-    candidate = pd.read_csv("comparisons/anchored-reach.csv")
-    table = pd.concat([ref, candidate])
-    parent = "wrapped-angular-covariance"
-    check_paired_snapshot(table, 38, 320, {parent, "angular-reach", "anchored-reach"})
-    assert table.checks.all()
-    result = summary(table).measured_nll.unstack()
-    np.testing.assert_allclose(
-        result.loc[["geographic", "quadrants", "distal"], "anchored-reach"],
-        [1.362013, 1.856655, 1.783023], rtol=0., atol=1.e-6)
-    assert (result[parent] < result["anchored-reach"]).all()
-    assert result.loc["quadrants", "anchored-reach"] < result.loc["quadrants", "angular-reach"]
-    # Removing sites can activate the rule even on a survey with full angular coverage.
-    palm = summary(table[table.eruption == "tajogaite-2021"]).measured_nll.unstack()
-    assert palm.loc["geographic", parent] < palm.loc["geographic", "anchored-reach"]
-
-
 def test_log_radius_snapshot_against_frozen_wrapped():
     ref = pd.read_csv("comparisons/angular-reach.csv")
     parent = "wrapped-angular-covariance"

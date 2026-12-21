@@ -32,6 +32,8 @@ The last two columns give equal weight to each geographic fold, using only the 1
 
 **A different result on the outer survey.** With the farthest quarter of stations withheld, the direct map underestimated 50 of 52 measurements. The [spatial exponential comparison](../../comparisons/distal-tails/README.md) raised predictions at all 52 and reduced error at those 50. Large misses remain. The reduced survey gives a slightly larger volume under the exponential, while the complete survey gives a smaller one.
 
+**Experimental distal correction.** With [narrow transport](../../docs/methods/angular-reach.md#mount-st-helens-18-may-1980), the wrapped model, Angular Reach and sparse flank each cover 40 of those 52 beds in nominal 95% prediction intervals, up from 18. The all-site wrapped regional median at JD11 rises from 0.46 to 1.89 cm against a 7 cm bed. In [Angular Reach](../../docs/methods/angular-reach.md#keeping-distal-changes-out-of-empty-sectors) the 1 cm contour keeps its original 9.8 km southwest radius while reaching 411 km toward Ritzville. Sharp bends and 60% coverage in withheld quadrants keep this option out of the maps and estimates below.
+
 ## Isopachs at three scales
 
 ![Median thickness isopachs of Mount St. Helens eruption at three scales](results/wrapped-angular-covariance/deposit.png)

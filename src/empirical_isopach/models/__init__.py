@@ -1,6 +1,7 @@
 """Pluggable training and prediction on the shared observation contract."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from functools import partial
 from typing import Callable, Protocol
 
 import numpy as np
@@ -29,14 +30,30 @@ class Model:
 
 def wrapped_checks(fit):
     from .wrapped_angular.report import numerical_checks
+    from .wrapped_angular.reach import ProtectedReach
 
+    if isinstance(fit, ProtectedReach):
+        return wrapped_checks(fit.original) and wrapped_checks(fit.narrow)
     return numerical_checks(fit.detail)["passed"]
+
+
+def with_transport(model: Model, transport: str) -> Model:
+    """Pair an existing wrapped predictor with a named experimental transport prior."""
+    from .wrapped_angular import flank, reach
+    from .wrapped_angular.geometry import LOCALIZED_MODES
+    from .wrapped_angular.packet import FAMILY
+
+    if transport not in LOCALIZED_MODES or model.name not in (FAMILY, reach.FAMILY, flank.FAMILY):
+        raise ValueError(f"Unsupported transport {transport} for {model.name}")
+    key = "continuation" if model.name == FAMILY else "transport"
+    return replace(model, name=f"{model.name}+{transport}",
+                   fit=partial(model.fit, **{key: transport}))
 
 
 def registry(*additional: Model) -> dict[str, Model]:
     """Return a fresh registry. Callers can supply families without changing existing fitters."""
     from . import directional, log_radius, overlap, settling
-    from .wrapped_angular import anchored, flank, reach
+    from .wrapped_angular import flank, reach
     from .wrapped_angular.fitting import condition
     from .wrapped_angular.packet import FAMILY
 
@@ -45,7 +62,6 @@ def registry(*additional: Model) -> dict[str, Model]:
         Model(settling.FAMILY, "Experimental first-passage advection, diffusion and settling", settling.fit, settling.check),
         Model(flank.FAMILY, "Experimental wrapped thinning across sparsely observed flanks", flank.fit, wrapped_checks),
         Model(reach.FAMILY, "Experimental wrapped radial deformation across angular gaps", reach.fit, wrapped_checks),
-        Model(anchored.FAMILY, "Experimental wrapped continuation beyond sampled sectors", anchored.fit, wrapped_checks),
         Model(log_radius.FAMILY, "Experimental Gaussian process on log radius and bearing", log_radius.fit, log_radius.check),
         Model(directional.FAMILY, "Directional thinning with local angular covariance and gap adjustment", directional.fit, directional.check),
         Model(overlap.FAMILY, "Experimental Gaussian process with widening spatial footprints", overlap.fit, overlap.check),

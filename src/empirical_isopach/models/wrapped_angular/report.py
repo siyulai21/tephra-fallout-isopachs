@@ -19,7 +19,7 @@ from ...visualization.deposit import render_deposit
 from ...core.archive import load_inventory, positions
 from .fitting import fit
 from .integrate import integrate, joint_volumes, log_volume_mean_bound
-from .geometry import DEFAULT_CONTINUATION, DISPERSED
+from .geometry import DEFAULT_CONTINUATION, DISPERSED_MODES
 from .packet import FAMILY, effective_mode, protocol, write
 from .validation import OUTER_ONLY, ContourView, buffer_plan, partitions
 
@@ -289,7 +289,7 @@ def _calculate(path, folder, name, archives, data, meta, continuation, validatio
     archive = archive_predictions(path, archives, data, meta, deposit, posterior)
     volume = integrate(deposit, data.xy, lat)
     volume["joint_volume"] = joint_volumes(deposit, data, lat)
-    if continuation == DISPERSED:
+    if continuation in DISPERSED_MODES:
         volume["joint_volume"]["regional_log_mean_bound_km3"] = log_volume_mean_bound(deposit.regional)
         volume["joint_volume"]["transport_warning"] = (
             "Experimental. Very broad fallout can exceed the upper interval. "

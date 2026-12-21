@@ -10,7 +10,6 @@ from scipy.spatial.distance import cdist
 
 from .flank import Flank
 from .reach import AngularReach
-from .anchored import AnchoredReach
 
 SCALES = (3.0, 12.0, 48.0, 192.0)
 NOISES = (0.3, 0.55, 0.9, 1.4)
@@ -33,8 +32,12 @@ LOCAL_DIRECTION = "local-direction"
 NORMALIZED_TRANSPORT = "normalized-transport"
 TAPERED_ADVECTION = "tapered-advection"
 DISPERSED = "dispersed-transport"
+LOCALIZED = "localized-transport"
+NARROW = "narrow-transport"
+LOCALIZED_MODES = (LOCALIZED, NARROW)
+DISPERSED_MODES = (DISPERSED, *LOCALIZED_MODES)
 INCREMENT_FACTOR = 10.0
-LOCAL_MODES = (LOCAL_DIRECTION, NORMALIZED_TRANSPORT, TAPERED_ADVECTION, DISPERSED)
+LOCAL_MODES = (LOCAL_DIRECTION, NORMALIZED_TRANSPORT, TAPERED_ADVECTION, *DISPERSED_MODES)
 # Integrate a uniform prior on the fraction of thickness contributed at the source.
 _fraction_nodes, _fraction_weights = np.polynomial.legendre.leggauss(3)
 SOURCE_FRACTIONS = (_fraction_nodes + 1.0) / 2.0
@@ -98,13 +101,14 @@ class Continuation:
     upwind_variance: tuple = ()
     support: float = 0.0
     flank: Flank | None = None
-    reach: AngularReach | AnchoredReach | None = None
+    reach: AngularReach | None = None
 
     def __post_init__(self):
-        if self.reach is not None and (self.flank is not None or self.mode not in (LOCAL_DIRECTION, CROSSWIND_POLAR)):
-            raise ValueError("Angular reach requires the unmodified wrapped parent")
-        if self.flank is not None and self.mode not in (LOCAL_DIRECTION, CROSSWIND_POLAR):
-            raise ValueError("Sparse flanks require the default wrapped geometry")
+        compatible = (LOCAL_DIRECTION, CROSSWIND_POLAR, *LOCALIZED_MODES)
+        if self.reach is not None and (self.flank is not None or self.mode not in compatible):
+            raise ValueError("Angular reach requires a wrapped parent with compatible transport")
+        if self.flank is not None and self.mode not in compatible:
+            raise ValueError("Sparse flanks require a compatible wrapped geometry")
         if self.mode not in (*CONTINUATIONS, "finite-source"):
             raise ValueError(f"Unknown wrapped continuation {self.mode}")
         if not np.isfinite(self.inner_radius_km) or self.inner_radius_km < 0:
@@ -204,7 +208,7 @@ def transported_mean(xy, axis, scale, continuation=Continuation()):
     reach, e, a = np.array(SHAPES).T
     alpha = 1 / (reach * (1 - e))
     along = (np.sin(a)[:, None] * p[:, 0] + np.cos(a)[:, None] * p[:, 1]) * rim
-    if continuation.mode == DISPERSED:
+    if continuation.mode in DISPERSED_MODES:
         # Nonnegative path loss, with a unit-mean exponential distribution
         # of attenuation rates. Use r²/(q+s) to resolve q-s near the vent.
         depth = alpha[:, None] * (r2 / (q + scale)) * (1.0 - e[:, None] * along / q)
@@ -296,6 +300,67 @@ def heat_weights(power):
     return np.sqrt(variance * v / v.sum())
 
 
+def _three_harmonics(angular):
+    """Keep the first two modes and pool all higher pointwise variance in the third."""
+    return np.column_stack((angular[:, :2], np.linalg.norm(angular[:, 2:], axis=1)))
+
+
+def _localized_basis(points, radius, rim, amplitude, power, continuation, covariance):
+    """Range-local deviations with the dispersed prior's vent-relative variance bound."""
+    inner = continuation.inner_radius_km
+    r2 = radius[:, None]**2
+    step = r2 / (r2 + BANDS**2)
+    # Continue the isotropic part smoothly inside the innermost observation.
+    boundary = inner**2
+    radial = step + (1. - step) * (np.maximum(0., boundary - r2) / (boundary + BANDS**2))**3
+    origin = (boundary / (boundary + BANDS**2))**3 / np.sqrt(3.)
+    # Overlapping windows, one per radial band. Normalize the sum of squares
+    # so moving between two centres does not create a variance trough.
+    q = np.hypot(radius, BANDS[0])
+    windows = np.exp(-(np.log(q[:, None] / BANDS) / np.log(4.))**2)
+    windows /= np.linalg.norm(windows, axis=1, keepdims=True)
+    theta = np.arctan2(*points.T)
+    taper = radius / np.hypot(q, inner) * rim
+    orders = np.arange(9)
+    spectrum = np.exp(-.5 * (orders * power / 2.)**2)
+    spectrum[1:] *= 2.
+    weights = amplitude * np.sqrt(spectrum / spectrum.sum())
+    parts = [radial / np.sqrt(3.) - origin, windows * (weights[0] * taper**2)[:, None]]
+    factors = np.column_stack([weight * taper**m for m, weight in enumerate(weights[1:], 1)])
+    if covariance == "three-harmonic":
+        factors = _three_harmonics(factors)
+    for m, factor in enumerate(factors.T, 1):
+        angular = windows * factor[:, None]
+        parts.extend((angular * np.cos(m * theta)[:, None], angular * np.sin(m * theta)[:, None]))
+    if continuation.mode == NARROW:
+        # A crosswind feature can strengthen and decay on a shorter radial
+        # scale than the regional plume. No preferred bearing is prescribed.
+        centres = BANDS[2] * 2.**np.arange(1, 5)
+        window = np.exp(-np.log2(q[:, None] / centres)**2)
+        orders = np.arange(1, 33)
+        spectrum = np.exp(-.5 * (orders / 10.)**2)
+        taper = radius / np.hypot(radius, np.hypot(BANDS[1], inner)) * rim
+        weights = 2. * np.sqrt(spectrum / spectrum.sum())
+        factors = weights * taper[:, None]**orders
+        if covariance == "three-harmonic":
+            factors = _three_harmonics(factors)
+            orders = REFERENCE_ORDERS
+        angular = window[:, None, :] * factors[:, :, None]
+        phase = theta[:, None] * orders
+        for wave in (np.cos(phase), np.sin(phase)):
+            parts.append((angular * wave[:, :, None]).reshape(len(radius), orders.size * centres.size))
+    if continuation.flank is not None:
+        amount, features = continuation.flank.terms(points, residual=True)
+        # As in the original sparse-flank fit, leave radial increments intact.
+        for i in range(2, len(parts)):
+            parts[i] *= 1. - amount[:, None]
+        parts.append(features)
+    delta = np.column_stack(parts)
+    delta /= np.sqrt(1. + np.sum(delta**2, axis=1, keepdims=True) / (2. * np.log(INCREMENT_FACTOR)))
+    delta[:, :len(BANDS)] += origin
+    return np.column_stack((np.full(len(radius), 4.), delta))
+
+
 def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=Continuation()):
     """Seven cumulative radial transitions with a periodic angular covariance.
 
@@ -306,9 +371,13 @@ def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=
     if continuation.reach is not None:
         points = continuation.reach.transform(points)
     radius = np.linalg.norm(points, axis=1)
+    rim = np.sqrt(np.maximum(0.0, 1.0 - (radius / (2.0 * 6371.007180918)) ** 2))
+    if continuation.mode in LOCALIZED_MODES:
+        if covariance not in ("wrapped", "three-harmonic"):
+            raise ValueError(f"Unknown angular covariance {covariance}")
+        return _localized_basis(points, radius, rim, amplitude, power, continuation, covariance)
     square = radius[:, None] ** 2
     step = square / (square + BANDS**2) * (amplitude / np.sqrt(3.0))
-    rim = np.sqrt(np.maximum(0.0, 1.0 - (radius / (2.0 * 6371.007180918)) ** 2))
     h = radius / np.hypot(radius, scale) * rim
     theta = np.arctan2(points[:, 0], points[:, 1])
     if covariance == "wrapped":
