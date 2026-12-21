@@ -56,6 +56,8 @@ The [primary maps](../eruptions/README.md) show 224 distinct eruption–level pa
 
 The [case table](../comparisons/principal-volumes.csv) gives 2% counts per eruption. Each case links all three scales in `support.json`. The short indentations at St. Helens register at 1% and 2% but vanish at 5%. The broad waist at Taupō on the 0.25 cm line first exceeds 45° at 5%. Read the scales separately. A single feature can register at several scales.
 
+**Check borderline flags.** Keep the same outlines and chord fractions. Shift the starting point by half of one sample interval, then separately repeat from the original start with 1,000 and 2,000 samples per loop. Across all 340 loops, every displayed count held at all three scales. Only the [Laacher See 0.25 cm line](../eruptions/laacher-see/results/angular-reach+transport-trend/support.json) changed classification. Its maximum inward turn at the 2% scale rose from 19.98° to 20.09° in each repeat. This adds one flag to the 18 thin inward bends ≥20° in the table. Inspect the curve and its nearby measurements before interpreting a small difference in counts.
+
 ### Worked comparison across 38 surveys
 
 The [development comparison](methods/angular-reach.md#geometry-and-field-support) covered 233 eruption–level pairs on the grids from [PR 285](https://github.com/siyulai21/tephra-fallout-isopachs/pull/285). Its union of levels can differ from the levels on the current publication plates. Entries below give **distinct bends / affected levels** across all closed loops at the 2% scale. The last column counts levels with more than one loop. B-Tm’s 1,024 cm line exists only in early narrow.
