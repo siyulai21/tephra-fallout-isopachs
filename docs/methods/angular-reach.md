@@ -11,7 +11,59 @@
 
 Local scatter, observation policy, physical area and signed partitions stay fixed. Fit minima at face value and restore qualifiers for scoring. Neither variant treats blank areas as zero. Packets v10 and v11 store the two wrapped resolutions. A fitted angular deformation or sparse flank remains restricted to prediction and map review. Unmodified fits keep their original packet formats. For the three-harmonic sensitivity, retain the first two angular orders and pool all higher pointwise variance at order three after tapering. This keeps each location’s marginal variance fixed.
 
+## Where narrow transport changes Angular Reach
+
+**Use the original field unless measurements resolve a narrow plume.** The previous variant could follow short fluctuations anywhere outside a large empty sector. This created a deep notch on the north side of the St. Helens 1 cm line and pulled its 2 cm tip through a group of thinner sections. The [revised predictor](../../src/empirical_isopach/models/wrapped_angular/reach.py) limits where the narrow component can influence the distribution. It changes predictions and scores before contouring. No smoothing is applied to the lines.
+
+### Training evidence and weights
+
+1. Use measured beds away from the vent. At repeated coordinates take the median log thickness for this test alone. Keep every accepted row and its usual treatment in the fits. A centre needs at least two distinct locations **on each side**, each 4°–22.5° away, within a factor 1.2 in chart radius and at most half as thick.
+2. Require a pair of such centres at least 96 km out, with a radius ratio of at least 1.5 and bearings within 15°. Their radial neighbourhoods cannot overlap. Retain every distal centre with such a partner. With none, return original Angular Reach exactly. Include an inner centre below 96 km only if its bearing is within 22.5° of a retained direction.
+3. For circular separation $d_j$ in degrees, use the [clipped cubic $S$ and empty-sector factors](#keeping-distal-changes-out-of-empty-sectors) below. Take a mean over distal centres for $F$ and over aligned inner centres for $I$ (zero if absent).
+
+$$
+F=S(r/96-1)\,\mathrm{mean}_j\,S((60-d_j)/22.5)
+$$
+
+$$
+I=\mathrm{mean}_j\left[S((30-d_j)/22.5)\, S((1-|\log_2(r/r_j)|)/0.75)\right]
+$$
+
+Start the narrow weight at $[F+(1-F)I]S((R-r)/48)$, taking $I=0$ at the vent. Multiply by the empty-sector factors. Pool the two predictive distributions with this weight, including for withheld bounds. No eruption name, external wind or preferred compass direction enters the rule. Crosswind evidence is a spatial pattern. Nearby stations may share errors and a gap may reflect access.
+
+### Results across 38 surveys
+
+These are **development results**. We used St. Helens and Calbuco to choose the thresholds, then fixed them for the comparison with [previous narrow transport](https://github.com/siyulai21/tephra-fallout-isopachs/tree/864029bc0109e3aae2ceeec2078479e1199b2324) and original Angular Reach. Only these two full surveys activate the revision, with 64 distal and three inner centres at St. Helens and 17 distal and no inner centres at Calbuco.
+
+| Diagnostic | Original Angular Reach | Previous narrow | Revised narrow |
+|---|---:|---:|---:|
+| Largest loop turns inward ≥20° | 10 | 112 | 10 |
+| Inward ≥45° | 0 | 92 | 0 |
+| Outward ≥90° | 5 | 85 | 6 |
+| Missed measured or minimum readings across levels | 1,608 | 1,216 | 1,577 |
+| Thinner measured beds inside | 701 | 574 | 701 |
+| Upper-limit or range conflicts | 170 | 123 | 170 |
+| Mean measured distal loss | 1.752 | 1.547 | 1.707 |
+| Distal coverage at nominal 95% | 83.0% | 88.9% | 83.9% |
+
+Compare 233 eruption–level pairs, the union of the three regional doubling ranges, including minor loops. B-Tm has no 1,024 cm loop in the original or revised field. Count turns only on existing loops. Inspect the complete outlines and intermediate and proximal views. Measure turns using chords spanning 2% of the perimeter on each side, with 500 equally spaced points. Count 12,595 qualifying site–level pairs, including those outside a frame. The site counts reuse beds and assess the fitted maps. Distal loss and coverage use held-out beds.
+
+- **St. Helens.** The 1 cm inward turn falls from 83.6° to 12.6°. The 2 cm outward turn falls from 134.3° to 44.7°. On the previous 240 bearings alone the revised turns are 12.55° and 45.29°. The long 1 cm tip still turns 93.8° over this span. The waist near 74° is credible. [DZ20_6 and WH12](../../data/audits/mount-st-helens-1980/reinspection/field-sites.csv) measure 0.60 and 0.50 cm at 136 and 195 km, followed by 1.65 and 1.55 cm at JD8 and SW379 farther out. The 4 cm line retains a field-supported detached patch. Its two loops together enclose only seven of 30 qualifying sites. JD11 remains low at 1.91 against 7 cm.
+- **Distal retention.** The 1 cm contour reaches 410.9 km at 69° and 9.8 km southwest. It keeps the same 29 of 39 qualifying sites beyond 100 km as previous narrow, including 21 of 30 beyond 200 km. It loses one nearer minimum, USGS-259-B4 at 35 km. All 52 withheld bed medians and 95% interval endpoints agree with previous narrow to relative tolerance $10^{-8}$. Measured geographic, quadrant and distal losses are 1.619, 3.342 and 2.326. Quadrant coverage is still only 62.6% at nominal 95%.
+- **Calbuco.** The 1 cm fork and 78° notch disappear. The same 15 of 70 qualifying beds remain outside. Predictions below 1 cm still affect the integral. Distal measured loss rises from 1.680 for original Angular Reach to 1.975 and coverage falls from 93.5% to 83.9%. A repeated contrast does not guarantee a predictable lobe.
+- **Other surveys.** The revised radii match the original at common bearings in every survey’s largest gap. The smooth northwest Hudson flank, broad southern Aso-4 shoulder, questionable southern Vesuvius reach and shoreline-truncated Tajogaite survey retain their original geometry. Also retained are Aira’s vent indentation, Campanian waist, Novarupta shoulder, Tambora and Taupō bends and the pointed Askja and Fuji tips. Smoothness alone cannot establish their accuracy.
+
+**Keep experimental.** Against previous narrow the revised distal loss worsens in 24 surveys, improves in 13 and ties at St. Helens. The largest losses of skill are at El Reventador, Pirehueico and Tambora. Against original Angular Reach, mean measured geographic loss falls from 1.362 to 1.346, quadrant loss stays 1.877 and the distal gain depends on St. Helens. Distal minimum loss changes from 2.166 to 2.132, upper-limit loss from 0.722 to 0.724 and interval loss from 2.603 to 2.620. Test additional narrow plumes and access gaps independently before generalizing.
+
+The revised St. Helens median integrates to 0.841 km³ (coarsened 0.838). Exponential, power and Weibull fits on 23 survey-majority ranks give 0.754, 9.716 and 0.705 km³. Calbuco gives 0.453 directly and 0.353, 1.108 and 1.108 km³ on 33 ranks. The power sensitivity and lack of coherent draws from the pool preclude a volume update.
+
+**Reproduction.** Use the [transport commands](#run-the-transport-tests) with only `--model angular-reach` and omit `--case` for all surveys. Omit `--transport` for the original. Repeat at the linked revision for previous narrow. Rebuild support inside each training split. Of 320 signed splits, 14 activate. Refit all 16 splits for the two affected surveys and reuse the [original scores](../../comparisons/angular-reach.csv) for the 304 identical fits after checking input and split hashes. For previous narrow compare all 38 distal folds, reusing the 17 identical narrow wrapped fits without angular deformation. The earlier scores below refer to the linked revision.
+
+For exact maps use `review` for each survey and variant. The command reports support in `support.json`. Use 193 radii and 240 bearings, increased to 720 bearings for active revisions to resolve distant tips. For the catalogue screen use up to 1,024 systematic posterior midpoints for previous narrow outside St. Helens and up to 2,048 for original fits without deformation. The largest previous narrow station discrepancy against direct evaluation is 0.034 log₁₀ cm including interpolation. This cannot bound errors between stations. Both active revisions use the full mixtures.
+
 ## Mount St. Helens, 18 May 1980
+
+This section records the previous narrow experiment. See [the current Angular Reach results](#results-across-38-surveys) above.
 
 **Distal prediction improves, with substantial undercoverage.** Train on 154 of the [206 accepted records](../../eruptions/mount-st-helens-1980/README.md) and withhold the 52 most distant measurements. Each entry compares the original model to the same model with narrow transport. Loss is mean negative log predictive density for a measured log bed, lower is better. Geographic and quadrant results give eligible folds equal weight.
 
@@ -69,7 +121,7 @@ All 320 refits passed numerical checks. Score each evidence class separately, av
 
 ## Narrow transport across surveys
 
-Changing only the transport of the wrapped parent improves measured distal loss from 1.783 to 1.538, with gains in 26/38 surveys. The mean reduction is 0.197 without St. Helens. Askja 1875 and Youngest Toba Tuff worsen by 0.525 and 0.431. Measured coverage rises from 43.2% to 49.6% at nominal 50% and from 83.5% to 89.1% at nominal 95%. Minimum loss falls from 2.185 to 1.802 across 17 eligible surveys, upper-limit loss from 0.690 to 0.545 across 16 and interval loss from 2.732 to 2.563 across 23. All 38 distal fits pass numerical checks on the same splits, with 1,188 withheld records. The full 320-fold comparison and catalogue-wide visual review above concern the broader resolution. The three-way narrow map review covers only St. Helens.
+Changing only the transport of the wrapped parent improves measured distal loss from 1.783 to 1.538, with gains in 26/38 surveys. The mean reduction is 0.197 without St. Helens. Askja 1875 and Youngest Toba Tuff worsen by 0.525 and 0.431. Measured coverage rises from 43.2% to 49.6% at nominal 50% and from 83.5% to 89.1% at nominal 95%. Minimum loss falls from 2.185 to 1.802 across 17 eligible surveys, upper-limit loss from 0.690 to 0.545 across 16 and interval loss from 2.732 to 2.563 across 23. All 38 distal fits pass numerical checks on the same splits, with 1,188 withheld records. The full 320-fold comparison and catalogue-wide visual review above concern the broader resolution. The three-family narrow comparison covers only St. Helens. The new Angular Reach comparison above covers all 38.
 
 ## Run the transport tests
 

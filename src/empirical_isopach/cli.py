@@ -93,6 +93,11 @@ def main(argv=None):
             parser.error("Unknown eruption slug")
         with using_numerics(args.numerics):
             report = review(records[args.case], models[args.model], args.reference, args.output)
+        if "crosswind_support" in report:
+            counts = report["crosswind_support"]
+            state = "Narrow transport active" if counts["active"] else "Original Angular Reach retained"
+            print(f"{state} with {counts['distal_centres']} distal and {counts['inner_centres']} inner "
+                  f"crosswind centres on {counts['bearings']} map bearings")
         for name in ("Published wrapped", models[args.model].name):
             peak = report[name]["grid_peak"]
             print(f"{name} grid peak {peak['cm']:.3g} cm at {peak['radius_km']:.3g} km from vent, "

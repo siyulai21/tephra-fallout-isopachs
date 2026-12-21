@@ -18,6 +18,8 @@ from ..visualization.contour_limits import contour_evidence, inner_contour, oute
 from ..visualization.deposit_integrals import largest_gap
 from ..visualization.deposit_field import digest, doubling_levels, read_grid, sample_field
 from ..visualization import deposit_maps as maps
+from .wrapped_angular import reach
+from .wrapped_angular.geometry import NARROW
 
 
 class Median:
@@ -41,7 +43,17 @@ def pair(record, model, reference):
         raise ValueError("The reference grid does not match the catalogue edition")
     latitude = meta["vent_lonlat"][1]
     fit = model.fit(data, latitude)
-    fields = [read_grid(path), sample_field(Median(fit), data, latitude)]
+    # Resolve narrow distal caps directly. At 400 km the usual 1.5° step
+    # leaves more than 10 km between rays and can polygonize a curved tip.
+    bearings = 720 if isinstance(fit, reach.ProtectedReach) else 240
+    fields = [read_grid(path), sample_field(Median(fit), data, latitude, n_angles=bearings)]
+    if model.name == f"{reach.FAMILY}+{NARROW}":
+        support = fit.support if isinstance(fit, reach.ProtectedReach) else None
+        receipt = dict(receipt, crosswind_support=dict(
+            active=support is not None, bearings=bearings,
+            distal_centres=len(support.far) if support else 0,
+            inner_centres=len(support.near) if support else 0,
+        ))
     return data, meta, fields, receipt
 
 
@@ -212,6 +224,8 @@ def review(record, model, reference, output):
     report = {"input_sha256": meta["input_sha256"], "grid_sha256": receipt["median_grid_sha256"],
               "candidate_backend": current_backend().name,
               "survey": survey_context(record, data, meta["vent_lonlat"], fields[0].axis)}
+    if "crosswind_support" in receipt:
+        report["crosswind_support"] = receipt["crosswind_support"]
     fig, axes = plt.subplots(2, 3, figsize=(17, 10.6))
     fig.subplots_adjust(top=.91, bottom=.19, left=.055, right=.99, wspace=.21, hspace=.34)
     fig.suptitle(f"{record['name']}   ·   Median thickness (cm)   ·   Diagnostic comparison", y=.98)
