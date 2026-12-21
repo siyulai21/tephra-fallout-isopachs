@@ -48,13 +48,13 @@ def main(argv=None):
     bench.add_argument("--case", action="append", help="Repeat a catalogue slug (default all eruptions)")
     bench.add_argument("--reference", type=Path, help="Verify split identities against a checkout's eruptions directory")
     bench.add_argument("--output", type=Path, required=True, help="New fold-score CSV")
-    view = commands.add_parser("review", help="Compare all-site contours with a published grid")
+    view = commands.add_parser("review", help="Compare all-site contours with a reference field")
     view.add_argument("case", help="Catalogue slug")
     view.add_argument("--model", choices=tuple(models), required=True)
     view.add_argument("--numerics", choices=tuple(BACKENDS), default="accelerated",
                       help="Numerical backend for the candidate (use accelerated to match benchmark)")
-    view.add_argument("--baseline", choices=(MODEL, FAMILY), default=MODEL,
-                      help="Signed catalogue grid used as reference (default %(default)s)")
+    view.add_argument("--baseline", choices=(MODEL, FAMILY, ANGULAR), default=MODEL,
+                      help="Signed catalogue grid or original Angular Reach (default %(default)s)")
     view.add_argument("--reference", type=Path, default=Path("eruptions"))
     view.add_argument("--output", type=Path, required=True, help="Parent for a new case directory")
     for command in (bench, view):
@@ -130,7 +130,11 @@ def main(argv=None):
                 state = "Broad transport trend active"
             print(f"{state} with {counts['distal_centres']} distal and {counts['inner_centres']} inner "
                   f"crosswind centres on {counts['bearings']} map bearings")
+        if report["candidate_checks_passed"] is False:
+            print("Warning: candidate failed numerical checks.")
         for name in (report["baseline"], models[args.model].name):
+            if report[name]["geological_screen"]["disposition"] == "withhold":
+                print(f"Withhold {name} pending review of geological_screen in support.json")
             peak = report[name]["grid_peak"]
             print(f"{name} grid peak {peak['cm']:.3g} cm at {peak['radius_km']:.3g} km from vent, "
                   f"{peak['nearest_km']:.3g} km from nearest fitted row")

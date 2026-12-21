@@ -12,15 +12,17 @@ from shapely.ops import linemerge
 
 from ..core.audit import audited_data
 from ..core.archive import load_inventory, positions
+from ..core.earth import EarthDomain
 from ..core.numerics import current_backend
 from ..visualization import shorelines
 from ..visualization.contour_limits import contour_evidence, inner_contour, outer_contour
 from ..visualization.deposit_integrals import largest_gap
 from ..visualization.deposit_field import digest, doubling_levels, read_grid, sample_field
 from ..visualization import deposit_maps as maps
-from . import SMOOTH_NARROW
+from . import SMOOTH_NARROW, naturalness, wrapped_checks
 from .wrapped_angular import reach
 from .wrapped_angular.geometry import NARROW
+from .wrapped_angular.packet import FAMILY
 from .wrapped_angular.trend import TransportTrend
 
 
@@ -42,7 +44,6 @@ class Median:
 def _baseline(record, reference, meta, baseline):
     """Require the requested edition, including its grid identity, before fitting."""
     from ..publication import MODEL, PROTOCOL
-    from .wrapped_angular.packet import FAMILY
 
     if baseline is None:
         baseline = MODEL
@@ -73,9 +74,23 @@ def _baseline(record, reference, meta, baseline):
 
 def pair(record, model, reference, *, baseline=None):
     data, meta = audited_data(record["path"])
-    reference_grid, receipt = _baseline(record, reference, meta, baseline)
+    angular = baseline == reach.FAMILY
+    reference_grid, receipt = _baseline(record, reference, meta, FAMILY if angular else baseline)
     latitude = meta["vent_lonlat"][1]
+    if angular:
+        # Use the verified wrapped edition's frames. Only reuse its grid when
+        # the plain Angular Reach predictor has no active deformation.
+        active = reach.AngularReach.from_training(data.xy, EarthDomain.wgs84(latitude)) is not None
+        receipt.update(baseline_model=baseline, angular_reach_active=active,
+                       baseline="Angular Reach" if active else "Angular Reach (wrapped fallback)")
+        if active:
+            original = reach.fit(data, latitude)
+            if not wrapped_checks(original):
+                raise ValueError("Angular Reach reference failed its numerical checks")
+            reference_grid = sample_field(Median(original), data, latitude)
+            receipt["median_grid_sha256"] = None  # no signed plain Angular Reach grid
     fit = model.fit(data, latitude)
+    receipt["candidate_checks_passed"] = bool(model.check(fit)) if model.check else None
     # Resolve narrow distal caps directly. At 400 km the usual 1.5° step
     # leaves more than 10 km between rays and can polygonize a curved tip.
     bearings = max(len(reference_grid.angles), 720 if isinstance(fit, reach.ProtectedReach) else 240)
@@ -106,7 +121,20 @@ def _bend_count(turns, threshold):
     return 1 if mask.all() else int(np.count_nonzero(mask & ~np.roll(mask, 1)))
 
 
-def _loop_metrics(generator, level, sites, row_ids):
+def _inward_spacing(turns):
+    """Shortest arc between midpoints of distinct inward runs, in turns of the loop."""
+    mask = turns <= _FLAGS["inward_20"]
+    starts = np.flatnonzero(mask & ~np.roll(mask, 1))
+    if len(starts) < 2:
+        return None
+    ends = np.flatnonzero(mask & ~np.roll(mask, -1))
+    if ends[0] < starts[0]:  # Last run crosses the origin.
+        ends = np.roll(ends, -1)
+    midpoints = starts + .5*((ends - starts) % len(mask))
+    return float(np.diff(midpoints, append=midpoints[0] + len(mask)).min() / len(mask))
+
+
+def _polygons(generator, level):
     """Measure every closed boundary, largest by area first. Keep gaps explicit."""
     pieces = []
     for path in generator.lines(np.log10(level)):
@@ -121,8 +149,7 @@ def _loop_metrics(generator, level, sites, row_ids):
     loops = get_parts(linemerge(pieces))
     if not len(loops) or not all(line.is_ring for line in loops):
         return None
-    polygons = sorted((Polygon(line.coords) for line in loops), key=lambda p: -p.area)
-    return [_measure_loop(poly, sites, row_ids) for poly in polygons]
+    return sorted((Polygon(line.coords) for line in loops), key=lambda p: -p.area)
 
 
 def _measure_loop(poly, sites, row_ids):
@@ -151,6 +178,9 @@ def _measure_loop(poly, sites, row_ids):
         turns = np.angle(after * before.conj(), deg=True)
         i, j = turns.argmin(), turns.argmax()
         by_scale[label] = dict(
+            # Overlapping chords count a concentrated turn about step times.
+            closest_inward_20_fraction=_inward_spacing(turns),
+            total_inward_deg=float(np.maximum(-turns, 0.).sum() / step),
             arc_fraction=step/500, arc_km=float(step*arc[-1]/500),
             max_inward_deg=max(0., -float(turns[i])), max_outward_deg=float(turns[j]),
             inward_at=location(i) if turns[i] < 0 else None, outward_at=location(j),
@@ -192,13 +222,17 @@ def support(field, data, views, levels):
     lines = contourpy.contour_generator(x=np.r_[field.angles, 2*np.pi], y=field.radii,
                                         z=np.column_stack((field.log10_cm, field.log10_cm[:, 0])))
     for row in rows:
-        loops = _loop_metrics(lines, row["level_cm"], sites, data.row_ids)
+        polygons = _polygons(lines, row["level_cm"])
+        row["footprint"] = naturalness.footprint(polygons, field, data, row["level_cm"])
+        loops = ([_measure_loop(poly, sites, data.row_ids) for poly in polygons]
+                 if polygons is not None else None)
         row["loop_metrics"] = loops
         # Keep the existing 2% and 5% list in its original order for consumers.
         row["largest_loop_turns"] = ([loops[0]["by_scale"][s] for s in ("2pct", "5pct")]
                                      if loops else None)
+    naturalness.transitions(rows, field)
     return dict(grid_peak=peak, largest_gap=largest_gap(field, sites), contours=rows,
-                geometry=geometry_summary(rows))
+                geometry=geometry_summary(rows), geological_screen=naturalness.screen(field, data, rows))
 
 
 def flank_contrasts(data, axis, *, half_angle=45., radius_ratio=1.5, sparse_fraction=.1):
@@ -308,7 +342,10 @@ def review(record, model, reference, output, *, baseline=None):
     report = {"input_sha256": meta["input_sha256"], "grid_sha256": receipt["median_grid_sha256"],
               "baseline": names[0], "baseline_model": receipt["baseline_model"],
               "candidate_backend": current_backend().name,
+              "candidate_checks_passed": receipt["candidate_checks_passed"],
               "survey": survey_context(record, data, meta["vent_lonlat"], fields[0].axis)}
+    if "angular_reach_active" in receipt:
+        report["angular_reach_active"] = receipt["angular_reach_active"]
     if "crosswind_support" in receipt:
         report["crosswind_support"] = receipt["crosswind_support"]
     fig, axes = plt.subplots(2, 3, figsize=(17, 10.6))
@@ -337,6 +374,9 @@ def review(record, model, reference, output, *, baseline=None):
                                 grid_shape=list(field.log10_cm.shape),
                                 thin_contours=thin["contours"], thin_geometry=thin["geometry"],
                                 **support(field, data, views, common))
+        for key in ("contours", "thin_contours"):
+            for base, trial in zip(report[names[0]][key], report[names[1]][key], strict=True):
+                trial["vs_baseline"] = naturalness.contrast(base["footprint"], trial["footprint"])
         fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(.05, .132), frameon=False,
                    ncol=len(handles), fontsize=9)
         shown, band_colours = maps.contour_colours(levels, palette, low, high)
@@ -349,6 +389,8 @@ def review(record, model, reference, output, *, baseline=None):
             span = f"{border['level_cm']:g}–{top:g} cm" if top else "no connected range"
             warning = "" if border["target_met"] else " (below 90% enclosure)"
             captions.append(f"{name}   {span}{warning}")
+        if report["candidate_checks_passed"] is False:
+            captions.append("Candidate failed numerical checks")
         fig.text(.055, .071, "    ·    ".join(captions) + "    ·    Both rows show the combined range.", fontsize=9)
         fig.text(.055, .015, "\n".join(sorted(credits)), fontsize=6)
         fig.savefig(target / "comparison.png", dpi=130)

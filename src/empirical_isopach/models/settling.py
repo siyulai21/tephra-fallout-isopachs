@@ -20,6 +20,8 @@ CENTRE = np.log([100., 15., .02, 1., 1., .8])
 WIDTH = np.array([3., 2., 2., .3, .3, .7])
 WEIGHT = np.array([.95, .05])
 SCATTER = np.array([1., 3.])
+LOG_VOLUME_SD = np.log(100.)  # log km³, centred at zero
+HEIGHT_SCALE_KM = 100.
 
 
 def _chart(xy, domain):
@@ -52,6 +54,18 @@ def _kernel(chart, theta):
     return mu, jac
 
 
+def _log_volume(theta):
+    """Log km³ and its gradient for the untapered first-passage law."""
+    h, s = np.exp(theta[1:3])
+    b = theta[3:5]
+    k = np.hypot(np.linalg.norm(b), s)
+    excess = h * (b @ b) / (k + s)  # h*(k-s), also stable near calm
+    q = k*h / (1 + k*h)
+    log_v = theta[0] + np.log(2*np.pi*1.e-5) + 2*theta[1] + excess - np.log1p(k*h)
+    gradient = np.r_[1., 2 + excess - q, h*s*(q*s/k - 1), h*q*b/k, 0.]
+    return log_v, gradient
+
+
 def _objective(theta, chart, data):
     mu, jac = _kernel(chart, theta)
     bed_var = (SCATTER[:, None] * np.exp(theta[5]))**2
@@ -75,6 +89,15 @@ def _objective(theta, chart, data):
     # Gaussian heat equation: for a density or event p, 2 d p/d var = d²p/d mu².
     scale_grad = np.sum(responsibility * bed_var * (curvature - grad**2))
     gradient = np.r_[(responsibility * grad).sum(axis=0) @ jac, scale_grad] + penalty / WIDTH
+    # A single sampled flank can imply an enormous deposit in the
+    # opposite direction even under moderate vent and wind penalties.
+    log_v, dv = _log_volume(theta)
+    value += .5*(log_v / LOG_VOLUME_SD)**2
+    gradient += dv * log_v / LOG_VOLUME_SD**2
+    # Discourage continental-scale plateaus even if the total mass is modest.
+    height2 = (np.exp(theta[1]) / HEIGHT_SCALE_KM)**2
+    value += .5*height2
+    gradient[1] += height2
     return value, gradient, jac, (responsibility * curvature).sum(axis=0)
 
 
@@ -139,4 +162,9 @@ def fit(data, latitude):
     # Conditional Gauss-Newton curvature, with component labels fractionally
     # assigned. This is not a posterior over separate wind regimes.
     info = jac.T @ (weight[:, None] * jac) + np.diag(WIDTH[:5]**-2)
+    # Gauss-Newton term for the volume penalty and exact curvature
+    # of the height penalty in log-height coordinates.
+    dv = _log_volume(theta)[1][:5] / LOG_VOLUME_SD
+    info += np.outer(dv, dv)
+    info[1, 1] += 2 * (np.exp(theta[1]) / HEIGHT_SCALE_KM)**2
     return Plume(domain, theta, np.linalg.inv(info), len(fits), at_bound)

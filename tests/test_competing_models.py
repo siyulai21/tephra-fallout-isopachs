@@ -48,6 +48,39 @@ def test_first_passage_matches_direct_time_integration():
     params = np.r_[0., np.log(h), np.log(w/(2*diffusion)), u/(2*diffusion), 0.]
     mu, _ = settling._kernel((np.linalg.norm(xy, axis=1), xy), params)
     np.testing.assert_allclose(mu, np.log(integrated/integrated[0]), atol=1.e-9, rtol=0.)
+    # Integrating over the plane gives unit mass. At 1 cm vent
+    # thickness the volume in km³ is 10^-5 divided by vent density.
+    np.testing.assert_allclose(np.exp(settling._log_volume(params)[0]), 1.e-5 / integrated[0])
+
+
+@pytest.mark.parametrize("wind", [(0., 0.), (.01, -.12), (1.e-9, 0.)])
+def test_settling_volume_gradient_and_rotation(wind):
+    theta = np.r_[np.log([30., 250., .05]), wind, 0.]
+    v, gradient = settling._log_volume(theta)
+    assert settling._log_volume(np.r_[theta[:3], -wind[1], wind[0], 0.])[0] == pytest.approx(v)
+    epsilon = 1.e-6
+    numeric = [(settling._log_volume(theta+d)[0] - settling._log_volume(theta-d)[0]) / (2*epsilon)
+               for d in epsilon*np.eye(6)]
+    np.testing.assert_allclose(gradient, numeric, atol=1.e-7)
+
+
+@pytest.mark.parametrize("slug", ["aso-4", "vesuvius-1631"])
+def test_settling_no_longer_hits_height_cap_or_invents_distant_peak(slug):
+    from src.empirical_isopach.core.audit import audited_data
+    case = next(item for item in datasets() if item["slug"] == slug)
+    data, meta = audited_data(case["path"])
+    lat = meta["vent_lonlat"][1]
+    fit = settling.fit(data, lat)
+    assert settling.check(fit)
+    grid = sample_field(Median(fit), data, lat)
+    report = support(grid, data, {}, [1., 2., 4., 8., 16.])
+    assert not report["geological_screen"]["extreme_extension_cm"]
+    if slug == "vesuvius-1631":
+        assert report["grid_peak"]["radius_km"] < 20.
+        sectors = report["contours"][2]["footprint"]["sectors"]
+        assert sectors["E"]["reach_km"] > sectors["S"]["reach_km"]
+    else:
+        assert report["grid_peak"]["cm"] >= 16.
 
 
 def test_mixed_objective_gradient_and_minimum_policy():

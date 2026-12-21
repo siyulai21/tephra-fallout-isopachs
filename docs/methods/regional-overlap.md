@@ -30,6 +30,8 @@ We chose these working scales on seven full fits before rescoring the holdouts. 
 
 ## Geological judgment
 
+[Compare regional overlap with wrapped and Angular Reach](contour-naturalness.md) at matching thicknesses. Of 22 levels redistributing at least a quarter of the footprint across sectors relative to both references, 19 have no deep inward bend at the 2% scale. Use the Python recipe below with `baseline="angular-reach"` in `review.review` to inspect the regional fit.
+
 ![At Mazama the original smooth flank becomes deeply indented. At Novarupta a detached loop encloses a group of thick observations.](regional-shapes.png)
 
 - **[Mazama](../../eruptions/mazama/README.md)** gains an 8 cm indentation of 115° against 24° originally. The closest station, B2020-095, is 48 km away and reports 15.24 cm. B2020-103 gives only a 1 cm minimum, which cannot establish a thin trough. A separate 32 cm patch misses B2020-076 (63–90 cm, mapped at 25.9 cm). The bend persists at 115° on refinement.
@@ -68,6 +70,26 @@ On [84 known synthetic surveys](../../benchmarks/wrapped_angular/calibration_des
 These median fields have no coherent volume intervals. Direct Earth integrals differ by over 20% from original in 5/38 cases and from wrapped in 16/38. Mount St. Helens rises from 0.724 to 0.974 km³ even though columns below 1 cm contribute less (0.552 → 0.486). Segmented exponential rises from 0.655 to 0.886 km³. At Tambora the new direct estimate of 69.44 km³ includes 32.33 km³ in sub-centimetre columns, against 13.07 of 52.16 km³ wrapped. The new segmented estimate is 42.74 km³ and the north–south 16 cm lobe remains questionable.
 
 Across 37 eligible surveys, median ratios to regional direct volume are 0.726 for segmented exponential, 0.825 for Weibull and 7.44 for power law. Power-law tails diverge on an infinite plane in 32. Hunga has no eligible ranks. Retain the extrapolation warnings. Test whether evidence from distinct transects can constrain the spatial scale of a secondary lobe before letting local peaks influence an unsampled sector.
+
+## Angular Reach on the broad process
+
+Can a sparse-direction prior reduce unsupported spread without erasing a regional high? We fixed one variant before running the comparison. Apply [Angular Reach](angular-reach.md) to the broad mean and covariance at both training and prediction locations. Relearn the deformation from training bearings alone for every fold. A gap wider than 120° with zero or one interior bearing can activate it. Keep the tilt and the uncompressed regional windows in the model, with transverse growth 0.08. This preserves physical distances for local fluctuations. Reconditioning the sum can still expand a flank.
+
+The deformation activated on 21/38 complete surveys. The other 17 grids, including Tajogaite, matched exactly. At Hudson, 4 cm northwest reach fell from 34.0 to 19.3 km and southeast reach from 180.2 to 179.4 km. Both fits missed one of 106 qualifying measurements. At Vesuvius 1631 the 4 cm southern reach fell from 21.2 to 17.5 km. But the Aso-4 southern 1 cm reach remained 3,095 km and Reventador’s eastern 1 cm reach grew from 1.62 to 3.44 km. The [matched review](contour-naturalness.md#findings-across-38-eruptions) found 22 → 24 large directional shifts, unchanged deep bend counts (22 levels each) and persistent clustered oscillations at Mazama. YTT requires separate inspection of its lobes.
+
+Repeat on the 38 surveys with the same 320 signed splits and 10,461 withheld predictions per method. All 640 fits passed numerical checks. Average within eruption, then across eruptions. These familiar surveys serve development.
+
+| Holdout | Measured negative log score, lower is better | Coverage of 95% interval |
+|---|---:|---:|
+| Geographic | 1.3860 → 1.3842 | 91.59% → 91.35% |
+| Quadrants | 1.7236 → 1.7638 | 92.09% → 91.06% |
+| Distal | 1.7827 → 1.7871 | 82.56% → 82.56% |
+
+**Decline general adoption.** The Hudson improvement does not carry over to sparse Aso-4. Quadrant prediction worsens and the geological objections persist. The trial was removed. To reproduce just this exploratory comparison use [the experimental revision in PR 287](https://github.com/siyulai21/tephra-fallout-isopachs/commit/e4f811f6cf730528b27698eb12e4bfe8eaaa574a) and a fresh destination.
+
+```sh
+tephra-isopachs benchmark --model regional-overlap --model regional-overlap+angular-reach --reference eruptions --output regional-angular.csv
+```
 
 ## Reproduce
 
