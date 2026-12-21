@@ -18,7 +18,7 @@ $$
 
 This preserves the ordering of sites, including separate lobes. It gives the [intended integral under a condition on tied ranks](CHECKS.md). Other spatial arrangements could give the same volume. This tests one spatial interpretation of the repository’s [multi-segment exponential](../../docs/methods/wrapped-volume.md).
 
-We used the [35 named targets](../principal-volumes.csv) and existing distance splits at `24e9d953`. Some targets cover a single unit. All fitting, contour selection and area calculations used only training data. We scored **map medians** against field records. The [released predictive scores](../field-validation.csv) include local observation variation and serve a different purpose.
+We used the [35 named targets](../wrapped-volumes.csv) and existing distance splits at `24e9d953`. Some targets cover a single unit. All fitting, contour selection and area calculations used only training data. We scored **map medians** against field records. The [released predictive scores](../field-validation.csv) include local observation variation and serve a different purpose.
 
 ## Results across surveys
 

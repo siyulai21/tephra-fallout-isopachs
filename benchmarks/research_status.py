@@ -1,4 +1,4 @@
-"""Find incomplete publications and field or numerical concerns after a restart."""
+"""Check the archived wrapped publications for field and numerical concerns."""
 
 import argparse
 import csv
@@ -192,7 +192,7 @@ def read_table(path):
 
 def check_summary(record, folder, catalogue, report, deposit):
     slug = record["slug"]
-    local = read_table(member(folder, "principal-volumes.csv"))
+    local = read_table(member(folder, "wrapped-volumes.csv"))
     if set(local) != {slug}:
         raise ValueError("Case volume summary belongs to a different eruption")
     row = local[slug]
@@ -260,7 +260,7 @@ def inspect(record, root, extent, verify, catalogue=None):
     if not member(home, "README.md").is_file():
         raise ValueError("Missing case README.md")
     if catalogue is None:
-        catalogue = read_table(member(root, "comparisons/principal-volumes.csv"))[slug]
+        catalogue = read_table(member(root, "comparisons/wrapped-volumes.csv"))[slug]
     check_summary(record, folder.parent, catalogue, report, deposit)
     for path, hashes in ((atlas, obs["files_sha256"]), (folder, receipt["artifacts_sha256"]),
                          (laws, volume["artifacts_sha256"])):
@@ -287,7 +287,7 @@ def status(records, root=ROOT, *, verify=False):
         errors["registry"] = str(exc)
     slugs = {r["slug"] for r in records}
     tables = {}
-    for label, filename in (("extent", "survey-extent.csv"), ("volumes", "principal-volumes.csv")):
+    for label, filename in (("extent", "survey-extent.csv"), ("volumes", "wrapped-volumes.csv")):
         try:
             found = read_table(member(root, f"comparisons/{filename}"))
             if set(found) != slugs:
@@ -321,7 +321,7 @@ def main():
         print(json.dumps(result, indent=2, allow_nan=False))
     else:
         cases = result["cases"]
-        print(f"{len(cases)} consistent packets, {sum(r['sites'] for r in cases):,} sites. "
+        print(f"Wrapped archive · {len(cases)} consistent packets, {sum(r['sites'] for r in cases):,} sites. "
               f"Checked {result['verification']}.")
         for key, problem in result["errors"].items():
             print(f"REPAIR {key}: {problem}")

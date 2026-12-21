@@ -2,6 +2,53 @@
 
 **Eruption age** 12.8 cal ka BP · **Mapped fallout** Combined primary airfall of Satsuma Tephra (P14). [Dating reference](https://doi.org/10.3389/feart.2022.988373)
 
+## Primary reconstruction
+
+**[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 57 observations · **7.93 km³** of bulk fallout on the median map.
+
+[Reported CSV](../../data/inputs/sakurajima-satsuma-p14-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-p14-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-Satsuma/provenance.json)
+
+The southern 8 cm lobe extends toward an incomplete section about 120 km from the vent with at least 10 cm of P14. A western core records only 0.8 cm. The thin offshore margin is weakly constrained.
+
+![Sakurajima Satsuma eruption at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+
+The 8 cm outer contour encloses 52 of 57 accepted records. The largest gap between station bearings spans 41.4° clockwise from 326.6°. It accounts for **0.601 km³ (7.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+### Geometry and prediction
+
+The median grid peaks at 68.9 cm at the vent. The nearest accepted site is 9.09 km from this peak. Check the [station predictions](results/angular-reach+transport-trend/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+transport-trend/support.json) · [Each contour and its field support](results/angular-reach+transport-trend/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 50 | 0.953 | 100.0% | 5 | 0.538 |
+| Quadrants | 50 | 1.198 | 98.5% | 5 | 0.718 |
+| Outer distance band | 11 | 1.250 | 100.0% | 3 | 0.766 |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Map checks](results/angular-reach+transport-trend/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 7.93 | 5.474 | 685.4 | 4.844 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 4.74 and 14.7 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Reconstruction files](results/angular-reach+transport-trend/README.md)
+
+## Wrapped angular covariance archive
+
+The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
+
 The P14 survey combines outcrop, excavation and core records. Five incomplete sections enter at their reported minima, including three beyond 25 km.
 
 ## Principal thickness dataset
@@ -18,7 +65,7 @@ The P14 survey combines outcrop, excavation and core records. Five incomplete se
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **7.21** | 5.06–11.1 | 5.29–44.1 | 0.962 | 100.0% |
 
-The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Isopachs at three scales
 

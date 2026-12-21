@@ -1,5 +1,9 @@
 # Release history
 
+## Angular Reach publication edition
+
+[Angular Reach + transport trend](docs/methods/angular-reach.md) now supplies the default fit, [catalogue](eruptions/README.md), volume tables, map review reference and web and PDF atlases. Angular Reach + smooth narrow is the second choice. Both can be fitted by name. Compare [sharp bends, concavity, compactness, disconnected outlines](docs/ADDING_METHOD.md#quantifying-contour-shape) and withheld predictions. The 38 cases retain the same 4,698 observations. The two preferred methods have no joint volume interval. Earlier wrapped maps, posteriors and warnings remain accessible.
+
 ## Twelve additional explosive airfall surveys
 
 The [catalogue](eruptions/README.md) adds 1,196 fitted locations from 2,196 reviewed records. The new cases cover Askja, El Chichón, Fuji, Hudson, Kikai–Akahoya, Mount St. Helens, Taupō, the Pollena eruption of Vesuvius and the Neltume, Pirehueico, Huilo and Enco eruptions of Mocho-Choshuenco.

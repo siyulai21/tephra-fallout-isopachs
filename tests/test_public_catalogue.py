@@ -87,23 +87,36 @@ def test_downloads_and_every_published_level():
             assert row["upper_cm"] == original.get("Upper_cm", "")
             assert row["lat"] == original["Lat"] and row["lon"] == original["Lon"]
         vent, stations, *lines = [f for f in atlas["features"] if f["properties"]["slug"] == slug]
-        case_notes = (export.ROOT / "eruptions" / slug / "README.md").read_text(encoding="utf-8")
-        if "The map fails geological review." in case_notes:
-            assert "fails geological review" in vent["properties"]["assessment"]
         assert len(stations["geometry"]["coordinates"]) == len(accepted) == vent["properties"]["sites"]
-        base = export.ROOT / "eruptions" / slug / "results/wrapped-angular-covariance"
+        base = export.ROOT / "eruptions" / slug / "results" / export.MODEL
         receipt = json.loads((base / "deposit.json").read_bytes())
         properties = vent["properties"]
+        assert properties["model"] == receipt["model"] == "angular-reach+transport-trend"
+        assert properties["input_sha256"] == receipt["input_sha256"]
+        assert properties["median_grid_sha256"] == receipt["median_grid_sha256"]
+        assert properties["review"].strip()
+        support = json.loads((base / "support.json").read_bytes())
+        for key in ("geometry", "thin_geometry"):
+            stats = support[key]
+            turns = stats["by_scale"]["2pct"]
+            assert properties["bends"][key] == dict(
+                levels=stats["levels"], resolved=stats["resolved_levels"], loops=stats["loops"],
+                inward=turns["inward_45"]["bends"], outward=turns["outward_90"]["bends"],
+            )
+        if not receipt["outer_contour"]["target_met"] or not receipt["integration_passed"]:
+            assert properties["caution"]
+        assert "draw_lower95_km3" not in properties and "draw_upper95_km3" not in properties
         assert properties["median_map_km3"] == receipt["median_map_volume_km3"]
         with (base / "volume-methods/volume-methods.csv").open(encoding="utf-8", newline="") as stream:
-            exponential = next(row for row in csv.DictReader(stream)
-                               if row["principal"] == "True" and row["method"] == "multi-segment exponential")
-        assert properties["contour_screen"] == exponential["screen"]
-        estimate = properties["multi_segment_exponential_km3"]
-        if exponential["volume_km3"]:
-            assert estimate == pytest.approx(float(exponential["volume_km3"]), rel=1e-12)
-        else:
-            assert estimate is None
+            laws = {r["method"]: r for r in csv.DictReader(stream) if r["principal"] == "True"}
+        for method in ("multi-segment exponential", "power law", "Weibull"):
+            law = laws[method]
+            assert properties["contour_screen"] == law["screen"]
+            estimate = properties[method.lower().replace("-", "_").replace(" ", "_") + "_km3"]
+            if law["volume_km3"]:
+                assert estimate == pytest.approx(float(law["volume_km3"]), rel=1e-12)
+            else:
+                assert estimate is None
         levels = receipt["map_views"]["full"]["visible_levels_cm"]
         assert [line["properties"]["cm"] for line in lines] == levels
         bands = properties["observation_bands"]
@@ -129,6 +142,37 @@ def test_downloads_and_every_published_level():
                     polygon = Polygon(points)
                     assert polygon.is_valid
                     assert polygon.area == pytest.approx(field.area(cm), rel=.01)
+
+
+def test_atlas_scores_are_measured_beds_from_the_same_model_and_input():
+    atlas = json.loads(export.SUMMARY.read_bytes())
+    for feature in atlas["features"]:
+        if feature["geometry"]["type"] != "Point":
+            continue
+        p = feature["properties"]
+        packet = export.ROOT / "eruptions" / p["slug"] / "results" / export.MODEL
+        with (packet / "folds.csv").open(encoding="utf-8") as stream:
+            folds = list(csv.DictReader(stream))
+        assert folds and all(r["eruption"] == p["slug"] and r["model"] == p["model"]
+                             and r["input_sha256"] == p["input_sha256"] for r in folds)
+        for design in ("geographic", "distal"):
+            rows = [r for r in folds if r["design"] == design and int(r["measured"])]
+            for key, metric in (("negative_log_score", "measured_nll"), ("coverage95", "coverage95")):
+                actual = p[f"{design}_measured_{key}"]
+                if rows:
+                    assert actual == pytest.approx(np.mean([float(r[metric]) for r in rows]), rel=1e-8)
+                else:
+                    assert actual is None
+
+
+def test_web_atlas_rejects_an_archived_model_even_with_current_inputs():
+    record = datasets()[0]
+    _, meta = export.audited_data(record["path"])
+    with (export.ROOT / "comparisons/principal-volumes.csv").open(encoding="utf-8") as stream:
+        row = next(r for r in csv.DictReader(stream) if r["eruption"] == record["slug"])
+    row["model"] = "wrapped-angular-covariance"
+    with pytest.raises(ValueError, match="Stale catalogue"):
+        list(export.map_features(record, meta, [None] * int(row["observations"]), row))
 
 
 def test_dateline_crossing_has_no_world_spanning_chord():

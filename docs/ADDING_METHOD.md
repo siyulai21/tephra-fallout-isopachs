@@ -4,20 +4,70 @@ Document the proposed geometry or observation change, affected inputs and why th
 
 ## Visual and geological review of isopachs
 
-Give geological plausibility and quantitative prediction **equal weight** in choosing a reconstruction. Record each judgment separately. Require both to be satisfactory for adoption. A material failure or unresolved conflict on either side keeps a fit experimental, even if it wins on the other. Publish negative comparisons with the warning beside the map and volume.
+Give geological plausibility and quantitative prediction **equal weight** in choosing a reconstruction. Record each judgment separately. Require both to be satisfactory before recommending a replacement. The publication model is [Angular Reach + transport trend](methods/angular-reach.md#distal-transport-trend). Compare it first with [Angular Reach + smooth narrow](methods/angular-reach.md#second-choice-smooth-narrow), the designated second choice. A material failure or unresolved conflict in either assessment makes that case provisional. Publish negative comparisons with the warning beside the map and volume.
 
 Apply these checks to existing and new methods for every eruption. Judge each isopach on its own and as part of the complete set.
 
 1. **Trace every level at every scale.** Put the incumbent and candidate on the same frames with the same stations, units and levels. Start with the printed plate. Use the grid to follow crowded, cropped, unlabeled and detached lines. Record what leaves each frame and check beyond the outer line. A change in automatic display limits can hide a lost lobe. Read the proximal contours again within the full-deposit picture.
 2. **Read the deposit geologically.** At the proximal scale check vent geometry, the first few kilometres, thickness maxima, nesting and holes. In the intermediate view trace changes in direction, bends, necks and bridges between station groups. At full extent check lobes, distal closure, thin beds and reach into unsampled or independently identified upwind sectors. Look for artefacts from terrain, coastlines, sampling and interpolation. Multiple phases can produce genuine turns or separate maxima.
    - Inspect curvature, spacing, eccentricity, orientation and topology. Follow transitions between lobes and check for oscillations, sharp indentations, narrow protrusions and unsupported isolated patches.
-   - Use [turns on the largest loop](methods/censored-gp.md#why-both-models-fail-visual-review) in `review` output to locate bends. Check nearby observations, refine the grid and compare smaller loops by eye. A turn angle alone cannot establish geological support.
+   - Use [turns on every closed loop](#quantifying-contour-shape) in `review` output to locate bends. Check nearby observations, refine the grid and compare smaller loops by eye. A turn angle alone cannot establish geological support.
    - Look for artificial concentric bullseyes at the vent, displaced maxima or secondary peaks without supporting observations, and abrupt transitions from proximal to distal contours.
    - Challenge excessively diffuse fans, upwind spread and extension into unsampled directions. Check whether rigid or rounded outlines miss measured thickness structure or changes in dispersal direction.
 3. **Challenge the interpretation.** Compare both flanks and opposing bearings at like distances. Overlay actual values, qualifiers and documented non-detections. Separate a survey gap from a searched absence. Check any wind inference against independent, phase-matched evidence. Query the field at conflicting sites and withhold influential stations or sectors. Avoid hand clipping, imposed axes and invented zeroes.
 4. **Report the two judgments together.** Identify the level, scale, observations, strongest contrary evidence and remaining test. Pair this with held-out geographic and directional scores, coverage, one-sided minima, known-deposit recovery and changes in direct and thickness–√area volumes. A median line can miss individual noisy beds. Look for coherent spatial errors and consequential unsupported volume. Treat cases used to design the change as development evidence.
 
 [Catalogue review](../eruptions/README.md) · [Vesuvius example](../eruptions/vesuvius-1631/README.md#direction-and-field-support) · [Publication policy](maintenance/README.md)
+
+## Quantifying contour shape
+
+Match thicknesses and grid resolution where possible. Report the radial and angular node counts for each fit. Check differences again at a common resolution when comparing a refined tip to a coarser grid. Record the union of the doubling levels from both maps, even where one model never reaches a level. Check 0.1, 0.25 and 0.5 cm separately to expose thin tails beyond the display range. Calculate on complete outlines before cropping the three map views. The [review command](../src/empirical_isopach/models/README.md#run-a-comparison) compares a candidate to the signed publication grid. For example, to compare original Angular Reach against the transport trend, run
+
+```sh
+tephra-isopachs review mount-st-helens-1980 --model angular-reach \
+  --numerics accelerated --reference eruptions --output results/review-original
+```
+
+Open `results/review-original/mount-st-helens-1980/comparison.png` beside `support.json`. Read the published and candidate sections separately. Use `--baseline wrapped-angular-covariance` to repeat comparisons against the earlier wrapped edition.
+
+1. **Count bends.** The [measurement code](../src/empirical_isopach/models/review.py) joins paths across north in the equal-area plane. Follow each closed loop counterclockwise from its farthest vertex using 500 equally spaced samples around the perimeter. At each sample measure the signed change in direction between the incoming and outgoing chords. Each chord spans **2%** of the perimeter (10 samples). Repeat at 1% and 5% to distinguish short kinks from broad turns. On a circle the outward angles are 3.6°, 7.2° and 18° at 1%, 2% and 5%.
+2. **Flag short runs.** Screen for inward turns ≥20°, deep inward turns ≥45° and outward turns ≥90°. Count a contiguous run meeting a threshold once, including a run crossing the sample origin. Two runs separated by a sample below threshold count twice. Report each threshold and scale separately. The 20° counts already include the 45° turns. Find both extrema, their nearest stations and the corresponding arc lengths in kilometres in each contour’s `loop_metrics`. Check narrow tips and sharp indentations against the surrounding beds.
+3. **Check shape and topology.** Report the number of loops and levels with multiple loops. A second boundary can enclose a hole or a detached patch. For each loop with area $A$ and perimeter $P$, compactness $4\pi A/P^2$ approaches one for a circle and falls for long or irregular outlines. The area fraction missing from its convex hull, $1-A/A_{\rm hull}$, measures concavity. Compare changes between successive levels with station support, directional reach and the share of volume in the widest survey gap. A highly elongated lobe can have strong field support.
+4. **Report denominators.** In `geometry.by_scale.2pct.inward_45`, `bends` counts runs over all loops, `levels` counts affected thickness levels once each and `main_levels` restricts the level count to the largest loop by area. Repeat with `inward_20` and `outward_90`. Use `thin_geometry` for sub-centimetre levels. Report unresolved levels separately. A missing line gives an empty list. An unclosed or non-simple outline gives null. Both exclude the level from the resolved count.
+
+### Two bends on one contour
+
+![Two inward turns above the 45° threshold on the 0.1 cm St. Helens contour. The profile shows two separate runs.](methods/contour-bends.png)
+
+At Mount St. Helens, the outer 0.1 cm contour turns inward by 85.3° on the northern flank and 52.2° on the southern flank. Thirteen of the 500 samples meet the threshold in two groups. Record two bends and one affected level. The deepest turn lies 25.8 km from the nearest accepted station. The [1 cm publication line](../eruptions/mount-st-helens-1980/README.md#primary-reconstruction) has no comparable inward bend. The more distant 0.1 cm line tests extrapolation outside the displayed footprint.
+
+### Published contours across 38 eruptions
+
+The [primary maps](../eruptions/README.md) show 224 distinct eruption–level pairs and 225 closed loops. The extra loop is the 4 cm patch at Mount St. Helens. The three thinner checks per eruption add 114 levels and 115 loops, including a separate 0.5 cm loop at Calbuco. All levels resolved. Each entry counts **distinct bends / affected levels**. Measure each chord over the indicated fraction of its own loop, on each side of the point.
+
+| Contours | Arc per side | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|
+| Displayed | 1% | 1 / 1 | 0 / 0 | 0 / 0 |
+| Displayed | 2% | 8 / 7 | 0 / 0 | 6 / 6 |
+| Displayed | 5% | 9 / 7 | 0 / 0 | 26 / 18 |
+| 0.1, 0.25 and 0.5 cm | 1% | 11 / 7 | 4 / 3 | 1 / 1 |
+| 0.1, 0.25 and 0.5 cm | 2% | 18 / 13 | 4 / 3 | 10 / 9 |
+| 0.1, 0.25 and 0.5 cm | 5% | 20 / 15 | 2 / 2 | 26 / 19 |
+
+The [case table](../comparisons/principal-volumes.csv) gives 2% counts per eruption. Each case links all three scales in `support.json`. The short indentations at St. Helens register at 1% and 2% but vanish at 5%. The broad waist at Taupō on the 0.25 cm line first exceeds 45° at 5%. Read the scales separately. A single feature can register at several scales.
+
+### Worked comparison across 38 surveys
+
+The [development comparison](methods/angular-reach.md#geometry-and-field-support) covered 233 eruption–level pairs on the grids from [PR 285](https://github.com/siyulai21/tephra-fallout-isopachs/pull/285). Its union of levels can differ from the levels on the current publication plates. Entries below give **distinct bends / affected levels** across all closed loops at the 2% scale. The last column counts levels with more than one loop. B-Tm’s 1,024 cm line exists only in early narrow.
+
+| Model | Resolved levels | Inward ≥20° | Inward ≥45° | Outward ≥90° | Multiple loops |
+|---|---:|---:|---:|---:|---:|
+| Original Angular Reach | 232 | 11 / 10 | 0 / 0 | 5 / 5 | 0 |
+| Early narrow | 233 | 480 / 112 | 316 / 92 | 239 / 86 | 20 |
+| Smooth narrow | 232 | 11 / 10 | 0 / 0 | 6 / 6 | 1 |
+| Angular Reach with transport trend | 232 | 11 / 10 | 0 / 0 | 6 / 6 | 1 |
+
+The transport trend still has four deep bends on three of 114 additional thin levels. Two occur on the Mount St. Helens 0.1 cm contour and one each on the Calbuco 0.1 and 0.25 cm contours. Check the mapped sites before deciding what a flag means. At St. Helens a separate 4 cm patch has field support. At [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#primary-reconstruction) the 4 and 8 cm lines show no inward turn at the 2% scale. Yet 49.6% of the modeled volume lies in a 214° sector without thickness stations. The southern extension remains questionable. Refine the radial and angular mesh around any consequential feature and repeat the measurements. These thresholds help locate problems and carry no automatic model-selection weight.
 
 ## When does a gap suggest upwind?
 

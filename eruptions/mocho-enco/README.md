@@ -2,6 +2,53 @@
 
 **Eruption age** 1,695–1,465 cal yr BP · **Mapped fallout** Sub-Plinian scoria fall, MC15C. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2015.04.003)
 
+## Primary reconstruction
+
+**[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 42 observations · **0.8982 km³** of bulk fallout on the median map.
+
+[Reported CSV](../../data/inputs/mocho-enco-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-enco-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-enco/provenance.json)
+
+The 8 cm line reaches 53 km east-southeast. The MC15C sections constrain that direction better than the broad western flank. The vent position is approximate. The archived wrapped model produced physically impossible volumes in some draws and failed its interval stability check.
+
+![Mocho-Choshuenco, Enco eruption at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+
+The 8 cm outer contour encloses 40 of 42 accepted records. The largest gap between station bearings spans 262.9° clockwise from 130.4°. It accounts for **0.402 km³ (44.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+### Geometry and prediction
+
+The median grid peaks at 121 cm 0.845 km from the vent at 147.0° clockwise from north. The nearest accepted site is 6 km from this peak. Check the [station predictions](results/angular-reach+transport-trend/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 4/4 | 4 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+transport-trend/support.json) · [Each contour and its field support](results/angular-reach+transport-trend/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 41 | 1.306 | 91.9% | 1 | 7.011 |
+| Quadrants | 41 | 2.341 | 93.4% | 1 | 1.087 |
+| Outer distance band | 11 | 1.166 | 100.0% | 0 | — |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Map checks](results/angular-reach+transport-trend/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 0.8982 | 0.7405 | 7.427 | 0.7212 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.469 and 2.11 km³. The model supplies no joint volume interval. The three extrapolations use the **site-brackets-only** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Reconstruction files](results/angular-reach+transport-trend/README.md)
+
+## Wrapped angular covariance archive
+
+The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
+
 ## Principal thickness dataset
 
 | Accepted sites | Measurements | Reported minima | Upper limits | Ranges |
@@ -24,7 +71,7 @@ The median and quartile thickness maps integrate over Earth. The conditional int
 
 **The model predicts physically impossible fallout far beyond the survey.** Of 131,072 [simulated volumes](results/wrapped-angular-covariance/earth-integrals.json), 431 exceed the volume of a sphere with Earth’s surface area. Even giving all 431 the smallest simulated value leaves the 97.5th percentile at about **1,775 km³**. This [sensitivity check](../../comparisons/wrapped-angular-covariance/enco-tail/README.md#can-the-largest-simulations-explain-the-upper-limit) leaves the published draws intact. The model can fit nearby beds while predicting impossible growth far from the volcano. More draws cannot resolve this extrapolation problem. Most of the median map volume also lies outside the [survey hull](../../comparisons/survey-extent.md). See the [transport comparison plan](../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) for two experimental alternatives.
 
-[Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 

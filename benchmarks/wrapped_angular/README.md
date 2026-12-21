@@ -1,4 +1,6 @@
-# Reproduce and publish wrapped results
+# Reproduce the wrapped archive
+
+For current cases use the [primary publication tools](../../scripts/README.md#publish-the-reviewed-reconstructions). These commands operate on the historical wrapped products.
 
 ```sh
 python -m benchmarks.wrapped_angular.verify
@@ -7,13 +9,13 @@ python -m benchmarks.wrapped_angular.verify --case b-tm
 
 The second command restores only the Millennium Eruption posterior if missing. Add `--offline` to either command to use local files and Git history only. Before redrawing maps or rebuilding the atlas, [restore the published files](../../README.md#restore-the-published-files) with `python scripts/release_artifacts.py`.
 
-The replay verifies the saved run and input checksums, all-site training rows, both contour limits, the signed map grid, scale-specific terrain, conditional event types, geographic scoring, volume calculations and catalogue rows. `python -m benchmarks.wrapped_angular.catalogue` updates the eruption catalogue, three-scale atlas and case and repository volume tables from the registry and published packets.
+The replay verifies the saved run and input checksums, all-site training rows, both contour limits, the signed map grid, scale-specific terrain, conditional event types, geographic scoring, volume calculations and catalogue rows. `python -m benchmarks.wrapped_angular.catalogue` updates only the archived sections of the eruption catalogue, the wrapped three-scale atlas and `wrapped-volumes.csv` tables from the registry and published packets.
 
 The catalogue generator also updates [survey extent](../../comparisons/survey-extent.md) and separates measured-bed validation from minimum exceedances. With unchanged deposit maps, use `python -m benchmarks.wrapped_angular.catalogue --tables-only` to keep the existing three-scale PDF. Independently check the spatial integration with `python -m benchmarks.wrapped_angular.survey_extent --verify --cross-check`.
 
 For changes to the isopach figure, `python -m benchmarks.wrapped_angular.redraw` reads the saved grids one case at a time, updates the map and dependent receipts and rebuilds the atlas. Use `--case SLUG` for one case. [Map review](../../docs/maintenance/README.md#checking-a-map)
 
-To refit from accepted data, run `tephra-isopachs fit b-tm --output results/btm`. To recalculate the volume estimates on the signed field, run `tephra-isopachs volumes b-tm --fit results/btm`. The solver saves fit, integration and prediction diagnostics with each result. [Case catalogue](../../eruptions/README.md) · [Model](../../docs/methods/wrapped-angular-covariance.md)
+To refit from accepted data, run `tephra-isopachs fit b-tm --model wrapped-angular-covariance --output results/btm`. To recalculate the volume estimates on the signed field, run `tephra-isopachs volumes b-tm --fit results/btm`. The solver saves fit, integration and prediction diagnostics with each result. [Case catalogue](../../eruptions/README.md) · [Model](../../docs/methods/wrapped-angular-covariance.md)
 
 The [local direction comparison](../../comparisons/wrapped-angular-covariance/local-direction/README.md#reproduction) reproduces the paired maps, held-out scores, local sector tests and the independent check of grid medians.
 

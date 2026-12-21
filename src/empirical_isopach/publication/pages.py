@@ -1,0 +1,95 @@
+"""Read a primary map alongside its uncertainties, withheld predictions and site conflicts."""
+
+from ..visualization.deposit import direction_note
+
+
+def fmt(v, spec=".3g"):
+    return "—" if v is None or v != v else format(v, spec)
+
+
+def caution(receipt, report):
+    notes = []
+    if not report["fit"]["numerical_checks_passed"] or not all(
+            row["checks"] for row in report["validation"].values()):
+        notes.append("At least one mixture fit failed a numerical check.")
+    if not receipt["integration_passed"]:
+        notes.append("The median integral needs further numerical refinement.")
+    if not receipt["thickness_band"]["passed"]:
+        notes.append("The pointwise quartile integrals are sensitive to integration resolution.")
+    outer = receipt["outer_contour"]
+    if not outer["target_met"]:
+        notes.append(f"The 1 cm line encloses only {outer['inside']}/{outer['accepted_rows']} records.")
+    return " ".join(notes)
+
+
+def performance(report):
+    lines = [
+        "| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for design, title in (("geographic", "Geographic blocks"), ("quadrants", "Quadrants"),
+                          ("distal", "Outer distance band")):
+        row = report["validation"].get(design)
+        if row is None:
+            lines.append(f"| {title} | No eligible split | — | — | — | — |")
+        else:
+            lines.append(f"| {title} | {row['measured']} | {fmt(row['measured_nll'], '.3f')} | "
+                         f"{fmt(row['coverage95'], '.1%')} | {row['minimum']} | "
+                         f"{fmt(row['minimum_nll'], '.3f')} |")
+    return "\n".join(lines)
+
+
+def bends(support):
+    lines = ["| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |",
+             "|---|---:|---:|---:|---:|---:|"]
+    for label, key in (("Displayed", "geometry"), ("0.1, 0.25, 0.5 cm", "thin_geometry")):
+        g = support[key]
+        flags = g["by_scale"]["2pct"]
+        cells = [f"{flags[k]['bends']} ({flags[k]['levels']})" for k in ("inward_20", "inward_45", "outward_90")]
+        lines.append(f"| {label} | {g['resolved_levels']}/{g['levels']} | {g['loops']} | "
+                     + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def packet_page(report, receipt, support):
+    identity = report["identity"]
+    q25, median, q75 = receipt["thickness_band"]["volumes_km3"]
+    review = caution(receipt, report)
+    description = receipt.get("presentation") or {}
+    target = " · ".join(filter(None, [description.get("age"), description.get("target")]))
+    return f"""# {identity['name']}
+
+**{receipt['model_label']}** · {report['observations']} accepted observations{(' · ' + target) if target else ''}
+
+The whole-Earth median map integrates to **{median:.4g} km³**. The pointwise 25th and 75th percentile surfaces integrate to {q25:.4g} and {q75:.4g} km³. These describe local uncertainty. The model supplies no joint volume interval.
+
+{('**Check before use.** ' + review) if review else 'Numerical stability does not establish geological accuracy.'} Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+
+![Median isopachs at three scales](deposit.png)
+
+## Withheld field observations
+
+{performance(report)}
+
+Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
+
+[Training and test IDs](partitions.json) · [Direct and mapped medians at stations](sites.csv) · [Archive probes](archive-probes.json) · [Fit diagnostics](report.json)
+
+## Shape and field support
+
+{bends(support)}
+
+Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
+
+{direction_note(support)}
+
+## Thickness and area
+
+![Bulk volume sensitivity to thinning law](volume-methods/thickness-area.png)
+
+[Four volume estimates](volume-methods/volume-methods.csv) · [Contour selection](volume-methods/contour-selection.csv) · [Doubling levels](thickness-area.csv)
+
+The three thinning laws continue beyond the last selected contour. Large differences indicate sensitivity to the extrapolation. Check the survey limits before interpreting any result.
+
+[Median grid](median-grid.npz) · [Map, integration and display checks](deposit.json) · [File checksums](artifacts.json)
+"""

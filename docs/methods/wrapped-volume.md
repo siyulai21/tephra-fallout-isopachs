@@ -1,6 +1,6 @@
 # Thickness–area and whole-deposit volume
 
-One audited observation edition supplies the wrapped field, the isopachs and all four volume estimates. Near-vent and distal observations both inform the same field. The volumes describe bulk fallout. Conversion to dense-rock equivalent requires an independent density model. [Current plots and maps](../../eruptions/README.md)
+The [primary model](angular-reach.md) and the wrapped archive apply the same contour selection and three thinning laws to their respective median grids. Use the [primary numerical rules](../OUTPUTS.md#numerical-checks-for-the-two-preferred-models) for Angular Reach. The posterior and joint draw calculations below apply only to wrapped angular covariance. Near-vent and distal observations both inform the same field. The volumes describe bulk fallout. Conversion to dense-rock equivalent requires an independent density model. [Current plots and maps](../../eruptions/README.md)
 
 ## Selecting contours before fitting a tail
 
@@ -39,7 +39,7 @@ An area law leaves the locations of the columns unspecified. One [development co
 ## Reproduce a case
 
 ```sh
-tephra-isopachs fit ytt --output results/toba
+tephra-isopachs fit ytt --model wrapped-angular-covariance --output results/toba
 tephra-isopachs volumes ytt --fit results/toba --output results/toba/volume-methods
 ```
 

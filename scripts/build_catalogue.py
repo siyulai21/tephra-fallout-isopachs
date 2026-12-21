@@ -20,6 +20,8 @@ from shapely.ops import linemerge
 
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import data_directory, datasets
+from src.empirical_isopach.publication import MODEL, PROTOCOL
+from src.empirical_isopach.publication.pages import caution
 from src.empirical_isopach.visualization.deposit_field import read_grid
 from src.empirical_isopach.visualization.deposit_maps import colours, observation_bands
 
@@ -137,40 +139,62 @@ def feature(slug, kind, coordinates, **properties):
 
 def map_features(record, meta, rows, coverage):
     slug = record["slug"]
-    base = ROOT / "eruptions" / slug / "results/wrapped-angular-covariance"
+    base = ROOT / "eruptions" / slug / "results" / MODEL
     deposit = json.loads((base / "deposit.json").read_bytes())
     grid = base / "median-grid.npz"
-    if (deposit["input_sha256"] != meta["input_sha256"]
+    presentation = record["presentation"]
+    if (deposit.get("model") != MODEL or coverage.get("model") != MODEL
+            or deposit["input_sha256"] != meta["input_sha256"]
             or coverage["input_sha256"] != meta["input_sha256"]
+            or coverage["median_grid_sha256"] != deposit["median_grid_sha256"]
+            or deposit["presentation"] != presentation
+            or coverage["mapped_fallout"] != presentation["target"]
             or int(coverage["observations"]) != len(rows)
+            or not np.isclose(float(coverage["median_map_km3"]), deposit["median_map_volume_km3"],
+                              rtol=1e-12, atol=0)
             or sha256(grid.read_bytes()).hexdigest() != deposit["median_grid_sha256"]):
         raise ValueError(f"Stale catalogue or median grid for {slug}")
-    case = (ROOT / "eruptions" / slug / "README.md").read_text(encoding="utf-8")
-    review = re.search(r"^\*\*Geological review\.([^*]*)\*\* (.+)$", case, re.M)
-    warning = re.search(r"^\*\*(Provisional\. The map fails geological review\.)\*\*", case, re.M)
-    assessment = review[1].strip() if review else ""
-    if warning:
-        assessment = warning[1]
-    if not assessment:
-        assessment = "Check geological support in the case report."
-    presentation = record["presentation"]
+    if not coverage["review"].strip():
+        raise ValueError(f"Missing geological review for {slug}")
+    report = json.loads((base / "report.json").read_bytes())
+    support = json.loads((base / "support.json").read_bytes())
+    if (any(r["model"] != MODEL or r["input_sha256"] != meta["input_sha256"]
+            for r in (report["identity"], support))
+            or support["median_grid_sha256"] != deposit["median_grid_sha256"]):
+        raise ValueError(f"Stale review or validation for {slug}")
+    with np.load(grid, allow_pickle=False) as arrays:
+        if (str(arrays["input_sha256"]) != meta["input_sha256"]
+                or json.loads(str(arrays["sources_json"])) != dict(model=MODEL, protocol=PROTOCOL)):
+            raise ValueError(f"Wrong model or input in the grid for {slug}")
+    bends = {}
+    for key in ("geometry", "thin_geometry"):
+        g = support[key]
+        flags = g["by_scale"]["2pct"]
+        bends[key] = dict(levels=g["levels"], resolved=g["resolved_levels"], loops=g["loops"],
+                          inward=flags["inward_45"]["bends"], outward=flags["outward_90"]["bends"])
     views = {}
     for name, view in deposit["map_views"].items():
         left, bottom, right, top = view["bounds_km"]
         corners = meta["transform_inv"].transform(
             [left, left, right, right], [bottom, top, bottom, top], errcheck=True)
         views[name] = np.column_stack(corners).round(5).tolist()
-    exponential = coverage["multi_segment_exponential_km3"]
+    metrics = {}
+    for key in ("multi_segment_exponential_km3", "power_law_km3", "weibull_km3"):
+        metrics[key] = float(coverage[key]) if coverage[key] else None
+    for design in ("geographic", "distal"):
+        validation = report["validation"].get(design, {})
+        metrics[f"{design}_measured_negative_log_score"] = validation.get("measured_nll")
+        metrics[f"{design}_measured_coverage95"] = validation.get("coverage95")
     levels = deposit["map_views"]["full"]["visible_levels_cm"]
     all_levels = deposit["levels_cm"]
     palette = dict(zip(all_levels, colours(len(all_levels)), strict=True))
     bands = observation_bands(levels, [palette[level] for level in levels])
-    yield feature(slug, "Point", meta["vent_lonlat"], title=presentation["title"],
+    yield feature(slug, "Point", meta["vent_lonlat"], title=presentation["title"], model=MODEL,
+                  input_sha256=meta["input_sha256"], median_grid_sha256=deposit["median_grid_sha256"],
                   age=presentation["age"], unit=coverage["mapped_fallout"],
-                  assessment=assessment, review=review[2] if review else "See the linked field review.",
+                  review=coverage["review"], caution=caution(deposit, report), bends=bends,
                   provisional=coverage["source_audit_pending"] == "True",
-                  median_map_km3=float(coverage["median_map_km3"]),
-                  multi_segment_exponential_km3=float(exponential) if exponential else None,
+                  median_map_km3=deposit["median_map_volume_km3"], **metrics,
                   contour_screen=coverage["contour_screen"],
                   gap_deg=round(float(coverage["gap_width_deg"]), 1),
                   gap_fraction=round(float(coverage["gap_volume_fraction"]), 4),
@@ -195,9 +219,12 @@ def compile_catalogue():
     if data_directory() != DATA:
         raise RuntimeError("Run from the source checkout")
     with (ROOT / "comparisons/principal-volumes.csv").open(encoding="utf-8") as stream:
-        coverage = {r["eruption"]: r for r in csv.DictReader(stream)}
+        volumes = list(csv.DictReader(stream))
+        coverage = {r["eruption"]: r for r in volumes}
     sources = json.loads((DATA / "observation-dois.json").read_bytes())
     cases = sorted(datasets(), key=lambda r: r["slug"])
+    if len(coverage) != len(volumes) or coverage.keys() != {r["slug"] for r in cases}:
+        raise ValueError("Expected one primary volume row per registered eruption")
     if sources.keys() - {case["slug"] for case in cases}:
         raise ValueError("Unknown eruption in DOI table")
     output = StringIO(newline="")

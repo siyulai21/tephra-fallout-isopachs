@@ -2,6 +2,53 @@
 
 **Eruption age** 1779–1782 CE · **Mapped fallout** P2 airfall. [Dating reference](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html)
 
+## Primary reconstruction
+
+**[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 97 observations · **2.856 km³** of bulk fallout on the median map.
+
+[Reported CSV](../../data/inputs/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/anei/provenance.json)
+
+Only five quantitative accounts beyond Kyushu constrain the northeastern reach of P2. Akechi records 0.04 cm and the more distant Tatsunokuchi records 0.6 cm. A smooth thinning curve cannot resolve that local contrast.
+
+![Sakurajima An-ei eruption at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+
+The 4 cm outer contour encloses 88 of 97 accepted records. The largest gap between station bearings spans 107.2° clockwise from 202.5°. It accounts for **0.0499 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+### Geometry and prediction
+
+The median grid peaks at 436 cm at the vent. The nearest accepted site is 2.23 km from this peak. Check the [station predictions](results/angular-reach+transport-trend/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+transport-trend/support.json) · [Each contour and its field support](results/angular-reach+transport-trend/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 84 | 1.714 | 87.5% | 5 | 0.403 |
+| Quadrants | 84 | 1.503 | 90.4% | 5 | 0.270 |
+| Outer distance band | 18 | 2.260 | 77.8% | 3 | 0.545 |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Map checks](results/angular-reach+transport-trend/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 2.856 | 0.2484 | 1.419 | 0.3606 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.16 and 7.77 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Reconstruction files](results/angular-reach+transport-trend/README.md)
+
+## Wrapped angular covariance archive
+
+The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
+
 The November 1779 P2 fall is recorded in pumice sections on Sakurajima, archaeological sites in Kyushu, a Kagoshima Bay core and contemporary ashfall accounts across Japan. The 97 observations include 23 added in the second review. A 45 cm soil pit provides a second measured section west of the vent. Only five quantitative accounts beyond Kyushu constrain the northeastern reach. [Field audit and original sources](../../data/audits/Sakurajima-historical/anei/README.md)
 
 ## Principal thickness dataset
@@ -20,7 +67,7 @@ Five minima enter the fit as point observations at the reported depth. Seven ran
 
 The preceding 97-observation fit integrated to 3.67 km³. The map and pointwise quartile integrals pass their integration checks. The upper end of the conditional 95% volume interval differs by 4.9% between two populations of 16,384 draws. Taking both to 65,536 gives an upper endpoint of 216 km³. The far tail therefore remains highly uncertain even when the numerical checks pass. [Matched model comparison](../../comparisons/wrapped-angular-covariance/local-direction/README.md#an-ei) · [Preceding 97-site fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/4466be6befe44652a3c1661bf16e89b79f32297e/eruptions/sakurajima-anei)
 
-The geographic score and coverage are the original packet metrics and include fitted minima as points. The field-validation table scores the five minima separately as exceedances. Coverage for measured beds alone is 86.4% across the geographic folds. [Volume and validation table](results/principal-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out forecasts](results/wrapped-angular-covariance/heldout.csv.gz) · [Field validation](../../comparisons/field-validation.csv)
+The geographic score and coverage are the original packet metrics and include fitted minima as points. The field-validation table scores the five minima separately as exceedances. Coverage for measured beds alone is 86.4% across the geographic folds. [Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out forecasts](results/wrapped-angular-covariance/heldout.csv.gz) · [Field validation](../../comparisons/field-validation.csv)
 
 **The distant records matter.** Withholding the farthest quarter removes all five quantitative accounts beyond Kyushu. The direct map then predicts less than 0.0004 cm at each place. Extending the training survey’s final exponential slope puts still less ash there. The [historical evidence check](../../comparisons/distal-tails/ANEI.md) traces the units, accumulation surfaces and influence of the four point depths and one range.
 

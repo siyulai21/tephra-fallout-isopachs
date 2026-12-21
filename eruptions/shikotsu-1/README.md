@@ -2,6 +2,53 @@
 
 **Eruption age** ca. 45–46 ka · **Mapped fallout** Spfa-1 pumice and ash fallout. [Dating reference](https://doi.org/10.1186/s40623-025-02255-0)
 
+## Primary reconstruction
+
+**[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 292 observations · **189.8 km³** of bulk fallout on the median map.
+
+[Reported CSV](../../data/inputs/shikotsu-1-field-review-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/shikotsu-1/provenance.json)
+
+Pacific core MR99-K04 PC3 preserves 15 cm of Spfa-1 ash beyond the southeastern 8 cm contour. Near the vent, two 11 m sections also exceed the mapped thickness. Three thin Sea of Japan beds may come from co-ignimbrite ash.
+
+![Shikotsu caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+
+The 8 cm outer contour encloses 278 of 292 accepted records. The largest gap between station bearings spans 72.2° clockwise from 209.2°. It accounts for **1.19 km³ (0.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+### Geometry and prediction
+
+The median grid peaks at 721 cm 13.3 km from the vent at 111.0° clockwise from north. The nearest accepted site is 5.26 km from this peak. Check the [station predictions](results/angular-reach+transport-trend/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+transport-trend/support.json) · [Each contour and its field support](results/angular-reach+transport-trend/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 238 | 1.306 | 95.6% | 41 | 1.848 |
+| Quadrants | 238 | 1.489 | 98.2% | 41 | 1.002 |
+| Outer distance band | 67 | 1.670 | 95.5% | 1 | 4.937 |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Map checks](results/angular-reach+transport-trend/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 189.8 | 156.4 | 1811 | 1811 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 116 and 321 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Reconstruction files](results/angular-reach+transport-trend/README.md)
+
+## Wrapped angular covariance archive
+
+The following field notes, figures and estimates accompany the earlier wrapped model. Its volume interval applies only to that fit.
+
 Shikotsu’s VEI 7 eruption left metres of pumice in eastern Hokkaido and identifiable ash beds more than 1,000 km away in the Pacific. The deposit mapped here includes pumice and ash assigned to Spfa-1, including three thin Sea of Japan beds whose authors propose a co-ignimbrite origin. [GSJ magnitude classification, Table 7](https://www.gsj.jp/data/ASIA/PDF/GSJ_MAP_ASIA-E_HZD02_2016_D.pdf#page=7) · [Source and core audit](../../data/audits/shikotsu-1/README.md)
 
 ## Principal thickness dataset
@@ -18,7 +65,7 @@ The 398 source records include Gai et al.'s 7 cm NW Pacific NP02 bed at 220–22
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **238** | 154–385 | 140–849 | 1.266 | 95.0% |
 
-The pointwise quartile and median thicknesses each integrate over Earth. The conditional interval uses coherent bulk-fallout volume draws. The table scores held-out point events, including fitted minima. Scored separately, the measured beds give a negative log score of 1.269 and 95.8% coverage of nominal 95% intervals. The 41 field minima have a separate one-sided negative log score of 1.772. [Volume and validation table](results/principal-volumes.csv) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Fit diagnostics](results/wrapped-angular-covariance/report.json)
+The pointwise quartile and median thicknesses each integrate over Earth. The conditional interval uses coherent bulk-fallout volume draws. The table scores held-out point events, including fitted minima. Scored separately, the measured beds give a negative log score of 1.269 and 95.8% coverage of nominal 95% intervals. The 41 field minima have a separate one-sided negative log score of 1.772. [Volume and validation table](results/wrapped-volumes.csv) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Fit diagnostics](results/wrapped-angular-covariance/report.json)
 
 ## Isopachs at three scales
 

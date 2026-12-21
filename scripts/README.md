@@ -8,11 +8,27 @@ Use `python -IS scripts/research_sites.py --list` to find a registered slug. Pre
 
 See the [transfer review](../AGENTS.md#verify-and-preserve) before sharing work. Scientific reproduction commands live in [benchmarks/](../benchmarks/README.md) and the numerical implementation in [src/](../src/README.md).
 
+## Publish the reviewed reconstructions
+
+The [primary fit](../docs/methods/angular-reach.md) lives under `eruptions/<slug>/results/angular-reach+transport-trend/`. Fit into an empty location. Review every contour, the withheld scores by evidence type, the uncertainty checks and the field support. Preserve the case’s history. Enter a concise, case-specific assessment in [map-reviews.csv](../eruptions/map-reviews.csv) using the input and median grid SHA-256 values from `deposit.json` and the hash of the reviewed `artifacts.json`. An unchanged archived packet retains its recorded engine fingerprint. A resumed fit must match the running implementation. Resolve any difference in phase scope before publication. The catalogue builder checks all cases before writing. It replaces each primary section up to the heading `## Wrapped angular covariance archive`.
+
+```sh
+python -m scripts.publish_catalogue
+python -m scripts.publish_catalogue --verify
+python -m scripts.build_catalogue
+python -m scripts.build_catalogue --verify
+python -m scripts.release_artifacts --build-case atlas-only --output results/atlas-review
+```
+
+Use the [release procedure](../docs/maintenance/README.md#upload-without-a-personal-token) to publish and verify the atlas. Keep the [earlier comparison tools](../benchmarks/wrapped_angular/README.md) for wrapped products only. A competing smooth-narrow fit uses its own identity and output folder. Its scores never fill a missing primary test.
+
 ## Public observations and web atlas
 
 After updating the registered inputs, [DOI matches](../data/README.md#combined-observation-table), case reviews, signed median grids and volume table, run `python -m scripts.build_catalogue`. Use `--verify` to compare both exports byte for byte on the same stack. No posterior download is required.
 
 The [builder](build_catalogue.py) reads the accepted row numbers through the fitting audit and copies reported bounds. The [hosted atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) loads one [GeoJSON](../docs/catalogue.geojson) containing vents, observation groups, modelled median lines and published volume estimates. Each group stores the site ID, name, qualifier index, value or endpoints, DOI index and source row in coordinate order. Each eruption exports a discrete observation colour key with the published contour levels as its breaks. Browser downloads preserve numeric coordinates while their decimal formatting can change.
+
+Use the [primary volume table](../comparisons/principal-volumes.csv) and `results/angular-reach+transport-trend/` in each case. The export checks the model, observation digest, grid digest, presentation and direct volume. Each vent carries that edition’s geological review, numerical warnings, [bend counts](../docs/ADDING_METHOD.md#visual-and-geological-review-of-isopachs), four bulk volume estimates, and log loss and 95% coverage for withheld measured beds in geographic blocks and the outer band. The [transport trend](../docs/methods/angular-reach.md#distal-transport-trend) gives marginal predictions only. Preserve the older wrapped intervals in their own reconstruction.
 
 The builder traces the published full-view levels on the periodic log-thickness grid, interpolating four angular steps per native interval. It joins the north seam in the equal-area plane, simplifies each ring, checks its segment midpoints and converts to WGS84. Web lines are for inspection. Use signed grids for calculations. [Tests](../tests/test_public_catalogue.py) compare the export with source rows and check projected geometry, area and thickness. Review all three views with stations on and off before publishing.
 

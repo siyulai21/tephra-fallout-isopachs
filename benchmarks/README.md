@@ -1,11 +1,13 @@
 # Reproduce the current evidence
 
-Run from the repository root with `.[test]` installed.
+Run from the repository root with `.[test]` installed. The [publication tools](../scripts/README.md#publish-the-reviewed-reconstructions) check Angular Reach + transport trend. The wrapped replay and research-status checks retain the earlier model’s own evidence and warnings.
 
 ```sh
 python -m pytest -q
 python scripts/check_repository_navigation.py
 python -m benchmarks.verify_sources
+python -m scripts.publish_catalogue --verify
+python -m scripts.build_catalogue --verify
 python -m benchmarks.wrapped_angular.verify
 python -m benchmarks.wrapped_angular.field_validation --verify
 python -S -m benchmarks.wrapped_angular.coverage_weights --verify

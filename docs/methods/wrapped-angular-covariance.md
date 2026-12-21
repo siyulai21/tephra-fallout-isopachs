@@ -1,6 +1,6 @@
 # Wrapped angular covariance
 
-The model estimates primary fallout thickness across Earth. Thinning can change with distance and bearing. All accepted observations, including near-vent sections, condition the same wrapped field and thinning parameters. Each eruption uses the same likelihood and prior families. [Matched results and three-scale review](../../comparisons/README.md)
+This is the historical reconstruction and the parent of both preferred models. For new products see [Angular Reach + transport trend](angular-reach.md). The wrapped model estimates primary fallout thickness across Earth. Thinning can change with distance and bearing. All accepted observations, including near-vent sections, condition the same wrapped field and thinning parameters. Each eruption uses the same likelihood and prior families. [Matched results and three-scale review](../../comparisons/README.md)
 
 For a sensitivity fit, [dispersed transport](dispersed-transport.md) changes the thinning kernel and limits growth of the spatial prior. It reduced distal bias on the development surveys but can miss broad deposits.
 
@@ -115,7 +115,7 @@ This term varies continuously around the source. Additional finite and persisten
 ## Run and inspect a fit
 
 ```sh
-tephra-isopachs fit mazama --output results/mazama
+tephra-isopachs fit mazama --model wrapped-angular-covariance --output results/mazama
 tephra-isopachs volumes mazama --fit results/mazama
 ```
 
@@ -126,7 +126,7 @@ tephra-isopachs volumes mazama --fit results/mazama
 The default `--numerics reference` uses scalar conditioning and the historical bisection solver. `batched-conditioning` shares Gaussian conditioning operations among components with the same covariance. `guarded-quantiles` uses the signed mixture equation when opposite tails nearly cancel on a long plateau. `accelerated` selects both changes. These options keep the same statistical model, observations, support screen, randomization and quadrature budget. They do not resolve model uncertainty or guarantee identical numbers.
 
 ```sh
-tephra-isopachs fit mazama --numerics accelerated --output results/mazama-accelerated --resume
+tephra-isopachs fit mazama --model wrapped-angular-covariance --numerics accelerated --output results/mazama-accelerated --resume
 ```
 
 Use different output directories for different runs. The report and publication manifest record the backend. Resuming validates the evidence, backend and engine, the archive inventory, and the published file hashes. An older completed fit can still be read for comparison. A change of identity triggers a fresh fit, even with `--resume`.

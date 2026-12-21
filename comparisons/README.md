@@ -1,14 +1,22 @@
 # Cross-eruption results
 
-Browse the fitted isopachs together or open a case for its observations, geological interpretation and thickness–area plot. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-contour-bands/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + transport trend](../docs/methods/angular-reach.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-transport-trend/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-[Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#direction-and-field-support) shows why a high coverage score can coexist with a poorly supported dispersal direction.
+[Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#primary-reconstruction) shows why a high coverage score can coexist with a poorly supported dispersal direction.
+
+[Angular Reach + smooth narrow](smooth-narrow.csv) is the second choice. Against this comparator, the [primary trend](transport-trend.csv) improves measured distal loss from 1.707 to 1.583 and nominal 95% coverage from 83.9% to 88.1%. Mean quadrant loss worsens from 1.877 to 1.882. Neither fit shows inward turns ≥45° on the standard comparison levels at the 2% scale. Four such bends remain across three sub-centimetre levels. These 38 surveys informed development.
+
+### Effect on bulk volume
+
+Compare the [new estimates](principal-volumes.csv) with the [previous wrapped estimates](wrapped-volumes.csv) for the same 4,698 accepted observations. In 14 of 38 cases the median map integral changes by more than 10%. The largest relative shifts are [Tajogaite](../eruptions/tajogaite-2021/README.md) from 0.141 to 0.0687 km³ and [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md) from 0.579 to 0.841 km³. A coastal sampling limit at Tajogaite and the thin distal lobe at St. Helens make the volume sensitive to the inferred footprint. Both estimates include fallout beyond the displayed contours. The change measures sensitivity to the model. Neither survey establishes the true bulk volume.
+
+## Earlier experiments and wrapped archive
+
+The catalogue statistics and published controls below refer to the earlier wrapped field.
 
 [Log-radius Gaussian process](../docs/methods/log-radius-gp.md) reduces average measured loss in all three designs on [320 matched holdouts](log-radius-gp.csv). It recovers a secondary lobe at Mount St. Helens but puts about 80% of the Vesuvius median volume into the unsampled sector and creates an offshore patch at Tajogaite. Keep it experimental.
 
-[The distal transport trend](../docs/methods/angular-reach.md#distal-transport-trend) recovers 78% of the lost distal log score on [the same 38 surveys](transport-trend.csv). The 233 standard contour comparisons retain zero inward turns of 45° or more. Three sharper bends remain below 1 cm. Keep the method experimental because far-tail volume and coverage remain uncertain.
-
-[Localized transport](../docs/methods/angular-reach.md#localized-transport-for-the-wrapped-family) improves Angular Reach on the same 320 holdouts. Measured distal loss drops from 1.783 for published wrapped to 1.594. [Revised narrow transport for Angular Reach](../docs/methods/angular-reach.md#results-across-38-surveys) retains 40/52 distal St. Helens beds at nominal 95% coverage. Sharp inward turns ≥45° fall from 92 to zero across 233 levels, but mean distal loss rises from 1.547 to 1.707 against previous narrow. Keep both experimental.
+[Localized transport](../docs/methods/angular-reach.md#localized-transport-for-the-wrapped-family) improves Angular Reach on the same 320 holdouts. Measured distal loss drops from 1.783 for published wrapped to 1.594. [Revised narrow transport for Angular Reach](../docs/methods/angular-reach.md#results-across-38-surveys) retains 40/52 distal St. Helens beds at nominal 95% coverage. The number of levels with inward turns ≥45° falls from 92 to zero across 233 levels, but mean distal loss rises from 1.547 to 1.707 against early narrow. Keep localized transport and early narrow experimental.
 
 [Original Angular Reach](../docs/methods/angular-reach.md#original-angular-reach) tested shorter regional distance scales across large gaps on [320 paired holdouts](angular-reach.csv). Keep it experimental. Geographic measured loss rises from 1.357 to 1.362 and quadrant loss from 1.827 to 1.877. The southern Vesuvius 4 cm radius shortens by 14 km but the 16 cm contour loses its last station.
 
@@ -16,7 +24,7 @@ The [sparse flank experiment](#sparse-flank-experiment) tests how far gaps betwe
 
 ## Catalogue results
 
-Across **38 eruptions and 4,698 accepted observations**, the geographic tests include 3,275 records scored as measurements and 821 reported minima. For the measurement group, the mean negative log score is 1.357 and nominal 95% intervals cover 91.7%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 37 of 38 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](principal-volumes.csv)
+The wrapped archive covers **38 eruptions and 4,698 accepted observations**. The geographic tests include 3,275 records scored as measurements and 821 reported minima. For the measurement group, the mean negative log score is 1.357 and nominal 95% intervals cover 91.7%. Each populated fold and then each eruption receives equal weight. Minima are scored separately as exceedances. 37 of 38 fits pass their map-integration, volume-draw and geographic-fold checks. [Volume and validation table](wrapped-volumes.csv)
 
 **[Enco’s conditional interval](../eruptions/mocho-enco/README.md#volumes-and-geographic-prediction) is unstable.** Its upper endpoint changed by 26.2% on the last refinement. The largest difference between the two integration rules for individual draws was 1.84%. The separate integrals of the pointwise median and quartile maps passed. When comparing cases, use the mapped component named on each page. Several reconstructions cover only a single fall bed.
 

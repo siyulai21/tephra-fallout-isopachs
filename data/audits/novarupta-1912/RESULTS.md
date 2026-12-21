@@ -31,7 +31,7 @@ The [survey extent](../../../comparisons/survey-extent.csv) gives a separate che
 
 [All 42 comparisons](sensitivity.csv) · [Medians and quartiles at 21 locations](site-checks.csv) · [Four common omitted sections](withheld.csv)
 
-The [published grid](../../../eruptions/novarupta-1912/results/principal-volumes.csv) integrates to 20.53009 km³. The table below uses the same direct field quadrature for every fit. Distance is equal-area radius, volume is km³, and area is km². Minima, including those in the challenges, are fitted at their endpoints. The principal **14.2–76.6 km³** conditional interval comes from coherent whole-deposit draws. The alternative fits describe sensitivity to evidence choices and carry no assigned probabilities.
+The [published grid](../../../eruptions/novarupta-1912/results/wrapped-volumes.csv) integrates to 20.53009 km³. The table below uses the same direct field quadrature for every fit. Distance is equal-area radius, volume is km³, and area is km². Minima, including those in the challenges, are fitted at their endpoints. The principal **14.2–76.6 km³** conditional interval comes from coherent whole-deposit draws. The alternative fits describe sensitivity to evidence choices and carry no assigned probabilities.
 
 | Fitting choice | Total | Within 30 km | Beyond 500 km | Area ≥1 cm | Area ≥10 cm |
 |---|---:|---:|---:|---:|---:|
@@ -88,7 +88,7 @@ python -m benchmarks.principal_input_figures --verify novarupta-1912
 python -m benchmarks.wrapped_angular.thin_fallout eruptions/novarupta-1912/results/wrapped-angular-covariance --check-order 16
 python -m pytest -q tests/test_novarupta.py
 work=$(mktemp -d)
-tephra-isopachs fit novarupta-1912 --numerics accelerated --output "$work/fit/wrapped-angular-covariance"
+tephra-isopachs fit --model wrapped-angular-covariance novarupta-1912 --numerics accelerated --output "$work/fit/wrapped-angular-covariance"
 python -m benchmarks.novarupta_sensitivity "$work/challenges"
 python -m benchmarks.novarupta_sensitivity "$work/challenges" --export
 python -m benchmarks.novarupta_reach "$work/transects"

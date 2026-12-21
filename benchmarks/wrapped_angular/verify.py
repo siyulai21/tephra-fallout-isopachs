@@ -8,8 +8,8 @@ import pandas as pd
 from PIL import Image
 
 from benchmarks.wrapped_angular.catalogue import (
-    CASE_INDEX, COMPARISONS, INPUTS, SUMMARY, catalogue_page, catalogue_row, comparison_summary,
-    input_page, result_home,
+    CASE_INDEX, COMPARISONS, INPUTS, SUMMARY, catalogue_page, catalogue_row, comparison_page,
+    input_page, result_home, split_archive,
 )
 from benchmarks.wrapped_angular.volume_replay import verify_volumes
 from scripts.release_artifacts import ensure_artifacts
@@ -118,7 +118,8 @@ def verify_native(record):
     case_page = (folder.parents[1] / "README.md").read_text(encoding="utf-8")
     assert case_page.startswith(f"# {presentation['title']}\n\n{case_summary(presentation)}\n")
     assert "(observations/README.md)" in case_page
-    assert "(results/principal-volumes.csv)" in case_page
+    _, case_page = split_archive(case_page)
+    assert "(results/wrapped-volumes.csv)" in case_page
     for section, image in [("Isopachs at three scales", "deposit.png"),
                            ("Thickness–√area extrapolations", "volume-methods/thickness-area.png")]:
         body = case_page.split(f"\n## {section}\n", 1)[1].split("\n## ", 1)[0]
@@ -200,7 +201,7 @@ def verify_native(record):
     directions = case_directions(record)
     assert case_page == support_page(case_page, directions), record["slug"]
     row = catalogue_row(record, directions)
-    pd.testing.assert_frame_equal(pd.DataFrame([row]), pd.read_csv(folder.parent / "principal-volumes.csv"))
+    pd.testing.assert_frame_equal(pd.DataFrame([row]), pd.read_csv(folder.parent / "wrapped-volumes.csv"))
     print(f"{record['slug']}: {len(data.xy)} observations, {len(events)} held-out forecasts, three map scales", flush=True)
     return row
 
@@ -214,9 +215,11 @@ def verify(case=None, *, offline=False):
     rows = [verify_native(record) for record in records]
     if case is None:
         pd.testing.assert_frame_equal(pd.DataFrame(rows), pd.read_csv(SUMMARY))
-        assert CASE_INDEX.read_text(encoding="utf-8") == catalogue_page(records, rows)
+        _, archive = split_archive(CASE_INDEX.read_text(encoding="utf-8"))
+        assert archive == catalogue_page(records, rows)
         assert INPUTS.read_text(encoding="utf-8") == input_page(records)
-        assert comparison_summary(rows) in COMPARISONS.read_text(encoding="utf-8")
+        comparisons = COMPARISONS.read_text(encoding="utf-8")
+        assert comparisons == comparison_page(comparisons, rows)
 
 
 if __name__ == "__main__":
