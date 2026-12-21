@@ -1,5 +1,61 @@
 # How far does fallout extend beyond the survey?
 
+## Distal transport trend
+
+**Experimental.** The [smooth revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/423f1c8759b8e223332656d777b3a476961e9214) restored natural outlines but lost much of the [earlier narrow model’s](https://github.com/siyulai21/tephra-fallout-isopachs/tree/864029bc0109e3aae2ceeec2078479e1199b2324) skill beyond the survey. The new option transfers broad changes in thinning across well-sampled directions. Sharp crosswind structure still requires [replicated transects](#training-evidence-and-weights). Keep the released fits and volumes.
+
+### Prediction beyond the survey
+
+These 38 surveys informed development. Use equal weights for eligible folds within each survey and then for surveys. Use natural-log cm for point errors and interval widths. Loss is negative log predictive density for a measured log bed. Lower is better. Compare 886 withheld measurements in the distal test. Score 76 minima, 109 upper limits and 117 intervals as separate events.
+
+| Distal test | Original Angular Reach | Early narrow | Smooth revision | Transport trend |
+|---|---:|---:|---:|---:|
+| Measured loss | 1.752 | 1.547 | 1.707 | 1.583 |
+| Mean absolute error of regional median | 1.213 | 0.991 | 1.166 | 1.072 |
+| Mean signed error of regional median | −0.798 | −0.592 | −0.733 | −0.630 |
+| Mean absolute error of new-bed median | 1.185 | 0.976 | 1.140 | 1.051 |
+| Coverage at nominal 95% | 83.0% | 88.9% | 83.9% | 88.1% |
+| Mean width at 95% | 4.941 | 4.168 | 4.973 | 4.806 |
+| Minimum / upper / interval loss | 2.166 / 0.722 / 2.603 | 1.842 / 0.574 / 2.555 | 2.132 / 0.724 / 2.620 | 1.906 / 0.616 / 2.588 |
+
+The trend recovers 78% of the lost measured score and 54% of the lost regional point accuracy, using the smooth-to-early difference as denominator. Measured loss improves in 22 surveys, worsens in 14 and ties in two against the smooth revision. The corresponding counts for point error are 25, 11 and two. Across the 36 changed surveys alone, loss falls from 1.682 to 1.551 and point error from 1.145 to 1.046. Removing El Reventador, Pirehueico and Tambora as well still lowers loss from 1.475 to 1.411. Mean loss reduction ranges from 0.095 to 0.132 when dropping any single survey.
+
+**Limits of the gain.** Of 663 measurements at least 1 cm thick, misses fall from 141 to 123. Of 223 thinner ones, false positives rise from 44 to 53. Beyond four times the outer training radius only 31 of 49 measurements fall within the 95% interval. Point error there remains 4.345 against 3.212 for early narrow. Youngest Toba Tuff (YTT) has the largest loss increase against the smooth revision (2.141 to 2.297). El Reventador has the largest reduction (4.245 to 3.030), yet all 14 withheld measurements are below 1 cm and only six lie in the interval. All 51 training observations in the Tambora distal split are minima. Several historical reports share a reporting convention.
+
+**Other holdouts.** Against the smooth revision, mean geographic loss falls from 1.346 to 1.337 and 95% coverage rises from 92.1% to 92.7%. Only 15 surveys improve, 21 worsen and two tie. Excluding Fuji and Pirehueico reverses the gain to a 0.003 loss increase. Quadrant loss rises from 1.877 to 1.882, with coverage moving from 89.1% to 89.3%. Five surveys improve, 14 worsen and 18 tie. Hudson has no eligible quadrant split. The distal gain does not establish better prediction in unvisited directions.
+
+### How the correction works
+
+1. Rebuild both support tests from training rows in every split. Where repeated crosswind contrasts qualify, use the smooth revision unchanged. This includes the full and distal fits at St. Helens and Calbuco. Elsewhere, merge the original Angular Reach arcs wider than 120° containing zero or one interior training ray. Preserve the complete original law in these arcs. With fewer than four distinct nonzero directions or complete protection, return the original fit.
+2. Fit original Angular Reach and its narrow component. At each distinct training bearing sample the difference in **latent log medians** (narrow minus original) at $0.5R,R,2R,4R$, where $R$ is the outermost training radius in the physical equal-area chart. Omit rings reaching the antipodal rim. These predictions supply no new observations.
+3. Average over rings with normalized weights proportional to $\exp[-\log_2^2(r/r_j)]$. For bearings use $K(d)=\exp[4(\cos d-1)]$. Divide each bearing’s weight by the sum of kernel weights at that bearing to reduce the influence of dense traverses. Divide the resulting weights by $\sqrt{(\sum w)^2+0.25^2}$ to attenuate weak angular support. Call the average $D$.
+4. Use the [clipped cubic](#keeping-distal-changes-out-of-empty-sectors) to raise a gate $g$ from zero at each protected edge to one over the next 60° or half the remaining span, whichever is smaller. Multiply factors for separate arcs. If a transition spans less than the kernel scale of 0.5 radians, attenuate its peak by the same cubic of the span divided by 0.5 radians. Fade at both poles over the smaller of 48 km and $R/4$.
+5. Set $\delta=g\,r^4/(r^4+R^4)\,\log(4)\tanh(D/\log(4))$. The median can change by at most a factor two at $R$ and four farther out. With original and narrow latent medians $a,b$ on the log scale, shift the two laws by $\delta$ and $\delta+a-b$. Pool probabilities with narrow weight $g/2$. This gives the same regional median $a+\delta$ for scoring and contouring. Apply the same shifts to the new-bed laws, keeping each component’s local scatter and measurement error. The [implementation](../../src/empirical_isopach/models/wrapped_angular/trend.py) provides predictive marginals only.
+
+We tested alternative caps, tapers and weights on these exposed data. Aligning the narrow distribution to the original median alone left regional point error unchanged and lowered loss only to 1.675. Putting a shrinking bound inside the saturation function introduced bends on the Minoan 16 cm and Toya 32 cm contours. Bounding the trend before tapering eliminated those bends.
+
+### Geometry and field support
+
+Compare all 233 eruption–level pairs at full, intermediate and proximal scales using the [same map screen](#results-across-38-surveys). The trend applies the shift to the same parent grids. Against direct estimates at stations the maximum interpolation and screening discrepancy for the 36 changed fields is under 0.013 log₁₀ cm. This is a station check only. We also refit seven surveys and checked selected tips and flanks on 0.25° bearings, bracketing each crossing at five radii. The finer check confirms expansions of about 331 km at B-Tm, 283 km at Aso-4, 39 km at Hunga and 28 km at Askja. The largest shift in the checked windows is 4.1 km at Fuji, 1.2 km at Hudson and 0.026 km at Vesuvius 1631.
+
+- **Shape.** Like the smooth revision, the trend has 10 main loops turning inward at least 20°, none reaching 45° and six turning outward at least 90° over 2% perimeter chords. The largest increase in the inward angle is 0.38° at Mazama. Askja’s 1 cm tip turns outward another 9.95°. No standard main loop reaches 45° inward even with 1% or 5% chords. No new off-vent grid maxima appear at or above 0.1 cm.
+- **Thin tail.** Across 114 additional comparisons at 0.1, 0.25 and 0.5 cm, three deep bends persist at the 2% scale. They occur at St. Helens (0.1 cm) and Calbuco (0.1 and 0.25 cm). Calbuco still has a separate 0.5 cm loop. The broader 5% chords capture a stronger waist at Taupō (43° to 48° inward) and a sharper tip at B-Tm (89° to 97° outward), both at 0.25 cm.
+- **Sparse flanks.** In all 21 full surveys where Angular Reach stretches the field, crossings in the widest gap match original Angular Reach within $10^{-9}$ km on the common 240 bearings. The northwest Hudson flank and southern Vesuvius 1631 reach stay fixed. The latter remains geologically questionable. The St. Helens 1 cm line retains 410.9 km at 69° and 9.8 km southwest. All 52 distal predictions retain the smooth fit and its 40/52 coverage.
+- **Site agreement.** Across 12,595 qualifying fitted site–level pairs, misses fall only from 1,577 to 1,573. Thinner measured beds inside rise from 701 to 703 and bound conflicts from 170 to 173. At Pirehueico, SD6-101 and MC5-CU15 measure 80 and 75 cm where the trend gives about 33 and 30 cm. Held-out gains need not carry over to a fully conditioned map.
+- **Extrapolation.** B-Tm’s 1 cm tip advances from 1,651 to 1,982 km with the last site at 1,310 km. The integral of the median rises from 31.3 to 38.9 km³. On 36 survey-majority ranks the exponential, power and Weibull fits give 41.0, 292.9 and 238.8 km³. Hunga’s 1 cm outline advances up to 39 km southeast across water. Tajogaite has no angular stretch, yet the thinner radial tail brings the integral from 0.141 to 0.069 km³. A coastline gives no evidence that fallout stopped there. Ten median integrals change by over 10%. Independent distal observations and coherent uncertainty are needed before using this method for volumes.
+
+### Reproduce the trend comparison
+
+Use the [signed folds](../../comparisons/transport-trend.csv) and compare to [original Angular Reach](../../comparisons/angular-reach.csv). We refit 223 training sets including all 38 distal splits. In 97 other splits (10 geographic and 87 quadrant), all test sites lay in fully protected sectors. We reused original Angular Reach scores there after checking the ordered training and withheld IDs, both hashes, absence of crosswind activation and zero shift and mixture weight at all withheld sites. The unchanged observation policy fits minima at face value and restores bounds for scoring. For the regional point metric, compare the latent median from each training fit to withheld measured log thickness. Use the noisy law with the withheld log standard deviations for density, coverage and interval width. Run the map command for each survey and repeat without the transport option for original Angular Reach. The CLI compares each against released wrapped.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+tephra-isopachs benchmark --model angular-reach --transport transport-trend \
+  --reference eruptions --output trend.csv
+tephra-isopachs review reventador-2002 --model angular-reach \
+  --transport transport-trend --numerics accelerated --output trend-maps
+~~~
+
 ## Localized transport for the wrapped family
 
 **Use for prediction experiments. Keep the released maps.** Deposits can thicken downwind and change direction. An angular pattern near the vent can provide little information about the shape several hundred kilometres away. Two opt-in resolutions of the [regional covariance](../../src/empirical_isopach/models/wrapped_angular/geometry.py) let the field change across distance. Both work with the wrapped model, [sparse flanks](../../src/empirical_isopach/models/sparse-flank.md) and Angular Reach. All three keep their earlier behaviour without an override.

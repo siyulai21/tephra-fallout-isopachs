@@ -11,6 +11,7 @@ from .models.wrapped_angular.geometry import (
     CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, LOCALIZED_MODES, TWO_REACH,
 )
 from .models.wrapped_angular.packet import FAMILY
+from .models.wrapped_angular.reach import TREND
 
 
 def fit_arguments(parser):
@@ -52,8 +53,8 @@ def main(argv=None):
     view.add_argument("--reference", type=Path, default=Path("eruptions"))
     view.add_argument("--output", type=Path, required=True, help="Parent for a new case directory")
     for command in (bench, view):
-        command.add_argument("--transport", choices=LOCALIZED_MODES,
-                             help="Experimental transport for wrapped, angular-reach or sparse-flank")
+        command.add_argument("--transport", choices=(*LOCALIZED_MODES, TREND),
+                             help="Experimental transport (transport-trend requires angular-reach)")
     if argv and not argv[0].startswith("-") and argv[0] not in commands.choices:
         argv.insert(0, "compare")
     args = parser.parse_args(argv)
@@ -96,6 +97,8 @@ def main(argv=None):
         if "crosswind_support" in report:
             counts = report["crosswind_support"]
             state = "Narrow transport active" if counts["active"] else "Original Angular Reach retained"
+            if counts.get("trend_active"):
+                state = "Broad transport trend active"
             print(f"{state} with {counts['distal_centres']} distal and {counts['inner_centres']} inner "
                   f"crosswind centres on {counts['bearings']} map bearings")
         for name in ("Published wrapped", models[args.model].name):

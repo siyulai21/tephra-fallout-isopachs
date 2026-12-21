@@ -31,8 +31,9 @@ class Model:
 def wrapped_checks(fit):
     from .wrapped_angular.report import numerical_checks
     from .wrapped_angular.reach import ProtectedReach
+    from .wrapped_angular.trend import TransportTrend
 
-    if isinstance(fit, ProtectedReach):
+    if isinstance(fit, (ProtectedReach, TransportTrend)):
         return wrapped_checks(fit.original) and wrapped_checks(fit.narrow)
     return numerical_checks(fit.detail)["passed"]
 
@@ -43,7 +44,8 @@ def with_transport(model: Model, transport: str) -> Model:
     from .wrapped_angular.geometry import LOCALIZED_MODES
     from .wrapped_angular.packet import FAMILY
 
-    if transport not in LOCALIZED_MODES or model.name not in (FAMILY, reach.FAMILY, flank.FAMILY):
+    supported = transport in LOCALIZED_MODES and model.name in (FAMILY, reach.FAMILY, flank.FAMILY)
+    if not supported and (model.name, transport) != (reach.FAMILY, reach.TREND):
         raise ValueError(f"Unsupported transport {transport} for {model.name}")
     key = "continuation" if model.name == FAMILY else "transport"
     return replace(model, name=f"{model.name}+{transport}",

@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from .regional import Posterior
 
 FAMILY = "angular-reach"
+TREND = "transport-trend"
 TURN = 2 * np.pi
 ANGLE_TOL = 1.e-10
 CORE_KM = 3.0
@@ -233,34 +234,45 @@ class ProtectedReach:
                      self.narrow.distribution(xy, noise, log_sd), weight)
 
 
+def _condition(data, latitude, earth, reach, mode):
+    from .fitting import condition
+    from .geometry import Continuation
+    from .regional import Posterior
+
+    if reach is None:
+        return condition(data, latitude, continuation=mode)
+    parent = Continuation.from_training(mode, data.xy, earth.axis_scale)
+    return Posterior.fit(data, latitude, continuation=replace(parent, reach=reach))
+
+
 def fit(data, latitude, *, transport=None):
     """Stretch the regional mean and covariance together on broad gaps."""
-    from .fitting import condition
-    from .geometry import DEFAULT_CONTINUATION, NARROW, Continuation
-    from .regional import Posterior
+    from .geometry import DEFAULT_CONTINUATION, NARROW
+    from .trend import TransportTrend, protected_arcs
 
     if not len(data.xy) or np.any(data.lower_censored & ~data.interval):
         raise ValueError("Supply training rows after applying the reported-minimum policy")
     earth = EarthDomain.wgs84(latitude)
-    mode = transport or DEFAULT_CONTINUATION
-    if mode == NARROW:
-        support = CrosswindSupport.from_training(data, earth)
-        original = fit(data, latitude)
-        if support is None:
-            return original
-
     reach = AngularReach.from_training(data.xy, earth)
-    if reach is None:
-        candidate = condition(data, latitude, continuation=mode)
-    else:
-        parent = Continuation.from_training(mode, data.xy, earth.axis_scale)
-        candidate = Posterior.fit(data, latitude, continuation=replace(parent, reach=reach))
-    if mode != NARROW:
-        return candidate
+    mode = transport or DEFAULT_CONTINUATION
+    if mode not in (NARROW, TREND):
+        return _condition(data, latitude, earth, reach, mode)
 
+    original = _condition(data, latitude, earth, reach, DEFAULT_CONTINUATION)
+    support = CrosswindSupport.from_training(data, earth)
+    rays = AngularReach.directions(data.xy, earth)
+    if support is None:
+        if mode == NARROW or len(rays) < 4:
+            return original
+        gaps = protected_arcs(rays)
+        if gaps and gaps[0][1] >= TURN - 2 * ANGLE_TOL:
+            return original
+        candidate = _condition(data, latitude, earth, reach, NARROW)
+        return TransportTrend.from_training(original, candidate, earth, rays, gaps, data.xy)
+
+    candidate = _condition(data, latitude, earth, reach, NARROW)
     # Actual empty arcs protect the original prediction even where the
     # crosswind window overlaps the edge of a surveyed sector.
-    rays = AngularReach.directions(data.xy, earth)
     gaps = tuple((a + width / 2, width) for a, width in zip(rays, np.diff(rays, append=rays[0] + TURN))
                  if width > TURN / 3 + ANGLE_TOL)
     return ProtectedReach(original, candidate, gaps, earth, support)
