@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 from .core.catalog import datasets, resolve_dataset
-from .models import SMOOTH_NARROW, registry, with_transport
+from .models import SMOOTH_NARROW, registry, review_models, with_transport
 from .core.numerics import BACKENDS, REFERENCE, using_numerics
 from .models.wrapped_angular.geometry import (
     CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, LOCALIZED_MODES, NARROW, TWO_REACH,
@@ -48,13 +48,13 @@ def main(argv=None):
     bench.add_argument("--case", action="append", help="Repeat a catalogue slug (default all eruptions)")
     bench.add_argument("--reference", type=Path, help="Verify split identities against a checkout's eruptions directory")
     bench.add_argument("--output", type=Path, required=True, help="New fold-score CSV")
-    view = commands.add_parser("review", help="Compare all-site contours with a published grid")
+    view = commands.add_parser("review", help="Compare all-site contours with a reference field")
     view.add_argument("case", help="Catalogue slug")
-    view.add_argument("--model", choices=tuple(models), required=True)
+    view.add_argument("--model", choices=tuple(review_models()), required=True)
     view.add_argument("--numerics", choices=tuple(BACKENDS), default="accelerated",
                       help="Numerical backend for the candidate (use accelerated to match benchmark)")
-    view.add_argument("--baseline", choices=(MODEL, FAMILY), default=MODEL,
-                      help="Signed catalogue grid used as reference (default %(default)s)")
+    view.add_argument("--baseline", choices=(MODEL, FAMILY, ANGULAR), default=MODEL,
+                      help="Signed catalogue grid or original Angular Reach (default %(default)s)")
     view.add_argument("--reference", type=Path, default=Path("eruptions"))
     view.add_argument("--output", type=Path, required=True, help="Parent for a new case directory")
     for command in (bench, view):
@@ -63,6 +63,8 @@ def main(argv=None):
     if argv and not argv[0].startswith("-") and argv[0] not in commands.choices:
         argv.insert(0, "compare")
     args = parser.parse_args(argv)
+    if args.command == "review":
+        models = review_models()
     if args.command in ("benchmark", "review") and args.transport:
         keys = (args.model or [ANGULAR if args.transport == TREND else FAMILY]) if args.command == "benchmark" else [args.model]
         try:
@@ -130,6 +132,8 @@ def main(argv=None):
                 state = "Broad transport trend active"
             print(f"{state} with {counts['distal_centres']} distal and {counts['inner_centres']} inner "
                   f"crosswind centres on {counts['bearings']} map bearings")
+        if report["candidate_checks_passed"] is False:
+            print("Warning: candidate failed numerical checks.")
         for name in (report["baseline"], models[args.model].name):
             peak = report[name]["grid_peak"]
             print(f"{name} grid peak {peak['cm']:.3g} cm at {peak['radius_km']:.3g} km from vent, "

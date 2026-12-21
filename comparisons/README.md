@@ -1,5 +1,7 @@
 # Cross-eruption results
 
+[Contour naturalness by eruption and method](contour-naturalness.csv) compares angular redistribution, recurring indentations, detached highs and enclosed thin pockets across 38 surveys. Read the [definitions, denominators and examples](../docs/methods/contour-naturalness.md) before interpreting the counts.
+
 [Angular Reach + transport trend](../docs/methods/angular-reach.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-transport-trend/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
 [Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#primary-reconstruction) shows why a high coverage score can coexist with a poorly supported dispersal direction.

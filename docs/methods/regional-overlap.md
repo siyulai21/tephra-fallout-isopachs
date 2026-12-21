@@ -30,6 +30,8 @@ We chose these working scales on seven full fits before rescoring the holdouts. 
 
 ## Geological judgment
 
+[Compare regional overlap with wrapped and Angular Reach](contour-naturalness.md) at matching thicknesses. Of 22 levels redistributing at least a quarter of the footprint across sectors relative to both references, 19 have no deep inward bend at the 2% scale. Use `tephra-isopachs review` with `--model regional-overlap` to inspect the regional fit.
+
 ![At Mazama the original smooth flank becomes deeply indented. At Novarupta a detached loop encloses a group of thick observations.](regional-shapes.png)
 
 - **[Mazama](../../eruptions/mazama/README.md)** gains an 8 cm indentation of 115° against 24° originally. The closest station, B2020-095, is 48 km away and reports 15.24 cm. B2020-103 gives only a 1 cm minimum, which cannot establish a thin trough. A separate 32 cm patch misses B2020-076 (63–90 cm, mapped at 25.9 cm). The bend persists at 115° on refinement.
