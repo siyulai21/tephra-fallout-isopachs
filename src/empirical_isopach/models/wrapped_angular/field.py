@@ -29,8 +29,9 @@ class RegionalField:
     @classmethod
     def from_fit(cls, fit):
         from .reach import ProtectedReach
+        from .trend import TransportTrend
 
-        if isinstance(fit, ProtectedReach):
+        if isinstance(fit, (ProtectedReach, TransportTrend)):
             raise ValueError("A predictive pool has no joint coefficient posterior")
         groups = []
         for gid, (index, shape, _, _, beta, cov) in fit.geometry.items():

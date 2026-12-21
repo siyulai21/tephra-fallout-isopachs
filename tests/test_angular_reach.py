@@ -361,3 +361,124 @@ def test_transition_between_separated_predictions_uses_full_mixture():
     b = Marginals([1.], [[100.]], [[1.]])
     q = _Pool(a, b, np.array([.5])).quantiles([.25, .5, .75])
     np.testing.assert_allclose(q[:, 0], [-100., 0., 100.], atol=1.e-9)
+
+
+def test_trend_protection_includes_one_ray_arcs_and_respects_rotation():
+    from src.empirical_isopach.models.wrapped_angular.trend import protected_arcs
+
+    # Even a ring of four bearings leaves only one spoke in each 180° arc.
+    assert protected_arcs(np.arange(4) * np.pi / 2) == ((0., 2*np.pi),)
+    assert protected_arcs(np.arange(6) * np.pi / 3) == ()
+    for turn in [0., .1, 91., 187., 351.]:
+        angles = np.r_[np.arange(-100., 101., 20.), 180.] + turn
+        rays0 = np.sort(np.angle(np.exp(1j*np.deg2rad(angles))))
+        (arc,) = protected_arcs(rays0)
+        centre, width = arc
+        assert np.rad2deg(width) == pytest.approx(160.)
+        assert np.cos(centre - np.deg2rad(turn)) == pytest.approx(-1.)
+
+
+@pytest.fixture
+def trend_model(monkeypatch):
+    from src.empirical_isopach.models.wrapped_angular import regional
+
+    monkeypatch.setattr(regional, "SCALES", (12.,))
+    monkeypatch.setattr(regional, "GEOMETRIES", ((2., 1.),))
+    monkeypatch.setattr(regional, "NOISES", (.55,))
+    monkeypatch.setattr(regional, "ARCHIVES", ((0., 1., 1.),))
+    return with_transport(registry()["angular-reach"], "transport-trend")
+
+
+def test_trend_keeps_supported_narrow_and_falls_back_on_sparse_surveys(trend_model):
+    for name in ("sparse-flank", packet.FAMILY):
+        with pytest.raises(ValueError, match="Unsupported"):
+            with_transport(registry()[name], "transport-trend")
+    fit = trend_model.fit(cross_sections(), 0.)
+    assert isinstance(fit, ProtectedReach)
+    for n in (3, 4):
+        obs = Observations(rays(np.arange(n) * 360 / n, 100.), np.arange(n, dtype=float),
+                           np.zeros(n, bool), np.zeros(n), np.arange(n))
+        baseline = registry()["angular-reach"].fit(obs, 0.)
+        fallback = trend_model.fit(obs, 0.)
+        assert fallback.continuation == baseline.continuation
+        np.testing.assert_array_equal(fallback.distribution(obs.xy).quantile(.5),
+                                      baseline.distribution(obs.xy).quantile(.5))
+
+
+def test_trend_median_and_bed_are_the_same_spatial_shift(trend_model):
+    from src.empirical_isopach.models.review import Median
+    from src.empirical_isopach.models.wrapped_angular.trend import TransportTrend
+
+    earth = EarthDomain.wgs84(46.)
+    axes = [earth.axis_scale, 1 / earth.axis_scale]
+    xy = rays(np.r_[np.arange(-100., 101., 20.), 180., 180.], [120.]*12 + [24.]) * axes
+    n = len(xy)
+    obs = Observations(xy, np.linspace(2., -1., n), np.zeros(n, bool), np.zeros(n), np.arange(n))
+    with using_numerics("accelerated"):
+        fit = trend_model.fit(obs, 46.)
+        assert isinstance(fit, TransportTrend) and trend_model.check(fit)
+        assert len(fit.rays) == 12
+        with pytest.raises(ValueError, match="no joint"):
+            RegionalField.from_fit(fit)
+        probes = rays([180., -118., 100., 70., 0., 0., 0., 0.],
+                      [200., 600., 50., 240., 120., 30., 0., earth.rho_max]) * axes
+        shift, weight = fit.adjustment(probes)
+        np.testing.assert_allclose(weight, [0., 0., 0., .25, .5, .5, 0., 0.], atol=1.e-12)
+        np.testing.assert_array_equal(shift[:3], 0.)
+        assert abs(shift[4]) > 1.e-4
+        assert np.max(abs(shift)) <= np.log(4.)
+        # A very large contrast still fades smoothly over the inner survey.
+        huge = replace(fit, difference=np.full_like(fit.difference, 1.e4))
+        np.testing.assert_allclose(huge.adjustment(probes)[0][4:6],
+                                   [np.log(2.), np.log(4.)/257.], atol=1.e-12)
+        a, b = [model.distribution(probes).quantile(.5) for model in (fit.original, fit.narrow)]
+        latent = fit.distribution(probes)
+        np.testing.assert_allclose(latent.cdf(a + shift), .5, atol=1.e-8)
+        np.testing.assert_allclose(Median(fit).central(probes)*np.log(10.),
+                                   latent.quantile(.5), atol=1.e-8)
+        sd = np.linspace(.1, .4, len(probes))
+        bed = fit.distribution(probes, noise=True, log_sd=sd)
+        y = np.linspace(-3., 1., len(probes))
+        original = fit.original.distribution(probes, True, sd)
+        narrow = fit.narrow.distribution(probes, True, sd)
+        expected = ((1. - weight) * original.cdf(y - shift)
+                    + weight * narrow.cdf(y - shift - a + b))
+        np.testing.assert_allclose(bed.cdf(y), expected, atol=1.e-10)
+        np.testing.assert_array_equal(bed.cdf(y)[:3], original.cdf(y)[:3])
+
+
+def test_trend_collapses_in_very_narrow_corridors(trend_model):
+    earth = EarthDomain.wgs84(0.)
+    axes = [earth.axis_scale, 1 / earth.axis_scale]
+    xy = rays(np.arange(5.), 100.) * axes
+    obs = Observations(xy, np.arange(5, dtype=float), np.zeros(5, bool), np.zeros(5), np.arange(5))
+    fit = trend_model.fit(obs, 0.)
+    # Only a 2° opening between the overlapping single-spoke protections.
+    # Even an extreme contrast must not create a full-height narrow spur.
+    huge = replace(fit, difference=np.full_like(fit.difference, 1.e4))
+    delta, weight = huge.adjustment(rays([1., 2., 3.], 250.) * axes)
+    np.testing.assert_array_equal(delta[[0, 2]], 0.)
+    assert 0. < delta[1] < .005 and 0. < weight[1] < .002
+
+
+def test_trend_map_handles_separated_mixtures_on_reference_backend():
+    from src.empirical_isopach.core.distributions import Marginals
+    from src.empirical_isopach.models.wrapped_angular.trend import TransportTrend
+
+    class Separated:
+        def distribution(self, xy):
+            return Marginals([.5, .5], np.tile([[-100.], [100.]], (1, len(xy))),
+                             np.tile([[1.], [4.]], (1, len(xy))))
+
+    earth = EarthDomain.wgs84(0.)
+    xy = rays(np.arange(0., 360., 30.), 100.)
+    angles = AngularReach.directions(xy, earth)
+    with using_numerics("reference"):
+        model = TransportTrend.from_training(Separated(), Separated(), earth, angles, (), xy)
+        probes = np.array([[0., 0.], [0., 250.]])
+        expected = model.distribution(probes).quantile(.5)
+        # Keep the original reference quantile at the vent. In the pool
+        # the plateau guard resolves the unequal tails of the components.
+        assert expected[0] == 0.
+        assert expected[1] == pytest.approx(-100./3)
+        np.testing.assert_allclose(model.median(probes), expected, atol=1.e-9)

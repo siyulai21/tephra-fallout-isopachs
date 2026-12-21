@@ -20,6 +20,7 @@ from ..visualization.deposit_field import digest, doubling_levels, read_grid, sa
 from ..visualization import deposit_maps as maps
 from .wrapped_angular import reach
 from .wrapped_angular.geometry import NARROW
+from .wrapped_angular.trend import TransportTrend
 
 
 class Median:
@@ -29,9 +30,12 @@ class Median:
         self.field = field
 
     def central(self, xy):
-        return np.concatenate([
-            self.field.distribution(xy[i:i+256]).quantile(.5) for i in range(0, len(xy), 256)
-        ]) / np.log(10.)
+        def median(points):
+            if isinstance(self.field, TransportTrend):
+                return self.field.median(points)
+            return self.field.distribution(points).quantile(.5)
+
+        return np.concatenate([median(xy[i:i+256]) for i in range(0, len(xy), 256)]) / np.log(10.)
 
 
 def pair(record, model, reference):
@@ -47,13 +51,19 @@ def pair(record, model, reference):
     # leaves more than 10 km between rays and can polygonize a curved tip.
     bearings = 720 if isinstance(fit, reach.ProtectedReach) else 240
     fields = [read_grid(path), sample_field(Median(fit), data, latitude, n_angles=bearings)]
-    if model.name == f"{reach.FAMILY}+{NARROW}":
+    if model.name in (f"{reach.FAMILY}+{NARROW}", f"{reach.FAMILY}+{reach.TREND}"):
         support = fit.support if isinstance(fit, reach.ProtectedReach) else None
         receipt = dict(receipt, crosswind_support=dict(
             active=support is not None, bearings=bearings,
             distal_centres=len(support.far) if support else 0,
             inner_centres=len(support.near) if support else 0,
         ))
+        if isinstance(fit, TransportTrend):
+            receipt["crosswind_support"].update(
+                trend_active=True, training_bearings=len(fit.rays), radii_km=fit.rings.tolist(),
+                protected_arcs_deg=[dict(centre=np.degrees(c) % 360., width=np.degrees(w))
+                                    for c, w in fit.gaps],
+            )
     return data, meta, fields, receipt
 
 
