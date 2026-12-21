@@ -17,6 +17,13 @@ class Flank:
     scale: float
     deficit: tuple[float, ...]
 
+    def __post_init__(self):
+        # The dispersed envelope assumes that this term only attenuates.
+        values = np.asarray(self.deficit)
+        if (not np.isfinite(self.scale) or self.scale <= 0 or values.shape != ANGLE.shape
+                or not np.all((0. <= values) & (values <= 1.))):
+            raise ValueError("Invalid sparse flank scale or deficit")
+
     @classmethod
     def from_training(cls, xy, axis):
         """Estimate angular coverage independently of the number of sites along each ray."""
@@ -57,7 +64,7 @@ class Flank:
         return amount, features * (sd / np.linalg.norm(features, axis=1))[:, None]
 
 
-def fit(data, latitude):
+def fit(data, latitude, *, transport=None):
     """Fit the experimental prior with the ordinary wrapped likelihood and support policy."""
     from .fitting import condition
     from .geometry import DEFAULT_CONTINUATION, Continuation
@@ -67,7 +74,8 @@ def fit(data, latitude):
         raise ValueError("Supply training rows with the reported-minimum fitting policy applied")
     axis = EarthDomain.wgs84(latitude).axis_scale
     flank = Flank.from_training(data.xy, axis)
+    mode = transport or DEFAULT_CONTINUATION
     if flank is None:
-        return condition(data, latitude)
-    parent = Continuation.from_training(DEFAULT_CONTINUATION, data.xy, axis)
+        return condition(data, latitude, continuation=mode)
+    parent = Continuation.from_training(mode, data.xy, axis)
     return Posterior.fit(data, latitude, continuation=replace(parent, flank=flank))

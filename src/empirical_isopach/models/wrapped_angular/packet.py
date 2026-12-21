@@ -9,7 +9,7 @@ from ...core.earth import EarthDomain
 from ...core.numerics import REFERENCE
 from .geometry import (
     ALL_BEARING, TWO_REACH, DEFAULT_CONTINUATION, LOCAL_DIRECTION, LOCAL_MODES, NORMALIZED_TRANSPORT,
-    TAPERED_ADVECTION, DISPERSED, Continuation,
+    TAPERED_ADVECTION, DISPERSED, LOCALIZED, NARROW, Continuation,
 )
 from .field import Coefficients, RegionalField, Deposit, CoherentFields
 
@@ -28,7 +28,9 @@ PROTOCOL_V6 = "wrapped-angular-local-direction-v6"
 PROTOCOL_V7 = "wrapped-angular-normalized-transport-v7"
 PROTOCOL_V8 = "wrapped-angular-tapered-advection-v8"
 PROTOCOL_V9 = "wrapped-angular-dispersed-transport-v9"
-LOCAL_PROTOCOLS = (PROTOCOL_V6, PROTOCOL_V7, PROTOCOL_V8, PROTOCOL_V9)
+PROTOCOL_V10 = "wrapped-angular-localized-transport-v10"
+PROTOCOL_V11 = "wrapped-angular-narrow-transport-v11"
+LOCAL_PROTOCOLS = (PROTOCOL_V6, PROTOCOL_V7, PROTOCOL_V8, PROTOCOL_V9, PROTOCOL_V10, PROTOCOL_V11)
 
 
 def effective_mode(xy, latitude, continuation=DEFAULT_CONTINUATION):
@@ -45,6 +47,10 @@ def effective_mode(xy, latitude, continuation=DEFAULT_CONTINUATION):
 
 
 def protocol(mode):
+    if mode == NARROW:
+        return PROTOCOL_V11
+    if mode == LOCALIZED:
+        return PROTOCOL_V10
     if mode == DISPERSED:
         return PROTOCOL_V9
     if mode == NORMALIZED_TRANSPORT:

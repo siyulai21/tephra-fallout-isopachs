@@ -1,8 +1,100 @@
-# Does a broad gap justify a shorter dispersal distance?
+# How far does fallout extend beyond the survey?
+
+## Localized transport for the wrapped family
+
+**Use for prediction experiments. Keep the released maps.** Deposits can thicken downwind and change direction. An angular pattern near the vent can provide little information about the shape several hundred kilometres away. Two opt-in resolutions of the [regional covariance](../../src/empirical_isopach/models/wrapped_angular/geometry.py) let the field change across distance. Both work with the wrapped model, [sparse flanks](../../src/empirical_isopach/models/sparse-flank.md) and Angular Reach. All three keep their earlier behaviour without an override.
+
+- `localized-transport` combines [dispersed transport](dispersed-transport.md) with overlapping windows on log radius. Its path loss is nonnegative. At radius $r$ and bands $B=3,12,\ldots,12288$ km, keep the seven radial transitions at unit amplitude, including their continuation inside the physical nearest training radius $a$. Use separate windows proportional to $\exp[-(\log_4(\sqrt{r^2+9}/B))^2]$ for angular variation. Normalize their vector to unit length to prevent a variance trough between bands.
+- For orders $m=0,\ldots,8$ normalize masses proportional to $(2-\mathbf{1}_{m=0})\exp[-(mp/2)^2/2]$. Multiply each window by the square root of the mass, amplitude $A$ and the paired sine and cosine at order $m$. Use $A,p\in\{1,2\}$ in the existing mixture. Apply $h^m$ with $h=r\sqrt{1-(r/R)^2}/\sqrt{r^2+9+a^2}$ and Earth rim $R$. At zero order use just $h^2$. Directional effects taper at both poles and weaken inside a large sampling gap around the vent.
+- `narrow-transport` adds a scale for coherent crosswind variation. Use four windows $\exp[-(\log_2(\sqrt{r^2+9}/B))^2]$ with centres at 96, 192, 384 and 768 km. These windows fade outside that range. Pair orders 1–32 with normalized masses proportional to $\exp[-(m/10)^2/2]$, amplitude 2 and the same taper with $12^2$ replacing $9$. This permits a secondary maximum on a narrow fan without specifying a bearing, station or eruption.
+- Preserve the original [angular stretch](#what-the-model-assumes) for Angular Reach only. Apply it to the regional coordinates for both training and prediction. Full-survey Tajogaite has no qualifying gap, so the stretch is off there. Sparse flanks instead attenuate angular deviations and add residual features. Apply the dispersed vent-relative variance bound to all features together. For each new transport component the prior expected Gaussian multiplier relative to the vent is at most ten. Individual draws remain unbounded. In those components the physical transport envelope still holds because the stretch only increases radius and the fitted flank penalty is nonnegative.
+
+Local scatter, observation policy, physical area and signed partitions stay fixed. Fit minima at face value and restore qualifiers for scoring. Neither variant treats blank areas as zero. Packets v10 and v11 store the two wrapped resolutions. A fitted angular deformation or sparse flank remains restricted to prediction and map review. Unmodified fits keep their original packet formats. For the three-harmonic sensitivity, retain the first two angular orders and pool all higher pointwise variance at order three after tapering. This keeps each location’s marginal variance fixed.
+
+## Mount St. Helens, 18 May 1980
+
+**Distal prediction improves, with substantial undercoverage.** Train on 154 of the [206 accepted records](../../eruptions/mount-st-helens-1980/README.md) and withhold the 52 most distant measurements. Each entry compares the original model to the same model with narrow transport. Loss is mean negative log predictive density for a measured log bed, lower is better. Geographic and quadrant results give eligible folds equal weight.
+
+| Predictor | Geographic | Quadrants | Distal | Distal beds within 50% | Within 95% |
+|---|---:|---:|---:|---:|---:|
+| Wrapped | 2.500 → 1.548 | 3.012 → 1.882 | 4.291 → 2.293 | 4 → 17 | 18 → 40 |
+| Angular Reach | 2.373 → 1.648 | 3.342 → 3.340 | 4.352 → 2.326 | 2 → 18 | 18 → 40 |
+| Sparse flank | 2.303 → 1.543 | 2.701 → 2.050 | 4.214 → 2.294 | 4 → 17 | 18 → 40 |
+
+For wrapped, mean absolute error in natural log cm falls from 3.54 to 1.70. The bed median is closer on the log scale at 47/52 sites and undershoots 38, down from 50. Eleven measurements still exceed the new 97.5th percentile, including nine on the [Missoula traverse](../../data/audits/mount-st-helens-1980/reinspection/README.md) and TBUNKNOWN near Butte. Some Montana thicknesses share a loading calibration. Only JD21 falls below the 2.5th percentile. Other evidence can fare worse. Sparse flank geographic interval loss rises from 4.24 to 4.34.
+
+**The distant maximum remains too weak.** With all sites included, regional medians at [JD10, JD11 and JD12](../../data/audits/mount-st-helens-1980/reinspection/field-sites.csv) rise from 0.47, 0.46 and 0.43 cm to 1.89, 1.89 and 1.72 cm. After withholding all three together, those estimates fall to 1.80, 1.79 and 1.63 cm. The beds measure 2.67, 7 and 4.44 cm. These sites are closer to the vent than the 52 withheld above. At Ritzville the predicted A to F thickness ratio rises from 2.85 to 69. It should exceed 400. A measures 4 cm against 1.91 cm, F less than 0.01 cm against 0.028 cm.
+
+**Keep the released reconstruction provisional.** At measured and minimum stations, the number of direct regional medians below 1 cm where the bed reaches that threshold falls from 39 to 10 of 104. Misses at 2 cm rise from 18 to 23 of 59. At 4 cm they fall from 30 to 16 of 30, but the prediction stays below 8 cm at all eleven beds that thick. Review the 1, 2 and 4 cm lines at all three scales, including detached loops outside the normal display criteria. The 1 cm reach grows from 172 to 443 km, with a sharp indentation where the eastern lobe meets the broad southwest extension. A separate 4 cm patch east of the vent has field support. The tiny vent loop misses the thick northeast transect. The [Angular Reach correction](#keeping-distal-changes-out-of-empty-sectors) removes the southwest expansion.
+
+The largest survey gap spans 182° and accounts for 29.3% of the narrow wrapped median integral, up from 2.6%. Sparse flank puts 21.4% there. For plain narrow wrapped the grid integrates to 1.548 km³ and quadrature gives 0.770, 1.551 and 3.754 km³ for the pointwise quartile maps. The conditional 95% draw interval is 1.10–18.70 km³. The 13 survey-majority ranks give 1.095 exponential, 3.308 power and 1.058 Weibull. The infinite-plane power tail diverges. Reject a volume revision.
+
+Individual narrow draws were poorly resolved on the old integration grids. At 65,536 draws per population the worst discrepancy reached 8.04%. For these draws increase the two radial orders from 12 and 20 to 20 and 32, with 192 and 288 bearings. At the same population size the worst discrepancy falls below 0.0005%. The unchanged 1% criterion passes at 4,096 draws per population. The independent larger run gives 1.10–19.01 km³. These checks address integration accuracy alone.
+
+### Keeping distal changes out of empty sectors
+
+The founder flagged the southwest expansion. In original Angular Reach the 1 cm radius at 225° is 9.8 km. The broader localization gives 15.0 km. Initial narrow Angular Reach gives 38.2 km. Even adding just the narrow residual to the old basis moves that flank in a pilot. Refitting the shared parameters lets distant observations change predictions on the opposite side.
+
+**For Angular Reach with narrow transport only**, fit original and narrow Angular Reach to the same training rows. [Pool their predictive distributions](../../src/empirical_isopach/models/wrapped_angular/reach.py) before scoring or taking medians. Apply the weight to probabilities and densities, including censored events. Let $S(t)=u^2(3-2u)$ for $u$ clipped to $[0,1]$ from $t$. Use the original four-bearing minimum and only actual empty arcs wider than 120°. For an arc of width $L$ and angular distance $d$ outside its nearest edge (zero within), multiply the narrow weight by
+
+$$
+1-S((L-120°)/60°)\,[1-S(\min(r,R-r)/48)\,S(d/\min(60°,(360°-L)/2))].
+$$
+
+Here $r$ is physical chart radius in km and $R$ is the Earth rim. Start at weight one. Direction fades out near both poles. An empty half-circle keeps the original prediction throughout that gap. A radial cutoff alone leaves the weight at one, as on the complete Tajogaite survey. The rule conserves the original uncertainty in a large gap without claiming that the wind is known. This pool supplies marginal predictions only. It has no joint volume interval.
+
+- Across all 122 grid bearings inside the St. Helens gap from 133.1° to 315.0°, all three contour radii match original Angular Reach. The 1 cm line returns to 9.8 km southwest and stays at 410.9 km along 69° toward Ritzville. The gap contribution falls from 0.290 to 0.011 km³ (21.2% to 1.2%). The median grid integrates to 0.914 km³, with a coarser grid giving 0.902. Sixteen survey-majority ranks give 0.793 exponential, 1.272 power and 0.785 Weibull. These are exploratory. The 1 cm line still turns inward by 84° about 43 km east and 44 km north of the vent. The corrected 4 cm loops miss 23/30 thick sites versus 15 before pooling.
+- Initial narrow Angular Reach gave 1.474 geographic, 1.897 quadrant and 2.294 distal loss. Pooling retains the distal coverage gain but quadrant coverage at nominal 95% falls from 96.4% to 60.3%. Geographic minimum loss rises from 0.268 to 1.263. Withhold a lobe and the training bearings can mimic an upwind sector. At Aso-4 hiding CSH1 and U1429B reduces the two bed medians from 9.7 and 13.1 cm before pooling to 5.2 and 7.5 cm against 32 and 27 cm observed. The same rule preserves the original northwest Hudson radius and also the questionable southern Vesuvius extension. Its Vesuvius measured losses are 1.052 geographic, 1.267 quadrant and 1.387 distal. Keep the correction optional.
+
+All St. Helens results here are development evidence. An initial two-window experiment covered 39/52 with wrapped but predicted only 0.96 cm at JD11. After seeing that result we chose the shorter, overlapping windows using the complete map and a JD10–12 omission. The 52-bed test was already exposed. Keep the [Ritzville transect](../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md) out of fitting. Some of its fields may overlap the site survey.
+
+## Catalogue test of the broader resolution
+
+The first attempt in [PR 283](https://github.com/siyulai21/tephra-fallout-isopachs/pull/283) changed extrapolation only beyond sampled distances. It preserved station predictions but lost to the released fit on all three designs. We dropped it. Before the next run we fixed the broader resolution and required better measured prediction on all three designs, tighter extreme tails and numerical convergence. Compare released wrapped with Angular Reach using localized transport across all 38 exposed surveys at `600da09a`. This comparison includes several simultaneous changes. It cannot attribute a gain to the gap rule alone.
+
+| Design | Measured | Minimum | Upper | Interval | 50% coverage | 95% coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| Geographic | 1.357 → 1.270 | 1.613 → 1.384 | 0.919 → 0.868 | 2.818 → 2.703 | 49.9 → 52.3% | 91.7 → 93.5% |
+| Quadrants | 1.827 → 1.649 | 1.395 → 1.247 | 0.648 → 0.593 | 2.949 → 2.892 | 42.6 → 48.5% | 89.4 → 93.1% |
+| Distal | 1.783 → 1.594 | 2.185 → 2.004 | 0.690 → 0.668 | 2.732 → 2.605 | 43.2 → 45.6% | 83.5 → 85.2% |
+
+All 320 refits passed numerical checks. Score each evidence class separately, averaging by eligible fold then survey. There are 10,461 repeated test rows. Measured loss improves in 29/38 geographic, 27/37 quadrant and 29/38 distal comparisons. Each mean improvement survives dropping any one survey. YTT distal loss rises by 0.295. Coverage remains below 95% in every design.
+
+**Geological review fails.** Inspect 232 doubling levels across three scales. Use full 193 × 240 grids for Vesuvius 1631, Enco, Hudson, Aso-4, Tajogaite, St. Helens, Tambora, Hunga, El Reventador, Neltume, Kikai and Minoan. Screen the other 26 with 97 × 120 grids and 1,024 systematic posterior midpoints ordered by stored group and then shape. At mapped stations the maximum difference from a full-mixture direct evaluation is 0.015 log₁₀ cm. That check says little about unseen areas. At matching grid resolutions, missed measured or minimum site-level pairs fall from 1,600 to 1,374 of 12,586. Inward turns ≥20° over 2% of the largest loop on each side rise from 10 to 57. At full resolution Kikai 64 cm and Minoan 8 cm still turn inward by 113° and 108°. The El Reventador 1 cm line excludes the vent.
+
+- Vesuvius 4 cm turns from 133.5° to 97.5° and shortens south from 54.1 to 26.3 km. The 16 cm line recovers ten readings, but 8 cm misses 17/41 instead of 3/41. Disabling the stretch alone gives 36.5 km south and **the same 17 misses**. The median grid integrates to 1.137 km³. Nine bracketed ranks give 0.462 exponential, 40.26 power and 0.560 Weibull. Reject the power extrapolation.
+- Hudson’s northwest 4 cm reach falls from 54.3 to 44.0 km with the stretch, still above the published 29.8 km. With southwest Aso-4 cores CSH1 and U1429B withheld together, the stretch lowers predictions from 17.0 and 22.3 cm to 10.2 and 13.4 cm. They measure 32 and 27 cm. A broad gap over water can hide substantial fallout.
+- Of 32,768 coherent Vesuvius volume draws, none exceeded a million km³. Five did under original Angular Reach. The conditional central 95% interval is 0.384–36.25 km³, still implausibly broad. Enco passes refinement at 0.550–84.91 km³. The released Enco warning stands.
+- Repeat the [known-deposit challenge](#hiding-known-fallout) with seeds 72437 and 72438. With the main lobe hidden, the released fit misses 7,227 of 50,198 true inclusions, original Angular Reach 8,587 and localized Angular Reach about 9,608 using the midpoint screen. Excess inclusions are 2,493, 1,858 and 1,917. With sparse opposite spokes misses decline from 1,688 to 447 but excesses rise from 3,584 to 5,624. Missing bearings alone cannot resolve transport.
+
+## Narrow transport across surveys
+
+Changing only the transport of the wrapped parent improves measured distal loss from 1.783 to 1.538, with gains in 26/38 surveys. The mean reduction is 0.197 without St. Helens. Askja 1875 and Youngest Toba Tuff worsen by 0.525 and 0.431. Measured coverage rises from 43.2% to 49.6% at nominal 50% and from 83.5% to 89.1% at nominal 95%. Minimum loss falls from 2.185 to 1.802 across 17 eligible surveys, upper-limit loss from 0.690 to 0.545 across 16 and interval loss from 2.732 to 2.563 across 23. All 38 distal fits pass numerical checks on the same splits, with 1,188 withheld records. The full 320-fold comparison and catalogue-wide visual review above concern the broader resolution. The three-way narrow map review covers only St. Helens.
+
+## Run the transport tests
+
+Use the [original controls](#reproduce-the-comparison) and fresh destinations. To check narrow transport across the catalogue, run the second benchmark without `--case` and retain just `--model wrapped-angular-covariance` and the distal rows. Fit each complement independently. The same options work with `review` for one model at a time.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+tephra-isopachs benchmark --transport localized-transport --model angular-reach \
+  --reference eruptions --output localized.csv
+tephra-isopachs benchmark --transport narrow-transport --case mount-st-helens-1980 \
+  --model wrapped-angular-covariance --model angular-reach --model sparse-flank \
+  --reference eruptions --output helens.csv
+tephra-isopachs review mount-st-helens-1980 --model angular-reach \
+  --transport narrow-transport --numerics accelerated --output helens-review
+tephra-isopachs fit mount-st-helens-1980 --transport narrow-transport \
+  --numerics accelerated --output helens-narrow
+~~~
+
+## Original Angular Reach
+
+The CSV, plate, tests of the original scores and reproduction instructions below refer to [600da09a](https://github.com/siyulai21/tephra-fallout-isopachs/tree/600da09a47cb6dc519d5946307625c9cbdf429e7).
 
 **Keep angular reach experimental.** At Vesuvius in 1631 it shortens the southern 4 cm radius by 14 km and keeps the same three misses at 8 cm. It also loses the last station inside the 16 cm line. In known deposits it can erase a real hidden lobe. The [published reconstruction](../../eruptions/vesuvius-1631/README.md) remains provisional. Neither fit establishes the wind or a reliable whole-deposit volume.
 
-[Implementation](../../src/empirical_isopach/models/wrapped_angular/reach.py) · [Paired scores](../../comparisons/angular-reach.csv) · [Tests](../../tests/test_angular_reach.py)
+[Original implementation](https://github.com/siyulai21/tephra-fallout-isopachs/blob/600da09a47cb6dc519d5946307625c9cbdf429e7/src/empirical_isopach/models/wrapped_angular/reach.py) · [Paired scores](../../comparisons/angular-reach.csv) · [Tests](../../tests/test_angular_reach.py)
 
 ## What the model assumes
 
@@ -136,7 +228,7 @@ Loss is negative log predictive density in log cm for measurements or negative l
 
 ## Reproduce the comparison
 
-Use the checkout containing this page with the fitting editions above. Install the package, use one BLAS and OpenMP thread per process and choose fresh output paths. The [benchmark](../../src/empirical_isopach/models/benchmark.py) verifies the reference input and ordered split identities before refitting. The released command for a principal fit is unchanged.
+These commands reproduce the original comparison at `600da09a`. They still select the original transport unless you supply `--transport`. Install the package, use one BLAS and OpenMP thread per process and choose fresh output paths. The [benchmark](../../src/empirical_isopach/models/benchmark.py) verifies the reference input and ordered split identities before refitting. The released command for a principal fit is unchanged.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1

@@ -6,6 +6,10 @@ from .source import excess_volume
 
 PROBABILITIES = (0.25, 0.5, 0.75)
 RULES = ((12, 72, 0.5), (20, 144, 0.25))
+# The exponential of a log field with 32 harmonics can carry substantial
+# energy above order 32. Individual realizations need finer sampling than
+# smooth pointwise quantiles. Refine both rules, including the radial windows.
+NARROW_DRAW_RULES = ((20, 192, 0.5), (32, 288, 0.25))
 
 
 def integrate(deposit, xy, latitude, *, rules=RULES, prior_power=12):
@@ -76,8 +80,12 @@ def integrate(deposit, xy, latitude, *, rules=RULES, prior_power=12):
 
 def joint_volumes(deposit, data, latitude, counts=(256, 1024, 4096, 16384, 65536)):
     """Independently refine the interval of whole-field integrals, including conditional local peaks."""
+    from .geometry import NARROW
     from .source import coordinates, proposals, log_shape, amplitude_proposal, conditional_weights
 
+    continuation = getattr(deposit.regional, "continuation", None)
+    narrow = continuation is not None and continuation.mode == NARROW
+    rules = NARROW_DRAW_RULES if narrow else RULES
     domain = EarthDomain.wgs84(latitude)
     edges = np.unique([0.0, 3.0, 30.0, 300.0, float(domain.rho(data.xy).max()), domain.rho_max])
     near = deposit.local(data.xy)
@@ -116,7 +124,7 @@ def joint_volumes(deposit, data, latitude, counts=(256, 1024, 4096, 16384, 65536
         # A last fourfold refinement is reserved for unstable tails. Keep
         # peak field allocation at most as large as the 16,384-draw step.
         batch = min(256, max(1, 4194304 // count))
-        for order, angles, phase in RULES:
+        for order, angles, phase in rules:
             volume = extra.copy()
             for xy, area in earth_cells(domain, edges, order, angles, 8.0, phase):
                 for i in range(0, len(xy), batch):
@@ -147,13 +155,16 @@ def joint_volumes(deposit, data, latitude, counts=(256, 1024, 4096, 16384, 65536
         )
         if passed:
             break
-    return dict(
+    result = dict(
         probabilities=probabilities,
         quantiles_km3=quantiles.tolist(),
         passed=passed,
         refinement=history,
         final_draws_km3=values[-1].tolist(),
     )
+    if narrow:
+        result["quadrature"] = [dict(radial_order=r, bearings=n, phase=p) for r, n, p in rules]
+    return result
 
 
 def log_volume_mean_bound(regional):
@@ -163,9 +174,9 @@ def log_volume_mean_bound(regional):
     or numerical area quadrature. A separate source excess is not included.
     """
     from scipy.special import logsumexp
-    from .geometry import DISPERSED, INCREMENT_FACTOR, SHAPES, basis
+    from .geometry import DISPERSED_MODES, INCREMENT_FACTOR, SHAPES, basis
 
-    if regional.continuation.mode != DISPERSED:
+    if regional.continuation.mode not in DISPERSED_MODES:
         raise ValueError("The volume bound requires dispersed transport")
     reaches = np.array(SHAPES)[:, 0]
     radius = np.sqrt(2.0 * np.log(INCREMENT_FACTOR))

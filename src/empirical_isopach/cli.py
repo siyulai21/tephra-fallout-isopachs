@@ -5,9 +5,11 @@ from pathlib import Path
 import sys
 
 from .core.catalog import datasets, resolve_dataset
-from .models import registry
+from .models import registry, with_transport
 from .core.numerics import BACKENDS, REFERENCE, using_numerics
-from .models.wrapped_angular.geometry import CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, TWO_REACH
+from .models.wrapped_angular.geometry import (
+    CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, LOCALIZED_MODES, TWO_REACH,
+)
 from .models.wrapped_angular.packet import FAMILY
 
 
@@ -37,7 +39,8 @@ def main(argv=None):
     models = registry()
     commands.add_parser("methods", help="List prediction models")
     bench = commands.add_parser("benchmark", help="Compare fresh model fits on common buffered holdouts")
-    bench.add_argument("--model", choices=tuple(models), action="append", help="Repeat to select models (default all)")
+    bench.add_argument("--model", choices=tuple(models), action="append",
+                       help="Repeat to select models (default all, or wrapped alone with --transport)")
     bench.add_argument("--case", action="append", help="Repeat a catalogue slug (default all eruptions)")
     bench.add_argument("--reference", type=Path, help="Verify split identities against a checkout's eruptions directory")
     bench.add_argument("--output", type=Path, required=True, help="New fold-score CSV")
@@ -48,9 +51,18 @@ def main(argv=None):
                       help="Numerical backend for the candidate (use accelerated to match benchmark)")
     view.add_argument("--reference", type=Path, default=Path("eruptions"))
     view.add_argument("--output", type=Path, required=True, help="Parent for a new case directory")
+    for command in (bench, view):
+        command.add_argument("--transport", choices=LOCALIZED_MODES,
+                             help="Experimental transport for wrapped, angular-reach or sparse-flank")
     if argv and not argv[0].startswith("-") and argv[0] not in commands.choices:
         argv.insert(0, "compare")
     args = parser.parse_args(argv)
+    if args.command in ("benchmark", "review") and args.transport:
+        keys = (args.model or [FAMILY]) if args.command == "benchmark" else [args.model]
+        try:
+            models = {key: with_transport(models[key], args.transport) for key in keys}
+        except ValueError as exc:
+            parser.error(str(exc))
     if args.command in ("fit", "global", "compare"):
         from .models.wrapped_angular.report import wrapped_dataset
 
@@ -81,7 +93,7 @@ def main(argv=None):
             parser.error("Unknown eruption slug")
         with using_numerics(args.numerics):
             report = review(records[args.case], models[args.model], args.reference, args.output)
-        for name in ("Published wrapped", args.model):
+        for name in ("Published wrapped", models[args.model].name):
             peak = report[name]["grid_peak"]
             print(f"{name} grid peak {peak['cm']:.3g} cm at {peak['radius_km']:.3g} km from vent, "
                   f"{peak['nearest_km']:.3g} km from nearest fitted row")

@@ -10,7 +10,7 @@ from src.empirical_isopach.models.wrapped_angular import regional
 from src.empirical_isopach.models.wrapped_angular.field import Coefficients, RegionalField
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.geometry import (
-    DISPERSED, INCREMENT_FACTOR, LOCAL_DIRECTION, SCALES, SHAPES, TAPERED_ADVECTION,
+    DISPERSED, DISPERSED_MODES, INCREMENT_FACTOR, LOCAL_DIRECTION, SCALES, SHAPES, TAPERED_ADVECTION,
     Continuation, basis, transported_mean,
 )
 from src.empirical_isopach.models.wrapped_angular.integrate import log_volume_mean_bound
@@ -127,7 +127,8 @@ def test_qualified_and_measured_targets_have_separate_denominators():
     assert result["minimum_loss_sum"] == 4.
 
 
-def test_replay_and_held_value_independence(tmp_path, monkeypatch):
+@pytest.mark.parametrize("mode", DISPERSED_MODES)
+def test_replay_and_held_value_independence(tmp_path, monkeypatch, mode):
     monkeypatch.setattr(regional, "SCALES", (12.,))
     monkeypatch.setattr(regional, "GEOMETRIES", ((2., 1.),))
     monkeypatch.setattr(regional, "NOISES", (.55,))
@@ -139,7 +140,7 @@ def test_replay_and_held_value_independence(tmp_path, monkeypatch):
     fields = []
     for log_y in (-3., 5.):
         test = Observations(xy, np.full(3, log_y), np.zeros(3, bool), np.zeros(3), np.arange(20, 23))
-        dep, _, _, diag = fit(train, 47., target=test, continuation=DISPERSED)
+        dep, _, _, diag = fit(train, 47., target=test, continuation=mode)
         assert diag["directional_support"] > 0
         fields.append(dep)
     packet = tmp_path / "posterior.npz"
@@ -155,6 +156,39 @@ def test_replay_and_held_value_independence(tmp_path, monkeypatch):
     np.savez(packet, **wrong)
     with pytest.raises(ValueError, match="protocol"):
         read(packet, meta)
+
+
+def test_narrow_draws_resolve_exponentiated_angular_modes():
+    from src.empirical_isopach.core.earth import EarthDomain
+    from src.empirical_isopach.models.wrapped_angular.geometry import NARROW
+    from src.empirical_isopach.models.wrapped_angular.integrate import joint_volumes
+
+    class Harmonic:
+        source = None
+
+        def __init__(self, mode):
+            self.regional = self
+            self.continuation = Continuation(mode, 0., (1.,) * 16)
+
+        def local(self, xy):
+            return np.zeros(len(xy), bool)
+
+        def coherent(self, count, seed):
+            def draw(xy):
+                theta = np.arctan2(xy[:, 1], xy[:, 0])
+                return np.broadcast_to(2. * np.cos(24 * theta), (2, count, len(xy)))
+
+            return draw
+
+    data = Observations(np.array([[100., 0.]]), np.zeros(1), np.zeros(1, bool), np.zeros(1), np.arange(1))
+    # The third harmonic of the exponentiated wave aliases onto 72 bearings.
+    original = joint_volumes(Harmonic(DISPERSED), data, 0., counts=(2, 4))
+    assert not original["passed"]
+    refined = joint_volumes(Harmonic(NARROW), data, 0., counts=(2, 4))
+    assert refined["passed"]
+    assert [rule["bearings"] for rule in refined["quadrature"]] == [192, 288]
+    area = np.pi * EarthDomain.wgs84(0.).rho_max**2
+    np.testing.assert_allclose(refined["quantiles_km3"], 1.e-5 * area * np.i0(2.), rtol=1.e-7)
 
 
 def test_published_transport_comparison_matches_frozen_sites_and_coverage():

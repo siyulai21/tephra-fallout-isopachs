@@ -1,6 +1,7 @@
 """Pluggable training and prediction on the shared observation contract."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from functools import partial
 from typing import Callable, Protocol
 
 import numpy as np
@@ -29,8 +30,24 @@ class Model:
 
 def wrapped_checks(fit):
     from .wrapped_angular.report import numerical_checks
+    from .wrapped_angular.reach import ProtectedReach
 
+    if isinstance(fit, ProtectedReach):
+        return wrapped_checks(fit.original) and wrapped_checks(fit.narrow)
     return numerical_checks(fit.detail)["passed"]
+
+
+def with_transport(model: Model, transport: str) -> Model:
+    """Pair an existing wrapped predictor with a named experimental transport prior."""
+    from .wrapped_angular import flank, reach
+    from .wrapped_angular.geometry import LOCALIZED_MODES
+    from .wrapped_angular.packet import FAMILY
+
+    if transport not in LOCALIZED_MODES or model.name not in (FAMILY, reach.FAMILY, flank.FAMILY):
+        raise ValueError(f"Unsupported transport {transport} for {model.name}")
+    key = "continuation" if model.name == FAMILY else "transport"
+    return replace(model, name=f"{model.name}+{transport}",
+                   fit=partial(model.fit, **{key: transport}))
 
 
 def registry(*additional: Model) -> dict[str, Model]:
