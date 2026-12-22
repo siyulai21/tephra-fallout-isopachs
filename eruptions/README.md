@@ -2,11 +2,11 @@
 
 ## Angular Reach + transport trend
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-transport-trend/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/angular-reach.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-oldoinyo-lengai-2007/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/angular-reach.md)
 
-**38 eruptions · 4,698 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
+**39 eruptions · 4,844 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
 
-Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.337 and 1.583 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
+Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.319 and 1.553 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
 
 | Eruption and mapped fallout | Sites | Median km³ | Gap volume | Geographic coverage | Distal coverage |
 |---|---:|---:|---:|---:|---:|
@@ -33,6 +33,7 @@ Gap volume is the share between the two most widely separated adjacent station b
 | [Mocho-Choshuenco, Pirehueico eruption · 11,549–8,828 cal yr BP](mocho-pirehueico/README.md)<br>Plinian fallout sequence, MC5 | 30 | 2.494 | 13.9% | 75.0% | 42.9% |
 | [Mount St. Helens eruption · 18 May 1980](mount-st-helens-1980/README.md)<br>Blast-cloud, sustained column and co-ignimbrite fallout · **check warnings** | 206 | 0.8408 | 1.3% | 90.9% | 76.9% |
 | [Novarupta (Katmai) · 6–8 June 1912](novarupta-1912/README.md)<br>Primary airfall, Episodes I–III | 72 | 19.37 | 1.9% | 95.0% | 100.0% |
+| [Oldoinyo Lengai (Tanzania) · 2007–08 CE](oldoinyo-lengai-2007/README.md)<br>Cumulative ash and lapilli fall across all explosive phases | 146 | 0.08778 | 12.9% | 98.4% | 100.0% |
 | [Mount Pinatubo climactic eruption · 15 June 1991 CE](pinatubo-1991-layer-c/README.md)<br>Climactic Layer C airfall · **check warnings** | 235 | 5.553 | 2.2% | 97.3% | 57.7% |
 | [El Reventador (Ecuador) · 3 November 2002](reventador-2002/README.md)<br>Ash fall observed 3–6 November, mixed compaction · **check warnings** | 68 | 0.09181 | 11.9% | 86.1% | 42.9% |
 | [Sakurajima An-ei eruption · 1779–1782 CE](sakurajima-anei/README.md)<br>P2 airfall | 97 | 2.856 | 1.7% | 87.5% | 77.8% |

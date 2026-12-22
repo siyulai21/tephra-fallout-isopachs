@@ -2,7 +2,7 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](../docs/methods/regional-overlap.md#angular-reach-on-the-broad-process) for the effects on held-out predictions.
 
-[Angular Reach + transport trend](../docs/methods/angular-reach.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-transport-trend/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + transport trend](../docs/methods/angular-reach.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-oldoinyo-lengai-2007/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
 [Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#primary-reconstruction) shows why a high coverage score can coexist with a poorly supported dispersal direction.
 
@@ -10,7 +10,7 @@
 
 ### Effect on bulk volume
 
-Compare the [new estimates](principal-volumes.csv) with the [previous wrapped estimates](wrapped-volumes.csv) for the same 4,698 accepted observations. In 14 of 38 cases the median map integral changes by more than 10%. The largest relative shifts are [Tajogaite](../eruptions/tajogaite-2021/README.md) from 0.141 to 0.0687 km³ and [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md) from 0.579 to 0.841 km³. A coastal sampling limit at Tajogaite and the thin distal lobe at St. Helens make the volume sensitive to the inferred footprint. Both estimates include fallout beyond the displayed contours. The change measures sensitivity to the model. Neither survey establishes the true bulk volume.
+Compare the [new estimates](principal-volumes.csv) with the [previous wrapped estimates](wrapped-volumes.csv) for the 4,698 accepted observations shared by those editions. [Oldoinyo Lengai](../eruptions/oldoinyo-lengai-2007/README.md) joins the primary catalogue after that comparison. In 14 of 38 cases the median map integral changes by more than 10%. The largest relative shifts are [Tajogaite](../eruptions/tajogaite-2021/README.md) from 0.141 to 0.0687 km³ and [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md) from 0.579 to 0.841 km³. A coastal sampling limit at Tajogaite and the thin distal lobe at St. Helens make the volume sensitive to the inferred footprint. Both estimates include fallout beyond the displayed contours. The change measures sensitivity to the model. Neither survey establishes the true bulk volume.
 
 ## Earlier experiments and wrapped archive
 

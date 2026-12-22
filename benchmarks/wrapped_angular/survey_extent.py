@@ -16,6 +16,7 @@ from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.models.wrapped_angular.report import digest
 from src.empirical_isopach.visualization.deposit_field import read_grid
 
+from . import wrapped_records
 from .catalogue import ROOT, result_home
 
 TABLE = ROOT / "comparisons/survey-extent.csv"
@@ -261,7 +262,8 @@ def case_result(record, folder=None):
 
 
 def table():
-    return pd.DataFrame([case_result(r) for r in sorted(datasets(), key=lambda r: r["slug"])])
+    records = sorted(wrapped_records(datasets()), key=lambda r: r["slug"])
+    return pd.DataFrame([case_result(r) for r in records])
 
 
 def verify(current, path=TABLE):
@@ -325,7 +327,7 @@ def main():
         current.to_csv(args.output, index=False, float_format="%.12g", lineterminator="\n")
     if args.cross_check:
         lookup = current.set_index("eruption")
-        worst = max((err, r["slug"]) for r in datasets()
+        worst = max((err, r["slug"]) for r in wrapped_records(datasets())
                     for err in independent_check(r, lookup.loc[r["slug"]]))
         print(f"Largest difference relative to map volume: {worst[0]:.5%} ({worst[1]}).")
     print(f"Checked survey extent on {len(current)} whole-Earth median grids.")

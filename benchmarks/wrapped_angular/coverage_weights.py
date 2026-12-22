@@ -16,6 +16,7 @@ import json
 from math import isclose
 from pathlib import Path
 
+from . import wrapped_records
 from .field_validation import input_kinds
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -123,7 +124,7 @@ def cases(root):
     # to an alternative edition merely because the eruption name matches.
     records = json.loads((root / "data/datasets.json").read_bytes())["datasets"]
     primary = set()
-    for r in sorted(records, key=lambda x: x["slug"]):
+    for r in sorted(wrapped_records(records), key=lambda x: x["slug"]):
         folder = root / "eruptions" / r["slug"] / "results" / MAIN
         primary.add(folder)
         yield "principal", folder, root / "data" / r["file"]

@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from benchmarks.wrapped_angular.catalogue import split_archive
-from scripts.release_artifacts import DOWNLOADS
+from benchmarks.wrapped_angular import has_wrapped_archive
+from benchmarks.wrapped_angular.catalogue import ARCHIVE_HEADING, INPUTS, input_page, split_archive
+from scripts.release_artifacts import RELEASE
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.numerics import using_numerics
@@ -25,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "eruptions"
 INDEX = CASES / "README.md"
 SUMMARY = ROOT / "comparisons/principal-volumes.csv"
-ATLAS_URL = DOWNLOADS + "atlas-transport-trend/three-scale-atlas.pdf"
+ATLAS_URL = RELEASE + "three-scale-atlas.pdf"
 
 
 def folder_for(record):
@@ -127,6 +128,8 @@ def evidence(record):
     links.extend([f"[{label}]({data}{record['file']})", "[Observation atlas and site index](observations/README.md)"])
     if audit := record.get("audit"):
         links.append(f"[Field provenance]({data}{audit})")
+        if not has_wrapped_archive(record):
+            links.append(f"[Field audit and sensitivity]({data}{Path(audit).parent.as_posix()}/README.md)")
     else:
         links.append("**Source audit pending**")
     return " · ".join(links)
@@ -219,6 +222,15 @@ def index_page(records, frame):
     return "\n".join(lines) + "\n\n"
 
 
+def case_archive(record, page):
+    """Preserve historical sections and allow new cases to start without a page."""
+    if has_wrapped_archive(record):
+        return split_archive(page.read_text(encoding="utf-8"))[1]
+    if page.exists() and ARCHIVE_HEADING in page.read_text(encoding="utf-8").splitlines():
+        raise ValueError(f"Refusing to remove the wrapped archive for {record['slug']}")
+    return ""
+
+
 def build():
     """Validate all inputs before returning any writes. Keep the historical edition intact."""
     records = sorted(datasets(), key=lambda r: r["slug"])
@@ -227,16 +239,18 @@ def build():
     for record in records:
         folder = folder_for(record)
         page = folder.parents[1] / "README.md"
-        _, archive = split_archive(page.read_text(encoding="utf-8"))
+        archive = case_archive(record, page)
         review = reviews[record["slug"]]
         report, deposit, support = checked(record, review)
         row = row_for(record, report, deposit, support, review["review"])
         rows.append(row)
-        outputs[page] = case_page(record, row, report, deposit, support) + archive
+        primary = case_page(record, row, report, deposit, support)
+        outputs[page] = primary + archive if archive else primary.rstrip() + "\n"
     frame = pd.DataFrame(rows)
     for i, record in enumerate(records):
         outputs[folder_for(record).parent / SUMMARY.name] = frame.iloc[[i]].to_csv(index=False, lineterminator="\n")
     outputs[SUMMARY] = frame.to_csv(index=False, lineterminator="\n")
+    outputs[INPUTS] = input_page(records)
     outputs[INDEX] = index_page(records, frame) + split_archive(INDEX.read_text(encoding="utf-8"))[1]
     return outputs
 
@@ -253,7 +267,7 @@ def main():
                 raise ValueError(f"Stale primary publication {path.relative_to(ROOT)}")
         else:
             path.write_text(content, encoding="utf-8", newline="\n")
-    print(f"Checked {len(outputs)//2 - 1} primary reconstructions and their reviews")
+    print(f"Checked {(len(outputs) - 3)//2} primary reconstructions and their reviews")
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
+from benchmarks.wrapped_angular import wrapped_records
 from benchmarks.wrapped_angular.catalogue import (
     CASE_INDEX, COMPARISONS, INPUTS, SUMMARY, catalogue_page, catalogue_row, comparison_page,
     input_page, result_home, split_archive,
@@ -208,16 +209,17 @@ def verify_native(record):
 
 def verify(case=None, *, offline=False):
     verify_assets()
-    records = sorted((r for r in datasets() if case is None or case == r["slug"]), key=lambda r: r["slug"])
+    registered = sorted(datasets(), key=lambda r: r["slug"])
+    records = [r for r in wrapped_records(registered) if case is None or case == r["slug"]]
     if not records:
-        raise ValueError(f"Unknown published eruption {case}")
+        raise ValueError(f"No wrapped archive for {case}")
     ensure_artifacts(case=case, offline=offline)
     rows = [verify_native(record) for record in records]
     if case is None:
         pd.testing.assert_frame_equal(pd.DataFrame(rows), pd.read_csv(SUMMARY))
         _, archive = split_archive(CASE_INDEX.read_text(encoding="utf-8"))
         assert archive == catalogue_page(records, rows)
-        assert INPUTS.read_text(encoding="utf-8") == input_page(records)
+        assert INPUTS.read_text(encoding="utf-8") == input_page(registered)
         comparisons = COMPARISONS.read_text(encoding="utf-8")
         assert comparisons == comparison_page(comparisons, rows)
 

@@ -94,6 +94,26 @@ def test_refuse_mixed_editions_and_changed_splits(tmp_path):
         packet.fit_dataset(record["path"], folder, resume=True)
 
 
+def test_only_explicit_primary_cases_can_publish_without_a_wrapped_archive(tmp_path):
+    page = tmp_path / "README.md"
+    old = {"slug": "historical"}
+    new = {"slug": "new", "wrapped_archive": False}
+    with pytest.raises(FileNotFoundError):
+        catalogue.case_archive(old, page)
+    with pytest.raises(ValueError, match="boolean"):
+        catalogue.case_archive(dict(new, wrapped_archive="false"), page)
+    assert catalogue.case_archive(new, page) == ""
+    page.write_text("Primary only\n")
+    with pytest.raises(ValueError):
+        catalogue.case_archive(old, page)
+    assert catalogue.case_archive(new, page) == ""
+    archive = "## Wrapped angular covariance archive\n\nOriginal evidence\n"
+    page.write_text("Primary\n\n" + archive)
+    assert catalogue.case_archive(old, page) == archive
+    with pytest.raises(ValueError, match="Refusing to remove"):
+        catalogue.case_archive(new, page)
+
+
 def test_primary_publication_matches_each_map_and_case():
     with using_numerics("accelerated"):
         for path, expected in catalogue.build().items():

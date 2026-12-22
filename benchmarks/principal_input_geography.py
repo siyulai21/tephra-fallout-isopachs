@@ -3,6 +3,7 @@ import csv
 from functools import lru_cache
 import gzip
 from hashlib import sha256
+import json
 from pathlib import Path
 
 from matplotlib.patches import Rectangle
@@ -25,6 +26,21 @@ ACCENT = "#912c55"
 MAP_RESOLUTION = 960
 LOCATOR_RESOLUTION = 440
 SHORELINE_LIMITS = {"f": .3, "h": 1.5}
+# Copernicus GLO-30 crops used by the survey maps only.
+SURVEY_RELIEF = {"oldoinyo-lengai-2007": ROOT / "data/audits/oldoinyo-lengai-2007/terrain.json"}
+
+
+def survey_tiles(slug):
+    """Check the local observation relief against its source receipt."""
+    receipt = SURVEY_RELIEF[slug]
+    tiles = json.loads(receipt.read_bytes())["tiles"]
+    for tile in tiles:
+        path = receipt.parent / tile["file"]
+        if (tile["case"] != slug or tile["arcseconds"] != 1
+                or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
+            raise ValueError(f"Check observation relief for {slug}: {path.name}")
+        tile["file"] = path
+    return tiles
 
 
 def shoreline_tier(bounds, resolution):
@@ -65,7 +81,14 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
     tier = shoreline_tier(bounds, resolution)
     mask = local_mask(x, y, vent, tier, la_palma=ATLAS_CASE.get() == LA_PALMA,
                       calbuco=ATLAS_CASE.get() == "calbuco-2015", st_vincent=ATLAS_CASE.get() == ST_VINCENT)
-    if ATLAS_CASE.get() in hunga_geography.WINDOWS or ATLAS_CASE.get() == "novarupta-1912":
+    if ATLAS_CASE.get() in SURVEY_RELIEF and resolution == MAP_RESOLUTION:
+        from src.empirical_isopach.visualization.relief import sample_relief, shade
+        z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)),
+                                survey_tiles(ATLAS_CASE.get()), ((1, 30),))
+        if tile is None:
+            raise ValueError(f"Extend the local relief to cover the {ATLAS_CASE.get()} survey")
+        rgb = shade(z, mask, x, y)
+    elif ATLAS_CASE.get() in hunga_geography.WINDOWS or ATLAS_CASE.get() == "novarupta-1912":
         from src.empirical_isopach.visualization.relief import elevation, shade
         span = max(np.ptp(x), np.ptp(y))
         z = elevation(lon, lat, mask >= 0, span)

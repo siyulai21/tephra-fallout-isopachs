@@ -1,0 +1,427 @@
+{
+  "input": "data/inputs/oldoinyo-lengai-2007-sequence-fitting.csv",
+  "input_sha256": "571a7c3d3cd7ff086008370b17311db16d6915d96f095273e80b3e0e1e40f052",
+  "presentation": {
+    "title": "Oldoinyo Lengai (Tanzania)",
+    "age": "2007\u201308 CE",
+    "target": "Cumulative ash and lapilli fall across all explosive phases",
+    "age_source": "https://doi.org/10.1186/s13617-015-0032-z"
+  },
+  "projection": "+proj=laea +lat_0=-2.75973 +lon_0=35.91412 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    35.91412,
+    -2.75973
+  ],
+  "reported_counts": {
+    "Lower limit": 14,
+    "Measured": 104,
+    "Range": 28
+  },
+  "n_rows": 146,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -6.220947539988024,
+    -7.53529756087739,
+    8.751413945063984,
+    17.82360163007908
+  ],
+  "colour_limits_cm": [
+    0.4,
+    85.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-30",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "89687fbf2737a7bd46336c6e9c092d66dd41166581a675e6334e7b2dfcd730bf"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -6.1,
+        13.5,
+        -1.5,
+        17.6
+      ],
+      "input_rows": [
+        147
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -0.7,
+        3.9,
+        1.7,
+        5.9
+      ],
+      "input_rows": [
+        143,
+        144
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -4.58,
+        0.9,
+        -3.0,
+        2.68
+      ],
+      "input_rows": [
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -2.94,
+        1.09,
+        -2.17,
+        1.96
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        142
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        -5.22,
+        -2.7,
+        -2.8,
+        0.43
+      ],
+      "input_rows": [
+        67,
+        68,
+        69,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -1.96,
+        -1.62,
+        2.94,
+        1.88
+      ],
+      "input_rows": [
+        110,
+        111,
+        141,
+        145,
+        146
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        -2.62,
+        -4.16,
+        -0.25,
+        -1.86
+      ],
+      "input_rows": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        0.1408,
+        -4.1192,
+        0.7150568793331505,
+        -3.4008
+      ],
+      "input_rows": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        0.7481337280276259,
+        -4.2492,
+        1.385840098134203,
+        -3.7508
+      ],
+      "input_rows": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        88,
+        89,
+        90,
+        91,
+        92
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        1.4480076152952739,
+        -4.6592,
+        2.7788934633144695,
+        -3.5907999999999998
+      ],
+      "input_rows": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        2.8429283031102504,
+        -4.459512541433822,
+        3.8492,
+        -3.5808
+      ],
+      "input_rows": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        33,
+        34,
+        35,
+        36,
+        37,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "file": "detail-12.png",
+      "bounds_km": [
+        2.3908,
+        -3.3192,
+        4.1192,
+        -2.2308
+      ],
+      "input_rows": [
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        2.9908,
+        -5.7792,
+        5.2292,
+        -4.529401083152394
+      ],
+      "input_rows": [
+        7,
+        8,
+        9,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "file": "detail-14.png",
+      "bounds_km": [
+        5.74,
+        -5.49,
+        7.84,
+        -3.88
+      ],
+      "input_rows": [
+        125
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Oldoinyo Lengai and the lower flanks",
+    "file": "regional-index.png",
+    "bounds_km": [
+      -5.5,
+      -6.4,
+      8.2,
+      3.0
+    ],
+    "detail_numbers": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "observations": 143,
+    "near_vent": {
+      "label": "B",
+      "title": "Southeastern transects",
+      "file": "near-vent.png",
+      "bounds_km": [
+        -0.1,
+        -6.12,
+        5.52,
+        -2.04
+      ],
+      "detail_numbers": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "observations": 98
+    }
+  },
+  "reported_input": "data/inputs/oldoinyo-lengai-2007-sequence-reported.csv",
+  "reported_input_sha256": "770020f0dc68d87fc9f4f849ec81af103f17d9a0b6b83804bc1c15d6696ec785",
+  "audit": "data/audits/oldoinyo-lengai-2007/provenance.json",
+  "audit_sha256": "f5a2463d7736fbaed936644cdab22198c8a21b0c279c6e512c08d75213db33df",
+  "files_sha256": {
+    "overview.png": "e2b6b2ce4fec11f05887ff86beb63503f1609025aa84877cc863c898c3c21bd9",
+    "detail-01.png": "d664afd868bc7a94c5601a71f5f75d2b0426a4d024bd5c4459614ed1bedef282",
+    "detail-02.png": "4d5be4545eb70b5a3a2f7645990040db71fe95db6e3efa4ede9e1af73f2ddfb6",
+    "detail-03.png": "68abb6dfcbeda08fb0bac1695f80d18e94817709d8c6d57ecba8f96a172d1d76",
+    "detail-04.png": "206ec281133edb38ee5cb167e0cca20ef9373d8f3e33c2100da81512285eeaa8",
+    "detail-05.png": "8c91767c426c5785315183f7c27d429b1f2033b78bc204c884a61ddb64f50899",
+    "detail-06.png": "ff470c92f38ea9b03d4a7b0701dbf387426ec8cf9679ab2ec01287f8dba2ec05",
+    "detail-07.png": "c69508cb49a58d511948dd05206dd92ba6ed4ddc6ca01d36ca8c693dd4a90167",
+    "detail-08.png": "a457e6004257cf9d61dba316c02597fe0adfe4a0160ebc315d576abb79ee8154",
+    "detail-09.png": "c399c34799f6a420c78c7022af988eae37aab6229c2bf398e0ce656d501dab25",
+    "detail-10.png": "8787c20c80f574faa454a6a42fa4027c6d0ff4a05bd97649e1bf93cb316fb0c8",
+    "detail-11.png": "94683a6925a15f9e5e26d28dda0f961d3b7a2f4e7e926d45f2efcffa8a85ce85",
+    "detail-12.png": "4ebd34d8ead26baa42ec4cd7f65342e61066fca549908e1cd9e7740f6a76b1e9",
+    "detail-13.png": "a9794b2b180c99c471c9513ae13463e2f592a23c0602438e2d5be0a068ff093d",
+    "detail-14.png": "94caf72fa8863c3037273869cad707aa965bcfd84f6773987609ab1eb0cdb4b0",
+    "regional-index.png": "323b1ed162a2bc3d25d958248c1794b55cf66c41479eb26c08fefe361abe3505",
+    "near-vent.png": "2ca4568c21d7f04ad73edd49d3d744a545b259ba88d739c3edaa504acaa9b252",
+    "sites.csv": "32ae737e2e52fae8804a84287793c48c620c59fb965b45c0715223cca851860d",
+    "README.md": "29e9ecdf3759eef978d72a475da4558f790b8bfd6c40efc8f77204b0ee901364"
+  }
+}

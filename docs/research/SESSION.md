@@ -1,30 +1,26 @@
 # Direct one research session
 
-Start with the [mandatory startup override](../../AGENTS.md) and [charter](CHARTER.md). Resolve live supervisor directives before any other work.
+Start with the [mandatory startup override](../../AGENTS.md) and [charter](CHARTER.md). Check live directives, ownership, permissions, schedules, open reviews, local changes and upstream state. Protect unrelated work.
 
 ## Open first readings
 
-No shared request is open in this edition. If authorized, also check `results/research/READINGS.md` without listing neighbouring files. A missing copy cannot establish current status.
+No shared request is open in this edition. If authorized, check `results/research/READINGS.md` without listing neighbouring files. Absence cannot establish status. Before reading summaries, give an unexposed reader only the question, units, permitted inputs, exposure limits, criteria, budget and a separate return location. Save the first answer, inputs, checks and prior exposure before comparison. Keep restricted requests private. Informed critique and replay cannot establish independent validation.
 
-Before summaries or history, protect any unexposed reader. Give only the neutral question and units, exact permitted inputs, exposure limits, decision criteria and resource budget with a separate return location. Save the first answer, inputs and checks before comparison. Record prior exposure. Informed critique and source replay cannot establish independent field validation. Keep restricted requests private.
+## Handover on 22 December 2026 UTC
 
-## Start from what is actually available
+Discovery compiled [Oldoinyo Lengai 2007–08](../../eruptions/oldoinyo-lengai-2007/README.md), Tanzania, from 146 localities. See the [source audit](../../data/audits/oldoinyo-lengai-2007/README.md) for bed sums, incomplete sections and exclusions. The median volume is 0.08778 km³, with 80.6% beyond the farthest site radius. Measured 95% coverage falls from 98.4% in geographic blocks to 66.2% in quadrants. The thin outer field depends strongly on an area proxy at Engare Sero. Withholding it raises the median integral by 56% on a reduced grid. Seek original distal field sheets and resolve stations 141–142 before refining that footprint.
 
-Verify authorization, limits, local handovers, active work, branch, HEAD, remote base and open reviews. Protect unrelated changes. Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the active assignment. Delegate bounded checks where supported. One integrator reconciles discrepancies and shared files.
+The new case uses the current primary method. The 38 historical wrapped packets retain their own checks. Source replay, two fits, bounded critique, map review and sensitivity runs used up to four CPUs. Discovery runs every two hours by request. Regular reviews remain due.
 
 ## Handover on 21 December 2026 UTC
 
-The [Vesuvius 1631 release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-vesuvius-1631) merged in [#265](https://github.com/siyulai21/tephra-fallout-isopachs/pull/265). Directive #259 closed. Keep older assets, the six Mazama documents and four linked originals for Aira, Shikotsu, Tōya and Cordón Caulle under their existing access terms. The documents stay private. [PR #257](https://github.com/siyulai21/tephra-fallout-isopachs/pull/257) stays suspended.
+[Vesuvius 1631](../../eruptions/vesuvius-1631/README.md) merged in #265. Directive #259 closed. Preserve old releases and keep the six Mazama documents and four linked originals for Aira, Shikotsu, Tōya and Cordón Caulle private. PR #257 remains suspended.
 
-**Publication decision.** The founder chose [Angular Reach + transport trend](../methods/angular-reach.md) for the [catalogue](../../eruptions/README.md), with Angular Reach + smooth narrow second. Compare both on matched splits, [count bends and inspect all scales](../ADDING_METHOD.md#quantifying-contour-shape). Preserve the earlier [wrapped results](../../comparisons/wrapped-volumes.csv), including Enco’s failed draw check. Coherent volume draws remain unavailable for both preferred methods.
-
-On 38 development surveys, the trend improves measured distal loss from 1.707 to 1.583, preserves the St. Helens 1 cm field, and worsens mean quadrant loss by 0.005. The two models retain four deep inward bends on three thin levels. Verify the southern Vesuvius extension and B-Tm and Hunga distal reach against new evidence. The 68-site [Tambora](../../eruptions/tambora/README.md) fit remains provisional. Keep [phase identities and sensitivities](../../data/audits/tambora-1815/sequence/README.md), the St Vincent early and cumulative constraints and the [Somma and Nola leads](../../data/audits/vesuvius-1631/README.md#direction-and-proximal-fallout). Never interpret blank marine sectors as zero.
-
-Earlier [model comparisons](../../comparisons/README.md) inform development only. The GP and directional fits failed geological review. Regional overlap recovered a secondary St. Helens lobe but worsened Mazama bends and median bias. Preserve holdouts for prospective tests. Five bounded checks, local fits and map review used up to four CPUs plus CI. The publication change leaves the regular integration review due as scheduled. No open reading or schedule change.
+Publish [Angular Reach + transport trend](../methods/angular-reach.md). Compare smooth narrow on matched splits and check bends at all scales. Neither supplies joint volume draws. Retain Enco’s failed wrapped draw check. Verify southern Vesuvius, B-Tm and Hunga reach. Keep Tambora provisional and preserve the St Vincent early and cumulative constraints. Blank marine sectors are unsampled.
 
 ## Session cadence
 
-Check live schedules, pauses and ownership before acting. Run several scientific sessions daily as authorized. Let an active session finish and skip overlapping starts. Never replay covered starts. Check timestamps and handovers before resuming. Directive priority or interruptions leave unfinished reviews due.
+Respect pauses. Skip overlapping starts without replay. Protect prospective tests. Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md). Delegate bounded checks where supported. One integrator reconciles results.
 
 | Review | Last completed UTC | Next due UTC |
 |---|---|---|
@@ -32,6 +28,4 @@ Check live schedules, pauses and ownership before acting. Run several scientific
 | Weekly operations and independent simplification | 2026-12-15 | 2026-12-22 |
 | Strategy and architecture every three weeks | 2026-12-15 | 2027-01-05 |
 
-Reserve the first available regular start at or after integration falls due. Trace consequential findings into public releases. Set the next review for 09:30 UTC three calendar days after completion. Review scheduled outcomes, scientific gains and costs weekly, with a separate independent cleanup review where supported. Review priorities and infrastructure together between starts. Verify schedule changes and record reasons. Update dates only on completion.
-
-Preserve verified work as you go. Record revisions, tests, warnings, costs and next action. Distinguish discoveries, changes actually published, outstanding work and private results. Confirm upstream state before reporting a merge.
+Reserve the first available regular start for due integration. Update dates only on completion, with the next integration at 09:30 UTC three calendar days later. Check outcomes, costs and simplification weekly. Verify and explain schedule changes. Record revisions, checks, limitations and next work. Confirm publication upstream.

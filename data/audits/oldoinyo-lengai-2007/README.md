@@ -1,0 +1,97 @@
+# Oldoinyo Lengai, Tanzania, 2007–08
+
+[Reconstruction](../../../eruptions/oldoinyo-lengai-2007/README.md) · [Reported CSV](../../inputs/oldoinyo-lengai-2007-sequence-reported.csv) · [Fitting CSV](../../inputs/oldoinyo-lengai-2007-sequence-fitting.csv) · [Observation atlas and site index](../../../eruptions/oldoinyo-lengai-2007/observations/README.md) · [Source hashes](provenance.json)
+
+The target is the entire explosive sequence. Ash first fell to the north during the night of 3–4 September 2007. Activity intensified in late September and again in February–March 2008. Renewed April explosions and the minor ash emissions later in 2008 also count. The main activity ended in April. Reports differ on when intermittent emissions ceased, before effusion resumed late in the year. See [Kervyn et al. (2010)](https://doi.org/10.1007/s00445-010-0360-0), [De Schutter et al. (2015), pp. 3–4](https://doi.org/10.1186/s13617-015-0032-z) and the [2008 observations](https://doi.org/10.5479/si.GVP.BGVN200808-222120).
+
+**146 constraints** comprise 104 measurements, 28 intervals and 14 minima. Post-eruption sections integrate the local ash and lapilli fall, including any late ash retained there. The number of beds records changes in grain size. A local bed cannot generally be assigned to a particular explosion or traced across the cone. A complete section at one site does not imply complete preservation elsewhere. There is no separate measured thickness for the late minor emissions.
+
+## Building each section
+
+[Stadlin (2015), ETH thesis 22259](https://doi.org/10.3929/ethz-a-010474108), pp. 25–26, 47–51 and Appendix A.3, Table A.1 (pp. 150–155), is the primary field register. May 2011 mapping and May 2013 follow-up targeted the 2007–08 deposit. The investigators sought sites free from downslope grain flow, especially on lower slopes. They could positively exclude reworking at 16 sampled sites. Erosion, loss of soluble material and unresolved redistribution remain possible elsewhere. Treat the field as preserved fallout, without a correction for compaction or missing mass.
+
+The 146 numbered rows contain 145 quantitative logs with 424 bed entries. The suffix of each numeric `OL-` ID is the original row. We retained 143 logs, replaced one by an earlier section, withheld one position and kept one unmeasurable site outside the fit. The 143 logs supply 421 beds after removing the one soil mixture. Adding the eight beds at OL-W gives 429 components. OL-S and OL-E each supply one direct local constraint.
+
+* In `Beds_cm`, a plus separates disjoint beds from top to base. Divide each Table A.1 entry by ten (mm to cm). A slash or hyphen in the grain-size column indicates a lens or mixture within one bed. Count its thickness once, as at 47 and 48. Row 21 lacks elevation and row 84 lacks a grain class, but both report thickness. A single undivided log gives the local aggregate unless there is evidence of incompleteness. Shorter profiles alone do not prove that a pulse is missing.
+* Sum both endpoints separately. At 1, (6–7) + (1–2) + (5–7) mm gives 1.2–1.6 cm. At 68 all seven beds give 8.7 cm. At 13, (23–24) + (2–3) + >14 mm gives a 3.9 cm lower threshold. Open bases at 13–15, 34–36, 39, 42 and 89 retain the `>` sign in the components. A blank lower bed column supplies no additional thickness.
+* Vegetation makes recovery uncertain at 7 (6 + 6 + 9 mm) and 112 (3–6 + 2–7 mm on a patchy gully margin). Use 2.1 and 0.5 cm minima. Both have samples in Table 2.1. At 122 discard the basal 23 mm ash/soil mixture and keep at least 2.7 cm above it. At 108 the observer reports 80 mm between dead trees without a lost contact.
+* Follow the [minimum rule](../../../docs/methods/reported-minimum-fitting.md) for the nine open bases and five interpreted minima. The fitting input uses the threshold as a point, preserving the original limit. Held-out minima score the probability of meeting the limit. Intervals retain both endpoints.
+
+### Resolving overlapping observations
+
+| Locality | Reading and decision |
+|---|---|
+| OL-W, west slope | [de Moor, 7 April 2008, Fig. 115](https://doi.org/10.5479/si.GVP.BGVN200808-222120) (print Fig. 21) records eight contacts at 0.05, 8, 17, 23.5, 26.5, 35.5, 43 and 51 cm below the surface. Difference each against the preceding depth. The eighth bed reaches the pre-eruption surface. Use ≥51 cm because eruptions continued on 8 April. The lowest two units include a poorly sorted matrix-supported layer and a sorted lapilli bed filling relief. Their fall origin is less secure, so test just the upper six. |
+| Table A.1 no. 109 | A 17 mm section at 02°45.398′ S, 35°54.434′ E, 2,422 m lies about 6 m from OL-W (2.75664° S, 35.90729° E, 2,428 m). Local variability or erosion could account for the difference. The survey cannot resolve two independent exposures. Use the earlier, stratified section once. |
+| OL-S, inactive South Crater | [Fischer, Fig. 133](https://doi.org/10.5479/si.GVP.BGVN200908-222120) explicitly identifies a complete 84 cm sequence on 11–12 June 2009. [de Moor (2013), §1.2.1, p. 9](https://digitalrepository.unm.edu/eps_etds/16/) reports 85 cm at 02°45.88′ S, 35°55.04′ E in July 2009 and 51 cm at the west profile in April 2008. Give the closest documented position to the shared South Crater locality and retain 84–85 cm once. The month and centimetre discrepancies remain unresolved. The two sampled scoria horizons are already in these sections. No duplicate summit value. |
+| OL-E, Engare Sero | [Keller and Klaudius, December visit](https://doi.org/10.5479/si.GVP.BGVN200802-222120) describe remnants toward the village consistent with about 1 cm from the opening ashfall. Use a conditional ≥1 cm at the area proxy OL-GATE (02°36.962′ S, 35°52.752′ E, Table 2.1). This is a sampling point in the village, 16.36 km NNW of the source. The relic bed is not individually geolocated. The three 7 September collections OL-GATE, SCHOOL and CLINIC, and the rounded 18–20 km literature accounts, provide no additional independent depths. Check omission. |
+
+## Positions and exclusions
+
+Use the northern crater proxy from the June 2007 OL-PADAY location in Table 2.1 (02°45.584′ S, 35°54.847′ E), consistent with the crater samples in Fig. 3.2. A single fixed origin represents the active crater, with uncertainty of order hundreds of metres. The [GVP volcano position](https://volcano.si.edu/volcano.cfm?vn=222120) is about 0.47 km farther south. Convert south degrees and minutes with a negative sign and east with a positive sign. Assume WGS84 for GPS positions whose datum is unspecified. Most minutes were printed to 0.001′, about 1.85 m. Decimal formatting adds no accuracy.
+
+We compared all 145 published elevations to [SRTM 30 m via Open Topo Data](https://www.opentopodata.org/datasets/srtm/). Terrain is a check on horizontal registration. GPS heights, canopy and the radar surface can differ.
+
+* **66** has 84 mm at 02°46.541′ S. Read 35°32.842′ E as 35°52.842′ E, changing one digit. The literal point lies about 41 km west, above the unsurveyed escarpment. Fig. 3.2 puts the 80–90 mm station between 106 and 105 in the west traverse through 108, 68, 107 and 67. The revised position is 4.11 km from the vent. Terrain gives 1,569 m against GPS 1,573 m. Even the distant position gives 1,588 m, so elevation alone would not resolve this. Test omission.
+* **141** reports 9 mm inversely graded at 02°45.215′ S, 35°53.058′ E. SRTM gives 1,446 m against GPS 1,634 m, the only mismatch over 47 m. A possible change to 56.058′ gives 1,641 m but would place it within 8 m of 142 at identical latitude. Withhold 141 pending the GPS log. Keep 142 at 35°56.062′ E (1,639 vs 1,636 m) with 10 + 18 mm. Test dropping it and a conditional one-site 0.9–2.8 cm range.
+* **144–145** are 4.83 and 4.93 km north of the vent. The brownish basal 40 mm of fine ash at 144 brings its 50 + 12 mm upper beds to 102 mm, close to 105 mm at 145. The section has no reported current structures and lies north of the documented northwest flow. Keep the field attribution, test the 6.2 cm upper package alone as a minimum and omit both northern sites together.
+* **146** at 02°46.4256′ S, 35°56.879′ E was grass-obscured. Keep the [archive record](archive-sites.json) without a zero or detection limit. Exclude the massive, poorly sorted ~2.5 m block-bearing northwest flow at 02°44.722′ S, 35°53.987′ E (Stadlin, pp. 120–121), western basal flow ash described by [Sherrod et al. (2013), pp. 45–47](https://doi.org/10.3133/ofr20131306), crater-cone construction, lava and identified remobilized debris.
+
+## Search beyond Table A.1
+
+On 22 December 2026 we searched ETH Research Collection, the University of New Mexico repository, the Smithsonian bulletin and weekly reports, USGS publications and English and Swahili web results. Searches included “Oldonyo / Oldoinyo / Ol Doinyo Lengai 2007 2008 ash thickness”, “Bosshard-Stadlin LA07_21”, “de Moor 19 ash thickness”, “Boma Lesele parking GPS”, “Engaresero / Engare Sero ash”, “Lake Eyasi Ngorongoro ash mm”, “Naiyobi Kapenjiro” and “mlipuko mlima Oldonyo Lengai majivu unene kijiji”. No separate quantitative distal core or village register surfaced. Eyasi and Ngorongoro have regional reports of fine fallout without site-specific measured beds. The evidence does not define an outer limit.
+
+[Keller et al. (2010), Fig. 3 and profiles](https://doi.org/10.1007/s00445-010-0371-x) report 16–20 cm on the southern rim and about 1 cm at the eastern start of the trail. These opening deposits predate the complete South Crater section. An elevation of about 1,200 m does not uniquely locate the eastern trailhead. The Lesele boma and nearby west parking profiles (5–6 cm) overlap the sampling area of 68 and 108, respectively 4.10 and 4.29 km almost due west. Without an individual tie, retain the early readings as corroboration only. Sample suffixes and unsized collections including STOP3, LA07_13, BD4465, BD4468, BD4496 and OL836–837 supply no independent new thickness.
+
+[January 2009 field report, Figs. 117–121](https://doi.org/10.5479/si.GVP.BGVN200902-222120) gives a western maximum of 17 cm at 4 km with no unique station. The 5–6 cm measurement near Naiyobi is 5.6 km NW in the text, NNW in the caption, with the volcano reported 6.5 km NE. These descriptions do not identify a reliable common position. The USGS pamphlet repeats the interval. Its older multi-eruption sections cannot constrain this event. Direct access to the USGS download returned HTTP 403. We checked the indexed pamphlet and did not obtain an individual field register.
+
+De Schutter et al. report 105 Bosshard-Stadlin locations, 20 Sherrod observations shared privately and 19 de Moor control sites averaging five or six holes each. Their 144 points overlap the field surveys. Fig. 9e gives classes without a unique crosswalk. Two thick northeastern points have disputed origins. The 84 cm summit assignment, vegetation mask, imposed outer boundaries, interpolated map and contour lines add no observations. The authors' interpolated ash volume of 0.0152 km³ is a comparison only. Reopen if station IDs with the original measurement sheets or coordinates emerge, especially west of the cone where sampling is sparse.
+
+## How much of the volume has field support?
+
+The [primary map](../../../eruptions/oldoinyo-lengai-2007/results/angular-reach+transport-trend/README.md) integrates to **0.08778 km³**. Only 6.1% lies inside the convex hull of the 146 stations. Beyond the farthest station radius (~16.4 km) lies 80.6%, and 69.2% of the total falls where the median thickness is below 1 cm. These overlapping fractions come from integrating the signed grid with `benchmarks.wrapped_angular.survey_extent.case_result`, passing the primary result directory explicitly. Sparse distal sampling leaves a much larger area open to extrapolation than the impression given by 146 readings. The earlier, spatially bounded 0.0152 km³ interpolation has a different domain.
+
+We compared the standard transport trend with smooth narrow on identical training and test IDs. Each cell below gives the transport trend first. Scores average populated folds equally. Lower losses are better.
+
+| Held out | Measured loss | Measured 95% coverage | Minimum exceedance loss | Interval loss |
+|---|---:|---:|---:|---:|
+| Geographic blocks | 0.618 / 0.646 | 98.4 / 96.9% | 1.386 / 1.405 | 3.197 / 3.272 |
+| Quadrants | 2.427 / 2.806 | 66.2 / 62.3% | 0.639 / 0.590 | 6.063 / 8.517 |
+| Outer band | 0.446 / 0.457 | 100 / 100% | 0.803 / 0.790 | 2.149 / 2.164 |
+
+Both fits miss the thick proximal profiles and under-cover measurements in withheld quadrants. The outer test includes only 14 measurements, five minima and 18 ranges. Exceedance loss worsens slightly with the trend in the outer band and quadrants. Pointwise quartile integrals are 0.03221 and 0.2891 km³ for the trend, 0.02743 and 0.502 km³ for smooth narrow. Neither model gives a joint volume interval.
+
+The 16 and 8 cm loops close on the proximal view. The 4 cm contour crosses the southern traverse and turns toward 144–145. The 2 cm line reaches west beyond the intermediate frame. On the full view the 1 cm line encloses all stations, reaching 36.6 km west with the trend and 26.1 km with smooth narrow. Field evidence supports stronger western deposition, with no check on that reach. Despite similar volumes (smooth narrow 0.08667 km³), the areas at ≥1 cm are 1,489 and 1,077 km². At the 2% chord scale the five displayed contours have one and two inward bends ≥20° respectively, none ≥45°, and no outward turns ≥90°. The three thin levels have none of these bends. The 60″ regional background in the model plates resolves the escarpment poorly at local scales. Use the 1″ observation maps for individual sites.
+
+The three [thinning laws](../../../eruptions/oldoinyo-lengai-2007/results/angular-reach+transport-trend/volume-methods/volume-methods.csv) fit a short, relatively thick range. The 5.006 km³ power-law result puts 5.002 km³ in the tail and diverges on an infinite plane. The alternative site-bracket screen also leaves the Weibull scale unidentified. These results warn against interpreting the distal extrapolation as a measured deposit.
+
+## Sensitivity to the section choices
+
+We fixed the evidence decisions, tests and comparisons before fitting. For these local checks only, refit the standard accelerated predictor to each modified table after applying the same minimum rule. Use `sample_field` on the median at 193 radii and 60 bearings with `within_cells` at 1 cm. The publication grid uses 240 bearings. Each refit passed its numerical check. No alternative replaced the registered data or changed the holdouts.
+
+| Change from accepted data | Median km³ | Area ≥1 cm (km²) |
+|---|---:|---:|
+| Reduced-grid reference | 0.08774 | 1,488 |
+| Omit South Crater | 0.07585 | 1,098 |
+| Omit west slope | 0.07105 | 1,250 |
+| Omit both profiles | 0.07836 | 1,319 |
+| Omit Engare Sero | 0.13702 | 2,521 |
+| West slope, six upper beds ≥35.5 cm | 0.08314 | 1,424 |
+| Replace west slope by 109 at ≥1.7 cm | 0.06799 | 1,241 |
+| South Crater ≥84 cm | 0.08784 | 1,480 |
+| Omit 66 | 0.08662 | 1,452 |
+| Omit 144 and 145 | 0.10617 | 1,611 |
+| Upper beds at 144 only, ≥6.2 cm | 0.09038 | 1,504 |
+| Treat eight single grain-class logs as minima¹ | 0.08787 | 1,470 |
+| One 0.9–2.8 cm range at 142 | 0.08587 | 1,439 |
+| Omit 142 | 0.09332 | 1,629 |
+
+¹ Sections 5, 74, 95, 96, 98, 125, 130 and 140 each show just one bed with a single ash class. Use the lower endpoint for ranges.
+
+The opening-stage Engare Sero proxy is particularly influential because the standard fit treats its threshold as a point. Omitting it raises volume by 56%. The northern pair affects both the lobe and the summit estimate. Removing them reduces predicted thickness 5 km north from 4.51 to 0.54 cm and raises the vent prediction from 20.6 to 87.5 cm. Independent cumulative measurements north and west of the cone would best test the footprint.
+
+## Reproduction and rights
+
+Run `python -m benchmarks.verify_sources --case oldoinyo-lengai-2007` for the recorded file digests, bed arithmetic, source-to-fit translation and atlas receipts. For source replay, extract Table A.1 from the ETH file (printed pp. 150–155, PDF pp. 171–176 with repository cover) with Poppler in layout mode. Match each S/E pair to its row number, then read only the seven numbered thickness columns. A second extraction grouped words by PDF baseline and checked all 424 numeric fields against the conversions and exclusions. The repository cover can change the PDF digest on download. In two retrievals the complete layout text had the same SHA-256, `b1b77988537d9641a5bba9638d620b92d8677d4ec85a96a470f73af37edb3cc0`.
+
+The ETH copy is in copyright with noncommercial use permitted. This edition cites the investigators and uses independently tabulated numerical facts, unit conversions and derived constraints. The source documents, prose, maps and photos remain with their publishers. See the [terrain receipt and attribution](terrain.json) for the separate observation basemap.

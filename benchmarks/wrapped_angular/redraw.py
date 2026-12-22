@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
+from benchmarks.wrapped_angular import wrapped_records
 from benchmarks.wrapped_angular.catalogue import result_home, write_atlas
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
@@ -56,7 +57,7 @@ def redraw(record):
 
 
 def main():
-    records = sorted(datasets(), key=lambda record: record["slug"])
+    records = sorted(wrapped_records(datasets()), key=lambda record: record["slug"])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=[r["slug"] for r in records], help="redraw one case")
     args = parser.parse_args()

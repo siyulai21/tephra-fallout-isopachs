@@ -1,6 +1,7 @@
 """Join figure rows to the registered source evidence without changing fitting inputs."""
 import csv
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDITS = ROOT / "data/audits"
@@ -136,6 +137,9 @@ def provenance_reader(slug):
                 label = "Miyawaki excavation report (2020)"
             if identity == "RNC-165":
                 label = "Smith (1998), Fig. 4.14"
+        elif slug == "oldoinyo-lengai-2007":
+            # Keep position and section qualifications on the plate, with DOIs in sites.csv.
+            label = re.sub(r", doi:[^ ,]+", "", source).replace("OL-GATE", "Engare Sero")
         elif slug in {"cordon-caulle-2011", "toya"}:
             row = keyed[identity]
             check_position(raw, row, "latitude", "longitude")
