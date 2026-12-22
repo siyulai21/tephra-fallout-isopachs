@@ -3,13 +3,16 @@
 Before reading any other file or starting any task, run:
 ```sh
 gh issue list --label supervisor-directive --state open --json number,title,body
+gh pr list --state open --json number,isDraft,title,headRefName
 ```
 
-⚬ If any supervisor-directive issue is open, it overrides PLAN.md, SESSION.md, and all prior handovers. Execute it immediately and include Closes #<number> in your PR body.
-⚬ Never modify docs/research/CHARTER.md, .github/workflows/supervisor-gate.yml, or .github/workflows/gemini-supervisor.yml.
-⚬ Do not open audit/comparison-only PRs while supervisor-gate or gemini-pr-review flags a mission quota or src/ deficit.
 
----
+⚬ Role-tagged directives ([DISCOVERY], [EXPANSION], [MODELING]): Binding ONLY for the matching researcher role. Ignore directives tagged for other roles. Untagged directives belong to the first researcher that claims them (skip if an open PR already references Closes #<number>).
+⚬ All-phases full-eruption rule: Every new eruption submission must target the complete primary airfall across all explosive airfall phases of the eruption (never a single-layer/single-phase shortcut when other airfall phases exist).
+⚬ Multi-eruption Draft PR batching (Expansion role): Accumulate verified additions, corrections, and removals (across all airfall phases) for one or more existing eruptions on a single rolling Draft PR (expansion/batch). Do NOT mark ready or merge until the combined batch across all touched eruptions crosses the hard bar and all affected publication products are regenerated.
+⚬ Zero collisions: Never touch an eruption slug or src/ module currently modified by another non-draft open PR.
+⚬ Governance cap: Keep docs/research/SESSION.md under 3,500 bytes (rolling last 2 handovers only).
+⚬ Protected files: Never modify docs/research/CHARTER.md, .github/workflows/supervisor-gate.yml, or .github/workflows/gemini-supervisor.yml.
 
 # Working on tephra-fallout-isopachs
 
