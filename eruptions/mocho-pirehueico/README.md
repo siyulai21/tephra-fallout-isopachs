@@ -63,19 +63,19 @@ The MC5 audit reconciles 31 workbook entries and 14 further section checks. At t
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **2.91** | 1.65–6.25 | 1.71–142 | 2.382 | 67.3% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/README.md) | **2.91** | 1.65–6.25 | 1.71–142 | 2.382 | 67.3% |
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 17 of 26 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The single held-out minimum has a one-sided negative log score of 0.108. The measured-bed score is 2.157.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 **The model has a severe upper-tail problem.** Before screening and sampling, its expected integrated volume exceeds 268,800 km³. Components removed during screening account for at least 175,900 km³ of that expectation. The [joint likelihood audit](../../comparisons/wrapped-angular-covariance/enco-tilt/pirehueico.md) traces the failure to model extrapolations in remote, poorly constrained directions. These figures diagnose the model. They cannot be read as estimates of this deposit, or used to infer the error in the median map or the 95% interval above.
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Mocho-Choshuenco, Pirehueico eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Mocho-Choshuenco, Pirehueico eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/deposit.png)
 
-The 16 cm outer contour encloses 27 of 30 sites (90.0%). The 128 cm innermost contour encloses the vent and 7 sites in one footprint. All fitted sites lie east of the complex reference point, which approximates the prehistoric vent. The western field depends on extrapolation. The broad volume interval reflects a long upper tail in the conditional draws. Argentine outcrops and the Carirriñe core extend the survey across the Andes. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-pirehueico/coverage.csv)
+The 16 cm outer contour encloses 27 of 30 sites (90.0%). The 128 cm innermost contour encloses the vent and 7 sites in one footprint. All fitted sites lie east of the complex reference point, which approximates the prehistoric vent. The western field depends on extrapolation. The broad volume interval reflects a long upper tail in the conditional draws. Argentine outcrops and the Carirriñe core extend the survey across the Andes. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-pirehueico/coverage.csv)
 
 **Geological review. Defer interpreting the affected feature.** The 128 cm loop reaches the eastern pumice sections, but all western turns are extrapolated and the 16–64 cm arcs exit east. The 64 cm loop closes in a gap 35 km east, while the clipped 16–32 cm band contains 6–9 cm readings on its northern side. The 64 cm line misses 75–80 cm beds 50–56 km east, the 16 cm tip reaches 97 km east, and thin LT-1A0 lies off-panel to the north. Recheck the eastern beds at 130207-12 and Cu15-1 against the northern sections before interpreting the smooth eastward taper.
 
@@ -96,7 +96,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Mocho-Choshuenco, Pirehueico eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Mocho-Choshuenco, Pirehueico eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -105,7 +105,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 49 |
 | Weibull | 4.06 |
 
-The site-brackets-only screen retains 12 contour ranks. The power law assigns 47.6 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The site-brackets-only screen retains 12 contour ranks. The power law assigns 47.6 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-pirehueico/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 Rawson et al. (2015), Table 6, estimate 2.0 km³. The logged thicknesses at E conflict with the 145 cm workbook entry. At SD6-107 the longitude repeats the latitude. The appendix suggests a location for the 14 m report far downrange of the published 3 m maximum. That unconfirmed reading appears only in the last sensitivity test.
 

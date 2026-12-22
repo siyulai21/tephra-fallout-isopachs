@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 from .core.catalog import datasets, resolve_dataset
-from .models import SMOOTH_NARROW, registry, with_transport
+from .models import SMOOTH_NARROW, reference_models, registry, with_transport
 from .core.numerics import BACKENDS, REFERENCE, using_numerics
 from .models.wrapped_angular.geometry import (
     CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, LOCALIZED_MODES, NARROW, TWO_REACH,
@@ -40,11 +40,12 @@ def main(argv=None):
     volumes.add_argument("csv", help="Registered eruption or original observations CSV")
     volumes.add_argument("--fit", required=True, type=Path, help="Directory containing the primary or historical fit")
     volumes.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
-    models = registry()
+    active = registry()
+    models = registry(*reference_models())
     commands.add_parser("methods", help="List prediction models")
     bench = commands.add_parser("benchmark", help="Compare fresh model fits on common buffered holdouts")
     bench.add_argument("--model", choices=tuple(models), action="append",
-                       help="Repeat to select models (default all, or wrapped alone with --transport)")
+                       help="Repeat to select methods or references (default the active methods)")
     bench.add_argument("--case", action="append", help="Repeat a catalogue slug (default all eruptions)")
     bench.add_argument("--reference", type=Path, help="Verify split identities against a checkout's eruptions directory")
     bench.add_argument("--output", type=Path, required=True, help="New fold-score CSV")
@@ -108,12 +109,13 @@ def main(argv=None):
         rows = calculate(resolve_dataset(args.csv), args.fit, output)
         print(rows.loc[rows.principal, ["method", "volume_km3", "screen"]].to_string(index=False))
     elif args.command == "methods":
-        for model in models.values():
+        for model in active.values():
             print(f"{model.name}  ·  {model.description}")
     elif args.command == "benchmark":
         from .models.benchmark import benchmark
 
-        selected = [models[name] for name in dict.fromkeys(args.model or models)]
+        defaults = models if args.transport else active
+        selected = [models[name] for name in dict.fromkeys(args.model or defaults)]
         print(benchmark(selected, args.output, args.case, args.reference).to_string())
     elif args.command == "review":
         from .models.review import review
@@ -123,11 +125,6 @@ def main(argv=None):
             parser.error("Unknown eruption slug")
         with using_numerics(args.numerics):
             report = review(records[args.case], models[args.model], args.reference, args.output, baseline=args.baseline)
-        if "settling" in report:
-            fit = report["settling"]
-            state = "with" if fit["turning"] else "without"
-            print(f"Joint settling uses {fit['populations']} populations {state} a turning wind "
-                  f"on {fit['radii']} radii and {fit['bearings']} bearings")
         if "crosswind_support" in report:
             counts = report["crosswind_support"]
             state = "Narrow transport active" if counts["active"] else "Original Angular Reach retained"

@@ -1,6 +1,8 @@
 # Joint advective settling
 
-**Use for experiments only.** The [settling model](../../src/empirical_isopach/models/settling.py) can turn with distance, recover inner contours and resolve a distal high. It can also put a wide skirt on the wrong flank. Retain [Angular Reach + transport trend](angular-reach.md) for publication and smooth narrow as second choice. Both geological review and held-out prediction must support a change.
+**Historical comparison.** Reproduce the retired methods at the [pinned pre-cleanup revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f). See the [paired retirement review](model-retirement.md).
+
+**Use for experiments only.** The [settling model](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/src/empirical_isopach/models/settling.py) can turn with distance, recover inner contours and resolve a distal high. It can also put a wide skirt on the wrong flank. Retain [Angular Reach + transport trend](angular-reach.md) for publication and smooth narrow as second choice. Both geological review and held-out prediction must support a change.
 
 ## What changes physically
 
@@ -28,7 +30,7 @@ Add a fourth, freely transported population only with [repeated narrow crosswind
 - Fit log cm with the [single wind bed likelihood](../../src/empirical_isopach/models/README.md#frozen-comparison-for-directive-268). Use minima at their reported values, upper limits and intervals as events, and known log variance once. Score held-out minima as exceedance events.
 - For $n$ populations use prior heights $H_i$ geometrically spaced from 4 to 60 km. Gaussian penalty centres for $(\log A,\log h,\log s,b_E,b_N)$ are $(0,\log H_i,\log(0.5/H_i),0,0)$ with widths $(5,1.3,1.7,0.3,0.3)$. The optional turning wind has width 1 on each wind coordinate and $\gamma$ has width $\pi/6$ about zero. Centre log scatter on $\log(0.8)$ with width 0.7.
 - Also penalize log amplitudes about their mean with width 1.2, heights about zero with scale 100 km and log calm central thickness $\log[A(1+kh)/(2\pi\,10^{-5}h^2)]$ about $\log(60)$ with width 2.3. These assumptions constrain extrapolation without inserting zero-thickness records.
-- Use the best converged penalized likelihood from three L-BFGS-B starts. Initial heights span 1–12, 6–60 and 20–200 km. See [initialization and scaling](../../src/empirical_isopach/models/settling.py) for training-only wind starts. Flag any failed start or active bound and retain its fold. The local Gauss–Newton covariance conditions on scatter, mode and support selection. It misses uncertainty between solutions and can understate extrapolation risk.
+- Use the best converged penalized likelihood from three L-BFGS-B starts. Initial heights span 1–12, 6–60 and 20–200 km. See [initialization and scaling](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/src/empirical_isopach/models/settling.py) for training-only wind starts. Flag any failed start or active bound and retain its fold. The local Gauss–Newton covariance conditions on scatter, mode and support selection. It misses uncertainty between solutions and can understate extrapolation risk.
 
 ## Sharing thinning across populations
 

@@ -10,10 +10,13 @@ from src.empirical_isopach.core.catalog import resolve_dataset
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.core.numerics import using_numerics
 from src.empirical_isopach.core.observations import Observations
-from src.empirical_isopach.models import registry, with_transport
+from src.empirical_isopach.models import SMOOTH_NARROW, reference_models, registry, with_transport
 from src.empirical_isopach.models.wrapped_angular import geometry, packet
 from src.empirical_isopach.models.wrapped_angular.field import Deposit, RegionalField
 from src.empirical_isopach.models.wrapped_angular.reach import AngularReach, CrosswindSupport, ProtectedReach
+
+
+CONTROLS = {model.name: model for model in reference_models()}
 
 
 def rays(degrees, radius=1.):
@@ -89,7 +92,7 @@ def test_thin_and_thick_sections_at_same_two_positions(tmp_path):
     xy *= [axis, 1 / axis]
     n = len(xy)
     values = np.repeat([60., 20.], (n - 2) // 2)
-    model = registry()["angular-reach"]
+    model = CONTROLS["angular-reach"]
     fits = []
     with using_numerics("accelerated"):
         for flank in ([6., 2.], [180., 60.]):
@@ -162,7 +165,7 @@ def test_full_bearings_retain_localized_prior():
     n = len(xy)
     obs = Observations(xy, np.log(np.linspace(5., 20., n)), np.zeros(n, bool), np.zeros(n), np.arange(n))
     with using_numerics("accelerated"):
-        fit = with_transport(registry()["angular-reach"], geometry.LOCALIZED).fit(obs, 0.)
+        fit = with_transport(CONTROLS["angular-reach"], geometry.LOCALIZED).fit(obs, 0.)
         assert fit.continuation.mode == geometry.LOCALIZED
         assert fit.continuation.reach is None
         field = RegionalField.from_fit(fit)
@@ -178,8 +181,6 @@ def test_dispersed_warp_cannot_contract_coordinates_or_change_earth():
             AngularReach((bump,), rim)
     with pytest.raises(ValueError, match="WGS84"):
         AngularReach((), 10.)
-    with pytest.raises(ValueError, match="deficit"):
-        geometry.Flank(1., (-.1,)*24)
     warp = AngularReach(((0., 1., .8),), rim)
     mode = geometry.Continuation(geometry.LOCALIZED, 3., (.5,)*16, reach=warp)
     neutral = replace(mode, reach=AngularReach((), rim))
@@ -277,8 +278,7 @@ def test_st_helens_training_support_and_unresolved_surveys():
         assert CrosswindSupport.from_training(observations, domain) is None
 
 
-@pytest.mark.parametrize("family", ["angular-reach", "sparse-flank"])
-def test_localized_variant_fit_and_packet_guard(family, tmp_path, monkeypatch):
+def test_localized_variant_fit_and_packet_guard(tmp_path, monkeypatch):
     from src.empirical_isopach.models.wrapped_angular import regional
 
     monkeypatch.setattr(regional, "SCALES", (12.,))
@@ -288,20 +288,18 @@ def test_localized_variant_fit_and_packet_guard(family, tmp_path, monkeypatch):
     xy = rays(np.linspace(50., 100., 14), np.linspace(100., 380., 14))
     n = len(xy)
     obs = Observations(xy, np.linspace(1., -2., n), np.zeros(n, bool), np.zeros(n), np.arange(n))
-    model = with_transport(registry()[family], geometry.NARROW)
-    if family == "angular-reach":
-        original = registry()[family].fit(obs, 0.)
-        fallback = model.fit(obs, 0.)
-        np.testing.assert_array_equal(fallback.distribution(xy).quantile(.5),
-                                      original.distribution(xy).quantile(.5))
-        obs = cross_sections()
-    fit = model.fit(obs, 0.)
-    assert model.name == family + "+narrow-transport"
-    if family == "angular-reach":
-        assert isinstance(fit, ProtectedReach) and model.check(fit)
-        with pytest.raises(ValueError, match="no joint"):
-            RegionalField.from_fit(fit)
-        fit = fit.narrow
+    original_model = CONTROLS["angular-reach"]
+    model = with_transport(original_model, geometry.NARROW)
+    original = original_model.fit(obs, 0.)
+    fallback = model.fit(obs, 0.)
+    np.testing.assert_array_equal(fallback.distribution(xy).quantile(.5),
+                                  original.distribution(xy).quantile(.5))
+    fit = model.fit(cross_sections(), 0.)
+    assert model.name == "angular-reach+narrow-transport"
+    assert isinstance(fit, ProtectedReach) and model.check(fit)
+    with pytest.raises(ValueError, match="no joint"):
+        RegionalField.from_fit(fit)
+    fit = fit.narrow
     assert fit.continuation.mode == geometry.NARROW
     probes = np.vstack(([0., 0.], xy))
     b = geometry.basis(probes, fit.axis, 12., 2., 1., continuation=fit.continuation)
@@ -315,9 +313,9 @@ def test_localized_variant_fit_and_packet_guard(family, tmp_path, monkeypatch):
 
 def test_transport_overrides_are_explicit():
     with pytest.raises(ValueError, match="Unsupported transport"):
-        with_transport(registry()["angular-reach"], "unknown")
+        with_transport(CONTROLS["angular-reach"], "unknown")
     with pytest.raises(ValueError, match="Unsupported transport"):
-        with_transport(registry()["log-radius-gp"], geometry.LOCALIZED)
+        with_transport(registry()[SMOOTH_NARROW], geometry.LOCALIZED)
 
 
 def test_empty_sector_preserves_full_distribution_including_across_seam(monkeypatch):
@@ -331,7 +329,7 @@ def test_empty_sector_preserves_full_distribution_including_across_seam(monkeypa
     earth = EarthDomain.wgs84(46.)
     axes = [earth.axis_scale, 1 / earth.axis_scale]
     data = cross_sections(46.)
-    fitted = with_transport(registry()["angular-reach"], geometry.NARROW).fit(data, 46.)
+    fitted = with_transport(CONTROLS["angular-reach"], geometry.NARROW).fit(data, 46.)
     probes = rays([179., -179., 0., 30., 0.], [8., 500., 200., 200., 24.]) * axes
     w = fitted.narrow_weight(probes)
     np.testing.assert_allclose(w, [0., 0., 1., .5, .5], atol=1.e-9)
@@ -386,19 +384,18 @@ def trend_model(monkeypatch):
     monkeypatch.setattr(regional, "GEOMETRIES", ((2., 1.),))
     monkeypatch.setattr(regional, "NOISES", (.55,))
     monkeypatch.setattr(regional, "ARCHIVES", ((0., 1., 1.),))
-    return with_transport(registry()["angular-reach"], "transport-trend")
+    return with_transport(CONTROLS["angular-reach"], "transport-trend")
 
 
 def test_trend_keeps_supported_narrow_and_falls_back_on_sparse_surveys(trend_model):
-    for name in ("sparse-flank", packet.FAMILY):
-        with pytest.raises(ValueError, match="Unsupported"):
-            with_transport(registry()[name], "transport-trend")
+    with pytest.raises(ValueError, match="Unsupported"):
+        with_transport(CONTROLS[packet.FAMILY], "transport-trend")
     fit = trend_model.fit(cross_sections(), 0.)
     assert isinstance(fit, ProtectedReach)
     for n in (3, 4):
         obs = Observations(rays(np.arange(n) * 360 / n, 100.), np.arange(n, dtype=float),
                            np.zeros(n, bool), np.zeros(n), np.arange(n))
-        baseline = registry()["angular-reach"].fit(obs, 0.)
+        baseline = CONTROLS["angular-reach"].fit(obs, 0.)
         fallback = trend_model.fit(obs, 0.)
         assert fallback.continuation == baseline.continuation
         np.testing.assert_array_equal(fallback.distribution(obs.xy).quantile(.5),

@@ -1,6 +1,6 @@
 # Eruption maps and volumes
 
-The **[primary model](methods/angular-reach.md)** is `angular-reach+transport-trend`. The second candidate is `angular-reach+smooth-narrow`. Each case starts with the primary model and keeps the earlier wrapped reconstruction in a separate section. The [wrapped volume table](../comparisons/wrapped-volumes.csv), its coherent draws and [survey-extent calculations](../comparisons/survey-extent.md) describe that historical field only.
+The **[primary model](methods/angular-reach.md)** is `angular-reach+transport-trend`. The second candidate is `angular-reach+smooth-narrow`. Each case stores one current reconstruction tree. Its archive section links the earlier Wrapped reconstruction at a pinned Git revision. [Restore an archived packet for replay](methods/model-retirement.md#reproduce-or-retrieve-an-older-result). The [wrapped volume table](../comparisons/wrapped-volumes.csv), its coherent draws and [survey-extent calculations](../comparisons/survey-extent.md) describe that historical field only.
 
 The eruption catalogue, case pages and figures use the registered full eruption name and age. Each case and figure identifies the mapped fallout unit or phases. The case page links the age reference, observations, field audit, geographic predictions and volume calculations. [Eruption catalogue](../eruptions/README.md)
 

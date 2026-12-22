@@ -2,7 +2,7 @@
 
 **At Toba, 70 of 74 held-out point readings fall inside their nominal 95% intervals.** That is 94.59% of the records. Mean coverage across the four geographic blocks is **90.53%**. Three misses occurred in a block with only nine point records. It contributes one quarter of the block mean but only 9/74 of the pooled calculation.
 
-[Counts for every block](coverage-counts.csv) · [Field scores](field-validation.csv) · [Predictions](../eruptions/ytt/results/wrapped-angular-covariance/heldout.csv.gz) · [Recalculation](../benchmarks/wrapped_angular/coverage_weights.py)
+[Counts for every block](coverage-counts.csv) · [Field scores](field-validation.csv) · [Predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/ytt/results/wrapped-angular-covariance/heldout.csv.gz) · [Recalculation](../benchmarks/wrapped_angular/coverage_weights.py)
 
 ## Which average?
 

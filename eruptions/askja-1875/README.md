@@ -65,17 +65,17 @@ Two [later rim sections](../../data/audits/askja-1875/sections/README.md) add a 
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.299** | 0.255–0.364 | 0.258–0.515 | 1.541 | 83.4% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/askja-1875/results/wrapped-angular-covariance/README.md) | **0.299** | 0.255–0.364 | 0.258–0.515 | 1.541 | 83.4% |
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 112 of 134 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The single held-out minimum has a one-sided negative log score of 3.123. The measured-bed score is 1.536. X1 contributes one interval likelihood.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/askja-1875/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/askja-1875/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Askja eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Askja eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/askja-1875/results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outer contour encloses 127 of 136 sites (93.4%). The 256 cm innermost contour encloses the vent and 6 sites in one footprint. The plume crossed eastern Iceland. Distal constraints end at the coast. The origin represents the middle of the mapped vent area on the north side of Öskjuvatn. The standard shoreline omits this small lake. The [survey control overlay](../../data/audits/askja-1875/controls.png) shows the water boundary and vent. Both the register and the vent inherit map registration error. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/askja-1875/coverage.csv)
+The 1 cm outer contour encloses 127 of 136 sites (93.4%). The 256 cm innermost contour encloses the vent and 6 sites in one footprint. The plume crossed eastern Iceland. Distal constraints end at the coast. The origin represents the middle of the mapped vent area on the north side of Öskjuvatn. The standard shoreline omits this small lake. The [survey control overlay](../../data/audits/askja-1875/controls.png) shows the water boundary and vent. Both the register and the vent inherit map registration error. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/askja-1875/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/askja-1875/coverage.csv)
 
 **Geological review. Use this feature with caution.** The cropped 4–128 cm arcs surround a 256 cm loop that misses 440–480 cm eastern beds yet encloses the 179–200 cm X1 interval. The 1–16 cm lines exit east. At 6 km along the plume, the 64 cm line misses two 66–70 cm beds amid crowded 32–256 cm loops. The 1–8 cm loops follow measured thinning to the east coast, while the unlabeled 16–256 cm loops crowd together near the vent. Check eastern rim registration and the 64–256 cm crossings against the mapped vent area and lake margin.
 
@@ -101,7 +101,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Askja eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Askja eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/askja-1875/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -110,7 +110,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 8.53 |
 | Weibull | 1.12 |
 
-The survey-majority screen retains 31 contour ranks. The power law assigns 8.32 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The survey-majority screen retains 31 contour ranks. The power law assigns 8.32 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/askja-1875/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/askja-1875/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 Sparks et al. (1981), Table 2, report 0.567 km³ observed and 0.046 km³ inferred missing, or 0.613 km³ of layer D. That exceeds this median reconstruction. The authors’ 0.782 km³ covers B through E. Compaction, loess, rooting, wind redistribution and local depressions affect the historic sections.
 

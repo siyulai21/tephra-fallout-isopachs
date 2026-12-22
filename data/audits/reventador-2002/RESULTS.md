@@ -37,7 +37,7 @@ In [Le Pennec et al. (2026)](https://doi.org/10.1016/j.jsames.2026.105997), comp
 
 ## Does exponential extrapolation explain the published volume?
 
-On the principal median field the [standard volume comparison](../../../eruptions/reventador-2002/results/wrapped-angular-covariance/volume-methods/volume-methods.csv) retains 69.845 million m³ inside the 3.536 mm contour. Outside it the direct integral gives **14.509**, the fitted exponential **10.012**. This removes 31% of the thin contribution and reduces the whole to 79.857. That numerical resemblance to the paper's final 80 is misleading.
+On the principal median field the [standard volume comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/reventador-2002/results/wrapped-angular-covariance/volume-methods/volume-methods.csv) retains 69.845 million m³ inside the 3.536 mm contour. Outside it the direct integral gives **14.509**, the fitted exponential **10.012**. This removes 31% of the thin contribution and reduces the whole to 79.857. That numerical resemblance to the paper's final 80 is misleading.
 
 The authors use rain-compacted contours (section 5.5, Figs. 7–8 and Table 3). They report 62 with one exponential and 71 with a break at 20 mm. A 15% allowance based on analogous deposits for missing eastern and proximal material brings the latter to roughly 80. Exclude the separate 55 attributed to pyroclastic currents. Our map already extends across the unsurveyed sectors. Adding another allowance would risk counting them twice.
 

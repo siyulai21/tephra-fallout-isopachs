@@ -32,8 +32,8 @@ Use the published reference engine at `8d94fc059fb97d7c1b5330801848731edc29dcab`
 | Published artifact | SHA-256 |
 |---|---|
 | [Posterior](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/tajogaite-2021-posterior.npz) | `b8ae24bef100febcc9de6e018999ac505168af2768ab2f1a2a588cf417c81f73` |
-| [Integral](../../../../eruptions/tajogaite-2021/results/wrapped-angular-covariance/earth-integrals.json) | `ed32a722786d23c0093154c07a67613d3fbecf29544abc882530bd251a18fee8` |
-| [Receipt](../../../../eruptions/tajogaite-2021/results/wrapped-angular-covariance/report.json) | `b1412ad8d5ea61b4e046e5375051fe8c0662e433476397e35c15c87ed5e43e7e` |
+| [Integral](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/earth-integrals.json) | `ed32a722786d23c0093154c07a67613d3fbecf29544abc882530bd251a18fee8` |
+| [Receipt](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/report.json) | `b1412ad8d5ea61b4e046e5375051fe8c0662e433476397e35c15c87ed5e43e7e` |
 
 - Use the same vent, local-direction continuation, all-site regional wrapped covariance, powers, seeds and default quadrature as the reference. Recompute the effective mode on each training set. Require `wrapped-angular-local-direction-v6` for each.
 - Use the standard `fit` for measured additions. For `bound`, call the same `Posterior.fit` with the same continuation, regional covariance and power 12, then `RegionalField.from_fit` and the default coherent bank. The public entry point specifically disallows a lower-only training event. No catalogue conversion is made for LM here.

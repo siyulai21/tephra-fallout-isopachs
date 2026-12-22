@@ -69,7 +69,7 @@ F-1 could predate April. Erosion can remove early material, and late fine fallou
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **52.16** | 34.12–81.95 | 35.85–146.20 | 1.311 | 94.0% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/README.md) | **52.16** | 34.12–81.95 | 35.85–146.20 | 1.311 | 94.0% |
 
 The pointwise quartile maps and median use the same whole-Earth integral. The interval uses coherent deposit draws conditional on this model and evidence. It excludes uncertainty in layer matching, historical units, transport, date and preservation. The supplied 26-point edition integrated to 118.93 km³. Changing inputs and survey extent together prevents attributing the difference to a single correction. Omitting all 50 mapped sites from the new edition gives 63.42 km³. A stricter April selection gives 52.14 km³.
 
@@ -81,13 +81,13 @@ The pointwise quartile maps and median use the same whole-Earth integral. The in
 
 These [field scores](../../comparisons/field-validation.csv) weight populated folds equally and score each minimum as a one-sided event. The fit report above treats minima as points. All twelve measured depths fall in the outer band. Withholding it leaves only partial sections for training. All twelve exceed their forecast medians. Six exceed the 97.5th percentile, including four 2-inch Java and Madura accounts, Makassar and G6.5. Three of those Java reports share one letter. Geographic interpolation therefore gives weak guidance on distal extrapolation.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Isopachs at three scales
 
-![Tambora 1815 median isopachs from 2 to 16 cm with observations at full, proximal and intermediate scales](results/wrapped-angular-covariance/deposit.png)
+![Tambora 1815 median isopachs from 2 to 16 cm with observations at full, proximal and intermediate scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/deposit.png)
 
-The 2 cm outer isopach encloses 67 of 68 records. The 16 cm innermost level encloses the vent and 46 modeled records in one connected footprint. Circles show measurements and fitted minima. The square marks a range. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
+The 2 cm outer isopach encloses 67 of 68 records. The 16 cm innermost level encloses the vent and 46 modeled records in one connected footprint. Circles show measurements and fitted minima. The square marks a range. [Median thickness grid](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/deposit.json)
 
 **Geological review. Provisional. The map smooths the thick proximal beds and spreads widely offshore.** The four contours are nested and smooth, without isolated islands or secondary maxima. At full scale the 2 and 4 cm arcs extend farthest toward Java. They look overly rounded offshore. The 2 cm arc reaches 322 km south and 260 km east with little evidence that far along those bearings. Sparse sampling alone cannot identify upwind. The 4 cm line misses four measured beds. The 8 cm line misses G6.5 and falls well short of the Banjuwangi range. At intermediate scale, the 16 cm lobe turns tightly around the vent and expands over the sea west of the peninsula. The proximal enlargement shows the sharp contrast with the eastern coast but much too little distinction among the western sites. The vent maximum of 22.5 cm cannot represent the 61–65 cm minima at SC38 and Oi Bura. No 32 cm contour forms. A westward trend is credible. Its precise width and the flattening of the proximal field remain unresolved.
 
@@ -117,9 +117,9 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 The three continuations share seven ranks from 16 to 5.66 cm selected by majority perimeter coverage. All keep 22.79 km³ inside the outer anchor. Beyond it, the direct map contributes **29.37 km³**, compared with 21.57 for the exponential and 13.73 for the Weibull. The simpler exponential therefore assigns 7.80 km³ less on this same contour set. The finite-Earth power law adds 1,068 km³ and diverges on an infinite plane. Reject it as a physical estimate. These comparisons use the reconstructed contours and offer no independent validation.
 
-[Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+[Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Thickness against square root of enclosed area and four integrated volumes](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Thickness against square root of enclosed area and four integrated volumes](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 
@@ -127,4 +127,4 @@ The three continuations share seven ranks from 16 to 5.66 cm selected by majorit
 
 The [spatial breakdown](../../comparisons/survey-extent.csv) places 26.14 km³ beyond the convex hull and 12.89 km³ beyond the farthest site. Locations with less than 1 cm account for 13.07 km³. Those categories overlap. The historical dust reports at Bengkulu, Brunei and Banda and the Ternate non-detection remain useful qualitative checks without numerical limits.
 
-[Site predictions](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Supplied survey review](../../data/audits/tambora-1815/README.md) · [Previous publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/94afb26e94bf48daa4464db318cc2af074f64b4a/eruptions/tambora)
+[Site predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/archive-probes.json) · [Supplied survey review](../../data/audits/tambora-1815/README.md) · [Previous publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/94afb26e94bf48daa4464db318cc2af074f64b4a/eruptions/tambora)

@@ -1,5 +1,7 @@
 # Gaussian overlap and the cost of smoothing
 
+**Historical comparison.** Reproduce the retired methods at the [pinned pre-cleanup revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f). See the [paired retirement review](model-retirement.md).
+
 **Keep this model experimental.** Widening the area over which sites share information removes most sharp indentations. It also erases part of a measured lobe at Mount St. Helens. The model fails both [adoption criteria](../ADDING_METHOD.md#visual-and-geological-review-of-isopachs). Keep the released wrapped reconstructions, volumes and warnings.
 
 The [regional correction](regional-overlap.md) recovers that lobe with nearby measurements but sharpens indentations elsewhere. The experiment is opt-in. The calculations below still use the original single window.
@@ -10,7 +12,7 @@ These are median fields in vent-centred equal-area coordinates. Only the [Aira](
 
 ## Spatial model
 
-The [new Gaussian process](../../src/empirical_isopach/models/overlap.py) gives each location a Gaussian window in three dimensions. Broader windows at greater distances let neighbouring rays share more information in kilometres. Compressing long chords preserves correlation along a ray. All contours come from the fitted field.
+The [new Gaussian process](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/src/empirical_isopach/models/overlap.py) gives each location a Gaussian window in three dimensions. Broader windows at greater distances let neighbouring rays share more information in kilometres. Compressing long chords preserves correlation along a ray. All contours come from the fitted field.
 
 Let $p$ be east and north in km after removing the axial stretch of the WGS84 equal-area chart, $r=\|p\|$ and $R$ the disk radius. For scale $s$ set $h=\sqrt{s^2+\min_i r_i^2}$ using training sites. Define $q=\tfrac12\log(1+r^2/h^2)$, $u=p\sqrt{1-(r/R)^2}$, $v=u/\sqrt{r^2+h^2}$ and $b=(3,2.25\tanh(q/3))$. The window centre $z=e^{-q/2}(u,r^2/R)$ and width $w=a\sqrt{h^2+r^2e^{-q}}$ agree across bearings at both poles.
 
@@ -21,7 +23,7 @@ K_{ij}= b_i^Tb_j + 1.5^2\left(\frac{1+v_i^Tv_j}{2}\right)^2
  + \left(\frac{2w_iw_j}{S}\right)^{3/2}\exp\left(-\frac{\|z_i-z_j\|^2}{2S}\right).
 $$
 
-The terms are a linear kernel, a quadratic kernel and the inner product of unit $L^2$ windows. The last factor needs the width prefactor to represent unequal windows. [Tests](../../tests/test_overlap.py) integrate the windows independently. Use $a=0.4,0.7$ with the [same six scales, four scatter values and moment matching](censored-gp.md) as the earlier GPs. Fit reported minima at face value and retain upper limits and intervals as events.
+The terms are a linear kernel, a quadratic kernel and the inner product of unit $L^2$ windows. The last factor needs the width prefactor to represent unequal windows. [Tests](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/tests/test_overlap.py) integrate the windows independently. Use $a=0.4,0.7$ with the [same six scales, four scatter values and moment matching](censored-gp.md) as the earlier GPs. Fit reported minima at face value and retain upper limits and intervals as events.
 
 The mean is $\log(100)-2.75q-2.75\log(2)\,v^TG$. For bearings clockwise from north, $G$ is half the integral of $(\sin\theta,\cos\theta)$ over directions more than 45° from every training bearing. Ignore the vent and antipode. Empty arcs must exceed 90° to contribute. Repeated bearings count once, opposing gaps can cancel and a complete ring gives zero. This prior lowers thickness toward the gap and raises it opposite. It assumes preferential detection of thicker beds. A survey boundary could yield the same pattern. The neutral control fixes $G=0$ with identical covariance. Neither version adds an observation.
 

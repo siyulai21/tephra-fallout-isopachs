@@ -63,19 +63,19 @@ Di Vito et al. list 573 localities. The complete fall combines the main sequence
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.817** | 0.497–1.51 | 0.511–10.8 | 1.420 | 87.7% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/vesuvius-pollena-472/results/wrapped-angular-covariance/README.md) | **0.817** | 0.497–1.51 | 0.511–10.8 | 1.420 | 87.7% |
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 37 of 37 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The 86 held-out minima have a mean one-sided negative log score of 1.642. The measured-bed score is 0.616.
 
 **Use caution with the far upper tail.** No archived draw exceeded one million km³. Yet on the finer integration grid the retained model assigns at least 1.97 in a million probability to volumes larger than Earth. The [independent tail calculation](../../comparisons/wrapped-angular-covariance/enco-tail/README.md#how-far-does-the-problem-extend) shows why the draw checks alone cannot establish physical plausibility. It supplies no corrected estimate of the total.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/vesuvius-pollena-472/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/vesuvius-pollena-472/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Somma–Vesuvius, Pollena eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Somma–Vesuvius, Pollena eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/vesuvius-pollena-472/results/wrapped-angular-covariance/deposit.png)
 
-The 4 cm outer contour encloses 111 of 123 sites (90.2%). The 128 cm innermost contour encloses the vent and 1 site in one footprint. The northeast sector contains 83 observations. The sparse distal footprint depends on Ariano Irpino. Contours south and west of the deposit extrapolate beyond the surveyed fan. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/vesuvius-pollena-472/coverage.csv)
+The 4 cm outer contour encloses 111 of 123 sites (90.2%). The 128 cm innermost contour encloses the vent and 1 site in one footprint. The northeast sector contains 83 observations. The sparse distal footprint depends on Ariano Irpino. Contours south and west of the deposit extrapolate beyond the surveyed fan. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/vesuvius-pollena-472/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/vesuvius-pollena-472/coverage.csv)
 
 **Geological review. Defer interpreting the affected feature.** The clipped 4–32 cm arcs skirt the 64–128 cm loops, with 15 cm mapped north of the vent at Sond_Palma7 against a 115 cm minimum. The clipped 4–16 cm arcs and closed 32–128 cm loops point northeast, but the Stir cluster of 50–115 cm minima lies outside 32 cm. Only Ariano’s 12 cm bed supports the 4–8 cm northeast extension beyond 25 km, with 16 cm between clusters and 32–128 cm crowded near the vent. Compare the Ariano omission, which shortens the sampled 4 cm reach by 35 km, and verify the Palma and Stir minima by group.
 
@@ -98,7 +98,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Somma–Vesuvius, Pollena eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Somma–Vesuvius, Pollena eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/vesuvius-pollena-472/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -107,7 +107,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 38.6 |
 | Weibull | 1.4 |
 
-The survey-majority screen retains 6 contour ranks. The power law assigns 38.4 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The survey-majority screen retains 6 contour ranks. The power law assigns 38.4 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/vesuvius-pollena-472/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/vesuvius-pollena-472/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 The Smithsonian Global Volcanism Program lists VEI 5. Giudicepietro et al. (2025) give VEI 4. The [field audit](../../data/audits/vesuvius-pollena-472/README.md) documents both interpretations. The fit includes the two primary fallout components and excludes lahars and currents.
 

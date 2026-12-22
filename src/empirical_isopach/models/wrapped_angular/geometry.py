@@ -8,7 +8,6 @@ from scipy.linalg import solve_triangular
 from scipy.optimize import brentq
 from scipy.spatial.distance import cdist
 
-from .flank import Flank
 from .reach import AngularReach
 
 SCALES = (3.0, 12.0, 48.0, 192.0)
@@ -100,15 +99,12 @@ class Continuation:
     inner_radius_km: float = 0.0
     upwind_variance: tuple = ()
     support: float = 0.0
-    flank: Flank | None = None
     reach: AngularReach | None = None
 
     def __post_init__(self):
         compatible = (LOCAL_DIRECTION, CROSSWIND_POLAR, *LOCALIZED_MODES)
-        if self.reach is not None and (self.flank is not None or self.mode not in compatible):
+        if self.reach is not None and self.mode not in compatible:
             raise ValueError("Angular reach requires a wrapped parent with compatible transport")
-        if self.flank is not None and self.mode not in compatible:
-            raise ValueError("Sparse flanks require a compatible wrapped geometry")
         if self.mode not in (*CONTINUATIONS, "finite-source"):
             raise ValueError(f"Unknown wrapped continuation {self.mode}")
         if not np.isfinite(self.inner_radius_km) or self.inner_radius_km < 0:
@@ -229,8 +225,6 @@ def transported_mean(xy, axis, scale, continuation=Continuation()):
         # The advective term becomes alpha*e*along*(1 - scale/q).
         # This keeps the centre fixed but changes the near-source slope.
         mean -= (alpha * e)[:, None] * along * (scale / q)
-    if continuation.flank is not None:
-        mean -= np.log(4.) * continuation.flank.terms(p)
     if continuation.mode in ALL_BEARING:
         # The directional part of geometric dilution opens continuously around
         # the transport axis. Both angular dependence and extra dilution vanish
@@ -349,12 +343,6 @@ def _localized_basis(points, radius, rim, amplitude, power, continuation, covari
         phase = theta[:, None] * orders
         for wave in (np.cos(phase), np.sin(phase)):
             parts.append((angular * wave[:, :, None]).reshape(len(radius), orders.size * centres.size))
-    if continuation.flank is not None:
-        amount, features = continuation.flank.terms(points, residual=True)
-        # As in the original sparse-flank fit, leave radial increments intact.
-        for i in range(2, len(parts)):
-            parts[i] *= 1. - amount[:, None]
-        parts.append(features)
     delta = np.column_stack(parts)
     delta /= np.sqrt(1. + np.sum(delta**2, axis=1, keepdims=True) / (2. * np.log(INCREMENT_FACTOR)))
     delta[:, :len(BANDS)] += origin
@@ -416,12 +404,6 @@ def basis(xy, axis, scale, amplitude, power, covariance="wrapped", continuation=
             envelope = (length / np.hypot(radius, length))**m
             weight = continuation.support * (local**m - h**m) * envelope / m
             columns.extend((weight * np.cos(m * theta), weight * np.sin(m * theta)))
-    if continuation.flank is not None:
-        # Preserve the intercept and radial increments. Suppress reflection
-        # of the angular residual across the vent in poorly covered sectors.
-        amount, features = continuation.flank.terms(points, residual=True)
-        angular = np.column_stack(columns[2:]) * (1. - amount[:, None])
-        return np.column_stack((*columns[:2], angular, features))
     design = np.column_stack(columns)
     if continuation.mode == DISPERSED:
         # Bound the prior lognormal multiplier of a within-field ratio.
