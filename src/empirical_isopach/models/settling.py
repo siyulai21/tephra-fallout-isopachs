@@ -67,7 +67,7 @@ def _log_volume(theta):
     return log_v, gradient
 
 
-def _bed_terms(mu, log_scatter, data):
+def _bed_terms(mu, log_scatter, data, weights=None):
     """Apply one observation model to the total deposit."""
     bed_var = (SCATTER[:, None] * np.exp(log_scatter))**2
     var = bed_var + data.log_sd**2
@@ -85,9 +85,15 @@ def _bed_terms(mu, log_scatter, data):
     terms = np.log(WEIGHT)[:, None] - loss
     log_mass = np.logaddexp(*terms)
     responsibility = np.exp(terms - log_mass)
+    if weights is None:
+        total = -log_mass.sum()
+    else:
+        # Weight whole records after evaluating the mixture, including events.
+        total = -np.dot(log_mass, weights)
+        responsibility *= weights
     # Gaussian heat equation: for a density or event p, 2 d p/d var = d²p/d mu².
     scale_grad = np.sum(responsibility * bed_var * (curvature - grad**2))
-    return (-log_mass.sum(), (responsibility * grad).sum(axis=0), scale_grad,
+    return (total, (responsibility * grad).sum(axis=0), scale_grad,
             (responsibility * curvature).sum(axis=0))
 
 
@@ -291,9 +297,71 @@ def _central_scales(p):
     return central, jac
 
 
-def _joint(theta, chart, data, turning, prior, *, information=False):
+@dataclass(frozen=True)
+class _Survey:
+    weights: np.ndarray
+    resultant: np.ndarray
+
+
+def _survey(xy, domain):
+    """Training bearings in the unstretched chart. A vent has no bearing."""
+    points = xy * [1 / domain.axis_scale, domain.axis_scale]
+    radius = np.linalg.norm(points, axis=1)
+    away = radius > 0
+    if not np.any(away):
+        return _Survey(np.ones(len(points)), np.zeros(2))
+    sites = np.unique(points[away], axis=0)
+    resultant = (sites / np.linalg.norm(sites, axis=1)[:, None]).mean(axis=0)
+    # Temper the influence of densely sampled transects. Repeated records
+    # contribute to sampling density but vote just once per site above.
+    rays = points[away] / radius[away, None]
+    density = np.empty(len(points))
+    density[away] = np.concatenate([
+        np.exp(_CONCENTRATION * (rays[i:i+256] @ rays.T - 1)).sum(axis=1)
+        for i in range(0, len(rays), 256)
+    ])
+    density[~away] = np.median(density[away])
+    weights = np.maximum(1., density)**(-.35)
+    weights = np.minimum(weights / weights.mean(), 3.)
+    return _Survey(weights / weights.mean(), resultant)
+
+
+def _drift_penalty(theta, turning, resultant):
+    """Seven soft constraints and their Jacobian conditional on scatter."""
+    p = theta[:15].reshape(3, 5)
+    h, s = np.exp(p[:, 1:3]).T
+    b = p[:, 3:]
+    k = np.sqrt(s*s + (b*b).sum(axis=1))
+    # For free drift, h(k-s) bounds log(T(x)/T(0)) from above. Relax
+    # the penalty for very concentrated bearings or repeated transects.
+    # The fourth wind is outside both penalties.
+    concentration = min(1., np.linalg.norm(resultant))
+    sd = 3. if turning else .75 * (1 + 3*concentration**16)
+    z = h[2]*(b[2] @ b[2])/(k[2]+s[2])
+    peak = np.zeros(len(theta)-1)
+    peak[11:15] = np.r_[z, -s[2]*z/k[2], h[2]*b[2]/k[2]]
+
+    # Pool dimensionless drifts b/(k + 1/h). A nearly balanced survey
+    # supplies little evidence for a common direction.
+    a = 1./(1 + 1./(h*k))
+    u = b*(a/k)[:, None]
+    jac = np.zeros((3, 2, len(theta)-1))
+    for i, row in enumerate(jac):
+        j = i*5
+        row[:, j+1] = u[i]*(1-a[i])
+        row[:, j+2] = -u[i]*a[i]*(s[i]/k[i])**2
+        row[:, j+3:j+5] = (a[i]*np.eye(2)-np.outer(u[i], u[i]))/k[i]
+    scale = (resultant @ resultant)/.2
+    difference = u - .5*(resultant + u.mean(axis=0))
+    derivative = jac - .5*jac.mean(axis=0)
+    return (np.r_[z/sd, scale*difference.ravel()],
+            np.vstack((peak/sd, scale*derivative.reshape(6, -1))))
+
+
+def _joint(theta, chart, data, turning, prior, *, information=False, survey=None):
     mu, jac = _total(chart, theta, turning)
-    loss, grad, scatter_grad, weight = _bed_terms(mu, theta[-1], data)
+    weights = None if survey is None else survey.weights
+    loss, grad, scatter_grad, weight = _bed_terms(mu, theta[-1], data, weights)
     centre, precision = prior
     offset = theta - centre
     n = 4 if turning else 3
@@ -302,6 +370,8 @@ def _joint(theta, chart, data, turning, prior, *, information=False):
     height2 = (np.exp(p[:, 1])/HEIGHT_SCALE_KM)**2
     central, derivative = _central_scales(p)
     delta = central - _LOG_CENTRAL_CM
+    if survey is not None:
+        residual, derivative_wind = _drift_penalty(theta, turning, survey.resultant)
     if information:
         # Conditional on scatter, the selected mode and the support decision.
         info = jac.T @ (weight[:, None]*jac) + precision[:-1, :-1]
@@ -309,12 +379,17 @@ def _joint(theta, chart, data, turning, prior, *, information=False):
         for i, row in enumerate(derivative):
             block = slice(5*i, 5*i+5)
             info[block, block] += np.outer(row, row)/_LOG_CENTRAL_SD**2
+        if survey is not None:
+            info += derivative_wind.T @ derivative_wind
         return info
     linear = precision @ offset
     value = loss + .5*(offset @ linear + height2.sum() + delta @ delta/_LOG_CENTRAL_SD**2)
     gradient = np.r_[grad @ jac, scatter_grad] + linear
     gradient[heights] += height2
     gradient[:5*n] += (delta[:, None]*derivative).ravel()/_LOG_CENTRAL_SD**2
+    if survey is not None:
+        value += .5 * residual @ residual
+        gradient[:-1] += residual @ derivative_wind
     return value, gradient
 
 
@@ -341,13 +416,13 @@ def _starts(chart, data, support, centre, extent):
         yield start
 
 
-def fit(data, latitude):
-    """Jointly fit two vent-fed populations, free drift and a supported narrow lobe."""
+def _fit(data, latitude, *, regularize_drift):
     from .wrapped_angular.reach import CrosswindSupport
 
     data = _training(data)
     domain = EarthDomain.wgs84(latitude)
     chart = _chart(data.xy, domain)
+    survey = _survey(data.xy, domain) if regularize_drift else None
     support = CrosswindSupport.from_training(data, domain)
     turning = support is not None
     n = 4 if turning else 3
@@ -363,7 +438,7 @@ def fit(data, latitude):
     bounds.append(np.log([.08, 4.]))
 
     def objective(x):
-        loss, gradient = _joint(x*units, chart, data, turning, prior)
+        loss, gradient = _joint(x*units, chart, data, turning, prior, survey=survey)
         return loss, gradient*units
 
     fits = []
@@ -377,5 +452,15 @@ def fit(data, latitude):
     theta = min(fits, key=lambda result: result.fun).x*units
     at_bound = any(abs(x-limit) < 1.e-6 for x, pair in zip(theta, bounds, strict=True)
                    for limit in pair if limit is not None)
-    info = _joint(theta, chart, data, turning, prior, information=True)
+    info = _joint(theta, chart, data, turning, prior, information=True, survey=survey)
     return Populations(domain, theta, np.linalg.inv(info), len(fits), at_bound, turning)
+
+
+def fit_joint(data, latitude):
+    """Previous joint control with independent winds (PR 288)."""
+    return _fit(data, latitude, regularize_drift=False)
+
+
+def fit(data, latitude):
+    """Joint settling with partially pooled winds and a supported narrow lobe."""
+    return _fit(data, latitude, regularize_drift=True)

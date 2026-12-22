@@ -70,7 +70,7 @@ def registry(*additional: Model) -> dict[str, Model]:
         Model(SMOOTH_NARROW, "Second candidate, Angular Reach with smooth narrow transport",
               partial(reach.fit, transport=NARROW), wrapped_checks),
         Model(FAMILY, "All-site wrapped angular covariance with all-bearing continuation", condition, wrapped_checks),
-        Model(settling.FAMILY, "Experimental joint settling with vent-fed and transported populations",
+        Model(settling.FAMILY, "Experimental joint settling with partially pooled winds",
               settling.fit, settling.check),
         Model(flank.FAMILY, "Experimental wrapped thinning across sparsely observed flanks", flank.fit, wrapped_checks),
         Model(reach.FAMILY, "Experimental wrapped radial deformation across angular gaps", reach.fit, wrapped_checks),
