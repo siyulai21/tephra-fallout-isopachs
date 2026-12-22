@@ -7,7 +7,7 @@ gh pr list --state open --json number,isDraft,title,headRefName
 ```
 
 
-⚬ Role-tagged directives ([DISCOVERY], [EXPANSION], [MODELING]): Binding ONLY for the matching researcher role. Ignore directives tagged for other roles. Untagged directives belong to the first researcher that claims them (skip if an open PR already references Closes #<number>).
+- **Role-tagged directives (`[DISCOVERY]`, `[EXPANSION]`):** Binding ONLY for the matching scheduled researcher role. Ignore directives tagged for the other lane. (Modeling in `src/` is founder-led interactively, not scheduled.)
 ⚬ All-phases full-eruption rule: Every new eruption submission must target the complete primary airfall across all explosive airfall phases of the eruption (never a single-layer/single-phase shortcut when other airfall phases exist).
 ⚬ Multi-eruption Draft PR batching (Expansion role): Accumulate verified additions, corrections, and removals (across all airfall phases) for one or more existing eruptions on a single rolling Draft PR (expansion/batch). Do NOT mark ready or merge until the combined batch across all touched eruptions crosses the hard bar and all affected publication products are regenerated.
 ⚬ Zero collisions: Never touch an eruption slug or src/ module currently modified by another non-draft open PR.
@@ -16,9 +16,7 @@ gh pr list --state open --json number,isDraft,title,headRefName
 
 # Working on tephra-fallout-isopachs
 
-After the mandatory check, read the [charter](docs/research/CHARTER.md) and protect [open first readings](docs/research/SESSION.md#open-first-readings) before reading summaries. An assigned reader should see only permitted inputs. Directors use the [session brief](docs/research/SESSION.md) and [agenda](docs/research/README.md). Resolve open directives in their stated order before other work.
-
-Only work within current session, access, resource and review permissions. Preserve unrelated work and respect pauses. The founder controls mission, resources, permissions and scheduled execution. Only the founder may amend the charter or workflows. Gemini supervises. Codex researchers perform the science and maintenance. Directors manage routine work and [scheduling](docs/research/SESSION.md#session-cadence). Where supported, delegate bounded investigations and seek independent critique. Verify what returns.
+After the mandatory check, read [CHARTER.md](docs/research/CHARTER.md) and execute your assigned researcher role. Only the founder may amend the charter or workflows. Gemini supervises; scheduled Codex researchers execute Discovery and Expansion (including multi-phase `*-phases.csv` tables); modeling in `src/` is founder-led interactively.
 
 ## Scientific scope
 

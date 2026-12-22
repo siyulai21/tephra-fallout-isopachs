@@ -6,6 +6,16 @@ The source audits explain how published observations became model inputs. An evi
 
 For eruptions with one-sided reported minima, `reported_file` identifies the geological table and `file` identifies the fitting table. Both retain the source row order. [Preparing source and fitting tables](../docs/methods/reported-minimum-fitting.md)
 
+For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`; existing `*-reported.csv` and `*-fitting.csv` remain unchanged.
+
+
+### Phase table columns
+- `SectionID`: Unique ID linking rows demonstrably measured at the exact same physical outcrop/core (never shared across non-coincident nearby coordinates).
+- `Phases`: Exact stratigraphic unit set $S_i$ represented by the row (e.g., A, B, A+B, ALL, or undifferentiated; if ambiguous, list candidate sets separated by `|`, e.g., `A|A+B`).
+- `SequenceScope`: One of `single_phase`, `phase_subset`, `cumulative_all`, `undifferentiated_distal`.
+- `PhaseAttribution`: One of `certain`, `ambiguous`, `unknown`.
+- `ThicknessCompleteness`: One of `complete`, `minimum`, `upper_limit`, `range`.
+
 ## Combined observation table
 
 [Download all observations](all-observations.csv) as UTF-8 CSV. This export includes each accepted record once, in eruption slug and reported table order. It excludes synthetic points, historical editions and archive-only records. Some rows describe a single phase, a derived constraint or a provisional interpretation. Use the [case catalogue](../eruptions/README.md) to check scope and uncertainty. Use the registered input for fitting.

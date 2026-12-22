@@ -29,7 +29,7 @@ Test forecasts of cumulative sections withheld as geographic groups. Compare joi
 
 ## Carry evidence into published reconstructions
 
-Trace consequential findings through source records, accepted inputs, methods, maps, validation, volume, catalogue and atlas. The [Fuji Speedway correction](../../data/audits/fuji-1707/speedway/README.md) completed the first publication milestone on 18 December. [Calbuco](work/andes.md#decision) separated restored limits from non-primary exclusions. Verify the next release from a reader’s perspective, including whether a disputed reading can be [challenged](../../CONTRIBUTING.md) without a model run.
+Trace consequential findings through source records, accepted inputs, methods, maps, validation, volume, catalogue and atlas. The [Fuji Speedway correction](../../data/audits/fuji-1707/speedway/README.md) completed the first publication milestone on 18 December. [Calbuco](https://github.com/siyulai21/tephra-fallout-isopachs/blob/v0-legacy-docs-archive/docs/research/work/andes.md#decision) separated restored limits from non-primary exclusions. Verify the next release from a reader’s perspective, including whether a disputed reading can be [challenged](../../CONTRIBUTING.md) without a model run.
 
 ## Decisions at review
 

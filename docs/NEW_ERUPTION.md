@@ -2,7 +2,14 @@
 
 Start with the eruption name and an identifiable survey. A submitted spreadsheet, a published table or an archive of field sections can start a case. Recover coordinates, thickness units, a vent location and any evidence for incomplete deposits, detection limits or redeposition.
 
-Aim to reconstruct the primary airfall from every phase of the eruption. Identify the event boundaries and which phases each section records. Minoan combines its accepted Plinian and co-ignimbrite fallout in a single field. Where only part of the event can be reconstructed, name that part in the map and volume estimate and identify the missing evidence.
+Compile primary airfall across **all explosive airfall phases** of the eruption (never submit a single-layer shortcut when other airfall phases exist). Never manufacture a cumulative thickness by summing non-coincident nearby coordinates—preserve phase-resolved sites separately in `data/inputs/<slug>-phases.csv` (using `templates/phases.csv`) and register it as `"phases_file"` in `data/datasets.json`. Sum only layers demonstrably measured at the exact same physical `SectionID`. Always distinguish **undifferentiated** distal ash (`undifferentiated_distal`) from verified **cumulative** thickness (`cumulative_all`).
+
+### Phase table columns
+- `SectionID`: Unique ID linking rows demonstrably measured at the exact same physical outcrop/core (never shared across non-coincident nearby coordinates).
+- `Phases`: Exact stratigraphic unit set $S_i$ represented by the row (e.g., A, B, A+B, ALL, or undifferentiated; if ambiguous, list candidate sets separated by `|`, e.g., `A|A+B`).
+- `SequenceScope`: One of `single_phase`, `phase_subset`, `cumulative_all`, `undifferentiated_distal`.
+- `PhaseAttribution`: One of `certain`, `ambiguous`, `unknown`.
+- `ThicknessCompleteness`: One of `complete`, `minimum`, `upper_limit`, `range`.
 
 Include the site list even where thickness cells are blank. A site name, core ID or field description can lead to a usable constraint. The person submitting the case searches beyond the supplied material. For a re-audit, begin with both the accepted input and the preceding ledger of omissions and proxy values. [Locality search](#search-beyond-the-submitted-table) · [Extracting thickness constraints from tephra occurrences](methods/sites-without-measured-thickness.md)
 

@@ -8,24 +8,26 @@ Open supervisor directives take precedence. [#258](https://github.com/siyulai21/
 
 Prioritize evidence at risk, threatened conclusions and consequential reviews alongside outstanding publication work. Compare the value of a proposed check with improving the estimator or adding a survey. The following handovers identify open leads. Check dates, scope and subsequent work before acting.
 
+Archived handover documents are available in [v0-legacy-docs-archive](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive).
+
 | Topic | Evidence needed or decision at stake |
 |---|---|
-| [Prediction](work/prediction.md) | Compare distal forecasts on identical splits. Recover planned transects with detection limits and failed visits. |
-| [Volume](work/volume.md) | Test physical constraints on Enco’s upper tail. Seek collection order and triggers for four Hudson repeat drives. |
-| [New surveys](work/discovery.md) | Find primary section registers beyond the current regions. Resolve Cotopaxi positions and station aliases. |
-| [Andes](work/andes.md) | Seek a key to western Chaitén sites and evidence of cover at Calbuco CAL006. |
-| [Salak](work/salak.md) | Reopen the table search on a new listing, mirror, field citation or change in access. Check source choice and units. |
-| [Tambora](work/tambora.md) | [68-site edition](../../data/audits/tambora-1815/sequence/README.md). Seek keyed station logs, independent core ages and a secure Moressa location. |
-| [Atlantic islands](work/atlantic.md) | Reconcile station maps, distances and layers before inferring offshore fallout. |
-| [Reclus](work/reclus.md) | Match Benítez drill holes to dated horizons before combining the conflicting graph and map. |
-| [Phase evidence](work/phase-evidence.md) | Seek dated Pinatubo sections, Mount Bachelor contacts and independently measured whole beds. |
-| [Joint fields](work/exposure.md) | Test whether layer information transfers across unsampled regions and eruptions against simpler radial trends. |
-| [Alaska](work/alaska.md) | Distinguish missing episodes from missing bearings. Check offshore archives and the Novarupta southeast gap. |
-| [Mount St. Helens](work/helens.md) | Resolve conflicting provenance near Spokane before grouping stations. Retain evidence of distal misses. |
-| [Japan](work/japan.md) | Seek western Hōei sections to test the unsampled core in the 93-site development fit. |
-| [Survey extent](work/extent.md) | Identify distal measurements that discriminate deposits with similar footprints and different volumes. |
-| [Reporting and transport](work/trials.md) | Define an independent receiving area and fixed spatial costs before comparing predictions. |
-| [Numerics](work/numerics.md) | Separate screening and integration error from physical effects in reported estimates. |
+| Prediction | Compare distal forecasts on identical splits. Recover planned transects with detection limits and failed visits. |
+| Volume | Test physical constraints on Enco’s upper tail. Seek collection order and triggers for four Hudson repeat drives. |
+| New surveys | Find primary section registers beyond the current regions. Resolve Cotopaxi positions and station aliases. |
+| Andes | Seek a key to western Chaitén sites and evidence of cover at Calbuco CAL006. |
+| Salak | Reopen the table search on a new listing, mirror, field citation or change in access. Check source choice and units. |
+| Tambora | [68-site edition](../../data/audits/tambora-1815/sequence/README.md). Seek keyed station logs, independent core ages and a secure Moressa location. |
+| Atlantic islands | Reconcile station maps, distances and layers before inferring offshore fallout. |
+| Reclus | Match Benítez drill holes to dated horizons before combining the conflicting graph and map. |
+| Phase evidence | Seek dated Pinatubo sections, Mount Bachelor contacts and independently measured whole beds. |
+| Joint fields | Test whether layer information transfers across unsampled regions and eruptions against simpler radial trends. |
+| Alaska | Distinguish missing episodes from missing bearings. Check offshore archives and the Novarupta southeast gap. |
+| Mount St. Helens | Resolve conflicting provenance near Spokane before grouping stations. Retain evidence of distal misses. |
+| Japan | Seek western Hōei sections to test the unsampled core in the 93-site development fit. |
+| Survey extent | Identify distal measurements that discriminate deposits with similar footprints and different volumes. |
+| Reporting and transport | Define an independent receiving area and fixed spatial costs before comparing predictions. |
+| Numerics | Separate screening and integration error from physical effects in reported estimates. |
 
 ## Inspect the current edition
 
