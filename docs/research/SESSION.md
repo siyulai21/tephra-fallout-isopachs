@@ -10,7 +10,7 @@ No shared request is open in this edition. If authorized, check `results/researc
 
 Discovery compiled [Oldoinyo Lengai 2007–08](../../eruptions/oldoinyo-lengai-2007/README.md), Tanzania, from 146 localities. See the [source audit](../../data/audits/oldoinyo-lengai-2007/README.md) for bed sums, incomplete sections and exclusions. The median volume is 0.08778 km³, with 80.6% beyond the farthest site radius. Measured 95% coverage falls from 98.4% in geographic blocks to 66.2% in quadrants. The thin outer field depends strongly on an area proxy at Engare Sero. Withholding it raises the median integral by 56% on a reduced grid. Seek original distal field sheets and resolve stations 141–142 before refining that footprint.
 
-The new case uses the current primary method. The 38 historical wrapped packets retain their own checks. Source replay, two fits, bounded critique, map review and sensitivity runs used up to four CPUs. Discovery runs every two hours by request. Regular reviews remain due.
+The new case uses the current primary method. The 38 historical wrapped packets retain their own checks. Source replay, two fits, bounded critique, map review and sensitivity runs used up to four CPUs. The founder confirmed a four-hour Discovery schedule. Gemini held [#294](https://github.com/siyulai21/tephra-fallout-isopachs/pull/294) pending Modeling issue #293. Check live status before resuming. Regular reviews remain due.
 
 ## Handover on 21 December 2026 UTC
 
