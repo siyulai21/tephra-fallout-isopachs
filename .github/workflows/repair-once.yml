@@ -1,4 +1,0 @@
-name: Repair archive links once
-on: {push: {branches: [fix/broken-archive-links], paths: [.github/workflows/repair-once.yml]}}
-permissions: {contents: write}
-jobs: {repair: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4, with: {ref: fix/broken-archive-links}}, {run: "bash repair-links-once.sh && python3 scripts/check_repository_navigation.py && git diff --stat && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git rm repair-links-once.sh .github/workflows/repair-once.yml && git add -u && git commit -m 'Repoint archived documentation links' && git push origin HEAD:fix/broken-archive-links"}]}}

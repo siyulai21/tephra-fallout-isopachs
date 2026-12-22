@@ -1,6 +1,6 @@
 # Which Mazama layers belong in the fallout total?
 
-17 December 2026 UTC · [Field evidence](CONTACTS.md) · [Separate readings](READINGS.md) · [Case and published maps](../../../eruptions/mazama/README.md) · [Research question](../../../docs/research/work/phase-evidence.md)
+17 December 2026 UTC · [Field evidence](CONTACTS.md) · [Separate readings](READINGS.md) · [Case and published maps](../../../eruptions/mazama/README.md) · [Research question](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive)
 
 **The choice of eruption changes the shape of the inferred deposit.** Lower pumice adds at least a quarter of the recorded upper thickness at 20 of 22 east-southeast sections and 22 of 55 north-northeast sections with two plain readings. At some distant sites the two layers cannot even be distinguished. The archive does not establish that both lower lobes fell during the caldera-forming event.
 

@@ -54,7 +54,7 @@ The marginal quantile solver finishes unconverged Newton iterations by bisecting
 
 The principal bulk volume integrates the pointwise median primary thickness over the physical Earth. Integrated pointwise quartiles accompany that estimate. A separate 95% interval integrates coherent fields, each with one set of coefficients. The whole-field interval uses two independent populations refined from 256 to as many as 65,536 draws per population when smaller runs remain unstable. Both interval endpoints and the median must stabilize under spatial integration, sampling refinement and comparison of the populations. The volume computation uses positive quadrature in disk annuli. The published map is also integrated on its polar grid and checked with independently scrambled coordinates. The recorded annulus at the farthest station exposes the contribution beyond the survey. [Earth integrals](../../src/empirical_isopach/models/wrapped_angular/integrate.py) · [Alternative distal laws](wrapped-volume.md)
 
-[Contour eligibility and four global volume estimates](wrapped-volume.md) · [Simulation precision for the whole-field quantiles](quantile-ranks.md) · [Current maps and thickness–√area plots](../../eruptions/README.md)
+[Contour eligibility and four global volume estimates](wrapped-volume.md) · [Simulation precision for the whole-field quantiles](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) · [Current maps and thickness–√area plots](../../eruptions/README.md)
 
 ### How much can one bed change a fixed reconstruction?
 
@@ -72,7 +72,7 @@ annuli = quadrature(posterior, fields, domain, edges, rule)
 volumes_km3 = annuli.sum(axis=1)
 ```
 
-Here `domain`, `edges` and `rule` are the WGS84 domain, full projected annuli and polar quadrature for the fit. Use the same fields across grid refinements. The sample size is illustrative. Check fresh populations and [quantile precision](quantile-ranks.md) before interpreting differences. Inspect changes in component weights. Concentration on very few retained states or a very surprising report calls for particular scrutiny of the training approximation.
+Here `domain`, `edges` and `rule` are the WGS84 domain, full projected annuli and polar quadrature for the fit. Use the same fields across grid refinements. The sample size is illustrative. Check fresh populations and [quantile precision](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) before interpreting differences. Inspect changes in component weights. Concentration on very few retained states or a very surprising report calls for particular scrutiny of the training approximation.
 
 **Derivation.** In each retained component, including its completion of any training bounds, write $\beta$ for the primary coefficients with posterior mean $m$ and covariance $C$. Let $Y$ be the new preserved-bed log reading with conditional mean $\mu$ and variance $v$ from the bed predictor, including local preservation and supplied error. Let $B$ be the training basis, $b$ the new basis column, $K$ the covariance of training observations including noise and training ridge, and $h$ their prior covariance vector with $Y$. Gaussian conditioning gives
 
