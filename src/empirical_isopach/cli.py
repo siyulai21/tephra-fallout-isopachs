@@ -123,6 +123,11 @@ def main(argv=None):
             parser.error("Unknown eruption slug")
         with using_numerics(args.numerics):
             report = review(records[args.case], models[args.model], args.reference, args.output, baseline=args.baseline)
+        if "settling" in report:
+            fit = report["settling"]
+            state = "with" if fit["turning"] else "without"
+            print(f"Joint settling uses {fit['populations']} populations {state} a turning wind "
+                  f"on {fit['radii']} radii and {fit['bearings']} bearings")
         if "crosswind_support" in report:
             counts = report["crosswind_support"]
             state = "Narrow transport active" if counts["active"] else "Original Angular Reach retained"
