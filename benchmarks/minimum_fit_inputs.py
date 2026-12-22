@@ -1,7 +1,11 @@
 """Verify every registered source-to-fit translation, optionally refreshing the declared fitting files."""
 import argparse
+from collections import Counter
+import csv
+from decimal import Decimal
 import json
 from pathlib import Path
+import re
 from tempfile import NamedTemporaryFile
 
 import numpy as np
@@ -9,6 +13,57 @@ import numpy as np
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import data_directory, datasets
 from src.empirical_isopach.core.fitting import POLICY, fitting_bytes
+
+
+def sum_beds(beds, incomplete=False):
+    """Add positive cm thicknesses and interval endpoints, preserving open bases."""
+    low = high = Decimal(0)
+    for bed in beds.split("+"):
+        match = re.fullmatch(r"(>?)(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?", bed)
+        if not match:
+            raise ValueError(f"Invalid bed: {bed}")
+        prefix, left, right = match.groups()
+        a, b = Decimal(left), Decimal(right or left)
+        if a <= 0 or b < a or (prefix and right):
+            raise ValueError(f"Invalid bed: {bed}")
+        incomplete |= bool(prefix)
+        low += a
+        high += b
+    if incomplete:
+        return "lower_limit", None, low, None, None
+    if low < high:
+        return "interval", None, None, low, high
+    return "measurement", low, None, None, None
+
+
+def verify_bed_sums(record):
+    """Replay complete and partial sections before translating the reported table."""
+    root = data_directory()
+    audit = json.loads((root / record["audit"]).read_bytes())
+    if "bed_sums" not in audit:
+        raise ValueError(f"No bed arithmetic registered for {record['slug']}")
+    rules = audit["bed_sums"]
+    incomplete = set(rules["incomplete_sections"])
+    with (root / record["reported_file"]).open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    ids = {row["EvidenceID"] for row in rows}
+    assert len(ids) == len(rows) == audit["rows_fitted"] and "" not in ids
+    assert len({(float(r["Lon"]), float(r["Lat"])) for r in rows}) == audit["distinct_fitted_coordinates"]
+    assert Counter(r["Kind"] for r in rows) == audit["reported_events"]
+    assert {r["EvidenceID"] for r in rows if not r["Beds_cm"]} == set(rules["direct_totals"])
+    assert incomplete <= ids - set(rules["direct_totals"])
+    count = 0
+    for row in rows:
+        if not row["Beds_cm"]:
+            continue
+        key = row["EvidenceID"]
+        expected = sum_beds(row["Beds_cm"], key in incomplete)
+        fields = ("Thickness", "Limit_cm", "Lower_cm", "Upper_cm")
+        actual = (row["Kind"], *(Decimal(row[k]) if row[k] else None for k in fields))
+        assert actual == expected, (key, actual, expected)
+        count += 1 + row["Beds_cm"].count("+")
+    assert count == rules["components"]
+    print(f"{record['slug']}: verified {count} beds and {len(rows)} reported constraints")
 
 
 def verify(record, write=False):
@@ -39,8 +94,15 @@ def verify(record, write=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true")
+    records = datasets()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument("--bed-sums", metavar="SLUG", choices=[r["slug"] for r in records],
+                      help="Replay bed arithmetic for a reported table with a bed_sums audit")
     args = parser.parse_args()
     assert json.loads((data_directory() / "datasets.json").read_text())["observation_fitting_policy"]["id"] == POLICY
-    for item in datasets():
-        print(item["slug"], verify(item, args.write), "reported minima fitted as measurements")
+    if args.bed_sums:
+        verify_bed_sums(next(r for r in records if r["slug"] == args.bed_sums))
+    else:
+        for item in records:
+            print(item["slug"], verify(item, args.write), "reported minima fitted as measurements")
