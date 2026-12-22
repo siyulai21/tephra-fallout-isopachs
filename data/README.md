@@ -6,6 +6,8 @@ The source audits explain how published observations became model inputs. An evi
 
 For eruptions with one-sided reported minima, `reported_file` identifies the geological table and `file` identifies the fitting table. Both retain the source row order. [Preparing source and fitting tables](../docs/methods/reported-minimum-fitting.md)
 
+Set `"wrapped_archive": false` in [the registry](datasets.json) for a new eruption first published with Angular Reach and no historical wrapped fit. Older entries require their original files by default. Both editions use the same accepted-input index.
+
 For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`; existing `*-reported.csv` and `*-fitting.csv` remain unchanged.
 
 

@@ -48,6 +48,7 @@ elif "Hiragino Sans W3" in get_font_names():
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
     "spurr-1992": ("Crater Peak and the glacier stations", (-2.65, -6., 17.8, 6.1)),
+    "oldoinyo-lengai-2007": ("Southeastern transects", (-.10, -6.12, 5.52, -2.04)),
     "calbuco-2015": ("Calbuco and the lake transects", (-8., -9., 35., 37.)),
     "tajogaite-2021": ("Cumbre Vieja and the western and eastern flanks", (-6.8, -7.55, 9.95, 2.06)),
     "askja-1875": ("Öskjuvatn and the eastern caldera rim", (-5., -6., 8., 5.)),
@@ -82,6 +83,7 @@ NEAR_VENT = {
 # crowd the vent on the overview.
 CONTEXT_INDEX = {
     "spurr-1992": ("Mount Spurr and the Alaska Range", (-14., -14., 51., 90.)),
+    "oldoinyo-lengai-2007": ("Oldoinyo Lengai and the lower flanks", (-5.5, -6.4, 8.2, 3.)),
     "campanian-ignimbrite": ("Southern Italy and adjacent seas", (-96., -270., 150., 53.)),
     "minoan": ("Santorini and nearby Aegean cores", (-116., -33., 64.5, 54.)),
 }
@@ -140,6 +142,18 @@ def align_detail_panels(slug, xy, panels):
         frames = [(-2., -5., 8.65, 4.), (8.66, 2.5, 9.34, 3.2), (8.66, 3.3, 10., 5.5),
                   (10.1, -3.7, 17., 5.7), (19., -9., 41., 4.5), (-10., 6.5, 46., 85.),
                   (57., -48., 181., 86.), (188., 53., 342., 127.), (67., 409., 85., 426.)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
+    if slug == "oldoinyo-lengai-2007":
+        # Separate the western and summit sections, keep the southeastern
+        # traverses together and show the surroundings of the village proxy.
+        frames = [(-6.1, 13.5, -1.5, 17.6), (-.7, 3.9, 1.7, 5.9),
+                  (-4.58, .90, -3., 2.68), (-2.94, 1.09, -2.17, 1.96),
+                  (-5.22, -2.7, -2.8, .43), (-1.96, -1.62, 2.94, 1.88),
+                  (-2.62, -4.16, -.25, -1.86), (.10, -4.16, .73, -3.36),
+                  (.735, -4.29, 1.41, -3.71), (1.425, -4.7, 2.797, -3.55),
+                  (2.825, -4.49, 3.89, -3.54), (2.35, -3.36, 4.16, -2.19),
+                  (2.95, -5.82, 5.27, -4.51), (5.74, -5.49, 7.84, -3.88)]
         return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
                 for b in frames], []
     if slug == "novarupta-1912":
@@ -613,11 +627,13 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         legend_position = (.084, .028) if overview else (.52, .018)
         fig.legend(handles=handles, loc="lower left", bbox_to_anchor=legend_position, ncols=len(handles),
                    frameon=False, fontsize=9, labelcolor=INK, handletextpad=.27)
-        attribution = f"Relief · {SOURCE}   |   Shores · GSHHG"
         rights, dem = COPERNICUS_CREDIT, SOURCE
         if ATLAS_CASE.get() == "spurr-1992":
             dem = "USGS 3DEP / ETOPO / Copernicus GLO-90"
-            attribution = f"Relief · {dem}   |   Shores · GSHHG"
+        elif ATLAS_CASE.get() == "oldoinyo-lengai-2007":
+            rights = COPERNICUS_CREDIT.replace("™-90", "™-30")
+            dem = SOURCE.replace("GLO-90", "GLO-30")
+        attribution = f"Relief · {dem}   |   Shores · GSHHG"
         if ATLAS_CASE.get() in {LA_PALMA, "calbuco-2015", ST_VINCENT}:
             attribution = "ETOPO / Copernicus GLO-30/90 · GSHHG"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
@@ -700,10 +716,13 @@ def packet(record):
         manifest["basemap_relief"]["alaska"] = provenance()
     if slug in SURVEY_RELIEF:
         survey_tiles(slug)
-        manifest["basemap_relief"].update(
-            regional_assets_sha256=digest(SURVEY_RELIEF[slug]),
-            usgs_3dep_sha256=digest(SURVEY_RELIEF[slug].parents[1] / "spurr-elevation.npy"),
-        )
+        manifest["basemap_relief"]["regional_assets_sha256"] = digest(SURVEY_RELIEF[slug])
+        if slug == "spurr-1992":
+            manifest["basemap_relief"]["usgs_3dep_sha256"] = digest(
+                SURVEY_RELIEF[slug].parents[1] / "spurr-elevation.npy"
+            )
+        elif slug == "oldoinyo-lengai-2007":
+            manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
     region = regional_view(slug, xy, panels)
     if region:
         if splits:
@@ -757,6 +776,9 @@ def case_page(record, manifest, directory):
     if near:
         box_description = ("Box A groups the regional detail plates. Box B in that index enlarges "
                            "the field sites near the vent. ")
+        if record["slug"] == "oldoinyo-lengai-2007":
+            box_description = ("Box A groups the flank and summit plates. "
+                               "Box B enlarges the closely spaced transects on the southeastern flank. ")
     shore = ("GSHHG supplies the coastline and inland water at the map’s scale. "
              f"[NOAA ETOPO]({DOI}) · [Copernicus GLO-90]({COPERNICUS}) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)")
     if record["slug"] == LA_PALMA:
@@ -789,6 +811,11 @@ def case_page(record, manifest, directory):
         shore = ("[USGS 3DEP and relief sources](../../../data/sources/spurr-1992/README.md#observation-relief) · "
                  "Nearby August and September marks on plate 02 represent different surveys. The original "
                  "location uncertainty exceeds the plotted spacing. " + shore)
+    elif record["slug"] == "oldoinyo-lengai-2007":
+        receipt = os.path.relpath(SURVEY_RELIEF[record["slug"]], directory)
+        shore = (f"The survey maps use [1″ Copernicus relief]({receipt}) with "
+                 "[the standard credits and licence](../../../src/empirical_isopach/assets/relief/README.md). "
+                 "The regional locators use ETOPO. " + shore.replace("GLO-90", "GLO-30"))
     if record["slug"] == "novarupta-1912":
         shore = ("Bay, village and bearing-based locations are approximate. Some land sections plot "
                  "offshore. [Position checks](../../../data/audits/novarupta-1912/README.md#positions) · "
@@ -929,7 +956,7 @@ def _run_case(record, directory, *, verify):
         for number, (panel, detail) in enumerate(zip(panels, manifest["details"], strict=True), 1):
             group = [rows[i] for i in panel.indices]
             figure(directory / detail["file"], presentation,
-                   f"Detail {number:02} of {len(panels):02}  ·  {len(group)} accepted rows",
+                   f"Detail {number:02} of {len(panels):02}  ·  {len(group)} accepted row{'s' if len(group) != 1 else ''}",
                    panel.bounds, vent, xy[panel.indices], group, norm, kinds, coincident=coincident)
         (directory / "sites.csv").write_bytes(index.encode())
         (directory / "README.md").write_text(case_page(record, manifest, directory), encoding="utf-8")

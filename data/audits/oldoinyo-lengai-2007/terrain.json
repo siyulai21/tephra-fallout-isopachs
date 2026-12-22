@@ -1,0 +1,35 @@
+{
+  "credit": "Produced using Copernicus WorldDEM\u2122-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+  "conditions": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-30. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-30 licence.",
+  "use": "Modern relief for the observation atlas. The regional locators use the packaged ETOPO grid.",
+  "grid": "WGS84 pixel edges in degrees, west, south, east, north. The 1-arc-second cells align with the source posts. Elevations are rounded to whole metres and floored at zero.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest data/audits/oldoinyo-lengai-2007/terrain.json --output data/audits/oldoinyo-lengai-2007/terrain.json --assets data/audits/oldoinyo-lengai-2007",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_S03_00_E035_00_DEM.tif",
+      "sha256": "e079da0dcb4d09f1c66cf963247044efd98496dd829cf10d2e7349dd5a0fbcc5",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S03_00_E035_00_DEM/Copernicus_DSM_COG_10_S03_00_E035_00_DEM.tif",
+      "arcseconds": 1
+    }
+  ],
+  "tiles": [
+    {
+      "case": "oldoinyo-lengai-2007",
+      "view": "survey",
+      "file": "relief.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        35.84986111111111,
+        -2.849861111111111,
+        35.99986111111111,
+        -2.589861111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S03_00_E035_00_DEM.tif"
+      ],
+      "sha256": "9525b14d8d6d301523fb7387a24c094497a6934a2475521cb2fe02b7bcaf69ce"
+    }
+  ]
+}

@@ -27,7 +27,10 @@ MAP_RESOLUTION = 960
 LOCATOR_RESOLUTION = 440
 SHORELINE_LIMITS = {"f": .3, "h": 1.5}
 # Local crops for the observation plates only. Locators keep the global relief.
-SURVEY_RELIEF = {"spurr-1992": ROOT / "data/sources/spurr-1992/relief/terrain.json"}
+SURVEY_RELIEF = {
+    "spurr-1992": ROOT / "data/sources/spurr-1992/relief/terrain.json",
+    "oldoinyo-lengai-2007": ROOT / "data/audits/oldoinyo-lengai-2007/terrain.json",
+}
 
 
 def survey_tiles(slug):
@@ -36,7 +39,8 @@ def survey_tiles(slug):
     tiles = json.loads(receipt.read_bytes())["tiles"]
     for tile in tiles:
         path = receipt.parent / tile["file"]
-        if (tile["case"] != slug or tile["arcseconds"] not in (3, 15, 30)
+        allowed = (1,) if slug == "oldoinyo-lengai-2007" else (3, 15, 30)
+        if (tile["case"] != slug or tile["arcseconds"] not in allowed
                 or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
             raise ValueError(f"Check observation relief for {slug}: {path.name}")
         tile["file"] = path
@@ -104,6 +108,13 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
     if ATLAS_CASE.get() == "spurr-1992" and resolution == MAP_RESOLUTION:
         from src.empirical_isopach.visualization.relief import shade
         z = spurr_elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
+        rgb = shade(z, mask, x, y)
+    elif ATLAS_CASE.get() == "oldoinyo-lengai-2007" and resolution == MAP_RESOLUTION:
+        from src.empirical_isopach.visualization.relief import sample_relief, shade
+        z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)),
+                                survey_tiles(ATLAS_CASE.get()), ((1, 30),))
+        if tile is None:
+            raise ValueError(f"Extend the local relief to cover the {ATLAS_CASE.get()} survey")
         rgb = shade(z, mask, x, y)
     elif ATLAS_CASE.get() in hunga_geography.WINDOWS or ATLAS_CASE.get() == "novarupta-1912":
         from src.empirical_isopach.visualization.relief import elevation, shade
