@@ -65,7 +65,7 @@ The 1980 survey combines local depths and some thickness equivalents inferred fr
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Measured negative log score ↓ | [Mean 95% coverage across blocks (measured beds)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.579** | 0.452–0.752 | 0.444–0.943 | 2.500 | 72.7% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mount-st-helens-1980/results/wrapped-angular-covariance/README.md) | **0.579** | 0.452–0.752 | 0.444–0.943 | 2.500 | 72.7% |
 
 The median and quartile maps integrate over Earth. Coherent whole-deposit draws give the conditional interval. Both depend on what was preserved when each locality was measured. The interval omits uncertainties about phase assignment, location, compaction and the choice of statistical model.
 
@@ -75,7 +75,7 @@ The [profile influence study](../../comparisons/wrapped-angular-covariance/field
 
 The last two columns give equal weight to each geographic fold, using only the 180 measurements. Pooling sites gives 129 of 180 inside the predictive intervals. The fit report also scores the 20 minima as points and the six intervals as events, giving 2.709 across event types and 70.4% coverage among all fitted points. Scoring minima separately as exceedances gives a mean negative log score of 1.725. In the distal test only **18 of 52** measurements fall in their 95% predictive intervals. At 48 of 52 sites the median bed prediction is below half the measured thickness.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Survey extent](../../comparisons/survey-extent.md)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mount-st-helens-1980/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mount-st-helens-1980/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Survey extent](../../comparisons/survey-extent.md)
 
 **A different result on the outer survey.** With the farthest quarter of stations withheld, the direct map underestimated 50 of 52 measurements. The [spatial exponential comparison](../../comparisons/distal-tails/README.md) raised predictions at all 52 and reduced error at those 50. Large misses remain. The reduced survey gives a slightly larger volume under the exponential, while the complete survey gives a smaller one.
 
@@ -83,11 +83,11 @@ The last two columns give equal weight to each geographic fold, using only the 1
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Mount St. Helens eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Mount St. Helens eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mount-st-helens-1980/results/wrapped-angular-covariance/deposit.png)
 
 The 1 cm contour encloses 78 of 206 sites (37.9%). The display floor prevents 90% coverage. The upper panel frames that contour. The survey extends eastward to Montana, far beyond the panel. The 4 cm innermost contour encloses the vent and one illustrated section, A1 in Fig. 359. There the regional median is 4.83 cm against an illustrated 17.7–18.0 cm. Nine existing records 10–25 km from the vent within 10° of bearing 058° have a median of 14.0 cm. The fitted regional medians at those sites have a median of just 3.01 cm. These are in-sample checks.
 
-[Contour support](results/wrapped-angular-covariance/support.json.gz) · [Physical comparisons and Ritzville transect](../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md)
+[Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mount-st-helens-1980/results/wrapped-angular-covariance/support.json.gz) · [Physical comparisons and Ritzville transect](../../data/audits/mount-st-helens-1980/reinspection/VOLUME-CHECK.md)
 
 **Geological review. Defer interpreting the affected feature.** The 4 cm loop barely extends 3 km east and encloses one illustrated interval, leaving the 20 cm CAREY1 bed and 14–18 cm transect outside. The 1–2 cm arcs exit northeast, but the tiny 4 cm loop misses both eastern transects with 4.3–7.7 cm beds 34–50 km east. The 1 cm line ends 158 km east before the off-panel Ritzville maximum, and all 30 measurements of at least 4 cm lie outside the tiny 4 cm loop. Test the eastern transects and the off-panel 7 cm JD11 bed separately, keeping partial sections distinct from measurements.
 
@@ -107,7 +107,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Mount St. Helens eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Mount St. Helens eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mount-st-helens-1980/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -118,7 +118,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 The survey-majority screen retains 22 contour ranks. The power law assigns 4.60 km³ beyond the outer fitted rank. Its tail diverges on an infinite plane and depends strongly on the finite Earth cutoff. All three extrapolations share the fitted thickness field. Their agreement or disagreement cannot independently verify the vent peak or the distal deposit.
 
-[Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+[Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mount-st-helens-1980/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mount-st-helens-1980/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 ## Sensitivity to field decisions
 

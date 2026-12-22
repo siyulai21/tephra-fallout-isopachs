@@ -63,21 +63,21 @@ The VEI 5 rating applies to the Enco sequence. This reconstruction isolates MC15
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **1.07** | 0.539–2.53 | 0.524–3,095 | 1.366 | 90.0% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-enco/results/wrapped-angular-covariance/README.md) | **1.07** | 0.539–2.53 | 0.524–3,095 | 1.366 | 90.0% |
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 38 of 41 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The single held-out minimum has a one-sided negative log score of 6.856. The measured-bed score is 1.255.
 
 **The conditional volume interval failed the stability checks. Treat its endpoints as unreliable.** The upper endpoint moved 26.2% on the final draw refinement (limit 12%). The largest difference between integration rules was 1.84% (limit 1%). The separate pointwise map integrals passed their checks.
 
-**The model predicts physically impossible fallout far beyond the survey.** Of 131,072 [simulated volumes](results/wrapped-angular-covariance/earth-integrals.json), 431 exceed the volume of a sphere with Earth’s surface area. Even giving all 431 the smallest simulated value leaves the 97.5th percentile at about **1,775 km³**. This [sensitivity check](../../comparisons/wrapped-angular-covariance/enco-tail/README.md#can-the-largest-simulations-explain-the-upper-limit) leaves the published draws intact. The model can fit nearby beds while predicting impossible growth far from the volcano. More draws cannot resolve this extrapolation problem. Most of the median map volume also lies outside the [survey hull](../../comparisons/survey-extent.md). See the [transport comparison plan](../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) for two experimental alternatives.
+**The model predicts physically impossible fallout far beyond the survey.** Of 131,072 [simulated volumes](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-enco/results/wrapped-angular-covariance/earth-integrals.json), 431 exceed the volume of a sphere with Earth’s surface area. Even giving all 431 the smallest simulated value leaves the 97.5th percentile at about **1,775 km³**. This [sensitivity check](../../comparisons/wrapped-angular-covariance/enco-tail/README.md#can-the-largest-simulations-explain-the-upper-limit) leaves the published draws intact. The model can fit nearby beds while predicting impossible growth far from the volcano. More draws cannot resolve this extrapolation problem. Most of the median map volume also lies outside the [survey hull](../../comparisons/survey-extent.md). See the [transport comparison plan](../../comparisons/wrapped-angular-covariance/transport-normalization/design.md) for two experimental alternatives.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-enco/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-enco/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Mocho-Choshuenco, Enco eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Mocho-Choshuenco, Enco eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-enco/results/wrapped-angular-covariance/deposit.png)
 
-The 8 cm outer contour encloses 40 of 42 sites (95.2%). The 64 cm innermost contour encloses the vent and 5 sites in one footprint. Twenty-eight of 42 sections lie northeast of the complex reference point. The western sector lacks fitted stations. The exact source within the complex and the thickness removed by currents are uncertain. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-enco/coverage.csv)
+The 8 cm outer contour encloses 40 of 42 sites (95.2%). The 64 cm innermost contour encloses the vent and 5 sites in one footprint. Twenty-eight of 42 sections lie northeast of the complex reference point. The western sector lacks fitted stations. The exact source within the complex and the thickness removed by currents are uncertain. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-enco/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-enco/coverage.csv)
 
 **Geological review. Defer interpreting the affected feature.** The 8–32 cm lines cross the east and south edges and 64 cm excludes two northeast sites reporting 80 cm and a 150 cm minimum. The 32–64 cm loops point toward thick eastern sections, but the clipped 8–16 cm lines extend southeast beyond all 42 stations. All 8–64 cm ovals cross the unsampled west flank and 8 cm reaches 42 km south, 30 km past the southernmost station. Check for MC15C sections 20–45 km southeast and verify the adjacent northeast sections SD6-228 and SD6-230.
 
@@ -98,7 +98,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Mocho-Choshuenco, Enco eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Mocho-Choshuenco, Enco eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-enco/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -107,7 +107,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 11.1 |
 | Weibull | 0.846 |
 
-The site-brackets-only screen retains 12 contour ranks. The power law assigns 10.4 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The site-brackets-only screen retains 12 contour ranks. The power law assigns 10.4 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-enco/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-enco/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 Rawson et al. (2015), Table 6, separate 0.7 km³ of fall and 1.0 km³ of current deposits. The latter cannot be counted toward the mapped fall. The 19.5 cm total at Carirriñe does not isolate MC15C. The test that uses this total assumes complete local preservation of the target.
 

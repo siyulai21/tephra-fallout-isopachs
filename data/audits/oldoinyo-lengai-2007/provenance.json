@@ -30,7 +30,8 @@
   },
   "files": {
     "inputs/oldoinyo-lengai-2007-sequence-reported.csv": "770020f0dc68d87fc9f4f849ec81af103f17d9a0b6b83804bc1c15d6696ec785",
-    "audits/oldoinyo-lengai-2007/archive-sites.json": "8cdf5a95260755928664b94505e88ff930c93cd7d384f2cee86c89b93c4bf864"
+    "audits/oldoinyo-lengai-2007/archive-sites.json": "8cdf5a95260755928664b94505e88ff930c93cd7d384f2cee86c89b93c4bf864",
+    "inputs/oldoinyo-lengai-2007-phases.csv": "0af9f50c0def0b8b55e39cf8d101a32f08634ee7467df7133569d873ccfa5ab0"
   },
   "bed_sums": {
     "components": 429,
@@ -43,6 +44,11 @@
     "direct_totals": [
       "OL-S",
       "OL-E"
-    ]
+    ],
+    "phase_events": {
+      "interval": 61,
+      "measurement": 360,
+      "lower_limit": 10
+    }
   }
 }

@@ -110,7 +110,7 @@ Felker Lake is now an occurrence record: the 2011 primary text reports microprob
 
 ## Reproduction and checks
 
-Check the current edition with `python -m benchmarks.verify_sources --case mazama` and `python -m benchmarks.wrapped_angular.verify --case mazama`. See the [304-site source review](young-marker-review/README.md#position-and-reproduction) and [fit receipt](../../../eruptions/mazama/results/wrapped-angular-covariance/report.json).
+Check the current edition with `python -m benchmarks.verify_sources --case mazama` and `python -m benchmarks.wrapped_angular.verify --case mazama`. See the [304-site source review](young-marker-review/README.md#position-and-reproduction) and [fit receipt](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mazama/results/wrapped-angular-covariance/report.json).
 
 For the underlying inventory through **300** observations, run `python data/audits/Mazama/validate_audit.py` with `openpyxl` and Python assertions enabled. The read-only check compares 4,395 cells, decisions and source hashes. Here 67 of 222 originals are bundled. [Acquisition receipts](original-payload-verification.json) cover the rest. Add `--history` with full local Git history to check two earlier sets.
 

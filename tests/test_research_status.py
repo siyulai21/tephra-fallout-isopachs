@@ -41,7 +41,7 @@ def test_source_replay_restores_artifacts_once_only_for_checks_using_a_posterior
     from subprocess import CompletedProcess
 
     from benchmarks import verify_sources
-    from scripts import release_artifacts
+    from scripts import release_artifacts, wrapped_archive
 
     events = []
 
@@ -50,6 +50,7 @@ def test_source_replay_restores_artifacts_once_only_for_checks_using_a_posterior
         return CompletedProcess(command, 0)
 
     monkeypatch.setattr(verify_sources.subprocess, "run", run)
+    monkeypatch.setattr(wrapped_archive, "restore", lambda: events.append("archive"))
     monkeypatch.setattr(release_artifacts, "ensure_artifacts", lambda: events.append("restore"))
     argv = ["verify_sources", "--case", case]
     monkeypatch.setattr(verify_sources.sys, "argv", [*argv, "--list"])
@@ -58,7 +59,7 @@ def test_source_replay_restores_artifacts_once_only_for_checks_using_a_posterior
     monkeypatch.setattr(verify_sources.sys, "argv", argv)
     verify_sources.main()
     expected = [] if case == "hudson-1991" else ["restore"]
-    assert events == expected + [check.argv()[2] for check in plan(datasets(), [case])]
+    assert events == ["archive"] + expected + [check.argv()[2] for check in plan(datasets(), [case])]
 
 
 def test_recovery_detects_damaged_receipts_and_missing_files(tmp_path):

@@ -137,6 +137,14 @@ def provenance_reader(slug):
                 label = "Miyawaki excavation report (2020)"
             if identity == "RNC-165":
                 label = "Smith (1998), Fig. 4.14"
+        elif slug == "spurr-1992":
+            if identity in {"CP92-J-FL", "CP92-J-MHS", "CP92-CP5"}:
+                label = {"CP92-J-FL": "GVP (1992), Finger Lake · approximate",
+                         "CP92-J-MHS": "Eichelberger et al. (1995), p. 11 · town",
+                         "CP92-CP5": "Wallace (2003), App. A V · Pit 2a"}[identity]
+            else:
+                label = "USGS OFR 01-370 · " + source.split(", ")[2]
+                source += " Mapped NAD27, tabulated to 1″. See station position audit for uncertainty."
         elif slug == "oldoinyo-lengai-2007":
             # Keep position and section qualifications on the plate, with DOIs in sites.csv.
             label = re.sub(r", doi:[^ ,]+", "", source).replace("OL-GATE", "Engare Sero")

@@ -16,6 +16,7 @@ import numpy as np
 
 from benchmarks import tajogaite_las_manchas as lm
 from benchmarks.european_airfall import ROOT, read_csv
+from scripts.wrapped_archive import archive_url
 from src.Laea import make_laea_transform
 from src.empirical_isopach.models.wrapped_angular import packet
 from src.empirical_isopach.models.wrapped_angular.field import Deposit, RegionalField
@@ -55,10 +56,15 @@ def check_digest(path, expected):
 
 
 def prepare(check_engine=True):
-    # The release moved one hyperlink. Recover the exact signed protocol bytes.
+    # Links moved to releases and Git history. Recover the signed protocol bytes.
     document = (lm.DEST / "PROTOCOL.md").read_bytes()
     link = b"https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/tajogaite-2021-posterior.npz"
     original = b"../../../../eruptions/tajogaite-2021/results/wrapped-angular-covariance/posterior.npz"
+    for name in ("earth-integrals.json", "report.json"):
+        old_path = (BASE / name).relative_to(ROOT)
+        archived = archive_url(old_path).encode("ascii")
+        if document.count(archived) == 1:
+            document = document.replace(archived, b"../../../../" + old_path.as_posix().encode("ascii"))
     if document.count(link) != 1 or lm.digest(document.replace(link, original)) != PROTOCOL:
         raise ValueError("Digest changed for PROTOCOL.md")
     check_digest(lm.DEST / "design.json", DESIGN)

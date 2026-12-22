@@ -67,13 +67,13 @@ The pointwise quartile maps integrate to 4.36 and 14.3 km³. Coherent volume dra
 
 The mean geographic negative log score is 2.126. Equal-block 95% coverage is 83.3% for points including minima. On the 21 measurements alone the score is 1.852 and coverage is 84.4%. The intervals miss sections 5 and 10 in separate blocks. With its block held out, section 5 has a predicted bed median of 9.05 cm against a measured 550 cm. The five minima score 1.632 as exceedances.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Sensitivity and evidence](../../data/audits/veidivotn-1477/RESULTS.md)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/veidivotn-1477/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/veidivotn-1477/results/wrapped-angular-covariance/heldout.csv.gz) · [Sensitivity and evidence](../../data/audits/veidivotn-1477/RESULTS.md)
 
 ## Isopachs at three scales
 
-![Basaltic fall from Veiðivötn across Iceland at three scales](results/wrapped-angular-covariance/deposit.png)
+![Basaltic fall from Veiðivötn across Iceland at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/veidivotn-1477/results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm contour encloses 41 of 43 records. Only one fitted site shares the 256 cm footprint with the source. The median field cannot reproduce the contrast between 8–12 cm at 29-08-06 and 0.6–1.5 cm at C117, just 2.87 km apart. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Additional sites and published contour comparison](../../data/audits/veidivotn-1477/comparison.png)
+The 1 cm contour encloses 41 of 43 records. Only one fitted site shares the 256 cm footprint with the source. The median field cannot reproduce the contrast between 8–12 cm at 29-08-06 and 0.6–1.5 cm at C117, just 2.87 km apart. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/veidivotn-1477/results/wrapped-angular-covariance/support.json.gz) · [Additional sites and published contour comparison](../../data/audits/veidivotn-1477/comparison.png)
 
 **Geological review. Defer interpreting the affected feature.** The 32–256 cm loops surround the fissure midpoint while the clipped 1–16 cm arcs place southern section 7’s 1–3 cm bed inside 8 cm. The 8–256 cm loops close inside clipped 1–4 cm arcs, with nearly 4 cm mapped at Askja’s 0.7 cm ceiling beside an 8–12 cm bed. The 1–2 cm loops extend offshore northeast, Kvísker’s eastern 10 cm bed lies between 4 and 8 cm and 16–256 cm crowd the vent. Compare the 1–8 cm reach with the existing discontinuous-bed omission and test how the fissure geometry affects the inner loops.
 
@@ -99,7 +99,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Thickness and area of the basaltic fall with fitted thinning curves](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Thickness and area of the basaltic fall with fitted thinning curves](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/veidivotn-1477/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -108,4 +108,4 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 46.7 |
 | Weibull, scale unidentified | 46.7 |
 
-Sixteen contour ranks from 45.25 to 3.36 cm pass the survey-majority rule. The power-law tail diverges on an infinite plane. Even with an Earth cutoff it contributes 43.9 km³ beyond the last fitted rank. The Weibull fit approaches that same power law with no identified length scale. Treat these as a single extrapolation failure. The [published bulk estimate](https://doi.org/10.1007/s00445-026-01966-w) of 10.8 ± 0.5 km³ uses overlapping evidence and different isopachs. [Selected contours](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+Sixteen contour ranks from 45.25 to 3.36 cm pass the survey-majority rule. The power-law tail diverges on an infinite plane. Even with an Earth cutoff it contributes 43.9 km³ beyond the last fitted rank. The Weibull fit approaches that same power law with no identified length scale. Treat these as a single extrapolation failure. The [published bulk estimate](https://doi.org/10.1007/s00445-026-01966-w) of 10.8 ± 0.5 km³ uses overlapping evidence and different isopachs. [Selected contours](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/veidivotn-1477/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/veidivotn-1477/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)

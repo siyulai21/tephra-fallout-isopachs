@@ -185,6 +185,10 @@ def map_features(record, meta, rows, coverage):
         validation = report["validation"].get(design, {})
         metrics[f"{design}_measured_negative_log_score"] = validation.get("measured_nll")
         metrics[f"{design}_measured_coverage95"] = validation.get("coverage95")
+        if validation.get("minimum") and not validation.get("measured"):
+            metrics[f"{design}_minimum_nll"] = validation["minimum_nll"]
+    if phases := record.get("phases_file"):
+        metrics["phases_file"] = phases
     levels = deposit["map_views"]["full"]["visible_levels_cm"]
     all_levels = deposit["levels_cm"]
     palette = dict(zip(all_levels, colours(len(all_levels)), strict=True))

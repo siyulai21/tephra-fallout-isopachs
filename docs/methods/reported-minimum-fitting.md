@@ -46,7 +46,7 @@ minimum_losses = [-scores[i] for i in held_out.row_ids[minima]]
 
 For each event threshold on the log thickness scale, standardize it separately within each Gaussian component. Compute log sums of weight times the component CDF and survival probability, subtracting the log sum of weights. Keep the smaller probability's log `s` and derive the other log as `log1p(-exp(s))`. When `s ≤ −log(2)` the absolute sensitivity of this complement to error in `s` is at most one. Its relative sensitivity to absolute error in `s` is at most `1/log(2)`. This controls error propagation in exact arithmetic. It gives no universal floating-point accuracy guarantee. If the small probability underflows, the larger probability's log may round to zero. An unrepresentable small-tail log raises an error. The [numerical tests](../../tests/test_mixture_tails.py) include rare components, weight scaling, both minimum encodings and a synthetic held-out fit.
 
-For a comparison on identical field rows, use [the paired check](target-robustness.md#compare-holdouts-on-the-same-field-rows). [Sensitivity to individual eruptions](../../comparisons/README.md#does-one-eruption-change-the-comparison) can change the apparent ordering even with a common target set.
+For a comparison on identical field rows, use [the paired check](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive). [Sensitivity to individual eruptions](../../comparisons/README.md#does-one-eruption-change-the-comparison) can change the apparent ordering even with a common target set.
 
 Regenerate this report with `python -m benchmarks.wrapped_angular.field_validation --write` or score an earlier checkout with `--root PATH` without modifying it.
 

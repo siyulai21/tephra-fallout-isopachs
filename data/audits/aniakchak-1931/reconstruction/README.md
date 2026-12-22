@@ -2,7 +2,7 @@
 
 **Decision on 18 December 2026 UTC.** Publish the [opening fall at Main Crater](../../../../eruptions/aniakchak-1931-t1/README.md) provisionally. The reconstruction adds Alaska to the atlas. It supports a thick northern lobe conditional on the mapped ash correlations. Its central footprint conflicts with field observations and its distant extent depends heavily on a few thin beds. Defer a [whole-eruption estimate](../T2.md) until the later airborne deposits can be separated from other material. No new likelihood, site or preferred vent was selected from these comparisons.
 
-[Field readings and sample crosswalk](READINGS.md) · [Signed protocol](../PROTOCOL.md) · [Incomplete-section test](DISTANCE.md) · [Study inputs](../plan.csv) · [Conditional volume draws](../../../../eruptions/aniakchak-1931-t1/results/wrapped-angular-covariance/earth-integrals.json)
+[Field readings and sample crosswalk](READINGS.md) · [Signed protocol](../PROTOCOL.md) · [Incomplete-section test](DISTANCE.md) · [Study inputs](../plan.csv) · [Conditional volume draws](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aniakchak-1931-t1/results/wrapped-angular-covariance/earth-integrals.json)
 
 ## What moves the map?
 
@@ -68,7 +68,7 @@ All four geographic, four quadrant and one distal partition passed the numerical
 
 Scores are mean negative log densities for measured beds or negative log probabilities for events. Retain the original mixed score with minima fitted as points. The [separate scores](../../../../comparisons/field-validation.csv) use the exceedance probability for each minimum. Average eligible folds equally except in the last column, which pools interval reports. Across rows the geographic test covers 22 of 24 measured beds at 95%, missing 45 and AC-01. The distal test misses 51 (2.8 cm against a median prediction of 0.00167 cm).
 
-In the [paired rows](holdouts.csv), depths refer to preserved beds. An empty upper endpoint denotes a minimum. The `lo` and `hi` columns bound the distal minus comparison absolute log error over all compatible depths. The `loss` columns give differences in the class-specific negative log scores. Positive differences penalize the distal predictions. At 52 and 53 the distal medians are 0.00000747 and 0.0000154 cm and the probabilities of reaching 1 cm are 0.00351 and 0.00320. The [field recheck](READINGS.md#rechecking-the-forecast-failures) retains both readings. The two sites change a [cross-survey conclusion](../../../../docs/methods/target-robustness.md#compare-holdouts-on-the-same-field-rows) even though their complete thicknesses remain unknown.
+In the [paired rows](holdouts.csv), depths refer to preserved beds. An empty upper endpoint denotes a minimum. The `lo` and `hi` columns bound the distal minus comparison absolute log error over all compatible depths. The `loss` columns give differences in the class-specific negative log scores. Positive differences penalize the distal predictions. At 52 and 53 the distal medians are 0.00000747 and 0.0000154 cm and the probabilities of reaching 1 cm are 0.00351 and 0.00320. The [field recheck](READINGS.md#rechecking-the-forecast-failures) retains both readings. The two sites change a [cross-survey conclusion](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) even though their complete thicknesses remain unknown.
 
 ## Release question fixed on 18 December 2026 UTC
 

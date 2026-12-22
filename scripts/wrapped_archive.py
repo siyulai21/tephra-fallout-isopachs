@@ -1,0 +1,145 @@
+"""Restore the signed Wrapped maps and former Campanian sensitivity packets for replay."""
+
+import argparse
+from contextlib import contextmanager
+import os
+from pathlib import Path, PurePosixPath
+import subprocess
+import tempfile
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY = "https://github.com/siyulai21/tephra-fallout-isopachs"
+EDITION = "c00cc436ec2b43e17f998d075ac5e4f38ca95a0f"
+WRAPPED = "wrapped-angular-covariance"
+CAMPANIAN = frozenset((
+    "wrapped-black-sea-201", "wrapped-northern-bounds-200", "wrapped-northern-flank-195",
+    "wrapped-two-reach",
+))
+
+
+def is_archived(path):
+    parts = PurePosixPath(path).parts
+    return (len(parts) >= 4 and parts[0] == "eruptions" and parts[2] == "results"
+            and (parts[3] == WRAPPED
+                 or (parts[1] == "campanian-ignimbrite" and parts[3] in CAMPANIAN)))
+
+
+def archive_url(path, *, raw=False, fragment=""):
+    """Link to the immutable edition outside the live results tree."""
+    if not is_archived(path):
+        raise ValueError(f"Not a wrapped archive path: {path}")
+    if raw:
+        base = f"https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/{EDITION}"
+    else:
+        base = f"{REPOSITORY}/blob/{EDITION}"
+    return f"{base}/{quote(str(path), safe='/')}" + (f"#{fragment}" if fragment else "")
+
+
+def _cmd(repo, *args):
+    return ("git", "--no-lazy-fetch", "--no-replace-objects", "-C", str(repo), *args)
+
+
+def _git(repo, *args, payload=None, check=True):
+    return subprocess.run(_cmd(repo, *args), input=payload, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, check=check)
+
+
+@contextmanager
+def _source(root, offline):
+    if _git(root, "cat-file", "-e", f"{EDITION}^{{tree}}", check=False).returncode == 0:
+        yield root, False
+        return
+    if offline:
+        raise FileNotFoundError(f"Wrapped archive revision {EDITION} is unavailable locally")
+    # A shallow checkout needs the pinned tree and just the archived files.
+    # Keep its refs, shallow state and object database outside the checkout.
+    with tempfile.TemporaryDirectory(prefix="tephra-wrapped-archive-") as tmp:
+        bare = Path(tmp)
+        _git(bare, "init", "--bare", "--quiet")
+        _git(bare, "remote", "add", "origin", REPOSITORY + ".git")
+        _git(bare, "config", "remote.origin.promisor", "true")
+        _git(bare, "config", "remote.origin.partialclonefilter", "blob:none")
+        _git(bare, "fetch", "--quiet", "--depth=1", "--filter=blob:none", "--no-tags",
+             "--no-write-fetch-head", "origin", EDITION)
+        yield bare, True
+
+
+def _entries(repo, slugs):
+    listing = _git(repo, "ls-tree", "-r", "-z", EDITION, "--", "eruptions").stdout
+    entries = {}
+    for record in listing.split(b"\0"):
+        if not record:
+            continue
+        info, path = record.decode().split("\t", 1)
+        mode, kind, oid = info.split()
+        if not is_archived(path) or (slugs is not None and path.split("/")[1] not in slugs):
+            continue
+        if mode != "100644" or kind != "blob":
+            raise ValueError(f"Unexpected archived file type for {path}")
+        entries[path] = oid
+    if not entries:
+        raise ValueError("No wrapped archive files for the requested eruptions")
+    return entries
+
+
+def restore(*, root=ROOT, output=None, slugs=None, offline=False):
+    """Materialize only missing archived files. Existing fits are never replaced."""
+    root = Path(root).resolve()
+    output = Path(output).resolve() if output is not None else root
+    slugs = set(slugs) if slugs is not None else None
+    with _source(root, offline) as (repo, partial):
+        all_entries = _entries(repo, slugs)
+        missing = {}
+        for name, oid in all_entries.items():
+            dst = output / name
+            if not dst.resolve().is_relative_to(output) or dst.is_symlink():
+                raise ValueError(f"Archive path escapes the output directory: {name}")
+            if not dst.is_file():
+                missing[name] = oid
+        if not missing:
+            return 0
+        if partial:
+            oids = "\n".join(sorted(set(missing.values()))) + "\n"
+            _git(repo, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head",
+                 "--stdin", "origin", payload=oids.encode("ascii"))
+        # Pipe one verified Git object at a time, avoiding a second in-memory archive.
+        with tempfile.TemporaryFile() as request:
+            request.write("".join(f"{oid}\n" for oid in missing.values()).encode("ascii"))
+            request.seek(0)
+            with subprocess.Popen(_cmd(repo, "cat-file", "--batch"), stdin=request,
+                                  stdout=subprocess.PIPE) as batch:
+                for name, oid in missing.items():
+                    header = batch.stdout.readline().decode("ascii").split()
+                    if len(header) != 3 or header[:2] != [oid, "blob"]:
+                        raise FileNotFoundError(f"Missing archive object {oid} for {name}")
+                    size = int(header[2])
+                    data = batch.stdout.read(size)
+                    if len(data) != size or batch.stdout.read(1) != b"\n":
+                        raise OSError(f"Incomplete archive object for {name}")
+                    dst = output / name
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    with tempfile.NamedTemporaryFile(dir=dst.parent) as tmp:
+                        tmp.write(data)
+                        tmp.flush()
+                        try:
+                            os.link(tmp.name, dst)
+                        except FileExistsError:
+                            if dst.is_symlink() or dst.read_bytes() != data:
+                                raise ValueError(f"Archive path changed during restoration: {name}")
+                if batch.wait():
+                    raise RuntimeError("Wrapped archive replay failed")
+        return len(missing)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", action="append", help="Restore only these eruption slugs")
+    parser.add_argument("--output", type=Path, help="Workspace for the historical results; defaults to the checkout")
+    parser.add_argument("--offline", action="store_true", help="Use local Git history only")
+    args = parser.parse_args()
+    print(f"Restored {restore(output=args.output, slugs=args.case, offline=args.offline)} archived files")
+
+
+if __name__ == "__main__":
+    main()

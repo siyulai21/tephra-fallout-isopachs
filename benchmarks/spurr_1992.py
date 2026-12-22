@@ -1,16 +1,20 @@
-"""Replay the three 1992 Crater Peak field surveys. No model is fitted."""
+"""Replay the three Crater Peak surveys and the 1992 sequence. No model is fitted."""
 import argparse
+import csv
 from collections import Counter, defaultdict
 from decimal import Decimal
 from hashlib import sha256
+from io import StringIO
 import json
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 
 from benchmarks.european_airfall import ROOT, accept, hold, json_bytes, read_csv, record
 from benchmarks.japanese_caldera_airfall import publication_files
 from benchmarks.sakurajima_satsuma import csv_bytes
 from benchmarks import spurr_1992_geodesy as geo
+from src.empirical_isopach.core.fitting import fitting_bytes
 
 SOURCE = geo.SOURCE
 AUDIT = ROOT / "data/audits/spurr-1992"
@@ -349,6 +353,82 @@ def verify_originals():
             raise ValueError(f"Source bytes changed at {r['file']}")
 
 
+def sequence_files(editions):
+    """Reconcile the frozen episode surveys with a single 1992 section at CP5."""
+    phases, minima, held = [], [], []
+    receipts = {}
+    completeness = {"measurement": "complete", "interval": "range", "upper_limit": "upper_limit"}
+    for fig, episode in ((8, "Jun"), (11, "Aug"), (16, "Sep")):
+        report, _ = filenames(fig)
+        archive = AUDIT / geo.MONTH[fig] / "archive-sites.json"
+        receipts.update({p: editions[p] for p in (report, archive)})
+        held.extend(json.loads(editions[archive])["sites"])
+        for r in csv.DictReader(StringIO(editions[report].decode())):
+            phases.append(dict(r, SectionID=r["EvidenceID"], Phases=episode, SequenceScope="single_phase",
+                               PhaseAttribution="certain", ThicknessCompleteness=completeness[r["Kind"]]))
+
+    # The two samples share one bed. MP 164 locates the bench within 2.4 m of
+    # the Table 1 GPS under NAD83. No tie to an individual explosion is secure.
+    position = AUDIT / "archives/mp164-wallace.csv"
+    pit, = (r for r in read_csv(position) if r["stationid"] == "01KW-CP5")
+    receipts[position] = position.read_bytes()
+    sources = AUDIT / "archives/sources.csv"
+    receipts[sources] = sources.read_bytes()
+    phases.append({
+        "EvidenceID": "CP92-CP5", "SectionID": "01KW-CP5-Pit2a", "Site": "K’idazq’eni bench, Pit 2 unit a",
+        "Lon": pit["long_nad83"], "Lat": pit["lat_nad83"], "Thickness": "",
+        "Vent Lon": phases[0]["Vent Lon"], "Vent Lat": phases[0]["Vent Lat"],
+        "Kind": "lower_limit", "Limit_cm": "5", "Lower_cm": "", "Upper_cm": "",
+        "Phases": "undifferentiated", "SequenceScope": "phase_subset",
+        "PhaseAttribution": "unknown", "ThicknessCompleteness": "minimum",
+        "Reference": "Wallace (2003), Table 1 and Appendix A V, AT-210 and AT-251, 5 cm preserved. "
+                     "MP 164 station 01KW-CP5, NAD83. https://avo.alaska.edu/explore/reference/3405",
+    })
+    if len({r["SectionID"] for r in phases}) != len(phases):
+        raise ValueError("Reconcile repeated sections before combining dated beds")
+    fields = [k for k in phases[0] if k not in {
+        "SectionID", "Phases", "SequenceScope", "PhaseAttribution", "ThicknessCompleteness"}]
+    threshold = {"measurement": "Thickness", "interval": "Lower_cm", "lower_limit": "Limit_cm"}
+    for row in phases:
+        # No repeated physical section. Positive subsets bound the sequence
+        # from below. A ceiling on one date does not cap later or earlier fall.
+        if row["Kind"] == "upper_limit":
+            held.append(dict(id=row["EvidenceID"], name=row["Site"], longitude=float(row["Lon"]),
+                             latitude=float(row["Lat"]), reading="occurrence_only", confidence="phase only",
+                             reference=row["Reference"], inspection=f"Episode ceiling {row['Limit_cm']} cm. "
+                             "No ceiling for the 1992 sequence."))
+            continue
+        value = row[threshold[row["Kind"]]]
+        event = {k: row[k] for k in fields}
+        event.update(Kind="lower_limit", Limit_cm=value, Thickness="", Lower_cm="", Upper_cm="")
+        minima.append(event)
+
+    report = INPUT / "spurr-1992-sequence-reported.csv"
+    fit = INPUT / "spurr-1992-sequence-fitting.csv"
+    archive = AUDIT / "archive-sites.json"
+    companion = INPUT / "spurr-1992-phases.csv"
+    columns = (ROOT / "templates/phases.csv").read_text().strip().split(",")
+    files = {report: table(minima), companion: csv_bytes(columns, phases),
+             archive: json_bytes(dict(schema="tephra-archive-evidence-v1", sites=held, scenarios=[]))}
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / report.name
+        path.write_bytes(files[report])
+        fitted = fitting_bytes(path)
+    case = dict(definition="Crater Peak, Mount Spurr, 1992. Preserved primary airfall across June, August "
+                "and September. Partial-section minima only. No flows, reworked deposits or contour readings.",
+                sha256=sha256(files[report]).hexdigest())
+    files[AUDIT / "provenance.json"] = json_bytes(dict(
+        cases=dict(principal=case), fitting_sha256=sha256(fitted).hexdigest(),
+        vent_lonlat=[float(phases[0][f"Vent {k}"]) for k in ("Lon", "Lat")],
+        rows_fitted=len(minima), distinct_fitted_coordinates=len({(r["Lon"], r["Lat"]) for r in minima}),
+        reported_events=Counter(r["Kind"] for r in minima), archive_records=len(held),
+        phase_events=Counter(r["Kind"] for r in phases),
+        files={str(p.relative_to(ROOT / "data")): sha256(b).hexdigest() for p, b in (receipts | files).items()},
+    ))
+    files[fit] = fitted
+    return files
+
+
 def build(output=None):
     from benchmarks.spurr_1992_sensitivity import challenges
 
@@ -358,6 +438,7 @@ def build(output=None):
         report, fit = filenames(fig)
         checks = challenges(fig, rows[fig], stations, vent, files[report], files[fit], output)
         files[AUDIT / geo.MONTH[fig] / "sensitivity.csv"] = table(checks)
+    files.update(sequence_files(files))
     return files
 
 

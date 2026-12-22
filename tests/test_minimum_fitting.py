@@ -108,3 +108,15 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
     assert rows["OL-W"]["Limit_cm"] == "51"
     assert (rows["OL-S"]["Lower_cm"], rows["OL-S"]["Upper_cm"]) == ("84", "85")
     assert rows["OL-E"]["Limit_cm"] == "1"
+    with (data_directory() / record["phases_file"]).open(newline="", encoding="utf-8") as f:
+        phases = {p["EvidenceID"]: p for p in csv.DictReader(f)}
+    assert len(phases) == 431
+    assert {p["SectionID"] for p in phases.values()} == rows.keys()
+    assert phases["OL-E"]["Phases"] == "Opening"
+    assert phases["OL-S"]["SequenceScope"] == "cumulative_all"
+    assert phases["OL-013-B03"]["Limit_cm"] == "1.4"
+    assert phases["OL-112-B02"]["Upper_cm"] == "0.7"
+    assert all(p["PhaseAttribution"] == "unknown" for p in phases.values()
+               if p["SequenceScope"] == "phase_subset")
+    west = [p for p in phases.values() if p["SectionID"] == "OL-W"]
+    assert len(west) == 8 and sum(Decimal(p["Thickness"]) for p in west) == 51

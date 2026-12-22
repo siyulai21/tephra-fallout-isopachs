@@ -2,7 +2,9 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](../docs/methods/regional-overlap.md#angular-reach-on-the-broad-process) for the effects on held-out predictions.
 
-[Angular Reach + transport trend](../docs/methods/angular-reach.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-oldoinyo-lengai-2007/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + transport trend](../docs/methods/angular-reach.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-lengai-spurr-40/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+
+The primary catalogue has 40 cases and 4,905 observations. [Oldoinyo Lengai](../eruptions/oldoinyo-lengai-2007/README.md) adds 146 sites with 66.2% quadrant coverage and 80.6% of the median volume beyond the farthest station. [Mount Spurr 1992](../eruptions/spurr-1992/README.md) adds 61 minima to the 38 historical surveys. Its geographic and distal exceedance losses are 1.661 and 2.204. The [comparison on the same splits](../data/audits/spurr-1992/README.md#volume-and-held-out-minima) is separate from the historical 320 tests. Spurr has no measured annual totals for coverage.
 
 [Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#primary-reconstruction) shows why a high coverage score can coexist with a poorly supported dispersal direction.
 
@@ -10,7 +12,7 @@
 
 ### Effect on bulk volume
 
-Compare the [new estimates](principal-volumes.csv) with the [previous wrapped estimates](wrapped-volumes.csv) for the 4,698 accepted observations shared by those editions. [Oldoinyo Lengai](../eruptions/oldoinyo-lengai-2007/README.md) joins the primary catalogue after that comparison. In 14 of 38 cases the median map integral changes by more than 10%. The largest relative shifts are [Tajogaite](../eruptions/tajogaite-2021/README.md) from 0.141 to 0.0687 km³ and [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md) from 0.579 to 0.841 km³. A coastal sampling limit at Tajogaite and the thin distal lobe at St. Helens make the volume sensitive to the inferred footprint. Both estimates include fallout beyond the displayed contours. The change measures sensitivity to the model. Neither survey establishes the true bulk volume.
+Compare the [new estimates](principal-volumes.csv) with the [previous wrapped estimates](wrapped-volumes.csv) on the 4,698 observations shared by both editions. In 14 of 38 cases the median map integral changes by more than 10%. The largest relative shifts are [Tajogaite](../eruptions/tajogaite-2021/README.md) from 0.141 to 0.0687 km³ and [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md) from 0.579 to 0.841 km³. A coastal sampling limit at Tajogaite and the thin distal lobe at St. Helens make the volume sensitive to the inferred footprint. Both estimates include fallout beyond the displayed contours. The change measures sensitivity to the model. Neither survey establishes the true bulk volume.
 
 ## Earlier experiments and wrapped archive
 
@@ -96,7 +98,7 @@ Omitting Aira also reverses the upper-limit result. No other single omission rev
 
 Holding out an angular quadrant scores **0.42867 nats worse** than geographic blocks on 3,153 shared measured beds. That sign survives every single-eruption omission. On the 500 targets where the quadrant fit retained more training records, its score is 0.13340 nats better. These designs change which sites can inform predictions. They cannot isolate a distance effect or establish volume accuracy.
 
-[Reproduce the comparison and test the effect of uncertain depths](../docs/methods/target-robustness.md#compare-holdouts-on-the-same-field-rows)
+[Reproduce the comparison and test the effect of uncertain depths](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive)
 
 ## Proximal direction
 

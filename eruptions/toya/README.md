@@ -61,15 +61,15 @@ The 62 GSJ ash localities are reconciled with original sections and core logs. T
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **41.1** | 27.5–63 | 22.4–121 | 1.318 | 94.1% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/toya/results/wrapped-angular-covariance/README.md) | **41.1** | 27.5–63 | 22.4–121 | 1.318 | 94.1% |
 
-The median and quartile thickness maps integrate over Earth. The conditional volume interval comes from coherent whole-deposit draws. Geographic holdouts are spatial blocks. Across individual held-out measurements, 42 of 45 fall inside their 95% predictive intervals. The 3 reported minima have a geographic one-sided negative log score of 0.422 on average. [Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+The median and quartile thickness maps integrate over Earth. The conditional volume interval comes from coherent whole-deposit draws. Geographic holdouts are spatial blocks. Across individual held-out measurements, 42 of 45 fall inside their 95% predictive intervals. The 3 reported minima have a geographic one-sided negative log score of 0.422 on average. [Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/toya/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/toya/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Tōya caldera-forming eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Tōya caldera-forming eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/toya/results/wrapped-angular-covariance/deposit.png)
 
-The 2 cm outer contour encloses 59 of 60 sites (98.3%). The 16 cm innermost contour encloses the vent and 23 sites in one footprint. The southern sector contains 31 of the 60 sites. The oceanic arms and the near-source field between scattered exposures extrapolate beyond the measured sections. The source is the midpoint of the mapped caldera rim’s bounding box. The full-deposit view contains all 60 sites. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/toya/coverage.csv)
+The 2 cm outer contour encloses 59 of 60 sites (98.3%). The 16 cm innermost contour encloses the vent and 23 sites in one footprint. The southern sector contains 31 of the 60 sites. The oceanic arms and the near-source field between scattered exposures extrapolate beyond the measured sections. The source is the midpoint of the mapped caldera rim’s bounding box. The full-deposit view contains all 60 sites. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/toya/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/toya/coverage.csv)
 
 **Geological review. Defer interpreting the affected feature.** The 8 and 16 cm arcs clip the frame, with the eastern 1 cm Tomakomai bed and two nearby 30 cm sections all inside 16 cm. The clipped 2–8 cm arcs surround a closed 16 cm loop, but the western Matsumae Plateau core records 1–2 cm where the map gives nearly 7 cm. Southern sections support the 2–16 cm elongation, yet both 8–10 cm Onikobe beds fall beyond 4 cm and eastern Hiroo’s 30 cm falls outside 8 cm. Compare separate coastal and marine checks at Tomakomai and Matsumae and test the southern edge against the Onikobe pair.
 
@@ -90,7 +90,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Tōya caldera-forming eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Tōya caldera-forming eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/toya/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -99,7 +99,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 392 |
 | Weibull | 33.6 |
 
-The principal survey-majority screen retains 10 contour ranks. The power law assigns 368 km³ beyond the outer fitted rank. Its infinite-plane tail diverges. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The principal survey-majority screen retains 10 contour ranks. The power law assigns 368 km³ beyond the outer fitted rank. Its infinite-plane tail diverges. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/toya/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/toya/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 GSJ’s independently drawn isopachs give 67–85 km³ of bulk Tōya ash, equivalent in that study to 27–34 km³ dense rock. Its larger total for the caldera-forming eruption also includes the ignimbrite. [GSJ explanatory booklet](https://www.gsj.jp/Map/JP/lvi.html#lvi05)
 

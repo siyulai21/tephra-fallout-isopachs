@@ -1,6 +1,6 @@
 # Can the Cotopaxi maps be tied to named sections?
 
-Field investigation, 19 December 2026 UTC. Start from `af441e4d30356151e8cd0dca38bda3932d498dd0`. The [discovery question](../../../docs/research/work/discovery.md) concerns two separate eruptions. Target bulk primary fall in the pumice of Layer 3 and the scoria of Layer 5 in the nomenclature of [Biass and Bonadonna (2011)](https://doi.org/10.1007/s00445-010-0404-5). Never sum these units.
+Field investigation, 19 December 2026 UTC. Start from `af441e4d30356151e8cd0dca38bda3932d498dd0`. The [discovery question](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) concerns two separate eruptions. Target bulk primary fall in the pumice of Layer 3 and the scoria of Layer 5 in the nomenclature of [Biass and Bonadonna (2011)](https://doi.org/10.1007/s00445-010-0404-5). Never sum these units.
 
 ## Evidence and prior knowledge
 

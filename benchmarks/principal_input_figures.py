@@ -47,6 +47,7 @@ elif "Hiragino Sans W3" in get_font_names():
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "spurr-1992": ("Crater Peak and the glacier stations", (-2.65, -6., 17.8, 6.1)),
     "oldoinyo-lengai-2007": ("Southeastern transects", (-.10, -6.12, 5.52, -2.04)),
     "calbuco-2015": ("Calbuco and the lake transects", (-8., -9., 35., 37.)),
     "tajogaite-2021": ("Cumbre Vieja and the western and eastern flanks", (-6.8, -7.55, 9.95, 2.06)),
@@ -81,6 +82,7 @@ NEAR_VENT = {
 # Give the nearby offshore and inland plates their own index when their numbers
 # crowd the vent on the overview.
 CONTEXT_INDEX = {
+    "spurr-1992": ("Mount Spurr and the Alaska Range", (-14., -14., 51., 90.)),
     "oldoinyo-lengai-2007": ("Oldoinyo Lengai and the lower flanks", (-5.5, -6.4, 8.2, 3.)),
     "campanian-ignimbrite": ("Southern Italy and adjacent seas", (-96., -270., 150., 53.)),
     "minoan": ("Santorini and nearby Aegean cores", (-116., -33., 64.5, 54.)),
@@ -134,6 +136,14 @@ def align_detail_panels(slug, xy, panels):
         frame = (-5., -13.5, 14., 4.)
         return [Panel(frame, p.indices) if len(p.indices) == 1 and contains_bounds(frame, p.bounds)
                 else p for p in panels], []
+    if slug == "spurr-1992":
+        # Separate the two Straight Creek stations about 54 m apart. Keep the
+        # named Manley report in its own frame at community scale.
+        frames = [(-2., -5., 8.65, 4.), (8.66, 2.5, 9.34, 3.2), (8.66, 3.3, 10., 5.5),
+                  (10.1, -3.7, 17., 5.7), (19., -9., 41., 4.5), (-10., 6.5, 46., 85.),
+                  (57., -48., 181., 86.), (188., 53., 342., 127.), (67., 409., 85., 426.)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
     if slug == "oldoinyo-lengai-2007":
         # Separate the western and summit sections, keep the southeastern
         # traverses together and show the surroundings of the village proxy.
@@ -618,7 +628,9 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         fig.legend(handles=handles, loc="lower left", bbox_to_anchor=legend_position, ncols=len(handles),
                    frameon=False, fontsize=9, labelcolor=INK, handletextpad=.27)
         rights, dem = COPERNICUS_CREDIT, SOURCE
-        if ATLAS_CASE.get() in SURVEY_RELIEF:
+        if ATLAS_CASE.get() == "spurr-1992":
+            dem = "USGS 3DEP / ETOPO / Copernicus GLO-90"
+        elif ATLAS_CASE.get() == "oldoinyo-lengai-2007":
             rights = COPERNICUS_CREDIT.replace("™-90", "™-30")
             dem = SOURCE.replace("GLO-90", "GLO-30")
         attribution = f"Relief · {dem}   |   Shores · GSHHG"
@@ -704,8 +716,13 @@ def packet(record):
         manifest["basemap_relief"]["alaska"] = provenance()
     if slug in SURVEY_RELIEF:
         survey_tiles(slug)
-        manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
         manifest["basemap_relief"]["regional_assets_sha256"] = digest(SURVEY_RELIEF[slug])
+        if slug == "spurr-1992":
+            manifest["basemap_relief"]["usgs_3dep_sha256"] = digest(
+                SURVEY_RELIEF[slug].parents[1] / "spurr-elevation.npy"
+            )
+        elif slug == "oldoinyo-lengai-2007":
+            manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
     region = regional_view(slug, xy, panels)
     if region:
         if splits:
@@ -790,7 +807,11 @@ def case_page(record, manifest, directory):
                  f"[{WATER_CREDIT}](https://doi.org/10.5281/zenodo.7254221) · " + shore)
     if record["slug"] == "reventador-2002":
         shore = ("[Terrain grids and credit](../../../data/sources/reventador-2002/README.md#relief) · " + shore)
-    if record["slug"] in SURVEY_RELIEF:
+    if record["slug"] == "spurr-1992":
+        shore = ("[USGS 3DEP and relief sources](../../../data/sources/spurr-1992/README.md#observation-relief) · "
+                 "Nearby August and September marks on plate 02 represent different surveys. The original "
+                 "location uncertainty exceeds the plotted spacing. " + shore)
+    elif record["slug"] == "oldoinyo-lengai-2007":
         receipt = os.path.relpath(SURVEY_RELIEF[record["slug"]], directory)
         shore = (f"The survey maps use [1″ Copernicus relief]({receipt}) with "
                  "[the standard credits and licence](../../../src/empirical_isopach/assets/relief/README.md). "

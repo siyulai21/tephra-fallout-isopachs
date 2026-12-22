@@ -1,8 +1,9 @@
 """Verify every registered source-to-fit translation, optionally refreshing the declared fitting files."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 from decimal import Decimal
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -36,6 +37,39 @@ def sum_beds(beds, incomplete=False):
     return "measurement", low, None, None, None
 
 
+def component_register(record, audit, rows):
+    """Reconcile disjoint beds with the source log, preserving section and order."""
+    path = data_directory() / record["phases_file"]
+    assert sha256(path.read_bytes()).hexdigest() == audit["files"][record["phases_file"]]
+    with path.open(encoding="utf-8", newline="") as f:
+        phases = list(csv.DictReader(f))
+    assert len({p["EvidenceID"] for p in phases}) == len(phases)
+    assert Counter(p["Kind"] for p in phases) == audit["bed_sums"]["phase_events"]
+    sections = defaultdict(list)
+    for phase in phases:
+        sections[phase["SectionID"]].append(phase)
+    assert sections.keys() == {r["EvidenceID"] for r in rows}
+    for row in rows:
+        key = row["EvidenceID"]
+        parts = sections[key]
+        beds = row["Beds_cm"].split("+")
+        for number, (part, bed) in enumerate(zip(parts, beds, strict=True), 1):
+            assert part["EvidenceID"] == (f"{key}-B{number:02d}" if bed else key)
+            assert all(part[k] == row[k] for k in ("Site", "Lon", "Lat", "Vent Lon", "Vent Lat"))
+            assert part["Reference"].startswith(row["Reference"])
+            assert reading(part) == (sum_beds(bed) if bed else reading(row)), key
+            assert part["ThicknessCompleteness"] == {
+                "measurement": "complete", "interval": "range", "lower_limit": "minimum",
+            }[part["Kind"]]
+            if len(parts) > 1:
+                assert part["SequenceScope"] == "phase_subset"
+
+
+def reading(row):
+    names = ("Thickness", "Limit_cm", "Lower_cm", "Upper_cm")
+    return row["Kind"], *(Decimal(row[k]) if row[k] else None for k in names)
+
+
 def verify_bed_sums(record):
     """Replay complete and partial sections before translating the reported table."""
     root = data_directory()
@@ -52,14 +86,14 @@ def verify_bed_sums(record):
     assert Counter(r["Kind"] for r in rows) == audit["reported_events"]
     assert {r["EvidenceID"] for r in rows if not r["Beds_cm"]} == set(rules["direct_totals"])
     assert incomplete <= ids - set(rules["direct_totals"])
+    component_register(record, audit, rows)
     count = 0
     for row in rows:
         if not row["Beds_cm"]:
             continue
         key = row["EvidenceID"]
         expected = sum_beds(row["Beds_cm"], key in incomplete)
-        fields = ("Thickness", "Limit_cm", "Lower_cm", "Upper_cm")
-        actual = (row["Kind"], *(Decimal(row[k]) if row[k] else None for k in fields))
+        actual = reading(row)
         assert actual == expected, (key, actual, expected)
         count += 1 + row["Beds_cm"].count("+")
     assert count == rules["components"]

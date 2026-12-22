@@ -63,17 +63,17 @@ The survey reconciles 766 records across eleven data sheets. The nine component 
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **4.28** | 3.05–6.24 | 2.62–12.2 | 1.113 | 85.6% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/README.md) | **4.28** | 3.05–6.24 | 2.62–12.2 | 1.113 | 85.6% |
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 139 of 159 fall inside their 95% predictive intervals. Reported minima count as points in the fit. The 18 held-out minima have a mean one-sided negative log score of 0.990. The measured-bed score is 0.847.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Kikai–Akahoya eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Kikai–Akahoya eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/deposit.png)
 
-The 2 cm outer contour encloses 179 of 187 sites (95.7%). The 128 cm innermost contour encloses the vent and 20 sites in one footprint. Most constraints are northeast of the caldera. The Smithsonian reference point near Satsuma Iwojima approximates a source in the western caldera. The exact vent is uncertain. The marine and southern sectors have little direct coverage. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/kikai-akahoya/coverage.csv)
+The 2 cm outer contour encloses 179 of 187 sites (95.7%). The 128 cm innermost contour encloses the vent and 20 sites in one footprint. Most constraints are northeast of the caldera. The Smithsonian reference point near Satsuma Iwojima approximates a source in the western caldera. The exact vent is uncertain. The marine and southern sectors have little direct coverage. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/kikai-akahoya/coverage.csv)
 
 **Geological review. Defer interpreting the affected feature.** Only a southwest sliver of 16 cm shows, while 32–128 cm leave the frame with Heikenojo’s 73 cm bed inside 128 cm. The 128 cm line narrows beside the vent then bulges east beyond Takeshima, while the 2–64 cm arcs leave the frame across unsampled sea. The 32–128 cm core points east of thick Kyushu sections and 2–16 cm sweep offshore, with 2 cm reaching 101 km past the easternmost site. Seek Unit A marine sections east of Kyushu and check whether the assumed vent and Iwojima minima control the bend near the source.
 
@@ -97,7 +97,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Kikai–Akahoya eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Kikai–Akahoya eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -106,7 +106,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 229 |
 | Weibull | 3.46 |
 
-The survey-majority screen retains 19 contour ranks. The power law assigns 226 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The survey-majority screen retains 19 contour ranks. The power law assigns 226 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/kikai-akahoya/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 The target is the opening Plinian A sequence. It excludes Unit B currents, later Akahoya ash, tsunami deposits and reworked material. Ten intervals allow for uncertain emplacement of A2 and, at some sites, discrepancies between measured totals and component sums. At [Komoriko](../../data/audits/kikai-akahoya/README.md#which-beds-enter) the 94.5–134.5 cm interval accounts for 5 cm of A2 and a further 35 cm missing from the component sheets. The resulting bulk volume describes a portion of the VEI 7 event.
 

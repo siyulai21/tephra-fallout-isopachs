@@ -11,6 +11,7 @@ from benchmarks.wrapped_angular import wrapped_records
 from benchmarks.wrapped_angular.field_validation import REPORT as FIELD_VALIDATION, case_rows, render as field_validation
 
 from scripts.release_artifacts import ARCHIVE_RELEASE as ATLAS_RELEASE
+from scripts.wrapped_archive import archive_url
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.visualization.deposit import direction_note, directional_summary
@@ -131,7 +132,7 @@ def catalogue_page(records, rows):
     lines = [
         ARCHIVE_HEADING, "",
         "These earlier reconstructions use wrapped angular covariance. "
-        "Each case retains its wrapped isopachs, geographic holdouts and four bulk-volume calculations. "
+        "The pinned edition retains the wrapped isopachs, geographic holdouts and four bulk-volume calculations. "
         f"[Three-scale isopach atlas (PDF)]({ATLAS_RELEASE}{ATLAS.name}) · "
         "[Posterior files](../README.md#restore-the-published-files) · "
         "[Volume and validation table](../comparisons/wrapped-volumes.csv) · "
@@ -167,7 +168,7 @@ def catalogue_page(records, rows):
         lines.append(
             f"| [{info['title']}]({slug}/README.md){status}<br>{row['mapped_fallout']} | "
             f"{info['age']} | {row['observations']} | "
-            f"[Isopachs]({slug}/results/{FAMILY}/deposit.png) · "
+            f"[Isopachs]({archive_url(f'eruptions/{slug}/results/{FAMILY}/deposit.png')}) · "
             f"[Observation atlas]({slug}/observations/README.md) | {volume(row['median_map_km3'])} | "
             f"{volume(row['q25_map_km3'])}–{volume(row['q75_map_km3'])} | "
             f"[{gap_label}]({slug}/README.md#isopachs-at-three-scales) | "
@@ -196,6 +197,9 @@ def input_page(records):
             files = f"[Reported CSV]({Path(reported).as_posix()}) · [Fitting CSV]({Path(fitting).as_posix()})"
         else:
             files = f"[Reported and fitting CSV]({Path(fitting).as_posix()})"
+        if phases := record.get("phases_file"):
+            phases_path = os.path.relpath(ROOT / "data" / phases, INPUTS.parent)
+            files += f" · [Phase CSV]({Path(phases_path).as_posix()})"
         case = f"../../eruptions/{slug}/README.md"
         if audit := record.get("audit"):
             folder = (ROOT / "data" / audit).parent

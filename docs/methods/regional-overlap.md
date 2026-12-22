@@ -1,5 +1,7 @@
 # Can a second spatial scale recover thick beds far from the vent?
 
+**Historical comparison.** Reproduce the retired methods at the [pinned pre-cleanup revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f). See the [paired retirement review](model-retirement.md).
+
 **Keep the regional correction opt-in.** At [Mount St. Helens](../../eruptions/mount-st-helens-1980/README.md) it recovers a measured thickening that [Gaussian overlap](gaussian-overlap.md) smooths away. But held-out distal medians fall further below the observations, and the number of contours with sharp indentations nearly doubles. Both [adoption tests](../ADDING_METHOD.md#visual-and-geological-review-of-isopachs) fail. Keep the existing defaults, wrapped reconstructions and warnings. These are development comparisons on the [38 input editions at dbab76eb](https://github.com/siyulai21/tephra-fallout-isopachs/tree/dbab76eb253740bd1eda377bf40680e5930327ce), with no independent field validation.
 
 ![Two Mount St. Helens maps and station predictions. A separate 2 cm lobe appears around JD11. Its prediction falls from 3.69 to 0.59 cm as distal support disappears.](regional-overlap.png)
@@ -24,7 +26,7 @@ K(x,y)=g_xg_y\frac{|S_x|^{1/4}|S_y|^{1/4}}{|M|^{1/2}}
 \exp\left[-\tfrac14(x-y)^\top M^{-1}(x-y)\right].
 $$
 
-This inner product gives a positive semidefinite covariance, zero added variance at the vent and one value at the antipode. At 300 km with small $h$, the window widths are roughly 68 km along and 40 km across the ray. They describe statistical smoothing. They cannot identify wind or a separate eruption phase. The [implementation](../../src/empirical_isopach/models/overlap.py) evaluates the determinant and distance in the plane of the two chords. [Tests](../../tests/test_overlap.py) compare full three-dimensional solves.
+This inner product gives a positive semidefinite covariance, zero added variance at the vent and one value at the antipode. At 300 km with small $h$, the window widths are roughly 68 km along and 40 km across the ray. They describe statistical smoothing. They cannot identify wind or a separate eruption phase. The [implementation](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/src/empirical_isopach/models/overlap.py) evaluates the determinant and distance in the plane of the two chords. [Tests](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/tests/test_overlap.py) compare full three-dimensional solves.
 
 We chose these working scales on seven full fits before rescoring the holdouts. The pilots were Mount St. Helens, Aira, Minoan, Aniakchak T1, Tambora, Vesuvius 1631 and Tajogaite. Without a minimum width, isotropic and elongated windows, including a trial with a directional slope, reintroduced sharp bends and patches at Tajogaite. One Minoan 8 cm indentation reached 163°. A 16 km floor produced a new Minoan island. We retained 32 km to limit small-scale structure. With that floor, equal growth in every direction gives just 1.49 cm at JD11 against 3.69 cm with slower transverse growth.
 

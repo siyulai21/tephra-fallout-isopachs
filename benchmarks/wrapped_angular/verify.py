@@ -14,6 +14,7 @@ from benchmarks.wrapped_angular.catalogue import (
 )
 from benchmarks.wrapped_angular.volume_replay import verify_volumes
 from scripts.release_artifacts import ensure_artifacts
+from scripts.wrapped_archive import archive_url, restore
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.fitting import map_observation_policy
@@ -125,7 +126,8 @@ def verify_native(record):
                            ("Thickness–√area extrapolations", "volume-methods/thickness-area.png")]:
         body = case_page.split(f"\n## {section}\n", 1)[1].split("\n## ", 1)[0]
         first_plate = next(line for line in body.splitlines() if line.startswith("!["))
-        assert first_plate.endswith(f"(results/{folder.name}/{image})"), (record["slug"], section)
+        link = archive_url(folder.relative_to(folder.parents[3]) / image, raw=True)
+        assert first_plate.endswith(f"({link})"), (record["slug"], section)
     identity = json.loads((folder / "artifacts.json").read_text())["identity"]
     report = json.loads((folder / "report.json").read_text())
     count_fields = ("sites", "measured", "at_reported_minimum", "upper", "interval")
@@ -213,6 +215,7 @@ def verify(case=None, *, offline=False):
     records = [r for r in wrapped_records(registered) if case is None or case == r["slug"]]
     if not records:
         raise ValueError(f"No wrapped archive for {case}")
+    restore(slugs=[case] if case else None, offline=offline)
     ensure_artifacts(case=case, offline=offline)
     rows = [verify_native(record) for record in records]
     if case is None:

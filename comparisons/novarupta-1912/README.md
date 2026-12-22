@@ -32,7 +32,7 @@ The [printed volumes](READINGS.md#which-volume) give the sharper estimate of the
 
 ## Where to look for a discrepancy
 
-| Region of the [published map](../../eruptions/novarupta-1912/results/wrapped-angular-covariance/median-grid.npz) | Volume in thin places (km³) |
+| Region of the [published map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/novarupta-1912/results/wrapped-angular-covariance/median-grid.npz) | Volume in thin places (km³) |
 |---|---:|
 | Inside the convex hull of the 72 fitted sites | 0.157 |
 | Outside that hull but within 643.18 km | 1.858 |

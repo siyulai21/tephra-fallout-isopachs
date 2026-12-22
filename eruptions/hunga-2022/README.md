@@ -67,15 +67,15 @@ The pointwise quartile maps integrate to 1.15 and 4.04 km³. Integrating coheren
 
 With equal weight per populated geographic block, the mean negative log score is 0.336. For 51 measurements the score is 0.131 and all fall inside nominal 95% preserved-bed intervals. All three minima also fall within the point intervals. Scoring minima separately as exceedances gives 2.086. In particular, the held-out median preserved depth at HT117 on Nomuka-iki is just 0.93 cm against a provisional minimum of 4 cm. Good coverage on the islands offers little assurance offshore.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Evidence challenges](../../data/audits/hunga-2022/RESULTS.md)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/heldout.csv.gz) · [Evidence challenges](../../data/audits/hunga-2022/RESULTS.md)
 
 ![Bulk volume by distance under alternative field interpretations](../../data/audits/hunga-2022/distance.png)
 
 ## Isopachs at three scales
 
-![Hunga airfall with two resolved principal contours around the Tonga islands](results/wrapped-angular-covariance/deposit.png)
+![Hunga airfall with two resolved principal contours around the Tonga islands](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm contour encloses about 49,310 km² and all stations. The 2 cm footprint includes 52 stations. The regional maps use generalized shorelines. Use the [island close-ups](observations/README.md#island-detail-indexes) to locate the field sections. The three views share the same stations because the entire survey occupies a narrow distance band. [Contour support](results/wrapped-angular-covariance/support.json.gz)
+The 1 cm contour encloses about 49,310 km² and all stations. The 2 cm footprint includes 52 stations. The regional maps use generalized shorelines. Use the [island close-ups](observations/README.md#island-detail-indexes) to locate the field sections. The three views share the same stations because the entire survey occupies a narrow distance band. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/support.json.gz)
 
 **Geological review. Defer interpreting the affected feature.** Only fragments of 1 cm show, and 2 cm clips east while enclosing the conditional 1.5 cm ceiling on Tongatapu. The 2 cm loop passes between Tongatapu and thinner beds on ʻEua, while 1 cm clips east and south with only provisional core TM-6 to the west. The 1–2 cm ovals span a 147° northern sampling gap and 1 cm reaches 164 km east despite a 100 km survey radius. Check seabed records along the eastern and southern 1 cm rim and verify how the Neiafu roof dusting was measured.
 
@@ -94,6 +94,6 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Area curves showing too few consecutive supported contours for the three thinning laws](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Area curves showing too few consecutive supported contours for the three thinning laws](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
-The multi-segment exponential, power law and Weibull calculations all lack enough consecutive supported contours. We publish the whole-Earth integral alone and leave those estimates blank. [Contour tests](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Calculation record](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The multi-segment exponential, power law and Weibull calculations all lack enough consecutive supported contours. We publish the whole-Earth integral alone and leave those estimates blank. [Contour tests](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Calculation record](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/hunga-2022/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)

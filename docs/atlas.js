@@ -196,8 +196,13 @@ function start(atlas) {
     byId("count").textContent = active.sites + " observations";
     byId("gap").textContent = "The widest gap between sampled bearings spans " + active.gap_deg +
       "°. It contains " + (100 * active.gap_fraction).toFixed(1) + "% of the modelled volume.";
+    const minimaOnly = Number.isFinite(active.geographic_minimum_nll);
+    byId("scores").caption.textContent = minimaOnly ? "Withheld minima" : "Withheld measured beds";
+    byId("scores-note").textContent = minimaOnly
+      ? "Loss tests the probability of exceeding each minimum. No measured totals are available for coverage."
+      : "Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.";
     for (const design of ["geographic", "distal"]) {
-      const loss = active[design + "_measured_negative_log_score"];
+      const loss = active[design + (minimaOnly ? "_minimum_nll" : "_measured_negative_log_score")];
       const rate = active[design + "_measured_coverage95"];
       byId(design + "-loss").textContent = Number.isFinite(loss) ? loss.toFixed(3) : "—";
       const cell = byId(design + "-coverage");
@@ -209,6 +214,10 @@ function start(atlas) {
     byId("packet").href = home + "/results/" + active.model;
     byId("observations").href = home + "/observations";
     byId("reported").href = repo + "/blob/main/data/" + active.reported;
+    const phases = byId("phases");
+    phases.hidden = !active.phases_file;
+    if (active.phases_file) phases.href = repo + "/blob/main/data/" + active.phases_file;
+    else phases.removeAttribute("href");
     download(byId("download"), atlas.columns, active.rows, active.slug + "-observations.csv");
     const bands = active.observation_bands;
     byId("thickness-bands").replaceChildren(...bands.map(band => {

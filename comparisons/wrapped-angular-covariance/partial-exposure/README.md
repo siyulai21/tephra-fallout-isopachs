@@ -12,7 +12,7 @@ Keep the [current convention](../../../docs/methods/reported-minimum-fitting.md)
 
 All four fits use the same sites. **Point** fits a reported minimum as if the stated depth were measured exactly. **Threshold** says only that the bed reached this depth. This is appropriate for a known fixed lower bound independent of the deposit. **Uniform** assumes that the recorded fraction of the whole bed is uniform between zero and one. **High** gives a larger typical fraction, with a Beta(3,1) distribution and median 0.794. The fraction models assume independent fractions across sites, even within one survey. None models which sites were recorded or preserved.
 
-Use the fixed [206-site reinspection](../../../data/audits/mount-st-helens-1980/README.md), [282-site survey](../../../eruptions/tajogaite-2021/results/wrapped-angular-covariance/README.md) and [328-site Chaitén edition](../chaiten-west/before/README.md). The Chaitén comparison predates adding the coastal challenge. The same report may carry a point during training under one law and a bound during scoring under every law.
+Use the fixed [206-site reinspection](../../../data/audits/mount-st-helens-1980/README.md), [282-site survey](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/README.md) and [328-site Chaitén edition](../chaiten-west/before/README.md). The Chaitén comparison predates adding the coastal challenge. The same report may carry a point during training under one law and a bound during scoring under every law.
 
 ## What changed on the maps?
 

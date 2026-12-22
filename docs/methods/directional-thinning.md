@@ -1,8 +1,10 @@
 # Directional thinning with turning and secondary lobes
 
+**Historical comparison.** Reproduce the retired methods at the [pinned pre-cleanup revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f). See the [paired retirement review](model-retirement.md).
+
 **Historical experiment.** To reproduce the Laplace results below, use [838658cf](https://github.com/siyulai21/tephra-fallout-isopachs/tree/838658cf1dbd0deab3b6a69d5b5d7d894b54c610). The current predictor uses [moment matching for limits and intervals](censored-gp.md).
 
-Use `directional-thinning` to test a directional reconstruction against the released wrapped field. The new [kernel](../../src/empirical_isopach/models/directional.py) improves average prediction on all three spatial tests. It follows the eastern Vesuvius beds and recovers a thick proximal lobe at Mount St. Helens. Some large lobes still extend into gaps. Use the comparison command below to check individual cases before interpreting a map.
+Use `directional-thinning` to test a directional reconstruction against the released wrapped field. The new [kernel](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/src/empirical_isopach/models/directional.py) improves average prediction on all three spatial tests. It follows the eastern Vesuvius beds and recovers a thick proximal lobe at Mount St. Helens. Some large lobes still extend into gaps. Use the comparison command below to check individual cases before interpreting a map.
 
 ## From a single maximum to local thickening
 

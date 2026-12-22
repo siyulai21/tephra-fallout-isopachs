@@ -35,7 +35,7 @@
         <section>
           <p class="label">Global catalogue</p>
           <h1>Explore fallout</h1>
-          <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/angular-reach.md#distal-transport-trend">Angular Reach with transport trend</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-oldoinyo-lengai-2007/three-scale-atlas.pdf">Three-scale atlas (PDF)</a></p>
+          <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/angular-reach.md#distal-transport-trend">Angular Reach with transport trend</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-lengai-spurr-40/three-scale-atlas.pdf">Three-scale atlas (PDF)</a></p>
           <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, unit or year">
         </section>
         <div id="list" aria-label="Matching eruptions"></div>
@@ -82,7 +82,7 @@
               <tr><th scope="row">Distal</th><td id="distal-loss"></td><td id="distal-coverage"></td></tr>
             </tbody>
           </table>
-          <p class="small">Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.</p>
+          <p id="scores-note" class="small">Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.</p>
         </div>
         <div class="rule">
           <label><input type="checkbox" id="show-sites" checked> <b id="count"></b></label>
@@ -93,7 +93,7 @@
             Select a site to see its reported thickness or bounds. Areas without sites have unknown deposition.</p>
         </div>
         <a id="download" class="download">Download sites · CSV ↓</a>
-        <div class="links"><a id="case">Eruption</a><a id="observations">Observation atlas</a><a id="reported">Source table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits</a></div>
+        <div class="links"><a id="case">Eruption</a><a id="observations">Observation atlas</a><a id="reported">Source table</a><a id="phases" hidden>Phase table</a><a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/THIRD_PARTY_NOTICES.md">Credits</a></div>
       </section>
       <div id="status" role="status">Loading the catalogue…</div>
       <noscript>Enable JavaScript to view the map or download all observations above.</noscript>

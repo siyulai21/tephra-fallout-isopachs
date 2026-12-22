@@ -1,5 +1,7 @@
 # Does an angular gap suggest faster thinning?
 
+**Historical comparison.** Reproduce the retired methods at the [pinned pre-cleanup revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f). See the [paired retirement review](../../../docs/methods/model-retirement.md).
+
 ## Frozen development test
 
 Start from the 37 accepted surveys and the signed split identities in `d6544b9b`. Vesuvius 1631 motivated this candidate. All these eruptions have been seen before. Compare only with the default wrapped model. Treat both held-out prediction and [geological review](../../../docs/ADDING_METHOD.md) as necessary for adoption. No tuning on the results or replacement of signed maps in this experiment.

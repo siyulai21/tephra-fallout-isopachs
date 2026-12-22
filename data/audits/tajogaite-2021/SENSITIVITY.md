@@ -80,7 +80,7 @@ The published total-blanket estimates in million m³ are **17.5 ± 0.9** for the
 
 ## 4. Where the whole-Earth volume comes from
 
-[Verified map and quadrature](common-footprint.json) · [Primary model results](../../../eruptions/tajogaite-2021/results/wrapped-angular-covariance/README.md) · [Integration method](../../../src/empirical_isopach/models/wrapped_angular/integrate.py)
+[Verified map and quadrature](common-footprint.json) · [Primary model results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/README.md) · [Integration method](../../../src/empirical_isopach/models/wrapped_angular/integrate.py)
 
 Integrate positive median depth over the full ellipsoid using the signed model's two quadrature rules. This yields **0.140546 km³**. Integrating the published map gives **0.140591 km³**. The 0.032% difference is small relative to the scientific discrepancies. The map values below divide the volume by model radius `ρ`, in kilometres on the axis-adjusted equal-area plane. This coordinate approaches geodesic distance locally. Globally it is a chord on the authalic sphere, with maximum twice the authalic radius. The outermost fitted position has `ρ = 20.999845 km`. The ring through that distance includes much unsampled sea and several directions lacking support far closer to the vent.
 

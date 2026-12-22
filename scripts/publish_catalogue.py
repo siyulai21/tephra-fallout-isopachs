@@ -126,6 +126,8 @@ def evidence(record):
     links = [f"[Reported CSV]({data}{source})"] if source else []
     label = "Fitting CSV" if source else "Reported and fitting CSV"
     links.extend([f"[{label}]({data}{record['file']})", "[Observation atlas and site index](observations/README.md)"])
+    if phases := record.get("phases_file"):
+        links.append(f"[Phase observations]({data}{phases})")
     if audit := record.get("audit"):
         links.append(f"[Field provenance]({data}{audit})")
         if not has_wrapped_archive(record):

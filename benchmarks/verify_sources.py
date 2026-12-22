@@ -33,6 +33,8 @@ SURVEYS = ("askja-1875", "el-chichon-1982", "fuji-1707", "mount-st-helens-1980",
 # Source replay and field sensitivity are distinct. The names are explicit so
 # removing a check or adding an edition without replay is visible in review.
 CHECKS = (
+    Check("spurr_1992 --verify", ("spurr-1992",)),
+    Check("spurr_1992_archive --verify", ("spurr-1992",)),
     Check("mazama_young_centroids --verify", ("mazama",)),
     Check("verify_btm_two_phase", ("b-tm",)),
     Check("european_airfall --verify", ("laacher-see", "campanian-ignimbrite")),
@@ -154,6 +156,9 @@ def main():
     records = datasets()
     checks = list(plan(records, args.case))
     if not args.list:
+        from scripts.wrapped_archive import restore
+
+        restore()
         for record in records:
             if not args.case or record["slug"] in args.case:
                 check_source_files(record)

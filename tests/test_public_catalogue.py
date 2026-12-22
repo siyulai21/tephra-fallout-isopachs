@@ -30,7 +30,7 @@ def test_registered_package_data():
     assert {"datasets.json", "all-observations.csv"} <= bundled
     for record in datasets():
         for row in [record, *record.get("previous_inputs", [])]:
-            for key in ("file", "audit", "reported_file", "archive_evidence"):
+            for key in ("file", "audit", "reported_file", "archive_evidence", "phases_file"):
                 if row.get(key):
                     assert row[key] in bundled
             assert set(row.get("published_paths", {}).values()) <= bundled
@@ -100,6 +100,13 @@ def test_downloads_and_every_published_level():
         assert properties["input_sha256"] == receipt["input_sha256"]
         assert properties["median_grid_sha256"] == receipt["median_grid_sha256"]
         assert properties["review"].strip()
+        assert properties.get("phases_file") == record.get("phases_file")
+        if all(row["qualifier"] == "lower_limit" for row in accepted):
+            scores = json.loads((base / "report.json").read_bytes())["validation"]
+            for design in ("geographic", "distal"):
+                assert properties[f"{design}_measured_coverage95"] is None
+                assert properties[f"{design}_measured_negative_log_score"] is None
+                assert properties[f"{design}_minimum_nll"] == pytest.approx(scores[design]["minimum_nll"])
         support = json.loads((base / "support.json").read_bytes())
         for key in ("geometry", "thin_geometry"):
             stats = support[key]

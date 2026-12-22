@@ -1,0 +1,115 @@
+{
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_30_N61_00_W152_00_DEM.tif",
+      "sha256": "202c8384a4608c3288cb4f13b588229fa67c8978d8a342f7333b3b4800c1004a",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N61_00_W152_00_DEM/Copernicus_DSM_COG_30_N61_00_W152_00_DEM.tif"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N64_00_W151_00_DEM.tif",
+      "sha256": "44613a9eb66b51c3b7eebbc0ebacad8e9953bff6e2cca546ba705260b49fe95f",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N64_00_W151_00_DEM/Copernicus_DSM_COG_30_N64_00_W151_00_DEM.tif"
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N65_00_W151_00_DEM.tif",
+      "sha256": "0ada5a9c918c44a0867965cbe7cd7c47ccaca1610cc5cf9098fdf09f2aebe1f9",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N65_00_W151_00_DEM/Copernicus_DSM_COG_30_N65_00_W151_00_DEM.tif"
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N75W150_surface.tif",
+      "sha256": "71c138fc20b23b560781ffd6c88a673923b81e24c9a5525353c05bee6650c343",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N75W150_surface.tif"
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N75W165_surface.tif",
+      "sha256": "29fd0e4909f17bc7eecffc8be823f7d2429988a7cd82149f0d2dc3527cd635c8",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N75W165_surface.tif"
+    }
+  ],
+  "tiles": [
+    {
+      "file": "foothills.npz",
+      "key": "foothills",
+      "case": "spurr-1992",
+      "bounds": [
+        -151.98,
+        61.15,
+        -151.32,
+        61.39
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "Copernicus_DSM_COG_30_N61_00_W152_00_DEM.tif"
+      ],
+      "sha256": "056c0190d1c2ac205e5020f1cee1ad86a814b03196911925f2a5171a3099d76a"
+    },
+    {
+      "file": "manley.npz",
+      "key": "manley",
+      "case": "spurr-1992",
+      "bounds": [
+        -150.95,
+        64.85,
+        -150.35,
+        65.15
+      ],
+      "arcseconds": 3,
+      "sources": [
+        "Copernicus_DSM_COG_30_N64_00_W151_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N65_00_W151_00_DEM.tif"
+      ],
+      "sha256": "461243441654cb60e69de051ce272c0ee69a990bbbe3acf54062f60e6d0d777f"
+    },
+    {
+      "file": "western.npz",
+      "key": "western",
+      "case": "spurr-1992",
+      "bounds": [
+        -152.6,
+        61.12,
+        -151.1,
+        62.15
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N75W150_surface.tif",
+        "ETOPO_2022_v1_15s_N75W165_surface.tif"
+      ],
+      "sha256": "69259066a18151b63db4bd1a9074d2d0d62a300f8b7e08278f46c0b249d50d86"
+    },
+    {
+      "file": "eastern.npz",
+      "key": "eastern",
+      "case": "spurr-1992",
+      "bounds": [
+        -151.4,
+        60.65,
+        -145.4,
+        62.6
+      ],
+      "arcseconds": 15,
+      "sources": [
+        "ETOPO_2022_v1_15s_N75W150_surface.tif",
+        "ETOPO_2022_v1_15s_N75W165_surface.tif"
+      ],
+      "sha256": "a81dfaa6a0aeeff2c2efb8e183789efc1684ac4108aba5ab6e8fb0cf3506abf5"
+    },
+    {
+      "file": "regional.npz",
+      "key": "regional",
+      "case": "spurr-1992",
+      "bounds": [
+        -153.5,
+        60.3,
+        -144.2,
+        65.6
+      ],
+      "arcseconds": 30,
+      "sources": [
+        "ETOPO_2022_v1_15s_N75W150_surface.tif",
+        "ETOPO_2022_v1_15s_N75W165_surface.tif"
+      ],
+      "sha256": "9b27163b3f0900b4dfa7cb23757136bb3b13ab7a2711719ad9a00129e36776a6"
+    }
+  ]
+}

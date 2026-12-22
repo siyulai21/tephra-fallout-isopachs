@@ -77,15 +77,15 @@ A separate stress test exposes a weakness near the vent. Withhold sections S5–
 
 ![How the same observations affect near-vent prediction and volume by distance](../../data/audits/novarupta-1912/comparison.png)
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/novarupta-1912/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/novarupta-1912/results/wrapped-angular-covariance/heldout.csv.gz)
 
 **How far can the map predict?** When we withheld the farthest 18 sites, the median map underestimated 16 of 17 measured beds. Applying the training map’s last exponential slope at the same area ranks increased all 17 errors. Both missed the Seldovia minimum. [Compare the same beds under two sampling patterns](../../comparisons/distal-tails/README.md#novarupta-at-the-same-17-beds). Only the approximate Katalla depth was below 1 cm. Those sites cannot settle how much thin ash fell offshore.
 
 ## Isopachs at three scales
 
-![Median Novarupta fallout thickness from the dome to the Gulf of Alaska](results/wrapped-angular-covariance/deposit.png)
+![Median Novarupta fallout thickness from the dome to the Gulf of Alaska](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/novarupta-1912/results/wrapped-angular-covariance/deposit.png)
 
-The 2 cm contour encloses 65 of 72 records. The 1,024 cm contour surrounds the vent and two records. Thinner distal fallout contributes to the integral. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Grid and volume checks](results/wrapped-angular-covariance/README.md)
+The 2 cm contour encloses 65 of 72 records. The 1,024 cm contour surrounds the vent and two records. Thinner distal fallout contributes to the integral. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/novarupta-1912/results/wrapped-angular-covariance/support.json.gz) · [Grid and volume checks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/novarupta-1912/results/wrapped-angular-covariance/README.md)
 
 **Geological review. Defer interpreting the affected feature.** The unlabeled 1,024 cm core contains two minima, the 64 cm line encloses a 19 cm northeastern bed and the 4–128 cm arcs run off the panel. The 128–1,024 cm lines crowd the vent, while the 2–64 cm fan leaves the 74 cm Kukak Bay bed east of even the 32 cm contour. The 16 cm loop misses thick Kodiak sections and the 2–4 cm arcs bulge southeast, with part of the 2 cm line about 210 km from any station. Check the Kodiak and offshore sections separately along the southeast axis, distinguishing the three eastern 2 cm Gulf beds from the unsampled southern arc.
 
@@ -112,8 +112,8 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![The segmented exponential thins faster than the power law beyond the fitted ranks](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![The segmented exponential thins faster than the power law beyond the fitted ranks](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/novarupta-1912/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 The multi-segment exponential gives 16.25 km³. It keeps the mapped deposit through 2 cm. Of the 4.28 km³ difference from the direct estimate, 3.89 km³ comes from beds thinner than 1 cm. [Compare the two tails](../../comparisons/novarupta-1912/EXPONENTIAL.md) at 1 cm, 1 mm and 0.1 mm. Even the exponential leaves more thin fallout than the four published layer curves allow on a common basis.
 
-The power law and Weibull both give 82.55 km³ on the finite Earth. The Weibull scale is unidentified. Both tails diverge on an infinite plane and contribute 70.76 km³ each on the finite domain. Treat them as one warning about extrapolation. [Contour tests](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Calculation record](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The power law and Weibull both give 82.55 km³ on the finite Earth. The Weibull scale is unidentified. Both tails diverge on an infinite plane and contribute 70.76 km³ each on the finite domain. Treat them as one warning about extrapolation. [Contour tests](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/novarupta-1912/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Calculation record](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/novarupta-1912/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
