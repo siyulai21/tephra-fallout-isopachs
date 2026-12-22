@@ -30,6 +30,63 @@ Add a fourth, freely transported population only with [repeated narrow crosswind
 - Also penalize log amplitudes about their mean with width 1.2, heights about zero with scale 100 km and log calm central thickness $\log[A(1+kh)/(2\pi\,10^{-5}h^2)]$ about $\log(60)$ with width 2.3. These assumptions constrain extrapolation without inserting zero-thickness records.
 - Use the best converged penalized likelihood from three L-BFGS-B starts. Initial heights span 1–12, 6–60 and 20–200 km. See [initialization and scaling](../../src/empirical_isopach/models/settling.py) for training-only wind starts. Flag any failed start or active bound and retain its fold. The local Gauss–Newton covariance conditions on scatter, mode and support selection. It misses uncertainty between solutions and can understate extrapolation risk.
 
+## Tapering broad vent-fed contributions
+
+**Use `advective-settling+vent-taper` as an optional shape comparison.** A thin line can widen into a circle at the vent without any sharp bend. In the five examples below, the second vent-fed term supplies almost all the thickness at the rear of the affected lines, while narrower transport sets the distal shape. The taper improves that transition. It also weakens some measured flanks and withheld predictions. Retain [the pooled fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/0251f5174d6adc65eab7fad6985ca17cc435e73f) as `advective-settling`. Neither version changes publication products.
+
+### Conditional fit
+
+1. Fit the [pooled model](#limiting-unsupported-lobes) on the training rows alone. Take $u=b_3/|b_3|$ along the free transport term, $z=h_3(k_3-s_3)$ and $c$ the length of the distinct-site bearing resultant. Set $d=r-x^T u$. This lag is small along the transport direction and largest on the opposite side at a given radius. Tapered coordinates give one value at the antipode. A calm third term needs no correction.
+2. For vent terms $i=1,2$ freeze the following from that first fit. The quantile uses all training rows. The two height scales and inverse wind scale prevent a narrow survey alone from collapsing the field.
+
+$$
+L_i=\max\{Q_{0.95}(d),h_i/4,h_3,1/|b_3|\},\qquad
+g_i=2\,\mathrm{clip}(2c-0.5,0,1)\,
+\frac{(h_i-2h_3)_+}{h_i+2h_3}\frac{z}{1+z}.
+$$
+
+3. Multiply each vent contribution by $[1+(d/L_i)^2]^{-g_i}$ before summation. This factor is one at the vent, has zero slope there and cannot raise a local thickness at fixed parameters. It leaves balanced surveys ($c\le0.25$) and vent terms with $h_i\le2h_3$ alone. The height ratio is a proxy for breadth. Site coverage can reflect land access, and $u$ is a model direction. Neither establishes wind from field evidence.
+4. Refit only log amplitude and log height of terms with $g_i>0$ under the same likelihood, penalties and bounds. Keep all wind parameters, settling ratios, free and turning terms and scatter fixed. Refitting can increase the summed thickness locally. Recompute the full local information with the new fractions, conditional on the taper and scatter. This approximation omits uncertainty in the pilot geometry and the two-stage selection. Check both stages for bounds. A failed conditional fit raises an error. In `support.json`, `settling.vent_taper` reports the direction, km scales and exponents or null for an inactive taper.
+
+We compared alternatives on complete surveys. Adjusting winds during the initial fit lost all nine St. Helens distal 2 cm hits. A tighter scale put Neltume row 8 outside 8 cm. We froze the formula above before opening the paired scores. An exploratory follow-up after scoring let attenuation fade with the squared vertical fraction $h_i^2/(h_i^2+r^2)$ without refitting. That restored a bulb at Pirehueico and increased coarse-grid misses. We discarded it without further holdout selection.
+
+### Did the rear of the contour narrow?
+
+In the equal-area chart measure the first exits from the vent along both normals to $u$ and add them for width. Measure the rear exit along $-u$. To distinguish a bulb from an overall change of size, also cut the vent-containing polygon perpendicular to $u$ at one quarter of its **original maximum forward projection**. Keep that section fixed between fits even on a curving plume. Report the length inside the polygon. This comparison is a visual aid. A change of direction or a second lobe can produce a genuine neck.
+
+| Case and cm | Width at vent, km | Width at quarter span, km | Rear, km |
+|---|---:|---:|---:|
+| Neltume 8 | 87.4 → 44.3 | 85.7 → 72.3 | 34.0 → 12.0 |
+| Mount St. Helens 1980, 1 | 65.8 → 50.3 | 29.5 → 32.0 | 26.4 → 15.5 |
+| Pollena 0.25 | 129.6 → 61.6 | 107.6 → 83.3 | 53.3 → 18.4 |
+| Pirehueico 0.25 | 126.5 → 81.2 | 94.6 → 115.3 | 45.2 → 25.3 |
+| Aniakchak 1931 T1, 0.25 | 58.2 → 44.5 | 48.8 → 49.7 | 24.5 → 14.8 |
+
+Include 0.1 and 0.5 cm at the last three eruptions. Vent width exceeded quarter-span width on 11/11 levels before and 1/11 after. **St. Helens retains a shoulder.** All 11 widths and rear distances shrink even with the axes rotated ±15°. On the original axes the forward first exits grow by 0.1–2.6%. Pirehueico still projects about 690 km east at 0.1 cm, far beyond the roughly 65 km survey. Aniakchak retains an eastern shoulder. Pollena's inner bends remain.
+
+Review all three scales for 38 eruptions. The taper activates in ten complete surveys, including Aira, Cordón Caulle, El Chichón, Kikai and Huilo in addition to the five above. Tajogaite, Hudson, Aso-4 and Vesuvius 1631 retain their previous shapes and limitations. On the [two meshes](#geological-judgment) both fits have zero unsupported detached highs. On the fine grid, vent enclosure stays 222/223 fixed, 256/258 extended and 114/114 thin. Mazama still lacks 1024 cm and Enco's 128 cm high remains displaced. Counts of levels with sharp inward bends stay 0, 1 and 8 respectively. Fixed-level measured misses fall from 1,096 to 1,088 of 8,633 eligible row–level pairs. Thin misses rise from 86 to 87 of 9,396. Empty or beyond-survey area averages 18.7% for both, averaging the 222 paired fixed levels within each eruption first.
+
+### Cost of the shape correction
+
+With all records present, St. Helens keeps 29/30 and 9/13 distal hits at 1 and 2 cm beyond 200 km, including one and zero thinner beds. Southwest 1 cm reach falls from 28 to 17 km and eastern reach stays near 518 km. But row 196 (minimum 2.3 cm) falls from 1.28 to 0.84 cm. Neltume's 14 cm row 8 drops from 10.82 to 8.53 cm. Aniakchak rows 21 and 22 (minima 1 cm) fall from 0.55–0.58 to 0.38–0.39 cm. The [thin controls](#thin-flanks-and-withheld-sites) change little overall, from 0.366 to 0.367 mean absolute log discrepancy.
+
+Both versions pass numerical checks for 38 surveys and 320 common folds each. Recompute the entire pilot and taper per fold. Across 10,461 predictions per model, the [development comparison](#development-comparison) gives the following eruption-weighted measured scores. Lower loss is better. These surveys informed development.
+
+| Holdout | Loss | 50% coverage | 95% coverage |
+|---|---:|---:|---:|
+| Geographic | 1.706 → 1.719 | 35.1 → 35.2% | 82.6 → 82.6% |
+| Quadrants | 2.180 → 2.177 | 30.8 → 30.7% | 76.9 → 76.4% |
+| Distal | 1.900 → 1.924 | 30.2 → 30.3% | 80.9 → 80.9% |
+
+Withholding the outer quarter costs one 1 cm hit (456 → 455 of 663) and seven 2 cm hits (347 → 340 of 534), all at Shikotsu. Thinner inclusions stay at 30 and 16. St. Helens keeps 3/7 at 1 cm with no thinner inclusions, but loss rises from 3.283 to 3.854. Distal losses for minima, upper limits and intervals rise from 1.870, 0.503 and 2.954 to 1.883, 0.511 and 2.995. Coverage remains low. These losses preclude a general replacement.
+
+Volume changes extend beyond the named contours. Fine-grid Earth integrals of the median field in km³ fall from 5.91 to 4.78 at Neltume, 0.960 to 0.933 at St. Helens and 0.199 to 0.155 at El Chichón. Neltume's review-grid segmented exponential, power-law and Weibull totals instead rise from 3.23, 43.38 and 3.08 to 3.38, 46.41 and 3.22 km³. Extrapolation dominates some laws. These are sensitivity results with no joint volume interval.
+
+```sh
+tephra-isopachs review mocho-neltume --model advective-settling+vent-taper --reference eruptions --output results/taper
+tephra-isopachs benchmark --model advective-settling --model advective-settling+vent-taper --reference eruptions --output settling-pair.csv
+```
+
 ## Limiting unsupported lobes
 
 The experimental `advective-settling` fit now pools winds and tempers displacement. Keep the preceding [joint fit at 59e5e517](https://github.com/siyulai21/tephra-fallout-isopachs/tree/59e5e517e76ac2c63255a8f9758c3a99e948d0ca) as `settling.fit_joint(data, latitude)`. The two versions share populations, observation types, optimizer, starts and the test for a turning wind. Refit each training complement independently. All changes enter the fit before contouring and integration.

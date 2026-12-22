@@ -72,6 +72,8 @@ def registry(*additional: Model) -> dict[str, Model]:
         Model(FAMILY, "All-site wrapped angular covariance with all-bearing continuation", condition, wrapped_checks),
         Model(settling.FAMILY, "Experimental joint settling with partially pooled winds",
               settling.fit, settling.check),
+        Model(settling.TAPERED, "Experimental joint settling with a taper on broad vent-fed terms",
+              settling.fit_tapered, settling.check),
         Model(flank.FAMILY, "Experimental wrapped thinning across sparsely observed flanks", flank.fit, wrapped_checks),
         Model(reach.FAMILY, "Experimental wrapped radial deformation across angular gaps", reach.fit, wrapped_checks),
         Model(log_radius.FAMILY, "Experimental Gaussian process on log radius and bearing", log_radius.fit, log_radius.check),

@@ -187,9 +187,9 @@ def test_survey_weights_respect_rotation_repeated_sites_and_vent():
     np.testing.assert_array_equal(vent.resultant, [0., 0.])
 
 
-@pytest.mark.parametrize("regularize", [False, True])
+@pytest.mark.parametrize("regularize, tapered", [(False, False), (True, False), (True, True)])
 @pytest.mark.parametrize("turning", [False, True])
-def test_joint_total_likelihood_gradient_and_conditional_information(turning, regularize):
+def test_joint_total_likelihood_gradient_and_conditional_information(turning, regularize, tapered):
     data = mixed()
     domain = EarthDomain.wgs84(45.)
     chart = settling._chart(data.xy, domain)
@@ -198,17 +198,78 @@ def test_joint_total_likelihood_gradient_and_conditional_information(turning, re
     theta = prior[0] + np.linspace(.14, -.1, len(prior[0]))
     if turning:
         theta[-2] = .48
+    taper = (settling._Taper(np.array([.6, .8]), np.array([9., 12.]), np.array([.3, 1.2]))
+             if tapered else None)
 
     def objective(x):
-        return settling._joint(x, chart, data, turning, prior, survey=survey)
+        return settling._joint(x, chart, data, turning, prior, survey=survey, taper=taper)
 
     epsilon = 1.e-6
     numeric = [(objective(theta+d)[0] - objective(theta-d)[0]) / (2*epsilon)
                for d in epsilon*np.eye(len(theta))]
     np.testing.assert_allclose(objective(theta)[1], numeric, rtol=1.e-6, atol=2.e-7)
-    info = settling._joint(theta, chart, data, turning, prior, information=True, survey=survey)
+    info = settling._joint(theta, chart, data, turning, prior,
+                           information=True, survey=survey, taper=taper)
     assert info.shape == (len(theta)-1,)*2
     np.linalg.cholesky(info)
+
+
+def test_vent_taper_is_directional_and_needs_a_broad_term_and_a_wind():
+    domain = EarthDomain.wgs84(0.)
+    rays = np.array([[1., 0.], [0., 1.], [-1., 0.]])
+    xy = np.vstack([np.zeros(2), 10*rays, domain.rho_max*rays])
+    stretch = [domain.axis_scale, 1/domain.axis_scale]
+    chart = settling._chart(xy*stretch, domain)
+    training = tuple(x[:4] for x in chart)
+    theta = settling._prior(False)[0].copy()
+    theta[13:15] = rays[0]*.35
+    assert settling._vent_taper(training, theta, rays[0]) is None
+    theta[[1, 6, 11]] = np.log([2., 80., 6.])
+    assert settling._vent_taper(training, theta, np.zeros(2)) is None
+    calm = theta.copy()
+    calm[13:15] = 0.
+    assert settling._vent_taper(training, calm, rays[0]) is None
+    taper = settling._vent_taper(training, theta, rays[0])
+    unchanged, loss = taper.loss(chart)
+    np.testing.assert_array_equal(unchanged, 0.)
+    assert loss[0] == 0 and 0 <= loss[1] < loss[2] < loss[3]
+    np.testing.assert_array_equal(loss[-3:], loss[-1])
+    theta[13:15] = rays[1]*.35
+    rotated = settling._chart(xy[:, ::-1]*stretch, domain)
+    turn = settling._vent_taper(tuple(x[:4] for x in rotated), theta, rays[1])
+    np.testing.assert_allclose(turn.loss(rotated)[1], loss)
+
+
+@pytest.mark.parametrize("slug, cm", [
+    ("mocho-neltume", 8.), ("mount-st-helens-1980", 1.), ("vesuvius-pollena-472", .25),
+    ("mocho-pirehueico", .25), ("aniakchak-1931-t1", .25),
+])
+def test_vent_flare_contracts_without_truncating_transport(slug, cm):
+    from src.empirical_isopach.core.audit import audited_data
+
+    case = next(item for item in datasets() if item["slug"] == slug)
+    data, meta = audited_data(case["path"])
+    lat = meta["vent_lonlat"][1]
+    old = registry()[settling.FAMILY].fit(data, lat)
+    new = registry()[settling.TAPERED].fit(data, lat)
+    np.testing.assert_array_equal(old.parameters[10:], new.parameters[10:])
+    assert old.taper is None and new.taper is not None
+    x, y = new.taper.axis
+    rays = np.array([[-x, -y], [-y, x], [y, -x], [x, y]])
+    distance = np.r_[0., np.geomspace(.1, 1200., 512)]
+    points = rays[:, None, :]*distance[:, None]
+    points *= [new.domain.axis_scale, 1/new.domain.axis_scale]
+
+    def exits(fit):
+        log_cm = fit.distribution(points.reshape(-1, 2)).means[0].reshape(4, -1)
+        assert np.all(log_cm[:, 0] > np.log(cm))
+        assert np.all(log_cm[:, -1] < np.log(cm))
+        return distance[np.argmax(log_cm < np.log(cm), axis=1)]
+
+    before, after = exits(old), exits(new)
+    assert after[0] < .8*before[0]
+    assert after[1:3].sum() < .9*before[1:3].sum()
+    assert .95 < after[3]/before[3] < 1.05
 
 
 def test_turning_preserves_annular_mass_and_antipode():
@@ -267,32 +328,38 @@ def test_contracts_unsupported_reach_without_losing_vent(slug, sector, maximum):
             assert not footprint["detached"]
 
 
-def test_repeated_transects_resolve_st_helens_but_are_required_for_a_turn():
+@pytest.mark.parametrize("method", [settling.fit, settling.fit_tapered])
+def test_repeated_transects_resolve_st_helens_but_are_required_for_a_turn(method):
     from src.empirical_isopach.core.audit import audited_data
 
     case = next(item for item in datasets() if item["slug"] == "mount-st-helens-1980")
     data, meta = audited_data(case["path"])
     lat = meta["vent_lonlat"][1]
-    fit = settling.fit(data, lat)
+    fit = method(data, lat)
     assert fit.turning and settling.check(fit)
     radius, _ = settling._chart(data.xy, fit.domain)
     distal = (radius >= 200.) & ~data.censored & ~data.reported_minimum
     cm = np.exp(data.log_value[distal])
     pred = np.exp(fit.distribution(data.xy[distal]).means[0])
-    assert np.count_nonzero((cm >= 1.) & (pred >= 1.)) >= 28
+    assert np.count_nonzero((cm >= 1.) & (pred >= 1.)) >= 29
     assert np.count_nonzero((cm < 1.) & (pred >= 1.)) <= 1
     assert np.count_nonzero((cm >= 2.) & (pred >= 2.)) >= 9
     assert not np.any((cm < 2.) & (pred >= 2.))
-    assert not settling.fit(data.subset(radius < 90.), lat).turning
+    assert not method(data.subset(radius < 90.), lat).turning
 
 
-def test_joint_review_reports_its_own_grid_and_turn():
+@pytest.mark.parametrize("family", [settling.FAMILY, settling.TAPERED])
+def test_joint_review_reports_its_own_grid_and_turn(family):
     from src.empirical_isopach.models.review import pair
 
     case = next(item for item in datasets() if item["slug"] == "mount-st-helens-1980")
-    _, _, fields, receipt = pair(case, registry()[settling.FAMILY], "eruptions",
+    _, _, fields, receipt = pair(case, registry()[family], "eruptions",
                                  baseline="wrapped-angular-covariance")
     assert "crosswind_support" not in receipt  # reserved for Angular Reach diagnostics
+    if family == settling.TAPERED:
+        taper = receipt["settling"].pop("vent_taper")
+        assert taper["strength"][0] == 0 < taper["strength"][1]
+        assert np.linalg.norm(taper["axis_east_north"]) == pytest.approx(1.)
     assert receipt["settling"] == dict(populations=4, turning=True, radii=385, bearings=1440)
     assert fields[1].log10_cm.shape == (385, 1440)
 

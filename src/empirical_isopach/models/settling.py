@@ -15,6 +15,7 @@ from ..core.earth import EarthDomain
 from ..core.likelihood import censored_terms
 
 FAMILY = "advective-settling"
+TAPERED = f"{FAMILY}+vent-taper"
 # Log vent thickness, log effective release height, log settling ratio,
 # east and north wind ratios, log scatter. Penalties are in these coordinates.
 CENTRE = np.log([100., 15., .02, 1., 1., .8])
@@ -240,9 +241,48 @@ def _population(chart, p, vent_fed):
     return mu, np.column_stack((np.ones(len(r)), dh, ds, dk[:, None]*b + db))
 
 
-def _total(chart, theta, turning):
+@dataclass(frozen=True)
+class _Taper:
+    """Fixed from the pooled fit on the training set alone."""
+    axis: np.ndarray
+    scale: np.ndarray
+    strength: np.ndarray
+
+    def loss(self, chart):
+        r, xy = chart
+        lag = r - xy @ self.axis
+        return self.strength[:, None]*np.log1p((lag / self.scale[:, None])**2)
+
+
+def _vent_taper(chart, theta, resultant):
+    """Confine only vent terms unusually broad relative to free transport."""
+    p = theta[:15].reshape(3, 5)
+    h = np.exp(p[:, 1])
+    b = p[2, 3:]
+    speed = np.linalg.norm(b)
+    concentration = np.clip(2*np.linalg.norm(resultant) - .5, 0., 1.)
+    excess = np.maximum(0., h[:2] - 2*h[2]) / (h[:2] + 2*h[2])
+    if speed == 0 or concentration == 0 or not excess.any():
+        return None
+    s = np.exp(p[2, 2])
+    z = h[2]*(b @ b)/(np.hypot(s, speed)+s)
+    axis = b/speed
+    r, xy = chart
+    # Keep a broad shoulder for observed off-axis beds. The chart's
+    # taper also gives a unique lag at the antipode.
+    width = max(h[2], 1/speed, np.percentile(r - xy @ axis, 95))
+    return _Taper(axis, np.maximum(width, h[:2]/4), 2*concentration*excess*z/(1+z))
+
+
+def _total(chart, theta, turning, taper=None):
     """Sum thicknesses, with each log derivative weighted by its local fraction."""
     fields = [_population(chart, p, i < 2) for i, p in enumerate(theta[:15].reshape(3, 5))]
+    if taper is not None:
+        # Conditional on the pilot, only the local fractions change in
+        # the Jacobian. Apply the loss before summing the populations.
+        for i, loss in enumerate(taper.loss(chart)):
+            mu, jac = fields[i]
+            fields[i] = (mu - loss, jac)
     if turning:
         # A smooth rotation on each circle preserves the integral of this
         # contribution on every annulus. The other winds stay independent.
@@ -263,9 +303,10 @@ def _total(chart, theta, turning):
 @dataclass(frozen=True)
 class Populations(Plume):
     turning: bool
+    taper: _Taper | None = None
 
     def _predict(self, chart):
-        return _total(chart, self.parameters, self.turning)
+        return _total(chart, self.parameters, self.turning, self.taper)
 
 
 def _prior(turning):
@@ -358,8 +399,8 @@ def _drift_penalty(theta, turning, resultant):
             np.vstack((peak/sd, scale*derivative.reshape(6, -1))))
 
 
-def _joint(theta, chart, data, turning, prior, *, information=False, survey=None):
-    mu, jac = _total(chart, theta, turning)
+def _joint(theta, chart, data, turning, prior, *, information=False, survey=None, taper=None):
+    mu, jac = _total(chart, theta, turning, taper)
     weights = None if survey is None else survey.weights
     loss, grad, scatter_grad, weight = _bed_terms(mu, theta[-1], data, weights)
     centre, precision = prior
@@ -416,7 +457,27 @@ def _starts(chart, data, support, centre, extent):
         yield start
 
 
-def _fit(data, latitude, *, regularize_drift):
+def _refit_vent(theta, chart, data, turning, prior, survey, taper, bounds):
+    """Readjust log amplitude and height without rotating or losing a distal lobe."""
+    active = np.flatnonzero(taper.strength)
+    indices = (5*active[:, None] + [0, 1]).ravel()
+    updated = theta.copy()
+
+    def objective(x):
+        updated[indices] = x
+        loss, gradient = _joint(updated, chart, data, turning, prior, survey=survey, taper=taper)
+        return loss, gradient[indices]
+
+    result = minimize(objective, theta[indices], jac=True, method="L-BFGS-B",
+                      bounds=[bounds[i] for i in indices],
+                      options=dict(maxiter=300, maxls=40, ftol=1.e-11))
+    if not result.success or not np.isfinite(result.fun):
+        raise ArithmeticError("Vent-fed settling refit did not converge")
+    updated[indices] = result.x
+    return updated
+
+
+def _fit(data, latitude, *, regularize_drift, taper_vent=False):
     from .wrapped_angular.reach import CrosswindSupport
 
     data = _training(data)
@@ -450,10 +511,20 @@ def _fit(data, latitude, *, regularize_drift):
     if not fits:
         raise ArithmeticError("No converged joint settling fit")
     theta = min(fits, key=lambda result: result.fun).x*units
-    at_bound = any(abs(x-limit) < 1.e-6 for x, pair in zip(theta, bounds, strict=True)
+
+    def hits_bound(values):
+        return any(abs(x-limit) < 1.e-6 for x, pair in zip(values, bounds, strict=True)
                    for limit in pair if limit is not None)
-    info = _joint(theta, chart, data, turning, prior, information=True, survey=survey)
-    return Populations(domain, theta, np.linalg.inv(info), len(fits), at_bound, turning)
+
+    at_bound = hits_bound(theta)
+    taper = None
+    if taper_vent and survey is not None:
+        taper = _vent_taper(chart, theta, survey.resultant)
+    if taper is not None:
+        theta = _refit_vent(theta, chart, data, turning, prior, survey, taper, bounds)
+        at_bound |= hits_bound(theta)
+    info = _joint(theta, chart, data, turning, prior, information=True, survey=survey, taper=taper)
+    return Populations(domain, theta, np.linalg.inv(info), len(fits), at_bound, turning, taper)
 
 
 def fit_joint(data, latitude):
@@ -462,5 +533,10 @@ def fit_joint(data, latitude):
 
 
 def fit(data, latitude):
-    """Joint settling with partially pooled winds and a supported narrow lobe."""
+    """Pooled wind control without the vent taper (PR 289)."""
     return _fit(data, latitude, regularize_drift=True)
+
+
+def fit_tapered(data, latitude):
+    """Joint settling with partially pooled winds and tapered broad vent terms."""
+    return _fit(data, latitude, regularize_drift=True, taper_vent=True)

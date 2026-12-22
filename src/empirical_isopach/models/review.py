@@ -102,6 +102,11 @@ def pair(record, model, reference, *, baseline=None):
         bearings = 2*max(bearings, 720 if fit.turning else 240)
         receipt["settling"] = dict(populations=4 if fit.turning else 3, turning=fit.turning,
                                     bearings=bearings, radii=radii)
+        if model.name == settling.TAPERED:
+            receipt["settling"]["vent_taper"] = None if fit.taper is None else dict(
+                axis_east_north=fit.taper.axis.tolist(), scale_km=fit.taper.scale.tolist(),
+                strength=fit.taper.strength.tolist(),
+            )
     fields = [reference_grid, sample_field(Median(fit), data, latitude, n_radii=radii, n_angles=bearings)]
     if model.name in (SMOOTH_NARROW, f"{reach.FAMILY}+{NARROW}", f"{reach.FAMILY}+{reach.TREND}"):
         support = fit.support if isinstance(fit, reach.ProtectedReach) else None
