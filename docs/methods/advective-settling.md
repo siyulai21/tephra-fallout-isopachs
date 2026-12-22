@@ -30,6 +30,59 @@ Add a fourth, freely transported population only with [repeated narrow crosswind
 - Also penalize log amplitudes about their mean with width 1.2, heights about zero with scale 100 km and log calm central thickness $\log[A(1+kh)/(2\pi\,10^{-5}h^2)]$ about $\log(60)$ with width 2.3. These assumptions constrain extrapolation without inserting zero-thickness records.
 - Use the best converged penalized likelihood from three L-BFGS-B starts. Initial heights span 1–12, 6–60 and 20–200 km. See [initialization and scaling](../../src/empirical_isopach/models/settling.py) for training-only wind starts. Flag any failed start or active bound and retain its fold. The local Gauss–Newton covariance conditions on scatter, mode and support selection. It misses uncertainty between solutions and can understate extrapolation risk.
 
+## Sharing thinning across populations
+
+**Use `advective-settling+vent-taper+shared-thinning` to test suspected upwind overreach.** It contracts the rear with little change in the forward quadrant. It also deepens some underpredictions, especially when sampling hides a real lobe. Retain the [vent taper](#tapering-broad-vent-fed-contributions) as the paired control and keep both publication choices unchanged.
+
+### A directional prior that beds can override
+
+Fit the vent taper on the training rows. Keep its population parameters, turn and scatter fixed. Borrow the soft gap threshold and 3 km core from [Angular Reach](angular-reach.md) and the common inverse-cubic dilution from [Wrapped](../../src/empirical_isopach/models/wrapped_angular/geometry.py). Stretching the entire chart in development lost all three distal 1 cm hits at Calbuco and two 2 cm hits at Mount St. Helens. Instead, apply one multiplier to the summed thickness. This keeps all local population fractions intact. It can only reduce the median.
+
+1. Find the widest circular arc containing at most 5% of distinct off-vent sites in its open interior. Count separate radii on one ray, collapse exact duplicates and require four distinct bearings. Let $w$ be the span, $g$ the outward unit vector at its midpoint (average tied vectors). For $t=\mathrm{clip}(w/120^\circ-1,0,1)$ use $G=t^2(3-2t)$. Thus thinning starts above 120° and reaches full strength at 240°. This generalizes the empty or single-ray gap rule. An all-round survey ending at a shoreline can give $G=0$.
+2. Average the three fixed dimensionless drifts $b_i/(k_i+1/h_i)$ to obtain $v$. Add the mean distinct-site unit bearing $m$. If $G=0$, the drift is negligible, or $(v+m)^Tg$ is nonnegative within tolerance, return the pilot unchanged. Otherwise set $u$ to the direction of $(v+m)/|v+m|-g$. This axis balances the pooled fit and survey against the gap. It estimates a direction from the deposit alone.
+3. With $q=\sqrt{r^2+c^2}$, $c=3$ km, chart radius limit $R_E$ and antipode-tapered displacement $x$, use
+
+$$
+D=3\log\left[1+G(1-c/q)(1-r^2/R_E^2)
+\left(\frac{1-x^T u/q}{2}\right)^3\right],\qquad
+T_{\rm shared}=T_{\rm taper}\exp(-aD).
+$$
+
+The cubic angular weight keeps crosswind loss small. The correction vanishes at the vent and rim and saturates at regional distances. It does not impose a new asymptotic exponential tail. Estimate only $0\le a\le1.5$ with the same weighted bed likelihood and a Gaussian penalty centred on $|v|$ with width $|v|/2$. A zero solution retains the pilot. Flag the upper bound. For positive $a$ append $D^2/(4/|v|^2+\sum_i W_iD_i^2)$ to the log variance using the local mixture curvature $W_i$ with survey weights. This approximation omits pilot–slope covariance and selection uncertainty. The 5% allowance, cubic shape, prior and bounds are development choices. No case or contour has a special setting.
+
+### How much of the rear retreats?
+
+Against [the tapered control](https://github.com/siyulai21/tephra-fallout-isopachs/tree/b49aad0697467f1ca8ac170164122ad07451a01b), the term activates on 27 of 38 complete surveys. Intersect every resolved historical footprint with the ±45° wedges around $-u$ and $u$, including detached patches. Average fractional area reductions over levels within each active eruption and then over eruptions. Across 161 pairs, rear area falls **22.1%**, forward area **0.07%**. These axes come from the estimator. As a separate check across all 38, the mean area fraction in empty survey sectors falls from 8.09% to 7.23%, and that beyond measured reach in occupied sectors from 10.62% to 10.47%.
+
+| Complete surveys | Fixed compass sector and level | Maximum reach in km, taper → shared | Countercheck |
+|---|---|---:|---|
+| Mount St. Helens 1980 | SW, 1 cm | 17.5 → 13.9 | E 518.2 → 518.1. Beyond 200 km both retain 29/30 at 1 cm and 9/13 at 2 cm. |
+| Cerro Hudson | NW, 4 cm | 21.4 → 17.1 | SE remains 157.2. Long tongue and southwest shoulder persist. |
+| Vesuvius 1631 | S, 4 cm | 23.2 → 18.4 | W 14.0 → 7.8. The west edge flattens. Southern extrapolation persists. |
+| Aso-4 | S, 1 cm | 548.9 → 528.8 | A 249° sparse arc contains thick beds. The fitted strength is only 0.099, yet row 108 still worsens from 14.48 to 11.83 cm against 32 cm. |
+| Tajogaite | All levels | Identical | Widest empty arc 13°, sparse arc 50°. Radial truncation alone produces no correction here. |
+
+Review all three map scales with equal standing to prediction. On the fine mesh, vent enclosure holds at 222/223 historical levels, 256/258 extended levels and 114/114 sub-centimetre probes (0.1, 0.25, 0.5 cm). Sets overlap. Mazama still lacks 1024 cm and the supported Enco 128 cm loop misses the vent. Neither fit produces unsupported detached loops. Levels with ≥45° inward turns at 2% perimeter stay at 0, 1 and 8 respectively. Laacher See adds a >20° axis change among elongated pairs. Of the [11 vent-width checks](#did-the-rear-of-the-contour-narrow), only St. Helens 1 cm still widens toward the vent (50.3 → 47.9 km at the vent, 32.0 km a quarter of the way forward). Calbuco retains the distal 1 cm patch and its three qualifying hits beyond 200 km.
+
+### When a real flank is hidden
+
+Freeze the variant after full-survey trials, then refit each training split independently. All 320 paired folds passed numerical checks with 10,461 predictions per model. These reused splits are development evidence. Lower measured negative log predictive density is better. Average folds within eruptions, then eruptions equally.
+
+| Withholding | Loss, taper → shared | 50% coverage | 95% coverage |
+|---|---:|---:|---:|
+| Geographic blocks | 1.7191 → 1.7375 | 35.2 → 36.0% | 82.6 → 82.5% |
+| Quadrants | 2.1767 → 2.2138 | 30.7 → 30.0% | 76.4 → 76.2% |
+| Outer quarter | 1.9243 → 1.9273 | 30.3 → 30.3% | 80.9 → 80.5% |
+
+- Historical measured misses rise from 1,088 to 1,095 of 8,633 row–level comparisons, including three additional misses at Shikotsu. Limit and interval conflicts fall from 161 to 160. Among 52 geographically withheld sparse thin locations in 13 eruptions, the eruption-balanced rate of overpredicting by more than twofold falls from 36.1% to 13.4%. The corresponding underprediction rate rises from 34.2% to 44.4%, and mean absolute log error rises from 1.532 to 1.598.
+- With the outer quarter hidden, 1 cm hits fall from 455 to 454 of 663 qualifying beds, with 30 thinner inclusions in both fits. Hunga accounts for the loss and has the largest quadrant penalty (+0.634). A marine gap can conceal fallout. St. Helens retains only 3/7 when withheld. At 2 cm both methods cover 340/534 across the catalogue.
+- Median-field Earth volumes fall by 0–8.2% (median 1.1%). Grid refinement changes estimates by at most 0.17%. St. Helens falls from 0.933 to 0.929 km³, versus 0.920 by segmented exponential and Weibull and 8.814 by power law on the revised review grid. Hunga still lacks a usable rank band. Keep the tail and coverage warnings. A future test should separate search effort from preservation with independent land and marine transects.
+
+```sh
+tephra-isopachs review vesuvius-1631 --model advective-settling+vent-taper+shared-thinning --reference eruptions --output results/shared
+tephra-isopachs benchmark --model advective-settling+vent-taper --model advective-settling+vent-taper+shared-thinning --reference eruptions --output shared-pair.csv
+```
+
 ## Tapering broad vent-fed contributions
 
 **Use `advective-settling+vent-taper` as an optional shape comparison.** A thin line can widen into a circle at the vent without any sharp bend. In the five examples below, the second vent-fed term supplies almost all the thickness at the rear of the affected lines, while narrower transport sets the distal shape. The taper improves that transition. It also weakens some measured flanks and withheld predictions. Retain [the pooled fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/0251f5174d6adc65eab7fad6985ca17cc435e73f) as `advective-settling`. Neither version changes publication products.
