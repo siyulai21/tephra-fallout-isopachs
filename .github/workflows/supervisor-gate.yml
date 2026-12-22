@@ -49,6 +49,11 @@ jobs:
                       study_net_lines += (ins - dele)
 
           is_net_cleanup = total_net_lines < 0
+          for path in diff_names:
+              if path.startswith("docs/methods/") and path.endswith(".md") and os.path.isfile(path):
+                  sz = os.path.getsize(path)
+                  if sz > 20_000:
+                      errors.append(f"METHOD_DOC_BLOAT: {path} is {sz} bytes (limit: 20000 bytes).")
 
           # 1. Ban any added/modified file > 2 MB
           for path in diff_names:
@@ -101,7 +106,7 @@ jobs:
               ).splitlines()
               total = 0
               for f in files:
-                  if f == "AGENTS.md" or (f.startswith("docs/research/") and f.endswith(".md") and f.count("/") == 2):
+                  if f == "AGENTS.md" or (f.startswith("docs/research/") and f.endswith(".md")):
                       sz = subprocess.check_output(["git", "cat-file", "-s", f"{ref}:{f}"], text=True).strip()
                       total += int(sz)
               return total
