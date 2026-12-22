@@ -17,6 +17,7 @@ from src.empirical_isopach.models.wrapped_angular.geometry import (
 from src.empirical_isopach.models.wrapped_angular.report import verified_release
 from src.empirical_isopach.thickness_area.estimates import verified_estimates
 from src.empirical_isopach.visualization.deposit_field import read_grid
+from . import wrapped_records
 from .catalogue import result_home
 from .field_validation import input_kinds, holdout_summary
 from .local_maps import paired_plate
@@ -236,7 +237,7 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     tables = {k: [] for k in ("cases", "validation", "contours", "volumes", "gaps")}
-    for record in sorted(datasets(), key=lambda r: r["slug"]):
+    for record in sorted(wrapped_records(datasets()), key=lambda r: r["slug"]):
         compare(record, args.reference, args.output, tables)
     tables["summary"] = list(paired_summary(pd.DataFrame(tables["validation"])))
     for key, rows in tables.items():

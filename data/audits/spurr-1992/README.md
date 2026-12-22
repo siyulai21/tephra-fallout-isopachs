@@ -2,9 +2,100 @@
 
 [Site decisions](REVIEW.md) · [Photographs and archive positions](archives/README.md) · [Reconstruction of Figure 9](june/figure9/README.md) · [Forecast plan](FORECAST-PLAN.md)
 
+## All-phase reconstruction
+
+The [1992 catalogue entry](../../../eruptions/spurr-1992/README.md) combines the three explosions at Crater Peak. It estimates the sum of their primary airfall at a location. **No site has a verified three-date total.** The [phase table](../../inputs/spurr-1992-phases.csv) retains the date-specific evidence. The [reported table](../../inputs/spurr-1992-sequence-reported.csv) gives 61 lower bounds at 61 locations. The [fitting table](../../inputs/spurr-1992-sequence-fitting.csv) uses each threshold once as a point. The resulting surface can fall below a site minimum. Its integral is neither a guaranteed lower bound nor a complete inventory of the erupted material.
+
+| Airfall, Alaska local dates | What a section can record | Positive records | Ceilings for this date only |
+|---|---|---:|---:|
+| 27 June | Northward fall, including the two named places | 10 | 2 |
+| 18 August | East to southeast, A′ where present, A and B | 23 | 1 |
+| 16–17 September | Northeast to east, A′ where present, A and B | 27 | 5 |
+| Undivided 1992 pit | Preserved lapilli at CP5, uncertain episode membership | 1 | 0 |
+
+### How the totals were assembled
+
+- One phase code denotes the **whole dated fallout**. Neal et al. ([Bulletin 2139](https://doi.org/10.3133/b2139), pp. 68–75, Figs. 2–5) describe the early discontinuous sand A′ and the overlying units. The survey depths span the deposit seen for that date. Adding the sublayers, the photographed sections or a late fine cap to those depths would risk duplication. There is no independent bed measurement for a separate late phreatic fall here. Exclude ballistic concentrations, pyroclastic currents, snowflows, reworked material and flow thicknesses.
+- A complete reading for one date supplies a **minimum for the year**. An interval contributes its smaller endpoint, with both endpoints retained in the phase table. At A13 three depth ranges give a local envelope of 2–8 mm, including a gap between 5 and 6 mm. They measure one fall. The 4–8 mm alternative uses only the two rock samples. At Hope only the car hood has a depth. No readings have been reconstructed from loading or contours.
+- Sum disjoint beds only at a demonstrably shared physical section. There is no such multi-date pair here. In particular A11 (38 mm) lies [54 m from S3](neighbours.csv) (50–110 mm), within plausible mapping error. Separate visits, field numbers and surfaces cannot establish one exposure. Plate [02](../../../eruptions/spurr-1992/observations/detail-02.png) resolves the printed locations. A25 is a trace near S13. No ash at one site on one date does not provide a zero for another date.
+- [Wallace (2003)](https://avo.alaska.edu/explore/reference/3405), Table 1, §2.2.4, Fig. 9 and Appendix A V, locates 5 cm of in-place 1992 fall at Pit 2 unit a. AT-210 and AT-251 sample it once. Exclude the 1953 layer below the organic break. Use the [MP 164 position](archives/mp164-wallace.csv) at 01KW-CP5, 2.4 m from the inferred NAD83 GPS fix. The stated range, elevation, vegetation and preservation remain uncertain. The [annual bed](archives/README.md#an-annual-bed-at-pit-cp5) qualifies for the sequence only. Its assignment remains unknown and its thickness is a minimum. It is proximal, so the distal category does not apply.
+- The [archive](archive-sites.json) contains 51 excluded or unquantified stations plus eight dates with ceilings only. Six inequalities are explicit. The two late June spans are conditional ceilings after snow percolation. None caps cumulative fallout. Preserve the [paired-mass exclusions at A22, S6 and S49](REVIEW.md#rules-applied-before-modeling), the disturbed A8 and the suspect porch A27. Neither absence nor an unmeasured trace has a calibrated detection limit.
+
+### Source cross-check on 22 December 2026
+
+A separate extraction of [USGS OFR 01-370](https://doi.org/10.3133/ofr01370), Tables 1–6 pp. 24–31, agreed on all 156 thickness cells, including blanks and continuation rows, and all 117 tabulated coordinate pairs. Retain the [mapped Crater Peak vent](vent.json), NOAA Alaska datum shift and June 2/3 coordinate reassignment supported by the registered station symbols, measured-area ranges and published distance plot. The [AVO crater sample](https://avo.alaska.edu/geochem/station/204) is an independent location check. The summit is a different feature. All source positions are less precise than the transformed decimals.
+
+The [survey search](SEARCH.md) and [archive review](archives/README.md) carry the initial locality lists. Follow-up searches covered AVO, DGGS, USGS, GVP and receiving areas using “Crater Peak 1992 ashfall thickness”, “Spurr 1992 Willow Palmer”, “01KW-CP5 AT-210”, “Spurr 1992 Cook Inlet Prince William Sound tephra”, “Wrangell Spurr ice core 1992” and “Spurr 1992 cendres Yukon Carmacks”. Anchorage and Matanuska–Susitna accounts overlap the surveys or lack a distinct surface. The August 16 cm and September 17 cm photographs still lack a unique station tie. A sample register or field notebook linking those sections would justify reopening them. No additional independently located primary bed emerged from lake, Gulf of Alaska or Canadian records. The [Wrangell ice core](https://doi.org/10.1029/2006JD008121) gives mass and a water-equivalent snow interval. The Carmacks report establishes occurrence. Neither supplies a local ash thickness.
+
+The [replay](../../../benchmarks/spurr_1992.py) rebuilds the three frozen surveys, joins the pit and projects the dated constraints. The [receipt](provenance.json) binds the episode files and archive, companion table, source ledgers and sequence hashes. Use `python -m benchmarks.verify_sources --case spurr-1992` to check the edition, including the [observation atlas](../../../eruptions/spurr-1992/observations/README.md).
+
+## Volume and held-out minima
+
+The [standard reconstruction](../../../eruptions/spurr-1992/results/angular-reach+transport-trend/README.md) uses 61 points at their minima. All eight [test splits](../../../eruptions/spurr-1992/results/angular-reach+transport-trend/partitions.json) match the smooth-narrow comparison. Both fits passed numerical checks. Withheld observations test the probability of reaching or exceeding a threshold. A prediction can meet this test while being much too thick. **Measured-bed error and coverage cannot be evaluated.**
+
+| Model | Earth integral of median, km³ | Integrals of pointwise quartiles, km³ | Geographic loss | Quadrant loss | Distal loss |
+|---|---:|---:|---:|---:|---:|
+| Transport trend | 0.7360 | 0.3626, 1.7062 | 1.661 | 1.022 | 2.204 |
+| Smooth narrow | 0.8916 | 0.4516, 2.0188 | 1.643 | 1.021 | 2.176 |
+
+Loss averages the negative log probability over each populated fold and weights folds equally. Four geographic folds and three populated quadrants each cover all 61 records. The remaining quadrant is empty. The distal test holds out 16. The weakest geographic block has loss 3.172 with transport trend. The comparison uses the same data and provides no independent validation. There are no joint volume intervals. Reproduce the comparison with `tephra-isopachs fit spurr-1992 --model angular-reach+smooth-narrow --output results/spurr-comparison` in a fresh location.
+
+**Geological review.** Both maps resolve one loop at each of six displayed levels and three thinner diagnostic levels, with no ≥20° inward or ≥90° outward bends at 2% chord spacing. Yet the easterly August and September deposits blend into the northern lobe. On the primary map J1 lies inside 32 cm but its predicted 37.0 cm falls below 60 cm. August stations 9 and 10 give at least 16 cm where the model gives 7.4 and 5.7 cm. The 4 and 8 cm loops stretch toward 337.5° and miss four of 16 and five of nine qualifying minima. Both models place the 1 cm tip 47.4 km away at 339°, in an unsampled direction. Just 24/61 stations lie inside this loop. Local terrain comparisons should use the [observation plates](../../../eruptions/spurr-1992/observations/README.md). Standard model maps use the coarse 120″ global DEM here.
+
+Integrating the signed median grid with `benchmarks.wrapped_angular.survey_extent.case_result` gives 76.0% outside the station convex hull, 40.4% beyond the farthest site and 91.5% below 1 cm. Those shares overlap. For smooth narrow they are 79.6%, 49.2% and 93.0%. The [published sum](REVIEW.md#what-the-published-volumes-measure) of 0.152 km³ shares observations and relies partly on loading conversions. The primary estimate is 4.84 times that sum. Sparse angular coverage, widely separated dates and unconstrained tails preclude interpreting it as a measured annual volume.
+
+Only the site-bracket screen supports [thickness–area extrapolations](../../../eruptions/spurr-1992/results/angular-reach+transport-trend/volume-methods/volume-methods.csv). The exponential gives 0.711 km³. The power law and Weibull both give 8.719 km³ on the finite Earth. The power-law integral diverges on an infinite plane and the Weibull scale is unidentified. Their equality reflects a limiting shape, with 8.417 km³ from extrapolation. Do not average these values.
+
+## Which observations change the reconstruction?
+
+These exploratory refits keep the transport trend and vary one evidence decision at a time. Use the [episode alternatives](#offline-replay) or drop the named IDs from the sequence. Convert each replacement survey to annual minima as above. Keep the undivided pit even when omitting a whole dated survey. The vent check uses 61.26556° N, 152.24115° W. Treating snow spans or suspect paired readings as literal depths tests the exclusions. Those depths stay out of the published fit.
+
+For comparison, each row uses the same accelerated fitting procedure and a coarser integration grid of 193 radial nodes and 60 bearings. Apply `within_cells` to the median returned by `sample_field` and evaluate thickness directly at the vent. All fits passed the numerical check. On this grid the baseline differs from the published integral by 0.17%.
+
+| Change | Sites | Median km³ | Area ≥1 cm, km² | ≥4 cm | ≥16 cm | Vent cm |
+|---|---:|---:|---:|---:|---:|---:|
+| All accepted minima | 61 | 0.735 | 2232 | 332 | 37.7 | 38.9 |
+| Omit pit CP5 | 60 | 0.738 | 2308 | 352 | 40.2 | 39.3 |
+| Omit J1 | 60 | 0.753 | 2321 | 337 | 16.9 | 19.5 |
+| Join J2 and J3 by printed numbers | 61 | 0.742 | 2081 | 288 | 33.1 | 37.7 |
+| Omit J2 and J3 | 59 | 0.750 | 1730 | 241 | 30.8 | 38.3 |
+| Omit Finger Lake | 60 | 0.751 | 2346 | 330 | 37.4 | 38.8 |
+| Omit Manley Hot Springs | 60 | 0.479 | 2163 | 343 | 37.3 | 38.8 |
+| Omit both June place reports | 59 | 0.485 | 2220 | 344 | 37.4 | 38.7 |
+| A13 rock readings only | 61 | 0.725 | 2217 | 331 | 36.6 | 39.2 |
+| Omit A13 | 60 | 0.706 | 2333 | 357 | 37.0 | 41.5 |
+| Omit A17 | 60 | 0.722 | 2412 | 355 | 37.0 | 39.0 |
+| Omit S1 | 60 | 0.727 | 2218 | 354 | 46.6 | 45.9 |
+| Omit S51 | 60 | 0.786 | 2347 | 318 | 31.0 | 35.2 |
+| Omit A3 and A4 | 59 | 0.735 | 2346 | 364 | 42.6 | 39.8 |
+| Omit A11 | 60 | 0.736 | 2261 | 339 | 38.6 | 39.0 |
+| Omit S3 | 60 | 0.735 | 2262 | 336 | 38.0 | 39.1 |
+| S3 at map symbol | 61 | 0.735 | 2223 | 322 | 35.1 | 38.3 |
+| S51 at map symbol | 61 | 0.744 | 2289 | 339 | 38.6 | 38.9 |
+| A47 at map symbol | 61 | 0.735 | 2232 | 332 | 37.7 | 38.9 |
+| Omit 12 eastern sites¹ | 49 | 0.586 | 2436 | 282 | 31.9 | 35.4 |
+| Vent at AVO station 204 | 61 | 0.735 | 2224 | 326 | 36.3 | 38.2 |
+| Include J9 and J10 snow spans | 63 | 0.802 | 2314 | 317 | 36.3 | 38.4 |
+| Include A8 snow span | 62 | 0.722 | 2224 | 300 | 30.5 | 38.5 |
+| Include A22 wellhead | 62 | 0.738 | 2206 | 333 | 37.7 | 38.7 |
+| Include S6 snow depth | 62 | 0.654 | 2567 | 397 | 50.4 | 56.3 |
+| Include S49 metal depth | 62 | 0.682 | 2176 | 318 | 36.3 | 38.0 |
+| Omit June survey | 51 | 0.233 | 478 | 118 | 11.3 | 30.8 |
+| Omit August survey | 38 | 0.830 | 2954 | 408 | 46.6 | 42.4 |
+| Omit September survey | 34 | 0.628 | 3658 | 327 | 25.3 | 33.7 |
+
+¹ S32, S33, S35–38, S40–44 and S46. Without them the predicted median 250 km east and 80 km north falls from 0.170 to 0.080 cm. The 1 cm area actually increases. Deleting J1 halves vent thickness with little change to total volume. Keeping either member of the close A11 and S3 pair by itself changes volume by less than 0.2%.
+
+The June place report at Manley Hot Springs has exceptional leverage. Omitting the shared 1–2 mm account cuts the integral by 35% but reduces the 1 cm area by only 3%. An episode-only ceiling there would also leave no annual threshold. Maintain the reported range in the phase table and prioritize independent depth measurements along this northern transect.
+
+For the full-resolution omission check, remove `CP92-J-MHS` from the reported sequence, move the remaining June rows to the end as in the replacement survey and run the standard fit on that CSV. The 60-site median integrates to **0.4798 km³**. The 1 cm line encloses 24 sites. Geographic, quadrant and distal exceedance losses are 1.859, 0.963 and 2.196. Rebuilding the splits changes their membership, including just 15 distal sites, so score differences cannot isolate the effect of including Manley. The survey omissions above also change the spatial support. Their volumes cannot be subtracted to recover the yield of an individual explosion. No sensitivity fit replaced the primary result.
+
+## Separate episode surveys
+
+
 Three eruptions left different deposits on different dates. The northward June survey, eastward August survey and northeastward September survey have separate inputs, site decisions and coverage checks. Each targets the total primary airborne fallout of that episode. Locations derive from the mapped vent in the Crater Peak crater, about 3.66 km from Mount Spurr's summit.
 
-**The principal evidence comprises 68 site constraints.** The [156 sample lines](../../sources/spurr-1992/samples.csv) in McGimsey, Neal and Riley (2001), [USGS OFR 01-370](https://doi.org/10.3133/ofr01370), represent 117 numbered stations. Sixty-six stations supply usable depths or limits. Two additional contemporary accounts extend the June survey. The [field review](REVIEW.md) sets out the reasons for each class of decision. In particular, it distinguishes repeated samples from stations, ash beds from snow horizons, and measured depths from published loadings.
+**The three episode surveys contain 68 site constraints before aggregation.** The [156 sample lines](../../sources/spurr-1992/samples.csv) in McGimsey, Neal and Riley (2001), [USGS OFR 01-370](https://doi.org/10.3133/ofr01370), represent 117 numbered stations. Sixty-six stations supply usable depths or limits. Two additional contemporary accounts extend the June survey. The [field review](REVIEW.md) sets out the reasons for each class of decision. In particular, it distinguishes repeated samples from stations, ash beds from snow horizons, and measured depths from published loadings.
 
 | Event, local date | Stations in OFR | Additional accepted places | Accepted | Points | Intervals | Upper limits | Radius span, km |
 |---|---:|---:|---:|---:|---:|---:|---:|

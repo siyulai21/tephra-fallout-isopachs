@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from benchmarks.wrapped_angular import wrapped_records
 from benchmarks.wrapped_angular.catalogue import result_home
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
@@ -120,7 +121,7 @@ def test_registered_nested_packets_keep_all_partition_memberships(monkeypatch):
     # Check the complete previous corpus, including linked Millennium localities.
     opt_in(monkeypatch)
     n = 0
-    for record in datasets():
+    for record in wrapped_records(datasets()):
         path = record["path"]
         data, meta = audited_data(path)
         if record.get("validation_design") == v.OUTER_ONLY:

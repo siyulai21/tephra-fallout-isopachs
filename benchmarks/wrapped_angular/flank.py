@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from benchmarks.wrapped_angular import wrapped_records
 from src.Laea import make_laea_transform
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import data_directory, datasets
@@ -36,7 +37,7 @@ STUDY_INPUT = data_directory() / "eruptions/Campanian_Ignimbrite_second_review_f
 
 def study_records():
     """Use the 194-reading Campanian audit throughout the original transfer study."""
-    return [{**r, "path": STUDY_INPUT} if r["slug"] == CASE else r for r in datasets()]
+    return [{**r, "path": STUDY_INPUT} if r["slug"] == CASE else r for r in wrapped_records(datasets())]
 
 
 def reference_folder(slug):

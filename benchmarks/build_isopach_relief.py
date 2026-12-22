@@ -12,7 +12,7 @@ from benchmarks.build_observation_relief import digest, raster
 from src.empirical_isopach.visualization.relief import ASSETS
 
 
-def rebuild(source_dir, manifest, output=None):
+def rebuild(source_dir, manifest, output=None, *, assets=ASSETS):
     receipt = json.loads(manifest.read_text())
     for source in receipt["sources"]:
         path = source_dir / source["file"]
@@ -34,10 +34,10 @@ def rebuild(source_dir, manifest, output=None):
             elevation = raster(crop)
             if elevation.shape != (height, width):
                 raise ValueError(f"Elevation crop shape differs: {tile['file']}")
-            path = ASSETS / tile["file"]
+            path = assets / tile["file"]
             np.savez_compressed(path, **{tile["key"]: elevation})
             tile["sha256"] = digest(path)
-    (output or ASSETS / "isopach-sources.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    (output or assets / "isopach-sources.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
 
 if __name__ == "__main__":
@@ -45,5 +45,6 @@ if __name__ == "__main__":
     parser.add_argument("source_dir", type=Path)
     parser.add_argument("--manifest", type=Path, default=ASSETS / "isopach-sources.json")
     parser.add_argument("--output", type=Path, help="Write a regional source inventory to this path")
+    parser.add_argument("--assets", type=Path, default=ASSETS, help="Directory for the rebuilt terrain crops")
     args = parser.parse_args()
-    rebuild(args.source_dir, args.manifest, args.output)
+    rebuild(args.source_dir, args.manifest, args.output, assets=args.assets)

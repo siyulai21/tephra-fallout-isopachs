@@ -1,0 +1,273 @@
+{
+  "input": "data/inputs/spurr-1992-sequence-fitting.csv",
+  "input_sha256": "ba0b4ccdb2d58413135f60af03f35694575cb160ecde80d837ec640865c5d443",
+  "presentation": {
+    "title": "Mount Spurr, Crater Peak (Alaska)",
+    "age": "1992 CE",
+    "target": "June, August and September primary fallout, partial-section minima",
+    "age_source": "https://doi.org/10.3133/ofr01370"
+  },
+  "projection": "+proj=laea +lat_0=61.266291333 +lon_0=-152.243293308 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -152.243293308,
+    61.266291333
+  ],
+  "reported_counts": {
+    "Lower limit": 61
+  },
+  "n_rows": 61,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -44.814842615432354,
+    -76.32162412399057,
+    368.249911741685,
+    457.8977068380973
+  ],
+  "colour_limits_cm": [
+    0.05,
+    60.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "da45c564db6113d607e1e561e8b9127b728985c4b02babecac8690e9f1241f5e",
+    "usgs_3dep_sha256": "8766227bfe507fdcde82e8c7392d5ba55ecd3bf472137945227a3ec28f7a2649"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -1.879,
+        -4.879,
+        8.529,
+        3.879
+      ],
+      "input_rows": [
+        2,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        35,
+        62
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        8.781,
+        2.621,
+        9.219,
+        3.079
+      ],
+      "input_rows": [
+        20,
+        36
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        8.766567510492912,
+        3.421,
+        9.879,
+        5.379
+      ],
+      "input_rows": [
+        37
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        10.221,
+        -3.579,
+        16.879,
+        5.579000000000001
+      ],
+      "input_rows": [
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        19.0,
+        -9.0,
+        41.0,
+        4.5
+      ],
+      "input_rows": [
+        25,
+        26
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -10.0,
+        6.5,
+        46.0,
+        85.0
+      ],
+      "input_rows": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        38,
+        39,
+        40,
+        41,
+        61
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        57.0,
+        -48.0,
+        181.0,
+        86.0
+      ],
+      "input_rows": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        188.0,
+        53.0,
+        342.0,
+        127.0
+      ],
+      "input_rows": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        67.0,
+        409.0,
+        85.0,
+        426.0
+      ],
+      "input_rows": [
+        11
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Mount Spurr and the Alaska Range",
+    "file": "regional-index.png",
+    "bounds_km": [
+      -14.0,
+      -14.0,
+      51.0,
+      90.0
+    ],
+    "detail_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": 33,
+    "near_vent": {
+      "label": "B",
+      "title": "Crater Peak and the glacier stations",
+      "file": "near-vent.png",
+      "bounds_km": [
+        -2.65,
+        -6.0,
+        17.8,
+        6.1
+      ],
+      "detail_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observations": 18
+    }
+  },
+  "reported_input": "data/inputs/spurr-1992-sequence-reported.csv",
+  "reported_input_sha256": "e1d43ea7b31f600dae8a9aecb7c75b3f0ccee71184eb96dc4b83316e8a9f6815",
+  "audit": "data/audits/spurr-1992/provenance.json",
+  "audit_sha256": "d55273818a25fb4959c16fc967f8face8821a6154e229e7d091a142dc6491f75",
+  "files_sha256": {
+    "overview.png": "ac605b9437add536236956b96fe7693efd0d2c2392fd57aee1ccfd11571c7504",
+    "detail-01.png": "5ec3bcd5729720b84ba4a9f0b96ae069bec09b603ba1faf379d203041475cf98",
+    "detail-02.png": "1fe6ef258a9db8eca64d8a6f5940e172106ee95255201337d6d4e241b4495b27",
+    "detail-03.png": "385851690ac5a44e2aa1985b9a0110ee91b640ad203a523c59d0481ee356c6d8",
+    "detail-04.png": "3bfe865b0f0cdd40e90365c0477abae0cbd0b96a2e57a04af8c174789752932e",
+    "detail-05.png": "64173a6cf5a1d2a50e9971cbf709d01ff81b7e1a84dbf24150d4488a0fc8eb37",
+    "detail-06.png": "b5809516ff190837c0331174fbc3f02edc61cdd1a3733b9be0b0e949e4866360",
+    "detail-07.png": "ef9ebdfc27d65b57e5e796d8a5d5ce7cfe0eb7af272c2c54f1d41b404270ab2e",
+    "detail-08.png": "6170b1f500be571884f0ee0902e24c5f0583c012f5279bd7f5ea02cae1965c12",
+    "detail-09.png": "caac5a6e5ff3d568a33ea0f0338402f597ec2b15b7c65477e1fc7bec4859222f",
+    "regional-index.png": "25a8ae09eee9ed3708e6e3043959841de0de0582d60172ce13ef63a7d435af09",
+    "near-vent.png": "25ce28f8e25c342184de5632d88db5e534a4f0c6fd559d90bb603278279ae5f0",
+    "sites.csv": "f4870a0010413f11c0863064a17762cf7d0546419a30e6ad0c855ef1563c5f01",
+    "README.md": "77752fbbd54b0e47d5755b2867f5fd9cbe9acd8f2c44e6b2cc5d57021dcd641c"
+  }
+}

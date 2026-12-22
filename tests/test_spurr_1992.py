@@ -338,3 +338,42 @@ def test_width_diagnostic_against_likelihood_differences():
     assert independent.interval({"Kind": "upper_limit"}) is None
     with pytest.raises(ValueError):
         independent.interval({"Kind": "interval", "Lower_cm": ".5", "Upper_cm": ".4"})
+
+
+def test_all_episodes_project_once_per_physical_section():
+    from src.empirical_isopach.core.catalog import dataset_record
+
+    path = survey.INPUT / "spurr-1992-sequence-fitting.csv"
+    rec = dataset_record(path)
+    root = survey.INPUT.parent
+    phases = keyed(read_csv(root / rec["phases_file"]), "EvidenceID")
+    reported = keyed(read_csv(root / rec["reported_file"]), "EvidenceID")
+    fitting = keyed(read_csv(path), "EvidenceID")
+    held = keyed(load_inventory(path)[0]["sites"])
+    assert list(fitting) == list(reported)
+    assert len({p["SectionID"] for p in phases.values()}) == len(phases) == 69
+    assert len(held) == 59 and held.keys().isdisjoint(reported)
+    assert len(held.keys() | reported.keys()) == 117 + 2 + 1
+    assert len({(r["Lon"], r["Lat"]) for r in reported.values()}) == 61
+    assert Counter(phases[i]["Phases"] for i in reported) == {
+        "Jun": 10, "Aug": 23, "Sep": 27, "undifferentiated": 1,
+    }
+    assert phases["CP92-A-11"]["SectionID"] != phases["CP92-S-03"]["SectionID"]
+    assert phases["CP92-CP5"]["PhaseAttribution"] == "unknown"
+    assert reported["CP92-CP5"]["Limit_cm"] == "5"
+    assert reported["CP92-A-13"]["Limit_cm"] == "0.2"
+    assert len(phases.keys() & held.keys()) == 8
+    for fig, month in ((8, "Jun"), (11, "Aug"), (16, "Sep")):
+        for source in read_csv(survey.filenames(fig)[0]):
+            key = source["EvidenceID"]
+            phase = phases[key]
+            assert phase["Phases"] == month and phase["SequenceScope"] == "single_phase"
+            assert all(phase[k] == v for k, v in source.items())
+            if source["Kind"] == "upper_limit":
+                assert key in held and key not in fitting
+                continue
+            minimum = source["Thickness"] or source["Lower_cm"]
+            assert reported[key]["Kind"] == "lower_limit"
+            assert reported[key]["Limit_cm"] == fitting[key]["Thickness"] == minimum
+            assert fitting[key]["Reported_lower_limit_cm"] == minimum
+            assert (fitting[key]["Lon"], fitting[key]["Lat"]) == (phase["Lon"], phase["Lat"])

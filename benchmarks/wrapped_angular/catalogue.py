@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 import pandas as pd
 
+from benchmarks.wrapped_angular import wrapped_records
 from benchmarks.wrapped_angular.field_validation import REPORT as FIELD_VALIDATION, case_rows, render as field_validation
 
 from scripts.release_artifacts import ARCHIVE_RELEASE as ATLAS_RELEASE
@@ -196,6 +197,9 @@ def input_page(records):
             files = f"[Reported CSV]({Path(reported).as_posix()}) · [Fitting CSV]({Path(fitting).as_posix()})"
         else:
             files = f"[Reported and fitting CSV]({Path(fitting).as_posix()})"
+        if phases := record.get("phases_file"):
+            phases_path = os.path.relpath(ROOT / "data" / phases, INPUTS.parent)
+            files += f" · [Phase CSV]({Path(phases_path).as_posix()})"
         case = f"../../eruptions/{slug}/README.md"
         if audit := record.get("audit"):
             folder = (ROOT / "data" / audit).parent
@@ -281,7 +285,8 @@ def render_atlas(records, destination, *, replacement=None, primary=False):
 def write_tables(*, atlas=True):
     from .survey_extent import table, write_report
 
-    records = sorted(datasets(), key=lambda r: r["slug"])
+    registered = sorted(datasets(), key=lambda r: r["slug"])
+    records = wrapped_records(registered)
     # Reject mismatched release descriptions before replacing any case table.
     summaries = [case_directions(record) for record in records]
     all_rows = [catalogue_row(r, s) for r, s in zip(records, summaries, strict=True)]
@@ -297,7 +302,7 @@ def write_tables(*, atlas=True):
         pd.DataFrame([row]).to_csv(result_home(record).parent / "wrapped-volumes.csv", index=False)
     pd.DataFrame(all_rows).to_csv(SUMMARY, index=False)
     CASE_INDEX.write_text(index_prefix + catalogue_page(records, all_rows), encoding="utf-8")
-    INPUTS.write_text(input_page(records), encoding="utf-8")
+    INPUTS.write_text(input_page(registered), encoding="utf-8")
     COMPARISONS.write_text(comparisons, encoding="utf-8")
     (ROOT / FIELD_VALIDATION).write_text(field_validation(ROOT), encoding="utf-8", newline="\n")
     write_report(table())

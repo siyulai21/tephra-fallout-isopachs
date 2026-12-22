@@ -13,6 +13,7 @@ try:
 except ModuleNotFoundError:  # Python 3.10 uses pytest’s TOML dependency.
     import tomli as tomllib
 
+from benchmarks.wrapped_angular import wrapped_records
 from scripts import release_artifacts as release
 
 
@@ -49,7 +50,7 @@ def test_manifest_and_names():
     records = release.manifest()
     cases = json.loads((release.ROOT / "data/datasets.json").read_text(encoding="utf-8"))["datasets"]
     expected = {}
-    for case in cases:
+    for case in wrapped_records(cases):
         folder = f"eruptions/{case['slug']}/results/wrapped-angular-covariance"
         receipt = json.loads((release.ROOT / folder / "artifacts.json").read_text(encoding="utf-8"))
         expected[folder + "/posterior.npz"] = receipt["artifacts_sha256"]["posterior.npz"]

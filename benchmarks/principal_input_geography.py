@@ -3,6 +3,7 @@ import csv
 from functools import lru_cache
 import gzip
 from hashlib import sha256
+import json
 from pathlib import Path
 
 from matplotlib.patches import Rectangle
@@ -25,6 +26,41 @@ ACCENT = "#912c55"
 MAP_RESOLUTION = 960
 LOCATOR_RESOLUTION = 440
 SHORELINE_LIMITS = {"f": .3, "h": 1.5}
+# Local crops for the observation plates only. Locators keep the global relief.
+SURVEY_RELIEF = {"spurr-1992": ROOT / "data/sources/spurr-1992/relief/terrain.json"}
+
+
+def survey_tiles(slug):
+    """Check the local observation relief against its source receipt."""
+    receipt = SURVEY_RELIEF[slug]
+    tiles = json.loads(receipt.read_bytes())["tiles"]
+    for tile in tiles:
+        path = receipt.parent / tile["file"]
+        if (tile["case"] != slug or tile["arcseconds"] not in (3, 15, 30)
+                or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
+            raise ValueError(f"Check observation relief for {slug}: {path.name}")
+        tile["file"] = path
+    return tiles
+
+
+def spurr_elevation(lon, lat, valid, span):
+    """Use the one-arcsecond USGS survey grid on frames entirely inside the crater crop."""
+    from scipy.ndimage import map_coordinates
+
+    from benchmarks.spurr_1992_context import WEST, EAST, NORTH, SOUTH
+    from benchmarks.spurr_1992_geodesy import modern_terrain
+    from src.empirical_isopach.visualization.relief import sample_relief
+
+    x = (lon + 153) * 3600
+    y = (62 - lat) * 3600
+    if WEST <= x.min() and x.max() < EAST and NORTH <= y.min() and y.max() < SOUTH:
+        return map_coordinates(modern_terrain(), [y - NORTH - .5, x - WEST - .5],
+                               order=1, output=np.float32, mode="nearest")
+    z, tile = sample_relief(lon, lat, valid, span, survey_tiles("spurr-1992"),
+                            ((3, 45), (15, 365), (30, 650)))
+    if tile is None:
+        raise ValueError("Extend the relief for the Crater Peak survey")
+    return z
 
 
 def shoreline_tier(bounds, resolution):
@@ -65,7 +101,11 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
     tier = shoreline_tier(bounds, resolution)
     mask = local_mask(x, y, vent, tier, la_palma=ATLAS_CASE.get() == LA_PALMA,
                       calbuco=ATLAS_CASE.get() == "calbuco-2015", st_vincent=ATLAS_CASE.get() == ST_VINCENT)
-    if ATLAS_CASE.get() in hunga_geography.WINDOWS or ATLAS_CASE.get() == "novarupta-1912":
+    if ATLAS_CASE.get() == "spurr-1992" and resolution == MAP_RESOLUTION:
+        from src.empirical_isopach.visualization.relief import shade
+        z = spurr_elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
+        rgb = shade(z, mask, x, y)
+    elif ATLAS_CASE.get() in hunga_geography.WINDOWS or ATLAS_CASE.get() == "novarupta-1912":
         from src.empirical_isopach.visualization.relief import elevation, shade
         span = max(np.ptp(x), np.ptp(y))
         z = elevation(lon, lat, mask >= 0, span)

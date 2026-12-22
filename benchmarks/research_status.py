@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 
 from benchmarks.verify_sources import ROOT, validate
+from benchmarks.wrapped_angular import wrapped_records
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.models.wrapped_angular.packet import FAMILY
 from src.empirical_isopach.models.wrapped_angular.report import FIT_FILES, RELEASE_FILES
@@ -283,6 +284,7 @@ def status(records, root=ROOT, *, verify=False):
     errors = {}
     try:
         validate(records)
+        records = wrapped_records(records)
     except ValueError as exc:
         errors["registry"] = str(exc)
     slugs = {r["slug"] for r in records}
