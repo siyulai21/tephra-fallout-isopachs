@@ -30,7 +30,57 @@ Add a fourth, freely transported population only with [repeated narrow crosswind
 - Also penalize log amplitudes about their mean with width 1.2, heights about zero with scale 100 km and log calm central thickness $\log[A(1+kh)/(2\pi\,10^{-5}h^2)]$ about $\log(60)$ with width 2.3. These assumptions constrain extrapolation without inserting zero-thickness records.
 - Use the best converged penalized likelihood from three L-BFGS-B starts. Initial heights span 1–12, 6–60 and 20–200 km. See [initialization and scaling](../../src/empirical_isopach/models/settling.py) for training-only wind starts. Flag any failed start or active bound and retain its fold. The local Gauss–Newton covariance conditions on scatter, mode and support selection. It misses uncertainty between solutions and can understate extrapolation risk.
 
+## Limiting unsupported lobes
+
+The experimental `advective-settling` fit now pools winds and tempers displacement. Keep the preceding [joint fit at 59e5e517](https://github.com/siyulai21/tephra-fallout-isopachs/tree/59e5e517e76ac2c63255a8f9758c3a99e948d0ca) as `settling.fit_joint(data, latitude)`. The two versions share populations, observation types, optimizer, starts and the test for a turning wind. Refit each training complement independently. All changes enter the fit before contouring and integration.
+
+1. **Balance clustered bearings.** In the unstretched equal-area chart let $q_i$ be a unit ray to an off-vent training record. Estimate angular density $d_i=\sum_j\exp[12(q_i^Tq_j-1)]$ over off-vent records, counting repeats. Give a vent record the median density. Normalize $d_i^{-0.35}$ to mean one, cap at three and renormalize. Multiply each whole log likelihood and its derivatives by this weight. The cap precedes the final normalization. With only vent observations use equal weights.
+2. **Partially pool the first three winds.** Let $v$ be the mean unit ray over distinct off-vent locations, zero for an empty set, and $c=|v|$. For $u_i=b_i/(k_i+1/h_i)$ use penalty residuals $c^2[u_i-(\bar u+v)/2]/0.2$, with $\bar u$ the mean of the three vectors. The scaled drifts stay finite in calm conditions. Concentrated surveys favour a common bearing while balanced surveys have little influence on wind alignment. Site selection can mimic wind. A coastline, preservation bias and an upwind sector can all change $v$. No empty direction supplies a zero thickness.
+3. **Control displaced peaks.** For the third contribution $z=h(k-s)$ bounds $\log[T(x)/T(0)]$ from above. Indeed $kR\ge hs+|b|r$, taper can only reduce the maximum drift, and the prefactor decreases with $r$. Penalize $z$ with width $0.75(1+3c^{16})$. This relaxes shrinkage primarily for narrow surveys. Use width 3 when the repeated crosswind test passes. Leave its fourth, turning contribution outside both new wind penalties. Add half the squared norm of all seven residuals to the objective and their Jacobian cross-product to conditional information. Uncertainty ignores the choice of weights and penalties.
+
+The exponents and scales are development choices. On full surveys we tested peak shrinkage, pooling, angular balancing and combinations. Strong height shrinkage degraded thin-flank fits. Uniform displacement shrinkage rounded off the Fuji and Hudson axes. A faster growing penalty still produced detached highs. Broadening the penalty with survey radius increased southern spread at Aso-4. We froze the concentrated-bearing variant before opening its scores on the existing partitions. The catalogue informed development throughout. Independent validation remains open.
+
+### Map comparison against the previous joint fit
+
+On all 38 surveys inspect full, intermediate and proximal frames against the previous joint and published reconstructions. Use the [review protocol](../ADDING_METHOD.md#quantifying-contour-shape) at both mesh densities [described below](#geological-judgment). Keep three overlapping sets separate. The extended set spans the preceding 257 comparison levels and any newly displayed levels. Counts include missing levels in the denominator. A sharp bend is an inward turn of at least 45° at 2% of loop perimeter. An unsupported detached high has no enclosed reading establishing at least the contour thickness.
+
+| Fine mesh | Levels | Vent enclosed, prior → revised | Detached highs without support | Levels with sharp bends | Measured misses |
+|---|---:|---:|---:|---:|---:|
+| Fixed wrapped | 223 | 221 → 222 | 1 → 0 | 5 → 0 | 1,042 → 1,096 of 8,633 |
+| Extended | 258 | 256 → 256 | 2 → 0 | 7 → 1 | 1,138 → 1,182 of 9,350 |
+| 0.1, 0.25 and 0.5 cm | 114 | 114 → 114 | 0 → 0 | 43 → 8 | 94 → 86 of 9,396 |
+
+Coarser meshes agree on enclosure, unsupported highs and bends. Fixed-level conflicts with bounds or intervals rise from 144 to 162 on the fine grid. Recurring [convex hull deficits](contour-naturalness.md) of ≥5% fall from 16/183 to 5/184 adjacent fixed levels. Of elongated adjacent pairs, 15/154 still turn at least 10° across 12 eruptions, previously 17/151 across 15. Inspect the 59° change at Askja from 16 to 32 cm. The thin bends remain at Hudson, Mazama and Ilopango.
+
+On 221 fixed levels resolved by both fits, measure the fraction of enclosed area in empty 45° sectors plus area beyond the farthest site within populated sectors. Average levels within each eruption, then weight eruptions equally. This fraction falls from 26.6% to 18.7% on the fine grid, lower in 31/38 cases. This measures extrapolation. It cannot establish where the wind blew or how much fallout crossed an unsurveyed coast.
+
+- **Fewer unsupported extensions.** Southern 1 cm reach falls from 452 to 141 km at Hunga and northern reach from 97 to 23 km at Taupō. The Hudson 4 cm southeast tip retracts from 282 to 157 km, with northwest reach down from 32 to 21 km. Pirehueico loses its unsupported eastern 64 cm island and Tambora loses the separate 32 cm loop. Tambora's outer fan becomes very round, with the largest increase in extrapolated area fraction (+11.6 points).
+- **Displaced or lost structure.** Aso-4 shortens southward at 1 cm (1,169 → 549 km) but spreads west (455 → 816 km). Vesuvius 1631 retracts west at 4 cm (24 → 14 km) and also east (60 → 40 km), still extending 23 km south. Tajogaite's coastal sampling limit remains ambiguous. The new 32 cm Cordón Caulle contour encloses the vent. Mazama still lacks 1,024 cm. The extended 128 cm Enco loop now misses the vent while covering all three qualifying measured beds instead of two. It misses the ≥150 cm northeast minimum at row 40 by nearly an order of magnitude.
+- **A bend left at An-ei.** The detached 2 cm loop becomes a connected offshore bulge with a narrow waist. Its northeast reach drops from 445 to 199 km. At rows 71 and 72, predicted values fall to 1.00 and 0.62 cm against 2.1 and 3 cm measured. Omitting either row in turn reduces reach to 57 and 54 km respectively. This fit loses real distal information even as the automatic screen clears it.
+
+### Prediction against the previous joint fit
+
+Both fits pass numerical checks for 38 complete surveys and 320 matching folds each. The table follows the [same scoring protocol](#development-comparison), with 10,461 predictions per method across overlapping holdouts. Lower loss is better.
+
+| Measured holdout | Loss, prior → revised | Improved eruptions | 50% coverage | 95% coverage |
+|---|---:|---:|---:|---:|
+| Geographic | 1.698 → 1.706 | 23/38 | 40.0 → 35.1% | 84.6 → 82.6% |
+| Quadrant | 2.192 → 2.180 | 21/37 | 33.2 → 30.8% | 81.6 → 76.9% |
+| Outer quarter | 2.028 → 1.900 | 17/38 | 35.6 → 30.2% | 79.8 → 80.9% |
+
+Geographic loss rises by 1.947 at Hunga. Distal gains concentrate at Veiðivötn and Laacher See. Geographic, quadrant and distal losses respectively change by +0.314, +0.150 and −0.270 for minima, −0.003, +0.045 and −0.125 for upper limits and +0.162, −0.215 and −0.316 for intervals.
+
+**What the mean hides.** Pool the 886 outer-quarter measured records once for threshold counts. With all sites available, the 1 cm median covers 596 → 595 of 663 qualifying beds. When withheld it covers 482 → 456 qualifying beds and includes 33 → 30 thinner beds. Askja alone loses 13 hits. At 2 cm withheld hits fall from 371 to 347 of 534 and thinner inclusions from 29 to 16. These counts weight large surveys heavily. They answer a different question from predictive density.
+
+**Mount St. Helens.** With the survey available, the 1 cm line covers 28 → 29 of 30 measured beds ≥1 cm beyond 200 km, with one thinner bed in each fit. Both cover 9/13 at 2 cm with no thinner inclusions and 0/3 at 4 cm. Southwest 1 cm reach shrinks from 41 to 28 km while east reach stays near 518 km. Withholding the outer 52 beds gives 0 → 3 of seven ≥1 cm, with no false positives. Median predicted thickness rises from 0.013 to 0.024 cm against 0.18 cm observed. Loss rises slightly from 3.275 to 3.283. The distal crest is still underestimated.
+
+**Thin flanks.** On the [same six complete-survey controls](#thin-flanks-and-withheld-sites), thin error falls from 0.438 to 0.366, with Ilopango worse (0.54 → 0.59). Thick comparison error rises from 1.298 to 1.328. On the 52 sparse thin locations withheld geographically, overprediction by more than twice the observed value falls from 47.4% to 37.4%, yet absolute log error rises from 1.395 to 1.571. The mean signed log error shifts from +0.081 to −0.479. Faster thinning can go too far.
+
+**Decision.** Keep this as an experimental fit. The revised median Earth integrals span 0.46–1.90 times the published volumes. Mesh refinement changes them by at most 0.17%. Direct volume rises from 315 to 501 km³ at Aso-4 and 1.45 to 3.77 km³ at An-ei. At St. Helens it falls from 1.098 to 0.959 km³, versus 0.943 by segmented exponential, 0.941 by Weibull and 9.938 by power law on the revised field. Hunga still lacks a usable rank band. Neither small numerical errors nor smoother maps justify replacing published estimates. Test directional support against genuinely independent transects, including sparse thick exceptions and marine extensions, before reconsideration.
+
 ## Development comparison
+
+This historical comparison covers the single wind and the [first joint model](https://github.com/siyulai21/tephra-fallout-isopachs/pull/288) before wind pooling. The commands run the model at the checked-out revision.
 
 Use the 38 inputs, historical wrapped levels and verified splits at [7f7ed8d1](https://github.com/siyulai21/tephra-fallout-isopachs/tree/7f7ed8d1271495856f12df64a043fd0f7432faaf). The control is the regularized single wind at that revision, also available as `settling.fit_single`. We explored alternatives on complete surveys before freezing this candidate for scoring. Two free winds still displaced inner levels. Two vent-fed components alone missed distal highs. Tests of an angular gap deformation on a related variant increased estimated volumes. These are familiar cases, with no independent validation.
 
@@ -85,4 +135,4 @@ Inspect [all three scales](../ADDING_METHOD.md#visual-and-geological-review-of-i
 
 At Vesuvius 1631 the 4 cm eastern reach grows from 49 to 60 km and the southern reach falls from 27 to 22 km. Its western extension still needs evidence. Taupō’s 1 cm line projects 97 km north beyond the northern stations. Pollena develops a 207 km northeast reach at 2 cm. At Tajogaite the coast cuts the survey short and the joint model misses southern beds. YTT remains overly round. These failures preclude general adoption.
 
-The next test should constrain the breadth and direction of vent-fed fallout using independent flank evidence. Preserve genuine secondary highs and test the effect of removing entire traverses before recommending the method.
+For the subsequent experiment see [limiting unsupported lobes](#limiting-unsupported-lobes).

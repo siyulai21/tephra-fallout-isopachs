@@ -169,23 +169,44 @@ def test_vent_population_averages_directions_without_displacing_the_peak():
                                settling._kernel(chart, single)[0], atol=1.e-12)
 
 
+def test_survey_weights_respect_rotation_repeated_sites_and_vent():
+    domain = EarthDomain.wgs84(45.)
+    stretch = np.array([domain.axis_scale, 1 / domain.axis_scale])
+    xy = np.array([[0., 0.], [0., 1.], [1., 0.], [2., 0.], [1., 0.]])
+    survey = settling._survey(xy*stretch, domain)
+    np.testing.assert_allclose(survey.resultant, [2/3, 1/3])
+    assert survey.weights.mean() == pytest.approx(1.)
+    assert survey.weights[1] > survey.weights[2]
+    np.testing.assert_allclose(survey.weights[2:], survey.weights[0])
+    turn = np.array([[.6, -.8], [.8, .6]])
+    rotated = settling._survey((xy[::-1] @ turn)*stretch, domain)
+    np.testing.assert_allclose(rotated.weights[::-1], survey.weights)
+    np.testing.assert_allclose(rotated.resultant, survey.resultant @ turn)
+    vent = settling._survey(xy[:1], domain)
+    np.testing.assert_array_equal(vent.weights, [1.])
+    np.testing.assert_array_equal(vent.resultant, [0., 0.])
+
+
+@pytest.mark.parametrize("regularize", [False, True])
 @pytest.mark.parametrize("turning", [False, True])
-def test_joint_total_likelihood_gradient_and_conditional_information(turning):
+def test_joint_total_likelihood_gradient_and_conditional_information(turning, regularize):
     data = mixed()
-    chart = settling._chart(data.xy, EarthDomain.wgs84(45.))
+    domain = EarthDomain.wgs84(45.)
+    chart = settling._chart(data.xy, domain)
+    survey = settling._survey(data.xy, domain) if regularize else None
     prior = settling._prior(turning)
     theta = prior[0] + np.linspace(.14, -.1, len(prior[0]))
     if turning:
         theta[-2] = .48
 
     def objective(x):
-        return settling._joint(x, chart, data, turning, prior)
+        return settling._joint(x, chart, data, turning, prior, survey=survey)
 
     epsilon = 1.e-6
     numeric = [(objective(theta+d)[0] - objective(theta-d)[0]) / (2*epsilon)
                for d in epsilon*np.eye(len(theta))]
     np.testing.assert_allclose(objective(theta)[1], numeric, rtol=1.e-6, atol=2.e-7)
-    info = settling._joint(theta, chart, data, turning, prior, information=True)
+    info = settling._joint(theta, chart, data, turning, prior, information=True, survey=survey)
     assert info.shape == (len(theta)-1,)*2
     np.linalg.cholesky(info)
 
@@ -206,6 +227,46 @@ def test_turning_preserves_annular_mass_and_antipode():
     assert bent[1].argmax() < plain[1].argmax() and bent[3].argmax() > plain[3].argmax()
 
 
+def test_free_drift_is_partially_pooled_but_the_turn_remains_independent():
+    theta = settling._prior(True)[0].copy()
+    theta[13:15] = [.06, -.1]
+    r, j = settling._drift_penalty(theta, True, np.zeros(2))
+    assert r[0] > 0
+    assert not r[1:].any()
+    assert not j[:, 15:].any()
+    x = np.array([[0., 0.], [130., -250.], [900., 0.]])
+    free = settling._population((np.linalg.norm(x, axis=1), x), theta[10:15], False)[0]
+    assert np.max(free-free[0]) <= 3*r[0]
+    theta[18:21] = [.1, -.1, .52]
+    active, jac = settling._drift_penalty(theta, True, np.array([.72, -.35]))
+    assert active[0] == pytest.approx(r[0])
+    assert active[1:].any()
+    assert not jac[:, 15:].any()
+
+
+@pytest.mark.parametrize("slug, sector, maximum", [
+    ("hunga-2022", "S", 200.),
+    ("taupo-232", "N", 45.),
+    ("askja-1875", "W", 20.),
+])
+def test_contracts_unsupported_reach_without_losing_vent(slug, sector, maximum):
+    from src.empirical_isopach.core.audit import audited_data
+
+    case = next(item for item in datasets() if item["slug"] == slug)
+    data, meta = audited_data(case["path"])
+    lat = meta["vent_lonlat"][1]
+    for fit in (settling.fit_joint, settling.fit):
+        grid = sample_field(Median(fit(data, lat)), data, lat)
+        footprint = support(grid, data, {}, [1.])["contours"][0]["footprint"]
+        reach = footprint["sectors"][sector]["reach_km"]
+        if fit is settling.fit_joint:
+            assert reach > maximum
+        else:
+            assert 0 < reach < maximum
+            assert footprint["vent_inside"]
+            assert not footprint["detached"]
+
+
 def test_repeated_transects_resolve_st_helens_but_are_required_for_a_turn():
     from src.empirical_isopach.core.audit import audited_data
 
@@ -218,9 +279,10 @@ def test_repeated_transects_resolve_st_helens_but_are_required_for_a_turn():
     distal = (radius >= 200.) & ~data.censored & ~data.reported_minimum
     cm = np.exp(data.log_value[distal])
     pred = np.exp(fit.distribution(data.xy[distal]).means[0])
-    assert np.count_nonzero((cm >= 1.) & (pred >= 1.)) >= 25
-    assert np.count_nonzero((cm < 1.) & (pred >= 1.)) <= 3
-    assert np.count_nonzero((cm >= 2.) & (pred >= 2.)) >= 7
+    assert np.count_nonzero((cm >= 1.) & (pred >= 1.)) >= 28
+    assert np.count_nonzero((cm < 1.) & (pred >= 1.)) <= 1
+    assert np.count_nonzero((cm >= 2.) & (pred >= 2.)) >= 9
+    assert not np.any((cm < 2.) & (pred >= 2.))
     assert not settling.fit(data.subset(radius < 90.), lat).turning
 
 
