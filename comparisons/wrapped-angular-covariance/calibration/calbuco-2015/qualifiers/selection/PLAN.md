@@ -4,7 +4,7 @@
 
 ## Question and exposure
 
-How much more often could the smooth map disagree with seven binary reports anywhere on a specified roster than at seven named sites? The [profiles](../README.md), [seven-site prediction](../withheld/README.md) and [refitting examples](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) are known. This is conditional method development. Both the choice of seven and the available thresholds come from the data. Neither archive documents a preassigned search. A real field selection probability and independent validation are out of reach.
+How much more often could the smooth map disagree with seven binary reports anywhere on a specified roster than at seven named sites? The [profiles](../README.md), [seven-site prediction](../withheld/README.md) and [refitting examples](../../../../../../docs/methods/report-refitting.md) are known. This is conditional method development. Both the choice of seven and the available thresholds come from the data. Neither archive documents a preassigned search. A real field selection probability and independent validation are out of reach.
 
 ## Freeze the experiments
 
