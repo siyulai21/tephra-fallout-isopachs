@@ -63,17 +63,17 @@ Twenty-one field labels on Cole et al. Fig. 10e, two captioned sections and two 
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.0301** | 0.0202–0.0478 | 0.0161–0.255 | 0.758 | 98.6% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/soufriere-st-vincent-2021/results/wrapped-angular-covariance/README.md) | **0.0301** | 0.0202–0.0478 | 0.0161–0.255 | 0.758 | 98.6% |
 
 **Provisional.** The direction of the thin outer beds depends on including partial sections. Using the 25 reported totals alone increases the integral by 32% to 0.0397 km³ and moves the longest 1 cm radius from 73.5° to 261°. Adding either the 15 partial sections within 4 km of the vent or the 33 farther out restores an eastward maximum reach. These changes affect both the sampling geometry and which units are represented. The [sensitivity tests](../../data/audits/soufriere-st-vincent-2021/AIRFALL.md#sensitivity-to-section-choices) describe the distinction. Neither fit establishes the offshore footprint. The interval conditions on one field, the station choices and the fitting policy. Missing late ash adds further uncertainty. A local repeat gave 0.0156–0.231 km³. Both builds passed the numerical checks with 4,096 regional draws per population and agreed on the median map, but the upper endpoint remains sensitive to the run.
 
 Geographic holdout intervals cover 25 of 25 sequence depths at 95%, but mean coverage at 50% is only 29%. The measured negative log score is 0.977 across three populated blocks. The fourth has only minima. Across four blocks the one-sided minimum score is 0.772. Withholding quadrants raises the scores to 1.545 and 1.353 respectively. The numerical checks pass. Prediction of preserved sections is a separate question from recovery of the erupted volume.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Posterior and atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-soufriere-st-vincent-2021)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/soufriere-st-vincent-2021/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/soufriere-st-vincent-2021/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Posterior and atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/artifacts-soufriere-st-vincent-2021)
 
 ## Isopachs at three scales
 
-![St Vincent median thickness in centimetres with the island survey and two closer views](results/wrapped-angular-covariance/deposit.png)
+![St Vincent median thickness in centimetres with the island survey and two closer views](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/soufriere-st-vincent-2021/results/wrapped-angular-covariance/deposit.png)
 
 **Geological review. Offshore extent and thin-bed direction are provisional. Reject the divergent power-law extrapolation.** The five smooth outlines nest without isolated patches, sharp indentations or secondary peaks. They point almost rigidly east-northeast. The inner 16 cm contour encloses the vent and 12 records, including all ten qualifying depths. Its longer axis misses the southeast trend of the thick proximal cluster. The peak is only 27.9 cm despite early-unit subtotals of 35, 38 and 36 cm at S1-58, 59 and 65. The proximal 8 cm arc to the northwest has no control on that flank.
 
@@ -99,7 +99,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![St Vincent thickness versus square root of area, selected levels and three continuations](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![St Vincent thickness versus square root of area, selected levels and three continuations](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/soufriere-st-vincent-2021/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -108,8 +108,8 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 27.1 |
 | Weibull | 0.0168 |
 
-Eight [selected ranks](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) span 6.73–22.63 cm. All three continuations share the 0.01051 km³ mapped core. **Decline the power law as a volume estimate.** Its exponent of 1.001 produces a divergent infinite-plane tail. With Earth’s area as the limit, the [alternative screens](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) alone move it between 0.395 and 166 km³.
+Eight [selected ranks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/soufriere-st-vincent-2021/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) span 6.73–22.63 cm. All three continuations share the 0.01051 km³ mapped core. **Decline the power law as a volume estimate.** Its exponent of 1.001 produces a divergent infinite-plane tail. With Earth’s area as the limit, the [alternative screens](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/soufriere-st-vincent-2021/results/wrapped-angular-covariance/volume-methods/volume-methods.csv) alone move it between 0.395 and 166 km³.
 
-**Beds thinner than 1 cm explain 76% of the direct versus exponential difference.** The median grid assigns them 0.01018 km³. The final [exponential segment](results/wrapped-angular-covariance/volume-methods/volume-methods.json) starts its extrapolation at 6.727 cm and √area 8.960 km. At a thinning rate of 0.20177 per km it crosses 1 cm at 18.407 km, against 21.685 km on the median map. Integrating beyond each method’s own crossing gives 0.00232 km³ for the exponential tail.
+**Beds thinner than 1 cm explain 76% of the direct versus exponential difference.** The median grid assigns them 0.01018 km³. The final [exponential segment](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/soufriere-st-vincent-2021/results/wrapped-angular-covariance/volume-methods/volume-methods.json) starts its extrapolation at 6.727 cm and √area 8.960 km. At a thinning rate of 0.20177 per km it crosses 1 cm at 18.407 km, against 21.685 km on the median map. Integrating beyond each method’s own crossing gives 0.00232 km³ for the exponential tail.
 
 [Cole et al., Tables 3–5](https://doi.org/10.1144/SP539-2022-292) give median bulk volumes of 0.0423 km³ from the total map and 0.0633 km³ from summed unit maps. Their 0.0591 km³ averages the two means. The 0.119 km³ eruption budget also includes ground currents and crater fill. Experts interpreted the offshore contours using overlapping field information. Numerical agreement would offer no independent validation.

@@ -43,11 +43,11 @@ def wrapped_checks(fit):
 
 def with_transport(model: Model, transport: str) -> Model:
     """Pair an existing wrapped predictor with a named experimental transport prior."""
-    from .wrapped_angular import flank, reach
+    from .wrapped_angular import reach
     from .wrapped_angular.geometry import LOCALIZED_MODES
     from .wrapped_angular.packet import FAMILY
 
-    supported = transport in LOCALIZED_MODES and model.name in (FAMILY, reach.FAMILY, flank.FAMILY)
+    supported = transport in LOCALIZED_MODES and model.name in (FAMILY, reach.FAMILY)
     if not supported and (model.name, transport) != (reach.FAMILY, reach.TREND):
         raise ValueError(f"Unsupported transport {transport} for {model.name}")
     key = "continuation" if model.name == FAMILY else "transport"
@@ -57,11 +57,7 @@ def with_transport(model: Model, transport: str) -> Model:
 
 def registry(*additional: Model) -> dict[str, Model]:
     """Return a fresh registry. Callers can supply families without changing existing fitters."""
-    from . import directional, log_radius, overlap, settling
-    from .wrapped_angular import flank, reach
-    from .wrapped_angular.fitting import condition
-    from .wrapped_angular.packet import FAMILY
-
+    from .wrapped_angular import reach
     from .wrapped_angular.geometry import NARROW
 
     families = (
@@ -69,21 +65,20 @@ def registry(*additional: Model) -> dict[str, Model]:
               partial(reach.fit, transport=reach.TREND), wrapped_checks),
         Model(SMOOTH_NARROW, "Second candidate, Angular Reach with smooth narrow transport",
               partial(reach.fit, transport=NARROW), wrapped_checks),
-        Model(FAMILY, "All-site wrapped angular covariance with all-bearing continuation", condition, wrapped_checks),
-        Model(settling.FAMILY, "Experimental joint settling with partially pooled winds",
-              settling.fit, settling.check),
-        Model(settling.TAPERED, "Experimental joint settling with a taper on broad vent-fed terms",
-              settling.fit_tapered, settling.check),
-        Model(settling.SHARED, "Experimental vent-tapered settling with shared rear thinning",
-              settling.fit_shared, settling.check),
-        Model(flank.FAMILY, "Experimental wrapped thinning across sparsely observed flanks", flank.fit, wrapped_checks),
-        Model(reach.FAMILY, "Experimental wrapped radial deformation across angular gaps", reach.fit, wrapped_checks),
-        Model(log_radius.FAMILY, "Experimental Gaussian process on log radius and bearing", log_radius.fit, log_radius.check),
-        Model(directional.FAMILY, "Directional thinning with local angular covariance and gap adjustment", directional.fit, directional.check),
-        Model(overlap.FAMILY, "Experimental Gaussian process with widening spatial footprints", overlap.fit, overlap.check),
         *additional,
     )
     result = {model.name: model for model in families}
     if len(result) != len(families):
         raise ValueError("Model names must be unique")
     return result
+
+def reference_models() -> tuple[Model, ...]:
+    """Explicit controls for reproducing the historical comparison methods."""
+    from .wrapped_angular import reach
+    from .wrapped_angular.fitting import condition
+    from .wrapped_angular.packet import FAMILY
+
+    return (
+        Model(FAMILY, "Historical wrapped angular covariance", condition, wrapped_checks),
+        Model(reach.FAMILY, "Original Angular Reach without a transport variant", reach.fit, wrapped_checks),
+    )

@@ -153,6 +153,9 @@ def main():
     records = datasets()
     checks = list(plan(records, args.case))
     if not args.list:
+        from scripts.wrapped_archive import restore
+
+        restore()
         for record in records:
             if not args.case or record["slug"] in args.case:
                 check_source_files(record)

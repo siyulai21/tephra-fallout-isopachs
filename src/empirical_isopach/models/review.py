@@ -19,7 +19,7 @@ from ..visualization.contour_limits import contour_evidence, inner_contour, oute
 from ..visualization.deposit_integrals import largest_gap
 from ..visualization.deposit_field import digest, doubling_levels, read_grid, sample_field
 from ..visualization import deposit_maps as maps
-from . import SMOOTH_NARROW, naturalness, settling, wrapped_checks
+from . import SMOOTH_NARROW, naturalness, wrapped_checks
 from .wrapped_angular import reach
 from .wrapped_angular.geometry import NARROW
 from .wrapped_angular.packet import FAMILY
@@ -50,7 +50,11 @@ def _baseline(record, reference, meta, baseline):
     if baseline not in (MODEL, FAMILY):
         raise ValueError(f"Unknown review baseline {baseline}")
     folder = Path(reference) / record["slug"] / "results" / baseline
-    receipt = json.loads((folder / "deposit.json").read_bytes())
+    receipt_path = folder / "deposit.json"
+    if baseline == FAMILY and not receipt_path.is_file():
+        raise FileNotFoundError(f"Missing Wrapped reference at {folder}. Restore it with "
+                                "scripts/wrapped_archive.py or pass its eruptions directory as --reference.")
+    receipt = json.loads(receipt_path.read_bytes())
     path = folder / "median-grid.npz"
     if receipt["input_sha256"] != meta["input_sha256"] or digest(path) != receipt["median_grid_sha256"]:
         raise ValueError("The reference grid does not match the catalogue edition")
@@ -94,25 +98,7 @@ def pair(record, model, reference, *, baseline=None):
     # Resolve narrow distal caps directly. At 400 km the usual 1.5° step
     # leaves more than 10 km between rays and can polygonize a curved tip.
     bearings = max(len(reference_grid.angles), 720 if isinstance(fit, reach.ProtectedReach) else 240)
-    radii = 193
-    if isinstance(fit, settling.Populations):
-        # Even a fixed transported wind can form a narrow detached distal high.
-        # Refine both dimensions so the cap is not cut flat by a radial step.
-        radii = 385
-        bearings = 2*max(bearings, 720 if fit.turning else 240)
-        receipt["settling"] = dict(populations=4 if fit.turning else 3, turning=fit.turning,
-                                    bearings=bearings, radii=radii)
-        if model.name in (settling.TAPERED, settling.SHARED):
-            receipt["settling"]["vent_taper"] = None if fit.taper is None else dict(
-                axis_east_north=fit.taper.axis.tolist(), scale_km=fit.taper.scale.tolist(),
-                strength=fit.taper.strength.tolist(),
-            )
-        if model.name == settling.SHARED:
-            receipt["settling"]["shared_thinning"] = None if fit.thinning is None else dict(
-                axis_east_north=fit.thinning.axis.tolist(), gap_degrees=np.degrees(fit.thinning.span),
-                strength=fit.thinning.strength, conditional_sd=np.sqrt(fit.covariance[-1, -1]),
-            )
-    fields = [reference_grid, sample_field(Median(fit), data, latitude, n_radii=radii, n_angles=bearings)]
+    fields = [reference_grid, sample_field(Median(fit), data, latitude, n_angles=bearings)]
     if model.name in (SMOOTH_NARROW, f"{reach.FAMILY}+{NARROW}", f"{reach.FAMILY}+{reach.TREND}"):
         support = fit.support if isinstance(fit, reach.ProtectedReach) else None
         receipt = dict(receipt, crosswind_support=dict(
@@ -362,8 +348,6 @@ def review(record, model, reference, output, *, baseline=None):
               "candidate_backend": current_backend().name,
               "candidate_checks_passed": receipt["candidate_checks_passed"],
               "survey": survey_context(record, data, meta["vent_lonlat"], fields[0].axis)}
-    if "settling" in receipt:
-        report["settling"] = receipt["settling"]
     if "angular_reach_active" in receipt:
         report["angular_reach_active"] = receipt["angular_reach_active"]
     if "crosswind_support" in receipt:

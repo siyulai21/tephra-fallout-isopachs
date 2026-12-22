@@ -63,19 +63,19 @@ The MC9A target is the principal pumice bed. The site audit separates the later 
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **2.19** | 1.45–3.55 | 1.13–13 | 0.978 | 94.4% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-huilo/results/wrapped-angular-covariance/README.md) | **2.19** | 1.45–3.55 | 1.13–13 | 0.978 | 94.4% |
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 33 of 35 fall inside their 95% predictive intervals.
 
 **Do not interpret the posterior mean as the size of this eruption.** Under the [full model](../../comparisons/wrapped-angular-covariance/enco-convex-events/README.md), fields exceeding a million km³ account for over 99% of that mean. The [mean](../../comparisons/wrapped-angular-covariance/enco-huilo/README.md) exceeds 26,121 km³ for the full model and falls below 11.292 km³ for the stored approximation. These extreme extrapolations make the mean unreliable. The table reports the integral of median thickness and a conditional interval from the stored fit. The mean comparison cannot establish the accuracy of either.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-huilo/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-huilo/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Mocho-Choshuenco, Huilo eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Mocho-Choshuenco, Huilo eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-huilo/results/wrapped-angular-covariance/deposit.png)
 
-The 16 cm outer contour encloses 35 of 37 sites (94.6%). The 512 cm innermost contour encloses the vent and 2 sites in one footprint. Section 130106-05 records 13 cm about 6.7 km west. The 40 cm upper limit at 090406-2 lies about 9 km north, just west of the reference meridian. The shared complex reference point approximates the vent. The volume depends on how the fit connects the high flank to more distant eastern and northern sites. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-huilo/coverage.csv)
+The 16 cm outer contour encloses 35 of 37 sites (94.6%). The 512 cm innermost contour encloses the vent and 2 sites in one footprint. Section 130106-05 records 13 cm about 6.7 km west. The 40 cm upper limit at 090406-2 lies about 9 km north, just west of the reference meridian. The shared complex reference point approximates the vent. The volume depends on how the fit connects the high flank to more distant eastern and northern sites. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-huilo/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/mocho-huilo/coverage.csv)
 
 **Geological review. Use this feature with caution.** The unlabeled 512 cm loop encloses both thick eastern flank sections, but the 256 cm line misses three 300–330 cm beds farther southeast. The 64–128 cm loops follow eastern outcrops, while the 16–32 cm arcs exit east and pass near a measured 13 cm bed west of the vent. All six loops close smoothly, but the southeast tip of the 16 cm contour lies about 29 km from the nearest station. Check the southeast thinning beyond the 90 cm section. Keep the western 13 cm measurement distinct from the northern 40 cm ceiling.
 
@@ -98,7 +98,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Mocho-Choshuenco, Huilo eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Mocho-Choshuenco, Huilo eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-huilo/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -107,7 +107,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 33.8 |
 | Weibull | 1.7 |
 
-The survey-majority screen retains 6 contour ranks. The power law assigns 32.9 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The survey-majority screen retains 6 contour ranks. The power law assigns 32.9 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-huilo/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-huilo/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 Rawson et al. (2015), Table 6, estimate 2.2 km³. The two thick high-flank sections appear in both field registers. A mixed Carirriñe horizon has conflicting thicknesses and no phase boundary. Counting it as a ceiling assumes the full target is preserved within the mixed host.
 

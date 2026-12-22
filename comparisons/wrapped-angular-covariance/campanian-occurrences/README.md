@@ -1,6 +1,6 @@
 # Campanian Ignimbrite occurrence and preservation tests
 
-All five fits use the same all-site wrapped angular covariance and all-bearing continuation. They vary the field evidence described below. The two bearings pass through the western Marmara core MD01-2430 (85.73°) and the Borshchevo 5 excavation (50.17°). Each distance is the outer 1 cm crossing measured from the vent. The principal fit also has geographic, quadrant and distal held-out predictions. [Full audit](../../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md) · [Native held-out predictions](../../../eruptions/campanian-ignimbrite/results/wrapped-angular-covariance/heldout.csv.gz)
+All five fits use the same all-site wrapped angular covariance and all-bearing continuation. They vary the field evidence described below. The two bearings pass through the western Marmara core MD01-2430 (85.73°) and the Borshchevo 5 excavation (50.17°). Each distance is the outer 1 cm crossing measured from the vent. The principal fit also has geographic, quadrant and distal held-out predictions. [Full audit](../../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md) · [Native held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/campanian-ignimbrite/results/wrapped-angular-covariance/heldout.csv.gz)
 
 | Training evidence | Rows | Median map (km³) | Q25–Q75 maps (km³) | 1 cm towards MD01 (km) | 1 cm towards B5 (km) |
 |---|---:|---:|---:|---:|---:|

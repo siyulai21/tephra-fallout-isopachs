@@ -1,5 +1,7 @@
 # What a smooth isopach can hide
 
+**Historical comparison.** Reproduce the retired methods at the [pinned pre-cleanup revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f). See the [paired retirement review](model-retirement.md).
+
 A smooth line can point the wrong way or put too much fallout beyond the survey. A detached lobe can have strong field support. Use the following checks alongside [bend counts and the three map views](../ADDING_METHOD.md#quantifying-contour-shape). Give the geological assessment and held-out prediction equal weight. The diagnostics locate features for inspection. None assigns a wind, clips a contour or changes a fit.
 
 ## When to withhold a recommendation

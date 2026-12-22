@@ -61,15 +61,15 @@ The 96 surveyed sections include 75 positive whole-unit thicknesses and a 3 cm m
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.632** | 0.391–1.17 | 0.355–4.88 | 1.672 | 84.2% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/cordon-caulle-2011/results/wrapped-angular-covariance/README.md) | **0.632** | 0.391–1.17 | 0.355–4.88 | 1.672 | 84.2% |
 
-The median and quartile thickness maps integrate over Earth. The conditional volume interval comes from coherent whole-deposit draws. Geographic holdouts are spatial blocks. Across individual held-out measurements, 64 of 75 fall inside their 95% predictive intervals. The 1 reported minimum has a geographic one-sided negative log score of 9.189. [Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+The median and quartile thickness maps integrate over Earth. The conditional volume interval comes from coherent whole-deposit draws. Geographic holdouts are spatial blocks. Across individual held-out measurements, 64 of 75 fall inside their 95% predictive intervals. The 1 reported minimum has a geographic one-sided negative log score of 9.189. [Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/cordon-caulle-2011/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/cordon-caulle-2011/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Cordón Caulle 2011 eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Cordón Caulle 2011 eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/cordon-caulle-2011/results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outer contour encloses 59 of 76 sites (77.6%). The 32 cm innermost contour encloses the vent and 2 sites in the same footprint. Seventy of 76 sections lie east or southeast of the source. The 1 cm display floor leaves some sub-centimetre sites outside the outer contour. The upwind outline has little field support. The full-deposit contour view contains 74 sites. The observation atlas locates all 76. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/cordon-caulle-2011/coverage.csv)
+The 1 cm outer contour encloses 59 of 76 sites (77.6%). The 32 cm innermost contour encloses the vent and 2 sites in the same footprint. Seventy of 76 sections lie east or southeast of the source. The 1 cm display floor leaves some sub-centimetre sites outside the outer contour. The upwind outline has little field support. The full-deposit contour view contains 74 sites. The observation atlas locates all 76. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/cordon-caulle-2011/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/cordon-caulle-2011/coverage.csv)
 
 **Geological review. Use this feature with caution.** The 1–16 cm arcs turn tightly around northwestern stations, while the southeastern 32 cm loop encloses 55 and 86 cm beds but misses a 38 cm bed. The 1–2 cm lines exit southeast, and the closed 4–32 cm loops place several 20–28 cm beds between 8 and 16 cm. The 1–32 cm plume follows southeastern stations, but the 1 cm tip lies about 33 km beyond them and the 2 cm loop misses PC-038’s 3 cm minimum. Check the 16–32 cm crossings along the southeastern transect and the unresolved zero entries near PC-GPS157.
 
@@ -92,7 +92,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Cordón Caulle 2011 eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Cordón Caulle 2011 eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/cordon-caulle-2011/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -101,7 +101,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 0.711 |
 | Weibull | 0.711 |
 
-The principal survey-majority screen retains 17 contour ranks. The power law assigns 0.49 km³ beyond the outer fitted rank. Its fitted infinite-plane tail is finite. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The principal survey-majority screen retains 17 contour ranks. The power law assigns 0.49 km³ beyond the outer fitted rank. Its fitted infinite-plane tail is finite. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/cordon-caulle-2011/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/cordon-caulle-2011/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 Pistolesi et al. obtained 0.44–0.88 km³ for A–F using alternative thinning fits and reported a mean of 0.75 km³. Later eruptive units have separate volumes. [Field study](https://doi.org/10.1007/s00445-014-0898-3)
 

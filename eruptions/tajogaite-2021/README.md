@@ -67,7 +67,7 @@ The [584 source records](../../data/audits/tajogaite-2021/localities.csv) includ
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Measured geographic score ↓ | [Mean 95% coverage across blocks (measured beds)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.141** | 0.0403–0.763 | 0.0278–279 | 1.083 | 99.2% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/README.md) | **0.141** | 0.0403–0.763 | 0.0278–279 | 1.083 | 99.2% |
 
 The map integrals use pointwise thickness quantiles. The conditional interval uses spatially coherent draws. Its upper endpoint changed from about 597 to 181, 280 and 279 km³ with increasing draw counts. The final refinement meets the numerical criterion. It cannot validate the distal decay.
 
@@ -75,15 +75,15 @@ In a [development test](../../comparisons/wrapped-angular-covariance/partial-exp
 
 The geographic forecasts cover 260 of 262 measured beds in their nominal 95% intervals. The table weights populated folds equally. The 20 partial sums enter training as points at their reported minima. In validation each minimum contributes a one-sided exceedance score, averaging 0.225. The original packet also reports coverage across all points fitted at their recorded amounts, including minima.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Local interpolation comparisons](../../comparisons/wrapped-angular-covariance/idw-control/README.md#separate-editions)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Local interpolation comparisons](../../comparisons/wrapped-angular-covariance/idw-control/README.md#separate-editions)
 
 ## Isopachs at three scales
 
-![Median thickness contours on La Palma and offshore at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness contours on La Palma and offshore at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/deposit.png)
 
 The 1 cm outline encloses 270 of 282 observations. The 32 cm innermost contour encloses the vent and three sites in one footprint. Terrain near the vent can predate the eruption. The shoreline uses the November 2026 Spanish municipal union, **BDLJE CC-BY 4.0 ign.es**. Seven original survey positions plot offshore with the older global mask. Independent heights and land cover support land at all seven. Coordinates stay fixed. The model integrates across land and ocean.
 
-[Coastline, lava and position checks](../../data/audits/tajogaite-2021/POSITION.md) · [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/tajogaite-2021/coverage.csv)
+[Coastline, lava and position checks](../../data/audits/tajogaite-2021/POSITION.md) · [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/tajogaite-2021/coverage.csv)
 
 **Geological review. Defer interpreting the affected feature.** Only corners show 16 cm and the small 32 cm loop misses LP27 northeast of the vent, with 190 cm measured versus 28 cm mapped. The clipped 2–4 cm arcs and inner 8–32 cm loops follow both dispersal axes, but two 80 cm beds southwest lie outside 32 cm. Symbols obscure the inner 8–32 cm loops while 1–4 cm extend offshore southwest and four southern 0.1 cm sites fall inside 1 cm. Compare the northeast and southwest high beds by survey and check the southern 0.1 cm sites against the outer contour.
 
@@ -106,7 +106,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for the Tajogaite eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for the Tajogaite eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -115,7 +115,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 2.55 |
 | Weibull | 0.0180 |
 
-The survey-majority screen retains 20 contour ranks. The three continuations share a 0.01094 km³ mapped core. The power law assigns 2.54 km³ beyond its outer fitted rank and diverges on an infinite plane. Its finite value depends on the Earth cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The survey-majority screen retains 20 contour ranks. The three continuations share a 0.01094 km³ mapped core. The power law assigns 2.54 km³ beyond its outer fitted rank and diverges on an infinite plane. Its finite value depends on the Earth cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 ## What can be checked on the island?
 

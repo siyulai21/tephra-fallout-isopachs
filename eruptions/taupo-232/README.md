@@ -63,17 +63,17 @@ Smith logged 198 sections. The accepted records describe the Rotongaio C bed of 
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.0841** | 0.0497–0.171 | 0.0525–1.66 | 1.237 | 89.7% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/taupo-232/results/wrapped-angular-covariance/README.md) | **0.0841** | 0.0497–0.171 | 0.0525–1.66 | 1.237 | 89.7% |
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 123 of 137 fall inside their 95% predictive intervals.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/taupo-232/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/taupo-232/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Taupō eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Taupō eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/taupo-232/results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outer contour encloses 89 of 147 sites (60.5%). The 1 cm display floor prevents 90% coverage. The 8 cm innermost contour encloses the vent and 3 sites in one footprint. Most measured sections lie east or south of the Lake Taupō source. The field west of the lake is extrapolated. Thin and censored sections extend beyond the mapped 1 cm footprint. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/taupo-232/coverage.csv)
+The 1 cm outer contour encloses 89 of 147 sites (60.5%). The 1 cm display floor prevents 90% coverage. The 8 cm innermost contour encloses the vent and 3 sites in one footprint. Most measured sections lie east or south of the Lake Taupō source. The field west of the lake is extrapolated. Thin and censored sections extend beyond the mapped 1 cm footprint. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/taupo-232/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/taupo-232/coverage.csv)
 
 **Geological review. Use this feature with caution.** The 2–8 cm loops cross the unsampled lake west of the vent and the 1 cm arc exits north and south of the shore stations. The 2–8 cm loops narrow beside the lake and the northern 1 cm arc leaves the frame west of two 1.5 cm Palmer Mill Road beds. The 1 cm tip bends northwest beyond sampled ground while all three 1.5–2.5 cm Palmer Mill Road beds lie outside 2 cm to its east. Check the northern 1–2 cm turn against the Palmer Mill Road group and plausible vent positions for Rn-C.
 
@@ -94,7 +94,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Taupō eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Taupō eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/taupo-232/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -103,7 +103,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 2.25 |
 | Weibull | 0.133 |
 
-The survey-majority screen retains 10 contour ranks. The power law assigns 2.23 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The survey-majority screen retains 10 contour ranks. The power law assigns 2.23 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/taupo-232/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/taupo-232/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 The Smithsonian entry carries an uncertain VEI 6 for the entire eruption. Rn-C is an individual ash bed. Smith’s mapped Waiwhiowhio Road label gives 10–20 mm. Its value is tested both as a range and as a ceiling. The other phase 4 subunits and the ignimbrite are outside the target.
 

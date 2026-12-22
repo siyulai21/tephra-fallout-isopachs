@@ -63,15 +63,15 @@ ODP Hole 797B in the Yamato Basin contains a 3 cm Aso-4 bed. At Yasuda on the Og
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **605** | 357–1,094 | 380–3,482 | 1.345 | 92.9% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/README.md) | **605** | 357–1,094 | 380–3,482 | 1.345 | 92.9% |
 
-The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz)
+The pointwise thickness quartiles are integrated over the same Earth domain as the median. The conditional volume interval comes from coherent whole-deposit draws. Geographic coverage uses held-out point events, including fitted minima. [Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/heldout.csv.gz)
 
 ## Isopachs at three scales
 
-![Aso-4 caldera-forming eruption. Solid median isopachs for 86.4 ± 1.1 ka at full-deposit, proximal and intermediate scales.](results/wrapped-angular-covariance/deposit.png)
+![Aso-4 caldera-forming eruption. Solid median isopachs for 86.4 ± 1.1 ka at full-deposit, proximal and intermediate scales.](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outer isopach encloses 116 of 116 modeled records. The 64 cm innermost level encloses the vent and 2 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](results/wrapped-angular-covariance/deposit.json)
+The 1 cm outer isopach encloses 116 of 116 modeled records. The 64 cm innermost level encloses the vent and 2 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/deposit.json)
 
 **Geological review. Defer interpreting the affected feature.** The clipped 32 and 64 cm arcs rely on one northern and two southeastern beds, with no station within 80 km of the vent. The cropped 1–8 cm lines turn east, while the 16–64 cm loops bulge south between isolated southwestern and southeastern cores. Pacific cores support the 1–8 cm extension east of the 16–64 cm loops, but the southernmost 1 cm point lies 1,160 km from the nearest station. Check the southern Pacific margin against independent cores and compare the 1–8 cm arcs after omitting CSH1.
 
@@ -102,9 +102,9 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 1,169 |
 | Weibull | 860 |
 
-The three continuations use 18 shared contour ranks selected using the site-bracket screen. The finite-Earth power law assigns 769 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
+The three continuations use 18 shared contour ranks selected using the site-bracket screen. The finite-Earth power law assigns 769 km³ beyond the outer anchor. Its infinite-plane tail diverges. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Volume estimates and tail diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/volume-methods/volume-methods.csv) · [Selection and integration rules](../../docs/methods/wrapped-volume.md)
 
-![Aso-4 caldera-forming eruption. Thickness versus square root of area with extrapolations and bulk volumes.](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Aso-4 caldera-forming eruption. Thickness versus square root of area with extrapolations and bulk volumes.](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 ## Evidence and checks
 
@@ -112,4 +112,4 @@ The 2.5 cm Shatsky bed and 32 cm CSH1 bed influence opposite margins of the obse
 
 At Wakasa Bay WB6, glassy ash patches occupy part of a sample spanning 6 cm. Retaining WB6 as an occurrence changes the regional median there from 6.61 to 6.50 cm. The 8 cm contour moves 7.4 km toward the vent along that bearing. [Wakasa Bay source audit](../../data/audits/Aso-4/occurrence-review/README.md#wakasa-bay-wb6) · [Matched contour comparisons](../../comparisons/wrapped-angular-covariance/core-reinspection/README.md)
 
-[Site predictions](results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/fce3d34f8b41bc1d48ac0fcd7ed1f74971797b8c/eruptions/aso-4)
+[Site predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/measured-sites.csv.gz) · [Contour support audit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/support.json.gz) · [Archive predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aso-4/results/wrapped-angular-covariance/archive-probes.json) · [Preceding publication](https://github.com/siyulai21/tephra-fallout-isopachs/tree/fce3d34f8b41bc1d48ac0fcd7ed1f74971797b8c/eruptions/aso-4)

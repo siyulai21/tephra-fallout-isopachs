@@ -66,9 +66,9 @@ In the [overlay](controls.png), rings at station positions come from projecting 
 
 ## Interpretation and sensitivity
 
-[Coverage](coverage.csv) · [Scenario results](wrapped-sensitivity.csv) · [Principal fit](../../../eruptions/askja-1875/results/wrapped-angular-covariance/README.md)
+[Coverage](coverage.csv) · [Scenario results](wrapped-sensitivity.csv) · [Principal fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/askja-1875/results/wrapped-angular-covariance/README.md)
 
-Locations span about 0.91 km at 014 to 144.92 km at 093. All distant observations are east or northeast of the source. The sea beyond Iceland, the western sector and near-source gaps require extrapolation. The model includes continuation below 1 cm. It has no layer-specific mainland Scandinavian observations. The [conditional volume interval](../../../eruptions/askja-1875/results/wrapped-angular-covariance/README.md) excludes uncertainties from dating, bed attribution, field preservation, registration, missing surveys and competing assignments.
+Locations span about 0.91 km at 014 to 144.92 km at 093. All distant observations are east or northeast of the source. The sea beyond Iceland, the western sector and near-source gaps require extrapolation. The model includes continuation below 1 cm. It has no layer-specific mainland Scandinavian observations. The [conditional volume interval](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/askja-1875/results/wrapped-angular-covariance/README.md) excludes uncertainties from dating, bed attribution, field preservation, registration, missing surveys and competing assignments.
 
 In the [field sensitivity runs](wrapped-sensitivity.csv), the median at 017 is 209 cm with all sites, 211 cm without both later sections and 153 cm without the 23 fitted Sparks proximal dots. The two ambiguous assignments give 195 and 191 cm. Omitting the two thinnest dots, the shoreline contacts or the reported minimum leaves the sampled 1 cm crossing at 150 km along bearing 83.79° toward 093. All scenarios share that crossing at 5 km resolution. Other bearings can differ.
 

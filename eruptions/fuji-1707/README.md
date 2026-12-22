@@ -67,19 +67,19 @@ Two larger uncertainties remain. The two thickest readings, 60 cm at MK-4 and 50
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Geographic score ↓ | [Mean 95% coverage across blocks (points)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.244** | 0.159–0.400 | 0.13–1.21 | 1.255 | 89.8% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/README.md) | **0.244** | 0.159–0.400 | 0.13–1.21 | 1.255 | 89.8% |
 
 The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 62 of 69 fall inside their 95% predictive intervals. The 18 distal tests repeat one geographic block, where [inverse-distance controls](../../comparisons/wrapped-angular-covariance/idw-control/README.md) predict better.
 
 The upper endpoint of the standard interval is sensitive to simulation depth. The two editions originally stopped at different draw counts. At [16,384 draws per population](../../data/audits/fuji-1707/speedway/README.md#how-stable-is-the-upper-limit) the upper limits are within 0.001 km³ of one another, much closer than the spread between populations.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Median thickness isopachs of Mount Fuji Hōei eruption at three scales](results/wrapped-angular-covariance/deposit.png)
+![Median thickness isopachs of Mount Fuji Hōei eruption at three scales](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm outer contour encloses 66 of 69 sites (95.7%). Only MK-4 (row 38), whose layer assignment is disputed, lies inside the vent-connected 64 cm contour. All accepted sites lie east of the source. Most are clustered along the eastern flank and the distal footprint depends on a small number of sections. Westward continuation is unconstrained. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/fuji-1707/coverage.csv)
+The 1 cm outer contour encloses 66 of 69 sites (95.7%). Only MK-4 (row 38), whose layer assignment is disputed, lies inside the vent-connected 64 cm contour. All accepted sites lie east of the source. Most are clustered along the eastern flank and the distal footprint depends on a small number of sections. Westward continuation is unconstrained. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/fuji-1707/coverage.csv)
 
 **Geological review. Use this feature with caution.** The 1–16 cm arcs leave the east frame and the nested 32–64 cm core has just one site inside 64 cm, disputed MK-4 at 60 cm. The 1–4 cm lines cross the east edge through dense sampling while the 8–64 cm loops crowd together on the unsampled west side. The 8–64 cm core blurs and the 1–4 cm tips look angular, with 1 cm reaching 41 km past Fujisawa and two thinner sites off frame. Check the MK-4 and MK-2 unit assignments and trace the 1 cm crossing between Fujisawa and Ichihara on the saved field.
 
@@ -103,7 +103,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Mount Fuji Hōei eruption](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Mount Fuji Hōei eruption](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -112,7 +112,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 2.33 |
 | Weibull | 0.230 |
 
-The survey-majority screen retains 14 contour ranks. The power law assigns 2.19 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The survey-majority screen retains 14 contour ranks. The power law assigns 2.19 km³ beyond the outer fitted rank. **The power-law tail diverges on an infinite plane.** The finite Earth sets the cutoff. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 Unit A is the basal part of Ho-I. Magill et al. (2015), Table 4, give 5.0–8.5 × 10¹⁰ kg for this unit, equivalent to 0.050–0.085 km³ at their assumed 1,000 kg/m³. This reconstruction is larger. Its geographic coverage and extrapolation contribute uncertainty beyond the conditional interval.
 

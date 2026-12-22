@@ -24,7 +24,7 @@ The shapes driving probability and expectation differ. Among the retained compon
 
 **Even replacing every simulated volume above 10,000 km³ with the smallest value in the sample leaves the 97.5th percentile at 267.45 km³.** Simply capping the 431 largest values at the volume of Earth would leave the percentile unchanged. The remaining simulations already put substantial weight on very large deposits.
 
-This retrospective check of 16 December 2026 keeps all 131,072 [archived draws](../../../eruptions/mocho-enco/results/wrapped-angular-covariance/earth-integrals.json) at equal weight. The 100 and 10,000 km³ thresholds come from the [earlier probability analysis](../enco-projection/README.md). They test the model’s behavior. Neither is a proposed geological limit. Each row is a separate calculation with the same sample size.
+This retrospective check of 16 December 2026 keeps all 131,072 [archived draws](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/mocho-enco/results/wrapped-angular-covariance/earth-integrals.json) at equal weight. The 100 and 10,000 km³ thresholds come from the [earlier probability analysis](../enco-projection/README.md). They test the model’s behavior. Neither is a proposed geological limit. Each row is a separate calculation with the same sample size.
 
 | Values allowed to change | Count | Smallest attainable 97.5th percentile (km³, rounded) |
 |---|---:|---:|

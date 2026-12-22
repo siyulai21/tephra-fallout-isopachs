@@ -60,7 +60,7 @@ About **half the decrease** from first to primary occurs outside the last fitted
 
 ## Did the forecasts improve?
 
-[Measured sites in common](matched.csv) · [Individual range comparisons](intervals.csv) · [Field scores for every eruption](../../../../comparisons/field-validation.csv) · [Current held-out predictions](../../../../eruptions/calbuco-2015/results/wrapped-angular-covariance/heldout.csv.gz)
+[Measured sites in common](matched.csv) · [Individual range comparisons](intervals.csv) · [Field scores for every eruption](../../../../comparisons/field-validation.csv) · [Current held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/heldout.csv.gz)
 
 **The geographic score improved on shared targets, but the reported coverage gain mostly reflects reclassification.** I refitted both surveys on the same reference engine. The original posterior, geographic and other partitions, predictions after decompression and volume calculations reproduced the prior release exactly. Match by evidence ID, coordinates and observed point depth, excluding minima on both sides. With equal weight for each of 136 common readings, mean negative log score fell from 1.507 to 1.432 nats and coverage at 95% rose from 133 to 134. DB290415-3 moved inside, R-C29 and R-C35 stayed outside. Of the old eight misses, five were actually signed observations. In the revised edition the 137th point is the tentative CAL052. The [case table](../../../../eruptions/calbuco-2015/README.md#volumes-and-geographic-prediction) gives blocks equal weight.
 
@@ -70,7 +70,7 @@ One shared site, CAL040, changed geographic block from 3 to 2. Cz.18 replaced CA
 
 ## How precise is the volume interval?
 
-[Order statistics](precision.csv) · [Simulation assumptions and proof](../../../../docs/methods/quantile-ranks.md) · [Whole-deposit draws](../../../../eruptions/calbuco-2015/results/wrapped-angular-covariance/earth-integrals.json)
+[Order statistics](precision.csv) · [Simulation assumptions and proof](../../../../docs/methods/quantile-ranks.md) · [Whole-deposit draws](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/earth-integrals.json)
 
 The conditional 95% volume interval changed from 0.373–3.224 to 0.357–3.494 km³. Both runs stopped at 1,024 draws per population. The two new upper endpoints differ by 11.5% of the pooled endpoint. In an exploratory check, ranks 1,973 and 2,019 of 2,048 bracket the simulated 97.5th percentile at 2.84–4.28 km³ in the first edition and 2.85–4.72 in the primary edition. The calculation allows 5% simultaneous error over three quantiles, two fixed fits and five possible budgets. It assumes independent draws with the target average distribution, conditional on the fitted populations and numerical grid. The simulation uncertainty alone leaves the direction of change unresolved. These ranges describe numerical precision, not further limits on physical fallout.
 

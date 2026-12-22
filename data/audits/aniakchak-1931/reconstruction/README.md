@@ -2,7 +2,7 @@
 
 **Decision on 18 December 2026 UTC.** Publish the [opening fall at Main Crater](../../../../eruptions/aniakchak-1931-t1/README.md) provisionally. The reconstruction adds Alaska to the atlas. It supports a thick northern lobe conditional on the mapped ash correlations. Its central footprint conflicts with field observations and its distant extent depends heavily on a few thin beds. Defer a [whole-eruption estimate](../T2.md) until the later airborne deposits can be separated from other material. No new likelihood, site or preferred vent was selected from these comparisons.
 
-[Field readings and sample crosswalk](READINGS.md) · [Signed protocol](../PROTOCOL.md) · [Incomplete-section test](DISTANCE.md) · [Study inputs](../plan.csv) · [Conditional volume draws](../../../../eruptions/aniakchak-1931-t1/results/wrapped-angular-covariance/earth-integrals.json)
+[Field readings and sample crosswalk](READINGS.md) · [Signed protocol](../PROTOCOL.md) · [Incomplete-section test](DISTANCE.md) · [Study inputs](../plan.csv) · [Conditional volume draws](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/aniakchak-1931-t1/results/wrapped-angular-covariance/earth-integrals.json)
 
 ## What moves the map?
 

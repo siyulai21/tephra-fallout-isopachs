@@ -7,6 +7,13 @@ import warnings
 import pytest
 
 
+def pytest_sessionstart(session):
+    # Older evidence tests read the signed replay fixtures during collection.
+    from scripts.wrapped_archive import restore
+
+    restore()
+
+
 @pytest.fixture(scope="session")
 def published_artifacts():
     """Restore the signed files once for tests that replay a published fit."""

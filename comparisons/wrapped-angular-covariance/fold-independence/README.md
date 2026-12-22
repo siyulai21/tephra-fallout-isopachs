@@ -33,7 +33,7 @@ The [outer-only fallback](../../../src/empirical_isopach/models/wrapped_angular/
 
 ## A counterexample with two points
 
-In the [Tambora table](../../../data/inputs/tambora-supplied-observations.csv), line 5 is a 60 cm reading and line 6 a 20 cm reading. Both belong to [geographic block 2](../../../eruptions/tambora/results/wrapped-angular-covariance/partitions.json). For a stress test only, represent both as upper limits. The effect does not depend on what values those limits take.
+In the [Tambora table](../../../data/inputs/tambora-supplied-observations.csv), line 5 is a 60 cm reading and line 6 a 20 cm reading. Both belong to [geographic block 2](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tambora/results/wrapped-angular-covariance/partitions.json). For a stress test only, represent both as upper limits. The effect does not depend on what values those limits take.
 
 | Quantity | As released | Both reports changed |
 | --- | ---: | ---: |

@@ -67,7 +67,7 @@ The two field feeds reverse the order of the endpoint columns. Both endpoints of
 
 | Reconstruction | Median map (km³) | Q25–Q75 map integrals (km³) | Conditional 95% volume interval (km³) | Measured geographic score ↓ | [Mean 95% coverage across blocks (measured beds)](../../comparisons/coverage.md) |
 |---|---:|---:|---:|---:|---:|
-| [Wrapped angular covariance](results/wrapped-angular-covariance/README.md) | **0.568** | 0.356–0.991 | 0.357–3.49 | 1.425 | 98.0% |
+| [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/README.md) | **0.568** | 0.356–0.991 | 0.357–3.49 | 1.425 | 98.0% |
 
 Pointwise quantile maps and whole-deposit draws give different summaries. About **56.9%** of the median-map volume lies outside the site hull, including **40.4%** beyond the farthest fitted radius. The [spatial calculation](../../comparisons/survey-extent.md) uses equal-area radii. The model draws condition on the chosen continuation and source decisions.
 
@@ -75,13 +75,13 @@ Pointwise quantile maps and whole-deposit draws give different summaries. About 
 
 Geographic forecasts cover 135 of 137 measurements at 95%. The table gives the four blocks equal weight. Among 136 unchanged measurements, coverage rose from 133 to 134. Five earlier misses ceased to count as measurements after their source signs were restored. The seven minima enter the fit at their lower bounds. Their separate geographic exceedance loss is 2.147 nats. At Cz.9 the forecast assigns just 1.6% probability to a depth above 3 cm. The packet's combined score of 1.773 includes all fitted events.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](results/wrapped-angular-covariance/report.json) · [Held-out predictions](results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv)
 
 ## Isopachs at three scales
 
-![Median Calbuco thickness at three scales, with the main lobe running northeast](results/wrapped-angular-covariance/deposit.png)
+![Median Calbuco thickness at three scales, with the main lobe running northeast](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/deposit.png)
 
-The 1 cm plotting floor encloses just **63 of 205** accepted observations. The 64 cm innermost contour encloses the vent and two sites in one footprint. The map integrates thinner fallout over Earth. See the [observation overview](observations/overview.png) for the more distant Argentine transects. [Contour support](results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/calbuco-2015/primary/coverage.csv)
+The 1 cm plotting floor encloses just **63 of 205** accepted observations. The 64 cm innermost contour encloses the vent and two sites in one footprint. The map integrates thinner fallout over Earth. See the [observation overview](observations/overview.png) for the more distant Argentine transects. [Contour support](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/support.json.gz) · [Survey coverage](../../data/audits/calbuco-2015/primary/coverage.csv)
 
 **Geological review. Use this feature with caution.** The cropped 1–4 cm arcs and closed 8–32 cm loops trend northeast, but the unlabeled 64 cm loop contains only 55 and 58 cm readings. Northeastern transects constrain the 4–64 cm loops, while the clipped 1–2 cm arcs lack southwestern stations. The 1–64 cm loops close northeast before an off-map cluster where nearby surveys record 2 cm and 0.4–0.5 cm. Compare the two surveys near Cz.14 and Cz.15 before extending the northeastern 1 cm line.
 
@@ -105,7 +105,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 ## Thickness–√area extrapolations
 
-![Bulk airfall volume alternatives for Calbuco](results/wrapped-angular-covariance/volume-methods/thickness-area.png)
+![Bulk airfall volume alternatives for Calbuco](https://raw.githubusercontent.com/siyulai21/tephra-fallout-isopachs/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/volume-methods/thickness-area.png)
 
 | Bulk volume calculation | km³ |
 |---|---:|
@@ -114,7 +114,7 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 | Power law | 1.81 |
 | Weibull, scale unidentified | 1.81 |
 
-The survey-majority screen retains 33 ranks. The shared mapped core contributes 0.318 km³. **The Weibull fit reaches its power-law limit.** Both tails diverge on an infinite plane. The finite Earth cutoff gives the same result twice, so their agreement supplies no independent check. [Contour selection](results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
+The survey-majority screen retains 33 ranks. The shared mapped core contributes 0.318 km³. **The Weibull fit reaches its power-law limit.** Both tails diverge on an infinite plane. The finite Earth cutoff gives the same result twice, so their agreement supplies no independent check. [Contour selection](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/volume-methods/contour-selection.csv) · [Extrapolation diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/volume-methods/volume-methods.csv)
 
 ## What happens without the main lobe?
 
@@ -122,4 +122,4 @@ The northeast quadrant contains 133 measurements, 54 ranges and all 14 limits. H
 
 Mean absolute log error in the large fold is **5.07** for the wrapped bed and **1.87** for geometric inverse-distance weighting. Each smaller quadrant favours the wrapped field. The equal-fold comparison and performance at a typical measured location therefore give different rankings. This tests prediction when the main plume is entirely missing from training. It cannot identify the true thickness to the southwest.
 
-[Training and test rows](results/wrapped-angular-covariance/partitions.json) · [Fold comparisons](../../comparisons/wrapped-angular-covariance/idw-control/additional/calbuco-2015-337d8d3a0568/fold-scores.csv) · [Control method](../../comparisons/wrapped-angular-covariance/idw-control/README.md) · [Search and remaining gaps](../../data/audits/calbuco-2015/SEARCH_AND_GAPS.md)
+[Training and test rows](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/partitions.json) · [Fold comparisons](../../comparisons/wrapped-angular-covariance/idw-control/additional/calbuco-2015-337d8d3a0568/fold-scores.csv) · [Control method](../../comparisons/wrapped-angular-covariance/idw-control/README.md) · [Search and remaining gaps](../../data/audits/calbuco-2015/SEARCH_AND_GAPS.md)
