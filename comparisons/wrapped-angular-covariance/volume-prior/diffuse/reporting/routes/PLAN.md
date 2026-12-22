@@ -1,6 +1,6 @@
 # Can a shared itinerary change which layout best distinguishes two deposits?
 
-16 December 2026 UTC. Starting revision `a80a525e8fcfc8c8d650dc24cee9329d516aa64a`. We know the [independent-visit results](../effort/README.md), the [two-site example](https://github.com/siyulai21/tephra-fallout-isopachs/blob/v0-legacy-docs-archive/docs/methods/paired-visits.md) and the [pair comparison theorem](https://github.com/siyulai21/tephra-fallout-isopachs/blob/v0-legacy-docs-archive/docs/methods/visit-order.md). This is a new development calculation on exposed synthetic fields. There are no new errors, fitted packets, protected trials or real thickness observations. A second reader has the pair question and is checking the likelihood by a separate route.
+16 December 2026 UTC. Starting revision `a80a525e8fcfc8c8d650dc24cee9329d516aa64a`. We know the [independent-visit results](../effort/README.md), the [two-site example](../../../../../../docs/methods/paired-visits.md) and the [pair comparison theorem](../../../../../../docs/methods/visit-order.md). This is a new development calculation on exposed synthetic fields. There are no new errors, fitted packets, protected trials or real thickness observations. A second reader has the pair question and is checking the likelihood by a separate route.
 
 ## Keep the effort and evidence fixed
 

@@ -130,7 +130,7 @@ Use controls 0–5 and responses F, T, U, J, V, W for the last two tables. These
 
 For each law use a symmetric covariance root and two independent stratified populations, seed 967837. Draw 16,384 per population or 65,536 for F and J. Assign independent normal vectors by stratum before grouping. In a preliminary test a single changed component choice displaced 11,308 other normal vectors under a group-ordered stream. Indexing them by stratum isolated the change. Common random numbers across fits help comparison. Each stratum within a population still needs its own innovation.
 
-One fixed look covers 2 installations × 29 fits × 3 probabilities = 174 [rank bounds](https://github.com/siyulai21/tephra-fallout-isopachs/blob/v0-legacy-docs-archive/docs/methods/quantile-ranks.md), family coverage at least 95% under the fitted laws and fine grid. Divide opposite rank endpoints for conservative ratios. Do not pool installations. This addresses simulation error only. It does not cover data selection, quadrature error, fitting error, physical uncertainty or exploratory decisions across studies. We had seen earlier refits when choosing this fixed replay.
+One fixed look covers 2 installations × 29 fits × 3 probabilities = 174 [rank bounds](../../../../docs/methods/quantile-ranks.md), family coverage at least 95% under the fitted laws and fine grid. Divide opposite rank endpoints for conservative ratios. Do not pool installations. This addresses simulation error only. It does not cover data selection, quadrature error, fitting error, physical uncertainty or exploratory decisions across studies. We had seen earlier refits when choosing this fixed replay.
 
 ### What the checks establish
 

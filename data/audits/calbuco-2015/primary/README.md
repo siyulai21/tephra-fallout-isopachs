@@ -70,7 +70,7 @@ One shared site, CAL040, changed geographic block from 3 to 2. Cz.18 replaced CA
 
 ## How precise is the volume interval?
 
-[Order statistics](precision.csv) · [Simulation assumptions and proof](https://github.com/siyulai21/tephra-fallout-isopachs/blob/v0-legacy-docs-archive/docs/methods/quantile-ranks.md) · [Whole-deposit draws](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/earth-integrals.json)
+[Order statistics](precision.csv) · [Simulation assumptions and proof](../../../../docs/methods/quantile-ranks.md) · [Whole-deposit draws](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/calbuco-2015/results/wrapped-angular-covariance/earth-integrals.json)
 
 The conditional 95% volume interval changed from 0.373–3.224 to 0.357–3.494 km³. Both runs stopped at 1,024 draws per population. The two new upper endpoints differ by 11.5% of the pooled endpoint. In an exploratory check, ranks 1,973 and 2,019 of 2,048 bracket the simulated 97.5th percentile at 2.84–4.28 km³ in the first edition and 2.85–4.72 in the primary edition. The calculation allows 5% simultaneous error over three quantiles, two fixed fits and five possible budgets. It assumes independent draws with the target average distribution, conditional on the fitted populations and numerical grid. The simulation uncertainty alone leaves the direction of change unresolved. These ranges describe numerical precision, not further limits on physical fallout.
 

@@ -85,7 +85,7 @@ The altered split lies outside the assumed simple joint geometry. This is a limi
 
 ## Decision and next measurement
 
-Keep this as a reproducible development benchmark. No changes to released methods, accepted sites or validation. Before a field comparison, seek a section with both defensible distal phase attribution and a verified final window. Prioritize [the Mazama window](https://github.com/siyulai21/tephra-fallout-isopachs/blob/v0-legacy-docs-archive/docs/research/work/phase-evidence.md#next-test). For a further synthetic test, vary the phase observed independently across rays, withhold the sampling key, allow off-grid winds and broad tails, and score the value of a distal phase measurement against another total at the same cost. Freeze new worlds before tuning. Use separate field material for validation.
+Keep this as a reproducible development benchmark. No changes to released methods, accepted sites or validation. Before a field comparison, seek a section with both defensible distal phase attribution and a verified final window. Prioritize [the Mazama window](../../../docs/research/work/phase-evidence.md#next-test). For a further synthetic test, vary the phase observed independently across rays, withhold the sampling key, allow off-grid winds and broad tails, and score the value of a distal phase measurement against another total at the same cost. Freeze new worlds before tuning. Use separate field material for validation.
 
 ## Reproduce the study
 

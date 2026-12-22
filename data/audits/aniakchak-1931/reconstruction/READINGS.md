@@ -23,7 +23,7 @@ I matched the [source digests](../../../sources/aniakchak-1931-t1/sources.csv), 
 
 ## Rechecking the forecast failures
 
-The [paired forecast comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/v0-legacy-docs-archive/docs/methods/target-robustness.md#compare-holdouts-on-the-same-field-rows) implicated two nearby stations. On pp. 140–141, 51 has 2.8 cm, and 52 and 53 each have 1 cm on soil with underlined map labels. At 52 leave out 2 cm of reworked material above and retain the map repair of the longitude repeated from 51. At 53 leave out the separate 6 cm bed B. The failure at 53 persists without the position problem at 52. All three predictions are from a single distal test.
+The [paired forecast comparison](../../../../docs/methods/target-robustness.md#compare-holdouts-on-the-same-field-rows) implicated two nearby stations. On pp. 140–141, 51 has 2.8 cm, and 52 and 53 each have 1 cm on soil with underlined map labels. At 52 leave out 2 cm of reworked material above and retain the map repair of the longitude repeated from 51. At 53 leave out the separate 6 cm bed B. The failure at 53 persists without the position problem at 52. All three predictions are from a single distal test.
 
 At site 31, [AVO sample ANI-31A](https://avo.alaska.edu/geochem/sample/63512) concerns 11–12 cm. Adding the other 3.5 cm in the opening fall (p. 122) recovers the registered 14.5–15.5 cm. Counting the sample as a second station or replacing the unit by one layer would misstate the evidence.
 
