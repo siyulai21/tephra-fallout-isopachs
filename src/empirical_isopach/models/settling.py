@@ -4,7 +4,7 @@ The integrated kernel and priors are described in models/README.md. All
 lengths are km. Thickness is in natural log cm, including predicted beds.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 from scipy.optimize import minimize
@@ -16,6 +16,7 @@ from ..core.likelihood import censored_terms
 
 FAMILY = "advective-settling"
 TAPERED = f"{FAMILY}+vent-taper"
+SHARED = f"{TAPERED}+shared-thinning"
 # Log vent thickness, log effective release height, log settling ratio,
 # east and north wind ratios, log scatter. Penalties are in these coordinates.
 CENTRE = np.log([100., 15., .02, 1., 1., .8])
@@ -301,12 +302,36 @@ def _total(chart, theta, turning, taper=None):
 
 
 @dataclass(frozen=True)
+class _SharedThinning:
+    """One log loss for all populations, conditional on the tapered pilot."""
+    axis: np.ndarray
+    span: float
+    strength: float
+
+    def basis(self, chart, rim):
+        from .wrapped_angular.reach import CORE_KM, TURN
+
+        r, xy = chart
+        fraction = np.clip(self.span/(TURN/3) - 1., 0., 1.)
+        gap = fraction**2 * (3 - 2*fraction)
+        q = np.hypot(r, CORE_KM)
+        rear = (.5*(1 - xy @ self.axis/q))**3
+        radial = (1 - CORE_KM/q) * np.maximum(0., 1 - (r/rim)**2)
+        return 3*np.log1p(gap * rear * radial)
+
+
+@dataclass(frozen=True)
 class Populations(Plume):
     turning: bool
     taper: _Taper | None = None
+    thinning: _SharedThinning | None = None
 
     def _predict(self, chart):
-        return _total(chart, self.parameters, self.turning, self.taper)
+        mu, jac = _total(chart, self.parameters, self.turning, self.taper)
+        if self.thinning is None:
+            return mu, jac
+        loss = self.thinning.basis(chart, self.domain.rho_max)
+        return mu - self.thinning.strength*loss, np.column_stack((jac, -loss))
 
 
 def _prior(turning):
@@ -540,3 +565,74 @@ def fit(data, latitude):
 def fit_tapered(data, latitude):
     """Joint settling with partially pooled winds and tapered broad vent terms."""
     return _fit(data, latitude, regularize_drift=True, taper_vent=True)
+
+
+def _sparse_arc(xy, domain):
+    """Widest open arc with at most 5% of the distinct non-vent sites."""
+    from .wrapped_angular.reach import ANGLE_TOL, AngularReach, TURN
+
+    if len(AngularReach.directions(xy, domain)) < 4:
+        return None
+    sites = np.unique(xy[np.any(xy != 0, axis=1)], axis=0)
+    rays = np.sort(np.arctan2(*(sites * [1/domain.axis_scale, domain.axis_scale]).T))
+    step = 1 + len(rays)//20
+    widths = np.r_[rays[step:], rays[:step] + TURN] - rays
+    span = widths.max()
+    if span <= TURN/3 + ANGLE_TOL:
+        return None
+    # No preferred direction between tied gaps, even across the map seam.
+    centres = rays[widths >= span - ANGLE_TOL] + span/2
+    rear = np.array([np.sin(centres).mean(), np.cos(centres).mean()])
+    return span, rear
+
+
+def _share_thinning(pilot, data):
+    arc = _sparse_arc(data.xy, pilot.domain)
+    if arc is None:
+        return pilot
+    span, rear = arc
+    survey = _survey(data.xy, pilot.domain)
+    # Pool the same dimensionless winds as _drift_penalty. The optional
+    # rotating transport term participates in the total but has no fixed axis.
+    p = pilot.parameters[:15].reshape(3, 5)
+    wind = p[:, 3:]
+    k = np.hypot(np.exp(p[:, 2]), np.linalg.norm(wind, axis=1))
+    drift = (wind/(k + np.exp(-p[:, 1]))[:, None]).mean(axis=0)
+    speed = np.linalg.norm(drift)
+    forward = drift + survey.resultant
+    if speed < 1.e-10 or forward @ rear >= -1.e-10:
+        return pilot
+    axis = forward/np.linalg.norm(forward) - rear
+    shape = _SharedThinning(axis/np.linalg.norm(axis), span, speed)
+    chart = _chart(data.xy, pilot.domain)
+    mu, _ = pilot._predict(chart)
+    loss = shape.basis(chart, pilot.domain.rho_max)
+
+    def terms(a):
+        return _bed_terms(mu - a*loss, pilot.parameters[-1], data, survey.weights)
+
+    # Optimize relative to the pooled speed so a nearly calm pilot has
+    # little leverage. Fit the total with the same bed and censoring model.
+    def objective(x):
+        value, grad, _, _ = terms(speed*x[0])
+        return value + 2*(x[0]-1)**2, 4*(x-1) - speed*(grad @ loss)
+
+    fit = minimize(objective, [1.], jac=True, method="L-BFGS-B", bounds=[(0., 1.5/speed)],
+                   options=dict(ftol=1.e-12, maxls=40))
+    if not fit.success or not np.isfinite(fit.fun):
+        raise ArithmeticError("Shared settling thinning did not converge")
+    strength = speed*fit.x[0]
+    if strength == 0:
+        return pilot
+    # Append conditional variance for the new coefficient. Treat pilot
+    # direction, gap and prior scale as fixed, as for the vent taper.
+    curvature = terms(strength)[3]
+    covariance = np.pad(pilot.covariance, (0, 1))
+    covariance[-1, -1] = 1/(4/speed**2 + curvature @ (loss**2))
+    return replace(pilot, thinning=replace(shape, strength=strength), covariance=covariance,
+                   at_bound=pilot.at_bound or strength >= 1.5 - 1.e-6)
+
+
+def fit_shared(data, latitude):
+    """Vent-tapered settling with one training-conditioned rear thinning rate."""
+    return _share_thinning(fit_tapered(data, latitude), _training(data))

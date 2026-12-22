@@ -102,10 +102,15 @@ def pair(record, model, reference, *, baseline=None):
         bearings = 2*max(bearings, 720 if fit.turning else 240)
         receipt["settling"] = dict(populations=4 if fit.turning else 3, turning=fit.turning,
                                     bearings=bearings, radii=radii)
-        if model.name == settling.TAPERED:
+        if model.name in (settling.TAPERED, settling.SHARED):
             receipt["settling"]["vent_taper"] = None if fit.taper is None else dict(
                 axis_east_north=fit.taper.axis.tolist(), scale_km=fit.taper.scale.tolist(),
                 strength=fit.taper.strength.tolist(),
+            )
+        if model.name == settling.SHARED:
+            receipt["settling"]["shared_thinning"] = None if fit.thinning is None else dict(
+                axis_east_north=fit.thinning.axis.tolist(), gap_degrees=np.degrees(fit.thinning.span),
+                strength=fit.thinning.strength, conditional_sd=np.sqrt(fit.covariance[-1, -1]),
             )
     fields = [reference_grid, sample_field(Median(fit), data, latitude, n_radii=radii, n_angles=bearings)]
     if model.name in (SMOOTH_NARROW, f"{reach.FAMILY}+{NARROW}", f"{reach.FAMILY}+{reach.TREND}"):

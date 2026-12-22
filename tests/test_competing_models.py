@@ -328,7 +328,94 @@ def test_contracts_unsupported_reach_without_losing_vent(slug, sector, maximum):
             assert not footprint["detached"]
 
 
-@pytest.mark.parametrize("method", [settling.fit, settling.fit_tapered])
+def test_sparse_arc_counts_distinct_sites_across_seam_and_ignores_radial_cutoff():
+    domain = EarthDomain.wgs84(65.)
+    stretch = np.array([domain.axis_scale, 1/domain.axis_scale])
+    angles = np.radians(np.r_[np.linspace(-65, 65, 19), 180.])
+    xy = np.column_stack((np.sin(angles), np.cos(angles)))
+    span, rear = settling._sparse_arc(xy*stretch, domain)
+    assert np.degrees(span) == pytest.approx(230.)
+    np.testing.assert_allclose(rear, [0., -1.], atol=1.e-12)
+    rotate = np.array([[.6, -.8], [.8, .6]])
+    other = np.vstack((xy[::-1], np.repeat(xy[-1:], 30, axis=0), [0., 0.]))
+    width, direction = settling._sparse_arc((other @ rotate)*stretch, domain)
+    assert width == pytest.approx(span)
+    np.testing.assert_allclose(direction, rear @ rotate)
+    # With only 19 sites the isolated southern ray separates two narrow gaps.
+    assert settling._sparse_arc(np.delete(xy, 9, axis=0)*stretch, domain) is None
+    assert settling._sparse_arc(xy[:3]*stretch, domain) is None
+    ring = np.vstack((xy[:19], -xy[:19]))
+    ring[ring[:, 0] < 0] *= .02
+    assert settling._sparse_arc(ring*stretch, domain) is None
+
+
+def test_shared_loss_keeps_the_vent_and_antipode_and_weakens_toward_transport():
+    domain = EarthDomain.wgs84(43.)
+    stretch = np.array([domain.axis_scale, 1/domain.axis_scale])
+    axis = np.array([1., 0.])
+    term = settling._SharedThinning(axis, np.radians(180.), .4)
+    xy = np.array([[0., 0.], [-1., 0.], [-50., 0.], [0., 50.], [50., 0.],
+                   [domain.rho_max, 0.], [0., -domain.rho_max]])
+    v = term.basis(settling._chart(xy*stretch, domain), domain.rho_max)
+    np.testing.assert_allclose(v[[0, 5, 6]], 0., atol=1.e-14)
+    assert v[2] > v[3] > v[1] > v[4] >= 0.
+    rotated = replace(term, axis=axis[::-1])
+    chart = settling._chart(xy[:, ::-1]*stretch, domain)
+    np.testing.assert_allclose(rotated.basis(chart, domain.rho_max), v)
+
+
+def test_thick_bed_in_a_sparse_sector_can_veto_thinning():
+    domain = EarthDomain.wgs84(0.)
+    angles = np.radians(np.r_[np.linspace(-60., 60., 19), 180.])
+    xy = 30*np.column_stack((np.sin(angles), np.cos(angles)))
+    theta = settling._prior(False)[0].copy()
+    theta[[4, 9, 14]] = .15
+    theta[-1] = np.log(.2)
+    pilot = settling.Populations(domain, theta, np.eye(15), 3, False, False)
+    cm = pilot.distribution(xy).means[0].copy()
+    data = Observations(xy, cm, censored=np.zeros(20, bool), log_sd=np.zeros(20),
+                        row_ids=np.arange(20))
+    assert settling._share_thinning(pilot, data).thinning is not None
+    high = cm.copy()
+    high[-1] += 2.
+    assert settling._share_thinning(pilot, replace(data, log_value=high)) is pilot
+    calm = replace(pilot, parameters=settling._prior(False)[0])
+    assert settling._share_thinning(calm, data) is calm
+
+
+@pytest.mark.parametrize("slug", ["tajogaite-2021", "hudson-1991", "aso-4"])
+def test_shared_rate_uses_training_coverage_and_keeps_the_pilot(slug):
+    from src.empirical_isopach.core.audit import audited_data
+
+    case = next(item for item in datasets() if item["slug"] == slug)
+    data, meta = audited_data(case["path"])
+    lat = meta["vent_lonlat"][1]
+    pilot = settling.fit_tapered(data, lat)
+    field = settling.fit_shared(data.subset(np.arange(len(data.xy))[::-1]), lat)
+    np.testing.assert_array_equal(field.parameters, pilot.parameters)
+    before = pilot.distribution(data.xy)
+    after = field.distribution(data.xy)
+    assert np.all(after.means <= before.means)
+    if slug == "tajogaite-2021":
+        assert field.thinning is None
+        np.testing.assert_array_equal(field.covariance, pilot.covariance)
+        np.testing.assert_array_equal(after.means, before.means)
+        return
+    assert field.thinning is not None
+    if slug == "hudson-1991":
+        assert field.thinning.strength > .4
+    else:
+        assert field.thinning.strength < .2
+    np.testing.assert_array_equal(field.covariance[:-1, :-1], pilot.covariance)
+    assert field.covariance[-1, -1] > 0
+    loss = field.thinning.basis(settling._chart(data.xy, field.domain), field.domain.rho_max)
+    np.testing.assert_allclose(before.means[0] - after.means[0], field.thinning.strength*loss,
+                               atol=1.e-12)
+    np.testing.assert_allclose(after.variances[0] - before.variances[0],
+                               field.covariance[-1, -1]*loss**2, atol=1.e-12)
+
+
+@pytest.mark.parametrize("method", [settling.fit, settling.fit_tapered, settling.fit_shared])
 def test_repeated_transects_resolve_st_helens_but_are_required_for_a_turn(method):
     from src.empirical_isopach.core.audit import audited_data
 
@@ -348,7 +435,7 @@ def test_repeated_transects_resolve_st_helens_but_are_required_for_a_turn(method
     assert not method(data.subset(radius < 90.), lat).turning
 
 
-@pytest.mark.parametrize("family", [settling.FAMILY, settling.TAPERED])
+@pytest.mark.parametrize("family", [settling.FAMILY, settling.TAPERED, settling.SHARED])
 def test_joint_review_reports_its_own_grid_and_turn(family):
     from src.empirical_isopach.models.review import pair
 
@@ -356,7 +443,12 @@ def test_joint_review_reports_its_own_grid_and_turn(family):
     _, _, fields, receipt = pair(case, registry()[family], "eruptions",
                                  baseline="wrapped-angular-covariance")
     assert "crosswind_support" not in receipt  # reserved for Angular Reach diagnostics
-    if family == settling.TAPERED:
+    if family == settling.SHARED:
+        thinning = receipt["settling"].pop("shared_thinning")
+        assert 220 < thinning["gap_degrees"] < 240
+        assert thinning["strength"] > 0 and thinning["conditional_sd"] > 0
+        assert np.linalg.norm(thinning["axis_east_north"]) == pytest.approx(1.)
+    if family in (settling.TAPERED, settling.SHARED):
         taper = receipt["settling"].pop("vent_taper")
         assert taper["strength"][0] == 0 < taper["strength"][1]
         assert np.linalg.norm(taper["axis_east_north"]) == pytest.approx(1.)
