@@ -2,6 +2,7 @@ name: gemini-supervisor
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   schedule:
     - cron: '0 14 */3 * *'
   workflow_dispatch:
@@ -13,7 +14,7 @@ permissions:
 
 jobs:
   gemini-pr-review:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -53,8 +54,11 @@ jobs:
           4. It adds process/governance bureaucracy to docs/research/ or AGENTS.md.
           5. It modifies CHARTER.md, supervisor-gate.yml, or gemini-supervisor.yml without founder approval.
           6. It adds an eruption without primary observation provenance or hides holdout/model failures.
+          7. It adds or keeps a modeling method in src/empirical_isopach/models/ that is materially worse than the current method on quantitative prediction OR visual isopach review (only comparable, marginally less with clear tradeoff, or better is acceptable), fails to report both quantitative holdout metrics and visual/naturalness review, or duplicates full per-eruption result trees in eruptions/ without retiring superseded outputs.
+           8. It marks a dataset-expansion PR ready to merge without crossing the aggregate hard bar across its touched eruptions (>= 5 net added/corrected/removed primary observations total across the batch, OR a new distal/marine transect, upgrading a single-phase entry to full multi-phase airfall, or clearing a provisional warning) or omits regenerating publication products for every touched eruption.
+           9. It submits a brand-new eruption covering only a single layer or single phase when primary observations exist for other airfall phases of that eruption (unless explicitly documented that no other airfall phases exist or are recoverable anywhere in the literature).
 
-          APPROVE (verdict="APPROVE") ONLY if it resolves an open supervisor-directive, adds a new eruption in eruptions/, substantively expands an existing eruption with newly recovered primary observations (e.g., missed literature, marine cores, missing phases) and updates its published results, improves core modeling in src/, fixes a material data error, or shrinks repo bloat.
+          APPROVE (verdict="APPROVE") ONLY if it resolves a matching open supervisor-directive, adds a new explosive airfall eruption covering all recoverable airfall phases in eruptions/, merges a dataset-expansion batch meeting the aggregate hard bar across one or more eruptions (adding missed/new primary data from every phase and/or correcting/removing verified erroneous points + regenerating publication products), merges a modeling method/improvement in src/ that is at least comparable or better quantitatively and visually (or fixes failure modes found on newly added/refined eruptions), or shrinks repo bloat.
 
           Return STRICT JSON only:
           {{"verdict": "APPROVE" | "REQUEST_CHANGES", "summary": "2-sentence brutal verdict", "required_actions": ["concrete fix 1"]}}
@@ -148,13 +152,14 @@ jobs:
           Inspect the last 15 merged PRs on main against the Charter.
 
           Return status="INTERVENE" if ANY of these occurred:
-          - Zero or negligible modeling improvements in src/**/*.py across the last 10 PRs
-          - Relapse into diagnostic/audit/sensitivity PRs instead of adding new global eruptions or fixing src/
-          - Bloat in benchmarks/, comparisons/, or docs/research/
-          - Open supervisor-directive issues being ignored
-
-          Return STRICT JSON only:
-          {{"status": "GREEN" | "INTERVENE", "issue_title": "short directive title", "issue_body": "exact binding instructions for the next 2 PRs with concrete pass/fail criteria"}}
+           - Any of the 3 lanes (new full-eruption discovery, existing dataset expansion/refinement across all phases, or src/ modeling & failure-mode review) has 0 merged PRs across the last 10 commits
+           - Unpruned materially inferior experimental models in src/empirical_isopach/models/ or parallel result bloat in eruptions/
+           - Stale expansion Draft PRs open > 14 days without reaching the aggregate hard bar or being closed
+           - Relapse into diagnostic-only/audit PRs or bloat in benchmarks/, comparisons/, or docs/research/
+           - Open supervisor-directive issues being ignored
+           
+           Return STRICT JSON only:
+           {{"status": "GREEN" | "INTERVENE", "issue_title": "[DISCOVERY|EXPANSION|MODELING] short directive title", "issue_body": "exact binding instructions with concrete pass/fail criteria"}}
 
           === CHARTER ===
           {charter}

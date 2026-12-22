@@ -2,12 +2,14 @@ name: supervisor-gate
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
 
 jobs:
   enforce-hard-invariants:
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -81,7 +83,17 @@ jobs:
                       f"STUDY_BLOAT: +{study_net_lines} net lines in benchmarks/ or comparisons/ "
                       f"(limit: +{MAX_STUDY_NET_LINES}) without touching src/**/*.py or an eruption case."
                   )
-
+          # 3b. Hard cap on new benchmark files even on mission PRs
+          new_bench = [
+              p for p in subprocess.check_output(
+                  ["git", "diff", "--name-only", "--diff-filter=A", f"{base}...HEAD"], text=True
+              ).splitlines()
+              if p.startswith("benchmarks/")
+          ]
+          if len(new_bench) > 3:
+              errors.append(
+                  f"BENCHMARK_PIGGYBACK: Added {len(new_bench)} new files in benchmarks/ (hard max: 3 per PR)."
+              )
           # 4. Governance size ratchet: if > 35 KB, forbid ANY increase; if <= 35 KB, forbid crossing 35 KB
           def gov_size_at(ref):
               files = subprocess.check_output(
