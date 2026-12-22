@@ -131,8 +131,13 @@ def test_recover_direction_and_flag_missing_contour():
     truth = settling.CENTRE + [0, 0, 0, .1, -.05, 0]
     z, _ = settling._kernel(settling._chart(xy, EarthDomain.wgs84(0)), truth)
     data = Observations(xy, z, np.zeros(36), np.zeros(36), np.arange(36))
-    field = settling.fit(data, 0)
+    field = settling.fit_single(data, 0)
     np.testing.assert_allclose(field.parameters[3:5], truth[3:5], atol=.002)
+    # Multiple winds can describe this field. Check the observable total at each radius.
+    joint = settling.fit(data, 0)
+    predicted = joint.distribution(xy).means[0]
+    np.testing.assert_allclose(predicted, z, atol=.025)
+    np.testing.assert_array_equal(predicted.reshape(3, -1).argmax(1), z.reshape(3, -1).argmax(1))
     grid = sample_field(Median(field), d, 0.)
     detail = support(grid, d, {"full": {"visible_levels_cm": [4.]}}, [4., 1024.])
     assert detail["contours"][0]["views"] == ["full"]
@@ -140,6 +145,94 @@ def test_recover_direction_and_flag_missing_contour():
     assert detail["contours"][1]["longest_radius_km"] is None
     assert detail["contours"][1]["largest_loop_turns"] is None
     assert detail["grid_peak"]["radius_km"] > 0.
+
+
+def test_vent_population_averages_directions_without_displacing_the_peak():
+    xy = np.array([[-120., 0.], [0., 0.], [100., 100.], [-110., 8.], [500., -100.]])
+    b = np.array([.1, 0.])
+    angle = np.arange(512)*2*np.pi/512
+    winds = .1*np.column_stack((np.cos(angle), np.sin(angle)))
+    direct = np.average(np.exp(xy @ winds.T), weights=np.exp(12*np.cos(angle)), axis=1)
+    drift, db = settling._wind_average(xy, b)
+    np.testing.assert_allclose(drift, np.log(direct), atol=1.e-12)
+    np.testing.assert_allclose(db[0], 0., atol=1.e-12)  # exact Bessel cancellation
+
+    chart = (np.linalg.norm(xy, axis=1), xy)
+    p = np.r_[np.log([2., 40., .02]), b]
+    mu = settling._population(chart, p, True)[0]
+    assert mu.argmax() == 1
+    assert mu[1] == pytest.approx(settling._central_scales(p[None, :])[0][0])
+    # Free drift still has the normalized first-passage density.
+    single = np.r_[0., p[1:], 0.]
+    single[0] = p[0] - settling._log_volume(single)[0]
+    np.testing.assert_allclose(settling._population(chart, p, False)[0],
+                               settling._kernel(chart, single)[0], atol=1.e-12)
+
+
+@pytest.mark.parametrize("turning", [False, True])
+def test_joint_total_likelihood_gradient_and_conditional_information(turning):
+    data = mixed()
+    chart = settling._chart(data.xy, EarthDomain.wgs84(45.))
+    prior = settling._prior(turning)
+    theta = prior[0] + np.linspace(.14, -.1, len(prior[0]))
+    if turning:
+        theta[-2] = .48
+
+    def objective(x):
+        return settling._joint(x, chart, data, turning, prior)
+
+    epsilon = 1.e-6
+    numeric = [(objective(theta+d)[0] - objective(theta-d)[0]) / (2*epsilon)
+               for d in epsilon*np.eye(len(theta))]
+    np.testing.assert_allclose(objective(theta)[1], numeric, rtol=1.e-6, atol=2.e-7)
+    info = settling._joint(theta, chart, data, turning, prior, information=True)
+    assert info.shape == (len(theta)-1,)*2
+    np.linalg.cholesky(info)
+
+
+def test_turning_preserves_annular_mass_and_antipode():
+    theta = settling._prior(True)[0].copy()
+    theta[18:20] = [.23, -.15]
+    domain = EarthDomain.wgs84(50.)
+    angle = np.arange(512)*2*np.pi/512
+    rays = np.column_stack((np.sin(angle)*domain.axis_scale, np.cos(angle)/domain.axis_scale))
+    chart = settling._chart(np.vstack([r*rays for r in [0., 50., 300., 500., domain.rho_max]]), domain)
+    plain = settling._total(chart, theta, True)[0].reshape(5, -1)
+    theta[-2] = .8
+    bent = settling._total(chart, theta, True)[0].reshape(5, -1)
+    np.testing.assert_allclose(np.exp(plain).mean(1), np.exp(bent).mean(1), rtol=1.e-11)
+    np.testing.assert_allclose(bent[[0, 2, 4]], plain[[0, 2, 4]])
+    np.testing.assert_allclose(bent[-1], bent[-1, 0])
+    assert bent[1].argmax() < plain[1].argmax() and bent[3].argmax() > plain[3].argmax()
+
+
+def test_repeated_transects_resolve_st_helens_but_are_required_for_a_turn():
+    from src.empirical_isopach.core.audit import audited_data
+
+    case = next(item for item in datasets() if item["slug"] == "mount-st-helens-1980")
+    data, meta = audited_data(case["path"])
+    lat = meta["vent_lonlat"][1]
+    fit = settling.fit(data, lat)
+    assert fit.turning and settling.check(fit)
+    radius, _ = settling._chart(data.xy, fit.domain)
+    distal = (radius >= 200.) & ~data.censored & ~data.reported_minimum
+    cm = np.exp(data.log_value[distal])
+    pred = np.exp(fit.distribution(data.xy[distal]).means[0])
+    assert np.count_nonzero((cm >= 1.) & (pred >= 1.)) >= 25
+    assert np.count_nonzero((cm < 1.) & (pred >= 1.)) <= 3
+    assert np.count_nonzero((cm >= 2.) & (pred >= 2.)) >= 7
+    assert not settling.fit(data.subset(radius < 90.), lat).turning
+
+
+def test_joint_review_reports_its_own_grid_and_turn():
+    from src.empirical_isopach.models.review import pair
+
+    case = next(item for item in datasets() if item["slug"] == "mount-st-helens-1980")
+    _, _, fields, receipt = pair(case, registry()[settling.FAMILY], "eruptions",
+                                 baseline="wrapped-angular-covariance")
+    assert "crosswind_support" not in receipt  # reserved for Angular Reach diagnostics
+    assert receipt["settling"] == dict(populations=4, turning=True, radii=385, bearings=1440)
+    assert fields[1].log10_cm.shape == (385, 1440)
 
 
 def test_turns_separate_a_north_facing_indentation_from_a_convex_tip():

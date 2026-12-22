@@ -1,4 +1,4 @@
-"""A diffusing plume with constant wind and first contact at the ground.
+"""Advective settling with a vent-fed deposit and independently transported fallout.
 
 The integrated kernel and priors are described in models/README.md. All
 lengths are km. Thickness is in natural log cm, including predicted beds.
@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from scipy.optimize import minimize
+from scipy.special import i0e, i1e
 
 from ..core.distributions import Marginals
 from ..core.earth import EarthDomain
@@ -66,9 +67,9 @@ def _log_volume(theta):
     return log_v, gradient
 
 
-def _objective(theta, chart, data):
-    mu, jac = _kernel(chart, theta)
-    bed_var = (SCATTER[:, None] * np.exp(theta[5]))**2
+def _bed_terms(mu, log_scatter, data):
+    """Apply one observation model to the total deposit."""
+    bed_var = (SCATTER[:, None] * np.exp(log_scatter))**2
     var = bed_var + data.log_sd**2
     diff = mu - data.log_value
     loss = .5 * (np.log(2 * np.pi * var) + diff**2 / var)
@@ -84,11 +85,18 @@ def _objective(theta, chart, data):
     terms = np.log(WEIGHT)[:, None] - loss
     log_mass = np.logaddexp(*terms)
     responsibility = np.exp(terms - log_mass)
-    penalty = (theta - CENTRE) / WIDTH
-    value = .5 * penalty @ penalty - log_mass.sum()
     # Gaussian heat equation: for a density or event p, 2 d p/d var = d²p/d mu².
     scale_grad = np.sum(responsibility * bed_var * (curvature - grad**2))
-    gradient = np.r_[(responsibility * grad).sum(axis=0) @ jac, scale_grad] + penalty / WIDTH
+    return (-log_mass.sum(), (responsibility * grad).sum(axis=0), scale_grad,
+            (responsibility * curvature).sum(axis=0))
+
+
+def _objective(theta, chart, data):
+    mu, jac = _kernel(chart, theta)
+    loss, grad, scale_grad, weight = _bed_terms(mu, theta[-1], data)
+    penalty = (theta - CENTRE) / WIDTH
+    value = .5 * penalty @ penalty + loss
+    gradient = np.r_[grad @ jac, scale_grad] + penalty / WIDTH
     # A single sampled flank can imply an enormous deposit in the
     # opposite direction even under moderate vent and wind penalties.
     log_v, dv = _log_volume(theta)
@@ -98,7 +106,7 @@ def _objective(theta, chart, data):
     height2 = (np.exp(theta[1]) / HEIGHT_SCALE_KM)**2
     value += .5*height2
     gradient[1] += height2
-    return value, gradient, jac, (responsibility * curvature).sum(axis=0)
+    return value, gradient, jac, weight
 
 
 @dataclass(frozen=True)
@@ -109,15 +117,18 @@ class Plume:
     converged_starts: int
     at_bound: bool
 
+    def _predict(self, chart):
+        return _kernel(chart, self.parameters)
+
     def distribution(self, xy, noise=False, log_sd=0.):
-        mu, jac = _kernel(_chart(xy, self.domain), self.parameters)
+        mu, jac = self._predict(_chart(xy, self.domain))
         shape_var = np.maximum(0., np.sum((jac @ self.covariance) * jac, axis=1))
         if not noise:
             return Marginals(np.ones(1), mu[None, :], shape_var[None, :])
         extra = np.broadcast_to(np.asarray(log_sd, float), mu.shape)
         if np.any(extra < 0):
             raise ValueError("LogSD cannot be negative")
-        scatter = SCATTER[:, None] * np.exp(self.parameters[5])
+        scatter = SCATTER[:, None] * np.exp(self.parameters[-1])
         var = shape_var + scatter**2 + extra**2
         return Marginals(WEIGHT, np.broadcast_to(mu, var.shape), var)
 
@@ -127,12 +138,17 @@ def check(plume):
     return plume.converged_starts == 3 and not plume.at_bound
 
 
-def fit(data, latitude):
+def _training(data):
     if not len(data.xy):
         raise ValueError("Settling requires training observations")
     if np.any(data.lower_censored & ~data.interval):
         raise ValueError("Apply the reported-minimum fitting policy first")
-    data = data.canonical()
+    return data.canonical()
+
+
+def fit_single(data, latitude):
+    """Regularized single-wind baseline from PR 287."""
+    data = _training(data)
     domain = EarthDomain.wgs84(latitude)
     chart = _chart(data.xy, domain)
     # Precondition the wind using survey extent, leaving the physical prior fixed.
@@ -168,3 +184,198 @@ def fit(data, latitude):
     info += np.outer(dv, dv)
     info[1, 1] += 2 * (np.exp(theta[1]) / HEIGHT_SCALE_KM)**2
     return Plume(domain, theta, np.linalg.inv(info), len(fits), at_bound)
+
+
+# Each population has log amplitude in km³, log h, log s and two wind ratios.
+# The amplitude is a planar volume for ordinary first passage, and the volume
+# of its calm (settling ratio k) reference for the two vent-fed populations.
+_LOG_AREA = np.log(2*np.pi*1.e-5)
+_CONCENTRATION = 12.
+_TURN_KM = 300.
+_LOG_CENTRAL_CM = np.log(60.)
+_LOG_CENTRAL_SD = 2.3
+
+
+def _wind_average(xy, b):
+    """Log mean drift factor under von Mises wind rotation, and d/db."""
+    # Average exp(dot(x, rotate(b, angle))) before taking the logarithm.
+    along = _CONCENTRATION + xy @ b
+    across = xy[:, 0]*b[1] - xy[:, 1]*b[0]
+    norm = np.hypot(along, across)
+    scaled = i0e(norm)
+    drift = np.log(scaled/i0e(_CONCENTRATION)) + norm - _CONCENTRATION
+    # I1(z)/(z I0(z)) tends to 1/2 at cancellation.
+    factor = np.divide(i1e(norm), norm*scaled, out=np.full_like(norm, .5), where=norm > 1.e-8)
+    gradient = _CONCENTRATION*xy + np.sum(xy*xy, axis=1)[:, None]*b
+    return drift, factor[:, None]*gradient
+
+
+def _population(chart, p, vent_fed):
+    r, xy = chart
+    h, s = np.exp(p[1:3])
+    b = p[3:5]
+    k = np.sqrt(b @ b + s*s)
+    distance = np.hypot(r, h)
+    if vent_fed:
+        # The physical drift arm grows as R-h rather than r. This keeps a
+        # shared vent maximum for these populations without clipping a map.
+        drift, db = _wind_average(xy * (r/(distance+h))[:, None], b)
+        vertical = h*k
+    else:
+        drift, db = xy @ b, xy
+        vertical = h*s
+    mu = (p[0] - _LOG_AREA + p[1] + np.log1p(k*distance) - 3*np.log(distance)
+          + vertical - k*distance + drift)
+    dh = 1. + vertical - 3*(h/distance)**2 - (h*k)**2/(1.+k*distance)
+    if vent_fed:
+        dh -= (h/distance)*(db @ b)
+    dk = (h/k if vent_fed else 0.) - distance**2/(1+k*distance)
+    ds = dk*s*s + (0. if vent_fed else vertical)
+    return mu, np.column_stack((np.ones(len(r)), dh, ds, dk[:, None]*b + db))
+
+
+def _total(chart, theta, turning):
+    """Sum thicknesses, with each log derivative weighted by its local fraction."""
+    fields = [_population(chart, p, i < 2) for i, p in enumerate(theta[:15].reshape(3, 5))]
+    if turning:
+        # A smooth rotation on each circle preserves the integral of this
+        # contribution on every annulus. The other winds stay independent.
+        r, xy = chart
+        arm = (r - _TURN_KM)/(r + _TURN_KM)
+        angle = theta[-2]*arm
+        c, s = np.cos(angle), np.sin(angle)
+        x, y = xy.T
+        rotated = np.column_stack((c*x-s*y, s*x+c*y))
+        p = theta[15:20]
+        mu, jac = _population((r, rotated), p, False)
+        slope = arm*(rotated[:, 0]*p[4] - rotated[:, 1]*p[3])
+        fields.append((mu, np.column_stack((jac, slope))))
+    total = np.logaddexp.reduce([v for v, _ in fields])
+    return total, np.column_stack([j*np.exp(v-total)[:, None] for v, j in fields])
+
+
+@dataclass(frozen=True)
+class Populations(Plume):
+    turning: bool
+
+    def _predict(self, chart):
+        return _total(chart, self.parameters, self.turning)
+
+
+def _prior(turning):
+    n = 4 if turning else 3
+    heights = np.geomspace(4., 60., n)
+    centre = np.zeros((n, 5))
+    centre[:, 1:3] = np.log(np.column_stack((heights, .5/heights)))
+    width = np.tile([5., 1.3, 1.7, .3, .3], (n, 1))
+    if turning:
+        width[-1, 3:] = 1.
+    centre = np.r_[centre.ravel(), np.zeros(int(turning)), CENTRE[-1]]
+    sd = np.r_[width.ravel(), [np.pi/6] if turning else [], WIDTH[-1]]
+    precision = np.diag(1/sd**2)
+    # Shrink relative log amplitudes, leaving the common scale broad.
+    amplitude = 5*np.arange(n)
+    precision[np.ix_(amplitude, amplitude)] += (np.eye(n)-1/n)/1.2**2
+    return centre, precision
+
+
+def _central_scales(p):
+    """Log central cm for the calm reference and per-population derivatives."""
+    h, s = np.exp(p[:, 1:3]).T
+    b = p[:, 3:]
+    k2 = s*s + np.sum(b*b, axis=1)
+    kh = np.sqrt(k2)*h
+    u = kh/(1+kh)
+    central = p[:, 0] - _LOG_AREA - 2*p[:, 1] + np.log1p(kh)
+    jac = np.column_stack((np.ones(len(p)), -2+u, u*s*s/k2, (u/k2)[:, None]*b))
+    return central, jac
+
+
+def _joint(theta, chart, data, turning, prior, *, information=False):
+    mu, jac = _total(chart, theta, turning)
+    loss, grad, scatter_grad, weight = _bed_terms(mu, theta[-1], data)
+    centre, precision = prior
+    offset = theta - centre
+    n = 4 if turning else 3
+    p = theta[:5*n].reshape(n, 5)
+    heights = 1 + 5*np.arange(n)
+    height2 = (np.exp(p[:, 1])/HEIGHT_SCALE_KM)**2
+    central, derivative = _central_scales(p)
+    delta = central - _LOG_CENTRAL_CM
+    if information:
+        # Conditional on scatter, the selected mode and the support decision.
+        info = jac.T @ (weight[:, None]*jac) + precision[:-1, :-1]
+        info[heights, heights] += 2*height2
+        for i, row in enumerate(derivative):
+            block = slice(5*i, 5*i+5)
+            info[block, block] += np.outer(row, row)/_LOG_CENTRAL_SD**2
+        return info
+    linear = precision @ offset
+    value = loss + .5*(offset @ linear + height2.sum() + delta @ delta/_LOG_CENTRAL_SD**2)
+    gradient = np.r_[grad @ jac, scatter_grad] + linear
+    gradient[heights] += height2
+    gradient[:5*n] += (delta[:, None]*derivative).ravel()/_LOG_CENTRAL_SD**2
+    return value, gradient
+
+
+def _starts(chart, data, support, centre, extent):
+    r, xy = chart
+    n = 4 if support is not None else 3
+    for i, limits in enumerate(((1., 12.), (6., 60.), (20., 200.))):
+        start = centre.copy()
+        p = start[:5*n].reshape(n, 5)
+        h = np.geomspace(*limits, n)
+        p[:, 1:3] = np.log(np.column_stack((h, .4/h)))
+        if support is not None:
+            axis = np.array([np.sin(support.far).mean(), np.cos(support.far).mean()])
+            length = max(30., np.percentile(r, 75))
+            speed = (80., 160., 480.)[i]/length
+            height = min(1000., length*(.4, .28, .26)[i])
+            p[-1] = np.r_[np.log([(.2, .1, .1)[i], height, .25*speed]), axis*speed]
+        elif i == 1:
+            # One wind start from the angular first moment of training beds.
+            axis = xy.T @ (r*np.exp(data.log_value-data.log_value.max())*(~data.censored))
+            norm = np.linalg.norm(axis)
+            if norm:
+                p[-1, 3:] = axis/norm * min(.3, 30/extent)
+        yield start
+
+
+def fit(data, latitude):
+    """Jointly fit two vent-fed populations, free drift and a supported narrow lobe."""
+    from .wrapped_angular.reach import CrosswindSupport
+
+    data = _training(data)
+    domain = EarthDomain.wgs84(latitude)
+    chart = _chart(data.xy, domain)
+    support = CrosswindSupport.from_training(data, domain)
+    turning = support is not None
+    n = 4 if turning else 3
+    prior = _prior(turning)
+    extent = max(1., np.sqrt(np.mean(chart[0]**2)))
+    units = np.ones(len(prior[0]))
+    wind = 3 + 5*np.arange(n)
+    units[wind] = units[wind+1] = 1/np.maximum(1., extent*np.geomspace(.08, .45, n))
+    bounds = n*[(-30., 30.), np.log([.05, 2000.]), np.log([1.e-6, 5.]), (None, None), (None, None)]
+    if turning:
+        units[-2] = .05
+        bounds.append((None, None))
+    bounds.append(np.log([.08, 4.]))
+
+    def objective(x):
+        loss, gradient = _joint(x*units, chart, data, turning, prior)
+        return loss, gradient*units
+
+    fits = []
+    for start in _starts(chart, data, support, prior[0], extent):
+        result = minimize(objective, start/units, jac=True, method="L-BFGS-B", bounds=bounds,
+                          options=dict(maxiter=2400, maxcor=30, maxls=40, ftol=1.e-10, gtol=1.e-6))
+        if result.success and np.isfinite(result.fun):
+            fits.append(result)
+    if not fits:
+        raise ArithmeticError("No converged joint settling fit")
+    theta = min(fits, key=lambda result: result.fun).x*units
+    at_bound = any(abs(x-limit) < 1.e-6 for x, pair in zip(theta, bounds, strict=True)
+                   for limit in pair if limit is not None)
+    info = _joint(theta, chart, data, turning, prior, information=True)
+    return Populations(domain, theta, np.linalg.inv(info), len(fits), at_bound, turning)
