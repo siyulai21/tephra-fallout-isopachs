@@ -96,7 +96,7 @@ Omitting Aira also reverses the upper-limit result. No other single omission rev
 
 Holding out an angular quadrant scores **0.42867 nats worse** than geographic blocks on 3,153 shared measured beds. That sign survives every single-eruption omission. On the 500 targets where the quadrant fit retained more training records, its score is 0.13340 nats better. These designs change which sites can inform predictions. They cannot isolate a distance effect or establish volume accuracy.
 
-[Reproduce the comparison and test the effect of uncertain depths](../docs/methods/target-robustness.md#compare-holdouts-on-the-same-field-rows)
+[Reproduce the comparison and test the effect of uncertain depths](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive)
 
 ## Proximal direction
 
