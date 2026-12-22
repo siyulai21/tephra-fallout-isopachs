@@ -123,8 +123,9 @@ def test_ring_fissure_moments_and_phase_metadata(tmp_path):
 
 
 def test_registered_volume_records_are_tied_to_native_mesh():
+    from benchmarks.wrapped_angular import wrapped_records
     from benchmarks.wrapped_angular.volume_replay import verify_volumes
     from src.empirical_isopach.core.catalog import datasets
 
-    for record in datasets():
+    for record in wrapped_records(datasets()):
         verify_volumes(record)

@@ -12,6 +12,8 @@ import math
 from pathlib import Path
 from statistics import mean
 
+from benchmarks.wrapped_angular import wrapped_records
+
 ROOT = Path(__file__).resolve().parents[2]
 REPORT = Path("comparisons/field-validation.csv")
 KINDS = {"measurement": "point", "upper_limit": "upper", "interval": "interval"}
@@ -82,7 +84,7 @@ def holdout_summary(kinds, predictions):
 def catalogue(root):
     data = root / "data"
     records = json.loads((data / "datasets.json").read_text(encoding="utf-8"))["datasets"]
-    for record in sorted(records, key=lambda r: r["slug"]):
+    for record in sorted(wrapped_records(records), key=lambda r: r["slug"]):
         slug = record["slug"]
         folder = root / "eruptions" / slug / "results" / "wrapped-angular-covariance"
         yield record, data, folder

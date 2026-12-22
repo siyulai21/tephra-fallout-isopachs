@@ -50,3 +50,20 @@ python -m benchmarks.spurr_1992_context /path/to/USGS_1_n62w153.tif /path/to/USG
 ```
 
 [Plate extraction](../../../benchmarks/spurr_1992_plates.py) verifies every assigned circle and nearby printed label. The optional Bulletin check compares native excerpt pixels with the full scan. [Context extraction](../../../benchmarks/spurr_1992_context.py) verifies each parent checksum before reconstructing the small geospatial extracts.
+
+## Observation relief
+
+The [nine detail plates](../../../eruptions/spurr-1992/observations/README.md) and two enlarged indexes use USGS 3DEP at 1″ inside the existing crater grid, Copernicus GLO-90 at the foothills and Manley, and ETOPO 2022 at 15″ for broader transects. The overview resamples ETOPO to 30″. Small locators use global relief. GSHHG supplies water boundaries. Fine relief gives context only. The glacier surfaces and shorelines can have changed since 1992.
+
+The [relief receipt](relief/terrain.json) records the public GeoTIFF URLs, hashes, bounds and resampled grids. Put the named GeoTIFFs in one directory. With GDAL installed, run the following from the repository root to reproduce the rounded nonnegative land elevations in metres.
+
+```sh
+assets=data/sources/spurr-1992/relief
+python -m benchmarks.build_isopach_relief /path/to/tiles --manifest "$assets/terrain.json" --assets "$assets" --output "$assets/terrain.json"
+python -m benchmarks.principal_input_figures spurr-1992
+python -m benchmarks.principal_input_figures --verify spurr-1992
+```
+
+[NOAA ETOPO 2022, CC0](https://doi.org/10.25921/fd45-gt74) · [Copernicus credits, licence and redistribution terms](../../../src/empirical_isopach/assets/relief/README.md)
+
+Produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA, all rights reserved.

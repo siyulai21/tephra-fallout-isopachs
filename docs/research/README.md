@@ -13,7 +13,7 @@ Archived handover documents are available in [v0-legacy-docs-archive](https://gi
 | Topic | Evidence needed or decision at stake |
 |---|---|
 | Prediction | Compare distal forecasts on identical splits. Recover planned transects with detection limits and failed visits. |
-| Volume | Test physical constraints on Enco’s upper tail. Seek collection order and triggers for four Hudson repeat drives. |
+| [Volume](work/volume.md) | Test physical constraints on Enco’s upper tail. Seek collection order and triggers for four Hudson repeat drives. |
 | New surveys | Find primary section registers beyond the current regions. Resolve Cotopaxi positions and station aliases. |
 | Andes | Seek a key to western Chaitén sites and evidence of cover at Calbuco CAL006. |
 | Salak | Reopen the table search on a new listing, mirror, field citation or change in access. Check source choice and units. |
@@ -22,7 +22,7 @@ Archived handover documents are available in [v0-legacy-docs-archive](https://gi
 | Reclus | Match Benítez drill holes to dated horizons before combining the conflicting graph and map. |
 | Phase evidence | Seek dated Pinatubo sections, Mount Bachelor contacts and independently measured whole beds. |
 | Joint fields | Test whether layer information transfers across unsampled regions and eruptions against simpler radial trends. |
-| Alaska | Distinguish missing episodes from missing bearings. Check offshore archives and the Novarupta southeast gap. |
+| [Alaska](work/alaska.md) | Distinguish missing episodes from missing bearings. Check offshore archives and the Novarupta southeast gap. |
 | Mount St. Helens | Resolve conflicting provenance near Spokane before grouping stations. Retain evidence of distal misses. |
 | Japan | Seek western Hōei sections to test the unsampled core in the 93-site development fit. |
 | Survey extent | Identify distal measurements that discriminate deposits with similar footprints and different volumes. |

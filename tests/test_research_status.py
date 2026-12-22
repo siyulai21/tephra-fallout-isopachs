@@ -8,6 +8,7 @@ from benchmarks.research_status import (
     atlas_files, check_extent, check_files, check_rows, check_sources, check_summary, digest, status,
 )
 from benchmarks.verify_sources import CHECKS, SENSITIVITY, plan, validate
+from benchmarks.wrapped_angular import wrapped_records
 from src.empirical_isopach.core.catalog import datasets
 
 
@@ -80,7 +81,8 @@ def test_catalogue_status_includes_warnings_without_hiding_checked_cases(publish
     records = datasets()
     result = status(records)
     assert not result["errors"]
-    for row, record in zip(result["cases"], sorted(records, key=lambda r: r["slug"]), strict=True):
+    archived = sorted(wrapped_records(records), key=lambda r: r["slug"])
+    for row, record in zip(result["cases"], archived, strict=True):
         assert row["slug"] == record["slug"]
         assert ("source audit pending" in row["warnings"]) == ("audit" not in record)
         assert (row["inventory_sha256"] is not None) == ("archive_evidence" in record)
@@ -203,7 +205,7 @@ def test_bad_survey_structure_cannot_report_consistent_cases(tmp_path, body):
     (tmp_path / "comparisons").mkdir()
     (tmp_path / "comparisons/survey-extent.csv").write_text(body)
     (tmp_path / "comparisons/wrapped-volumes.csv").write_text(
-        "eruption\n" + "".join(r["slug"] + "\n" for r in datasets())
+        "eruption\n" + "".join(r["slug"] + "\n" for r in wrapped_records(datasets()))
     )
     report = status(datasets(), tmp_path, verify=True)
     assert not report["cases"] and list(report["errors"]) == ["extent"]
@@ -213,13 +215,14 @@ def test_archive_drift_is_a_case_error_even_in_the_fast_reader(monkeypatch, publ
     from benchmarks import research_status
 
     records = datasets()
-    changed = next(r for r in records if r.get("archive_evidence"))
+    archived = wrapped_records(records)
+    changed = next(r for r in archived if r.get("archive_evidence"))
     path = research_status.ROOT / "data" / changed["archive_evidence"]
     monkeypatch.setattr(research_status, "digest", lambda p: "a" * 64 if p == path else digest(p))
     report = status(records)
     assert list(report["errors"]) == [changed["slug"]]
     assert "inventory" in report["errors"][changed["slug"]]
-    assert len(report["cases"]) + 1 == len(records)
+    assert len(report["cases"]) + 1 == len(archived)
 
 
 @pytest.mark.parametrize("change", ["reorder", "substitute", "lost panel", "repeat", "swap", "true", "index"])

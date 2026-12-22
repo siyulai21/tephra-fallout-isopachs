@@ -19,12 +19,14 @@ INLINE_LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+\"[^\"]*\")
 
 
 def check_input_index():
-    """The accepted CSV column must name the fitting and reported tables together."""
+    """Check every registered CSV link, including an optional phase companion."""
     data = ROOT / "data"
     index = data / "inputs/README.md"
     expected = Counter()
     for record in json.loads((data / "datasets.json").read_text())["datasets"]:
         paths = {record["file"], record.get("reported_file") or record["file"]}
+        if phases := record.get("phases_file"):
+            paths.add(phases)
         expected[frozenset((data / path).resolve() for path in paths)] += 1
 
     listed = Counter()

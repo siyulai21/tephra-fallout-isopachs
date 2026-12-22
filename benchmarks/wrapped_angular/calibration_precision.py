@@ -13,6 +13,7 @@ from scipy.special import xlogy
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.models.wrapped_angular import integrate, packet
 from src.empirical_isopach.core.observations import read_observations
+from . import wrapped_records
 from .calibration_ranks import quantile_ranks
 from .calibration_design import MODES
 from .calibration_receipts import check_draws, replay, require
@@ -279,7 +280,7 @@ def check_packet(root, row, path, report, earth):
 
 def catalogue_records(root, recompute=False):
     """Check every current packet without altering the 29-survey study."""
-    data = json.loads((root / "data/datasets.json").read_text())["datasets"]
+    data = wrapped_records(json.loads((root / "data/datasets.json").read_text())["datasets"])
     require(len(data) == len({r["slug"] for r in data}) > 0, "Empty or duplicated survey list")
     for row in sorted(data, key=lambda r: r["slug"]):
         slug = row["slug"]
