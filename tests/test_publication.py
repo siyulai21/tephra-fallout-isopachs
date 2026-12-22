@@ -114,6 +114,23 @@ def test_only_explicit_primary_cases_can_publish_without_a_wrapped_archive(tmp_p
         catalogue.case_archive(new, page)
 
 
+@pytest.mark.parametrize("stray", ["wrapped-volumes.csv", "wrapped-angular-covariance/report.json",
+                                   "second-fit/artifacts.json"])
+def test_missing_case_page_cannot_hide_existing_results(tmp_path, stray):
+    record = {"slug": "new", "wrapped_archive": False}
+    page = tmp_path / "README.md"
+    primary = tmp_path / "results" / catalogue.MODEL
+    primary.mkdir(parents=True)
+    (primary / "artifacts.json").write_text("{}")
+    assert catalogue.case_archive(record, page) == ""
+    archived = tmp_path / "results" / stray
+    archived.parent.mkdir(exist_ok=True)
+    archived.write_text("historical output")
+    with pytest.raises(ValueError, match="Unexpected archived results"):
+        catalogue.case_archive(record, page)
+    assert archived.read_text() == "historical output"
+
+
 def test_primary_publication_matches_each_map_and_case():
     with using_numerics("accelerated"):
         for path, expected in catalogue.build().items():

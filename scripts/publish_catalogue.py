@@ -228,6 +228,11 @@ def case_archive(record, page):
         return split_archive(page.read_text(encoding="utf-8"))[1]
     if page.exists() and ARCHIVE_HEADING in page.read_text(encoding="utf-8").splitlines():
         raise ValueError(f"Refusing to remove the wrapped archive for {record['slug']}")
+    # A missing page must not conceal a second result packet on disk.
+    results = page.parent / "results"
+    other_packets = [p.parent.name for p in results.glob("*/artifacts.json") if p.parent.name != MODEL]
+    if other_packets or (results / "wrapped-volumes.csv").exists() or (results / "wrapped-angular-covariance").exists():
+        raise ValueError(f"Unexpected archived results for primary-only case {record['slug']}")
     return ""
 
 
