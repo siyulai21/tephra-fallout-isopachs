@@ -1,0 +1,465 @@
+{
+  "input": "data/inputs/santa-maria-1902-fitting.csv",
+  "input_sha256": "c49e2b1da55c84265087b0b7ab0fd30e859a9fc31a7539e5d6ed0107896adfd5",
+  "presentation": {
+    "title": "Santa Mar\u00eda (Guatemala)",
+    "age": "1902\u20131903",
+    "target": "Plinian pumice, alternating sands and late ash",
+    "age_source": "https://doi.org/10.1016/j.jvolgeores.2020.107167"
+  },
+  "projection": "+proj=laea +lat_0=14.742837 +lon_0=-91.56957 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -91.56957,
+    14.742837
+  ],
+  "reported_counts": {
+    "Lower limit": 32,
+    "Measured": 35,
+    "Range": 2,
+    "Upper limit": 4
+  },
+  "n_rows": 73,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -1399.3946408722106,
+    -174.50950956829405,
+    235.05820156189108,
+    688.9393773915598
+  ],
+  "colour_limits_cm": [
+    0.0001,
+    210.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "ETOPO / Copernicus GLO-30/90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "65b051111c38542e587615189ccdbfc126496304519a985e1fcb270f850905c2"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -1360.0,
+        158.0,
+        -413.0,
+        650.0
+      ],
+      "input_rows": [
+        35,
+        59,
+        60
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -289.0,
+        100.0,
+        -208.0,
+        191.0
+      ],
+      "input_rows": [
+        46
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -209.0,
+        200.0,
+        186.0,
+        613.0
+      ],
+      "input_rows": [
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -116.0,
+        117.0,
+        -22.0,
+        198.0
+      ],
+      "input_rows": [
+        33
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        -202.0,
+        48.0,
+        -126.0,
+        134.0
+      ],
+      "input_rows": [
+        54,
+        55
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -89.0,
+        9.0,
+        -57.0,
+        48.0
+      ],
+      "input_rows": [
+        51,
+        53
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        -75.0,
+        67.1,
+        -71.95,
+        70.75
+      ],
+      "input_rows": [
+        52
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        -71.62,
+        69.8,
+        -70.05,
+        70.86
+      ],
+      "input_rows": [
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        12.0,
+        -65.0,
+        99.0,
+        60.0
+      ],
+      "input_rows": [
+        57,
+        58
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        -52.0,
+        -64.0,
+        -19.0,
+        -16.0
+      ],
+      "input_rows": [
+        56,
+        68
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        -32.0,
+        16.0,
+        -11.0,
+        33.0
+      ],
+      "input_rows": [
+        73
+      ]
+    },
+    {
+      "file": "detail-12.png",
+      "bounds_km": [
+        -25.0,
+        -9.0,
+        -10.0,
+        7.0
+      ],
+      "input_rows": [
+        67,
+        69,
+        72
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        -10.0,
+        -9.0,
+        -4.0,
+        2.0
+      ],
+      "input_rows": [
+        70,
+        71
+      ]
+    },
+    {
+      "file": "detail-14.png",
+      "bounds_km": [
+        -4.0,
+        -17.0,
+        2.0,
+        -11.0
+      ],
+      "input_rows": [
+        61,
+        62
+      ]
+    },
+    {
+      "file": "detail-15.png",
+      "bounds_km": [
+        -4.0,
+        -9.0,
+        4.0,
+        -2.0
+      ],
+      "input_rows": [
+        32,
+        63,
+        74
+      ]
+    },
+    {
+      "file": "detail-16.png",
+      "bounds_km": [
+        -10.0,
+        8.0,
+        8.0,
+        15.0
+      ],
+      "input_rows": [
+        64,
+        65,
+        66
+      ]
+    },
+    {
+      "file": "detail-17.png",
+      "bounds_km": [
+        -2.612,
+        4.438,
+        -0.458,
+        6.512
+      ],
+      "input_rows": [
+        6,
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "file": "detail-18.png",
+      "bounds_km": [
+        -0.26199999999999996,
+        4.688,
+        2.512,
+        7.312
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        10,
+        11
+      ]
+    },
+    {
+      "file": "detail-19.png",
+      "bounds_km": [
+        2.708,
+        2.488,
+        4.912,
+        5.412
+      ],
+      "input_rows": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "file": "detail-20.png",
+      "bounds_km": [
+        -2.062,
+        2.508,
+        -0.8079999999999999,
+        3.9619999999999997
+      ],
+      "input_rows": [
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "file": "detail-21.png",
+      "bounds_km": [
+        -0.6481701336502277,
+        2.5380000000000003,
+        1.632,
+        4.362
+      ],
+      "input_rows": [
+        17,
+        18,
+        19,
+        28
+      ]
+    },
+    {
+      "file": "detail-22.png",
+      "bounds_km": [
+        -3.592,
+        1.038,
+        -1.298,
+        2.312
+      ],
+      "input_rows": [
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "file": "detail-23.png",
+      "bounds_km": [
+        -1.0819999999999999,
+        -0.49199999999999994,
+        0.682,
+        1.762
+      ],
+      "input_rows": [
+        27
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Quetzaltenango and the plantations",
+    "file": "regional-index.png",
+    "bounds_km": [
+      -33.0,
+      -18.0,
+      11.0,
+      35.0
+    ],
+    "detail_numbers": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "observations": 41,
+    "near_vent": {
+      "label": "B",
+      "title": "Santa Mar\u00eda and the north flank",
+      "file": "near-vent.png",
+      "bounds_km": [
+        -4.0,
+        -1.0,
+        5.5,
+        7.8
+      ],
+      "detail_numbers": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "observations": 27
+    }
+  },
+  "reported_input": "data/inputs/santa-maria-1902-reported.csv",
+  "reported_input_sha256": "82afdba0b729fcfd7c89690f5b378d827ec3ad72d2a3df344cc25d3a0aec734d",
+  "audit": "data/audits/santa-maria-1902/provenance.json",
+  "audit_sha256": "1544000cb3290abd383c9ca680ee54308a3cdaca28d4e7a4bb1e62329b839951",
+  "files_sha256": {
+    "overview.png": "a49994b3748006ad0f242bfc793308fe484c3162bfcc6aea741e8ede568e45df",
+    "detail-01.png": "e3fdc55fd5c0ccfebbc29a9f5e2226e16c303d5b3de7355fe8a856c5d225a9aa",
+    "detail-02.png": "19e6e9d920bde3631225bda8d661cb11fe9a8d8469f05f583d63449ed266f84f",
+    "detail-03.png": "1264b8943efc42bc4463b88a99e6537086c7dc14fcd8f4446688dd88a1f5e648",
+    "detail-04.png": "0f89fc894749c4288377e528e20619113e4ffe683aa0edbf143ba05610faf92b",
+    "detail-05.png": "318c547eb9988fab5cc31d28c0c43ba508de3e429b18e22ca5dca1176c8c4c0f",
+    "detail-06.png": "70f354446732a585b9fafc3016cff971cd4618c5ad1bdfb20825a1e344b316d4",
+    "detail-07.png": "72349be9e95d6182fa5a1c97b594032915f10d02adcd04697f0b2afec9e42275",
+    "detail-08.png": "33b345cdb185b8e50403fca639fb14597cf631cb610d7501802d98e6f049d23a",
+    "detail-09.png": "8378edd22b2ac00fe88d57a29cef52d62d11df493f0db4a27403b49a53fdebce",
+    "detail-10.png": "52d67e54d925436da8863821cc737829dc847561a62b4474514dfc7c7381b583",
+    "detail-11.png": "2a95b06abbdf1f7bd6d496d33fbeec98b7f2861692bc19ac305ff591b5abdaea",
+    "detail-12.png": "90f5e73bbe5549a96ba6db53ba8443588cd6be6f86274a045b0a6ae05e358ff8",
+    "detail-13.png": "7dab82a49d215b9bc183277880892ca61bc78ca7e36e94e5819395ab4b1fcba7",
+    "detail-14.png": "217f1fd9c6082c233ab924d50f34caee0bae6b46ffecca6b61c57f08c0a115a8",
+    "detail-15.png": "cddc13394eb8c6c00ee267348aa7cbe609908f6bbae8502a0bba9c007b7b0723",
+    "detail-16.png": "3eef10d45a7a43c7444964ddd21e7a1de5fd738b77e5c5c0882160a8f5fd248b",
+    "detail-17.png": "9b15bfdca0bb45fcf19d1d86195a3c8744a6e0e4eaa9a6d1d4f765c3c336a1be",
+    "detail-18.png": "265b21afb2e57b24896c0584ecfed83f4609401c1a4167d35a25f71cbbae95fe",
+    "detail-19.png": "42757434689bce3d31b986ac54b1527e36f2a92ea37bed5f8e2c7310f7af5aa8",
+    "detail-20.png": "6c719699d37bbc1171a9a5a062094a33c5496d6b90c502d1400c5f15bea11627",
+    "detail-21.png": "0e8840cc2763dee0c5e7c5655bdb12b2ce7bcb2e5e692208f44bc3608b8de053",
+    "detail-22.png": "85b32d0e99eb6804c2213d277514e50aa8a7354ee8fb1b2373261599af2d9211",
+    "detail-23.png": "f646d5ce8643f3f8927a4191926b65f5e2d97b1e9e2fba5cc2c0750b6bf940ce",
+    "regional-index.png": "c882f7b9a36d96342cd4d8267f45246c64fe6409be7967be99196dfc28fdd7a5",
+    "near-vent.png": "5622c945db17579bde725969338b69731c0e678b091ffe21498f422e6b8f81e8",
+    "sites.csv": "bed3640ee4c79a936affbc8c16751357f935155ce96ccb6feaea025109d8d145",
+    "README.md": "ebe385e89fd351f42d812f81607d8b7d1ea5ca96f4cab1ed519704c0cd3a312c"
+  }
+}

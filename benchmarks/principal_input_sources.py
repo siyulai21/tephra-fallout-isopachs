@@ -155,6 +155,17 @@ def provenance_reader(slug):
                 "H": "Majalah Arkeologi Indonesia (2014)",
                 "P": "Malawani et al. (2019) · Fig. 1",
             }[identity[0]]
+        elif slug == "santa-maria-1902":
+            label = {
+                "W": "Williams & Self (1983) · inset",
+                "X": "Michigan Tech · sm23",
+                "J": "JICA · p. 2-248",
+                "M": "Sánchez Núñez (2013)",
+                "O": "Observatorio · Sapper (1904)",
+                "B": "Berry et al. (2021) · table 2",
+                "G": "Sapper (1905)",
+                "C": "Cassel (1903)",
+            }[identity[0]]
         elif slug == "spurr-1992":
             if identity in {"CP92-J-FL", "CP92-J-MHS", "CP92-CP5"}:
                 label = {"CP92-J-FL": "GVP (1992), Finger Lake · approximate",
