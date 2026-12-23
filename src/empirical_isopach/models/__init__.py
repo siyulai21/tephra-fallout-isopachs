@@ -11,6 +11,7 @@ from ..core.observations import Observations
 
 
 SMOOTH_NARROW = "angular-reach+smooth-narrow"
+TRANSPORT_TREND = "angular-reach+transport-trend"
 
 
 class FittedField(Protocol):
@@ -60,12 +61,12 @@ def with_transport(model: Model, transport: str) -> Model:
 
 def registry(*additional: Model) -> dict[str, Model]:
     """Return a fresh registry. Callers can supply families without changing existing fitters."""
-    from .wrapped_angular import reach
+    from .wrapped_angular import gap_thinning, reach
     from .wrapped_angular.geometry import NARROW
 
     families = (
-        Model(f"{reach.FAMILY}+{reach.TREND}", "Primary Angular Reach with a protected distal transport trend",
-              partial(reach.fit, transport=reach.TREND), wrapped_checks),
+        Model(gap_thinning.NAME, "Primary Angular Reach with one-sided thinning in wide survey gaps",
+              gap_thinning.fit, wrapped_checks),
         Model(SMOOTH_NARROW, "Second candidate, Angular Reach with smooth narrow transport",
               partial(reach.fit, transport=NARROW), wrapped_checks),
         *additional,
@@ -78,13 +79,13 @@ def registry(*additional: Model) -> dict[str, Model]:
 
 def reference_models() -> tuple[Model, ...]:
     """Opt-in comparisons outside the two publication methods."""
-    from .wrapped_angular import gap_thinning, reach
+    from .wrapped_angular import reach
     from .wrapped_angular.fitting import condition
     from .wrapped_angular.packet import FAMILY
 
     return (
-        Model(gap_thinning.NAME, "Experimental one-sided thinning in wide empty sectors",
-              gap_thinning.fit, wrapped_checks),
+        Model(TRANSPORT_TREND, "Earlier Angular Reach with a protected distal transport trend",
+              partial(reach.fit, transport=reach.TREND), wrapped_checks),
         Model(FAMILY, "Historical wrapped angular covariance", condition, wrapped_checks),
         Model(reach.FAMILY, "Original Angular Reach without a transport variant", reach.fit, wrapped_checks),
     )

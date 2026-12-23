@@ -31,7 +31,7 @@ The [replay](../../../benchmarks/spurr_1992.py) rebuilds the three frozen survey
 
 ## Volume and held-out minima
 
-The [standard reconstruction](../../../eruptions/spurr-1992/results/angular-reach+transport-trend/README.md) uses 61 points at their minima. All eight [test splits](../../../eruptions/spurr-1992/results/angular-reach+transport-trend/partitions.json) match the smooth-narrow comparison. Both fits passed numerical checks. Withheld observations test the probability of reaching or exceeding a threshold. A prediction can meet this test while being much too thick. **Measured-bed error and coverage cannot be evaluated.**
+The [transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/spurr-1992/results/angular-reach+transport-trend/README.md) uses 61 points at their minima. All eight [test splits](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/spurr-1992/results/angular-reach+transport-trend/partitions.json) match the smooth-narrow comparison. Both fits passed numerical checks. Withheld observations test the probability of reaching or exceeding a threshold. A prediction can meet this test while being much too thick. **Measured-bed error and coverage cannot be evaluated.**
 
 | Model | Earth integral of median, km³ | Integrals of pointwise quartiles, km³ | Geographic loss | Quadrant loss | Distal loss |
 |---|---:|---:|---:|---:|---:|
@@ -44,7 +44,7 @@ Loss averages the negative log probability over each populated fold and weights 
 
 Integrating the signed median grid with `benchmarks.wrapped_angular.survey_extent.case_result` gives 76.0% outside the station convex hull, 40.4% beyond the farthest site and 91.5% below 1 cm. Those shares overlap. For smooth narrow they are 79.6%, 49.2% and 93.0%. The [published sum](REVIEW.md#what-the-published-volumes-measure) of 0.152 km³ shares observations and relies partly on loading conversions. The primary estimate is 4.84 times that sum. Sparse angular coverage, widely separated dates and unconstrained tails preclude interpreting it as a measured annual volume.
 
-Only the site-bracket screen supports [thickness–area extrapolations](../../../eruptions/spurr-1992/results/angular-reach+transport-trend/volume-methods/volume-methods.csv). The exponential gives 0.711 km³. The power law and Weibull both give 8.719 km³ on the finite Earth. The power-law integral diverges on an infinite plane and the Weibull scale is unidentified. Their equality reflects a limiting shape, with 8.417 km³ from extrapolation. Do not average these values.
+Only the site-bracket screen supports [thickness–area extrapolations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/spurr-1992/results/angular-reach+transport-trend/volume-methods/volume-methods.csv). The exponential gives 0.711 km³. The power law and Weibull both give 8.719 km³ on the finite Earth. The power-law integral diverges on an infinite plane and the Weibull scale is unidentified. Their equality reflects a limiting shape, with 8.417 km³ from extrapolation. Do not average these values.
 
 ## Which observations change the reconstruction?
 

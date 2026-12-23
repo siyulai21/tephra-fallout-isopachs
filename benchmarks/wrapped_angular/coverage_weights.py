@@ -132,7 +132,7 @@ def cases(root):
         if folder not in primary and (folder / "artifacts.json").is_file():
             # Angular Reach has its own measured and censored fold scores.
             # Preserve the complete historical wrapped denominator here.
-            if folder.name in ("angular-reach+transport-trend", "angular-reach+smooth-narrow"):
+            if folder.name in ("angular-reach+transport-trend", "angular-reach+smooth-narrow", "angular-reach+gap-thinning"):
                 identity = json.loads((folder / "artifacts.json").read_bytes())["identity"]
                 require(identity.get("model") == folder.name, "Wrong Angular Reach edition")
                 continue

@@ -4,26 +4,26 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 235 observations · **5.553 km³** of bulk fallout on the median map.
+**[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 235 observations · **5.553 km³** of bulk fallout on the median map.
 
 [Reported CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-reported.csv) · [Fitting CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Pinatubo-1991/reaudit/provenance.json)
 
 The 1 cm lobe extends west over the South China Sea. East of the vent, the 17.5 cm bed at P7-103 lies outside the 8 cm contour. The 95% prediction intervals covered only 15 of 26 withheld distal measurements of Layer C. **The 1 cm line encloses only 207/235 records.**
 
-![Mount Pinatubo climactic eruption at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+![Mount Pinatubo climactic eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 
 The 1 cm outer contour encloses 207 of 235 accepted records. The largest gap between station bearings spans 31.3° clockwise from 312.0°. It accounts for **0.12 km³ (2.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 16 cm 11.6 km from the vent at 228.0° clockwise from north. The nearest accepted site is 2.16 km from this peak. Check the [station predictions](results/angular-reach+transport-trend/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 16 cm 11.6 km from the vent at 228.0° clockwise from north. The nearest accepted site is 2.16 km from this peak. Check the [station predictions](results/angular-reach+gap-thinning/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
 | Displayed | 4/4 | 4 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
-Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+transport-trend/support.json) · [Each contour and its field support](results/angular-reach+transport-trend/README.md#shape-and-field-support)
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+gap-thinning/support.json) · [Each contour and its field support](results/angular-reach+gap-thinning/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
@@ -31,7 +31,7 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Quadrants | 147 | 0.652 | 98.2% | 31 | 0.342 |
 | Outer distance band | 26 | 2.682 | 57.7% | 3 | 2.252 |
 
-Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Map checks](results/angular-reach+transport-trend/deposit.json)
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+gap-thinning/folds.csv) · [Fit diagnostics](results/angular-reach+gap-thinning/report.json) · [Map checks](results/angular-reach+gap-thinning/deposit.json)
 
 ### How much depends on the thinning law?
 
@@ -41,9 +41,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 4.18 and 7.6 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
-![Thickness and square root of area for the primary reconstruction](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+gap-thinning/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Reconstruction files](results/angular-reach+transport-trend/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+gap-thinning/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+gap-thinning/median-grid.npz) · [Reconstruction files](results/angular-reach+gap-thinning/README.md)
 
 ## Wrapped angular covariance archive
 

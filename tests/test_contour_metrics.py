@@ -115,7 +115,7 @@ def test_review_requires_matching_primary_or_explicit_wrapped_baseline(tmp_path)
         _baseline(record, tmp_path, meta, MODEL)
     grid = write(MODEL, dict(model=MODEL, protocol=PROTOCOL))
     _, receipt = _baseline(record, tmp_path, meta, None)
-    assert receipt["baseline"] == "Published transport trend" and receipt["baseline_model"] == MODEL
+    assert receipt["baseline"] == "Published Angular Reach + gap thinning" and receipt["baseline_model"] == MODEL
     with pytest.raises(FileExistsError):
         review(record, None, tmp_path, tmp_path)
     with pytest.raises(ValueError, match="catalogue edition"):

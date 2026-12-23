@@ -9,6 +9,9 @@ def fmt(v, spec=".3g"):
 
 def caution(receipt, report):
     notes = []
+    if gap := report["fit"].get("gap_thinning"):
+        notes.append(f"The {gap['width_deg']:.1f}° survey gap activates an upwind-thinning prior. "
+                     "Wind direction remains uncertain.")
     if not report["fit"]["numerical_checks_passed"] or not all(
             row["checks"] for row in report["validation"].values()):
         notes.append("At least one mixture fit failed a numerical check.")

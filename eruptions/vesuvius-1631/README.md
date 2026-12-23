@@ -4,46 +4,46 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 73 observations · **0.821 km³** of bulk fallout on the median map.
+**[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 73 observations · **0.7868 km³** of bulk fallout on the median map.
 
 [Reported CSV](../../data/inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-1631-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vesuvius-1631/provenance.json)
 
-The southern reach of the 4 cm line remains geologically doubtful. Thick eastern sections give stronger evidence of dispersal. A 214° sector to the south and west has no thickness stations but contains 49.6% of the modeled volume. The Monticchio bed is tentative.
+Thick eastern sections support the east-southeast lobe. The 4 cm contour still reaches 36 km due south without thickness stations in that direction. The gap prior reduces the southern reach and leaves the eastern reach nearly identical. The 214° survey gap still contains 47.8% of the median volume. The tentative Monticchio bed and the unsupported southern flank make this reconstruction provisional. The power-law tail diverges on an infinite plane. Its very large whole-Earth estimate shows sensitivity to the distal assumption. **The 213.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain.**
 
-![Somma–Vesuvius, 1631 eruption at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+![Somma–Vesuvius, 1631 eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 
-The 4 cm outer contour encloses 72 of 73 accepted records. The largest gap between station bearings spans 213.9° clockwise from 125.6°. It accounts for **0.407 km³ (49.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 72 of 73 accepted records. The largest gap between station bearings spans 213.9° clockwise from 125.6°. It accounts for **0.376 km³ (47.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 22 cm 0.37 km from the vent at 157.5° clockwise from north. The nearest accepted site is 5.93 km from this peak. Check the [station predictions](results/angular-reach+transport-trend/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 20.6 cm 1.05 km from the vent at 97.5° clockwise from north. The nearest accepted site is 5.76 km from this peak. Check the [station predictions](results/angular-reach+gap-thinning/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
 | Displayed | 2/2 | 2 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
-Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+transport-trend/support.json) · [Each contour and its field support](results/angular-reach+transport-trend/README.md#shape-and-field-support)
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+gap-thinning/support.json) · [Each contour and its field support](results/angular-reach+gap-thinning/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 22 | 1.046 | 100.0% | 51 | 0.846 |
-| Quadrants | 22 | 1.262 | 100.0% | 51 | 0.997 |
-| Outer distance band | 8 | 1.358 | 100.0% | 11 | 0.848 |
+| Geographic blocks | 22 | 1.050 | 100.0% | 51 | 0.864 |
+| Quadrants | 22 | 1.305 | 100.0% | 51 | 1.055 |
+| Outer distance band | 8 | 1.362 | 100.0% | 11 | 0.852 |
 
-Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Map checks](results/angular-reach+transport-trend/deposit.json)
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+gap-thinning/folds.csv) · [Fit diagnostics](results/angular-reach+gap-thinning/report.json) · [Map checks](results/angular-reach+gap-thinning/deposit.json)
 
 ### How much depends on the thinning law?
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.821 | 0.5937 | 580.9 | 0.5595 |
+| 0.7868 | 0.4988 | 695 | 0.5133 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.342 and 2.57 km³. The model supplies no joint volume interval. The three extrapolations use the **site-brackets-only** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.326 and 2.49 km³. The model supplies no joint volume interval. The three extrapolations use the **site-brackets-only** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
-![Thickness and square root of area for the primary reconstruction](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+gap-thinning/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Reconstruction files](results/angular-reach+transport-trend/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+gap-thinning/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+gap-thinning/median-grid.npz) · [Reconstruction files](results/angular-reach+gap-thinning/README.md)
 
 ## Wrapped angular covariance archive
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 from .core.catalog import datasets, resolve_dataset
-from .models import SMOOTH_NARROW, reference_models, registry, with_transport
+from .models import SMOOTH_NARROW, TRANSPORT_TREND, reference_models, registry, with_transport
 from .core.numerics import BACKENDS, REFERENCE, using_numerics
 from .models.wrapped_angular.geometry import (
     CROSSWIND_POLAR, DEFAULT_CONTINUATION, LOCAL_MODES, LOCALIZED_MODES, NARROW, TWO_REACH,
@@ -54,7 +54,7 @@ def main(argv=None):
     view.add_argument("--model", choices=tuple(models), required=True)
     view.add_argument("--numerics", choices=tuple(BACKENDS), default="accelerated",
                       help="Numerical backend for the candidate (use accelerated to match benchmark)")
-    view.add_argument("--baseline", choices=(MODEL, FAMILY, ANGULAR), default=MODEL,
+    view.add_argument("--baseline", choices=(*PROTOCOLS, FAMILY, ANGULAR), default=MODEL,
                       help="Signed catalogue grid or original Angular Reach (default %(default)s)")
     view.add_argument("--reference", type=Path, default=Path("eruptions"))
     view.add_argument("--output", type=Path, required=True, help="Parent for a new case directory")
@@ -77,11 +77,17 @@ def main(argv=None):
 
         if args.model == ANGULAR and args.transport not in (TREND, NARROW):
             parser.error("Use review for plain angular-reach, or choose transport-trend or narrow-transport")
-        method = SMOOTH_NARROW if (args.model == SMOOTH_NARROW or
-                                   (args.model == ANGULAR and args.transport == NARROW)) else MODEL
+        if args.model in PROTOCOLS:
+            method = args.model
+        elif args.transport == TREND:
+            method = TRANSPORT_TREND
+        elif args.model == ANGULAR and args.transport == NARROW:
+            method = SMOOTH_NARROW
+        else:
+            method = MODEL
         angular = (args.model in (*PROTOCOLS, ANGULAR) or args.transport == TREND or
                    (args.command != "compare" and not (args.geometry or args.transport or args.model)))
-        mode = TREND if method == MODEL else NARROW
+        mode = {TRANSPORT_TREND: TREND, SMOOTH_NARROW: NARROW}.get(method)
         if angular and (args.geometry or args.model == FAMILY or args.transport not in (None, mode)):
             parser.error("Conflicting primary and wrapped model options")
         folder = method if angular else FAMILY

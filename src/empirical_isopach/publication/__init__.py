@@ -1,15 +1,23 @@
 """Primary catalogue products and their reproducible field definition."""
 
-from ..models import SMOOTH_NARROW, registry
-from ..models.wrapped_angular import reach
+from ..models import SMOOTH_NARROW, TRANSPORT_TREND, reference_models, registry
+from ..models.wrapped_angular import gap_thinning
 
-MODEL = f"{reach.FAMILY}+{reach.TREND}"
-PROTOCOL = "angular-reach-transport-trend-v1"
-PROTOCOLS = {MODEL: PROTOCOL, SMOOTH_NARROW: "angular-reach-smooth-narrow-v1"}
-LABELS = {MODEL: "Angular Reach + transport trend", SMOOTH_NARROW: "Angular Reach + smooth narrow"}
+MODEL = gap_thinning.NAME
+PROTOCOL = "angular-reach-gap-thinning-v1"
+PROTOCOLS = {
+    MODEL: PROTOCOL,
+    SMOOTH_NARROW: "angular-reach-smooth-narrow-v1",
+    TRANSPORT_TREND: "angular-reach-transport-trend-v1",
+}
+LABELS = {
+    MODEL: "Angular Reach + gap thinning",
+    SMOOTH_NARROW: "Angular Reach + smooth narrow",
+    TRANSPORT_TREND: "Angular Reach + transport trend",
+}
 
 
 def predictor(method=MODEL):
     if method not in PROTOCOLS:
         raise ValueError(f"No Angular Reach publication protocol for {method}")
-    return registry()[method]
+    return registry(*reference_models())[method]

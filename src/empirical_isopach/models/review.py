@@ -44,11 +44,11 @@ class Median:
 
 def _baseline(record, reference, meta, baseline):
     """Require the requested edition, including its grid identity, before fitting."""
-    from ..publication import MODEL, PROTOCOL
+    from ..publication import LABELS, MODEL, PROTOCOLS
 
     if baseline is None:
         baseline = MODEL
-    if baseline not in (MODEL, FAMILY):
+    if baseline not in (*PROTOCOLS, FAMILY):
         raise ValueError(f"Unknown review baseline {baseline}")
     folder = Path(reference) / record["slug"] / "results" / baseline
     receipt_path = folder / "deposit.json"
@@ -63,11 +63,11 @@ def _baseline(record, reference, meta, baseline):
         if str(grid["input_sha256"]) != meta["input_sha256"]:
             raise ValueError("Wrong reference grid input")
         sources = json.loads(str(grid["sources_json"]))
-    if baseline == MODEL:
-        if any(item.get("model") != MODEL or item.get("protocol") != PROTOCOL
+    if baseline in PROTOCOLS:
+        if any(item.get("model") != baseline or item.get("protocol") != PROTOCOLS[baseline]
                for item in (receipt, sources)):
             raise ValueError("Wrong reference model or protocol")
-        label = "Published transport trend"
+        label = f"Published {LABELS[baseline]}"
     else:
         if receipt.get("family") != FAMILY or receipt.get("sources_sha256") != sources:
             raise ValueError("Wrong wrapped reference or sources")
