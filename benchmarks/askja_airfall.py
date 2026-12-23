@@ -1,8 +1,7 @@
-"""Rebuild Askja 1875 layer D from the Sparks survey and later rim sections."""
+"""Rebuild the Askja 1875 layer D survey and the separate Figure 10b evidence for C."""
 import argparse
 from collections import Counter
 from hashlib import sha256
-from io import BytesIO
 import json
 from math import degrees
 import textwrap
@@ -11,7 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from pyproj import Transformer
 
-from benchmarks.askja_sections import sections, visual_checks
+from benchmarks.askja_sections import preserve_pixels, sections, visual_checks
 from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, json_bytes, read_csv, record
 from benchmarks.japanese_caldera_airfall import publication_files
 from benchmarks.nz_airfall import font, numbered_map, png
@@ -22,6 +21,7 @@ SLUG = "askja-1875"
 STEM = f"{SLUG}-sparks-layer-d"
 SRC = SOURCE / SLUG
 AUDIT = ROOT / "data/audits" / SLUG
+LAYER_C = AUDIT / "layer-c"
 DEFINITION = "Askja, 29 March 1875. Compacted bulk thickness of the Plinian pumice fall, layer D in Iceland."
 SOURCE_DIGEST = "a49763a082f2d92328b9553ab8714e9eb7209fcb5b45ce71850bb0efac06e17e"
 ISN = Transformer.from_crs(4326, 3057, always_xy=True)
@@ -51,14 +51,14 @@ def lonlat(p):
     return ISN.transform(p.real, p.imag, direction="INVERSE")
 
 
-def registration():
+def registration(control_file=SRC / "controls.csv"):
     # Each map shows the same lake. A single orientation ties the three
     # diagrams together. Only the regional map also resolves the east coast.
     lake = project(json.loads((SRC / "oskjuhydrology.geojson").read_bytes())["geometry"]["coordinates"][0][0])
     centre = complex((lake.real.min()+lake.real.max())/2, (lake.imag.min()+lake.imag.max())/2)
     coastline = max(geometry("f/16/15/1").geoms, key=lambda g: g.area)
     vertices = np.asarray(coastline.exterior.coords)
-    controls = read_csv(SRC / "controls.csv")
+    controls = read_csv(control_file)
     origins, bars = {}, {}
     for panel in ("proximal", "medial", "regional"):
         group = [c for c in controls if c["panel"] == panel]
@@ -148,6 +148,40 @@ def stations(marks, locate, image):
     return rows
 
 
+def c_stations(locate, image):
+    """Read C independently of D. The two panels do not identify common exposures."""
+    grey = image.convert("L")
+    survey = []
+    for j, mark in enumerate(read_csv(LAYER_C / "sparks-figure-10b.csv"), 1):
+        key = mark["id"]
+        panel = mark["panel"]
+        cm = mark["first_cm"]
+        p = pixel(mark)
+        if (key != f"ASK-C-{j:03}" or panel != ("proximal" if j <= 19 else "medial" if j <= 63 else "regional")
+                or grey.getpixel((int(p.real), int(-p.imag))) >= 120 or not float(cm) > 0
+                or mark["reread_cm"] != cm + ("?" if j == 71 else "")):
+            raise ValueError("Check Fig. 10b mark and reread at " + key)
+        position = locate(mark)
+        lon, lat = lonlat(position)
+        altlon, altlat = lonlat(locate(mark, printed_scale=True))
+        ref = (f"Sparks, Wilson & Sigurdsson (1981), p. 250 fig. 10b {panel}, layer C, "
+               f"{key}. https://doi.org/10.1098/rsta.1981.0023")
+        row = record(key, f"Layer C {panel} {j:03}", f"{lon:.9f}", f"{lat:.9f}",
+                     cm, "Mapped field dot, layer C", ref)
+        row.update(mark, island_e_m=f"{position.real:.2f}", island_n_m=f"{position.imag:.2f}",
+                   scale_lon=f"{altlon:.9f}", scale_lat=f"{altlat:.9f}")
+        if panel == "proximal" or j == 51:
+            hold(row, "unresolved_facies", "At the lake or near its east rim. C1 cannot be isolated from C2 currents.")
+        elif j == 71:
+            hold(row, "unclear_thickness", "One dot between 9 and 1.9. Test both assignments.")
+        else:
+            accept(row, "measurement", cm, "Downwind C fall in cm. May include airborne co-surge ash.")
+        survey.append(row)
+    if Counter(r["reading"] for r in survey) != {"": 66, "unresolved_facies": 20, "unclear_thickness": 1}:
+        raise ValueError("Layer C inventory changed")
+    return survey
+
+
 def build(plates=False):
     verify_sources()
     locate, vent, receipt, controls, ties, lake, coast = registration()
@@ -165,10 +199,16 @@ def build(plates=False):
     files[AUDIT / "sections" / "controls.csv"] = section_controls
     files.update(visual_checks(AUDIT / "sections", project, plates))
     files.update(visual_review(source, plate_rows, receipt, controls, lake, coast, plates))
+    locate, _, receipt, controls, ties, lake, coast = registration(LAYER_C / "controls.csv")
+    survey = c_stations(locate, source)
+    files[LAYER_C / "registration.json"] = json_bytes(receipt)
+    files[LAYER_C / "coastal-checks.csv"] = csv_bytes(list(ties[0]), ties)
+    files[LAYER_C / "localities.csv"] = csv_bytes(list(survey[0]), survey)
+    files.update(visual_review(source, survey, receipt, controls, lake, coast, plates, layer="C"))
     return files
 
 
-def cards(image, rows):
+def cards(image, rows, figure):
     width, height = 792, 246
     sheet = Image.new("RGB", (2*width, ((len(rows)+1)//2)*height), "white")
     draw = ImageDraw.Draw(sheet)
@@ -182,11 +222,12 @@ def cards(image, rows):
         sheet.paste(large, (left+300, top+40))
         cx, cy = left+438+3*(x-int(x)), top+112+3*(y-int(y))
         draw.ellipse((cx-12, cy-12, cx+12, cy+12), outline="#b71d46", width=2)
-        heading = f"{row['id']}     Fig. 10a   {row['panel']}     field dot     x {x:g}   y {y:g}"
+        heading = f"{row['id']}     Fig. {figure}   {row['panel']}     field dot     x {x:g}   y {y:g}"
         draw.text((left+12, top+10), heading, font=title, fill="#003f6f")
         result = {"measurement": "Measurement", "lower_limit": "Minimum", "": "Archived"}[row["kind"]]
         lines = [f"First  {row['source_value_cm']} cm", f"Check  {row['reread_cm']} cm", result,
-                 f"{row['value_cm']} cm" if row["kind"] else f"Also  {row['alternative_cm']} cm"]
+                 f"{row['value_cm']} cm" if row["kind"] else
+                 f"Also  {row['alternative_cm']} cm" if row["alternative_cm"] else "Facies unresolved"]
         draw.multiline_text((left+592, top+54), "\n".join(lines), font=body, spacing=10, fill="#223545")
         note = row["review"] or row["decision"]
         draw.multiline_text((left+12, top+194), textwrap.fill(note, 80), font=body, fill="#223545")
@@ -194,13 +235,13 @@ def cards(image, rows):
     return png(sheet)
 
 
-def control_overlay(source, rows, receipt, controls, lake, coast):
-    plate = source.crop((0, 100, 1240, 810)).resize((3720, 2130), Image.Resampling.NEAREST).convert("RGB")
+def control_overlay(source, rows, receipt, controls, lake, coast, top):
+    plate = source.crop((0, top, 1240, top+710)).resize((3720, 2130), Image.Resampling.NEAREST).convert("RGB")
     pen = ImageDraw.Draw(plate)
     centre = complex(receipt["lake_e_m"], receipt["lake_n_m"])
 
     def xy(p):
-        return round(3*p.real), round(-3*(p.imag + 100))
+        return round(3*p.real), round(-3*(p.imag + top))
 
     for panel, data in receipt["panels"].items():
         origin = complex(data["origin_x_px"], -data["origin_y_px"])
@@ -234,49 +275,55 @@ def control_overlay(source, rows, receipt, controls, lake, coast):
     return png(plate)
 
 
-def visual_review(image, rows, receipt, controls, lake, coast, render):
-    directory = "../../sources/askja-1875/"
-    index = ["# Askja layer D field dots", "",
-             f"[Audit](README.md) · [Original and caption]({directory}sparks-figure-10.png) · "
-             "[Numbered map](numbered.png) · [Coordinate check](controls.png) · "
-             f"[Transcript]({directory}sparks-figure-10a.csv) · [Ledger](localities.csv)", "",
-             "The numbers use prefix ASK-D-. Blue rings mark fitted observations and red rings mark "
-             "two dots with competing readings. The fourfold plate keeps both panels for context. "
-             "Only panel a reports layer D. Click an ID for two threefold enlargements, with and without "
-             "a pointer. Each uses the original pixels. The grid references use 100 × 100 pixel cells "
-             "from the upper left of the native scan. A1 starts at (0, 0).", "",
+def visual_review(image, rows, receipt, controls, lake, coast, render, layer="D"):
+    if layer == "C":
+        folder, figure, top, crop_y = LAYER_C, "10b", 790, 790
+        links = ("[Decisions](../PHASES.md) · [Full page and caption](../../../sources/askja-1875/sparks-figure-10.png) · "
+                 "[Numbered panel](numbered.png) · [Registration](controls.png) · "
+                 "[Transcript](sparks-figure-10b.csv) · [Ledger](localities.csv)")
+        legend = ("Blue rings mark accepted dots and red rings mark exclusions. The numbers use prefix ASK-C-. "
+                  "The fourfold copy shows the whole lower panel, y = 790–1499. Cards and 100 px grid squares "
+                  "use the uncropped scan with A1 at upper left. Click an ID for the original and marked views.")
+    else:
+        folder, figure, top, crop_y = AUDIT, "10a", 100, 0
+        directory = "../../sources/askja-1875/"
+        links = (f"[Audit](README.md) · [Original and caption]({directory}sparks-figure-10.png) · "
+                 "[Numbered map](numbered.png) · [Coordinate check](controls.png) · "
+                 f"[Transcript]({directory}sparks-figure-10a.csv) · [Ledger](localities.csv)")
+        legend = ("The numbers use prefix ASK-D-. Blue rings mark fitted observations and red rings mark "
+                  "two dots with competing readings. The fourfold plate keeps both panels for context. "
+                  "Only panel a reports layer D. Click an ID for two threefold enlargements, with and without "
+                  "a pointer. Each uses the original pixels. The grid references use 100 × 100 pixel cells "
+                  "from the upper left of the native scan. A1 starts at (0, 0).")
+    index = [f"# Askja layer {layer} field dots", "", links, "", legend, "",
              "| ID | Panel | Grid | First (cm) | Reread (cm) | Decision |",
              "| --- | --- | --- | --- | --- | --- |"]
     outputs = {}
-    paths = [AUDIT / "numbered.png", AUDIT / "controls.png"]
+    paths = [folder / "numbered.png", folder / "controls.png"]
     if render:
-        marks = [dict(x_px=2*float(r["x_px"]), y_px=2*float(r["y_px"]),
-                      id="D"+r["id"][-3:], locality=r["kind"]) for r in rows]
-        larger = image.resize((image.width*2, image.height*2), Image.Resampling.NEAREST)
+        panel = image.crop((0, crop_y, 1240, crop_y+710)) if crop_y else image
+        marks = [dict(x_px=2*float(r["x_px"]), y_px=2*(float(r["y_px"])-crop_y),
+                      id=layer+r["id"][-3:], locality=r["kind"]) for r in rows]
+        larger = panel.resize((panel.width*2, panel.height*2), Image.Resampling.NEAREST)
         outputs[paths[0]] = numbered_map(larger, marks, [])
-        outputs[paths[1]] = control_overlay(image, rows, receipt, controls, lake, coast)
+        outputs[paths[1]] = control_overlay(image, rows, receipt, controls, lake, coast, top)
     for start in range(0, len(rows), 16):
         part = rows[start:start+16]
-        path = AUDIT / f"readings-{start+1:03}-{start+len(part):03}.png"
+        path = folder / f"readings-{start+1:03}-{start+len(part):03}.png"
         paths.append(path)
         if render:
-            outputs[path] = cards(image, part)
+            outputs[path] = cards(image, part, figure)
         for r in part:
             grid = chr(65+int(float(r["x_px"])//100)) + str(1+int(float(r["y_px"])//100))
             decision = r["kind"] or "archived"
             index.append(f"| [{r['id']}]({path.name}) | {r['panel']} | {grid} | "
                          f"{r['source_value_cm']} | {r['reread_cm']} | {decision} |")
     if render:
-        # Keep the signed scan overlays when only the PNG encoder has changed.
-        for path in paths:
-            if path.exists():
-                with Image.open(path) as original, Image.open(BytesIO(outputs[path])) as fresh:
-                    if original.mode == fresh.mode and np.array_equal(original, fresh):
-                        outputs[path] = path.read_bytes()
-    outputs[AUDIT / "plates.json"] = json_bytes(dict(
+        preserve_pixels(outputs)
+    outputs[folder / "plates.json"] = json_bytes(dict(
         source_manifest_sha256=SOURCE_DIGEST,
         plates={p.name: sha256(outputs[p] if render else p.read_bytes()).hexdigest() for p in paths}))
-    outputs[AUDIT / "visual-check.md"] = ("\n".join(index)+"\n").encode()
+    outputs[folder / "visual-check.md"] = ("\n".join(index)+"\n").encode()
     return outputs
 
 

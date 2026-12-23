@@ -6,6 +6,8 @@ Sparks, Wilson and Sigurdsson mapped **136 local readings** at three scales in [
 
 The [later section review](sections/README.md) adds **ASK-X1 (179–200 cm) and ASK-0761 (290 cm)**. The 153 ledger entries include the 136 Sparks dots, these two sections, two other map symbols and 13 additional source checks. The principal input now contains **136 observations** at distinct coordinates, including one minimum fitted as a point and one range fitted as an interval. Positions on the northeast rim are approximate. The near overlap of X1 and Sparks 011 warrants the omission tests below.
 
+The [multi-phase register and expanded field](PHASES.md) retain this D survey and add the opening beds, [downwind C](layer-c/visual-check.md) and buried eastern ash. The two editions answer different questions.
+
 ## Eruption and survey
 
 The [Smithsonian Global Volcanism Program record for Askja, Iceland, 373060](https://volcano.si.edu/volcano.cfm?vn=373060) assigns **VEI 5** to the confirmed explosive and effusive episode of January–October 1875. The event includes several distinct phases. [Sparks et al. (1981)](https://doi.org/10.1098/rsta.1981.0023), pp. 246–249, identify the morning pumice fall of 29 March as layer D of the 28–29 March paroxysm. Its mapped unit is the compacted bulk pumice bed in Iceland. The rating applies to the eruption as a whole.

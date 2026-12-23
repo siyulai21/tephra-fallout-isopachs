@@ -972,6 +972,59 @@ def taupo_survey(phases):
     return list(selected.values())
 
 
+def askja_phases(reported):
+    """Separate the two anonymous surveys, the logged rim sections and the eastern pit."""
+    from benchmarks.askja_airfall import LAYER_C, SRC, lonlat
+    from benchmarks.askja_sections import opening_beds
+
+    vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
+    for r in reported:
+        yield reported_bed(r, vent, r["Reference"], "D")
+        key = r["EvidenceID"]
+        if key == "ASK-X1":
+            for unit, low, high in reversed(list(opening_beds())):
+                ref = f"Carey et al. (2010) Fig. 2b, X1 {unit}, scaled log. DOI 10.1007/s00445-009-0317-3"
+                yield phase_row(key + "-" + unit, key, r["Site"], r["Lon"], r["Lat"], vent, unit,
+                                str(low or high), ref, kind="interval" if low else "upper_limit",
+                                upper=str(high) if low else None)
+        elif key == "ASK-0761":
+            log = json.loads((SRC / "sections.json").read_text())["meara"]
+            yield phase_row(key + "-C1", key, r["Site"], r["Lon"], r["Lat"], vent, "C1",
+                            str(100 * log["c1_m"]), "Meara (2011) pp. 91–94, Figs. 5.15–16, Table 7.7. "
+                            "07-61, 1 m C1 below 1.6 m C2 currents and D.")
+
+    for site in rows(LAYER_C / "localities.csv"):
+        if site["accepted_id"]:
+            yield locality_bed(site, vent, "", "C1|C1+C2ash", site["value_cm"],
+                               site["reference"] + " Possible airborne C2 contribution per Carey et al. (2010).",
+                               attribution="ambiguous", scope="phase_subset")
+    yield phase_row("ASK-SG25", "ASK-SG25", "SG-25, Hafnargata, Seyðisfjörður", "-13.9966", "65.2627",
+                    vent, "undifferentiated", "2", "Knudsen & Larsen (2013) RH-21-2013, Figs. 14, 17 and "
+                    "SG-25 description. A-1875 at 75 cm depth. IS 50V Austurvegur–Fossgata junction.",
+                    scope="undifferentiated_distal", attribution="unknown")
+    # Outer limits on intact *preserved* layers. A reported depth through
+    # the ash need not mark its top. Never substitute that depth for thickness.
+    kl = "Knudsen & Larsen (2013), RH-21-2013"
+    hh = "Helgason & Hjartarson (2018), JKH/AH/2018-01, Table 1"
+    for number, site, east, north, cap, ref in (
+        (21, "Múlavegur", 733113, 537876, 87 - 10,
+         f"{kl} Fig. 9, between gravel and older ash. Approximate lot by numbers 41 and 30."),
+        (24, "Leikvöllur", 733317, 538355, 94 - 3 - 8 - 15,
+         f"{kl} Fig. 13, upper 94 cm less three debris beds. Near Austurvegur 34 and Brekkuvegur 3."),
+        (28, "Botnar", 733981, 538168 - 20, 20,
+         f"{kl} Fig. 16, enclosed in 20 cm of soil. 20 m S of SB-09, Guðmundsson et al. (2003) App. 3."),
+        (34, "Fjarðarbakki", 732687, 538185, 24,
+         f"{hh}, Fig. 8. Ash at 15 cm above a 24–35 cm debris bed."),
+        (35, "Hamrabakki", 732622, 538196, 19,
+         f"{hh}, Fig. 9. Ash at 14 cm above a 19–24 cm debris bed."),
+    ):
+        key = f"ASK-SG{number}"
+        lon, lat = lonlat(complex(east, north))
+        yield phase_row(key, key, f"SG-{number}, {site}, Seyðisfjörður", f"{lon:.9f}", f"{lat:.9f}",
+                        vent, "undifferentiated", str(cap), f"Preserved A-1875 ceiling, SG-{number}. {ref}",
+                        kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
+
+
 def section_survey(phases):
     """Single-field sensitivity. Select the strongest retained-package constraint per log."""
     groups = defaultdict(list)
@@ -1049,6 +1102,7 @@ def verify_companions():
                                ("aniakchak-1931-t1", aniakchak_phases),
                                ("aira-osumi", aira_phases),
                                ("taupo-232", taupo_phases),
+                               ("askja-1875", askja_phases),
                                ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
         reported = rows(DATA / record["reported_file"])

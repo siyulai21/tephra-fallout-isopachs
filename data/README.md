@@ -18,7 +18,9 @@ For [Pinatubo](audits/Pinatubo-1991/PHASES.md), the register separates A, B, C1,
 
 For [Taupō](audits/taupo-232/PHASES.md), the register covers the opening ash through the Taupō Plinian fall (Y1–Y5). The expanded field uses 248 minima and nine undivided distal beds. The signed Rn-C field still describes one bed within Y4.
 
-To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c` or `taupo-232` from the repository root.
+For [Askja](audits/askja-1875/PHASES.md), anonymous C and D dots keep separate section IDs. Two rim logs support sums. Six pits in Seyðisfjörður preserve undivided distal ash. Only one of those pits gives a measured bed thickness.
+
+To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232` or `askja-1875` from the repository root.
 
 ```sh
 source_csv="data/inputs/$slug-expanded-reported.csv"

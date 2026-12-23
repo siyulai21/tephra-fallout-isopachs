@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Askja
+
+[Askja 1875](../../data/audits/askja-1875/PHASES.md) brings phase coverage to 19 of 45. Keep the signed layer D survey. The 212 readings give 202 minima, five ceilings and one measured distal bed in the expanded field. Half its volume lies beyond the last station. Seek Carey's original site keys and the Seyðisfjörður pit logs. Do not join C and D by proximity. El Chichón is next in the requested list, subject to directives and open reviews.
+
 ## Handover on 23 December 2026 UTC · Sii Aks
 
 [Sii Aks, c. 1700](../../data/audits/sii-aks-1700/README.md) adds 118 independent positions and brings phase coverage to 18 of 45. The pits give aggregate constraints on early satellite and main fall. T92 uses the shore fix from Fig. 2d. Search for Gallo’s original GPS and S22 layers, the T92 waypoint, and independent observations beyond T62–T63. Omitting that last pair more than quadruples the diagnostic volume.
-
-## Handover on 23 December 2026 UTC · Taupō
-
-[Taupō](../../data/audits/taupo-232/PHASES.md) brings coverage to 17 of 44 at base 8ba6b9a1. Keep the signed 147-site Rn-C field. The 1,316 Y1–Y5 readings yield 248 minima and nine undivided distal deposits for comparison. No log establishes the full sequence. Check the marine core identities and Y5 field sheets, especially the Hawke’s Bay reach. Next priorities include Askja and El Chichón, subject to directives and open reviews.
 
 ## Session cadence
 
