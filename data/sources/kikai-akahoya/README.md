@@ -1,4 +1,4 @@
-# Kikai–Akahoya sources for Plinian Unit A
+# Kikai–Akahoya sources for Unit A and later ash
 
 [Field decisions](../../audits/kikai-akahoya/README.md) · [Field and input hashes](../../audits/kikai-akahoya/provenance.json) · [Offline replay](../../../benchmarks/kikai_airfall.py)
 
@@ -26,5 +26,13 @@ The article landing page and SSRN delivery links did not return the full manuscr
 | [Ui 1973, stages I–IV](https://www.jstage.jst.go.jp/article/kazanc/18/3/18_KJ00003452861/_pdf/-char/ja) | `c1fa768bf19164572e75566b8614bac24bacad5075fc01896cbd3504bbeb00e5` |
 | [Machida and Arai 1978, regional sections](https://www.jstage.jst.go.jp/article/jaqua1957/17/3/17_3_143/_pdf/-char/ja) | `247be2a490a0eeb312b9f8bb737186806c6dd6e5afd3eb9cc0657eadb435ff4d` |
 | [Haruta and Maeno 2024, climactic ash](https://www.jstage.jst.go.jp/article/vsj/2024/0/2024_215/_pdf/-char/ja) | `94b613f2567d76ddc5b3dc44ed94677641a1e8425b9547a2bf5b9687328ba684` |
+| Moriwaki et al. (2011), accepted manuscript, Fig. 2 | `4761c3f7c245328cdd8279ac3419a66b79725b60f9d2cfd48fd595f11836c19b` |
+| IODP 346, U1428 visual core descriptions | `a0aa54e1098b54bb8e57c10832361a64a1ac46023fd42c4ff697ef7d0fc23348` |
+| IODP 346, U1429 visual core descriptions | `27c5a33174eb120bf1010497af1dedf00b817ee0977a24097e3b18fce05f799e` |
+| Sagawa et al. (2018), supplementary tephra table | `00cf90fb237ca1618847a7b3f5e676947601dc01537111dc39f0cf2321a19012` |
+| Albert et al. (2019), manuscript, Table 1 | `d4df712c31b54da1950b2bd6425ebe90767d6b40b128ac1281d6e073f8c888ce` |
+| Maruyama et al. (2019), SG93 and SG06 | `d21a40dc5dd622702d780ab81da519447b418db12ead30ce10d6649f071e027b` |
 
-To check the local evidence, run `python -m benchmarks.kikai_airfall --verify` at the repository root. Without the flag, the program regenerates the reported and fitting files, the section, locality, alias, neighbour and comparison tables, and the archive and provenance records. The human-reviewed source transcription and narrative are retained separately.
+The [additional K-Ah sections](../../audits/kikai-akahoya/README.md#additional-k-ah-sections) document primary references, position checks and conversions for the four manual station readings in the replay. The other 23 additional readings come directly from column AA above.
+
+To check the local evidence, run `python -m benchmarks.kikai_airfall --verify` at the repository root. Without the flag, the program regenerates the reported, fitting and phase files, the section, locality, alias, neighbour and comparison tables, and the archive and provenance records. The human-reviewed source transcription and narrative are retained separately.

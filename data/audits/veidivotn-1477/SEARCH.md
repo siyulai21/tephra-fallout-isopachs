@@ -2,6 +2,14 @@
 
 **The original field registers behind the older maps have the greatest potential.** They include ground west and north of the point source where our survey has little control. A second priority is an original phase and station key for the 2023–24 fieldwork. The [43-site release](README.md) uses four traceable sources and does not claim exhaustive Icelandic coverage.
 
+## Phase and station check on 23 December 2026 UTC
+
+Rechecked the [48 candidates](localities.csv), including S.1 against the original Word table, the Bonatotzky soil profiles, Hartley supplement 3 and the Icelandic FS412 report. The [phase audit](README.md#what-can-be-summed) retains 43, with no new conversion of the disputed section 6, peat at KMK or reworked bed at 16-07-08.
+
+[Guichard et al., preprint v1, lines 123–134](https://doi.org/10.21203/rs.3.rs-11680314/v1) locate a further route to the older surveys. Their [Table S1, pp. 4–12](https://assets-eu.researchsquare.com/files/rs-11680314/v1/27084f1fdb47c149a93c69bc.pdf) lists **288 loads in kg m⁻²**, including 258 legacy entries and 30 Payet–Clerc entries. The table does not give original cm or local dry bulk densities. The grain properties in S2 and the damage thresholds in the text cannot recover them. Locations repeat at 275/279 and 276–278. Seek the original Benjaminsson and Larsen height sheets and a station key before adding or relocating any records. Supplement SHA-256 `e9cc56502d33dca7d442a378c7fc4fbf918f6e3a6c359888cd1c046f20984261`.
+
+[Larsen et al. (2002), Fig. 3](https://doi.org/10.3402/polar.v21i2.6489) compare Breiðavík, Svartárvatn and marine core MD992275. Their schematic marker positions give no V1477 bed thickness. The TUNU2013 ice sample below still lacks a bulk layer or local shard-to-thickness calibration.
+
 ## Searches on 18 December 2026 UTC
 
 We searched public reports, theses, supplements, citation chains and archives for Veiðivötn, Veiðivatna, Veidivotn, Bárðarbunga, Kverkfjöll, Torfajökull, V1477, V-1477, 1480 and “a”-lagið with *gjóskulag*, *gjóskulög*, *þykkt*, *snið*, *öskufall*, *landgrunn* and *sjávarset*. Follow-up queries used authors, station and core IDs, outcrop names, the names of the receiving lakes, *tefra*, *asklager*, *askelag*, *vulkansk aske*, *kryptotefra*, *iskerne* and *тефра*. This returned candidate sites in several countries. A gap in these searches is not evidence for absence of fallout.

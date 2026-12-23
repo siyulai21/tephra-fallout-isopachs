@@ -1,13 +1,15 @@
-"""Replay the Kikai–Akahoya Unit A outcrop and fallout audit offline."""
+"""Replay the Kikai–Akahoya Unit A survey and the wider airfall register offline."""
 import argparse
 from collections import defaultdict
 from datetime import date, timedelta
 from decimal import Decimal
 from hashlib import sha256
+import json
 import re
 
-from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, read_csv, record
+from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, json_bytes, read_csv, record
 from benchmarks.japanese_caldera_airfall import GEOD, publication_files
+from benchmarks.phase_sources import phase_bytes, phase_row
 from benchmarks.sakurajima_satsuma import csv_bytes, sheet
 
 
@@ -16,6 +18,7 @@ BOOK = SOURCE / SLUG / "1-s2.0-S0377027326000144-mmc2.xlsx"
 DIGEST = "d3809e9338720dbeb88d20ae4291f05b3e5b0d0b168429b341ecb7a90c16602b"
 CITE = "Haruta, Maeno & Suzuki (2026), Supplement 2"
 VENT = (130.305, 30.793)
+UNIT_A = "A0+A1+A2+A3+A4a+A4b"
 DEFINITION = ("Primary Plinian Unit A fallout of the 7.3 ka Kikai–Akahoya eruption. "
               "Exclude Unit B and the later climactic deposits. Bracket the uncertain fall share of A2.")
 TABS = {3: "A0", 4: "A1_proximal", 5: "A1(tk1)", 6: "A2", 7: "A3", 8: "A4a_proximal",
@@ -151,6 +154,92 @@ def comparison_profiles(groups):
         raise ValueError(f"Unmatched field aliases: {linked}")
 
 
+def opening_beds(site, units):
+    """Use one component log or one package, never both. Keep the log's own fix."""
+    key = site["id"]
+    beds = []
+    for tab, s in units.items():
+        if tab in {"A total", "none_UnitAB", "tk8"} or not re.fullmatch(r">?[\d.]+", s["raw_cm"]):
+            continue
+        unit = tab.split("_")[0].split("(")[0]
+        if key == "KA-2022102301" and unit == "A1":  # Sataura, reworking in Fig. 3b
+            continue
+        beds.append((unit, s))
+    # Only A0 at 2506, split visits at Koabi and Oura. Use the reported A package.
+    if not beds or key in {"KA-2022102506", "KA-2023020301", "KA-2023020401"}:
+        yield phase_row(key, key, site["site"], site["longitude"], site["latitude"], VENT,
+                        UNIT_A, site["value_cm"], site["reference"], scope="phase_subset",
+                        kind=site["kind"], upper=site["upper_cm"] or None)
+        return
+    if len({(s["longitude"], s["latitude"], s["date"]) for _, s in beds}) != 1:
+        raise ValueError(f"Non-coincident component records at {key}")
+    for unit, s in beds:
+        raw = s["raw_cm"]
+        ref = f"{CITE}, {s['sheet']} row {s['row']}, {s['outcrop']} ({s['date']})"
+        kind = "lower_limit" if raw.startswith(">") else "measurement"
+        if unit == "A2":
+            kind = "upper_limit"
+            ref += ", Figs. 3–4, gross A2 bounds possible co-PDC fall"
+        yield phase_row(f"{key}-{unit}", key, site["site"], number(s["longitude"]), number(s["latitude"]),
+                        VENT, unit, number(raw.lstrip(">")), ref, kind=kind,
+                        attribution="ambiguous" if unit == "A2" else "certain")
+
+
+def distal_beds(profiles):
+    """K-Ah identifies the eruption but does not establish which phases reached each log."""
+    def marker(key, site, lon, lat, cm, ref, kind="measurement"):
+        return phase_row(key, key, site, lon, lat, VENT, "undifferentiated", cm, ref,
+                         kind=kind, scope="undifferentiated_distal", attribution="unknown")
+
+    for profile in profiles:
+        raw = profile["K_Ah_raw_cm"]
+        if raw in {"", "obs"}:
+            continue
+        loc = profile["locality"].replace(" ", "")
+        yield marker("KA-N22-" + loc.removeprefix("Loc."), "Nishihara " + loc,
+                     number(profile["longitude"]), number(profile["latitude"]), number(raw.lstrip(">")),
+                     f"Nishihara et al. (2022), Table S2 AA{profile['table_s2_row']}, {loc} K-Ah",
+                     "lower_limit" if raw.startswith(">") else "measurement")
+
+    yield marker("KA-T-1", "Tanegashima T-1", number(130 + 59/60 + 24.43/3600),
+                 number(30 + 38/60 + 36.35/3600), 40,
+                 "Moriwaki et al. (2011), §2.2, Fig. 2, T-1 K-Ah confined to top 0.4 m, "
+                 "possible flow contribution", "upper_limit")
+    yield marker("KA-MD98-2195", "East China Sea MD98-2195", number(128 + 56.63/60), number(31 + 38.33/60),
+                 (Decimal("6.0") - Decimal("5.1")) * 100,
+                 "Moriwaki et al. (2011), §2.1, Figs. 1–2, gross K-Ah interval 5.1–6.0 m", "upper_limit")
+    yield marker("KA-U1428A", "East China Sea U1428A", number(129 + 2.0003/60), number(31 + 40.6391/60),
+                 118 - 73, "IODP Exp. 346, Sites U1428 and U1429, Table T1 and Lithostratigraphy, "
+                 "346-U1428A-1H-2, 73–118 cm, VCD p. 1")
+    yield marker("KA-SG06-0967", "Lake Suigetsu SG06-0967", "135.8825000", "35.5855556", "2.8",
+                 "Albert et al. (2019), Table 1, B-05-04, base 967.2 cm, Nakagawa et al. SG06 site")
+
+
+def miyawaki_beds(site):
+    """Register two area means within one excavation, omitting the injected sands."""
+    key = site["id"]
+    layers = {r["unit"]: r for r in read_csv(SOURCE / SLUG / "miyawaki.csv")}
+    for layer, suffix, unit, scope in (("Ⅴc", "Vc", UNIT_A, "phase_subset"), ("Ⅴa", "Va", "D", "single_phase")):
+        ref = f"Miyawaki excavation report 28 (2020), site 88, p. 15 and pp. 116–117, layer {layer}, area mean"
+        yield phase_row(f"{key}-{suffix}", key, site["site"], site["longitude"], site["latitude"],
+                        VENT, unit, layers[layer]["average_cm"], ref, scope=scope)
+
+
+def phase_register(rows, groups, profiles):
+    beds, partial = [], set()
+    for site in rows:
+        if not site["kind"]:
+            continue
+        key = site["id"]
+        if key == "KA-MIY88":
+            beds.extend(miyawaki_beds(site))
+        else:
+            partial.add(key)
+            beds.extend(opening_beds(site, groups[key.removeprefix("KA-")]))
+    beds.extend(distal_beds(profiles))
+    return phase_bytes(beds, complete={"KA-MIY88"}, partial=partial)
+
+
 def nearby_sites(rows):
     """Locate the three nearest accepted outcrops for each non-quantitative station."""
     accepted = [r for r in rows if r["kind"]]
@@ -256,10 +345,14 @@ def build():
                               inputs / f"{SLUG}-unit-a-reported.csv", inputs / f"{SLUG}-unit-a-fitting.csv")
     files[audit / "sections.csv"] = csv_bytes(list(components[0]), components)
     files[audit / "numbered-locations.csv"] = csv_bytes(list(crosswalk[0]), crosswalk)
-    for filename, records in (("neighbours.csv", nearby_sites(rows)),
-                              ("nishihara.csv", comparison_profiles(groups))):
+    profiles = list(comparison_profiles(groups))
+    for filename, records in (("neighbours.csv", nearby_sites(rows)), ("nishihara.csv", profiles)):
         data = list(records)
         files[audit / filename] = csv_bytes(list(data[0]), data)
+    phases = phase_register(rows, groups, profiles)
+    files[inputs / f"{SLUG}-phases.csv"] = phases
+    receipt = audit / "provenance.json"
+    files[receipt] = json_bytes(dict(json.loads(files[receipt]), phases_sha256=sha256(phases).hexdigest()))
     return files
 
 

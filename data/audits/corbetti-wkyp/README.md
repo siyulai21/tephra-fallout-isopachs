@@ -14,6 +14,19 @@ The older Wendo Koshe Pumice (WKOP or WKPO), Bedded Pumice and intervening falls
 
 **Intake** · 38 terrestrial records and six distal archives give 34 measurements, eight minima and two upper bounds. The standard fit uses the eight minima as points. Their holdouts remain exceedance tests. The [archive inventory](archive-sites.json) carries seven additional positions with no quantitative likelihood.
 
+## Which sections preserve the whole local fall?
+
+The 23 December 2026 check resolves **nine** previously unknown sections as complete. The reported centimetres and eight partial minima stay unchanged. The decision concerns the local WKYP package alone. Reworked cover, older fall, currents and lava are excluded.
+
+| Complete sections | Evidence |
+|---|---|
+| CB06 and CB15 | Colby Tables 3–4 and Figs. 6, 8A. At 6 the 243 cm WKYP lies above Bedded Pumice under soil with reworked clasts. At 15 the 187 cm lapilli sit between CC_G and CC_H. The latter contains obsidian and is a separate fall. The lava at Site 17 cannot supply the roof at 15. |
+| CB43 and CB38 | Colby Tables 5–6 and Figs. 8B, 9D and 10. At 43, 495 cm between Bedded Pumice and CG_E. Use the logged bank, keeping the lava across the gully separate. At 38 the 300 cm bed lies above buried soil and below reworked cover. The unseen base in Fig. 10 is far below WKYP. |
+| R09 and WKSC14A | Rapprich Figs. 7b, 9 and 11 and the site discussion linked below. At 9 both the basal soil and wind-redeposited cap are visible. The 2 m bed at WKSC14A covers the dated soil and reaches the surficial soil. The close-up alone shows only the lower contact. |
+| MER036, MER278 and MER285 | [Crummy et al. (2026), p. 7, Field data](https://doi.org/10.1186/s13617-026-00169-4) specify whole-deposit sampling. Supplement 1 B5–D5 gives 35, 127 and 63 cm. Match the positions to Fontijn ST2 rows 41, 49 and 57, respectively. These are survey-based decisions for distinct beds in the road cut, quarry gully and pit. Only the sampled WKYP at MER278 enters from the mixed stack. |
+
+Of the same ten samples, MER287 and MER279-2 are explicit minima. ST2 rows 55, 58, 63, 64 and 66 place MER283, MER286, MER291, MER292 and MER294 **in topsoil**. A bulk sample cannot establish an intact top there. Those five, 16 other field readings without a verified pair of contacts or whole-bed protocol, and the six distal archives remain unknown. The lake correlations identify an event without resolving its pulses. Neither the nearby MER279-1 nor its phase ambiguity can be settled by the MER279-2 minimum.
+
 ## Field map and crosswalk
 
 ![Numbered field readings at the original symbol positions](field-key.png)
