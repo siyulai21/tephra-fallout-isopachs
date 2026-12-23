@@ -1,0 +1,89 @@
+name: data-and-docs-purge
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview matched files without creating releases or a PR"
+        type: boolean
+        default: true
+        required: true
+      extra_five_papers:
+        description: "How to handle the 5 extra >2 MB third-party papers/supplements"
+        type: choice
+        default: delete_only
+        options:
+          - delete_only
+          - archive_and_delete
+          - keep
+      keep_runtime_grids:
+        description: "Keep spurr-elevation.npy and novarupta-1912/relief.npz until runtime usage is verified"
+        type: boolean
+        default: true
+      include_fukushima_2mb:
+        description: "Include borderline 2.05 MB (1.95 MiB) fukushima-numbered.png"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run scoped data and docs purge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS="--repo ${{ github.repository }} --extra-five-papers ${{ inputs.extra_five_papers }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ "${{ inputs.keep_runtime_grids }}" = "true" ]; then ARGS="$ARGS --keep-runtime-grids"; fi
+          if [ "${{ inputs.include_fukushima_2mb }}" = "true" ]; then ARGS="$ARGS --include-fukushima-2mb"; fi
+          python3 scripts/data_and_docs_purge.py $ARGS
+
+      - name: Run verification checks and open PR
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --cached --quiet; then
+            echo "No changes to commit; exiting cleanly."
+            exit 0
+          fi
+
+          NAV_OUT=$(python3 scripts/check_repository_navigation.py 2>&1 || true)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          BRANCH="cleanup/data-and-docs-purge-$(date -u +%Y%m%d-%H%M%S)"
+          git checkout -b "$BRANCH"
+          git commit -m "Purge scoped heavy/copyrighted data blobs and retired method docs"
+          git push -u origin "$BRANCH"
+
+          BODY=$(cat <<EOF
+          Automated manual run of \`data-and-docs-purge\` (selected scope only; preserved all 13 existing archive-link stubs and existing Release assets via timestamped tarballs).
+
+          **Inputs used:**
+          - \`extra_five_papers\`: \`${{ inputs.extra_five_papers }}\`
+          - \`keep_runtime_grids\`: \`${{ inputs.keep_runtime_grids }}\`
+          - \`include_fukushima_2mb\`: \`${{ inputs.include_fukushima_2mb }}\`
+
+          **Navigation check output (repair any missing links before merging):**
+          \`\`\`
+          ${NAV_OUT:0:3500}
+          \`\`\`
+          EOF
+          )
+
+          gh pr create --base main --head "$BRANCH" \
+            --title "Purge scoped heavy data blobs and retired method docs" \
+            --body "$BODY"
