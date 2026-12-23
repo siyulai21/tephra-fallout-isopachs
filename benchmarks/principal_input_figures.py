@@ -47,6 +47,7 @@ elif "Hiragino Sans W3" in get_font_names():
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "corbetti-wkyp": ("Corbetti and the Shashemene transects", (-7., -11., 36., 18.)),
     "spurr-1992": ("Crater Peak and the glacier stations", (-2.65, -6., 17.8, 6.1)),
     "oldoinyo-lengai-2007": ("Southeastern transects", (-.10, -6.12, 5.52, -2.04)),
     "calbuco-2015": ("Calbuco and the lake transects", (-8., -9., 35., 37.)),
@@ -136,6 +137,16 @@ def align_detail_panels(slug, xy, panels):
         frame = (-5., -13.5, 14., 4.)
         return [Panel(frame, p.indices) if len(p.indices) == 1 and contains_bounds(frame, p.bounds)
                 else p for p in panels], []
+    if slug == "corbetti-wkyp":
+        # Isolate the two Central Corbetti Road sections, 53 m apart.
+        # Give each lake or wetland a local frame at its published position.
+        frames = [(-5., 4., 15.85, 16.3), (1.78, 2.95, 2.32, 3.35),
+                  (-1.3, -6.6, 8., 2.85), (16., -9., 27.5, 5.8), (27.8, -1.7, 34.5, 6.4),
+                  (-35., -18., -25., -10.), (-95., -152., -81., -139.),
+                  (161., -41., 172., -29.), (64., 172., 74., 181.),
+                  (110., 75., 119., 83.), (141., -30., 151., -21.)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
     if slug == "spurr-1992":
         # Separate the two Straight Creek stations about 54 m apart. Keep the
         # named Manley report in its own frame at community scale.
@@ -630,6 +641,9 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         rights, dem = COPERNICUS_CREDIT, SOURCE
         if ATLAS_CASE.get() == "spurr-1992":
             dem = "USGS 3DEP / ETOPO / Copernicus GLO-90"
+        elif ATLAS_CASE.get() == "corbetti-wkyp":
+            dem = "ETOPO / Copernicus GLO-30/90"
+            rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
         elif ATLAS_CASE.get() == "oldoinyo-lengai-2007":
             rights = COPERNICUS_CREDIT.replace("™-90", "™-30")
             dem = SOURCE.replace("GLO-90", "GLO-30")
@@ -645,6 +659,10 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
                 water = VINCENT_CREDIT if ATLAS_CASE.get() == ST_VINCENT else WATER_CREDIT
                 rights += "\n" + water
                 fig.text(.975, .031 if overview else .006, water, ha="right", fontsize=6.3, color=MUTED)
+        if ATLAS_CASE.get() == "corbetti-wkyp":
+            attribution += " / WorldCover 2021"
+            rights += "\n" + WATER_CREDIT
+            fig.text(.975, .031 if overview else .006, WATER_CREDIT, ha="right", fontsize=6.3, color=MUTED)
         if ATLAS_CASE.get() in {"hunga-2022", "vesuvius-1631"}:
             attribution = "ETOPO / Copernicus GLO-30 · GSHHG / WorldCover 2021"
             if ATLAS_CASE.get() == "vesuvius-1631":
@@ -721,6 +739,8 @@ def packet(record):
             manifest["basemap_relief"]["usgs_3dep_sha256"] = digest(
                 SURVEY_RELIEF[slug].parents[1] / "spurr-elevation.npy"
             )
+        elif slug == "corbetti-wkyp":
+            manifest["basemap_relief"]["source"] = "ETOPO / Copernicus GLO-30/90"
         elif slug == "oldoinyo-lengai-2007":
             manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
     region = regional_view(slug, xy, panels)
@@ -811,6 +831,12 @@ def case_page(record, manifest, directory):
         shore = ("[USGS 3DEP and relief sources](../../../data/sources/spurr-1992/README.md#observation-relief) · "
                  "Nearby August and September marks on plate 02 represent different surveys. The original "
                  "location uncertainty exceeds the plotted spacing. " + shore)
+    elif record["slug"] == "corbetti-wkyp":
+        shore = ("[Terrain sources and credits](../../../data/audits/corbetti-wkyp/terrain.json) · "
+                 "GLO-30 covers the caldera details. Six [lake windows](../../../data/audits/corbetti-wkyp/water.json) "
+                 "use WorldCover 2021 permanent water where classified. The Garba Guracha marker locates the cirque, "
+                 "about 850 m from permanent water. [Position checks](../../../data/audits/corbetti-wkyp/README.md#lake-positions) · "
+                 + shore.replace("GSHHG supplies", "Elsewhere GSHHG supplies"))
     elif record["slug"] == "oldoinyo-lengai-2007":
         receipt = os.path.relpath(SURVEY_RELIEF[record["slug"]], directory)
         shore = (f"The survey maps use [1″ Copernicus relief]({receipt}) with "

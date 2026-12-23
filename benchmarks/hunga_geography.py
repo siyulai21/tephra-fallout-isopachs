@@ -3,6 +3,7 @@ import argparse
 from functools import lru_cache
 from hashlib import sha256
 import json
+from math import ceil, floor
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +16,13 @@ SOURCES = DIRECTORY / "geography.json"
 BOXES = {"tongatapu": (-175.48, -21.48, -174.70, -20.90),
          "haapai": (-174.93, -20.55, -174.47, -19.93)}
 LAKE = ROOT / "data/sources/vesuvius-1631"
+RIFT = ROOT / "data/audits/corbetti-wkyp"
 WINDOWS = {
+    "corbetti-wkyp": (RIFT / "water.npz", RIFT / "water.json", {
+        "tilo": (38.01, 7.01, 38.18, 7.13), "chamo": (37.43, 5.67, 37.76, 6.00),
+        "guracha": (39.81, 6.81, 39.94, 6.94), "babogaya": (38.92, 8.72, 39.07, 8.86),
+        "kori": (39.35, 7.85, 39.46, 7.96), "wergoba": (39.63, 6.91, 39.74, 7.02),
+    }),
     "hunga-2022": (FILE, SOURCES, BOXES),
     "vesuvius-1631": (LAKE / "monticchio.npz", LAKE / "geography.json",
                       {"monticchio": (15.57, 40.90, 15.65, 40.96)}),
@@ -58,6 +65,8 @@ def apply(lon, lat, mask, elevation, case="hunga-2022"):
         data = layers(case)
         valid, wet = ((data[name + key][j, i//8] & (128 >> (i % 8))) != 0 for key in ("_valid", "_water"))
         mask[use] = np.where(valid, ~wet, mask[use])
+        if case == "corbetti-wkyp":
+            continue  # Relief comes from the separately verified survey tiles.
         elevation[use] = map_coordinates(data[name + "_height"], [y*3600, x*3600],
                                           output=np.float32, order=1, mode="nearest")
 
@@ -70,11 +79,17 @@ def rebuild(directory, case="hunga-2022"):
     arrays, sources = {}, {}
     for key, (west, south, east, north) in WINDOWS[case][2].items():
         for water, scale in ((True, 12000), (False, 3600)):
+            if not water and case == "corbetti-wkyp":
+                continue
             h, w = round((north-south)*scale), round((east-west)*scale)
             target = np.full((h, w), -1, dtype=np.int16)
             names = (["ESA_WorldCover_10m_2021_v200_S" + s + "W177_Map" for s in ("21", "24")]
                      if water else [f"Copernicus_DSM_COG_10_S{s}_00_W{e}_00_DEM"
                                     for s, e in ((20, 175), (21, 175), (21, 176), (22, 175), (22, 176))])
+            if case == "corbetti-wkyp":
+                names = [f"ESA_WorldCover_10m_2021_v200_N{n:02d}E{e:03d}_Map"
+                         for n in range(floor(south / 3)*3, ceil(north), 3)
+                         for e in range(floor(west / 3)*3, ceil(east), 3)]
             if key == "monticchio":
                 names = ["ESA_WorldCover_10m_2021_v200_N39E015_Map" if water else
                          "Copernicus_DSM_COG_10_N40_00_E015_00_DEM"]

@@ -100,6 +100,41 @@ def verify_bed_sums(record):
     print(f"{record['slug']}: verified {count} beds and {len(rows)} reported constraints")
 
 
+def verify_direct_sections(record):
+    """Reconcile one reported observation per section, with no summation across sites."""
+    root = data_directory()
+    audit = json.loads((root / record["audit"]).read_bytes())
+
+    def read_rows(field):
+        path = root / record[field]
+        assert sha256(path.read_bytes()).hexdigest() == audit["files"][record[field]]
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    rows = read_rows("reported_file")
+    phases = read_rows("phases_file")
+    by_id = {p["SectionID"]: p for p in phases}
+    ids = {r["EvidenceID"] for r in rows}
+    assert len(rows) == len(ids) == len(phases) == audit["rows_fitted"]
+    assert by_id.keys() == ids and "" not in ids
+    assert Counter(r["Kind"] for r in rows) == audit["reported_events"]
+    assert len({(float(r["Lon"]), float(r["Lat"])) for r in rows}) == audit["distinct_fitted_coordinates"]
+    for row in rows:
+        phase = by_id[row["EvidenceID"]]
+        assert all(phase[k] == v for k, v in row.items()), row["EvidenceID"]
+        assert phase["ThicknessCompleteness"] == {
+            "measurement": "complete", "lower_limit": "minimum",
+            "upper_limit": "upper_limit", "interval": "range",
+        }[row["Kind"]]
+        if phase["Phases"] == "undifferentiated":
+            assert phase["SequenceScope"] == "undifferentiated_distal"
+            assert phase["PhaseAttribution"] in {"ambiguous", "unknown"}
+        else:
+            assert phase["Phases"] and phase["SequenceScope"] == "single_phase"
+            assert phase["PhaseAttribution"] in {"certain", "ambiguous"}
+    print(f"{record['slug']}: verified {len(rows)} direct section records")
+
+
 def verify(record, write=False):
     target = record["path"]
     source = data_directory() / record.get("reported_file", record["file"])
@@ -133,9 +168,13 @@ if __name__ == "__main__":
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--bed-sums", metavar="SLUG", choices=[r["slug"] for r in records],
                       help="Replay bed arithmetic for a reported table with a bed_sums audit")
+    mode.add_argument("--direct-sections", metavar="SLUG", choices=[r["slug"] for r in records],
+                      help="Replay direct fall and unresolved distal records against the phase register")
     args = parser.parse_args()
     assert json.loads((data_directory() / "datasets.json").read_text())["observation_fitting_policy"]["id"] == POLICY
-    if args.bed_sums:
+    if args.direct_sections:
+        verify_direct_sections(next(r for r in records if r["slug"] == args.direct_sections))
+    elif args.bed_sums:
         verify_bed_sums(next(r for r in records if r["slug"] == args.bed_sums))
     else:
         for item in records:

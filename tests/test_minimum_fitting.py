@@ -145,3 +145,43 @@ def test_oldoinyo_lengai_reconciles_field_register_and_early_sections():
                if p["SequenceScope"] == "phase_subset")
     west = [p for p in phases.values() if p["SectionID"] == "OL-W"]
     assert len(west) == 8 and sum(Decimal(p["Thickness"]) for p in west) == 51
+
+
+def test_corbetti_station_crosswalk_and_original_qualifiers():
+    from benchmarks.minimum_fit_inputs import verify_direct_sections
+    from src.empirical_isopach.core.phases import read_phases
+
+    record = next(r for r in datasets() if r["slug"] == "corbetti-wkyp")
+    root = data_directory()
+    verify_direct_sections(record)
+    phase = read_phases(root / record["phases_file"])
+    assert len(phase.readings) == 44
+    assert sum(r.scope == "undifferentiated_distal" for r in phase.readings) == 6
+    assert verify(record) == 8
+
+    with (root / record["reported_file"]).open() as stream:
+        rows = {r["EvidenceID"]: r for r in csv.DictReader(stream)}
+    with (root / record["audit"]).with_name("field-marks.csv").open() as stream:
+        marks = list(csv.DictReader(stream))
+    assert len({r["SectionID"] for r in marks}) == len(marks) == 31
+    for i, mark in enumerate(marks, 1):
+        row = rows[mark["SectionID"]]
+        assert mark["Mark"] == f"F{i:02}" and mark["Mark"] in row["Reference"]
+        lon = 38.5 + (float(mark["x"]) - 1917) / 3606
+        lat = 7 + (2310 - float(mark["y"])) / 3612
+        offset = np.hypot((float(row["Lon"]) - lon) * 110440, (float(row["Lat"]) - lat) * 110590)
+        if i == 1:
+            assert not mark["Check_m"] and offset < 6
+        else:
+            assert round(offset) == int(mark["Check_m"]) <= 53
+        literal = mark["Workbook_cm"] or mark["Map_cm"]
+        assert literal == mark["Used_cm"]
+        assert literal == (">" + row["Limit_cm"] if row["Kind"] == "lower_limit" else row["Thickness"])
+
+    assert rows["MER279-1"]["Lat"] != rows["MER279-2"]["Lat"]
+    assert rows["MER279-1"]["Thickness"] == "246" and rows["MER279-2"]["Limit_cm"] == "133"
+    assert {k: r["Limit_cm"] for k, r in rows.items() if r["Kind"] == "upper_limit"} == {
+        "CHT-1": "0.5", "GGT-1": "1",
+    }
+    for k, metres in (("CB06", "2.43"), ("CB15", "1.87"), ("CB43", "4.95"), ("CB38", "3")):
+        assert Decimal(rows[k]["Thickness"]) == Decimal(metres) * 100
