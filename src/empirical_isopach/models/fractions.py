@@ -7,6 +7,7 @@ from scipy.optimize import minimize
 from scipy.special import log_softmax, logsumexp, roots_legendre
 
 from ..core.earth import EarthDomain
+from ..core.sections import composition_loss
 from ..core.likelihood import censored_terms, observation_log_event
 from ..visualization.deposit_field import PolarField
 
@@ -108,7 +109,7 @@ def _coordinates(field, rho, angles):
                             (rho * np.cos(angles) / field.axis).ravel()))
 
 
-def _objective(data, operators, total, features, start, scales):
+def _objective(data, operators, total, features, start, scales, compositions=()):
     """Marginalize each competing assignment once in the original log-cm likelihood."""
     counts = np.array(list(map(len, operators)))
     idx = np.repeat(np.arange(len(total)), counts)
@@ -123,6 +124,12 @@ def _objective(data, operators, total, features, start, scales):
     keys = [(tuple(x), tuple(sorted(op))) for x, op in zip(data.xy, operators, strict=True)]
     repeats = Counter(keys)
     weight = np.array([1. / repeats[key] for key in keys])
+
+    # Fixed totals are already fitted. Use only the observed proportions
+    # from each closed section and never its total as another residual.
+    shares = [(i, c) for i, c in enumerate(compositions) if c]
+    for i, _ in shares:
+        weight[i] = 0.
 
     def decode(v):
         return start + v.reshape(start.shape)*scales
@@ -142,7 +149,11 @@ def _objective(data, operators, total, features, start, scales):
                                   obs.interval_log_upper[m])[1]
         d *= np.exp(events - norm[idx]) * weight[idx]
         dp = d[:, None] * (np.exp(parts - q[:, None]) - np.exp(logp[idx]))
-        gradient = features.T @ np.add.reduceat(dp, first, axis=0)
+        derivatives = np.add.reduceat(dp, first, axis=0)
+        for i, parts in shares:
+            value, derivatives[i] = composition_loss(logp[i], parts)
+            loss += value
+        gradient = features.T @ derivatives
         return loss, v + (gradient * scales).ravel()
 
     return objective, decode
@@ -173,7 +184,7 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
         if ghost not in study.names or k < 2 or not 0. < prior < 1.:
             raise ValueError("Specify a missing phase and a prior strictly between zero and one")
         j = study.names.index(ghost)
-        if study.direct(j).any():
+        if study.direct(j).any() or any(group == (j,) for parts in study.compositions for group, _ in parts):
             raise ValueError("A ghost cannot have direct measurements")
         start[0, j] = np.log(prior * (k-1) / (1. - prior))
     earth = EarthDomain.wgs84(study.table.vent[1])
@@ -182,6 +193,8 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
     # At fixed thickness the likelihood of a whole-bed observation is
     # constant in all fraction parameters. Exclude it also from scale selection.
     keep = np.array([op != (tuple(range(k)),) for op in study.operators], bool)
+    if study.compositions:
+        keep |= np.array([bool(parts) for parts in study.compositions])
     if not keep.any():
         raise ValueError("A total alone carries no information about phase fractions")
     data = study.table.data.subset(keep)
@@ -205,7 +218,8 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
     slope = .25 if mode == "anchored" else .4
     limits = np.broadcast_to(np.array([np.inf, slope, .75, .75])[:, None], scales.shape)
     bounds = np.divide(limits, scales, out=np.zeros_like(scales), where=scales > 0).ravel()
-    fun, decode = _objective(data, operators, total, features, start, scales)
+    shares = [study.compositions[i] for i in np.flatnonzero(keep)] if study.compositions else ()
+    fun, decode = _objective(data, operators, total, features, start, scales, shares)
     result = minimize(fun, np.zeros(start.size), jac=True, method="L-BFGS-B",
                       bounds=list(zip(-bounds, bounds)), options={"maxiter": 500, "ftol": 1e-11})
     if not result.success or not np.isfinite(result.fun):

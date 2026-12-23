@@ -10,6 +10,8 @@ Set `"wrapped_archive": false` in [the registry](datasets.json) for a new erupti
 
 For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`. The signed survey retains its original reported and fitting files.
 
+The [section register](inputs/section-completeness.csv) links every active section to its exact evidence IDs. `SectionCompleteness` describes local coverage of the eruption (`complete`, `partial` or `unknown`). Keep it separate from the qualifier on each thickness. Follow the [field standard](../docs/NEW_ERUPTION.md#section-completeness) and [audit](audits/section-completeness.md) when changing a survey or phase file.
+
 An optional `expanded_survey` links a newer single-field edition to its reported and fitting CSVs, audit and transport-trend map checksums. The case page links these products. Run `python -m benchmarks.phase_sources --verify-companions` to check each expanded survey against its source sections. The master export follows the signed catalogue edition, so a locality appears only once.
 
 For [Aniakchak](audits/aniakchak-1931/PHASES.md) and [Aira](audits/aira-osumi/PHASES.md) the expanded edition changes the target from opening fall to preserved airborne material across phases. Missing beds can leave only a minimum on the sequence. A ceiling on a single bed cannot cap an unknown total. Compare these surveys with care, especially where few complete measurements are available.

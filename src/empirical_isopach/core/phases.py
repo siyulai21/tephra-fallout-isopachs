@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from .observations import Observations, read_observations
+from .sections import section_digest, section_records
 
 
 _COMPLETENESS = {"measurement": "complete", "lower_limit": "minimum",
@@ -22,6 +23,7 @@ class Reading:
     scope: str
     attribution: str
     reported_cm: tuple[float, ...]  # Source values for reports, before log transformation.
+    section_completeness: str = "unknown"
 
     def alternatives(self, names):
         """Return competing sets of indices. An empty tuple needs further interpretation."""
@@ -54,11 +56,16 @@ class PhaseTable:
     readings: tuple[Reading, ...]
     vent: tuple[float, float]
     sha256: str
+    sections_sha256: str | None = None
 
     def select(self, mask):
         mask = np.asarray(mask, bool)
         if mask.shape != (len(self.readings),):
             raise ValueError("Use one selection flag per reading")
+        removed = {r.section for r, keep in zip(self.readings, mask) if not keep}
+        if any(r.section in removed and r.section_completeness == "complete"
+               for r, keep in zip(self.readings, mask) if keep):
+            raise ValueError("Cannot partially select a complete section")
         return replace(self, data=self.data.subset(mask),
                        readings=tuple(self.readings[i] for i in np.flatnonzero(mask)))
 
@@ -75,6 +82,7 @@ def read_phases(path):
         if not required <= set(reader.fieldnames or ()):
             raise ValueError("Expected the phase register columns from templates/phases.csv")
         rows = list(reader)
+    coverage = section_records(path, rows)
     seen, sections, readings = set(), {}, []
     for idx, xy in zip(data.row_ids, data.xy, strict=True):
         row = rows[idx - 2]
@@ -100,11 +108,17 @@ def read_phases(path):
             reported = (float(row["Lower_cm"]), float(row["Upper_cm"]))
         else:
             reported = (float(row["Thickness"] if row["Kind"] == "measurement" else row["Limit_cm"]),)
-        readings.append(Reading(rid, section, label, scope, attribution, reported))
+        status = coverage[section].completeness
+        if status == "complete" and row["Kind"] == "lower_limit":
+            raise ValueError(f"{section}: a minimum cannot verify a complete section")
+        if status == "partial" and scope == "cumulative_all" and row["Kind"] != "lower_limit":
+            raise ValueError(f"{section}: partial section conflicts with cumulative total")
+        readings.append(Reading(rid, section, label, scope, attribution, reported, status))
     minimum = data.lower_censored & ~data.interval
     data = replace(data, censored=data.censored & ~minimum, lower_censored=data.interval,
                    reported_minimum=minimum)
-    return PhaseTable(data, tuple(readings), tuple(meta["vent_lonlat"]), meta["input_sha256"])
+    return PhaseTable(data, tuple(readings), tuple(meta["vent_lonlat"]), meta["input_sha256"],
+                      section_digest(coverage))
 
 
 @dataclass(frozen=True)
@@ -116,9 +130,53 @@ class Design:
     unresolved: tuple[str, ...]
     evidence: tuple[tuple[str, ...], ...]
     assumed_totals: tuple[str, ...]
+    # For a verified total with resolved components, one conditional
+    # composition per collapsed row. The shares carry no absolute scale.
+    compositions: tuple[tuple[tuple[tuple[int, ...], float], ...], ...] = ()
 
     def direct(self, k):
         return np.array([op == ((k,),) for op in self.operators], dtype=bool)
+
+
+def _complete_section(table, indices, names, data):
+    """Return a single whole-column observation when the local log needs closure."""
+    rows = [table.readings[i] for i in indices]
+    first, section = indices[0], rows[0].section
+    if len(rows) == 1 and rows[0].scope == "cumulative_all":
+        return None
+    groups, used = [], set()
+    for row in rows:
+        op = row.alternatives(names)
+        possible = set().union(*op)
+        if row.scope == "cumulative_all" or used & possible:
+            raise ValueError(f"{section}: overlapping measurements, select one representation")
+        used.update(possible)
+        groups.append(op[0] if len(op) == 1 else ())
+    # An exhaustive partition already constrains every unit exactly once.
+    if all(groups) and len(used) == len(names):
+        return None
+    if len(rows) > 1 and np.any(data.log_sd[indices]):
+        raise ValueError(f"{section}: provide a reviewed total for component errors")
+    if np.any(data.reported_minimum[indices]):
+        raise ValueError(f"{section}: a minimum cannot verify a complete section")
+    shares = ()
+    values = rows[0].reported_cm
+    if len(rows) > 1:
+        # A ceiling contributes only to the upper endpoint of the sum.
+        low = sum(r.reported_cm[0] for i, r in zip(indices, rows)
+                  if not data.censored[i] or data.interval[i])
+        high = sum(r.reported_cm[-1] for r in rows)
+        values = (low, high) if 0 < low < high else (high,)
+        data.log_value[first] = np.log(values[0])
+        data.censored[first] = high > low
+        data.lower_censored[first] = 0 < low < high
+        data.interval_log_upper[first] = np.log(high) if 0 < low < high else np.nan
+    # Unknown correlations and ranges give no unique observed composition.
+    if all(groups) and not data.censored[first]:
+        shares = tuple((g, r.reported_cm[0] / values[0]) for g, r in zip(groups, rows))
+    whole = replace(rows[0], phases="ALL", scope="cumulative_all", reported_cm=values,
+                    attribution="certain" if all(groups) else "unknown")
+    return whole, shares
 
 
 def design(table, names, *, minimum_sections=(), undifferentiated_as_total=True):
@@ -130,7 +188,7 @@ def design(table, names, *, minimum_sections=(), undifferentiated_as_total=True)
 
     By default, outside those sections treat a lone bed labelled
     "undifferentiated" as an observation of the sum. Keep its bounds and source
-    classification. The caller must first exclude known partial packages.
+    classification. Skip known partial packages except for preserved minima.
     """
     names = tuple(names)
     if (not names or len(names) != len(set(names)) or
@@ -145,7 +203,20 @@ def design(table, names, *, minimum_sections=(), undifferentiated_as_total=True)
         raise ValueError("Unknown minimum SectionID")
     keep, operators, unresolved, evidence, assumed = [], [], [], [], []
     data = table.data.subset(np.arange(len(table.readings)))
+    readings = list(table.readings)
+    compositions = {}
     for section, indices in by_section.items():
+        if readings[indices[0]].section_completeness == "complete":
+            if section in minimum_sections:
+                raise ValueError(f"{section}: cannot downgrade a complete section to a minimum")
+            closed = _complete_section(table, indices, names, data)
+            if closed is not None:
+                first = indices[0]
+                readings[first], compositions[first] = closed
+                evidence.append(tuple(table.readings[i].evidence for i in indices))
+                keep.append(first)
+                operators.append((tuple(range(len(names))),))
+                continue
         if section in minimum_sections:
             if (np.any(data.censored[indices] & ~data.interval[indices])
                     or np.any(data.log_sd[indices]) or
@@ -163,7 +234,9 @@ def design(table, names, *, minimum_sections=(), undifferentiated_as_total=True)
         used = set()
         for i in indices:
             row = table.readings[i]
-            if undifferentiated_as_total and row.phases == "undifferentiated":
+            if (undifferentiated_as_total and row.phases == "undifferentiated"
+                    and (row.section_completeness != "partial"
+                         or (len(indices) == 1 and data.reported_minimum[i]))):
                 if len(indices) != 1:
                     raise ValueError(f"{section}: cannot treat a component as a section total")
                 assumed.append(row.evidence)
@@ -181,5 +254,6 @@ def design(table, names, *, minimum_sections=(), undifferentiated_as_total=True)
             keep.append(i)
             operators.append(op)
     selected = replace(table, data=data.subset(np.array(keep, dtype=int)),
-                       readings=tuple(table.readings[i] for i in keep))
-    return Design(selected, names, tuple(operators), tuple(unresolved), tuple(evidence), tuple(assumed))
+                       readings=tuple(readings[i] for i in keep))
+    return Design(selected, names, tuple(operators), tuple(unresolved), tuple(evidence), tuple(assumed),
+                  tuple(compositions.get(i, ()) for i in keep))

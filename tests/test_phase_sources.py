@@ -1,6 +1,7 @@
 """Controls for links between individual beds and published inputs."""
 
 from collections import Counter
+from dataclasses import replace
 
 import pytest
 
@@ -33,7 +34,10 @@ def test_millennium_partitions_and_station_102():
     path = inv.DATA / "inputs/b-tm-phases.csv"
     table = read_phases(path)
     fields = design(table, ("P1", "P2"))
-    assert [fields.direct(i).sum() for i in range(2)] == [15, 28]
+    assert [fields.direct(i).sum() for i in range(2)] == [15, 27]
+    # DFH-6 is still assigned to P2 but accounts for the entire local fall.
+    i = fields.evidence.index(("old-008",))
+    assert fields.operators[i] == ((0, 1),) and fields.compositions[i] == (((1,), 1.),)
     assert not fields.unresolved
     assert len(fields.assumed_totals) == 101
     assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 59
@@ -63,7 +67,8 @@ def test_millennium_northeast_assignment(tmp_path):
     assert sorted((r.phases, r.reported_cm) for r in other.readings if r.section == "old-008") == [
         ("P1", (10,)), ("P2", (16,))]
     assert [r for r in other.readings if r.section not in sites] == [
-        r for r in table.readings if r.section not in sites]
+        replace(r, section_completeness="unknown") for r in table.readings if r.section not in sites]
+    assert all(r.section_completeness == "unknown" for r in other.readings)
 
 
 def test_expanded_field_editions():
@@ -88,7 +93,7 @@ def test_expanded_field_editions():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 196, 12, 180),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (174, 18, 18), 196, 12, 180),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -425,7 +430,13 @@ def test_vincent_components_and_partial_day_bounds():
     fields = design(table, ("U1", "U2", "U3", "U4_7"))
     rows = inv.index(inv.rows(path), "EvidenceID")
     assert len({r.section for r in table.readings}) == 75
-    assert [fields.direct(i).sum() for i in range(4)] == [59, 71, 16, 12]
+    assert [fields.direct(i).sum() for i in range(4)] == [56, 65, 12, 9]
+    assert sum(map(len, fields.evidence)) == 159
+    assert sum(bool(c) for c in fields.compositions) == 6
+    i = next(i for i, r in enumerate(fields.table.readings) if r.section == "SVG-55")
+    assert fields.operators[i] == ((0, 1, 2, 3),)
+    assert fields.table.readings[i].reported_cm == (11.5,)
+    assert set(fields.evidence[i]) == {"SVG-U1-55", "SVG-U2-55"}
     assert fields.assumed_totals == ("SVG-XA",)
     assert fields.operators[fields.evidence.index(("SVG-XA",))] == ((0, 1, 2, 3),)
     assert set(fields.unresolved) == {"SRC-0410-Rabacca", "SRC-0410-Colonaire"}

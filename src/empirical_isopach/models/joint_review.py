@@ -87,6 +87,11 @@ def _total_constraints(study, evidence):
             obs = dict(kind="measurement", thickness_cm=value)
         result[row.evidence] = dict(section=row.section, row_id=int(data.row_ids[i]),
                                     phase_attribution=row.attribution, **obs)
+        if row.section_completeness == "complete":
+            result[row.evidence].update(
+                evidence=study.evidence[i], section_completeness="complete",
+                shares=[dict(phases=[study.names[j] for j in group], share=share)
+                        for group, share in study.compositions[i]])
     return result
 
 
@@ -176,7 +181,8 @@ def write_review(model, output, *, excluded=(), minimum_sections=(), sequence_re
                         phase_log10_cm=[g.log10_cm for g in grids], total_log10_cm=total.log10_cm)
     report = dict(status="development only, no joint interval or coverage guarantee",
                   base=joint.gap_thinning.NAME, numerics=current_backend().name,
-                  input_sha256=table.sha256, vent_lonlat=table.vent, excluded=sorted(excluded),
+                  input_sha256=table.sha256, sections_sha256=table.sections_sha256,
+                  vent_lonlat=table.vent, excluded=sorted(excluded),
                   assumed_totals=study.assumed_totals,
                   assumed_total_constraints=_assumed_constraints(study),
                   cumulative_constraints=_total_constraints(
