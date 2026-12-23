@@ -171,7 +171,8 @@ def build():
                                  for p in (table, nihon.SOURCE / "panels.json")}
     receipt["article_sha256"] = panels["sha256"]
     source = io.StringIO(files[Path(f"{base}-reported.csv")].decode("utf-8-sig"))
-    phases = phase_bytes(list(phase_records(list(csv.DictReader(source)))))
+    # Miyaji Table 2 verifies A–Q at DND. The SBS03 readings conflict with Magill.
+    phases = phase_bytes(list(phase_records(list(csv.DictReader(source)))), complete={"HO-006"})
     files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phases
     receipt["phases_sha256"] = sha256(phases).hexdigest()
     receipt["section_sha256"]["data/audits/fuji-1707/yamanaka.csv"] = sha256(

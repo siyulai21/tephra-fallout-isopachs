@@ -279,7 +279,9 @@ def test_chichon_logged_falls_and_marsh_core():
     record = inv.index(datasets(), "slug")["el-chichon-1982"]
     path = inv.DATA / record["phases_file"]
     original = inv.rows(inv.DATA / record["reported_file"])
-    assert inv.phase_bytes(list(inv.chichon_phases(original))) == path.read_bytes()
+    phases = list(inv.chichon_phases(original))
+    survey = list(inv.section_survey(phases))
+    assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
     assert len(p) == 131 and len({r["SectionID"] for r in p.values()}) == 123
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
@@ -323,7 +325,9 @@ def test_hudson_two_falls_and_partial_columns():
     record = inv.index(datasets(), "slug")["hudson-1991"]
     path = inv.DATA / record["phases_file"]
     original = inv.rows(inv.DATA / record["reported_file"])
-    assert inv.phase_bytes(list(inv.hudson_phases(original))) == path.read_bytes()
+    phases = list(inv.hudson_phases(original))
+    survey = list(inv.hudson_survey(phases))
+    assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
     assert len(p) == 149 and len({r["SectionID"] for r in p.values()}) == 132
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())

@@ -10,8 +10,6 @@ Set `"wrapped_archive": false` in [the registry](datasets.json) for a new erupti
 
 For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`. The signed survey retains its original reported and fitting files.
 
-The [section register](inputs/section-completeness.csv) links every active section to its exact evidence IDs. `SectionCompleteness` describes local coverage of the eruption (`complete`, `partial` or `unknown`). Keep it separate from the qualifier on each thickness. Follow the [field standard](../docs/NEW_ERUPTION.md#section-completeness) and [audit](audits/section-completeness.md) when changing a survey or phase file.
-
 An optional `expanded_survey` links a newer single-field edition to its reported and fitting CSVs, audit and transport-trend map checksums. The case page links these products. Run `python -m benchmarks.phase_sources --verify-companions` to check each expanded survey against its source sections. The master export follows the signed catalogue edition, so a locality appears only once.
 
 For [Aniakchak](audits/aniakchak-1931/PHASES.md) and [Aira](audits/aira-osumi/PHASES.md) the expanded edition changes the target from opening fall to preserved airborne material across phases. Missing beds can leave only a minimum on the sequence. A ceiling on a single bed cannot cap an unknown total. Compare these surveys with care, especially where few complete measurements are available.
@@ -41,7 +39,12 @@ python -m benchmarks.phase_sources --expanded-plate "$slug" "$fit_dir" "$fit_dir
 - `Phases`: Exact stratigraphic unit set $S_i$ represented by the row (e.g., A, B, A+B, ALL, or undifferentiated; if ambiguous, list candidate sets separated by `|`, e.g., `A|A+B`).
 - `SequenceScope`: One of `single_phase`, `phase_subset`, `cumulative_all`, `undifferentiated_distal`.
 - `PhaseAttribution`: One of `certain`, `ambiguous`, `unknown`.
-- `ThicknessCompleteness`: One of `complete`, `minimum`, `upper_limit`, `range`.
+- `ThicknessCompleteness` describes the individual bed or package. Use `complete`, `minimum`, `upper_limit` or `range`.
+- `SectionCompleteness` follows `ThicknessCompleteness` in the CSV. Repeat the same value (`complete`, `partial` or `unknown`) on every row of a physical `SectionID` within that eruption.
+
+Use the [phase template](../templates/phases.csv) and [section completeness standard](../docs/NEW_ERUPTION.md#section-completeness). A verified intact local deposit is `complete` even if only some eruption phases reached the site. Use `partial` for known subsets or losses and `unknown` for unresolved coverage. Keep only disjoint beds at a section. For example, [St Vincent SVG-55](inputs/soufriere-st-vincent-2021-phases.csv) has U1 and U2 readings of 10 and 1.5 cm. Both carry `complete`. The [11.5 cm survey reading](inputs/soufriere-st-vincent-2021-sequence-reported.csv) checks the sum. Never append the same total or zeroes for unseen units.
+
+Store this decision only in the eruption's registered `phases_file`. Leave cases without phase tables alone. Validate all registered files with `python -m pytest -q tests/test_phases_schema.py`.
 
 ## Combined observation table
 

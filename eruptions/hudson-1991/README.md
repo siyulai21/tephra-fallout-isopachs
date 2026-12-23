@@ -6,7 +6,9 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 123 observations · **3.758 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/hudson-1991-phase-ii-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-phase-ii-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/hudson-1991-phases.csv) · [Field provenance](../../data/audits/hudson-1991/provenance.json)
+[Reported CSV](../../data/inputs/hudson-1991-phase-ii-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-phase-ii-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hudson-1991/provenance.json)
+
+[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [132 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 32 partial, 100 unknown
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/hudson-1991/PHASES.md)
 

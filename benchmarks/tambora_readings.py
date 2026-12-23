@@ -106,7 +106,9 @@ def phase_observations():
                               f"{KCS}, {sid}. Conditional land thickness. {note}",
                               scope="phase_subset" if pair else "undifferentiated_distal",
                               attribution="ambiguous" if pair else "unknown"))
-    return phase_bytes(beds)
+    # Named falls in these sources cover only selected parts of the sequence.
+    selected = {r["SectionID"] for r in beds if r["Phases"] != "undifferentiated"}
+    return phase_bytes(beds, partial=selected)
 
 
 def checks():

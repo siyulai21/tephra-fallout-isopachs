@@ -1,6 +1,7 @@
 """Build primary case pages and the volume index from reviewed, signed reconstruction packets."""
 
 import argparse
+from collections import Counter
 import csv
 from pathlib import Path
 
@@ -129,8 +130,6 @@ def evidence(record):
     links = [f"[Reported CSV]({data}{source})"] if source else []
     label = "Fitting CSV" if source else "Reported and fitting CSV"
     links.extend([f"[{label}]({data}{record['file']})", "[Observation atlas and site index](observations/README.md)"])
-    if phases := record.get("phases_file"):
-        links.append(f"[Phase observations]({data}{phases})")
     if revision := record.get("transport_trend_revision"):
         url = (f"https://github.com/siyulai21/tephra-fallout-isopachs/tree/{revision}/"
                f"eruptions/{record['slug']}/results/angular-reach+transport-trend")
@@ -142,6 +141,17 @@ def evidence(record):
     else:
         links.append("**Source audit pending**")
     text = " · ".join(links)
+    if phases := record.get("phases_file"):
+        sections = {}
+        with (ROOT / "data" / phases).open(encoding="utf-8-sig", newline="") as stream:
+            for bed in csv.DictReader(stream):
+                key, status = bed["SectionID"], bed["SectionCompleteness"]
+                if sections.setdefault(key, status) != status:
+                    raise ValueError(f"Conflicting section coverage in {phases} at {key}")
+        counts = Counter(sections.values())
+        text += (f"\n\n[Phase observations]({data}{phases}) · "
+                 f"[{len(sections)} sections](../../docs/NEW_ERUPTION.md#section-completeness) · "
+                 f"{counts['complete']} complete, {counts['partial']} partial, {counts['unknown']} unknown")
     if survey := record.get("expanded_survey"):
         text += (f"\n\n**Expanded field survey** · [Reported CSV]({data}{survey['reported_file']})"
                  f" · [Fitting CSV]({data}{survey['file']})"

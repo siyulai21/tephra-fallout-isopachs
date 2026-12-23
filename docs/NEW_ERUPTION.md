@@ -11,11 +11,12 @@ The [joint model](methods/joint-phases.md) treats a standalone `Phases=undiffere
 - `Phases`: Exact stratigraphic unit set $S_i$ represented by the row (e.g., A, B, A+B, ALL, or undifferentiated; if ambiguous, list candidate sets separated by `|`, e.g., `A|A+B`).
 - `SequenceScope`: One of `single_phase`, `phase_subset`, `cumulative_all`, `undifferentiated_distal`.
 - `PhaseAttribution`: One of `certain`, `ambiguous`, `unknown`.
-- `ThicknessCompleteness`: One of `complete`, `minimum`, `upper_limit`, `range`.
+- `ThicknessCompleteness` describes the individual bed or package. Use `complete`, `minimum`, `upper_limit` or `range`.
+- `SectionCompleteness` follows `ThicknessCompleteness` in the CSV. Repeat the same value (`complete`, `partial` or `unknown`) on every row of a physical `SectionID` within that eruption.
 
 ### Section completeness
 
-For **every physical section**, ask whether the recorded beds account for the entire primary fallout deposited **at this site** during the target eruption. Record one `SectionCompleteness` decision in the [section register](../data/inputs/section-completeness.csv) using the [template](../templates/sections.csv). `ThicknessCompleteness` describes the reported thickness of each bed separately.
+In each registered [phase table](../templates/phases.csv), decide whether the recorded beds account for **all primary fallout at this site** during the eruption. A complete measurement of one bed can belong to a partial section. A range can describe a complete section.
 
 | Decision | Field evidence |
 |---|---|
@@ -23,11 +24,20 @@ For **every physical section**, ask whether the recorded beds account for the en
 | `partial` | A selected unit, interim accumulation, truncated or eroded log, or other known subset. Individual beds can still have exact measurements. |
 | `unknown` | The evidence leaves coverage unresolved. An unqualified number, a common coordinate or undifferentiated distal ash alone cannot establish completeness. |
 
-Use the `phases_file` basename as `Input` and its exact `SectionID`. List all contributing `EvidenceIDs` in lexical order separated by `|`. In `Basis` identify the supporting log, source or audit decision. Cite the source and locator in the case audit. Until a phase table is available use the reported input (`reported_file`, otherwise `file`) and its `EvidenceID` as the section key. Omit pseudo rows. When adding a phase table replace those provisional keys and review each grouping. Never join different logs by proximity. Recheck the decision whenever evidence or phase scope changes.
+Keep a disjoint partition of the observed deposit. Cite the log and supporting contacts or total in the reference or case audit. A total reported for the same section can check the component sum. Never add it as another observation alongside those components. Do not infer zero thickness from a missing or invisible bed. Retain an explicit detection limit as a bound.
 
-**Example.** Four phases A–D erupted. An intact section contains 10 cm A and 5 cm B from base to top. Keep the two bed rows under one `SectionID` and mark the section `complete`. These readings document the full 15 cm local deposit. The total and its components describe the same evidence. Do not add a third 15 cm observation or zero rows for C or D. A documented detection limit is a bound. An unseen phase without such evidence has no numerical row. If only A and B were surveyed, use `partial`. If the only observation is the verified 15 cm total, enter one `ALL` / `cumulative_all` row.
+For example, suppose A through D erupted and an intact exposure contains only 10 cm of A and 5 cm of B. These are the two rows for the full 15 cm local deposit, shown with selected columns.
 
-The register supplies field metadata only. Keep changes to how a model uses it in a separate methods review. Run `python -m pytest -q tests/test_sections.py`. See the [catalogue audit](../data/audits/section-completeness.md) for decisions on existing sections.
+| SectionID | Thickness (cm) | Phases | SequenceScope | ThicknessCompleteness | SectionCompleteness |
+|---|---:|---|---|---|---|
+| S1 | 10 | A | single_phase | complete | complete |
+| S1 | 5 | B | single_phase | complete | complete |
+
+Omit C and D and the redundant total. If the survey measured only A and B and left known beds out, mark both rows `partial`. If the log gives no evidence either way, use `unknown`. If only a verified 15 cm total was reported, use one `ALL` / `cumulative_all` row. Keep undifferentiated ash distinct from a verified total.
+
+Recheck the whole section when changing a log. Leave surveys without a phase table unchanged. Run `python -m pytest -q tests/test_phases_schema.py` to check all registered phase tables. This field records source evidence only.
+
+### Site records
 
 Include the site list even where thickness cells are blank. A site name, core ID or field description can lead to a usable constraint. The person submitting the case searches beyond the supplied material. For a re-audit, begin with both the accepted input and the preceding ledger of omissions and proxy values. [Locality search](#search-beyond-the-submitted-table) · [Extracting thickness constraints from tephra occurrences](methods/sites-without-measured-thickness.md)
 

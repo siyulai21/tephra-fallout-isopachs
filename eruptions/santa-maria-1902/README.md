@@ -6,7 +6,9 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 73 observations · **7.127 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/santa-maria-1902-reported.csv) · [Fitting CSV](../../data/inputs/santa-maria-1902-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/santa-maria-1902-phases.csv) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/1abcb56ee72d7f402c838b5911350b4ff17ffb7f/eruptions/santa-maria-1902/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/santa-maria-1902/provenance.json) · [Field audit and sensitivity](../../data/audits/santa-maria-1902/README.md)
+[Reported CSV](../../data/inputs/santa-maria-1902-reported.csv) · [Fitting CSV](../../data/inputs/santa-maria-1902-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/1abcb56ee72d7f402c838b5911350b4ff17ffb7f/eruptions/santa-maria-1902/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/santa-maria-1902/provenance.json) · [Field audit and sensitivity](../../data/audits/santa-maria-1902/README.md)
+
+[Phase observations](../../data/inputs/santa-maria-1902-phases.csv) · [74 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 32 partial, 42 unknown
 
 The 1 cm contour reaches 429 km WNW. The 128 cm line turns west. The median gives 29 cm at Los Pirineos (≥100), 68 at Helvetia (158) and 14 at Motozintla (40). Both ranges are missed. Quadrant coverage falls to 60.3%. The thin fan crosses unsampled Pacific waters. Omitting the Mexican weather returns reduces the diagnostic integral by 64%. At the 1 mm cutoff the median contains 6.06 km³ versus 8.3 in Williams and Self (1983). Treat the 16.97 km³ power-law extrapolation with caution. **The 1 cm line encloses only 54/73 records.**
 

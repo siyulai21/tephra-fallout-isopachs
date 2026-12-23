@@ -6,7 +6,9 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 124 observations · **0.007554 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/al-madinah-1256-reported.csv) · [Fitting CSV](../../data/inputs/al-madinah-1256-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/al-madinah-1256-phases.csv) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/24f7d19c09258a77cb5ee225395da5cc4bc0d52f/eruptions/al-madinah-1256/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/al-madinah-1256/provenance.json) · [Field audit and sensitivity](../../data/audits/al-madinah-1256/README.md)
+[Reported CSV](../../data/inputs/al-madinah-1256-reported.csv) · [Fitting CSV](../../data/inputs/al-madinah-1256-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/24f7d19c09258a77cb5ee225395da5cc4bc0d52f/eruptions/al-madinah-1256/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/al-madinah-1256/provenance.json) · [Field audit and sensitivity](../../data/audits/al-madinah-1256/README.md)
+
+[Phase observations](../../data/inputs/al-madinah-1256-phases.csv) · [124 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 110 complete, 13 partial, 1 unknown
 
 The 16 cm contour misses 21 of 53 qualifying measurements. At M038 the median is 29 cm against 440 cm on the flank of cone 6. The 4 and 8 cm lines enclose TS27 despite its upper limit of 2 cm. The 2 cm loop misses M014 and M049 in the east and the M115 minimum in the southwest. Geographic fold 1 covers 24 of 30 measurements. Of the median volume, 53.8% lies outside the station hull, 41.0% beyond the farthest site and 38.5% below 1 cm. Omitting 14 sub-3 cm records raises the diagnostic estimate by 81%. The power law diverges on an infinite plane.
 
