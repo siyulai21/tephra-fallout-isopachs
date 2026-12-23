@@ -1,0 +1,309 @@
+{
+  "input": "data/inputs/al-madinah-1256-fitting.csv",
+  "input_sha256": "c8360e6d9d5e43d2b49daba0fae42c7442f05711f4ac3a4fb136028376ad89bd",
+  "presentation": {
+    "title": "Al Madinah (Saudi Arabia)",
+    "age": "1256 CE",
+    "target": "Composite scoria lapilli and ash fall from the Harrat Rahat fissure",
+    "age_source": "https://doi.org/10.1007/s00445-014-0890-y"
+  },
+  "projection": "+proj=laea +lat_0=24.355315 +lon_0=39.771528 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    39.771528,
+    24.355315
+  ],
+  "reported_counts": {
+    "Lower limit": 13,
+    "Measured": 110,
+    "Upper limit": 1
+  },
+  "n_rows": 124,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -4.658715752284766,
+    -4.040425926654239,
+    6.131992865287515,
+    3.0701600505126656
+  ],
+  "colour_limits_cm": [
+    1.0,
+    440.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-30",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "77d12ce4977337915a4731a38c0139e6ff6e0d5e3944f11de15a0c3830d99fc1"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -3.5,
+        -0.73,
+        -0.8,
+        2.66
+      ],
+      "input_rows": [
+        2,
+        5,
+        6,
+        7,
+        18,
+        24,
+        31,
+        32,
+        43,
+        47,
+        58,
+        60,
+        121
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -4.2,
+        -3.27,
+        -0.61,
+        -0.76
+      ],
+      "input_rows": [
+        69,
+        77,
+        80,
+        85,
+        92,
+        94,
+        97,
+        99,
+        100,
+        101,
+        113,
+        114,
+        116
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -0.71,
+        0.65,
+        3.35,
+        2.55
+      ],
+      "input_rows": [
+        3,
+        4,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        123,
+        124,
+        125
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -0.67,
+        -0.54,
+        0.72,
+        0.634
+      ],
+      "input_rows": [
+        17,
+        26,
+        29,
+        30,
+        33,
+        37,
+        39,
+        40,
+        41,
+        51,
+        52,
+        55
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        -0.56,
+        -1.5,
+        0.79,
+        -0.56
+      ],
+      "input_rows": [
+        59,
+        62,
+        67,
+        70,
+        71,
+        74,
+        75,
+        78,
+        79,
+        82,
+        83,
+        88,
+        89,
+        93,
+        122
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        0.8,
+        -1.51,
+        2.03,
+        0.626
+      ],
+      "input_rows": [
+        16,
+        20,
+        25,
+        35,
+        36,
+        38,
+        42,
+        53,
+        56,
+        57,
+        63,
+        64,
+        68,
+        73,
+        76,
+        84,
+        91
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        2.05,
+        -0.91,
+        3.37,
+        0.62
+      ],
+      "input_rows": [
+        21,
+        22,
+        23,
+        27,
+        28,
+        44,
+        45,
+        46,
+        48,
+        49,
+        54,
+        61,
+        66
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        2.05,
+        -3.58,
+        3.37,
+        -0.94
+      ],
+      "input_rows": [
+        81,
+        86,
+        87,
+        90,
+        104,
+        109,
+        120
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        -0.6,
+        -3.59,
+        2.02,
+        -1.53
+      ],
+      "input_rows": [
+        96,
+        98,
+        102,
+        103,
+        105,
+        106,
+        107,
+        108,
+        110,
+        112,
+        115,
+        117,
+        118,
+        119
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        3.42,
+        -2.64,
+        5.74,
+        1.29
+      ],
+      "input_rows": [
+        12,
+        15,
+        19,
+        34,
+        50,
+        65,
+        72,
+        95,
+        111
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/al-madinah-1256-reported.csv",
+  "reported_input_sha256": "81772b03420bda68bd1ed3d59419717db12f47f29562f1d0560df0bca89d59c5",
+  "audit": "data/audits/al-madinah-1256/provenance.json",
+  "audit_sha256": "642b967f1bf1eb8e178ec1f845fe87b38f4992f4c12f6dd000eb4e15b9f151ce",
+  "files_sha256": {
+    "overview.png": "3a0a29ede6ab59153f1dcd6ae7b29caa5f2fda50d8f2fb0f8852d4ed1551855c",
+    "detail-01.png": "17c2e35a43a08ad9d76adfafac3ef1424cd9a3dfbbc2ed9741347f49202abefa",
+    "detail-02.png": "2aaa1b732d383fb8ae317b853b636a5dddd6e26614a9c8256312c1fc22cb8026",
+    "detail-03.png": "374f0df37dc45aa282609df77299a8e7ef201f531621ea57c2e7956f7d2a7bea",
+    "detail-04.png": "7d8777ea2ae3dcd7cac4020ff58447f2cb1901f4c60d0772eede28b0a692f895",
+    "detail-05.png": "95887d2bacd6390aa6f6f375a75155ffbf85fd78563a6e4d7e7cedadc36e8a60",
+    "detail-06.png": "3018e178172e534a534b2236ae4d4c8ad7766ed1817317304257f1d7df0bfb06",
+    "detail-07.png": "d154cbff2b3472845b13646987c72ef3acc22ece061f9d0055edd4b4d36363dc",
+    "detail-08.png": "95b7e045c2cdb804490fcb7dcd556460c9c45fd6b5b6eaf44de8842c80251532",
+    "detail-09.png": "bb13d7899aa443b6c038e871f245f4c825b04cafa6bc94ac210056335877c0df",
+    "detail-10.png": "2e5c8255ec8fb9559f486fa26e04c2c07035ba1e0c7277cea0ab0756e26580c3",
+    "sites.csv": "473e9783ce3f399ad17fb7173c53b9e26b2a10e616949f72afdaf284de61a305",
+    "README.md": "3719d2c74cf7aaf25e6c755684e34cd18272ca163da44ac9adb1619b1b13c28f"
+  }
+}

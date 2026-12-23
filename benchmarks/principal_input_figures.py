@@ -137,6 +137,16 @@ def align_detail_panels(slug, xy, panels):
         frame = (-5., -13.5, 14., 4.)
         return [Panel(frame, p.indices) if len(p.indices) == 1 and contains_bounds(frame, p.bounds)
                 else p for p in panels], []
+    if slug == "al-madinah-1256":
+        # Separate the two clusters of overprinted readings along the fissure.
+        # Keep the three northern conference stations on one plate.
+        frames = [(-3.5, -.73, -.80, 2.66), (-4.20, -3.27, -.61, -.76),
+                  (-.71, .65, 3.35, 2.55), (-.67, -.54, .72, .634),
+                  (-.56, -1.50, .79, -.56), (.80, -1.51, 2.03, .626),
+                  (2.05, -.91, 3.37, .62), (2.05, -3.58, 3.37, -.94),
+                  (-.60, -3.59, 2.02, -1.53), (3.42, -2.64, 5.74, 1.29)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
     if slug == "corbetti-wkyp":
         # Isolate the two Central Corbetti Road sections, 53 m apart.
         # Give each lake or wetland a local frame at its published position.
@@ -644,7 +654,7 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         elif ATLAS_CASE.get() == "corbetti-wkyp":
             dem = "ETOPO / Copernicus GLO-30/90"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
-        elif ATLAS_CASE.get() == "oldoinyo-lengai-2007":
+        elif ATLAS_CASE.get() in {"al-madinah-1256", "oldoinyo-lengai-2007"}:
             rights = COPERNICUS_CREDIT.replace("™-90", "™-30")
             dem = SOURCE.replace("GLO-90", "GLO-30")
         attribution = f"Relief · {dem}   |   Shores · GSHHG"
@@ -741,7 +751,7 @@ def packet(record):
             )
         elif slug == "corbetti-wkyp":
             manifest["basemap_relief"]["source"] = "ETOPO / Copernicus GLO-30/90"
-        elif slug == "oldoinyo-lengai-2007":
+        elif slug in {"al-madinah-1256", "oldoinyo-lengai-2007"}:
             manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
     region = regional_view(slug, xy, panels)
     if region:
@@ -837,7 +847,7 @@ def case_page(record, manifest, directory):
                  "use WorldCover 2021 permanent water where classified. The Garba Guracha marker locates the cirque, "
                  "about 850 m from permanent water. [Position checks](../../../data/audits/corbetti-wkyp/README.md#lake-positions) · "
                  + shore.replace("GSHHG supplies", "Elsewhere GSHHG supplies"))
-    elif record["slug"] == "oldoinyo-lengai-2007":
+    elif record["slug"] in {"al-madinah-1256", "oldoinyo-lengai-2007"}:
         receipt = os.path.relpath(SURVEY_RELIEF[record["slug"]], directory)
         shore = (f"The survey maps use [1″ Copernicus relief]({receipt}) with "
                  "[the standard credits and licence](../../../src/empirical_isopach/assets/relief/README.md). "
