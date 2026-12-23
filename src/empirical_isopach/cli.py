@@ -46,12 +46,11 @@ def main(argv=None):
     joint.add_argument("--exclude", action="append", default=[], help="Omit an alternative EvidenceID")
     joint.add_argument("--minimum-section", action="append", default=[],
                        help="Use unresolved disjoint beds once as an audited whole-deposit minimum")
-    joint.add_argument("--undifferentiated-as-total", action="store_true",
-                       help="Assume standalone undifferentiated beds cover all phases. "
+    joint.add_argument("--undifferentiated-as-total", action=argparse.BooleanOptionalAction, default=True,
+                       help="Use standalone undifferentiated beds as totals by default. "
                             "Preserve bounds. Exclude known partial beds first")
     joint.add_argument("--latent-phase", metavar="NAME",
-                       help="Infer one additional fallout package through sums. Includes standalone "
-                            "undifferentiated beds as totals. Exclude known partials first")
+                       help="Infer one additional fallout package through the same sum constraints")
     joint.add_argument("--output", required=True, type=Path)
     active = registry()
     models = registry(*reference_models())

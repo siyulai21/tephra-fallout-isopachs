@@ -14,7 +14,11 @@ def test_hoei_columns_and_distinct_lake_cores():
     fields = design(table, tuple("ABCDEFGHIJKLMNOPQ"))
     rows = inv.index(inv.rows(path), "EvidenceID")
     assert len({r.section for r in table.readings}) == 112
-    assert len(fields.operators) == 379
+    assert len(fields.operators) == 381
+    assert set(fields.assumed_totals) == {"YA-1-YA-T29", "YAM14-05-D"}
+    for name in fields.assumed_totals:
+        assert fields.operators[fields.evidence.index((name,))] == (tuple(range(17)),)
+    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 379
     assert fields.direct(9).sum() == 12  # J is missing in the KMZ
     assert fields.direct(16).sum() == 4  # insufficient for a standalone Q field
     assert rows["HO-A-040"]["Phases"] == rows["HO-A-060"]["Phases"] == "A|B"
@@ -37,7 +41,9 @@ def test_vincent_components_and_partial_day_bounds():
     rows = inv.index(inv.rows(path), "EvidenceID")
     assert len({r.section for r in table.readings}) == 75
     assert [fields.direct(i).sum() for i in range(4)] == [59, 71, 16, 12]
-    assert set(fields.unresolved) == {"SVG-XA", "SRC-0410-Rabacca", "SRC-0410-Colonaire"}
+    assert fields.assumed_totals == ("SVG-XA",)
+    assert fields.operators[fields.evidence.index(("SVG-XA",))] == ((0, 1, 2, 3),)
+    assert set(fields.unresolved) == {"SRC-0410-Rabacca", "SRC-0410-Colonaire"}
     assert rows["SVG-U1-28"]["Thickness"] == "0.4"
     assert rows["C10c-S28"]["Thickness"] == "0.3"
     assert "C10d-S28" not in rows and "C10d-S08" not in rows

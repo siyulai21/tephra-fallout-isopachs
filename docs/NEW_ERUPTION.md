@@ -4,6 +4,8 @@ Start with the eruption name and an identifiable survey. A submitted spreadsheet
 
 Compile primary airfall across **all explosive airfall phases** of the eruption (never submit a single-layer shortcut when other airfall phases exist). Never manufacture a cumulative thickness by summing non-coincident nearby coordinates—preserve phase-resolved sites separately in `data/inputs/<slug>-phases.csv` (using `templates/phases.csv`) and register it as `"phases_file"` in `data/datasets.json`. Sum only layers demonstrably measured at the exact same physical `SectionID`. Always distinguish **undifferentiated** distal ash (`undifferentiated_distal`) from verified **cumulative** thickness (`cumulative_all`).
 
+The [joint model](methods/joint-phases.md) treats a standalone `Phases=undifferentiated` reading as a full-deposit constraint by default. Keep the original `SequenceScope`, qualifier and both endpoints of a range. Mark known partial packages by their real membership or exclude them when preparing the partition. An assumption during fitting does not verify the field sequence.
+
 ### Phase table columns
 - `SectionID`: Unique ID linking rows demonstrably measured at the exact same physical outcrop/core (never shared across non-coincident nearby coordinates).
 - `Phases`: Exact stratigraphic unit set $S_i$ represented by the row (e.g., A, B, A+B, ALL, or undifferentiated; if ambiguous, list candidate sets separated by `|`, e.g., `A|A+B`).

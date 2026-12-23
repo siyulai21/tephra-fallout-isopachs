@@ -72,7 +72,10 @@ def test_published_limits_unknown_beds_and_explicit_minimum():
     spurr = read_phases(data_directory()/"inputs/spurr-1992-phases.csv")
     phases = ("Jun", "Aug", "Sep")
     d = design(spurr, phases)
-    assert d.unresolved == ("CP92-CP5",)
+    assert not d.unresolved and d.assumed_totals == ("CP92-CP5",)
+    pit = d.evidence.index(("CP92-CP5",))
+    assert d.table.data.reported_minimum[pit] and d.operators[pit] == ((0, 1, 2),)
+    assert design(spurr, phases, undifferentiated_as_total=False).unresolved == ("CP92-CP5",)
     assert d.table.data.interval.sum() == 23
     assert (d.table.data.censored & ~d.table.data.interval).sum() == 8
     assert [d.direct(i).sum() for i in range(3)] == [12, 24, 32]
@@ -85,7 +88,8 @@ def test_published_limits_unknown_beds_and_explicit_minimum():
     d = design(p, ("472_PRIM", "472_ASH"), minimum_sections=["AEC-T5b"])
     j, = np.flatnonzero([len(ids) > 1 for ids in d.evidence])
     assert set(d.evidence[j]) == {"AEC-T5b-coarse", "AEC-T5b-fine"}
-    assert set(d.unresolved) == {"AEC-B10-fine", "LGM-TM-2b"}
+    assert d.unresolved == ("AEC-B10-fine",)
+    assert d.assumed_totals == ("LGM-TM-2b",)
     assert np.exp(d.table.data.log_value[j]) == pytest.approx(26)
     assert d.table.data.reported_minimum[j] and not d.table.data.censored[j]
     np.testing.assert_array_equal(p.data.log_value, before)
@@ -96,7 +100,7 @@ def test_assumed_total_preserves_range_minimum_and_alternative_identity():
     table = read_phases(data_directory()/"inputs/novarupta-1912-phases.csv")
     table = table.select([r.evidence in {"S58", "SEL", "S82", "S9"} for r in table.readings])
     names = ("A", "B", "C", "D", "E", "F", "G", "H")
-    d = design(table, names, undifferentiated_as_total=True)
+    d = design(table, names)
     assert set(d.assumed_totals) == {"S58", "SEL"}
     assert not d.unresolved
     for key in ("S58", "SEL", "S9"):
@@ -108,7 +112,7 @@ def test_assumed_total_preserves_range_minimum_and_alternative_identity():
     assert data.interval[i]
     np.testing.assert_allclose(np.exp([data.log_value[i], data.interval_log_upper[i]]), [12, 13.5])
     assert data.reported_minimum[d.evidence.index(("SEL",))]
-    assert set(design(table, names).unresolved) == {"S58", "SEL"}
+    assert set(design(table, names, undifferentiated_as_total=False).unresolved) == {"S58", "SEL"}
 
 
 def test_never_promote_one_component_of_a_section(tmp_path):
@@ -189,11 +193,12 @@ def test_joint_route_preserves_sum_and_fits_direct_rows_once(tmp_path, monkeypat
 
     monkeypatch.setattr(joint.gap_thinning, "fit", fake_fit)
     out = tmp_path / "combined"
-    joint_review.run(register(tmp_path, rows), ["A", "B"], out, undifferentiated_as_total=True)
+    joint_review.run(register(tmp_path, rows), ["A", "B"], out)
     report = json.loads((out/"review.json").read_text())
     assert sorted(calls) == list(range(2, 14))
     assert report["coupled"][0]["evidence"] == ["m"]
     assert report["assumed_totals"] == ["m"] and not report["unresolved"]
+    assert report["assumed_total_constraints"]["m"]["thickness_cm"] == pytest.approx(12.)
     assert report["fixed_sum_local_rank"] == 1 and report["calibration_parameters"] == 4
     assert report["total_km3"] == pytest.approx(sum(p["volume_km3"] for p in report["phases"].values()))
     with np.load(out/"fields.npz", allow_pickle=False) as grid:
@@ -298,3 +303,81 @@ def test_latent_review_keeps_totals_out_of_direct_training(tmp_path, monkeypatch
         assert list(grid["names"]) == ["A", "G"]
         np.testing.assert_allclose(grid["total_log10_cm"]*np.log(10.),
                                    np.logaddexp.reduce(grid["phase_log10_cm"]*np.log(10.), axis=0))
+
+
+def test_default_totals_keep_all_four_qualifiers_in_joint_and_main_fit(tmp_path):
+    from src.empirical_isopach.core.audit import audited_data
+
+    rows = [entry(str(i), f"s{i}", "undifferentiated", 6, i*.01, attribution="unknown")
+            for i in range(4)]
+    for row in rows:
+        row[12] = "undifferentiated_distal"
+    for i, kind, limit, lo, hi, status in [
+        (1, "upper_limit", .5, "", "", "upper_limit"),
+        (2, "lower_limit", 3, "", "", "minimum"),
+        (3, "interval", "", 7, 8, "range"),
+    ]:
+        rows[i][4] = ""
+        rows[i][7:11] = [kind, limit, lo, hi]
+        rows[i][-1] = status
+    rows.append(entry("v", "other", "ALL", 9))
+    source = register(tmp_path, rows)
+    before = source.read_bytes()
+    table = read_phases(source)
+    d = design(table, ("A", "B"))
+    assert len(d.assumed_totals) == 4 and not d.unresolved
+    assert d.operators == (((0, 1),),)*5
+    q = joint_review._assumed_constraints(d)
+    assert q["0"]["kind"] == "measurement" and q["0"]["thickness_cm"] == pytest.approx(6)
+    assert q["1"]["kind"] == "upper_limit" and q["1"]["limit_cm"] == pytest.approx(.5)
+    assert q["2"]["kind"] == "lower_limit" and q["2"]["limit_cm"] == pytest.approx(3)
+    assert q["2"]["fitted_at_threshold"]
+    assert q["3"]["kind"] == "interval"
+    assert (q["3"]["lower_cm"], q["3"]["upper_cm"]) == pytest.approx((7, 8))
+    assert "v" not in q
+    single = design(table, ("Only",))
+    assert single.direct(0).all() and joint_review._assumed_constraints(single) == q
+    target = model_input(source, tmp_path / "fit")
+    data, meta = audited_data(target)
+    assert model_input(target, tmp_path / "repeat") == target
+    assert meta["reported_source_sha256"] == table.sha256 and source.read_bytes() == before
+    for key in ("xy", "log_value", "censored", "interval_log_upper", "reported_minimum", "row_ids"):
+        np.testing.assert_equal(getattr(data, key), getattr(single.table.data, key))
+    for extra in (entry("v2", "s1", "ALL", 5, .01), entry("c", "c", "A", 4)):
+        with pytest.raises(ValueError, match="joint"):
+            model_input(register(tmp_path, [*rows, extra]), tmp_path / "unfit")
+
+
+def test_joint_cli_default_matches_explicit_total_and_keeps_comparison(monkeypatch, tmp_path):
+    from src.empirical_isopach.cli import main
+
+    flags = []
+
+    def capture(*args, **options):
+        flags.append(options["undifferentiated_as_total"])
+        return dict(total_km3=1., assumed_totals=[], unresolved=[])
+
+    monkeypatch.setattr(joint_review, "run", capture)
+    common = ["joint", "demo", "--phases", "A", "B", "--output", str(tmp_path)]
+    for flag in ([], ["--undifferentiated-as-total"], ["--no-undifferentiated-as-total"]):
+        main([*common, *flag])
+    assert flags == [True, True, False]
+
+
+def test_default_tambora_limits_and_single_field_corbetti():
+    table = read_phases(data_directory()/"inputs/tambora-phases.csv")
+    beds = table.select([r.phases == "undifferentiated" for r in table.readings])
+    study = design(beds, ("A", "B"))
+    q = joint_review._assumed_constraints(study)
+    assert len(q) == 17 and sum(obs["kind"] == "measurement" for obs in q.values()) == 15
+    assert q["GR"]["kind"] == "lower_limit" and q["GR"]["limit_cm"] == .34395833
+    assert (q["H07"]["lower_cm"], q["H07"]["upper_cm"]) == (20.32, 25.4)
+    assert all(op == ((0, 1),) for op in study.operators)
+    table = read_phases(data_directory()/"inputs/corbetti-wkyp-phases.csv")
+    study = design(table, ("WKYP",))
+    assert study.direct(0).sum() == 43
+    assert study.unresolved == ("MER279-1",)  # Ambiguous named bed, no explicit alternatives.
+    q = joint_review._assumed_constraints(study)
+    assert len(q) == 6 and q["TT-2"]["thickness_cm"] == 20.
+    assert {k: v["limit_cm"] for k, v in q.items() if v["kind"] == "upper_limit"} == {
+        "CHT-1": .5, "GGT-1": 1.}

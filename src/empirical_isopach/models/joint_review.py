@@ -62,7 +62,28 @@ def latent_support(grid, positions):
                         "positions. No thickness support or geological clearance implied.")
 
 
-def _plate(path, grid, data, title, volume, *, total=False, latent=False):
+def _assumed_constraints(study):
+    """Report original qualifiers even for one phase and minima fitted at threshold."""
+    data = study.table.data
+    assumed = set(study.assumed_totals)
+    result = {}
+    for i, row in enumerate(study.table.readings):
+        if row.evidence not in assumed:
+            continue
+        value = row.reported_cm[0]
+        if data.interval[i]:
+            obs = dict(kind="interval", lower_cm=value, upper_cm=row.reported_cm[1])
+        elif data.censored[i]:
+            obs = dict(kind="upper_limit", limit_cm=value)
+        elif data.reported_minimum[i]:
+            obs = dict(kind="lower_limit", limit_cm=value, fitted_at_threshold=True)
+        else:
+            obs = dict(kind="measurement", thickness_cm=value)
+        result[row.evidence] = dict(section=row.section, row_id=int(data.row_ids[i]), **obs)
+    return result
+
+
+def _plate(path, grid, data, title, volume, *, whole=None, latent=False):
     """Show physical chart distances and actual phase support on three square frames."""
     ticks = levels(grid)
     reach = grid.outer_crossings(.1)
@@ -79,13 +100,17 @@ def _plate(path, grid, data, title, volume, *, total=False, latent=False):
     fig.subplots_adjust(left=.06, right=.976, top=.83, bottom=.21, wspace=.22)
     for ax, width, name in zip(axes, np.geomspace(near, far, 3), ("Proximal", "Regional", "Full"), strict=True):
         ax.contour(x, y, z, levels=np.log10(ticks), colors=colours, linewidths=1.4)
-        if total or latent:
+        if latent:
             ax.scatter(*sites.T, color="#42586d", s=9, alpha=.55)
         else:
+            show = np.ones(len(sites), dtype=bool) if whole is None else whole
+            if whole is not None:
+                ax.scatter(*sites[~show].T, color="#42586d", s=9, alpha=.55)
             upper = data.censored & ~data.interval
             for mask, marker in ((upper, "v"), (data.interval, "s"), (~data.censored, "o")):
-                ax.scatter(*sites[mask].T, c=cmap(norm(np.exp(data.log_value[mask]))), marker=marker,
-                           s=19, edgecolors="#222831", linewidths=.5)
+                selected = mask & show
+                ax.scatter(*sites[selected].T, c=cmap(norm(np.exp(data.log_value[selected]))),
+                           marker=marker, s=19, edgecolors="#222831", linewidths=.5)
         ax.scatter(0, 0, marker="*", color="#d83d25", edgecolors="white", linewidth=.7, s=110, zorder=5)
         ax.set(xlim=(-width, width), ylim=(-width, width), aspect="equal", title=name)
         ax.set_axisbelow(True)
@@ -97,7 +122,8 @@ def _plate(path, grid, data, title, volume, *, total=False, latent=False):
                        orientation="horizontal", ticks=ticks)
     bar.ax.set_xticks(ticks, labels=[f"{v:g}" for v in ticks])
     legend = ("Grey dots locate constraints on the inferred field, including whole deposits" if latent else
-              "All training positions in grey" if total else
+              "Grey = partial · Circles include minima · Squares = range lows · Triangles = upper limits"
+              if whole is not None else
               "Circles include fitted minima · Squares show interval lower endpoints · Triangles show upper limits")
     fig.text(.5, .018, f"Thickness (cm) · Red star marks vent · {legend}", ha="center", fontsize=10)
     fig.savefig(path, dpi=160)
@@ -119,6 +145,7 @@ def write_review(model, output, *, excluded=(), minimum_sections=()):
                   base=joint.gap_thinning.NAME, numerics=current_backend().name,
                   input_sha256=table.sha256, vent_lonlat=table.vent, excluded=sorted(excluded),
                   assumed_totals=study.assumed_totals,
+                  assumed_total_constraints=_assumed_constraints(study),
                   unresolved=study.unresolved, minimum_sections=sorted(minimum_sections),
                   total_km3=sum(volumes), interpolated_total_km3=within_cells(total)[0],
                   phases={}, coupled=[], grid_shape=total.log10_cm.shape,
@@ -152,14 +179,16 @@ def write_review(model, output, *, excluded=(), minimum_sections=()):
             alternatives=[[study.names[j] for j in group] for group in study.operators[i]],
             predicted_cm=[float(np.exp(logsumexp(z[list(group)]))) for group in study.operators[i]],
             conditional_weights=probabilities.tolist()))
-    _plate(output / "sum.png", total, table.data, "Sum of declared phases", sum(volumes), total=True)
+    all_phases = (tuple(range(len(study.names))),)
+    whole = np.array([op == all_phases for op in study.operators], dtype=bool)
+    _plate(output / "sum.png", total, table.data, "Sum of declared phases", sum(volumes), whole=whole)
     (output / "review.json").write_text(json.dumps(report, indent=2, allow_nan=False,
                                                    default=lambda v: v.item()) + "\n")
     return report
 
 
 def run(source, phases, output, *, exclude=(), minimum_sections=(),
-        undifferentiated_as_total=False, latent_phase=None):
+        undifferentiated_as_total=True, latent_phase=None):
     """Use a registered companion alone, or an explicit template-format CSV."""
     if Path(output).exists():
         raise ValueError("Use a fresh joint output directory")
@@ -171,7 +200,6 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(),
         raise ValueError("Cannot partially omit a section selected for minimum reconstruction")
     if latent_phase is not None:
         phases = (*phases, latent_phase)
-        undifferentiated_as_total = True
     if undifferentiated_as_total:
         removed = {r.section for r in table.readings if r.evidence in exclude}
         if any(r.section in removed and r.evidence not in exclude and r.phases == "undifferentiated"
