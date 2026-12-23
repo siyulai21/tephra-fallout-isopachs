@@ -181,6 +181,7 @@ def test_joint_route_preserves_sum_and_fits_direct_rows_once(tmp_path, monkeypat
             for k in ["A", "B"] for i in range(6)]
     rows += [entry("m", "t", "undifferentiated", 12, .2, attribution="unknown")]
     rows[-1][12] = "undifferentiated_distal"
+    rows.append(entry("v", "u", "ALL", 12, .3, attribution="ambiguous"))
     calls = []
 
     class Base:
@@ -196,10 +197,13 @@ def test_joint_route_preserves_sum_and_fits_direct_rows_once(tmp_path, monkeypat
     joint_review.run(register(tmp_path, rows), ["A", "B"], out)
     report = json.loads((out/"review.json").read_text())
     assert sorted(calls) == list(range(2, 14))
-    assert report["coupled"][0]["evidence"] == ["m"]
+    assert sorted(r["evidence"] for r in report["coupled"]) == [["m"], ["v"]]
+    assert all(r["alternatives"] == [["A", "B"]] for r in report["coupled"])
+    assert report["cumulative_constraints"]["v"]["phase_attribution"] == "ambiguous"
+    assert report["cumulative_constraints"]["v"]["thickness_cm"] == 12
     assert report["assumed_totals"] == ["m"] and not report["unresolved"]
     assert report["assumed_total_constraints"]["m"]["thickness_cm"] == pytest.approx(12.)
-    assert report["fixed_sum_local_rank"] == 1 and report["calibration_parameters"] == 4
+    assert report["fixed_sum_local_rank"] == 2 and report["calibration_parameters"] == 4
     assert report["total_km3"] == pytest.approx(sum(p["volume_km3"] for p in report["phases"].values()))
     with np.load(out/"fields.npz", allow_pickle=False) as grid:
         # Check in log space even for subnormal centimetres near the antipode.
@@ -305,13 +309,17 @@ def test_latent_review_keeps_totals_out_of_direct_training(tmp_path, monkeypatch
                                    np.logaddexp.reduce(grid["phase_log10_cm"]*np.log(10.), axis=0))
 
 
-def test_default_totals_keep_all_four_qualifiers_in_joint_and_main_fit(tmp_path):
+@pytest.mark.parametrize("label,attribution", [
+    ("undifferentiated", "unknown"), ("ALL", "ambiguous"), ("ALL", "unknown"),
+])
+def test_default_totals_keep_all_four_qualifiers_in_joint_and_main_fit(tmp_path, label, attribution):
     from src.empirical_isopach.core.audit import audited_data
 
-    rows = [entry(str(i), f"s{i}", "undifferentiated", 6, i*.01, attribution="unknown")
+    rows = [entry(str(i), f"s{i}", label, 6, i*.01, attribution=attribution)
             for i in range(4)]
-    for row in rows:
-        row[12] = "undifferentiated_distal"
+    if label == "undifferentiated":
+        for row in rows:
+            row[12] = "undifferentiated_distal"
     for i, kind, limit, lo, hi, status in [
         (1, "upper_limit", .5, "", "", "upper_limit"),
         (2, "lower_limit", 3, "", "", "minimum"),
@@ -325,9 +333,11 @@ def test_default_totals_keep_all_four_qualifiers_in_joint_and_main_fit(tmp_path)
     before = source.read_bytes()
     table = read_phases(source)
     d = design(table, ("A", "B"))
-    assert len(d.assumed_totals) == 4 and not d.unresolved
+    assert len(d.assumed_totals) == (4 if label == "undifferentiated" else 0)
+    assert not d.unresolved
     assert d.operators == (((0, 1),),)*5
-    q = joint_review._assumed_constraints(d)
+    q = joint_review._total_constraints(d, map(str, range(4)))
+    assert all(obs["phase_attribution"] == attribution for obs in q.values())
     assert q["0"]["kind"] == "measurement" and q["0"]["thickness_cm"] == pytest.approx(6)
     assert q["1"]["kind"] == "upper_limit" and q["1"]["limit_cm"] == pytest.approx(.5)
     assert q["2"]["kind"] == "lower_limit" and q["2"]["limit_cm"] == pytest.approx(3)
@@ -336,7 +346,7 @@ def test_default_totals_keep_all_four_qualifiers_in_joint_and_main_fit(tmp_path)
     assert (q["3"]["lower_cm"], q["3"]["upper_cm"]) == pytest.approx((7, 8))
     assert "v" not in q
     single = design(table, ("Only",))
-    assert single.direct(0).all() and joint_review._assumed_constraints(single) == q
+    assert single.direct(0).all() and joint_review._total_constraints(single, q) == q
     target = model_input(source, tmp_path / "fit")
     data, meta = audited_data(target)
     assert model_input(target, tmp_path / "repeat") == target
@@ -346,6 +356,40 @@ def test_default_totals_keep_all_four_qualifiers_in_joint_and_main_fit(tmp_path)
     for extra in (entry("v2", "s1", "ALL", 5, .01), entry("c", "c", "A", 4)):
         with pytest.raises(ValueError, match="joint"):
             model_input(register(tmp_path, [*rows, extra]), tmp_path / "unfit")
+
+
+def test_uncertain_cumulative_beds_match_lengai_sequence_without_phase_assignment():
+    record = next(r for r in datasets() if r["slug"] == "oldoinyo-lengai-2007")
+    table = read_phases(data_directory() / record["phases_file"])
+    whole = table.select([r.scope == "cumulative_all" for r in table.readings])
+    d = design(whole, ("Opening", "Later"), undifferentiated_as_total=False)
+    assert not d.assumed_totals and not d.unresolved
+    assert d.operators == (((0, 1),),) * 20
+    assert not d.direct(0).any() and not d.direct(1).any()
+    with (data_directory() / record["reported_file"]).open() as stream:
+        reported = {r["EvidenceID"]: r for r in csv.DictReader(stream)}
+    uncertain = [r for r in d.table.readings if r.attribution == "ambiguous"]
+    assert len(uncertain) == 19
+    assert sum(len(r.reported_cm) == 2 for r in uncertain) == 2
+    for r in uncertain:
+        section = reported[r.section]
+        keys = {"measurement": ["Thickness"], "interval": ["Lower_cm", "Upper_cm"]}
+        assert r.reported_cm == tuple(float(section[key]) for key in keys[section["Kind"]])
+
+
+def test_uncertain_total_cannot_be_counted_again_or_swallow_a_partial(tmp_path):
+    whole = entry("total", "s", "ALL", 3, attribution="unknown")
+    table = read_phases(register(tmp_path, [whole, entry("a", "s", "A", 1)]))
+    with pytest.raises(ValueError, match="overlapping"):
+        design(table, ("A", "B"))
+    rows = [whole, entry("b", "t", "B", 2, attribution="unknown"),
+            entry("alt", "u", "A|ALL", 4, attribution="ambiguous")]
+    table = read_phases(register(tmp_path, rows))
+    d = design(table, ("A", "B"))
+    assert d.unresolved == ("b",)
+    assert d.operators[d.evidence.index(("alt",))] == ((0,), (0, 1))
+    with pytest.raises(ValueError, match="unresolved"):
+        design(table, ("A", "B"), minimum_sections=["s"])
 
 
 def test_joint_cli_default_matches_explicit_total_and_keeps_comparison(monkeypatch, tmp_path):

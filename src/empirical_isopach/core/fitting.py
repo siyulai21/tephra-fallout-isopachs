@@ -50,9 +50,9 @@ def _require_whole_beds(path):
             raise ValueError("Fitting table disagrees with its content-addressed source.")
         path = reported
     rows = read_phases(path).readings
+    # read_phases verifies that ALL is paired with cumulative_all.
     if (len({r.section for r in rows}) != len(rows)
-            or any(r.phases != "undifferentiated"
-                   and not (r.phases == "ALL" and r.attribution == "certain") for r in rows)):
+            or any(r.phases not in {"undifferentiated", "ALL"} for r in rows)):
         raise ValueError("Use joint with an explicit phase partition for components or mixed sections")
 
 
