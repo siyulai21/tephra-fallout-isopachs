@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Italy and Indonesia
+
+[Tambora](../../data/audits/tambora-1815/sequence/README.md) and [Pollena](../../data/audits/vesuvius-pollena-472/README.md) bring phase coverage to 5 of 40 cases at base `54112801`. The 336 rows include 13 readings from ten additional source records. Use the possible Tambora overlaps as alternatives. Keep the Aeclanum exposures separate and check lake focusing at Monticchio. Fitting the theatre and lake as minima raises Pollena's median-map volume by 48% locally. Published fits and holdouts are unchanged. Continue with Fuji, B-Tm, Mazama and St Vincent.
+
 ## Handover on 23 December 2026 UTC · Alaska
 
 [Novarupta 1912](../../eruptions/novarupta-1912/README.md) now has a [phase register](../../data/audits/novarupta-1912/LAYERS.md#phase-register-for-episodes-iiii) with 154 rows at 95 sections. Three USGS sections and six Houghton logs add partial thicknesses. Retain separate S7 and S76 identities at one position. The 72-site cumulative fit remains provisional. Seek surveyed ENE positions, Cerberus scales and the original Skilak Lake core logs.
-
-## Handover on 22 December 2026 UTC · Tanzania
-
-[Oldoinyo Lengai 2007–08](../../eruptions/oldoinyo-lengai-2007/README.md) follows [#298](https://github.com/siyulai21/tephra-fallout-isopachs/pull/298) at `e089e855`. The hold on [#294](https://github.com/siyulai21/tephra-fallout-isopachs/pull/294) ended when #295 closed #293. The [field register](../../data/inputs/oldoinyo-lengai-2007-phases.csv) preserves 429 beds and two direct readings at 146 sites. Seek new distal logs and check Engare Sero. Quadrant coverage is 66.2% and 80.6% of the integral lies beyond the farthest station. The updated atlas includes both new cases and 38 earlier ones.
 
 ## Session cadence
 

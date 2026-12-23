@@ -6,9 +6,9 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 68 observations · **61.11 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/tambora-1815-reported.csv) · [Fitting CSV](../../data/inputs/tambora-1815-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/tambora-1815/sequence/provenance.json)
+[Reported CSV](../../data/inputs/tambora-1815-reported.csv) · [Fitting CSV](../../data/inputs/tambora-1815-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/tambora-phases.csv) · [Field provenance](../../data/audits/tambora-1815/sequence/provenance.json)
 
-The 2 cm line extends about 607 km west. Partial sections and historical accounts provide little control on the broad offshore flanks. With the outer band withheld, all 51 training records are minima. Basal F-1 may predate April and some late ash is missing. The estimate remains provisional.
+The 2 cm line extends about 607 km west. Partial sections and historical accounts provide little control on the broad offshore flanks. With the outer band withheld, all 51 training records are minima. Basal F-1 may predate April and some late ash is missing. Substituting just the 1 cm Sanggar F-6 bed for nearby SC62 in a separate trial cuts outer coverage from 11/12 to 1/12. The estimate remains provisional.
 
 ![Mount Tambora eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 

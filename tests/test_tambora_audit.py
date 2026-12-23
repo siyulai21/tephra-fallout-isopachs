@@ -222,7 +222,7 @@ def test_sequence_stations_units_and_qualifiers():
 
     record, = [r for r in datasets() if r["slug"] == "tambora"]
     audit = json.loads((SEQUENCE / "provenance.json").read_bytes())
-    assert len(audit["files"]) == 8 and "fitting_sha256" in audit
+    assert len(audit["files"]) == 9 and record["phases_file"] in audit["files"] and "fitting_sha256" in audit
     check_source_files(record)
     ledger = archive.rows(SEQUENCE / "localities.csv")
     other = json.loads((SEQUENCE / "archive-sites.json").read_bytes())["sites"]
@@ -270,6 +270,41 @@ def test_sequence_stations_units_and_qualifiers():
     assert "Ternate" in {r["name"] for r in other} and "SN-174" not in sites
     assert len([r for r in residuals if r["use"] == "check"]) == 15
     assert max(float(r["metres"]) for r in residuals if r["use"] == "check") < 900
+
+
+def test_tambora_companion_preserves_map_limits_and_disjoint_sections():
+    from benchmarks.tambora_readings import COMPANION, phase_observations
+
+    assert phase_observations() == COMPANION.read_bytes()
+    observations = archive.rows(COMPANION)
+    beds = {r["EvidenceID"]: r for r in observations}
+    assert len(beds) == len(observations) == 154
+    assert len({(r["Lon"], r["Lat"]) for r in observations}) == 73
+    assert not any(r["SequenceScope"] == "cumulative_all" for r in observations)
+    for label in rows("phase-labels.csv"):
+        station, unit, raw = label["station"], label["unit"], label["raw"]
+        key = f"{station}-{unit}"
+        if raw == "0":
+            assert key == "SC03-F1" and key not in beds
+            continue
+        r = beds[key]
+        assert r["SectionID"] == (station if station in ("SC01", "SC24") else key)
+        if raw.startswith("<"):
+            assert (key, r["Kind"], r["Limit_cm"], r["Thickness"]) == ("SC10-F1", "upper_limit", "0.1", "")
+        else:
+            assert Decimal(r["Thickness"]) == Decimal(raw) / (10 if unit in ("F1", "F3") else 1)
+    for sid, depths in (("SC01", "0.8 2.5 3.5 20"), ("SC24", "5 11 4 26"),
+                        ("GULLY", "5 16 3 20"), ("T7S1", "2 16 6")):
+        assert [Decimal(r["Thickness"]) for r in observations if r["SectionID"] == sid] == [
+            Decimal(d) for d in depths.split()]
+    assert beds["SU-1B"]["Phases"].endswith("+SU_F5")
+    assert beds["SANG-F6"]["Thickness"] == "1"
+    assert beds["TB141/142"]["Thickness"] == "20.5"
+    assert beds["TB141/142"]["PhaseAttribution"] == "ambiguous"
+    for sid in ("TB-080", "TB-093", "TB-108", "H07", "GR", "T84-27", "GeoB10065-7"):
+        assert beds[sid]["SequenceScope"] == "undifferentiated_distal"
+    assert (beds["H07"]["Lower_cm"], beds["H07"]["Upper_cm"]) == ("20.32", "25.40")
+    assert beds["GR"]["ThicknessCompleteness"] == "minimum"
 
 
 def test_reading_cards_cover_each_symbol_without_embedding_source_images():
