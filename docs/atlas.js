@@ -2,7 +2,7 @@
 
 const byId = id => document.getElementById(id);
 const repo = "https://github.com/siyulai21/tephra-fallout-isopachs";
-const model = "angular-reach+transport-trend";
+const model = "angular-reach+gap-thinning";
 const symbols = {measurement: "●", lower_limit: "▲", upper_limit: "▼", interval: "◆"};
 
 function bandLabel({lower_cm: lower, upper_cm: upper}) {

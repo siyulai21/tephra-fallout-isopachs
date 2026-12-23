@@ -1,0 +1,127 @@
+{
+  "identity": {
+    "model": "angular-reach+gap-thinning",
+    "protocol": "angular-reach-gap-thinning-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "531d267942a4c1dd885321eedaf7601456f7c8b83c1900f593b8d12e7ccc47bf",
+    "name": "Mocho-Choshuenco, Pirehueico eruption",
+    "input_sha256": "a10cf3001625487a3dab491529de915a306113fa60100ba98009aede76554ce4",
+    "inventory_sha256": "40e1355dbe914d800fcc233a00c65a02dfa531e6fd0fe7eefa77110e2748fea1",
+    "presentation": {
+      "title": "Mocho-Choshuenco, Pirehueico eruption",
+      "age": "11,549\u20138,828 cal yr BP",
+      "target": "Plinian fallout sequence, MC5",
+      "age_source": "https://doi.org/10.1016/j.jvolgeores.2015.04.003"
+    },
+    "reported_source_sha256": "3a68946f7e0ea00d5a0878145779548a519a32d732a66639d75744d90abb8734"
+  },
+  "observations": 30,
+  "training_rows": [
+    10,
+    22,
+    7,
+    20,
+    16,
+    19,
+    11,
+    18,
+    8,
+    21,
+    17,
+    15,
+    12,
+    14,
+    24,
+    25,
+    2,
+    26,
+    27,
+    3,
+    13,
+    28,
+    6,
+    9,
+    29,
+    4,
+    5,
+    31,
+    30,
+    23
+  ],
+  "fit": {
+    "model": "angular-reach+gap-thinning",
+    "protocol": "angular-reach-gap-thinning-v1",
+    "input_sha256": "a10cf3001625487a3dab491529de915a306113fa60100ba98009aede76554ce4",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "trend",
+    "gap_thinning": {
+      "centre_deg": 272.32339949282016,
+      "width_deg": 279.1687192414242
+    },
+    "protected_arcs_deg": [
+      {
+        "centre": 273.4019107490369,
+        "width": 298.9826328390535
+      }
+    ],
+    "training_bearings": 30,
+    "rings_km": [
+      32.542120082224116,
+      65.08424016444823,
+      130.16848032889646,
+      260.33696065779293
+    ],
+    "station_max_error_log10_cm": 0.0005119450564687877,
+    "transport_trend_reference": {
+      "git_revision": "a71ab54b599844c1388d1bc14d871aee49bb6807",
+      "artifacts_sha256": "7b6b32710af0442759bf3abf75245bc98afe50c2d107698b181eee30522e79c1",
+      "surface_reused": false,
+      "identical_folds": []
+    }
+  },
+  "validation": {
+    "distal": {
+      "measured": 7,
+      "minimum": 0,
+      "upper": 0,
+      "interval": 1,
+      "measured_nll": 2.9490446651335924,
+      "minimum_nll": null,
+      "upper_nll": null,
+      "interval_nll": 1.9076293435073985,
+      "coverage50": 0.0,
+      "coverage95": 0.42857142857142855,
+      "checks": true
+    },
+    "geographic": {
+      "measured": 26,
+      "minimum": 1,
+      "upper": 0,
+      "interval": 3,
+      "measured_nll": 1.838754124071051,
+      "minimum_nll": 0.12873281314778673,
+      "upper_nll": null,
+      "interval_nll": 3.940630977882357,
+      "coverage50": 0.23809523809523808,
+      "coverage95": 0.75,
+      "checks": true
+    },
+    "quadrants": {
+      "measured": 26,
+      "minimum": 1,
+      "upper": 0,
+      "interval": 3,
+      "measured_nll": 2.0490220413675457,
+      "minimum_nll": 0.050138655163664225,
+      "upper_nll": null,
+      "interval_nll": 3.8872038186807267,
+      "coverage50": 0.25757575757575757,
+      "coverage95": 0.8878787878787879,
+      "checks": true
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}

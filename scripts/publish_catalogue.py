@@ -27,6 +27,8 @@ CASES = ROOT / "eruptions"
 INDEX = CASES / "README.md"
 SUMMARY = ROOT / "comparisons/principal-volumes.csv"
 ATLAS_URL = RELEASE + "three-scale-atlas.pdf"
+TREND_INDEX = ("https://github.com/siyulai21/tephra-fallout-isopachs/blob/"
+               "a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md")
 
 
 def folder_for(record):
@@ -96,6 +98,7 @@ def row_for(record, report, deposit, support, review):
                median_map_km3=centre, q25_map_km3=q25, q75_map_km3=q75,
                contour_screen=volume.loc[FAMILIES[0], "screen"], gap_start_deg=gap["start_deg"],
                gap_width_deg=gap["width_deg"], gap_km3=gap["gap_km3"], gap_volume_fraction=gap["fraction"],
+               gap_thinning_active=report["fit"]["gap_thinning"] is not None,
                mapped_fallout=record["presentation"]["target"], source_audit_pending=not record.get("audit"),
                review=review, warnings=caution(deposit, report),
                map_numerics_passed=deposit["integration_passed"] and deposit["thickness_band"]["passed"],
@@ -157,7 +160,7 @@ def case_page(record, row, report, deposit, support):
 
 ## Primary reconstruction
 
-**[{LABELS[MODEL]}](../../docs/methods/angular-reach.md)** · {row['observations']} observations · **{fmt(row['median_map_km3'], '.4g')} km³** of bulk fallout on the median map.
+**[{LABELS[MODEL]}](../../docs/methods/gap-thinning.md)** · {row['observations']} observations · **{fmt(row['median_map_km3'], '.4g')} km³** of bulk fallout on the median map.
 
 {evidence(record)}
 
@@ -200,7 +203,8 @@ def index_page(records, frame):
     lines = ["# Eruption catalogue", "", f"## {LABELS[MODEL]}", "",
              f"[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · "
              f"[Three-scale atlas (PDF)]({ATLAS_URL}) · [Download results](../comparisons/principal-volumes.csv) · "
-             "[Accepted data](../data/inputs/README.md) · [Method](../docs/methods/angular-reach.md)", "",
+             "[Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · "
+             f"[Earlier transport-trend edition]({TREND_INDEX})", "",
              f"**{len(frame)} eruptions · {frame.observations.sum():,} accepted records.** "
              "Each volume integrates the median thickness map over Earth. Read the named unit before comparing "
              "eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, "

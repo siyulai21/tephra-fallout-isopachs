@@ -6,6 +6,7 @@ from scipy.stats import qmc
 from ..core.earth import EarthDomain
 from ..core.numerics import current_backend
 from ..models.review import Median
+from ..models.wrapped_angular.gap_thinning import GapThinning
 from ..models.wrapped_angular.reach import ProtectedReach
 from ..models.wrapped_angular.trend import TransportTrend
 from ..visualization.deposit_field import sample_field
@@ -56,22 +57,29 @@ def product_surface(data, meta, *, path=None, archives=None, method=MODEL):
     latitude = meta["vent_lonlat"][1]
     model = predictor(method)
     fit = model.fit(data, latitude)
-    active = isinstance(fit, ProtectedReach)
+    gap = fit.gap if isinstance(fit, GapThinning) else None
+    parent = fit.current if gap is not None else fit
+    crosswind = isinstance(parent, ProtectedReach)
     view = Median(fit)
     info = dict(model=method, protocol=PROTOCOLS[method], input_sha256=meta["input_sha256"],
                 numerical_backend=current_backend().name, numerical_checks_passed=model.check(fit),
-                branch="crosswind" if active else "trend" if isinstance(fit, TransportTrend) else "original")
-    if isinstance(fit, (ProtectedReach, TransportTrend)):
+                branch="crosswind" if crosswind else "trend" if isinstance(parent, TransportTrend) else "original")
+    if method == MODEL:
+        info["gap_thinning"] = None if gap is None else {
+            "centre_deg": float(np.degrees(gap.centre) % 360),
+            "width_deg": float(np.degrees(gap.width)),
+        }
+    if isinstance(parent, (ProtectedReach, TransportTrend)):
         info["protected_arcs_deg"] = [dict(centre=float(np.degrees(a) % 360), width=float(np.degrees(w)))
-                                      for a, w in fit.gaps]
-    if active:
-        info.update(distal_centres=len(fit.support.far), inner_centres=len(fit.support.near))
-    if isinstance(fit, TransportTrend):
-        info.update(training_bearings=len(fit.rays), rings_km=fit.rings.tolist())
-    field = sample_field(view, data, latitude, n_angles=720 if active else 240)
+                                      for a, w in parent.gaps]
+    if crosswind:
+        info.update(distal_centres=len(parent.support.far), inner_centres=len(parent.support.near))
+    if isinstance(parent, TransportTrend):
+        info.update(training_bearings=len(parent.rays), rings_km=parent.rings.tolist())
+    field = sample_field(view, data, latitude, n_angles=720 if crosswind else 240)
     direct = view.central(data.xy)
     info["station_max_error_log10_cm"] = float(np.max(np.abs(field.at_xy(*data.xy.T)-direct)))
-    if not active and info["station_max_error_log10_cm"] > .002:
+    if not crosswind and info["station_max_error_log10_cm"] > .002:
         # Check the coarse rays against the continuous predictor, never the observations.
         info["initial_station_error_log10_cm"] = info["station_max_error_log10_cm"]
         field = sample_field(view, data, latitude, n_angles=720)

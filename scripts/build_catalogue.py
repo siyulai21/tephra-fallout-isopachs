@@ -158,8 +158,10 @@ def map_features(record, meta, rows, coverage):
         raise ValueError(f"Missing geological review for {slug}")
     report = json.loads((base / "report.json").read_bytes())
     support = json.loads((base / "support.json").read_bytes())
+    gap_thinning = report["fit"]["gap_thinning"] is not None
     if (any(r["model"] != MODEL or r["input_sha256"] != meta["input_sha256"]
             for r in (report["identity"], support))
+            or coverage["gap_thinning_active"] != str(gap_thinning)
             or support["median_grid_sha256"] != deposit["median_grid_sha256"]):
         raise ValueError(f"Stale review or validation for {slug}")
     with np.load(grid, allow_pickle=False) as arrays:
@@ -200,6 +202,7 @@ def map_features(record, meta, rows, coverage):
                   provisional=coverage["source_audit_pending"] == "True",
                   median_map_km3=deposit["median_map_volume_km3"], **metrics,
                   contour_screen=coverage["contour_screen"],
+                  gap_thinning_active=gap_thinning,
                   gap_deg=round(float(coverage["gap_width_deg"]), 1),
                   gap_fraction=round(float(coverage["gap_volume_fraction"]), 4),
                   views=views, observation_bands=bands, sites=len(rows),

@@ -6,13 +6,17 @@ import json
 import numpy as np
 import pandas as pd
 
+from ..core.earth import EarthDomain
 from ..models.benchmark import DESIGNS, KINDS, METRICS, partitions, scores
+from ..models.wrapped_angular.gap_thinning import Gap
 from . import MODEL, predictor
 
 
 def folds(path, data, meta, slug, *, signed=None, method=MODEL):
     """Fit fresh folds, or verify a complete, previously benchmarked set for this edition."""
     model = predictor(method)
+    latitude = meta["vent_lonlat"][1]
+    domain = EarthDomain.wgs84(latitude) if method == MODEL else None
     groups = {}
     rows = []
     for design in DESIGNS:
@@ -27,8 +31,10 @@ def folds(path, data, meta, slug, *, signed=None, method=MODEL):
                        training=len(train.xy), withheld=len(test.xy),
                        input_sha256=meta["input_sha256"],
                        split_sha256=sha256(json.dumps(ids, sort_keys=True).encode()).hexdigest())
+            if domain is not None:
+                row["gap_thinning_active"] = Gap.from_training(train.xy, domain) is not None
             if signed is None:
-                fit = model.fit(train, meta["vent_lonlat"][1])
+                fit = model.fit(train, latitude)
                 row.update(checks=model.check(fit), **scores(fit, test))
                 del fit
             else:

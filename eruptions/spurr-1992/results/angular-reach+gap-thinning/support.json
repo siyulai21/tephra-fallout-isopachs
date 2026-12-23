@@ -1,0 +1,2453 @@
+{
+  "grid_peak": {
+    "cm": 34.776618910270265,
+    "radius_km": 0.0,
+    "bearing_deg": null,
+    "nearest_row": 2,
+    "nearest_km": 0.6628505579398882
+  },
+  "largest_gap": {
+    "start_deg": 114.19340855601935,
+    "width_deg": 235.0703218841787,
+    "gap_km3": 0.16703490100336438,
+    "remainder_km3": 0.5523611741478285,
+    "fraction": 0.23218767348467848
+  },
+  "contours": [
+    {
+      "level_cm": 1.0,
+      "views": [
+        "full",
+        "intermediate"
+      ],
+      "longest_radius_km": 38.87728713530589,
+      "bearing_deg": 342.0,
+      "measured": 0,
+      "missed_measured": 0,
+      "minima": 26,
+      "missed_minima": 4,
+      "thinner_measured_inside": 0,
+      "limit_or_range_conflicts": 0,
+      "footprint": {
+        "status": "resolved",
+        "area_km2": 1804.7998322143856,
+        "centroid_km": [
+          -0.8838050993984833,
+          9.34048528362801
+        ],
+        "minor_major_ratio": 0.6684973005111385,
+        "axis_deg": 147.2441868048284,
+        "vent_inside": true,
+        "pockets": [],
+        "detached": [],
+        "sectors": {
+          "N": {
+            "area_km2": 468.219212230926,
+            "reach_km": 38.87728713530589,
+            "hull_deficit_fraction": 1.3931179193066531e-05,
+            "sites": 10,
+            "farthest_site_km": 424.11423655645217,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 7,
+            "farthest_at_least_km": 48.3501473550685
+          },
+          "NE": {
+            "area_km2": 216.26791307784805,
+            "reach_km": 26.82628868044167,
+            "hull_deficit_fraction": 2.6313493426892244e-05,
+            "sites": 16,
+            "farthest_site_km": 262.95233122486655,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 3,
+            "farthest_at_least_km": 17.0891252532939
+          },
+          "E": {
+            "area_km2": 217.207621201438,
+            "reach_km": 24.161592390852626,
+            "hull_deficit_fraction": 1.0097705435261684e-09,
+            "sites": 34,
+            "farthest_site_km": 345.0038458616158,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 15,
+            "farthest_at_least_km": 42.5114542692643
+          },
+          "SE": {
+            "area_km2": 163.42925517977955,
+            "reach_km": 22.787587272387412,
+            "hull_deficit_fraction": 3.106162259981998e-07,
+            "sites": 1,
+            "farthest_site_km": 8.04574060914351,
+            "beyond_farthest_site_km2": 138.0095862129527,
+            "at_least_level": 1,
+            "farthest_at_least_km": 8.04574060914351
+          },
+          "S": {
+            "area_km2": 99.85585153816898,
+            "reach_km": 17.746043406759675,
+            "hull_deficit_fraction": 6.039484526374107e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "SW": {
+            "area_km2": 88.10309272304204,
+            "reach_km": 16.060258424246555,
+            "hull_deficit_fraction": 7.321786411283581e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "W": {
+            "area_km2": 148.1750006255338,
+            "reach_km": 23.990800284842376,
+            "hull_deficit_fraction": 3.3632953760952508e-06,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "NW": {
+            "area_km2": 403.54188563764836,
+            "reach_km": 38.65069279040666,
+            "hull_deficit_fraction": 6.314270624786258e-06,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          }
+        },
+        "beyond_survey_fraction": 0.07646808457623962,
+        "empty_sector_fraction": 0.40983815341829544
+      },
+      "loop_metrics": [
+        {
+          "area_km2": 1804.7998322143853,
+          "perimeter_km": 156.1900495477648,
+          "compactness": 0.9296772009051163,
+          "hull_loss": 5.036747732700686e-05,
+          "by_scale": {
+            "1pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 1.2580616826198028,
+              "arc_fraction": 0.01,
+              "arc_km": 1.5619004954776479,
+              "max_inward_deg": 0.8497165182808364,
+              "max_outward_deg": 9.789351243456279,
+              "inward_at": {
+                "east_km": 9.893318267306615,
+                "north_km": 25.29124435158936,
+                "nearest_row": 5,
+                "nearest_km": 6.978303858524391
+              },
+              "outward_at": {
+                "east_km": 24.12509108708449,
+                "north_km": 0.5422060550161896,
+                "nearest_row": 25,
+                "nearest_km": 1.4971618198245902
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "2pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.16675446423533777,
+              "arc_fraction": 0.02,
+              "arc_km": 3.1238009909552957,
+              "max_inward_deg": 0.269155862689983,
+              "max_outward_deg": 18.36034278758717,
+              "inward_at": {
+                "east_km": 19.023042686845777,
+                "north_km": 11.488456410727066,
+                "nearest_row": 61,
+                "nearest_km": 5.000431962522474
+              },
+              "outward_at": {
+                "east_km": 24.157149301124054,
+                "north_km": -0.08157143847014092,
+                "nearest_row": 25,
+                "nearest_km": 1.676670876869198
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "5pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.05,
+              "arc_km": 7.809502477388238,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 37.499489914952605,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": -12.89822529125749,
+                "north_km": 36.66478451632192,
+                "nearest_row": 7,
+                "nearest_km": 13.772757154500558
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            }
+          }
+        }
+      ],
+      "largest_loop_turns": [
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.16675446423533777,
+          "arc_fraction": 0.02,
+          "arc_km": 3.1238009909552957,
+          "max_inward_deg": 0.269155862689983,
+          "max_outward_deg": 18.36034278758717,
+          "inward_at": {
+            "east_km": 19.023042686845777,
+            "north_km": 11.488456410727066,
+            "nearest_row": 61,
+            "nearest_km": 5.000431962522474
+          },
+          "outward_at": {
+            "east_km": 24.157149301124054,
+            "north_km": -0.08157143847014092,
+            "nearest_row": 25,
+            "nearest_km": 1.676670876869198
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        },
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.0,
+          "arc_fraction": 0.05,
+          "arc_km": 7.809502477388238,
+          "max_inward_deg": 0.0,
+          "max_outward_deg": 37.499489914952605,
+          "inward_at": null,
+          "outward_at": {
+            "east_km": -12.89822529125749,
+            "north_km": 36.66478451632192,
+            "nearest_row": 7,
+            "nearest_km": 13.772757154500558
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        }
+      ]
+    },
+    {
+      "level_cm": 2.0,
+      "views": [
+        "full",
+        "proximal",
+        "intermediate"
+      ],
+      "longest_radius_km": 21.457122647153852,
+      "bearing_deg": 342.0,
+      "measured": 0,
+      "missed_measured": 0,
+      "minima": 22,
+      "missed_minima": 3,
+      "thinner_measured_inside": 0,
+      "limit_or_range_conflicts": 0,
+      "footprint": {
+        "status": "resolved",
+        "area_km2": 679.2286113399293,
+        "centroid_km": [
+          0.4851226947239665,
+          4.311496681946415
+        ],
+        "minor_major_ratio": 0.7299611816697005,
+        "axis_deg": 145.12200185513646,
+        "vent_inside": true,
+        "pockets": [],
+        "detached": [],
+        "sectors": {
+          "N": {
+            "area_km2": 154.02051368039255,
+            "reach_km": 21.457122647153852,
+            "hull_deficit_fraction": 1.4280275439874804e-05,
+            "sites": 10,
+            "farthest_site_km": 424.11423655645217,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 4,
+            "farthest_at_least_km": 26.246158605719252
+          },
+          "NE": {
+            "area_km2": 91.3853850048035,
+            "reach_km": 16.71772146853249,
+            "hull_deficit_fraction": 1.610937138936723e-06,
+            "sites": 16,
+            "farthest_site_km": 262.95233122486655,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 3,
+            "farthest_at_least_km": 17.0891252532939
+          },
+          "E": {
+            "area_km2": 93.00477120603843,
+            "reach_km": 15.736030259196609,
+            "hull_deficit_fraction": 0.0,
+            "sites": 34,
+            "farthest_site_km": 345.0038458616158,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 14,
+            "farthest_at_least_km": 22.637634995230886
+          },
+          "SE": {
+            "area_km2": 72.50565900487975,
+            "reach_km": 14.972704140853828,
+            "hull_deficit_fraction": 2.4605119152437823e-07,
+            "sites": 1,
+            "farthest_site_km": 8.04574060914351,
+            "beyond_farthest_site_km2": 47.085990038052934,
+            "at_least_level": 1,
+            "farthest_at_least_km": 8.04574060914351
+          },
+          "S": {
+            "area_km2": 45.439868802150755,
+            "reach_km": 11.963637865644962,
+            "hull_deficit_fraction": 1.4996156133996616e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "SW": {
+            "area_km2": 38.230215485976984,
+            "reach_km": 10.341013956724238,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "W": {
+            "area_km2": 56.59041657292727,
+            "reach_km": 14.26168547816334,
+            "hull_deficit_fraction": 1.33802836449233e-06,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "NW": {
+            "area_km2": 128.0517815827602,
+            "reach_km": 21.2962053674737,
+            "hull_deficit_fraction": 3.703021727450098e-06,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          }
+        },
+        "beyond_survey_fraction": 0.06932274237559775,
+        "empty_sector_fraction": 0.3950250003669746
+      },
+      "loop_metrics": [
+        {
+          "area_km2": 679.2286113399296,
+          "perimeter_km": 94.5263335147506,
+          "compactness": 0.9552569584179114,
+          "hull_loss": 2.119331001848579e-05,
+          "by_scale": {
+            "1pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.4151819251432384,
+              "arc_fraction": 0.01,
+              "arc_km": 0.9452633351475067,
+              "max_inward_deg": 0.6532944383465606,
+              "max_outward_deg": 8.999967486223989,
+              "inward_at": {
+                "east_km": -3.2675790843171786,
+                "north_km": 20.66983608957015,
+                "nearest_row": 4,
+                "nearest_km": 5.860662221498164
+              },
+              "outward_at": {
+                "east_km": -4.966092857728723,
+                "north_km": 20.7376180484761,
+                "nearest_row": 4,
+                "nearest_km": 7.376598160930908
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "2pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.02,
+              "arc_km": 1.8905266702950134,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 16.759070060577564,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": -6.0860664610079604,
+                "north_km": 20.5654033088684,
+                "nearest_row": 4,
+                "nearest_km": 8.332537846477043
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "5pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.05,
+              "arc_km": 4.726316675737534,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 35.59811994097378,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": -7.670054673974964,
+                "north_km": 19.955314584685166,
+                "nearest_row": 3,
+                "nearest_km": 9.132321860575544
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            }
+          }
+        }
+      ],
+      "largest_loop_turns": [
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.0,
+          "arc_fraction": 0.02,
+          "arc_km": 1.8905266702950134,
+          "max_inward_deg": 0.0,
+          "max_outward_deg": 16.759070060577564,
+          "inward_at": null,
+          "outward_at": {
+            "east_km": -6.0860664610079604,
+            "north_km": 20.5654033088684,
+            "nearest_row": 4,
+            "nearest_km": 8.332537846477043
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        },
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.0,
+          "arc_fraction": 0.05,
+          "arc_km": 4.726316675737534,
+          "max_inward_deg": 0.0,
+          "max_outward_deg": 35.59811994097378,
+          "inward_at": null,
+          "outward_at": {
+            "east_km": -7.670054673974964,
+            "north_km": 19.955314584685166,
+            "nearest_row": 3,
+            "nearest_km": 9.132321860575544
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        }
+      ],
+      "from_thinner": {
+        "level_cm": 1.0,
+        "change": {
+          "area_ratio": 0.37634567513592626,
+          "sector_area_change_km2": {
+            "N": -314.19869855053344,
+            "NE": -124.88252807304455,
+            "E": -124.20284999539957,
+            "SE": -90.9235961748998,
+            "S": -54.41598273601822,
+            "SW": -49.872877237065055,
+            "W": -91.58458405260654,
+            "NW": -275.49010405488815
+          },
+          "sector_redistribution": 0.06774040860950332,
+          "centroid_shift_km": 5.211975600610996,
+          "centroid_shift_radii": 0.21745169101935813,
+          "axis_turn_deg": 2.1221849496919276,
+          "recurring_deficit_fraction": 2.084421377160406e-05,
+          "recurring_deficit_by_sector": {
+            "N": 1.3931179193066531e-05,
+            "NE": 1.610937138936723e-06,
+            "E": 0.0,
+            "SE": 2.4605119152437823e-07,
+            "S": 1.4996156133996616e-08,
+            "SW": 0.0,
+            "W": 1.33802836449233e-06,
+            "NW": 3.703021727450098e-06
+          },
+          "rays": 240,
+          "spacing_km_p10_p50_p90": [
+            4.990566751158754,
+            7.692855993088601,
+            15.393217423987709
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 4.0,
+      "views": [
+        "full",
+        "proximal",
+        "intermediate"
+      ],
+      "longest_radius_km": 12.512811961586204,
+      "bearing_deg": 343.5,
+      "measured": 0,
+      "missed_measured": 0,
+      "minima": 16,
+      "missed_minima": 5,
+      "thinner_measured_inside": 0,
+      "limit_or_range_conflicts": 0,
+      "footprint": {
+        "status": "resolved",
+        "area_km2": 273.9413210649684,
+        "centroid_km": [
+          0.7750933505594482,
+          2.2684597859850277
+        ],
+        "minor_major_ratio": 0.7838735720081337,
+        "axis_deg": 142.97747586851017,
+        "vent_inside": true,
+        "pockets": [],
+        "detached": [],
+        "sectors": {
+          "N": {
+            "area_km2": 56.42457659551366,
+            "reach_km": 12.512811961586205,
+            "hull_deficit_fraction": 2.6091867099341227e-05,
+            "sites": 10,
+            "farthest_site_km": 424.11423655645217,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 2,
+            "farthest_at_least_km": 12.739086550141332
+          },
+          "NE": {
+            "area_km2": 40.69296216526969,
+            "reach_km": 10.861242824516037,
+            "hull_deficit_fraction": 9.524969213435457e-08,
+            "sites": 16,
+            "farthest_site_km": 262.95233122486655,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 3,
+            "farthest_at_least_km": 17.0891252532939
+          },
+          "E": {
+            "area_km2": 40.73771151456132,
+            "reach_km": 10.386929479764701,
+            "hull_deficit_fraction": 0.0,
+            "sites": 34,
+            "farthest_site_km": 345.0038458616158,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 11,
+            "farthest_at_least_km": 22.637634995230886
+          },
+          "SE": {
+            "area_km2": 31.669545568027523,
+            "reach_km": 9.835915383919739,
+            "hull_deficit_fraction": 0.0,
+            "sites": 1,
+            "farthest_site_km": 8.04574060914351,
+            "beyond_farthest_site_km2": 6.262578741801451,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "S": {
+            "area_km2": 19.991003314534268,
+            "reach_km": 7.956005419302532,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "SW": {
+            "area_km2": 16.182229580026,
+            "reach_km": 6.6285123665521875,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "W": {
+            "area_km2": 22.414575413547375,
+            "reach_km": 8.836159112774821,
+            "hull_deficit_fraction": 3.8983814326525455e-07,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "NW": {
+            "area_km2": 45.828716913488336,
+            "reach_km": 12.420143045895697,
+            "hull_deficit_fraction": 1.266525385820868e-06,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          }
+        },
+        "beyond_survey_fraction": 0.022861022635998044,
+        "empty_sector_fraction": 0.381163837626498
+      },
+      "loop_metrics": [
+        {
+          "area_km2": 273.9413210649682,
+          "perimeter_km": 59.45887110281035,
+          "compactness": 0.9737200015560118,
+          "hull_loss": 2.784348031981132e-05,
+          "by_scale": {
+            "1pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 1.0152595231739936,
+              "arc_fraction": 0.01,
+              "arc_km": 0.5945887110281036,
+              "max_inward_deg": 1.535468428256005,
+              "max_outward_deg": 7.806541045312265,
+              "inward_at": {
+                "east_km": -1.9036711976319292,
+                "north_km": 12.168764237521243,
+                "nearest_row": 3,
+                "nearest_km": 0.5839880783983287
+              },
+              "outward_at": {
+                "east_km": -3.5538306024852733,
+                "north_km": 11.99753104746364,
+                "nearest_row": 3,
+                "nearest_km": 1.2895417631055346
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "2pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.02,
+              "arc_km": 1.1891774220562072,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 15.094884230275444,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": -3.5538306024852733,
+                "north_km": 11.99753104746364,
+                "nearest_row": 3,
+                "nearest_km": 1.2895417631055346
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "5pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.05,
+              "arc_km": 2.9729435551405183,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 32.04208142555075,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": -4.749492991474846,
+                "north_km": 11.476687298202409,
+                "nearest_row": 3,
+                "nearest_km": 2.5937193111592873
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            }
+          }
+        }
+      ],
+      "largest_loop_turns": [
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.0,
+          "arc_fraction": 0.02,
+          "arc_km": 1.1891774220562072,
+          "max_inward_deg": 0.0,
+          "max_outward_deg": 15.094884230275444,
+          "inward_at": null,
+          "outward_at": {
+            "east_km": -3.5538306024852733,
+            "north_km": 11.99753104746364,
+            "nearest_row": 3,
+            "nearest_km": 1.2895417631055346
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        },
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.0,
+          "arc_fraction": 0.05,
+          "arc_km": 2.9729435551405183,
+          "max_inward_deg": 0.0,
+          "max_outward_deg": 32.04208142555075,
+          "inward_at": null,
+          "outward_at": {
+            "east_km": -4.749492991474846,
+            "north_km": 11.476687298202409,
+            "nearest_row": 3,
+            "nearest_km": 2.5937193111592873
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        }
+      ],
+      "from_thinner": {
+        "level_cm": 2.0,
+        "change": {
+          "area_ratio": 0.4033123995241577,
+          "sector_area_change_km2": {
+            "N": -97.5959370848789,
+            "NE": -50.692422839533805,
+            "E": -52.26705969147711,
+            "SE": -40.83611343685222,
+            "S": -25.448865487616487,
+            "SW": -22.047985905950984,
+            "W": -34.17584115937989,
+            "NW": -82.22306466927188
+          },
+          "sector_redistribution": 0.04350932517621742,
+          "centroid_shift_km": 2.063512233912171,
+          "centroid_shift_radii": 0.14033758496733253,
+          "axis_turn_deg": 2.1445259866262916,
+          "recurring_deficit_fraction": 1.6031888661095282e-05,
+          "recurring_deficit_by_sector": {
+            "N": 1.4280275439874804e-05,
+            "NE": 9.524969213435457e-08,
+            "E": 0.0,
+            "SE": 0.0,
+            "S": 0.0,
+            "SW": 0.0,
+            "W": 3.8983814326525455e-07,
+            "NW": 1.266525385820868e-06
+          },
+          "rays": 240,
+          "spacing_km_p10_p50_p90": [
+            3.4377742514132077,
+            4.895137416531051,
+            7.992824832063007
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 8.0,
+      "views": [
+        "full",
+        "proximal",
+        "intermediate"
+      ],
+      "longest_radius_km": 7.176220730190382,
+      "bearing_deg": 343.5,
+      "measured": 0,
+      "missed_measured": 0,
+      "minima": 9,
+      "missed_minima": 5,
+      "thinner_measured_inside": 0,
+      "limit_or_range_conflicts": 0,
+      "footprint": {
+        "status": "resolved",
+        "area_km2": 102.1986930058082,
+        "centroid_km": [
+          0.7208431908335737,
+          1.243690161545831
+        ],
+        "minor_major_ratio": 0.8323697070785981,
+        "axis_deg": 141.52732692236626,
+        "vent_inside": true,
+        "pockets": [],
+        "detached": [],
+        "sectors": {
+          "N": {
+            "area_km2": 19.69877146271592,
+            "reach_km": 7.176220730190383,
+            "hull_deficit_fraction": 1.987444879442883e-05,
+            "sites": 10,
+            "farthest_site_km": 424.11423655645217,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 2,
+            "farthest_at_least_km": 12.739086550141332
+          },
+          "NE": {
+            "area_km2": 16.66932757345851,
+            "reach_km": 6.823223001217634,
+            "hull_deficit_fraction": 0.0,
+            "sites": 16,
+            "farthest_site_km": 262.95233122486655,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 1,
+            "farthest_at_least_km": 3.3398432757488257
+          },
+          "E": {
+            "area_km2": 16.234114271329357,
+            "reach_km": 6.567926667122339,
+            "hull_deficit_fraction": 0.0,
+            "sites": 34,
+            "farthest_site_km": 345.0038458616158,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 6,
+            "farthest_at_least_km": 14.78739023555938
+          },
+          "SE": {
+            "area_km2": 12.301519372833946,
+            "reach_km": 6.103810792053787,
+            "hull_deficit_fraction": 0.0,
+            "sites": 1,
+            "farthest_site_km": 8.04574060914351,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "S": {
+            "area_km2": 7.714446168375458,
+            "reach_km": 4.962162025354641,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "SW": {
+            "area_km2": 6.117150666069431,
+            "reach_km": 4.035306545715467,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "W": {
+            "area_km2": 8.01914653065233,
+            "reach_km": 5.2043703531514955,
+            "hull_deficit_fraction": 1.1183421795295575e-07,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "NW": {
+            "area_km2": 15.444216960373257,
+            "reach_km": 7.128087559098715,
+            "hull_deficit_fraction": 1.4124125548833947e-07,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          }
+        },
+        "beyond_survey_fraction": 0.0,
+        "empty_sector_fraction": 0.36492600079876675
+      },
+      "loop_metrics": [
+        {
+          "area_km2": 102.19869300580821,
+          "perimeter_km": 36.119886146711934,
+          "compactness": 0.9843792723085227,
+          "hull_loss": 2.0127524267055108e-05,
+          "by_scale": {
+            "1pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.7910783772896203,
+              "arc_fraction": 0.01,
+              "arc_km": 0.36119886146711916,
+              "max_inward_deg": 1.0174329697475037,
+              "max_outward_deg": 7.383212445562772,
+              "inward_at": {
+                "east_km": -1.1114284079303203,
+                "north_km": 7.018008777981141,
+                "nearest_row": 3,
+                "nearest_km": 5.640995176227832
+              },
+              "outward_at": {
+                "east_km": 6.5589346485188305,
+                "north_km": 0.34248914349057835,
+                "nearest_row": 18,
+                "nearest_km": 0.5333885271319004
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "2pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.02,
+              "arc_km": 0.7223977229342383,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 13.497149015201039,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": 6.559986396118412,
+                "north_km": 0.1980134270846385,
+                "nearest_row": 18,
+                "nearest_km": 0.6376668551773754
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "5pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.05,
+              "arc_km": 1.805994307335596,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 30.420538086394938,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": -2.8872589200331875,
+                "north_km": 6.487289913689615,
+                "nearest_row": 3,
+                "nearest_km": 6.050680833297366
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            }
+          }
+        }
+      ],
+      "largest_loop_turns": [
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.0,
+          "arc_fraction": 0.02,
+          "arc_km": 0.7223977229342383,
+          "max_inward_deg": 0.0,
+          "max_outward_deg": 13.497149015201039,
+          "inward_at": null,
+          "outward_at": {
+            "east_km": 6.559986396118412,
+            "north_km": 0.1980134270846385,
+            "nearest_row": 18,
+            "nearest_km": 0.6376668551773754
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        },
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.0,
+          "arc_fraction": 0.05,
+          "arc_km": 1.805994307335596,
+          "max_inward_deg": 0.0,
+          "max_outward_deg": 30.420538086394938,
+          "inward_at": null,
+          "outward_at": {
+            "east_km": -2.8872589200331875,
+            "north_km": 6.487289913689615,
+            "nearest_row": 3,
+            "nearest_km": 6.050680833297366
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        }
+      ],
+      "from_thinner": {
+        "level_cm": 4.0,
+        "change": {
+          "area_ratio": 0.3730678256515036,
+          "sector_area_change_km2": {
+            "N": -36.725805132797746,
+            "NE": -24.02363459181118,
+            "E": -24.50359724323196,
+            "SE": -19.36802619519358,
+            "S": -12.27655714615881,
+            "SW": -10.065078913956569,
+            "W": -14.395428882895045,
+            "NW": -30.38449995311508
+          },
+          "sector_redistribution": 0.03275419416186123,
+          "centroid_shift_km": 1.0262045912017426,
+          "centroid_shift_radii": 0.10989555250494891,
+          "axis_turn_deg": 1.450148946143912,
+          "recurring_deficit_fraction": 2.0127524267870123e-05,
+          "recurring_deficit_by_sector": {
+            "N": 1.987444879442883e-05,
+            "NE": 0.0,
+            "E": 0.0,
+            "SE": 0.0,
+            "S": 0.0,
+            "SW": 0.0,
+            "W": 1.1183421795295575e-07,
+            "NW": 1.4124125548833947e-07
+          },
+          "rays": 240,
+          "spacing_km_p10_p50_p90": [
+            2.4954608319296177,
+            3.5539307226616508,
+            4.961205529081531
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 16.0,
+      "views": [
+        "full",
+        "proximal",
+        "intermediate"
+      ],
+      "longest_radius_km": 3.6892570440841466,
+      "bearing_deg": 14.999999999999998,
+      "measured": 0,
+      "missed_measured": 0,
+      "minima": 3,
+      "missed_minima": 2,
+      "thinner_measured_inside": 0,
+      "limit_or_range_conflicts": 0,
+      "footprint": {
+        "status": "resolved",
+        "area_km2": 28.832043767420938,
+        "centroid_km": [
+          0.452257083053911,
+          0.5464287251875775
+        ],
+        "minor_major_ratio": 0.9161496059694779,
+        "axis_deg": 141.3106096304764,
+        "vent_inside": true,
+        "pockets": [],
+        "detached": [],
+        "sectors": {
+          "N": {
+            "area_km2": 5.0584789801153835,
+            "reach_km": 3.6892570440841466,
+            "hull_deficit_fraction": 2.575981215481306e-05,
+            "sites": 10,
+            "farthest_site_km": 424.11423655645217,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 1,
+            "farthest_at_least_km": 0.6628505579398882
+          },
+          "NE": {
+            "area_km2": 5.014926407617348,
+            "reach_km": 3.6564793110967253,
+            "hull_deficit_fraction": 0.0,
+            "sites": 16,
+            "farthest_site_km": 262.95233122486655,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "E": {
+            "area_km2": 4.705127155167534,
+            "reach_km": 3.553720745156126,
+            "hull_deficit_fraction": 1.3813439797777814e-07,
+            "sites": 34,
+            "farthest_site_km": 345.0038458616158,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 2,
+            "farthest_at_least_km": 8.390500455525023
+          },
+          "SE": {
+            "area_km2": 3.518852738058998,
+            "reach_km": 3.2319593548121706,
+            "hull_deficit_fraction": 1.92764541138717e-09,
+            "sites": 1,
+            "farthest_site_km": 8.04574060914351,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "S": {
+            "area_km2": 2.3610675208736707,
+            "reach_km": 2.6852639773389213,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "SW": {
+            "area_km2": 1.984333263247368,
+            "reach_km": 2.2829324743519006,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "W": {
+            "area_km2": 2.3543679696287576,
+            "reach_km": 2.7031613188104,
+            "hull_deficit_fraction": 6.85386417861431e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "NW": {
+            "area_km2": 3.8348897327118916,
+            "reach_km": 3.4828925232013583,
+            "hull_deficit_fraction": 1.1929973541223932e-07,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          }
+        },
+        "beyond_survey_fraction": 0.0,
+        "empty_sector_fraction": 0.36538021971114765
+      },
+      "loop_metrics": [
+        {
+          "area_km2": 28.832043767420956,
+          "perimeter_km": 19.09090104944922,
+          "compactness": 0.9941054146529493,
+          "hull_loss": 2.608771257595066e-05,
+          "by_scale": {
+            "1pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.8749444328023893,
+              "arc_fraction": 0.01,
+              "arc_km": 0.19090901049449227,
+              "max_inward_deg": 0.9116867939635916,
+              "max_outward_deg": 7.566951691791418,
+              "inward_at": {
+                "east_km": -0.4818233098011534,
+                "north_km": 3.4867782686401645,
+                "nearest_row": 2,
+                "nearest_km": 2.8570720823556455
+              },
+              "outward_at": {
+                "east_km": 3.538614763572979,
+                "north_km": 0.1822716735724374,
+                "nearest_row": 12,
+                "nearest_km": 1.308614546210851
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "2pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.062467703507910734,
+              "arc_fraction": 0.02,
+              "arc_km": 0.38181802098898454,
+              "max_inward_deg": 0.2755662488119982,
+              "max_outward_deg": 13.586720000088913,
+              "inward_at": {
+                "east_km": -0.3690794498476319,
+                "north_km": 3.507010171574653,
+                "nearest_row": 2,
+                "nearest_km": 2.8638295403520098
+              },
+              "outward_at": {
+                "east_km": 0.9548499852876071,
+                "north_km": 3.563548658699745,
+                "nearest_row": 35,
+                "nearest_km": 2.3369444881662536
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "5pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.05,
+              "arc_km": 0.9545450524724612,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 27.221486179549842,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": -1.4122237062916756,
+                "north_km": 3.1684714000843606,
+                "nearest_row": 2,
+                "nearest_km": 2.8394620958441763
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            }
+          }
+        }
+      ],
+      "largest_loop_turns": [
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.062467703507910734,
+          "arc_fraction": 0.02,
+          "arc_km": 0.38181802098898454,
+          "max_inward_deg": 0.2755662488119982,
+          "max_outward_deg": 13.586720000088913,
+          "inward_at": {
+            "east_km": -0.3690794498476319,
+            "north_km": 3.507010171574653,
+            "nearest_row": 2,
+            "nearest_km": 2.8638295403520098
+          },
+          "outward_at": {
+            "east_km": 0.9548499852876071,
+            "north_km": 3.563548658699745,
+            "nearest_row": 35,
+            "nearest_km": 2.3369444881662536
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        },
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.0,
+          "arc_fraction": 0.05,
+          "arc_km": 0.9545450524724612,
+          "max_inward_deg": 0.0,
+          "max_outward_deg": 27.221486179549842,
+          "inward_at": null,
+          "outward_at": {
+            "east_km": -1.4122237062916756,
+            "north_km": 3.1684714000843606,
+            "nearest_row": 2,
+            "nearest_km": 2.8394620958441763
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        }
+      ],
+      "from_thinner": {
+        "level_cm": 8.0,
+        "change": {
+          "area_ratio": 0.2821175390744219,
+          "sector_area_change_km2": {
+            "N": -14.640292482600538,
+            "NE": -11.654401165841161,
+            "E": -11.528987116161822,
+            "SE": -8.782666634774948,
+            "S": -5.3533786475017875,
+            "SW": -4.132817402822063,
+            "W": -5.664778561023573,
+            "NW": -11.609327227661366
+          },
+          "sector_redistribution": 0.03541492601260999,
+          "centroid_shift_km": 0.7472027890235711,
+          "centroid_shift_radii": 0.13100586823935867,
+          "axis_turn_deg": 0.21671729188986433,
+          "recurring_deficit_fraction": 2.006228717162721e-05,
+          "recurring_deficit_by_sector": {
+            "N": 1.987444879442883e-05,
+            "NE": 0.0,
+            "E": 0.0,
+            "SE": 0.0,
+            "S": 0.0,
+            "SW": 0.0,
+            "W": 6.85386417861431e-08,
+            "NW": 1.1929973541223932e-07
+          },
+          "rays": 240,
+          "spacing_km_p10_p50_p90": [
+            1.723769240063508,
+            2.7726834470176764,
+            3.4969446539936597
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 32.0,
+      "views": [
+        "full",
+        "proximal",
+        "intermediate"
+      ],
+      "longest_radius_km": 0.8894187207504668,
+      "bearing_deg": 19.5,
+      "measured": 0,
+      "missed_measured": 0,
+      "minima": 1,
+      "missed_minima": 0,
+      "thinner_measured_inside": 0,
+      "limit_or_range_conflicts": 0,
+      "footprint": {
+        "status": "resolved",
+        "area_km2": 2.0105950973692157,
+        "centroid_km": [
+          0.06249558341817698,
+          0.06398620331394135
+        ],
+        "minor_major_ratio": 0.9969795327758265,
+        "axis_deg": 147.7307532356723,
+        "vent_inside": true,
+        "pockets": [],
+        "detached": [],
+        "sectors": {
+          "N": {
+            "area_km2": 0.28882566851410296,
+            "reach_km": 0.8894187207504668,
+            "hull_deficit_fraction": 4.240093546733692e-08,
+            "sites": 10,
+            "farthest_site_km": 424.11423655645217,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 1,
+            "farthest_at_least_km": 0.6628505579398882
+          },
+          "NE": {
+            "area_km2": 0.30811098857943653,
+            "reach_km": 0.889241151713681,
+            "hull_deficit_fraction": 0.0,
+            "sites": 16,
+            "farthest_site_km": 262.95233122486655,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "E": {
+            "area_km2": 0.28944548918258173,
+            "reach_km": 0.8808463044329173,
+            "hull_deficit_fraction": 0.0,
+            "sites": 34,
+            "farthest_site_km": 345.0038458616158,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "SE": {
+            "area_km2": 0.2483372659486856,
+            "reach_km": 0.8167559936707279,
+            "hull_deficit_fraction": 0.0,
+            "sites": 1,
+            "farthest_site_km": 8.04574060914351,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "S": {
+            "area_km2": 0.21373052010079677,
+            "reach_km": 0.7664176266590601,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "SW": {
+            "area_km2": 0.1975383978383674,
+            "reach_km": 0.7150663647717593,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "W": {
+            "area_km2": 0.2125436374252666,
+            "reach_km": 0.7659116055813173,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "NW": {
+            "area_km2": 0.2520631297799782,
+            "reach_km": 0.8302828695001773,
+            "hull_deficit_fraction": 0.0,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          }
+        },
+        "beyond_survey_fraction": 0.0,
+        "empty_sector_fraction": 0.4356300710622729
+      },
+      "loop_metrics": [
+        {
+          "area_km2": 2.010595097369217,
+          "perimeter_km": 5.029864215197432,
+          "compactness": 0.9986699014164644,
+          "hull_loss": 4.2400934652242483e-08,
+          "by_scale": {
+            "1pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.01,
+              "arc_km": 0.05029864215197431,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 6.6873751834744075,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": 0.24861606094775907,
+                "north_km": 0.8524004455208959,
+                "nearest_row": 2,
+                "nearest_km": 0.38856719001989926
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "2pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.02,
+              "arc_km": 0.10059728430394863,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 12.218630229985905,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": 0.22890806781105272,
+                "north_km": 0.8564450403059445,
+                "nearest_row": 2,
+                "nearest_km": 0.37380358774728745
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "5pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.0,
+              "arc_fraction": 0.05,
+              "arc_km": 0.2514932107598716,
+              "max_inward_deg": 0.0,
+              "max_outward_deg": 24.436064136620196,
+              "inward_at": null,
+              "outward_at": {
+                "east_km": 0.22890806781105272,
+                "north_km": 0.8564450403059445,
+                "nearest_row": 2,
+                "nearest_km": 0.37380358774728745
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            }
+          }
+        }
+      ],
+      "largest_loop_turns": [
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.0,
+          "arc_fraction": 0.02,
+          "arc_km": 0.10059728430394863,
+          "max_inward_deg": 0.0,
+          "max_outward_deg": 12.218630229985905,
+          "inward_at": null,
+          "outward_at": {
+            "east_km": 0.22890806781105272,
+            "north_km": 0.8564450403059445,
+            "nearest_row": 2,
+            "nearest_km": 0.37380358774728745
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        },
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.0,
+          "arc_fraction": 0.05,
+          "arc_km": 0.2514932107598716,
+          "max_inward_deg": 0.0,
+          "max_outward_deg": 24.436064136620196,
+          "inward_at": null,
+          "outward_at": {
+            "east_km": 0.22890806781105272,
+            "north_km": 0.8564450403059445,
+            "nearest_row": 2,
+            "nearest_km": 0.37380358774728745
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        }
+      ],
+      "from_thinner": {
+        "level_cm": 16.0,
+        "change": {
+          "area_ratio": 0.0697347407484553,
+          "sector_area_change_km2": {
+            "N": -4.769653311601281,
+            "NE": -4.706815419037912,
+            "E": -4.415681665984952,
+            "SE": -3.2705154721103122,
+            "S": -2.147337000772874,
+            "SW": -1.7867948654090007,
+            "W": -2.141824332203491,
+            "NW": -3.5828266029319136
+          },
+          "sector_redistribution": 0.07935804726869716,
+          "centroid_shift_km": 0.6202135225146983,
+          "centroid_shift_radii": 0.20472857001568617,
+          "axis_turn_deg": 6.4201436051959035,
+          "recurring_deficit_fraction": 4.240093546733692e-08,
+          "recurring_deficit_by_sector": {
+            "N": 4.240093546733692e-08,
+            "NE": 0.0,
+            "E": 0.0,
+            "SE": 0.0,
+            "S": 0.0,
+            "SW": 0.0,
+            "W": 0.0,
+            "NW": 0.0
+          },
+          "rays": 240,
+          "spacing_km_p10_p50_p90": [
+            1.5524600430135445,
+            2.2520327637311843,
+            2.7048551709276514
+          ]
+        }
+      }
+    }
+  ],
+  "geometry": {
+    "levels": 6,
+    "resolved_levels": 6,
+    "unresolved_levels": 0,
+    "missing_levels": 0,
+    "loops": 6,
+    "multi_loop_levels": 0,
+    "by_scale": {
+      "1pct": {
+        "inward_20": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "inward_45": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "outward_90": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        }
+      },
+      "2pct": {
+        "inward_20": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "inward_45": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "outward_90": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        }
+      },
+      "5pct": {
+        "inward_20": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "inward_45": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "outward_90": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        }
+      }
+    }
+  },
+  "geological_screen": {
+    "disposition": "inspect",
+    "review_lobes_cm": [],
+    "repeated_oscillation_cm": [],
+    "extreme_extension_cm": [],
+    "measured_reversals": []
+  },
+  "model": "angular-reach+gap-thinning",
+  "input_sha256": "ba0b4ccdb2d58413135f60af03f35694575cb160ecde80d837ec640865c5d443",
+  "median_grid_sha256": "515a3adad115173913db31dfba79070ff9d24e151ace4882e553ac90613565b1",
+  "thin_geometry": {
+    "levels": 3,
+    "resolved_levels": 3,
+    "unresolved_levels": 0,
+    "missing_levels": 0,
+    "loops": 3,
+    "multi_loop_levels": 0,
+    "by_scale": {
+      "1pct": {
+        "inward_20": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "inward_45": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "outward_90": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        }
+      },
+      "2pct": {
+        "inward_20": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "inward_45": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "outward_90": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        }
+      },
+      "5pct": {
+        "inward_20": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "inward_45": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        },
+        "outward_90": {
+          "bends": 0,
+          "levels": 0,
+          "main_levels": 0
+        }
+      }
+    }
+  },
+  "thin_contours": [
+    {
+      "level_cm": 0.1,
+      "views": [],
+      "longest_radius_km": 390.2761306904038,
+      "bearing_deg": 67.5,
+      "measured": 0,
+      "missed_measured": 0,
+      "minima": 60,
+      "missed_minima": 1,
+      "thinner_measured_inside": 0,
+      "limit_or_range_conflicts": 0,
+      "footprint": {
+        "status": "resolved",
+        "area_km2": 145602.05313967972,
+        "centroid_km": [
+          111.96918167359541,
+          127.77675149900256
+        ],
+        "minor_major_ratio": 0.755113208838776,
+        "axis_deg": 95.75088807769313,
+        "vent_inside": true,
+        "pockets": [],
+        "detached": [],
+        "sectors": {
+          "N": {
+            "area_km2": 36860.67211003249,
+            "reach_km": 344.092428662037,
+            "hull_deficit_fraction": 2.3768051626544203e-07,
+            "sites": 10,
+            "farthest_site_km": 424.11423655645217,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 10,
+            "farthest_at_least_km": 424.11423655645217
+          },
+          "NE": {
+            "area_km2": 53104.86272214865,
+            "reach_km": 390.27613069040376,
+            "hull_deficit_fraction": 0.0,
+            "sites": 16,
+            "farthest_site_km": 262.95233122486655,
+            "beyond_farthest_site_km2": 25953.484009306336,
+            "at_least_level": 15,
+            "farthest_at_least_km": 260.8940787628907
+          },
+          "E": {
+            "area_km2": 35320.232146010385,
+            "reach_km": 390.27613069040376,
+            "hull_deficit_fraction": 0.00010734131357090023,
+            "sites": 34,
+            "farthest_site_km": 345.0038458616158,
+            "beyond_farthest_site_km2": 3438.9434336937247,
+            "at_least_level": 34,
+            "farthest_at_least_km": 345.0038458616158
+          },
+          "SE": {
+            "area_km2": 2695.762823083927,
+            "reach_km": 124.44703697889933,
+            "hull_deficit_fraction": 5.620882588482084e-05,
+            "sites": 1,
+            "farthest_site_km": 8.04574060914351,
+            "beyond_farthest_site_km2": 2670.343154117102,
+            "at_least_level": 1,
+            "farthest_at_least_km": 8.04574060914351
+          },
+          "S": {
+            "area_km2": 960.03306873028,
+            "reach_km": 57.572845501919545,
+            "hull_deficit_fraction": 6.433279888562867e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "SW": {
+            "area_km2": 927.9684161268117,
+            "reach_km": 56.647453232260546,
+            "hull_deficit_fraction": 6.816069073842643e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "W": {
+            "area_km2": 2645.3006433189826,
+            "reach_km": 115.81358595344402,
+            "hull_deficit_fraction": 2.313500556014206e-07,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "NW": {
+            "area_km2": 13087.221210228148,
+            "reach_km": 249.03088999602122,
+            "hull_deficit_fraction": 1.1502419714380017e-06,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          }
+        },
+        "beyond_survey_fraction": 0.2202082313108493,
+        "empty_sector_fraction": 0.12101837136527471
+      },
+      "loop_metrics": [
+        {
+          "area_km2": 145602.05313967963,
+          "perimeter_km": 1382.797510957173,
+          "compactness": 0.9568859652104015,
+          "hull_loss": 0.0001653019054895788,
+          "by_scale": {
+            "1pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 1.5667154081094388,
+              "arc_fraction": 0.01,
+              "arc_km": 13.82797510957173,
+              "max_inward_deg": 0.9084601964811141,
+              "max_outward_deg": 8.120543238232074,
+              "inward_at": {
+                "east_km": 124.69522743668081,
+                "north_km": -46.5513984343783,
+                "nearest_row": 31,
+                "nearest_km": 19.556796111388262
+              },
+              "outward_at": {
+                "east_km": 370.15556591977906,
+                "north_km": 98.12197846914846,
+                "nearest_row": 60,
+                "nearest_km": 44.03526825699521
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "2pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 1.2570208773683096,
+              "arc_fraction": 0.02,
+              "arc_km": 27.65595021914346,
+              "max_inward_deg": 1.1638032377300103,
+              "max_outward_deg": 14.977884015912139,
+              "inward_at": {
+                "east_km": 124.69522743668081,
+                "north_km": -46.5513984343783,
+                "nearest_row": 31,
+                "nearest_km": 19.556796111388262
+              },
+              "outward_at": {
+                "east_km": 370.15556591977906,
+                "north_km": 98.12197846914846,
+                "nearest_row": 60,
+                "nearest_km": 44.03526825699521
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "5pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 0.02380690630414386,
+              "arc_fraction": 0.05,
+              "arc_km": 69.13987554785865,
+              "max_inward_deg": 0.18672508292401613,
+              "max_outward_deg": 34.817961957145606,
+              "inward_at": {
+                "east_km": 124.69522743668081,
+                "north_km": -46.5513984343783,
+                "nearest_row": 31,
+                "nearest_km": 19.556796111388262
+              },
+              "outward_at": {
+                "east_km": 369.9434452169403,
+                "north_km": 95.36470139764404,
+                "nearest_row": 60,
+                "nearest_km": 44.57769422227731
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            }
+          }
+        }
+      ],
+      "largest_loop_turns": [
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 1.2570208773683096,
+          "arc_fraction": 0.02,
+          "arc_km": 27.65595021914346,
+          "max_inward_deg": 1.1638032377300103,
+          "max_outward_deg": 14.977884015912139,
+          "inward_at": {
+            "east_km": 124.69522743668081,
+            "north_km": -46.5513984343783,
+            "nearest_row": 31,
+            "nearest_km": 19.556796111388262
+          },
+          "outward_at": {
+            "east_km": 370.15556591977906,
+            "north_km": 98.12197846914846,
+            "nearest_row": 60,
+            "nearest_km": 44.03526825699521
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        },
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 0.02380690630414386,
+          "arc_fraction": 0.05,
+          "arc_km": 69.13987554785865,
+          "max_inward_deg": 0.18672508292401613,
+          "max_outward_deg": 34.817961957145606,
+          "inward_at": {
+            "east_km": 124.69522743668081,
+            "north_km": -46.5513984343783,
+            "nearest_row": 31,
+            "nearest_km": 19.556796111388262
+          },
+          "outward_at": {
+            "east_km": 369.9434452169403,
+            "north_km": 95.36470139764404,
+            "nearest_row": 60,
+            "nearest_km": 44.57769422227731
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        }
+      ]
+    },
+    {
+      "level_cm": 0.25,
+      "views": [],
+      "longest_radius_km": 155.45255484906545,
+      "bearing_deg": 358.5,
+      "measured": 0,
+      "missed_measured": 0,
+      "minima": 38,
+      "missed_minima": 10,
+      "thinner_measured_inside": 0,
+      "limit_or_range_conflicts": 0,
+      "footprint": {
+        "status": "resolved",
+        "area_km2": 22013.009768735756,
+        "centroid_km": [
+          -0.30508257269659966,
+          60.30742703596645
+        ],
+        "minor_major_ratio": 0.724023201310006,
+        "axis_deg": 163.51463420272546,
+        "vent_inside": true,
+        "pockets": [],
+        "detached": [],
+        "sectors": {
+          "N": {
+            "area_km2": 8899.32025917114,
+            "reach_km": 155.45255484906545,
+            "hull_deficit_fraction": 0.0,
+            "sites": 10,
+            "farthest_site_km": 424.11423655645217,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 9,
+            "farthest_at_least_km": 80.43531587030746
+          },
+          "NE": {
+            "area_km2": 3669.181463163909,
+            "reach_km": 133.6098221277335,
+            "hull_deficit_fraction": 0.009357095682754167,
+            "sites": 16,
+            "farthest_site_km": 262.95233122486655,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 8,
+            "farthest_at_least_km": 181.18822859355018
+          },
+          "E": {
+            "area_km2": 2009.003446652902,
+            "reach_km": 78.90121975176044,
+            "hull_deficit_fraction": 0.000332994877290282,
+            "sites": 34,
+            "farthest_site_km": 345.0038458616158,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 20,
+            "farthest_at_least_km": 318.9059474760702
+          },
+          "SE": {
+            "area_km2": 832.9440392325503,
+            "reach_km": 56.660557519939616,
+            "hull_deficit_fraction": 1.1462369320245234e-06,
+            "sites": 1,
+            "farthest_site_km": 8.04574060914351,
+            "beyond_farthest_site_km2": 807.5243702657234,
+            "at_least_level": 1,
+            "farthest_at_least_km": 8.04574060914351
+          },
+          "S": {
+            "area_km2": 422.03793877979035,
+            "reach_km": 37.08261411791839,
+            "hull_deficit_fraction": 3.176285089388409e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "SW": {
+            "area_km2": 409.12151631756944,
+            "reach_km": 36.895699468177426,
+            "hull_deficit_fraction": 3.8328857348838346e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "W": {
+            "area_km2": 1046.046790113059,
+            "reach_km": 71.59744188756571,
+            "hull_deficit_fraction": 3.516750054696882e-07,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "NW": {
+            "area_km2": 4725.354315304843,
+            "reach_km": 144.05312124351286,
+            "hull_deficit_fraction": 1.1906134398118386e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          }
+        },
+        "beyond_survey_fraction": 0.03668396001952535,
+        "empty_sector_fraction": 0.29993901923818833
+      },
+      "loop_metrics": [
+        {
+          "area_km2": 22013.009768735752,
+          "perimeter_km": 542.9754473100162,
+          "compactness": 0.9382723252470262,
+          "hull_loss": 0.009691670469825775,
+          "by_scale": {
+            "1pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 22.86287786215478,
+              "arc_fraction": 0.01,
+              "arc_km": 5.429754473100162,
+              "max_inward_deg": 5.700868820935571,
+              "max_outward_deg": 13.847652334216354,
+              "inward_at": {
+                "east_km": 67.840779198218,
+                "north_km": 39.29521028082677,
+                "nearest_row": 43,
+                "nearest_km": 19.221163896562512
+              },
+              "outward_at": {
+                "east_km": 75.99476518783794,
+                "north_km": 5.444925246597634,
+                "nearest_row": 27,
+                "nearest_km": 10.243334588675738
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "2pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 20.683578441474715,
+              "arc_fraction": 0.02,
+              "arc_km": 10.859508946200323,
+              "max_inward_deg": 9.226797180534081,
+              "max_outward_deg": 23.767601818490427,
+              "inward_at": {
+                "east_km": 67.09103587183786,
+                "north_km": 41.333472795575645,
+                "nearest_row": 43,
+                "nearest_km": 19.367589812901098
+              },
+              "outward_at": {
+                "east_km": 76.29255581421,
+                "north_km": 6.487690514062473,
+                "nearest_row": 27,
+                "nearest_km": 11.243944646871554
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "5pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 13.830199419315369,
+              "arc_fraction": 0.05,
+              "arc_km": 27.148772365500808,
+              "max_inward_deg": 14.969150124603203,
+              "max_outward_deg": 48.06573087515157,
+              "inward_at": {
+                "east_km": 64.76208998797115,
+                "north_km": 49.69872869258824,
+                "nearest_row": 43,
+                "nearest_km": 21.55994580284529
+              },
+              "outward_at": {
+                "east_km": 76.72182789788482,
+                "north_km": 8.615125254515462,
+                "nearest_row": 28,
+                "nearest_km": 13.021447793230736
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            }
+          }
+        }
+      ],
+      "largest_loop_turns": [
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 20.683578441474715,
+          "arc_fraction": 0.02,
+          "arc_km": 10.859508946200323,
+          "max_inward_deg": 9.226797180534081,
+          "max_outward_deg": 23.767601818490427,
+          "inward_at": {
+            "east_km": 67.09103587183786,
+            "north_km": 41.333472795575645,
+            "nearest_row": 43,
+            "nearest_km": 19.367589812901098
+          },
+          "outward_at": {
+            "east_km": 76.29255581421,
+            "north_km": 6.487690514062473,
+            "nearest_row": 27,
+            "nearest_km": 11.243944646871554
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        },
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 13.830199419315369,
+          "arc_fraction": 0.05,
+          "arc_km": 27.148772365500808,
+          "max_inward_deg": 14.969150124603203,
+          "max_outward_deg": 48.06573087515157,
+          "inward_at": {
+            "east_km": 64.76208998797115,
+            "north_km": 49.69872869258824,
+            "nearest_row": 43,
+            "nearest_km": 21.55994580284529
+          },
+          "outward_at": {
+            "east_km": 76.72182789788482,
+            "north_km": 8.615125254515462,
+            "nearest_row": 28,
+            "nearest_km": 13.021447793230736
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        }
+      ],
+      "from_thinner": {
+        "level_cm": 0.1,
+        "change": {
+          "area_ratio": 0.1511861219952587,
+          "sector_area_change_km2": {
+            "N": -27961.35185086135,
+            "NE": -49435.68125898475,
+            "E": -33311.22869935748,
+            "SE": -1862.8187838513766,
+            "S": -537.9951299504896,
+            "SW": -518.8468998092422,
+            "W": -1599.2538532059236,
+            "NW": -8361.866894923305
+          },
+          "sector_redistribution": 0.3493598717829801,
+          "centroid_shift_km": 130.98709919509116,
+          "centroid_shift_radii": 0.6084427370421991,
+          "axis_turn_deg": 67.76374612503233,
+          "recurring_deficit_fraction": 0.00010880089840116703,
+          "recurring_deficit_by_sector": {
+            "N": 0.0,
+            "NE": 0.0,
+            "E": 0.00010734131357090023,
+            "SE": 1.1462369320245234e-06,
+            "S": 3.176285089388409e-08,
+            "SW": 3.8328857348838346e-08,
+            "W": 2.313500556014206e-07,
+            "NW": 1.1906134398118386e-08
+          },
+          "rays": 240,
+          "spacing_km_p10_p50_p90": [
+            15.510560770077918,
+            50.58652718926538,
+            280.3865174556727
+          ]
+        }
+      }
+    },
+    {
+      "level_cm": 0.5,
+      "views": [],
+      "longest_radius_km": 78.02684985891752,
+      "bearing_deg": 342.0,
+      "measured": 0,
+      "missed_measured": 0,
+      "minima": 28,
+      "missed_minima": 2,
+      "thinner_measured_inside": 0,
+      "limit_or_range_conflicts": 0,
+      "footprint": {
+        "status": "resolved",
+        "area_km2": 5701.777637658205,
+        "centroid_km": [
+          -4.774105708287586,
+          23.767489052623365
+        ],
+        "minor_major_ratio": 0.6217597182274058,
+        "axis_deg": 150.9548035889856,
+        "vent_inside": true,
+        "pockets": [],
+        "detached": [],
+        "sectors": {
+          "N": {
+            "area_km2": 1822.5854717625364,
+            "reach_km": 78.02684985891752,
+            "hull_deficit_fraction": 3.638146305779562e-05,
+            "sites": 10,
+            "farthest_site_km": 424.11423655645217,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 8,
+            "farthest_at_least_km": 63.73850703393974
+          },
+          "NE": {
+            "area_km2": 622.0268981521187,
+            "reach_km": 48.964359123103485,
+            "hull_deficit_fraction": 0.003860210260335783,
+            "sites": 16,
+            "farthest_site_km": 262.95233122486655,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 3,
+            "farthest_at_least_km": 17.0891252532939
+          },
+          "E": {
+            "area_km2": 563.0240595261453,
+            "reach_km": 39.214840249221076,
+            "hull_deficit_fraction": 0.00018267128207069425,
+            "sites": 34,
+            "farthest_site_km": 345.0038458616158,
+            "beyond_farthest_site_km2": 0.0,
+            "at_least_level": 16,
+            "farthest_at_least_km": 264.6260983718755
+          },
+          "SE": {
+            "area_km2": 368.942910342022,
+            "reach_km": 35.323187774241745,
+            "hull_deficit_fraction": 4.856369959310568e-07,
+            "sites": 1,
+            "farthest_site_km": 8.04574060914351,
+            "beyond_farthest_site_km2": 343.52324137519525,
+            "at_least_level": 1,
+            "farthest_at_least_km": 8.04574060914351
+          },
+          "S": {
+            "area_km2": 212.21738313648282,
+            "reach_km": 25.98720598634032,
+            "hull_deficit_fraction": 3.482217630728321e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "SW": {
+            "area_km2": 197.9909313661974,
+            "reach_km": 24.902864124646445,
+            "hull_deficit_fraction": 3.5101860892359726e-08,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "W": {
+            "area_km2": 412.9744160512109,
+            "reach_km": 42.686093488655004,
+            "hull_deficit_fraction": 2.483028267603531e-06,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          },
+          "NW": {
+            "area_km2": 1502.015567321495,
+            "reach_km": 77.34587214044011,
+            "hull_deficit_fraction": 6.853293486473527e-06,
+            "sites": 0,
+            "farthest_site_km": null,
+            "beyond_farthest_site_km2": null,
+            "at_least_level": 0,
+            "farthest_at_least_km": null
+          }
+        },
+        "beyond_survey_fraction": 0.060248445871748296,
+        "empty_sector_fraction": 0.4078023461522388
+      },
+      "loop_metrics": [
+        {
+          "area_km2": 5701.777637658206,
+          "perimeter_km": 281.35365399463166,
+          "compactness": 0.9051384641825061,
+          "hull_loss": 0.004089154888251678,
+          "by_scale": {
+            "1pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 10.724984921305388,
+              "arc_fraction": 0.01,
+              "arc_km": 2.8135365399463175,
+              "max_inward_deg": 2.614331573149199,
+              "max_outward_deg": 12.273592565156692,
+              "inward_at": {
+                "east_km": 31.10715884966832,
+                "north_km": 18.483799299078946,
+                "nearest_row": 41,
+                "nearest_km": 9.175112034284858
+              },
+              "outward_at": {
+                "east_km": 39.15411836395305,
+                "north_km": 1.9405774621220966,
+                "nearest_row": 26,
+                "nearest_km": 7.758632826913727
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "2pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 8.604213301393319,
+              "arc_fraction": 0.02,
+              "arc_km": 5.627073079892635,
+              "max_inward_deg": 4.585613916274964,
+              "max_outward_deg": 22.701990431570984,
+              "inward_at": {
+                "east_km": 30.829381836499817,
+                "north_km": 18.97315683332077,
+                "nearest_row": 41,
+                "nearest_km": 8.986710661217499
+              },
+              "outward_at": {
+                "east_km": 39.19593962149508,
+                "north_km": 0.8164560425167369,
+                "nearest_row": 26,
+                "nearest_km": 6.802277051273
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            },
+            "5pct": {
+              "closest_inward_20_fraction": null,
+              "total_inward_deg": 5.352458497532796,
+              "arc_fraction": 0.05,
+              "arc_km": 14.06768269973159,
+              "max_inward_deg": 6.462500907732675,
+              "max_outward_deg": 44.27979682387932,
+              "inward_at": {
+                "east_km": 29.26070090356387,
+                "north_km": 21.962475725975658,
+                "nearest_row": 41,
+                "nearest_km": 8.46359494464466
+              },
+              "outward_at": {
+                "east_km": 39.18131178577522,
+                "north_km": 0.25393889532325076,
+                "nearest_row": 26,
+                "nearest_km": 6.324220260277363
+              },
+              "inward_20": 0,
+              "inward_45": 0,
+              "outward_90": 0
+            }
+          }
+        }
+      ],
+      "largest_loop_turns": [
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 8.604213301393319,
+          "arc_fraction": 0.02,
+          "arc_km": 5.627073079892635,
+          "max_inward_deg": 4.585613916274964,
+          "max_outward_deg": 22.701990431570984,
+          "inward_at": {
+            "east_km": 30.829381836499817,
+            "north_km": 18.97315683332077,
+            "nearest_row": 41,
+            "nearest_km": 8.986710661217499
+          },
+          "outward_at": {
+            "east_km": 39.19593962149508,
+            "north_km": 0.8164560425167369,
+            "nearest_row": 26,
+            "nearest_km": 6.802277051273
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        },
+        {
+          "closest_inward_20_fraction": null,
+          "total_inward_deg": 5.352458497532796,
+          "arc_fraction": 0.05,
+          "arc_km": 14.06768269973159,
+          "max_inward_deg": 6.462500907732675,
+          "max_outward_deg": 44.27979682387932,
+          "inward_at": {
+            "east_km": 29.26070090356387,
+            "north_km": 21.962475725975658,
+            "nearest_row": 41,
+            "nearest_km": 8.46359494464466
+          },
+          "outward_at": {
+            "east_km": 39.18131178577522,
+            "north_km": 0.25393889532325076,
+            "nearest_row": 26,
+            "nearest_km": 6.324220260277363
+          },
+          "inward_20": 0,
+          "inward_45": 0,
+          "outward_90": 0
+        }
+      ],
+      "from_thinner": {
+        "level_cm": 0.25,
+        "change": {
+          "area_ratio": 0.25901853938011804,
+          "sector_area_change_km2": {
+            "N": -7076.734787408604,
+            "NE": -3047.1545650117905,
+            "E": -1445.9793871267568,
+            "SE": -464.00112889052826,
+            "S": -209.82055564330753,
+            "SW": -211.13058495137204,
+            "W": -633.072374061848,
+            "NW": -3223.338747983348
+          },
+          "sector_redistribution": 0.14221224325649073,
+          "centroid_shift_km": 36.81221584763686,
+          "centroid_shift_radii": 0.43977160343375643,
+          "axis_turn_deg": 12.559830613739848,
+          "recurring_deficit_fraction": 0.004043797625254063,
+          "recurring_deficit_by_sector": {
+            "N": 0.0,
+            "NE": 0.003860210260335783,
+            "E": 0.00018267128207069425,
+            "SE": 4.856369959310568e-07,
+            "S": 3.176285089388409e-08,
+            "SW": 3.5101860892359726e-08,
+            "W": 3.516750054696882e-07,
+            "NW": 1.1906134398118386e-08
+          },
+          "rays": 240,
+          "spacing_km_p10_p50_p90": [
+            9.167222985565793,
+            24.560072168703158,
+            78.02501360962358
+          ]
+        }
+      }
+    }
+  ]
+}

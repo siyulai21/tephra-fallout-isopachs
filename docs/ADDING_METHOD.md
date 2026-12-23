@@ -4,7 +4,7 @@ Document the proposed geometry or observation change, affected inputs and why th
 
 ## Visual and geological review of isopachs
 
-Give geological plausibility and quantitative prediction **equal weight** in choosing a reconstruction. Record each judgment separately. Require both to be satisfactory before recommending a replacement. The publication model is [Angular Reach + transport trend](methods/angular-reach.md#distal-transport-trend). Compare it first with [Angular Reach + smooth narrow](methods/angular-reach.md#second-choice-smooth-narrow), the designated second choice. A material failure or unresolved conflict in either assessment makes that case provisional. Publish negative comparisons with the warning beside the map and volume.
+Give geological plausibility and quantitative prediction **equal weight** in choosing a reconstruction. Record each judgment separately. Require both to be satisfactory before recommending a replacement. The publication model is [Angular Reach + gap thinning](methods/gap-thinning.md). Compare it first with [Angular Reach + smooth narrow](methods/angular-reach.md#second-choice-smooth-narrow), the designated second choice. A material failure or unresolved conflict in either assessment makes that case provisional. Publish negative comparisons with the warning beside the map and volume.
 
 Apply these checks to existing and new methods for every eruption. Judge each isopach on its own and as part of the complete set.
 
@@ -22,7 +22,7 @@ Apply these checks to existing and new methods for every eruption. Judge each is
 
 ## Quantifying contour shape
 
-Match thicknesses and grid resolution where possible. Report the radial and angular node counts for each fit. Check differences again at a common resolution when comparing a refined tip to a coarser grid. Record the union of the doubling levels from both maps, even where one model never reaches a level. Check 0.1, 0.25 and 0.5 cm separately to expose thin tails beyond the display range. Calculate on complete outlines before cropping the three map views. The [review command](../src/empirical_isopach/models/README.md#run-a-comparison) compares a candidate to the signed publication grid. For example, to compare original Angular Reach against the transport trend, run
+Match thicknesses and grid resolution where possible. Report the radial and angular node counts for each fit. Check differences again at a common resolution when comparing a refined tip to a coarser grid. Record the union of the doubling levels from both maps, even where one model never reaches a level. Check 0.1, 0.25 and 0.5 cm separately to expose thin tails beyond the display range. Calculate on complete outlines before cropping the three map views. The [review command](../src/empirical_isopach/models/README.md#run-a-comparison) compares a candidate to the signed publication grid. For example, to compare original Angular Reach against the published gap-thinning grid, run
 
 ```sh
 tephra-isopachs review mount-st-helens-1980 --model angular-reach \
@@ -57,7 +57,7 @@ The [primary maps](../eruptions/README.md) show 224 distinct eruption–level pa
 
 The [case table](../comparisons/principal-volumes.csv) gives 2% counts per eruption. Each case links all three scales in `support.json`. The short indentations at St. Helens register at 1% and 2% but vanish at 5%. The broad waist at Taupō on the 0.25 cm line first exceeds 45° at 5%. Read the scales separately. A single feature can register at several scales.
 
-**Check borderline flags.** Keep the same outlines and chord fractions. Shift the starting point by half of one sample interval, then separately repeat from the original start with 1,000 and 2,000 samples per loop. Across all 340 loops, every displayed count held at all three scales. Only the [Laacher See 0.25 cm line](../eruptions/laacher-see/results/angular-reach+transport-trend/support.json) changed classification. Its maximum inward turn at the 2% scale rose from 19.98° to 20.09° in each repeat. This adds one flag to the 18 thin inward bends ≥20° in the table. Inspect the curve and its nearby measurements before interpreting a small difference in counts.
+**Check borderline flags.** Keep the same outlines and chord fractions. Shift the starting point by half of one sample interval, then separately repeat from the original start with 1,000 and 2,000 samples per loop. Across all 340 loops, every displayed count held at all three scales. Only the [Laacher See 0.25 cm line](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/laacher-see/results/angular-reach+transport-trend/support.json) changed classification. Its maximum inward turn at the 2% scale rose from 19.98° to 20.09° in each repeat. This adds one flag to the 18 thin inward bends ≥20° in the table. Inspect the curve and its nearby measurements before interpreting a small difference in counts.
 
 ### Worked comparison across 38 surveys
 
@@ -70,7 +70,7 @@ The [development comparison](methods/angular-reach.md#geometry-and-field-support
 | Smooth narrow | 232 | 11 / 10 | 0 / 0 | 6 / 6 | 1 |
 | Angular Reach with transport trend | 232 | 11 / 10 | 0 / 0 | 6 / 6 | 1 |
 
-The transport trend still has four deep bends on three of 114 additional thin levels. Two occur on the Mount St. Helens 0.1 cm contour and one each on the Calbuco 0.1 and 0.25 cm contours. Check the mapped sites before deciding what a flag means. At St. Helens a separate 4 cm patch has field support. At [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#primary-reconstruction) the 4 and 8 cm lines show no inward turn at the 2% scale. Yet 49.6% of the modeled volume lies in a 214° sector without thickness stations. The southern extension remains questionable. Refine the radial and angular mesh around any consequential feature and repeat the measurements. These thresholds help locate problems and carry no automatic model-selection weight.
+The transport trend still has four deep bends on three of 114 additional thin levels. Two occur on the Mount St. Helens 0.1 cm contour and one each on the Calbuco 0.1 and 0.25 cm contours. Check the mapped sites before deciding what a flag means. At St. Helens a separate 4 cm patch has field support. At [Vesuvius 1631](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/vesuvius-1631/README.md#primary-reconstruction) the 4 and 8 cm lines show no inward turn at the 2% scale. Yet 49.6% of the modeled volume lies in a 214° sector without thickness stations. The southern extension remains questionable. Refine the radial and angular mesh around any consequential feature and repeat the measurements. These thresholds help locate problems and carry no automatic model-selection weight.
 
 ## When does a gap suggest upwind?
 

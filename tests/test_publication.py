@@ -13,8 +13,9 @@ from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.core.numerics import using_numerics
-from src.empirical_isopach.models import SMOOTH_NARROW
+from src.empirical_isopach.models import SMOOTH_NARROW, TRANSPORT_TREND
 from src.empirical_isopach.models.wrapped_angular import report as wrapped
+from src.empirical_isopach.models.wrapped_angular.gap_thinning import Gap
 from src.empirical_isopach.publication import MODEL, packet, predictor
 from src.empirical_isopach.publication.maps import thickness_band
 from src.empirical_isopach.publication.surface import quantile_integrals
@@ -31,11 +32,13 @@ def test_cli_primary_default_and_historical_opt_in(monkeypatch, tmp_path):
     cli.main(args)
     cli.main(args + ["--model", MODEL])
     cli.main(args + ["--model", "angular-reach", "--transport", "transport-trend"])
+    cli.main(args + ["--model", TRANSPORT_TREND])
     cli.main(args + ["--model", SMOOTH_NARROW])
     cli.main(args + ["--model", "angular-reach", "--transport", "narrow-transport"])
     cli.main(args + ["--model", "wrapped-angular-covariance"])
     cli.main(["compare", *args[1:]])
-    assert seen == [(MODEL, "accelerated")]*3 + [(SMOOTH_NARROW, "accelerated")]*2 + [("archive", "reference")]*2
+    assert seen == ([(MODEL, "accelerated")]*2 + [(TRANSPORT_TREND, "accelerated")]*2
+                    + [(SMOOTH_NARROW, "accelerated")]*2 + [("archive", "reference")]*2)
     assert predictor(SMOOTH_NARROW).fit.keywords == {"transport": "narrow-transport"}
     with pytest.raises(SystemExit):
         cli.main(args + ["--model", MODEL, "--transport", "narrow-transport"])
@@ -148,23 +151,30 @@ def test_primary_publication_matches_each_map_and_case():
         shown = {cm for v in receipt["map_views"].values() for cm in v["visible_levels_cm"]}
         assert shown == {c["level_cm"] for c in support["contours"]}
         assert {c["level_cm"] for c in support["thin_contours"]} == {.1, .25, .5}
-        data, _ = audited_data(record["path"])
+        data, meta = audited_data(record["path"])
         sites = pd.read_csv(folder / "sites.csv")
         np.testing.assert_array_equal(sites.row_id, data.row_ids)
         mapped = field.at_xy(*data.xy.T)
         np.testing.assert_allclose(mapped, np.log10(sites.interpolated_median_cm), atol=1e-9)
         report = json.loads((folder / "report.json").read_bytes())
+        gap = Gap.from_training(data.xy, EarthDomain.wgs84(meta["vent_lonlat"][1]))
+        activation = report["fit"]["gap_thinning"]
+        if gap is None:
+            assert activation is None
+        else:
+            assert activation["width_deg"] == pytest.approx(np.degrees(gap.width))
+            assert activation["centre_deg"] == pytest.approx(np.degrees(gap.centre) % 360)
         error = np.max(abs(mapped - np.log10(sites.regional_median_cm)))
         assert error == pytest.approx(report["fit"]["station_max_error_log10_cm"], abs=1e-9)
 
 
-def test_preferred_models_share_the_same_development_splits():
+def test_transport_trend_and_smooth_narrow_share_archived_development_splits():
     keys = ["eruption", "design", "fold"]
     trend = pd.read_csv("comparisons/transport-trend.csv").set_index(keys).sort_index()
     smooth = pd.read_csv("comparisons/smooth-narrow.csv").set_index(keys).sort_index()
     assert trend.index.is_unique and smooth.index.is_unique
     assert len(trend) == len(smooth) == 320
-    assert set(trend.model) == {MODEL} and set(smooth.model) == {SMOOTH_NARROW}
+    assert set(trend.model) == {TRANSPORT_TREND} and set(smooth.model) == {SMOOTH_NARROW}
     fields = ["input_sha256", "split_sha256", "training", "withheld", "measured", "minimum", "upper", "interval"]
     pd.testing.assert_frame_equal(trend[fields], smooth[fields])
     assert trend.checks.all() and smooth.checks.all()
