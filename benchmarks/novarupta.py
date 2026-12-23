@@ -17,6 +17,9 @@ AUDIT = ROOT / "data/audits" / SLUG
 SOURCE = ROOT / "data/sources" / SLUG
 REPORTED = ROOT / "data/inputs" / f"{SLUG}-airfall-reported.csv"
 FITTING = REPORTED.with_name(f"{SLUG}-airfall-fitting.csv")
+PHASES = REPORTED.with_name(f"{SLUG}-phases.csv")
+PHASE_COLUMNS = [COLUMNS[0], "SectionID", *COLUMNS[1:-1], "Phases", "SequenceScope",
+                 "PhaseAttribution", "ThicknessCompleteness", "Reference"]
 VENT = (-155.1591, 58.2654)
 GEOD = Geod(ellps="WGS84")
 UTM = Transformer.from_crs(32605, 4326, always_xy=True)
@@ -67,6 +70,13 @@ def record(key, site, xy, ref, raw, reason, *, cm="", linked="", hold="", km="")
                 adopted_cm=cm, archive=hold)
 
 
+def bed_cm(row):
+    span = float(row["base_pt"]) - float(row["top_pt"])
+    if span <= 0:
+        raise ValueError("Reversed contact")
+    return float(row["label_cm"].lstrip("~")) if row["label_cm"] else SCALE * span
+
+
 def summed_profiles():
     beds = read_csv(SOURCE / "contacts.csv")
     profiles = []
@@ -78,13 +88,10 @@ def summed_profiles():
         for i, r in enumerate(units):
             if i and r["base_pt"] != units[i - 1]["top_pt"]:
                 raise ValueError(f"Contact mismatch at section {key}")
-            span = float(r["base_pt"]) - float(r["top_pt"])
-            if span <= 0:
-                raise ValueError("Reversed contact")
+            value = bed_cm(r)
             group = int(r["phase"])
             if not group:
                 continue
-            value = float(r["label_cm"].lstrip("~")) if r["label_cm"] else SCALE * span
             cm[group] += value
             if r["bed"] == "H":
                 cap += value
@@ -238,6 +245,100 @@ def observation(record, cm):
     return obs
 
 
+def phase(row, section, units, *, scope=None):
+    if scope is None:
+        scope = "phase_subset" if "+" in units else "single_phase"
+    attribution = ("unknown" if units == "undifferentiated" else
+                   "ambiguous" if "|" in units else "certain")
+    completeness = {"measurement": "complete", "interval": "range",
+                    "lower_limit": "minimum", "upper_limit": "upper_limit"}
+    return dict(row, SectionID=section, Phases=units, SequenceScope=scope,
+                PhaseAttribution=attribution, ThicknessCompleteness=completeness[row["Kind"]])
+
+
+def plate_parts():
+    """Keep disjoint fall beds. Pool across uncertain internal contacts in Fig. 20."""
+    groups = {}
+    for bed in read_csv(SOURCE / "contacts.csv"):
+        n = int(bed["section"])
+        if not int(bed["phase"]) or n == 9:  # Prefer the explicit whole at Uganik Bay.
+            continue
+        unit = bed["bed"].split()[0].rstrip("?")
+        if n == 1 and unit in ("F1", "F2", "G"):
+            unit = "F+G"
+        if n == 3 and unit.startswith("B"):
+            unit = "B"
+        if n == 3 and unit in ("F", "G", "H"):
+            unit = "F+G+H"
+        if n in (5, 6, 7) and unit == "D":
+            unit = "D|D+E"
+        unit = {"FG": "F+G", "CD": "C+D|C+D+E", "FGH": "F+G+H"}.get(unit, unit)
+        groups.setdefault((f"S{n}", unit), []).append(bed)
+    for (key, unit), beds in groups.items():
+        cm = f"{sum(map(bed_cm, beds)):.3f}".rstrip("0").rstrip(".")
+        if (key, unit) in {("S1", "C"), ("S2", "B3"), ("S3", "A"), ("S4", "A")}:
+            cm = ">" + cm
+        labels = ", ".join(r["bed"] + (" printed " + r["label_cm"] + " cm" if r["label_cm"]
+                                      else " scaled") for r in beds)
+        yield key, unit, cm, labels
+
+
+def phase_rows(ledger):
+    sites = {r["id"]: r for r in ledger}
+    fields = {r["id"]: r for r in read_csv(SOURCE / "field.csv")}
+    parts = list(plate_parts())
+    for key, units in (("PP25", ("C+D", "E")), ("PP45", ("C+D", "E", "F+G", "H"))):
+        for unit, cm in zip(units, fields[key]["value"].split("+"), strict=True):
+            parts.append((key, unit, cm, unit + (" approximate" if unit == "F+G" else "")))
+    parts.append(("PP24", "E", "3-4", "p. 54, E within ~30 cm of II and III"))
+    for key, unit, cm, detail in parts:
+        row = observation(sites[key], cm)
+        row["EvidenceID"] = key + "-" + unit.split("|")[0].replace("+", "")
+        row["Reference"] += ", " + detail
+        yield phase(row, key, unit)
+
+    split = {key for key, *_ in parts}
+    for item in ledger:
+        key = item["id"]
+        if not item["adopted_cm"] or key in split:
+            continue
+        row = observation(item, item["adopted_cm"])
+        if key in ("S9", "PP21"):
+            yield phase(row, key, "ALL", scope="cumulative_all")
+        elif key == "S82":
+            yield phase(row, key, "F+G+H|ALL")
+        else:
+            scope = "phase_subset" if key == "K192" else "undifferentiated_distal"
+            yield phase(row, key, "undifferentiated", scope=scope)
+
+    for r in read_csv(SOURCE / "stations.csv"):
+        if r["group"] in ("E", "H"):
+            key = "S" + r["section"]
+            yield phase(observation(sites[key + r["group"]], r["cm"]), key, r["group"])
+
+    for r in read_csv(SOURCE / "partial.csv"):
+        key = r["section"]
+        xy = (float(r["longitude"]), float(r["latitude"])) if r["latitude"] else polar(r)
+        factor = {"m": 100, "cm": 1}[r["unit"]]
+        for unit, raw in zip(r["units"].split("/"), r["reported"].split("/"), strict=True):
+            cm = format((Decimal(raw.lstrip("~>")) * factor).normalize(), "f")
+            if raw.startswith(">"):
+                cm = ">" + cm
+            ref = f"PP1791 {r['source']}, {raw} {r['unit']}, {r['position']}"
+            site = record(key + "-" + unit, r["site"], xy, ref, cm, "Partial section")
+            scope = "phase_subset" if unit == "undifferentiated" else "single_phase"
+            yield phase(observation(site, cm), key, unit, scope=scope)
+
+    for r in read_csv(SOURCE / "proximal.csv"):
+        key = r["section"]
+        unit = "Fall" + r["fall"]
+        cm = format((Decimal(r["m"]) * 100).normalize(), "f")
+        ref = (f"Houghton et al. (2004) Fig. {r['panel']}, Fall {r['fall']} ({r['m']} m), "
+               f"{r['position']}, doi:10.1007/s00445-003-0297-7")
+        site = record(key + "-" + unit, "Novarupta " + key, polar(r), ref, cm, "Local fall only")
+        yield phase(observation(site, cm), key, "F" if unit == "Fall3" else unit)
+
+
 def build():
     if sha256((SOURCE / "figure-20.png").read_bytes()).hexdigest() != PLATE:
         raise ValueError("Check PP1791 source plate")
@@ -252,6 +353,13 @@ def build():
             or {r["accepted_id"] for r in ledger if r["accepted_id"]} != {o["EvidenceID"] for o in obs}):
         raise ValueError("Reconcile Novarupta locality inventory")
     reported = csv_bytes(COLUMNS, obs)
+    parts = list(phase_rows(ledger))
+    phases = csv_bytes(PHASE_COLUMNS, parts)
+    sections = {p["SectionID"] for p in parts}
+    if (len({p["EvidenceID"] for p in parts}) != len(parts)
+            or not sections.issuperset(o["EvidenceID"] for o in obs)
+            or len({(p["SectionID"], p["Lon"], p["Lat"]) for p in parts}) != len(sections)):
+        raise ValueError("Reconcile phase identities and positions")
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / REPORTED.name
         path.write_bytes(reported)
@@ -262,7 +370,11 @@ def build():
                  principal_limits=[], fitting_sha256=sha256(fitting).hexdigest(), rows_reviewed=len(ledger),
                  rows_fitted=len(obs), vent_lonlat=VENT, reported_events=Counter(o["Kind"] for o in obs),
                  sources_sha256=hashes, plate_sha256=PLATE, archive_sha256=sha256(inventory).hexdigest())
-    return {REPORTED: reported, FITTING: fitting, AUDIT / "archive-sites.json": inventory,
+    audit["phases"] = dict(sha256=sha256(phases).hexdigest(), rows=len(parts), sections=len(sections),
+                           positions=len({(p["Lon"], p["Lat"]) for p in parts}),
+                           scopes=Counter(p["SequenceScope"] for p in parts),
+                           events=Counter(p["Kind"] for p in parts))
+    return {REPORTED: reported, FITTING: fitting, PHASES: phases, AUDIT / "archive-sites.json": inventory,
             AUDIT / "localities.csv": csv_bytes(list(ledger[0]), ledger),
             AUDIT / "episodes.csv": csv_bytes(list(sums[0]), sums),
             AUDIT / "provenance.json": json_bytes(audit)}
@@ -280,7 +392,7 @@ def main():
             lines = zip(published.splitlines(keepends=True), payload.splitlines(keepends=True))
             line = next((i for i, (a, b) in enumerate(lines, 1) if a != b), "file length")
             raise ValueError(f"Check Novarupta evidence at {path}, first mismatch at {line}")
-    print("Novarupta verified, 104 ledger entries, 72 accepted sites")
+    print(f"Novarupta verified, 104 ledger entries, 72 accepted sites, {len(read_csv(PHASES))} phase rows")
 
 
 if __name__ == "__main__":

@@ -35,6 +35,62 @@ def test_ledger_and_episode_sums():
     assert [float(survey[k]["Thickness"]) for k in ("S8", "S9", "K192")] == [129, 24, 19]
 
 
+def test_phase_register_distinguishes_sections_components_and_wholes():
+    table = nova.read_csv(nova.PHASES)
+    assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
+    rows = {r["EvidenceID"]: r for r in table}
+    assert len(rows) == len(table) == 154
+    sections = {r["SectionID"] for r in table}
+    assert len(sections) == 95 and len({(r["Lon"], r["Lat"]) for r in table}) == 94
+    principal = by_id("principal")
+    assert principal.keys() <= sections
+    assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
+    assert rows["S82"]["Phases"] == "F+G+H|ALL" and rows["S82"]["PhaseAttribution"] == "ambiguous"
+    assert rows["S70H"]["SectionID"] == rows["S70E"]["SectionID"] == "S70"
+    assert rows["S76H"]["SectionID"] == "S76" and rows["S7-H"]["SectionID"] == "S7"
+    assert (rows["PP24-E"]["Lower_cm"], rows["PP24-E"]["Upper_cm"]) == ("3", "4")
+    assert [rows[k]["Thickness"] for k in ("PP15-A", "PP15-B", "PPNM-A")] == ["140", "100", "30"]
+    assert rows["PP15-C"]["Limit_cm"] == "160" and not rows["PP15-C"]["Thickness"]
+    partial = rows["PP67-undifferentiated"]
+    assert partial["Thickness"] == "50" and partial["SequenceScope"] == "phase_subset"
+    assert rows["656K2"]["Limit_cm"] == "1" and rows["S58"]["Upper_cm"] == "13.5"
+    for r in table:
+        if r["SectionID"] in principal:
+            assert all(r[k] == principal[r["SectionID"]][k] for k in ("Site", "Lon", "Lat"))
+        if r["SequenceScope"] == "undifferentiated_distal":
+            assert r["Phases"] == "undifferentiated" and r["PhaseAttribution"] == "unknown"
+        assert r["ThicknessCompleteness"] == {
+            "lower_limit": "minimum", "measurement": "complete", "interval": "range"}[r["Kind"]]
+
+
+def test_phase_contacts_close_within_each_exposure():
+    parts = nova.read_csv(nova.PHASES)
+    for totals in nova.summed_profiles()[:8]:
+        key = "S" + totals["section"]
+        group = [r for r in parts if r["SectionID"] == key]
+        assert all(r["EvidenceID"] != key for r in group)
+        for unit, column in zip(("AB", "CDE", "FGH"), ("AB_cm", "CDE_cm", "FGH_cm")):
+            cm = sum(float(r["Thickness"] or r["Limit_cm"]) for r in group if r["Phases"][0] in unit)
+            assert cm == pytest.approx(float(totals[column] or 0), abs=.003)
+    for key, total in (("PP25", 244), ("PP45", 96)):
+        assert sum(float(r["Thickness"]) for r in parts if r["SectionID"] == key) == total
+
+
+def test_houghton_photo_scales_and_station_bearings():
+    expected = {"94-Z": ("Fall1", 400, 900, 145), "97-11": ("F", 260, 1200, 178),
+                "94-F": ("Fall2", 280, 1075, 125), "97-72": ("Fall2B", 140, 1600, 260),
+                "97-6": ("Fall2", 270, 1850, 67.5), "97-7": ("Fall2", 185, 2050, 67.5)}
+    rows = [r for r in nova.read_csv(nova.PHASES) if "Houghton" in r["Reference"]]
+    assert len(rows) == len(expected) and expected.keys().isdisjoint(by_id("principal"))
+    for r in rows:
+        unit, thickness, distance, bearing = expected[r["SectionID"]]
+        az, _, metres = nova.GEOD.inv(*nova.VENT, float(r["Lon"]), float(r["Lat"]))
+        assert metres == pytest.approx(distance, abs=.01)
+        assert az % 360 == pytest.approx(bearing, abs=.001)
+        assert (r["Phases"], float(r["Thickness"])) == (unit, thickness)
+        assert ("ENE proxy" in r["Reference"]) == (bearing == 67.5)
+
+
 @pytest.mark.parametrize("offset", [-5.e-8, 5.e-8])
 def test_round_trip_noise_cannot_change_zero_residuals(monkeypatch, offset):
     # Perturb inverse distances in metres, well below the 0.1 m display precision.

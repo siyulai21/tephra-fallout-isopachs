@@ -40,3 +40,60 @@ We tested 230 and 920 cm only as alternative training floors. At ρ = 0.5 the [l
 Followed the [earlier search](README.md#search-limits-and-verification) on 19 December 2026. Searched Novarupta, Katmai, Valley of Ten Thousand Smokes, Cerberus, Juhle Fork, Windy, Mageik and Angle Creeks, layer letters, K sample numbers and both spellings of the Cerberus ID. Checked original and indexed publications, USGS, AVO and DGGS records, publication archives, the thesis leads and author and station searches. No complete measured register emerged. The full Houghton article was unavailable in this search. The published figure previews and captions, USGS pamphlet and indexed reports support the comparison. Review older stations in the source papers when new records appear. The [study plan](../../../comparisons/phase-fields/novarupta/PLAN.md) identifies the exact graphic editions. No protected pages or images are redistributed. The screening readings above do not constitute accepted digitizations.
 
 Four specialists checked the nine profiles, Table 3a identities and archives, additional sources, and the isolated USGS column. The source search knew the earlier audit. First records before comparison have SHA-256 prefixes `8952bd455ac5`, `59bdb4e69220`, `83664c15ecda` and `71ebd8ee8448` respectively. We checked the original 1992 scan, field positions, captions, graphic scales and controls. These are checks on interpretation of shared evidence. No independent validation survey was opened.
+
+## Phase register for Episodes I–III
+
+23 December 2026 UTC · [Phase CSV](../../inputs/novarupta-1912-phases.csv) · [Six new sections](../../sources/novarupta-1912/proximal.csv) · [Replay and checksums](provenance.json)
+
+The register has **154 rows, 95 sections and 94 working positions**. The 72 sections in the cumulative survey contribute 128 rows. Four E and eleven H thicknesses from Table 3a add 14 section numbers and 13 positions. Six photo captions and three further USGS sections contribute another 11 components at nine positions. West Mageik Lake gains a direct E range within the existing PP24 section. The 14 [archive candidates](archive-sites.json) still lack dependable attribution or thickness. They remain searchable separately.
+
+Use the register **instead of** the overlapping survey readings for a component analysis. Block repeated SectionIDs and the possible aliases S7/S76, S4/S37 and PP45/S84 together in prediction tests. Never join sections by a common map position, local name or thickness. Keep the two ENE sites in the same holdout. Neither the earlier [experiment](../../../comparisons/phase-fields/novarupta/README.md) nor the published 72-site fit used this register.
+
+### What each row covers
+
+* A and B belong to Episode I, C through E to II, F through H to III. B1–3 and F1–2 subdivide B and F. E and H include delayed settling. Attribution refers to the **bed**, independent of shard provenance or confidence in the 1912 correlation. A complete reading covers its stated bed or preserved package. A lower limit denotes the surviving part. Missing beds have no assigned zero.
+* [Figure 20](PLATE.md) supplies 60 components at S1–8. Within each section sum only the positive-phase contacts, using printed centimetres before scaling. The third decimal permits arithmetic checks only. The lower C at S1, irregular basal B3 at S2, A over ignimbrite at S3 and two clear A bands at S4 are minima. Preserve the tentative S1 assignments as one F+G amount across three fall beds. At S3 pool B and pool F+G+H across uncertain subdivisions. S4 excludes the clastic B1 candidate. The S5 Package 7 interruption may conceal losses. Preserve the separate 375 cm C at S6. Remove collapse mud from the S7 sum. At S5–7 the D band may include E, as may CD at S8. Join only the two compositional parts of B at S8. Keep its 9.5 cm station reading as an alternative to scaled FGH.
+* At S9 the Uganik Bay log and six colour zones K-688–693 span the succession. Use the printed 24 cm once. Keep the graphical 25.874 cm sum in [episodes.csv](episodes.csv). PP1791 Fig. 21 explicitly identifies A–H at PP21, 23 cm. These are the two verified `cumulative_all` entries. The other profiles lack equally clear coverage. S82 explicitly carries the alternative `F+G+H|ALL`. K-192 has sample cuts of 6, 6 and 7 cm with unknown phase boundaries. Keep the 19 cm package together. Undifferentiated distal observations retain reported censoring, including Seldovia and the 656K2 core base.
+* [PP1791](https://doi.org/10.3133/pp1791) Fig. 24, p. 54 gives **3–4 cm of E** within ~30 cm of II–III. Use the range here and the approximate preserved sum only in the cumulative survey. The similarly thick underlying ignimbrite contributes nothing. Fig. 25, p. 55 supplies CD 2.4 m and E 4 cm, with no depth for FG remnants. Fig. 45, p. 72 supplies CD 13, E 9, FG ~70 and H 4 cm. These reproduce the reported 244 and 96 cm minima above nonfall deposits.
+
+### Partial sections in PP1791
+
+The [additional sheet](../../sources/novarupta-1912/partial.csv) preserves three locality descriptions. The proxy positions are appropriate for regional screening. Do not use their decimal places to infer the precise outcrop.
+
+* **PP15**, Fig. 15, p. 45. A 1.4 m and B 1.0 m above till, then 1.6 m preserved C beneath an erosion surface. Convert to 140, 100 and ≥160 cm at one exposure. At least 400 cm survives. Use the stated 10 km SE at the sector centre (135°). The additional description places the cut 4 km south of the caldera rim. The 4 km wide caldera is centred ~10 km east of Novarupta (Figs. 70, 134). Both offsets are approximate. Keep this truncated C distinct from the deeper South Trident log S6 and alluvial S7.
+* **PP67**, Fig. 67, p. 100. About 0.5 m of II and III dacite fall between ignimbrite and brown mudflows. Retain 50 cm as a partial package with unresolved individual layers. Use the Knife Creek mouth (GNIS 1404848), 17.05 km from the dome. Fig. 30 and p. 59 identify Three Forks by the confluence at 17 km. The cut lies just east. Keep separate from S33 and S69, whose measurements are confined to E.
+* **PPNM**, pp. 158 and 165 and Fig. 124. The repeated description refers to one 30 cm A bed alongside the 6.5 km² Noisy Mountain slide. The section **on** the avalanche starts partway through B2. Keep A at the adjacent exposure only. Use the head of upper Katmai Canyon (GNIS 1404506 source position) as a several-kilometre proxy. The side of the slide and precise station remain unknown.
+
+### Near-vent measurements
+
+[Houghton et al. (2004)](https://doi.org/10.1007/s00445-003-0297-7) give numerical thicknesses in [Fig. 9](https://link.springer.com/article/10.1007/s00445-003-0297-7/figures/9) and [Fig. 12](https://link.springer.com/article/10.1007/s00445-003-0297-7/figures/12). Multiply source metres by 100. Check [Fig. 6](https://link.springer.com/article/10.1007/s00445-003-0297-7/figures/6) for station identity and sector. Use WGS84 from the same dome as the other logs.
+
+| Section | Caption and local fall | cm | Distance and bearing | Position check |
+|---|---|---:|---|---|
+| 94-Z | 9a, 1 | 400 | 900 m, 145° | Fig. 7 and Figs. 9a, 10a, 18b all place it southeast. Local dip changes across the crater rim. |
+| 97-11 | 9b, 3 | 260 | 1200 m, 178° | Fig. 8 and PP1791 Fig. 50, middle fork. Keep 95-4 and 95-5 separate. |
+| 94-F | 9c, 2 | 280 | 1075 m, 125° | Fig. 7 resolves the malformed “1,0705” in 9c. PP1791 Fig. 47 repeats the thickness at ~1.1 km SE. |
+| 97-72 | 9d, 2B | 140 | 1600 m, 260° | Fig. 7, west traverse. Only the B part of local Fall 2. |
+| 97-6 | 12a, 2 | 270 | 1850 m, ENE | Direction of the gulch, approximate. |
+| 97-7 | 12b, 2 | 185 | 2050 m, ENE | Left end of the exposure. The pinch-out 450 m farther east supplies no positive depth. |
+
+Use 67.5° as a sector proxy at the last two stations. No precise azimuth was recovered. MP165 citation 3626 rows 416–421 assign approximate positions from **oblique** Fig. 3. Its 94-Z and 94-F fall west of the dome, 97-72 northwest, and 97-11 coincides with 95-4. Use the authors' printed polar pairs for all four. No accepted survey coordinates change.
+
+PP1791 pp. 74–75, 79 and Houghton Figs. 7–11 associate Fall 3 with F. Local Fall 2 (including 2B) and Fall 1 occur during regional G time and thin sharply over hundreds of metres. They retain their local names. No single reading measures all of G. Exclude the intervening density currents, including PDC 4 during E time, and later blocks. No contours, point values from the unregistered Fig. 10 maps, or lengths scaled from the photographs enter the table.
+
+### Effect of treating components as whole-eruption minima
+
+**Exploratory only.** A 30 cm A bed, for example, tells us how much of A was seen. Training at 30 cm for the entire event where later units were never measured can pull the estimate down. The component register preserves the narrower observation. The earlier [withholding test](ROSTER.md) illustrates this risk with E and H.
+
+We appended one minimum per new section to the 72 [reported observations](../../inputs/novarupta-1912-airfall-reported.csv) in source-sheet order. For the three USGS sections use 400, ~50 and 30 cm. For the six Houghton sites use 400, 260, 280, 140, 270 and 185 cm. Sum only the three disjoint terms at PP15. Apply `fitting_bytes` once and refit Angular Reach + transport trend with the accelerated backend. Use [quantile_integrals](../../../src/empirical_isopach/publication/surface.py) on the WGS84 domain at 58.2654° N. Two scrambles of 4,096 points each met the 1% check. These local runs used no held-out data for selection.
+
+| Extra minima | Sites | Median map integral (km³) |
+|---|---:|---:|
+| None, published | 72 | 19.369 |
+| USGS | 75 | 18.741 |
+| Houghton | 78 | 18.214 |
+| Both | 81 | 17.769 |
+
+The combined change of −8.3% illustrates sensitivity to imposing incomplete depths as point values. It cannot establish the amount missing. Keep these sites for joint reconstruction with bed-specific targets. They add no independent whole-eruption validation. Several sites have only sector or locality proxies.
+
+The [publication rerun](../../../eruptions/novarupta-1912/results/angular-reach+transport-trend/README.md) reproduces the median grid, map, thickness–area curves, station predictions, partitions and holdout rows at `42f30287` byte for byte. The current engine adds footprint diagnostics and stores more decimal places for summary scores. The 2 cm contour contains 65 of 72 sites. The broad southeastern lobe extends between sparse marine stations and the southwest gap still contributes 1.9% of the integral. The 37 cm Kodiak Island section remains outside the 16 cm line. The observation atlas retains the same positions and limits. Three singleton plates now have singular captions.
