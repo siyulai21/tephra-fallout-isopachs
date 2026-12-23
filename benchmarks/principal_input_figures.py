@@ -47,6 +47,7 @@ elif "Hiragino Sans W3" in get_font_names():
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "santa-maria-1902": ("Santa María and the north flank", (-4., -1., 5.5, 7.8)),
     "kelud-2014": ("Kelud and the flank sections", (-11.02, -11., 9., 11.61)),
     "sii-aks-1700": ("Western pit traverses", (-1.04, -.16, -.49, .98)),
     "cerro-negro-1995": ("Cerro Negro and western flank", (-3.15, -2.15, .78, 1.46)),
@@ -87,6 +88,7 @@ NEAR_VENT = {
 # Give the nearby offshore and inland plates their own index when their numbers
 # crowd the vent on the overview.
 CONTEXT_INDEX = {
+    "santa-maria-1902": ("Quetzaltenango and the plantations", (-33., -18., 11., 35.)),
     "kelud-2014": ("Kediri to Surabaya", (-54., -25., 56., 83.)),
     "spurr-1992": ("Mount Spurr and the Alaska Range", (-14., -14., 51., 90.)),
     "oldoinyo-lengai-2007": ("Oldoinyo Lengai and the lower flanks", (-5.5, -6.4, 8.2, 3.)),
@@ -153,6 +155,22 @@ def align_detail_panels(slug, xy, panels):
                   (-3.12, -1.93, -2.65, -.97), (-2.64, -1.84, -1.82, -.30),
                   (-1.79, -1.31, -1.09, -.30), (-1.08, -.96, -.64, -.31),
                   (-1.77, -2.10, -.70, -1.32), (-.60, -1.62, .62, -.30)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
+    if slug == "santa-maria-1902":
+        # Regional observatory returns, the Xelajú caps, estates, then the inset.
+        frames = [(-1360., 158., -413., 650.), (-289., 100., -208., 191.),
+                  (-209., 200., 186., 613.), (-116., 117., -22., 198.),
+                  (-202., 48., -126., 134.), (-89., 9., -57., 48.),
+                  (-75., 67.1, -71.95, 70.75), (-71.62, 69.8, -70.05, 70.86),
+                  (12., -65., 99., 60.), (-52., -64., -19., -16.),
+                  (-32., 16., -11., 33.), (-25., -9., -10., 7.),
+                  (-10., -9., -4., 2.), (-4., -17., 2., -11.),
+                  (-4., -9., 4., -2.), (-10., 8., 8., 15.),
+                  (-2.7, 4.35, -.37, 6.6), (-.35, 4.6, 2.6, 7.4),
+                  (2.62, 2.4, 5., 5.5), (-2.15, 2.42, -0.72, 4.05),
+                  (-.7, 2.45, 1.72, 4.45), (-3.68, .95, -1.21, 2.4),
+                  (-1.17, -.58, .77, 1.85)]
         return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
                 for b in frames], []
     if slug == "kelud-2014":
@@ -718,7 +736,7 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         rights, dem = COPERNICUS_CREDIT, SOURCE
         if ATLAS_CASE.get() == "spurr-1992":
             dem = "USGS 3DEP / ETOPO / Copernicus GLO-90"
-        elif ATLAS_CASE.get() == "corbetti-wkyp":
+        elif ATLAS_CASE.get() in {"corbetti-wkyp", "santa-maria-1902"}:
             dem = "ETOPO / Copernicus GLO-30/90"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
         elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
@@ -821,7 +839,7 @@ def packet(record):
             manifest["basemap_relief"]["usgs_3dep_sha256"] = digest(
                 SURVEY_RELIEF[slug].parents[1] / "spurr-elevation.npy"
             )
-        elif slug == "corbetti-wkyp":
+        elif slug in {"corbetti-wkyp", "santa-maria-1902"}:
             manifest["basemap_relief"]["source"] = "ETOPO / Copernicus GLO-30/90"
         elif slug in {"al-madinah-1256", "cerro-negro-1995", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
             manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
@@ -917,6 +935,10 @@ def case_page(record, manifest, directory):
         shore = ("[Copernicus GLO-30](../../../data/audits/kelud-2014/terrain.json) supplies 1″ local relief "
                  "and 3″ or 15″ regional crops. Adjacent markers can be closer than the map registration "
                  "accuracy. [Survey reconciliation](../../../data/audits/kelud-2014/README.md#station-maps) · " + shore)
+    elif record["slug"] == "santa-maria-1902":
+        shore = ("[Copernicus GLO-30](../../../data/audits/santa-maria-1902/terrain.json) supplies 1″ and 3″ relief "
+                 "through 60 km. Historical town and estate symbols approximate locations. "
+                 "[Station key](../../../data/audits/santa-maria-1902/README.md#station-maps) · " + shore)
     elif record["slug"] == "corbetti-wkyp":
         shore = ("[Terrain sources and credits](../../../data/audits/corbetti-wkyp/terrain.json) · "
                  "GLO-30 covers the caldera details. Six [lake windows](../../../data/audits/corbetti-wkyp/water.json) "
