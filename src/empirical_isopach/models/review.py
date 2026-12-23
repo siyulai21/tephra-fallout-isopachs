@@ -161,6 +161,13 @@ def _polygons(generator, level):
     return sorted((Polygon(line.coords) for line in loops), key=lambda p: -p.area)
 
 
+def _nearest(distance, row_ids):
+    # A conditional missing phase may have no direct witnesses.
+    if not distance.size:
+        return dict(nearest_row=None, nearest_km=None)
+    return dict(nearest_row=int(row_ids[distance.argmin()]), nearest_km=float(distance.min()))
+
+
 def _measure_loop(poly, sites, row_ids):
     outline = poly.exterior
     xy = np.asarray(outline.coords)
@@ -179,7 +186,7 @@ def _measure_loop(poly, sites, row_ids):
         centre = np.array([p[i].real, p[i].imag])
         distance = np.linalg.norm(sites - centre, axis=1)
         return dict(east_km=float(centre[0]), north_km=float(centre[1]),
-                    nearest_row=int(row_ids[distance.argmin()]), nearest_km=float(distance.min()))
+                    **_nearest(distance, row_ids))
 
     by_scale = {}
     for label, step in _STEPS.items():
@@ -226,7 +233,7 @@ def support(field, data, views, levels):
     distance = np.linalg.norm(sites - offset, axis=1)
     peak = dict(cm=float(10.**field.log10_cm[i, j]), radius_km=float(r),
                 bearing_deg=float(np.degrees(angle)) if r else None,
-                nearest_row=int(data.row_ids[distance.argmin()]), nearest_km=float(distance.min()))
+                **_nearest(distance, data.row_ids))
     rows = contour_evidence(field, data, views, levels=levels)
     lines = contourpy.contour_generator(x=np.r_[field.angles, 2*np.pi], y=field.radii,
                                         z=np.column_stack((field.log10_cm, field.log10_cm[:, 0])))

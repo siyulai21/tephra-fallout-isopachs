@@ -209,7 +209,7 @@ def _reversals(field, data, levels):
 def screen(field, data, rows):
     """Flag severe patterns for adjudication. A clear screen cannot approve a model."""
     standard = sorted((r for r in rows if r["level_cm"] >= 1.), key=lambda r: r["level_cm"])
-    farthest = float(np.linalg.norm(data.xy * [1./field.axis, field.axis], axis=1).max())
+    farthest = float(np.linalg.norm(data.xy * [1./field.axis, field.axis], axis=1).max(initial=0.))
     indented, clustered, remote = set(), set(), set()
     for row in standard:
         f, cm = row["footprint"], row["level_cm"]
@@ -234,5 +234,5 @@ def screen(field, data, rows):
     evidence = dict(repeated_oscillation_cm=pairs(clustered), extreme_extension_cm=pairs(remote),
                     measured_reversals=_reversals(field, data, [r["level_cm"] for r in standard]))
     review_lobes = [pair for pair in pairs(indented) if pair not in evidence["repeated_oscillation_cm"]]
-    return dict(disposition="withhold" if any(evidence.values()) else "inspect",
+    return dict(disposition="withhold" if not len(data.xy) or any(evidence.values()) else "inspect",
                 review_lobes_cm=review_lobes, **evidence)

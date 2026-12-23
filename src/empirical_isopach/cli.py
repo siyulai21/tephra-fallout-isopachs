@@ -51,6 +51,11 @@ def main(argv=None):
                             "Preserve bounds. Exclude known partial beds first")
     joint.add_argument("--latent-phase", metavar="NAME",
                        help="Infer one additional fallout package through the same sum constraints")
+    joint.add_argument("--sequence-fit", type=Path, help="Verified whole-sequence fit for sparse phases")
+    joint.add_argument("--sequence-input", help="Matching whole-sequence slug or survey CSV")
+    joint.add_argument("--fixed-total", action="store_true",
+                       help="Always partition the sequence fit, even with sufficient phase data")
+    joint.add_argument("--ghost", help="Name in --phases lacking direct readings, given a 10%% prior share")
     joint.add_argument("--output", required=True, type=Path)
     active = registry()
     models = registry(*reference_models())
@@ -89,9 +94,13 @@ def main(argv=None):
                 result = run(args.source, args.phases, args.output, exclude=args.exclude,
                              minimum_sections=args.minimum_section,
                              undifferentiated_as_total=args.undifferentiated_as_total,
-                             latent_phase=args.latent_phase)
+                             latent_phase=args.latent_phase, sequence_fit=args.sequence_fit,
+                             sequence_input=args.sequence_input, fixed_total=args.fixed_total,
+                             ghost=args.ghost)
             except (ValueError, FileNotFoundError) as exc:
                 parser.error(str(exc))
+        if result.get("partition"):
+            print("Using fixed sequence fractions.", result["partition"]["reason"])
         print(f"Development sum {result['total_km3']:.5g} km³. "
               f"Assumed {len(result['assumed_totals'])} undifferentiated total(s). "
               f"Omitted {len(result['unresolved'])} unresolved record(s). Inspect every phase in {args.output}")
