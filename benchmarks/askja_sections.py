@@ -1,5 +1,6 @@
 """Locate the two independently logged D sections and keep their component accounting."""
 from hashlib import sha256
+from io import BytesIO
 from math import ceil, floor
 import json
 
@@ -11,6 +12,58 @@ from benchmarks.nz_airfall import font, png
 from benchmarks.sakurajima_satsuma import csv_bytes
 
 SRC = SOURCE / "askja-1875"
+
+# Carey et al. (2010) Fig. 2b at X1. First pick, reread, and outer pixel
+# limits. The top of C1 is irregular across the log and the IA rules touch
+# within reading uncertainty. Use the same bar envelope as for D.
+X1_CONTACTS = (
+    ("C1 top", 259, 261, 257, 272),
+    ("B top", 417.5, 417, 416, 419),
+    ("IA top", 439, 438.5, 437, 440),
+    ("IA base", 442, 442.5, 440, 444),
+)
+
+
+def opening_beds():
+    for unit, top, base in zip(("C1", "B", "IA"), X1_CONTACTS[:-1], X1_CONTACTS[1:], strict=True):
+        low = floor(100 * (base[3] - top[4]) / 67)
+        high = ceil(100 * (base[4] - top[3]) / 64)
+        yield unit, low, high
+
+
+def opening_card(plate):
+    """Keep text, lithology, marginal rules and a separate enlargement of the basal ash."""
+    card = Image.new("RGB", (1510, 775), "white")
+    draw = ImageDraw.Draw(card)
+    ink, highlight = "#15365a", "#982047"
+    draw.text((18, 10), "ASK-X1    |    Carey et al. (2010), Fig. 2b    |    Lower log at 3×", font=font(23), fill=ink)
+    crop = plate.crop((370, 238, 708, 468))
+    card.paste(crop.resize((1014, 690), Image.Resampling.NEAREST), (18, 51))
+    for _, first, *_ in X1_CONTACTS:
+        y = 51 + 3*(first-238)
+        draw.line([(24, y), (72, y)], fill=highlight, width=3)
+    draw.text((1050, 57), "Contact     First / reread    Outer y (px)", font=font(20), fill=ink)
+    for j, (label, first, repeat, low, high) in enumerate(X1_CONTACTS):
+        y = 103 + 37*j
+        for x, value in [(1050, label), (1175, f"{first:g} / {repeat:g}"), (1370, f"{low}–{high}")]:
+            draw.text((x, y), value, font=font(19), fill=highlight)
+    draw.text((1050, 280), "1 m bar spans 64–67 px", font=font(20), fill=ink)
+    for j, (unit, low, high) in enumerate(opening_beds()):
+        value = f"{low}–{high}" if low else f"≤ {high}"
+        draw.text((1050, 323+38*j), f"{unit}    {value} cm", font=font(21), fill=ink)
+    draw.text((1050, 493), "Initial ash (IA) at 10×", font=font(19), fill=ink)
+    crop = plate.crop((403, 431, 445, 448))
+    card.paste(crop.resize((420, 170), Image.Resampling.NEAREST), (1050, 542))
+    return png(card)
+
+
+def preserve_pixels(outputs):
+    """Keep a reviewed PNG when a different encoder produced exactly the same pixels."""
+    for path, content in outputs.items():
+        if path.exists():
+            with Image.open(path) as original, Image.open(BytesIO(content)) as fresh:
+                if original.mode == fresh.mode == "RGB" and np.array_equal(original, fresh):
+                    outputs[path] = path.read_bytes()
 
 
 def point(x, y):
@@ -114,7 +167,7 @@ def sections(rows, project, lonlat):
 def visual_checks(folder, project, render):
     """Preserve source fields beside the numbered map, overlays and original-pixel readings."""
     outputs = {}
-    names = ["Carey-map.png", "Meara-map.png", "Carey-log.png", "rim-readings.png"]
+    names = ["Carey-map.png", "Meara-map.png", "Carey-log.png", "rim-readings.png", "Carey-opening.png"]
     if render:
         a, b, lake, viti, (sc, oc, _), (sm, om, _), _ = register(project)
         base = Image.open(SRC / a["map"]).crop(a["panel_box"]).convert("RGB")
@@ -144,6 +197,7 @@ def visual_checks(folder, project, render):
         label(plate, *b["b_px"], 154, 612, "3   B", 14)
         outputs[folder/names[1]] = png(plate)
         plate = Image.open(SRC / a["figure"]).convert("RGB")
+        outputs[folder/names[4]] = opening_card(plate)
         card = Image.new("RGB", (1200, 544), "white")
         draw = ImageDraw.Draw(card)
         crop = plate.crop((342, 7, 556, 169)).resize((642, 486), Image.Resampling.NEAREST)
@@ -178,6 +232,7 @@ def visual_checks(folder, project, render):
                     label(crop, factor*(x-x0), factor*(y-y0), *dest, name, 18, 9)
             sheet.paste(crop, (588, top+24))
         outputs[folder/names[3]] = png(sheet)
+        preserve_pixels(outputs)
     outputs[folder/"checksums.json"] = (json.dumps({
         p.name: sha256(outputs[p] if render else p.read_bytes()).hexdigest()
         for p in (folder/name for name in names)}, indent=2)+"\n").encode()

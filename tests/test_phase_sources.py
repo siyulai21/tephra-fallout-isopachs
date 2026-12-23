@@ -240,6 +240,41 @@ def test_taupo_partial_sections_and_shared_coordinates():
     assert float(fit["MB3"]["Lat"]) > float(fit["MB2"]["Lat"])
 
 
+def test_askja_fall_packages_and_distal_pits():
+    record = inv.index(datasets(), "slug")["askja-1875"]
+    path = inv.DATA / record["phases_file"]
+    p = inv.index(inv.rows(path), "EvidenceID")
+    assert len(p) == 212 and all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
+    for original in inv.rows(inv.DATA / record["reported_file"]):
+        r = p[original["EvidenceID"]]
+        assert r["Phases"] == "D" and all(r[k] == v for k, v in original.items())
+    assert Counter(r["Phases"] for r in p.values()) == {
+        "D": 136, "C1|C1+C2ash": 66, "B": 1, "C1": 2, "IA": 1, "undifferentiated": 6}
+    assert not {"ASK-C-019", "ASK-C-051", "ASK-C-071", "ASK-D-009", "ASK-D-010"} & p.keys()
+    table = read_phases(path)
+    names = ("IA", "B", "C1", "C2ash", "D")
+    strict = design(table, names, undifferentiated_as_total=False)
+    assert len(strict.unresolved) == 6 and not strict.assumed_totals
+    assert len(design(table, names).assumed_totals) == 6
+    assert tuple(strict.direct(i).sum() for i in range(5)) == (1, 1, 2, 0, 136)
+    assert strict.operators.count(((2,), (2, 3))) == 66
+    assert p["ASK-X1-IA"]["Kind"] == "upper_limit" and p["ASK-X1-IA"]["Limit_cm"] == "11"
+    assert p["ASK-X1-B"]["Upper_cm"] == "38" and p["ASK-X1-C1"]["Upper_cm"] == "254"
+    edition = record["expanded_survey"]
+    survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
+    fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 208
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 202, "upper_limit": 5, "measurement": 1}
+    assert survey["ASK-X1"]["Limit_cm"] == "419"  # D 179 + C1 214 + B 26, no IA ceiling or C2 current
+    assert survey["ASK-0761"]["Limit_cm"] == "390"  # D 290 + C1 100
+    assert survey["ASK-SG25"]["Thickness"] == "2"
+    assert {k: r["Limit_cm"] for k, r in fit.items() if r["Kind"] == "upper_limit"} == {
+        "ASK-SG21": "77", "ASK-SG24": "68", "ASK-SG28": "20", "ASK-SG34": "24", "ASK-SG35": "19"}
+    for key, r in survey.items():
+        if r["Kind"] == "lower_limit":
+            assert fit[key]["Thickness"] == fit[key]["Reported_lower_limit_cm"] == r["Limit_cm"]
+
+
 def test_mazama_joint_pumices_and_drill_sites():
     path = inv.DATA / "inputs/mazama-phases.csv"
     table = read_phases(path)

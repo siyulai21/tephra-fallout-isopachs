@@ -6,9 +6,11 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 136 observations · **0.3656 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/askja-1875-sparks-layer-d-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-sparks-layer-d-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/askja-1875/provenance.json)
+[Reported CSV](../../data/inputs/askja-1875-sparks-layer-d-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-sparks-layer-d-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/askja-1875-phases.csv) · [Field provenance](../../data/audits/askja-1875/provenance.json)
 
-Layer D reaches 2.0–2.1 cm at stations 093 and 101 in eastern Iceland. Nearby readings of 0.5 and 0.6 cm also lie inside the 1 cm contour. The survey ends at the coast, leaving the pointed offshore tip uncertain.
+**Expanded field survey** · [Reported CSV](../../data/inputs/askja-1875-expanded-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/askja-1875/PHASES.md)
+
+Layer D reaches 2.0–2.1 cm at stations 093 and 101 in eastern Iceland. Nearby readings of 0.5 and 0.6 cm also lie inside the 1 cm contour. The survey ends at the coast, leaving the pointed offshore tip uncertain. The expanded map puts the 2 cm bed at Seyðisfjörður outside its 2 cm contour. Only that pit supplies a measured bed for validation. Half of the expanded volume lies beyond the outermost site.
 
 ![Askja eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 
