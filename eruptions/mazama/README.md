@@ -6,9 +6,11 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 304 observations · **102.4 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/mazama-young-sections-reported.csv) · [Fitting CSV](../../data/inputs/mazama-young-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/young-marker-review/provenance.json)
+[Reported CSV](../../data/inputs/mazama-young-sections-reported.csv) · [Fitting CSV](../../data/inputs/mazama-young-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/mazama-phases.csv) · [Field provenance](../../data/audits/Mazama/young-marker-review/provenance.json)
 
-The northeastern lobe gives about 1.8 cm where Cypress Hills preserves 8 and 12 cm beds. Near the vent, 106 sections from Young supply only upper pumice minima for the climactic fall. Some lower pumice may predate the climax.
+**Expanded field survey** · [Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Mazama/PHASES.md)
+
+The northeastern lobe gives about 1.8 cm where Cypress Hills preserves 8 and 12 cm beds. Near the vent, 106 sections from Young supply only upper pumice minima for the climactic fall. Some lower pumice may predate the climax. The separate phase table includes both pumices, the basal and divider ashes, the Saanich Inlet cores and the Twin Lakes trench. Its wider sequence cannot be interpreted as one climactic fall.
 
 ![Mount Mazama climactic eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 
