@@ -80,7 +80,7 @@ def test_profile_preserves_level_sets_and_anchored_preserves_peak():
     g = field()
     d = study(DATA)
     z = np.log(10.) * g.at_xy(*d.table.data.xy.T)
-    m = fractions.fit(d, z)
+    m = fractions.fit(d, z, mode="profile")
     levels = np.linspace(-12., 10., 251)
     xy = np.column_stack((10*np.sin(levels), 10*np.cos(levels)))
     a = m.phase_logs(xy, levels)
@@ -88,6 +88,9 @@ def test_profile_preserves_level_sets_and_anchored_preserves_peak():
     assert np.all(np.diff(a, axis=0) > 0)
     assert np.ptp(a[:, 0]-a[:, 1]) > .1
     anchored = fractions.fit(d, z, mode="anchored")
+    default, _ = fractions.reconstruct(d, g)
+    np.testing.assert_array_equal(default.coefficients, anchored.coefficients)
+    assert default.anchor == fractions.fit(d, z).anchor == anchored.anchor
     # Test the extreme allowed coefficients in opposing directions.
     anchored = replace(anchored, coefficients=np.outer([0., .25, .75, .75], [1., -1.]))
     assert np.all(np.diff(anchored.phase_logs(np.full_like(xy, 200.), levels), axis=0) > 0)
@@ -142,3 +145,23 @@ def test_mixture_event_gradient_with_replicates_and_bounds():
     step = 1.e-6
     expected = [(fn(p+h)[0]-fn(p-h)[0])/(2*step) for h in step*np.eye(6)]
     np.testing.assert_allclose(fn(p)[1], expected, rtol=1.e-6, atol=1.e-7)
+
+
+@pytest.mark.parametrize("high, low, outcome", [([], [8], "withhold"), ([5], [], "withhold"),
+                                                ([5], [8], "inspect")])
+def test_witnesses_for_disconnected_structure_and_bends(high, low, outcome):
+    footprint = dict(status="resolved", detached=[dict(at_least_level_rows=high)],
+                     pockets=[dict(below_level_rows=low)])
+    loop = dict(by_scale={"2pct": dict(inward_45=2)})
+    screen = dict(disposition="inspect")
+    report = dict(geological_screen=screen, contours=[
+        dict(level_cm=0.1, footprint=footprint, loop_metrics=[loop]),
+        dict(level_cm=1., footprint=dict(status="missing"), loop_metrics=None)])
+    fractions._phase_screen(report, 5)
+    assert screen["disposition"] == outcome
+    assert screen["unwitnessed_highs_cm"] == ([] if high else [0.1])
+    assert screen["unwitnessed_lows_cm"] == ([] if low else [0.1])
+    assert screen["inspect_sharp_turns_cm"] == [0.1]
+    screen.update(disposition="withhold")
+    fractions._phase_screen(report, 5)
+    assert screen["disposition"] == "withhold"

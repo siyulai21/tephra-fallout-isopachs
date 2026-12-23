@@ -148,14 +148,15 @@ def _objective(data, operators, total, features, start, scales):
     return objective, decode
 
 
-def fit(study, log_total_cm, *, mode="profile", ghost=None, prior=.1, tail_slope=None):
+def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slope=None):
     """Estimate shares conditional on the given total at the training coordinates.
 
     Supply a design whose ALL rows cover every named phase, including any
     declared missing phase. A ghost has no direct readings. Its prior is the
     reference fraction at the centre. It supplies no thickness observation.
     The profile option preserves all level sets. Directional allows a broad
-    azimuthal contrast. Anchored delays that contrast to preserve the peak.
+    azimuthal contrast. The default anchored mode delays that contrast to
+    preserve the peak.
     For a sensitivity test set tail_slope to ±0.9. Only totals thinner
     than any fraction-bearing training point get different allocations.
     """
@@ -213,7 +214,31 @@ def fit(study, log_total_cm, *, mode="profile", ghost=None, prior=.1, tail_slope
     return Fractions(study.names, earth, model.centre, model.radius, decode(result.x), anchor, tail)
 
 
-def reconstruct(study, field, *, mode="profile", ghost=None, prior=.1, tail_slope=None):
+def _phase_screen(report, n):
+    """Distinguish geometry to inspect from structure with no local witness."""
+    screen = report["geological_screen"]
+    highs, lows, sharp = [], [], []
+    for row in report["contours"]:
+        f = row["footprint"]
+        if f["status"] != "resolved":
+            continue
+        if any(not patch["at_least_level_rows"] for patch in f["detached"]):
+            highs.append(row["level_cm"])
+        if any(not pocket["below_level_rows"] for pocket in f["pockets"]):
+            lows.append(row["level_cm"])
+        if any(loop["by_scale"]["2pct"]["inward_45"] for loop in row["loop_metrics"]):
+            sharp.append(row["level_cm"])
+    # Wind changes can produce real bends. Flag their levels without deleting
+    # contours, modifying the fit, or labelling an empty survey sector upwind.
+    screen.update(unwitnessed_highs_cm=highs, unwitnessed_lows_cm=lows,
+                  inspect_sharp_turns_cm=sharp)
+    if n < 3:
+        screen.update(disposition="withhold", reason="Fewer than three direct locations")
+    elif highs or lows:
+        screen.update(disposition="withhold", reason="Unwitnessed detached high or enclosed low")
+
+
+def reconstruct(study, field, *, mode="anchored", ghost=None, prior=.1, tail_slope=None):
     """Partition a compatible whole-sequence grid and screen every phase.
 
     The caller must verify vent, coordinates, provenance and deposit scope.
@@ -238,9 +263,7 @@ def reconstruct(study, field, *, mode="profile", ghost=None, prior=.1, tail_slop
                 levels = np.r_[decade * np.array([1., 2.5, 5.]), levels]
         report = review.support(grid, direct, {}, levels)
         n = len(np.unique(direct.xy, axis=0))
-        if n < 3:
-            report["geological_screen"].update(disposition="withhold",
-                                                reason="Fewer than three direct locations")
+        _phase_screen(report, n)
         phases[name] = dict(direct_locations=n, conditional_km3=float(volume), **report)
 
     # Only disjoint beds in one audited section can form a lower-end sum.
