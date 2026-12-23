@@ -6,9 +6,9 @@
 
 **[Angular Reach + transport trend](../../docs/methods/angular-reach.md)** · 72 observations · **19.37 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/novarupta-1912-airfall-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/provenance.json)
+[Reported CSV](../../data/inputs/novarupta-1912-airfall-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [Field provenance](../../data/audits/novarupta-1912/provenance.json)
 
-The three episodes left 37 cm on Kodiak Island, outside the 16 cm contour. Soil sections and offshore cores differ in compaction. A 7 cm bed in a seafloor depression may reflect sediment focusing and remains excluded.
+The three episodes left 37 cm on Kodiak Island, outside the 16 cm contour. Soil sections and offshore cores differ in compaction. A 7 cm bed in a seafloor depression may reflect sediment focusing and remains excluded. The separate phase register adds partial sections with no verified whole-eruption depth.
 
 ![Novarupta (Katmai) at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
 

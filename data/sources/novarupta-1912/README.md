@@ -12,6 +12,21 @@ Search and reconciliation on 18 December 2026. These are reduced site facts and 
 * [Mulliken, Schaefer and Cameron 2018, MP164](https://doi.org/10.14509/29847) [distribution archive](https://dggs.alaska.gov/webpubs/data/mp164_tephra-distribution-database.zip) SHA-256 `b5bc630c19c20a4cb91add9e214f39d0f5f9384759b3976eda11f2dab4c8bca4`. Reviewed 202 Novarupta 1912 CFE sample records across 104 station IDs. Check the lithology before using dimensions. K-192A to C together cover 19 cm. [Federman station 5967931](https://avo.alaska.edu/geochem/station/5967931) supplies one 37 cm bed across splits, including [161641](https://avo.alaska.edu/geochem/sample/161641), [161671](https://avo.alaska.edu/geochem/sample/161671) and [161721](https://avo.alaska.edu/geochem/sample/161721). The [paper](https://doi.org/10.1016/0377-0273(84)90024-6) and [thesis](https://avo.alaska.edu/explore/reference/23) overlap.
 * [Cameron, Crass and AVO staff, 2022, GeoDIVA DDS20](https://doi.org/10.14509/30901). We selected fields, grouped samples, supplied alternative positions or estimated coordinates, converted units, derived layer sums and assessed association. These are our changes and interpretations. No state endorsement. See use constraints for [MP164](https://dggs.alaska.gov/metadata/MP164.faq.html), [MP165](https://dggs.alaska.gov/metadata/MP165.faq.html) and [DDS20](https://dggs.alaska.gov/webpubs/metadata/DDS20.faq.html).
 
+## Additional field checks on 23 December 2026
+
+[Houghton et al. 2004](https://doi.org/10.1007/s00445-003-0297-7), Figs. 6–12 and 18. [Proximal readings](proximal.csv) transcribe six individual thickness facts from the authors’ photo captions in metres. The `position` column identifies the polar log or the approximate sector used with the caption distance. See the [phase register notes](../../audits/novarupta-1912/LAYERS.md#near-vent-measurements) for local units and MP165 conflicts. The [phase replay](../../../benchmarks/novarupta.py) also reads the field and station sheets and Fig. 20 contacts. PP24 E comes directly from the PP1791 Fig. 24 caption. No third-party photographs, articles, or digitized map labels accompany the six facts.
+
+The [partial sections](partial.csv) follow PP1791 Figs. 15 and 67 and pp. 158 and 165. Slashes match successive layers to quantities within one section. A leading `>` codes the interpreted minimum at an eroded top and `~` preserves an approximate value. [Position checks](../../audits/novarupta-1912/LAYERS.md#partial-sections-in-pp1791) use the Alaska GNIS archive linked below, primary coordinates for Knife Creek and source coordinates for Katmai Canyon.
+
+The [follow-up](../../audits/novarupta-1912/README.md#follow-up-on-23-december-2026-utc) used the same PP1791 PDF, MP164 distribution and MP165 workbook identified above. SHA-256 for the additional records inspected locally follows.
+
+| Record | SHA-256 |
+|---|---|
+| GNIS DomesticNames_AK_Text.zip | `f955feecacd4e62edb1b86f55cf490daba3c70c4433b191e5136f567483322ff` |
+| Sharma 1986, MMS 86-0018 | `03bee4e52460949b14902b8f6efc526435e27449b4822c9393c754a17b577f35` |
+| DSDP Leg 18, Site 179 | `0cf275b4b69d1f774fb5955e103b5b1b99dc923b23f4e86524044c2949832287` |
+| Payne and Blackford, Kenai proof | `2e4be140b0552c151a7c0124d7708f4873dfced5c3d5c09528ef91e3ff1209cc` |
+
 ## Soils and early reports
 
 [Field sheet](field.csv) gives original units, terms added at a single exposure and the positioning choice. For the [soil records](soils.csv), open the USDA NRCS Official Series Description by first letter and series, for example [AFOGNAK](https://soilseries.sc.egov.usda.gov/OSD_Docs/A/AFOGNAK.html), [SHARATIN](https://soilseries.sc.egov.usda.gov/OSD_Docs/S/SHARATIN.html) and [NARROW_CAPE](https://soilseries.sc.egov.usda.gov/OSD_Docs/N/NARROW_CAPE.html). Keep underscores. Compare the HTML digest, revision, Typical Pedon, Type Location, Remarks and Additional Data. We use only horizons explicitly linked to 1912. Compare [KIZHUYAK](https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KIZHUYAK.html) with [KALSIN](https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KALSIN.html).
