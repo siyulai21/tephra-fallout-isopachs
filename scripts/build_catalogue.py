@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 MASTER = DATA / "all-observations.csv"
 SUMMARY = ROOT / "docs/catalogue.geojson"
+ISOPACHS = ROOT / "docs/isopachs.geojson"
 COLUMNS = ("eruption_slug", "site_id", "lat", "lon", "thickness_cm", "qualifier",
            "source_doi", "lower_cm", "upper_cm", "site_name", "source_row")
 KINDS = ("measurement", "lower_limit", "upper_limit", "interval")
@@ -263,15 +264,22 @@ def compile_catalogue():
     output = StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=COLUMNS, lineterminator="\n")
     writer.writeheader()
-    features = []
+    sites, lines = [], []
     for record in cases:
         data, meta = audited_data(record["path"])
         rows = observations(record, set(data.row_ids), sources)
         writer.writerows(rows)
-        features.extend(map_features(record, meta, rows, coverage[record["slug"]]))
-    geo = dict(type="FeatureCollection", columns=COLUMNS, qualifiers=KINDS, features=features)
-    return output.getvalue().encode(), json.dumps(
-        geo, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode() + b"\n"
+        vent, stations, *paths = map_features(record, meta, rows, coverage[record["slug"]])
+        sites.extend([vent, stations])
+        lines.extend(paths)
+
+    # Keep both layers valid GeoJSON and retain the full station and line precision.
+    def encode(features, **metadata):
+        collection = dict(type="FeatureCollection", **metadata, features=features)
+        return json.dumps(collection, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode() + b"\n"
+
+    grids = {v["properties"]["slug"]: v["properties"]["median_grid_sha256"] for v in sites[::2]}
+    return output.getvalue().encode(), encode(sites, columns=COLUMNS, qualifiers=KINDS), encode(lines, grids=grids)
 
 
 def same_atlas(published, rebuilt):
@@ -304,15 +312,15 @@ def same_atlas(published, rebuilt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verify", action="store_true", help="Check both tracked files without writing")
+    parser.add_argument("--verify", action="store_true", help="Check all tracked exports without writing")
     args = parser.parse_args()
-    table, geo = compile_catalogue()
-    if len(table) >= 2_000_000 or len(geo) >= 1_000_000:
-        raise ValueError(f"Catalogue exceeds size limit ({len(table)} and {len(geo)} bytes)")
-    for path, content in [(MASTER, table), (SUMMARY, geo)]:
+    table, geo, lines = compile_catalogue()
+    if len(table) >= 2_000_000 or max(len(geo), len(lines)) >= 1_000_000:
+        raise ValueError(f"Catalogue exceeds size limit ({len(table)}, {len(geo)}, {len(lines)} bytes)")
+    for path, content in [(MASTER, table), (SUMMARY, geo), (ISOPACHS, lines)]:
         if args.verify:
             saved = path.read_bytes()
-            if saved != content and (path != SUMMARY or not same_atlas(saved, content)):
+            if saved != content and (path == MASTER or not same_atlas(saved, content)):
                 raise SystemExit(f"Stale export: {path}")
         else:
             path.write_bytes(content)

@@ -2,11 +2,11 @@
 
 ## Angular Reach + gap thinning
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-sii-aks-1700/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · [Earlier transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-kelud-2014/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · [Earlier transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
 
-**45 eruptions · 5,470 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
+**46 eruptions · 5,618 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
 
-Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.360 and 1.568 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
+Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.361 and 1.571 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
 
 | Eruption and mapped fallout | Sites | Median km³ | Gap volume | Geographic coverage | Distal coverage |
 |---|---:|---:|---:|---:|---:|
@@ -26,6 +26,7 @@ Gap volume is the share between the two most widely separated adjacent station b
 | [Cerro Hudson eruption · 12–15 August 1991](hudson-1991/README.md)<br>Phase II Plinian fallout to the southeast · **check warnings** | 123 | 3.758 | 44.5% | 91.1% | 90.0% |
 | [Hunga Tonga–Hunga Haʻapai · 15 January 2022](hunga-2022/README.md)<br>Primary airfall, provisional western cap | 59 | 2.108 | 19.3% | 97.9% | 100.0% |
 | [Ilopango Tierra Blanca Joven eruption (TBJ) · 431 ± 2 CE (Smith et al.)](ilopango-tbj/README.md)<br>Total primary airfall | 168 | 40.02 | 5.1% | 93.8% | 100.0% |
+| [Kelud (Indonesia) · 13–14 February 2014](kelud-2014/README.md)<br>Main pumice, early and late ash fall · **check warnings** | 148 | 0.1964 | 0.4% | 93.9% | 84.2% |
 | [Kikai–Akahoya eruption · 7.3 ka](kikai-akahoya/README.md)<br>Plinian fallout, Unit A | 187 | 4.123 | 4.6% | 82.2% | 97.9% |
 | [Kīlauea (Hawaiʻi, USA) · 11–27 May 1924](kilauea-1924/README.md)<br>Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence | 196 | 0.01696 | 2.7% | 75.0% | 100.0% |
 | [Laacher See eruption · 13,006 ± 9 cal yr BP](laacher-see/README.md)<br>Lower, middle and upper Laacher See Tephra airfall · **check warnings** | 149 | 18.71 | 1.3% | 98.4% | 86.7% |

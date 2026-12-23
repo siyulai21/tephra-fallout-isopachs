@@ -35,6 +35,16 @@ function latLng([lon, lat], reference) {
   return [lat, lon + 360 * Math.round((reference - lon) / 360)];
 }
 
+function joinLayers(atlas, contours) {
+  // Do not overlay cached isopachs on a different grid edition.
+  const vents = atlas.features.filter(f => f.geometry.type === "Point");
+  if (vents.length !== Object.keys(contours.grids).length ||
+      vents.some(({properties: p}) => contours.grids[p.slug] !== p.median_grid_sha256)) {
+    throw new Error("Atlas layers differ. Reload the page.");
+  }
+  return {...atlas, features: atlas.features.concat(contours.features)};
+}
+
 function decode(atlas) {
   const cases = new Map();
   for (const {geometry: g, properties: p} of atlas.features) {
@@ -302,12 +312,14 @@ function start(atlas) {
   byId("status").hidden = true;
 }
 
-fetch("catalogue.geojson", {cache: "no-cache"})
-  .then(response => {
-    if (!response.ok) throw new Error("Catalogue request failed");
-    return response.json();
-  })
-  .then(start)
+async function loadLayer(path) {
+  const response = await fetch(path, {cache: "no-cache"});
+  if (!response.ok) throw new Error("Catalogue request failed for " + path);
+  return response.json();
+}
+
+Promise.all([loadLayer("catalogue.geojson"), loadLayer("isopachs.geojson")])
+  .then(([atlas, contours]) => start(joinLayers(atlas, contours)))
   .catch(error => {
     byId("status").textContent = "Could not load the atlas. Reload the page or use the catalogue and CSV links.";
     console.error(error);

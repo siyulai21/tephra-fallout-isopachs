@@ -1,6 +1,6 @@
 # Kelud, 2014
 
-**Angular Reach + transport trend** · 148 accepted observations · 13–14 February 2014 · Main pumice, early and late ash fall
+**Angular Reach + gap thinning** · 148 accepted observations · 13–14 February 2014 · Main pumice, early and late ash fall
 
 The whole-Earth median map integrates to **0.1964 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.111 and 0.3752 km³. These describe local uncertainty. The model supplies no joint volume interval.
 

@@ -100,14 +100,20 @@ def test_only_inverse_projected_positions_allow_a_rounding_unit():
 
 
 def test_downloads_and_every_published_level():
-    table, geo = export.compile_catalogue()
+    table, geo, contours = export.compile_catalogue()
     assert table == export.MASTER.read_bytes() and len(table) < 2_000_000
     summary = export.SUMMARY.read_bytes()
-    assert len(summary) < 1_000_000
-    assert export.same_atlas(summary, geo)
-    atlas = json.loads(summary)
+    paths = export.ISOPACHS.read_bytes()
+    assert max(len(summary), len(paths)) < 1_000_000
+    assert export.same_atlas(summary, geo) and export.same_atlas(paths, contours)
+    atlas, layer = json.loads(summary), json.loads(paths)
+    assert atlas["type"] == layer["type"] == "FeatureCollection"
+    assert all(f["geometry"]["type"] in ("Point", "MultiPoint") for f in atlas["features"])
+    assert all(f["geometry"]["type"] == "MultiLineString" for f in layer["features"])
+    atlas["features"].extend(layer["features"])
 
     records = {r["slug"]: r for r in datasets()}
+    assert layer["grids"].keys() == {f["properties"]["slug"] for f in atlas["features"]} == records.keys()
     rows = list(csv.DictReader(StringIO(table.decode())))
     assert set(r["eruption_slug"] for r in rows) == records.keys()
     for slug, record in records.items():
@@ -145,7 +151,7 @@ def test_downloads_and_every_published_level():
         properties = vent["properties"]
         assert properties["model"] == receipt["model"] == "angular-reach+gap-thinning"
         assert properties["input_sha256"] == receipt["input_sha256"]
-        assert properties["median_grid_sha256"] == receipt["median_grid_sha256"]
+        assert properties["median_grid_sha256"] == receipt["median_grid_sha256"] == layer["grids"][slug]
         assert properties["review"].strip()
         assert properties.get("phases_file") == record.get("phases_file")
         if all(row["qualifier"] == "lower_limit" for row in accepted):

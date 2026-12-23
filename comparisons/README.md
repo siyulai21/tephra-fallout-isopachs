@@ -2,9 +2,11 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](../docs/methods/regional-overlap.md#angular-reach-on-the-broad-process) for the effects on held-out predictions.
 
-[Angular Reach + gap thinning](../docs/methods/gap-thinning.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-sii-aks-1700/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + gap thinning](../docs/methods/gap-thinning.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-kelud-2014/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-The primary catalogue has 45 cases and 5,470 observations. [Sii Aks](../eruptions/sii-aks-1700/README.md) has 89 measured depths, 25 minima and four ranges. Omitting the two outermost northeast pits raises its [diagnostic volume](../data/audits/sii-aks-1700/README.md#sensitivity-to-the-field-evidence) more than fourfold.
+The primary catalogue has 46 cases and 5,618 observations. [Kelud](../eruptions/kelud-2014/README.md) adds 119 measurements, four minima, 11 ranges and 14 upper limits. Its [nine westernmost sites](../data/audits/kelud-2014/README.md#sensitivity-and-holdouts) strongly constrain the thin distal deposit.
+
+[Sii Aks](../eruptions/sii-aks-1700/README.md) has 89 measured depths, 25 minima and four ranges. Omitting the two outermost northeast pits raises its [diagnostic volume](../data/audits/sii-aks-1700/README.md#sensitivity-to-the-field-evidence) more than fourfold.
 
 [Cerro Negro](../eruptions/cerro-negro-1995/README.md) has only partial sections. Its withheld scores measure how well predictions meet those minima. [Sensitivity to the June observation](../data/audits/cerro-negro-1995/README.md#sensitivity-to-the-field-evidence) matters for the northern extrapolation.
 
