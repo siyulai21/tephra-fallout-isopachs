@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+from decimal import Decimal
 from hashlib import sha256
 import io
 import json
@@ -500,24 +501,224 @@ def expanded_survey(reported, phases, additions, relocations=()):
     return survey
 
 
+def locality_bed(site, vent, suffix, phases, cm, reference, **kwargs):
+    key = site["id"]
+    return phase_row(key + suffix, key, site["site"], site["longitude"], site["latitude"],
+                     vent, phases, cm, reference, **kwargs)
+
+
+def aniakchak_phases(reported):
+    """Reconcile Nicholson's layers with the mapped minima, keeping all faces distinct."""
+    from benchmarks.aniakchak_1931 import summed
+
+    folder = DATA / "audits/aniakchak-1931"
+    sites = index(rows(folder / "localities.csv"), "id")
+    vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
+    for r in reported:
+        yield reported_bed(r, vent, r["Reference"], "T1")
+
+    omit = {"15": "A", "30": "B", "31": "M"}
+    for r in rows(folder / "T2.csv"):
+        n = r["site"]
+        if n in ("22", "38"):  # pooled specimen and mixed surge/bomb section
+            continue
+        ref = f"Nicholson (2003), Appendix A pp. {r['page']}, site {n}, T2 {r['components']}"
+        if r["panel"]:
+            ref += f", Fig. {r['panel']} minimum {r['label_cm']} cm"
+        if n == "8":
+            total = Decimal(r["label_cm"])
+            ref += ", mapped unit, no independent component sum"
+        else:
+            total, high, _ = summed(r["components"])
+            if (total, high) != (Decimal(r["lower_cm"]), Decimal(r["upper_cm"])):
+                raise ValueError(f"Reconcile T2 components at {n}")
+            parts = dict(layer.split("=") for layer in r["components"].split())
+            if n in omit:
+                parts.pop(omit[n])
+                ref += f", omit {omit[n]} (disputed phase or bombs)"
+            if n == "44":
+                parts["D"] = Decimal("2.7") + Decimal("2.5")
+                ref += ", smaller D subtotal 2.7 + 2.5"
+            if n in omit or n == "44":
+                total, _, _ = summed(" ".join(f"{k}={v}" for k, v in parts.items()))
+        if n == "53":
+            ref += ", use log location, displaced map symbol near 52"
+        uncertain = r["assignment"] == "map only" or n in ("23", "24", "25", "27")
+        yield locality_bed(sites["N03-" + n], vent, "-T2", "T2", str(total), ref,
+                           kind="lower_limit", attribution="ambiguous" if uncertain else "certain")
+
+    for n, cm, note in (("35", "41", "A only, graded scoriaceous bed"),
+                        ("37", "13.5", "fine ash only, D-I 1.5 + C-I 8 + A-I 4")):
+        site = sites["N03-" + n]
+        yield locality_bed(site, vent, "-T3", "T3", cm, site["reference"] + ", " + note,
+                           kind="lower_limit")
+    site = sites["N03-NA02-10C"]
+    yield locality_bed(site, vent, "-fall", "upper-fall", "75",
+                       site["reference"] + ", isolated lapilli fall within the upper sequence",
+                       scope="phase_subset", attribution="unknown")
+    for key in ("PR126A-56", "PR126A-127"):
+        s = sites[key]
+        if key == "PR126A-56":
+            yield locality_bed(s, vent, "", "1931-fall", s["source_value_cm"],
+                               s["reference"] + ", bomb-bearing bed caps retained airborne share",
+                               scope="phase_subset", attribution="unknown", kind="upper_limit")
+        else:
+            yield locality_bed(s, vent, "", "undifferentiated", s["source_value_cm"],
+                               s["reference"] + ", gray ash, 5.5 cm is separation",
+                               scope="undifferentiated_distal", attribution="unknown")
+
+
+def aira_phases(reported):
+    """Opening pumice, co-ignimbrite ash, and unsplit distal beds. AT2 is current veneer."""
+    folder = DATA / "sources/aira-osumi"
+    sites = index(rows(DATA / "audits/aira-osumi/localities.csv"), "id")
+    vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
+    for r in reported:
+        if r["EvidenceID"] == "SG06-AOS":
+            yield reported_bed(r, vent, r["Reference"] + ", preserved package ceiling 35.1 minus 7.9")
+        else:
+            attr = "ambiguous" if r["EvidenceID"] == "SER-HOSB" else "certain"
+            yield reported_bed(r, vent, r["Reference"], "AT1", attribution=attr)
+    for row in rows(folder / "kawai-miyake-table1.csv"):
+        site = sites[f"KM99-{int(row['n']):02d}"]
+        ref = site["reference"]
+        if row["n"] == "10":
+            site = dict(site, longitude="131.503341", latitude="32.127990",
+                        site=site["site"] + " (Takanabe town proxy)")
+            ref += ", Fig. 2, offshore DMS replaced by GeoShape 45401A1968 seat"
+        for label in ("AT3", "AT4"):
+            token = row[label + "_cm"]
+            if token and token != "なし":
+                value, _, upper = token.partition("–")
+                yield locality_bed(site, vent, "-" + label, label, value, ref + ", " + label,
+                                   kind="interval" if upper else "measurement", upper=upper or None)
+    hos = sites["SER-HOSB"]
+    yield locality_bed(hos, vent, "-b", "AT3", "1", hos["reference"] + ", AT-b, pp. 81–82",
+                       kind="interval", upper="3")
+    yield locality_bed(hos, vent, "-cd", "AT4", "10", hos["reference"] + ", AT-c + d, 8 + 2, omit e")
+    for key, cm, note in (("UWA-UT", "36", "vitric 2 + graded 34, omit 177 reworked"),
+                          ("WAK-WB3", "11.5", "WB3-T2 FM47–50 above 0.5 cm clay")):
+        s = sites[key]
+        yield locality_bed(s, vent, "-later", "AT3+AT4", cm, s["reference"] + ", " + note,
+                           scope="phase_subset", attribution="ambiguous")
+
+    for key, kind, cm, note in (
+            ("BIWA-BT10", "measurement", "10", "BT10 graded units 3 + 6 + 1"),
+            ("MK33", "lower_limit", "10", "MK33 at 29.4 m, >10 cm"),
+            ("WAK-WB1", "measurement", "6", "PC04 WB1-T1 L43–44, about 6 cm graded, disturbed"),
+            ("WAK-WB4", "upper_limit", "2", "PC03 WB4-T1 L52, patch about 2 cm, conditional cap"),
+            ("WAK-WB6", "upper_limit", "3", "PC05 WB6-T4 FM41, disturbed muddy patch, conditional cap"),
+            ("WAK-WB8", "measurement", "13.5", "PC01 WB8-T4 FM14–17, graded, basal mixing")):
+        s = sites[key]
+        yield locality_bed(s, vent, "", "undifferentiated", cm, s["reference"] + ", " + note,
+                           scope="undifferentiated_distal", attribution="unknown", kind=kind)
+
+    for r in rows(folder / "exp346-at.csv"):
+        def angle(axis):
+            return f"{int(r[axis + '_deg']) + float(r[axis + '_min']) / 60:.8f}"
+        start, end = Decimal(r["top_cm"]), Decimal(r["base_cm"])
+        cm = str(end - start)
+        if r["reported_cm"] and r["reported_cm"] != cm:
+            raise ValueError(f"Check contacts at {r['hole']}")
+        identity = "Expedition 346 lithostratigraphy, AT"
+        if r["sample"]:
+            a, b = map(int, r["window_cm"].split("-"))
+            if not start <= a < b <= end:
+                raise ValueError(f"Check contacts at {r['hole']}")
+            identity = f"Sagawa et al. (2018), Tables 1, S2, {r['sample']} at {r['window_cm']} cm W"
+        key = "IODP-" + r["hole"]
+        name = f"346-{r['hole']}-{r['core']}-{r['section']}"
+        ref = (f"{identity}, Exp. 346 {r['register']}, {name}, {start}–{end} cm, "
+               f"VCD p. {r['vcd_page']}. {r['description']}")
+        yield phase_row(key, key, name, angle("lon"), angle("lat"), vent, "undifferentiated", cm,
+                        ref, scope="undifferentiated_distal", attribution="unknown")
+
+
+def section_survey(phases):
+    """Single-field sensitivity. Select the strongest retained-package constraint per log."""
+    groups = defaultdict(list)
+    for r in phases:
+        groups[r["SectionID"]].append(r)
+    fields = ("EvidenceID", "Site", "Lon", "Lat", "Thickness", "Vent Lon", "Vent Lat",
+              "Kind", "Limit_cm", "Lower_cm", "Upper_cm", "Reference")
+    for key, group in groups.items():
+        if key == "IODP-U1426D":  # retain the independently fingerprinted A hole once
+            continue
+        row = {k: group[0][k] for k in fields}
+        row["EvidenceID"] = key
+        if len(group) == 1 and (group[0]["SequenceScope"] == "undifferentiated_distal"
+                                or key == "PR126A-56"):
+            yield row
+            continue
+        members = [r["Phases"] for r in group]
+        units = [u for label in members for u in label.split("+")]
+        if len(units) != len(set(units)) or len({(r["Site"], r["Lon"], r["Lat"]) for r in group}) != 1:
+            raise ValueError(f"Repeated layer or inconsistent site at {key}")
+        # No ceiling on a single component can cap a missing sequence.
+        positive = [r for r in group if r["Kind"] != "upper_limit"]
+        if not positive:
+            continue
+        low = sum(Decimal(r["Thickness"] or r["Lower_cm"] or r["Limit_cm"]) for r in positive)
+        row.update(Thickness="", Lower_cm="", Upper_cm="", Kind="lower_limit", Limit_cm=str(low),
+                   Reference="Minimum from " + " / ".join(r["Reference"] for r in positive))
+        # The log must identify the opening and both later airborne units.
+        if set(members) in ({"AT1", "AT3", "AT4"}, {"AT1", "AT3+AT4"}):
+            high = sum(Decimal(r["Thickness"] or r["Upper_cm"] or r["Limit_cm"]) for r in group)
+            row.update(Limit_cm="", Reference="Retained package from " + " / ".join(
+                r["Reference"] for r in group))
+            if key == "SER-HOSB":
+                # Prefer the authors' direct package range over rounded component sums.
+                low, high = 12, 14
+                row["Reference"] += ", measured lower succession a–d"
+            if low == high:
+                row.update(Kind="measurement", Thickness=str(low))
+            else:
+                row.update(Kind="interval", Lower_cm=str(low), Upper_cm=str(high))
+        yield row
+
+
+def expanded_plate(slug, fit, output):
+    """Caption an expanded survey from the matching transport-trend grid."""
+    from src.empirical_isopach.core.observations import read_observations
+    from src.empirical_isopach.visualization.deposit_field import read_grid
+    from src.empirical_isopach.visualization.deposit_maps import plate
+
+    record = index(json.loads((DATA / "datasets.json").read_text())["datasets"], "slug")[slug]
+    edition = record["expanded_survey"]
+    data, meta = read_observations(DATA / edition["file"])
+    receipt = json.loads((Path(fit) / "deposit.json").read_text())
+    grid = Path(fit) / "median-grid.npz"
+    if (receipt["model"] != "angular-reach+transport-trend" or not receipt["integration_passed"]
+            or meta["input_sha256"] != receipt["input_sha256"]
+            or receipt["input_sha256"] != edition["input_sha256"]
+            or sha256(grid.read_bytes()).hexdigest() != receipt["median_grid_sha256"]):
+        raise ValueError(f"Check the signed grid for {slug}")
+    if "presentation" in edition:
+        receipt["presentation"] = dict(record["presentation"], **edition["presentation"])
+    plate(output, read_grid(grid), data, meta, receipt["eruption"], receipt)
+
+
 def verify_companions():
     """Check component registers, matching single-field surveys and rendered maps together."""
     from src.empirical_isopach.core.fitting import fitting_bytes
 
     records = index(json.loads((DATA / "datasets.json").read_text())["datasets"], "slug")
-    for slug, additions, moves in (
-            ("b-tm", ("MORI-3", "MORI-4"), ("miy-V",)),
-            ("mazama", ("169S-1033B", "169S-1034B", "V2023-T1"), ())):
+    for slug, build_phases in (("b-tm", lambda r: btm_phases(r, index(rows(BTM / "sites.csv"), "id"))),
+                               ("mazama", mazama_phases),
+                               ("aniakchak-1931-t1", aniakchak_phases),
+                               ("aira-osumi", aira_phases)):
         record = records[slug]
         reported = rows(DATA / record["reported_file"])
-        if slug == "b-tm":
-            phases = list(btm_phases(reported, index(rows(BTM / "sites.csv"), "id")))
-        else:
-            phases = list(mazama_phases(reported))
+        phases = list(build_phases(reported))
         if phase_bytes(phases) != (DATA / record["phases_file"]).read_bytes():
             raise ValueError(f"Reconcile the {slug} field register")
         edition = record["expanded_survey"]
-        survey = expanded_survey(reported, phases, additions, moves)
+        if slug == "b-tm":
+            survey = expanded_survey(reported, phases, ("MORI-3", "MORI-4"), ("miy-V",))
+        elif slug == "mazama":
+            survey = expanded_survey(reported, phases, ("169S-1033B", "169S-1034B", "V2023-T1"))
+        else:
+            survey = list(section_survey(phases))
         source = DATA / edition["reported_file"]
         if encode(survey) != source.read_bytes():
             raise ValueError(f"Check the {slug} transfers")
@@ -550,10 +751,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--output", type=Path, help="Rebuild into a new directory")
-    mode.add_argument("--verify-companions", action="store_true", help="Replay B-Tm and Mazama survey editions")
+    mode.add_argument("--verify-companions", action="store_true", help="Replay expanded survey editions")
+    mode.add_argument("--expanded-plate", nargs=3, metavar=("SLUG", "FIT", "PNG"),
+                      help="Render a registered survey with its expanded deposit description")
     args = parser.parse_args()
     if args.verify_companions:
         return verify_companions()
+    if args.expanded_plate:
+        return expanded_plate(*args.expanded_plate)
     tables = build()
     if args.output:
         args.output.mkdir(parents=True, exist_ok=False)

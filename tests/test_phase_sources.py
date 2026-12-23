@@ -87,6 +87,61 @@ def test_expanded_field_editions():
             inv.expanded_survey(list(current.values()), phases, sorted(additions))
 
 
+@pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 196, 12, 180),
+    ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
+])
+def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
+    record = inv.index(datasets(), "slug")[slug]
+    path = inv.DATA / record["phases_file"]
+    table = read_phases(path)
+    strict = design(table, names, undifferentiated_as_total=False)
+    assert tuple(strict.direct(i).sum() for i in range(3)) == counts
+    assert not strict.assumed_totals and not any(r.phases == "ALL" for r in table.readings)
+    assert len(design(table, names).assumed_totals) == unknown
+    assert len({r.section for r in table.readings}) == sections
+    registered = inv.index(inv.rows(path), "EvidenceID")
+    for r in inv.rows(inv.DATA / record["reported_file"]):
+        assert all(registered[r["EvidenceID"]][k] == r[k] for k in r if k != "Reference")
+    survey = inv.rows(inv.DATA / record["expanded_survey"]["reported_file"])
+    assert len(inv.index(survey, "EvidenceID")) == len({(r["Lon"], r["Lat"]) for r in survey}) == survey_size
+
+
+def test_aniakchak_bomb_screen_and_log_positions():
+    rows = inv.index(inv.rows(inv.DATA / "inputs/aniakchak-1931-t1-phases.csv"), "EvidenceID")
+    assert not {"N03-38-T2", "N03-36-T3", "N03-52-T2"} & rows.keys()
+    for n, low in {"1": 12, "2": 23, "15": 23, "30": 27.5, "31": 61.5, "44": 25.2,
+                   "47": 1, "53": 6.8, "59": 9.7, "66": 27.5, "AC-01": 166.7}.items():
+        r = rows[f"N03-{n}-T2"]
+        assert r["Kind"] == "lower_limit" and float(r["Limit_cm"]) == low
+    assert rows["N03-53-T2"]["Lon"] == rows["N03-53"]["Lon"] != rows["N03-52"]["Lon"]
+    assert rows["N03-37-T3"]["Limit_cm"] == "13.5"
+    assert rows["PR126A-127"]["Thickness"] == "1.8"
+    assert rows["PR126A-56"]["Kind"] == "upper_limit"
+    assert rows["N03-NA02-10C-fall"]["SequenceScope"] == "phase_subset"
+
+
+def test_aira_holes_and_disjoint_fall():
+    p = inv.rows(inv.DATA / "inputs/aira-osumi-phases.csv")
+    assert not any("AT2" in r["Phases"] for r in p)
+    r = inv.index(p, "EvidenceID")
+    assert [r["IODP-U" + h]["Thickness"] for h in ("1426A", "1426D", "1427A", "1428A", "1429C")] == [
+        "12", "11.5", "10", "8", "48"]
+    assert r["IODP-U1426A"]["Lon"] != r["IODP-U1426D"]["Lon"]
+    assert r["KM99-10-AT3"]["Lon"] == "131.503341"
+    assert "WB6-T4" in r["WAK-WB6"]["Reference"] and r["WAK-WB6"]["Limit_cm"] == "3"
+    s = inv.index(list(inv.section_survey(p)), "EvidenceID")
+    assert "IODP-U1426D" not in s and s["IODP-U1426A"]["Thickness"] == "12"
+    assert s["KM99-09"]["Thickness"] == "55" and s["UWA-UT"]["Thickness"] == "38"
+    for key, bounds in (("KM99-08", (50, 55)), ("KM99-11", (19, 22)), ("SER-HOSB", (12, 14)),
+                        ("WAK-WB3", (11.5, 12))):
+        assert (float(s[key]["Lower_cm"]), float(s[key]["Upper_cm"])) == bounds
+    with pytest.raises(ValueError, match="Repeated layer"):
+        list(inv.section_survey([r["WAK-WB3-later"], dict(r["WAK-WB3"], Phases="AT4")]))
+    with pytest.raises(ValueError, match="inconsistent site"):
+        list(inv.section_survey([r["UWA-UT"], dict(r["UWA-UT-later"], Lon="132.48")]))
+
+
 def test_mazama_joint_pumices_and_drill_sites():
     path = inv.DATA / "inputs/mazama-phases.csv"
     table = read_phases(path)
