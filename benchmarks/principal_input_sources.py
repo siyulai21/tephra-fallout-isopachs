@@ -137,7 +137,7 @@ def provenance_reader(slug):
                 label = "Miyawaki excavation report (2020)"
             if identity == "RNC-165":
                 label = "Smith (1998), Fig. 4.14"
-        elif slug in {"al-madinah-1256", "corbetti-wkyp"}:
+        elif slug in {"al-madinah-1256", "kilauea-1924", "corbetti-wkyp"}:
             label = source.split(",")[0]
         elif slug == "spurr-1992":
             if identity in {"CP92-J-FL", "CP92-J-MHS", "CP92-CP5"}:

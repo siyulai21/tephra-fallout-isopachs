@@ -1,0 +1,561 @@
+{
+  "input": "data/inputs/kilauea-1924-fitting.csv",
+  "input_sha256": "cb92aca6c5a0007e879fb54e2e2877059e538dacf2621bb2673756c2691d2b3a",
+  "presentation": {
+    "title": "K\u012blauea (Hawai\u02bbi, USA)",
+    "age": "11\u201327 May 1924",
+    "target": "Ash and lapilli fall from the full Halema\u02bbuma\u02bbu explosion sequence",
+    "age_source": "https://doi.org/10.1016/j.jvolgeores.2026.108589"
+  },
+  "projection": "+proj=laea +lat_0=19.406813 +lon_0=-155.283359 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -155.283359,
+    19.406813
+  ],
+  "reported_counts": {
+    "Lower limit": 7,
+    "Measured": 10,
+    "Range": 157,
+    "Upper limit": 22
+  },
+  "n_rows": 196,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -18.166284239148503,
+    -17.430136031964597,
+    4.673510492192845,
+    3.9586526176476204
+  ],
+  "colour_limits_cm": [
+    0.3175,
+    50.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-30",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "cffb27425566f89af8361f5e5abec2c0c1fef525499c077d301e05ef7ac02c9c"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -1.55,
+        1.54,
+        -0.53,
+        2.6
+      ],
+      "input_rows": [
+        197
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -0.4,
+        1.01,
+        1.9,
+        2.57
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -1.96,
+        0.414,
+        -0.69,
+        0.99
+      ],
+      "input_rows": [
+        22,
+        28,
+        32,
+        35,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -0.64,
+        0.08,
+        0.76,
+        1.0
+      ],
+      "input_rows": [
+        24,
+        26,
+        31,
+        33,
+        34,
+        44
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        0.79,
+        -0.35,
+        1.79,
+        0.98
+      ],
+      "input_rows": [
+        23,
+        25,
+        29,
+        42,
+        47,
+        51,
+        52,
+        58,
+        61,
+        62,
+        64
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        1.81,
+        -0.27,
+        2.36,
+        0.99
+      ],
+      "input_rows": [
+        27,
+        30,
+        38,
+        50,
+        55
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        2.47,
+        0.25,
+        3.31,
+        0.96
+      ],
+      "input_rows": [
+        36,
+        37
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        -1.7,
+        -0.25,
+        -0.72,
+        0.39
+      ],
+      "input_rows": [
+        43,
+        45,
+        46,
+        48,
+        49,
+        53,
+        54,
+        56,
+        57,
+        59,
+        60,
+        63,
+        65,
+        66,
+        67,
+        68
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        -1.72,
+        -1.126,
+        -0.73,
+        -0.28
+      ],
+      "input_rows": [
+        71,
+        72,
+        73,
+        75,
+        77,
+        78,
+        79,
+        81,
+        84,
+        85,
+        87,
+        95,
+        98,
+        108,
+        126,
+        140,
+        150
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        -0.68,
+        -0.765,
+        -0.026,
+        -0.3
+      ],
+      "input_rows": [
+        76,
+        80,
+        83,
+        89,
+        90,
+        93
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        -0.023,
+        -0.737,
+        0.73,
+        -0.15
+      ],
+      "input_rows": [
+        69,
+        70,
+        74,
+        82,
+        86,
+        88,
+        91,
+        92,
+        96,
+        99
+      ]
+    },
+    {
+      "file": "detail-12.png",
+      "bounds_km": [
+        -0.7,
+        -1.145,
+        -0.205,
+        -0.766
+      ],
+      "input_rows": [
+        105,
+        116,
+        122,
+        128,
+        129,
+        133,
+        137,
+        143,
+        146,
+        147,
+        151,
+        152
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        -0.204,
+        -1.15,
+        0.301,
+        -0.738
+      ],
+      "input_rows": [
+        106,
+        112,
+        114,
+        117,
+        119,
+        121,
+        124,
+        125,
+        127,
+        131,
+        135,
+        139,
+        141,
+        144,
+        149
+      ]
+    },
+    {
+      "file": "detail-14.png",
+      "bounds_km": [
+        0.305,
+        -1.16,
+        1.11,
+        -0.74
+      ],
+      "input_rows": [
+        100,
+        103,
+        107,
+        110,
+        111,
+        115,
+        118,
+        136
+      ]
+    },
+    {
+      "file": "detail-15.png",
+      "bounds_km": [
+        1.115,
+        -1.23,
+        2.23,
+        -0.43
+      ],
+      "input_rows": [
+        94,
+        97,
+        101,
+        102,
+        104,
+        109,
+        113,
+        120,
+        123,
+        130,
+        132,
+        134,
+        138,
+        145,
+        148
+      ]
+    },
+    {
+      "file": "detail-16.png",
+      "bounds_km": [
+        -2.63,
+        -2.13,
+        -1.006,
+        -0.96
+      ],
+      "input_rows": [
+        142,
+        153,
+        154,
+        161,
+        163,
+        167,
+        168,
+        175,
+        176,
+        177,
+        179,
+        180,
+        195
+      ]
+    },
+    {
+      "file": "detail-17.png",
+      "bounds_km": [
+        -0.995,
+        -2.1,
+        -0.36,
+        -1.14
+      ],
+      "input_rows": [
+        162,
+        166,
+        169,
+        173,
+        178
+      ]
+    },
+    {
+      "file": "detail-18.png",
+      "bounds_km": [
+        -0.35,
+        -1.76,
+        0.71,
+        -1.17
+      ],
+      "input_rows": [
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        164,
+        165,
+        170,
+        171,
+        172,
+        174
+      ]
+    },
+    {
+      "file": "detail-19.png",
+      "bounds_km": [
+        -2.27,
+        -3.38,
+        -0.356,
+        -2.14
+      ],
+      "input_rows": [
+        183,
+        184,
+        187,
+        188,
+        189,
+        190,
+        191,
+        193
+      ]
+    },
+    {
+      "file": "detail-20.png",
+      "bounds_km": [
+        -0.35,
+        -3.28,
+        0.89,
+        -1.8
+      ],
+      "input_rows": [
+        181,
+        182,
+        185,
+        186,
+        192
+      ]
+    },
+    {
+      "file": "detail-21.png",
+      "bounds_km": [
+        -8.65,
+        -7.81,
+        -5.91,
+        -5.31
+      ],
+      "input_rows": [
+        194
+      ]
+    },
+    {
+      "file": "detail-22.png",
+      "bounds_km": [
+        -17.65,
+        -16.84,
+        -15.14,
+        -14.55
+      ],
+      "input_rows": [
+        196
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "K\u012blauea summit and southwest rift",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -3.5,
+      -3.9,
+      3.95,
+      3.0
+    ],
+    "detail_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "observations": 194
+  },
+  "reported_input": "data/inputs/kilauea-1924-reported.csv",
+  "reported_input_sha256": "9d159e9f95012b27624158070999876958642088fdf4f336c4d1757aef16a340",
+  "audit": "data/audits/kilauea-1924/provenance.json",
+  "audit_sha256": "838b3892a4a13527531a4c30e2285ea45b60168673e1b3a7fa8e994680b4a0ec",
+  "files_sha256": {
+    "overview.png": "89d300513a123402d7d7882e99237976d80ac64d2b7f09b5d62df7d655d053ca",
+    "detail-01.png": "fcfc2276202e092f09d28ef7be8eb0a0630f03dc2a941c66339014705f499518",
+    "detail-02.png": "73387a333604241550c301eeca0d5556cd70b0a73f6154ac6a2d677e04b5465a",
+    "detail-03.png": "6812f3bcb3db31846dbc793d61361e7882924986dc8092e8ba5609b3cdc409b3",
+    "detail-04.png": "efba59ffef90ca2d93a9e7dcfa0153251c402f78849210ee370e2dd8754a124c",
+    "detail-05.png": "c75c98c822fb5feb0427f7d1118eaaad919253549991fbc08c5473cc058067c3",
+    "detail-06.png": "10b33d6c7ba11dca4289bf01e757d22698eceac48fb2f6717000cb6dadb2d354",
+    "detail-07.png": "4ee19a0bf7f287a38d368e604eeb9cf2e000770fba99409a1e4f55bfc37ebe29",
+    "detail-08.png": "c13018211d8bb4328efcf2ae82438f05335790c18fd2ef5653496f5ec7682e08",
+    "detail-09.png": "0df8f2647b0462cc64474a228a1fba918a6470ec5776e3eadec8580fd7cc50c4",
+    "detail-10.png": "9bcbba38d37045fc14449037b9d2bddec47e25dd0abfac4eda24a3d3722e7658",
+    "detail-11.png": "5422bc6d6c66349e447cea97faf4124f4531d8acf511d32c8d15e37f6e1d32fd",
+    "detail-12.png": "de66463c55f96d4946b4156bf06722879b4f70e520fb1db163d1e6471dc9ed21",
+    "detail-13.png": "66d809ea14b8e3e8533359672ffb0f61bb42685d8efd16e954081d18c5b41444",
+    "detail-14.png": "9e310c0d42896af487f3b8a3cc7bbd1879401d6ee947919e8d00590586efaad4",
+    "detail-15.png": "b16cd0d3f6a0b46f5509a9a405ef9822f6aa3d98f833124ea5051271b78dbe1f",
+    "detail-16.png": "513955926c606957ef8a4cfb4e2b809642734c0eef69240989a80c9b392b6d5b",
+    "detail-17.png": "ae6972fae34c5e25f6767a496969d1233a263bd89f73522c7eb244dfad54ff38",
+    "detail-18.png": "676e08b7fb7b38bb96f09835f20b778d67664f7173dd212b282c105212181481",
+    "detail-19.png": "96e85f3e07a6dd605301884802813e8febb0d3b01e7ba671c669fddc7cc43e13",
+    "detail-20.png": "b63ea42a7f0c84652a814da7294667e27e36565c42b204e79e086ad09b1ae60a",
+    "detail-21.png": "590274e9edf5bbb355386d7d7f636a554cab991c3bfc632b4b711464c11cd427",
+    "detail-22.png": "31e65cdd006d461c6f4414794158d665793c3c76ca0eb85b3d46c9ab4829d1c3",
+    "near-vent.png": "f689003c6c04fd1f6da999e2cdab362f3d812719d05483b59997e432feffcfa3",
+    "sites.csv": "0c56cdf98dd1228f7dccd57154f2839236b6094412179134a5650822d80ab776",
+    "README.md": "cd1162efd40ebfaa1c64929f384916320a7acb84cbe4870d04d5522615867d32"
+  }
+}

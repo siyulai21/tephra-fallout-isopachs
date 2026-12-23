@@ -2,11 +2,11 @@
 
 ## Angular Reach + gap thinning
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-al-madinah-1256/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · [Earlier transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-kilauea-1924/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · [Earlier transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
 
-**42 eruptions · 5,073 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
+**43 eruptions · 5,269 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
 
-Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.327 and 1.558 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
+Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.356 and 1.558 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
 
 | Eruption and mapped fallout | Sites | Median km³ | Gap volume | Geographic coverage | Distal coverage |
 |---|---:|---:|---:|---:|---:|
@@ -26,6 +26,7 @@ Gap volume is the share between the two most widely separated adjacent station b
 | [Hunga Tonga–Hunga Haʻapai · 15 January 2022](hunga-2022/README.md)<br>Primary airfall, provisional western cap | 59 | 2.108 | 19.3% | 97.9% | 100.0% |
 | [Ilopango Tierra Blanca Joven eruption (TBJ) · 431 ± 2 CE (Smith et al.)](ilopango-tbj/README.md)<br>Total primary airfall | 168 | 40.02 | 5.1% | 93.8% | 100.0% |
 | [Kikai–Akahoya eruption · 7.3 ka](kikai-akahoya/README.md)<br>Plinian fallout, Unit A | 187 | 4.123 | 4.6% | 82.2% | 97.9% |
+| [Kīlauea (Hawaiʻi, USA) · 11–27 May 1924](kilauea-1924/README.md)<br>Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence | 196 | 0.01696 | 2.7% | 75.0% | 100.0% |
 | [Laacher See eruption · 13,006 ± 9 cal yr BP](laacher-see/README.md)<br>Lower, middle and upper Laacher See Tephra airfall · **check warnings** | 149 | 18.71 | 1.3% | 98.4% | 86.7% |
 | [Mount Mazama climactic eruption · 7,682–7,584 cal yr BP](mazama/README.md)<br>Primary climactic airfall | 304 | 102.4 | 2.3% | 86.2% | 95.0% |
 | [Minoan eruption of Santorini (Thera) · 17th–16th century BCE](minoan/README.md)<br>Plinian and co-ignimbrite airfall | 168 | 34.06 | 1.7% | 93.6% | 96.8% |

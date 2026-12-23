@@ -2,9 +2,11 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](../docs/methods/regional-overlap.md#angular-reach-on-the-broad-process) for the effects on held-out predictions.
 
-[Angular Reach + gap thinning](../docs/methods/gap-thinning.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-al-madinah-1256/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + gap thinning](../docs/methods/gap-thinning.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-kilauea-1924/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-The primary catalogue has 42 cases and 5,073 observations. At [Al Madinah](../eruptions/al-madinah-1256/README.md) both gap thinning and transport trend give 0.007554 km³. Omitting the [14 thinnest sites](../data/audits/al-madinah-1256/README.md#sensitivity-to-field-decisions) raises the diagnostic estimate by 81%.
+The primary catalogue has 43 cases and 5,269 observations. At [Kīlauea](../eruptions/kilauea-1924/README.md) both methods give 0.01696 km³. The map misses all seven minima and [91% of the volume lies outside the station hull](../data/audits/kilauea-1924/README.md#volume-and-withheld-predictions).
+
+At [Al Madinah](../eruptions/al-madinah-1256/README.md) both gap thinning and transport trend give 0.007554 km³. Omitting the [14 thinnest sites](../data/audits/al-madinah-1256/README.md#sensitivity-to-field-decisions) raises the diagnostic estimate by 81%.
 
 At [Corbetti](../eruptions/corbetti-wkyp/README.md), gap thinning and transport trend give the same 4.583 km³ volume. The [field checks](../data/audits/corbetti-wkyp/README.md#volume-and-withheld-predictions) show how the distal beds affect that estimate.
 

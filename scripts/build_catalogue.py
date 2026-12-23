@@ -5,6 +5,7 @@ Published grids suffice. No posteriors, source downloads or refits are needed.
 """
 
 import argparse
+from collections import Counter
 import csv
 from hashlib import sha256
 from io import StringIO
@@ -217,7 +218,18 @@ def map_features(record, meta, rows, coverage):
         value = row["thickness_cm"] or [row["lower_cm"], row["upper_cm"]]
         sites.append([row["site_id"], row["site_name"], KINDS.index(row["qualifier"]),
                       value, dois.index(row["source_doi"]), row["source_row"]])
-    yield feature(slug, "MultiPoint", coords, sites=sites, dois=dois)
+    # Reuse the most frequent site-name prefix when it saves space. Only a
+    # null name expands to prefix + ID. Preserve literal names, including "".
+    prefixes = Counter(name[:-len(site)] for site, name, *_ in sites if site and name.endswith(site))
+    metadata = {}
+    if prefixes:
+        prefix, count = prefixes.most_common(1)[0]
+        if count >= 10:
+            metadata["name_prefix"] = prefix
+            for entry in sites:
+                if entry[1] == prefix + entry[0]:
+                    entry[1] = None
+    yield feature(slug, "MultiPoint", coords, sites=sites, dois=dois, **metadata)
     for level, paths in contours(read_grid(grid), levels, meta["transform_inv"]):
         yield feature(slug, "MultiLineString", paths, cm=level)
 

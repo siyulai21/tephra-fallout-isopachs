@@ -54,7 +54,7 @@ function decode(atlas) {
         return {eruption_slug: p.slug, site_id: id, lat, lon, thickness_cm: interval ? "" : value,
                 qualifier: atlas.qualifiers[kind], source_doi: p.dois[doi],
                 lower_cm: interval ? value[0] : "", upper_cm: interval ? value[1] : "",
-                site_name: name, source_row: number};
+                site_name: name ?? (p.name_prefix + id), source_row: number};
       });
     }
   }

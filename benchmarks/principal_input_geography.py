@@ -29,6 +29,7 @@ SHORELINE_LIMITS = {"f": .3, "h": 1.5}
 # Local crops for the observation plates only. Locators keep the global relief.
 SURVEY_RELIEF = {
     "al-madinah-1256": ROOT / "data/audits/al-madinah-1256/terrain.json",
+    "kilauea-1924": ROOT / "data/audits/kilauea-1924/terrain.json",
     "corbetti-wkyp": ROOT / "data/audits/corbetti-wkyp/terrain.json",
     "spurr-1992": ROOT / "data/sources/spurr-1992/relief/terrain.json",
     "oldoinyo-lengai-2007": ROOT / "data/audits/oldoinyo-lengai-2007/terrain.json",
@@ -41,7 +42,7 @@ def survey_tiles(slug):
     tiles = json.loads(receipt.read_bytes())["tiles"]
     for tile in tiles:
         path = receipt.parent / tile["file"]
-        allowed = {"al-madinah-1256": (1,), "oldoinyo-lengai-2007": (1,),
+        allowed = {"kilauea-1924": (1,), "al-madinah-1256": (1,), "oldoinyo-lengai-2007": (1,),
                    "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
         if (tile["case"] != slug or tile["arcseconds"] not in allowed
                 or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
@@ -114,7 +115,8 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
         from src.empirical_isopach.visualization.relief import shade
         z = spurr_elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
         rgb = shade(z, mask, x, y)
-    elif ATLAS_CASE.get() in {"al-madinah-1256", "oldoinyo-lengai-2007", "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
+    elif ATLAS_CASE.get() in {"al-madinah-1256", "kilauea-1924", "oldoinyo-lengai-2007",
+                              "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
         from src.empirical_isopach.visualization.relief import sample_relief, shade
         tiers = ((1, 30), (3, 60), (15, 500)) if ATLAS_CASE.get() == "corbetti-wkyp" else ((1, 30),)
         z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)),

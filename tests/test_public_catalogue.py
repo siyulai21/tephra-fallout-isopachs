@@ -125,6 +125,12 @@ def test_downloads_and_every_published_level():
             assert row["lat"] == original["Lat"] and row["lon"] == original["Lon"]
         vent, stations, *lines = [f for f in atlas["features"] if f["properties"]["slug"] == slug]
         assert len(stations["geometry"]["coordinates"]) == len(accepted) == vent["properties"]["sites"]
+        props = stations["properties"]
+        for station, row in zip(props["sites"], accepted, strict=True):
+            site, name = station[:2]
+            if name is None:
+                name = props["name_prefix"] + site
+            assert (site, name) == (row["site_id"], row["site_name"])
         base = export.ROOT / "eruptions" / slug / "results" / export.MODEL
         receipt = json.loads((base / "deposit.json").read_bytes())
         properties = vent["properties"]
