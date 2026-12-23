@@ -1,6 +1,6 @@
 # Santa María, 1902
 
-**Angular Reach + transport trend** · 73 accepted observations · 1902–1903 · Plinian pumice, alternating sands and late ash
+**Angular Reach + gap thinning** · 73 accepted observations · 1902–1903 · Plinian pumice, alternating sands and late ash
 
 The whole-Earth median map integrates to **7.127 km³**. The pointwise 25th and 75th percentile surfaces integrate to 4.37 and 12.22 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
