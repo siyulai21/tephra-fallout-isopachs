@@ -8,7 +8,7 @@ from scipy.optimize import check_grad
 
 from src.empirical_isopach.core.catalog import data_directory, datasets
 from src.empirical_isopach.core.phases import design, read_phases
-from src.empirical_isopach.core.sections import composition_loss, section_records
+from src.empirical_isopach.core.sections import BedRange, composition_loss, section_records
 from src.empirical_isopach.models import fractions, joint, joint_review
 
 
@@ -160,3 +160,35 @@ def test_register_rejects_duplicate_missing_or_stale_decisions(tmp_path, monkeyp
         register.write_text(header + invalid)
         with pytest.raises(ValueError, match="section|coverage"):
             read_phases(src)
+
+
+def test_kelud_t1_retains_measured_ratios_and_full_range():
+    table = read_phases(data_directory() / "inputs/kelud-2014-phases.csv")
+    d = design(table.select([r.section == "GT1" for r in table.readings]),
+               ("TFa", "TFb", "B", "D1", "D2", "K115"))
+    assert len(d.operators) == 1
+    parts, = d.compositions
+    assert dict(parts) == {(0,): BedRange(.5, .5), (1,): BedRange(1, 2), (2,): BedRange(3, 3)}
+    key = d.table.readings[0].evidence
+    info = joint_review._total_constraints(d, [key])[key]
+    assert (info["lower_cm"], info["upper_cm"]) == (4.5, 5.5)
+    assert "shares" not in info and len(info["component_bounds"]) == 3
+    for b in (1., 1.1, 1.9, 2.):
+        z = np.log([.5, b, 3., 1., 1., 1.])
+        assert composition_loss(z, parts)[0] == pytest.approx(np.log((6.5 + b) / (3.5 + b)))
+    for b in (.3, 1.5, 4.):
+        z = np.log([.5, b, 3., .2, .3, .4])
+        loss, grad = composition_loss(z, parts)
+        assert composition_loss(z + 13., parts)[0] == pytest.approx(loss)
+        assert check_grad(lambda x: composition_loss(x, parts)[0],
+                          lambda x: composition_loss(x, parts)[1], z) < 1e-6
+    model = fractions.fit(d, np.log([5.]), mode="constant")
+    a, b, main, *_ = np.exp(model.phase_logs(d.table.data.xy, np.log([5.])))[0]
+    assert main > b > a
+
+
+def test_bounds_allow_variable_compositions_and_keep_ceilings():
+    parts = (((0,), BedRange(1., 4.)), ((1,), BedRange(0., .5)), ((2,), BedRange(1., 3.)))
+    for cm in ([2., .1, 2.], [1., .5, 3.], [4., .4, 1.]):
+        assert composition_loss(np.log(cm), parts)[0] == pytest.approx(0., abs=1e-12)
+    assert composition_loss(np.log([1., 1., 1.]), parts)[0] > 0

@@ -13,6 +13,7 @@ from scipy.special import logsumexp
 from ..core.catalog import data_directory, datasets
 from ..core.numerics import current_backend
 from ..core.phases import design, read_phases
+from ..core.sections import BedRange
 from ..visualization.contour_limits import local_half_width
 from ..visualization.deposit_field import PolarField, doubling_levels, polar_nodes
 from ..visualization.deposit_integrals import largest_gap, within_cells
@@ -88,10 +89,16 @@ def _total_constraints(study, evidence):
         result[row.evidence] = dict(section=row.section, row_id=int(data.row_ids[i]),
                                     phase_attribution=row.attribution, **obs)
         if row.section_completeness == "complete":
-            result[row.evidence].update(
-                evidence=study.evidence[i], section_completeness="complete",
-                shares=[dict(phases=[study.names[j] for j in group], share=share)
-                        for group, share in study.compositions[i]])
+            parts = study.compositions[i]
+            record = result[row.evidence]
+            record.update(evidence=study.evidence[i], section_completeness="complete")
+            if parts and isinstance(parts[0][1], BedRange):
+                record["component_bounds"] = [
+                    dict(phases=[study.names[j] for j in group], **asdict(bounds))
+                    for group, bounds in parts]
+            else:
+                record["shares"] = [dict(phases=[study.names[j] for j in group], share=share)
+                                    for group, share in parts]
     return result
 
 

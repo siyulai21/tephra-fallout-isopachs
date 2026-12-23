@@ -8,6 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
+from scipy.optimize import brentq
 from scipy.special import logsumexp
 
 from .catalog import data_directory
@@ -70,18 +71,57 @@ def section_digest(records):
     return sha256(json.dumps(decisions, separators=(",", ":")).encode()).hexdigest()
 
 
-def composition_loss(log_cm, parts):
-    """KL from observed shares to predicted group shares, and logit derivative.
+@dataclass(frozen=True)
+class BedRange:
+    lower_cm: float
+    upper_cm: float
 
-    One dimensionless score per physical log, invariant to scaling all beds.
-    Unseen units enter the denominator, without assigning them a measured zero.
+
+# Either all exact shares or a complete set of component ranges in cm.
+Composition = tuple[tuple[tuple[int, ...], float | BedRange], ...]
+
+
+def _compatible_shares(log_mass, bounds):
+    """Minimize KL over normalized bed depths allowed by the field log.
+
+    With predicted group masses p, free depths are proportional to p.
+    Bound-active depths clip to their endpoints. Stationarity in the
+    common log scale a gives sum(x * (log(x/p) - a)) = 0. This residual
+    decreases wherever any bound is active. A flat root interval gives
+    the same composition at every scale.
+    """
+    low = np.array([b.lower_cm for b in bounds], float)
+    high = np.log([b.upper_cm for b in bounds])
+    lower = np.log(low, out=np.full_like(low, -np.inf), where=low > 0)
+
+    def residual(a):
+        log_x = np.clip(log_mass + a, lower, high)
+        return np.exp(log_x) @ (log_x - log_mass - a)
+
+    left = (lower - log_mass)[low > 0].min() - 1.
+    right = (high - log_mass).max() + 1.
+    scale = brentq(residual, left, right)
+    log_x = np.clip(log_mass + scale, lower, high)
+    return np.exp(log_x - logsumexp(log_x))
+
+
+def composition_loss(log_cm, parts: Composition):
+    """One scale-free composition score per physical log and its logit gradient.
+
+    Unseen units enter the denominator without measured zeros. For bounded
+    beds, use the closest feasible composition. By the envelope theorem the
+    derivative holds this minimizing composition fixed.
     """
     normalizer = logsumexp(log_cm)
     gradient = np.exp(log_cm - normalizer)
+    indices = [list(group) for group, _ in parts]
+    subtotals = np.array([logsumexp(log_cm[idx]) for idx in indices])
+    shares = [value for _, value in parts]
+    if shares and isinstance(shares[0], BedRange):
+        shares = _compatible_shares(subtotals - normalizer, shares)
     loss = 0.
-    for group, share in parts:
-        idx = list(group)
-        subtotal = logsumexp(log_cm[idx])
-        loss += share * (np.log(share) + normalizer - subtotal)
-        gradient[idx] -= share * np.exp(log_cm[idx] - subtotal)
+    for idx, subtotal, share in zip(indices, subtotals, shares):
+        if share > 0:
+            loss += share * (np.log(share) + normalizer - subtotal)
+            gradient[idx] -= share * np.exp(log_cm[idx] - subtotal)
     return loss, gradient

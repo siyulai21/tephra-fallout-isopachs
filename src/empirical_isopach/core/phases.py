@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from .observations import Observations, read_observations
-from .sections import section_digest, section_records
+from .sections import BedRange, Composition, section_digest, section_records
 
 
 _COMPLETENESS = {"measurement": "complete", "lower_limit": "minimum",
@@ -132,7 +132,7 @@ class Design:
     assumed_totals: tuple[str, ...]
     # For a verified total with resolved components, one conditional
     # composition per collapsed row. The shares carry no absolute scale.
-    compositions: tuple[tuple[tuple[tuple[int, ...], float], ...], ...] = ()
+    compositions: tuple[Composition, ...] = ()
 
     def direct(self, k):
         return np.array([op == ((k,),) for op in self.operators], dtype=bool)
@@ -159,21 +159,20 @@ def _complete_section(table, indices, names, data):
         raise ValueError(f"{section}: provide a reviewed total for component errors")
     if np.any(data.reported_minimum[indices]):
         raise ValueError(f"{section}: a minimum cannot verify a complete section")
+    # A ceiling contributes only to the upper endpoint of the sum.
+    beds = [BedRange(0. if data.censored[i] and not data.interval[i] else r.reported_cm[0],
+                     r.reported_cm[-1]) for i, r in zip(indices, rows)]
+    low = sum(b.lower_cm for b in beds)
+    high = sum(b.upper_cm for b in beds)
+    values = (low, high) if 0 < low < high else (high,)
+    data.log_value[first] = np.log(values[0])
+    data.censored[first] = high > low
+    data.lower_censored[first] = 0 < low < high
+    data.interval_log_upper[first] = np.log(high) if 0 < low < high else np.nan
+    # Unknown assignments or ceilings alone cannot establish proportions.
     shares = ()
-    values = rows[0].reported_cm
-    if len(rows) > 1:
-        # A ceiling contributes only to the upper endpoint of the sum.
-        low = sum(r.reported_cm[0] for i, r in zip(indices, rows)
-                  if not data.censored[i] or data.interval[i])
-        high = sum(r.reported_cm[-1] for r in rows)
-        values = (low, high) if 0 < low < high else (high,)
-        data.log_value[first] = np.log(values[0])
-        data.censored[first] = high > low
-        data.lower_censored[first] = 0 < low < high
-        data.interval_log_upper[first] = np.log(high) if 0 < low < high else np.nan
-    # Unknown correlations and ranges give no unique observed composition.
-    if all(groups) and not data.censored[first]:
-        shares = tuple((g, r.reported_cm[0] / values[0]) for g, r in zip(groups, rows))
+    if all(groups) and low > 0:
+        shares = tuple((g, b if low < high else b.lower_cm / low) for g, b in zip(groups, beds))
     whole = replace(rows[0], phases="ALL", scope="cumulative_all", reported_cm=values,
                     attribution="certain" if all(groups) else "unknown")
     return whole, shares
