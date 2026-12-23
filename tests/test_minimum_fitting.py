@@ -240,3 +240,63 @@ def test_al_madinah_composite_and_map_registration():
             assert m["Used_cm"] == ">=" + cm and row["Kind"] == "lower_limit"
         else:
             assert m["Used_cm"] == cm and row["Kind"] == "measurement"
+
+
+def test_kilauea_field_classes_and_two_coordinate_systems():
+    from pyproj import Proj, Transformer
+
+    from benchmarks.minimum_fit_inputs import verify_direct_sections
+    from src.empirical_isopach.core.phases import read_phases
+
+    record = next(r for r in datasets() if r["slug"] == "kilauea-1924")
+    root = data_directory()
+    verify_direct_sections(record)
+    assert verify(record) == 7
+    phases = read_phases(root / record["phases_file"])
+    assert sum(r.scope == "cumulative_all" for r in phases.readings) == 193
+    assert sum(r.scope == "undifferentiated_distal" for r in phases.readings) == 3
+    with (root / record["reported_file"]).open() as stream:
+        rows = {r["EvidenceID"]: r for r in csv.DictReader(stream)}
+    with (root / record["audit"]).with_name("field-marks.csv").open() as stream:
+        marks = {m["SectionID"]: m for m in csv.DictReader(stream)}
+    assert len(rows) == 196 and set(marks) - rows.keys() == {"D193"}
+    assert marks["D193"]["decision"] == "unresolved"
+
+    # Fit the two graticule coordinates independently on opposing edge ticks.
+    lon = np.linalg.lstsq([[198, 43, 1], [2613, 43, 1], [162.5, 2636, 1], [1975.5, 2636, 1]],
+                          -155 - np.array([19, 15, 19, 16])/60, rcond=None)[0]
+    lat = np.linalg.lstsq([[2, 332.5, 1], [2, 2243, 1], [2674, 367, 1], [2674, 2278.5, 1]],
+                          19 + np.array([26, 23, 26, 23])/60, rcond=None)[0]
+    matrix = np.column_stack((lon, lat))
+    np.testing.assert_allclose([1387, 1364, 1] @ matrix, phases.vent, rtol=0, atol=5.1e-7)
+    old = Proj("+proj=poly +lon_0=-155.375 +lat_0=19.25 +ellps=clrk66 +units=m")
+    wgs = Transformer.from_crs(4135, 4326, always_xy=True)
+    for key, row in rows.items():
+        m = marks[key]
+        assert m["decision"] == "fit"
+        x, y = int(m["x"]), int(m["y"])
+        if key.startswith("J"):
+            # The sheet uses the local island datum. Compare within 15 m across PROJ grids.
+            xy = old(-13956.992734 + (x+.5)*127/24, 29671.251702 - (y+.5)*127/24, inverse=True)
+            np.testing.assert_allclose(wgs.transform(*xy), [float(row["Lon"]), float(row["Lat"])],
+                                       rtol=0, atol=.00013)
+            kind, value = {"J01": ("upper_limit", "0.3175"), "J02": ("lower_limit", "20.32"),
+                           "J03": ("measurement", "0.3175"), "J04": ("measurement", "1.27")}[key]
+            assert m["unit"] == "in" and (row["Kind"], row["Thickness"] or row["Limit_cm"]) == (kind, value)
+            continue
+        np.testing.assert_allclose([x, y, 1] @ matrix, [float(row["Lon"]), float(row["Lat"])],
+                                   rtol=0, atol=5.1e-7)
+        reading, label = m["reading"], m["numeral"]
+        assert m["unit"] == "cm"
+        if reading in ("<1", ">50"):
+            assert row["Kind"] == ("upper_limit" if reading == "<1" else "lower_limit")
+            assert row["Limit_cm"] == reading[1:]
+        else:
+            lower, upper = reading.split("–")
+            if label and float(lower) <= float(label) <= float(upper):
+                assert row["Kind"] == "measurement" and row["Thickness"] == label
+            else:
+                assert row["Kind"] == "interval"
+                assert (row["Lower_cm"], row["Upper_cm"]) == (lower, upper)
+    assert marks["D120"]["numeral"] == "10" and rows["D120"]["Lower_cm"] == "20"
+    assert marks["D191"]["numeral"] == "1" and rows["D191"]["Kind"] == "upper_limit"

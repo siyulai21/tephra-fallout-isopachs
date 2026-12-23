@@ -47,6 +47,7 @@ elif "Hiragino Sans W3" in get_font_names():
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "kilauea-1924": ("Kīlauea summit and southwest rift", (-3.5, -3.9, 3.95, 3.0)),
     "corbetti-wkyp": ("Corbetti and the Shashemene transects", (-7., -11., 36., 18.)),
     "spurr-1992": ("Crater Peak and the glacier stations", (-2.65, -6., 17.8, 6.1)),
     "oldoinyo-lengai-2007": ("Southeastern transects", (-.10, -6.12, 5.52, -2.04)),
@@ -137,6 +138,22 @@ def align_detail_panels(slug, xy, panels):
         frame = (-5., -13.5, 14., 4.)
         return [Panel(frame, p.indices) if len(p.indices) == 1 and contains_bounds(frame, p.bounds)
                 else p for p in panels], []
+    if slug == "kilauea-1924":
+        # Separate the densely sampled southern rim from the two road localities
+        # and keep the closely spaced summit profiles legible on the index.
+        frames = [(-1.55, 1.54, -.53, 2.60), (-.40, 1.01, 1.90, 2.57),
+                  (-1.96, .414, -.69, .99), (-.64, .08, .76, 1.0),
+                  (.79, -.35, 1.79, .98), (1.81, -.27, 2.36, .99),
+                  (2.47, .25, 3.31, .96), (-1.70, -.25, -.72, .39),
+                  (-1.72, -1.126, -.73, -.28), (-.68, -.765, -.026, -.30),
+                  (-.023, -.737, .73, -.15), (-.70, -1.145, -.205, -.766),
+                  (-.204, -1.15, .301, -.738), (.305, -1.16, 1.11, -.74),
+                  (1.115, -1.23, 2.23, -.43), (-2.63, -2.13, -1.006, -.96),
+                  (-.995, -2.10, -.36, -1.14), (-.35, -1.76, .71, -1.17),
+                  (-2.27, -3.38, -.356, -2.14), (-.35, -3.28, .89, -1.80),
+                  (-8.65, -7.81, -5.91, -5.31), (-17.65, -16.84, -15.14, -14.55)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
     if slug == "al-madinah-1256":
         # Separate the two clusters of overprinted readings along the fissure.
         # Keep the three northern conference stations on one plate.
@@ -654,7 +671,7 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         elif ATLAS_CASE.get() == "corbetti-wkyp":
             dem = "ETOPO / Copernicus GLO-30/90"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
-        elif ATLAS_CASE.get() in {"al-madinah-1256", "oldoinyo-lengai-2007"}:
+        elif ATLAS_CASE.get() in {"al-madinah-1256", "kilauea-1924", "oldoinyo-lengai-2007"}:
             rights = COPERNICUS_CREDIT.replace("™-90", "™-30")
             dem = SOURCE.replace("GLO-90", "GLO-30")
         attribution = f"Relief · {dem}   |   Shores · GSHHG"
@@ -751,7 +768,7 @@ def packet(record):
             )
         elif slug == "corbetti-wkyp":
             manifest["basemap_relief"]["source"] = "ETOPO / Copernicus GLO-30/90"
-        elif slug in {"al-madinah-1256", "oldoinyo-lengai-2007"}:
+        elif slug in {"al-madinah-1256", "kilauea-1924", "oldoinyo-lengai-2007"}:
             manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
     region = regional_view(slug, xy, panels)
     if region:
@@ -847,7 +864,7 @@ def case_page(record, manifest, directory):
                  "use WorldCover 2021 permanent water where classified. The Garba Guracha marker locates the cirque, "
                  "about 850 m from permanent water. [Position checks](../../../data/audits/corbetti-wkyp/README.md#lake-positions) · "
                  + shore.replace("GSHHG supplies", "Elsewhere GSHHG supplies"))
-    elif record["slug"] in {"al-madinah-1256", "oldoinyo-lengai-2007"}:
+    elif record["slug"] in {"al-madinah-1256", "kilauea-1924", "oldoinyo-lengai-2007"}:
         receipt = os.path.relpath(SURVEY_RELIEF[record["slug"]], directory)
         shore = (f"The survey maps use [1″ Copernicus relief]({receipt}) with "
                  "[the standard credits and licence](../../../src/empirical_isopach/assets/relief/README.md). "
