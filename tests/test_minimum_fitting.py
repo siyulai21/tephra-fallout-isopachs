@@ -558,3 +558,63 @@ def test_santa_maria_separate_sections_and_distal_readings():
     for p in components:
         if p["SectionID"].startswith(("O", "B", "M")):
             assert (p["Phases"], p["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")
+
+
+def test_santa_maria_registration_and_units():
+    import json
+    from math import atan2, degrees, hypot
+    from pyproj import Geod, Transformer
+
+    root = data_directory()
+    record = next(r for r in datasets() if r["slug"] == "santa-maria-1902")
+    folder = (root / record["audit"]).parent
+    receipt = json.loads((root / record["audit"]).read_bytes())
+    geod = Geod(ellps="WGS84")
+    summit = -91.55171, 14.75709
+
+    def rows(path):
+        with path.open(encoding="utf-8", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    def project(x, y):
+        # Summit symbol and scale bar on the original 900 by 841 pixel plate.
+        east, north = float(x) - 232, 746 - float(y)
+        return geod.fwd(*summit, degrees(atan2(east, north)), 1000 * hypot(east, north) / 26)[:2]
+
+    def check_position(row, xy):
+        assert (row["Lon"], row["Lat"]) == tuple(f"{v:.6f}" for v in xy), row["EvidenceID"]
+
+    inset = rows(folder / "marks.csv")
+    for file, digest in receipt["files"].items():
+        assert sha256((root / file).read_bytes()).hexdigest() == digest, file
+    sites = {r["EvidenceID"]: r for r in rows(root / record["reported_file"])}
+    assert len(sites) == receipt["rows_fitted"] == 73
+    assert tuple(receipt["vent_lonlat"]) == tuple(round(v, 6) for v in project(182, 787))
+    for row in sites.values():
+        assert [float(row[k]) for k in ("Vent Lon", "Vent Lat")] == receipt["vent_lonlat"]
+    assert {p["ID"] for p in inset} == {k for k in sites if k.startswith("W")}
+    for pick in inset:
+        row = sites[pick["ID"]]
+        check_position(row, project(pick["x"], pick["y"]))
+        assert row["Kind"] == "lower_limit" and row["Limit_cm"] == pick["pumice_cm"]
+    geo = Transformer.from_crs(32615, 4326, always_xy=True)
+    for key, x, y, cm in [("M23", 582187, 1699969, "6"), ("M26", 582768, 1700500, "8"),
+                          ("M64", 583181, 1700382, "5")]:
+        check_position(sites[key], geo.transform(x, y))
+        assert sites[key]["Limit_cm"] == cm and sites[key]["Kind"] == "lower_limit"
+    check_position(sites["X01"], geod.fwd(*summit, 315, 3000)[:2])
+    check_position(sites["J01"], (-91.574, 14.701))
+    inventory = {r["id"] for r in json.loads((folder / "archive-sites.json").read_bytes())["sites"]}
+    assert len(inventory) == 25 and sites.keys().isdisjoint(inventory)
+    other, = receipt["bed_sums"]["phase_only_sections"]
+    assert other["EvidenceID"] == "GL02" and other["Thickness"] == "45.5"
+    assert sites["GL03"]["Thickness"] == "40" and "GL02" not in sites
+    for place in rows(folder / "places.csv"):
+        key = place["ID"]
+        if key in {"V", "V2"} or key in inventory:
+            continue
+        row = other if key == "GL02" else sites[key]
+        check_position(row, (float(place["lon"]), float(place["lat"])))
+        if key.startswith("O"):
+            assert Decimal(row["Thickness"]) * 10 == Decimal(place["source_field"])
+    assert {f"O{n:02d}" for n in range(1, 34)} == {k for k in set(sites) | inventory if k.startswith("O")}

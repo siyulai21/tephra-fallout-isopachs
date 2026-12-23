@@ -38,7 +38,7 @@ Sapper (1904, pp. 66–67) warns that reliable measurements are missing here. Th
 
 ![Numbered stations and three enlargements on the original inset coordinate grid](stations.png)
 
-[Unmarked plate](https://www.geo.mtu.edu/volcanoes/santamaria/scan/jane7.gif) · [MTU caption](https://www.geo.mtu.edu/volcanoes/santamaria/eruption.html) · [Williams & Self (1983)](https://doi.org/10.1016/0377-0273%2883%2990083-5) · [Inset marks](marks.csv) · [Regional screen](regional.csv) · [Replay and local reading cards](../../../benchmarks/santa_maria_1902.py)
+[Unmarked plate](https://www.geo.mtu.edu/volcanoes/santamaria/scan/jane7.gif) · [MTU caption](https://www.geo.mtu.edu/volcanoes/santamaria/eruption.html) · [Williams & Self (1983)](https://doi.org/10.1016/0377-0273%2883%2990083-5) · [Inset marks](marks.csv) · [Regional screen](regional.csv) · [Registration and unit checks](../../../tests/test_minimum_fitting.py)
 
 MTU credits Williams & Self for the Plinian map. [JICA, Fig. 2.3.3-7, p. 2-136](https://openjicareport.jica.go.jp/pdf/11740859_08.pdf) reproduces the inset with a Sapper attribution. This is a second image of the same marks. No second set of sites is implied. Sapper's municipal totals cannot replace the individual inset measurements. No matching station table surfaced in the sources below.
 
@@ -47,10 +47,10 @@ MTU credits Williams & Self for the Plinian map. [JICA, Fig. 2.3.3-7, p. 2-136](
 * On 23 December 2026 a second visual pass on the enlarged GIF and JICA inset recovered the same 26 numerical labels. This is a self-check. W20 and W21 touch. Keep 112 on the upper right and 103 on the lower left, testing reversal, omission and another possible reading of the joined mark. W07 and W11 are separate 110s. The 125 and 200 on curves have no measurement symbol. The main panel screen records 105 small connected features plus 19 areas of touching print to inspect. It intentionally includes line fragments. None supplies a paired site and numerical depth. No thickness comes from a contour or a blank area.
 * The sm23 photograph places Xecarocoj 3 km NW of Santa María. Use 315° from the summit, with uncertainty over the named starting point. The modern Xecaracoj village is north of the summit. No shared ID proves coincidence with any W site. A narrative 125 cm at 2.7 km NW of the vent lacks a station tie within that dense cluster. Retain it as a check only. Similarly, the regional 4–5 cm transition, 2–10 cm alternations and extremes near the crater cannot be distributed over the inset. Thick upper accumulations include post-1922 material in some places.
 
-To inspect the numbered full plate and paired marked and unmarked enlargements privately, supply a local copy of the linked GIF. The tool checks the source hash. The repository distributes the coordinate drawing and picks.
+For a private visual replay, compare the linked GIF with its SHA-256 in the source receipt. On a duplicate of the full plate centre an open ring at each listed pixel and label it with its W or R identifier. For the reading cards, crop 95 × 75 px about each rounded coordinate. Enlarge the original and marked versions side by side at 7× nearest-neighbour scale. The published drawing preserves the numbered station key without redistributing the plate.
 
 ```sh
-python -m benchmarks.santa_maria_1902 --plate /path/to/jane7.gif --out /tmp/santa-maria-cards
+python -m pytest -q tests/test_minimum_fitting.py -k santa_maria
 python -m benchmarks.minimum_fit_inputs --bed-sums santa-maria-1902
 python -m benchmarks.verify_sources --case santa-maria-1902
 ```
