@@ -35,6 +35,8 @@ class RegionalField:
             raise ValueError("A predictive pool has no joint coefficient posterior")
         groups = []
         for gid, (index, shape, _, _, beta, cov) in fit.geometry.items():
+            if cov is None:
+                raise ValueError("A compact phase predictor cannot export coefficient draws")
             g = fit.groups[gid]
             groups.append(Coefficients((g.scale, g.amplitude, g.power), index, shape, beta, cov))
         return cls(fit.axis, fit.weights, groups, fit.covariance, fit.continuation)

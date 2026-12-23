@@ -40,6 +40,13 @@ def main(argv=None):
     volumes.add_argument("csv", help="Registered eruption or original observations CSV")
     volumes.add_argument("--fit", required=True, type=Path, help="Directory containing the primary or historical fit")
     volumes.add_argument("--output", type=Path, help="Defaults to volume-methods under the fit")
+    joint = commands.add_parser("joint", help="Develop a joint field from a phase register")
+    joint.add_argument("source", help="Slug with registered phases_file or source phase CSV")
+    joint.add_argument("--phases", required=True, nargs="+", help="Disjoint phase names in the target")
+    joint.add_argument("--exclude", action="append", default=[], help="Omit an alternative EvidenceID")
+    joint.add_argument("--minimum-section", action="append", default=[],
+                       help="Use unresolved disjoint beds once as an audited whole-deposit minimum")
+    joint.add_argument("--output", required=True, type=Path)
     active = registry()
     models = registry(*reference_models())
     commands.add_parser("methods", help="List prediction models")
@@ -70,6 +77,17 @@ def main(argv=None):
             models = {key: with_transport(models[key], args.transport) for key in keys}
         except ValueError as exc:
             parser.error(str(exc))
+    if args.command == "joint":
+        from .models.joint_review import run
+        with using_numerics("accelerated"):
+            try:
+                result = run(args.source, args.phases, args.output, exclude=args.exclude,
+                             minimum_sections=args.minimum_section)
+            except (ValueError, FileNotFoundError) as exc:
+                parser.error(str(exc))
+        print(f"Development sum {result['total_km3']:.5g} km³. "
+              f"Omitted {len(result['unresolved'])} unresolved record(s). Inspect every phase in {args.output}")
+        return
     if args.command in ("fit", "global", "compare"):
         from .models.wrapped_angular.report import wrapped_dataset
 
