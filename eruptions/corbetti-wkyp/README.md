@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/corbetti-wkyp-reported.csv) · [Fitting CSV](../../data/inputs/corbetti-wkyp-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/b07c29e283b5d4141260e5f30dfc4a0275aea4cb/eruptions/corbetti-wkyp/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/corbetti-wkyp/provenance.json) · [Field audit and sensitivity](../../data/audits/corbetti-wkyp/README.md)
 
-[Phase observations](../../data/inputs/corbetti-wkyp-phases.csv) · [44 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 8 partial, 36 unknown
+[Phase observations](../../data/inputs/corbetti-wkyp-phases.csv) · [44 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 9 complete, 8 partial, 27 unknown
 
 The 256 cm loop contains both thickest sections but smooths CB43 from 495 to 261 cm. The 128 cm line misses three measurements east of Urji and the MER018 minimum. The 1 cm line reaches 190 km toward 61.5° yet misses Babogaya. The 2 cm line misses Haro Kori and Wergoba. Outer-band intervals cover 7 of 9 measured beds. Omitting these three lake and wetland records together reduces the diagnostic volume from 4.58 to 2.44 km³. The correlations and distal fall remain uncertain. Of the median volume, 36.1% lies outside the site hull, 20.0% beyond the farthest site and 25.8% below 1 cm. The power law diverges on an infinite plane.
 

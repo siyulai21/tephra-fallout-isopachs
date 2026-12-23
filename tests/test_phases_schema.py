@@ -100,3 +100,57 @@ def test_intact_local_pair_keeps_two_beds_and_no_extra_observations():
     assert {r["SectionCompleteness"] for r in beds} == {"complete"}
     assert sorted((r["Phases"], Decimal(r["Thickness"])) for r in beds) == [
         ("U1", Decimal("10")), ("U2", Decimal("1.5"))]
+
+
+def test_kikai_components_and_distal_markers():
+    groups = sections("kikai-akahoya")
+    reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
+    original = {r["EvidenceID"] for r in reported}
+    assert original <= groups.keys()
+    assert len(groups.keys() - original) == 27
+    opening = "A0+A1+A2+A3+A4a+A4b"
+    assert [(r["Phases"], r["Thickness"], r["SectionCompleteness"]) for r in groups["KA-MIY88"]] == [
+        (opening, "10", "complete"), ("D", "30", "complete")]
+    for key in original - {"KA-MIY88"}:
+        beds = groups[key]
+        assert all(r["SectionCompleteness"] == "partial" for r in beds)
+        phases = [unit for r in beds for unit in r["Phases"].split("+")]
+        assert len(phases) == len(set(phases)) and set(phases) <= set(opening.split("+"))
+    assert [(r["Phases"], r["Thickness"]) for r in groups["KA-2022102301"]] == [("A4a", "165")]
+    assert [(r["Phases"], r["Thickness"]) for r in groups["KA-2023020301"]] == [(opening, "119")]
+    a2 = [r for beds in groups.values() for r in beds if r["Phases"] == "A2"]
+    assert len(a2) == 10 and all(r["Kind"] == "upper_limit" and r["PhaseAttribution"] == "ambiguous" for r in a2)
+    for key in groups.keys() - original:
+        row, = groups[key]
+        assert row["SequenceScope"] == "undifferentiated_distal" and row["SectionCompleteness"] != "complete"
+    assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
+    assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
+    assert groups["KA-U1428A"][0]["Thickness"] == "45" and "KA-U1429C" not in groups
+    assert groups["KA-SG06-0967"][0]["Thickness"] == "2.8"
+    assert endpoints(groups["KA-MD98-2195"][0]) == (0, 90)
+    assert endpoints(groups["KA-T-1"][0]) == (0, 40)
+
+
+def test_veidivotn_preserves_ranges_missing_tops_and_discontinuous_ash():
+    groups = sections("veidivotn-1477")
+    for obs in read(DATA / TABLES["veidivotn-1477"]["reported_file"]):
+        key = obs["EvidenceID"]
+        bed, = groups[key]
+        for field in ("Kind", "Thickness", "Lower_cm", "Upper_cm", "Limit_cm", "Lon", "Lat"):
+            assert bed[field] == obs[field]
+        if obs["Kind"] == "lower_limit":
+            assert (bed["SequenceScope"], bed["SectionCompleteness"]) == ("phase_subset", "partial")
+        elif key in {"H16-C117", "H16-X101"}:
+            assert (bed["SequenceScope"], bed["SectionCompleteness"]) == ("undifferentiated_distal", "unknown")
+        else:
+            assert (bed["Phases"], bed["SectionCompleteness"]) == ("ALL", "complete")
+
+
+def test_corbetti_logged_stacks_and_topsoil():
+    groups = sections("corbetti-wkyp")
+    for key in ("MER036", "MER278", "MER285", "CB06", "CB15", "CB43", "CB38", "R09", "WKSC14A"):
+        assert groups[key][0]["SectionCompleteness"] == "complete"
+    for key in ("MER283", "MER286", "MER291", "MER292", "MER294"):
+        assert groups[key][0]["SectionCompleteness"] == "unknown"
+    for key in ("MER287", "MER279-2"):
+        assert groups[key][0]["SectionCompleteness"] == "partial"

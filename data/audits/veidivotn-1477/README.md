@@ -15,6 +15,16 @@ The [48-record ledger](localities.csv) covers all S.1 outcrops, five southern so
 
 ## What can be summed?
 
+The [phase register](../../inputs/veidivotn-1477-phases.csv) contains one record per accepted exposure. `ALL` refers to the **basaltic V1477 fall at the site**. The local stratigraphy does not support assigning a numbered layer at one outcrop to the same pulse at another. No site gains an invented layer or a second total.
+
+| Sections | Local coverage | Evidence for the decision |
+|---|---|---|
+| S.1, 01–31 except 06 | 30 complete | The survey integrates the basaltic deposit. Fig. 3A, C and D illustrate how the authors delimit primary material at 05, 28 and 10. Apply their whole-deposit protocol to the unflagged sections, including ranges. Individual photographs are unavailable for most sites. |
+| S.1, 32–36 | 5 partial | One merged comment in the original supplement documents eroded tops at all five. Keep the minimum for the surviving subset. Which pulses are missing is unknown. |
+| KF, RV, KV, SD and 29-08-06 | 5 complete | Both contacts in the soil profiles below, and the massive Askja bed between older ash and the tentative A1510 horizon. The SD contact disagreement and 8–12 cm range at Askja survive. |
+| Daðastaðaleiti | 1 complete | FS412 pp. 7–8 and 22 describe an undisturbed horizon across the trench. Its 2 cm ceiling is still an upper limit. |
+| C117 and X101 | 2 unknown | Discontinuous ash. A range or local maximum gives no assurance of a complete sequence. |
+
 Payet–Clerc et al., Stratigraphy and Figs. 3–4, describe up to 32 proximal layers but commonly a single distal layer. They found no density-current deposits in these sections. The field party measured units and reported whole deposits in Table S.1. A decimal identifier like 5.14 is a sample within a section. It supplies neither a separate site nor an independently measured total. There is no complete per-unit thickness matrix with secure correlations for a joint phase model. Use the reported deposit once. Recover the logged unit contacts and the method of forming each total before testing phase allocation.
 
 The [independent reading](READINGS.md) compares all table rows to candidate map labels and explains why section 6 remains unresolved. Preserve both endpoints of the ranges. Keep the missing-top qualifiers on sections 32–36. Fit their numerical minima as points and score the held-out readings as exceedances under the [shared convention](../../../docs/methods/reported-minimum-fitting.md).
