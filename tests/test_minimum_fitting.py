@@ -185,3 +185,58 @@ def test_corbetti_station_crosswalk_and_original_qualifiers():
     }
     for k, metres in (("CB06", "2.43"), ("CB15", "1.87"), ("CB43", "4.95"), ("CB38", "3")):
         assert Decimal(rows[k]["Thickness"]) == Decimal(metres) * 100
+
+
+def test_al_madinah_composite_and_map_registration():
+    from benchmarks.minimum_fit_inputs import verify_direct_sections
+    from src.empirical_isopach.core.phases import read_phases
+
+    record = next(r for r in datasets() if r["slug"] == "al-madinah-1256")
+    root = data_directory()
+    verify_direct_sections(record)
+    assert verify(record) == 13
+    phases = read_phases(root / record["phases_file"])
+    assert sum(r.scope == "cumulative_all" for r in phases.readings) == 110
+    assert sum(r.scope == "undifferentiated_distal" for r in phases.readings) == 14
+
+    with (root / record["reported_file"]).open() as stream:
+        rows = {r["EvidenceID"]: r for r in csv.DictReader(stream)}
+    with (root / record["audit"]).with_name("field-marks.csv").open() as stream:
+        marks = list(csv.DictReader(stream))
+    assert len(rows) == len(marks) == len({m["SectionID"] for m in marks}) == 124
+    assert {m["C_ID"] for m in marks if m["C_ID"]} == {f"C{i:03d}" for i in range(1, 122)}
+    assert {m["SectionID"] for m in marks if not m["M_cm"]} == {"C005", "C008", "C010"}
+    assert {m["SectionID"] for m in marks if not m["C_ID"]} == {"M021", "M085", "M086"}
+    assert sum(bool(m["C_cm"]) and bool(m["M_cm"]) and m["C_cm"] != m["M_cm"] for m in marks) == 8
+
+    # Transfer the three conference-only spots through the 118 common positions.
+    def points(prefix):
+        return np.array([[float(m[prefix + k] or "nan") for k in ("_x", "_y")] for m in marks])
+
+    journal, early, station = map(points, ("M", "C", "Station"))
+    paired = np.isfinite(journal[:, 0]) & np.isfinite(early[:, 0])
+    common = np.column_stack((journal[paired], np.ones(paired.sum())))
+    matrix = np.linalg.lstsq(common, early[paired], rcond=None)[0]
+    assert np.linalg.norm(common @ matrix - early[paired], axis=1).max() < 6
+    missing = ~np.isfinite(journal[:, 0])
+    journal[missing] = (early[missing] - matrix[2]) @ np.linalg.inv(matrix[:2])
+
+    training = np.array([m["Control"] == "fit" for m in marks])
+    check = np.array([m["Control"] == "check" for m in marks])
+    assert training.sum() == 25 and check.sum() == 32
+    scale, offset = np.array([np.polyfit(x[training], y[training], 1)
+                              for x, y in zip(journal.T, station.T)]).T
+    predicted = journal * scale + offset
+    assert np.linalg.norm(predicted[check] - station[check], axis=1).max() < 3.7
+    for m, (x, y) in zip(marks, predicted, strict=True):
+        row = rows[m["SectionID"]]
+        assert row["Lon"] == f"{39 + 46 / 60 + (x - 556.5) / 8850:.6f}"
+        assert row["Lat"] == f"{24 + 20 / 60 + (562 - y) / 9720:.6f}"
+        cm = m["M_cm"] or m["C_cm"]
+        assert cm == (row["Thickness"] or row["Limit_cm"])
+        if m["SectionID"] == "M027":
+            assert m["Used_cm"] == "<2" and row["Kind"] == "upper_limit"
+        elif int(cm) < 3:
+            assert m["Used_cm"] == ">=" + cm and row["Kind"] == "lower_limit"
+        else:
+            assert m["Used_cm"] == cm and row["Kind"] == "measurement"

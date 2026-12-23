@@ -129,6 +129,9 @@ def verify_direct_sections(record):
         if phase["Phases"] == "undifferentiated":
             assert phase["SequenceScope"] == "undifferentiated_distal"
             assert phase["PhaseAttribution"] in {"ambiguous", "unknown"}
+        elif phase["Phases"] == "ALL":
+            assert phase["SequenceScope"] == "cumulative_all"
+            assert phase["PhaseAttribution"] == "certain"
         else:
             assert phase["Phases"] and phase["SequenceScope"] == "single_phase"
             assert phase["PhaseAttribution"] in {"certain", "ambiguous"}

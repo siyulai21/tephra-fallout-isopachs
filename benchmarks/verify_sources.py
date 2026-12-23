@@ -33,6 +33,7 @@ SURVEYS = ("askja-1875", "el-chichon-1982", "fuji-1707", "mount-st-helens-1980",
 # Source replay and field sensitivity are distinct. The names are explicit so
 # removing a check or adding an edition without replay is visible in review.
 CHECKS = (
+    Check("minimum_fit_inputs --direct-sections al-madinah-1256", ("al-madinah-1256",)),
     Check("minimum_fit_inputs --direct-sections corbetti-wkyp", ("corbetti-wkyp",)),
     Check("spurr_1992 --verify", ("spurr-1992",)),
     Check("spurr_1992_archive --verify", ("spurr-1992",)),
