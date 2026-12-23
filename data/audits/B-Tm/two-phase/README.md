@@ -23,7 +23,7 @@ P1 denotes the early, predominantly comenditic fallout, P2 the later, mainly tra
 
 At Shuangmufengdong, use ~60 cm for SMFD-1 over peat. The [same column](figures/sun-cols-numbered.jpg) gives ~220 cm including ~20 cm of mud. The upper falls therefore account for ~140 cm. Allow 5 cm for reading and up to 10 cm for exclusion of the black interbed, as in the principal audit. The resulting **125–145 cm** is conditional on the basal reading and the placement of SMFD-2 through -4 in P2 under [Yang et al.](https://eartharxiv.org/repository/object/3625/download/7231/), Fig. 3 and lines 197–215. Omit the upper package when testing possible remobilization. Do not also fit the combined 185–205 cm.
 
-A thickness reported for an individual bed may only give a minimum on the whole eruption. The component retains its own qualifier. Lower limits fit at threshold and score one-sided. Ranges and ceilings retain censoring. The raw table has 15 direct P1 and 28 direct P2 readings. After the [section audit](../../section-completeness.md), DFH-6 contributes its 26 cm total once with P2 share one, leaving 27 direct P2 readings.
+A thickness reported for an individual bed may only give a minimum on the whole eruption. The component retains its own qualifier. Lower limits fit at threshold and score one-sided. Ranges and ceilings retain censoring. The two-phase design has 15 direct P1 and 28 direct P2 readings.
 
 ### Why YLW and DFH enter phase 2
 

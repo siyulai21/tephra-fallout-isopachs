@@ -8,7 +8,6 @@ from scipy.special import logsumexp
 
 from ..core.likelihood import normal_log_event
 from ..core.phases import Design
-from ..core.sections import composition_loss
 from ..core.validation import valid_training
 from .latent import CloudPrior, LatentFall
 from .wrapped_angular import gap_thinning
@@ -58,7 +57,7 @@ class Calibration:
         return np.column_stack((known, self.latent.log_cm(xy)))
 
 
-def calibrate(base_log_cm, pivot, observations, operators, *, latent_power=None, compositions=()):
+def calibrate(base_log_cm, pivot, observations, operators, *, latent_power=None):
     """One event per residual reading. Alternative sums compete within that event.
 
     Inputs are the n x k direct-fit predictions at the n remaining sites, the k
@@ -79,21 +78,14 @@ def calibrate(base_log_cm, pivot, observations, operators, *, latent_power=None,
     obs = observations.subset(indices)
     sigma = np.hypot(_LOG2, obs.log_sd)
 
-    shares = [(i, c) for i, c in enumerate(compositions) if c]
-
     def scores(params):
         log_cm = transform(base_log_cm, pivot, params[:2*k].reshape(k, 2))
         if prior is not None:
             auxiliary = prior.decode(params[-4:]).log_cm(observations.xy)
             log_cm = np.column_stack((log_cm, auxiliary))
         means = logsumexp(log_cm[indices] + mask, axis=1)
-        events = normal_log_event(obs.log_value, means, sigma, obs.censored,
-                                  obs.lower_censored, obs.interval_log_upper)
-        # A closed log contributes one observation of scale. Composition is
-        # conditional on that scale and contains no second thickness reading.
-        for i, parts in shares:
-            events[starts[i]] -= composition_loss(log_cm[i], parts)[0]
-        return events
+        return normal_log_event(obs.log_value, means, sigma, obs.censored,
+                                obs.lower_censored, obs.interval_log_upper)
 
     def loss(params):
         terms = np.logaddexp.reduceat(scores(params), starts) - np.log(counts)
@@ -125,10 +117,8 @@ def calibrate(base_log_cm, pivot, observations, operators, *, latent_power=None,
         # When the missing phase has no exclusive reading, allow exactly zero
         # by comparing the nested model with the extra field removed.
         null = [tuple(tuple(j for j in group if j != k) for group in op) for op in operators]
-        reduced = tuple(tuple((tuple(j for j in group if j != k), weight)
-                              for group, weight in parts) for parts in compositions)
-        if all(all(op) for op in null) and all(g for parts in reduced for g, _ in parts):
-            control = calibrate(base_log_cm, pivot, observations, null, compositions=reduced)
+        if all(all(op) for op in null):
+            control = calibrate(base_log_cm, pivot, observations, null)
             if best.fun >= control.loss - 1.e-6:
                 raise ValueError("No positive latent contribution supported over the zero field")
     logp = scores(best.x)
@@ -266,6 +256,5 @@ def fit(design: Design, *, latent_power=None, sequence=None, fixed_total=False, 
     predictions = np.empty((len(rows), len(bases)))
     for i in range(0, len(rows), 256):
         predictions[i:i + 256] = np.column_stack([_median(b, obs.xy[i:i + 256]) for b in bases])
-    update = calibrate(predictions, pivot, obs, operators, latent_power=latent_power,
-                       compositions=[design.compositions[i] for i in rows] if design.compositions else ())
+    update = calibrate(predictions, pivot, obs, operators, latent_power=latent_power)
     return JointField(design, tuple(bases), pivot, update, rows)

@@ -8,7 +8,7 @@ For sparse phases supply a verified whole-deposit fit to `joint`. Add `--fixed-t
 
 ## Run a reconstruction
 
-Declare all units in ALL. Use a [register](../NEW_ERUPTION.md#phase-table-columns) by slug or a reviewed [CSV](../../templates/phases.csv). Resolve aliases and overlaps. Use `fit` for standalone totals and `joint` for components. Never concatenate a survey and its components.
+Use a [register](../NEW_ERUPTION.md#phase-table-columns) by slug or a reviewed [CSV](../../templates/phases.csv). Declare all units in ALL. Resolve aliases, overlaps, incomplete sections and alternatives first. Never concatenate a survey and its components. Use `fit` for standalone totals (verified ALL or undifferentiated, one per section) and `joint` for components. Neither automatically combines sources.
 
 ```sh
 tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
@@ -23,15 +23,15 @@ At Pollena the exclusion keeps Pozzonuovo US2 in place of the alternative US1. F
 
 | Register evidence | Effect on a phase |
 |---|---|
-| Certain A without verified section coverage | Fits the geometry and base thickness of A. A blank for B says nothing about B. |
+| Certain A | Fits the geometry and base thickness of A. A blank for B says nothing about B. |
 | Certain A+B | Jointly adjusts the selected fields through their predicted sum at this location. |
 | `ALL` with `cumulative_all`, including unknown or ambiguous attribution | Constrains the full sum once. The observed thickness, limit or range gives no phase shares. |
 | Explicit alternatives such as A or A+B, written `A\|A+B` | One likelihood averaged over the listed interpretations with equal initial weights. The conditional weights describe this model, with no independent stratigraphic authority. |
 | Unknown named subset or ambiguous local unit without alternatives | Retained as unresolved by default, even if the observed bed itself is complete. |
-| Standalone `undifferentiated` bed of unknown coverage (default) | One event for the sum of all declared phases, conditional on preservation. Keep the original measurement, minimum, range or ceiling. |
+| Standalone `undifferentiated` bed (default) | One event for the sum of all declared phases, conditional on preservation. Keep the original measurement, minimum, range or ceiling. |
 | Explicitly audited unresolved primary beds within one `--minimum-section` | Sum only the lower endpoints within this physical section once as a whole-deposit minimum. This option asserts disjointness and event attribution. Never apply it to potentially overlapping beds or different localities. |
 
-[Observation handling](../../src/empirical_isopach/core/phases.py) aligns evidence IDs after the spatial sort, checks section positions, rejects overlapping phase operators within a section and preserves the source checksum. No nearest-site joins. Fit [reported minima at threshold](reported-minimum-fitting.md), retain upper and interval events, and evaluate withheld minima separately as exceedances. [Complete local sections](section-completeness.md) can constrain the total once even where some phases are invisible. Keep all rows of each verified log together.
+[Observation handling](../../src/empirical_isopach/core/phases.py) aligns evidence IDs after the spatial sort, checks section positions, rejects overlapping phase operators within a section and preserves the source checksum. No nearest-site joins. Fit [reported minima at threshold](reported-minimum-fitting.md), retain upper and interval events, and evaluate withheld minima separately as exceedances. The phase table cannot establish that a sequence is exhaustive or that two IDs are distinct physical exposures.
 
 ### Whole beds by default
 
@@ -42,11 +42,11 @@ tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
   --exclude DV472-146-E --no-undifferentiated-as-total --output results/pollena-resolved
 ```
 
-The default applies to standalone `undifferentiated` beds of unknown coverage and preserved minima. An audited `--minimum-section` takes precedence. The command rejects exclusions that leave a component as a total. Preserve source classifications. This assumption cannot verify completeness.
+The default selects `Phases=undifferentiated` in distal or subset rows. **Exclude known partial packages first.** An audited `--minimum-section` takes precedence. The command rejects exclusions that leave a component as a total. Preserve source classifications. This assumption cannot verify completeness.
 
 `review.json` records assumed IDs in `assumed_totals` and their original measurement, limit or range in `assumed_total_constraints`. On the sum map coloured symbols represent totals. Circles include minima fitted at threshold, squares show range lower endpoints and downward triangles show upper limits. Grey dots locate other constraints.
 
-For verified totals, `cumulative_constraints` preserves attribution and qualifiers even with undifferentiated totals off. The original 19 ambiguous [Lengai](../../data/audits/oldoinyo-lengai-2007/README.md) totals match the survey (17 measurements, two ranges). Without verified section coverage a complete component alone gives at most a floor after audit. Its ceiling cannot cap the sum.
+For verified totals, `cumulative_constraints` preserves attribution and qualifiers even with undifferentiated totals off. All 19 ambiguous [Lengai](../../data/audits/oldoinyo-lengai-2007/README.md) totals match the survey (17 measurements, two ranges). A complete component alone gives at most a floor after audit. Its ceiling cannot cap the sum.
 
 ## Model and limits
 

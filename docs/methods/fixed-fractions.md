@@ -39,8 +39,6 @@ For each audited event evaluate its candidate sums in linear thickness. Average 
 
 A standalone undifferentiated bed enters as a whole bed, subject to the [evidence rules](joint-phases.md). Such beds and verified totals constrain the original field. Once fixed, their likelihood is constant in the shares. Exclude them from fraction fitting and feature scales. Never infer a phase from an uncorrelated bed. Compare disjoint lower endpoints within one section against the fixed median. A conflict can reflect preservation, measurement error or field error. Fractions alone cannot remove it.
 
-For a [complete local section](section-completeness.md) combined from uniquely identified beds, use only its conditional composition score here. If a bed has a range, use the closest composition consistent with its endpoints. The supplied field has already fixed the total. No additional thickness residual enters the fraction fit. The phase predictions sum to that field everywhere, including where its median differs from a measured total. A verified whole bed without measured shares gives no fraction information.
-
 ## Missing phases and unlabelled lobes
 
 Declare a geologically motivated extra, disjoint unit in the design **before** interpreting ALL. Pass its name as `ghost`. The prior centres its share at 0.10 when other intercepts are equal and features vanish. It is a regularization choice. The ghost may enter a subset but has no direct row or free directional tilt. Competition with other phases still changes its share. Multiple indistinguishable missing beds should stay pooled.

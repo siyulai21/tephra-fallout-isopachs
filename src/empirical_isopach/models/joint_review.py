@@ -13,7 +13,6 @@ from scipy.special import logsumexp
 from ..core.catalog import data_directory, datasets
 from ..core.numerics import current_backend
 from ..core.phases import design, read_phases
-from ..core.sections import BedRange
 from ..visualization.contour_limits import local_half_width
 from ..visualization.deposit_field import PolarField, doubling_levels, polar_nodes
 from ..visualization.deposit_integrals import largest_gap, within_cells
@@ -88,17 +87,6 @@ def _total_constraints(study, evidence):
             obs = dict(kind="measurement", thickness_cm=value)
         result[row.evidence] = dict(section=row.section, row_id=int(data.row_ids[i]),
                                     phase_attribution=row.attribution, **obs)
-        if row.section_completeness == "complete":
-            parts = study.compositions[i]
-            record = result[row.evidence]
-            record.update(evidence=study.evidence[i], section_completeness="complete")
-            if parts and isinstance(parts[0][1], BedRange):
-                record["component_bounds"] = [
-                    dict(phases=[study.names[j] for j in group], **asdict(bounds))
-                    for group, bounds in parts]
-            else:
-                record["shares"] = [dict(phases=[study.names[j] for j in group], share=share)
-                                    for group, share in parts]
     return result
 
 
@@ -188,8 +176,7 @@ def write_review(model, output, *, excluded=(), minimum_sections=(), sequence_re
                         phase_log10_cm=[g.log10_cm for g in grids], total_log10_cm=total.log10_cm)
     report = dict(status="development only, no joint interval or coverage guarantee",
                   base=joint.gap_thinning.NAME, numerics=current_backend().name,
-                  input_sha256=table.sha256, sections_sha256=table.sections_sha256,
-                  vent_lonlat=table.vent, excluded=sorted(excluded),
+                  input_sha256=table.sha256, vent_lonlat=table.vent, excluded=sorted(excluded),
                   assumed_totals=study.assumed_totals,
                   assumed_total_constraints=_assumed_constraints(study),
                   cumulative_constraints=_total_constraints(
