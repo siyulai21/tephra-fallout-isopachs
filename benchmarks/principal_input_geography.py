@@ -35,6 +35,7 @@ SURVEY_RELIEF = {
     "sii-aks-1700": ROOT / "data/audits/sii-aks-1700/terrain.json",
     "kelud-2014": ROOT / "data/audits/kelud-2014/terrain.json",
     "santa-maria-1902": ROOT / "data/audits/santa-maria-1902/terrain.json",
+    "sunset-crater-1085": ROOT / "data/audits/sunset-crater-1085/terrain.json",
     "spurr-1992": ROOT / "data/sources/spurr-1992/relief/terrain.json",
     "oldoinyo-lengai-2007": ROOT / "data/audits/oldoinyo-lengai-2007/terrain.json",
 }
@@ -47,7 +48,7 @@ def survey_tiles(slug):
     for tile in tiles:
         path = receipt.parent / tile["file"]
         allowed = {"cerro-negro-1995": (1,), "kilauea-1924": (1,), "al-madinah-1256": (1,), "oldoinyo-lengai-2007": (1,),
-                   "sii-aks-1700": (1,), "santa-maria-1902": (1, 3), "kelud-2014": (1, 3, 15), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
+                   "sii-aks-1700": (1,), "santa-maria-1902": (1, 3), "sunset-crater-1085": (1, 3), "kelud-2014": (1, 3, 15), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
         if (tile["case"] != slug or tile["arcseconds"] not in allowed
                 or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
             raise ValueError(f"Check observation relief for {slug}: {path.name}")
@@ -137,13 +138,13 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
         from src.empirical_isopach.visualization.relief import shade
         z = spurr_elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
         rgb = shade(z, mask, x, y)
-    elif (ATLAS_CASE.get() == "santa-maria-1902" and resolution == MAP_RESOLUTION
+    elif (ATLAS_CASE.get() in {"santa-maria-1902", "sunset-crater-1085"} and resolution == MAP_RESOLUTION
           and max(np.ptp(x), np.ptp(y)) <= 60):
         from src.empirical_isopach.visualization.relief import sample_relief, shade
         z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)),
-                                survey_tiles("santa-maria-1902"), ((1, 30), (3, 60)))
+                                survey_tiles(ATLAS_CASE.get()), ((1, 30), (3, 60)))
         if tile is None:
-            raise ValueError("Extend the Santa María survey relief")
+            raise ValueError(f"Extend the {ATLAS_CASE.get()} survey relief")
         rgb = shade(z, mask, x, y)
     elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007",
                               "sii-aks-1700", "kelud-2014", "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
