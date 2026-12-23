@@ -1,21 +1,46 @@
-# Kīlauea (Hawaiʻi, USA) · 11–27 May 1924
+# Kīlauea (Hawaiʻi, USA)
 
-**[Halemaʻumaʻu explosions](https://doi.org/10.1016/j.jvolgeores.2026.108589)** · Primary ash and lapilli from the whole sequence
+**Eruption age** 11–27 May 1924 · **Mapped fallout** Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2026.108589)
 
-[Reported CSV](../../data/inputs/kilauea-1924-reported.csv) · [Fitting CSV](../../data/inputs/kilauea-1924-fitting.csv) · [Phase observations](../../data/inputs/kilauea-1924-phases.csv) · [Observation atlas and site index](observations/README.md) · [Field evidence](../../data/audits/kilauea-1924/README.md)
+## Primary reconstruction
 
-## Transport-trend reconstruction
+**[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 196 observations · **0.01696 km³** of bulk fallout on the median map.
 
-The field survey and historical accounts supply 196 thickness constraints across more than 50 explosions. There are 193 aggregate readings and three undifferentiated ash observations. No site supports a breakdown by explosion. Only 10 readings supply point depths, including eight provisional interpretations of figure labels. The fit uses 157 intervals, 22 upper limits and seven minima. Minima enter at their preserved depth.
+[Reported CSV](../../data/inputs/kilauea-1924-reported.csv) · [Fitting CSV](../../data/inputs/kilauea-1924-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/kilauea-1924-phases.csv) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/79b1858d3c53ec4772d3954530c5d0012361845d/eruptions/kilauea-1924/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/kilauea-1924/provenance.json) · [Field audit and sensitivity](../../data/audits/kilauea-1924/README.md)
 
-**The median map integrates to 0.01696 km³ of bulk airfall. Treat this as an extrapolation.** About 91% lies outside the convex hull of all stations and 71% beyond the farthest station. Changing the eight labels back to their keyed thickness classes leaves too few measured beds for nested validation and gives a physically impossible remote maximum on a full-data fit.
+Eight of ten spot depths use provisional figure labels. The 16 cm loop misses 29 of 39 qualifying sites, including most of the thick southern deposits. The 2 cm outline encloses 180 sites but misses J02 to the southwest, where the median gives 1.02 cm against a 20.32 cm minimum. Geographic fold 0 misses both point depths. The median falls below all seven minima and exceeds 21 of 22 upper bounds. Of the integrated volume, 91.4% lies outside the station hull and 70.7% beyond the farthest site. Omitting the Kapāpala road reading reduces the diagnostic estimate by 88%. Using only the keyed classes at all survey disks gives a physically impossible remote maximum. The power law diverges on an infinite plane. Treat the volume as highly uncertain.
 
-[Full fit and checks](results/angular-reach+transport-trend/README.md) · [Volume estimates](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Withheld predictions by fold](results/angular-reach+transport-trend/folds.csv) · [Local relief check](../../data/audits/kilauea-1924/terrain-check.png) · [Extrapolation check](../../data/audits/kilauea-1924/distance-check.png)
+![Kīlauea (Hawaiʻi, USA) at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 
-![Median field at full, proximal and intermediate scales](results/angular-reach+transport-trend/deposit.png)
+The 2 cm outer contour encloses 180 of 196 accepted records. The largest gap between station bearings spans 24.7° clockwise from 331.7°. It accounts for **0.000464 km³ (2.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
-The innermost 16 cm contour misses 29 of 39 qualifying observations. The maximum on the grid is 30.27 cm despite six profiles over 50 cm. At the Cone Hill fissure the median gives just 1.02 cm against a 20.32 cm minimum. Omitting the fissure more than doubles the diagnostic volume.
+### Geometry and prediction
 
-The pointwise quartile surfaces integrate to 0.005235 and 0.06271 km³. There is no joint volume interval. The exponential and Weibull continuations give 0.002063 and 0.002068 km³. The power law yields 0.2166 km³ on Earth and diverges on an infinite plane.
+The median grid peaks at 30.3 cm 0.0306 km from the vent at 96.0° clockwise from north. The nearest accepted site is 0.464 km from this peak. Check the [station predictions](results/angular-reach+gap-thinning/sites.csv) before interpreting a maximum between sites.
 
-Mean measured log loss and nominal 95% coverage are 2.524 and 75% for geographic blocks, 2.479 and 75% for quadrants, and 1.545 and 100% for the outer band. One geographic block misses both point observations and the outer minimum has exceedance loss 8.644. The figure interpretations and preservation of historical deposits need further checking.
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 4/4 | 4 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 1 (1) | 0 (0) | 0 (0) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+gap-thinning/support.json) · [Each contour and its field support](results/angular-reach+gap-thinning/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 10 | 2.524 | 75.0% | 7 | 2.799 |
+| Quadrants | 10 | 2.479 | 75.0% | 7 | 3.213 |
+| Outer distance band | 5 | 1.545 | 100.0% | 1 | 8.644 |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+gap-thinning/folds.csv) · [Fit diagnostics](results/angular-reach+gap-thinning/report.json) · [Map checks](results/angular-reach+gap-thinning/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 0.01696 | 0.002063 | 0.2166 | 0.002068 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.00523 and 0.0627 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+gap-thinning/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+gap-thinning/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+gap-thinning/median-grid.npz) · [Reconstruction files](results/angular-reach+gap-thinning/README.md)

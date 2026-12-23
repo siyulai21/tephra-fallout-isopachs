@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Hawaiʻi
+
+[Kīlauea 1924](../../data/audits/kilauea-1924/README.md) adds 192 survey marks and four historical depths for all May explosions. Three sites have no pulse attribution. Both methods give 0.01696 km³, 91% outside the station hull. Recover the USGS workbook to check eight provisional labels, two conflicts and overlapping marks. Verify the Kapāpala gate and Cone Hill localities before interpreting the volume.
+
 ## Handover on 23 December 2026 UTC · Aniakchak and Aira
 
 [Aniakchak 1931](../../data/audits/aniakchak-1931/PHASES.md) and [Aira](../../data/audits/aira-osumi/PHASES.md) bring coverage to 13 of 42 at base b45f5056. The registers add 103 readings and 39 sections. Keep U1426A and D separate and use one in a single field. WB6-T4 is AT. The expanded maps test preserved sequences. Only one Aniakchak measurement checks coverage and the Aira distal test covers one of eleven. Keep both signed opening editions. Look next at Pinatubo 1991 and Taupō 232, subject to live directives and ownership.
-
-## Handover on 23 December 2026 UTC · Changbaishan and Mazama
-
-[B-Tm](../../data/audits/B-Tm/two-phase/README.md) and [Mazama](../../data/audits/Mazama/PHASES.md) bring coverage to 11 of 42 at base d3b33665. The companions add 14 sections and correct Miyamoto V to stop 102. Use P2 at YLW and DFH-6 under the conditional northeastern correlation. Expanded transport-trend maps use 152 and 307 sites. The gap-thinning catalogue preserves the 150 and 304-site editions. Keep Saanich B holes separate, group repeats, and distinguish Young’s wider sequence from the climactic target. Only one secure co-ignimbrite constraint enters the phase design. Next priorities include Aniakchak 1931 and Aira Osumi.
 
 ## Session cadence
 

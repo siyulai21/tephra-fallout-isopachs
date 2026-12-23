@@ -54,9 +54,8 @@ Fig. 9 reports 5–10 inches of gravel beneath boulders on the north side, Fig. 
 Search on 23 December 2026 covered both sides of the dispersal, with and without diacritics. Searches by English and Hawaiian place names, `Kilauea 1924 ash depth`, `Halemaumau phreatic`, `Pahala inches`, `Prison Camp Kau road`, `Cone Hill 1920 chasm`, `pahū Kīlauea`, `lehu pele`, `Ka Hoku o Hawaii Mei 1924` and `lepo Pāhala` included newspaper indexes, Nūpepa, Papakilo, archival histories, HVO and journal listings. The [NPS history](https://npshistory.com/publications/havo/gathering-on-the-rim.pdf) and [Keauhou historical study](https://www.kumupono.com/wp-content/uploads/2021/03/He-Wahi-Moolelo-No-Keauhou.pdf) place prison crews at Nāmakanipaio. [Rowland and Munro (1993), Fig. 1](https://www.soest.hawaii.edu/earthsciences_archive/FACULTY/ROWLAND/pdfs/Mauna_Iki_BV.pdf) show Cone Peak beside the fissures. A [1910s level survey](https://www.govinfo.gov/content/pkg/SERIALSET-06644_00_00-005-0766-0000/pdf/SERIALSET-06644_00_00-005-0766-0000.pdf) also identifies the Cone Flag and camp area. Later Kapāpala Gate #1 and #2 monitoring locations have different possible gate identities. Neither is a direct 1924 station fix.
 
 - Traced the [USGS publication record](https://pubs.usgs.gov/publication/70274211), DOI metadata, survey names, author and sample codes including K22-DD132 and K23-DD143, the [2025 data release](https://doi.org/10.5066/P13AY2GB), Data.gov, ScienceBase, publisher supplement and available personal holdings. [Table S1](https://ars.els-cdn.com/content/image/1-s2.0-S0377027326000624-mmc1.xlsx) summarizes particle statistics by lithofacies. Its ranges and shape parameters supply no local bed depths. Fig. 14 is a componentry example with no established join to an individual disk. No placeholder was read as zero.
-- **Priority for revision** is [USGS 66ad82b1d34e20d4a035915d](https://www.sciencebase.gov/catalog/item/66ad82b1d34e20d4a035915d). Its metadata explicitly lists thickness. The file service returned HTTP 403 here and searches found no accessible duplicate station table. All D positions, counts and readings are provisional for this reason. Replace provisional fields by station identity, resolve hidden profiles and check the ten rings before refitting. The [May HVO bulletin](https://pubs.usgs.gov/publication/70268177) and [Stearns (1925)](https://doi.org/10.1007/BF02719505) remain follow-up leads for exact locations and thicknesses. Indexed descriptions alone added no station pair.
+- **Priority for revision** is [USGS 66ad82b1d34e20d4a035915d](https://www.sciencebase.gov/catalog/item/66ad82b1d34e20d4a035915d). Its metadata explicitly lists thickness. The file service returned HTTP 403 and searches found no accessible duplicate station table. All D positions, counts and readings are provisional for this reason. Replace provisional fields by station identity, resolve hidden profiles and check the ten rings before refitting. The [May HVO bulletin](https://pubs.usgs.gov/publication/70268177) and [Stearns (1925)](https://doi.org/10.1007/BF02719505) remain follow-up leads for exact locations and thicknesses. Indexed descriptions alone added no station pair.
 - Searches for ash at Waiʻōhinu, Wood Valley, Hilo, Hakalau, the Hāmākua coast and the Pāhoa–Makuʻu railway, and for Lake Waiau, bog or peat sections, Hilo HSDP boreholes, offshore cruise cores and ODP/IODP tephra did not yield another measured 1924 bed with a location. Older Kīlauea tephra and marine ash layers of indeterminate age cannot be assigned to May. No hole was accepted. [Seven occurrences](archive-sites.json) retain those reports, including the two films at Pāhala and Makaopuhi. Gazetteer coordinates in the [Hawaiʻi GNIS file](https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_HI_Text.zip) locate named features, with Pāhoa representing the railway report. No numerical absence, detection threshold or fit weight follows from a trace or blank.
-
 
 ## Map registration
 
@@ -128,3 +127,57 @@ im.crop((55, 88, 945, 521)).save(out / "legend.png")
 ```
 
 </details>
+
+## Volume and withheld predictions
+
+[Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/79b1858d3c53ec4772d3954530c5d0012361845d/eruptions/kilauea-1924/results/angular-reach+transport-trend) · [Catalogue reconstruction](../../../eruptions/kilauea-1924/results/angular-reach+gap-thinning/README.md) · [Sites](../../../eruptions/kilauea-1924/results/angular-reach+gap-thinning/sites.csv) · [Folds](../../../eruptions/kilauea-1924/results/angular-reach+gap-thinning/folds.csv)
+
+**The model extrapolates most of the volume.** Both the requested transport trend and the catalogue’s gap thinning give **0.01696 km³** of bulk fall. Treat this as the integral of a conditional thickness surface. The map fails to reproduce the thick southern deposits, overstates thin margins and is exceptionally sensitive to J03 and the reading of eight labels. An estimate of erupted mass or dense-rock equivalent would require further evidence.
+
+All three reconstructions use the same 196 positions, qualifiers and split identities. The fits use the engine at [9ef74f38](https://github.com/siyulai21/tephra-fallout-isopachs/commit/9ef74f38a68103ecd36facc9201c89943643477b), before the joint-model update. The other catalogue changes do not affect the case inputs. The original fits, integration, volume files and individual withheld runs passed numerical checks. The gap correction is inactive throughout. Its median grid values, folds and scores match transport trend exactly. The smooth narrow comparison uses the same evidence.
+
+| Model | Median km³ | Pointwise quartile integrals km³ | Geographic loss | Quadrant loss | Outer loss | Volume outside hull | Beyond last site |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Transport trend | 0.01696 | 0.005235–0.06271 | 2.524 | 2.479 | 1.545 | 91.4% | 70.7% |
+| Gap thinning | 0.01696 | 0.005235–0.06271 | 2.524 | 2.479 | 1.545 | 91.4% | 70.7% |
+| Smooth narrow | 0.01116 | 0.003173–0.05511 | 2.587 | 2.497 | 1.582 | 86.9% | 56.4% |
+
+The model gives no joint volume interval. For gap thinning the convex hull covers 62.77 km², the outermost site is 22.71 km away and 88.3% of volume is in deposits thinner than 1 cm. The largest gap in bearing spans 24.7° north-northwest, accounting for only 2.7% of volume. The unsurveyed distances in other directions dominate. [Survey calculation](../../../benchmarks/wrapped_angular/survey_extent.py) using `case_result` on each registered input and model packet.
+
+[Thickness–area comparison](../../../eruptions/kilauea-1924/results/angular-reach+gap-thinning/volume-methods/volume-methods.csv) uses 12 consecutive levels from 2.828 to 19.027 cm. These pass the site and refinement tests with at least half the perimeter inside the hull. The shared inner volume is 0.001323 km³. The multi-segment exponential and Weibull continuations give totals of 0.002063 and 0.002068 km³. The Earth-limited power law gives 0.2166 km³ and diverges on an infinite plane. The large disagreement is almost entirely in the thin continuation.
+
+![Median isopachs on local summit relief at three scales](terrain-check.png)
+
+- **Proximal.** The innermost 16 cm contour contains 14 sites. At D081 the median is 21.3 cm against 43. The grid maximum of 30.27 cm near the vent falls short of all six >50 cm profiles. The crater interior has no direct thickness control within 489 m of the origin.
+- **Intermediate.** The 16 cm loop misses 29 of the 39 stations with a point depth, minimum or lower endpoint of at least 16 cm. Several thick profiles straddle the southern rim. D127, D128 and D132 exceed 50 cm but the median there is 9–11 cm. The western D125 reads 20 cm where the model gives 3.65 cm. Modern relief helps locate the groups. It includes later collapses and lava filling.
+- **Full footprint.** The 2 cm line encloses 180 sites. Its maximum reach of 3.98 km is at 76.5° clockwise from north. J02 on the southwest rift lies outside it despite ≥20.32 cm. In contrast, the map exceeds the red-class upper limit at **all 21** red marks. J01 is the only satisfied upper bound. The median lies inside 101 of 157 intervals, below 43 and above 13. It falls below all seven minima. The four displayed loops are smooth at the 2% chord scale with no flagged bends. The extension eastward across sparse control needs separate scrutiny from local contour shape. See the [observation maps](../../../eruptions/kilauea-1924/observations/README.md) for distant stations outside the contour frame.
+
+The standard geographic buffer rule reduced 101.83 m to 50.91 m to retain nested training support. It uses coordinates and kinds alone. Negative log scores give each populated fold equal weight. For all three models the ten point readings have 75% mean coverage at nominal 95% in both block and quadrant tests. Geographic fold 0 and quadrant 2 each miss both their measured sites. Pooled geographic coverage is 8/10. The five outer point readings are all covered. These are development checks and the eight provisional labels contribute to them.
+
+| Gap thinning and transport trend | Minimum loss | Upper-limit loss | Interval loss |
+|---|---:|---:|---:|
+| Geographic blocks | 2.799 | 1.742 | 1.198 |
+| Quadrants | 3.213 | 1.366 | 1.198 |
+| Outer band | 8.644 | 0.808 | 0.799 |
+
+Minima enter fitting at their lower endpoints and evaluation as exceedance events. The outer test includes only one minimum, J02. Its low probability of exceedance shows how little the point coverage alone says about recovery of the thick deposit.
+
+## Sensitivity to the field evidence
+
+[Diagnostic fits](sensitivity.csv) give whole-Earth bulk volume, the areas above 1, 5 and 10 cm, vent thickness and four readings 2 km away on cardinal bearings. Each row refits the same gap-thinning model once on the indicated input. The exploratory calculation uses the accelerated backend, `sample_field` with 60 angles, the default radial grid and `within_cells`. No holdout scores were used to pick an alternative. The coarser baseline is 0.01694 km³. Numerical checks alone can admit a physically impossible field.
+
+**What the ring labels change.** The initial class-only intake (`bins`) left just two point depths. The standard four-outer, three-inner geographic design failed for insufficient support before scoring. On reinspection, eight isolated black numerals by ringed disks gave class-consistent spot readings. Adoption rests on the symbols and units above. Their interpretation needs checking against the underlying survey. The class-only fit predicts an impossible increase in thickness far from the survey. At 240 angles it integrates to 0.00440 km³ within 21.85 km, then grows to a false peak of 5.96 million cm near 328 km at bearing 264°. Its global integral exceeds a million km³. Omitting the ten ringed sites (`labels`) also produces an impossible result. Reject both extrapolations. They supply no volume bounds.
+
+![Peak thickness by radius for the adopted field and the failed class-only alternative](distance-check.png)
+
+Using every ring number (`numeric`) even where it conflicts with the legend gives 0.01668 km³. Omitting D120 and D191 instead gives 0.01960 km³. Removing all 21 partly obscured circles (`arcs`) increases the diagnostic estimate to 0.03035 km³. The two conflicting numbers and the unconfirmed cyan sliver remain outside the adopted point measurements. To replay the initial failure, retain the four historical records and replace the eight adopted figure labels with the intervals in the field ledger. The initial fitting CSV has SHA-256 `3d0ebf6a4b62a4120673a4d1c8e93061182062e77e57451a54e4dfcf4282082c`.
+
+**Historical control.** Omitting the historical survey (`historic`) gives 0.00790 km³. Dropping just J03 gives 0.00201 km³, down 88%, even as the 5 cm area grows slightly. Omitting J02 gives 0.04404 km³ and a suspect 10 m vent depth. Omitting J01 or J04 gives 0.01794 or 0.01744 km³. Recoding the two measured road depths as minima, or the J02 minimum as a point of the same thickness, preserves their numerical training depths under the minimum rule. Such changes would alter evaluation and qualifiers. Keep all four original records visible while checking their exact locations, preservation and material.
+
+Removing both outlying readings beyond the summit cluster (`outer`, Mauna Iki J01 and Kapāpala J03) gives 0.002435 km³. For context the median at J01 is 0.23 cm against an upper limit of 0.3175 cm. The median at J03 is 0.179 cm against the 0.3175 cm observation.
+
+**Positions.** Moving J02 about 565 m northeast along the fissure to pixel (4030, 2490) on the old sheet (`chasm`) gives 0.01769 km³. Moving the common origin about 18 m to the centre of the outer dashed ring at Fig. 7 pixel (1388, 1370) (`vent`) gives 0.01807 km³ and changes vent depth from 30.3 to 22.9 cm. These moves test plausible locations. The far larger effect of omitting J02 concerns the interpretation of the material itself.
+
+**Crowded profiles.** Excluding all 29 stations with another centre less than 40 m away (`close`) gives 0.01962 km³. The 10 cm area shrinks from 3.77 to 1.31 km². Because this removes both members of each close pair, it also removes evidence for strong thickness gradients.
+
+In `sliver`, treating the uncertain D193 as a separate >50 cm measurement increases the diagnostic volume by 7% to 0.01813 km³. The trial uses a 50 cm minimum at (−155.286248, 19.396388). The possible station remains excluded because the exposed fragments do not establish a distinct disk.

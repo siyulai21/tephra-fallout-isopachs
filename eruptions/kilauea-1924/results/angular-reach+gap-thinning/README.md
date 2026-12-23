@@ -1,6 +1,6 @@
 # Kīlauea, May 1924
 
-**Angular Reach + transport trend** · 196 accepted observations · 11–27 May 1924 · Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence
+**Angular Reach + gap thinning** · 196 accepted observations · 11–27 May 1924 · Ash and lapilli fall from the full Halemaʻumaʻu explosion sequence
 
 The whole-Earth median map integrates to **0.01696 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.005235 and 0.06271 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
