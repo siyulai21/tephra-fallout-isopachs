@@ -343,14 +343,27 @@ def review():
     return output, rows, stations, v
 
 
+ARCHIVED_ORIGINALS = {
+    "tyonek-b6-1958.tif",
+    "usgs-b2139-p082.png",
+    "usgs-ofr-01-370.pdf",
+}
+
+
 def verify_originals():
     evidence = read_csv(SOURCE / "files.csv")
     listed = {r["file"] for r in evidence}
     actual = {p.name for p in SOURCE.iterdir() if p.is_file() and p.name != "files.csv" and p.suffix != ".md"}
-    if actual != listed or len(evidence) != len(listed):
+    missing = listed - actual
+    extra = actual - listed
+    if extra or not missing.issubset(ARCHIVED_ORIGINALS) or len(evidence) != len(listed):
         raise ValueError(f"Review the source manifest. Unmatched files {sorted(actual ^ listed)}")
     for r in evidence:
-        if sha256((SOURCE / r["file"]).read_bytes()).hexdigest() != r["sha256"]:
+        path = SOURCE / r["file"]
+        if not path.is_file() and r["file"] in ARCHIVED_ORIGINALS:
+            print(f"{r['file']}: absent locally (archived in v0-data-sources-archive); bytes not verified live.")
+            continue
+        if sha256(path.read_bytes()).hexdigest() != r["sha256"]:
             raise ValueError(f"Source bytes changed at {r['file']}")
 
 

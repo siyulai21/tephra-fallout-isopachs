@@ -1,6 +1,6 @@
 # Field-map readings
 
-[Original pixels](../../../sources/shikotsu-1/oka-fig3.png) · [Numbered full map](oka-numbered.png)
+[Original pixels](../../../sources/shikotsu-1/oka-fig3.png) · [Numbered full map](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive)
 
 | Number | Source ID | Reading or station | Decision | Close-up |
 |---:|---|---|---|---|

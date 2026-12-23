@@ -6,7 +6,7 @@ That distinction matters at [Novarupta](#novarupta-at-the-same-17-beds). On the 
 
 [Survey results](surveys.csv) · [All 1,123 test sites](sites.csv) · [Design](PLAN.md) · [Checks by separate readers](READINGS.md) · [Reproduce the comparison or look up a station](REPLAY.md)
 
-A later [dispersed transport experiment](../../docs/methods/dispersed-transport.md) refits the spatial model on these same splits. See the [results by survey](transport.csv) for direct and dispersed forecasts and full-survey volume intervals.
+A later [dispersed transport experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) refits the spatial model on these same splits. See the [results by survey](transport.csv) for direct and dispersed forecasts and full-survey volume intervals.
 
 ## Changing the curve while keeping the geography
 

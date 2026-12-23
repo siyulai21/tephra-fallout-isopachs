@@ -1,8 +1,8 @@
 # Figure 5 reading index
 
-Find a local candidate ID or [grid square](figure-5-indexed.png). Each link opens the corresponding reading sheet. The grid uses the centre of the mark or inspection anchor, even where the annotation is in a neighbouring square.
+Find a local candidate ID or [grid square](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive). Each link opens the corresponding reading sheet. The grid uses the centre of the mark or inspection anchor, even where the annotation is in a neighbouring square.
 
-[How to read the sheets](README.md) · [Unmarked plate](../../../sources/salak-orange-tuff/figure-5.png) · [All coordinates and windows](cards.csv) · [Review ledger](../marks/localities.csv)
+[How to read the sheets](README.md) · [Unmarked plate](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [All coordinates and windows](cards.csv) · [Review ledger](../marks/localities.csv)
 
 ## Figure 5a · Deposit thickness
 

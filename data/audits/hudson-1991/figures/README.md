@@ -4,7 +4,7 @@ The two Puerto Ibáñez circles share a single 1.5 cm label. Each has a separate
 
 ## Banks and Iven survey
 
-[Streeter et al. Fig. 1 and legend](../../../sources/hudson-1991/Streeter-F1.png) · [Numbered map](banks-numbered.jpg) · [Control check](../map-control-check.csv)
+[Streeter et al. Fig. 1 and legend](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Numbered map](banks-numbered.jpg) · [Control check](../map-control-check.csv)
 
 | No. | Evidence | Circle centre | Reading | Decision | Original pixels |
 |---:|---|---|---|---|---|

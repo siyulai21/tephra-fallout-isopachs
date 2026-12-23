@@ -363,7 +363,18 @@ def publication_files(slug, vent, definition, rows, reported_file, fitting_file,
              audit / "archive-sites.json": json_bytes(dict(schema="tephra-archive-evidence-v1", sites=probes, scenarios=[]))}
     coverage = list(survey_coverage(rows, vent))
     files[audit / "coverage.csv"] = csv_bytes(list(coverage[0]), coverage)
+    archived_sources = {
+        ("aira-osumi", "osumi_thickness_text.docx"): "530f494c17d6382aa0cd617b08359bc1bf8fa14af3954e6c9c442e182087b5ab",
+        ("hudson-1991", "Streeter-F1.png"): "3d9de5283b602bfd6b4118ac9f2451321f575f269829e90550322d7462791255",
+    }
     sources = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted((source_dir or SOURCE / slug).iterdir()) if p.is_file() and p.suffix != ".md"}
+    non_redistributable = {"osumi_thickness_text.docx"}
+    for (case_slug, fname), digest in archived_sources.items():
+        if case_slug == slug and fname not in sources:
+            reason = "non-redistributable third-party source" if fname in non_redistributable else "archived in v0-data-sources-archive"
+            print(f"{fname}: absent locally ({reason}); bytes not verified live.")
+            sources[fname] = digest
+    sources = dict(sorted(sources.items()))
     files[audit / "provenance.json"] = json_bytes(dict(cases={"principal":dict(definition=definition, sha256=sha256(reported).hexdigest())},
         fitting_sha256=sha256(effective).hexdigest(), rows_reviewed=len(rows), rows_fitted=len(fitted), vent_lonlat=vent,
         distinct_fitted_coordinates=len({(r["Lon"],r["Lat"]) for r in fitted}), reported_events=dict(Counter(r["Kind"] for r in fitted)),

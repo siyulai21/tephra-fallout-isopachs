@@ -1,6 +1,6 @@
 # Orange Tuff of West Java
 
-**Published map, section and dating evidence.** Harpel and co-authors report 170 sites. Their published [Figure 5](../../sources/salak-orange-tuff/figure-5.png) supports 102 provisional thickness readings in the current interpretation. A printed marker is not a verified independent exposure. No thickness table from the original [USGS release](https://doi.org/10.5066/F7SJ1JJF) has been reconciled with this chart here. Completeness, site names, reworking, thickness limits and the vent location of a possible reconstruction remain open.
+**Published map, section and dating evidence.** Harpel and co-authors report 170 sites. Their published [Figure 5](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) supports 102 provisional thickness readings in the current interpretation. A printed marker is not a verified independent exposure. No thickness table from the original [USGS release](https://doi.org/10.5066/F7SJ1JJF) has been reconciled with this chart here. Completeness, site names, reworking, thickness limits and the vent location of a possible reconstruction remain open.
 
 | Question | Evidence and result |
 |---|---|

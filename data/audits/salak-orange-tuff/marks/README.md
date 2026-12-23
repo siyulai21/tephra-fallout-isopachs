@@ -2,7 +2,7 @@
 
 **The available chart supports 102 provisional thickness observations, conditional on the assignments below.** They comprise 69 point readings, 29 lower limits and four upper limits. The paper documents 170 sites and explicitly points to a more complete [data release](https://doi.org/10.5066/F7SJ1JJF). The chart cannot establish how many of those sites lack a usable thickness, how many overlap on the page, how many are omitted or whether all its readings agree with the missing tables.
 
-[Unmarked Figure 5](../../../sources/salak-orange-tuff/figure-5.png) · [Source and rights](../../../sources/salak-orange-tuff/README.md) · [Review ledger](localities.csv) · [Positions](positions.csv) · [Geographic registration](../registration/README.md) · [Replay](../../../../benchmarks/pacific_salak_marks.py) · [Tests](../../../../tests/test_pacific_salak_marks.py) · [Hashes](receipt.json)
+[Unmarked Figure 5](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Source and rights](../../../sources/salak-orange-tuff/README.md) · [Review ledger](localities.csv) · [Positions](positions.csv) · [Geographic registration](../registration/README.md) · [Replay](../../../../benchmarks/pacific_salak_marks.py) · [Tests](../../../../tests/test_pacific_salak_marks.py) · [Hashes](receipt.json)
 
 ## What the symbols measure
 

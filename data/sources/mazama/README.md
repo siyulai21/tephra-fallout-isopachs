@@ -28,9 +28,9 @@ The inventory identifies 222 original payloads by source, byte count and SHA-256
 | [buckland2020-esm4.docx](<buckland2020-esm4.docx>) | Buckland et al.2020; Sources of uncertainty in the Mazama isopachs | Bundled original. |
 | [buckland2020-esm5.docx](<buckland2020-esm5.docx>) | Buckland et al.2020; Sources of uncertainty in the Mazama isopachs | Bundled original. |
 | [buckland2020.html](<buckland2020.html>) | Buckland et al.2020; Sources of uncertainty in the Mazama isopachs | Bundled original. |
-| [buckland2020.pdf](<buckland2020.pdf>) | Buckland et al.2020; Sources of uncertainty in the Mazama isopachs | Bundled original. |
+| `buckland2020.pdf` (not redistributed) | Buckland et al.2020; Sources of uncertainty in the Mazama isopachs | Bundled original. |
 | [buckland2021-thesis.pdf](<https://research-information.bris.ac.uk/files/311428649/Final_Copy_2022_01_25_BUCKLAND_HM_PhD.pdf>) | Buckland, Anticipating the formation, transport and deposition of ash from the next large volcanic eruption, Bristol PhD thesis. Appendix A revisits the Mazama catalogue. | Source-linked original and acquisition checksum. |
-| [buckland2022-esm1.docx](<buckland2022-esm1.docx>) | Buckland et al.2022; Modelling transport and deposition of distal Mazama ash | Bundled original. |
+| `buckland2022-esm1.docx` (not redistributed) | Buckland et al.2022; Modelling transport and deposition of distal Mazama ash | Bundled original. |
 | [buckland2022-esm3.xlsx](<buckland2022-esm3.xlsx>) | Buckland et al.2022; Modelling transport and deposition of distal Mazama ash | Bundled original. |
 | [buckland2022.html](<buckland2022.html>) | Buckland et al.2022; Modelling transport and deposition of distal Mazama ash | Bundled original. |
 | [buckland2024-s1.xlsx](<buckland2024-s1.xlsx>) | Buckland et al.2024; Complex precursory activity | Bundled original. |
@@ -49,9 +49,9 @@ The inventory identifies 222 original payloads by source, byte count and SHA-256
 | [cathedral-gazetteer-1.json](<cathedral-gazetteer-1.json>) | NRCan Canadian Geographical Names Database, Lake of the Woods | Bundled original. |
 | [cathedral-gazetteer-2.json](<cathedral-gazetteer-2.json>) | NRCan Canadian Geographical Names Database, Glacier Lake | Bundled original. |
 | [cathedral-gazetteer-3.json](<cathedral-gazetteer-3.json>) | NRCan Canadian Geographical Names Database, Pyramid Lake | Bundled original. |
-| [chadde1998.pdf](<chadde1998.pdf>) | Chadde et al.1998; Peatlands on National Forests of the Northern Rocky Mountains; RMRS-GTR-11 | Bundled original. |
+| `chadde1998.pdf` (not redistributed) | Chadde et al.1998; Peatlands on National Forests of the Northern Rocky Mountains; RMRS-GTR-11 | Bundled original. |
 | [chase2008.pdf](<https://doi.org/10.1016/j.palaeo.2007.10.020>) | Chase et al. 2008, paired cores from Windy, Thunder and Redmountain lakes | Source-linked original and acquisition checksum. |
-| [crandell1967.pdf](<crandell1967.pdf>) | Crandell and Mullineaux1967; Volcanic hazards at Mount Rainier, Washington; USGS Bulletin1238 | Bundled original. |
+| [crandell1967.pdf](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | Crandell and Mullineaux1967; Volcanic hazards at Mount Rainier, Washington; USGS Bulletin1238 | Bundled original. |
 | [crater-lake-2832-pamphlet.pdf](<https://pubs.usgs.gov/sim/2832/>) | USGS SIM 2832 Crater Lake geologic map, source control and vent interpretation | Source-linked original and acquisition checksum. |
 | [crater-lake-geology.zip](<https://pubs.usgs.gov/sim/2832/>) | Bacon, Ramsey and Dutton, USGS SIM 2832 Crater Lake geologic map GIS | Source-linked original and acquisition checksum. |
 | [crawford2025.pdf](<https://doi.org/10.1016/j.geomorph.2025.110003>) | Crawford et al.2025 western Canada tephra profiles | Source-linked original and acquisition checksum. |
@@ -99,8 +99,8 @@ The inventory identifies 222 original payloads by source, byte count and SHA-256
 | [ksnea-stream.json](<ksnea-stream.json>) | USGS GNIS 1518469 Damnation Creek | Bundled original. |
 | [kuehn2008-s1.pdf](<https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Aarticle%3AS0033589400005779/resource/name/S0033589400005779sup001.pdf>) | Kuehn et al.2008; Glacier Peak tephras, supplementary site inventory; location evidence only for Tepee Lake | Source-linked original and acquisition checksum. |
 | [larsen2016.pdf](<https://sites.pitt.edu/~mabbott1/climate/mark/Abstracts/Pubs/Larsenetal16QSR.pdf>) | Larsen et al.2016; Teton Range glacial/climate history | Source-linked original and acquisition checksum. |
-| [leidy1993.pdf](<leidy1993.pdf>) | Throckmorton and Reheis (1993), Fish Lake Valley, USGS OFR 93-620. Logs, sample Table 2, core and trench maps. | Bundled original. |
-| [lemke1975.pdf](<lemke1975.pdf>) | Lemke et al.1975; USGS Bulletin1395-H | Bundled original. |
+| `leidy1993.pdf` (not redistributed) | Throckmorton and Reheis (1993), Fish Lake Valley, USGS OFR 93-620. Logs, sample Table 2, core and trench maps. | Bundled original. |
+| `lemke1975.pdf` (not redistributed) | Lemke et al.1975; USGS Bulletin1395-H | Bundled original. |
 | [lemmen2016-facies.pdf](<https://dspace.library.uvic.ca/server/api/core/bitstreams/e636272c-2515-4f1f-91d2-220c4c5b0efa/content>) | Lemmen (2016), Stowell Lake MSc thesis | Source-linked original and acquisition checksum. |
 | [lodgepole-routes.json](<lodgepole-routes.json>) | Forest Service Road Basic data, routes 4270 and 4278 near Lodgepole Quarry | Bundled original. |
 | [long1998.pdf](<https://andrewsforest.oregonstate.edu/publications/2381>) | Long et al. 1998, A 9000-year fire history from the Oregon Coast Range, based on a high-resolution charcoal study | Source-linked original and acquisition checksum. |
@@ -133,13 +133,13 @@ The inventory identifies 222 original payloads by source, byte count and SHA-256
 | [minckley2007.pdf](<https://www7.nau.edu/mpcer/direnet/publications/publications_m/files/Minckley_TA_Whitlock_C_Bartlein_PJ_Veg_Fire_climate_history.pdf>) | Minckley, Whitlock and Bartlein (2007), Patterson, Lily and Dead Horse cores, investigator text and Table 1. | Source-linked original and acquisition checksum. |
 | [monteath2023-supplement.pdf](<monteath2023-supplement.pdf>) | Monteath et al. 2023, Placentia Bay supplementary geochemistry and age model | Bundled original. |
 | [monteath2023.html](<monteath2023.html>) | Monteath et al.2023; Placentia Bay cryptotephra and marine reservoir offset | Bundled original. |
-| [monteath2025.pdf](<monteath2025.pdf>) | Monteath et al.2025; Increasing tephra deposition in northeastern North America | Bundled original. |
+| `monteath2025.pdf` (not redistributed) | Monteath et al.2025; Increasing tephra deposition in northeastern North America | Bundled original. |
 | [morgan2023-supplement-metadata.json](<morgan2023-supplement-metadata.json>) | Figshare supplement metadata and licence | Bundled original. |
 | [morgan2023-supplement.pdf](<morgan2023-supplement.pdf>) | Morgan et al.2023 TablesS1–S4 | Bundled original. |
 | [morgan2023.pdf](<https://par.nsf.gov/servlets/purl/10406060>) | Morgan et al.2023 Yellowstone Lake, version of record | Source-linked original and acquisition checksum. |
 | [morrison1964.pdf](<https://doi.org/10.3133/pp401>) | Morrison 1964, Lake Lahontan geology, PP 401, section 22a | Source-linked original and acquisition checksum. |
 | [moseley1992.pdf](<https://idfg.idaho.gov/ifwis/idnhp/cdc_pdf/moser92j.pdf>) | Moseley, Bursik and Mehringer, Huff and Hager lake core field report. | Source-linked original and acquisition checksum. |
-| [mullineaux1974.pdf](<mullineaux1974.pdf>) | Mullineaux1974; USGS Bulletin1326 | Bundled original. |
+| [mullineaux1974.pdf](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | Mullineaux1974; USGS Bulletin1326 | Bundled original. |
 | [munroe2018.pdf](<https://www.middlebury.edu/college/sites/default/files/2022-01/Munroe_etal_2018-NV-Lakes.pdf>) | Munroe et al.2018 Nevada lake cores | Source-linked original and acquisition checksum. |
 | [mustaphi2013-facies.pdf](<https://carleton.ca/timpatterson/wp-content/uploads/Mustaphi.2013.Ph_.D.pdf>) | Courtney Mustaphi (2013), southeastern British Columbia lake records | Source-linked original and acquisition checksum. |
 | [neotoma-field-15855.json](<https://api.neotomadb.org/v2.0/data/downloads/15855>) | Neotoma investigator deposit 15855, Sheep Mountain Bog, pollen | Source-linked original and acquisition checksum. |
@@ -211,7 +211,7 @@ The inventory identifies 222 original payloads by source, byte count and SHA-256
 | [surprise-names.json](<https://geogratis.gc.ca/services/geoname/en/geonames.json?q=Surprise%20Lake&province=59>) | Canadian Geographical Names Database, Surprise Lake, JAZBL. | Source-linked original and acquisition checksum. |
 | [thunder2007.pdf](<https://depts.washington.edu/pnwcesu/reports/J9W88030002_Thunder_Lake_July_31_2007.pdf>) | Spooner, Brubaker and Foit 2007, Thunder Lake, North Cascades | Source-linked original and acquisition checksum. |
 | [upper-pinto-yu2003.lpd](<https://lipdverse.org/data/4BX4KPWVat3klQDuhyFg/1_0_12/UpperPintoFen.Yu.2003.lpd>) | Upper Pinto Fen, Yu 2003, LiPD v1.0.12 archive and original NOAA dataset | Source-linked original and acquisition checksum. |
-| [usgs1995-workshop.pdf](<usgs1995-workshop.pdf>) | USGS Open-File Report95-34; Wan et al. coreTT063-13 | Bundled original. |
+| [usgs1995-workshop.pdf](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | USGS Open-File Report95-34; Wan et al. coreTT063-13 | Bundled original. |
 | [valastro1968.pdf](<https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6580B818EBE9230ECE12332CD25D9CBF/S0033822200010985a.pdf/div-class-title-university-of-texas-at-austin-radiocarbon-dates-vi-div.pdf>) | Valastro S, Davis EM, Rightmire CT (1968) University of Texas at Austin Radiocarbon Dates VI. Radiocarbon 10:384–401. https://doi.org/10.1017/S0033822200010985 | Source-linked original and acquisition checksum. |
 | [valastro1980.pdf](<https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6580F35CEA0BBB6B7D3081D865869673/S0033822200011590a.pdf/university-of-texas-at-austin-radiocarbon-dates-xiv.pdf>) | Valastro, Davis and Varela, University of Texas at Austin radiocarbon dates XIV. | Source-linked original and acquisition checksum. |
 | [wadsworth-map.pdf](<https://data.nbmg.unr.edu/public/freedownloads/geospatial-pdf/M153_plate.pdf>) | Bell, Garside and House (2005), Geologic map of the Wadsworth quadrangle, NBMG M153. Original Qtn unit description. | Source-linked original and acquisition checksum. |

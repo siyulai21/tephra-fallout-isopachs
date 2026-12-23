@@ -4,7 +4,7 @@ Read the [startup override](../../AGENTS.md), [charter](CHARTER.md) and [open fi
 
 ## Choose a question
 
-Open supervisor directives take precedence. [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258) is complete. [#259](https://github.com/siyulai21/tephra-fallout-isopachs/issues/259) pairs [dispersed transport](../methods/dispersed-transport.md) with the subsequent [Vesuvius 1631 reconstruction](../../eruptions/vesuvius-1631/README.md).
+Open supervisor directives take precedence. [#258](https://github.com/siyulai21/tephra-fallout-isopachs/issues/258) is complete. [#259](https://github.com/siyulai21/tephra-fallout-isopachs/issues/259) pairs [dispersed transport](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) with the subsequent [Vesuvius 1631 reconstruction](../../eruptions/vesuvius-1631/README.md).
 
 Prioritize evidence at risk, threatened conclusions and consequential reviews alongside outstanding publication work. Compare the value of a proposed check with improving the estimator or adding a survey. The following handovers identify open leads. Check dates, scope and subsequent work before acting.
 

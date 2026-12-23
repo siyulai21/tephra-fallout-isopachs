@@ -7,7 +7,7 @@ Start with a publication and figure or the ID prefix. The last three digits loca
 | Source and reading index | Unit | Marks | Centroid / manual | Plain | Numbered |
 |---|---|---:|---:|---|---|
 | [YA14-O, 2014 Fig. 21](YA14/README.md) | Ōsawa | 57 | 54 / 3 | [Original](YA14/original.png) | [IDs](YA14/numbered.png) |
-| [YA14-O, 2016 Fig. 10](TA16/README.md) | Ōsawa, reprint | 57 | same picks | [Original](TA16/original.png) | [IDs](TA16/numbered.png) |
+| [YA14-O, 2016 Fig. 10](TA16/README.md) | Ōsawa, reprint | 57 | same picks | [Original](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | [IDs](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) |
 | [YA20-O, 2020 Fig. 16](YA20/README.md) | Ōsawa | 88 | 85 / 3 | [Original](YA20/original.png) | [IDs](YA20/numbered.png) |
 | [TA16-F11, 2016 Fig. 11](F11/README.md) | S-22 | 45 | 38 / 7 | [Original](F11/original.png) | [IDs](F11/numbered.png) |
 | [YA20-F31, 2020 Fig. 31](F31/README.md) | S-18 | 64 | 58 / 6 | [Original](F31/original.png) | [IDs](F31/numbered.png) |

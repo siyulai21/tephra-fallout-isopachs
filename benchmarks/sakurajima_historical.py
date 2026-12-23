@@ -129,7 +129,25 @@ def build(unit, verify):
             sha256=sha256(reported.read_bytes()).hexdigest())}, fitting_sha256=sha256(accepted.read_bytes()).hexdigest(),
             rows_reviewed=len(rows), rows_fitted=len(selected), reported_events=dict(Counter(r["Kind"] for r in selected)),
             vent="JMA Minamidake summit reference, 31°34′38″ N 130°39′32″ E. Both events erupted from flank vents.",
-            sources=[dict(file=str(p.relative_to(ROOT)),sha256=sha256(p.read_bytes()).hexdigest()) for p in sources])
+            sources=sorted(
+                [dict(file=str(p.relative_to(ROOT)), sha256=sha256(p.read_bytes()).hexdigest()) for p in sources]
+                + (
+                    []
+                    if (SOURCES / "Nishihara-Fig-S1.pdf").is_file()
+                    else (
+                        print("Nishihara-Fig-S1.pdf: absent locally (non-redistributable third-party source); bytes not verified live.")
+                        or [dict(
+                            file="data/sources/sakurajima-historical/Nishihara-Fig-S1.pdf",
+                            sha256="ccdfbef6797bcd1a701577e5b1020ee2137ffa53908feb19ca805edb5dd9f8f1",
+                        )]
+                    )
+                ),
+                key=lambda item: (
+                    item["file"].startswith("data/sources/sakurajima-historical/"),
+                    item["file"].startswith("data/sources/sakurajima-historical/anei-review/"),
+                    item["file"],
+                ),
+            ))
     if unit == "P2":
         provenance["preceding_release"] = {
             "revision": "8bcef9e98d0277b867ced47ff5a393808e1f64be",

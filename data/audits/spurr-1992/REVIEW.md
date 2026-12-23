@@ -6,7 +6,7 @@
 
 Reconstruct the total primary airborne fallout separately for 27 June, 18 August and 16–17 September 1992, local dates in Alaska. At each site the target spans the eruption's complete fallout sequence. Retain the total where a near-source deposit grades from an early fine horizon into layers A and B, or where individual layers cannot be separated. Avoid adding layer measurements to their own total. Other episodes, flow deposits, mixed annual layers and clasts described only by size are outside the target. Near the vent, mixed emplacement and overlap with earlier ash remain possible.
 
-McGimsey, Neal and Riley (2001), [USGS OFR 01-370, pp. 2–3](../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=8), distinguish field depth from dry loading. They collected over measured areas on snow or hard surfaces and dried samples before weighing. Snow can exaggerate apparent bed thickness. Wetting can compact ash, and wind and water can redistribute it. The authors observed public reports overstating thickness by as much as threefold. That experience warrants scrutiny of individual records. It supplies no universal conversion. Neal and colleagues (1995), [USGS Bulletin 2139](https://doi.org/10.3133/b2139), chapter 7, p. 68, report little significant reworking at most sites during the early surveys, despite some wetting and compaction. Retain specific surface warnings and collection dates in the localities files.
+McGimsey, Neal and Riley (2001), [USGS OFR 01-370, pp. 2–3](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive), distinguish field depth from dry loading. They collected over measured areas on snow or hard surfaces and dried samples before weighing. Snow can exaggerate apparent bed thickness. Wetting can compact ash, and wind and water can redistribute it. The authors observed public reports overstating thickness by as much as threefold. That experience warrants scrutiny of individual records. It supplies no universal conversion. Neal and colleagues (1995), [USGS Bulletin 2139](https://doi.org/10.3133/b2139), chapter 7, p. 68, report little significant reworking at most sites during the early surveys, despite some wetting and compaction. Retain specific surface warnings and collection dates in the localities files.
 
 | Event | Sample or observation lines | With mass and area | Distinct weighed stations | With numeric depth or limit | Distinct stations with depth or limit | Accepted numbered stations |
 |---|---:|---:|---:|---:|---:|---:|
@@ -28,11 +28,11 @@ The [sample check](sample-checks.csv) records the apparent density endpoints, ma
 
 ## June
 
-[Tables 1 and 2](../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=30) · [Plate 8](../../sources/spurr-1992/usgs-ofr-01-370-fig8.pdf) · [Sites](june/localities.csv) · [Alternatives](june/sensitivity.csv)
+[Tables 1 and 2](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Plate 8](../../sources/spurr-1992/usgs-ofr-01-370-fig8.pdf) · [Sites](june/localities.csv) · [Alternatives](june/sensitivity.csv)
 
 Miller and Beget measured the first eight stations on snow on 3 July 1992. The two closest stations lack measured-area samples. McGimsey and Neal revisited the June layer in old snow on 22 September 1993 at stations 9 and 10. The year of collection does not define the eruption.
 
-**Stations 2 and 3.** Table 1 station 2 is field J3, 80 mm, with no mass. Station 3 is field J2, 35–40 mm, with 27,720 g/m². The caption of Figure 8 says the map numbers increase with distance. [The near-source map](plates/fig8-1.png) puts 2 southwest of and closer to Crater Peak than 3. The [account on p. 3](../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=9) places all six measured-area stations between 17 and 64 km. A literal numerical join would place the first of these at 12.736 km. Reversing the two *coordinate rows* in Table 2 gives 12.736 km for station 2 and 17.575–63.723 km for stations 3–8.
+**Stations 2 and 3.** Table 1 station 2 is field J3, 80 mm, with no mass. Station 3 is field J2, 35–40 mm, with 27,720 g/m². The caption of Figure 8 says the map numbers increase with distance. [The near-source map](plates/fig8-1.png) puts 2 southwest of and closer to Crater Peak than 3. The [account on p. 3](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) places all six measured-area stations between 17 and 64 km. A literal numerical join would place the first of these at 12.736 km. Reversing the two *coordinate rows* in Table 2 gives 12.736 km for station 2 and 17.575–63.723 km for stations 3–8.
 
 Holding both disputed symbols out of the map calibration, their [residuals](plate-registration.csv) fall from 6.243 and 6.012 km to 0.191 and 0.453 km. This supports the reversal on the basis of survey design and position alone. Retain the printed measurements and the 6.413 km alternative displacement. Stations 5 and 6, at 37.94 and 38.49 km, agree with their own symbols to about 270 m and remain in printed order despite nonmonotonic depths.
 
@@ -44,11 +44,11 @@ Holding both disputed symbols out of the map calibration, their [residuals](plat
 
 Denali National Park is geographically extensive. Kantishna (260.3 km) and Wonder Lake (256.2 km) both fit the description. Observing the cloud over Kantishna does not locate a thickness reading. The town of Denali Park lies 324 km away. Keep the park report outside the principal data. Two alternatives use one plausible placement each. Tanana's trace lacks a numerical limit.
 
-**Near-source scope.** Station 1, at 0.66 km north of the mapped vent, gives 60 cm. The crater terrace and mapped southern snowflows described in Bulletin 2139, chapters 8 and 10, do not justify assigning their thicknesses to it. Preserve this influential station and test its omission. The earlier 1992 written communication plotted in [Figure 9](../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=21) predates collection of stations 9 and 10. Its seven distance points differ markedly from the table. The graph gives neither individual coordinates nor an unambiguous crosswalk and therefore contributes no extra field rows.
+**Near-source scope.** Station 1, at 0.66 km north of the mapped vent, gives 60 cm. The crater terrace and mapped southern snowflows described in Bulletin 2139, chapters 8 and 10, do not justify assigning their thicknesses to it. Preserve this influential station and test its omission. The earlier 1992 written communication plotted in [Figure 9](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) predates collection of stations 9 and 10. Its seven distance points differ markedly from the table. The graph gives neither individual coordinates nor an unambiguous crosswalk and therefore contributes no extra field rows.
 
 ## August
 
-[Tables 3 and 4](../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=32) · [Plate 11](../../sources/spurr-1992/usgs-ofr-01-370-fig11.pdf) · [Sites](august/localities.csv) · [Alternatives](august/sensitivity.csv)
+[Tables 3 and 4](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Plate 11](../../sources/spurr-1992/usgs-ofr-01-370-fig11.pdf) · [Sites](august/localities.csv) · [Alternatives](august/sensitivity.csv)
 
 Most field samples date from 21 August to 9 September, before the September eruption. Other records came from local observers. The nearest accepted site, A2, is 3.93 km from the vent and reports an uneven 100–200 mm. A1 records a loading but no thickness. At A3 the implied 1,948 kg/m³ and the discordant ridge elevation warrant scrutiny. Preserve the depth and test omission of the two ridge sites A3 and A4. Modern elevations and all alternative placements are in [the terrain audit](plates/#checks-against-terrain-and-other-records).
 
@@ -66,7 +66,7 @@ A20 is an explicit <1 mm. A18 and A39 are negative observations without a thresh
 
 ## September
 
-[Tables 5 and 6](../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=35) · [Plate 16](../../sources/spurr-1992/usgs-ofr-01-370-fig16.pdf) · [Sites](september/localities.csv) · [Alternatives](september/sensitivity.csv)
+[Tables 5 and 6](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Plate 16](../../sources/spurr-1992/usgs-ofr-01-370-fig16.pdf) · [Sites](september/localities.csv) · [Alternatives](september/sensitivity.csv)
 
 Most samples date from 17 September to 5 October 1992. S1 reports 100–200 mm between glaciers at 3.34 km from the vent. Miller and colleagues in Bulletin 2139 chapter 8, pp. 81–83, describe August and September pyroclastic flows mainly on the south and east flanks, with some lobes extending up to 3.2 km **from the crater rim**. A radial distance from the mapped cross cannot separate emplacement processes. S1 lies northeast and the authors report it in the fallout table. Keep its interval and test omission.
 
@@ -78,7 +78,7 @@ Most samples date from 17 September to 5 October 1992. S1 reports 100–200 mm b
 
 ## What the published volumes measure
 
-The [OFR, pp. 3–5](../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=9), and [Table 7](../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=38) give the following estimates. The authors describe their volume objective as minimum estimates. Table 7 provides rounded values without uncertainty intervals. The distinction between the three columns matters.
+The [OFR, pp. 3–5](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive), and [Table 7](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) give the following estimates. The authors describe their volume objective as minimum estimates. Table 7 provides rounded values without uncertainty intervals. The distinction between the three columns matters.
 
 | Episode | Mass, 10⁹ kg | Bulk volume, km³ | Dense-rock equivalent, km³ | Initial estimate |
 |---|---:|---:|---:|---|

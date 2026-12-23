@@ -1,6 +1,6 @@
 # Why the two printed grids do not place the same features together
 
-The coordinate ticks of [Harpel et al. (2019), Figure 5](../../../sources/salak-orange-tuff/figure-5.png) fit each frame closely after removing one outlying tick. Yet the graticules place **zero of 46** located lithic marks within 75 m of a distinct field dot in the thickness panel. Registering the terrain under each map independently places **32 of 46** there. We therefore use the terrain solution as the working map registration. The frame solution remains a shared alternative across each panel.
+The coordinate ticks of [Harpel et al. (2019), Figure 5](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) fit each frame closely after removing one outlying tick. Yet the graticules place **zero of 46** located lithic marks within 75 m of a distinct field dot in the thickness panel. Registering the terrain under each map independently places **32 of 46** there. We therefore use the terrain solution as the working map registration. The frame solution remains a shared alternative across each panel.
 
 [Source, attribution and image identity](../../../sources/salak-orange-tuff/README.md) · [Fitted transformations](coefficients.csv) · [Held-out errors](validation.csv) · [Cross-panel checks](../marks/alignment.csv) · [Reproduction](../../../../benchmarks/pacific_salak_registration.py) · [Tests](../../../../tests/test_pacific_salak_registration.py) · [Hashes](receipt.json)
 

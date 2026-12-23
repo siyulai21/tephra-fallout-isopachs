@@ -165,10 +165,12 @@ def index(panel, spec, marks):
     ref = json.loads((FOLDER / "upstream.json").read_bytes())["literature"][spec["citation"]]
     link = ref.get("url") or ref["doi"]
     audit = "fuji-osawa" if unit == "Ōsawa" else "fuji-s18/east-review"
+    archive = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive"
     lines = [
         f"# {unit} field marks in {author}, Fig. {number}", "",
         f"[Original article and legend]({link}) · PDF p. {spec['page_pdf']} · "
-        f"[Unmarked panel](original.png) · [Numbered panel](numbered.png) · "
+        f"[Unmarked panel]({archive if panel == 'TA16' else 'original.png'}) · "
+        f"[Numbered panel]({archive if panel == 'TA16' else 'numbered.png'}) · "
         f"[Position checks](../../../../audits/{audit}/map-checks.csv) · [All panels](../README.md)", "",
         "Each link opens a pair of enlargements. The number on the overview is the last three digits of the ID. "
         "All labelled point readings are thickness in cm. A dash means that the station match remains open. "

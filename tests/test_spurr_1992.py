@@ -39,12 +39,18 @@ def replay(tmp_path_factory):
 
 
 def test_complete_source_census(replay):
+    manifest = keyed(read_csv(survey.SOURCE / "files.csv"), "file")
     for filename, digest in {
         "usgs-ofr-01-370.pdf": "4a24e1d2339d9c74a5aabf78fbafabae697d559fa5640deb9d5258d5e8613119",
         "us_noaa_alaska.tif": "9d29d595b66e2316411af73993fbb6cc298e2917ef3ca88ab2f80b22b147d653",
         "usgs-b2139-p082.png": "309f12910123cb3928dae59004f61945c8f9760d34697675bd71c8d80506935b",
     }.items():
-        assert sha256((survey.SOURCE / filename).read_bytes()).hexdigest() == digest
+        path = survey.SOURCE / filename
+        if path.is_file():
+            assert sha256(path.read_bytes()).hexdigest() == digest
+        else:
+            assert filename in survey.ARCHIVED_ORIGINALS
+            assert manifest[filename]["sha256"] == digest
     samples = ledger("sample-checks")
     assert len(samples) == 156
     assert len({(s["pdf_page"], s["row"]) for s in samples}) == 156

@@ -343,7 +343,7 @@ def figures():
              "All coordinates below are pixels from the upper left, increasing right and down. "
              "[Registration and review](../README.md#reading-the-two-figures)\n\n"
              "## Banks and Iven survey\n\n"
-             "[Streeter et al. Fig. 1 and legend](../../../sources/hudson-1991/Streeter-F1.png) · "
+             "[Streeter et al. Fig. 1 and legend](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · "
              "[Numbered map](banks-numbered.jpg) · [Control check](../map-control-check.csv)\n\n"
              "| No. | Evidence | Circle centre | Reading | Decision | Original pixels |\n"
              "|---:|---|---|---|---|---|\n")

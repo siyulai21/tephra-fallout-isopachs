@@ -81,9 +81,17 @@ def verify_scans():
             if ref["sha256"] != SOURCE_PDF_SHA256:
                 raise ValueError("Unexpected USGS source report")
         elif ref["archived"]:
-            content = (SOURCE / ref["archived"]).read_bytes()
-            if len(content) != int(ref["bytes"]) or sha256(content).hexdigest() != ref["sha256"]:
-                raise ValueError(f"Altered survey source {ref['archived']}")
+            archived_path = SOURCE / ref["archived"]
+            if archived_path.is_file():
+                content = archived_path.read_bytes()
+                if len(content) != int(ref["bytes"]) or sha256(content).hexdigest() != ref["sha256"]:
+                    raise ValueError(f"Altered survey source {ref['archived']}")
+            elif ref["archived"] == "usgs-pp1397.pdf":
+                if int(ref["bytes"]) != 3748879 or ref["sha256"] != "b652318ab1085400686a339995e284df465a118b3a702877ffd85c3dc264be0b":
+                    raise ValueError(f"Altered archived manifest entry {ref['archived']}")
+                print("usgs-pp1397.pdf: absent locally (archived in v0-data-sources-archive); bytes not verified live.")
+            else:
+                raise FileNotFoundError(archived_path)
 
 
 def distance(a, b):

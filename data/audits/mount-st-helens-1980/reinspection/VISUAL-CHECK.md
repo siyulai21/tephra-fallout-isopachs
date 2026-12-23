@@ -10,11 +10,11 @@ The numbered plates put rings on the scan. On the cards, pointers remain outside
 
 | Figure | Page | Native USGS source | Numbered copy | Evidence |
 |---|---:|---|---|---|
-| 244 | 423 | [Original](../../../sources/mount-st-helens-1980/reinspection/pp1250-p423.jpeg) | [Overlay](figures/numbered-244.jpg) | Measurement points and numbered sections |
+| 244 | 423 | [Original](../../../sources/mount-st-helens-1980/reinspection/pp1250-p423.jpeg) | [Overlay](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | Measurement points and numbered sections |
 | 247 | 427 | [Original](../../../sources/mount-st-helens-1980/reinspection/pp1250-p427.png) | [Overlay](figures/numbered-247.png) | Fallout above the surge deposits |
-| 261 | 446 | [Original](../../../sources/mount-st-helens-1980/reinspection/pp1250-p446.jpeg) | [Overlay](figures/numbered-261.jpg) | Blast deposits and associated fallout |
+| 261 | 446 | [Original](../../../sources/mount-st-helens-1980/reinspection/pp1250-p446.jpeg) | [Overlay](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | Blast deposits and associated fallout |
 | 259 | 442 | [Original](../../../sources/mount-st-helens-1980/reinspection/pp1250-p442.png) | [Overlay](figures/numbered-259.png) | A3 caps along profiles A–D |
-| 355 | 604 | [Original](../../../sources/mount-st-helens-1980/reinspection/pp1250-p604.jpeg) | [Overlay](figures/numbered-355.jpg) | Blast deposits and total fallout |
+| 355 | 604 | [Original](../../../sources/mount-st-helens-1980/reinspection/pp1250-p604.jpeg) | [Overlay](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | Blast deposits and total fallout |
 | 359 | 609 | [Original](../../../sources/mount-st-helens-1980/reinspection/pp1250-p609.png) | [Overlay](figures/numbered-359.png) | Fallout along profiles A–C |
 
 The caption for Fig. 259 continues on [p. 443](../../../sources/mount-st-helens-1980/reinspection/pp1250-p443.png). The legends and scales are inside the original figures. The Randle field account appears on [p. 446](../../../sources/mount-st-helens-1980/reinspection/pp1250-p446.jpeg).
@@ -33,7 +33,7 @@ The [eyewitness map](figures/observers.jpg) keeps the original numbering from [F
 
 ## Figure 244
 
-[Numbered plate](figures/numbered-244.jpg) · [Source](../../../sources/mount-st-helens-1980/reinspection/pp1250-p423.jpeg) · 212 candidates
+[Numbered plate](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Source](../../../sources/mount-st-helens-1980/reinspection/pp1250-p423.jpeg) · 212 candidates
 
 | Evidence card | Grid | Source x, y | Decision | Related evidence |
 |---|---|---|---|---|
@@ -273,7 +273,7 @@ The [eyewitness map](figures/observers.jpg) keeps the original numbering from [F
 
 ## Figure 261
 
-[Numbered plate](figures/numbered-261.jpg) · [Source](../../../sources/mount-st-helens-1980/reinspection/pp1250-p446.jpeg) · 170 candidates
+[Numbered plate](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Source](../../../sources/mount-st-helens-1980/reinspection/pp1250-p446.jpeg) · 170 candidates
 
 | Evidence card | Grid | Source x, y | Decision | Related evidence |
 |---|---|---|---|---|
@@ -482,7 +482,7 @@ The [eyewitness map](figures/observers.jpg) keeps the original numbering from [F
 
 ## Figure 355
 
-[Numbered plate](figures/numbered-355.jpg) · [Source](../../../sources/mount-st-helens-1980/reinspection/pp1250-p604.jpeg) · 179 candidates
+[Numbered plate](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Source](../../../sources/mount-st-helens-1980/reinspection/pp1250-p604.jpeg) · 179 candidates
 
 | Evidence card | Grid | Source x, y | Decision | Related evidence |
 |---|---|---|---|---|
