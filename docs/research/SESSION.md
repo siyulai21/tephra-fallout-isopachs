@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Airfall phases
+
+[Veiðivötn](../../data/audits/veidivotn-1477/README.md) and [Kikai](../../data/audits/kikai-akahoya/README.md) bring coverage to 26 of 48 eruptions. Kikai adds 27 section positions and the later ash at Miyawaki. The published fit still covers Unit A. Nine [Corbetti](../../data/audits/corbetti-wkyp/README.md) logs now have complete coverage. Source replay and both catalogue checks passed. Seek the Icelandic height sheets behind the loads and a bed-specific U1429 tie. Laacher See and Minoan are next among the missing registers.
+
 ## Handover on 23 December 2026 UTC · Sunset Crater
 
 [Sunset Crater](../../data/audits/sunset-crater-1085/README.md) adds 97 Arizona sections and 227 phase readings. The catalogue has 48 eruptions and 24 phase registers. Check the original Amos logs and distal ash chemistry before extending beyond the field survey. Resolve T23 and T37 with field GPS if available. The power-law tail reaches 14.74 km³ against 0.699 from the median grid.
-
-## Handover on 23 December 2026 UTC · Santa María
-
-[Santa María 1902](../../data/audits/santa-maria-1902/README.md) brings coverage to 47 eruptions and 23 phase registers. The 73 sites have 86 phase readings across 74 sections. Keep the two Las Mercedes profiles separate. The Mexican returns control the thin tail. Seek the original Chicharras and Laguna sheets, plantation maps for Belize and La Playa and a field key for the Williams & Self inset. Quadrant coverage is 60.3%.
 
 ## Session cadence
 

@@ -12,6 +12,7 @@ from pyproj import Geod
 from scipy.optimize import least_squares
 
 from benchmarks.european_airfall import COLUMNS, ROOT, json_bytes, read_csv
+from benchmarks.phase_sources import phase_bytes, reported_bed
 from benchmarks.sakurajima_satsuma import csv_bytes
 from src.empirical_isopach.core.fitting import fitting_bytes
 
@@ -112,6 +113,22 @@ def profile(row):
                        row["reference"], row["thickness_cm"])
 
 
+def phase_register(observations):
+    """Preserve the surveyed basaltic package without correlating local laminae."""
+    beds = []
+    for obs in observations:
+        key, ref = obs["EvidenceID"], obs["Reference"]
+        if obs["Kind"] == "lower_limit":
+            # S.1 grouped note, sections 32–36. The lost tops have no phase key.
+            beds.append(reported_bed(obs, VENT, ref + ", missing top", scope="phase_subset"))
+        elif key in {"H16-C117", "H16-X101"}:
+            beds.append(reported_bed(obs, VENT, ref + ", discontinuous ash"))
+        else:
+            beds.append(reported_bed(obs, VENT, ref, "ALL"))
+    # The trench spans the undisturbed bed even though only its maximum is given.
+    return phase_bytes(beds, complete={"F09-DL"})
+
+
 def build(rows):
     if ([r["section"] for r in rows] != list(map(str, range(1, 37)))
             or len({(r["longitude"], r["latitude"]) for r in rows}) != 36
@@ -157,6 +174,7 @@ def build(rows):
             or len({(float(r["Lat"]), float(r["Lon"])) for r in observations}) != 43):
         raise ValueError("Reconcile the four field surveys")
     reported = csv_bytes(COLUMNS, observations)
+    phases = phase_register(observations)
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / REPORTED.name
         path.write_bytes(reported)
@@ -164,13 +182,15 @@ def build(rows):
     survey = csv_bytes(FIELDS, rows)
     inventory = json_bytes(dict(schema="tephra-archive-evidence-v1", sites=archive, scenarios=[]))
     audit = dict(cases=dict(principal=dict(definition=DEFINITION, sha256=sha256(reported).hexdigest())),
-                 fitting_sha256=sha256(fitting).hexdigest(), rows_reviewed=len(ledger),
+                 fitting_sha256=sha256(fitting).hexdigest(), phases_sha256=sha256(phases).hexdigest(),
+                 rows_reviewed=len(ledger),
                  rows_fitted=len(observations), vent_lonlat=VENT, distance_check=position,
                  reported_events=Counter(o["Kind"] for o in observations),
                  supplement_sha256=DOCUMENT, sections_sha256=sha256(survey).hexdigest(),
                  profiles_sha256=sha256(PROFILES.read_bytes()).hexdigest(),
                  archive_sha256=sha256(inventory).hexdigest())
     return {REPORTED: reported, FITTING: fitting, AUDIT / "archive-sites.json": inventory,
+            BASE.with_name(f"{SLUG}-phases.csv"): phases,
             AUDIT / "localities.csv": csv_bytes(list(ledger[0]), ledger),
             AUDIT / "provenance.json": json_bytes(audit)}
 

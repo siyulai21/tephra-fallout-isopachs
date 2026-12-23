@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/kikai-akahoya/provenance.json)
 
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [214 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 188 partial, 25 unknown
+
 Eastern outcrops support the elongate 2 cm lobe but leave its continuity across open water uncertain. At 110 surveyed outcrops the only recorded component is A4b. Other parts of Unit A may also have fallen there.
 
 ![Kikai–Akahoya eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
