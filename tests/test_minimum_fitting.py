@@ -300,3 +300,43 @@ def test_kilauea_field_classes_and_two_coordinate_systems():
                 assert (row["Lower_cm"], row["Upper_cm"]) == (lower, upper)
     assert marks["D120"]["numeral"] == "10" and rows["D120"]["Lower_cm"] == "20"
     assert marks["D191"]["numeral"] == "1" and rows["D191"]["Kind"] == "upper_limit"
+
+
+def test_cerro_negro_native_grid_phase_components_and_reported_minima():
+    from pyproj import Geod, Transformer
+    from pyproj.aoi import AreaOfInterest
+
+    from src.empirical_isopach.core.phases import design, read_phases
+
+    record = next(r for r in datasets() if r["slug"] == "cerro-negro-1995")
+    verify_bed_sums(record)
+    root = data_directory()
+    with (root / record["reported_file"]).open(encoding="utf-8", newline="") as f:
+        rows = {r["EvidenceID"]: r for r in csv.DictReader(f)}
+    with (root / record["audit"]).with_name("utm.csv").open(encoding="utf-8", newline="") as f:
+        native = list(csv.DictReader(f))
+    assert len(native) == 81 and len(rows) == 83
+    assert all(row["Kind"] == "lower_limit" for row in rows.values())
+    grid = Transformer.from_crs(26716, 4326, always_xy=True, allow_ballpark=False,
+                                area_of_interest=AreaOfInterest(-87., 12.3, -86.6, 12.65))
+    for i, point in enumerate(native, 1):
+        key = point["SectionID"]
+        assert key == f"K{i:02d}" and int(point["line"]) == i + 4
+        assert point["cm"] == rows[key]["Limit_cm"]
+        lonlat = grid.transform(float(point["E_NAD27_16N_m"]), float(point["N_NAD27_16N_m"]))
+        np.testing.assert_allclose(lonlat, [float(rows[key][k]) for k in ("Lon", "Lat")],
+                                   atol=5.1e-7, rtol=0)
+    assert (native[-1]["N_NAD27_16N_m"], rows["K81"]["Limit_cm"]) == ("1384326.5", "0.2")
+    assert rows["MP"]["Limit_cm"] == "0.05"
+    assert rows["WSW"]["Beds_cm"] == "2+1.1+10" and rows["WSW"]["Limit_cm"] == "13.1"
+    table = read_phases(root / record["phases_file"])
+    proxy = Geod(ellps="WGS84").fwd(*table.vent, 247.5, 3200)[:2]
+    np.testing.assert_allclose(proxy, [float(rows["WSW"][k]) for k in ("Lon", "Lat")],
+                               atol=5.1e-7, rtol=0)
+    assert len(table.readings) == 85
+    assert {r.phases for r in table.readings if r.section == "WSW"} == {"A", "B", "M"}
+    assert {r.phases for r in table.readings if r.section == "MP"} == {"P"}
+    assert sum(r.scope == "phase_subset" for r in table.readings) == 47
+    assert sum(r.scope == "undifferentiated_distal" for r in table.readings) == 34
+    op = design(table, ["P", "A", "B", "M", "T"], undifferentiated_as_total=False)
+    assert len(op.operators) == 51 and len(op.unresolved) == 34

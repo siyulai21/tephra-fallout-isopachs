@@ -139,6 +139,9 @@ def provenance_reader(slug):
                 label = "Smith (1998), Fig. 4.14"
         elif slug in {"al-madinah-1256", "kilauea-1924", "corbetti-wkyp"}:
             label = source.split(",")[0]
+        elif slug == "cerro-negro-1995":
+            label = {"MP": "GVP (1995) · town", "WSW": "Hill et al. (1998) · bearing"}.get(
+                identity, "Hill et al. (1998) · survey")
         elif slug == "spurr-1992":
             if identity in {"CP92-J-FL", "CP92-J-MHS", "CP92-CP5"}:
                 label = {"CP92-J-FL": "GVP (1992), Finger Lake · approximate",

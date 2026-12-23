@@ -1,0 +1,361 @@
+{
+  "input": "data/inputs/cerro-negro-1995-fitting.csv",
+  "input_sha256": "08bcbc295aace5c24cd316ac86008a99f4edde3213bbb8abf4dc7a696bdc26a2",
+  "presentation": {
+    "title": "Cerro Negro (Nicaragua)",
+    "age": "29 May\u20136 December 1995",
+    "target": "Primary ash and scoria fall across the full 1995 sequence",
+    "age_source": "https://volcano.si.edu/volcano.cfm?vn=344070&vtab=Eruptions"
+  },
+  "projection": "+proj=laea +lat_0=12.506 +lon_0=-86.702 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -86.702,
+    12.506
+  ],
+  "reported_counts": {
+    "Lower limit": 83
+  },
+  "n_rows": 83,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -22.89289522394982,
+    -11.888837826261845,
+    4.534570952255515,
+    11.798412720514326
+  ],
+  "colour_limits_cm": [
+    0.05,
+    49.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-30",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "af4b3020ef2d5a9fbaff9fac6d8ca5db73f7e46529de68e38359263c189f147f"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -2.1,
+        5.1,
+        4.1,
+        11.1
+      ],
+      "input_rows": [
+        84
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -19.0,
+        -1.2,
+        -13.0,
+        4.7
+      ],
+      "input_rows": [
+        82
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -12.8,
+        -2.0,
+        -7.78,
+        2.6
+      ],
+      "input_rows": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -7.72,
+        -2.1,
+        -3.13,
+        2.65
+      ],
+      "input_rows": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        49,
+        50
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        -21.89,
+        -10.72,
+        -15.3,
+        -5.33
+      ],
+      "input_rows": [
+        44,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -19.0,
+        -5.32,
+        -11.65,
+        -1.3
+      ],
+      "input_rows": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        -11.63,
+        -5.85,
+        -7.78,
+        -2.16
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        -7.72,
+        -5.6,
+        -2.83,
+        -2.18
+      ],
+      "input_rows": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        -3.04,
+        -0.275,
+        -1.37,
+        1.31
+      ],
+      "input_rows": [
+        51,
+        52,
+        74,
+        75,
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        -1.35,
+        -0.25,
+        0.4,
+        1.31
+      ],
+      "input_rows": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        79,
+        80,
+        81
+      ]
+    },
+    {
+      "file": "detail-11.png",
+      "bounds_km": [
+        -3.12,
+        -1.93,
+        -2.65,
+        -0.97
+      ],
+      "input_rows": [
+        16,
+        17,
+        83
+      ]
+    },
+    {
+      "file": "detail-12.png",
+      "bounds_km": [
+        -2.64,
+        -1.84,
+        -1.82,
+        -0.3
+      ],
+      "input_rows": [
+        15,
+        69,
+        70,
+        71,
+        72,
+        73
+      ]
+    },
+    {
+      "file": "detail-13.png",
+      "bounds_km": [
+        -1.79,
+        -1.31,
+        -1.09,
+        -0.3
+      ],
+      "input_rows": [
+        65,
+        66,
+        67,
+        68
+      ]
+    },
+    {
+      "file": "detail-14.png",
+      "bounds_km": [
+        -1.08,
+        -0.96,
+        -0.64,
+        -0.31
+      ],
+      "input_rows": [
+        61,
+        62,
+        63,
+        64
+      ]
+    },
+    {
+      "file": "detail-15.png",
+      "bounds_km": [
+        -1.77,
+        -2.1,
+        -0.7,
+        -1.32
+      ],
+      "input_rows": [
+        10,
+        11,
+        14
+      ]
+    },
+    {
+      "file": "detail-16.png",
+      "bounds_km": [
+        -0.6,
+        -1.62,
+        0.62,
+        -0.3
+      ],
+      "input_rows": [
+        12,
+        13
+      ]
+    }
+  ],
+  "regional_index": {
+    "label": "A",
+    "title": "Cerro Negro and western flank",
+    "file": "near-vent.png",
+    "bounds_km": [
+      -3.15,
+      -2.15,
+      0.78,
+      1.46
+    ],
+    "detail_numbers": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": 40
+  },
+  "reported_input": "data/inputs/cerro-negro-1995-reported.csv",
+  "reported_input_sha256": "017c847bdd732d465177f159e73b54f70f450748bda98dbe58876fab90514525",
+  "audit": "data/audits/cerro-negro-1995/provenance.json",
+  "audit_sha256": "21e19f05a11e481a7b613d28cbce053b599a32940b2a7756dd3db4fdb7feddc9",
+  "files_sha256": {
+    "overview.png": "ed30f75b574275d10bf1c44a15378aa768606c7c5c139fc2f07aaabdecea5bcc",
+    "detail-01.png": "058ee49b67644ad761089aaf068d3cea712342548982231c9e9ab63d74ca1163",
+    "detail-02.png": "4819b7eb87b0ffdac10fee27b47eb529c8c807585c6d3680879402e80369661c",
+    "detail-03.png": "960645bfe5908c462a8cff549c5362ea46a5ccf93d59ac97da65a5ea780bad61",
+    "detail-04.png": "69edd1927fedc37fd81ff788f8abc6ed57577a2e8955ac095fe0ee466dee035b",
+    "detail-05.png": "b91df48aaa12e8e21bafab7d213c67a28746c7150906f80a429c2477c7fe48e3",
+    "detail-06.png": "95a9225a9c16f4a04774aa36653a730f957663228640ce728bb900cc9d9182c3",
+    "detail-07.png": "ee94292499023ba424a269903695290822a57752881856efc90165a4c9dd3212",
+    "detail-08.png": "7961b7e8c325696f35c77857209187da9b18855c1209da6f97c3aa442fef03a7",
+    "detail-09.png": "5828932388fecd5ea260414e773e911e8ebc4c9612684209863005734ce11863",
+    "detail-10.png": "13f52184603dba34c7e7900d811fa5b17884347ac88c995b57d084b902d2e8c2",
+    "detail-11.png": "fb26ec969c4b9e9ba9df7885254ccbbc6fd0c4a13193bf25db5f89e116c6b6bd",
+    "detail-12.png": "2bd8c6f6554692e13af430fee7cc429fcebcebc90f99253f7b43bf735a622d32",
+    "detail-13.png": "0973f77be85dcf7ccfa07f2ef16b44a9b0e428f0cf50744b26a635c7f8f4a182",
+    "detail-14.png": "12278318c247505365994651582c24786ff435ecedd0b8286fa3dfeac9741206",
+    "detail-15.png": "4df6d3e4d766a36f5ca42bae7b6ce7ddd8b5d0dd2e94269ac95e7960197ba042",
+    "detail-16.png": "a7a57aff4f1198c41fcb245b8dffdc1d73976caa0d0d179fcd7bde42fe5a05c8",
+    "near-vent.png": "1de6695440012f3ffa4dc040de170d1794ce7c446b18674365ef195a95eb620c",
+    "sites.csv": "90644c1531049fbb61dae592ddd3f02eb5a978a6c29751793d0a2f9be5a78dca",
+    "README.md": "b191ba9d8a626587cd019a57a0ae2a802b7bcc3bf03f2f0f2f3507b282c6c0da"
+  }
+}
