@@ -1,0 +1,73 @@
+# Spatial phase fractions on a fixed fallout field
+
+A way to ask **how much of this particular deposit could belong to each phase?** Keep every isopach and the bulk volume of an [Angular Reach + gap thinning](gap-thinning.md) sequence field. Estimate composition only. This is a conditional development tool. The published model, case inputs, maps and validation remain unchanged. Use the [joint reconstruction](joint-phases.md) if component evidence should also change the total.
+
+## Try the Pollena register
+
+From a checkout with an [installed package](../../README.md), run in the repository root.
+
+```python
+import numpy as np
+from empirical_isopach.core.phases import design, read_phases
+from empirical_isopach.models.fractions import reconstruct
+from empirical_isopach.visualization.deposit_field import read_grid
+
+slug = "vesuvius-pollena-472"
+raw = read_phases(f"data/inputs/{slug}-phases.csv")
+# Keep US2 in place of the overlapping US1 alternative at Pozzonuovo.
+selected = raw.select([r.evidence != "DV472-146-E" for r in raw.readings])
+study = design(selected, ("472_PRIM", "472_ASH"))
+grid = read_grid(f"eruptions/{slug}/results/angular-reach+gap-thinning/median-grid.npz")
+model, report = reconstruct(study, grid, mode="directional")
+for unit, result in report["phases"].items():
+    print(unit, result["conditional_km3"], result["geological_screen"])
+print(len(report["section_excess"]), "sections exceed the fixed median")
+xy = study.table.data.xy
+z = grid.at_xy(*xy.T) * np.log(10.)
+assert np.allclose(np.exp(model.phase_logs(xy, z)).sum(axis=1), np.exp(z))
+```
+
+Verify that the grid covers the intended sequence, vent and survey edition. A single-layer grid would force every other layer to displace part of that one layer. The chart check cannot establish stratigraphic identity. See the [implementation](../../src/empirical_isopach/models/fractions.py) and [tests](../../tests/test_fixed_fractions.py).
+
+## What is learned
+
+Let $z=\ln T$ for fixed thickness in cm. Each logit has an intercept, a bounded profile $4b_i\tanh((z-c)/4)$ and optionally a broad directional term. Set $p=\mathrm{softmax}(\ell)$ and $T_i=T p_i$. Determine $c$ from the median log total over distinct informative training locations. A single unit gets the entire deposit. For prediction, interpolate **only the total** before applying the shares. Independently interpolated phase grids are contour diagnostics. Integrating the shares times the total on the same 4 by 4 within-cell rule preserves the original bulk volume over the whole Earth. These are partitions of a median field, with no joint posterior volume interval.
+
+- **Profile** is the default. With $|b_i|\le0.4$, the derivative of $\ln T_i$ with respect to $z$ is at least 0.2. Every phase contour follows a level of the same total. Existing shoulders, extra loops and displaced highs can reappear at different levels.
+- **Directional** uses east and north coordinates $x$ in the equal-area polar chart, radius $r$, rim $R$ and median positive informative radius $L$. Multiply $x/\sqrt{r^2+L^2}$ by $(1-r^2/R^2)r^2/(r^2+L^2/4)$. The tilt starts cubically at the vent and vanishes at the antipode. Bound each coefficient by ±0.75 and give it scale $0.8n/(n+8)$ for $n$ direct locations. It can still shift a peak.
+- **Anchored** additionally multiplies the tilt by $d^2/(9+d^2)$ for $d=\max(0,\max z_{train}-z)$ over informative rows and caps $|b_i|$ at 0.25. The derivative of the multiplier has magnitude at most $\sqrt{3}/8$. Any two logits differ in slope by at most $0.5+1.5\sqrt{2}\sqrt{3}/8<1$. At fixed coordinates each phase thickness increases with the supplied total. At the maximum of the supplied field the tilt vanishes everywhere, so every phase shares that maximum. A displaced total peak remains displaced. Separate local peaks are still possible.
+- **Constant** is a control with intercepts only.
+
+For each audited event evaluate its candidate sums in linear thickness. Average event likelihoods over explicit alternatives, including alternatives that involve ALL. Give repeated occurrences of the same operator at one position a combined weight of one. Use the registered [threshold rule](reported-minimum-fitting.md) for minima, the original range or ceiling probability, a working log discrepancy of ln 2 and any known log error in quadrature. Penalize standardized coefficients by half their squared norm, with scales 2 for intercepts and 0.35 for profiles. Use bounded L-BFGS-B. A mixture optimum can be local.
+
+A standalone undifferentiated bed enters as a whole bed, subject to the [evidence rules](joint-phases.md). Such beds and verified totals constrain the original field. Once fixed, their likelihood is constant in the shares. Exclude them from fraction fitting and feature scales. Never infer a phase from an uncorrelated bed. Compare disjoint lower endpoints within one section against the fixed median. A conflict can reflect preservation, measurement error or field error. Fractions alone cannot remove it.
+
+## Missing phases and unlabelled lobes
+
+Declare a geologically motivated extra, disjoint unit in the design **before** interpreting ALL. Pass its name as `ghost`. The prior centres its share at 0.10 when other intercepts are equal and features vanish. It is a regularization choice. The ghost may enter a subset but has no direct row or free directional tilt. Competition with other phases still changes its share. Multiple indistinguishable missing beds should stay pooled.
+
+Compare omission, prior centres 0.01 and 0.40, and `tail_slope=-.9` versus `+.9`. Below the thinnest informative log total $z_0$, let $u=(z_0-z)_+$ and $s=u-(1-e^{-4u})/4$. Evaluate the share features at $z+s$ and add the chosen slope times $s$ to the ghost logit. Keep $T$ fixed. Pairwise logit derivatives are convex combinations of the original slopes and the scenario slopes. All informative predictions remain identical and every pure total is unchanged. This is an identifiability test, with no probability attached to the spread.
+
+In a Tambora F1–F6 scenario with an additional unresolved fine fall, the anchored continuations give **0.152 and 5.665 km³** from the same 61.114 km³ field. Even a smooth result cannot distinguish those extrapolations. Hiding phase-specific information for Pollena ash, La Soufrière U3 and Aira AT4 gave only 3/75 factor-two hits with the 0.10 prior. The training total can still carry information about these beds. Do not report a recovered co-ignimbrite volume.
+
+At Mazama [Buckland et al. (2024)](https://doi.org/10.30909/vol.07.02.853869) motivate ESE and NNE lower pumice components. Keep the [timing and site ties](../../comparisons/phase-fields/mazama/CONTACTS.md) open. A two-lobe mixture centred at 112.5° and 22.5° with concentration 3 worsened held-out lower-pumice log error from 1.449 to 1.680 and factor-two hits from 22 to 13 of 97. The remaining minimum failed both times. Reject that forced change. Dividing the already fitted LPU between the two hypotheses preserves predictions by construction. Changing the eastern weight from 0.25 to 0.75 moved its conditional allocation from 8.62 to 24.22 km³. Such a split needs independently correlated sections.
+
+## Development comparison
+
+At [79ec438b](https://github.com/siyulai21/tephra-fallout-isopachs/tree/79ec438b3c7162bbfc79413dcffeb2680d381b04) use all 21 registers. Freeze 13 published sequence grids. For Aira, Aniakchak, Askja, El Chichón, Mazama, Pinatubo and Taupō fit the same method once on each expanded fitting CSV. At Fuji reduce to one disjoint subtotal per section with incomplete packages as minima. These eight sequence grids are experimental. For the wider Mazama target some earlier falls may predate the climax.
+
+Use the five [Novarupta packages](../../data/audits/novarupta-1912/LAYERS.md), named Tambora components and the additional fine scenario. Treat the unmeasured T at Cerro Negro and a possible late Taupō fall as scenarios. Askja C2ash has subset evidence. Kelud local units remain sensitivity cases. Corbetti, Al Madinah, Oldoinyo Lengai, Kīlauea and Sii Aks serve as one-field controls. Local beds need correlation before regional splitting.
+
+Partition distinct coordinates of both input tables together with four recursive geographic folds. Refit the whole field on training sites, freeze it for all candidates, then estimate shares from training rows only. Separate outer challenges hold the farthest quarter of unique positions out of each split case. No buffer. Cases and maps informed development. This is not independent validation.
+
+| Allocation | Mean absolute ln error, 2,833 exact phase rows | Within ×2 | Outer ln error, 556 rows | Resolved levels | Multiple loops | Vent outside | Inward ≥45° |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Constant | 1.388 | 874 | 1.438 | 618 | 11 | 6 | 12 |
+| Free radial and two directional scales | 1.385 | 865 | 1.385 | 608 | 11 | 32 | 11 |
+| Profile | 1.383 | 883 | 1.464 | 603 | 6 | 6 | 14 |
+| Directional | 1.357 | 883 | 1.416 | 602 | 4 | 7 | 17 |
+| Anchored | 1.372 | 895 | 1.450 | 604 | 8 | 7 | 11 |
+
+All allocations retain the same whole-bed prediction (0.962 mean absolute ln error on 330 exact companion totals). Directional gives 1.374 on 188 measured subsets. It satisfies 89/301 phase minima, 6/134 ranges and 71/93 ceilings. Only 31% of exact phase rows fall within a factor of two. Of 1,814 informative sections with positive lower-end sums, 1,018 exceed the full-data median and 479 exceed twice that value. This rules out exact reconciliation.
+
+**Visual decision.** Inspect all 94 allocations at vent, regional and full extent. Count [turns](contour-naturalness.md) at 2% perimeter on 0.1, 0.25, 0.5 cm and doubling levels from 1 cm. The directional screen gives the same counts after doubling angular and radial interval resolution on the frozen surface. It removes all three enclosed lows of the free split and reduces levels missing the vent from 32 to seven. It also increases sharp bends, particularly around Taupō and El Chichón. Withhold Novarupta AB and CD and Aniakchak T3 for extreme reach. Spurr August borrows too much northern spread. Anchoring returns the Tambora F4 maximum to the vent but leaves a second high and introduces measured reversals at Mazama LPU and Taupō RnC. Withhold phases with fewer than three direct locations, including the ghosts. Inspect thinner diagnostic levels when 0.1 cm is absent. No automatic clearance or substitution of a publication product.

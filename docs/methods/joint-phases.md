@@ -4,6 +4,8 @@
 
 For a suspected package with few or no separate measurements, see [inferring a missing fall from sums](latent-fall.md).
 
+To preserve a reviewed whole-deposit field exactly, see [spatial phase fractions](fixed-fractions.md).
+
 ## Run a reconstruction
 
 Use a [register](../NEW_ERUPTION.md#phase-table-columns) by slug or a reviewed [CSV](../../templates/phases.csv). Declare all units in ALL. Resolve aliases, overlaps, incomplete sections and alternatives first. Never concatenate a survey and its components. Use `fit` for standalone totals (verified ALL or undifferentiated, one per section) and `joint` for components. Neither automatically combines sources.
