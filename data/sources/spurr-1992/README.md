@@ -6,13 +6,13 @@ The [file receipt](files.csv) records each retained file's SHA-256, parent URL, 
 
 ## Field tables
 
-Robert G. McGimsey, Christina A. Neal and Colleen M. Riley (2001), *Areal Distribution, Thickness, Mass, Volume, and Grain Size of Tephra-Fall Deposits from the 1992 Eruptions of Crater Peak Vent, Mt. Spurr Volcano, Alaska*, USGS Open-File Report 01-370, [doi:10.3133/ofr01370](https://doi.org/10.3133/ofr01370). The [38-page PDF](usgs-ofr-01-370.pdf) includes all seven tables as page images. In the body, printed page numbers are six less than PDF pages.
+Robert G. McGimsey, Christina A. Neal and Colleen M. Riley (2001), *Areal Distribution, Thickness, Mass, Volume, and Grain Size of Tephra-Fall Deposits from the 1992 Eruptions of Crater Peak Vent, Mt. Spurr Volcano, Alaska*, USGS Open-File Report 01-370, [doi:10.3133/ofr01370](https://doi.org/10.3133/ofr01370). The [38-page PDF](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) includes all seven tables as page images. In the body, printed page numbers are six less than PDF pages.
 
 | Local eruption date | Sample table | Lines | Coordinate table | Numbered stations | Original plate |
 |---|---|---:|---|---:|---|
-| 27 June | [1, PDF 30](usgs-ofr-01-370.pdf#page=30) | 12 | [2, PDF 31](usgs-ofr-01-370.pdf#page=31) | 10 | [Figure 8](usgs-ofr-01-370-fig8.pdf) |
-| 18 August | [3, PDF 32–33](usgs-ofr-01-370.pdf#page=32) | 68 | [4, PDF 34](usgs-ofr-01-370.pdf#page=34) | 51 | [Figure 11](usgs-ofr-01-370-fig11.pdf) |
-| 16–17 September | [5, PDF 35–36](usgs-ofr-01-370.pdf#page=35) | 76 | [6, PDF 37](usgs-ofr-01-370.pdf#page=37) | 56 | [Figure 16](usgs-ofr-01-370-fig16.pdf) |
+| 27 June | [1, PDF 30](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | 12 | [2, PDF 31](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | 10 | [Figure 8](usgs-ofr-01-370-fig8.pdf) |
+| 18 August | [3, PDF 32–33](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | 68 | [4, PDF 34](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | 51 | [Figure 11](usgs-ofr-01-370-fig11.pdf) |
+| 16–17 September | [5, PDF 35–36](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | 76 | [6, PDF 37](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | 56 | [Figure 16](usgs-ofr-01-370-fig16.pdf) |
 
 [Samples](samples.csv) transcribes every line in the sampled-area tables, with the table station number repeated across continuation lines. Use `pdf_page` plus `row` to locate a line. Row numbering starts at the first data line on each PDF page. `field` is the printed field identifier. A blank field on a continuation line is preserved, as are exceptional sample numbers. `note` abbreviates the field comments. The table images govern questions of wording and alignment. Readers checked the table cells visually and compared a second OCR pass, including weak digits and carried fields.
 
@@ -30,14 +30,14 @@ Robert G. McGimsey, Christina A. Neal and Colleen M. Riley (2001), *Areal Distri
 | [11](usgs-b2139-p011-manley.png) | Eichelberger and colleagues, chapter 1. Approximate June thickness at Denali National Park and Manley Hot Springs. |
 | [67](usgs-b2139-p067-manley.png) | Neal and colleagues, chapter 7. Separate identification of the Manley report and the plume over Kantishna. |
 | [68](usgs-b2139-p068-fig2.png) | Chapter 7, figure 2. Specific diagnosis of excess apparent thickness in the two late June samples. |
-| [82](usgs-b2139-p082.png) | Miller, Neal and Waitt, chapter 8, figure 1. Approximate vent cross. [Window definitions](vent-windows.csv) in native pixels. |
+| [82](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | Miller, Neal and Waitt, chapter 8, figure 1. Approximate vent cross. [Window definitions](vent-windows.csv) in native pixels. |
 | [133](usgs-b2139-p133-manley.png) | Swanson, Harbin and Riehle, chapter 12. Glass sample SS-2 corroborates fallout at Manley. |
 
 The Smithsonian Global Volcanism Program [Bulletin 17(5)](https://doi.org/10.5479/si.GVP.BGVN199205-313040), paragraph beginning with the 27 June 0704 eruption, reports about 0.3 cm at Finger Lake. The DOI's issue month precedes the event described. [The station ledger](../../audits/spurr-1992/june/localities.csv) records the reported quantity and qualitative grain description. [GNIS](gnis.csv) retains all four Alaska lakes of this name and the named references used to assess the three campaigns.
 
 ## Geodetic context and replay
 
-The [NOAA Alaska horizontal grid](us_noaa_alaska.tif) distributed via [PROJ](https://cdn.proj.org/us_noaa_alaska.tif) shifts NAD27 to NAD83. EPSG:1188 treats NAD83 and WGS 84 as coincident at this scale. [Tyonek B-6, 1958](tyonek-b6-1958.tif) is the USGS 1:63,360 historical topographic sheet, scan 360027. [USGS OFR 96-70](usgs-ofr-96-70.pdf#page=22), appendix A, and [AV network metadata](av-stations.txt) supply auxiliary checks at seismometers. Those instruments lack paired tephra depth readings.
+The [NOAA Alaska horizontal grid](us_noaa_alaska.tif) distributed via [PROJ](https://cdn.proj.org/us_noaa_alaska.tif) shifts NAD27 to NAD83. EPSG:1188 treats NAD83 and WGS 84 as coincident at this scale. [Tyonek B-6, 1958](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) is the USGS 1:63,360 historical topographic sheet, scan 360027. [USGS OFR 96-70](usgs-ofr-96-70.pdf#page=22), appendix A, and [AV network metadata](av-stations.txt) supply auxiliary checks at seismometers. Those instruments lack paired tephra depth readings.
 
 The [elevation array](spurr-elevation.npy) retains 900 rows by 1,872 columns of USGS 3DEP heights in metres from two one-arcsecond tiles. Pixel edges run east from 152°18′ W to 151°46′48″ W and south from 61°27′ N to 61°12′ N. The western and eastern source records are [n62w153](usgs-3dep-n62w153.xml) and [n62w152](usgs-3dep-n62w152.xml). Modern topography helps evaluate large position discrepancies. It cannot reconstruct glacier elevations in 1992.
 

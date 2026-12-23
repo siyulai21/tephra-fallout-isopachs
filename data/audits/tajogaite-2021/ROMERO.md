@@ -1,6 +1,6 @@
 # Early fallout and the San Nicolás log
 
-[Field audit](README.md) · [Original figure](figures/romero-fig6.jpg) · [Numbered panels and cards](figures/romero-cards.svg) · [JPEG preview](figures/romero-cards.jpg) · [Source credits](../../sources/tajogaite-2021/README.md)
+[Field audit](README.md) · [Original figure](figures/romero-fig6.jpg) · [Numbered panels and cards](figures/romero-cards.svg) · [JPEG preview](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Source credits](../../sources/tajogaite-2021/README.md)
 
 The October survey supplies **20 conditional lower limits** to the thickness of the cumulative deposit. The original eruption lasted until 13 December. The count of 70 sites, the red squares and the modelled isopachs cannot supply the missing depths. The [early omission fit](SENSITIVITY.md) drops the entire survey.
 

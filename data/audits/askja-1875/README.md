@@ -18,7 +18,7 @@ Layer D overlies the finer C succession. The latter includes proximal surge depo
 
 ## Whole-plate reconciliation
 
-[Original and caption](../../sources/askja-1875/sparks-figure-10.png) · [Numbered plate](numbered.png) · [Every close-up](visual-check.md) · [Both readings](../../sources/askja-1875/sparks-figure-10a.csv) · [Registration overlay](controls.png)
+[Original and caption](../../sources/askja-1875/sparks-figure-10.png) · [Numbered plate](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Every close-up](visual-check.md) · [Both readings](../../sources/askja-1875/sparks-figure-10a.csv) · [Registration overlay](controls.png)
 
 The [source search](../../sources/askja-1875/README.md) located no field register for these stations. The paper has no original station numbers. IDs beginning `ASK-D-` identify figure dots in order of increasing image y, then x, within each map. The large dark patch represents the source. Small stipples within the lake, italic contour values, dashes, numbers on scale bars, and positions digitized from isopachs carry no station reading. Panel b belongs to a separate bed.
 

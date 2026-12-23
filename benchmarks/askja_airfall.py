@@ -288,7 +288,7 @@ def visual_review(image, rows, receipt, controls, lake, coast, render, layer="D"
         folder, figure, top, crop_y = AUDIT, "10a", 100, 0
         directory = "../../sources/askja-1875/"
         links = (f"[Audit](README.md) · [Original and caption]({directory}sparks-figure-10.png) · "
-                 "[Numbered map](numbered.png) · [Coordinate check](controls.png) · "
+                 "[Numbered map](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Coordinate check](controls.png) · "
                  f"[Transcript]({directory}sparks-figure-10a.csv) · [Ledger](localities.csv)")
         legend = ("The numbers use prefix ASK-D-. Blue rings mark fitted observations and red rings mark "
                   "two dots with competing readings. The fourfold plate keeps both panels for context. "
@@ -320,9 +320,21 @@ def visual_review(image, rows, receipt, controls, lake, coast, render, layer="D"
                          f"{r['source_value_cm']} | {r['reread_cm']} | {decision} |")
     if render:
         preserve_pixels(outputs)
+    archived_plates = {
+        "numbered.png": "2081772a0b69640191adba2da39e97b87769196ba8cec8476b8f31266b8da293",
+    }
+    plate_hashes = {}
+    for p in paths:
+        if render:
+            plate_hashes[p.name] = sha256(outputs[p]).hexdigest()
+        elif p.is_file():
+            plate_hashes[p.name] = sha256(p.read_bytes()).hexdigest()
+        else:
+            print(f"{p.name}: absent locally (archived in v0-data-sources-archive); bytes not verified live.")
+            plate_hashes[p.name] = archived_plates[p.name]
     outputs[folder / "plates.json"] = json_bytes(dict(
         source_manifest_sha256=SOURCE_DIGEST,
-        plates={p.name: sha256(outputs[p] if render else p.read_bytes()).hexdigest() for p in paths}))
+        plates=plate_hashes))
     outputs[folder / "visual-check.md"] = ("\n".join(index)+"\n").encode()
     return outputs
 

@@ -1,6 +1,6 @@
 # Cross-eruption results
 
-[Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](../docs/methods/regional-overlap.md#angular-reach-on-the-broad-process) for the effects on held-out predictions.
+[Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) for the effects on held-out predictions.
 
 [Angular Reach + gap thinning](../docs/methods/gap-thinning.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-sunset-crater-1085/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
@@ -34,7 +34,7 @@ Compare the [new estimates](principal-volumes.csv) with the [previous wrapped es
 
 The catalogue statistics and published controls below refer to the earlier wrapped field.
 
-[Log-radius Gaussian process](../docs/methods/log-radius-gp.md) reduces average measured loss in all three designs on [320 matched holdouts](log-radius-gp.csv). It recovers a secondary lobe at Mount St. Helens but puts about 80% of the Vesuvius median volume into the unsampled sector and creates an offshore patch at Tajogaite. Keep it experimental.
+[Log-radius Gaussian process](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) reduces average measured loss in all three designs on [320 matched holdouts](log-radius-gp.csv). It recovers a secondary lobe at Mount St. Helens but puts about 80% of the Vesuvius median volume into the unsampled sector and creates an offshore patch at Tajogaite. Keep it experimental.
 
 [Localized transport](../docs/methods/angular-reach.md#localized-transport-for-the-wrapped-family) improves Angular Reach on the same 320 holdouts. Measured distal loss drops from 1.783 for published wrapped to 1.594. [Revised narrow transport for Angular Reach](../docs/methods/angular-reach.md#results-across-38-surveys) retains 40/52 distal St. Helens beds at nominal 95% coverage. The number of levels with inward turns ≥45° falls from 92 to zero across 233 levels, but mean distal loss rises from 1.547 to 1.707 against early narrow. Keep localized transport and early narrow experimental.
 

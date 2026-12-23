@@ -32,9 +32,9 @@ For each [example below](plate-index.csv), form the column vector (1, x, y, xy),
 
 | Point | Native x, y | Longitude | Latitude | Plate |
 | --- | --- | ---: | ---: | --- |
-| M244-139 | 1786, 1003 | −122.2910389 | 46.2719935 | [244](figures/numbered-244.jpg) |
-| M261-125 | 696, 1241 | −122.3026220 | 46.2779399 | [261](figures/numbered-261.jpg) |
-| M355-189 | 906, 2572 | −122.1596235 | 46.2104653 | [355](figures/numbered-355.jpg) |
+| M244-139 | 1786, 1003 | −122.2910389 | 46.2719935 | [244](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) |
+| M261-125 | 696, 1241 | −122.3026220 | 46.2779399 | [261](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) |
+| M355-189 | 906, 2572 | −122.1596235 | 46.2104653 | [355](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) |
 
 ## Linking profiles without inventing coordinates
 

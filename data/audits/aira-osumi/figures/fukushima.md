@@ -1,6 +1,6 @@
 # Field-map readings
 
-[Original pixels](../../../sources/aira-osumi/fukushima-fig8.png) · [Numbered full map](fukushima-numbered.png)
+[Original pixels](../../../sources/aira-osumi/fukushima-fig8.png) · [Numbered full map](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive)
 
 | Number | Source ID | Reading or station | Decision | Close-up |
 |---:|---|---|---|---|

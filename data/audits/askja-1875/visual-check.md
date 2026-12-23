@@ -1,6 +1,6 @@
 # Askja layer D field dots
 
-[Audit](README.md) · [Original and caption](../../sources/askja-1875/sparks-figure-10.png) · [Numbered map](numbered.png) · [Coordinate check](controls.png) · [Transcript](../../sources/askja-1875/sparks-figure-10a.csv) · [Ledger](localities.csv)
+[Audit](README.md) · [Original and caption](../../sources/askja-1875/sparks-figure-10.png) · [Numbered map](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Coordinate check](controls.png) · [Transcript](../../sources/askja-1875/sparks-figure-10a.csv) · [Ledger](localities.csv)
 
 The numbers use prefix ASK-D-. Blue rings mark fitted observations and red rings mark two dots with competing readings. The fourfold plate keeps both panels for context. Only panel a reports layer D. Click an ID for two threefold enlargements, with and without a pointer. Each uses the original pixels. The grid references use 100 × 100 pixel cells from the upper left of the native scan. A1 starts at (0, 0).
 

@@ -17,7 +17,7 @@ I. T. Lawson, N. Cutler and W. Hiles (2024), [Variable preservation of the 1991 
 
 File [300147976](https://research-portal.st-andrews.ac.uk/p/file/document/300147976/terrestrial_measurements.csv) has a terrestrial filename but is byte-identical to 300147972. It contributes no additional measurements. Both have SHA-256 `065c25b49c7d3842880420cbe9bc1be6cacfd6023bb4a2a7037bcf9c2750b00a`.
 
-R. T. Streeter et al. (2024), [Frontiers in Earth Science 12, 1433960](https://doi.org/10.3389/feart.2024.1433960), CC BY 4.0. [Table 2](Streeter-T2.csv) retains printed core codes alongside field aliases, thickness, mass loading, organic fraction and bulk density. [Figure 1](Streeter-F1.png) reproduces the Banks and Iven August survey in panel B. [Symbol picks](Streeter-F1b.csv) and [controls](Streeter-controls.csv) use the embedded 1982 × 2181 image. [Annotated evidence](../../audits/hudson-1991/figures/README.md) adds numbers, pointers and crops.
+R. T. Streeter et al. (2024), [Frontiers in Earth Science 12, 1433960](https://doi.org/10.3389/feart.2024.1433960), CC BY 4.0. [Table 2](Streeter-T2.csv) retains printed core codes alongside field aliases, thickness, mass loading, organic fraction and bulk density. [Figure 1](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) reproduces the Banks and Iven August survey in panel B. [Symbol picks](Streeter-F1b.csv) and [controls](Streeter-controls.csv) use the embedded 1982 × 2181 image. [Annotated evidence](../../audits/hudson-1991/figures/README.md) adds numbers, pointers and crops.
 
 ## Field, section and core registers
 

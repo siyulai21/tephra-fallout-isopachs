@@ -2,7 +2,7 @@
 
 **One 10 cm bed** constrains the Huilo pumice at Liquiñe, Chile. Figure 4a is a composite section. Its constituent exposures span about 120 m. The adopted position, 39.747802° S, 71.834215° W, is a terrace-scale proxy for this composite section. The publication does not associate sample tb04 with a specific mapped square.
 
-[Original figure](figure-3.jpg) · [Full numbered map and legend](figure-3-index.png) · [Original-pixel enlargement and readings](reading-card.png) · [Registration, four picks and hashes](registration.json) · [Field crosswalk for MC9-T2 and MC4-T2](../sections.csv)
+[Original figure](figure-3.jpg) · [Full numbered map and legend](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Original-pixel enlargement and readings](reading-card.png) · [Registration, four picks and hashes](registration.json) · [Field crosswalk for MC9-T2 and MC4-T2](../sections.csv)
 
 ## Which beds belong to the fallout record
 
@@ -27,7 +27,7 @@ Figure 3a shows relief and fault offsets. Only Fig. 3b has open squares keyed to
 | [LQ-2](reading-card.png) | 1597, 706 | −71.834293 | −39.747568 | 26.8 m |
 | [LQ-3](reading-card.png) | 1662, 735 | −71.833960 | −39.747683 | 25.6 m |
 | [LQ-4](reading-card.png) | 1616, 961 | −71.834196 | −39.748510 | 78.6 m |
-| [T2 composite](figure-3-index.png) | 1612.25, 769 | −71.834215 | −39.747802 | — |
+| [T2 composite](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) | 1612.25, 769 | −71.834215 | −39.747802 | — |
 
 The original 1,985 × 1,400 JPEG has a top-left origin. Positive x points right and y down. Pixel centres are half-integers. The numbered image adds 112 px above the original. The card enlarges the original crop x = 1490–1750 and y = 605–1015, exclusive upper endpoints, twofold with nearest-neighbour sampling.
 

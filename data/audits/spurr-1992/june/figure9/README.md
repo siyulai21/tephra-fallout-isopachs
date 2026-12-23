@@ -1,14 +1,14 @@
 # Can the published graph recover the June bulk volume?
 
-[Crater Peak field review](../../REVIEW.md#june) · [Figure 9, p. 15](../../../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=21) · [Table 7, p. 32](../../../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=38) · [Calculation](../../../../../benchmarks/spurr_1992_figure9.py)
+[Crater Peak field review](../../REVIEW.md#june) · [Figure 9, p. 15](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Table 7, p. 32](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Calculation](../../../../../benchmarks/spurr_1992_figure9.py)
 
-**Under the cited method and with area measured in km², the printed lines imply about 0.026–0.028 km³ of bulk fallout.** The [report, p. 3](../../../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=9), and Table 7 give 0.044 km³. The graph lacks an explicit area unit and the original calculation is missing. Keep the discrepancy unresolved. The values below reconstruct a graphic and do not replace the published total or any field reading.
+**Under the cited method and with area measured in km², the printed lines imply about 0.026–0.028 km³ of bulk fallout.** The [report, p. 3](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive), and Table 7 give 0.044 km³. The graph lacks an explicit area unit and the original calculation is missing. Keep the discrepancy unresolved. The values below reconstruct a graphic and do not replace the published total or any field reading.
 
 ![The June transect, two calibrations of the isopach-area plot and their cumulative volumes](reconstruction.png)
 
 ## Figure 9A and the field data
 
-The caption credits the graphs to Beget and Miller, written communication in 1992. On their printed distance axis, **five of seven symbols lie inside 10 km**. Only one [Table 1](../../../../sources/spurr-1992/usgs-ofr-01-370.pdf#page=30) site is that close under either proposed position join. The remaining two symbols are near 50 and 150 km. Their plotted thicknesses are roughly 4–5 and 3 cm. The 1992 narrative quotes about 1 cm at 50 km. The numbered stations 9 and 10, sampled in September 1993, have 5–7 and 3–4 **mm** in snow. Their collection postdates the communication. No one-to-one identification is supported.
+The caption credits the graphs to Beget and Miller, written communication in 1992. On their printed distance axis, **five of seven symbols lie inside 10 km**. Only one [Table 1](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) site is that close under either proposed position join. The remaining two symbols are near 50 and 150 km. Their plotted thicknesses are roughly 4–5 and 3 cm. The 1992 narrative quotes about 1 cm at 50 km. The numbered stations 9 and 10, sampled in September 1993, have 5–7 and 3–4 **mm** in snow. Their collection postdates the communication. No one-to-one identification is supported.
 
 The graphic above compares the graph's distances north along the plume with geodesic radii in the [station ledger](../../station-positions.csv). These distance conventions can differ. The x and y axes in the left panel use log spacing for visibility, after reading the original linear scales. The two named-place reports outside the table are omitted here. [Symbol readings](points.csv) retain computational digits for replay. A single filled square spans about 3 km and 4.5 cm on the printed graph. Its centre cannot establish a precise field observation.
 

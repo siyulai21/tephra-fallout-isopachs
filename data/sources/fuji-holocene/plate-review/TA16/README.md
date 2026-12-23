@@ -1,6 +1,6 @@
 # Ōsawa field marks in Takada et al. (2016), Geological Map of Fuji Volcano, Fig. 10
 
-[Original article and legend](https://www.gsj.jp/data/MISC/PDF/GSJ_MAP_MISC_012_2016_D.pdf) · PDF p. 29 · [Unmarked panel](original.png) · [Numbered panel](numbered.png) · [Position checks](../../../../audits/fuji-osawa/map-checks.csv) · [All panels](../README.md)
+[Original article and legend](https://www.gsj.jp/data/MISC/PDF/GSJ_MAP_MISC_012_2016_D.pdf) · PDF p. 29 · [Unmarked panel](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Numbered panel](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) · [Position checks](../../../../audits/fuji-osawa/map-checks.csv) · [All panels](../README.md)
 
 Each link opens a pair of enlargements. The number on the overview is the last three digits of the ID. All labelled point readings are thickness in cm. A dash means that the station match remains open. The map alone cannot establish independence or primary preservation.
 

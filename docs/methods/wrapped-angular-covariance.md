@@ -2,7 +2,7 @@
 
 This is the historical reconstruction and the parent of both preferred models. For new products see [Angular Reach + transport trend](angular-reach.md). The wrapped model estimates primary fallout thickness across Earth. Thinning can change with distance and bearing. All accepted observations, including near-vent sections, condition the same wrapped field and thinning parameters. Each eruption uses the same likelihood and prior families. [Matched results and three-scale review](../../comparisons/README.md)
 
-For a sensitivity fit, [dispersed transport](dispersed-transport.md) changes the thinning kernel and limits growth of the spatial prior. It reduced distal bias on the development surveys but can miss broad deposits.
+For a sensitivity fit, [dispersed transport](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) changes the thinning kernel and limits growth of the spatial prior. It reduced distal bias on the development surveys but can miss broad deposits.
 
 ## Regional thickness
 
