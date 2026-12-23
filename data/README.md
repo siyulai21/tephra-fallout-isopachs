@@ -8,10 +8,21 @@ For eruptions with one-sided reported minima, `reported_file` identifies the geo
 
 Set `"wrapped_archive": false` in [the registry](datasets.json) for a new eruption first published with Angular Reach and no historical wrapped fit. Older entries require their original files by default. Both editions use the same accepted-input index.
 
-For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`; existing `*-reported.csv` and `*-fitting.csv` remain unchanged.
-
+For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`. The signed survey retains its original reported and fitting files.
 
 An optional `expanded_survey` links a newer single-field edition to its reported and fitting CSVs, audit and transport-trend map checksums. The case page links these products. Run `python -m benchmarks.phase_sources --verify-companions` to check each expanded survey against its source sections. The master export follows the signed catalogue edition, so a locality appears only once.
+
+For [Aniakchak](audits/aniakchak-1931/PHASES.md) and [Aira](audits/aira-osumi/PHASES.md) the expanded edition changes the target from opening fall to preserved airborne material across phases. Missing beds can leave only a minimum on the sequence. A ceiling on a single bed cannot cap an unknown total. Compare these surveys with care, especially where few complete measurements are available.
+
+To reproduce either expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1` or `aira-osumi` from the repository root.
+
+```sh
+source_csv="data/inputs/$slug-expanded-reported.csv"
+fit_dir="results/$slug-expanded"
+tephra-isopachs fit "$source_csv" --model angular-reach+transport-trend --numerics accelerated --output "$fit_dir"
+tephra-isopachs volumes "$source_csv" --fit "$fit_dir" --output "$fit_dir/volume-methods"
+python -m benchmarks.phase_sources --expanded-plate "$slug" "$fit_dir" "$fit_dir/expanded-transport-trend.png"
+```
 
 ### Phase table columns
 - `SectionID`: Unique ID linking rows demonstrably measured at the exact same physical outcrop/core (never shared across non-coincident nearby coordinates).

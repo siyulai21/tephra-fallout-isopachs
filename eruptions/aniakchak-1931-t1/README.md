@@ -6,9 +6,11 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 37 observations · **0.0487 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aniakchak-1931/provenance.json)
+[Reported CSV](../../data/inputs/aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [Field provenance](../../data/audits/aniakchak-1931/provenance.json)
 
-The northern 1 cm contour extends beyond the surveyed T1 sections. A crater wall where the geologist found no T1 challenges the inferred thick cover inside the caldera. Five uncertain ash correlations make the footprint provisional. **The 1 cm line encloses only 33/37 records.**
+**Expanded field survey** · [Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/aniakchak-1931/PHASES.md)
+
+The northern 1 cm contour extends beyond the surveyed T1 sections. A crater wall where the geologist found no T1 challenges the inferred thick cover inside the caldera. Five uncertain ash correlations make the footprint provisional. The separate T1–T3 survey includes preserved minima and omits the mixed 40 m crater wall. **The 1 cm line encloses only 33/37 records.**
 
 ![Aniakchak, 1931 T1 at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 
