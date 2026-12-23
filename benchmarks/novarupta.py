@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from pyproj import Geod, Transformer
 
 from benchmarks.european_airfall import COLUMNS, ROOT, json_bytes, read_csv
+from benchmarks.phase_sources import phase_bytes
 from benchmarks.sakurajima_satsuma import csv_bytes
 from src.empirical_isopach.core.fitting import fitting_bytes
 
@@ -18,8 +19,6 @@ SOURCE = ROOT / "data/sources" / SLUG
 REPORTED = ROOT / "data/inputs" / f"{SLUG}-airfall-reported.csv"
 FITTING = REPORTED.with_name(f"{SLUG}-airfall-fitting.csv")
 PHASES = REPORTED.with_name(f"{SLUG}-phases.csv")
-PHASE_COLUMNS = [COLUMNS[0], "SectionID", *COLUMNS[1:-1], "Phases", "SequenceScope",
-                 "PhaseAttribution", "ThicknessCompleteness", "Reference"]
 VENT = (-155.1591, 58.2654)
 GEOD = Geod(ellps="WGS84")
 UTM = Transformer.from_crs(32605, 4326, always_xy=True)
@@ -354,8 +353,11 @@ def build():
         raise ValueError("Reconcile Novarupta locality inventory")
     reported = csv_bytes(COLUMNS, obs)
     parts = list(phase_rows(ledger))
-    phases = csv_bytes(PHASE_COLUMNS, parts)
     sections = {p["SectionID"] for p in parts}
+    # The additional profiles, selected PP beds and MP 164 K-192 sample are subsets.
+    partial = sections - {o["EvidenceID"] for o in obs}
+    partial.update({"PP24", "PP25", "PP45", "K192"})
+    phases = phase_bytes(parts, partial=partial)
     if (len({p["EvidenceID"] for p in parts}) != len(parts)
             or not sections.issuperset(o["EvidenceID"] for o in obs)
             or len({(p["SectionID"], p["Lon"], p["Lat"]) for p in parts}) != len(sections)):

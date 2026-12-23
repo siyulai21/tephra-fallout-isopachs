@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 from benchmarks.european_airfall import ROOT, accept, hold, json_bytes, read_csv, record
 from benchmarks.japanese_caldera_airfall import publication_files
+from benchmarks.phase_sources import phase_bytes
 from benchmarks.sakurajima_satsuma import csv_bytes
 from benchmarks import spurr_1992_geodesy as geo
 from src.empirical_isopach.core.fitting import fitting_bytes
@@ -407,8 +408,9 @@ def sequence_files(editions):
     fit = INPUT / "spurr-1992-sequence-fitting.csv"
     archive = AUDIT / "archive-sites.json"
     companion = INPUT / "spurr-1992-phases.csv"
-    columns = (ROOT / "templates/phases.csv").read_text().strip().split(",")
-    files = {report: table(minima), companion: csv_bytes(columns, phases),
+    # Individual dates and the CP5 remnant each cover only part of 1992.
+    partial = {r["SectionID"] for r in phases}
+    files = {report: table(minima), companion: phase_bytes(phases, partial=partial),
              archive: json_bytes(dict(schema="tephra-archive-evidence-v1", sites=held, scenarios=[]))}
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / report.name

@@ -6,7 +6,9 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 61 observations · **0.7194 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/spurr-1992-sequence-reported.csv) · [Fitting CSV](../../data/inputs/spurr-1992-sequence-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/spurr-1992-phases.csv) · [Field provenance](../../data/audits/spurr-1992/provenance.json) · [Field audit and sensitivity](../../data/audits/spurr-1992/README.md)
+[Reported CSV](../../data/inputs/spurr-1992-sequence-reported.csv) · [Fitting CSV](../../data/inputs/spurr-1992-sequence-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/spurr-1992/provenance.json) · [Field audit and sensitivity](../../data/audits/spurr-1992/README.md)
+
+[Phase observations](../../data/inputs/spurr-1992-phases.csv) · [69 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 69 partial, 0 unknown
 
 All 61 sites give minima. Measured-bed error and coverage are unavailable for the annual deposit. The 16 cm line misses both eastern August minima at A9 and A10. The 4–8 cm contours merge the distinct dispersal axes. The longest 1 cm radius contracts from 47.4 to 38.9 km at 342° and the line still misses 4 qualifying minima. Geographic minimum loss rises from 1.661 to 1.702. The power-law integral diverges on an infinite plane and the Weibull scale is unidentified. The total remains poorly constrained. **The 235.1° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The 1 cm line encloses only 24/61 records.**
 

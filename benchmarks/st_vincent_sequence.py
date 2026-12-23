@@ -516,7 +516,12 @@ def verify_principal(write=False):
     reported = ROOT / "data" / case["reported_file"]
     ledger = records(AUDIT / "localities.csv")
     rows = principal_rows(ledger)
-    phases = phase_bytes(list(phase_records(ledger)))
+    # Cole Fig. 10e verifies these co-logged stacks, including U1 + U2 at S1 55.
+    whole = {f"SVG-{n:02d}" for n in (6, 9, 21, 33, 38, 51, 55, 68)}
+    partial = {r["EvidenceID"] for r in rows if r["Kind"] == "lower_limit"}
+    beds = list(phase_records(ledger))
+    partial.update(r["SectionID"] for r in beds if r["Phases"] == "Apr09_10_24h")
+    phases = phase_bytes(beds, complete=whole, partial=partial)
     phase_path = ROOT / "data" / case["phases_file"]
     if write:
         phase_path.write_bytes(phases)

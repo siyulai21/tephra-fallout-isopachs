@@ -6,7 +6,9 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 147 observations · **0.08961 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/taupo-232-smith-rnc-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-smith-rnc-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/taupo-232-phases.csv) · [Field provenance](../../data/audits/taupo-232/provenance.json)
+[Reported CSV](../../data/inputs/taupo-232-smith-rnc-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-smith-rnc-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/taupo-232/provenance.json)
+
+[Phase observations](../../data/inputs/taupo-232-phases.csv) · [266 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 255 partial, 11 unknown
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/taupo-232-expanded-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/taupo-232/PHASES.md)
 

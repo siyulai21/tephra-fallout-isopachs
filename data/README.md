@@ -39,7 +39,12 @@ python -m benchmarks.phase_sources --expanded-plate "$slug" "$fit_dir" "$fit_dir
 - `Phases`: Exact stratigraphic unit set $S_i$ represented by the row (e.g., A, B, A+B, ALL, or undifferentiated; if ambiguous, list candidate sets separated by `|`, e.g., `A|A+B`).
 - `SequenceScope`: One of `single_phase`, `phase_subset`, `cumulative_all`, `undifferentiated_distal`.
 - `PhaseAttribution`: One of `certain`, `ambiguous`, `unknown`.
-- `ThicknessCompleteness`: One of `complete`, `minimum`, `upper_limit`, `range`.
+- `ThicknessCompleteness` describes the individual bed or package. Use `complete`, `minimum`, `upper_limit` or `range`.
+- `SectionCompleteness` follows `ThicknessCompleteness` in the CSV. Repeat the same value (`complete`, `partial` or `unknown`) on every row of a physical `SectionID` within that eruption.
+
+Use the [phase template](../templates/phases.csv) and [section completeness standard](../docs/NEW_ERUPTION.md#section-completeness). A verified intact local deposit is `complete` even if only some eruption phases reached the site. Use `partial` for known subsets or losses and `unknown` for unresolved coverage. Keep only disjoint beds at a section. For example, [St Vincent SVG-55](inputs/soufriere-st-vincent-2021-phases.csv) has U1 and U2 readings of 10 and 1.5 cm. Both carry `complete`. The [11.5 cm survey reading](inputs/soufriere-st-vincent-2021-sequence-reported.csv) checks the sum. Never append the same total or zeroes for unseen units.
+
+Store this decision only in the eruption's registered `phases_file`. Leave cases without phase tables alone. Validate all registered files with `python -m pytest -q tests/test_phases_schema.py`.
 
 ## Combined observation table
 

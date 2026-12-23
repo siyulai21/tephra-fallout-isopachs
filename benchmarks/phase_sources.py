@@ -61,20 +61,37 @@ def reported_bed(row, vent, reference, phases="undifferentiated", *, attribution
                      attribution=attribution or ("unknown" if phases == "undifferentiated" else "certain"))
 
 
-def phase_bytes(records):
-    """Check identities before writing the shared field template. A proxy can serve multiple sections."""
+def phase_bytes(records, *, complete=(), partial=()):
+    """Apply the case audit once per section, independently of bed qualifiers."""
     index(records, "EvidenceID")
+    complete, partial = set(complete), set(partial)
     locations = {}
     for row in records:
         section = row["SectionID"]
         location = row["Site"], row["Lon"], row["Lat"]
         if not section or locations.setdefault(section, location) != location:
             raise ValueError(f"Inconsistent section {section}")
+        # In the source replays below, minima document missing material.
+        # Keep an explicit field decision when serializing an existing table.
+        if "SectionCompleteness" in row:
+            continue
+        if row["Kind"] == "lower_limit":
+            partial.add(section)
+        elif row["Phases"] == "ALL" and row["Kind"] in {"measurement", "interval"}:
+            complete.add(section)
+    if invalid := (complete & partial) | ((complete | partial) - locations.keys()):
+        raise ValueError(f"Conflicting or missing sections: {sorted(invalid)}")
+    coverage = dict.fromkeys(complete, "complete") | dict.fromkeys(partial, "partial")
     stream = io.StringIO(newline="")
     columns = (ROOT / "templates/phases.csv").read_text(encoding="utf-8").strip().split(",")
     writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
-    writer.writerows(records)
+    for row in records:
+        section = row["SectionID"]
+        status = coverage.setdefault(section, row.get("SectionCompleteness", "unknown"))
+        if status not in {"complete", "partial", "unknown"} or row.get("SectionCompleteness", status) != status:
+            raise ValueError(f"Inconsistent coverage for {section}")
+        writer.writerow(dict(row, SectionCompleteness=status))
     return stream.getvalue().encode()
 
 
@@ -1300,6 +1317,32 @@ def expanded_plate(slug, fit, output):
     plate(output, read_grid(grid), data, meta, receipt["eruption"], receipt)
 
 
+def expanded_phase_bytes(slug, phases, survey):
+    """Reconcile local stacks with the independently qualified expanded survey."""
+    groups = defaultdict(list)
+    for row in phases:
+        groups[row["SectionID"]].append(row)
+    minima = {r["EvidenceID"] for r in survey if r["Kind"] == "lower_limit"}
+    complete, partial = set(), set()
+    for key, beds in groups.items():
+        units = {r["Phases"] for r in beds}
+        if any(r["Kind"] == "lower_limit" for r in beds):
+            continue  # phase_bytes preserves loss across the entire section.
+        if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
+            continue
+        if slug == "b-tm" and (units == {"P1", "P2"} or key == "old-008"):
+            complete.add(key)  # Includes both DFH-6 layers assigned to P2.
+        elif slug == "aira-osumi" and key != "SER-HOSB" and units in (
+                {"AT1", "AT3", "AT4"}, {"AT1", "AT3+AT4"}):
+            complete.add(key)
+        elif (key in minima or slug == "hudson-1991"
+              or (slug == "aira-osumi" and units == {"AT1"})
+              or (slug == "taupo-232" and units == {"Y5base"})
+              or (slug == "pinatubo-1991-layer-c" and units <= {"C1", "C2", "C1+C2"})):
+            partial.add(key)
+    return phase_bytes(phases, complete=complete, partial=partial)
+
+
 def verify_companions():
     """Check component registers, matching single-field surveys and rendered maps together."""
     from src.empirical_isopach.core.fitting import fitting_bytes
@@ -1317,8 +1360,6 @@ def verify_companions():
         record = records[slug]
         reported = rows(DATA / record["reported_file"])
         phases = list(build_phases(reported))
-        if phase_bytes(phases) != (DATA / record["phases_file"]).read_bytes():
-            raise ValueError(f"Reconcile the {slug} field register")
         edition = record["expanded_survey"]
         if slug == "b-tm":
             survey = expanded_survey(reported, phases, ("MORI-3", "MORI-4"), ("miy-V",))
@@ -1332,6 +1373,8 @@ def verify_companions():
             survey = list(hudson_survey(phases))
         else:
             survey = list(section_survey(phases))
+        if expanded_phase_bytes(slug, phases, survey) != (DATA / record["phases_file"]).read_bytes():
+            raise ValueError(f"Reconcile the {slug} field register")
         source = DATA / edition["reported_file"]
         if encode(survey) != source.read_bytes():
             raise ValueError(f"Check the {slug} transfers")
