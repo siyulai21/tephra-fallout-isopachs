@@ -127,7 +127,12 @@ def test_downloads_and_every_published_level():
         assert len(stations["geometry"]["coordinates"]) == len(accepted) == vent["properties"]["sites"]
         props = stations["properties"]
         for i, (station, row) in enumerate(zip(props["sites"], accepted, strict=True), 2):
-            site, name, kind, value, doi, *explicit = station
+            suffix, *fields = station
+            site = props.get("id_prefix", "") + suffix
+            name = fields.pop(0) if isinstance(fields[0], str) else None
+            kind, value, *source = fields
+            doi, *explicit = source or [0]
+            assert source != [0]
             assert explicit == ([] if int(row["source_row"]) == i else [int(row["source_row"])])
             assert props["dois"][doi] == row["source_doi"]
             assert atlas["qualifiers"][kind] == row["qualifier"]

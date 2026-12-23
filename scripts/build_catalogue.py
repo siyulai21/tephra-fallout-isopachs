@@ -10,6 +10,7 @@ import csv
 from hashlib import sha256
 from io import StringIO
 import json
+from os.path import commonprefix
 from pathlib import Path
 import re
 from urllib.parse import unquote
@@ -212,19 +213,22 @@ def map_features(record, meta, rows, coverage):
     # Align compact attributes with the MultiPoint geometry, in source order.
     # A local download must still work when Pages serves only docs/.
     coords, sites = [], []
-    dois = sorted({r["source_doi"] for r in rows})
+    # Put the common citation first so a trailing index of zero can be implicit.
+    dois = [doi for doi, _ in Counter(r["source_doi"] for r in rows).most_common()]
     for row in rows:
         coords.append([float(row["lon"]), float(row["lat"])])
         value = row["thickness_cm"] or [row["lower_cm"], row["upper_cm"]]
-        entry = [row["site_id"], row["site_name"], KINDS.index(row["qualifier"]),
-                 value, dois.index(row["source_doi"])]
+        entry = [row["site_id"], row["site_name"], KINDS.index(row["qualifier"]), value]
+        doi = dois.index(row["source_doi"])
         # The CSV header is row 1. Keep explicit numbers wherever skipped
         # records break the correspondence between map and source order.
         if row["source_row"] != len(sites) + 2:
-            entry.append(row["source_row"])
+            entry.extend([doi, row["source_row"]])
+        elif doi:
+            entry.append(doi)
         sites.append(entry)
-    # Reuse the most frequent site-name prefix when it saves space. Only a
-    # null name expands to prefix + ID. Preserve literal names, including "".
+    # If the name is prefix + ID, the numeric qualifier can follow the ID
+    # directly. Preserve every literal string, including the empty name.
     prefixes = Counter(name[:-len(site)] for site, name, *_ in sites if site and name.endswith(site))
     metadata = {}
     if prefixes:
@@ -233,7 +237,12 @@ def map_features(record, meta, rows, coverage):
             metadata["name_prefix"] = prefix
             for entry in sites:
                 if entry[1] == prefix + entry[0]:
-                    entry[1] = None
+                    del entry[1]
+    # Strip the common ID prefix last. Derived names use the complete ID.
+    if len(sites) >= 10 and (prefix := commonprefix([s[0] for s in sites])):
+        metadata["id_prefix"] = prefix
+        for entry in sites:
+            entry[0] = entry[0][len(prefix):]
     yield feature(slug, "MultiPoint", coords, sites=sites, dois=dois, **metadata)
     for level, paths in contours(read_grid(grid), levels, meta["transform_inv"]):
         yield feature(slug, "MultiLineString", paths, cm=level)

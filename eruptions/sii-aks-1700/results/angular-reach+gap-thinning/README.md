@@ -1,6 +1,6 @@
 # Sii Aks (Tseax), c. 1700
 
-**Angular Reach + transport trend** · 118 accepted observations · c. 1700 CE · Satellite and main-cone primary tephra fall
+**Angular Reach + gap thinning** · 118 accepted observations · c. 1700 CE · Satellite and main-cone primary tephra fall
 
 The whole-Earth median map integrates to **0.003443 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.000981 and 0.01501 km³. These describe local uncertainty. The model supplies no joint volume interval.
 

@@ -2,11 +2,11 @@
 
 ## Angular Reach + gap thinning
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-cerro-negro-1995/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · [Earlier transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-sii-aks-1700/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · [Earlier transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
 
-**44 eruptions · 5,352 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
+**45 eruptions · 5,470 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
 
-Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.356 and 1.558 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
+Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.360 and 1.568 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
 
 | Eruption and mapped fallout | Sites | Median km³ | Gap volume | Geographic coverage | Distal coverage |
 |---|---:|---:|---:|---:|---:|
@@ -44,6 +44,7 @@ Gap volume is the share between the two most widely separated adjacent station b
 | [Sakurajima Bunmei eruption · 1471–1476 CE](sakurajima-bunmei/README.md)<br>P3 Plinian airfall · **check warnings** | 113 | 0.5819 | 10.2% | 86.9% | 100.0% |
 | [Sakurajima Satsuma eruption · 12.8 cal ka BP](sakurajima-satsuma/README.md)<br>Combined primary airfall of Satsuma Tephra (P14) | 57 | 7.93 | 7.6% | 100.0% | 100.0% |
 | [Shikotsu caldera-forming eruption · ca. 45–46 ka](shikotsu-1/README.md)<br>Spfa-1 pumice and ash fallout | 292 | 189.8 | 0.6% | 95.6% | 95.5% |
+| [Sii Aks (Tseax, Canada) · c. 1700 CE](sii-aks-1700/README.md)<br>Satellite and main-cone primary tephra fall | 118 | 0.003443 | 0.8% | 97.6% | 85.2% |
 | [La Soufrière, St Vincent, April 2021 · 9–22 April 2021 CE](soufriere-st-vincent-2021/README.md)<br>Preserved U1–U7 fallout with early-unit minima | 73 | 0.03202 | 18.3% | 100.0% | 90.9% |
 | [Mount Spurr, Crater Peak (Alaska) · 1992 CE](spurr-1992/README.md)<br>June, August and September primary fallout, partial-section minima · **check warnings** | 61 | 0.7194 | 23.2% | — | — |
 | [Tajogaite eruption, La Palma · 19 September–13 December 2021](tajogaite-2021/README.md)<br>Ash and lapilli fallout from the full eruption | 282 | 0.06871 | 3.1% | 98.9% | 95.8% |
