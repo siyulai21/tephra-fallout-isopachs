@@ -49,6 +49,9 @@ def main(argv=None):
     joint.add_argument("--undifferentiated-as-total", action="store_true",
                        help="Assume standalone undifferentiated beds cover all phases. "
                             "Preserve bounds. Exclude known partial beds first")
+    joint.add_argument("--latent-phase", metavar="NAME",
+                       help="Infer one additional fallout package through sums. Includes standalone "
+                            "undifferentiated beds as totals. Exclude known partials first")
     joint.add_argument("--output", required=True, type=Path)
     active = registry()
     models = registry(*reference_models())
@@ -86,7 +89,8 @@ def main(argv=None):
             try:
                 result = run(args.source, args.phases, args.output, exclude=args.exclude,
                              minimum_sections=args.minimum_section,
-                             undifferentiated_as_total=args.undifferentiated_as_total)
+                             undifferentiated_as_total=args.undifferentiated_as_total,
+                             latent_phase=args.latent_phase)
             except (ValueError, FileNotFoundError) as exc:
                 parser.error(str(exc))
         print(f"Development sum {result['total_km3']:.5g} km³. "

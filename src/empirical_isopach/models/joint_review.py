@@ -1,8 +1,10 @@
 """Reproducible development products for a declared phase partition."""
 
+from dataclasses import asdict
 import json
 from pathlib import Path
 
+import contourpy
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 import numpy as np
@@ -13,7 +15,7 @@ from ..core.numerics import current_backend
 from ..core.phases import design, read_phases
 from ..visualization.contour_limits import local_half_width
 from ..visualization.deposit_field import PolarField, doubling_levels, polar_nodes
-from ..visualization.deposit_integrals import within_cells
+from ..visualization.deposit_integrals import largest_gap, within_cells
 from . import joint, review
 
 
@@ -37,7 +39,30 @@ def levels(grid):
     return np.r_[.1, .25, doubling_levels(10.**grid.log10_cm.max())]
 
 
-def _plate(path, grid, data, title, volume, *, total=False):
+def latent_support(grid, positions):
+    """Measure geometry against the spatial design, never call a sum a phase detection."""
+    sites = positions.xy * [1. / grid.axis, grid.axis]
+    lines = contourpy.contour_generator(x=np.r_[grid.angles, 2*np.pi], y=grid.radii,
+                                        z=np.column_stack((grid.log10_cm, grid.log10_cm[:, 0])))
+    rows = []
+    for cm in levels(grid):
+        loops = review._polygons(lines, cm)
+        reach = grid.outer_crossings(cm)
+        metrics = (None if loops is None else
+                   [review._measure_loop(poly, sites, positions.row_ids) for poly in loops])
+        rows.append(dict(level_cm=cm, loop_metrics=metrics, area_km2=grid.area(cm),
+                         longest_radius_km=np.nanmax(reach) if np.isfinite(reach).any() else None))
+    i, j = np.unravel_index(grid.log10_cm.argmax(), grid.log10_cm.shape)
+    return dict(geometry=review.geometry_summary(rows), contours=rows,
+                grid_peak=dict(cm=10.**grid.log10_cm[i, j], radius_km=grid.radii[i],
+                               bearing_deg=np.degrees(grid.angles[j]) if i else None),
+                conditioning_gap=largest_gap(grid, sites),
+                conditioning_row_ids=positions.row_ids.tolist(),
+                warning="Conditional inference only. Proximity and angular gaps refer to contributing "
+                        "positions. No thickness support or geological clearance implied.")
+
+
+def _plate(path, grid, data, title, volume, *, total=False, latent=False):
     """Show physical chart distances and actual phase support on three square frames."""
     ticks = levels(grid)
     reach = grid.outer_crossings(.1)
@@ -54,7 +79,7 @@ def _plate(path, grid, data, title, volume, *, total=False):
     fig.subplots_adjust(left=.06, right=.976, top=.83, bottom=.21, wspace=.22)
     for ax, width, name in zip(axes, np.geomspace(near, far, 3), ("Proximal", "Regional", "Full"), strict=True):
         ax.contour(x, y, z, levels=np.log10(ticks), colors=colours, linewidths=1.4)
-        if total:
+        if total or latent:
             ax.scatter(*sites.T, color="#42586d", s=9, alpha=.55)
         else:
             upper = data.censored & ~data.interval
@@ -71,7 +96,8 @@ def _plate(path, grid, data, title, volume, *, total=False):
     bar = fig.colorbar(plt.cm.ScalarMappable(norm, cmap), cax=fig.add_axes([.16,.105,.68,.018]),
                        orientation="horizontal", ticks=ticks)
     bar.ax.set_xticks(ticks, labels=[f"{v:g}" for v in ticks])
-    legend = ("All training positions in grey" if total else
+    legend = ("Grey dots locate constraints on the inferred field, including whole deposits" if latent else
+              "All training positions in grey" if total else
               "Circles include fitted minima · Squares show interval lower endpoints · Triangles show upper limits")
     fig.text(.5, .018, f"Thickness (cm) · Red star marks vent · {legend}", ha="center", fontsize=10)
     fig.savefig(path, dpi=160)
@@ -97,9 +123,21 @@ def write_review(model, output, *, excluded=(), minimum_sections=()):
                   total_km3=sum(volumes), interpolated_total_km3=within_cells(total)[0],
                   phases={}, coupled=[], grid_shape=total.log10_cm.shape,
                   fixed_sum_local_rank=model.calibration_rank(),
-                  calibration_parameters=2*len(study.names) if len(model.coupled_rows) else 0)
+                  calibration_parameters=2*len(model.bases) if len(model.coupled_rows) else 0)
+    if model.calibration.latent is not None:
+        report["calibration_parameters"] += 4
+        report["latent_phase"] = study.names[-1]
     for i, (grid, volume, name) in enumerate(zip(grids, volumes, study.names, strict=True)):
         direct = study.direct(i)
+        if i == len(model.bases):
+            involved = [any(i in group for group in op) for op in study.operators]
+            sample = table.data.subset(involved)
+            result = latent_support(grid, sample)
+            result.update(volume_km3=volume, latent=asdict(model.calibration.latent),
+                          exclusive_evidence=[study.evidence[j] for j in np.flatnonzero(direct)])
+            report["phases"][name] = result
+            _plate(output / f"phase-{i+1}.png", grid, sample, f"{name} (inferred)", volume, latent=True)
+            continue
         sample = table.data.subset(direct)
         result = review.support(grid, sample, {}, levels(grid))
         result.update(volume_km3=volume, pivot_log_cm=model.pivot[i],
@@ -120,7 +158,8 @@ def write_review(model, output, *, excluded=(), minimum_sections=()):
     return report
 
 
-def run(source, phases, output, *, exclude=(), minimum_sections=(), undifferentiated_as_total=False):
+def run(source, phases, output, *, exclude=(), minimum_sections=(),
+        undifferentiated_as_total=False, latent_phase=None):
     """Use a registered companion alone, or an explicit template-format CSV."""
     if Path(output).exists():
         raise ValueError("Use a fresh joint output directory")
@@ -130,6 +169,9 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(), undifferenti
         raise ValueError("Unknown excluded EvidenceID")
     if any(r.section in minimum_sections and r.evidence in exclude for r in table.readings):
         raise ValueError("Cannot partially omit a section selected for minimum reconstruction")
+    if latent_phase is not None:
+        phases = (*phases, latent_phase)
+        undifferentiated_as_total = True
     if undifferentiated_as_total:
         removed = {r.section for r in table.readings if r.evidence in exclude}
         if any(r.section in removed and r.evidence not in exclude and r.phases == "undifferentiated"
@@ -138,5 +180,5 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(), undifferenti
     table = table.select([row.evidence not in exclude for row in table.readings])
     compiled = design(table, phases, minimum_sections=minimum_sections,
                       undifferentiated_as_total=undifferentiated_as_total)
-    model = joint.fit(compiled)
+    model = joint.fit(compiled, latent_power=1.5 if latent_phase is not None else None)
     return write_review(model, output, excluded=exclude, minimum_sections=minimum_sections)

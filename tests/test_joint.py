@@ -202,3 +202,99 @@ def test_joint_route_preserves_sum_and_fits_direct_rows_once(tmp_path, monkeypat
         np.testing.assert_allclose(grid["total_log10_cm"] * np.log(10.), expected, atol=1e-12)
     with pytest.raises(ValueError, match="fresh"):
         joint_review.run("unknown", ["A"], out)
+
+
+def test_infer_missing_field_from_sums_and_reject_identical_control():
+    angle = np.arange(32) * 2.4
+    radius = np.geomspace(10., 500., len(angle))
+    xy = np.c_[radius*np.sin(angle), radius*np.cos(angle)]
+    base = np.log(20.) - radius[:, None]/30.
+    n = len(radius)
+    obs = Observations(xy, base[:, 0], np.zeros(n, bool), np.zeros(n), np.arange(n))
+    ops = [((0, 1),)] * n
+    pivot = np.array([np.log(10.)])
+    with pytest.raises(ValueError, match="No positive"):
+        joint.calibrate(base, pivot, obs, ops, latent_power=1.5)
+    known = joint.LatentFall(np.log(12.), 150., (-.35, .1), 1.5, 0.)
+    obs.log_value = np.logaddexp(base[:, 0], known.log_cm(xy))
+    update = joint.calibrate(base, pivot, obs, ops, latent_power=1.5)
+    target = xy[-12:]
+    np.testing.assert_allclose(update.latent.log_cm(target), known.log_cm(target), atol=.35)
+    assert update.latent.tilt[0] < 0
+    assert np.linalg.norm(update.latent.tilt) < .9
+    terms = update.phase_logs(base, pivot, xy)
+    assert terms.shape == (n, 2)
+    np.testing.assert_allclose(np.logaddexp.reduce(terms, axis=1), obs.log_value, atol=.35)
+
+
+def test_cloud_requires_radial_and_angular_information():
+    theta = np.arange(8) * .7
+    xy = np.c_[np.cos(theta), np.sin(theta)]
+    n = len(theta)
+    obs = Observations(xy, np.zeros(n), np.zeros(n, bool), np.zeros(n), np.arange(n))
+    ops = [((0, 1),)] * n
+    with pytest.raises(ValueError, match="confounded"):
+        joint.CloudPrior.from_training(obs, ops, 1, 1.5)
+    with pytest.raises(ValueError, match="thinning power"):
+        joint.CloudPrior.from_training(obs, ops, 1, .5)
+    with pytest.raises(ValueError, match="Insufficient"):
+        joint.CloudPrior.from_training(obs, [((0, 1), (0,))] * n, 1, 1.5)
+    obs.reported_minimum[:] = True
+    with pytest.raises(ValueError, match="Insufficient"):
+        joint.CloudPrior.from_training(obs, ops, 1, 1.5)
+
+
+def test_cloud_log_jacobian_and_geometry():
+    from dataclasses import replace
+
+    g = joint.LatentFall(np.log(15.), 50., (.5, -.4), 1.5, 50.)
+    x = np.array([[0., 0.], [4., -16.], [-31., 99.], [25., 0.]])
+    h = 1.e-6
+    trials = [replace(g, log_vent_cm=g.log_vent_cm+h),
+              replace(g, length_km=g.length_km*np.exp(h)),
+              replace(g, tilt=(.5+h, -.4)), replace(g, tilt=(.5, -.4+h))]
+    np.testing.assert_allclose(g.jacobian(x),
+                               np.stack([(a.log_cm(x)-g.log_cm(x))/h for a in trials], axis=1),
+                               atol=1.e-5)
+    assert (g.log_cm(x*.5) >= (g.log_cm(x) + g.log_vent_cm)*.5 - 1.e-12).all()
+
+
+def test_latent_review_keeps_totals_out_of_direct_training(tmp_path, monkeypatch):
+    rows = [entry(f"a{i}", f"a{i}", "A", 10, .05*np.sin(i), .05*np.cos(i)) for i in range(7)]
+    for i in range(12):
+        r = .1 + .05*i
+        row = entry(f"u{i}", f"o{i}", "undifferentiated", 8*np.exp(-r),
+                    r*np.cos(i), r*np.sin(i), "unknown")
+        row[12] = "undifferentiated_distal"
+        rows.append(row)
+    rows += [entry("late", "spot", "G", 5, .3, .3),
+             entry("mix", "other", "A|A+G", 4, .2, .3, "ambiguous")]
+    calls = []
+
+    class Base:
+        def median(self, xy):
+            return np.log(10.) - np.linalg.norm(xy, axis=1)/6.
+
+    def fake_fit(data, latitude):
+        calls.extend(data.row_ids)
+        return Base()
+
+    monkeypatch.setattr(joint.gap_thinning, "fit", fake_fit)
+    out = tmp_path/"fits"
+    report = joint_review.run(register(tmp_path, rows), ["A"], out, latent_phase="G")
+    assert sorted(calls) == list(range(2, 9))
+    assert len(report["assumed_totals"]) == 12 and len(report["coupled"]) == 14
+    assert report["latent_phase"] == "G"
+    assert report["calibration_parameters"] == 6
+    assert 4 <= report["fixed_sum_local_rank"] <= 6
+    extra = report["phases"]["G"]
+    assert extra["exclusive_evidence"] == [("late",)]
+    assert "geological_screen" not in extra
+    assert extra["geometry"]["multi_loop_levels"] == 0
+    assert len(extra["conditioning_row_ids"]) == 14
+    mix, = [r for r in report["coupled"] if r["evidence"] == ("mix",)]
+    assert sum(mix["conditional_weights"]) == pytest.approx(1.)
+    with np.load(out/"fields.npz") as grid:
+        assert list(grid["names"]) == ["A", "G"]
+        np.testing.assert_allclose(grid["total_log10_cm"]*np.log(10.),
+                                   np.logaddexp.reduce(grid["phase_log10_cm"]*np.log(10.), axis=0))

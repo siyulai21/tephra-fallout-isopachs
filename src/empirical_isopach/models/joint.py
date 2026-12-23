@@ -9,6 +9,7 @@ from scipy.special import logsumexp
 from ..core.likelihood import normal_log_event
 from ..core.phases import Design
 from ..core.validation import valid_training
+from .latent import CloudPrior, LatentFall
 from .wrapped_angular import gap_thinning
 from .wrapped_angular.reach import ProtectedReach
 from .wrapped_angular.regional import Posterior
@@ -47,9 +48,16 @@ class Calibration:
     coefficients: np.ndarray
     probabilities: tuple[np.ndarray, ...]
     loss: float
+    latent: LatentFall | None = None
+
+    def phase_logs(self, base, pivot, xy):
+        known = transform(base, pivot, self.coefficients)
+        if self.latent is None:
+            return known
+        return np.column_stack((known, self.latent.log_cm(xy)))
 
 
-def calibrate(base_log_cm, pivot, observations, operators):
+def calibrate(base_log_cm, pivot, observations, operators, *, latent_power=None):
     """One event per residual reading. Alternative sums compete within that event.
 
     Inputs are the n x k direct-fit predictions at the n remaining sites, the k
@@ -57,44 +65,66 @@ def calibrate(base_log_cm, pivot, observations, operators):
     The model discrepancy is a working scale for log thickness, not a site error.
     """
     n, k = base_log_cm.shape
+    prior = (None if latent_power is None else
+             CloudPrior.from_training(observations, operators, k, latent_power))
     if n == 0:
         return Calibration(np.zeros((k, 2)), (), 0.)
     counts = np.array(list(map(len, operators)))
     indices = np.repeat(np.arange(n), counts)
     starts = np.cumsum(counts) - counts
-    mask = np.full((len(indices), k), -np.inf)
+    mask = np.full((len(indices), k + int(prior is not None)), -np.inf)
     for i, group in enumerate(g for op in operators for g in op):
         mask[i, list(group)] = 0.
     obs = observations.subset(indices)
     sigma = np.hypot(_LOG2, obs.log_sd)
 
     def scores(params):
-        log_cm = transform(base_log_cm, pivot, params.reshape(k, 2))
+        log_cm = transform(base_log_cm, pivot, params[:2*k].reshape(k, 2))
+        if prior is not None:
+            auxiliary = prior.decode(params[-4:]).log_cm(observations.xy)
+            log_cm = np.column_stack((log_cm, auxiliary))
         means = logsumexp(log_cm[indices] + mask, axis=1)
         return normal_log_event(obs.log_value, means, sigma, obs.censored,
                                 obs.lower_censored, obs.interval_log_upper)
 
     def loss(params):
         terms = np.logaddexp.reduceat(scores(params), starts) - np.log(counts)
-        penalty = params.reshape(k, 2) / [_LOG2 / 2., _LOG2]
-        return .5 * np.sum(penalty**2) - terms.sum()
+        penalty = params[:2*k].reshape(k, 2) / [_LOG2 / 2., _LOG2]
+        extra = 0. if prior is None else prior.penalty(params[-4:])
+        return .5 * np.sum(penalty**2) + extra - terms.sum()
 
     # A mixture or a large sum residual can have competing allocations. Include
     # one start favouring each contributing phase. This is a local MAP search.
     seeds = [np.zeros((k, 2))]
-    for j in np.unique(np.where(np.isfinite(mask))[1]):
+    for j in np.unique(np.where(np.isfinite(mask[:, :k]))[1]):
         seed = seeds[0].copy()
         seed[j, 0] = _LOG2
         seeds.append(seed)
     bounds = [(-_LOG2, _LOG2), (-1., 1.)] * k
+    if prior is not None:
+        bounds.extend(prior.bounds)
+        seeds = [np.r_[s.ravel(), 0., 0., 0., 0.] for s in seeds]
+        for strength, stretch in [(-4., 0.), (1., -.8), (1., .7)]:
+            seeds.append(np.r_[np.zeros(2*k), strength, stretch, 0., 0.])
     results = [minimize(loss, s.ravel(), method="L-BFGS-B", bounds=bounds) for s in seeds]
     good = [r for r in results if r.success and np.isfinite(r.fun)]
     if not good:
         raise RuntimeError(f"Phase calibration failed: {results[0].message}")
     best = min(good, key=lambda r: r.fun)
+    cloud = None
+    if prior is not None:
+        cloud = prior.decode(best.x[-4:])
+        # When the missing phase has no exclusive reading, allow exactly zero
+        # by comparing the nested model with the extra field removed.
+        null = [tuple(tuple(j for j in group if j != k) for group in op) for op in operators]
+        if all(all(op) for op in null):
+            control = calibrate(base_log_cm, pivot, observations, null)
+            if best.fun >= control.loss - 1.e-6:
+                raise ValueError("No positive latent contribution supported over the zero field")
     logp = scores(best.x)
     weights = np.exp(logp - np.logaddexp.reduceat(logp, starts)[indices])
-    return Calibration(best.x.reshape(k, 2), tuple(np.split(weights, starts[1:])), float(best.fun))
+    return Calibration(best.x[:2*k].reshape(k, 2), tuple(np.split(weights, starts[1:])),
+                       float(best.fun), cloud)
 
 
 @dataclass(frozen=True)
@@ -106,7 +136,10 @@ class JointField:
     coupled_rows: np.ndarray
 
     def phase_logs(self, xy, *, independent=False):
-        """Rows are WGS84 LAEA points in km, columns follow design.names."""
+        """Evaluate at WGS84 LAEA points in km, in design.names order.
+
+        With independent=True return only the uncalibrated, directly mapped fields.
+        """
         xy = np.asarray(xy, float)
         if xy.ndim != 2 or xy.shape[1] != 2 or not np.isfinite(xy).all():
             raise ValueError("Expected finite xy in km with shape (n, 2)")
@@ -116,7 +149,7 @@ class JointField:
             result[i:i + 256] = np.column_stack([_median(b, points) for b in self.bases])
         if independent:
             return result
-        return transform(result, self.pivot, self.calibration.coefficients)
+        return self.calibration.phase_logs(result, self.pivot, xy)
 
     def calibration_rank(self):
         """Local rank of log sums with fixed assignments, excluding mixtures and priors."""
@@ -125,30 +158,43 @@ class JointField:
             return 0
         xy = self.design.table.data.xy[fixed]
         base = self.phase_logs(xy, independent=True)
-        logs = transform(base, self.pivot, self.calibration.coefficients)
-        jac = np.zeros_like(base)
+        logs = self.calibration.phase_logs(base, self.pivot, xy)
+        jac = np.zeros_like(logs)
         for row, i in enumerate(fixed):
             idx = list(self.design.operators[i][0])
             values = logs[row, idx]
             jac[row, idx] = np.exp(values - logsumexp(values))
-        return int(np.linalg.matrix_rank(np.c_[jac, jac*np.tanh((self.pivot - base)/2.)]))
+        known = jac[:, :len(self.bases)]
+        matrix = np.c_[known, known*np.tanh((self.pivot - base)/2.)]
+        if self.calibration.latent is not None:
+            matrix = np.c_[matrix, jac[:, -1:]*self.calibration.latent.jacobian(xy)]
+        return int(np.linalg.matrix_rank(matrix))
 
     def total_cm(self, xy):
         return np.exp(self.phase_logs(xy)).sum(axis=1)
 
 
-def fit(design: Design):
+def fit(design: Design, *, latent_power=None):
     """Condition on named phases, then update their scales and thinning jointly.
 
     A direct reading enters only its own gap-thinning fit. No allocation of
     measured totals is passed to a phase as synthetic evidence.
     """
     data = design.table.data
-    direct = np.array([design.direct(j) for j in range(len(design.names))])
+    # If requested, the last declared unit is inferred only at calibration.
+    count = len(design.names) - int(latent_power is not None)
+    if count < 1:
+        raise ValueError("Declare at least one directly mapped phase")
+    direct = np.array([design.direct(j) for j in range(count)])
     samples = [data.subset(mask).canonical() for mask in direct]
-    for name, sample in zip(design.names, samples, strict=True):
-        if not len(sample.xy) or (len(samples) > 1 and not valid_training(sample)):
+    for name, sample in zip(design.names[:count], samples, strict=True):
+        if not len(sample.xy) or (len(design.names) > 1 and not valid_training(sample)):
             raise ValueError(f"{name}: insufficient direct support for a separate field")
+    rows = np.flatnonzero(~direct.any(axis=0))
+    obs = data.subset(rows)
+    operators = [design.operators[i] for i in rows]
+    if latent_power is not None:
+        CloudPrior.from_training(obs, operators, count, latent_power)
     bases = []
     for sample in samples:
         base = gap_thinning.fit(sample, design.table.vent[1])
@@ -157,10 +203,8 @@ def fit(design: Design):
         bases.append(base)
     pivot = np.array([np.median(s.log_value[~s.censored]) if (~s.censored).any() else 0.
                       for s in samples])
-    rows = np.flatnonzero(~direct.any(axis=0))
-    obs = data.subset(rows)
     predictions = np.empty((len(rows), len(bases)))
     for i in range(0, len(rows), 256):
         predictions[i:i + 256] = np.column_stack([_median(b, obs.xy[i:i + 256]) for b in bases])
-    update = calibrate(predictions, pivot, obs, [design.operators[i] for i in rows])
+    update = calibrate(predictions, pivot, obs, operators, latent_power=latent_power)
     return JointField(design, tuple(bases), pivot, update, rows)
