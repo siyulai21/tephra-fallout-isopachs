@@ -190,6 +190,56 @@ def test_pinatubo_one_preserved_minimum_per_position():
     assert fit["WW-17920-1"]["Upper_cm"] == "6.5" and fit["WW-17954-1"]["Kind"] == "upper_limit"
 
 
+def test_taupo_unit_y_sections_and_boundaries():
+    record = inv.index(datasets(), "slug")["taupo-232"]
+    path = inv.DATA / record["phases_file"]
+    p = inv.index(inv.rows(path), "EvidenceID")
+    assert len(p) == 1316 and len({r["SectionID"] for r in p.values()}) == 266
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 264
+    assert Counter(r["Kind"] for r in p.values()) == {
+        "measurement": 1060, "interval": 89, "upper_limit": 45, "lower_limit": 122}
+    assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
+    names = tuple("+".join(("Y1", "Y2", inv.HATEPE, inv.ROTONGAIO, inv.PLINIAN)).split("+"))
+    table = read_phases(path)
+    strict = design(table, names, undifferentiated_as_total=False)
+    assert len(strict.unresolved) == 9 and not strict.assumed_totals
+    assert len(design(table, names).assumed_totals) == 9
+    assert tuple(strict.direct(i).sum() for i in range(len(names))) == (
+        31, 9, 111, 106, 88, 92, 121, 115, 147, 125, 121, 93, 18, 16, 12, 25, 8)
+    for original in inv.rows(inv.DATA / record["reported_file"]):
+        r = p[original["EvidenceID"]]
+        assert r["Phases"] == "RnC" and all(r[k] == v for k, v in original.items())
+    assert p["RNC-165"]["Upper_cm"] == "2" and p["RNC-011-RnF"]["Limit_cm"] == "23"
+    assert not {"RNC-029-HaA", "RNC-029-HaB", "RNC-061-HaC", "RNC-135"} & p.keys()
+    for key, low, high in [("RNC-033-RnA", "0.8", "1.5"), ("RNC-071-RnE", "26", "27"),
+                           ("T23-415-Y5", "38", "46")]:
+        assert (p[key]["Lower_cm"], p[key]["Upper_cm"]) == (low, high)
+    assert p["RNC-135-Rn_bulk"]["Limit_cm"] == "4.5"
+    assert p["WW-30-Y1"]["Thickness"] == "65" and p["WW-63-Y1"]["Thickness"] == "1.0"
+    assert p["WW-30-Y1"]["SectionID"] != p["RNC-004"]["SectionID"]
+    assert p["T23-A-Y5base"]["Limit_cm"] == "4" and p["T23-J17-Y5base"]["Limit_cm"] == "0.1"
+    assert p["T23-E-RnG3"]["Thickness"] == "0.7"
+    assert p["TUT-4-1c"]["PhaseAttribution"] == "ambiguous" and p["TUT-4-1c"]["Thickness"] == "2.5"
+
+
+def test_taupo_partial_sections_and_shared_coordinates():
+    edition = inv.index(datasets(), "slug")["taupo-232"]["expanded_survey"]
+    survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
+    fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 257
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 248, "measurement": 7, "interval": 2}
+    assert not {"T23-E", "W20-7", "T23-J17", "T23-J10"} & survey.keys()
+    for key, low in {"T23-A": 15.5, "T23-G": 181.5, "T23-F": 13.1, "W20-2": 146, "W20-4": 98,
+                     "RNC-174": 400, "TUT-4": 5, "T23-415": 41, "WW-30": 65}.items():
+        assert float(survey[key]["Limit_cm"]) == low
+        assert fit[key]["Thickness"] == fit[key]["Reported_lower_limit_cm"] == survey[key]["Limit_cm"]
+    assert fit["LP-7E"]["Lat"] == "-37.9533333" and fit["LP-7E"]["Kind"] == "interval"
+    assert (fit["LP-7E"]["Lower_cm"], fit["LP-7E"]["Upper_cm"]) == ("0.5", "1")
+    assert (fit["MR2"]["Lower_cm"], fit["MR2"]["Upper_cm"]) == ("1", "2")
+    assert fit["MB3"]["Thickness"] == fit["MB2"]["Thickness"] == "2"
+    assert float(fit["MB3"]["Lat"]) > float(fit["MB2"]["Lat"])
+
+
 def test_mazama_joint_pumices_and_drill_sites():
     path = inv.DATA / "inputs/mazama-phases.csv"
     table = read_phases(path)

@@ -795,6 +795,19 @@
       },
       "file": "inputs/taupo-232-smith-rnc-fitting.csv",
       "reported_file": "inputs/taupo-232-smith-rnc-reported.csv",
+      "phases_file": "inputs/taupo-232-phases.csv",
+      "expanded_survey": {
+        "reported_file": "inputs/taupo-232-expanded-reported.csv",
+        "file": "inputs/taupo-232-expanded-fitting.csv",
+        "audit": "audits/taupo-232/PHASES.md",
+        "presentation": {
+          "title": "Taupō eruption",
+          "age": "232 CE",
+          "target": "Preserved Y1–Y5 fallout · 248 of 257 sites give minima"
+        },
+        "input_sha256": "9c874ab0437647d5c197c984cf22c047e25a4f9034d971eea54f752fb9e15346",
+        "map_sha256": "bd1e8a205092ef4828e0852f85e500f47c0a35074ed8b15dff2595d383bf18ad"
+      },
       "audit": "audits/taupo-232/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/taupo-232/archive-sites.json"

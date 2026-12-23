@@ -276,11 +276,46 @@ def visual_check(image, marks, rows, grid, render):
     return outputs
 
 
+def initial_check(path):
+    """Make the numbered plate and reading cards beside a reader's own Fig. 4 scan."""
+    image = Image.open(path).convert("L")
+    if (image.size != (4300, 6100) or
+            sha256(image.tobytes()).hexdigest() != "88ea22314f3f42046579b4dc0672b4f78dc186e949a59600161d05a49a95aced"):
+        raise ValueError("Use the native image from Wilson & Walker (1985) p. 206")
+    stages = {"T": "Trace without threshold", "A": "Absent without threshold"}
+    rows = read_csv(AUDIT / "wilson-1985.csv")
+    marks = [dict(id=r["mark"].replace("WW-", "W"), x_px=r["x"], y_px=r["y"],
+                  locality=r["reading_cm"] not in stages) for r in rows]
+    (path.parent / "ww-numbered.png").write_bytes(numbered_map(image.crop((0, 0, 4300, 3420)), marks, []))
+    w, h = 806, 264
+    for start in range(0, len(rows), 16):
+        group = rows[start:start+16]
+        sheet = Image.new("RGB", (2*w, ((len(group)+1)//2)*h), "white")
+        pen = ImageDraw.Draw(sheet)
+        for j, r in enumerate(group):
+            u, v = (j % 2)*w, (j//2)*h
+            x, y = float(r["x"]), float(r["y"])
+            patch = image.crop((int(x)-96, int(y)-52, int(x)+96, int(y)+52))
+            large = patch.resize((384, 208), Image.Resampling.NEAREST)
+            sheet.paste(large, (u+10, v+42))
+            sheet.paste(large, (u+410, v+42))
+            cx, cy = u+602+2*(x-int(x)), v+146+2*(y-int(y))
+            pen.ellipse((cx-17, cy-17, cx+17, cy+17), outline="#b71d46", width=2)
+            label = f"{r['mark']}    Fig. 4   ({x:g}, {y:g})    cm   {r['reading_cm']} / {r['reread_cm']}"
+            decision = stages.get(r["reading_cm"], "Y1 measurement")
+            pen.text((u+12, v+12), f"{label}     {decision}", font=font(17), fill="#003f6f")
+            pen.rectangle((u, v, u+w-1, v+h-1), outline="#c7d4dd")
+        (path.parent / f"ww-{start+1:02}-{start+len(group):02}.png").write_bytes(png(sheet))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--plates", action="store_true", help="Re-render the full plate and all original-pixel reading sheets")
+    parser.add_argument("--initial-scan", type=Path, help="Locally annotate Wilson & Walker's page 206 image")
     args = parser.parse_args()
+    if args.initial_scan:
+        return initial_check(args.initial_scan)
     for path, content in build(args.plates).items():
         if args.verify:
             if path.read_bytes() != content:

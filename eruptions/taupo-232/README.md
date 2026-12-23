@@ -6,9 +6,11 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 147 observations · **0.08961 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/taupo-232-smith-rnc-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-smith-rnc-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/taupo-232/provenance.json)
+[Reported CSV](../../data/inputs/taupo-232-smith-rnc-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-smith-rnc-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/taupo-232-phases.csv) · [Field provenance](../../data/audits/taupo-232/provenance.json)
 
-The Rotongaio C lobes meet at a pronounced waist on the 0.25 cm contour. The western margin crosses unsampled lake water. The field represents one ash bed within phase 4, and four ranges starting at zero supply only upper limits. **The 1 cm line encloses only 89/147 records.**
+**Expanded field survey** · [Reported CSV](../../data/inputs/taupo-232-expanded-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/taupo-232/PHASES.md)
+
+The Rotongaio C lobes meet at a pronounced waist on the 0.25 cm contour. The western margin crosses unsampled lake water. The field represents one ash bed within phase 4, and four ranges starting at zero supply only upper limits. In the separate Y1–Y5 survey, the 64 cm loop misses 99 of 103 minima at least that thick. The 4 cm lobe reaches 195 km southeast across unsampled water. Only two of seven withheld distal measurements fall within the 95% intervals. The 9.32 km³ integral describes a mixture of incomplete logs. **The 1 cm line encloses only 89/147 records.**
 
 ![Taupō eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 

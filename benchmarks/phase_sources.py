@@ -799,6 +799,179 @@ def pinatubo_survey(phases):
     return list(section_survey(selected))
 
 
+TAUPO = DATA / "audits/taupo-232"
+HATEPE = "HaA+HaB+HaC+HaD"
+ROTONGAIO = "RnA+RnB+RnC+RnD+RnE+RnF+RnG1+RnG2+RnG3"
+PLINIAN = "Y5base+Y5main"
+
+
+def initial_ash():
+    """Wilson & Walker Fig. 4. Read only the station dots, using the yard grid of Fig. 2."""
+    import numpy as np
+    from pyproj import Transformer
+
+    # Fit eastings and northings independently. Withhold two ticks per axis.
+    def register(ticks):
+        xyz = np.asarray(ticks)
+        design = np.column_stack((xyz[:, :2], np.ones(8)))
+        use = np.array([True, False, True, True, True, True, False, True])
+        coeff = np.linalg.lstsq(design[use], xyz[use, 2], rcond=None)[0]
+        if max(abs((design @ coeff - xyz[:, 2])[~use])) > 20:  # NZGD49 yards
+            raise ValueError("Check Fig. 4 registration against the independent ticks")
+        return coeff
+
+    east = register([(x, y, 340000 + 10000*i)
+                     for y, strip in [(613, [1094, 1684.5, 2276, 2862.5]),
+                                      (3018, [1097, 1688.5, 2276.5, 2865.5])]
+                     for i, x in enumerate(strip)])
+    north = register([(x, y, 440000 - 10000*i)
+                      for x, strip in [(880, [708.5, 1291.5, 1876, 2462]),
+                                       (3424, [713.5, 1297, 1881, 2466])]
+                      for i, y in enumerate(strip)])
+    # Inverse North Island Grid (EPSG:27291), then NZGD49 to WGS 84 (2).
+    inverse = Transformer.from_pipeline(
+        "+proj=pipeline +step +proj=unitconvert +xy_in=0.914398414616029 +xy_out=m "
+        "+step +inv +proj=tmerc +lat_0=-39 +lon_0=175.5 +k=1 +x_0=274319.524384809 "
+        "+y_0=365759.365846411 +ellps=intl +step +proj=push +v_3 +step +proj=cart +ellps=intl "
+        "+step +proj=helmert +x=59.47 +y=-5.04 +z=187.44 +rx=-0.47 +ry=0.1 +rz=-1.024 "
+        "+s=-4.5993 +convention=coordinate_frame +step +inv +proj=cart +ellps=WGS84 "
+        "+step +proj=pop +v_3 +step +proj=unitconvert +xy_in=rad +xy_out=deg")
+    for r in rows(TAUPO / "wilson-1985.csv"):
+        xy = np.array([float(r["x"]), float(r["y"]), 1.])
+        e, n = xy @ east, xy @ north
+        lon, lat = inverse.transform(e, n)
+        check = (round(e, 1), round(n, 1), round(lon, 7), round(lat, 7))
+        if (check != tuple(float(r[k]) for k in ("east_yd", "north_yd", "lon", "lat"))
+                or r["reread_cm"] != r["reading_cm"]):
+            raise ValueError("Check initial ash mark " + r["mark"])
+        if r["reading_cm"] not in ("T", "A"):
+            yield r
+
+
+def taupo_value(token, divisor):
+    """Normalize mm or cm while retaining both endpoints and the direction of a bound."""
+    value = token.removeprefix("?")
+    if not value or value in ("-", "tr", "ab", "ne", "er", "u", "na", "rw", "nm",
+                               "prox", "trans", "slope", "lake", "G5", "18?40", "50?90"):
+        return None
+    parts = value.lstrip("<>").split("-")
+    low = min(Decimal(p.lstrip(">")) for p in parts) / divisor
+    high = max(Decimal(p.lstrip(">")) for p in parts) / divisor
+    if low == 0 or value.startswith("<"):
+        return str(high), dict(kind="upper_limit")
+    if ">" in value:
+        return str(low), dict(kind="lower_limit")
+    if len(parts) == 2:
+        return str(low), dict(kind="interval", upper=str(high))
+    return str(low), {}
+
+
+def taupo_phases(reported):
+    """Disjoint Unit Y airfall packages. Keep a common origin and separate physical logs."""
+    from pyproj import Transformer
+    from benchmarks.nz_airfall import NZMG
+
+    vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
+    utm = Transformer.from_crs(32760, 4326, always_xy=True)
+    primary = index(reported, "EvidenceID")
+
+    def bed(key, site, xy, code, package, token, source, divisor=1):
+        parsed = taupo_value(token, divisor)
+        if parsed is None:
+            return
+        cm, options = parsed
+        if package == "undifferentiated":
+            options.update(scope="undifferentiated_distal", attribution="unknown")
+        elif "+" in package:
+            options.update(scope="phase_subset")
+        if "|" in package:
+            options.update(attribution="ambiguous")
+        yield phase_row(key + "-" + code, key, site, *xy, vent, package, cm, source, **options)
+
+    for r in initial_ash():
+        k = r["mark"]
+        yield from bed(k, "Initial ash " + k, (r["lon"], r["lat"]), "Y1", "Y1", r["reading_cm"],
+                       f"Wilson & Walker (1985) Fig. 4 dot {k} at ({r['x']}, {r['y']})")
+
+    logs = index(rows(TAUPO / "localities.csv"), "id")
+    smith = index(rows(TAUPO / "smith-phases-mm.csv"), "locality")
+    if list(smith) != [str(i) for i in range(1, 199)]:
+        raise ValueError("Incomplete Smith register")
+    for r in smith.values():
+        i = int(r.pop("locality"))
+        k = f"RNC-{i:03}"
+        log = logs[k]
+        xy = log["longitude"], log["latitude"]
+        source = f"Smith (1998) App. 1 p. {312+(i-1)//67} site {i}"
+        for code, token in r.items():
+            if code == "RnC":
+                archived = log["appendix_rn_c_mm"].removesuffix(".").replace("?trace", "?tr")
+                if token != archived and (archived or token not in {"na", "ne", "er", "lake", "slope", "u"}):
+                    raise ValueError(f"Check Smith row alignment at {k}")
+                if k in primary:  # Includes the one mapped interval at locality 165.
+                    yield reported_bed(primary[k], vent, primary[k]["Reference"], "RnC")
+                continue
+            if i == 29 and code in ("HaA", "HaB"):
+                continue  # struck entries
+            phase = {"RnG": "RnG1+RnG2+RnG3", "Ha_bulk": HATEPE, "Rn_bulk": ROTONGAIO}.get(code, code)
+            value = ">" + token if i in (135, 138) and code == "Rn_bulk" else token
+            yield from bed(k, log["site"], xy, code, phase, value, f"{source} {code} {token} mm", 10)
+
+    for r in rows(TAUPO / "tapscott.csv"):
+        xy = tuple(f"{v:.7f}" for v in utm.transform(float(r["easting"]), float(r["northing"])))
+        j = r["J"]
+        k = "T23-" + (r["exposure"] or "J" + j)
+        source = f"Tapscott (2023) App. J row {j} and Fig. 3.2"
+        for code, part in zip(("RnG1", "RnG2", "RnG3", "Y5base"), ("lower", "middle", "upper", "base")):
+            token = r[part]
+            if token == "a":
+                continue
+            # Trace is explicitly <1 mm. The basal Y5 ash may include a density current.
+            value = "<1" if token == "t" else ("<" if part == "base" else "") + token
+            yield from bed(k, k, xy, code, code, value, f"{source} {part} {token} (mm)", 10)
+        if r["main_min_cm"]:
+            # App. A starts at the base of G and can include early flow units.
+            g = sum(Decimal(r[k]) for k in ("lower", "middle", "upper") if r[k] != "a")
+            available = Decimal(r["package_cm"]) - (g + Decimal(r["base"])) / 10
+            if not 0 < Decimal(r["main_min_cm"]) <= available:
+                raise ValueError(f"Recheck the fall and flow split at {k}")
+            yield from bed(k, k, xy, "fall", "Y5main", ">" + r["main_min_cm"],
+                           f"Tapscott (2023) Apps. A–B, §§3.2, 5.2 exposure {r['exposure']} after flow screen")
+
+    for r in rows(TAUPO / "other-falls.csv"):
+        coords = float(r["x"]), float(r["y"])
+        if r["system"] != "WGS84":
+            coords = {"UTM60S": utm, "NZMG": NZMG}[r["system"]].transform(*coords)
+        xy = tuple(f"{v:.7f}" for v in coords)
+        for code, phase in (("Y2", "Y2"), ("Ha", HATEPE), ("Rn", ROTONGAIO),
+                            ("Y5", PLINIAN), ("distal", "undifferentiated")):
+            yield from bed(r["id"], r["site"], xy, code, phase, r[code], r["reference"] + " " + code)
+
+    coords = tuple(f"{v:.7f}" for v in NZMG.transform(2845400, 6214600))
+    for code, phase, mm in (("1c", "Y2|" + HATEPE, "25"), ("1b", ROTONGAIO, "10"), ("1a", PLINIAN, "15")):
+        yield from bed("TUT-4", "Lake Tūtira swamp core 4", coords, code, phase, mm,
+                       f"Eden et al. (1993) Table 1 bed {code}, {mm} mm, V20/454146", 10)
+
+
+def taupo_survey(phases):
+    """Use the stronger retained minimum at two shared UTM references, without merging visits."""
+    selected = {}
+    pairs = ({"T23-E", "W20-2"}, {"T23-G", "W20-7"})
+    for r in section_survey(phases):
+        pos = r["Lon"], r["Lat"]
+        if pos in selected:
+            prev = selected[pos]
+            if ({prev["EvidenceID"], r["EvidenceID"]} not in pairs or
+                    prev["Kind"] != "lower_limit" or r["Kind"] != "lower_limit"):
+                raise ValueError(f"Review duplicate Taupō logs at {pos}")
+            if Decimal(prev["Limit_cm"]) >= Decimal(r["Limit_cm"]):
+                continue
+            # Keep the selected log in source order.
+            del selected[pos]
+        selected[pos] = r
+    return list(selected.values())
+
+
 def section_survey(phases):
     """Single-field sensitivity. Select the strongest retained-package constraint per log."""
     groups = defaultdict(list)
@@ -875,6 +1048,7 @@ def verify_companions():
                                ("mazama", mazama_phases),
                                ("aniakchak-1931-t1", aniakchak_phases),
                                ("aira-osumi", aira_phases),
+                               ("taupo-232", taupo_phases),
                                ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
         reported = rows(DATA / record["reported_file"])
@@ -888,6 +1062,8 @@ def verify_companions():
             survey = expanded_survey(reported, phases, ("169S-1033B", "169S-1034B", "V2023-T1"))
         elif slug == "pinatubo-1991-layer-c":
             survey = pinatubo_survey(phases)
+        elif slug == "taupo-232":
+            survey = taupo_survey(phases)
         else:
             survey = list(section_survey(phases))
         source = DATA / edition["reported_file"]
