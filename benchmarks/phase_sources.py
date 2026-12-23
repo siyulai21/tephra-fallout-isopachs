@@ -634,6 +634,171 @@ def aira_phases(reported):
                         ref, scope="undifferentiated_distal", attribution="unknown")
 
 
+def pinatubo_phases(reported):
+    """Keep measured packages, source dates and independently placed map markers distinct."""
+    from benchmarks.pinatubo_sections import marks
+
+    vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
+    audit = index(rows(PIN / "reaudit/localities.csv"), "EvidenceID")
+    p7 = index(rows(SOURCE / "paladio-figure-7.csv"), "id")
+    cores = index(rows(SOURCE / "wiesner-2004-table-1.csv"), "station")
+    early = index(rows(SOURCE / "wiesner-wang-table-1.csv"), "station")
+    c = "C1+C2"
+    for r in reported:
+        key = r["EvidenceID"]
+        if key.startswith(("K-", "Q20-P")) or key == "WW-SCS-C":
+            continue  # resolve sublayers and individual pits below, omit the trap equivalent
+        rec = audit[key]
+        prefix = key.split("-")[0]
+        source = {"P2": "Paladio-Melosantos et al. Table 2", "P7": "Paladio-Melosantos et al. Fig. 7",
+                  "WW1": "Wiesner & Wang Table 1", "W04": "Wiesner et al. (2004) Table 1",
+                  "H01": "Hess et al. Table 1", "S99": "SÜDMEER I+II §3.4",
+                  "AIR": "Casadevall et al. 15–16 June"}.get(rec["source"], rec["source"])
+        ref = f"{source}, {rec['earlier_source_record'] or key}"
+        if prefix == "P7" and p7[key]["mark"] == "total":
+            # Open circles measured the package. Only the C-specific edition needs a ceiling.
+            yield phase_row(key, key, r["Site"], r["Lon"], r["Lat"], vent, f"{c}|A+{c}|B+{c}|A+B+{c}",
+                            p7[key]["reading_cm"], ref + ", open circle", scope="phase_subset",
+                            attribution="ambiguous")
+        elif prefix in {"P7", "P2", "D96", "Q20", "AIR"}:
+            if prefix in {"Q20", "AIR"}:
+                ref += ", conditional ceiling on C only"
+            yield reported_bed(r, vent, ref, c)
+        elif key in {"WW-17920-1", "WW-17921-1"}:
+            # The undivided bed includes the fine cap regardless of its land equivalent.
+            high = None
+            if key == "WW-17920-1":
+                entry = index(rows(PIN / "reaudit/so95-surface.csv"), "station")["17920"]
+                high = entry["ash"].removesuffix(" cm")
+            yield phase_row(key, key, r["Site"], r["Lon"], r["Lat"], vent, "undifferentiated",
+                            early[key[3:]]["reading_cm"], "Wiesner & Wang Table 1 and SO95 surface Table 1",
+                            scope="undifferentiated_distal", attribution="unknown",
+                            kind="interval" if high else "measurement", upper=high)
+        elif key in {"W04-SO-140-25", "W04-SO-140-04"}:
+            # The Hess ranges at other stations have their own positions.
+            site = cores[key[4:]]
+            cm = Decimal(site["bulk_mm"]) / 10
+            yield reported_bed(dict(r, Kind="measurement", Thickness=cm, Upper_cm=""), vent,
+                               f"Wiesner et al. (2004) Table 1, {site['station']} bulk {site['bulk_mm']} mm")
+        else:
+            yield reported_bed(r, vent, ref)
+
+    # Separate station groups, never individual thicknesses inferred for each cast.
+    for g in rows(SOURCE / "hess-table-1.csv"):
+        if g["site"] not in {"3", "5", "28"}:
+            continue
+        key = f"H01-{int(g['site']):02d}"
+        lon, lat = [f"{sum(float(v) / 60**j for j, v in enumerate(g[field].split('°'))):.6f}"
+                    for field in ("lon_deg_min_e", "lat_deg_min_n")]
+        low, high = (Decimal(v) / 10 for v in g["thickness_mm"].split("–"))
+        yield phase_row(key, key, g["stations"], lon, lat, vent, "undifferentiated", low,
+                        f"Hess et al. Table 1 group {g['site']}, pooled {g['thickness_mm']} mm",
+                        kind="interval", upper=high, scope="undifferentiated_distal", attribution="unknown")
+
+    # Figure 3 field markers. Keep substituted June C2 separate from December C1.
+    for k in rows(SOURCE / "koyaguchi-figure-3.csv"):
+        key = k["id"]
+        if key == "K-11":  # possible C repeat of CAB 2
+            continue
+        site = audit[key]
+        for name in ("C1", "C2"):
+            raw = k[name.lower() + "_mm"]
+            if raw.endswith("?"):
+                continue
+            visit = k["survey"].split("/")[0 if name == "C1" else -1]
+            section = key + ("-June" if k["survey"] == "D/J" and name == "C2" else "")
+            kind = {"<": "upper_limit", ">": "lower_limit"}.get(raw[0], "measurement")
+            ref = f"Koyaguchi Fig. 3, {key} {name} {raw} mm, {'June' if visit == 'J' else 'December'}"
+            yield phase_row(key + "-" + name, section, key, site["Lon"], site["Lat"], vent,
+                            name, Decimal(raw.lstrip("<>")) / 10, ref, kind=kind)
+    for p in rows(SOURCE / "context/precursor-thickness.csv"):
+        visit = earlier(p)
+        if visit not in {"June", "December"}:
+            continue
+        key, site = p["evidence_id"], p["matched_field_site"]
+        mm = "15" if key == "KB-31" else p["reported"].strip("()")
+        ref = f"Koyaguchi Fig. 3, {site} {p['phase']} {mm} mm, {visit}"
+        if key == "KB-31":
+            ref += ", reread with P6-087 (archive 5 mm)"
+        yield phase_row(key, site, site, p["longitude"], p["latitude"], vent, p["phase"],
+                        Decimal(mm) / 10, ref)
+
+    # Reviewed dots and non-duplicated squares. See PHASES.md for selection and alternatives.
+    selected = {
+        "P3": {10, 11, 13, 14, 15, 16, 17, 20, 22, 26, 27, 30, 31, 32, 33, 34, 36, 40, 47, 48},
+        "P6": {6, 9, 13, 14, 16, 18, 19, 21, 23, 27, 29, 33, 35, 40, 42, 46, 48, 51, 55, 56,
+               59, 61, 62, 63, 64, 66, 67, 68, 69, 70, 72, 81, 82, 83, 84, 90, 91, 93, 97, 98,
+               99, 104, 111, 112, 113, 114, 116, 121, 122, 123, 125, 127, 131, 134, 135, 136,
+               137, 139, 140, 141, 144, 147, 149, 150}}
+    positions = {m.key: m.xy for frame, group in marks().items() if frame in selected or frame == "P13"
+                 for m in group}
+    for p in rows(PIN / "other-phases/readings.csv"):
+        key, frame = p["evidence_id"], p["source_figure"]
+        if frame != "P13" and int(key.split("-")[1]) not in selected.get(frame, ()):
+            continue
+        cm, kind, high = p["single_positive_cm"], "measurement", None
+        if key in {"P3-026", "P13-059"}:
+            cm, kind = p["reported_or_candidate"].split()[-1].lstrip("<"), "upper_limit"
+        elif key == "P13-063":
+            cm, high = p["reported_or_candidate"].split("–")
+            kind = "interval"
+        elif key == "P13-010":
+            kind = "lower_limit"  # Listanco's June survey precedes the end of D
+        elif not cm:
+            continue
+        ref = f"Paladio-Melosantos et al. Fig. {frame[1:]}, {key} ({p['source_x']},{p['source_y']})"
+        lon, lat = (f"{v:.6f}" for v in positions[key])
+        yield phase_row(key, key, key, lon, lat, vent, p["phase"], cm, ref, kind=kind, upper=high)
+
+    # Fig. 4B identifies the unique 33 cm C maximum. Use its own caption for A, B and early D.
+    site = audit["P7-096"]
+    for layer, cm, high in (("A", 4, None), ("B", "2.5", 5), ("D-July12", 6, 8)):
+        early_d = layer == "D-July12"
+        yield phase_row("P4B-" + layer, "P7-096", "P7-096", site["Lon"], site["Lat"], vent, layer,
+                        cm, "Paladio-Melosantos et al. Fig. 4B, 12 July, " +
+                        ("two 3–4 cm beds excluding reworked interbed" if early_d else
+                         "about 4 cm" if layer == "A" else "combined ash"),
+                        kind="interval" if high else "measurement", upper=high,
+                        attribution="unknown" if early_d else "certain")
+
+    for pit in rows(PIN / "reaudit/quimbo-pits.csv"):
+        group, letter = pit["group"], pit["pit"]
+        if group == "P5" or (group, letter) == ("P1", "b"):
+            continue  # lahar or inconsistent latitude
+        name = group + "-" + letter
+        key = "Q20-" + group + ("" if letter == "a" else "-" + letter)
+        lon, lat = [f"{sum(float(v) / 60**j for j, v in enumerate(pit[field].split())):.6f}"
+                    for field in ("longitude_dms", "latitude_dms")]
+        top, base, soil = (int(pit[field]) for field in ("coarse_top_cm", "coarse_base_cm", "buried_soil_cm"))
+        ref = "Quimbo (2020) Table " + ("A4.1 rice P3" if letter == "c" else "A3.1 " + name)
+        yield phase_row(key, key, name, lon, lat, vent, c, base - top,
+                        f"{ref}, pumice {top}–{base} cm", kind="lower_limit", scope="phase_subset")
+        # Keep identified ash only. Neither modern soil nor explicitly remobilized ash enters.
+        above = {"P1-a": 3, "P2-a": 25, "P2-b": 20, "P2-c": 34}.get(name, top)
+        for label, start, end in (("overlying", above, top), ("basal", base, soil)):
+            if end > start:
+                yield phase_row(key + "-" + label, key, name, lon, lat, vent, label + "_ash", end - start,
+                                f"{ref}, ash {start}–{end} cm", scope="phase_subset", attribution="unknown")
+
+
+def pinatubo_survey(phases):
+    """One preserved package per field position. No same-season A/B join inferred from a marker."""
+    selected = []
+    for r in phases:
+        key = r["SectionID"]
+        if key in {"P6-066", "P6-090", "P3-031"}:
+            continue  # retain only the stronger minimum at each 0.001° A/B map tie
+        if key in {"H01-03", "H01-05", "H01-28"} or key.endswith(("-b", "-c")):
+            continue  # prefer original measured core or pit a to closely spaced replicates
+        if key.startswith("K-"):
+            if r["Phases"] in {"A", "B"} and key != "K-11":
+                continue
+            if key in {"K-26", "K-41"}:
+                continue  # at these mixed visits use only the larger component (June C2)
+        selected.append(r)
+    return list(section_survey(selected))
+
+
 def section_survey(phases):
     """Single-field sensitivity. Select the strongest retained-package constraint per log."""
     groups = defaultdict(list)
@@ -651,8 +816,11 @@ def section_survey(phases):
             yield row
             continue
         members = [r["Phases"] for r in group]
-        units = [u for label in members for u in label.split("+")]
-        if len(units) != len(set(units)) or len({(r["Site"], r["Lon"], r["Lat"]) for r in group}) != 1:
+        # Competing readings of a package can share beds. Independent rows cannot.
+        alternatives = [s.split("+") for label in members for s in label.split("|")]
+        units = [set(label.replace("|", "+").split("+")) for label in members]
+        if (any(len(s) != len(set(s)) for s in alternatives) or sum(map(len, units)) != len(set.union(*units))
+                or len({(r["Site"], r["Lon"], r["Lat"]) for r in group}) != 1):
             raise ValueError(f"Repeated layer or inconsistent site at {key}")
         # No ceiling on a single component can cap a missing sequence.
         positive = [r for r in group if r["Kind"] != "upper_limit"]
@@ -706,7 +874,8 @@ def verify_companions():
     for slug, build_phases in (("b-tm", lambda r: btm_phases(r, index(rows(BTM / "sites.csv"), "id"))),
                                ("mazama", mazama_phases),
                                ("aniakchak-1931-t1", aniakchak_phases),
-                               ("aira-osumi", aira_phases)):
+                               ("aira-osumi", aira_phases),
+                               ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
         reported = rows(DATA / record["reported_file"])
         phases = list(build_phases(reported))
@@ -717,6 +886,8 @@ def verify_companions():
             survey = expanded_survey(reported, phases, ("MORI-3", "MORI-4"), ("miy-V",))
         elif slug == "mazama":
             survey = expanded_survey(reported, phases, ("169S-1033B", "169S-1034B", "V2023-T1"))
+        elif slug == "pinatubo-1991-layer-c":
+            survey = pinatubo_survey(phases)
         else:
             survey = list(section_survey(phases))
         source = DATA / edition["reported_file"]

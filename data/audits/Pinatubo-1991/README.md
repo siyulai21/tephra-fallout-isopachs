@@ -1,5 +1,7 @@
 # Pinatubo climactic fallout audit
 
+**June–July sequence, 23 December 2026.** The [A–D field register and expanded survey](PHASES.md) separate 467 readings at 361 positions. The register includes partial profiles. The 235-site climactic edition below remains the catalogue comparison.
+
 **Marella follow-up, 18 December 2026.** [Rosi et al. section 3](../../../comparisons/phase-fields/pinatubo/marella/EVIDENCE.md) gives 28 cm of preserved C in seven samples. Its overlap with the earlier surveys is uncertain. The [geographic test](../../../comparisons/phase-fields/pinatubo/marella/README.md) keeps it outside training. A change in the local scatter assumption shifts the mapped median substantially even when both models can predict this bed. The published evidence and fits remain unchanged.
 
 **Looking for the whole eruption?** The [section and survey comparison](../../../comparisons/phase-fields/pinatubo/README.md) traces earlier and later beds, paired maps and photographs. The strongest A–D photograph predates the end of ashfall. The fit remains restricted to C.

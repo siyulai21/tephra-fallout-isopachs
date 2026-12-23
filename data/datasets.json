@@ -386,6 +386,19 @@
         "age_source": "https://pubs.usgs.gov/pinatubo/paladio/index.html"
       },
       "file": "inputs/pinatubo-1991-layer-c-field-review-fitting.csv",
+      "phases_file": "inputs/pinatubo-1991-layer-c-phases.csv",
+      "expanded_survey": {
+        "reported_file": "inputs/pinatubo-1991-layer-c-expanded-reported.csv",
+        "file": "inputs/pinatubo-1991-layer-c-expanded-fitting.csv",
+        "audit": "audits/Pinatubo-1991/PHASES.md",
+        "presentation": {
+          "title": "Mount Pinatubo, 1991",
+          "age": "June–July 1991 CE",
+          "target": "Preserved fallout across A–D · 296 of 335 sites give minima"
+        },
+        "input_sha256": "c5e17733371bafb078e1c1d2bf21efb56365e0e3c55710a3025831b19f5ec4c9",
+        "map_sha256": "38dfdbd52b5051799a11eae9099f7b97773d3911f2f73365dd0e9999937adf71"
+      },
       "audit": "audits/Pinatubo-1991/reaudit/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/Pinatubo-1991/reaudit/archive-probes.json",

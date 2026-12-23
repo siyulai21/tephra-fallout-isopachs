@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Pinatubo 1991
+
+[Pinatubo](../../data/audits/Pinatubo-1991/PHASES.md) brings coverage to 15 of 43 at base 31a58412. Keep the 235-site climactic survey. The register separates 467 observations and the expanded 335-site field uses 296 minima. Only 9 of 18 withheld distal measurements are covered. Never join A–D from nearby dots. Resolve Upper Kakilingan, Santa Catalina and the mixed-season visits from field keys. Next priorities include Taupō 232 and Askja 1875, subject to directives and open reviews.
+
 ## Handover on 23 December 2026 UTC · Hawaiʻi
 
 [Kīlauea 1924](../../data/audits/kilauea-1924/README.md) adds 192 survey marks and four historical depths for all May explosions. Three sites have no pulse attribution. Both methods give 0.01696 km³, 91% outside the station hull. Recover the USGS workbook to check eight provisional labels, two conflicts and overlapping marks. Verify the Kapāpala gate and Cone Hill localities before interpreting the volume.
-
-## Handover on 23 December 2026 UTC · Aniakchak and Aira
-
-[Aniakchak 1931](../../data/audits/aniakchak-1931/PHASES.md) and [Aira](../../data/audits/aira-osumi/PHASES.md) bring coverage to 13 of 42 at base b45f5056. The registers add 103 readings and 39 sections. Keep U1426A and D separate and use one in a single field. WB6-T4 is AT. The expanded maps test preserved sequences. Only one Aniakchak measurement checks coverage and the Aira distal test covers one of eleven. Keep both signed opening editions. Look next at Pinatubo 1991 and Taupō 232, subject to live directives and ownership.
 
 ## Session cadence
 

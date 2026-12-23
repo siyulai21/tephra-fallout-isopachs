@@ -142,6 +142,54 @@ def test_aira_holes_and_disjoint_fall():
         list(inv.section_survey([r["UWA-UT"], dict(r["UWA-UT-later"], Lon="132.48")]))
 
 
+def test_pinatubo_field_markers_and_partial_packages():
+    record = inv.index(datasets(), "slug")["pinatubo-1991-layer-c"]
+    path = inv.DATA / record["phases_file"]
+    t = read_phases(path)
+    names = ("A", "B", "C1", "C2", "D")
+    strict = design(t, names, undifferentiated_as_total=False)
+    assert tuple(strict.direct(i).sum() for i in range(5)) == (29, 101, 51, 50, 35)
+    assert len(strict.unresolved) == 56 and not strict.assumed_totals
+    assert len(design(t, names).assumed_totals) == 45
+    p = inv.index(inv.rows(path), "EvidenceID")
+    assert len(p) == 467 and len({r["SectionID"] for r in p.values()}) == 363
+    assert len({(r["Lon"], r["Lat"]) for r in p.values()}) == 361
+    assert all(r["Reference"] and r["Phases"] != "ALL" for r in p.values())
+    assert p["KB-31"]["Thickness"] == "1.5" and "P6-087" not in p
+    assert p["K-39-C2"]["Limit_cm"] == "5.5" and "K-03-C2" not in p
+    assert p["K-26-C1"]["SectionID"] != p["K-26-C2"]["SectionID"]
+    assert p["P7-016"]["PhaseAttribution"] == "ambiguous" and p["P7-016"]["Thickness"] == "2.5"
+    assert p["P3-026"]["Kind"] == "upper_limit"
+    assert p["P13-059"]["Limit_cm"] == "0.5"
+    assert (p["P13-063"]["Lower_cm"], p["P13-063"]["Upper_cm"]) == ("0.1", "1")
+    assert p["P4B-D-July12"]["SectionID"] == "P7-096" and "P4B-D-July12" in strict.unresolved
+    assert p["P6-068"]["SectionID"] != p["P7-099"]["SectionID"]
+    assert p["P3-015"]["Lon"] != p["P6-066"]["Lon"]
+    assert p["Q20-P2"]["Limit_cm"] == "6" and p["Q20-P2-c"]["Limit_cm"] == "3"
+    assert p["Q20-P3"]["Limit_cm"] == "9" and p["Q20-P3-b"]["Limit_cm"] == "8"
+    assert p["Q20-P2-c"]["Lon"] == "120.539083" and "Q20-P1-b" not in p
+    assert p["H01-05"]["Lat"] != p["W04-SO-140-25"]["Lat"]
+    assert p["H01-05"]["Lower_cm"] == "8.5" and p["W04-SO-140-25"]["Thickness"] == "8.8"
+    assert p["WW-17921-1"]["Thickness"] == "6.2" and p["WW-17920-1"]["Lower_cm"] == "6.0"
+    assert "WW-SCS-C" not in p
+
+
+def test_pinatubo_one_preserved_minimum_per_position():
+    record = inv.index(datasets(), "slug")["pinatubo-1991-layer-c"]
+    edition = record["expanded_survey"]
+    survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
+    fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 335
+    assert Counter(r["Kind"] for r in survey.values()) == {
+        "lower_limit": 296, "measurement": 18, "interval": 15, "upper_limit": 6}
+    assert not {"K-26", "K-41", "P13-059", "P6-066", "H01-03", "Q20-P2-c"} & survey.keys()
+    for key, low in {"P7-096": 45.5, "K-28": 31, "K-26-June": 8, "K-39": 9.6,
+                     "Q20-P2": 14, "Q20-P3": 13, "P13-063": 0.1, "P6-068": 23}.items():
+        assert float(survey[key]["Limit_cm"]) == low
+        assert fit[key]["Thickness"] == fit[key]["Reported_lower_limit_cm"] == survey[key]["Limit_cm"]
+    assert fit["WW-17920-1"]["Upper_cm"] == "6.5" and fit["WW-17954-1"]["Kind"] == "upper_limit"
+
+
 def test_mazama_joint_pumices_and_drill_sites():
     path = inv.DATA / "inputs/mazama-phases.csv"
     table = read_phases(path)

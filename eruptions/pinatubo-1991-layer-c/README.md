@@ -6,9 +6,11 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 235 observations · **5.553 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-reported.csv) · [Fitting CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Pinatubo-1991/reaudit/provenance.json)
+[Reported CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-reported.csv) · [Fitting CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/pinatubo-1991-layer-c-phases.csv) · [Field provenance](../../data/audits/Pinatubo-1991/reaudit/provenance.json)
 
-The 1 cm lobe extends west over the South China Sea. East of the vent, the 17.5 cm bed at P7-103 lies outside the 8 cm contour. The 95% prediction intervals covered only 15 of 26 withheld distal measurements of Layer C. **The 1 cm line encloses only 207/235 records.**
+**Expanded field survey** · [Reported CSV](../../data/inputs/pinatubo-1991-layer-c-expanded-reported.csv) · [Fitting CSV](../../data/inputs/pinatubo-1991-layer-c-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Pinatubo-1991/PHASES.md)
+
+The 1 cm lobe extends west over the South China Sea. East of the vent, the 17.5 cm bed at P7-103 lies outside the 8 cm contour. The 95% prediction intervals covered only 15 of 26 withheld distal measurements of Layer C. The separate A–D survey uses 296 minima at 335 positions. Its 7.503 km³ median field covers 9 of 18 outer measurements and misses 102 of 119 minima at 8 cm. The two volumes have different targets. **The 1 cm line encloses only 207/235 records.**
 
 ![Mount Pinatubo climactic eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 
