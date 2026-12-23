@@ -370,14 +370,14 @@ def test_default_tambora_limits_and_single_field_corbetti():
     study = design(beds, ("A", "B"))
     q = joint_review._assumed_constraints(study)
     assert len(q) == 17 and sum(obs["kind"] == "measurement" for obs in q.values()) == 15
-    assert q["GR"]["kind"] == "lower_limit" and q["GR"]["limit_cm"] == pytest.approx(.34395833)
-    assert (q["H07"]["lower_cm"], q["H07"]["upper_cm"]) == pytest.approx((20.32, 25.4))
+    assert q["GR"]["kind"] == "lower_limit" and q["GR"]["limit_cm"] == .34395833
+    assert (q["H07"]["lower_cm"], q["H07"]["upper_cm"]) == (20.32, 25.4)
     assert all(op == ((0, 1),) for op in study.operators)
     table = read_phases(data_directory()/"inputs/corbetti-wkyp-phases.csv")
     study = design(table, ("WKYP",))
     assert study.direct(0).sum() == 43
     assert study.unresolved == ("MER279-1",)  # Ambiguous named bed, no explicit alternatives.
     q = joint_review._assumed_constraints(study)
-    assert len(q) == 6
+    assert len(q) == 6 and q["TT-2"]["thickness_cm"] == 20.
     assert {k: v["limit_cm"] for k, v in q.items() if v["kind"] == "upper_limit"} == {
         "CHT-1": .5, "GGT-1": 1.}

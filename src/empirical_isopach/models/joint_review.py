@@ -70,9 +70,9 @@ def _assumed_constraints(study):
     for i, row in enumerate(study.table.readings):
         if row.evidence not in assumed:
             continue
-        value = float(np.exp(data.log_value[i]))
+        value = row.reported_cm[0]
         if data.interval[i]:
-            obs = dict(kind="interval", lower_cm=value, upper_cm=float(np.exp(data.interval_log_upper[i])))
+            obs = dict(kind="interval", lower_cm=value, upper_cm=row.reported_cm[1])
         elif data.censored[i]:
             obs = dict(kind="upper_limit", limit_cm=value)
         elif data.reported_minimum[i]:

@@ -21,6 +21,7 @@ class Reading:
     phases: str
     scope: str
     attribution: str
+    reported_cm: tuple[float, ...]  # Source values for reports, before log transformation.
 
     def alternatives(self, names):
         """Return competing sets of indices. An empty tuple needs further interpretation."""
@@ -91,7 +92,11 @@ def read_phases(path):
                 or (scope == "undifferentiated_distal" and label != "undifferentiated")
                 or (label == "undifferentiated" and attribution == "certain")):
             raise ValueError(f"{rid}: inconsistent phase metadata")
-        readings.append(Reading(rid, section, label, scope, attribution))
+        if row["Kind"] == "interval":
+            reported = (float(row["Lower_cm"]), float(row["Upper_cm"]))
+        else:
+            reported = (float(row["Thickness"] if row["Kind"] == "measurement" else row["Limit_cm"]),)
+        readings.append(Reading(rid, section, label, scope, attribution, reported))
     minimum = data.lower_censored & ~data.interval
     data = replace(data, censored=data.censored & ~minimum, lower_censored=data.interval,
                    reported_minimum=minimum)
