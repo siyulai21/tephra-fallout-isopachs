@@ -99,6 +99,8 @@ Only measurement facts, derived graphics and licensed geographic crops are redis
 
 **The six lake records control much of the thin distal fall.** Omitting just Babogaya, Haro Kori and Wergoba together reduces the diagnostic volume from 4.58 to 2.44 km³. Omitting the two upper bounds instead raises it to 5.79 km³. Treat the estimate as provisional. A discontinuous bed, a basin coordinate or an uncertain correlation can matter more than the closest thick section.
 
+[Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/b07c29e283b5d4141260e5f30dfc4a0275aea4cb/eruptions/corbetti-wkyp/results/angular-reach+transport-trend) · [Gap-thinning reconstruction](../../../eruptions/corbetti-wkyp/results/angular-reach+gap-thinning/README.md)
+
 All three fits use the same 44 rows, seven occurrence probes and identical test IDs. The production runs use the accelerated engine at [e7c071f5](https://github.com/siyulai21/tephra-fallout-isopachs/commit/e7c071f5ad1a2ad88c708ab8836a9e854578796e). The fits and their thickness–area files passed replay checks at that revision. The later joint model is separate. For example, a sample of undifferentiated lake ash cannot certify a stratigraphic sum.
 
 | Angular Reach variant | Median integral (km³) | Pointwise Q25, Q75 integrals (km³) | Exponential | Power law | Weibull |

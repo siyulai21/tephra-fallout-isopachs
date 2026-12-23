@@ -1,19 +1,46 @@
-# Corbetti (Ethiopia) · Wendo Koshe Younger Pumice
+# Corbetti (Ethiopia)
 
-**[1.2–1.6 cal ka BP](https://doi.org/10.1016/j.quascirev.2025.109685)** · Urji · Whole primary WKYP package and correlated distal ash
+**Eruption age** 1.2–1.6 ka BP · **Mapped fallout** Wendo Koshe Younger Pumice and its distal ash. [Dating reference](https://doi.org/10.1016/j.quascirev.2025.109685)
 
-[Reported CSV](../../data/inputs/corbetti-wkyp-reported.csv) · [Fitting CSV](../../data/inputs/corbetti-wkyp-fitting.csv) · [Phase observations](../../data/inputs/corbetti-wkyp-phases.csv) · [Observation atlas and site index](observations/README.md) · [Field audit and sensitivity](../../data/audits/corbetti-wkyp/README.md)
+## Primary reconstruction
 
-## Transport-trend reconstruction
+**[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 44 observations · **4.583 km³** of bulk fallout on the median map.
 
-**4.583 km³ of bulk airfall** from 38 terrestrial sections and six undifferentiated lake or wetland records. The 34 measurements, eight minima and two upper limits each represent one physical section. Intensity varied during the Plinian fall. No second separable primary fall has been identified in this eruption. Older beds, currents and reworking are excluded.
+[Reported CSV](../../data/inputs/corbetti-wkyp-reported.csv) · [Fitting CSV](../../data/inputs/corbetti-wkyp-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/corbetti-wkyp-phases.csv) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/b07c29e283b5d4141260e5f30dfc4a0275aea4cb/eruptions/corbetti-wkyp/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/corbetti-wkyp/provenance.json) · [Field audit and sensitivity](../../data/audits/corbetti-wkyp/README.md)
 
-[Full fit, validation and contours](results/angular-reach+transport-trend/README.md) · [Volume estimates](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) · [Held-out predictions by fold](results/angular-reach+transport-trend/folds.csv)
+The 256 cm loop contains both thickest sections but smooths CB43 from 495 to 261 cm. The 128 cm line misses three measurements east of Urji and the MER018 minimum. The 1 cm line reaches 190 km toward 61.5° yet misses Babogaya. The 2 cm line misses Haro Kori and Wergoba. Outer-band intervals cover 7 of 9 measured beds. Omitting these three lake and wetland records together reduces the diagnostic volume from 4.58 to 2.44 km³. The correlations and distal fall remain uncertain. Of the median volume, 36.1% lies outside the site hull, 20.0% beyond the farthest site and 25.8% below 1 cm. The power law diverges on an infinite plane.
 
-![Full footprint, proximal and intermediate views](results/angular-reach+transport-trend/deposit.png)
+![Corbetti (Ethiopia) at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 
-The 128 cm line misses three eastern measurements and one minimum. The long NE reach of the 1 cm line leaves Babogaya outside. Of the median volume 36.1% lies outside the site hull, 20.0% beyond the farthest station and 25.8% below 1 cm. Omission of the three most recently correlated distal beds reduces the diagnostic estimate to 2.44 km³. Outer-band 95% intervals cover just 7 of 9 measurements. The geographic loss is 1.444 at 94.1% coverage, with 0.373 exceedance loss on the minima.
+The 1 cm outer contour encloses 41 of 44 accepted records. The largest gap between station bearings spans 98.6° clockwise from 244.7°. It accounts for **0.807 km³ (17.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
-The pointwise quartiles integrate to 2.739 and 8.281 km³. A joint interval is unavailable. The exponential, power-law and Weibull estimates are 3.762, 9.794 and 4.066 km³. The power law diverges on an infinite plane.
+### Geometry and prediction
 
-![Thickness and enclosed area with three extrapolations](results/angular-reach+transport-trend/volume-methods/thickness-area.png)
+The median grid peaks at 308 cm 3.19 km from the vent at 141.0° clockwise from north. The nearest accepted site is 2.6 km from this peak. Check the [station predictions](results/angular-reach+gap-thinning/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 9/9 | 9 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+gap-thinning/support.json) · [Each contour and its field support](results/angular-reach+gap-thinning/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 34 | 1.464 | 94.1% | 8 | 0.373 |
+| Quadrants | 34 | 1.267 | 98.6% | 8 | 0.330 |
+| Outer distance band | 9 | 2.015 | 77.8% | 0 | — |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+gap-thinning/folds.csv) · [Fit diagnostics](results/angular-reach+gap-thinning/report.json) · [Map checks](results/angular-reach+gap-thinning/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 4.583 | 3.762 | 9.794 | 4.066 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 2.74 and 8.28 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+gap-thinning/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+gap-thinning/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+gap-thinning/median-grid.npz) · [Reconstruction files](results/angular-reach+gap-thinning/README.md)

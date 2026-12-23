@@ -1,6 +1,6 @@
 # Corbetti, Wendo Koshe Younger Pumice
 
-**Angular Reach + transport trend** · 44 accepted observations · 1.2–1.6 ka BP · Wendo Koshe Younger Pumice and its distal ash
+**Angular Reach + gap thinning** · 44 accepted observations · 1.2–1.6 ka BP · Wendo Koshe Younger Pumice and its distal ash
 
 The whole-Earth median map integrates to **4.583 km³**. The pointwise 25th and 75th percentile surfaces integrate to 2.739 and 8.281 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
@@ -12,9 +12,9 @@ Numerical stability does not establish geological accuracy. Predictions extend t
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 34 | 1.444 | 94.1% | 8 | 0.373 |
-| Quadrants | 34 | 1.251 | 98.6% | 8 | 0.330 |
-| Outer distance band | 9 | 2.028 | 77.8% | 0 | — |
+| Geographic blocks | 34 | 1.464 | 94.1% | 8 | 0.373 |
+| Quadrants | 34 | 1.267 | 98.6% | 8 | 0.330 |
+| Outer distance band | 9 | 2.015 | 77.8% | 0 | — |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 

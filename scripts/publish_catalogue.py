@@ -131,6 +131,10 @@ def evidence(record):
     links.extend([f"[{label}]({data}{record['file']})", "[Observation atlas and site index](observations/README.md)"])
     if phases := record.get("phases_file"):
         links.append(f"[Phase observations]({data}{phases})")
+    if revision := record.get("transport_trend_revision"):
+        url = (f"https://github.com/siyulai21/tephra-fallout-isopachs/tree/{revision}/"
+               f"eruptions/{record['slug']}/results/angular-reach+transport-trend")
+        links.append(f"[Transport-trend reconstruction]({url})")
     if audit := record.get("audit"):
         links.append(f"[Field provenance]({data}{audit})")
         if not has_wrapped_archive(record):
