@@ -28,6 +28,7 @@ LOCATOR_RESOLUTION = 440
 SHORELINE_LIMITS = {"f": .3, "h": 1.5}
 # Local crops for the observation plates only. Locators keep the global relief.
 SURVEY_RELIEF = {
+    "corbetti-wkyp": ROOT / "data/audits/corbetti-wkyp/terrain.json",
     "spurr-1992": ROOT / "data/sources/spurr-1992/relief/terrain.json",
     "oldoinyo-lengai-2007": ROOT / "data/audits/oldoinyo-lengai-2007/terrain.json",
 }
@@ -39,7 +40,7 @@ def survey_tiles(slug):
     tiles = json.loads(receipt.read_bytes())["tiles"]
     for tile in tiles:
         path = receipt.parent / tile["file"]
-        allowed = (1,) if slug == "oldoinyo-lengai-2007" else (3, 15, 30)
+        allowed = {"oldoinyo-lengai-2007": (1,), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
         if (tile["case"] != slug or tile["arcseconds"] not in allowed
                 or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
             raise ValueError(f"Check observation relief for {slug}: {path.name}")
@@ -91,6 +92,8 @@ def shoreline_provenance():
         sources["calbuco"] = water_provenance()
     if ATLAS_CASE.get() == "hunga-2022":
         sources["tonga"] = hunga_geography.provenance()
+    if ATLAS_CASE.get() == "corbetti-wkyp":
+        sources["ethiopia"] = hunga_geography.provenance(ATLAS_CASE.get())
     if ATLAS_CASE.get() == "vesuvius-1631":
         sources["monticchio"] = hunga_geography.provenance(ATLAS_CASE.get())
     return sources
@@ -109,12 +112,15 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
         from src.empirical_isopach.visualization.relief import shade
         z = spurr_elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
         rgb = shade(z, mask, x, y)
-    elif ATLAS_CASE.get() == "oldoinyo-lengai-2007" and resolution == MAP_RESOLUTION:
+    elif ATLAS_CASE.get() in {"oldoinyo-lengai-2007", "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
         from src.empirical_isopach.visualization.relief import sample_relief, shade
+        tiers = ((1, 30), (3, 60), (15, 500)) if ATLAS_CASE.get() == "corbetti-wkyp" else ((1, 30),)
         z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)),
-                                survey_tiles(ATLAS_CASE.get()), ((1, 30),))
+                                survey_tiles(ATLAS_CASE.get()), tiers)
         if tile is None:
             raise ValueError(f"Extend the local relief to cover the {ATLAS_CASE.get()} survey")
+        if ATLAS_CASE.get() == "corbetti-wkyp":
+            hunga_geography.apply(lon, lat, mask, z, case=ATLAS_CASE.get())
         rgb = shade(z, mask, x, y)
     elif ATLAS_CASE.get() in hunga_geography.WINDOWS or ATLAS_CASE.get() == "novarupta-1912":
         from src.empirical_isopach.visualization.relief import elevation, shade

@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Ethiopia
+
+[Corbetti WKYP](../../data/audits/corbetti-wkyp/README.md) adds 38 land sections and six undifferentiated core records. No cross-site sums. Both fits give 4.583 km³. Removing three distal beds gives 2.44 km³. Check the Garba Guracha 2017 coring position, Wergoba chronology, overlap at WKSC14A and western sections beyond Tilo. Preserve the transport-trend edition at `b07c29e2`.
+
 ## Handover on 23 December 2026 UTC · Italy and Indonesia
 
 [Tambora](../../data/audits/tambora-1815/sequence/README.md) and [Pollena](../../data/audits/vesuvius-pollena-472/README.md) bring phase coverage to 5 of 40 cases at base `54112801`. The 336 rows include 13 readings from ten additional source records. Use the possible Tambora overlaps as alternatives. Keep the Aeclanum exposures separate and check lake focusing at Monticchio. Fitting the theatre and lake as minima raises Pollena's median-map volume by 48% locally. Published fits and holdouts are unchanged. Continue with Fuji, B-Tm, Mazama and St Vincent.
-
-## Handover on 23 December 2026 UTC · Alaska
-
-[Novarupta 1912](../../eruptions/novarupta-1912/README.md) now has a [phase register](../../data/audits/novarupta-1912/LAYERS.md#phase-register-for-episodes-iiii) with 154 rows at 95 sections. Three USGS sections and six Houghton logs add partial thicknesses. Retain separate S7 and S76 identities at one position. The 72-site cumulative fit remains provisional. Seek surveyed ENE positions, Cerberus scales and the original Skilak Lake core logs.
 
 ## Session cadence
 

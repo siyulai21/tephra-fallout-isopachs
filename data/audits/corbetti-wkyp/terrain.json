@@ -1,0 +1,197 @@
+{
+  "credit": [
+    "Produced using Copernicus WorldDEM\u2122-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "Produced using Copernicus WorldDEM\u2122-90 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "NOAA ETOPO 2022, doi:10.25921/fd45-gt74"
+  ],
+  "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+  "conditions": [
+    "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-30. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-30 licence.",
+    "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-90. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-90 licence."
+  ],
+  "use": "Modern relief for the observation atlas. The regional locators use the packaged ETOPO grid.",
+  "grid": "WGS84 pixel edges (west, south, east, north), bilinear to the indicated arc-second grid. Elevations rounded to whole metres and floored at zero.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest data/audits/corbetti-wkyp/terrain.json --output data/audits/corbetti-wkyp/terrain.json --assets data/audits/corbetti-wkyp",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N07_00_E038_00_DEM.tif",
+      "sha256": "936fc17f54f6ec480eee348bcd9e48b227ac4474c4b06799f281a21184c46d3a",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_E038_00_DEM/Copernicus_DSM_COG_10_N07_00_E038_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N07_00_E038_00_DEM.tif",
+      "sha256": "b82bf6b5152a651969cc31f25476972177d63c01e0b1a02410563889192ce41f",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N07_00_E038_00_DEM/Copernicus_DSM_COG_30_N07_00_E038_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N05_00_E037_00_DEM.tif",
+      "sha256": "5b57911bdd0038edf58585b983daebab8cfb477e57548c642d2be19227c68463",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N05_00_E037_00_DEM/Copernicus_DSM_COG_30_N05_00_E037_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N06_00_E039_00_DEM.tif",
+      "sha256": "d0f7fe2b0ea0116d5f5d9c4e9fdd2552a58f31ccba2d47c5bacf0452704c67a6",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N06_00_E039_00_DEM/Copernicus_DSM_COG_30_N06_00_E039_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N07_00_E039_00_DEM.tif",
+      "sha256": "4a7dd3347652fd156032ea44b56dc94dbb6468f5d77f326ddfaa69d496b5a639",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N07_00_E039_00_DEM/Copernicus_DSM_COG_30_N07_00_E039_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N08_00_E038_00_DEM.tif",
+      "sha256": "3f25bb9c96f4c9d6297c07f65f8f7a3c4f86d1f726cb4ce4cd7475153de43e0d",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N08_00_E038_00_DEM/Copernicus_DSM_COG_30_N08_00_E038_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "Copernicus_DSM_COG_30_N08_00_E039_00_DEM.tif",
+      "sha256": "dae7b9f96819a7c8bf6306aea2c1c89f13bbb483b063726274d254649636ed19",
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N08_00_E039_00_DEM/Copernicus_DSM_COG_30_N08_00_E039_00_DEM.tif",
+      "arcseconds": 3
+    },
+    {
+      "file": "ETOPO_2022_v1_15s_N15E030_surface.tif",
+      "sha256": "100faf017c91e699173519dbbda30fccb1f82941eace98ddaca3f085e2697455",
+      "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N15E030_surface.tif",
+      "arcseconds": 15
+    }
+  ],
+  "tiles": [
+    {
+      "case": "corbetti-wkyp",
+      "file": "caldera.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        38.29,
+        7.09,
+        38.71,
+        7.37
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N07_00_E038_00_DEM.tif"
+      ],
+      "sha256": "0b9f4cd56129c159c4f4955d4de8dcd4bbb1329c620e6f5d78a8e7734223535e"
+    },
+    {
+      "case": "corbetti-wkyp",
+      "file": "transects.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        38.26,
+        7.04,
+        38.74,
+        7.39
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_30_N07_00_E038_00_DEM.tif"
+      ],
+      "sha256": "712f6481be737441c8b23500443599fcf847405d7456f97696f4e9cda4c48ba7"
+    },
+    {
+      "case": "corbetti-wkyp",
+      "file": "tilo.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        38.015,
+        7.005,
+        38.175,
+        7.125
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_30_N07_00_E038_00_DEM.tif"
+      ],
+      "sha256": "505d6379ba60b4fc4bb10f748054b00c5369588b346e735b86ed1c30d6c5462b"
+    },
+    {
+      "case": "corbetti-wkyp",
+      "file": "chamo.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        37.47,
+        5.79,
+        37.67,
+        5.97
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_30_N05_00_E037_00_DEM.tif"
+      ],
+      "sha256": "1ec3a4786d7b64f0deb9b0fa01df6c5ac2c542898654802090afe1c644a454b7"
+    },
+    {
+      "case": "corbetti-wkyp",
+      "file": "bale.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        39.6,
+        6.8,
+        39.96,
+        7.04
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_30_N06_00_E039_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N07_00_E039_00_DEM.tif"
+      ],
+      "sha256": "c383e3b2ace652eea1bf89c1b8f79f8452ad2ba39f4a8be9c8d464ab6212ae34"
+    },
+    {
+      "case": "corbetti-wkyp",
+      "file": "kori.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        39.34,
+        7.84,
+        39.48,
+        7.97
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_30_N07_00_E039_00_DEM.tif"
+      ],
+      "sha256": "4b858db91fe07257123e402a17e8e36d72daa9e4a86e4bc4dad9da9b5f333faa"
+    },
+    {
+      "case": "corbetti-wkyp",
+      "file": "babogaya.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        38.92,
+        8.71,
+        39.07,
+        8.86
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_30_N08_00_E038_00_DEM.tif",
+        "Copernicus_DSM_COG_30_N08_00_E039_00_DEM.tif"
+      ],
+      "sha256": "d28cda3cd8aaed2f39a90d60f280db5cfd52a65bd5cc7bd76f90c3b5946d1d8b"
+    },
+    {
+      "case": "corbetti-wkyp",
+      "file": "rift.npz",
+      "key": "elevation",
+      "arcseconds": 15,
+      "bounds": [
+        37,
+        5.4,
+        40.4,
+        9.25
+      ],
+      "sources": [
+        "ETOPO_2022_v1_15s_N15E030_surface.tif"
+      ],
+      "sha256": "4c871ed7731528c933fd5eae8946de0fff8dae41d3a1ad1021dbf4108b1e794e"
+    }
+  ]
+}
