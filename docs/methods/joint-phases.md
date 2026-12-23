@@ -23,9 +23,21 @@ At Pollena the exclusion keeps Pozzonuovo US2 in place of the alternative US1. F
 | Certain A+B or verified ALL | Jointly adjusts the selected fields through the predicted sum at this location. No shares are observations. |
 | Explicit alternatives such as A or A+B, written `A\|A+B` | One likelihood averaged over the listed interpretations with equal initial weights. The conditional weights describe this model, with no independent stratigraphic authority. |
 | Undifferentiated ash, unknown subset, ambiguous local unit without alternatives | Retained as unresolved by default, even if the observed bed itself is complete. |
+| Standalone `undifferentiated` bed with `--undifferentiated-as-total` | One event for the sum of all declared phases, conditional on preservation. Keep the original measurement, minimum, range or ceiling. |
 | Explicitly audited unresolved primary beds within one `--minimum-section` | Sum only the lower endpoints within this physical section once as a whole-deposit minimum. This option asserts disjointness and event attribution. Never apply it to potentially overlapping beds or different localities. |
 
 [Observation handling](../../src/empirical_isopach/core/phases.py) aligns evidence IDs after the spatial sort, checks section positions, rejects overlapping phase operators within a section and preserves the source checksum. No nearest-site joins. Fit [reported minima at threshold](reported-minimum-fitting.md), retain upper and interval events, and evaluate withheld minima separately as exceedances. The phase table cannot establish that a sequence is exhaustive or that two IDs are distinct physical exposures.
+
+### Compare an unresolved bed with a full deposit
+
+Repeat a run in a fresh directory with the same partition and exclusions. For example, compare the first Pollena command above with
+
+```sh
+tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
+  --exclude DV472-146-E --undifferentiated-as-total --output results/pollena-lake
+```
+
+This experiment interprets the 3.5 cm lake bed as a measurement of the full fall. It never assigns 3.5 cm separately to both phases. The flag selects the literal `Phases=undifferentiated` in either distal or subset rows. **Exclude known partial packages first.** The flag leaves other uncertain names and explicit alternatives alone. An explicit `--minimum-section` takes precedence. A section with multiple beds needs a separate physical reconstruction. Do not drop neighbouring rows within a section to force a total. The command rejects such an exclusion. The original classification remains intact and `review.json` lists the assumed IDs in `assumed_totals`.
 
 ## Model and limits
 
@@ -91,3 +103,20 @@ Review the proximal, regional and full frames and every doubling contour, includ
 * **Tambora.** For a partial diagnostic select only the 128 certain F1–4 singleton rows (including the F1 ceiling). The direct fields close at all 34 levels. F1 has a displaced maximum about 4.7 km west, F2 a broad northwest lobe. F3 has a narrow eastern shoulder and F4 an expansive two-sided skirt. F3 and F4 have two and three inward turns ≥20°, none ≥45°. F4 peaks 19 km from the vent and reaches 452 km at 0.1 cm despite sparse distal phase control. Its 3.80 km³ dominates the **5.11 km³ partial sum**. This cannot estimate complete Tambora fallout. Do not attach full-sequence beds to this truncated partition.
 
 Across these three diagnostic sums the discrepancy between interpolating the total and adding the phase integrals is below 0.02%. This measures interpolation sensitivity only. **Adopt the joint route for development.** Keep published maps, observations and estimates unchanged. Before promotion, test additional independently mapped cumulative sections and phase-specific distal bearings, calibrate predictive uncertainty, and challenge spatial reallocations against the adverse Novarupta and synthetic results.
+
+### Follow-up experiment with undifferentiated beds
+
+Use the same phase geometry in each pair. A omits the undifferentiated beds. B adds them once as full-deposit constraints. Only the joint coefficients change. Volumes are exploratory integrals in km³. The initial Novarupta comparison uses 97 radii by 120 bearings. The others use 193 by 240.
+
+| Target | Added rows | A | B | What changed |
+|---|---:|---:|---:|---|
+| Novarupta, five packages above | 57 | 12.16 | 19.27 | Both coefficients reach the upper bounds in AB, CD and H. |
+| Tambora, F1, F2, F3 and pooled late fall | 17 | 6.48 | 19.99 | The late package alone rises from 5.08 to 18.32 and hits both bounds. |
+| Spurr, three falls | 1 | 0.916 | 0.965 | The 5 cm minimum gives the same threshold fit as above. |
+| Pollena, two packages | 1 | 1.275 | 1.358 | The lake prediction rises from 2.11 to 2.35 cm. The local archaeological beds remain unresolved. |
+
+For Novarupta use all `undifferentiated_distal` rows alongside the 55 operators. Exclude K192 and PP67 because the sources describe partial packages. Including even those two in a stress test gives 18.34 km³. Withhold both verified totals together in each scenario. At S9 the prediction improves from 3.91 to 19.85 cm against 24 cm, while at PP21 it worsens from 73.08 to 194.66 cm against 23 cm.
+
+For Tambora the new partition covers late fallout explicitly. Keep F1–3 and replace F4 by **40 minima** for the F4 and later package. Use each F4 thickness as a minimum, adding the 20 cm at SC01 only to its co-logged 3.5 cm. Add the separate 1 cm near Sanggar as a minimum. Fit the three Suhendro lower bounds on the full sum. Leave T7S1 and TB141/142 out because of possible overlap. The late field has no direct measurement of its complete thickness. Its 0.1 cm reach grows from 605 to 879 km. It cannot separate late transport directions.
+
+Partition only the added beds by the same four geographic folds and refit the calibration without each block. All other evidence stays fixed. This tests agreement with the assumed interpretation. At Novarupta the mean absolute natural-log error on 52 measured beds drops from 2.057 to 1.919, yet the count within a factor of two falls from 19 to 10. At Tambora the error drops from 2.435 to 1.414 with only 2 of 15 within a factor of two in either run. Neither B fit predicts any of the four held ranges. The held sums reach two of three minima. **Keep the assumption available for comparisons. Withhold these reconstructions.** A drop in average error cannot resolve the conflicting verified totals, saturated parameters and unsupported phase geometry.

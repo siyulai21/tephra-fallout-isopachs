@@ -92,6 +92,42 @@ def test_published_limits_unknown_beds_and_explicit_minimum():
     assert p.data.interval.sum() == 2
 
 
+def test_assumed_total_preserves_range_minimum_and_alternative_identity():
+    table = read_phases(data_directory()/"inputs/novarupta-1912-phases.csv")
+    table = table.select([r.evidence in {"S58", "SEL", "S82", "S9"} for r in table.readings])
+    names = ("A", "B", "C", "D", "E", "F", "G", "H")
+    d = design(table, names, undifferentiated_as_total=True)
+    assert set(d.assumed_totals) == {"S58", "SEL"}
+    assert not d.unresolved
+    for key in ("S58", "SEL", "S9"):
+        assert d.operators[d.evidence.index((key,))] == (tuple(range(8)),)
+    assert len(d.operators[d.evidence.index(("S82",))]) == 2
+    i = d.evidence.index(("S58",))
+    data = d.table.data
+    assert d.table.readings[i].scope == "undifferentiated_distal"
+    assert data.interval[i]
+    np.testing.assert_allclose(np.exp([data.log_value[i], data.interval_log_upper[i]]), [12, 13.5])
+    assert data.reported_minimum[d.evidence.index(("SEL",))]
+    assert set(design(table, names).unresolved) == {"S58", "SEL"}
+
+
+def test_never_promote_one_component_of_a_section(tmp_path):
+    row = entry("u", "s", "undifferentiated", 3, attribution="unknown")
+    row[12] = "phase_subset"
+    source = register(tmp_path, [row, entry("v", "s", "A", 7)])
+    with pytest.raises(ValueError, match="component"):
+        design(read_phases(source), ("A", "B"), undifferentiated_as_total=True)
+    with pytest.raises(ValueError, match="after exclusions"):
+        joint_review.run(source, ("A", "B"), tmp_path/"out", exclude=["v"],
+                         undifferentiated_as_total=True)
+    only = read_phases(register(tmp_path, [row, entry("w", "q", "local", 2, attribution="ambiguous")]))
+    d = design(only, ("A",), undifferentiated_as_total=True)
+    assert d.direct(0).tolist() == [True] and d.assumed_totals == ("u",)
+    assert d.unresolved == ("w",)
+    d = design(only, ("A",), undifferentiated_as_total=True, minimum_sections=["s"])
+    assert not d.assumed_totals and d.table.data.reported_minimum[0]
+
+
 def test_mixture_is_one_event_and_never_allocates_to_unrepresented_layer():
     obs = Observations([[0, 0]], np.log([10]), [False], [0.], [2])
     base = np.log([[1., 9., 50.]])
@@ -139,7 +175,8 @@ def test_single_phase_is_the_exact_base_model(tmp_path):
 def test_joint_route_preserves_sum_and_fits_direct_rows_once(tmp_path, monkeypatch):
     rows = [entry(f"{k}{i}", f"s{i}", k, 3+i, .1*np.sin(i), .1*np.cos(i))
             for k in ["A", "B"] for i in range(6)]
-    rows += [entry("m", "t", "ALL", 12, .2)]
+    rows += [entry("m", "t", "undifferentiated", 12, .2, attribution="unknown")]
+    rows[-1][12] = "undifferentiated_distal"
     calls = []
 
     class Base:
@@ -152,10 +189,11 @@ def test_joint_route_preserves_sum_and_fits_direct_rows_once(tmp_path, monkeypat
 
     monkeypatch.setattr(joint.gap_thinning, "fit", fake_fit)
     out = tmp_path / "combined"
-    joint_review.run(register(tmp_path, rows), ["A", "B"], out)
+    joint_review.run(register(tmp_path, rows), ["A", "B"], out, undifferentiated_as_total=True)
     report = json.loads((out/"review.json").read_text())
     assert sorted(calls) == list(range(2, 14))
     assert report["coupled"][0]["evidence"] == ["m"]
+    assert report["assumed_totals"] == ["m"] and not report["unresolved"]
     assert report["fixed_sum_local_rank"] == 1 and report["calibration_parameters"] == 4
     assert report["total_km3"] == pytest.approx(sum(p["volume_km3"] for p in report["phases"].values()))
     with np.load(out/"fields.npz", allow_pickle=False) as grid:

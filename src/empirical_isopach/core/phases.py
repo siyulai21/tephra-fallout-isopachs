@@ -106,17 +106,22 @@ class Design:
     operators: tuple[tuple[tuple[int, ...], ...], ...]
     unresolved: tuple[str, ...]
     evidence: tuple[tuple[str, ...], ...]
+    assumed_totals: tuple[str, ...]
 
     def direct(self, k):
         return np.array([op == ((k,),) for op in self.operators], dtype=bool)
 
 
-def design(table, names, *, minimum_sections=()):
+def design(table, names, *, minimum_sections=(), undifferentiated_as_total=False):
     """Require an explicit partition. Never infer physical identity from proximity.
 
     minimum_sections is an opt-in audit decision that *all* rows of each named
     section are disjoint primary beds within the target. Use only their sum of
     lower endpoints, once, as a reported minimum of the whole.
+
+    Outside those sections, undifferentiated_as_total treats a lone bed labelled
+    "undifferentiated" as an observation of the sum. Keep its bounds and source
+    classification. The caller must first exclude known partial packages.
     """
     names = tuple(names)
     if (not names or len(names) != len(set(names)) or
@@ -129,7 +134,7 @@ def design(table, names, *, minimum_sections=()):
     minimum_sections = set(minimum_sections)
     if not minimum_sections <= by_section.keys():
         raise ValueError("Unknown minimum SectionID")
-    keep, operators, unresolved, evidence = [], [], [], []
+    keep, operators, unresolved, evidence, assumed = [], [], [], [], []
     data = table.data.subset(np.arange(len(table.readings)))
     for section, indices in by_section.items():
         if section in minimum_sections:
@@ -149,7 +154,13 @@ def design(table, names, *, minimum_sections=()):
         used = set()
         for i in indices:
             row = table.readings[i]
-            op = row.alternatives(names)
+            if undifferentiated_as_total and row.phases == "undifferentiated":
+                if len(indices) != 1:
+                    raise ValueError(f"{section}: cannot treat a component as a section total")
+                assumed.append(row.evidence)
+                op = (tuple(range(len(names))),)
+            else:
+                op = row.alternatives(names)
             if not op:
                 unresolved.append(row.evidence)
                 continue
@@ -162,4 +173,4 @@ def design(table, names, *, minimum_sections=()):
             operators.append(op)
     selected = replace(table, data=data.subset(np.array(keep, dtype=int)),
                        readings=tuple(table.readings[i] for i in keep))
-    return Design(selected, names, tuple(operators), tuple(unresolved), tuple(evidence))
+    return Design(selected, names, tuple(operators), tuple(unresolved), tuple(evidence), tuple(assumed))

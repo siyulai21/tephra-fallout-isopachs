@@ -92,6 +92,7 @@ def write_review(model, output, *, excluded=(), minimum_sections=()):
     report = dict(status="development only, no joint interval or coverage guarantee",
                   base=joint.gap_thinning.NAME, numerics=current_backend().name,
                   input_sha256=table.sha256, vent_lonlat=table.vent, excluded=sorted(excluded),
+                  assumed_totals=study.assumed_totals,
                   unresolved=study.unresolved, minimum_sections=sorted(minimum_sections),
                   total_km3=sum(volumes), interpolated_total_km3=within_cells(total)[0],
                   phases={}, coupled=[], grid_shape=total.log10_cm.shape,
@@ -119,7 +120,7 @@ def write_review(model, output, *, excluded=(), minimum_sections=()):
     return report
 
 
-def run(source, phases, output, *, exclude=(), minimum_sections=()):
+def run(source, phases, output, *, exclude=(), minimum_sections=(), undifferentiated_as_total=False):
     """Use a registered companion alone, or an explicit template-format CSV."""
     if Path(output).exists():
         raise ValueError("Use a fresh joint output directory")
@@ -129,7 +130,13 @@ def run(source, phases, output, *, exclude=(), minimum_sections=()):
         raise ValueError("Unknown excluded EvidenceID")
     if any(r.section in minimum_sections and r.evidence in exclude for r in table.readings):
         raise ValueError("Cannot partially omit a section selected for minimum reconstruction")
+    if undifferentiated_as_total:
+        removed = {r.section for r in table.readings if r.evidence in exclude}
+        if any(r.section in removed and r.evidence not in exclude and r.phases == "undifferentiated"
+               for r in table.readings):
+            raise ValueError("Cannot convert a remaining component to a total after exclusions")
     table = table.select([row.evidence not in exclude for row in table.readings])
-    compiled = design(table, phases, minimum_sections=minimum_sections)
+    compiled = design(table, phases, minimum_sections=minimum_sections,
+                      undifferentiated_as_total=undifferentiated_as_total)
     model = joint.fit(compiled)
     return write_review(model, output, excluded=exclude, minimum_sections=minimum_sections)

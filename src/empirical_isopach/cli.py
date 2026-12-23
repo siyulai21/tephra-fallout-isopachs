@@ -46,6 +46,9 @@ def main(argv=None):
     joint.add_argument("--exclude", action="append", default=[], help="Omit an alternative EvidenceID")
     joint.add_argument("--minimum-section", action="append", default=[],
                        help="Use unresolved disjoint beds once as an audited whole-deposit minimum")
+    joint.add_argument("--undifferentiated-as-total", action="store_true",
+                       help="Assume standalone undifferentiated beds cover all phases. "
+                            "Preserve bounds. Exclude known partial beds first")
     joint.add_argument("--output", required=True, type=Path)
     active = registry()
     models = registry(*reference_models())
@@ -82,10 +85,12 @@ def main(argv=None):
         with using_numerics("accelerated"):
             try:
                 result = run(args.source, args.phases, args.output, exclude=args.exclude,
-                             minimum_sections=args.minimum_section)
+                             minimum_sections=args.minimum_section,
+                             undifferentiated_as_total=args.undifferentiated_as_total)
             except (ValueError, FileNotFoundError) as exc:
                 parser.error(str(exc))
         print(f"Development sum {result['total_km3']:.5g} km³. "
+              f"Assumed {len(result['assumed_totals'])} undifferentiated total(s). "
               f"Omitted {len(result['unresolved'])} unresolved record(s). Inspect every phase in {args.output}")
         return
     if args.command in ("fit", "global", "compare"):
