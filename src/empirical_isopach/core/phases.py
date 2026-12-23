@@ -112,14 +112,14 @@ class Design:
         return np.array([op == ((k,),) for op in self.operators], dtype=bool)
 
 
-def design(table, names, *, minimum_sections=(), undifferentiated_as_total=False):
+def design(table, names, *, minimum_sections=(), undifferentiated_as_total=True):
     """Require an explicit partition. Never infer physical identity from proximity.
 
     minimum_sections is an opt-in audit decision that *all* rows of each named
     section are disjoint primary beds within the target. Use only their sum of
     lower endpoints, once, as a reported minimum of the whole.
 
-    Outside those sections, undifferentiated_as_total treats a lone bed labelled
+    By default, outside those sections treat a lone bed labelled
     "undifferentiated" as an observation of the sum. Keep its bounds and source
     classification. The caller must first exclude known partial packages.
     """

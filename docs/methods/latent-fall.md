@@ -4,7 +4,7 @@
 
 ## Model and use
 
-Start with the [joint method](joint-phases.md). List directly mapped packages under `--phases` and supply one additional name with `--latent-phase`. This opts into treating **all standalone undifferentiated beds as totals**. Resolve known partials, overlaps and alternatives first. ALL must cover the extra package. An explicit subset constrains only that subset. Every measured sum enters once, with intervals and upper limits intact and [minima fitted at threshold](reported-minimum-fitting.md). Do not subtract the mapped fields and fit the positive residuals.
+Start with the [joint method](joint-phases.md). List directly mapped packages under `--phases` and supply one additional name with `--latent-phase`. The joint model treats **all standalone undifferentiated beds as totals** by default, with or without a latent package. Resolve known partials, overlaps and alternatives first. ALL must cover the extra package. An explicit subset constrains only that subset. Every measured sum enters once, with intervals and upper limits intact and [minima fitted at threshold](reported-minimum-fitting.md). Do not subtract the mapped fields and fit the positive residuals.
 
 The mapped units retain their individual Angular Reach + gap thinning fields and monotone log-thickness recalibration. Add one positive field in vent-centred equal-area coordinates (east and north in km)
 

@@ -38,6 +38,24 @@ def fitting_bytes(source):
     return result.getvalue().encode()
 
 
+def _require_whole_beds(path):
+    """A single field can use a total-only register without pooling phase rows."""
+    from .phases import read_phases
+
+    # Reopening a derived fitting table must validate the original register.
+    reported = path.parent / "reported" / path.name
+    if path.parent.parent.name == "fitting-inputs" and reported.is_file():
+        if (sha256(reported.read_bytes()).hexdigest() != path.parent.name
+                or fitting_bytes(reported) != path.read_bytes()):
+            raise ValueError("Fitting table disagrees with its content-addressed source.")
+        path = reported
+    rows = read_phases(path).readings
+    if (len({r.section for r in rows}) != len(rows)
+            or any(r.phases != "undifferentiated"
+                   and not (r.phases == "ALL" and r.attribution == "certain") for r in rows)):
+        raise ValueError("Use joint with an explicit phase partition for components or mixed sections")
+
+
 def model_input(path, output):
     """Resolve a verified fitting table without editing any source CSV."""
     path = Path(path)
@@ -46,7 +64,7 @@ def model_input(path, output):
         return path
     with path.open(encoding="utf-8-sig", newline="") as stream:
         if {"Phases", "SectionID", "SequenceScope"} <= set(next(csv.reader(stream), ())):
-            raise ValueError("Use joint with an explicit phase partition for a phase register")
+            _require_whole_beds(path)
     effective = fitting_bytes(path)
     original = path.read_bytes()
     if effective == original:

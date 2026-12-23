@@ -2,20 +2,20 @@
 
 **Development method.** The published reconstruction remains [Angular Reach + gap thinning](gap-thinning.md). Here a phase means a traceable, non-overlapping package of primary fallout. Delayed settling can give it different boundaries from an eruptive pulse. The sum represents the whole eruption only if the declared partition covers the whole target. Shape review applies to **each phase**. A sum of individually plausible fields can have several axes.
 
-For a suspected package with few or no separate measurements, see [inferring a missing fall from sums](latent-fall.md). That option includes standalone undifferentiated beds as totals.
+For a suspected package with few or no separate measurements, see [inferring a missing fall from sums](latent-fall.md).
 
 ## Run a reconstruction
 
-Use the [phase register](../NEW_ERUPTION.md#phase-table-columns) by catalogue slug or give a reviewed CSV following [the template](../../templates/phases.csv). Declare all the units covered by ALL. Resolve aliases, overlapping sources, incomplete sections and alternative observations in the field audit first. Never concatenate a survey with its component table. The ordinary fit command rejects phase registers.
+Use the [phase register](../NEW_ERUPTION.md#phase-table-columns) by catalogue slug or give a reviewed CSV following [the template](../../templates/phases.csv). Declare all the units covered by ALL. Resolve aliases, overlapping sources, incomplete sections and alternative observations in the field audit first. Never concatenate a survey with its component table. The ordinary `fit` command accepts a register of standalone totals only (certain ALL or undifferentiated, one row per section). Use `joint` for named components. The commands never append a companion to a published survey.
 
 ```sh
 tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
-  --exclude DV472-146-E --output results/pollena-resolved
+  --exclude DV472-146-E --output results/pollena-lake
 tephra-isopachs joint spurr-1992 --phases Jun Aug Sep \
-  --minimum-section 01KW-CP5-Pit2a --output results/spurr-dates
+  --output results/spurr-dates
 ```
 
-At Pollena the exclusion keeps Pozzonuovo US2 in place of the alternative US1. For a separate sensitivity add `--minimum-section AEC-T5b --minimum-section LGM-BDEJ` and use a fresh output. This treats two disjoint beds at Trench 5b as at least 26 cm and a lake bed as at least 3.5 cm, conditional on primary deposition and no focusing. The baths share a proxy position with the theatre but contribute nothing in this scenario. At Spurr the five-centimetre preserved bed constrains the sum. Repeat without that option to see the three independent fields.
+At Pollena the exclusion keeps Pozzonuovo US2 in place of the alternative US1. For a separate sensitivity add `--minimum-section AEC-T5b --minimum-section LGM-BDEJ` and use a fresh output. This treats two disjoint beds at Trench 5b as at least 26 cm and a lake bed as at least 3.5 cm, conditional on primary deposition and no focusing. The baths share a proxy position with the theatre but contribute nothing in this scenario. At Spurr the five-centimetre preserved bed constrains the sum. Use `--no-undifferentiated-as-total` to compare with the three independent fields.
 
 ### What can change one phase?
 
@@ -24,26 +24,28 @@ At Pollena the exclusion keeps Pozzonuovo US2 in place of the alternative US1. F
 | Certain A | Fits the geometry and base thickness of A. A blank for B says nothing about B. |
 | Certain A+B or verified ALL | Jointly adjusts the selected fields through the predicted sum at this location. No shares are observations. |
 | Explicit alternatives such as A or A+B, written `A\|A+B` | One likelihood averaged over the listed interpretations with equal initial weights. The conditional weights describe this model, with no independent stratigraphic authority. |
-| Undifferentiated ash, unknown subset, ambiguous local unit without alternatives | Retained as unresolved by default, even if the observed bed itself is complete. |
-| Standalone `undifferentiated` bed with `--undifferentiated-as-total` | One event for the sum of all declared phases, conditional on preservation. Keep the original measurement, minimum, range or ceiling. |
+| Unknown named subset or ambiguous local unit without alternatives | Retained as unresolved by default, even if the observed bed itself is complete. |
+| Standalone `undifferentiated` bed (default) | One event for the sum of all declared phases, conditional on preservation. Keep the original measurement, minimum, range or ceiling. |
 | Explicitly audited unresolved primary beds within one `--minimum-section` | Sum only the lower endpoints within this physical section once as a whole-deposit minimum. This option asserts disjointness and event attribution. Never apply it to potentially overlapping beds or different localities. |
 
 [Observation handling](../../src/empirical_isopach/core/phases.py) aligns evidence IDs after the spatial sort, checks section positions, rejects overlapping phase operators within a section and preserves the source checksum. No nearest-site joins. Fit [reported minima at threshold](reported-minimum-fitting.md), retain upper and interval events, and evaluate withheld minima separately as exceedances. The phase table cannot establish that a sequence is exhaustive or that two IDs are distinct physical exposures.
 
-### Compare an unresolved bed with a full deposit
+### Whole beds by default
 
-Repeat a run in a fresh directory with the same partition and exclusions. For example, compare the first Pollena command above with
+At Pollena, the 3.5 cm lake bed constrains the full sum once. To omit it for a sensitivity test, run
 
 ```sh
 tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
-  --exclude DV472-146-E --undifferentiated-as-total --output results/pollena-lake
+  --exclude DV472-146-E --no-undifferentiated-as-total --output results/pollena-resolved
 ```
 
-This experiment interprets the 3.5 cm lake bed as a measurement of the full fall. It never assigns 3.5 cm separately to both phases. The flag selects the literal `Phases=undifferentiated` in either distal or subset rows. **Exclude known partial packages first.** The flag leaves other uncertain names and explicit alternatives alone. An explicit `--minimum-section` takes precedence. A section with multiple beds needs a separate physical reconstruction. Do not drop neighbouring rows within a section to force a total. The command rejects such an exclusion. The original classification remains intact and `review.json` lists the assumed IDs in `assumed_totals`.
+The default selects literal `Phases=undifferentiated` in distal or subset rows. The previous positive flag still works. **Exclude known partial packages first.** Other uncertain names and explicit alternatives keep their own interpretation. An audited `--minimum-section` takes precedence. Never drop a neighbouring row to turn a component into a total. The command rejects such exclusions. Keep original source classifications. The assumption does not establish completeness.
+
+`review.json` records assumed IDs in `assumed_totals` and their original measurement, limit or range in `assumed_total_constraints`. On the sum map coloured symbols represent totals. Circles include minima fitted at threshold, squares show range lower endpoints and downward triangles show upper limits. Grey dots locate other constraints.
 
 ## Model and limits
 
-1. Fit the gap-thinning base separately to each phase's certain direct observations. The base log-cm field is its latent median on the source-centred equal-area chart. Each phase gets its own survey, angular gaps and transport. Require the existing training check for multiple fields (six point records, four distinct positions and two-dimensional support per phase). This is a computational floor. It cannot establish identification. With a single declared phase both named and verified whole readings go directly to the original fit.
+1. Fit the gap-thinning base separately to each phase's certain direct observations. The base log-cm field is its latent median on the source-centred equal-area chart. Each phase gets its own survey, angular gaps and transport. Require the existing training check for multiple fields (six point records, four distinct positions and two-dimensional support per phase). This is a computational floor. It cannot establish identification. With a single declared phase named readings, verified totals and assumed totals go directly to the original fit.
 2. [Jointly calibrate](../../src/empirical_isopach/models/joint.py) on the remaining interpretable rows only. For phase k with base log thickness z and median direct log point value p use
 
 $$
@@ -108,7 +110,7 @@ Across these three diagnostic sums the discrepancy between interpolating the tot
 
 ### Follow-up experiment with undifferentiated beds
 
-Use the same phase geometry in each pair. A omits the undifferentiated beds. B adds them once as full-deposit constraints. Only the joint coefficients change. Volumes are exploratory integrals in km³. The initial Novarupta comparison uses 97 radii by 120 bearings. The others use 193 by 240.
+Use the same phase geometry in each pair. A omits the undifferentiated beds. B uses the current default and adds them once as full-deposit constraints. Only the joint coefficients change. Volumes are exploratory integrals in km³. The initial Novarupta comparison uses 97 radii by 120 bearings. The others use 193 by 240.
 
 | Target | Added rows | A | B | What changed |
 |---|---:|---:|---:|---|
@@ -121,4 +123,4 @@ For Novarupta use all `undifferentiated_distal` rows alongside the 55 operators.
 
 For Tambora the new partition covers late fallout explicitly. Keep F1–3 and replace F4 by **40 minima** for the F4 and later package. Use each F4 thickness as a minimum, adding the 20 cm at SC01 only to its co-logged 3.5 cm. Add the separate 1 cm near Sanggar as a minimum. Fit the three Suhendro lower bounds on the full sum. Leave T7S1 and TB141/142 out because of possible overlap. The late field has no direct measurement of its complete thickness. Its 0.1 cm reach grows from 605 to 879 km. It cannot separate late transport directions.
 
-Partition only the added beds by the same four geographic folds and refit the calibration without each block. All other evidence stays fixed. This tests agreement with the assumed interpretation. At Novarupta the mean absolute natural-log error on 52 measured beds drops from 2.057 to 1.919, yet the count within a factor of two falls from 19 to 10. At Tambora the error drops from 2.435 to 1.414 with only 2 of 15 within a factor of two in either run. Neither B fit predicts any of the four held ranges. The held sums reach two of three minima. **Keep the assumption available for comparisons. Withhold these reconstructions.** A drop in average error cannot resolve the conflicting verified totals, saturated parameters and unsupported phase geometry.
+Partition only the added beds by the same four geographic folds and refit the calibration without each block. All other evidence stays fixed. This tests agreement with the assumed interpretation. At Novarupta the mean absolute natural-log error on 52 measured beds drops from 2.057 to 1.919, yet the count within a factor of two falls from 19 to 10. At Tambora the error drops from 2.435 to 1.414 with only 2 of 15 within a factor of two in either run. Neither B fit predicts any of the four held ranges. The held sums reach two of three minima. **Withhold these reconstructions from publication.** A drop in average error cannot resolve the conflicting verified totals, saturated parameters and unsupported phase geometry.
