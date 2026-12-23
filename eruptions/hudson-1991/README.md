@@ -6,9 +6,11 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 123 observations · **3.758 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/hudson-1991-phase-ii-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-phase-ii-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hudson-1991/provenance.json)
+[Reported CSV](../../data/inputs/hudson-1991-phase-ii-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-phase-ii-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/hudson-1991-phases.csv) · [Field provenance](../../data/audits/hudson-1991/provenance.json)
 
-Phase II left 8–9 cm near Los Antiguos and Chile Chico but just 0.5 cm in a Lake Jeinimeni core farther south. The southeast survey constrains the main lobe. The opposite flank depends on the wide-gap prior. The modeled vent peak is 16 m with no site within 36 km and the survey gap still contains 44.5% of the median volume. The earlier August pulse is excluded. **The 302.1° survey gap activates an upwind-thinning prior. Wind direction remains uncertain.**
+**Expanded field survey** · [Reported CSV](../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/hudson-1991/PHASES.md)
+
+Phase II left 8–9 cm near Los Antiguos and Chile Chico but just 0.5 cm in a Lake Jeinimeni core farther south. The southeast survey constrains the main lobe. The opposite flank depends on the wide-gap prior. The modeled vent peak is 16 m with no site within 36 km and the survey gap still contains 44.5% of the median volume. The signed survey excludes the earlier August pulse. The expanded survey adds two northern ports and three Argentine sites. It brackets the basal ash at LLP_W02 and omits reworked LS_G04. The two northern minima give little control on the shape of the first lobe. The 4–11 cm at La Frisia may reflect wind redistribution. **The 302.1° survey gap activates an upwind-thinning prior. Wind direction remains uncertain.**
 
 ![Cerro Hudson eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 

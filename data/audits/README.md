@@ -20,7 +20,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Fuji | Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Current field audit](fuji-1707/speedway/README.md) · [Original survey](fuji-1707/README.md) |
 | Fuji, three earlier scoria falls | [Ōsawa](fuji-osawa/README.md) · [S-18](fuji-s18/README.md) · [S-22](fuji-s22/README.md). Each audit distinguishes measured beds, limits, interpreted sections and successive changes in correlation. |
 | Grímsvötn and Hekla | [Paired hollows and crests, transects and quadrats](grimsvotn-2011/README.md). These observations describe preservation at small scales and are excluded from the fallout fits. |
-| Hudson | Phase II sections, Argentine transects, lake cores and settlement reports. [Field audit](hudson-1991/README.md) |
+| Hudson | Phase II sections, Argentine transects, lake cores and settlement reports. [Field audit](hudson-1991/README.md) · [Both August falls](hudson-1991/PHASES.md) |
 | Ilopango TBJ | Field logs, phase totals and the reviewed Petapilla position. [Coordinate audit](Ilopango-TBJ/petapilla/README.md) · [Field logs](Ilopango-TBJ/field-logs/README.md) · [Earlier Unit G selection](Ilopango-TBJ/reaudit/README.md) |
 | Katla | [1918 tephra in 2019 soil sections](katla-1918/README.md). Site positions, within-section variation and sampling design for preserved deposits. |
 | Kelud, February 2014 | [Full airfall sequence](kelud-2014/README.md), [UGM field data](kelud-2014/field.csv), [station marks and columns](kelud-2014/marks.csv) and [dune sites](kelud-2014/dunes.csv). |

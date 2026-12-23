@@ -851,6 +851,19 @@
       },
       "file": "inputs/hudson-1991-phase-ii-fitting.csv",
       "reported_file": "inputs/hudson-1991-phase-ii-reported.csv",
+      "phases_file": "inputs/hudson-1991-phases.csv",
+      "expanded_survey": {
+        "reported_file": "inputs/hudson-1991-expanded-reported.csv",
+        "file": "inputs/hudson-1991-expanded-fitting.csv",
+        "audit": "audits/hudson-1991/PHASES.md",
+        "presentation": {
+          "title": "Cerro Hudson eruption",
+          "age": "8–15 August 1991",
+          "target": "Both August falls · 27 minima, four ranges and 96 measured beds"
+        },
+        "input_sha256": "0f66302db96b8edf18a2abf5d540563fca63af7cdeba0a29ba4f34a63c90760e",
+        "map_sha256": "b1e1b343bd94405c29a49b327e950ec09d0de2cb11b86804cdb9ec08e5a4c608"
+      },
       "audit": "audits/hudson-1991/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/hudson-1991/archive-sites.json"
