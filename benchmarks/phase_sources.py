@@ -1133,6 +1133,102 @@ def chichon_phases(reported):
                     scope="undifferentiated_distal", attribution="unknown")
 
 
+def hudson_phases(reported):
+    """Separate the northern fall and the southeast sequence, using only solid internal ties."""
+    from pyproj import Geod
+
+    vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
+    source = DATA / "sources/hudson-1991"
+    units = ("II-A", "II-B", "II-C", "II-late")
+    # Kratzmann et al. (2010) Fig. 10. Index of the next package and contact y,
+    # measured down from the top. D and the overlying beds stay together.
+    contacts = {
+        "28": [(1, 956.5), (2, 887.5)],
+        "29": [(1, 942.5), (2, 882.5)],
+        "30": [(1, 1037.5), (2, 819), (3, 623.5)],
+        "31": [(1, 932.5), (2, 643.5), (3, 542.5)],
+        "17": [(1, 1108.5), (2, 863.5), (3, 768.5)],
+        "32": [(1, 1095.5), (2, 925.5), (3, 873.5)],
+        "33": [(1, 1105.5)],
+    }
+    logs = index(rows(source / "Kratzmann-F10.csv"), "Locale")
+    for r in reported:
+        key = r["EvidenceID"]
+        ref = r["Reference"]
+        if key == "H91-T-LS_G04":
+            continue  # Field sheet row 29 explicitly records reworking.
+        if key == "H91-T-LLP_W02":
+            # Two of the four faces include 10 mm of undated basal ash.
+            yield phase_row(key, key, r["Site"], r["Lon"], r["Lat"], vent, "undifferentiated", "4.6",
+                            ref + ". Faces 1 and 4 with or without the fine basal unit.",
+                            kind="interval", upper="5.1", scope="undifferentiated_distal", attribution="unknown")
+        elif key.startswith(("H91-T-", "H91-C-")) or key in {"H91-LJe14B-E1", "H91-PM"}:
+            yield reported_bed(r, vent, ref)
+        elif key.startswith("H91-K") and key[5:] in contacts:
+            number = key[5:]
+            # Round cumulative heights on the same half-cm scale as the
+            # original total before differencing. Each contact is used once.
+            start, bottom = 0, 0
+            for end, y in contacts[number] + [(len(units), float(logs[number]["top_y"]))]:
+                height = round((float(logs[number]["base_y"]) - y) * 160 / 1077) / 2
+                label = "+".join(units[start:end])
+                yield phase_row(key + "-" + units[start], key, r["Site"], r["Lon"], r["Lat"], vent,
+                                label, f"{height - bottom:g}", ref + f". {label} to y={y:g} px.",
+                                scope="single_phase" if end == start + 1 else "phase_subset")
+                start, bottom = end, height
+            if bottom != float(r["Thickness"]):
+                raise ValueError(f"Check Phase II column height at {key}")
+        else:
+            yield reported_bed(r, vent, ref + ". Phase II package.", "+".join(units))
+
+    naranjo = "Naranjo, Moreno & Banks (1993), Boletín 44"
+    yield phase_row("H91-PC", "H91-PC", "Puerto Chacabuco", "-72.81667", "-45.46667", vent, "I", "0.5",
+                    naranjo + ", pp. 11, 30. 5–7 mm on 8–9 August. GeoNames 3950166.",
+                    kind="interval", upper="0.7")
+    yield phase_row("H91-PA", "H91-PA", "Puerto Aysén", "-72.69184", "-45.40303", vent, "I", "0.5",
+                    naranjo + ", pp. 11, 30. 5 mm in 16 hours. GeoNames 3874997.")
+
+    for t in rows(source / "related-reports.csv"):
+        if t["profile"] != "Partial report during ashfall":
+            continue
+        cm = t["raw_cm"]
+        yield phase_row(t["id"], t["id"], t["site"], t["longitude"], t["latitude"], vent,
+                        "II-in-progress", cm.lstrip("<"), naranjo + ", pp. 19–20. 13 August, 10:30 local."
+                        + " Superseded in the map by " + t["linked"] + ".",
+                        kind="upper_limit" if cm.startswith("<") else "measurement",
+                        scope="phase_subset", attribution="unknown")
+
+    # Saba & de Lamo (1994), Fig. 1 and pp. 115–116. The three locations
+    # represent field areas. The site 3 proxy is south toward La Vizcaína.
+    geod = Geod(ellps="WGS84")
+    town = (-70.92574, -46.59050)
+    bearing, _, _ = geod.inv(*town, -70.94233, -47.12446)
+    lon, lat, _ = geod.fwd(*town, bearing, 54000)
+    for number, site, x, y, low, high, note in (
+        (2, "Jeinimeni alluvial plain", "-71.666667", "-46.550000", "19", "27",
+         "Mounds to intermounds. Paso Río Jeinemeni proxy (1997 bilateral agreement, p. 5)."),
+        (3, "Valley north of La Vizcaína", f"{lon:.6f}", f"{lat:.6f}", "3", None,
+         "Intermound bed, 54 km south of Perito Moreno toward GeoNames 3847162."),
+        (4, "Estancia La Frisia", "-70.03772", "-47.21289", "4", "11",
+         "Intermounds to mounds. Ranch proxy, GeoNames 3851171."),
+    ):
+        key = f"H91-SD{number}"
+        yield phase_row(key, key, site, x, y, vent, "undifferentiated", low,
+                        f"Saba & de Lamo (1994), pp. 115–116, Fig. 1 site {number}. {note}",
+                        kind="interval" if high else "measurement", upper=high,
+                        scope="undifferentiated_distal", attribution="unknown")
+
+
+def hudson_survey(phases):
+    """Use the final surveys once, with no overlap from the 13 August reports."""
+    for r in section_survey(t for t in phases if t["Phases"] != "II-in-progress"):
+        if r["EvidenceID"].startswith("H91-K"):
+            number = r["EvidenceID"][5:]
+            r["Reference"] = (f"Minimum from Phase II column L{number}, Kratzmann (2009), Appendix A, "
+                              "Table 1.S1 and Fig. 3.10, Kratzmann et al. (2010), Fig. 10.")
+        yield r
+
+
 def section_survey(phases):
     """Single-field sensitivity. Select the strongest retained-package constraint per log."""
     groups = defaultdict(list)
@@ -1216,6 +1312,7 @@ def verify_companions():
                                ("taupo-232", taupo_phases),
                                ("askja-1875", askja_phases),
                                ("el-chichon-1982", chichon_phases),
+                               ("hudson-1991", hudson_phases),
                                ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
         reported = rows(DATA / record["reported_file"])
@@ -1231,6 +1328,8 @@ def verify_companions():
             survey = pinatubo_survey(phases)
         elif slug == "taupo-232":
             survey = taupo_survey(phases)
+        elif slug == "hudson-1991":
+            survey = list(hudson_survey(phases))
         else:
             survey = list(section_survey(phases))
         source = DATA / edition["reported_file"]

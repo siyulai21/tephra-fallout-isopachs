@@ -1,0 +1,126 @@
+# Hudson, 8–15 August 1991
+
+[Phase readings](../../inputs/hudson-1991-phases.csv) · [Reported survey](../../inputs/hudson-1991-expanded-reported.csv) · [Fitting input](../../inputs/hudson-1991-expanded-fitting.csv) · [Three-scale map](../../../eruptions/hudson-1991/results/expanded-transport-trend.png) · [Signed Phase II audit](README.md)
+
+## What the new survey measures
+
+The first fall went north-northeast. The much larger second fall went southeast. **Two ports are the only numerical constraints here on the first fall.** The 127-position map fits one thickness field across both falls. It cannot separate their volumes. Treat it as a sensitivity study, especially east of Perito Moreno, where vegetation and wind may have strongly modified the observed ash.
+
+Starting from the [123 Phase II observations](../../inputs/hudson-1991-phase-ii-reported.csv) at `79ec438b3c7162bbfc79413dcffeb2680d381b04`, add the two ports and three Argentine field areas, replace one Chilean mean with a range and omit one reworked deposit. The signed map, atlas and catalogue export still reproduce that historical edition. The changes below apply to the separate expanded edition.
+
+* The 149 readings have 132 section IDs at 128 positions. Splitting seven columns adds 17 rows. Five interim reports have distinct IDs, four at positions also used by the final reports. The other is a Chile Chico town proxy. The register preserves 143 measurements, five ranges and one ceiling. None demonstrates a complete series across both falls.
+* For joint work use `I`, `II-A`, `II-B`, `II-C`, `II-late` in order. Direct counts are 2, 7, 6, 4 and 4. Three additional readings span subsets of II and 18 span all of II. The five `II-in-progress` reports cover unknown parts of II. Leave them unresolved. The strict design also sets aside 100 `undifferentiated_distal` beds. Treating these as totals is an assumption in the [joint fit](../../../docs/methods/joint-phases.md). “Complete” describes the local reading within its stated scope.
+* For the expanded map, sum disjoint packages only in the same logged column. A known single fall supplies a minimum on the two-fall target. Even a maximum of 7 mm for I cannot cap I plus II. The [fitting convention](../../../docs/methods/reported-minimum-fitting.md) fits all 27 minima at the reported floor and scores them separately as exceedances. The 100 unresolved deposits enter as 96 measured beds and four ranges with both endpoints. There are no overlapping interim reports or cross-site sums.
+
+## The northern fall and the August chronology
+
+[Naranjo, Moreno & Banks (1993), Boletín 44](https://bibliotecadigital.ciren.cl/handle/20.500.13082/15896), printed pp. 11 and 30 ([scan](https://bibliotecadigital.ciren.cl/server/api/core/bitstreams/19af41bd-5eca-4722-9635-959f6b53d06e/content#page=12), PDF pp. 12 and 31), give 5–7 mm at Puerto Chacabuco (PC) and 5 mm at Puerto Aisén or Aysén (PA) during the 16-hour fall of 8–9 August. Preserve 0.5–0.7 and 0.5 cm. The 7 mm account on p. 30 and [Naranjo (1991), first page](https://www.andeangeology.cl/index.php/revista1/article/download/V18n2-a09/2699) describe Chacabuco again. [BGVN 16(7)](https://doi.org/10.5479/si.GVP.BGVN199107-358057) also gives the range.
+
+Named localities use [GeoNames CL and AR](https://download.geonames.org/export/dump/) (CC BY 4.0, checked 23 December 2026). WGS84 offsets from 72.97° W, 45.90° S put populated places 3950166 and 3874997 at 49.6 and 59.3 km, bearings 14° and 21.5°. Their 12.1 km separation agrees approximately with 13 km in the text. The location test substitutes harbour feature 11525670 at 72.83333° W for the settlement.
+
+The account of 10 cm of lapilli just beyond 10 km NE and the Fig. 23 caption about 10 km north lack a unique exposure. Fig. 24 is contoured. The 25 and 35 cm scenarios depend on different winds. Light fall at Coihaique on 10 August lacks a thickness. [Kratzmann et al. (2010), p. 347](https://doi.org/10.1016/j.jvolgeores.2009.11.021) could no longer examine in situ phase I fallout. The [thesis](https://doi.org/10.23860/diss-2317), ch. 2, describes wind fractionation of the analysed basaltic sample. None supplies another station. Later episodes including fine ash at Bahía Murta on 11 October lack a separable August thickness. Exclude lava, bombs, currents and lahars.
+
+For 12–15 August, the five 13 August reports as of 10:30 local time (Boletín 44, pp. 19–20) precede the [Table 2 totals](../../sources/hudson-1991/Naranjo-T2.csv), p. 22. The [crosswalk](../../sources/hudson-1991/related-reports.csv) links each to the selected later observation. Preserve the Puerto Guadal ceiling of 1 cm only at that time. Puerto Sánchez has 2 cm early and 1 cm later, consistent with different positions or loss. Nine of ten Table 2 localities supply mapped readings. Use the field point B06 at 9 cm east of Chile Chico once, testing the town account of 12 cm separately. Keep both Puerto Ibáñez circles with one shared 1.5 cm label unresolved. Seven other [Banks and Iven circles](figures/README.md) have unique labels.
+
+## Recovering the southeast beds
+
+[Kratzmann et al. §4 and Fig. 10](https://doi.org/10.1016/j.jvolgeores.2009.11.021), pp. 347–348, and the [2009 thesis](https://doi.org/10.23860/diss-2317), pp. 141–143 and Fig. 3.10 on p. 169, describe interbedded fine ash and lapilli. Appendix A and Table 1.S1 resolve field identities but supply no internal contact heights. See the [71-location review](localities.csv), [numbered diagrams, keys and eight close-ups](figures/README.md#kratzmann-sections), [column coordinates](../../sources/hudson-1991/Kratzmann-F10.csv) and [total checks](log-check.csv). No isopach was sampled.
+
+Read solid correlated contacts in order A/B, B/C, C/late. The table gives native pixel y downward. A dash keeps that boundary unresolved. L27 remains one package. On L28 and L29 preserve C with later beds, on L33 preserve B through late. The authors locate the C maximum at L29, where the C/D tie is dashed. Keep D with overlying material everywhere because the upper correlation is uncertain and erosion possible. Stars are clast measurements. The packages need not each represent one plume.
+
+| Log | Fig. 10 y | Fig. 3.10 y | Disjoint packages from base, cm |
+|---|---|---|---|
+| L27 | – / – / – | – / – / – | 22.5 |
+| L28 | 956.5 / 887.5 / – | 1685 / 1602.5 / – | 20 + 5 + 22.5 |
+| L29 | 942.5 / 882.5 / – | 1669 / 1598 / – | 21 + 4.5 + 28.5 |
+| L30 | 1037.5 / 819 / 623.5 | 1781.5 / 1522.5 / 1293 | 14 + 16 + 15 + 26 |
+| L31 | 932.5 / 643.5 / 542.5 | 1659.5 / 1319 / 1199 | 22 + 21.5 + 7.5 + 33 |
+| L17 | 1108.5 / 863.5 / 768.5 | 1868.5 / 1578 / 1467 | 8.5 + 18.5 + 7 + 20 |
+| L32 | 1095.5 / 925.5 / 873.5 | 1855 / 1653 / 1591.5 | 9.5 + 13 + 3.5 + 14 |
+| L33 | 1105.5 / – / – | 1867 / – / – | 9 + 24.5 |
+
+In Fig. 10 the scale runs from y 1226 to 149 over 80 cm. Round each cumulative height to the nearest 0.5 cm before differencing. A two-pixel pick shift is 0.15 cm per edge. The clockwise-oriented thesis figure has 80 cm over 1273 pixels and its own base for each log. The largest difference in unrounded contact height is 0.14 cm. This is one reader checking two printings of the same diagram. All eight totals survive exactly.
+
+## Chilean field corrections and cores
+
+Revisited the 73 pits and 40 lake drives in [Lawson, Cutler & Hiles (2024)](https://doi.org/10.17630/c8d9774d-e669-433e-9da7-53038c5c81d1), including the [original notes and GPS fixes](../../sources/hudson-1991/terrestrial_measurements.csv), with [Streeter et al. (2024), §§2–4](https://doi.org/10.3389/feart.2024.1433960). Count the header as row 1.
+
+* **LLP_W02, row 9.** Sides 1 and 4 explicitly include 10 mm of fine grey basal ash each. The four sides (65, 44, 55, 40 mm) average 51 mm including that ash and 46 mm without it. Use 4.6–5.1 cm. The association with CH1971 at W01, W04 and W05 makes the older age plausible but leaves the W02 contact undated. Presence of a basal layer alone, as at LM_G04, cannot establish that it was included in a reported thickness.
+* **LS_G04, row 29.** The observer identified reworking in a hollow between outcrops. Drop the 5.1 cm mean. There is no separable primary thickness or reliable direction of bias.
+* **CCL1_S01–03, rows 44–46.** Paired faces give 45/42, 20/15 and 40/35 mm of fine basal material within 105/97, 35/35 and 77/80 mm. The coarse remainders are 60/55, 15/20 and 37/45 mm. Retain each package once. These textures alone cannot identify I or particular II units. Keep the [earlier arithmetic corrections](README.md) at CCL2_G01 and LM04 (10.6 and 16.9 cm).
+
+This leaves 63 land positions and 32 [drives](../../sources/hudson-1991/lake_core_measurements.csv) from January 2020. Preservation, focusing and organic inclusions vary. Retain the prior exclusions of four drives without a bed, two mixed and two without a measured thickness. LS06 mass alone lacks the density needed here. [Fagel et al. (2021), §3.1 and Figs. 2–4](https://doi.org/10.1016/j.quascirev.2021.107134) place [Jeinimeni E1](../../sources/hudson-1991/Fagel-E1.csv) at 4.5–5.0 cm down LJe14B, a 0.5 cm bed. E2 belongs to 1971. Keep the eruption-level assignments unresolved even where II is the likely dominant source.
+
+## Three Argentine field areas
+
+[Saba & de Lamo (1994), Mastozoología Neotropical 1, 113–122](https://mn.sarem.org.ar/article/dynamic-responses-of-mammals-to-the-eruption-of-volcan-hudson/), [pp. 114–116 and Fig. 1](https://mn.sarem.org.ar/wp-content/uploads/SAREM-SBMz_MastNeotrop_1-2_03_Saba.pdf#page=3), describe four 50 × 2 m wildlife strips per area. The authors report local ash deposition and a distinct intermound layer. Use one preserved reading per area. They visited on 10–13 December 1991, 25–28 February 1993 and 29 November–3 December 1993. The text gives no specific date for each depth. Mound trapping, deflation or later infill could bias either endpoint relative to fresh fall. The ranges describe local variation, with no guarantee that initial thickness lies inside them. Test omission below.
+
+| Site | Field constraint | Position and alternatives |
+|---|---|---|
+| SD2 | Jeinimeni alluvial plain, 19 cm on mounds and 27 cm between them. This is much thicker than the nearby 8–9 cm reports. | Use the crossing between Chile Chico and Los Antiguos, Paso Río Jeinemeini, 46°33′ S 71°40′ W in the [8 August 1997 bilateral register, PDF p. 5](https://www.pasosfronterizos.gov.cl/media/2018/04/acuerdo-complementarioentre-el-gobierno-de-arg-coordinaci%C3%B3n-de-cierre-y-apertura-d-epasos-fronterizos.pdf#page=5). Compare river mouth 3853518. |
+| SD3 | East-facing slope in a glacial valley. The layer between mounds is 3 cm. The 8 cm describes mound height. | Follow the stated 54 km south from Perito Moreno (3841475) toward Estancia La Vizcaína (3847162, 59.4 km away at 181.2°). This places the site north of the ranch at 47.076143° S, 70.940815° W. Reject the eastern namesake 3847163. Test the ranch and a road approach. |
+| SD4 | Estancia La Frisia, 4 cm between mounds and 11 cm on them. The contrast reverses relative to SD2. | Ranch 3851171 is about 72 km straight from Bajo Caracoles (3865028), compared with 80 km in the text. Test 80 km at 69.39° from town. The ranch extends support to 268 km from Hudson. |
+
+Fig. 1 checks relative locations. All three coordinates approximate field areas. For the SD3 road alternative use the RN40 locality 44.4 km south of town at 46.91256° S, 70.72208° W in [Breitman et al. (2014), appendix](https://sedici.unlp.edu.ar/bitstream/handle/10915/57408/Documento_completo__.pdf?sequence=1#page=27), then 9.6 km toward the ranch (46.982991° S, 70.795043° W). The Saba PDF SHA-256 is `3f73314e57ec70a26173c179710641d4ae7f370eb73bde958cf6fea04c43e75a`. Only observations and citations are reproduced.
+
+Control site 1 on a plateau 20 km from Río Mayo had no evidence of ash and no detection threshold. Trap areas A and B near Los Antiguos lack individual thicknesses. [Pearson (1994), pp. 104–105](https://mn.sarem.org.ar/wp-content/uploads/SAREM-SBMz_MastNeotrop_1-2_02_Pearson.pdf#page=2) describes redistribution. The regional 5–15 cm cannot be assigned separately to the stations west of Perito Moreno or at La Aurora.
+
+## Search limits on 23 December 2026
+
+Reopened the [299-record ledger](localities.csv), [prior searches](SEARCH.md), [source inventory](../../sources/hudson-1991/README.md) and [Argentine decisions](argentina/README.md). Followed Hudson, Cerro Hudson, CH1991, Aisén/Aysén, Chile Chico, Los Antiguos, Jeinimeni, Tres Cerros and Santa Cruz with *espesor de cenizas*, *caída*, *agosto 1991*, *estancias*, field sections, mammals, plume, lake cores, marine sediments and boreholes. The first-fall evidence comes from Spanish-language reports. The additional southeast readings come from field ecology.
+
+[Scasso, Corbella & Tiberi (1994)](https://doi.org/10.1007/BF00304107) remains a priority. Publisher and repository previews and the paper collection did not yield a full readable station key. [Scasso & Carey (2005), p. 6](https://lajsba.sedimentologia.org.ar/lajsba/article/download/73/12-1) support nine layers totalling 8 cm at Los Antiguos. Follow-up leads through Arias, Bitschene & Mendía, Oliva & Clifton (1993) and Serret (1992) yielded no further recoverable station-depth pairs. Regional maxima, Craig B.2 farm estimates without unique coordinates, roof loads, shelters and drifts cannot substitute for open-field thicknesses. The [2020 transect, p. 12](https://presentations.copernicus.org/EGU21/EGU21-209_presentation.pdf#page=12) gives one shared 22–60 mm span for S01, S07 and S11. Test that envelope only as a sensitivity. Keep the 3–4 cm Perito Moreno town range undivided.
+
+The Atlantic coastal endpoints still lack site-specific depths. Searches for the Falklands, offshore Atlantic, ODP/IODP and Antarctic records yielded no securely correlated August 1991 bed with a local thickness. Older Hudson markers, atmospheric detections and chemistry alone cannot supply one. No marine hole or drill position entered this edition.
+
+## Map and prediction checks
+
+[Rebuild the expanded field](../../README.md) and replay `python -m benchmarks.phase_sources --verify-companions`. The [registry](../../datasets.json) records the expanded input and map digests. Use the registered slug to reproduce the signed field. Both Angular Reach models were rerun with accelerated numerics, standard splits and no parameter tuning. All five signed gap-thinning holdout rows reproduced. The 123-entry signed site index also reproduced exactly. Review covered the overview, near-vent sheet, two catchments, 17 detail sheets and both model maps at all three scales.
+
+Whole-Earth integrals in km³ of bulk ash follow. Q25 and Q75 integrate pointwise surfaces. Neither method supplies a joint volume interval. The last three columns compare the preferred thickness–area extrapolations for each survey.
+
+| Survey and model | Q25 | Median | Q75 | Exponential | Power | Weibull |
+|---|---:|---:|---:|---:|---:|---:|
+| Signed II, gap thinning | 1.832 | 3.758 | 9.151 | 3.174 | 4.498 | 4.498 |
+| Signed II, transport trend | 1.972 | 4.129 | 10.25 | 3.548 | 4.928 | 4.928 |
+| Both falls, gap thinning | 3.006 | 5.456 | 12.48 | 3.581 | 6.383 | 6.383 |
+| Both falls, transport trend | 3.052 | 5.553 | 12.69 | 3.670 | 6.644 | 6.644 |
+
+Transport trend uses the site-bracket screen for II and the survey-majority screen for both falls. Applying only the site brackets to both falls gives 4.753, 14.231 and 14.231 km³. The latter two extrapolations diverge on the infinite plane and the Weibull scale is unidentified. Equal values do not establish independent agreement.
+
+For transport trend the area above 1 cm increases from about 32,720 to 68,401 km². In the expanded map 73.5% of the integral falls outside the station convex hull, 37.6% inside 35.8 km and 32.6% beyond 268 km. These overlap. The signed equivalents are 87.8%, 56.6% and 18.4%, with an outer limit of 175.3 km. Adding the two northern points narrows the largest angular gap from 302.1° to 204.9° clockwise from 169.1°. Its share declines from 46.4% to 12.6% for transport trend and from 44.5% to 11.6% for gap thinning. About 1.49 km³ of the expanded transport field is below 1 cm beyond the survey. The change in volume cannot be assigned to Phase I.
+
+| Transport trend holdout | Measured beds | Log loss | 95% coverage | Minimum exceedance loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Signed geographic | 122 | 0.842 | 91.9% | — | 3.184 (1) |
+| Expanded geographic | 96 | 0.697 | 94.9% | 1.753 (27) | 3.527 (4) |
+| Signed outer | 30 | 0.721 | 90.0% | — | 2.783 (1) |
+| Expanded outer | 24 | 0.809 | 95.8% | 1.482 (5) | 3.963 (3) |
+| Expanded quadrants | 96 | 3.295 | 100% | 1.785 (27) | 4.862 (4) |
+
+Each populated fold has equal weight. Lower loss is better. Measured log thickness, minimum exceedance and interval probability are separate outcomes. Geographic loss falls while outer loss rises, with different cases, targets and splits. Geographic fold 1 covers only 16 of 19 measurements. Signed II has no eligible quadrant split. In the expanded quadrant test the southeast predictions train on just two northern minima. Their broad intervals cover all 96 measurements at 95% and none at 50%. Gap thinning gives geographic loss 0.858 → 0.722 and outer loss 0.725 → 0.808 on the same respective editions. Expanded geographic minimum and interval losses are 1.770 and 3.495.
+
+### Geological limits of the transport map
+
+Both expanded maps resolve five nested displayed loops with no inward turns of 20° or outward turns of 90° at the 2% chord scale. The northern sites lie beyond the 2 cm line. Median values of 0.67 and 0.42 cm at PC and PA miss the latter minimum. Neither map resolves a distinct northern lobe. The 2 cm line encloses 122 of 127 positions and reaches 295 km at 123°. The 4 cm line reaches 164 km, short of La Frisia (2.38 cm modelled against 4–11 cm). SD3 agrees at 3.06 cm and Perito Moreno at 3.62 cm falls inside its interval.
+
+The 8 cm loop reaches 85.5 km and misses 28 of 41 thicker measured beds and three of 12 minima. It includes 27 thinner measurements. Predictions of 9.16 cm at LLP_W02 and 4.93 cm on the Jeinimeni plain miss the ranges in opposite directions. Lake Jeinimeni E1 gives just 0.5 cm against 2.53 cm modelled. The 16 and 32 cm loops extend 59 and 43 km along the southeast axis. The model smooths the proximal maximum to 38 cm at L31 against 84 cm recorded. No station fixes the peak under the caldera ice or a possible secondary maximum near 500 km.
+
+### Which observations control the result?
+
+The following local diagnostics refit transport trend without changing the published choices or tuning to withheld data. For each alternative integrate the median with two scrambled Sobol sets of 2,048 points (seeds 81173 and 31991), uniform azimuth and uniform log(1 + radius / 50 km) over the same equal-area Earth domain with the radial Jacobian. This quick screen gives 5.55 km³ on the retained survey. Use the full integrals above for the reported maps. Reach is the last sampled kilometre at or above 1 cm on a fixed ray to 700 km.
+
+| Evidence varied | Approximate median integrals, km³, in stated order |
+|---|---|
+| Omit PC, PA or both | 14.96, 8.53, 7.08 |
+| PC at 7 mm or at the harbour | 5.76, 5.56 |
+| Omit SD2, SD3 or SD4 | 5.55, 5.63, 4.33 |
+| Omit SD3 and SD4 or all three areas | 4.19, 4.15 |
+| Intermounds only at SD2 and SD4, or 4 cm minimum at SD4 alone | 5.13, 5.11 |
+| SD2 river mouth, SD3 road, SD3 ranch, SD4 at 80 km | 5.55, 5.41, 5.62, 5.65 |
+| Omit the 2020 Chilean campaign, omit just its cores or treat all 95 readings as minima | 4.49, 5.46, 5.53 |
+| Omit LLP_W02, restore its 5.1 cm mean or restore both historical pit readings | 5.55, 5.54, 5.56 |
+| Omit L31, Jeinimeni E1, Los Antiguos or Perito Moreno | 5.49, 5.31, 5.57, 5.61 |
+| Puerto Sánchez at 2 cm, Chile Chico at 12 cm or shared Argentine span at all three stops | 5.54, 5.50, 5.64 |
+
+With all retained sites, reach toward PC (14°), Perito Moreno (116.69°), La Frisia (124°) and the valley (131°) is 44, 379, 394 and 385 km. Without SD4 it falls to 42, 279, 288 and 280 km. Without PC the 116.69° and 124° rays reach the search limit. The strong cross-directional response to losing one port cautions against assigning the long southeast tail to either fall. The most useful additional evidence would be more measured northern sites, the strip coordinates and the original Scasso distal station logs.

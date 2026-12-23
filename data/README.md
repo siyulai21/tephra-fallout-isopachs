@@ -22,7 +22,9 @@ For [Askja](audits/askja-1875/PHASES.md), anonymous C and D dots keep separate s
 
 For [El Chichón](audits/el-chichon-1982/PHASES.md), the register separates March A1, early April A2, B and C. Grouped A beds stay together. A marsh core in Tabasco records the eruption without resolving the phase. The original Carey survey still measures B alone.
 
-To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875` or `el-chichon-1982` from the repository root.
+For [Cerro Hudson](audits/hudson-1991/PHASES.md), two port reports record the first fall. Seven southeast columns resolve part of the second fall into beds. The expanded survey also includes three Argentine field areas and revises two Chilean sections. The signed map retains its original Phase II input.
+
+To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875`, `el-chichon-1982` or `hudson-1991` from the repository root.
 
 ```sh
 source_csv="data/inputs/$slug-expanded-reported.csv"

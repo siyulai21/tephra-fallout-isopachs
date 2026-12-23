@@ -319,6 +319,56 @@ def test_chichon_logged_falls_and_marsh_core():
             assert fit[key]["Thickness"] == fit[key]["Reported_lower_limit_cm"] == r["Limit_cm"]
 
 
+def test_hudson_two_falls_and_partial_columns():
+    record = inv.index(datasets(), "slug")["hudson-1991"]
+    path = inv.DATA / record["phases_file"]
+    original = inv.rows(inv.DATA / record["reported_file"])
+    assert inv.phase_bytes(list(inv.hudson_phases(original))) == path.read_bytes()
+    p = inv.index(inv.rows(path), "EvidenceID")
+    assert len(p) == 149 and len({r["SectionID"] for r in p.values()}) == 132
+    assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
+    table = read_phases(path)
+    phases = ("I", "II-A", "II-B", "II-C", "II-late")
+    strict = design(table, phases, undifferentiated_as_total=False)
+    assert tuple(strict.direct(i).sum() for i in range(5)) == (2, 7, 6, 4, 4)
+    assert strict.operators.count(((1, 2, 3, 4),)) == 18
+    assert strict.operators.count(((3, 4),)) == 2
+    assert strict.operators.count(((2, 3, 4),)) == 1
+    interim = {f"H91-I0{i}" for i in range(1, 6)}
+    assert set(design(table, phases).unresolved) == interim
+    assert len(strict.unresolved) == 105
+    assert p["H91-I05"]["Kind"] == "upper_limit" and p["H91-I05"]["Limit_cm"] == "1"
+    assert (p["H91-PC"]["Lower_cm"], p["H91-PC"]["Upper_cm"]) == ("0.5", "0.7")
+
+    edition = record["expanded_survey"]
+    survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
+    fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 127
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 27, "interval": 4, "measurement": 96}
+    assert not interim & survey.keys()
+    assert {r["EvidenceID"] for r in original} - survey.keys() == {"H91-T-LS_G04"}
+    for r in original:
+        key = r["EvidenceID"]
+        if key.startswith("H91-K"):
+            beds = [t for t in p.values() if t["SectionID"] == key]
+            assert [u for t in beds for u in t["Phases"].split("+")] == list(phases[1:])
+            assert sum(float(t["Thickness"]) for t in beds) == float(survey[key]["Limit_cm"]) == float(r["Thickness"])
+    for key, row in survey.items():
+        if row["Kind"] == "lower_limit":
+            assert fit[key]["Kind"] == "measurement"
+            assert fit[key]["Thickness"] == fit[key]["Reported_lower_limit_cm"] == row["Limit_cm"]
+    assert survey["H91-PC"]["Limit_cm"] == survey["H91-PA"]["Limit_cm"] == "0.5"
+    assert fit["H91-SD3"]["Thickness"] == "3"
+    assert (fit["H91-SD2"]["Lower_cm"], fit["H91-SD2"]["Upper_cm"]) == ("19", "27")
+    assert (fit["H91-SD4"]["Lower_cm"], fit["H91-SD4"]["Upper_cm"]) == ("4", "11")
+    land = inv.index(inv.rows(inv.DATA / "sources/hudson-1991/terrestrial_measurements.csv"), "Sample_ID")
+    assert "re-working" in land["LS_G04"]["Notes"]
+    total = sum(int(land["LLP_W02"][f"Thickness measurement {i} (mm)"]) for i in range(1, 5))
+    bracket = fit["H91-T-LLP_W02"]
+    assert bracket["Kind"] == "interval"
+    assert (float(bracket["Lower_cm"]), float(bracket["Upper_cm"])) == ((total - 2 * 10) / 40, total / 40)
+
+
 def test_mazama_joint_pumices_and_drill_sites():
     path = inv.DATA / "inputs/mazama-phases.csv"
     table = read_phases(path)
