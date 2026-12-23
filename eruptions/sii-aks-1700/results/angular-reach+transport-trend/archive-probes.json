@@ -1,0 +1,77 @@
+{
+  "inventory_sha256": "a380850887f1e5ac26b187c82e46d19ef64a5e67011d5fef0f84707671360e2b",
+  "sites": [
+    {
+      "id": "T15",
+      "site": "Sii Aks T15",
+      "reading": "inspected_no_bed",
+      "latent_cm": [
+        0.08721165166242609,
+        0.5903998199147173,
+        4.404403371767965
+      ],
+      "coincident_row_ids": []
+    },
+    {
+      "id": "T55",
+      "site": "Sii Aks T55",
+      "reading": "inspected_no_bed",
+      "latent_cm": [
+        0.2940153991524855,
+        1.8723369005994044,
+        11.55622095962867
+      ],
+      "coincident_row_ids": []
+    },
+    {
+      "id": "T69",
+      "site": "Sii Aks T69",
+      "reading": "inspected_no_bed",
+      "latent_cm": [
+        0.019427153140582996,
+        0.15130889173624998,
+        0.9722358138884057
+      ],
+      "coincident_row_ids": []
+    },
+    {
+      "id": "G44",
+      "site": "Sii Aks G44",
+      "reading": "unclear_thickness",
+      "latent_cm": [
+        0.949816675555109,
+        5.954252957243681,
+        34.373939501355004
+      ],
+      "coincident_row_ids": []
+    }
+  ],
+  "scenarios": {
+    "thin": {
+      "assumption": "Assume T68 visibility transfers to every zero with full retention.",
+      "effective_limit_cm": {
+        "T15": 0.2,
+        "T55": 0.2,
+        "T69": 0.2
+      },
+      "probability_below": [
+        0.21567105809916712,
+        0.0010719274148081504,
+        0.3387406425687063
+      ]
+    },
+    "weak": {
+      "assumption": "Assume recognition at 5 mm as at T16 but retention of only half the initial fall.",
+      "effective_limit_cm": {
+        "T15": 1.0,
+        "T55": 1.0,
+        "T69": 1.0
+      },
+      "probability_below": [
+        0.775939528405883,
+        0.06222658310299968,
+        0.8496114567043778
+      ]
+    }
+  }
+}

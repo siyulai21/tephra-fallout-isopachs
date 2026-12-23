@@ -142,6 +142,9 @@ def provenance_reader(slug):
         elif slug == "cerro-negro-1995":
             label = {"MP": "GVP (1995) · town", "WSW": "Hill et al. (1998) · bearing"}.get(
                 identity, "Hill et al. (1998) · survey")
+        elif slug == "sii-aks-1700":
+            label = ("Osman et al. (2026) · S1" if identity.startswith("T")
+                     else "Gallo (2018) · Fig. 3.3")
         elif slug == "spurr-1992":
             if identity in {"CP92-J-FL", "CP92-J-MHS", "CP92-CP5"}:
                 label = {"CP92-J-FL": "GVP (1992), Finger Lake · approximate",

@@ -32,6 +32,7 @@ SURVEY_RELIEF = {
     "cerro-negro-1995": ROOT / "data/audits/cerro-negro-1995/terrain.json",
     "kilauea-1924": ROOT / "data/audits/kilauea-1924/terrain.json",
     "corbetti-wkyp": ROOT / "data/audits/corbetti-wkyp/terrain.json",
+    "sii-aks-1700": ROOT / "data/audits/sii-aks-1700/terrain.json",
     "spurr-1992": ROOT / "data/sources/spurr-1992/relief/terrain.json",
     "oldoinyo-lengai-2007": ROOT / "data/audits/oldoinyo-lengai-2007/terrain.json",
 }
@@ -44,7 +45,7 @@ def survey_tiles(slug):
     for tile in tiles:
         path = receipt.parent / tile["file"]
         allowed = {"cerro-negro-1995": (1,), "kilauea-1924": (1,), "al-madinah-1256": (1,), "oldoinyo-lengai-2007": (1,),
-                   "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
+                   "sii-aks-1700": (1,), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
         if (tile["case"] != slug or tile["arcseconds"] not in allowed
                 or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
             raise ValueError(f"Check observation relief for {slug}: {path.name}")
@@ -77,6 +78,18 @@ def shoreline_tier(bounds, resolution):
     return next((tier for tier, limit in SHORELINE_LIMITS.items() if spacing <= limit), "i")
 
 
+@lru_cache(maxsize=1)
+def sii_aks_lakes():
+    """Supplement GSHHG with the two small lakes beside the excavation pits."""
+    import shapely
+
+    asset = SURVEY_RELIEF["sii-aks-1700"].with_name("lakes.geojson")
+    content = asset.read_bytes()
+    lakes = shapely.from_geojson(content)
+    shapely.prepare(lakes)
+    return lakes, {"file": asset.relative_to(ROOT).as_posix(), "sha256": sha256(content).hexdigest()}
+
+
 def shoreline_provenance():
     pack_index = SHORELINE_ASSETS / "index.json"
     sources = {
@@ -100,6 +113,8 @@ def shoreline_provenance():
         sources["ethiopia"] = hunga_geography.provenance(ATLAS_CASE.get())
     if ATLAS_CASE.get() == "vesuvius-1631":
         sources["monticchio"] = hunga_geography.provenance(ATLAS_CASE.get())
+    if ATLAS_CASE.get() == "sii-aks-1700":
+        sources["freshwater_atlas"] = sii_aks_lakes()[1]
     return sources
 
 
@@ -112,12 +127,16 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
     tier = shoreline_tier(bounds, resolution)
     mask = local_mask(x, y, vent, tier, la_palma=ATLAS_CASE.get() == LA_PALMA,
                       calbuco=ATLAS_CASE.get() == "calbuco-2015", st_vincent=ATLAS_CASE.get() == ST_VINCENT)
+    if ATLAS_CASE.get() == "sii-aks-1700" and resolution == MAP_RESOLUTION:
+        from shapely import intersects_xy
+
+        mask[intersects_xy(sii_aks_lakes()[0], lon, lat)] = 0
     if ATLAS_CASE.get() == "spurr-1992" and resolution == MAP_RESOLUTION:
         from src.empirical_isopach.visualization.relief import shade
         z = spurr_elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
         rgb = shade(z, mask, x, y)
     elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007",
-                              "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
+                              "sii-aks-1700", "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
         from src.empirical_isopach.visualization.relief import sample_relief, shade
         tiers = ((1, 30), (3, 60), (15, 500)) if ATLAS_CASE.get() == "corbetti-wkyp" else ((1, 30),)
         z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)),

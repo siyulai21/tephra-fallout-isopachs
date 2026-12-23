@@ -47,6 +47,7 @@ elif "Hiragino Sans W3" in get_font_names():
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "sii-aks-1700": ("Western pit traverses", (-1.04, -.16, -.49, .98)),
     "cerro-negro-1995": ("Cerro Negro and western flank", (-3.15, -2.15, .78, 1.46)),
     "kilauea-1924": ("Kīlauea summit and southwest rift", (-3.5, -3.9, 3.95, 3.0)),
     "corbetti-wkyp": ("Corbetti and the Shashemene transects", (-7., -11., 36., 18.)),
@@ -150,6 +151,21 @@ def align_detail_panels(slug, xy, panels):
                   (-3.12, -1.93, -2.65, -.97), (-2.64, -1.84, -1.82, -.30),
                   (-1.79, -1.31, -1.09, -.30), (-1.08, -.96, -.64, -.31),
                   (-1.77, -2.10, -.70, -1.32), (-.60, -1.62, .62, -.30)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
+    if slug == "sii-aks-1700":
+        # Split the west-margin pits down to their metre-scale cluster.
+        # Keep the near-cone minima separate from the NE lake traverse.
+        frames = [(-.45, 1.19, .32, 1.94), (1.42, 1.20, 2.29, 1.88),
+                  (-.88, .48, -.50, .94), (-.48, .22, -.07, .77),
+                  (-.067, .25, .43, 1.12), (.47, .72, .98, 1.17),
+                  (.94, .48, 1.39, 1.18), (1.2, .17, 1.74, .50),
+                  (-.81, .370, -.63, .47), (-.885, .278, -.787, .368),
+                  (-.96, .005, -.70, .274), (-1., -.14, -.76, -.004),
+                  (-.75, -.47, -.37, -.11), (-.30, -.57, .161, -.08),
+                  (.17, -.23, .43, .08), (.45, .14, .82, .472),
+                  (.34, -.56, .72, -.24), (.73, -1.01, 1.32, -.49),
+                  (.015, -.802, .36, -.587), (.24, -1.04, .54, -.804)]
         return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
                 for b in frames], []
     if slug == "kilauea-1924":
@@ -685,7 +701,7 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         elif ATLAS_CASE.get() == "corbetti-wkyp":
             dem = "ETOPO / Copernicus GLO-30/90"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
-        elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007"}:
+        elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
             rights = COPERNICUS_CREDIT.replace("™-90", "™-30")
             dem = SOURCE.replace("GLO-90", "GLO-30")
         attribution = f"Relief · {dem}   |   Shores · GSHHG"
@@ -704,6 +720,11 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
             attribution += " / WorldCover 2021"
             rights += "\n" + WATER_CREDIT
             fig.text(.975, .031 if overview else .006, WATER_CREDIT, ha="right", fontsize=6.3, color=MUTED)
+        if ATLAS_CASE.get() == "sii-aks-1700":
+            water = "Contains information licensed under the Open Government Licence – British Columbia."
+            attribution += " / BC Freshwater Atlas"
+            rights += "\n" + water
+            fig.text(.975, .031 if overview else .006, water, ha="right", fontsize=6.3, color=MUTED)
         if ATLAS_CASE.get() in {"hunga-2022", "vesuvius-1631"}:
             attribution = "ETOPO / Copernicus GLO-30 · GSHHG / WorldCover 2021"
             if ATLAS_CASE.get() == "vesuvius-1631":
@@ -782,7 +803,7 @@ def packet(record):
             )
         elif slug == "corbetti-wkyp":
             manifest["basemap_relief"]["source"] = "ETOPO / Copernicus GLO-30/90"
-        elif slug in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007"}:
+        elif slug in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
             manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
     region = regional_view(slug, xy, panels)
     if region:
@@ -878,11 +899,15 @@ def case_page(record, manifest, directory):
                  "use WorldCover 2021 permanent water where classified. The Garba Guracha marker locates the cirque, "
                  "about 850 m from permanent water. [Position checks](../../../data/audits/corbetti-wkyp/README.md#lake-positions) · "
                  + shore.replace("GSHHG supplies", "Elsewhere GSHHG supplies"))
-    elif record["slug"] in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007"}:
+    elif record["slug"] in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
         receipt = os.path.relpath(SURVEY_RELIEF[record["slug"]], directory)
         shore = (f"The survey maps use [1″ Copernicus relief]({receipt}) with "
                  "[the standard credits and licence](../../../src/empirical_isopach/assets/relief/README.md). "
                  "The regional locators use ETOPO. " + shore.replace("GLO-90", "GLO-30"))
+    if record["slug"] == "sii-aks-1700":
+        shore = ("The [two local lakes](../../../data/audits/sii-aks-1700/lakes.geojson) come from the "
+                 "BC Freshwater Atlas. [Shoreline and T92 checks](../../../data/audits/sii-aks-1700/README.md#shoreline-check) · "
+                 + shore)
     if record["slug"] == "novarupta-1912":
         shore = ("Bay, village and bearing-based locations are approximate. Some land sections plot "
                  "offshore. [Position checks](../../../data/audits/novarupta-1912/README.md#positions) · "

@@ -1,0 +1,35 @@
+{
+  "credit": "Produced using Copernicus WorldDEM\u2122-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+  "conditions": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-30. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-30 licence.",
+  "use": "Modern relief for the observation atlas. The regional locators use the packaged ETOPO grid.",
+  "grid": "WGS84 pixel edges west, south, east, north. Bilinear one-arcsecond crop from 1.5 by 1 arcsecond posts at 55\u00b0 N. Heights rounded to whole metres, floored at zero.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest data/audits/sii-aks-1700/terrain.json --output data/audits/sii-aks-1700/terrain.json --assets data/audits/sii-aks-1700",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N55_00_W129_00_DEM.tif",
+      "sha256": "01c3565d7508a427f1b37fe532b793a936f10b5c58edef59aef8cca1a0ac26b7",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N55_00_W129_00_DEM/Copernicus_DSM_COG_10_N55_00_W129_00_DEM.tif",
+      "arcseconds": 1
+    }
+  ],
+  "tiles": [
+    {
+      "case": "sii-aks-1700",
+      "view": "survey",
+      "file": "relief.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -128.9801388888889,
+        55.049861111111106,
+        -128.8001388888889,
+        55.16986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N55_00_W129_00_DEM.tif"
+      ],
+      "sha256": "ed31c2d1138bc0d9805bdbda0aee0af45780894365939e8ef7b84615dd72a1ff"
+    }
+  ]
+}
