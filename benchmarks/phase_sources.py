@@ -1025,6 +1025,114 @@ def askja_phases(reported):
                         kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
 
 
+def pozpetr_position():
+    """Locate the named 1982 core despite invalid sexagesimal print in Nooren et al. (2009)."""
+    import numpy as np
+    from pyproj import Geod
+
+    # Nooren et al. (2017), Fig. 2b and Table A2. Pixel frame in sections/README.md.
+    geod = Geod(ellps="WGS84")
+    center = (-92.52, 18.5)
+    pixels, controls = [], []
+    for x, y, lon, lat in (
+        (867, 95, -92.594, 18.595), (855, 285, -92.575, 18.549), (820, 190, -92.595, 18.568),
+        (301, 108, -92.733, 18.530), (312, 148, -92.726, 18.522), (322, 181, -92.719, 18.515),
+        (102, 297, -92.761, 18.463), (74, 459, -92.749, 18.422),
+    ):
+        az, _, distance = geod.inv(*center, lon, lat)
+        controls.append(distance * 1j * np.exp(-1j * np.radians(az)))
+        pixels.append(complex(x - 941, 545 - y))  # named dot, south of 336 and north of PP1
+    scale, offset = np.linalg.lstsq(np.c_[pixels, np.ones(len(pixels))], controls, rcond=None)[0]
+    if max(abs(np.array(pixels) * scale + offset - controls)) > 60:
+        raise ValueError("Check the delta station markers against Table A2")
+    lon, lat, _ = geod.fwd(*center, 90 - np.angle(offset, deg=True), abs(offset))
+    return tuple(f"{np.trunc(x * 1e9) / 1e9:.9f}" for x in (lon, lat))
+
+
+def chichon_phases(reported):
+    """Preserve the Carey stations and locate added sections by distance and mapped bearing."""
+    from math import atan2, degrees
+    from pyproj import Geod
+
+    vent = reported[0]["Vent Lon"], reported[0]["Vent Lat"]
+    geod = Geod(ellps="WGS84")
+
+    def position(km, x, y, center=(492.6, 427)):
+        angle = degrees(atan2(float(x) - center[0], center[1] - float(y)))
+        lon, lat, _ = geod.fwd(*map(float, vent), angle, float(km) * 1000)
+        return f"{lon:.9f}", f"{lat:.9f}"
+
+    for r in reported:
+        yield reported_bed(r, vent, r["Reference"], "B")
+    for log in rows(DATA / "audits/el-chichon-1982/sections/logs.csv"):
+        panel, number, km = log["Figure"], log["Log"], log["km"]
+        if not any(log[col] for col in ("Early_cm", "B_cm", "C_cm")):
+            continue
+        station = number if number != "3b" else f"{number}-{km}"
+        key = "EC-SM-" + station
+        site = f"Section {number}, {km} km"
+        center = (180, 235) if number == "125" else (492.6, 427)
+        xy = position(km, log["x"], log["y"], center)
+        source = ("Scolamacchia & Macías (2005), 10.22201/igc.20072902e.2005.2.852"
+                  if panel.startswith("4") or panel == "Table 2" else "Scolamacchia Ruffino (2005), UNAM TES01000345305")
+        locator = panel if panel == "Table 2" else f"Fig. {panel}"
+        for bed, column in (("A", "Early_cm"), ("B", "B_cm"), ("C", "C_cm")):
+            if cm := log[column]:
+                early = bed == "A"
+                # S1 can strip A2 and cut into A1. Respect scoured contacts below
+                # S1-0, S2 and S3 (Table 2, pp. 166, 169 and thesis pp. 55, 78–81).
+                uncertain = early and number in {"3b", "5", "10", "52", "76", "104", "106"}
+                phases = "A1+A2" if early else bed
+                eroded = ((early and number in {"10", "52", "76"})
+                          or (bed == "B" and number in {"107", "3b", "67", "82", "84", "90", "104"})
+                          or (bed == "C" and number == "107"))
+                if early and number == "52":
+                    cm = "13"  # Lower of the two published values for the eroded bed.
+                yield phase_row(f"{key}-{bed}", key, site, *xy, vent, "A1|A1+A2" if uncertain else phases, cm,
+                                f"{source}, {locator}, {site}, fall {bed}. {log['Decision']}.",
+                                kind="lower_limit" if eroded else "measurement",
+                                scope="phase_subset" if early else "single_phase",
+                                attribution="ambiguous" if uncertain else "certain")
+
+    village = position(3.5, 611, 463)
+    for trench, bed, cm in (("133", "A1", "10"), ("133", "B", "9"), ("134", "B", "10"), ("134b", "B", "10")):
+        key = "EC-EG-" + trench
+        yield phase_row(f"{key}-{bed}", key, f"Esquípula Guayabal trench {trench}", *village, vent, bed, cm,
+                        "Scolamacchia & Schouwenaars (2009), 10.1029/2008JB005848, §§6–7, Figs. 3–4. "
+                        f"Trench {trench}, {bed}. Former village proxy.",
+                        kind="lower_limit" if (trench, bed) == ("133", "B") else "measurement")
+
+    nicapa = ("-93.209998611", "17.423747500")
+    tectuapan = ("-93.159390000", "17.445795833")
+    for profile, site, xy, lo, hi in (
+        ("I", "NNE flank", position(5.2, 346, 628, (317, 782)), "18", "21"),
+        ("II", "Nicapa", nicapa, "11", "14"),
+        ("III", "Tectuapan", tectuapan, "5", "8"),
+    ):
+        key = "EC-SR-" + profile
+        yield phase_row(key, key, f"Profile {profile}, {site}", *xy, vent, "A1", lo,
+                        f"Sánchez-Rubio (1985), pp. 48–49, Figs. 1 and 3, dot {profile}. "
+                        "28–29 March layer A, graphical interval.", kind="interval", upper=hi)
+
+    sean = "Smithsonian SEAN 7(3), 10.5479/si.GVP.SEAN198203-341120"
+    yield phase_row("EC-APR3", "EC-APR3", "Nicapa, 3 April", *nicapa, vent, "A2", "7.5",
+                    f"{sean}. New ash before the evening explosions. Assignment by timing, town proxy.")
+    for key, site, xy, cm, high, ref in (
+        ("EC-NIC", "Nicapa", nicapa, "25", "40", f"{sean}. Airfall after 4 April, flagged by SEAN."),
+        ("EC-OST", "Ostuacán", ("-93.337136389", "17.405591111"), "15", "20",
+         f"{sean}. Tephra after 4 April, distinct from 15 cm clasts."),
+        ("EC-TEC", "Tectuapan", tectuapan, "15", None,
+         "Hernández Galván (2018), UNAM 0772393, p. 52. Up to 15 cm of ash in 1982."),
+    ):
+        yield phase_row(key, key, site, *xy, vent, "undifferentiated", cm, ref + " Town proxy.",
+                        kind="interval" if high else "upper_limit", upper=high,
+                        scope="undifferentiated_distal", attribution="unknown")
+    yield phase_row("EC-POZ", "EC-POZ", "Pozo Petrolero, Tabasco", *pozpetr_position(),
+                    vent, "undifferentiated", "0.1", "Nooren et al. (2009), Geofísica Internacional 48, "
+                    "pp. 99, 109. 1982 bed ~1 mm at ~1 cm depth. Pozpetr on Nooren et al. (2017) Fig. 2b.",
+                    scope="undifferentiated_distal", attribution="unknown")
+
+
 def section_survey(phases):
     """Single-field sensitivity. Select the strongest retained-package constraint per log."""
     groups = defaultdict(list)
@@ -1034,6 +1142,10 @@ def section_survey(phases):
               "Kind", "Limit_cm", "Lower_cm", "Upper_cm", "Reference")
     for key, group in groups.items():
         if key == "IODP-U1426D":  # retain the independently fingerprinted A hole once
+            continue
+        # One log per shared village proxy. Keep trench 133 and the directly surveyed
+        # March profiles at Nicapa and Tectuapan. Other accounts stay in the register.
+        if key in {"EC-EG-134", "EC-EG-134b", "EC-NIC", "EC-APR3", "EC-TEC"}:
             continue
         row = {k: group[0][k] for k in fields}
         row["EvidenceID"] = key
@@ -1103,6 +1215,7 @@ def verify_companions():
                                ("aira-osumi", aira_phases),
                                ("taupo-232", taupo_phases),
                                ("askja-1875", askja_phases),
+                               ("el-chichon-1982", chichon_phases),
                                ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
         reported = rows(DATA / record["reported_file"])
