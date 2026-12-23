@@ -165,3 +165,94 @@ def test_witnesses_for_disconnected_structure_and_bends(high, low, outcome):
     screen.update(disposition="withhold")
     fractions._phase_screen(report, 5)
     assert screen["disposition"] == "withhold"
+
+
+def test_joint_sparse_fallback_uses_the_sequence_at_unseen_sites():
+    from src.empirical_isopach.models import joint
+
+    d = study(DATA, ("A", "B", "ash"))
+    g = field()
+    with pytest.raises(ValueError, match="insufficient direct"):
+        joint.fit(d)
+    with pytest.raises(ValueError, match="requires a sequence"):
+        joint.fit(d, fixed_total=True)
+    with pytest.raises(ValueError, match="separate latent"):
+        joint.fit(d, sequence=g, latent_power=1.5)
+    m = joint.fit(d, sequence=g, ghost="ash")
+    assert m.unsupported == ("A", "B", "ash") and not m.forced
+    xy = np.array([[.3, 12.], [-200., 90.]])
+    z = g.at_xy(*xy.T) * np.log(10.)
+    np.testing.assert_allclose(logsumexp(m.phase_logs(xy), axis=1), z, atol=1e-12)
+    np.testing.assert_allclose(m.total_cm(xy), np.exp(z))
+    with pytest.raises(ValueError, match="no independent"):
+        m.phase_logs(xy, independent=True)
+    with pytest.raises(ValueError, match="Earth chart"):
+        joint.fit(d, sequence=replace(g, axis=.99))
+
+    class TrainingFit:
+        def median(self, points):
+            return g.at_xy(*points.T) * np.log(10.)
+
+    live = joint.fit(d, sequence=TrainingFit(), ghost="ash")
+    np.testing.assert_allclose(live.phase_logs(xy), m.phase_logs(xy))
+
+
+def test_joint_preserves_direct_models_and_does_not_hide_fit_errors(monkeypatch):
+    from src.empirical_isopach.models import joint
+
+    d = study([(name, i, i*i, 8.-i) for name in ("A", "B") for i in range(6)])
+
+    class Base:
+        def median(self, xy):
+            return np.ones(len(xy))
+
+    monkeypatch.setattr(joint.gap_thinning, "fit", lambda *_: Base())
+    m = joint.fit(d, sequence=field())
+    assert isinstance(m, joint.JointField)
+    xy = np.array([[1., -2.]])
+    np.testing.assert_array_equal(m.phase_logs(xy), joint.fit(d).phase_logs(xy))
+    fixed = joint.fit(d, sequence=field(), fixed_total=True)
+    assert fixed.forced and not fixed.unsupported
+    assert fixed.total_cm(xy)[0] == pytest.approx(10.**field().at_xy(*xy.T)[0])
+
+    def broken(*_):
+        raise ValueError("Direct model failed")
+
+    monkeypatch.setattr(joint.gap_thinning, "fit", broken)
+    with pytest.raises(ValueError, match="Direct model failed"):
+        joint.fit(d, sequence=field())
+
+
+def test_joint_partition_review_reports_ghost_and_conditional_volume(tmp_path, monkeypatch):
+    from src.empirical_isopach.models import joint, joint_review
+
+    g = field()
+    d = study(DATA, ("A", "B", "ash"))
+    model = joint.fit(d, sequence=g, ghost="ash")
+    monkeypatch.setattr(joint_review, "_plate", lambda *a, **kw: None)
+    out = tmp_path / "trial"
+    report = joint_review.write_review(model, out)
+    assert report["partition"]["ghost"] == "ash"
+    assert report["total_km3"] == pytest.approx(within_cells(g)[0], rel=1e-12)
+    ash = report["phases"]["ash"]
+    assert ash["geological_screen"]["disposition"] == "withhold"
+    assert not ash["direct_locations"] and not ash["evidence"]
+    with np.load(out / "fields.npz") as packet:
+        np.testing.assert_array_equal(packet["total_log10_cm"], g.log10_cm)
+        z = packet["phase_log10_cm"] * np.log(10.)
+        np.testing.assert_allclose(logsumexp(z, axis=0), g.log10_cm * np.log(10.), atol=1e-12)
+
+
+def test_joint_cli_checks_sequence_identity_and_vent(tmp_path):
+    from pathlib import Path
+    from src.empirical_isopach.models import joint_review
+
+    source = "vesuvius-pollena-472"
+    folder = Path(__file__).resolve().parents[1] / "eruptions" / source / "results" / "angular-reach+gap-thinning"
+    with pytest.raises(ValueError, match="both"):
+        joint_review.run(source, ["472_PRIM", "472_ASH"], tmp_path / "new",
+                         exclude=["DV472-146-E"], sequence_fit=folder)
+    with pytest.raises(ValueError, match="does not match"):
+        joint_review._sequence(folder, source, [30., 40.], tmp_path / "new")
+    with pytest.raises(ValueError, match="does not match"):
+        joint_review._sequence(folder, "tambora", [30., 40.], tmp_path / "new")

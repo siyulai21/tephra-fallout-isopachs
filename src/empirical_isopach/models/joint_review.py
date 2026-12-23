@@ -21,6 +21,8 @@ from . import joint, review
 
 def fields(model, n_radii=193, n_angles=240):
     """Sample each component once at the same set of whole-Earth nodes."""
+    if isinstance(model, joint.Partition):
+        return model.fractions.grids(model.sequence)
     table = model.design.table
     radii, xy, axis = polar_nodes(table.data, table.vent[1], n_radii, n_angles)
     z = model.phase_logs(np.vstack((np.zeros((1, 2)), xy))) / np.log(10.)
@@ -91,6 +93,10 @@ def _total_constraints(study, evidence):
 def _plate(path, grid, data, title, volume, *, whole=None, latent=False):
     """Show physical chart distances and actual phase support on three square frames."""
     ticks = levels(grid)
+    if grid.log10_cm.max() < -1.:
+        decade = 10.**np.floor(grid.log10_cm.max())
+        if decade > 0.:
+            ticks = np.r_[decade * np.array([1., 2.5, 5.]), ticks]
     reach = grid.outer_crossings(.1)
     near = local_half_width(data)
     sites = data.xy * [1. / grid.axis, grid.axis]
@@ -135,14 +141,36 @@ def _plate(path, grid, data, title, volume, *, whole=None, latent=False):
     plt.close(fig)
 
 
-def write_review(model, output, *, excluded=(), minimum_sections=()):
+def _conditional(model, output, grids, report):
+    from .fractions import diagnostics
+
+    study, shares = model.design, model.fractions
+    details = diagnostics(study, model.sequence, shares)
+    report.update(details)
+    report["partition"] = dict(
+        reason="Required fixed total" if model.forced else "Insufficient independent phase support",
+        unsupported=model.unsupported, ghost=model.ghost, coefficients=shares.coefficients.tolist(),
+        centre=shares.centre, radius=shares.radius, anchor=shares.anchor)
+    for i, (name, grid) in enumerate(zip(study.names, grids, strict=True)):
+        row = report["phases"][name]
+        row["volume_km3"] = row["conditional_km3"]
+        mask = study.direct(i)
+        row["evidence"] = [study.evidence[j] for j in np.flatnonzero(mask)]
+        label = row["geological_screen"]["disposition"]
+        if not mask.any():
+            mask = [any(i in group for group in op) for op in study.operators]
+        _plate(output / f"phase-{i+1}.png", grid, study.table.data.subset(mask),
+               f"{name} (conditional, {label})", row["volume_km3"], latent=not row["direct_locations"])
+
+
+def write_review(model, output, *, excluded=(), minimum_sections=(), sequence_record=None):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     study = model.design
     table = study.table
+    conditional = isinstance(model, joint.Partition)
     grids = fields(model)
-    total = sum_grid(grids)
-    volumes = [within_cells(g)[0] for g in grids]
+    total = model.sequence if conditional else sum_grid(grids)
     np.savez_compressed(output / "fields.npz", radii_km=total.radii, axis=total.axis,
                         names=np.array(study.names), vent_lonlat=table.vent,
                         phase_log10_cm=[g.log10_cm for g in grids], total_log10_cm=total.log10_cm)
@@ -154,9 +182,27 @@ def write_review(model, output, *, excluded=(), minimum_sections=()):
                   cumulative_constraints=_total_constraints(
                       study, (r.evidence for r in table.readings if r.scope == "cumulative_all")),
                   unresolved=study.unresolved, minimum_sections=sorted(minimum_sections),
-                  total_km3=sum(volumes), interpolated_total_km3=within_cells(total)[0],
-                  phases={}, coupled=[], grid_shape=total.log10_cm.shape,
-                  fixed_sum_local_rank=model.calibration_rank(),
+                  interpolated_total_km3=within_cells(total)[0],
+                  phases={}, coupled=[], grid_shape=total.log10_cm.shape)
+    if conditional:
+        report["sequence"] = sequence_record
+        _conditional(model, output, grids, report)
+    else:
+        _independent(model, output, grids, report)
+    report["total_km3"] = sum(r["volume_km3"] for r in report["phases"].values())
+    all_phases = (tuple(range(len(study.names))),)
+    whole = np.array([op == all_phases for op in study.operators], dtype=bool)
+    _plate(output / "sum.png", total, table.data, "Sum of declared phases", report["total_km3"], whole=whole)
+    (output / "review.json").write_text(json.dumps(report, indent=2, allow_nan=False,
+                                                   default=lambda v: v.item()) + "\n")
+    return report
+
+
+def _independent(model, output, grids, report):
+    study = model.design
+    table = study.table
+    volumes = [within_cells(g)[0] for g in grids]
+    report.update(fixed_sum_local_rank=model.calibration_rank(),
                   calibration_parameters=2*len(model.bases) if len(model.coupled_rows) else 0)
     if model.calibration.latent is not None:
         report["calibration_parameters"] += 4
@@ -186,16 +232,32 @@ def write_review(model, output, *, excluded=(), minimum_sections=()):
             alternatives=[[study.names[j] for j in group] for group in study.operators[i]],
             predicted_cm=[float(np.exp(logsumexp(z[list(group)]))) for group in study.operators[i]],
             conditional_weights=probabilities.tolist()))
-    all_phases = (tuple(range(len(study.names))),)
-    whole = np.array([op == all_phases for op in study.operators], dtype=bool)
-    _plate(output / "sum.png", total, table.data, "Sum of declared phases", sum(volumes), whole=whole)
-    (output / "review.json").write_text(json.dumps(report, indent=2, allow_nan=False,
-                                                   default=lambda v: v.item()) + "\n")
-    return report
+
+
+def _sequence(folder, source, vent, output):
+    from ..core.audit import audited_data
+    from ..core.catalog import resolve_dataset
+    from ..core.fitting import model_input
+    from ..publication.packet import MODEL, verified
+    from ..visualization.deposit_field import read_grid
+
+    folder = Path(folder)
+    _, meta = audited_data(model_input(resolve_dataset(source), output))
+    manifest = json.loads((folder / "artifacts.json").read_text())
+    identity = manifest.get("identity", {})
+    if (identity.get("model") != MODEL or not verified(folder, identity)
+            or identity["input_sha256"] != meta["input_sha256"]
+            or identity.get("reported_source_sha256") != meta.get("reported_source_sha256")
+            or not np.allclose(meta["vent_lonlat"], vent, atol=1e-8, rtol=0.)):
+        raise ValueError("Sequence fit, observation edition or vent does not match")
+    record = dict(input_sha256=identity["input_sha256"], protocol=identity["protocol"],
+                  grid_sha256=manifest["artifacts_sha256"]["median-grid.npz"])
+    return read_grid(folder / "median-grid.npz"), record
 
 
 def run(source, phases, output, *, exclude=(), minimum_sections=(),
-        undifferentiated_as_total=True, latent_phase=None):
+        undifferentiated_as_total=True, latent_phase=None, sequence_fit=None,
+        sequence_input=None, fixed_total=False, ghost=None):
     """Use a registered companion alone, or an explicit template-format CSV."""
     if Path(output).exists():
         raise ValueError("Use a fresh joint output directory")
@@ -215,5 +277,12 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(),
     table = table.select([row.evidence not in exclude for row in table.readings])
     compiled = design(table, phases, minimum_sections=minimum_sections,
                       undifferentiated_as_total=undifferentiated_as_total)
-    model = joint.fit(compiled, latent_power=1.5 if latent_phase is not None else None)
-    return write_review(model, output, excluded=exclude, minimum_sections=minimum_sections)
+    if (sequence_fit is None) != (sequence_input is None):
+        raise ValueError("Supply both --sequence-fit and --sequence-input")
+    grid = record = None
+    if sequence_fit is not None:
+        grid, record = _sequence(sequence_fit, sequence_input, table.vent, output)
+    model = joint.fit(compiled, latent_power=1.5 if latent_phase is not None else None,
+                      sequence=grid, fixed_total=fixed_total, ghost=ghost)
+    return write_review(model, output, excluded=exclude, minimum_sections=minimum_sections,
+                        sequence_record=record)

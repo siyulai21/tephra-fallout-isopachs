@@ -244,11 +244,17 @@ def reconstruct(study, field, *, mode="anchored", ghost=None, prior=.1, tail_slo
     The caller must verify vent, coordinates, provenance and deposit scope.
     The screens are diagnostics. Always inspect the maps at all three scales.
     """
+    total = field.at_xy(*study.table.data.xy.T) * np.log(10.)
+    model = fit(study, total, mode=mode, ghost=ghost, prior=prior, tail_slope=tail_slope)
+    return model, diagnostics(study, field, model)
+
+
+def diagnostics(study, field, model):
+    """Check a fitted partition on its original grid, without refitting."""
     from . import joint_review, review
 
     data = study.table.data
     total = field.at_xy(*data.xy.T) * np.log(10.)
-    model = fit(study, total, mode=mode, ghost=ghost, prior=prior, tail_slope=tail_slope)
     grids = model.grids(field)
     volumes = model.volumes(field)
     phases = {}
@@ -280,5 +286,5 @@ def reconstruct(study, field, *, mode="anchored", ghost=None, prior=.1, tail_slo
         if low > z + 1.e-10:
             excess.append(dict(section=section, lower_sum_cm=float(np.exp(low)),
                                fixed_cm=float(np.exp(z)), evidence=[study.evidence[i] for i in rows]))
-    return model, dict(phases=phases, section_excess=excess, unresolved=study.unresolved,
-                       assumed_totals=study.assumed_totals)
+    return dict(phases=phases, section_excess=excess, unresolved=study.unresolved,
+                assumed_totals=study.assumed_totals)

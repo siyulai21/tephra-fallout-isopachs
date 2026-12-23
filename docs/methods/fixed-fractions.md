@@ -2,30 +2,27 @@
 
 A way to ask **how much of this particular deposit could belong to each phase?** Keep every isopach and the bulk volume of an [Angular Reach + gap thinning](gap-thinning.md) sequence field. Estimate composition only. This is a conditional development tool. The published model, case inputs, maps and validation remain unchanged. Use the [joint reconstruction](joint-phases.md) if component evidence should also change the total.
 
-## Try the Pollena register
+## Run the joint model with a whole-deposit fit
 
-From a checkout with an [installed package](../../README.md), run in the repository root.
+The joint model now has two routes. With a verified sequence field it keeps the original joint fit wherever each phase has enough direct support. If one or more phases lack that support, it estimates anchored shares of the supplied field. Numerical failures still propagate. Without a sequence, unsupported designs still stop. To fix the total even on rich data use `--fixed-total`.
 
-```python
-import numpy as np
-from empirical_isopach.core.phases import design, read_phases
-from empirical_isopach.models.fractions import reconstruct
-from empirical_isopach.visualization.deposit_field import read_grid
+Run from an [installed checkout](../../README.md). At Santa María the S, R and A packages need shared support. At Pollena the two direct fields are feasible. Keep US2 instead of the overlapping US1 alternative at Pozzonuovo.
 
-slug = "vesuvius-pollena-472"
-raw = read_phases(f"data/inputs/{slug}-phases.csv")
-# Keep US2 in place of the overlapping US1 alternative at Pozzonuovo.
-selected = raw.select([r.evidence != "DV472-146-E" for r in raw.readings])
-study = design(selected, ("472_PRIM", "472_ASH"))
-grid = read_grid(f"eruptions/{slug}/results/angular-reach+gap-thinning/median-grid.npz")
-model, report = reconstruct(study, grid)
-for unit, result in report["phases"].items():
-    print(unit, result["conditional_km3"], result["geological_screen"])
-print(len(report["section_excess"]), "sections exceed the fixed median")
-xy = study.table.data.xy
-z = grid.at_xy(*xy.T) * np.log(10.)
-assert np.allclose(np.exp(model.phase_logs(xy, z)).sum(axis=1), np.exp(z))
+```sh
+tephra-isopachs joint santa-maria-1902 --phases P S R A \
+  --sequence-input santa-maria-1902 \
+  --sequence-fit eruptions/santa-maria-1902/results/angular-reach+gap-thinning \
+  --output results/santa-maria-shared
+
+tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
+  --exclude DV472-146-E --fixed-total --sequence-input vesuvius-pollena-472 \
+  --sequence-fit eruptions/vesuvius-pollena-472/results/angular-reach+gap-thinning \
+  --output results/pollena-fixed
 ```
+
+The CLI checks the receipt, method, input hashes and vent. `review.json` identifies the route, unsupported phases, coefficients, section conflicts and figure warnings. `fields.npz` retains the exact whole grid. A pooled `--ghost NAME` must be in `--phases` and have no direct readings. The separately calibrated `--latent-phase` uses a different assumption about the total and cannot be combined with the sequence options.
+
+In Python pass `sequence=grid` or a training-only fitted model to `joint.fit`. Add `fixed_total=True` to preserve that field unconditionally. Evaluate `phase_logs(xy)` on the result. For conditional sensitivity use `fractions.reconstruct(study, grid, mode="anchored")`.
 
 Verify that the grid covers the intended sequence, vent and survey edition. A single-layer grid would force every other layer to displace part of that one layer. The chart check cannot establish stratigraphic identity. See the [implementation](../../src/empirical_isopach/models/fractions.py) and [tests](../../tests/test_fixed_fractions.py).
 
@@ -93,6 +90,8 @@ On the same training partitions, [joint fitting](joint-phases.md) accepts 22 of 
 | All (2,833) | — | 1.388 | 1.385 | 1.383 | 1.357 | 1.372 |
 
 Prefer joint fitting when supported and free to change the total. It gets 413/655 within ×2 against 292 for anchoring. Using joint wherever feasible and constant or anchored shares elsewhere gives 1.342 or 1.333 on all rows. These are fallback scores across folds with different total assumptions. Select anchoring only for the conditional question, with the visual exclusions above.
+
+**Integrated route.** With training-only sequence predictions all 64 folds run. Retain all 22 original fits and their geometry. Replaying the 42 support refusals through `joint.fit` adds 2,178 predictions and 603 hits for **1,016/2,833** overall. Across the 70 phases of the nine full designs that need sharing, anchored versus constant has 8 versus 11 multi-loop levels, three each missing the vent, zero enclosed lows each and two versus five measured reversals. Sharp turns increase from 8 to 10 across 410 versus 402 resolved levels. Keep the exclusions above. No formerly supported field is displaced by this fallback.
 
 ## Later registers
 

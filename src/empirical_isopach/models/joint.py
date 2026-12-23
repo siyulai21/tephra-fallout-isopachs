@@ -174,12 +174,52 @@ class JointField:
         return np.exp(self.phase_logs(xy)).sum(axis=1)
 
 
-def fit(design: Design, *, latent_power=None):
+@dataclass(frozen=True)
+class Partition:
+    """Joint prediction when a sequence field supplies the spatial support."""
+    design: Design
+    sequence: object
+    fractions: object
+    unsupported: tuple[str, ...]
+    ghost: str | None
+    forced: bool
+
+    def phase_logs(self, xy, *, independent=False):
+        if independent:
+            raise ValueError("A shared field has no independent phase fits")
+        xy = np.asarray(xy, float)
+        return self.fractions.phase_logs(xy, _sequence_logs(self.sequence, xy))
+
+    def total_cm(self, xy):
+        return np.exp(_sequence_logs(self.sequence, xy))
+
+
+def _sequence_logs(sequence, xy):
+    # A grid stores log10 cm. During validation a fitted model can instead
+    # evaluate the training-only log median directly, avoiding interpolation.
+    xy = np.asarray(xy, float)
+    if xy.ndim != 2 or xy.shape[1] != 2 or not np.isfinite(xy).all():
+        raise ValueError("Expected finite xy in km with shape (n, 2)")
+    if hasattr(sequence, "at_xy"):
+        return sequence.at_xy(*xy.T) * np.log(10.)
+    return _median(sequence, xy)
+
+
+def fit(design: Design, *, latent_power=None, sequence=None, fixed_total=False, ghost=None):
     """Condition on named phases, then update their scales and thinning jointly.
 
     A direct reading enters only its own gap-thinning fit. No allocation of
     measured totals is passed to a phase as synthetic evidence.
+
+    Supply a compatible whole-sequence PolarField or fitted log-median model
+    to handle sparse phases. This only replaces the direct-support refusal.
+    Set fixed_total to require the same sequence even with rich direct data.
+    For a validation fold the sequence must be learned on training sites only.
     """
+    if sequence is None and (fixed_total or ghost is not None):
+        raise ValueError("A fixed total or pooled ghost requires a sequence field")
+    if sequence is not None and latent_power is not None:
+        raise ValueError("A separate latent cloud cannot share a fixed sequence")
     data = design.table.data
     # If requested, the last declared unit is inferred only at calibration.
     count = len(design.names) - int(latent_power is not None)
@@ -187,9 +227,19 @@ def fit(design: Design, *, latent_power=None):
         raise ValueError("Declare at least one directly mapped phase")
     direct = np.array([design.direct(j) for j in range(count)])
     samples = [data.subset(mask).canonical() for mask in direct]
-    for name, sample in zip(design.names[:count], samples, strict=True):
-        if not len(sample.xy) or (len(design.names) > 1 and not valid_training(sample)):
-            raise ValueError(f"{name}: insufficient direct support for a separate field")
+    missing = tuple(name for name, sample in zip(design.names[:count], samples, strict=True)
+                    if not len(sample.xy) or (len(design.names) > 1 and not valid_training(sample)))
+    if sequence is not None and (missing or fixed_total):
+        from . import fractions
+
+        shares = fractions.fit(design, _sequence_logs(sequence, data.xy), ghost=ghost)
+        if hasattr(sequence, "at_xy"):
+            shares._check(sequence)
+        return Partition(design, sequence, shares, missing, ghost, fixed_total)
+    if missing:
+        raise ValueError(f"{missing[0]}: insufficient direct support for a separate field")
+    if ghost is not None:
+        raise ValueError("A ghost cannot have direct measurements")
     rows = np.flatnonzero(~direct.any(axis=0))
     obs = data.subset(rows)
     operators = [design.operators[i] for i in rows]

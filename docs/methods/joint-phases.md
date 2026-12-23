@@ -4,7 +4,7 @@
 
 For a suspected package with few or no separate measurements, see [inferring a missing fall from sums](latent-fall.md).
 
-To preserve a reviewed whole-deposit field exactly, see [spatial phase fractions](fixed-fractions.md).
+For sparse phases supply a verified whole-deposit fit to `joint`. Add `--fixed-total` to hold that field fixed even for well-sampled phases. See [instructions and matched comparisons](fixed-fractions.md).
 
 ## Run a reconstruction
 
