@@ -61,8 +61,16 @@ def component_register(record, audit, rows):
             assert part["ThicknessCompleteness"] == {
                 "measurement": "complete", "interval": "range", "lower_limit": "minimum",
             }[part["Kind"]]
-            if len(parts) > 1:
-                assert part["SequenceScope"] == "phase_subset"
+        if len(parts) > 1:
+            scopes = {p["SequenceScope"] for p in parts}
+            if scopes == {"single_phase"}:
+                # A resolved stack needs a distinct, certain unit for each bed.
+                labels = {p["Phases"] for p in parts}
+                assert len(labels) == len(parts) and not labels & {"ALL", "undifferentiated"}
+                assert all(p["PhaseAttribution"] == "certain" for p in parts)
+                assert all(re.fullmatch(r"[^+|\s]+", label) for label in labels)
+            else:
+                assert scopes == {"phase_subset"}
 
 
 def reading(row):

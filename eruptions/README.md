@@ -2,9 +2,9 @@
 
 ## Angular Reach + gap thinning
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-kilauea-1924/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · [Earlier transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-cerro-negro-1995/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · [Earlier transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
 
-**43 eruptions · 5,269 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
+**44 eruptions · 5,352 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
 
 Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.356 and 1.558 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
 
@@ -18,6 +18,7 @@ Gap volume is the share between the two most widely separated adjacent station b
 | [Changbaishan (Paektu) Millennium Eruption · 946 CE](b-tm/README.md)<br>Combined airfall from both phases (B-Tm) | 150 | 38.91 | 0.5% | 95.8% | 100.0% |
 | [Calbuco 2015 eruption · 22–23 April 2015](calbuco-2015/README.md)<br>Combined airfall from the first two pulses · **check warnings** | 205 | 0.442 | 5.1% | 98.1% | 83.9% |
 | [Campanian Ignimbrite eruption (Campi Flegrei) · 39.85 ± 0.14 ka](campanian-ignimbrite/README.md)<br>Plinian and co-ignimbrite airfall (Y-5) | 220 | 401 | 2.2% | 83.0% | 96.1% |
+| [Cerro Negro (Nicaragua) · 29 May–6 December 1995](cerro-negro-1995/README.md)<br>Primary ash and scoria fall across the full 1995 sequence · **check warnings** | 83 | 0.004062 | 13.2% | — | — |
 | [Corbetti (Ethiopia) · 1.2–1.6 ka BP](corbetti-wkyp/README.md)<br>Wendo Koshe Younger Pumice and its distal ash | 44 | 4.583 | 17.6% | 94.1% | 77.8% |
 | [Cordón Caulle 2011 eruption · 4–5 June 2011](cordon-caulle-2011/README.md)<br>Unit I pumice and ash fallout (layers A–F) · **check warnings** | 76 | 0.5264 | 2.0% | 83.6% | 55.6% |
 | [El Chichón eruption · 4 April 1982 · 01:35 UTC](el-chichon-1982/README.md)<br>Plinian airfall, unit B · **check warnings** | 63 | 0.2815 | 1.2% | 96.9% | 93.8% |
