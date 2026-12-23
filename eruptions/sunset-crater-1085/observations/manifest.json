@@ -1,0 +1,233 @@
+{
+  "input": "data/inputs/sunset-crater-1085-fitting.csv",
+  "input_sha256": "678025d79daf452f48026cbf41d6c45d4a72c69eeff209623e9ab970aa8c0a98",
+  "presentation": {
+    "title": "Sunset Crater (Arizona, USA)",
+    "age": "c. 1085 CE",
+    "target": "Fissure and central-vent scoria, interbeds and waning ash",
+    "age_source": "https://doi.org/10.1016/j.jvolgeores.2019.08.001"
+  },
+  "projection": "+proj=laea +lat_0=35.364167 +lon_0=-111.502778 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -111.502778,
+    35.364167
+  ],
+  "reported_counts": {
+    "Lower limit": 89,
+    "Measured": 8
+  },
+  "n_rows": 97,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -8.506596861698316,
+    -15.908226786992877,
+    24.034784698387114,
+    26.63671536459758
+  ],
+  "colour_limits_cm": [
+    6.0,
+    300.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "ETOPO / Copernicus GLO-30/90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "c2b8a6921a004c790eb3e0f2f7ad517bf246e5b65a96e1e5774bc89fe3148678"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -5.151842969601907,
+        -15.338872282444003,
+        23.46543019383824,
+        -7.629475762192677
+      ],
+      "input_rows": [
+        2,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        35,
+        95,
+        96,
+        97,
+        98
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -6.314176363304529,
+        -7.629475762192677,
+        4.943347474663944,
+        -0.404435344210309
+      ],
+      "input_rows": [
+        22,
+        23,
+        33,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        5.361379091415919,
+        -7.629475762192677,
+        18.782168123253385,
+        -0.9935582566464667
+      ],
+      "input_rows": [
+        3,
+        4,
+        9,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        90,
+        92,
+        93,
+        94
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -6.654524893132727,
+        -0.404435344210309,
+        11.989337592278668,
+        3.3590145236923017
+      ],
+      "input_rows": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        69,
+        70,
+        71,
+        75,
+        89,
+        91
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        -3.4586512936372125,
+        3.3590145236923017,
+        10.656215241557796,
+        9.079468802877738
+      ],
+      "input_rows": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        65,
+        66,
+        67,
+        68,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -2.6878365445813017,
+        9.079468802877738,
+        8.197383858796124,
+        24.971729625459684
+      ],
+      "input_rows": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/sunset-crater-1085-reported.csv",
+  "reported_input_sha256": "7d130acdb0668e0eccd43883524cae027457b81cc63f8888c9863821ba154337",
+  "audit": "data/audits/sunset-crater-1085/provenance.json",
+  "audit_sha256": "e7d2617b590bea04cac15bb6f65d4e4c420ec1a8da14e88f2c8b72faed5cc3dd",
+  "files_sha256": {
+    "overview.png": "289aa1ac5904193baef4be5b845b9d25e93fab292543a090d289b55cbf0ed6d5",
+    "detail-01.png": "0049487d0a8d72c55fc218ec830181f09e5876c826552d4e041fdafb0cbd00b3",
+    "detail-02.png": "11fe82c308811a6a54123ddfd3cbbb9c1e5cc9da9cc1e74c46d00c311c12604e",
+    "detail-03.png": "93a3a4111b35e9e87733001105ffaa71b7af65538047787eca6519e1d679ecb6",
+    "detail-04.png": "bad9bc535a787368e5593ff75e888e1f6c74ddeed6fbb7ee5288439b16b1d7ec",
+    "detail-05.png": "863a54feee92d49ccef928b1e59979eeacfc8fe1d23cf53b6498f6d067a27801",
+    "detail-06.png": "ee220e1987c7f7884fa753675d1d6ee9704f33c5ee965bf510c6f7f115a1b5b9",
+    "sites.csv": "fadfc3d047212869cb6812f73d7ac1e741c1f9afcd32e2bb5c3702ff40fd26f9",
+    "README.md": "590b68fd266894e2e97d4971d86d0a8a50e776af2a0b109c92b822b4b0b9d71a"
+  }
+}

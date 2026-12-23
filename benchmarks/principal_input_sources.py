@@ -166,6 +166,9 @@ def provenance_reader(slug):
                 "G": "Sapper (1905)",
                 "C": "Cassel (1903)",
             }[identity[0]]
+        elif slug == "sunset-crater-1085":
+            label = {"T": "Alfano et al. (2019) · SM3", "A": "Amos (1986) · via table 7.1",
+                     "H": "Hooten & Ort (2007) · table 7.1", "S": "Pasdeloup et al. (2026) · Fig. 2"}[identity[0]]
         elif slug == "spurr-1992":
             if identity in {"CP92-J-FL", "CP92-J-MHS", "CP92-CP5"}:
                 label = {"CP92-J-FL": "GVP (1992), Finger Lake · approximate",

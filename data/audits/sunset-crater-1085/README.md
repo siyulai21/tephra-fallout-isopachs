@@ -1,0 +1,173 @@
+# Sunset Crater, Arizona · c. 1085 CE
+
+[Reconstruction](../../../eruptions/sunset-crater-1085/README.md) · [Observation atlas and site index](../../../eruptions/sunset-crater-1085/observations/README.md) · [Reported CSV](../../inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../inputs/sunset-crater-1085-fitting.csv) · [Phase table](../../inputs/sunset-crater-1085-phases.csv) · [Checksums](provenance.json)
+
+## What the sections measure
+
+The eruption opened on a southeast fissure, shifted to the central cone and produced several subplinian falls before activity waned. The target includes primary fallout throughout that sequence. A pit with undivided fall retains the entire reported thickness, including any surviving late ash. The last small explosions left patchy deposits, often reworked. No separate field thickness can be assigned to every late pulse. The map thus represents preserved bulk fall. It cannot recover all the ash originally deposited.
+
+The [tree-ring chronology](https://doi.org/10.1016/j.jvolgeores.2019.08.001) and [USGS account](https://www.usgs.gov/volcanoes/san-francisco-volcanic-field/science/sunset-crater) support an approximate late eleventh-century date. Searches included the traditional 1064 date and 1050–1100 range. The [Global Volcanism Program landform register](https://volcano.si.edu/volcano.cfm?vn=329020) places Sunset Crater at 35°21′51″ N, 111°30′10″ W. This is the central vent used for every fit. Early activity extended southeast toward Gyp Crater and Vent 512. The vent proxy does not resolve that moving source.
+
+| Record | Locations checked | Fitted sections | Phase rows | Contribution |
+|---|---:|---:|---:|---|
+| [Alfano, T](stations.csv) | 68 | 49 | 134 | Observed unit depths, summed as minima |
+| [Hooten & Ort, H](pits.csv) | 37 | 30 | 31 | Pit minima including one two-bed section |
+| [Amos, A](pits.csv) | 10 | 10 | 10 | Undivided minima preserved in Table 7.1 |
+| [Pasdeloup, SC](columns.csv) | 9 | 8 | 52 | Measured columns from base through the last primary contact drawn |
+| **Total** | **124** | **97** | **227** | **89 minima and eight measured sections** |
+
+[Section preservation](#preservation-by-physical-section) · [Station maps](#station-maps) · [Sensitivity and holdouts](#sensitivity-and-holdouts)
+
+The [27 other locations](archive-sites.json) carry evidence or survey information with no usable depth. No fitted coordinates coincide. Sum only disjoint layers within one `SectionID`. Do not pair stations by nearest distance, round them together or append a second survey’s total to a partial column. The 188 component entries give 58 sections and the remaining 39 entries each give a direct minimum. The [minimum convention](../../../docs/methods/reported-minimum-fitting.md) fits these limits at their stated value and scores their exceedance separately when withheld. No site-specific variance is available.
+
+Use U1 for the opening fissure fall, U2 for vent migration and U3–U5 for the three main subplinian units. B23, B34 and B45 are primary intervening beds where drawn separately in the newer logs. They identify stratigraphic positions, without implying a distinct eruption for every bed. A complete component means the reported depth of that bed, even where the section is incomplete. Of 227 readings, 186 have named units and 41 lack a secure regional assignment. No undivided deposit is asserted to contain every phase. A joint design with `undifferentiated_as_total=False` leaves those 41 unresolved.
+
+### Measured units at T stations
+
+[Alfano et al., GSA Bulletin](https://doi.org/10.1130/B31905.1) · [GSA Data Repository Item 2018329](https://doi.org/10.1130/2018329) · [Supplement, pp. 3–6](https://ndownloader.figshare.com/files/23312651) · [Author record](https://iris.unica.it/handle/11584/257435)
+
+Match SM1, SM2 and SM3 by printed T number. SM1 gives 1–61 and 64–69. SM2 also marks 70. There is no corresponding 62 or 63 in those tables. The separate lava and welded-product sampling groups supply no bed depths. Read the **first five** numeric fields of SM3 in cm. The next five give maximum clast diameter in mm. SM4 is a grain-size table. A double dash supplies no measured depth, even when the clast column has a number as at T4 U4 or T16 U2. The real blanks at T24 U3 and T41 U5 retain their positions. No missing field contributes a zero or an invented detection threshold.
+
+The 49 nonempty rows give 134 readings. T24 contributes 5 + 12 + 10 = 27 cm. T42 contributes 20 + 133 + 80 + 30 = 263 cm, and T55 contributes 158 + 15 = 173 cm. These conspicuous values survive visual rereading in the original thickness columns. Even T30 and T45, with all five unit depths, lack evidence for a complete roof and intervening deposits. All 49 sums remain minima. Eighteen table rows without a depth and map-only T70 stay in the inventory.
+
+### Pits north and east of the cone
+
+[Hooten & Ort (2007), chapter 7, pp. 87–93](https://www.academia.edu/11686253/Sunset_Crater_Archaeology_The_History_of_a_Volcanic_Landscape_Environmental_Analyses) · [Table 7.1](https://figures.academia-assets.com/37133462/table_034.jpg) · [Figure 7.1](https://figures.academia-assets.com/37133462/figure_092.jpg) · [Figure 7.3](https://figures.academia-assets.com/37133462/figure_094.jpg)
+
+The authors excavated pits and incorporated ten stations from R. Amos (1986, Arizona State University, MSc). The table skips number 37. The lettered sites A–J are AA–AJ here. Preserve their full depth once, without attempting to match Amos’s eight falls individually to five later units. H14 has massive coarse ash overlain by graded ash and lapilli, 13 cm apiece (p. 89). These local lower and upper beds lack the marker needed for correlation. Their combined minimum is 26 cm. Table totals elsewhere remain undivided. The chapter’s distal distinction beyond 7 km separates 30 `undifferentiated_distal` entries from nine unresolved proximal totals. The latter and both H14 beds are `phase_subset` with unknown attribution.
+
+The basal clay and overlying soil or alluvium lie outside the fall package. The authors explicitly interpret the preserved primary deposits as minima (pp. 89, 93). Erosion, root disturbance and intermittent winds make that interpretation less secure in the north. Exclude identified drifts, channel fill and remobilized lenses. Retain the table’s pit observations with that caveat. H03, H05, H09, H10, H32, H33 and H35 have `N/A`, explicitly no tephra recorded. Wind stripping and the lack of a stated detection limit preclude a numerical upper bound. These observations still test the model’s wide northern and western footprint.
+
+### Transect of measured columns
+
+[Pasdeloup et al. (2026)](https://doi.org/10.1007/s00445-026-02042-z) · [Figure 1c](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_Fig1_HTML.jpg) · [Figure 2](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_Fig2_HTML.png) · [Figure 4a](https://media.springernature.com/lw1200/springer-static/image/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_Fig4_HTML.png) · [Sampling workbook](https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_MOESM1_ESM.xlsx) · [Second supplement](https://static-content.springer.com/esm/art%3A10.1007%2Fs00445-026-02042-z/MediaObjects/445_2026_2042_MOESM2_ESM.pdf)
+
+Figure 2 shows eight measured successions, including the opening and upper falls. Use the local base through the top of V, stopping below any marked reworking. The workbook identifies sampled intervening material as pyroclastic fall. Preserve the drawn beds between II and III in four sections, between III and IV in seven, and between IV and V at SC034. Fine subdivisions within IV at SC001 and SC006 remain part of IV. The photograph of SC012 also labels a thin iv–v contact. Its measured log draws no separately scalable bed there, and ESM1 gives no separate thickness. Preserve the drawn IV and V intervals with that unresolved contact included. Never add a height estimated from the perspective photograph. The roof of the measured sequence is visible at these eight sites. This supports a local measured thickness, with no claim that unrecorded final ash survived. SC007 has a map point but no matching column or Figure 4a series. Retain it without interpolation.
+
+The authors direct readers to Online Supplements 1 and 2 for all study data. The workbook’s 24 sample entries at SC006, SC012 and SC039 refer to material taken at heights in the profiles. For example, 0.65 m at SC006 is consistent with a section about 70 cm deep. Adding sample heights would count the same material repeatedly. No complete table of contact depths was located in the two supplements or by searching the SC identifiers.
+
+Read Figure 2 (1200 × 1502) at the left edge of each column, carrying the adjacent horizontal contacts across the log. Starting with the base at row 1449 and 2 m at row 25, a contact at row `y` lies `200 × (1449 − y) / 1424` cm above the base. Round heights to the nearest half centimetre before taking successive differences, so they telescope back to the measured top. SC006 begins at 1449 and ends at 950, giving 70 cm. The [eight contact lists](columns.csv) preserve the heights needed to check the 52 components. The 0.5 cm increment is a reading convention. Line thickness, scale drift and the sediment contacts impose larger uncertainties. The metre tick near 759 provides a second calibration. The IV graphs in Figure 4a suggest roughly 74.5, 19 and 13 cm at SC034, SC001 and SC006 versus 70.5, 18.5 and 12 from Figure 2. Test this difference without splicing overlapping graphs into the sections.
+
+## Preservation by physical section
+
+`SectionCompleteness` records evidence for the entire local primary stack. `ThicknessCompleteness` records the reading of one bed or package. The two fields answer different questions. The [phase register](../../inputs/sunset-crater-1085-phases.csv) repeats one section decision across its disjoint components and contains no additional sum rows.
+
+| Evidence | Decision | Sections | Reason |
+|---|---|---:|---|
+| SC006, SC012, SC039 | complete | 3 | Figure 2a–c shows the substrate beneath I and the boundary between V and the separately marked reworked cap. The logged primary intervals join continuously between those contacts. Only the interval below the cap counts. |
+| SC034, SC001, SC014, SC028, SC029 | unknown | 5 | Figure 2 gives a scaled I–V log. It does not show the condition of the overlying contact in these five exposures. The log thickness is measurable even where final preservation is unresolved. |
+| T sites other than T30 and T45 | partial | 47 | SM3 supplies only selected unit depths. The sums cover that subset. Neither a dash nor a blank establishes non-deposition. |
+| T30, T45 | unknown | 2 | SM3 measures all five main units but gives no base or roof description and no record of intervening or terminal beds at either site. |
+| H pits with tephra, including H14 | partial | 30 | Hooten & Ort describe residual accumulations and explicitly limit the interpretation to preserved minima. Almost all pits reach basal clay. Soil cover, roots through the roof, exposed tops and wind stripping preclude treating the observed package as an intact original column. |
+| AA–AJ | unknown | 10 | The reprinted Amos totals give neither the original pit contacts nor a station-specific description of erosion. Retain the compilation’s conservative minimum without transferring a neighbouring pit’s preservation history. |
+
+Thus 3 sections are complete, 77 partial and **17 of 97 unknown (17.5%)**. The corresponding 227 rows divide into 19, 155 and 53 (23.3% unknown). Even at the three photographed sections the interpretation concerns the visible local sequence. The reworked cap does not identify a separate late primary bed or exclude earlier loss. The sensitivity check treats all eight measured logs as minima as well.
+
+## Station maps
+
+[Full numbered register and enlargements](register.png) · [T ledger](stations.csv) · [H and A ledger](pits.csv) · [SC ledger](columns.csv)
+
+![Numbered station locations, enlarged groups and sampling controls](register.png)
+
+The register is a new drawing of the factual picks. Open the original plates above to inspect labels and contacts. Coordinates in each source start at the top left pixel centre (0, 0) and increase right and down. Six decimals allow replay and do not imply GPS accuracy. Longitude is negative west. Use WGS84 and UTM zone 12N (EPSG 32612), treating unstated datums as approximate.
+
+**A.** Extract the native SM2 image with `pdfimages -f 4 -l 4 -j supp.pdf sm`. The 1071 × 1645 JPEG contains two panels. Use the upper T station map only. Dot centres span several pixels at approximately 43 m per pixel. Fit a planar affine transform by ordinary least squares to SM1 UTM positions, excluding the two gross discrepancies described below. The 65 controls give, in metres,
+
+```text
+E = 435562.431 + 43.251416 x −  0.013278 y
+N = 3933451.78 −  0.209331 x − 43.694573 y
+```
+
+The fitted median and maximum offsets from the rounded table are 394 and 702 m. Leaving each control out in turn gives 423 m median and 768 m maximum at T21. The unused crater centre (439, 454) lies 220 m from the vent reference. All T dots are inside the control hull. The remaining 65 tabulated pairs agree within 0.006° per axis. Keep unique table positions. Split the 14 stations sharing rounded pairs using their individual dots, including three without depths.
+
+| ID | SM1 latitude and west longitude | SM2 centre | Recovered longitude and latitude | Difference |
+|---|---|---|---|---:|
+| T23 | 35.29, 111.41 | 494, 641 | −111.473777, 35.290302 | 5802 m |
+| T37 | 35.24, 111.49 | 461, 618 | −111.489525, 35.299364 | 6586 m |
+
+T23 falls between T22 and T24, and T37 lies just east of T38. The printed pair for each would move it away from that clear neighbourhood. Retain the dots for both. T04 and T05 illustrate a different problem. Both print as 35.27 N, 111.40 W, yet their named marks sit 18 pixels apart. Keep separate 17 and 18 cm minima.
+
+**B.** Table 7.1 (1903 × 2388) gives degrees and decimal minutes. For H14, `35 + 27.07/60` and `−111 − 28.30/60` give 35.451167 N and 111.471667 W. Read H19’s missing minute sign consistently with the column and F’s `98.0.` as 98.0 cm. Compare with Figure 7.1 (1737 × 2635 resized to 791 × 1200 for the ledger picks) and the northern enlargement in Figure 7.3 (1302 × 1145). Table values govern throughout. The approximate check uses the crater at (254, 735) and 22 pixels/km east and up. H24 and H36 differ by about a kilometre, H18 and H20 have offsets, the western D/E symbols are uncertain and H27 has no clear matching marker. The northern non-detections are clearer in Figure 7.3. No plotted contour supplies a station or a thickness.
+
+**C.** Use ESM1 UTM pairs for SC006, SC012 and SC039. Their distances from the central vent are 12.50, 15.56 and 22.55 km, compared with 12.52, 15.79 and 22.57 km in Figure 2. For the five other measured sections use their own Figure 2 distances with the directions in Figure 1c (1200 × 890). With the crater fixed at (161, 666), the three control sites give separate least-squares scales of 49.764 m/pixel east and 61.354 north. The horizontal scale bar gives about 49.6. Treat the map as stretched. Multiply the vector `(x − 161, 666 − y)` by those respective scales, normalize to the printed distance and add to the projected vent. For SC034 the vector (48, 12) gives 2.48 km toward the east-northeast and the approximate point −111.476730, 35.370859. SC007 uses the unscaled range from the map. No independent station validates this calibration. SC034 lies north of the vent and outside the transect controls. Marker widths and the control discrepancies imply uncertainty of at least hundreds of metres.
+
+The [terrain receipt](terrain.json) records the Copernicus GLO-30 source, licence, required credit, crops and hashes. Local observation plates use 1″ relief, the wider frame uses 3″ and the regional locators use ETOPO. The receipt’s redistribution terms apply to the derived grids and relief. The case is inland. No coastline substitution is needed.
+
+## Field search and exclusions
+
+On 23 December 2026 I checked source and receiving records for **Sunset Crater Volcano**, **San Francisco Volcanic Field**, Palatsmo, Ha Gudní Káá, Flagstaff, Bonito, Kana’a, Cinder Hills, the U.S. 89 corridor, Wupatki and Grand Falls. I searched in English for tephra thickness, scoria pits, profiles, ash layers, isopachs, sampling tables, supplementary material and specific T and SC codes. I also searched in Spanish for `erupción volcán Sunset Crater ceniza escoria espesor depósitos sondeos lago sedimentos sitios arqueológicos` and in French for `épaisseur unités dépôts retombées échantillonnage fragmentation thèse`. The source and receiving regions are both in Arizona. [NPS names](https://home.nps.gov/sucr/learn/historyculture/people.htm) help locate local accounts.
+
+* The GSA supplement, the archaeological field report and the 2026 logs are the station sources used here. I checked the author archive, the Geneva record, university and thesis searches, the publisher’s supporting files and accessible library holdings for original station tables. Amos’s 1986 master’s thesis remains a priority for the southern survey. The Arizona university searches for Amos and Wagner (2016) did not yield another accessible depth register. Reopen the map positions if field coordinates or a fuller section table appear. Do not turn the southern Amos contours reproduced by Hooten & Ort into extra measurements.
+* The [Wupatki cinder study](https://wnpa.org/sites/default/files/2025-05/WUPA-Research-2000-10-Origin-of-Cinders-in-Wupatki-National-Monument.pdf) and chapter 7’s 5–10 cm regional interpretation are not additional pits. The Wupatki Visitor Center and Citadel Ruin ranges summarize nearby sampling. No separate depth was recovered at the Homestead exposure (NA 181). South of SP Crater the 0–8 cm bed changes within centimetres and is interpreted as reworked channel material. No assignment to missing number 37 is justified. Distinguish other local cinders including Doney Crater.
+* [Berlin, Salas & Geib (1990)](https://npshistory.com/publications/sucr/jfa-v17-1990.pdf) report altered agricultural ridges, mounds and lee accumulations. The less-than-10 cm undisturbed cover is a description of open areas without an individual section. [Ort et al. (2008)](https://musnaz.org/wp-content/uploads/2019/02/Ort-et-al.-JVGR-2008-Sunset-Little-Springs.pdf), p. 367, describe wind redistribution at Grand Falls. Do not assign the 5 cm depth to primary fall or use the much older Merriam parent material. The [tree-ring pilot study](https://www.academia.edu/11904663/A_D_1064_A_Pilot_study_of_Archaeological_Tree_Ring_Samples_to_Search_for_Visible_Evidence_of_the_Eruption_of_Sunset_Crater_Volcano) uses mapped depth classes. These are not new field stations.
+* I traced lake cores, dry-lake deposits, bog and pollen studies, wells and borehole records around Mormon Lake, Cinder Lake, the Little Colorado, the Grand Canyon and [Barringer Meteor Crater, chapter 14](https://www.lpi.usra.edu/publications/books/barringer_crater_guidebook/chapter_14.pdf). The latter identifies competing sources for two thin deposits. Burial about 0.3 m below the surface is not a bed thickness. I found no attributable section with a recoverable depth and station there. No marine cruise or ODP/IODP hole entered this inland survey. Farther searches would benefit most from original distal pit logs or ash chemistry with a measured section.
+
+## Rechecking the readings
+
+This is a same-reader cross-check of the source tables, symbols and logs. I inspected the original rows and figures at magnification, compared the table text with the image and rechecked the contested pairs and contact sequences against neighbouring labels or the secondary plots. The independent accuracy of the assignments remains untested. The [receipt](provenance.json) identifies the source bytes and the retained numerical records. Study images, supplements and private access links stay outside Git. The drawings and ledgers reproduce the station evidence without republishing the plates.
+
+To see every pick on a privately obtained copy of the images, run the following from the repository root with `SOURCE` set to a private directory containing the named originals and the extracted JPEG. This writes only into that directory. The unmarked pixel crops preserve the original line work. Each number on the companion page uses the ID in the adjacent CSV.
+
+```python
+import csv, os
+from pathlib import Path
+from PIL import Image, ImageDraw
+
+source = Path(os.environ["SOURCE"])
+audit = Path("data/audits/sunset-crater-1085")
+for table, name, xkey, ykey in [
+    ("stations", "sm-000.jpg", "SM2_x", "SM2_y"),
+    ("pits", "figure_092.jpg", "map_x", "map_y"),
+    ("columns", "445_2026_2042_Fig1_HTML.jpg", "map_x", "map_y"),
+]:
+    raw = Image.open(source / name).convert("RGB")
+    view = raw.copy()
+    pen = ImageDraw.Draw(view)
+    with (audit / (table + ".csv")).open() as stream:
+        for row in csv.DictReader(stream):
+            if not row[xkey]:
+                continue
+            key = row["SectionID"]
+            x, y = int(row[xkey]), int(row[ykey])
+            if table == "pits":
+                x = round((x + .5) * raw.width / 791 - .5)
+                y = round((y + .5) * raw.height / 1200 - .5)
+            box = (x - 46, y - 40, x + 47, y + 41)
+            raw.crop(box).resize((558, 486), Image.Resampling.NEAREST).save(source / (key + ".png"))
+            pen.ellipse((x-6, y-6, x+6, y+6), outline="red", width=1)
+            pen.text((x+6, y-12), key, fill="red", stroke_width=1, stroke_fill="white")
+    view.save(source / (table + "-overlay.png"))
+logs = Image.open(source / "445_2026_2042_Fig2_HTML.png").convert("RGB")
+marked = logs.copy()
+pen = ImageDraw.Draw(marked)
+with (audit / "columns.csv").open() as stream:
+    for row in csv.DictReader(stream):
+        if row["contacts_y"]:
+            x = int(row["left_x"])
+            for y in map(int, row["contacts_y"].split()):
+                pen.line((x-16, y, x-2, y), fill="red", width=2)
+            logs.crop((x-18, 0, x+94, logs.height)).save(source / (row["SectionID"] + "-log.png"))
+marked.save(source / "contacts.png")
+```
+
+`python -m pytest -q tests/test_minimum_fitting.py -k sunset` replays the station transform, minutes, UTM controls, log arithmetic, phase identities, joins, archive split and file digests. `python -m benchmarks.minimum_fit_inputs --bed-sums sunset-crater-1085` checks the declared sums and derived fitting bytes.
+
+## Sensitivity and holdouts
+
+[Diagnostic fits](sensitivity.csv) · [Fold scores](../../../eruptions/sunset-crater-1085/results/angular-reach+transport-trend/folds.csv) · [Station predictions](../../../eruptions/sunset-crater-1085/results/angular-reach+transport-trend/sites.csv)
+
+The median surface integrates to **0.6989 km³** of bulk airfall. The standard transport-trend and gap-thinning fits agree at the reported precision. The gap correction is inactive here and on every holdout. The smooth-narrow comparison integrates to 0.6007 km³. Pointwise quartile surfaces for the standard fit give 0.467 and 1.273 km³, without a joint volume interval.
+
+All five displayed loops extend farthest at 105°. In the full view the 8 cm loop reaches 25.7 km. It encloses every site reporting at least 8 cm and misses only H36 and H38, both thinner. The archive probes predict 7.3–27.5 cm at seven pits with no recorded deposit. The outline therefore extends too readily into the western and northern gaps if those pits retained their original surface. Neither a field absence nor a numerical ceiling can be inferred after removal.
+
+The intermediate 16, 32 and 64 cm lines miss 3 of 76, 6 of 43 and 11 of 23 eligible records respectively. At SC001 and SC006 the median gives 45 and 35 cm against about 89 and 70 cm. In the close view the 128 cm loop reaches 5.1 km and contains SC034 alone. At Amos H, T42 and T55 the median gives 102, 97 and 43 cm against minima of 300, 263 and 173 cm. Overall 43 of 89 minima exceed the interpolated median. The 230 cm peak 0.97 km from the vent lies inside the nearest station radius. A smooth surface cannot reproduce all the thick local accumulations. Use the higher resolution observation atlas to locate the stations on the cone and nearby ridges. The standard fit plates use coarser regional relief.
+
+The 49.3° unsampled sector clockwise from 294.5° contributes 10.0% of bulk volume. Integrating the signed grid with `benchmarks.wrapped_angular.survey_extent.case_result` gives 64.1% outside the convex hull and 47.4% beyond the farthest station (23.44 km). The exponential, power-law and Weibull fits give 0.366, 14.743 and 0.402 km³. The extreme power-law tail has no distal field support. Alfano SM10 illustrates the effect of the chosen distal limit. Its total-deposit power law gives 0.82 to 2.27 km³ for limits from 60 to 500 km, while summing the separate unit models gives 0.74 to 2.68 km³. Those contours share field evidence with this study. The authors’ 0.24 km³ dense-rock tephra equivalent uses a different volume convention. Their estimate for the final intermittent deposits is below 0.01 km³ dense rock. Neither number was converted to local depth.
+
+The geographic, quadrant and outer-distance tests have measured negative log scores of 0.891, 0.867 and 0.615 and minimum exceedance losses of 1.008, 0.881 and 1.059. All eight, eight and five held-out measurements fall inside nominal 95% intervals. In both four-fold designs a single fold contains seven of the eight measurements. Two folds contain only minima. Coverage therefore says little about other bearings. The tests are development comparisons with fixed splits across methods.
+
+The 43 diagnostic runs vary the field interpretation without retuning the model. Start from the reported CSV, apply only the named change, rebuild point-at-minimum fitting bytes and refit the accelerated gap-thinning model. For the diagnostic integral use `sample_field(Median(fit), data, latitude, n_angles=60)` with 193 radii and `within_cells` at 1, 2 and 5 cm. The last five columns report direct medians at the vent and 1 km along each cardinal axis. The lower resolution reference is 0.6988 km³. All 43 fits pass their numerical checks. These perturbations test sensitivity. They do not define probability intervals.
+
+* Using both disputed SM1 positions raises the estimate to 0.820 km³ and expands the 1 cm area from 8,490 to 10,933 km². Dropping the pair gives 0.701 km³. Locating every T site at its dot gives 0.698 km³. Dropping the eleven fitted T sites with shared rounded coordinates gives 0.686 km³.
+* Omitting the H survey reduces the estimate to 0.552 km³. Omitting H36 and H38 together gives 0.656 km³, while removing all ten Amos readings gives 0.703 km³. Omitting the T series gives 0.744 km³. Removing the three largest minima together gives 0.690 km³. The thin northern sector has more leverage over volume than those extreme peaks.
+* Withholding one SC profile at a time gives 0.674–0.710 km³. Dropping all eight gives 0.620 km³. Switching to equal horizontal and vertical map scales gives 0.697 km³. Using the metre tick gives 0.704 km³, and substituting the Figure 4a thickness differences gives 0.700 km³. Removing the interbeds gives 0.691 km³. Reclassifying all eight logs as minima leaves the point fit unchanged by design. With no measured sites left, measured holdout coverage would be undefined.
