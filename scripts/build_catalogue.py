@@ -216,8 +216,13 @@ def map_features(record, meta, rows, coverage):
     for row in rows:
         coords.append([float(row["lon"]), float(row["lat"])])
         value = row["thickness_cm"] or [row["lower_cm"], row["upper_cm"]]
-        sites.append([row["site_id"], row["site_name"], KINDS.index(row["qualifier"]),
-                      value, dois.index(row["source_doi"]), row["source_row"]])
+        entry = [row["site_id"], row["site_name"], KINDS.index(row["qualifier"]),
+                 value, dois.index(row["source_doi"])]
+        # The CSV header is row 1. Keep explicit numbers wherever skipped
+        # records break the correspondence between map and source order.
+        if row["source_row"] != len(sites) + 2:
+            entry.append(row["source_row"])
+        sites.append(entry)
     # Reuse the most frequent site-name prefix when it saves space. Only a
     # null name expands to prefix + ID. Preserve literal names, including "".
     prefixes = Counter(name[:-len(site)] for site, name, *_ in sites if site and name.endswith(site))

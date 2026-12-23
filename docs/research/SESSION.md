@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Cerro Negro
+
+[Cerro Negro 1995](../../data/audits/cerro-negro-1995/README.md) adds 83 minima and 85 phase records. Only the WSW section supports a three-bed sum. The June ash report at Malpaisillo affects the entire northern sector. Look for Kesseler’s original 85 controls, the exact town station and separate primary depths for 2–6 December. Do not treat the 34 undivided deposits as whole sequences.
+
 ## Handover on 23 December 2026 UTC · Pinatubo 1991
 
 [Pinatubo](../../data/audits/Pinatubo-1991/PHASES.md) brings coverage to 15 of 43 at base 31a58412. Keep the 235-site climactic survey. The register separates 467 observations and the expanded 335-site field uses 296 minima. Only 9 of 18 withheld distal measurements are covered. Never join A–D from nearby dots. Resolve Upper Kakilingan, Santa Catalina and the mixed-season visits from field keys. Next priorities include Taupō 232 and Askja 1875, subject to directives and open reviews.
-
-## Handover on 23 December 2026 UTC · Hawaiʻi
-
-[Kīlauea 1924](../../data/audits/kilauea-1924/README.md) adds 192 survey marks and four historical depths for all May explosions. Three sites have no pulse attribution. Both methods give 0.01696 km³, 91% outside the station hull. Recover the USGS workbook to check eight provisional labels, two conflicts and overlapping marks. Verify the Kapāpala gate and Cone Hill localities before interpreting the volume.
 
 ## Session cadence
 

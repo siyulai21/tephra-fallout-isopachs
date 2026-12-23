@@ -1,7 +1,7 @@
 {
   "identity": {
-    "model": "angular-reach+transport-trend",
-    "protocol": "angular-reach-transport-trend-v1",
+    "model": "angular-reach+gap-thinning",
+    "protocol": "angular-reach-gap-thinning-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
     "engine_sha256": "0dac499e9ceee5147af0cba664f8ca3211fac7fdff795c9ea28802372819e862",
@@ -103,12 +103,13 @@
     84
   ],
   "fit": {
-    "model": "angular-reach+transport-trend",
-    "protocol": "angular-reach-transport-trend-v1",
+    "model": "angular-reach+gap-thinning",
+    "protocol": "angular-reach-gap-thinning-v1",
     "input_sha256": "08bcbc295aace5c24cd316ac86008a99f4edde3213bbb8abf4dc7a696bdc26a2",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
+    "gap_thinning": null,
     "protected_arcs_deg": [
       {
         "centre": 76.67108248564642,
@@ -131,7 +132,7 @@
       "upper": 0,
       "interval": 0,
       "measured_nll": null,
-      "minimum_nll": 0.9001958708305596,
+      "minimum_nll": 0.8626926751779962,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": null,
@@ -144,7 +145,7 @@
       "upper": 0,
       "interval": 0,
       "measured_nll": null,
-      "minimum_nll": 1.8887595121504144,
+      "minimum_nll": 2.015179128684709,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": null,
@@ -157,7 +158,7 @@
       "upper": 0,
       "interval": 0,
       "measured_nll": null,
-      "minimum_nll": 2.1078216363105717,
+      "minimum_nll": 1.682627018450455,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": null,

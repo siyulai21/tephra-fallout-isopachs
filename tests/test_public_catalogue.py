@@ -126,8 +126,12 @@ def test_downloads_and_every_published_level():
         vent, stations, *lines = [f for f in atlas["features"] if f["properties"]["slug"] == slug]
         assert len(stations["geometry"]["coordinates"]) == len(accepted) == vent["properties"]["sites"]
         props = stations["properties"]
-        for station, row in zip(props["sites"], accepted, strict=True):
-            site, name = station[:2]
+        for i, (station, row) in enumerate(zip(props["sites"], accepted, strict=True), 2):
+            site, name, kind, value, doi, *explicit = station
+            assert explicit == ([] if int(row["source_row"]) == i else [int(row["source_row"])])
+            assert props["dois"][doi] == row["source_doi"]
+            assert atlas["qualifiers"][kind] == row["qualifier"]
+            assert value == (row["thickness_cm"] or [row["lower_cm"], row["upper_cm"]])
             if name is None:
                 name = props["name_prefix"] + site
             assert (site, name) == (row["site_id"], row["site_name"])

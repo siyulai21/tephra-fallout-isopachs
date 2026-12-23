@@ -1,6 +1,6 @@
 # Cerro Negro, 1995
 
-**Angular Reach + transport trend** · 83 accepted observations · 29 May–6 December 1995 · Primary ash and scoria fall across the full 1995 sequence
+**Angular Reach + gap thinning** · 83 accepted observations · 29 May–6 December 1995 · Primary ash and scoria fall across the full 1995 sequence
 
 The whole-Earth median map integrates to **0.004062 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.002316 and 0.007704 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **0.004062 km³**. The pointwise 25th a
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 0 | — | — | 83 | 1.889 |
-| Quadrants | 0 | — | — | 83 | 2.108 |
-| Outer distance band | 0 | — | — | 21 | 0.900 |
+| Geographic blocks | 0 | — | — | 83 | 2.015 |
+| Quadrants | 0 | — | — | 83 | 1.683 |
+| Outer distance band | 0 | — | — | 21 | 0.863 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
