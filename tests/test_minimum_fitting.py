@@ -618,3 +618,110 @@ def test_santa_maria_registration_and_units():
         if key.startswith("O"):
             assert Decimal(row["Thickness"]) * 10 == Decimal(place["source_field"])
     assert {f"O{n:02d}" for n in range(1, 34)} == {k for k in set(sites) | inventory if k.startswith("O")}
+
+def test_sunset_crater_sections_and_station_ledger():
+    import json
+    from pyproj import Transformer
+    from src.empirical_isopach.core.phases import design, read_phases
+
+    root = data_directory()
+    record = next(r for r in datasets() if r["slug"] == "sunset-crater-1085")
+    verify_bed_sums(record)
+    receipt = json.loads((root / record["audit"]).read_bytes())
+    folder = (root / record["audit"]).parent
+    for path, digest in receipt["files"].items():
+        assert sha256((root / path).read_bytes()).hexdigest() == digest, path
+
+    def read(path):
+        with path.open(encoding="utf-8", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    sites = {r["EvidenceID"]: r for r in read(root / record["reported_file"])}
+    archive = {s["id"] for s in json.loads((root / record["archive_evidence"]).read_bytes())["sites"]}
+    ledger = read(folder / "stations.csv")
+    pits = read(folder / "pits.csv")
+    logs = read(folder / "columns.csv")
+    assert len(archive) == 27 and len(sites) == 97 and not archive.intersection(sites)
+    assert {r["SectionID"] for r in ledger + pits + logs} == sites.keys() | archive
+    assert len({(r["Lon"], r["Lat"]) for r in sites.values()}) == len(sites)
+    phases = root / record["phases_file"]
+    names = ["U1", "U2", "U3", "U4", "U5"]
+    op = design(read_phases(phases), names + ["B23", "B34", "B45"], undifferentiated_as_total=False)
+    assert len(op.operators) == 186 and len(op.unresolved) == 41
+    parts = {k: [] for k in sites}
+    statuses = {}
+    for r in read(phases):
+        key = r["SectionID"]
+        src = sites[key]
+        assert (src["Lon"], src["Lat"]) == (r["Lon"], r["Lat"])
+        assert r["Phases"] not in parts[key]
+        parts[key].append(r["Phases"])
+        status = r["SectionCompleteness"]
+        assert statuses.setdefault(key, status) == status
+    assert {k for k, v in statuses.items() if v == "complete"} == {"SC006", "SC012", "SC039"}
+    assert {k for k, v in statuses.items() if v == "unknown"} == {
+        "T30", "T45", "SC034", "SC001", "SC014", "SC028", "SC029",
+        *(k for k in sites if k.startswith("A"))}
+    assert sum(v == "partial" for v in statuses.values()) == 77
+    assert parts["H14"] == ["lower", "upper"] and sites["H14"]["Beds_cm"] == "13+13"
+
+    xy = Transformer.from_crs(4326, 32612, always_xy=True)
+    ll = Transformer.from_crs(32612, 4326, always_xy=True)
+    controls = [r for r in ledger if r["mode"] in ("SM1", "SM2 split")]
+    assert len(controls) == 65
+
+    def pin(r):
+        return [int(r["SM2_x"]), int(r["SM2_y"]), 1]
+
+    x = [pin(r) for r in controls]
+    y = [xy.transform(-float(r["SM1_W"]), float(r["SM1_N"])) for r in controls]
+    matrix = np.linalg.lstsq(x, y, rcond=None)[0]
+    for r in ledger:
+        k = r["SectionID"]
+        dot = ll.transform(*(pin(r) @ matrix))
+        assert (r["SM2_lon"], r["SM2_lat"]) == tuple(f"{v:.6f}" for v in dot)
+        beds = [unit for unit in names if r[unit].isdigit()]
+        if not beds:
+            assert k in archive
+            continue
+        assert parts[k] == beds
+        site = sites[k]
+        assert site["Limit_cm"] == r["minimum_cm"] == str(sum(int(r[u]) for u in beds))
+        pos = (-float(r["SM1_W"]), float(r["SM1_N"])) if r["mode"] == "SM1" else dot
+        assert (site["Lon"], site["Lat"]) == tuple(f"{v:.6f}" for v in pos)
+    assert sites["T42"]["Limit_cm"] == "263" and sites["T55"]["Limit_cm"] == "173"
+    assert parts["T24"] == ["U1", "U2", "U4"] and parts["T41"] == names[:4]
+    for r in pits:
+        k = r["SectionID"]
+        if r["depth_cm"] == "N/A":
+            assert k in archive
+            continue
+        site = sites[k]
+        assert float(site["Limit_cm"]) == float(r["depth_cm"].rstrip("."))
+        for col, angle, sign in [("Lon", "longitude_W", -1), ("Lat", "latitude_N", 1)]:
+            degree, minutes = r[angle].rstrip("’").split("°")
+            assert site[col] == f"{sign * (int(degree) + float(minutes) / 60):.6f}"
+    vent = np.array(xy.transform(*receipt["vent_lonlat"]))
+    controls = [r for r in logs if r["E12"]]
+
+    def offset(r):
+        return np.array([int(r["map_x"]) - 161, 666 - int(r["map_y"])])
+
+    vectors = np.array([offset(r) for r in controls])
+    projected = np.array([[int(r["E12"]), int(r["N12"])] for r in controls])
+    scale = ((projected - vent) * vectors).sum(axis=0) / (vectors ** 2).sum(axis=0)
+    for r in logs:
+        k = r["SectionID"]
+        if k == "SC007":
+            assert k in archive
+            continue
+        heights = [round((1449 - int(y)) * 400 / (1449 - 25)) / 2 for y in r["contacts_y"].split()]
+        assert parts[k] == r["units"].split()
+        assert [float(t) for t in sites[k]["Beds_cm"].split("+")] == list(np.diff(heights))
+        assert heights[0] == 0 and heights[-1] == float(sites[k]["Thickness"])
+        if r["E12"]:
+            pos = ll.transform(int(r["E12"]), int(r["N12"]))
+        else:
+            vector = scale * offset(r)
+            pos = ll.transform(*(vent + vector * (1000 * float(r["distance_km"]) / np.linalg.norm(vector))))
+        assert (sites[k]["Lon"], sites[k]["Lat"]) == tuple(f"{v:.6f}" for v in pos)

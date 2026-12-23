@@ -1,0 +1,86 @@
+{
+  "credit": "Produced using Copernicus WorldDEM\u2122-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+  "conditions": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-30. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-30 licence.",
+  "use": "Modern relief for the observation atlas. The regional locators use the packaged ETOPO grid.",
+  "grid": "WGS84 pixel edges west, south, east, north. Bilinear sampling from 1 arcsecond posts. Heights rounded to whole metres, floored at zero. Uncovered ocean filled with zero.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest data/audits/sunset-crater-1085/terrain.json --output data/audits/sunset-crater-1085/terrain.json --assets data/audits/sunset-crater-1085",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N35_00_W112_00_DEM.tif",
+      "sha256": "105a2ff831e660c878bb72ac88147c79659444167ef8931b5b4d4eeefc54b4b1",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_W112_00_DEM/Copernicus_DSM_COG_10_N35_00_W112_00_DEM.tif",
+      "arcseconds": 1
+    }
+  ],
+  "tiles": [
+    {
+      "case": "sunset-crater-1085",
+      "view": "survey",
+      "file": "north.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -111.66013888888888,
+        35.32986111111111,
+        -111.33013888888888,
+        35.62986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N35_00_W112_00_DEM.tif"
+      ],
+      "sha256": "d03e74f5f5877cf59e1f206d98d116b1c9c53d53dc9deff82dd7be8441cfbc6a"
+    },
+    {
+      "case": "sunset-crater-1085",
+      "view": "survey",
+      "file": "south.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -111.63013888888888,
+        35.17986111111111,
+        -111.34013888888889,
+        35.43986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N35_00_W112_00_DEM.tif"
+      ],
+      "sha256": "7e617a8def0d85afb6f2c45b729eb068bf63112b21e0d4109e0c7786c24d62d5"
+    },
+    {
+      "case": "sunset-crater-1085",
+      "view": "survey",
+      "file": "east.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -111.46013888888888,
+        35.159861111111105,
+        -111.22013888888888,
+        35.44986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N35_00_W112_00_DEM.tif"
+      ],
+      "sha256": "f2948973132b9e6c40b241998c940442e238aed6dcb885cc8a855196d106b522"
+    },
+    {
+      "case": "sunset-crater-1085",
+      "view": "survey",
+      "file": "field.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        -111.82013888888888,
+        35.049861111111106,
+        -111.03013888888889,
+        35.77986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N35_00_W112_00_DEM.tif"
+      ],
+      "sha256": "9ca2bf31dabcd8281d486243306ff01b9d1e6bad19aeb89efea0aff355e8b364"
+    }
+  ]
+}
