@@ -200,6 +200,19 @@ def test_paired_benchmark_snapshot():
                                    check_names=False, check_exact=True)
 
 
+def test_gap_thinning_snapshot():
+    # Development comparison at 42f30287, including Spurr and Oldoinyo Lengai.
+    table = pd.read_csv("comparisons/gap-thinning.csv")
+    primary = "angular-reach+transport-trend"
+    trial = "angular-reach+gap-thinning"
+    check_paired_snapshot(table, 40, 337, {primary, trial})
+    assert table.checks.all()
+    assert (table.groupby("model").withheld.sum() == 10928).all()
+    result = summary(table).measured_nll.unstack().loc[["geographic", "quadrants", "distal"]]
+    np.testing.assert_allclose(result[primary], [1.318808, 1.896522, 1.553403], atol=1.e-6)
+    np.testing.assert_allclose(result[trial], [1.336540, 1.896572, 1.555270], atol=1.e-6)
+
+
 def test_angular_reach_snapshot():
     # Frozen at 38 editions, with St Vincent and the expanded Tambora table.
     table = pd.read_csv("comparisons/angular-reach.csv")

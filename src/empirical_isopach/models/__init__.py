@@ -32,10 +32,13 @@ class Model:
 
 
 def wrapped_checks(fit):
+    from .wrapped_angular.gap_thinning import GapThinning
     from .wrapped_angular.report import numerical_checks
     from .wrapped_angular.reach import ProtectedReach
     from .wrapped_angular.trend import TransportTrend
 
+    if isinstance(fit, GapThinning):
+        return wrapped_checks(fit.current) and wrapped_checks(fit.control)
     if isinstance(fit, (ProtectedReach, TransportTrend)):
         return wrapped_checks(fit.original) and wrapped_checks(fit.narrow)
     return numerical_checks(fit.detail)["passed"]
@@ -72,13 +75,16 @@ def registry(*additional: Model) -> dict[str, Model]:
         raise ValueError("Model names must be unique")
     return result
 
+
 def reference_models() -> tuple[Model, ...]:
-    """Explicit controls for reproducing the historical comparison methods."""
-    from .wrapped_angular import reach
+    """Opt-in comparisons outside the two publication methods."""
+    from .wrapped_angular import gap_thinning, reach
     from .wrapped_angular.fitting import condition
     from .wrapped_angular.packet import FAMILY
 
     return (
+        Model(gap_thinning.NAME, "Experimental one-sided thinning in wide empty sectors",
+              gap_thinning.fit, wrapped_checks),
         Model(FAMILY, "Historical wrapped angular covariance", condition, wrapped_checks),
         Model(reach.FAMILY, "Original Angular Reach without a transport variant", reach.fit, wrapped_checks),
     )
