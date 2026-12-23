@@ -21,6 +21,7 @@ from ..visualization.deposit_field import digest, doubling_levels, read_grid, sa
 from ..visualization import deposit_maps as maps
 from . import SMOOTH_NARROW, naturalness, wrapped_checks
 from .wrapped_angular import reach
+from .wrapped_angular.gap_thinning import GapThinning
 from .wrapped_angular.geometry import NARROW
 from .wrapped_angular.packet import FAMILY
 from .wrapped_angular.trend import TransportTrend
@@ -34,7 +35,7 @@ class Median:
 
     def central(self, xy):
         def median(points):
-            if isinstance(self.field, TransportTrend):
+            if isinstance(self.field, (TransportTrend, GapThinning)):
                 return self.field.median(points)
             return self.field.distribution(points).quantile(.5)
 
@@ -97,7 +98,11 @@ def pair(record, model, reference, *, baseline=None):
     receipt["candidate_checks_passed"] = bool(model.check(fit)) if model.check else None
     # Resolve narrow distal caps directly. At 400 km the usual 1.5° step
     # leaves more than 10 km between rays and can polygonize a curved tip.
-    bearings = max(len(reference_grid.angles), 720 if isinstance(fit, reach.ProtectedReach) else 240)
+    if isinstance(fit, GapThinning):
+        receipt["gap_thinning"] = dict(centre_deg=np.degrees(fit.gap.centre) % 360.,
+                                        width_deg=np.degrees(fit.gap.width))
+    parent = fit.current if isinstance(fit, GapThinning) else fit
+    bearings = max(len(reference_grid.angles), 720 if isinstance(parent, reach.ProtectedReach) else 240)
     fields = [reference_grid, sample_field(Median(fit), data, latitude, n_angles=bearings)]
     if model.name in (SMOOTH_NARROW, f"{reach.FAMILY}+{NARROW}", f"{reach.FAMILY}+{reach.TREND}"):
         support = fit.support if isinstance(fit, reach.ProtectedReach) else None
@@ -348,6 +353,8 @@ def review(record, model, reference, output, *, baseline=None):
               "candidate_backend": current_backend().name,
               "candidate_checks_passed": receipt["candidate_checks_passed"],
               "survey": survey_context(record, data, meta["vent_lonlat"], fields[0].axis)}
+    if "gap_thinning" in receipt:
+        report["gap_thinning"] = receipt["gap_thinning"]
     if "angular_reach_active" in receipt:
         report["angular_reach_active"] = receipt["angular_reach_active"]
     if "crosswind_support" in receipt:
