@@ -1,16 +1,140 @@
-"""Replay the Fuji Speedway section correction against the original 69-site edition."""
+"""Replay the Fuji Speedway correction and the separate Hōei phase register."""
 import argparse
 import csv
+from decimal import Decimal
+from hashlib import sha256
 import io
 import json
 from pathlib import Path
 import sys
 
+import numpy as np
+from pyproj import Geod, Transformer
+
 from benchmarks import pacific_hoei_nihon as nihon
 from benchmarks.european_airfall import ROOT, accept, json_bytes, read_csv
-from benchmarks.fuji_airfall import FOLDER, SLUG, TARGET, VENT, build as original_edition, sector_support
+from benchmarks.fuji_airfall import FOLDER, SLUG, TARGET, VENT, build as original_edition, sector_support, survey
 from benchmarks.japanese_caldera_airfall import publication_files
+from benchmarks.phase_sources import DATA, index, phase_bytes, phase_row
 from benchmarks.sakurajima_satsuma import csv_bytes
+
+
+def lake_positions():
+    """Register Endo Fig. 2 and Lamair Fig. 1b separately to the GSI shoreline."""
+    # Pixel centres relative to the NW corner of the zoom-14 lake mask.
+    shore = np.array([0+60j, 60, 415+117j, 551+42j, 547+8j, 594+108j, 515+210j,
+                      148+205j, 284+295j, 520+73j])
+    ll = Transformer.from_crs(3857, 4326, always_xy=True)
+
+    def register(pixels, point):
+        z = np.array(pixels)
+        centred = z - z.mean()
+        scale = np.vdot(centred, shore - shore.mean()) / np.vdot(centred, centred)
+        q = shore.mean() + scale * (point - z.mean())
+        x, y = np.array([3714870.5 + q.real, 1655235.5 + q.imag]) / 2**22 - .5
+        metres = 2 * np.pi * 6378137
+        return ll.transform(x * metres, -y * metres)
+
+    mapped = register([159+200j, 261+89j, 780+292j, 1023+182j, 1017+113j, 1093+279j,
+                       958+453j, 382+446j, 582+602j, 958+242j], 569+437j)
+    # QuakeRecNankai Annex II, p. 132. Both casts are within registration uncertainty.
+    casts = [(138 + 52/60 + x/3600, 35 + 24/60 + y/3600)
+             for x, y in [(17.32, 48.36), (21.02, 50.27)]]
+    offsets = [round(Geod(ellps="WGS84").inv(*mapped, *cast)[2]) for cast in casts]
+    if offsets != [193, 90]:
+        raise ValueError("Revisit the station 5 map and paired casts")
+    return {
+        "YM": register([144+83j, 170+56j, 348+109j, 417+71j, 416+53j, 438+101j,
+                        400+150j, 214+158j, 281+199j, 394+86j], 296+112j),
+        "YAM14-05": casts[1],
+        # Yamamoto et al. Fig. 1b ticks and ring centre. The trench has printed DMS.
+        "YA-1": (138.88 + (865 - 981.83) / 24225, 35.42 - (1700 - 1742.17) / 24225),
+        "MF20-01": (138 + 52/60 + .93/3600, 35 + 24/60 + 8.09/3600),
+    }
+
+
+def phase_records(opening):
+    """Keep the published vent for all rows. Never supplement a section with an adjacent pit."""
+    vent = tuple(f"{v:.9f}" for v in VENT)
+    audit = DATA / "audits/fuji-hoei-revision"
+    labels = "ABCDEFGHIJKLMNOPQ"
+    basal = index(opening, "EvidenceID")
+    reference = {(int(r["loc_id"]), r["unit"]): r for r in read_csv(audit / "nihon-review/units.csv")
+                 if len(r["unit"]) == 1}
+    marks = {(int(r["loc_id"]), r["phase"]): r
+             for r in read_csv(audit / "magill-review/phase-marks.csv")}
+    for site in survey():
+        n = site["loc_id"]
+        section = f"HO-{n:03d}"
+        location = (section, site["site"], site["longitude"], site["latitude"], vent)
+        for unit in labels:
+            key = f"HO-{unit}-{n:03d}"
+            attr = "certain"
+            mark = marks.get((n, unit))
+            raw = site.get(unit, "").removesuffix("kg/m^2")
+            if (n, unit) in reference:
+                table = reference[n, unit]
+                if not table["table_cm"]:
+                    continue
+                cm = f'{float(table["table_cm"]):g}'
+                ref = (f'Miyaji et al. (Nihon, 2011), p. 232 Table 2, {table["station"]} '
+                       f'{unit}, top-down rows {table["ordinal_rows"]}')
+            elif unit == "A" and key in basal:
+                cm, ref = basal[key]["Thickness"], basal[key]["Reference"]
+            elif raw and raw[0].isdigit() and Decimal(raw) > 0:
+                cm = raw
+                ref = f"Miyaji et al. (2011), Supplement 2, {unit} loc-id={n}, numeral as cm"
+                if mark and mark["cm_from_axis"] and abs(float(cm) - float(mark["cm_from_axis"])) > (
+                        .5 + float(mark["half_tick_cm"])):
+                    attr = "ambiguous"
+                    ref += f', conflicts with Magill et al. (2015) ESM {mark["supplement"]} #{mark["ordinal"]}'
+                if n >= 124:
+                    attr = "ambiguous"
+                    ref += ", also plotted as whole deposit by Magill et al. (2015) Fig. 6"
+            elif (mark and mark["grid_candidates"] == str(n) and mark["cm_from_axis"]
+                  and unit not in ("A", "F") and not raw.startswith(("(III:", "(IV:"))):
+                cm = f'{float(mark["cm_from_axis"]):.1f}'
+                ref = (f'Magill et al. (2015), ESM {mark["supplement"]}, {unit} #{mark["ordinal"]}, '
+                       f'measured tick {mark["measured_x"]} at 1000 kg/m³, inferred loc-id={n}')
+            else:
+                continue
+            if n in (40, 60):
+                attr = "ambiguous"
+                ref += ", reassignment at Makuiwa in Baba et al. (2022) §8.2"
+                if unit == "A":
+                    unit = "A|B"
+            yield phase_row(key, *location, unit, cm, ref, attribution=attr)
+
+        # A Roman package replaces every occupied label, including any internal plot marks.
+        for group, units in (("III", "GHIJKLM"), ("IV", "NOPQ")):
+            tag = site[units[0]].removesuffix("kg/m^2")
+            if tag.startswith(f"({group}:"):
+                if any(site[u] != site[units[0]] for u in units if u != "J"):
+                    raise ValueError(f"Check Ho-{group} extent at {n}")
+                yield phase_row(f"{section}-{group}", *location, "+".join(units), tag.split(":")[1][:-1],
+                                f"Miyaji et al. (2011), Supplement 2, loc-id={n} {tag} once",
+                                scope="phase_subset")
+
+    for row in read_csv(DATA / "inputs/fuji-1707-ho-ia-revision-reported.csv"):
+        key = row["EvidenceID"]
+        if key.startswith(("MY84-", "GS732-")):
+            yield phase_row(key, key, row["Site"], row["Lon"], row["Lat"], vent,
+                            "A", row["Thickness"], row["Reference"])
+    midono = index(read_csv(audit / "midono-1986/identity.csv"), "key")["NK86-fit"]
+    yield phase_row("NK86-HS", "NK86", "Midono", midono["longitude"], midono["latitude"],
+                    vent, "ALL", "270", "Nakamura et al. (1986), p. 255, 17 units, approximate Fig. 1 position",
+                    scope="cumulative_all")
+    trench = index(read_csv(audit / "yubune-2019/positions.csv"), "key")["TR17"]
+    yield phase_row("TR17-V", "TR17", "Yubune Castle", trench["longitude"], trench["latitude"],
+                    vent, "A+B", "8", "Katsumata et al. (2019), Figs. 18–19, north wall V, ~8 cm preserved Ho-I",
+                    scope="phase_subset")
+    positions = lake_positions()
+    for row in read_csv(DATA / "audits" / SLUG / "yamanaka.csv"):
+        section = row["section"]
+        lon, lat = positions[section]
+        yield phase_row(f'{section}-{row["layer"]}', section, row["site"], f"{lon:.6f}", f"{lat:.6f}",
+                        vent, row["phases"], row["cm"], row["reference"], kind=row["kind"],
+                        scope="phase_subset", attribution="certain" if section == "YM" else "unknown")
 
 
 def build():
@@ -46,6 +170,12 @@ def build():
     receipt["section_sha256"] = {str(p.relative_to(ROOT)): nihon.FILES[p]
                                  for p in (table, nihon.SOURCE / "panels.json")}
     receipt["article_sha256"] = panels["sha256"]
+    source = io.StringIO(files[Path(f"{base}-reported.csv")].decode("utf-8-sig"))
+    phases = phase_bytes(list(phase_records(list(csv.DictReader(source)))))
+    files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phases
+    receipt["phases_sha256"] = sha256(phases).hexdigest()
+    receipt["section_sha256"]["data/audits/fuji-1707/yamanaka.csv"] = sha256(
+        (audit.parent / "yamanaka.csv").read_bytes()).hexdigest()
     files[audit / "provenance.json"] = json_bytes(receipt)
     return files
 

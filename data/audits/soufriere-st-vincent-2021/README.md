@@ -2,6 +2,33 @@
 
 **Principal edition.** [Preserved sequence and inclusion decisions](AIRFALL.md) · [All 73 observations](../../../eruptions/soufriere-st-vincent-2021/observations/README.md) · [Reconstruction and limits](../../../eruptions/soufriere-st-vincent-2021/README.md)
 
+## Phase register
+
+The [companion CSV](../../inputs/soufriere-st-vincent-2021-phases.csv) has **161 readings at 75 locations**. The 73-site [principal survey](AIRFALL.md) still represents the preserved sequence. Use the two editions separately. Adding a sequence depth or minimum to its components would count the same fallout twice.
+
+| Evidence | Decision |
+|---|---|
+| [Constantinescu et al. Table S1](https://doi.org/10.6084/m9.figshare.23507363.v1) | Keep 59 U1 and 71 U2 depths in cm at the original metre positions. A measured component can be complete for that component while giving only a minimum for the event. At S1-28 use Cole Fig. 10a's 4 mm (0.4 cm) for U1. The printed 4 cm exceeds even the local total of 20 mm. Retain the [existing exclusions](localities.csv) at 43, 44, 46, 47, 73 and both Barbados samples. |
+| [Cole et al. Fig. 10c](figures/C10c.svg) | Keep 16 U3 doublet depths. The value covers the mapped unit, including the ash between lapilli beds where present. No extra L1 or L2 term. |
+| [Fig. 10d](figures/C10d.svg) | Keep 12 combined U4–7 measurements as one field named `U4_7`. Units 6 and 7 have restricted occurrence. Panel d cannot establish which of the four beds survive at a site. Never give the combined value to each bed. |
+| [Fig. 10e](figures/C10e.svg) | Keep XA once as a tentative 5 mm deposit with unknown phase coverage. At the other locations prefer the resolved units for this register. The 25 original preserved totals remain available in the principal edition. No measured residual follows from their differences. |
+
+The [paper](https://doi.org/10.1144/SP539-2022-292), manuscript lines 125–167, 324–333 and 871–873, distinguishes field measurements in mm, ground currents and offshore contour interpretation. Read the **station numerals** in c and d and divide by ten. Check the [original transcript](../../sources/soufriere-st-vincent-2021/cole-figure10.csv) against the [crosswalk](sequence/panels.csv). Use the same S1 exposure only where the survey link, early-unit pattern and [registration checks](MAPS.md) support it. The nearest-neighbour test alone cannot resolve label swaps.
+
+* Include clear positive late labels at S1 2, 3, 5, 6, 9, 10, 12–15, 20, 21, 28, 30, 33, 35, 38 and 51. At 9 the four parts yield 5 cm in total. At 38 they give 15.5 cm. Neither check adds a fifth observation. At 10 the early pair agrees across sources and c and d are legible. The competing 120 mm total near 50 remains unused.
+* Hold the shared 2 at 8/28, exchanges at 7/27 and 11/16, and the [component conflicts](sequence/README.md) at 17, 25–27, 29, 34, 39 and 50. At 36, 37, 40 and 41 the dots fail the positional separation test. Do not use tentatively read, obscured, zero or blank late numerals. Preserve the possible ties for follow-up. Exclude density-current deposits and uncertain crater-rim mixtures.
+
+### Observations reported on 10 April
+
+Item 5 of the [UWI Seismic Research Centre update reproduced by NEMO](https://gregg784.com/2021/04/10/la-soufriere-eruptionscientific-update/) at 18:00 AST, also [reported locally](https://www.stvincenttimes.com/uwi-ash-thickness-grain-size-increased-from-kingstown-northwards/), gives **less than 1 mm at Colonaire and 10–15 mm at Rabacca** over the preceding 24 hours. This preserves an upper limit of 0.1 cm and a range of 1.0–1.5 cm. The nominal window ends at 22:00 UTC on 10 April, crossing the [late U1, U2 and early U3 chronology](CHRONOLOGY.md). The report does not specify exact collections, contacts or lag to deposition. Keep both outside the named phase fit.
+
+* [Colonaire](https://www.caribank.org/sites/default/files/publication-resources/LBA_Colonaire_Mar2.pdf#page=15) is also spelled Colonarie. Its whole-minute coordinates plot in water. The [police station](https://mapcarta.com/W386060379) gives a land proxy at 12.56 km from the PEST vent versus about 12.5 km reported. S1-24 and 26 are each about 1.43 km away.
+* Use [Rabacca Bridge](https://mapcarta.com/N5484659221) as a locality proxy at 7.85 km versus about 7.4 km reported. S1-9 lies 120 m away. The update may overlap nearby field visits, including [Horwell SV_01](survey-overlap.csv). Neither proxy identifies the actual collecting surface. Both fall on non-water cells in the [2020 and 2021 checks](COAST.md).
+
+The 23 December 2026 search covered the 2021 SVG sequence, all seven units, Barbados, Saint Lucia, lake and marine cores, coral exposure, field logs, cendres, retombées and ceniza. The [Barbados traps](BARBADOS.md) supply loading, and regional ash descriptions give no new site-specific depth. Keep the offshore gap open. Station sheets and individual late-unit thicknesses would help resolve the remaining ties.
+
+Replay with `python -m benchmarks.st_vincent_sequence`. For the [development joint model](../../../docs/methods/joint-phases.md), use `tephra-isopachs joint soufriere-st-vincent-2021 --phases U1 U2 U3 U4_7 --output results/svg-phases` in a fresh folder. This selects 158 measurements and holds XA and the two 24-hour records apart. The late samples are concentrated in accessible areas. Their support does not establish offshore reach.
+
 ## Separate early-unit studies
 
 [U1 · basal lapilli-rich fallout](u1/README.md) · [U2 · overlying ash-rich fallout](u2/README.md) · [Prefit record](PROTOCOL.md) · [Search record](SEARCH.md) · [Holdout geography](geographic/README.md) · [Matched southwest comparisons](geographic/southwest/README.md) · [Sources and replay](../../sources/soufriere-st-vincent-2021/README.md)

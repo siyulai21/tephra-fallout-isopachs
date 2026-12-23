@@ -5,6 +5,47 @@ from collections import Counter
 import pytest
 
 from benchmarks import phase_sources as inv
+from src.empirical_isopach.core.phases import design, read_phases
+
+
+def test_hoei_columns_and_distinct_lake_cores():
+    path = inv.DATA / "inputs/fuji-1707-phases.csv"
+    table = read_phases(path)
+    fields = design(table, tuple("ABCDEFGHIJKLMNOPQ"))
+    rows = inv.index(inv.rows(path), "EvidenceID")
+    assert len({r.section for r in table.readings}) == 112
+    assert len(fields.operators) == 379
+    assert fields.direct(9).sum() == 12  # J is missing in the KMZ
+    assert fields.direct(16).sum() == 4  # insufficient for a standalone Q field
+    assert rows["HO-A-040"]["Phases"] == rows["HO-A-060"]["Phases"] == "A|B"
+    assert "HO-B-040" in fields.unresolved
+    assert "HO-D-028" not in rows and rows["HO-G-028"]["Thickness"] == "0.2"
+    for section, cm in [("HO-006", 502), ("HO-028", 118), ("YM", 15), ("MF20-01", 55)]:
+        assert sum(float(r["Thickness"]) for r in rows.values() if r["SectionID"] == section) == cm
+    assert rows["HO-030-III"]["Phases"] == "G+H+I+J+K+L+M"
+    assert not any(f"HO-{unit}-030" in rows for unit in "GHIJKLM")
+    assert rows["YA-1-YA-T29"]["Thickness"] == "2"
+    assert rows["YAM14-05-D"]["Limit_cm"] == "6.4"
+    assert [r.section for r, flag in zip(table.readings, table.data.reported_minimum) if flag] == ["YAM14-05"]
+    assert {r.section for r in table.readings if r.phases == "ALL"} == {"NK86"}
+
+
+def test_vincent_components_and_partial_day_bounds():
+    path = inv.DATA / "inputs/soufriere-st-vincent-2021-phases.csv"
+    table = read_phases(path)
+    fields = design(table, ("U1", "U2", "U3", "U4_7"))
+    rows = inv.index(inv.rows(path), "EvidenceID")
+    assert len({r.section for r in table.readings}) == 75
+    assert [fields.direct(i).sum() for i in range(4)] == [59, 71, 16, 12]
+    assert set(fields.unresolved) == {"SVG-XA", "SRC-0410-Rabacca", "SRC-0410-Colonaire"}
+    assert rows["SVG-U1-28"]["Thickness"] == "0.4"
+    assert rows["C10c-S28"]["Thickness"] == "0.3"
+    assert "C10d-S28" not in rows and "C10d-S08" not in rows
+    assert rows["C10d-S02"]["Thickness"] == "1.4"
+    assert rows["SRC-0410-Colonaire"]["Limit_cm"] == "0.1"
+    assert [rows["SRC-0410-Rabacca"][k] for k in ("Lower_cm", "Upper_cm")] == ["1.0", "1.5"]
+    assert table.data.interval.sum() == 1 and table.data.censored.sum() == 2
+    assert not table.data.reported_minimum.any()
 
 
 @pytest.fixture(scope="module")

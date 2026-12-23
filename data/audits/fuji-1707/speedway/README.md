@@ -2,6 +2,43 @@
 
 **Adopt 3.5 cm once at HO-A-028.** On 18 December 2026 we corrected the opening Unit A reading at Fuji Speedway, maintaining all 69 stations, the reference vent, 27 archive probes and the seven validation splits. The [previous survey](../README.md) remains the source for all other decisions. [Current map and volumes](../../../../eruptions/fuji-1707/README.md) · [Reported data](../../../inputs/fuji-1707-unit-a-speedway-reported.csv) · [Fitting data](../../../inputs/fuji-1707-unit-a-speedway-fitting.csv) · [Localities](localities.csv) · [Receipt](provenance.json)
 
+## Phase register for the Hōei sequence
+
+The [A–Q register](../../../inputs/fuji-1707-phases.csv) contains **422 observations at 112 sections**. It retains the 69 published positions and the catalogue vent. Another 43 positions comprise six KML stations with later fallout only, 23 mapped Ho-Ia marks, eight GSJ sections, two excavations or profiles and four records from Lake Yamanaka and its shore. The published 0.2436 km³ applies only to the 69-site Speedway edition of A. Do not append those observations to this register.
+
+* [Station matrix](../layer-table.csv) and [conversion check](../../fuji-hoei-revision/magill-review/README.md). Use numerical Miyaji Supplement 2 point labels as cm. The measured axes support that convention at 269 points and the literal loading alone at none. Keep zero, plus and empty labels in the matrix. A plus alone gives no quantitative threshold. For B–Q outside the reference sections, flag a competing measured mark beyond half a centimetre plus half a plot tick as ambiguous. This threshold only screens for conflicting readings. Keep the four southern D labels at 124–127 unresolved because only the whole-sequence plot corroborates them.
+* [Nihon Table 2](../../fuji-hoei-revision/nihon-review/README.md), p. 232, supersedes the two corresponding KML columns. Use all 79 tabulated intervals, including those without grain sizes. They give 17 entries at Dainichido and 16 at Speedway, with 502 and 118 cm preserved respectively. Speedway has C at 12.5 cm, G at 0.2 and no separate D. The competing Dainichido N/O and P/Q boundaries leave 117 and 90 cm combined. Keep the printed assignments for this edition. The online copy was unavailable on recheck. The [transcript](../../../sources/fuji-hoei-revision/nihon-2011/rows.csv) and previous image checks remain the basis.
+* Use each of the seven Roman [groups](../../fuji-hoei-revision/grouped-labels/README.md) once. Ho-III covers G through M including J, Ho-IV covers N through Q. Omit all 38 inconsistent lower-case ranges. Where the primary file has no numerical reading, take 19 individual [measured axes](../../fuji-hoei-revision/magill-review/phase-marks.csv) from Magill et al. ESM 1–5, including ten J values. Require one station per plotting cell. Use measured tick × axis maximum / 597.88877946 / 10, rounded to 0.1 cm, with inferred station identity. Hold the F gap, the shared J cell at 31/33 and plotted parts of Roman packages. No simulated ordinate or contour supplies depth.
+* Carry over [31 separately audited additions](../../fuji-hoei-revision/opening-candidate/README.md) from Miyaji (1984) and OFR 732. Retain the principal Hongō coordinate and 0.2 cm without adding the alternative excavation proxy. At [MK-4 and MK-2](../../fuji-hoei-revision/baba-2022/README.md), the 60 and 50 cm beds have plausible B assignments. Encode A or B once each. Hold the other MK-4 labels unresolved under the competing correlations. Exclude the opening surge, hot block deposits and possible repeat at Loc. 4. Keep [other southern exposures](../../fuji-hoei-revision/southern-trenches/README.md) in review where ballistic contributions, erosion or repeat identities remain open.
+* [Midono](../../fuji-hoei-revision/midono-1986/README.md), p. 255, is the sole explicit whole fall, 270 cm across all 17 units. Its approximate position is uncertain by hundreds of metres. [Yubune Castle TR17](../../fuji-hoei-revision/yubune-2019/README.md) layer V has about 8 cm of preserved Ho-I across the drawing (7.67–8.11 cm). Furrow infill affects the local thickness. No A/B split follows.
+
+### Lake Yamanaka
+
+The [field readings](../yamanaka.csv) add four sections. Search on 23 December 2026 covered 宝永スコリア, 宝永テフラ, 山中湖, 湖底, 柱状図, ボーリング, Dainichido, Makuiwa, Tokyo excavations, Bōsō and offshore drilling. The [Fuji Five Lakes review](https://www.mfri.pref.yamanashi.jp/fujikazan/original/P365-374.pdf) led back to two different holes. No additional securely correlated offshore bed emerged. Keep the primary papers external.
+
+| Section | Evidence and interpretation |
+|---|---|
+| YM | [Endo et al. (1992)](https://nihon-u.repo.nii.ac.jp/record/2003350/files/027_P033.pdf#page=2), p. 34 and Figs. 1–2. The lower 8 cm of YM-a include basal white pumice and span Ho-I–III. The upper 7 cm are Ho-IV. The 15 cm description checks those components once. |
+| YA-1 | [Yamamoto et al. (2023)](https://doi.org/10.1016/j.qsa.2023.100091), Table 1 and Figs. 1–2. The 1998 borehole has 2 cm of inferred Hōei scoria at 83–85 cm. YN12 is a separate surface grab. The offset of about 178 m from YM is comparable to map uncertainty. Neither lithology nor the drilling histories warrant joining the holes. |
+| MF20-01 | Same table, south shore trench. IY28a is 6 cm of pumice and scoria, IY28b is 49 cm of graded scoria. Retain local names because neither part has an exact A–Q boundary. The 55 cm span checks the adjacent contacts at 16, 65 and 71 cm. |
+| YAM14-05 | [Lamair et al. (2019)](https://doi.org/10.1029/2018GC008067), §§3.1, 4.1–2 and Figs. 1b, 2a. No core penetrated the base. Keep one 6.4 cm minimum for station 5. The authors cite sediment texture and continuous reflectors in support of primary fall. The four other sites give catcher evidence without a calibrated depth. |
+
+**Location checks.** The [QuakeRecNankai register](https://www.belspo.be/belspo/brain-be/projects/FinalReports/QuakeRecNankai_FinRep.pdf#page=132), Annex II p. 132, separates casts 05A and 05B by about 105 m. Use the registered 5B position as a proxy because both the site map and scaled column say 5B. The prose and caption say 5A. Preserve that alternative at 35°24′48.36″ N, 138°52′17.32″ E. Neither barrel length gives deposit depth. In the native Fig. 2a raster, the 0–20 cm ticks span y = 164–282. The basal bed spans approximately y = 358–399, consistent with the reported minimum to within a few pixels.
+
+Replay with `python -m benchmarks.fuji_speedway --verify`. In [lake_positions](../../../../benchmarks/fuji_speedway.py) relate ten shoreline points by a least-squares similarity to the [GSI lake mask](../../../sources/fuji-holocene/history/yamanaka-source.json). Pixel centres increase right and down from the upper left. Use native PDF images from Endo p. 35 (2149 × 3035, crop origin 1310,1490) and Lamair p. 3 (1302 × 2333, origin 120,1130). Withhold each shoreline point in turn. RMS errors are about 66 and 105 m. The bars transform to 1.94 km for 2 km and 0.96 km for 500 m. The latter discrepancy rules out using that bar alone. The map estimate lies 90 m from 5B and 193 m from 5A. Use the register for coordinates. For YA-1 interpolate the 0.02° ticks on [Fig. 1b](https://ars.els-cdn.com/content/image/1-s2.0-S2666033423000230-gr1_lrg.jpg) (1722 × 2358). MF20-01 uses printed DMS.
+
+Source SHA-256 values for the original Endo PDF, Yamamoto Figs. 1 and 2, Lamair PDF and register follow in order.
+
+```text
+d7991e633da8fb1706836b0a58ace3ff6e396d73ec7f9873d7492ac0bc7c9d70
+0fb9b8ab68425a4797c607d780665bb52334e73d4b38c304438972e1a98f7124
+89ccf14682a550d3b4e4ee80f56e6077113541905b4c8cbc9b38e227b3f29a10
+b1a65835d0fa5cbfdc1684061e7a6a117b900be2d14c28e63ea9f76c292b6e1d
+d7dffbacc2704543196421f6d077e49fbe7f9ef99491f64d3e191013dab65ae1
+```
+
+**Joint support.** Declaring A through Q gives 379 usable observations and 43 unresolved. Q alone has four direct observations, below the six needed for a separate field. For an exploratory coarser partition, omit isolated N, O, P and Q rows and use the seven explicit N+O+P+Q packages as one Ho-IV field alongside A–M. Leave the full register intact. Do not turn unassigned lake beds into totals.
+
 ## One exposure, two publications
 
 [Miyaji, Kanamaru, Kan’no, Yatabe and Mannen (March 2011)](https://nihon-u.repo.nii.ac.jp/records/2003942), p. 220 §2 and Fig. 1 F, locate the outcrop at 35.37754° N, 138.93058° E. This matches only SPEED in [Supplement 2](https://doi.org/10.1016/j.jvolgeores.2011.06.013). The [original label](../layer-table.csv) is `4kg/m^2`. The [survey-wide unit check](../README.md#why-the-unit-a-numbers-represent-centimetres) supports interpreting the numeral as centimetres.

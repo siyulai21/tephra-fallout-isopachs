@@ -19,6 +19,7 @@ import numpy as np
 
 from benchmarks import st_vincent_airfall as early, st_vincent_evidence as field, st_vincent_panels as maps
 from benchmarks.european_airfall import COLUMNS
+from benchmarks.phase_sources import index, phase_bytes, phase_row
 from benchmarks.st_vincent_sources import (
     AUDIT, ROOT, SLUG, SRC, csv_rows, json_bytes, manifest, upstream,
 )
@@ -450,7 +451,63 @@ def principal_rows(ledger):
     return results
 
 
-def verify_principal():
+def phase_records(ledger):
+    """Resolve the component survey once, without resampling the overlapping total."""
+    vent = tuple(f"{v:.9f}" for v in field.ORIGIN)
+    early_rows = {k: index(records(AUDIT / k.lower() / "localities.csv"), "id")
+                  for k in ("U1", "U2")}
+    panels = index(records(DEST / "panels.csv"), "group")
+    groups = group_labels(records(SRC / "cole-figure10.csv"))
+    # Explicit ties after reading the sections, label conflicts and registration errors.
+    late = {2, 3, 5, 6, 9, 10, 12, 13, 14, 15, 20, 21, 28, 30, 33, 35, 38, 51}
+    for row in ledger:
+        section = row["id"]
+        position = (section, row["site"], row["longitude"], row["latitude"], vent)
+        if section == "SVG-XA":
+            yield phase_row(section, *position, "undifferentiated", row["value_cm"],
+                            row["reference"] + ", tentative", scope="phase_subset", attribution="unknown")
+            continue
+        sample = int(row["sample"].rstrip("*"))
+        for unit, source in early_rows.items():
+            cm = row[f"kept_{unit}_cm"]
+            if cm:
+                key = early.evidence_id(unit, sample)
+                original = source[key]
+                if ((cm, row["longitude"], row["latitude"]) !=
+                        (original["value_cm"], original["longitude"], original["latitude"])):
+                    raise ValueError(f"Reconcile early reading at {key}")
+                yield phase_row(key, *position, unit, cm, original["reference"])
+        if sample not in late:
+            continue
+        tag = row["map_group"]
+        for letter, unit in (("c", "U3"), ("d", "U4_7")):
+            mark = groups[tag][letter]
+            mm = number(mark)
+            if not mm:
+                continue
+            if (mark["possible_S1"] != str(sample) or letter not in panels[tag]["stable_nearest_panels"]
+                    or letter in panels[tag]["held_panels"]):
+                raise ValueError(f"Check the plotted station for {mark['mark']}")
+            ref = (f"{early.COLE}, Fig. 10{letter} {mark['mark']}, {mm} mm at S1 {sample}"
+                   + (" (combined U4–7)" if letter == "d" else ""))
+            yield phase_row(mark["mark"], *position, unit, str(mm / 10), ref,
+                            scope="phase_subset" if letter == "d" else "single_phase")
+
+    # A rolling 24 hours intersects parts of several units. Locality proxies only.
+    for place, lon, lat, landmark, mm, high in (
+        ("Colonaire", "-61.11783", "13.23763", "Colonarie Police Station", 1, None),
+        ("Rabacca", "-61.11724", "13.30099", "Rabacca Bridge", 10, 15),
+    ):
+        key = f"SRC-0410-{place}"
+        literal = f"{mm}–{high}" if high else f"<{mm}"
+        ref = (f"UWI-SRC, La Soufrière Eruption Scientific Update, 10 April 2021, "
+               f"18:00 AST, item 5, {literal} mm in preceding 24 h. {landmark} proxy")
+        yield phase_row(key, key, f"{place} · locality proxy", lon, lat, vent, "Apr09_10_24h",
+                        str(mm / 10), ref, scope="phase_subset", attribution="unknown",
+                        kind="interval" if high else "upper_limit", upper=str(high / 10) if high else None)
+
+
+def verify_principal(write=False):
     """Replay the public extracts, registered source and fitting files, and signed evidence."""
     for name, content in (field.build() | maps.build()).items():
         if (AUDIT / name).read_bytes() != content:
@@ -459,6 +516,12 @@ def verify_principal():
     reported = ROOT / "data" / case["reported_file"]
     ledger = records(AUDIT / "localities.csv")
     rows = principal_rows(ledger)
+    phases = phase_bytes(list(phase_records(ledger)))
+    phase_path = ROOT / "data" / case["phases_file"]
+    if write:
+        phase_path.write_bytes(phases)
+    elif phase_path.read_bytes() != phases:
+        raise ValueError("Different St Vincent phase register")
     if reported.read_bytes() != csv_rows(rows) or case["path"].read_bytes() != fitting_bytes(reported):
         raise ValueError("Different registered St Vincent sequence observations")
     inventory = json.loads((ROOT / "data" / case["archive_evidence"]).read_bytes())["sites"]
@@ -479,6 +542,7 @@ def verify_principal():
                     reported_events=Counter(r["Kind"] for r in rows),
                     vent_lonlat=[round(v, 9) for v in field.ORIGIN],
                     fitting_sha256=sha256(case["path"].read_bytes()).hexdigest(),
+                    phases_sha256=sha256(phases).hexdigest(),
                     audit_sha256={p: sha256((AUDIT / p).read_bytes()).hexdigest() for p in names},
                     source_sha256={r["file"]: r["sha256"] for r in manifest()
                                    if r["file"] in ("esp21.docx", "petro-tab.xlsx", "seq21-uea.pdf")})
@@ -497,7 +561,7 @@ def run(folder=DEST, write=False):
         elif path.read_bytes() != content:
             raise ValueError(f"Different sequence evidence: {name}")
     if folder == DEST:
-        verify_principal()
+        verify_principal(write=write)
 
 
 if __name__ == "__main__":

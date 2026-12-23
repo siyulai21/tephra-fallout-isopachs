@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Japan and St Vincent
+
+[Fuji 1707](../../data/audits/fuji-1707/speedway/README.md) and [La Soufrière 2021](../../data/audits/soufriere-st-vincent-2021/README.md) bring phase coverage to 8 of 41 at base fcd122bc. The 583 rows include 45 additional section or locality records. Keep the Yamanaka holes distinct, station 5 conditional, MK-2 and MK-4 ambiguous and the two dated UWI bounds outside named phases. Q has only four direct sites. Use the seven explicit Ho-IV packages to test a broader partition. Published inputs and scores unchanged. Next priorities include B-Tm and Mazama.
+
 ## Handover on 23 December 2026 UTC · Ethiopia
 
 [Corbetti WKYP](../../data/audits/corbetti-wkyp/README.md) adds 38 land sections and six undifferentiated core records. No cross-site sums. Both fits give 4.583 km³. Removing three distal beds gives 2.44 km³. Check the Garba Guracha 2017 coring position, Wergoba chronology, overlap at WKSC14A and western sections beyond Tilo. Preserve the transport-trend edition at `b07c29e2`.
-
-## Handover on 23 December 2026 UTC · Italy and Indonesia
-
-[Tambora](../../data/audits/tambora-1815/sequence/README.md) and [Pollena](../../data/audits/vesuvius-pollena-472/README.md) bring phase coverage to 5 of 40 cases at base `54112801`. The 336 rows include 13 readings from ten additional source records. Use the possible Tambora overlaps as alternatives. Keep the Aeclanum exposures separate and check lake focusing at Monticchio. Fitting the theatre and lake as minima raises Pollena's median-map volume by 48% locally. Published fits and holdouts are unchanged. Continue with Fuji, B-Tm, Mazama and St Vincent.
 
 ## Session cadence
 
