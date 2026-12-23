@@ -25,6 +25,10 @@ class Reading:
 
     def alternatives(self, names):
         """Return competing sets of indices. An empty tuple needs further interpretation."""
+        # A verified whole sequence has a known sum even if its individual
+        # beds cannot be correlated. A|ALL remains a competing interpretation.
+        if self.scope == "cumulative_all" and self.phases == "ALL":
+            return (tuple(range(len(names))),)
         if self.attribution == "unknown" or self.scope == "undifferentiated_distal":
             return ()
         if self.attribution == "ambiguous" and "|" not in self.phases:

@@ -63,12 +63,16 @@ def latent_support(grid, positions):
 
 
 def _assumed_constraints(study):
+    return _total_constraints(study, study.assumed_totals)
+
+
+def _total_constraints(study, evidence):
     """Report original qualifiers even for one phase and minima fitted at threshold."""
     data = study.table.data
-    assumed = set(study.assumed_totals)
+    selected = set(evidence)
     result = {}
     for i, row in enumerate(study.table.readings):
-        if row.evidence not in assumed:
+        if row.evidence not in selected:
             continue
         value = row.reported_cm[0]
         if data.interval[i]:
@@ -79,7 +83,8 @@ def _assumed_constraints(study):
             obs = dict(kind="lower_limit", limit_cm=value, fitted_at_threshold=True)
         else:
             obs = dict(kind="measurement", thickness_cm=value)
-        result[row.evidence] = dict(section=row.section, row_id=int(data.row_ids[i]), **obs)
+        result[row.evidence] = dict(section=row.section, row_id=int(data.row_ids[i]),
+                                    phase_attribution=row.attribution, **obs)
     return result
 
 
@@ -146,6 +151,8 @@ def write_review(model, output, *, excluded=(), minimum_sections=()):
                   input_sha256=table.sha256, vent_lonlat=table.vent, excluded=sorted(excluded),
                   assumed_totals=study.assumed_totals,
                   assumed_total_constraints=_assumed_constraints(study),
+                  cumulative_constraints=_total_constraints(
+                      study, (r.evidence for r in table.readings if r.scope == "cumulative_all")),
                   unresolved=study.unresolved, minimum_sections=sorted(minimum_sections),
                   total_km3=sum(volumes), interpolated_total_km3=within_cells(total)[0],
                   phases={}, coupled=[], grid_shape=total.log10_cm.shape,

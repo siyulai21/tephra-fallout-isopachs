@@ -6,7 +6,7 @@ For a suspected package with few or no separate measurements, see [inferring a m
 
 ## Run a reconstruction
 
-Use the [phase register](../NEW_ERUPTION.md#phase-table-columns) by catalogue slug or give a reviewed CSV following [the template](../../templates/phases.csv). Declare all the units covered by ALL. Resolve aliases, overlapping sources, incomplete sections and alternative observations in the field audit first. Never concatenate a survey with its component table. The ordinary `fit` command accepts a register of standalone totals only (certain ALL or undifferentiated, one row per section). Use `joint` for named components. The commands never append a companion to a published survey.
+Use a [register](../NEW_ERUPTION.md#phase-table-columns) by slug or a reviewed [CSV](../../templates/phases.csv). Declare all units in ALL. Resolve aliases, overlaps, incomplete sections and alternatives first. Never concatenate a survey and its components. Use `fit` for standalone totals (verified ALL or undifferentiated, one per section) and `joint` for components. Neither automatically combines sources.
 
 ```sh
 tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
@@ -22,7 +22,8 @@ At Pollena the exclusion keeps Pozzonuovo US2 in place of the alternative US1. F
 | Register evidence | Effect on a phase |
 |---|---|
 | Certain A | Fits the geometry and base thickness of A. A blank for B says nothing about B. |
-| Certain A+B or verified ALL | Jointly adjusts the selected fields through the predicted sum at this location. No shares are observations. |
+| Certain A+B | Jointly adjusts the selected fields through their predicted sum at this location. |
+| `ALL` with `cumulative_all`, including unknown or ambiguous attribution | Constrains the full sum once. The observed thickness, limit or range gives no phase shares. |
 | Explicit alternatives such as A or A+B, written `A\|A+B` | One likelihood averaged over the listed interpretations with equal initial weights. The conditional weights describe this model, with no independent stratigraphic authority. |
 | Unknown named subset or ambiguous local unit without alternatives | Retained as unresolved by default, even if the observed bed itself is complete. |
 | Standalone `undifferentiated` bed (default) | One event for the sum of all declared phases, conditional on preservation. Keep the original measurement, minimum, range or ceiling. |
@@ -39,9 +40,11 @@ tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
   --exclude DV472-146-E --no-undifferentiated-as-total --output results/pollena-resolved
 ```
 
-The default selects literal `Phases=undifferentiated` in distal or subset rows. The previous positive flag still works. **Exclude known partial packages first.** Other uncertain names and explicit alternatives keep their own interpretation. An audited `--minimum-section` takes precedence. Never drop a neighbouring row to turn a component into a total. The command rejects such exclusions. Keep original source classifications. The assumption does not establish completeness.
+The default selects `Phases=undifferentiated` in distal or subset rows. **Exclude known partial packages first.** An audited `--minimum-section` takes precedence. The command rejects exclusions that leave a component as a total. Preserve source classifications. This assumption cannot verify completeness.
 
 `review.json` records assumed IDs in `assumed_totals` and their original measurement, limit or range in `assumed_total_constraints`. On the sum map coloured symbols represent totals. Circles include minima fitted at threshold, squares show range lower endpoints and downward triangles show upper limits. Grey dots locate other constraints.
+
+For verified totals, `cumulative_constraints` preserves attribution and qualifiers even with undifferentiated totals off. All 19 ambiguous [Lengai](../../data/audits/oldoinyo-lengai-2007/README.md) totals match the survey (17 measurements, two ranges). A complete component alone gives at most a floor after audit. Its ceiling cannot cap the sum.
 
 ## Model and limits
 
@@ -124,3 +127,5 @@ For Novarupta use all `undifferentiated_distal` rows alongside the 55 operators.
 For Tambora the new partition covers late fallout explicitly. Keep F1–3 and replace F4 by **40 minima** for the F4 and later package. Use each F4 thickness as a minimum, adding the 20 cm at SC01 only to its co-logged 3.5 cm. Add the separate 1 cm near Sanggar as a minimum. Fit the three Suhendro lower bounds on the full sum. Leave T7S1 and TB141/142 out because of possible overlap. The late field has no direct measurement of its complete thickness. Its 0.1 cm reach grows from 605 to 879 km. It cannot separate late transport directions.
 
 Partition only the added beds by the same four geographic folds and refit the calibration without each block. All other evidence stays fixed. This tests agreement with the assumed interpretation. At Novarupta the mean absolute natural-log error on 52 measured beds drops from 2.057 to 1.919, yet the count within a factor of two falls from 19 to 10. At Tambora the error drops from 2.435 to 1.414 with only 2 of 15 within a factor of two in either run. Neither B fit predicts any of the four held ranges. The held sums reach two of three minima. **Withhold these reconstructions from publication.** A drop in average error cannot resolve the conflicting verified totals, saturated parameters and unsupported phase geometry.
+
+[Sharing trial](https://github.com/siyulai21/tephra-fallout-isopachs/pull/311). Reject fixed and adaptive sharing and forced phase volumes. On 89 distal totals log MAE rose from 0.889 to 0.947, 0.949 and 0.941 respectively. Adaptive sharing split Fuji C and nearly doubled Spurr's 0.1 cm reach.
