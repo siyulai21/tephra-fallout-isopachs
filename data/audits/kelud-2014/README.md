@@ -1,0 +1,114 @@
+# Kelud, Java · 13–14 February 2014
+
+**148 distinct positions** constrain the whole primary airfall sequence. There are 119 measured values, 11 ranges, four minima and 14 ceilings. The [159 phase readings](../../inputs/kelud-2014-phases.csv) preserve the beds behind the [reported observations](../../inputs/kelud-2014-reported.csv). Only the [fitting table](../../inputs/kelud-2014-fitting.csv) treats a minimum as a point. [Observation atlas](../../../eruptions/kelud-2014/observations/README.md) · [Reconstruction](../../../eruptions/kelud-2014/README.md) · [Source and input checksums](provenance.json)
+
+## What fell
+
+The eruption began late on 13 February local time. A dome-destruction event and repeated column collapses produced density currents. The high plume carried the main pumice far west. Finer ash also fell near the volcano, including to the northeast. [Maeno et al.](https://doi.org/10.1016/j.jvolgeores.2017.03.002) and [Goode et al.](https://doi.org/10.1016/j.jvolgeores.2018.02.005) disagree about the timing of the climactic fall relative to the currents. The correlation here uses their logged facies and contacts. Stage numbers alone cannot correlate a bed.
+
+| Register unit | Physical evidence and decision |
+|---|---|
+| K115 | At F3, a discrete crystal-rich ash cap settled from lofted fines before the upper pumice. Goode Table 3 and section 5 identify 2-oPDCa as fallout. Exclude its parent flow and the underlying laminated surge. Keep this local bed distinct from later northeastern D. |
+| TFa, TFb | Fine lower beds K110 and K111 below K112 at T1. No transfer to adjacent sections. |
+| B | Maeno's Plinian fall, correlated with Goode's main 3-TF as discussed in their section 5. Exclude the ballistic substrate and currents above or below. |
+| D1, D2 | Grey ash and stratified pink-brown ash on B in four northeast logs. Settling from waning plumes or elutriated ash clouds is primary fall. The source mechanism remains uncertain. |
+
+Exclude A₀–A₂, C and C′, basal surges, valley fills, the mixed summit pile, lahars and mobile dune sand. A thick clast or a crater-fill height gives no fall thickness. **ALL** denotes a survey of the entire fresh local deposit. Some phases cannot have reached every station. **Undifferentiated** preserves 51 bulk ash readings without a verified full sequence, including all distal sites. These constrain the ordinary footprint with the reported qualifiers. They leave the strict phase design unresolved at those sites. Named beds give 27 additional operators at 16 sections. No cross-site arithmetic or assumed beds fill gaps.
+
+## Station maps
+
+[Full survey key](survey.png) · [Four enlargements](districts.png) · [Section positions and depth stacks](columns.png) · [128 mark and section records](marks.csv)
+
+These keys identify the observations used for transcription. Click through to the originals below for unmarked figures. Image coordinates run right and down from the upper left, in native pixels unless indicated. The N and G drawings are keyed by factual measurements and source positions. The M2 enlargement supplies the repeated survey for visual comparison. Line contours, bold labels, isopleths, simulated loads and empty areas supply **no observations**.
+
+![Numbered Kelud station map](survey.png)
+
+### U01–U81 · Initial deposit survey
+
+[Williams et al. (2020), pp. 4–7 and Fig. 4](https://doi.org/10.1186/s13617-020-00100-5) attribute 81 measurements to Universitas Gadjah Mada teams within two to three days of eruption, before heavy rainfall on 18 February. The Fig. 4 caption refers to additional file 1, which contains buildings. [Supplement 4](https://static-content.springer.com/esm/art%3A10.1186%2Fs13617-020-00100-5/MediaObjects/13617_2020_100_MOESM4_ESM.csv) matches the authors' [deposit_data.csv](https://github.com/flying-rock/kelud14/blob/f522d7f4e9c85944cc823cdd4cabf3f496f21da6/deposit_data.csv) byte for byte. The [2015 UGM thesis record](https://etd.repository.ugm.ac.id/penelitian/detail/84804) uses the name Astiti Anggoro Wati. The abstract's January date conflicts with its own February identification and the dated surveys. No more precise station register emerged there.
+
+[Field transcription](field.csv) appends a row key in original order. Divide thickness in mm by ten. Load equals mm × 1.4 in kg/m² and adds no independent depth. The 32 maximum-clast entries are a different variable and 49 empty clast cells are missing. Ignore the 1,154 building estimates. All original geographic positions reproduce the WGS84 zone 49 south columns to within 0.51 m. The six decimals in the CSV identify records, without implying that field accuracy.
+
+An affine comparison with [60 centres on Fig. 4B](ugm-map.csv) gives 0.47 px radial RMS on the 1949 × 1946 raster. U01, for example, plots at (1557, 693). Red points inside blue diamonds also carry clast information. Merged red centres, the small overview inset and the edge legend limit the check. U10 and U61 are in a touching cluster and U63 is under the scale. The outlying rows retain the table positions. U06/U09 and U12/U22 are respectively 22 and 16 m apart, with different thicknesses. Keep the pairs separate. U01 is about 78 m from the estimate for M210. Neither survey establishes one physical section or disjoint phases there.
+
+### N64–N113, M1 and W1–W4 · Field and eyewitness marks
+
+[Nakada et al. (2016), Fig. 2, pp. 54–56](https://doi.org/10.20965/jdr.2016.p0053) measured soon after eruption around Kediri and Yogyakarta and on 1–3 and 15–19 March. They sought retained blankets on open surfaces and in protected gardens and containers. Rain and compaction remain possible. Table 1 pairs 19 locality summaries with news or interview values. The summaries overlap the map and lack individual coordinates. The 4.5 cm observatory measurement takes precedence over the observers' 10 cm. The four western reports in [Maeno Fig. 2](https://repository.kulib.kyoto-u.ac.jp/handle/2433/241765) include the same north and south Yogyakarta contrast of 5 and 20 mm. Do not add city averages. M78 is open on that plate but the 2.4 cm depth already occurs at N78. Solo's >0.1 cm is a minimum.
+
+![Enlargements of the two surveys with the shared numbering and northeast cluster](districts.png)
+
+- **Position.** N2 numbers are zero-based paths 64–113 in PyMuPDF `get_drawings()` on PDF page index 1. Use the centre of each vector circle's bounding box in points. Register [x, y, 1] by least squares to the 16 controls marked in M2, using the matrix in [provenance](provenance.json). The 1660 × 749 raster has 112° E at x = 1055.5, 8° S at y = 483, with 544.5 horizontal and 545 vertical pixels per degree. Hence W1 at (167, 347) gives 110.368228° E, 7.750459° S. N64 at (496.934, 133.966) registers at 112.750605° E, 7.400177° S. Recheck the native N2 graticule separately using x = 359.608 to 542.851 for 112 to 113° E and y = 58.363 to 244.635 for 7 to 8° S.
+- **Agreement.** One exact vector overprint (N89 on N88) leaves 49 positions. The map-to-map discrepancy is roughly 0.25 km RMS on controls and 0.33 km on the 33 other pairs. This tests correspondence. Symbol widths, terrain alignment and the offset triangle allow much larger absolute errors of order 1–3 km. Never snap these dots to a nearby GPS station. The NE centres are least certain.
+- **Rereading.** A second visual pass on 23 December 2026 by the same reader compared native vectors and enlarged raster marks. N74 and N76 both look like `1-0.5`. The later plate prints 0.5–1 and 1–1.5 cm respectively. N83 changes from zero to 0.1 cm, supported by Table 1 near Batu. Keep the reported 15 by N93 distinct from the bold 15 contour label farther north. N104–106 share the 0.3 label and N107–109 the <0.1 label. This assignment is provisional. N111 has its own <0.1. Keep N84, N110, N112 and N113 as plotted absences with no calibrated ceiling.
+- **Duplicates.** Reserve N79 and N98 for the likely M220 and M219 outcrops. The 2.5 cm column agrees at M220. At M219 retain the resolved ~2 cm as a minimum in view of the possible 4 cm map association. The northeast cluster has N90/N92 at 16/8 and two additional M marks at 25/10 cm. The point at M90 is overprinted and lacks a clear individual value on M2. Its check centre was refined from (1240, 430) to (1243, 427). Use the four resolved columns once in place of this cluster. Individual aliases in the ledger are tentative. This leaves 41 fitted N readings, one extra closed dot M1, four western reports and eight M logs. A 3.5 cm label at N88 lies outside the reserved cluster.
+
+### Sections and phase sums
+
+[Maeno et al., Figs. 3, 6, 7 and 9](https://doi.org/10.1016/j.jvolgeores.2017.03.002) · [Goode et al., Figs. 1 and 4, Table 3 and section 4.2.3](https://doi.org/10.1016/j.jvolgeores.2018.02.005)
+
+![Survey keys in figure coordinates and logged airfall columns](columns.png)
+
+**Source position.** The centre of the old dome within the crater gives 112.304° E, 7.938° S from [local Copernicus topography](terrain.json), consistent with the cleared depression in Fig. 3. The [GVP 263280](https://volcano.si.edu/volcano.cfm?vn=263280) point at 112.314° E, 7.935° S lies on higher terrain to the east. Test that shift. The 1542 × 1721 north-up Fig. 3 uses (676, 1107) and 359 px per 2 km. Use geodesic offsets right and up. For instance, #217 (518, 1129) is 0.88 km west and 0.12 km south. #334 and #330 lie at 3.7 and 4.9 km, consistent with the reported 3.7 and 5 km. Allow hundreds of metres of uncertainty. For #205, #219 and #220 use the Fig. 6 inset on the full 1660 × 1887 raster, with (1155, 290) at 112° E, 8° S and 670 px per degree from its 25 km scale. #219 (1289, 247) then lies at 112.200000° E, 7.935821° S. Its symbol alone spans about a kilometre.
+
+**Depth.** Figure 6 has four different scale bars. Use the contacts listed base-up in [marks.csv](marks.csv). Differences in y multiplied by the indicated centimetres per 132 pixels give the following approximate rounded readings. Rechecking the dashed scale break is critical at #210. The left 40 cm bar there would imply ~120 cm. Its correct right panel bar gives ~15 cm. Layer boundaries and grading are schematic. The last decimal preserves arithmetic.
+
+| Section | B in cm | D1 | D2 | Reported cm | Contact check |
+|---|---:|---:|---:|---:|---|
+| M217 | 37 | | | ≥37 | B under C at the rim. Partial section. |
+| M210 | 15 | | | ≥15 | Isolated pumice over ballistics. |
+| M219 | 2 | | | ≥2 | Possible partial survival, conflicting mapped total. |
+| M220 | 2.5 | | | 2.5 | West, local B to surface. |
+| M334 | 26 | 1 | 4 | 31 | Begin above A₂. |
+| M330 | 9 | 4 | 4.5 | 17.5 | Begin above A₂. |
+| M207 | 8 | 1.5 | 6.5 | 16 | B independently described as ~8 cm at Ngantur. |
+| M205 | 5 | 0.3 | 2.5 | 7.8 | Exclude the uncertain basal grey A. Upper thin D1 contact has lowest precision. |
+
+M218 has a B occurrence beneath C′ without a measurable base. M224 shows C. M215 exposes a mixed summit succession. Other current and grain-size stations, including #227, #228, #240 and #244, supply no additional closed airfall column in these figures. Maeno Supplementary Table A concerns analyses of material. No use of assumed proximal thickness from Fig. 14.
+
+**Goode.** Use Table 3 southern DMS and eastern DMS, verified against Fig. 1 symbols, profiles and quoted distances. S1, S2, T1, S4 and S3 calculate to 2.35, 3.82, 6.11, 6.81 and 6.96 km against 2.3, 3.8, 6.2, 6.8 and 7 km. The schematic map distorts distances. F6 repeats F3's printed coordinates despite being described 200 m downstream. F6 has only current deposits. Neither F1 position nor F4 gives isolated fallout. The appendix supplies grain fractions only.
+
+- S1 and S2 retain 5 cm, S3 and S4 retain 3 cm. F2 and F5 retain ~3 cm above the flows.
+- At F3, K115 in Fig. 4 spans about 18 units against an 87-unit 10 cm bar at the left log edge, giving ~2 cm. K116 supplies ~3 cm of pumice. Their 5 cm sum excludes the surge below. Omitting the uncertain lofted component leaves 3 cm.
+- At T1 the text calls 3-TF both the package and the upper bed. Fig. 4 labels K110, K111 and K112 separately. Use 0.5 + 1–2 + 3 cm, retaining 4.5–5.5 cm. The scaled drawing suggests ~4 cm for K112, giving ~5.5 cm with the drawn lower beds. Treating 3 cm as the entire sequence is tested separately. No other site receives these increments.
+
+### Receiving archives
+
+**H1–H3.** The [15 February report](https://hurahura.wordpress.com/2014/02/15/sejumlah-candi-ditutup-mencegah-kerusakan-akibat-erupsi-gunung-kelud/) places the three Magelang temples within one 3–5 mm span. Retain that shared interval at Borobudur, Mendut and Pawon with [UNESCO property references 592-001 to 003](https://whc.unesco.org/en/list/592/maps). These are temple proxies. [ANTARA on 14 February](https://jateng.antaranews.com/amp/berita/92290/hujan-abu-kelud-stupa-candi-borobudur-ditutup-terpaulin) and the [conservation account](https://borobudurpedia.id/ensiklopedia/abu/) support Borobudur. Exclude the 2010 Merapi comparison. Test the three-site weight against Borobudur alone and against omission.
+
+**P01–P25.** [Malawani et al., 2019 UGM seminar, proceedings issued 2020, pp. 126–129](https://semnas.geo.ugm.ac.id/wp-content/uploads/sites/1078/2020/06/E-PROSIDING-SEMNAS-GEO-III-2019.pdf#page=139) report [25 sites](dunes.csv) in UTM 49L (southern hemisphere, assumed WGS84). Table 1 reads down the left column first. Seven have a buried bed, one a diffuse mixture and 17 surface ash. Its numbers give **depth below the sand surface**. The 26 and 10 cm depths uniquely match Fig. 1, whose caption describes each distinct bed as <1 cm thick. Retain those two upper limits with a preservation caveat. Wind erosion could have reduced even these depths. Exclude diffuse, reworked and unquantified material from the fit.
+
+[Additional evidence](archive-sites.json) keeps the 23 remaining dune records, M218 and four N2 zeros outside the likelihood. Only the last four enter visibility scenarios. The 1 mm nearby reporting scale and half-retention alternative (2 mm original) are assumptions. Neither is an observed zero-thickness boundary.
+
+### Further searches and open leads
+
+Searched 23 December 2026 for **Kelud, Kelut, Kloet**, February 2014, ashfall thickness, fall logs, supplements, deposition, coordinates, `tefra jatuhan`, `ketebalan abu`, `titik pengamatan`, `lapisan baru` and `erupsi Februari`. Followed station names and local spellings for Kediri, Blitar, Ngantang, Ngantur, Puncu, Malang, Surabaya, Solo, Yogyakarta, Sleman, Klaten, Borobudur and Parangtritis. Checked the UGM and Brawijaya repositories, journal supplements, author data, indexed field reports and the available paper library.
+
+- [The GVP bulletin](https://doi.org/10.5479/si.GVP.BGVN201402-263280), local narratives and [Blake et al., GNS Science Report 2015/15, Fig. 3.9](https://ir.canterbury.ac.nz/server/api/core/bitstreams/b99e5d06-037a-444a-9262-a49eaf9098d3/content#page=31) extend the search to Wates, Kalikuning, Wlingi, Pacitan, Kulon Progo, Temanggung and Banyuwangi. Regional memories, black skies, interviews with widely differing amounts and an 80 mm clast are insufficient for additional measured station depths. Obtain the original interview locations and surfaces before using those amounts. The Oxford class exercise of 18 February assumed depths for three photo classes.
+- [Yunita, Brawijaya 131930, chapter IV](https://repository.ub.ac.id/131930/5/BAB_IV.pdf) gives slope and land-use statistics on 21–49 cm of new material. The ranges lack isolated airfall sections with individual positions. Seek the profile sheets. The highest priorities are original coordinates for the N/M surveys, confirmation of northeastern aliases, and absolute T1 and F3 contacts.
+- Searched `inti sedimen`, `danau`, `waduk`, `gambut`, `pengeboran`, Java Sea, Indian Ocean, Bali, Lombok, lake and peat cores, cruises and ODP/IODP holes for a dated 2014 bed. No additional secure station depth emerged. The southern and offshore sectors remain poorly constrained. No drill site entered the register.
+
+### Reproduction and rights
+
+Run `python -m benchmarks.minimum_fit_inputs --bed-sums kelud-2014` and `python -m pytest -q tests/test_minimum_fitting.py -k kelud`. These reconstruct the UGM supplement bytes, check zone conversions, station correspondences and arithmetic, distinguish archival exclusions and verify the strict phase design. [Terrain tiles](terrain.json) include source hashes, credit, terms and the rebuild command. The field table and marks preserve the original coordinate precision. Unknown measurement error stays blank.
+
+The UGM fields come from Williams et al. under the [article's open terms](https://creativecommons.org/licenses/by/4.0/), with an added ID and normalized line endings. The two station plates adapt Maeno et al. Fig. 2, © 2018 Elsevier B.V., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), by adding keys and cropping details. The other figures here are original plots of numeric facts. Consult the linked originals for the Nakada and Goode artwork and the commercial satellite image. No paper, proprietary base image, borehole proxy or copied PDF is distributed.
+
+## Sensitivity and holdouts
+
+![The full receiving area and two closer views of the same median grid](terrain-check.png)
+
+The full survey reaches Borobudur, 234 km from the vent. The public map zooms to the 1 cm outline, so the panel above also shows the nine western stations outside that frame. The 1, 2 and 4 cm contours reach 53, 29 and 16 km west-northwest. Their direction agrees with the high plume. The 8 and 16 cm contours reach about 8.5 and 5.1 km to the northeast, compatible with the D ash over B. The 16 cm loop lies across ridges and the mapped grid peak is 1.8 km from the nearest station. No measured thickness anchors its exact position. Although all five displayed levels give one smooth loop apiece, the model misses 12 of the 87 measurements of at least 1 cm and encloses six thinner measurements. The median overshoots GF2 (14.5 against 3 cm) and misses the M217 minimum by about 18 cm.
+
+The largest azimuth gap is 41.7°. Gap thinning remained inactive in the full fit and all nine training sets. The transport-trend and catalogue runs have identical grid values, station predictions, partitions and scores. A local smooth-narrow comparison on the same partitions gives 0.2902 km³ and distal measured loss 1.739 with 89.5% coverage. It puts 55.4% of the volume beyond the last station, against 37.0% for the published fit. The latter puts 53.2% outside the convex hull. Maeno et al. estimated about 0.24–0.47 km³ of fallout with different continuation choices. Much of that evidence overlaps this survey.
+
+Geographic coverage at the nominal 95% level is 93.9%. Quadrant coverage is just 58.7% because each fold counts equally. The intervals cover 7 of 16 northeast measurements and miss the only southeast measurement. The other two quadrants reach 97.1% and 94.0%. Distal coverage is 16/19. The four mapped absences have median predictions from roughly 0.002 to 0.081 cm. Probabilities of lying below 0.1 cm range from 0.71 to above 0.99. This checks compatibility under an assumed detection threshold.
+
+### Which observations control volume?
+
+The [42 sensitivity runs](sensitivity.csv) include a reference and 41 changes to the input. Each uses the same gap-thinning procedure, with the fitting table regenerated from each variant. Integrate the median over the Earth with `within_cells` on 193 radii and 60 bearings. The reference gives 0.19508 km³ at this resolution and 0.19637 km³ at the published 240 bearings. Compare like resolutions. The table includes areas above 1, 2 and 5 cm in km² and thicknesses at the assumed vent and 1 km away in four directions. These exploratory fits describe sensitivity. They leave the published holdouts and model settings unchanged.
+
+- **Western reach.** Removing the nine W, H and P stations drops the integral to 0.0650 km³ (−67%). Omitting W2 alone gives 0.1542 km³. Removing the three temple reports gives 0.1715 km³, retaining Borobudur alone from that group gives 0.1891 km³ and removing both dune ceilings gives 0.2090 km³. The far-field estimate depends on a few thin beds.
+- **Sampling.** UGM alone gives 0.0820 km³. Leaving it out gives 0.2673 km³ and leaving out the N survey gives 0.2890 km³. Omitting the minima, ceilings or ranges separately gives 0.2150, 0.2863 or 0.1441 km³. Treating the four mapped absences as hypothetical 1 or 2 mm ceilings gives 0.1911 or 0.1929 km³.
+- **Location and stratigraphy.** Reverting N to its own graticule gives 0.1930 km³. Moving the source to GVP or the rounded Williams coordinates changes the integral by less than 0.5% but raises the modelled vent thickness from 19.9 to 30.6 or 31.6 cm. Dropping M217 lowers it to 14.4 cm. The alternatives for K115 and T1 each change volume by less than 0.4%. Local thickness remains much less certain than these small differences suggest.
+
+In the table a key made of site IDs omits those sites. `mapOnly` replaces M334, M330, M207, M205, M219 and M220 with the mapped positions and depths M25, M10, N90, N92, N98 and N79 respectively, and omits the two rim sections M210 and M217. `thinD` deliberately drops the late beds at the four northeast logs to isolate their influence. Both tests discard logged evidence and are excluded from the reconstruction.

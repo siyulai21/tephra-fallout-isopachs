@@ -458,3 +458,76 @@ def test_sii_aks_shore_correction_keeps_the_pits_on_land():
     assert water.contains(printed)
     assert water.boundary.distance(printed) == pytest.approx(31.6, abs=.1)
     assert water.distance(pits["T92"]) == pytest.approx(13.4, abs=.1)
+
+
+
+def test_kelud_field_table_sections_and_receiving_sites():
+    import json
+    from pyproj import Transformer
+
+    from src.empirical_isopach.core.phases import design, read_phases
+
+    record = next(r for r in datasets() if r["slug"] == "kelud-2014")
+    root = data_directory()
+    folder = (root / record["audit"]).parent
+    audit = json.loads((root / record["audit"]).read_bytes())
+    for name, digest in audit["files"].items():
+        assert sha256((root / name).read_bytes()).hexdigest() == digest
+    verify_bed_sums(record)
+    assert verify(record) == 4
+
+    def index(path, key):
+        with path.open() as stream:
+            return {r[key]: r for r in csv.DictReader(stream)}
+
+    rows = index(root / record["reported_file"], "EvidenceID")
+    table = index(folder / "field.csv", "SectionID")
+    marks = index(folder / "marks.csv", "ID")
+    dunes = index(folder / "dunes.csv", "ID")
+    selected = {i for i, r in (marks | dunes).items() if r["decision"] in {"fit", "minimum"}}
+    assert len(rows) == 148 and rows.keys() == table.keys() | selected | {"H1", "H2", "H3"}
+    phases = read_phases(root / record["phases_file"])
+    assert len(phases.readings) == 159
+    joint = design(phases, ["TFa", "TFb", "B", "D1", "D2", "K115"], undifferentiated_as_total=False)
+    assert len(joint.operators) == 108 and len(joint.unresolved) == 51
+
+    # Reconstitute the BOM, header and original CRLF separators of MOESM4.
+    assert list(table) == [f"U{i:02}" for i in range(1, 82)]
+    columns = list(table["U01"])[1:]
+    lines = [",".join(columns), *[",".join(r[k] for k in columns) for r in table.values()]]
+    assert sha256("\r\n".join(lines).encode("utf-8-sig")).hexdigest() == audit["source_sha256"][
+        "13617_2020_100_MOESM4_ESM.csv"]
+    utm = Transformer.from_crs(4326, 32749, always_xy=True)
+    for key, r in table.items():
+        lon, lat = float(r["long"]), float(r["lat"])
+        assert (rows[key]["Lon"], rows[key]["Lat"]) == (f"{lon:.6f}", f"{lat:.6f}")
+        assert Decimal(rows[key]["Thickness"]) * 10 == Decimal(r["thickness_mm"])
+        np.testing.assert_allclose(utm.transform(lon, lat), [float(r["easting"]), float(r["northing"])],
+                                   rtol=0, atol=.51)
+    checks = index(folder / "ugm-map.csv", "SectionID")
+    xy = np.array([[float(table[i]["long"]), float(table[i]["lat"]), 1] for i in checks])
+    pixels = np.array([[float(r["x"]), float(r["y"])] for r in checks.values()])
+    residual = xy @ np.linalg.lstsq(xy, pixels, rcond=None)[0] - pixels
+    assert len(checks) == 60 and np.sqrt(np.mean(np.sum(residual**2, axis=1))) < .5
+
+    # Re-register the shared field marks. Hold out every non-control pair.
+    transform = np.asarray(audit["N2_to_M2"]["xy1"])
+    for key, r in marks.items():
+        if r["figure"] == "N2" and key != "N89":
+            other = marks["M" + key[1:]]
+            x, y = np.array([float(r["x"]), float(r["y"]), 1]) @ transform
+            assert np.hypot(float(other["x"]) - x, float(other["y"]) - y) < 3
+            if key in rows:
+                assert rows[key]["Lon"] == f"{112 + (x - 1055.5) / 544.5:.6f}"
+                assert rows[key]["Lat"] == f"{-8 + (483 - y) / 545:.6f}"
+    assert {i for i in rows if rows[i]["Kind"] == "lower_limit"} == {"M210", "M217", "M219", "W3"}
+    assert rows["M210"]["Limit_cm"] == "15" and rows["M217"]["Limit_cm"] == "37"
+    assert rows["M334"]["Beds_cm"] == "26+1+4" and rows["GF3"]["Beds_cm"] == "2+3"
+    assert (rows["GT1"]["Lower_cm"], rows["GT1"]["Upper_cm"]) == ("4.5", "5.5")
+    assert len(dunes) == 25 and dunes.keys() & rows.keys() == {"P01", "P05"}
+    for key in dunes.keys() & rows.keys():
+        assert rows[key]["Kind"] == "upper_limit" and rows[key]["Limit_cm"] == "1"
+        np.testing.assert_allclose(utm.transform(float(rows[key]["Lon"]), float(rows[key]["Lat"])),
+                                   [int(dunes[key]["E_49S"]), int(dunes[key]["N_49S"])], rtol=0, atol=.1)
+    archive = json.loads((root / record["archive_evidence"]).read_bytes())
+    assert len(archive["sites"]) == 28 and rows.keys().isdisjoint(r["id"] for r in archive["sites"])

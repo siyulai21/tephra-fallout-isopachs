@@ -51,6 +51,7 @@ CHECKS = (
     Check("st_vincent_airfall", ("soufriere-st-vincent-2021",)),
     Check("st_vincent_sequence", ("soufriere-st-vincent-2021",)),
     Check("minimum_fit_inputs --bed-sums cerro-negro-1995", ("cerro-negro-1995",)),
+    Check("minimum_fit_inputs --bed-sums kelud-2014", ("kelud-2014",)),
     Check("minimum_fit_inputs --bed-sums oldoinyo-lengai-2007", ("oldoinyo-lengai-2007",)),
     Check("hunga", ("hunga-2022",)),
     Check("novarupta", ("novarupta-1912",)),

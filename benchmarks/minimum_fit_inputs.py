@@ -60,6 +60,7 @@ def component_register(record, audit, rows):
             assert reading(part) == (sum_beds(bed) if bed else reading(row)), key
             assert part["ThicknessCompleteness"] == {
                 "measurement": "complete", "interval": "range", "lower_limit": "minimum",
+                "upper_limit": "upper_limit",
             }[part["Kind"]]
         if len(parts) > 1:
             scopes = {p["SequenceScope"] for p in parts}

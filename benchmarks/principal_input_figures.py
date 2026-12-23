@@ -47,6 +47,7 @@ elif "Hiragino Sans W3" in get_font_names():
 # These frames separate the near-vent clusters from their surrounding survey.
 # Recheck the hierarchy if an audit moves points or changes the panel partition.
 NEAR_VENT = {
+    "kelud-2014": ("Kelud and the flank sections", (-11.02, -11., 9., 11.61)),
     "sii-aks-1700": ("Western pit traverses", (-1.04, -.16, -.49, .98)),
     "cerro-negro-1995": ("Cerro Negro and western flank", (-3.15, -2.15, .78, 1.46)),
     "kilauea-1924": ("Kīlauea summit and southwest rift", (-3.5, -3.9, 3.95, 3.0)),
@@ -86,6 +87,7 @@ NEAR_VENT = {
 # Give the nearby offshore and inland plates their own index when their numbers
 # crowd the vent on the overview.
 CONTEXT_INDEX = {
+    "kelud-2014": ("Kediri to Surabaya", (-54., -25., 56., 83.)),
     "spurr-1992": ("Mount Spurr and the Alaska Range", (-14., -14., 51., 90.)),
     "oldoinyo-lengai-2007": ("Oldoinyo Lengai and the lower flanks", (-5.5, -6.4, 8.2, 3.)),
     "campanian-ignimbrite": ("Southern Italy and adjacent seas", (-96., -270., 150., 53.)),
@@ -151,6 +153,24 @@ def align_detail_panels(slug, xy, panels):
                   (-3.12, -1.93, -2.65, -.97), (-2.64, -1.84, -1.82, -.30),
                   (-1.79, -1.31, -1.09, -.30), (-1.08, -.96, -.64, -.31),
                   (-1.77, -2.10, -.70, -1.32), (-.60, -1.62, .62, -.30)]
+        return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
+                for b in frames], []
+    if slug == "kelud-2014":
+        # Separate the crowded pairs within the UGM survey. The four
+        # eyewitness points span two receiving regions west of the field grid.
+        frames = [(-233., 34.8, -227.5, 37.4), (-217., -1., -209., 22.),
+                  (-219., -9.49, -218.54, -9.26), (-165., 5., -147., 39.),
+                  (-15., 42., 54., 79.), (-47., 25., -22., 40.),
+                  (-20.45, 16., 7., 41.), (-50., 2., -21., 24.),
+                  (-17., 11.7, 2., 15.9), (-19., 4., -11.05, 11.5),
+                  (-38., -10., -27., 1.9), (-24., -5., -11.05, 3.9),
+                  (-26., -14., -11.05, -5.3), (-26., -22., -15., -14.1),
+                  (16., 6., 23., 11.), (5., 8.7, 8.5, 11.4), (-10.7, 4.9, 1.3, 11.4),
+                  (4.23, 5.75, 4.95, 6.43), (6.47, 6.07, 6.94, 6.57),
+                  (1.56, 2.32, 7.5, 4.5), (-10.4, -.71, -7., 4.4),
+                  (-6.98, 2., -6.07, 3.12), (-6.99, .92, -6.23, 1.46), (-4.52, -.78, .59, 1.15),
+                  (-10.4, -4.94, -4.95, -1.1), (-4.51, -2.1, -.56, -.94),
+                  (-11., -10.5, -.15, -7.1), (3.5, -6.8, 8.8, -1.)]
         return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
                 for b in frames], []
     if slug == "sii-aks-1700":
@@ -701,7 +721,7 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         elif ATLAS_CASE.get() == "corbetti-wkyp":
             dem = "ETOPO / Copernicus GLO-30/90"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
-        elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
+        elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
             rights = COPERNICUS_CREDIT.replace("™-90", "™-30")
             dem = SOURCE.replace("GLO-90", "GLO-30")
         attribution = f"Relief · {dem}   |   Shores · GSHHG"
@@ -803,7 +823,7 @@ def packet(record):
             )
         elif slug == "corbetti-wkyp":
             manifest["basemap_relief"]["source"] = "ETOPO / Copernicus GLO-30/90"
-        elif slug in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
+        elif slug in {"al-madinah-1256", "cerro-negro-1995", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
             manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
     region = regional_view(slug, xy, panels)
     if region:
@@ -893,6 +913,10 @@ def case_page(record, manifest, directory):
         shore = ("[USGS 3DEP and relief sources](../../../data/sources/spurr-1992/README.md#observation-relief) · "
                  "Nearby August and September marks on plate 02 represent different surveys. The original "
                  "location uncertainty exceeds the plotted spacing. " + shore)
+    elif record["slug"] == "kelud-2014":
+        shore = ("[Copernicus GLO-30](../../../data/audits/kelud-2014/terrain.json) supplies 1″ local relief "
+                 "and 3″ or 15″ regional crops. Adjacent markers can be closer than the map registration "
+                 "accuracy. [Survey reconciliation](../../../data/audits/kelud-2014/README.md#station-maps) · " + shore)
     elif record["slug"] == "corbetti-wkyp":
         shore = ("[Terrain sources and credits](../../../data/audits/corbetti-wkyp/terrain.json) · "
                  "GLO-30 covers the caldera details. Six [lake windows](../../../data/audits/corbetti-wkyp/water.json) "

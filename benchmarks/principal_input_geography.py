@@ -33,6 +33,7 @@ SURVEY_RELIEF = {
     "kilauea-1924": ROOT / "data/audits/kilauea-1924/terrain.json",
     "corbetti-wkyp": ROOT / "data/audits/corbetti-wkyp/terrain.json",
     "sii-aks-1700": ROOT / "data/audits/sii-aks-1700/terrain.json",
+    "kelud-2014": ROOT / "data/audits/kelud-2014/terrain.json",
     "spurr-1992": ROOT / "data/sources/spurr-1992/relief/terrain.json",
     "oldoinyo-lengai-2007": ROOT / "data/audits/oldoinyo-lengai-2007/terrain.json",
 }
@@ -45,7 +46,7 @@ def survey_tiles(slug):
     for tile in tiles:
         path = receipt.parent / tile["file"]
         allowed = {"cerro-negro-1995": (1,), "kilauea-1924": (1,), "al-madinah-1256": (1,), "oldoinyo-lengai-2007": (1,),
-                   "sii-aks-1700": (1,), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
+                   "sii-aks-1700": (1,), "kelud-2014": (1, 3, 15), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
         if (tile["case"] != slug or tile["arcseconds"] not in allowed
                 or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
             raise ValueError(f"Check observation relief for {slug}: {path.name}")
@@ -136,9 +137,9 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
         z = spurr_elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
         rgb = shade(z, mask, x, y)
     elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007",
-                              "sii-aks-1700", "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
+                              "sii-aks-1700", "kelud-2014", "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
         from src.empirical_isopach.visualization.relief import sample_relief, shade
-        tiers = ((1, 30), (3, 60), (15, 500)) if ATLAS_CASE.get() == "corbetti-wkyp" else ((1, 30),)
+        tiers = ((1, 30), (3, 60), (15, 500)) if ATLAS_CASE.get() in {"corbetti-wkyp", "kelud-2014"} else ((1, 30),)
         z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)),
                                 survey_tiles(ATLAS_CASE.get()), tiers)
         if tile is None:
