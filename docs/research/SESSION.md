@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Sii Aks
+
+[Sii Aks, c. 1700](../../data/audits/sii-aks-1700/README.md) adds 118 independent positions and brings phase coverage to 18 of 45. The pits give aggregate constraints on early satellite and main fall. T92 uses the shore fix from Fig. 2d. Search for Gallo’s original GPS and S22 layers, the T92 waypoint, and independent observations beyond T62–T63. Omitting that last pair more than quadruples the diagnostic volume.
+
 ## Handover on 23 December 2026 UTC · Taupō
 
 [Taupō](../../data/audits/taupo-232/PHASES.md) brings coverage to 17 of 44 at base 8ba6b9a1. Keep the signed 147-site Rn-C field. The 1,316 Y1–Y5 readings yield 248 minima and nine undivided distal deposits for comparison. No log establishes the full sequence. Check the marine core identities and Y5 field sheets, especially the Hawke’s Bay reach. Next priorities include Askja and El Chichón, subject to directives and open reviews.
-
-## Handover on 23 December 2026 UTC · Cerro Negro
-
-[Cerro Negro 1995](../../data/audits/cerro-negro-1995/README.md) adds 83 minima and 85 phase records. Only the WSW section supports a three-bed sum. The June ash report at Malpaisillo affects the entire northern sector. Look for Kesseler’s original 85 controls, the exact town station and separate primary depths for 2–6 December. Do not treat the 34 undivided deposits as whole sequences.
 
 ## Session cadence
 

@@ -48,7 +48,10 @@ function decode(atlas) {
     if (g.type === "MultiLineString") {
       event.lines.push({cm: p.cm, paths: g.coordinates});
     } else if (g.type === "MultiPoint") {
-      event.rows = p.sites.map(([id, name, kind, value, doi, number], i) => {
+      event.rows = p.sites.map(([suffix, ...fields], i) => {
+        const id = (p.id_prefix ?? "") + suffix;
+        const name = typeof fields[0] === "number" ? null : fields.shift();
+        const [kind, value, doi = 0, number] = fields;
         const [lon, lat] = g.coordinates[i];
         const interval = Array.isArray(value);
         return {eruption_slug: p.slug, site_id: id, lat, lon, thickness_cm: interval ? "" : value,

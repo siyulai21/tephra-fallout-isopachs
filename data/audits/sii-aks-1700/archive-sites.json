@@ -1,0 +1,69 @@
+{
+  "schema": "tephra-archive-evidence-v1",
+  "sites": [
+    {
+      "id": "T15",
+      "name": "Sii Aks T15",
+      "longitude": -128.914364,
+      "latitude": 55.109896,
+      "reading": "inspected_no_bed",
+      "confidence": "secure",
+      "reference": "Osman et al. (2026), Table S1 p. 1, row 15. WGS84 9N, 505463 E 6107024 N, 0.0 cm.",
+      "inspection": "Excavation, no bed recorded. No calibrated detection or retention scale."
+    },
+    {
+      "id": "T55",
+      "name": "Sii Aks T55",
+      "longitude": -128.874804,
+      "latitude": 55.113375,
+      "reading": "inspected_no_bed",
+      "confidence": "secure",
+      "reference": "Osman et al. (2026), Table S1 p. 2, row 55. WGS84 9N, 507986 E 6107415 N, 0.0 cm.",
+      "inspection": "Excavation, no bed recorded. No calibrated detection or retention scale."
+    },
+    {
+      "id": "T69",
+      "name": "Sii Aks T69",
+      "longitude": -128.878288,
+      "latitude": 55.101877,
+      "reading": "inspected_no_bed",
+      "confidence": "secure",
+      "reference": "Osman et al. (2026), Table S1 p. 3, row 69. WGS84 9N, 507766 E 6106135 N, 0.0 cm.",
+      "inspection": "Excavation, no bed recorded. No calibrated detection or retention scale."
+    },
+    {
+      "id": "G44",
+      "name": "Sii Aks G44",
+      "longitude": -128.881503,
+      "latitude": 55.116896,
+      "reading": "unclear_thickness",
+      "confidence": "reviewed",
+      "reference": "Gallo (2018), Fig. 3.3 p. 8, G44, (1716, 459) px, 0 cm. Registered to Table S1.",
+      "inspection": "Printed zero. Whole-centimetre labels also occur at pits later reported at sub-centimetre precision. Ambiguous absence or rounding."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "thin",
+      "title": "Detection at 2 mm",
+      "assumption": "Assume T68 visibility transfers to every zero with full retention.",
+      "role": "cross_prediction",
+      "effective_limit_cm": {
+        "T15": 0.2,
+        "T55": 0.2,
+        "T69": 0.2
+      }
+    },
+    {
+      "id": "weak",
+      "title": "Detection at 10 mm",
+      "assumption": "Assume recognition at 5 mm as at T16 but retention of only half the initial fall.",
+      "role": "cross_prediction",
+      "effective_limit_cm": {
+        "T15": 1.0,
+        "T55": 1.0,
+        "T69": 1.0
+      }
+    }
+  ]
+}

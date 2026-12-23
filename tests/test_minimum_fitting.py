@@ -340,3 +340,121 @@ def test_cerro_negro_native_grid_phase_components_and_reported_minima():
     assert sum(r.scope == "undifferentiated_distal" for r in table.readings) == 34
     op = design(table, ["P", "A", "B", "M", "T"], undifferentiated_as_total=False)
     assert len(op.operators) == 51 and len(op.unresolved) == 34
+
+
+def test_sii_aks_reconcile_survey_positions_and_fall_qualifiers():
+    import json
+    import re
+    from pyproj import Transformer
+
+    from benchmarks.minimum_fit_inputs import verify_direct_sections
+    from src.empirical_isopach.core.phases import read_phases
+
+    root = data_directory()
+    record = next(r for r in datasets() if r["slug"] == "sii-aks-1700")
+    verify_direct_sections(record)
+    assert verify(record) == 25
+    phases = read_phases(root / record["phases_file"])
+    assert all(r.scope == "cumulative_all" for r in phases.readings)
+    folder = (root / record["audit"]).parent
+
+    def index(path, key):
+        with path.open() as stream:
+            return {r[key]: r for r in csv.DictReader(stream)}
+
+    rows = index(root / record["reported_file"], "EvidenceID")
+    table = index(folder / "field.csv", "row")
+    marks = index(folder / "marks.csv", "mark")
+    inventory = json.loads((root / record["archive_evidence"]).read_bytes())
+    archive = {r["id"]: r for r in inventory["sites"]}
+    assert {key: r["reading"] for key, r in archive.items()} == {
+        "T15": "inspected_no_bed", "T55": "inspected_no_bed",
+        "T69": "inspected_no_bed", "G44": "unclear_thickness",
+    }
+    assert set(table) == {f"T{i:02}" for i in range(1, 97)}
+    assert set(marks) == {f"G{i:02}" for i in range(1, 58)}
+    assert marks["G48"]["label_cm"] == "10000" and marks["G48"]["decision"] == "edifice"
+    assert rows.keys() == {key for key, r in (table | marks).items() if r["decision"] == "fit"}
+    assert len(rows) == 118 and rows.keys().isdisjoint(archive)
+
+    def utm(r):
+        return np.array([int(r["E_9N_m"]), int(r["N_9N_m"])])
+
+    def pixel(r):
+        return [int(r["x"]), int(r["y"]), 1]
+
+    controls = [m for m in marks.values() if m["role"] == "control"]
+    assert len(controls) == 5
+    affine = np.linalg.lstsq([pixel(m) for m in controls],
+                             [utm(table[m["match"]]) for m in controls], rcond=None)[0]
+    assert sum(m["role"] == "check" for m in marks.values()) == 22
+    shore = json.loads((root / record["audit"]).read_bytes())["shore_check"]
+    controls = shore["control_row_x_y"]
+    matrix = np.linalg.lstsq([[x, y, 1] for _, x, y in controls],
+                             [utm(table[f"T{int(i)}"]) for i, _, _ in controls], rcond=None)[0]
+    corrected = np.r_[shore["T92_xy"], 1] @ matrix
+    np.testing.assert_array_equal(utm(table["T92"]), [507069, 6107586])
+    np.testing.assert_array_equal(corrected.round(), [507115, 6107566])
+    to_wgs = Transformer.from_crs(32609, 4326, always_xy=True)
+    for key, r in (table | marks).items():
+        if key in marks:
+            point = pixel(r) @ affine
+            np.testing.assert_array_equal(utm(r), point.round())
+            distances = {k: np.linalg.norm(point - utm(t)) for k, t in table.items()}
+            if r["match"]:
+                assert r["decision"] == "same pit" and distances[r["match"]] < 2.4
+                assert key not in rows
+                continue
+            assert min(distances.values()) > 13
+            if key == "G48":
+                continue
+            value = r["label_cm"] + (" min" if r["colour"] == "orange" else "")
+        else:
+            if r["decision"].startswith("repeat"):
+                original = table[r["decision"].split()[1]]
+                assert key in {"T24", "T25", "T26"} and original["decision"] == "fit"
+                assert all(r[k] == original[k] for k in ("E_9N_m", "N_9N_m", "entry_cm"))
+                continue
+            value = r["entry_cm"]
+        location = corrected.round() if key == "T92" else utm(r)
+        lon, lat = to_wgs.transform(*location)
+        if key in archive:
+            assert r["decision"] == "archive" and float(value) == 0
+            given = [archive[key]["longitude"], archive[key]["latitude"]]
+        else:
+            row = rows[key]
+            given = [float(row["Lon"]), float(row["Lat"])]
+            if value.endswith(" min"):
+                assert (row["Kind"], row["Limit_cm"]) == ("lower_limit", value[:-4])
+            elif value.endswith(" var"):
+                assert row["Kind"] == "interval"
+                assert [row["Lower_cm"], row["Upper_cm"]] == re.split(r"\s*[-–]\s*", value[:-4])
+            else:
+                assert (row["Kind"], row["Thickness"]) == ("measurement", value)
+        np.testing.assert_allclose([lon, lat], given, rtol=0, atol=5.1e-7)
+
+
+def test_sii_aks_shore_correction_keeps_the_pits_on_land():
+    import json
+    from pyproj import Transformer
+    import shapely
+
+    from benchmarks.principal_input_geography import sii_aks_lakes
+
+    root = data_directory()
+    record = next(r for r in datasets() if r["slug"] == "sii-aks-1700")
+    lakes, source = sii_aks_lakes()
+    raw = (root.parent / source["file"]).read_bytes()
+    assert source["sha256"] == sha256(raw).hexdigest()
+    keys = {f["properties"]["WATERBODY_KEY"] for f in json.loads(raw)["features"]}
+    assert keys == {329313067, 329313207}
+    project = Transformer.from_crs(4326, 32609, always_xy=True)
+    water = shapely.transform(shapely.union_all(lakes), project.transform, interleaved=False)
+    with (root / record["reported_file"]).open() as stream:
+        pits = {r["EvidenceID"]: shapely.Point(project.transform(float(r["Lon"]), float(r["Lat"])))
+                for r in csv.DictReader(stream)}
+    assert min(water.distance(p) for p in pits.values()) > 12
+    printed = shapely.Point(507069, 6107586)
+    assert water.contains(printed)
+    assert water.boundary.distance(printed) == pytest.approx(31.6, abs=.1)
+    assert water.distance(pits["T92"]) == pytest.approx(13.4, abs=.1)
