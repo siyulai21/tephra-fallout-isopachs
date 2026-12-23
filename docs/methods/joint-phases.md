@@ -6,7 +6,7 @@ For a suspected package with few or no separate measurements, see [inferring a m
 
 ## Run a reconstruction
 
-Use the [phase register](../NEW_ERUPTION.md#phase-table-columns) by catalogue slug or give a reviewed CSV following [the template](../../templates/phases.csv). Declare all the units covered by ALL. Resolve aliases, overlapping sources, incomplete sections and alternative observations in the field audit first. Never concatenate a survey with its component table. The ordinary `fit` command accepts a register of standalone totals only (verified ALL or undifferentiated, one row per section). Use `joint` for named components. The commands never append a companion to a published survey.
+Use a [register](../NEW_ERUPTION.md#phase-table-columns) by slug or a reviewed [CSV](../../templates/phases.csv). Declare all units in ALL. Resolve aliases, overlaps, incomplete sections and alternatives first. Never concatenate a survey and its components. Use `fit` for standalone totals (verified ALL or undifferentiated, one per section) and `joint` for components. Neither automatically combines sources.
 
 ```sh
 tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
@@ -40,15 +40,11 @@ tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
   --exclude DV472-146-E --no-undifferentiated-as-total --output results/pollena-resolved
 ```
 
-The default selects literal `Phases=undifferentiated` in distal or subset rows. The previous positive flag still works. **Exclude known partial packages first.** Other uncertain names and explicit alternatives keep their own interpretation. An audited `--minimum-section` takes precedence. Never drop a neighbouring row to turn a component into a total. The command rejects such exclusions. Keep original source classifications. The assumption does not establish completeness.
+The default selects `Phases=undifferentiated` in distal or subset rows. **Exclude known partial packages first.** An audited `--minimum-section` takes precedence. The command rejects exclusions that leave a component as a total. Preserve source classifications. This assumption cannot verify completeness.
 
 `review.json` records assumed IDs in `assumed_totals` and their original measurement, limit or range in `assumed_total_constraints`. On the sum map coloured symbols represent totals. Circles include minima fitted at threshold, squares show range lower endpoints and downward triangles show upper limits. Grey dots locate other constraints.
 
-### A known total with uncertain phase attribution
-
-`SequenceScope` identifies the material measured. `ThicknessCompleteness` describes that measurement. An uncertain phase correlation leaves a verified cumulative measurement usable. In [Oldoinyo Lengai](../../data/audits/oldoinyo-lengai-2007/README.md), all 19 ambiguous cumulative logs match the published section entries, including 17 measurements and two ranges. The survey already includes them. The joint reader now retains them when selecting these cumulative records from the companion. Keep the other 410 unassigned beds under their audited section rules.
-
-Both `fit` and `joint` accept standalone cumulative rows regardless of attribution. The joint report separates `cumulative_constraints` from assumed totals and preserves source attribution. Turning off the undifferentiated assumption leaves cumulative records in place. A competing interpretation such as `A|ALL` still contributes one mixture event. A component marked complete can constrain a section minimum after audit. An upper limit on a component cannot cap the whole deposit.
+For verified totals, `cumulative_constraints` preserves attribution and qualifiers even with undifferentiated totals off. All 19 ambiguous [Lengai](../../data/audits/oldoinyo-lengai-2007/README.md) totals match the survey (17 measurements, two ranges). A complete component alone gives at most a floor after audit. Its ceiling cannot cap the sum.
 
 ## Model and limits
 
@@ -132,13 +128,4 @@ For Tambora the new partition covers late fallout explicitly. Keep F1–3 and re
 
 Partition only the added beds by the same four geographic folds and refit the calibration without each block. All other evidence stays fixed. This tests agreement with the assumed interpretation. At Novarupta the mean absolute natural-log error on 52 measured beds drops from 2.057 to 1.919, yet the count within a factor of two falls from 19 to 10. At Tambora the error drops from 2.435 to 1.414 with only 2 of 15 within a factor of two in either run. Neither B fit predicts any of the four held ranges. The held sums reach two of three minima. **Withhold these reconstructions from publication.** A drop in average error cannot resolve the conflicting verified totals, saturated parameters and unsupported phase geometry.
 
-
-### Distance-dependent sharing and exponential volume guidance
-
-At `9ef74f38`, test one Angular Reach + gap thinning background on section sums or defensible minima. Partition the adjusted field into positive shares. Compare fixed directional freedom to freedom varying with the number of direct phase sites near each log radius. Test exponential volumes from evidence-screened thickness–area ranks separately. Use the same four geographic folds per register, keeping each position together.
-
-* On 187 measured totals in eight multiphase surveys, mean absolute natural-log error was 0.9881 for the unadjusted base, 0.9958 fixed, 0.9963 adaptive and 0.9906 with volume guidance. On the 89 distal totals at or beyond the training 75th distance percentile the errors were 0.8885, 0.9473, 0.9487 and 0.9407. Use this comparison only for the study partitions. The single field cannot predict individual components.
-* On 1,350 measured targets including phases and subsets, fixed and adaptive sharing gave 0.7796 and 0.7778. Fuji accounts for 91% of that improvement. Only seven of 43 phase volumes matched after rescreening. The recombined Tambora field gave 67.25 km³ against its 44.66 km³ guide. Neither is a revised estimate.
-* At vent, regional and full scales both sharing variants detach Mazama basal ash and overextend Novarupta AB and CD. Adaptive sharing splits Fuji C. Sharp inward turns of at least 45° increase from two to five across phases. In the sum, Spurr's 0.1 cm reach grows from 390 km in the base to 778 km with adaptive sharing.
-
-**Reject both sharing variants and forced volume matching for the fitting pipeline.** Keep the existing spatial model. The three single-field controls retained their registered median maps. These are development comparisons.
+[Sharing trial](https://github.com/siyulai21/tephra-fallout-isopachs/pull/311). Reject fixed and adaptive sharing and forced phase volumes. On 89 distal totals log MAE rose from 0.889 to 0.947, 0.949 and 0.941 respectively. Adaptive sharing split Fuji C and nearly doubled Spurr's 0.1 cm reach.
