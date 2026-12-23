@@ -77,3 +77,21 @@ All allocations retain the same whole-bed prediction (0.962 mean absolute ln err
 **Visual decision.** Inspect all 94 allocations at vent, regional and full extent. Count [turns](contour-naturalness.md) at 2% perimeter on 0.1, 0.25, 0.5 cm and doubling levels from 1 cm. The directional screen gives the same counts after doubling angular and radial interval resolution on the frozen surface. It removes all three enclosed lows of the free split and reduces levels missing the vent from 32 to seven. It also increases sharp bends, particularly around Taupō and El Chichón. Withhold Novarupta AB and CD and Aniakchak T3 for extreme reach. Spurr August borrows too much northern spread. Anchoring returns the Tambora F4 maximum to the vent but leaves a second high and introduces measured reversals at Mazama LPU and Taupō RnC. Withhold phases with fewer than three direct locations, including the ghosts. Inspect thinner diagnostic levels when 0.1 cm is absent. No automatic clearance or substitution of a publication product.
 
 **Decision after review.** Prefer peak anchoring over the directional variant for the fixed-field experiment. It reduces sharp bends from 17 to 11 and retains the peak. It costs 0.016 in geographic log error, misses more outer observations and can introduce separate patches. The screen now withholds unsupported detached highs and enclosed lows, including trace levels. A direct witness must lie within that structure and support the relevant side of the threshold. Record sharp bends for inspection because winds can genuinely change. In the original 94 phase maps, these rules together with the earlier exclusions withhold 30 anchored maps. The remaining 64 still require visual judgement. A smooth August map at Spurr fails that judgement.
+
+**Contour sensitivity.** Holding all fields fixed, multiply the diagnostic levels by $2^s$ for $s=0,0.25,0.50,0.75$. The counts of sharp turns are 11/10/14/10 for the free split, 17/10/9/10 for directional and 11/14/11/8 for anchored. That gives 45 turns in 2,299 resolved levels, 46 in 2,285 and 44 in 2,287 respectively. The 17 at the standard levels deserve inspection, especially at Taupō. The direction of the difference depends on level choice. Prefer anchoring for peak preservation and the standard contours without claiming a general gain in smoothness.
+
+## Comparison with joint fitting
+
+On the same training partitions, [joint fitting](joint-phases.md) accepts 22 of 64 folds. The other 42 lack direct spatial support for at least one phase. Match exact readings by case, fold, site and unit. Mean absolute natural-log errors follow.
+
+| Held-out rows | Joint | Constant | Free | Profile | Directional | Anchored |
+|---|---:|---:|---:|---:|---:|---:|
+| Both feasible (655) | 0.771 | 0.968 | 0.976 | 0.959 | 0.942 | 0.942 |
+| Joint unavailable (2,178) | — | 1.514 | 1.509 | 1.511 | 1.481 | 1.502 |
+| All (2,833) | — | 1.388 | 1.385 | 1.383 | 1.357 | 1.372 |
+
+Prefer joint fitting when supported and free to change the total. It gets 413/655 within ×2 against 292 for anchoring. Using joint wherever feasible and constant or anchored shares elsewhere gives 1.342 or 1.333 on all rows. These are fallback scores across folds with different total assumptions. Select anchoring only for the conditional question, with the visual exclusions above.
+
+## Later registers
+
+Two registers reached main after the original comparison. Apply the same settings separately. At [Hudson](../../data/audits/hudson-1991/PHASES.md) use the expanded 127-position field across both falls, keeping five interim reports unresolved. The two northern ports cannot prevent phase I borrowing the southeast reach of II. The anchored fit misses all 22 direct measurements by more than a factor of two. At [Santa María](../../data/audits/santa-maria-1902/README.md) keep the signed whole sequence, both profiles at Las Mercedes within a single spatial fold and 31 undifferentiated beds as assumed totals. Anchoring gives 29/35 hits for P, 4/5 for A and 0/5 for S and R together. Withhold those sparse maps. Across all 23 registers, the anchored split gives 1.368 mean absolute log error and 928/2,900 exact phase hits.
