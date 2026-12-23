@@ -5,7 +5,90 @@ from collections import Counter
 import pytest
 
 from benchmarks import phase_sources as inv
+from benchmarks import verify_btm_two_phase as btm
+from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.phases import design, read_phases
+
+
+@pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
+    ("b-tm", 160, {"MORI-3", "MORI-4"}, 20, 33, 14),
+    ("mazama", 520, {"169S-1033B", "169S-1034B", "V2023-T1"} |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 34, 104),
+])
+def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
+    record = inv.index(datasets(), "slug")[slug]
+    path = inv.DATA / record["phases_file"]
+    table = read_phases(path)
+    raw = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
+    assert len(table.readings) == n
+    assert {r.section for r in table.readings} == raw.keys() | extra
+    for r in inv.rows(path):
+        if r["SectionID"] in raw and r["SectionID"] != "miy-V":
+            assert all(float(r[k]) == float(raw[r["SectionID"]][k]) for k in ("Lon", "Lat"))
+    d = table.data
+    assert d.reported_minimum.sum() == minima and not (d.reported_minimum & d.censored).any()
+    assert d.interval.sum() == ranges and d.censored.sum() == ranges + ceilings
+
+
+def test_millennium_partitions_and_station_102():
+    path = inv.DATA / "inputs/b-tm-phases.csv"
+    table = read_phases(path)
+    fields = design(table, ("P1", "P2"))
+    assert [fields.direct(i).sum() for i in range(2)] == [15, 28]
+    assert not fields.unresolved
+    assert len(fields.assumed_totals) == 101
+    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 59
+    r = inv.index(inv.rows(path), "EvidenceID")
+    assert (r["miy-V"]["Lat"], r["miy-V"]["Lon"]) == ("42.019028", "128.683306")
+    assert r["miy-V"]["Phases"] == "ALL" and r["miy-W"]["Phases"] == "P1|P1+P2"
+    assert r["costa-P79"]["Thickness"] == "72" and "costa-P79-P1" not in r
+    assert r["sun-YC-P1"]["Limit_cm"] == "35" and r["sun-YC-P2"]["Thickness"] == "60"
+    assert "sun-SMFD" not in r and r["sun-SMFD-P1"]["Thickness"] == "60"
+    assert [r["sun-SMFD-P2"][k] for k in ("Lower_cm", "Upper_cm")] == ["125", "145"]
+    assert r["machida-11"]["Thickness"] == "130" and r["machida-12-P2"]["Thickness"] == "45"
+    assert [r["MORI-3"][k] for k in ("Lower_cm", "Upper_cm")] == ["1", "3"]
+    assert r["MORI-4"]["Limit_cm"] == "8" and r["MORI-4"]["Kind"] == "upper_limit"
+
+
+def test_millennium_northeast_assignment(tmp_path):
+    table = read_phases(inv.DATA / "inputs/b-tm-phases.csv")
+    sites = {"old-008", "yueliangwan"}
+    assert sorted((r.section, r.phases, r.reported_cm) for r in table.readings if r.section in sites) == [
+        ("old-008", "P2", (26,)), ("yueliangwan", "P2", (20, 40))]
+    raw = inv.rows(inv.DATA / "inputs/b-tm-two-phase-reported.csv")
+    ledger = inv.index(inv.rows(btm.AUDIT / "sites.csv"), "id")
+    alt = tmp_path / "upper-only.csv"
+    alt.write_bytes(inv.phase_bytes(list(btm.phase_rows(raw, ledger, northeast_p2=False))))
+    other = read_phases(alt)
+    assert set(design(other, ("P1", "P2")).unresolved) == {"old-008-P1", "yueliangwan"}
+    assert sorted((r.phases, r.reported_cm) for r in other.readings if r.section == "old-008") == [
+        ("P1", (10,)), ("P2", (16,))]
+    assert [r for r in other.readings if r.section not in sites] == [
+        r for r in table.readings if r.section not in sites]
+
+
+def test_mazama_joint_pumices_and_drill_sites():
+    path = inv.DATA / "inputs/mazama-phases.csv"
+    table = read_phases(path)
+    fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
+    assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 109, 1]
+    assert len(fields.assumed_totals) == 171 and len(fields.unresolved) == 30
+    assert set(fields.assumed_totals) == {
+        r.evidence for r in table.readings if r.scope == "undifferentiated_distal"}
+    assert {"B2020-026", "B2020-033", "B2020-038", "S2023-CONNLEY2"} <= set(fields.unresolved)
+    assert {"B2020-046-CIA", "V2023-T1", "W2015-RM-V3", "Y1990-C-NEW-fall",
+            "Y1990-C-NEW-sand"} <= set(fields.unresolved)
+    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 319
+    assert sum(r.phases == "LPU+UPU" for r in table.readings) == 6
+    assert [r.reported_cm for r in table.readings if r.section == "Y1990-A086"] == [(1200,)]
+    r = inv.index(inv.rows(path), "EvidenceID")
+    assert r["Y1990-A086-LPU-UPU"]["Kind"] == "lower_limit"
+    assert r["Y1990-A003-BAB"]["Kind"] == "upper_limit"
+    assert r["Y1990-A001-UPU"]["Thickness"] == "136"
+    assert r["B2024-UKR-UPU"]["Upper_cm"] == "40"
+    assert r["169S-1033B"]["Lat"] == "48.590650" and r["169S-1034B"]["Lat"] == "48.633333"
+    for hole in ("169S-1033B", "169S-1034B"):
+        assert r[hole]["Thickness"] == "2" and hole in fields.assumed_totals
 
 
 def test_hoei_columns_and_distinct_lake_cores():

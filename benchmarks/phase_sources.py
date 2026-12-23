@@ -46,6 +46,19 @@ def phase_row(evidence, section, site, lon, lat, vent, phases, cm, reference, *,
                 ThicknessCompleteness=completeness, Reference=reference)
 
 
+def reported_bed(row, vent, reference, phases="undifferentiated", *, attribution=None, scope=None):
+    """Carry a source constraint once. A named partial bed cannot default to a total."""
+    if scope is None:
+        scope = {"ALL": "cumulative_all", "undifferentiated": "undifferentiated_distal"}.get(
+            phases, "phase_subset" if "+" in phases or attribution == "unknown" else "single_phase")
+    kind = row["Kind"]
+    value = {"measurement": "Thickness", "interval": "Lower_cm"}.get(kind, "Limit_cm")
+    key = row["EvidenceID"]
+    return phase_row(key, key, row["Site"], row["Lon"], row["Lat"], vent, phases,
+                     row[value], reference, kind=kind, upper=row["Upper_cm"] or None, scope=scope,
+                     attribution=attribution or ("unknown" if phases == "undifferentiated" else "certain"))
+
+
 def phase_bytes(records):
     """Check identities before writing the shared field template. A proxy can serve multiple sections."""
     index(records, "EvidenceID")

@@ -38,6 +38,7 @@ CHECKS = (
     Check("spurr_1992 --verify", ("spurr-1992",)),
     Check("spurr_1992_archive --verify", ("spurr-1992",)),
     Check("mazama_young_centroids --verify", ("mazama",)),
+    Check("mazama_window --verify", ("mazama",)),
     Check("verify_btm_two_phase", ("b-tm",)),
     Check("european_airfall --verify", ("laacher-see", "campanian-ignimbrite")),
     Check("toya_caulle_airfall --verify", TOYA_CAULLE),

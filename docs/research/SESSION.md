@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Changbaishan and Mazama
+
+[B-Tm](../../data/audits/B-Tm/two-phase/README.md) and [Mazama](../../data/audits/Mazama/PHASES.md) bring coverage to 11 of 42 at base d3b33665. The companions add 14 sections and correct Miyamoto V to stop 102. Use P2 at YLW and DFH-6 under the conditional northeastern correlation. The principal maps still use the previous surveys. Keep Saanich B holes separate, group repeats, and distinguish Young’s wider sequence from the climactic target. Only one secure co-ignimbrite constraint enters the phase design. Next priorities include Aniakchak 1931 and Aira Osumi.
+
 ## Handover on 23 December 2026 UTC · Saudi Arabia
 
 [Al Madinah 1256](../../data/audits/al-madinah-1256/README.md) adds 124 composite fall sites from two survey maps, including 13 preservation minima and one upper limit. No pulse sums. Both fits give 0.007554 km³ and miss the near-vent peak. Seek original station logs to check the thin margins, three conference-only readings and the 150 m grid discrepancy.
-
-## Handover on 23 December 2026 UTC · Japan and St Vincent
-
-[Fuji 1707](../../data/audits/fuji-1707/speedway/README.md) and [La Soufrière 2021](../../data/audits/soufriere-st-vincent-2021/README.md) bring phase coverage to 8 of 41 at base fcd122bc. The 583 rows include 45 additional section or locality records. Keep the Yamanaka holes distinct, station 5 conditional, MK-2 and MK-4 ambiguous and the two dated UWI bounds outside named phases. Q has only four direct sites. Use the seven explicit Ho-IV packages to test a broader partition. Published inputs and scores unchanged. Next priorities include B-Tm and Mazama.
 
 ## Session cadence
 

@@ -1,5 +1,7 @@
 # Mazama field evidence
 
+The [phase register and Saanich Inlet drill logs](PHASES.md) cover 316 sections. The companion separates Young’s four units, joined beds and local ash components from the 304-site climactic reconstruction.
+
 The [wrapped fit](../../../eruptions/mazama/README.md) uses **304 localities** from the climactic airborne deposit, including co-ignimbrite ash. See the current [reported](../../inputs/mazama-young-sections-reported.csv) and [fitting](../../inputs/mazama-young-sections-fitting.csv) tables. Young’s overprinted map symbols now resolve sections 95, 134 and 150 as separate thick pumice observations. It also includes the **5 mm** ash bed in the central Bolan Lake core. [Young’s reviewed centroids and section decisions](young-marker-review/README.md) · [Bolan Lake field evidence](principal-ranges/README.md#bolan-lake-addition)
 
 The [300-locality edition](../../eruptions/Mazama_primary_ranges.csv) retained 46 point thicknesses, 29 two-sided ranges, 129 lower limits and 96 upper limits. Its [register](LOCALITIES.md) explains which of 872 evidence records contributed and why.

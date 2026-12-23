@@ -139,6 +139,102 @@ def read_sections(reported):
         yield row, values
 
 
+def phase_rows(reported):
+    """Preserve Young's wider stratigraphic window separately from the climactic fit."""
+    vent, = {(r["Vent Lon"], r["Vent Lat"]) for r in reported if r["Vent Lon"]}
+    markers = inventory.index(inventory.rows(MARKERS), "evidence_id")
+    for section, tokens in read_sections(reported):
+        key = section["section"]
+        if section["related"]:  # 047, 103 and 128 may repeat the Buckland pits
+            continue
+        marker = markers[key]
+        site = f"Young Appendix 1 section {marker['site']}"
+        joined = {v for v in tokens if v.startswith("J ")}
+        if joined and (len(joined) != 1 or tokens[3] not in joined or tokens[1] not in joined | {""}):
+            raise ValueError(f"Check joined pumices at {key}")
+        for bed, token in zip(("BAB", "LPU", "DAB", "UPU"), tokens, strict=True):
+            code = inventory.cell(token)
+            if code in ("trace", "zero", "blank") or (bed == "LPU" and joined):
+                continue
+            part, page = ("1c", section["upper_page"]) if bed == "UPU" else ("1b", section["lower_page"])
+            if code.startswith("joined"):
+                bed = "LPU+UPU"
+            kind = {"below": "upper_limit", "minimum": "lower_limit", "joined_min": "lower_limit"}
+            yield inventory.phase_row(
+                f"{key}-{bed.replace('+', '-')}", key, site, marker["longitude"], marker["latitude"],
+                vent, bed, token.strip("J< +"),
+                f"Young (1990) Appendix {part} PDF p. {page}, site {marker['site']}, Th {token} cm, key p. 299",
+                kind=kind.get(code, "measurement"), scope="phase_subset" if "+" in bed else "single_phase")
+
+    # These are named components of particular sections. Their cross-site correlation
+    # is a separate question. In particular, two ranges in one wall are not a point.
+    components = {
+        "B2020-046": [
+            ("LPU", 12, None, "Buckland et al. (2024) S1 MZ18065, NLPU"),
+            ("UPU", 44, None, "Buckland et al. (2024) S1 MZ18061"),
+            ("CIA", 7.6, None, "Buckland et al. (2020) Fig. 3a, disputed fine ash cap, see CONTACTS.md")],
+        "B2024-UKR": [("UPU", 35, 40, "Buckland et al. (2024) S1 MZ18088, excludes 20 cm slope cover")],
+        "R1982-KOOT-776": [
+            ("BCV1", 1.5, 2, "Cochran & Leonhardy in Roll (1982) ch. 2, A-776 BCV1"),
+            ("BCV2", 0.5, 1, "Cochran & Leonhardy in Roll (1982) ch. 2, A-776 BCV2")],
+    }
+    # The joint reader can treat a lone "undifferentiated" as a total even
+    # with subset scope. Keep local names on the near-field packages.
+    partial = {"B2020-026": "upland_fall", "B2020-033": "upland_fall", "B2020-038": "upland_fall",
+               "S2023-CONNLEY2": "LU4",
+               "B2020-021": "C1", "B2020-103": "C1", "B2020-072": "lower_ash",
+               "C2014-SEC5": "residual_pumice", "B2023-GOLD": "coarse_tephra",
+               "SW1995-GLB": "pumiceous_tephra", "J2025-NTL": "coarse_tephra",
+               "SC2020-RS16": "discrete_base"}
+    for row in reported:
+        key = row["EvidenceID"]
+        if key.startswith("Y1990-A"):
+            continue
+        if key in components:
+            for bed, cm, high, ref in components[key]:
+                yield inventory.phase_row(
+                    f"{key}-{bed}", key, row["Site"], row["Lon"], row["Lat"], vent, bed, cm, ref,
+                    kind="interval" if high else "measurement", upper=high,
+                    attribution={"CIA": "ambiguous", "BCV1": "unknown", "BCV2": "unknown"}.get(bed, "certain"))
+            continue
+        ref = f"{row['Reference']} [reported {key}]"
+        if key == "Y1990-C-NEW":
+            # Only this member of the three-site description has a usable
+            # location and no conflict with another pit in the register.
+            location = (key, row["Site"], row["Lon"], row["Lat"], vent)
+            yield inventory.phase_row(
+                key+"-fall", *location, "local_pumice", 30,
+                "Young (1990) p. 130, shared medial range beneath ash, Newberry caldera proxy",
+                kind="interval", upper=40, scope="phase_subset", attribution="unknown")
+            yield inventory.phase_row(
+                key+"-sand", *location, "lower_sand", 7,
+                "Young (1990) pp. 94, 131, dark sand below cap, possible mixed airborne sources",
+                scope="phase_subset", attribution="unknown")
+            yield inventory.reported_bed(row, vent, ref + " pp. 94, 130–132, vitric cap", "CIA")
+        elif key == "C2014-WIL":
+            yield inventory.reported_bed(row, vent, ref + " local lower subunit within Young UPU", "UPU")
+        elif key.startswith(("W2015-RM-", "W1993-CC-")) or key in partial:
+            local = "basal_ash" if key.startswith("W1993") else "graded_pumice"
+            yield inventory.reported_bed(row, vent, ref, partial.get(key, local), attribution="unknown")
+        else:
+            yield inventory.reported_bed(row, vent, ref)
+
+    # One B hole per drill site. Site 1034's paragraph misidentifies the core.
+    for hole, north, west, core, top, base, table in (
+            ("1033B", 35.439, 30.200, "5H-6", 52, 54, 5),
+            ("1034B", 38.000, 30.000, "7H-1", 3, 5, 6)):
+        key = f"169S-{hole}"
+        yield inventory.phase_row(
+            key, key, f"Saanich Inlet ODP Hole {hole}", f"{-123-west/60:.6f}", f"{48+north/60:.6f}",
+            vent, "undifferentiated", base-top,
+            f"Shipboard Scientific Party (1998) ODP 169S ch. 2, pp. 11–12, Table {table}, {core} {top}–{base} cm",
+            scope="undifferentiated_distal", attribution="unknown")
+    yield inventory.phase_row(
+        "V2023-T1", "V2023-T1", "Twin Lakes maars fault trench t1", "-121.760138", "43.707660",
+        vent, "local_ABC", 70, "Vadman (2023) pp. 20–21, Fig. 6, 0.7–0.8 m including pedogenic A",
+        kind="interval", upper=80, scope="phase_subset", attribution="unknown")
+
+
 def summarize(sections):
     for label, key in (("two", "pumices"), ("four", "four_beds")):
         for selection in ("direct_plain", "direct_with_minima", "linked_plain"):
@@ -367,6 +463,10 @@ def save(name, rows, destination):
 def run(destination=None):
     verify_inputs()
     reported = inventory.rows(REPORTED)
+    if destination is None:
+        companion = inventory.DATA / "inputs/mazama-phases.csv"
+        if inventory.phase_bytes(list(phase_rows(reported))) != companion.read_bytes():
+            raise ValueError("Reconcile the Mazama field register")
     sections = list(read_sections(reported))
     save("sections.csv", [row for row, _ in sections], destination)
     save("sensitivity.csv", list(summarize(sections)), destination)

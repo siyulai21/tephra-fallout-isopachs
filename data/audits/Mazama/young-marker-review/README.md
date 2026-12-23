@@ -1,5 +1,7 @@
 # Young’s Mazama field sections
 
+See the [phase register](../PHASES.md) for the wider sequence, including nine additional sections with basal ash or joined pumice. The markers below locate the same sections in both editions.
+
 The contributor’s six annotated map crops identify the centres of **12 overprinted field symbols**. Registering them to Young’s Appendix 1d and joining them to the thickness column of Appendix 1c restores three independent sections and corrects the positions of two existing observations. Young’s numbered Appendix sections now supply 106 of the 304 principal Mazama localities. The 25 distant sites in Young’s Table 1.1 use a separate numbering system. [Numbered appendix map](appendix-index.png) · [Contributor marks beside the original print](source-comparison.png) · [All 138 Appendix section decisions](section-register.csv)
 
 ## Sections with climactic fallout thickness
