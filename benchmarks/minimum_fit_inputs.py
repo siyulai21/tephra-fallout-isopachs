@@ -48,8 +48,17 @@ def component_register(record, audit, rows):
     sections = defaultdict(list)
     for phase in phases:
         sections[phase["SectionID"]].append(phase)
-    assert sections.keys() == {r["EvidenceID"] for r in rows}
-    for row in rows:
+    # A separate section can share the fitted locality proxy. Check its
+    # components independently without adding a second fitted observation.
+    extra = audit["bed_sums"].get("phase_only_sections", [])
+    fitted = {(r["Lon"], r["Lat"]) for r in rows}
+    for other in extra:
+        assert (other["Lon"], other["Lat"]) in fitted
+        assert reading(other) == sum_beds(other["Beds_cm"])
+    registered = rows + extra
+    assert len(sections) == len(registered)
+    assert sections.keys() == {r["EvidenceID"] for r in registered}
+    for row in registered:
         key = row["EvidenceID"]
         parts = sections[key]
         beds = row["Beds_cm"].split("+")

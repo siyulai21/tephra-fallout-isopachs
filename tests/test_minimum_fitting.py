@@ -531,3 +531,30 @@ def test_kelud_field_table_sections_and_receiving_sites():
                                    [int(dunes[key]["E_49S"]), int(dunes[key]["N_49S"])], rtol=0, atol=.1)
     archive = json.loads((root / record["archive_evidence"]).read_bytes())
     assert len(archive["sites"]) == 28 and rows.keys().isdisjoint(r["id"] for r in archive["sites"])
+
+
+def test_santa_maria_separate_sections_and_distal_readings():
+    from src.empirical_isopach.core.phases import design, read_phases
+
+    record = next(r for r in datasets() if r["slug"] == "santa-maria-1902")
+    verify_bed_sums(record)
+    root = data_directory()
+    phases = read_phases(root / record["phases_file"])
+    joint = design(phases, ["P", "S", "R", "A"], undifferentiated_as_total=False)
+    assert len(joint.operators) == 55 and len(joint.unresolved) == 31
+    with (root / record["reported_file"]).open(encoding="utf-8") as stream:
+        rows = {r["EvidenceID"]: r for r in csv.DictReader(stream)}
+    with (root / record["phases_file"]).open(encoding="utf-8") as stream:
+        components = list(csv.DictReader(stream))
+    assert {r["SectionID"] for r in components} == rows.keys() | {"GL02"}
+    for section, thicknesses in [("GL02", ["23", "10", "9", "3.5"]), ("GL03", ["23", "7", "8", "2"])]:
+        parts = [p for p in components if p["SectionID"] == section]
+        assert [p["Phases"] for p in parts] == ["P", "S", "R", "A"]
+        assert [p["Thickness"] for p in parts] == thicknesses
+    assert "GL02" not in rows and rows["GL03"]["Thickness"] == "40"
+    assert rows["GH"]["Thickness"] == "158" and rows["GN"]["Beds_cm"] == "152+58"
+    assert rows["O24"]["Thickness"] == "0.0001" and "O04" not in rows
+    assert rows["O30"]["Thickness"] == "40" and rows["M26"]["Limit_cm"] == "8"
+    for p in components:
+        if p["SectionID"].startswith(("O", "B", "M")):
+            assert (p["Phases"], p["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")

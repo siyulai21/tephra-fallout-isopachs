@@ -1,0 +1,159 @@
+{
+  "credit": "Produced using Copernicus WorldDEM\u2122-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+  "conditions": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-30. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-30 licence.",
+  "use": "Modern relief for the observation atlas. The regional locators use the packaged ETOPO grid.",
+  "grid": "WGS84 pixel edges west, south, east, north. Bilinear sampling from 1 arcsecond posts. Heights rounded to whole metres, floored at zero. Uncovered ocean filled with zero.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest data/audits/santa-maria-1902/terrain.json --output data/audits/santa-maria-1902/terrain.json --assets data/audits/santa-maria-1902",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_N14_00_W092_00_DEM.tif",
+      "sha256": "37d8bc68715f937fc2a568d9e88245aa6323a46cc4c2e56a5836fa89febe8536",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N14_00_W092_00_DEM/Copernicus_DSM_COG_10_N14_00_W092_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N14_00_W093_00_DEM.tif",
+      "sha256": "722ed98dff93b346126682b9c3b9d77c9f765e181f0a263cdcb7d3f1f1b4b684",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N14_00_W093_00_DEM/Copernicus_DSM_COG_10_N14_00_W093_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N15_00_W092_00_DEM.tif",
+      "sha256": "f5fa33ed8fa852ac15fb9c6ed9306874893a661e5aeced0b832a443079510faf",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N15_00_W092_00_DEM/Copernicus_DSM_COG_10_N15_00_W092_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_N15_00_W093_00_DEM.tif",
+      "sha256": "5f8b9f9262089e2d99ff40dfa1f8db023c7d9ee285467aaa95d5cf72305adea3",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N15_00_W093_00_DEM/Copernicus_DSM_COG_10_N15_00_W093_00_DEM.tif",
+      "arcseconds": 1
+    }
+  ],
+  "tiles": [
+    {
+      "case": "santa-maria-1902",
+      "view": "survey",
+      "file": "edifice.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -91.70013888888889,
+        14.549861111111111,
+        -91.43013888888889,
+        14.90986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N14_00_W092_00_DEM.tif"
+      ],
+      "sha256": "f30707c5089c0af229ab169cf385275bc980635dd635821fd3fdd1dc018c2165"
+    },
+    {
+      "case": "santa-maria-1902",
+      "view": "survey",
+      "file": "colomba.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -91.89013888888888,
+        14.59986111111111,
+        -91.62013888888889,
+        14.83986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N14_00_W092_00_DEM.tif"
+      ],
+      "sha256": "765195ccf764b63b59ab2c9e17d7afccb61d87ec5807b268d5787bf9206819ef"
+    },
+    {
+      "case": "santa-maria-1902",
+      "view": "survey",
+      "file": "marcos.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -91.93013888888889,
+        14.84986111111111,
+        -91.61013888888888,
+        15.08986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N14_00_W092_00_DEM.tif",
+        "Copernicus_DSM_COG_10_N15_00_W092_00_DEM.tif"
+      ],
+      "sha256": "921737a98e49d3edf9e33bb44ff816aa2372b3104ad1bd526fb87255a96a7c93"
+    },
+    {
+      "case": "santa-maria-1902",
+      "view": "survey",
+      "file": "xela.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -92.33013888888888,
+        15.28986111111111,
+        -92.18013888888889,
+        15.42986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N15_00_W093_00_DEM.tif"
+      ],
+      "sha256": "06c5074e5b491cba017235f39b889336c95f3812ae2a871717f4a62eac3a7d35"
+    },
+    {
+      "case": "santa-maria-1902",
+      "view": "survey",
+      "file": "coffee.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        -91.99013888888888,
+        14.479861111111111,
+        -91.35013888888888,
+        15.129861111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N14_00_W092_00_DEM.tif",
+        "Copernicus_DSM_COG_10_N15_00_W092_00_DEM.tif"
+      ],
+      "sha256": "45af39ac5129e2444d2ba29ce670cb2f71c4e7f335b730cceeb02fbfdc608ecc"
+    },
+    {
+      "case": "santa-maria-1902",
+      "view": "survey",
+      "file": "coast.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        -92.12013888888889,
+        14.10986111111111,
+        -91.68013888888889,
+        14.66986111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N14_00_W092_00_DEM.tif",
+        "Copernicus_DSM_COG_10_N14_00_W093_00_DEM.tif"
+      ],
+      "sha256": "46bd317054697d56c2319176703c31504e06ffb39631e2cd32470684ef45122a"
+    },
+    {
+      "case": "santa-maria-1902",
+      "view": "survey",
+      "file": "soconusco.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        -92.49013888888888,
+        14.709861111111111,
+        -92.01013888888889,
+        15.319861111111111
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_N14_00_W093_00_DEM.tif",
+        "Copernicus_DSM_COG_10_N15_00_W093_00_DEM.tif"
+      ],
+      "sha256": "8672f95f658d3d3d56e6c3fdc86732b98d00e77086702184c19f4aefd7965a81"
+    }
+  ]
+}
