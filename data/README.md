@@ -14,7 +14,9 @@ An optional `expanded_survey` links a newer single-field edition to its reported
 
 For [Aniakchak](audits/aniakchak-1931/PHASES.md) and [Aira](audits/aira-osumi/PHASES.md) the expanded edition changes the target from opening fall to preserved airborne material across phases. Missing beds can leave only a minimum on the sequence. A ceiling on a single bed cannot cap an unknown total. Compare these surveys with care, especially where few complete measurements are available.
 
-To reproduce either expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1` or `aira-osumi` from the repository root.
+For [Pinatubo](audits/Pinatubo-1991/PHASES.md), the register separates A, B, C1, C2 and D. The expanded field uses a single preserved package per position, with the offshore ash undivided. Cross-map proximity alone cannot establish a sequence.
+
+To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi` or `pinatubo-1991-layer-c` from the repository root.
 
 ```sh
 source_csv="data/inputs/$slug-expanded-reported.csv"
