@@ -171,6 +171,15 @@ class Posterior:
             cov = np.eye(c.shape[1]) - c.T @ c
             self.geometry[gid] = (ix, j, chol, alpha, alpha @ g.basis, 0.5 * (cov + cov.T))
 
+    def compact_for_prediction(self):
+        """Keep the conditioning factors instead of dense coefficient posteriors.
+
+        Only for point predictions on newly fitted phase fields. Never compact
+        a field intended for export as a coefficient posterior.
+        """
+        self.geometry = {gid: (ix, j, chol, alpha, None, None)
+                         for gid, (ix, j, chol, alpha, _, _) in self.geometry.items()}
+
     def distribution(self, xy, noise=False, log_sd=0.0):
         xy = np.asarray(xy)
         mus = np.empty((len(self.parts), len(xy)))
@@ -186,7 +195,15 @@ class Posterior:
             if key not in bases:
                 bases[key] = basis(xy, self.axis, *key, self.covariance, self.continuation)
             b = bases[key]
-            if not noise or not g.fraction:
+            if cov is None and (not noise or not g.fraction):
+                # b (I - C'C) b' from C = L^-1 B, without a basis-sized square matrix.
+                h = b @ g.basis.T
+                mus[ix] = means[g.scale][j] + alpha @ h.T
+                t = solve_triangular(chol, h.T, lower=True)
+                v = np.sum(b*b, axis=1) - np.sum(t*t, axis=0)
+                if noise:
+                    v += g.independent**2 + np.asarray(log_sd)**2
+            elif not noise or not g.fraction:
                 mus[ix] = means[g.scale][j] + beta @ b.T
                 v = np.einsum("ij,ij->i", b @ cov, b)
                 if noise:

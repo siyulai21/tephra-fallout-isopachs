@@ -44,6 +44,9 @@ def model_input(path, output):
     record = dataset_record(path)
     if record and record.get("reported_file"):
         return path
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        if {"Phases", "SectionID", "SequenceScope"} <= set(next(csv.reader(stream), ())):
+            raise ValueError("Use joint with an explicit phase partition for a phase register")
     effective = fitting_bytes(path)
     original = path.read_bytes()
     if effective == original:

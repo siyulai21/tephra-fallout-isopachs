@@ -1,0 +1,142 @@
+"""Reproducible development products for a declared phase partition."""
+
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+from matplotlib.colors import LogNorm
+import numpy as np
+from scipy.special import logsumexp
+
+from ..core.catalog import data_directory, datasets
+from ..core.numerics import current_backend
+from ..core.phases import design, read_phases
+from ..visualization.contour_limits import local_half_width
+from ..visualization.deposit_field import PolarField, doubling_levels, polar_nodes
+from ..visualization.deposit_integrals import within_cells
+from . import joint, review
+
+
+def fields(model, n_radii=193, n_angles=240):
+    """Sample each component once at the same set of whole-Earth nodes."""
+    table = model.design.table
+    radii, xy, axis = polar_nodes(table.data, table.vent[1], n_radii, n_angles)
+    z = model.phase_logs(np.vstack((np.zeros((1, 2)), xy))) / np.log(10.)
+    if not np.isfinite(z).all():
+        raise ValueError("Nonfinite phase field on Earth")
+    z = np.vstack((np.repeat(z[:1], n_angles, axis=0), z[1:]))
+    return [PolarField(radii, column.reshape(n_radii, n_angles), axis) for column in z.T]
+
+
+def sum_grid(grids):
+    log_cm = logsumexp([np.log(10.) * g.log10_cm for g in grids], axis=0)
+    return PolarField(grids[0].radii, log_cm / np.log(10.), grids[0].axis)
+
+
+def levels(grid):
+    return np.r_[.1, .25, doubling_levels(10.**grid.log10_cm.max())]
+
+
+def _plate(path, grid, data, title, volume, *, total=False):
+    """Show physical chart distances and actual phase support on three square frames."""
+    ticks = levels(grid)
+    reach = grid.outer_crossings(.1)
+    near = local_half_width(data)
+    sites = data.xy * [1. / grid.axis, grid.axis]
+    far = np.nanmax(np.r_[np.linalg.norm(sites, axis=1), reach, 2*near]) * 1.08
+    theta = np.r_[grid.angles, 2*np.pi]
+    x, y = (np.outer(grid.radii, f(theta)) for f in (np.sin, np.cos))
+    z = np.column_stack((grid.log10_cm, grid.log10_cm[:, 0]))
+    norm = LogNorm(ticks[0], ticks[-1])
+    cmap = plt.get_cmap("viridis")
+    colours = cmap(norm(ticks))
+    fig, axes = plt.subplots(1, 3, figsize=(14, 5.6))
+    fig.subplots_adjust(left=.06, right=.976, top=.83, bottom=.21, wspace=.22)
+    for ax, width, name in zip(axes, np.geomspace(near, far, 3), ("Proximal", "Regional", "Full"), strict=True):
+        ax.contour(x, y, z, levels=np.log10(ticks), colors=colours, linewidths=1.4)
+        if total:
+            ax.scatter(*sites.T, color="#42586d", s=9, alpha=.55)
+        else:
+            upper = data.censored & ~data.interval
+            for mask, marker in ((upper, "v"), (data.interval, "s"), (~data.censored, "o")):
+                ax.scatter(*sites[mask].T, c=cmap(norm(np.exp(data.log_value[mask]))), marker=marker,
+                           s=19, edgecolors="#222831", linewidths=.5)
+        ax.scatter(0, 0, marker="*", color="#d83d25", edgecolors="white", linewidth=.7, s=110, zorder=5)
+        ax.set(xlim=(-width, width), ylim=(-width, width), aspect="equal", title=name)
+        ax.set_axisbelow(True)
+        ax.grid(color="#e1e7ec", lw=.55)
+    fig.suptitle(f"{title}    /    {volume:.4g} km³    /    Development estimate", fontsize=14)
+    axes[0].set_ylabel("North (km)")
+    axes[1].set_xlabel("East (km)")
+    bar = fig.colorbar(plt.cm.ScalarMappable(norm, cmap), cax=fig.add_axes([.16,.105,.68,.018]),
+                       orientation="horizontal", ticks=ticks)
+    bar.ax.set_xticks(ticks, labels=[f"{v:g}" for v in ticks])
+    legend = ("All training positions in grey" if total else
+              "Circles include fitted minima · Squares show interval lower endpoints · Triangles show upper limits")
+    fig.text(.5, .018, f"Thickness (cm) · Red star marks vent · {legend}", ha="center", fontsize=10)
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
+def write_review(model, output, *, excluded=(), minimum_sections=()):
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    study = model.design
+    table = study.table
+    grids = fields(model)
+    total = sum_grid(grids)
+    volumes = [within_cells(g)[0] for g in grids]
+    np.savez_compressed(output / "fields.npz", radii_km=total.radii, axis=total.axis,
+                        names=np.array(study.names), vent_lonlat=table.vent,
+                        phase_log10_cm=[g.log10_cm for g in grids], total_log10_cm=total.log10_cm)
+    report = dict(status="development only, no joint interval or coverage guarantee",
+                  base=joint.gap_thinning.NAME, numerics=current_backend().name,
+                  input_sha256=table.sha256, vent_lonlat=table.vent, excluded=sorted(excluded),
+                  assumed_totals=study.assumed_totals,
+                  unresolved=study.unresolved, minimum_sections=sorted(minimum_sections),
+                  total_km3=sum(volumes), interpolated_total_km3=within_cells(total)[0],
+                  phases={}, coupled=[], grid_shape=total.log10_cm.shape,
+                  fixed_sum_local_rank=model.calibration_rank(),
+                  calibration_parameters=2*len(study.names) if len(model.coupled_rows) else 0)
+    for i, (grid, volume, name) in enumerate(zip(grids, volumes, study.names, strict=True)):
+        direct = study.direct(i)
+        sample = table.data.subset(direct)
+        result = review.support(grid, sample, {}, levels(grid))
+        result.update(volume_km3=volume, pivot_log_cm=model.pivot[i],
+                      coefficients=model.calibration.coefficients[i].tolist(),
+                      evidence=[study.evidence[j] for j in np.flatnonzero(direct)])
+        report["phases"][name] = result
+        _plate(output / f"phase-{i+1}.png", grid, sample, name, volume)
+    logs = model.phase_logs(table.data.xy[model.coupled_rows])
+    for i, z, probabilities in zip(model.coupled_rows, logs, model.calibration.probabilities, strict=True):
+        report["coupled"].append(dict(
+            evidence=study.evidence[i], section=table.readings[i].section,
+            alternatives=[[study.names[j] for j in group] for group in study.operators[i]],
+            predicted_cm=[float(np.exp(logsumexp(z[list(group)]))) for group in study.operators[i]],
+            conditional_weights=probabilities.tolist()))
+    _plate(output / "sum.png", total, table.data, "Sum of declared phases", sum(volumes), total=True)
+    (output / "review.json").write_text(json.dumps(report, indent=2, allow_nan=False,
+                                                   default=lambda v: v.item()) + "\n")
+    return report
+
+
+def run(source, phases, output, *, exclude=(), minimum_sections=(), undifferentiated_as_total=False):
+    """Use a registered companion alone, or an explicit template-format CSV."""
+    if Path(output).exists():
+        raise ValueError("Use a fresh joint output directory")
+    paths = {r["slug"]: data_directory()/r["phases_file"] for r in datasets() if "phases_file" in r}
+    table = read_phases(paths.get(source, source))
+    if not set(exclude) <= {row.evidence for row in table.readings}:
+        raise ValueError("Unknown excluded EvidenceID")
+    if any(r.section in minimum_sections and r.evidence in exclude for r in table.readings):
+        raise ValueError("Cannot partially omit a section selected for minimum reconstruction")
+    if undifferentiated_as_total:
+        removed = {r.section for r in table.readings if r.evidence in exclude}
+        if any(r.section in removed and r.evidence not in exclude and r.phases == "undifferentiated"
+               for r in table.readings):
+            raise ValueError("Cannot convert a remaining component to a total after exclusions")
+    table = table.select([row.evidence not in exclude for row in table.readings])
+    compiled = design(table, phases, minimum_sections=minimum_sections,
+                      undifferentiated_as_total=undifferentiated_as_total)
+    model = joint.fit(compiled)
+    return write_review(model, output, excluded=exclude, minimum_sections=minimum_sections)
