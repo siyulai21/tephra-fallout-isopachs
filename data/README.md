@@ -16,7 +16,9 @@ For [Aniakchak](audits/aniakchak-1931/PHASES.md) and [Aira](audits/aira-osumi/PH
 
 For [Pinatubo](audits/Pinatubo-1991/PHASES.md), the register separates A, B, C1, C2 and D. The expanded field uses a single preserved package per position, with the offshore ash undivided. Cross-map proximity alone cannot establish a sequence.
 
-To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi` or `pinatubo-1991-layer-c` from the repository root.
+For [Taupō](audits/taupo-232/PHASES.md), the register covers the opening ash through the Taupō Plinian fall (Y1–Y5). The expanded field uses 248 minima and nine undivided distal beds. The signed Rn-C field still describes one bed within Y4.
+
+To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c` or `taupo-232` from the repository root.
 
 ```sh
 source_csv="data/inputs/$slug-expanded-reported.csv"
