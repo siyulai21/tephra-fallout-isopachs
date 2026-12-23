@@ -302,3 +302,14 @@ def fit_background(study, n_radii=193, n_angles=240):
     z = np.concatenate([joint._median(fit, pts[i:i+160]) for i in range(0, len(pts), 160)])
     values = np.r_[np.repeat(z[0], n_angles), z[1:]].reshape(n_radii, n_angles)
     return PolarField(r, values / np.log(10.), axis), joint._median(fit, study.table.data.xy)
+
+
+def reconstruct(study, floors=None, *, sharing="adaptive", one_sided=False):
+    """Return one conditional field per declared unit on a common Earth grid."""
+    background, at_sites = fit_background(study)
+    partial = None
+    if floors is not None:
+        z = background.at_xy(*floors.table.data.xy.T) * np.log(10.)
+        partial = floors, z
+    model = calibrate(study, at_sites, sharing, partial=partial, one_sided=one_sided)
+    return partition_grid(background, model)

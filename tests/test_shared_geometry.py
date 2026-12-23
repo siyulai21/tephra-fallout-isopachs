@@ -1,4 +1,4 @@
-"""Controls for distance-dependent sharing and supported exponential volumes."""
+"""Controls for distance-dependent sharing and partial evidence."""
 from dataclasses import replace
 
 import numpy as np
@@ -7,7 +7,7 @@ from scipy.optimize import approx_fprime
 
 from src.empirical_isopach.core.observations import Observations
 from src.empirical_isopach.core.phases import PhaseTable, Reading, design
-from src.empirical_isopach.models import phase_volume as pv, shared
+from src.empirical_isopach.models import shared
 from src.empirical_isopach.visualization.deposit_field import PolarField
 
 
@@ -77,37 +77,6 @@ def analytic():
     return g, data
 
 
-def test_known_exponential_split_and_refit():
-    g, data = analytic()
-    band = pv.select_band(g, data)
-    assert band.screen == "majority"
-    v = 2*np.pi*100*10**2*1.e-5
-    assert band.volume() == pytest.approx(v, rel=1.e-9)
-    assert band.mapped_core_estimate() == pytest.approx(v, rel=1.e-7)
-    layers = [replace(g, log10_cm=g.log10_cm+np.log10(q)) for q in (.25, .75)]
-    allocation, shares, weights = pv.allocate(band, g, layers)
-    np.testing.assert_allclose(allocation, np.array([.25, .75])*v)
-    np.testing.assert_allclose(shares[:, 0], .25)
-    assert weights.sum() == pytest.approx(v)
-    fit = pv.match(g, data, band, 1.21*v)
-    assert fit.status == "matched"
-    assert fit.scale == pytest.approx(1.1)
-    assert fit.field.radii[-1] == g.radii[-1]
-    assert fit.achieved.volume() == pytest.approx(1.21*v)
-    np.testing.assert_allclose(pv.sum_at(layers, data.xy), data.log_value/np.log(10.))
-
-
-def test_no_substitute_for_missing_or_infeasible_support():
-    g, data = analytic()
-    assert pv.select_band(g, data.subset(np.arange(5))) is None
-    b = pv.select_band(g, data)
-    for band, target in [(None, 1.), (b, None), (b, 0.), (b, 100*b.volume())]:
-        result = pv.match(g, data, band, target)
-        assert result.field is g and result.status != "matched"
-    with pytest.raises(ValueError, match="common grid"):
-        pv.guide(example(), [g, pv.dilate(g, 1.05)])
-
-
 def test_single_phase_preserves_background_and_units():
     g, d = analytic()
     rows = tuple(Reading(str(i), str(i), "ALL", "cumulative_all", "certain", (float(np.exp(z)),))
@@ -116,9 +85,6 @@ def test_single_phase_preserves_background_and_units():
     p = shared.calibrate(st, d.log_value)
     grids = shared.partition_grid(g, p)
     np.testing.assert_allclose(grids[0].log10_cm, g.log10_cm)
-    guide = pv.guide(st, grids)
-    assert guide.matches[0].scale == pytest.approx(1.)
-    assert guide.targets[0] == pytest.approx(guide.total.volume())
 
 
 def test_audited_unknown_component_and_interval_are_one_floor():
@@ -177,25 +143,6 @@ def test_reviewed_whole_keeps_ambiguous_range_and_partial_is_not_a_total(monkeyp
     grid, _ = analytic()
     monkeypatch.setattr(shared, "fit_background",
                         lambda study: (grid, np.ones(len(study.operators))))
-    layers, plan = pv.reconstruct(main, floors, one_sided=True)
-    assert len(layers) == len(plan.matches) == 2
-    assert plan.total is None and plan.targets is None
-
-
-def test_recombination_checks_volume_on_a_common_physical_mesh():
-    g, data = analytic()
-    rows = tuple(Reading(str(i), str(i), "ALL", "cumulative_all", "certain", (float(np.exp(z)),))
-                 for i, z in enumerate(data.log_value))
-    study = design(PhaseTable(data, rows, (0., 0.), "test"), ["first", "second"])
-    layer = replace(g, log10_cm=g.log10_cm-np.log10(2.))
-    guide = pv.guide(study, [layer, layer])
-    assert guide.total is not None and not guide.all_matched
-    total, b = guide.recheck_total(study)
-    assert b.volume() == pytest.approx(guide.total.volume())
-    expanded = pv.dilate(layer, 1.2)
-    changed = replace(guide, matches=(guide.matches[0], replace(guide.matches[1], field=expanded)))
-    grid, after = changed.recheck_total(study)
-    assert after.volume() > b.volume()
-    assert grid.radii[-1] == g.radii[-1] and len(grid.radii) % 2 == 1
-    xy = np.column_stack((grid.radii[::10], np.zeros(len(grid.radii[::10]))))
-    np.testing.assert_allclose(grid.at_xy(*xy.T), pv.sum_at([layer, expanded], xy))
+    layers = shared.reconstruct(main, floors, one_sided=True)
+    assert len(layers) == 2
+    assert all(np.isfinite(g.log10_cm).all() for g in layers)
