@@ -34,8 +34,8 @@ class Gap:
             return None
         return cls(earth, rays[i] + steps[i] / 2., steps[i])
 
-    def offset(self, xy, current, control):
-        """Log cm correction from latent medians, independent of observation noise."""
+    def adjustment(self, xy, current, control):
+        """Return the latent log shift and additional new-bed variance."""
         axis = self.earth.axis_scale
         x, y = (np.asarray(xy) * [1. / axis, axis]).T
         angle = _distance(np.arctan2(x, y), self.centre)
@@ -51,25 +51,28 @@ class Gap:
         weight = (1. - radial * outside) * _smooth((self.width - np.pi) / (TURN / 12.))
         inside = np.cos(.5 * np.pi * np.minimum(angle / half, 1.))**2
         # Confine the extra directional contrast to regional distances.
-        # Two powers of effective distance encode geometric dilution.
+        # One log distance ratio, at most a factor of two in thickness.
         contrast = inside * _smooth(distance / CORE_KM)
-        pressure = 2. * np.log1p(radial * contrast)
+        pressure = np.log1p(radial * contrast)
 
         # Smooth lower envelope. At full weight the resulting median is
         # bounded by both current and control - pressure, including the edges.
         tau = .1 * (1. + contrast)
-        return -weight * tau * np.logaddexp(0., (current - control + pressure) / tau)
+        difference = current - control
+        offset = -weight * tau * np.logaddexp(0., (difference + pressure) / tau)
+
+        # A real lobe may be unsampled. Keep the disagreement between
+        # fits even where the primary already thins beyond the bound.
+        # Treat warp and extra pressure as independent log-scale risks.
+        variance = weight**2 * (difference**2 + pressure**2)
+        return offset, variance
 
 
-def _translate(law, offset, noise):
+def _translate(law, offset, extra_variance):
     """Translate both components of a pool by exactly the same latent correction."""
     def move(component):
-        variance = component.variances
-        if noise:
-            # Uncertain cause of a gap. Allow one correction magnitude of
-            # independent new-bed scatter, separate from reported error.
-            variance = variance + offset**2
-        return Marginals(component.weights, component.means + offset, variance)
+        return Marginals(component.weights, component.means + offset,
+                         component.variances + extra_variance)
 
     if isinstance(law, _Pool):
         return _Pool(move(law.original), move(law.narrow), law.weight)
@@ -88,15 +91,17 @@ class GapThinning:
         else:
             current = self.current.distribution(xy).quantile(.5)
         control = self.control.distribution(xy).quantile(.5)
-        return current, self.gap.offset(xy, current, control)
+        shift, extra = self.gap.adjustment(xy, current, control)
+        return current, shift, extra
 
     def median(self, xy):
-        current, offset = self._prediction(xy)
+        current, offset, _ = self._prediction(xy)
         return current + offset
 
     def distribution(self, xy, noise=False, log_sd=0.):
-        _, offset = self._prediction(xy)
-        return _translate(self.current.distribution(xy, noise, log_sd), offset, noise)
+        _, offset, extra = self._prediction(xy)
+        law = self.current.distribution(xy, noise, log_sd)
+        return _translate(law, offset, extra if noise else 0.)
 
 
 def fit(data, latitude):

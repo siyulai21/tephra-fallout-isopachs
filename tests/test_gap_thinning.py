@@ -1,4 +1,6 @@
 """A post-fit angular constraint must survive compensation at the gap edges."""
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 
@@ -37,14 +39,23 @@ def test_envelope_including_seam_edges_and_poles():
         points = rays(bearings + rotation)
         for difference in [-5., -.3, 0., 1., 8.]:
             # Both signs, including a refit that pushes the tip outwards.
-            change = gap.offset(points, difference, 0.)
+            change, _ = gap.adjustment(points, difference, 0.)
             assert np.all(change <= 0.)
             assert np.max(difference + change) <= 1.e-12
             assert change[240] < change[0]
             np.testing.assert_allclose(change, change[::-1], atol=1.e-12)
         for radius in (0., EARTH.rho_max):
-            change = gap.offset(rays(bearings, radius), .3, 0.)
+            change, _ = gap.adjustment(rays(bearings, radius), .3, 0.)
             np.testing.assert_allclose(change, change[0], atol=1.e-12)
+
+
+def test_disagreement_survives_an_already_fast_thinning_fit():
+    gap = thinning.Gap(EARTH, np.radians(270.), np.radians(240.))
+    # Even a negligible correction can mask a difference between fields.
+    change, extra = gap.adjustment(rays([270., 150.], 30.), -4., 0.)
+    pressure = np.log1p(30.**2 / (30.**2 + 3.**2))
+    np.testing.assert_allclose(change, 0., atol=1.e-7)
+    np.testing.assert_allclose(extra, [16. + pressure**2, 16.])
 
 
 def test_pool_keeps_its_weights_and_uses_one_latent_shift():
@@ -52,12 +63,12 @@ def test_pool_keeps_its_weights_and_uses_one_latent_shift():
         return Marginals(np.array([1.]), np.full((1, 3), mean), np.ones((1, 3)))
     pool = _Pool(law(0.), law(2.), np.array([0., .5, 1.]))
     shift = np.array([-.5, -1., -.25])
-    latent = thinning._translate(pool, shift, False)
+    latent = thinning._translate(pool, shift, 0.)
     np.testing.assert_allclose(latent.quantile(.5), pool.quantile(.5) + shift, atol=1.e-10)
-    bed = thinning._translate(pool, shift, True)
+    bed = thinning._translate(pool, shift, .3)
     np.testing.assert_array_equal(bed.weight, pool.weight)
     for part in (bed.original, bed.narrow):
-        np.testing.assert_allclose(part.variances[0], 1. + shift**2)
+        np.testing.assert_allclose(part.variances[0], 1.3)
 
 
 def test_spurr_one_centimetre_tip_contracts():
@@ -86,11 +97,11 @@ def test_transition_and_edges_are_smooth():
     for width in (180.01, 195., 210., 270.):
         half = np.radians(width / 2.)
         gap = thinning.Gap(EARTH, np.radians(270.), 2. * half)
-        changes.append(gap.offset(centre, 1., 0.)[0])
+        changes.append(gap.adjustment(centre, 1., 0.)[0][0])
         # Check the gap boundary and the end of its sampled-side shoulder.
         for edge in (270. + width / 2., 300. + width / 2.):
             angles = edge + np.array([-.001, 0., .001])
-            offsets = gap.offset(rays(angles), 1., 0.)
+            offsets, _ = gap.adjustment(rays(angles), 1., 0.)
             assert np.all(offsets <= 0.)
             np.testing.assert_allclose(offsets, offsets[1], atol=1.e-8, rtol=0.)
     assert abs(changes[0]) < 1.e-6
@@ -99,7 +110,7 @@ def test_transition_and_edges_are_smooth():
 
 
 def test_radial_truncation_only_returns_original_fit(monkeypatch):
-    data = type("Survey", (), {"xy": rays(range(0, 360, 15))})()
+    data = SimpleNamespace(xy=rays(range(0, 360, 15)))
     original = object()
 
     def fit(survey, latitude, *, transport):
