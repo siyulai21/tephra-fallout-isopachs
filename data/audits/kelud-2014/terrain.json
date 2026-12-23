@@ -1,0 +1,220 @@
+{
+  "credit": "Produced using Copernicus WorldDEM\u2122-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+  "conditions": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-30. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-30 licence.",
+  "use": "Modern relief for the observation atlas. The regional locators use the packaged ETOPO grid.",
+  "grid": "WGS84 pixel edges west, south, east, north. Bilinear sampling from 1 arcsecond posts. Heights rounded to whole metres, floored at zero. Uncovered ocean filled with zero.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest data/audits/kelud-2014/terrain.json --output data/audits/kelud-2014/terrain.json --assets data/audits/kelud-2014",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_S07_00_E109_00_DEM.tif",
+      "sha256": "a7831917548fea5f52b33ceb7b8b55fba6fb1a1b4654f2023841dbac621d8032",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S07_00_E109_00_DEM/Copernicus_DSM_COG_10_S07_00_E109_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S07_00_E110_00_DEM.tif",
+      "sha256": "f29c88bda8e9de2b8b3de67576a1cb8c551099150b1128c2ffc103abba31402f",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S07_00_E110_00_DEM/Copernicus_DSM_COG_10_S07_00_E110_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S07_00_E111_00_DEM.tif",
+      "sha256": "ca5e6a7d399d169fd4bf3780b1b2dc2a94385006d21f7d680daad1b0cc6f85a3",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S07_00_E111_00_DEM/Copernicus_DSM_COG_10_S07_00_E111_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S07_00_E112_00_DEM.tif",
+      "sha256": "0b281572e43ccadecca7b3ba27fe92263de152457895595a6f06714cf53c719f",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S07_00_E112_00_DEM/Copernicus_DSM_COG_10_S07_00_E112_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S07_00_E113_00_DEM.tif",
+      "sha256": "4e1824d2ed18573fe9ff69757809c85762a6b34905bfed5a85a1752c508b8422",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S07_00_E113_00_DEM/Copernicus_DSM_COG_10_S07_00_E113_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S08_00_E109_00_DEM.tif",
+      "sha256": "5da4c2e5f8cb559a322700d6d3a318b0c331992043118be21e7c5c21a155c003",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S08_00_E109_00_DEM/Copernicus_DSM_COG_10_S08_00_E109_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S08_00_E110_00_DEM.tif",
+      "sha256": "a05b868a38f3af770ad72dbcaf6310ad2bb904ec0e7dc723449caeb5b7eb521c",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S08_00_E110_00_DEM/Copernicus_DSM_COG_10_S08_00_E110_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S08_00_E111_00_DEM.tif",
+      "sha256": "db1d2dbcac378db9da01f6ab5c1d067b9ee9a22184b5ddf7cac82af0f1acedf6",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S08_00_E111_00_DEM/Copernicus_DSM_COG_10_S08_00_E111_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S08_00_E112_00_DEM.tif",
+      "sha256": "780d4e16049fc0fab1c0f68215b4fa02cf920353b46818d443d9e214cffd36cd",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S08_00_E112_00_DEM/Copernicus_DSM_COG_10_S08_00_E112_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S08_00_E113_00_DEM.tif",
+      "sha256": "cbac4de4a095eb91601d85d7a0bd64eabb1e74a53f8367c1e297e7edef974758",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S08_00_E113_00_DEM/Copernicus_DSM_COG_10_S08_00_E113_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S09_00_E110_00_DEM.tif",
+      "sha256": "44b2937477ef012d8f358fd22f2713006d1a1e1ce5bbc02dbf54e3c8cade1428",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S09_00_E110_00_DEM/Copernicus_DSM_COG_10_S09_00_E110_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S09_00_E111_00_DEM.tif",
+      "sha256": "75a3c8b3611ecb4243f1207c735bd4ea773cbb3e278646ba7ff80328a4efa41e",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S09_00_E111_00_DEM/Copernicus_DSM_COG_10_S09_00_E111_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S09_00_E112_00_DEM.tif",
+      "sha256": "383f4b0be6de31c2913420017b718b924aea07707417977c434086527769151d",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S09_00_E112_00_DEM/Copernicus_DSM_COG_10_S09_00_E112_00_DEM.tif",
+      "arcseconds": 1
+    },
+    {
+      "file": "Copernicus_DSM_COG_10_S09_00_E113_00_DEM.tif",
+      "sha256": "bffdf416e194db1b29a37a0f740a2b56396d97ef5df06c494ad56c9db2428eed",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S09_00_E113_00_DEM/Copernicus_DSM_COG_10_S09_00_E113_00_DEM.tif",
+      "arcseconds": 1
+    }
+  ],
+  "tiles": [
+    {
+      "case": "kelud-2014",
+      "view": "survey",
+      "file": "edifice.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        112.15986111111111,
+        -8.055138888888889,
+        112.45486111111111,
+        -7.810138888888888
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S08_00_E112_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S09_00_E112_00_DEM.tif"
+      ],
+      "sha256": "a001c85641b47a6055979807bedd224d3d80ff308f71255d94d68b8df37f6403"
+    },
+    {
+      "case": "kelud-2014",
+      "view": "survey",
+      "file": "east.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        111.77986111111112,
+        -8.180138888888889,
+        112.58986111111112,
+        -7.310138888888888
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S08_00_E111_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S08_00_E112_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S09_00_E111_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S09_00_E112_00_DEM.tif"
+      ],
+      "sha256": "2b8e4a1ef26a0e30e1ad3b68df42ce14ad596e0fccbd3c7eab13e9d323a95398"
+    },
+    {
+      "case": "kelud-2014",
+      "view": "survey",
+      "file": "north.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        111.98986111111111,
+        -7.650138888888889,
+        112.90986111111111,
+        -7.090138888888888
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S08_00_E111_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S08_00_E112_00_DEM.tif"
+      ],
+      "sha256": "7d307ac5220158f2b9c05ed25be4532ad9895a70b1e55bb686697818777e7704"
+    },
+    {
+      "case": "kelud-2014",
+      "view": "survey",
+      "file": "south.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        111.81986111111111,
+        -8.24013888888889,
+        112.45986111111111,
+        -7.720138888888888
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S08_00_E111_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S08_00_E112_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S09_00_E111_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S09_00_E112_00_DEM.tif"
+      ],
+      "sha256": "85a2c5c7df966036561c1232bc31d98ef30a70d273473fdefcb1eef88ecbddae"
+    },
+    {
+      "case": "kelud-2014",
+      "view": "survey",
+      "file": "west.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        110.10986111111112,
+        -8.110138888888889,
+        110.49986111111112,
+        -7.5401388888888885
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S08_00_E110_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S09_00_E110_00_DEM.tif"
+      ],
+      "sha256": "a503785fbfb5d93ad88360c4aebb00908a1c08f602a3b0ff5f55edb6c24f8aa1"
+    },
+    {
+      "case": "kelud-2014",
+      "view": "survey",
+      "file": "java.npz",
+      "key": "elevation",
+      "arcseconds": 15,
+      "bounds": [
+        109.64986111111112,
+        -8.950138888888889,
+        113.24986111111112,
+        -6.100138888888888
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S07_00_E109_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S07_00_E110_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S07_00_E111_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S07_00_E112_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S07_00_E113_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S08_00_E109_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S08_00_E110_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S08_00_E111_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S08_00_E112_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S08_00_E113_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S09_00_E110_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S09_00_E111_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S09_00_E112_00_DEM.tif",
+        "Copernicus_DSM_COG_10_S09_00_E113_00_DEM.tif"
+      ],
+      "sha256": "3ae2fc28f721a5585b462a8a76e6e599482ba51133849098be10bd704c68176d"
+    }
+  ]
+}
