@@ -1,8 +1,11 @@
 """Keep the published downloads and map tied to the exact accepted editions."""
+from base64 import b64encode
 import csv
+from hashlib import sha256
+from html.parser import HTMLParser
 from io import StringIO
 import json
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 import numpy as np
 import pytest
@@ -13,6 +16,35 @@ from empirical_isopach.core.projection import make_laea_transform
 from empirical_isopach.visualization.deposit_field import read_grid
 from empirical_isopach.visualization.deposit_maps import UNDER, colours
 from scripts import build_catalogue as export
+
+
+def test_atlas_bootstrap_uses_local_assets():
+    """The catalogue and map can start even when a third-party CDN is blocked."""
+    docs = export.ROOT / "docs"
+    scripts, stylesheets = [], []
+
+    class AtlasAssets(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if tag == "script" and "src" in attrs:
+                assert "defer" in attrs
+                source, assets = attrs["src"], scripts
+            elif tag == "link" and attrs.get("rel") == "stylesheet":
+                source, assets = attrs["href"], stylesheets
+            else:
+                return
+            url = urlsplit(source)
+            assert not url.scheme and not url.netloc and not url.path.startswith("/")
+            asset = (docs / url.path).resolve()
+            assert asset.is_relative_to(docs) and asset.is_file()
+            if "integrity" in attrs:
+                digest = b64encode(sha256(asset.read_bytes()).digest()).decode()
+                assert attrs["integrity"] == f"sha256-{digest}"
+            assets.append(asset.name)
+
+    AtlasAssets().feed((docs / "index.html").read_text(encoding="utf-8"))
+    assert scripts.index("leaflet.js") < scripts.index("atlas.js")
+    assert "leaflet.css" in stylesheets
 
 
 def test_registered_package_data():
