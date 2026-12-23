@@ -1,6 +1,6 @@
 # Sunset Crater, c. 1085
 
-**Angular Reach + transport trend** · 97 accepted observations · c. 1085 CE · Fissure and central-vent scoria, interbeds and waning ash
+**Angular Reach + gap thinning** · 97 accepted observations · c. 1085 CE · Fissure and central-vent scoria, interbeds and waning ash
 
 The whole-Earth median map integrates to **0.6989 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.4666 and 1.273 km³. These describe local uncertainty. The model supplies no joint volume interval.
 

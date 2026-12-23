@@ -1,7 +1,7 @@
 {
   "identity": {
-    "model": "angular-reach+transport-trend",
-    "protocol": "angular-reach-transport-trend-v1",
+    "model": "angular-reach+gap-thinning",
+    "protocol": "angular-reach-gap-thinning-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
     "engine_sha256": "b43af6dc428430426bbd60ecafdf60b9ad5b05849bf878dd1bd8ae53d3a17b3d",
@@ -117,12 +117,13 @@
     98
   ],
   "fit": {
-    "model": "angular-reach+transport-trend",
-    "protocol": "angular-reach-transport-trend-v1",
+    "model": "angular-reach+gap-thinning",
+    "protocol": "angular-reach-gap-thinning-v1",
     "input_sha256": "678025d79daf452f48026cbf41d6c45d4a72c69eeff209623e9ab970aa8c0a98",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
+    "gap_thinning": null,
     "protected_arcs_deg": [],
     "training_bearings": 97,
     "rings_km": [

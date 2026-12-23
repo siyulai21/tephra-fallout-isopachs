@@ -1,15 +1,48 @@
-# Sunset Crater, Arizona · c. 1085 CE
+# Sunset Crater (Arizona, USA)
 
-[Age and chronology](https://doi.org/10.1016/j.jvolgeores.2019.08.001) · [Field audit](../../data/audits/sunset-crater-1085/README.md) · [Reported CSV](../../data/inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../data/inputs/sunset-crater-1085-fitting.csv) · [Phase observations](../../data/inputs/sunset-crater-1085-phases.csv) · [Observation atlas and site index](observations/README.md)
+**Eruption age** c. 1085 CE · **Mapped fallout** Fissure and central-vent scoria, interbeds and waning ash. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2019.08.001)
 
-## Fissure, central-vent and waning fallout
+## Primary reconstruction
 
-The [Angular Reach + transport trend reconstruction](results/angular-reach+transport-trend/README.md) covers the opening fissure, vent migration, three subplinian units, intervening fall beds and any late primary ash preserved in undivided sections. Reworked cover is excluded. The discontinuous waning beds have no separate depth register. The 97 sections include 89 minima and eight logged depths.
+**[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 97 observations · **0.6989 km³** of bulk fallout on the median map.
 
-![Sunset Crater median thickness and sites at three scales](results/angular-reach+transport-trend/deposit.png)
+[Reported CSV](../../data/inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../data/inputs/sunset-crater-1085-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e80092141134641d874957f472ab85b236bd8137/eruptions/sunset-crater-1085/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/sunset-crater-1085/provenance.json) · [Field audit and sensitivity](../../data/audits/sunset-crater-1085/README.md)
 
-The median field integrates to **0.6989 km³** of bulk airfall. Pointwise quartile maps integrate to 0.4666 and 1.273 km³. No joint volume interval is available. [Exponential, power-law and Weibull estimates](results/angular-reach+transport-trend/volume-methods/volume-methods.csv) give 0.366, 14.743 and 0.402 km³. The large power-law tail extrapolates far outside field control.
+[Phase observations](../../data/inputs/sunset-crater-1085-phases.csv) · [97 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 3 complete, 77 partial, 17 unknown
 
-The 8 cm outline encloses 95 sites. The 128 cm line misses all eight minima at least that thick. The median is lower than 43 of 89 field minima and 47.4% of its integral lies beyond the farthest station. Geographic, quadrant and outer-distance holdouts give measured log losses of 0.891, 0.867 and 0.615 with 100% coverage of eight, eight and five measurements at nominal 95%. These concentrate along one transect. Minimum exceedance losses are 1.008, 0.881 and 1.059.
+The linked transport-trend fit gives the same 0.6989 km³ and holdout scores. The 8 cm line reaches 25.7 km ESE, enclosing 95 of 97 sites. It extends west through pits with no preserved bed. In the intermediate view the 64 cm line misses 11 of 23 eligible sections. The proximal 128 cm loop encloses SC034 alone. The median falls below 43 of 89 minima, including 43 cm at T55 (≥173) and 102 cm at Amos H (≥300). The eight measured logs cluster on one transect, limiting the meaning of nominal 95% coverage. About 47% of the volume lies beyond the farthest station. The 14.74 km³ power-law estimate depends on a long unsupported tail. Use the observation atlas for local relief. The map cannot isolate patchy waning ash.
 
-[Fit diagnostics](results/angular-reach+transport-trend/report.json) · [Held-out predictions](results/angular-reach+transport-trend/folds.csv) · [Field support](results/angular-reach+transport-trend/support.json) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [Checksums](results/angular-reach+transport-trend/artifacts.json)
+![Sunset Crater (Arizona, USA) at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
+
+The 8 cm outer contour encloses 95 of 97 accepted records. The largest gap between station bearings spans 49.3° clockwise from 294.5°. It accounts for **0.07 km³ (10.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+
+### Geometry and prediction
+
+The median grid peaks at 230 cm 0.973 km from the vent at 109.5° clockwise from north. The nearest accepted site is 1.8 km from this peak. Check the [station predictions](results/angular-reach+gap-thinning/sites.csv) before interpreting a maximum between sites.
+
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 5/5 | 5 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+gap-thinning/support.json) · [Each contour and its field support](results/angular-reach+gap-thinning/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 8 | 0.891 | 100.0% | 89 | 1.008 |
+| Quadrants | 8 | 0.867 | 100.0% | 89 | 0.881 |
+| Outer distance band | 5 | 0.615 | 100.0% | 20 | 1.059 |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+gap-thinning/folds.csv) · [Fit diagnostics](results/angular-reach+gap-thinning/report.json) · [Map checks](results/angular-reach+gap-thinning/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 0.6989 | 0.3664 | 14.74 | 0.4024 |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.467 and 1.27 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+gap-thinning/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+gap-thinning/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+gap-thinning/median-grid.npz) · [Reconstruction files](results/angular-reach+gap-thinning/README.md)

@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 23 December 2026 UTC · Sunset Crater
+
+[Sunset Crater](../../data/audits/sunset-crater-1085/README.md) adds 97 Arizona sections and 227 phase readings. The catalogue has 48 eruptions and 24 phase registers. Check the original Amos logs and distal ash chemistry before extending beyond the field survey. Resolve T23 and T37 with field GPS if available. The power-law tail reaches 14.74 km³ against 0.699 from the median grid.
+
 ## Handover on 23 December 2026 UTC · Santa María
 
 [Santa María 1902](../../data/audits/santa-maria-1902/README.md) brings coverage to 47 eruptions and 23 phase registers. The 73 sites have 86 phase readings across 74 sections. Keep the two Las Mercedes profiles separate. The Mexican returns control the thin tail. Seek the original Chicharras and Laguna sheets, plantation maps for Belize and La Playa and a field key for the Williams & Self inset. Quadrant coverage is 60.3%.
-
-## Handover on 23 December 2026 UTC · Hudson
-
-[Hudson 1991](../../data/audits/hudson-1991/PHASES.md) brings phase coverage to 22 of 46. The 149 readings yield 127 mapped positions across both falls. Preserve the signed Phase II comparison. Use the corrected Patos range and exclude LS_G04 in new work. Seek first-fall stations inland of the ports, the Argentine strip coordinates and the Scasso station table. Kikai-Akahoya is next, subject to directives and open reviews.
 
 ## Session cadence
 
