@@ -1,4 +1,4 @@
-"""Index fitting targets and check archived phase evidence for four eruptions."""
+"""Index fitting targets, serialize field sections and check archived phase evidence."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -27,6 +27,40 @@ def index(table, key):
     if len(items) != len(table) or not all(items):
         raise ValueError(f"Duplicate or empty {key}")
     return items
+
+
+def phase_row(evidence, section, site, lon, lat, vent, phases, cm, reference, *,
+              kind="measurement", upper=None, scope="single_phase", attribution="certain"):
+    """Preserve the qualifier for the named bed or package, independently of event coverage."""
+    completeness = {"measurement": "complete", "interval": "range",
+                    "upper_limit": "upper_limit", "lower_limit": "minimum"}[kind]
+    high = float(upper) if upper is not None else float("inf")
+    if (kind == "interval") != (upper is not None) or not 0 < float(cm) < high:
+        raise ValueError(f"Check phase thickness or endpoints for {evidence}")
+    return dict(EvidenceID=evidence, SectionID=section, Site=site, Lon=lon, Lat=lat,
+                Thickness=cm if kind == "measurement" else "",
+                **{"Vent Lon": vent[0], "Vent Lat": vent[1]}, Kind=kind,
+                Limit_cm=cm if kind.endswith("_limit") else "",
+                Lower_cm=cm if kind == "interval" else "", Upper_cm=upper or "",
+                Phases=phases, SequenceScope=scope, PhaseAttribution=attribution,
+                ThicknessCompleteness=completeness, Reference=reference)
+
+
+def phase_bytes(records):
+    """Check identities before writing the shared field template. A proxy can serve multiple sections."""
+    index(records, "EvidenceID")
+    locations = {}
+    for row in records:
+        section = row["SectionID"]
+        location = row["Site"], row["Lon"], row["Lat"]
+        if not section or locations.setdefault(section, location) != location:
+            raise ValueError(f"Inconsistent section {section}")
+    stream = io.StringIO(newline="")
+    columns = (ROOT / "templates/phases.csv").read_text(encoding="utf-8").strip().split(",")
+    writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(records)
+    return stream.getvalue().encode()
 
 
 def catalogue():

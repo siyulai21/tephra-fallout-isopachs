@@ -6,9 +6,9 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 123 observations · **0.7933 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vesuvius-pollena-472/provenance.json)
+[Reported CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/vesuvius-pollena-472-phases.csv) · [Field provenance](../../data/audits/vesuvius-pollena-472/provenance.json)
 
-The main sequence and late ash form a northeast lobe. Section 33 records at least 40 cm beyond the 32 cm contour. Only part of the fallout is quantified at 86 sites. The southwest flank has little direct support and its thinning depends on the prior. The power-law tail diverges on an infinite plane. **The 222.6° survey gap activates an upwind-thinning prior. Wind direction remains uncertain.**
+The main sequence and late ash form a northeast lobe. Section 33 records at least 40 cm beyond the 32 cm contour. Only part of the fallout is quantified at 86 sites. The southwest flank has little direct support and its thinning depends on the prior. The Aeclanum sections and Monticchio lake bed extend the phase table only. Treating the theatre and lake as minima raises the integral by 48% in a separate trial. The power-law tail diverges on an infinite plane. **The 222.6° survey gap activates an upwind-thinning prior. Wind direction remains uncertain.**
 
 ![Somma–Vesuvius, Pollena eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 

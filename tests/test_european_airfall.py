@@ -167,6 +167,43 @@ def test_world_occurrence_review_keeps_bed_contacts_and_secondary_facies_distinc
     verify()
 
 
+def test_pollena_companion_keeps_distal_sections_and_workbook_components_separate():
+    from benchmarks import mediterranean_airfall as survey
+
+    files = survey.build()
+    path = ROOT / "data/inputs/vesuvius-pollena-472-phases.csv"
+    assert files[path] == path.read_bytes()
+    phases = read_csv(path)
+    beds = {r["EvidenceID"]: r for r in phases}
+    assert len(beds) == len(phases) == 182
+    assert len({r["SectionID"] for r in phases}) == 127
+    raw, _ = survey.field_database()
+    expected = set()
+    for _, cells in raw:
+        n = int(cells["A"])
+        for col, unit in (("E", "472_PRIM"), ("F", "472_ASH")):
+            value = float(cells.get(col, 0)) * 100
+            if not value or n == 288 or (n == 146 and col == "F"):
+                continue
+            sid = f"DV472-{n:03d}"
+            key = f"{sid}-{col}"
+            expected.add(key)
+            r = beds[key]
+            assert (r["SectionID"], r["Phases"]) == (sid, unit)
+            minimum = cells["M"] == "Y"
+            assert r["ThicknessCompleteness"] == ("minimum" if minimum else "complete")
+            assert abs(float(r["Limit_cm" if minimum else "Thickness"]) - value) < 1e-9
+    assert beds.keys() - expected == {"AEC-B10-fine", "AEC-T5b-coarse", "AEC-T5b-fine", "LGM-TM-2b"}
+    assert beds["DV472-146-E"]["Thickness"] == "18"
+    bath, theatre = beds["AEC-B10-fine"], beds["AEC-T5b-coarse"]
+    assert (bath["Lon"], bath["Lat"]) == (theatre["Lon"], theatre["Lat"])
+    assert bath["SectionID"] != theatre["SectionID"] == beds["AEC-T5b-fine"]["SectionID"]
+    assert (bath["Lower_cm"], bath["Upper_cm"]) == ("10", "12")
+    assert (theatre["Lower_cm"], theatre["Upper_cm"], beds["AEC-T5b-fine"]["Thickness"]) == ("8", "11", "18")
+    lake = beds["LGM-TM-2b"]
+    assert (lake["Thickness"], lake["SequenceScope"]) == ("3.5", "undifferentiated_distal")
+
+
 def test_vesuvius_preserves_components_without_counting_secondary_deposits():
     from benchmarks.mediterranean_airfall import build_1631, field_database, locality_1631
 

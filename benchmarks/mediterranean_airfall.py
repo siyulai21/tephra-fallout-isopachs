@@ -3,11 +3,13 @@ import argparse
 from collections import Counter
 from decimal import Decimal
 from hashlib import sha256
+import json
 
 from pyproj import Transformer
 
-from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, record
+from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, json_bytes, record
 from benchmarks.japanese_caldera_airfall import publication_files
+from benchmarks.phase_sources import phase_bytes, phase_row
 from benchmarks.sakurajima_satsuma import csv_bytes, sheet
 
 SLUG = "vesuvius-pollena-472"
@@ -140,6 +142,47 @@ def field_database():
     return sites, original
 
 
+def pollena_phases(rows):
+    """Keep the survey's two packages separate, including intact components at incomplete sites."""
+    vent = tuple(f"{v:.9f}" for v in VENT)
+    beds = []
+    for row in rows:
+        sid = row["id"]
+        if not row["kind"] and sid != "DV472-146":
+            continue
+        for col, unit, field in (("E", "472_PRIM", "main_m"), ("F", "472_ASH", "ash_m")):
+            if not row[field] or (sid == "DV472-146" and col == "F"):
+                continue
+            cm = centimetres(row[field])
+            if not cm:  # T38 reports zero in F, with no calibrated detection threshold.
+                continue
+            flag = row["erosion_472"]
+            ref = (f"Di Vito et al. (2024), doi:10.5281/zenodo.10814860, Dataset "
+                   f"{col}{row['workbook_row']} ({row[field]} m), ID {row['source_id']}, M={flag}")
+            if sid == "DV472-146":
+                ref += ". US1 main only. Alternative to US2 at this excavation. Ash disputed."
+            beds.append(phase_row(f"{sid}-{col}", sid, row["site"], row["longitude"], row["latitude"],
+                                  vent, unit, cm, ref, kind="lower_limit" if flag == "Y" else "measurement"))
+
+    # The baths and theatre share only a gazetteer position. The third theatre bed is truncated.
+    source = ("De Simone & Russell (2019), doi:10.1017/S1047759419000187, author ms p. 14, "
+              "Aeclanum proxy DARE 21759")
+    for sid, site, unit, cm, upper, note in (
+        ("AEC-B10", "Baths Room 10", "fine", 10, 12, "Fig. 12, primary ash on pavement or silt"),
+        ("AEC-T5b", "Theatre Trench 5b", "coarse", 8, 11, "Fig. 13, lowest coarse ash"),
+        ("AEC-T5b", "Theatre Trench 5b", "fine", 18, None, "Fig. 13, middle fine ash below eroded top"),
+    ):
+        beds.append(phase_row(f"{sid}-{unit}", sid, f"Aeclanum · {site}", "15.010364", "41.054064",
+                              vent, f"AEC_{unit}", cm, f"{source}. {note}",
+                              kind="interval" if upper else "measurement", upper=upper, attribution="ambiguous"))
+    beds.append(phase_row("LGM-TM-2b", "LGM-BDEJ", "Lago Grande di Monticchio", "15.6054", "40.9311",
+                          vent, "undifferentiated", "3.5",
+                          "Wulf et al. (2004), doi:10.1016/j.quaint.2004.01.028, Table 1, TM-2b 35 mm. "
+                          "Composite profile, IntChron wulf2007dts lake proxy. Excludes TM-2a (AD 512).",
+                          scope="undifferentiated_distal", attribution="unknown"))
+    return phase_bytes(beds)
+
+
 def build():
     sites, original = field_database()
     rows = [locality(number, cells) for number, cells in sites]
@@ -152,6 +195,12 @@ def build():
     files = publication_files(SLUG, VENT, DEFINITION, rows, inputs / f"{STEM}-reported.csv",
                               inputs / f"{STEM}-fitting.csv")
     files[ROOT / "data/audits" / SLUG / "workbook-rows.csv"] = csv_bytes(list(original[0]), original)
+    companion = inputs / f"{SLUG}-phases.csv"
+    files[companion] = pollena_phases(rows)
+    receipt = ROOT / "data/audits" / SLUG / "provenance.json"
+    manifest = json.loads(files[receipt])
+    manifest["files"] = {f"inputs/{companion.name}": sha256(files[companion]).hexdigest()}
+    files[receipt] = json_bytes(manifest)
     return files
 
 

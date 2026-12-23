@@ -14,7 +14,7 @@ from benchmarks.minimum_fit_inputs import sum_beds, verify, verify_bed_sums
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import data_directory, datasets
 from src.empirical_isopach.core.distributions import LogMixture
-from src.empirical_isopach.core.fitting import model_input
+from src.empirical_isopach.core.fitting import MARKER, fitting_bytes, model_input
 from src.empirical_isopach.support import SupportMesh
 from src.empirical_isopach.visualization.deposit_maps import plot_observations
 from src.empirical_isopach.visualization.maps import observations
@@ -81,6 +81,31 @@ def test_geometry_uses_the_same_points_as_independently_reported_measurements():
     from src.empirical_isopach.contour_support import candidate_levels
     np.testing.assert_array_equal(candidate_levels(fit), candidate_levels(equivalent))
     np.testing.assert_array_equal(SupportMesh(fit).triangles, SupportMesh(equivalent).triangles)
+
+
+@pytest.mark.parametrize("slug,minima,intervals,ceilings", [
+    ("tambora", 4, 1, 1),
+    ("vesuvius-pollena-472", 63, 2, 0),
+])
+def test_phase_translation_preserves_intervals_and_upper_limits(tmp_path, slug, minima, intervals, ceilings):
+    """Check qualifiers without treating a companion as an independent all-event survey."""
+    record = next(r for r in datasets() if r["slug"] == slug)
+    source = data_directory() / record["phases_file"]
+    translated = tmp_path / "components.csv"
+    translated.write_bytes(fitting_bytes(source))
+    with source.open(encoding="utf-8", newline="") as inp, translated.open(encoding="utf-8", newline="") as out:
+        for before, after in zip(csv.DictReader(inp), csv.DictReader(out), strict=True):
+            expected = {**before, MARKER: ""}
+            if before["Kind"] == "lower_limit":
+                expected.update(Kind="measurement", Thickness=before["Limit_cm"], Limit_cm="")
+                expected[MARKER] = before["Limit_cm"]
+            assert after == expected
+    data, _ = audited_data(translated)
+    assert data.reported_minimum.sum() == minima
+    assert data.interval.sum() == intervals
+    assert (data.censored & ~data.lower_censored).sum() == ceilings
+    assert not (data.censored & data.reported_minimum).any()
+    assert (data.reported_bounds().lower_censored & ~data.interval).sum() == minima
 
 
 def test_add_distinct_beds_without_inventing_an_upper_endpoint():
