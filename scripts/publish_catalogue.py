@@ -141,7 +141,13 @@ def evidence(record):
             links.append(f"[Field audit and sensitivity]({data}{Path(audit).parent.as_posix()}/README.md)")
     else:
         links.append("**Source audit pending**")
-    return " · ".join(links)
+    text = " · ".join(links)
+    if survey := record.get("expanded_survey"):
+        text += (f"\n\n**Expanded field survey** · [Reported CSV]({data}{survey['reported_file']})"
+                 f" · [Fitting CSV]({data}{survey['file']})"
+                 " · [Transport-trend isopachs](results/expanded-transport-trend.png)"
+                 f" · [Phase assignments and holdout results]({data}{survey['audit']})")
+    return text
 
 
 def case_page(record, row, report, deposit, support):

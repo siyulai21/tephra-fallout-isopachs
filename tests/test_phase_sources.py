@@ -5,7 +5,6 @@ from collections import Counter
 import pytest
 
 from benchmarks import phase_sources as inv
-from benchmarks import verify_btm_two_phase as btm
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.phases import design, read_phases
 
@@ -56,15 +55,36 @@ def test_millennium_northeast_assignment(tmp_path):
     assert sorted((r.section, r.phases, r.reported_cm) for r in table.readings if r.section in sites) == [
         ("old-008", "P2", (26,)), ("yueliangwan", "P2", (20, 40))]
     raw = inv.rows(inv.DATA / "inputs/b-tm-two-phase-reported.csv")
-    ledger = inv.index(inv.rows(btm.AUDIT / "sites.csv"), "id")
+    ledger = inv.index(inv.rows(inv.BTM / "sites.csv"), "id")
     alt = tmp_path / "upper-only.csv"
-    alt.write_bytes(inv.phase_bytes(list(btm.phase_rows(raw, ledger, northeast_p2=False))))
+    alt.write_bytes(inv.phase_bytes(list(inv.btm_phases(raw, ledger, northeast_p2=False))))
     other = read_phases(alt)
     assert set(design(other, ("P1", "P2")).unresolved) == {"old-008-P1", "yueliangwan"}
     assert sorted((r.phases, r.reported_cm) for r in other.readings if r.section == "old-008") == [
         ("P1", (10,)), ("P2", (16,))]
     assert [r for r in other.readings if r.section not in sites] == [
         r for r in table.readings if r.section not in sites]
+
+
+def test_expanded_field_editions():
+    inv.verify_companions()
+    grouped = inv.index(datasets(), "slug")
+    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4"}, 152),
+                               ("mazama", {"169S-1033B", "169S-1034B", "V2023-T1"}, 307)):
+        record = grouped[slug]
+        edition = record["expanded_survey"]
+        base = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
+        current = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
+        assert len(current) == n and current.keys() == base.keys() | additions
+        changed = {k for k, v in base.items() if current[k] != v}
+        assert changed == ({"miy-V"} if slug == "b-tm" else set())
+        if slug == "b-tm":
+            assert current["miy-V"] == dict(base["miy-V"], Lat="42.019028", Lon="128.683306")
+        else:
+            assert current["169S-1033B"]["Thickness"] == current["169S-1034B"]["Thickness"] == "2"
+        phases = inv.rows(inv.DATA / record["phases_file"])
+        with pytest.raises(ValueError, match="Repeat or composite"):
+            inv.expanded_survey(list(current.values()), phases, sorted(additions))
 
 
 def test_mazama_joint_pumices_and_drill_sites():

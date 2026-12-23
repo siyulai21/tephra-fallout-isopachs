@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 from .minimum_fit_inputs import verify as verify_source_translation
-from .phase_sources import phase_bytes, phase_row, reported_bed
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import dataset_record
 from src.empirical_isopach.core.archive import load_inventory
@@ -22,106 +21,6 @@ def rows(path):
 
 def digest(path):
     return sha256(path.read_bytes()).hexdigest()
-
-
-def phase_rows(raw, sites, *, northeast_p2=True):
-    """Choose one representation per exposure. Use the P2 interpretation at DFH-6 and YLW.
-
-    With northeast_p2=False only the upper DFH-6 trachyte enters a phase
-    directly. Keep the lower layer and YLW fen range unresolved in that case.
-    """
-    vent, = {(r['Vent Lon'], r['Vent Lat']) for r in raw if r['Vent Lon']}
-    contacts = {r['id']: r for r in rows(AUDIT/'column-contacts.csv')}
-    pairs = {
-        'old-002': (35, 115, 'Costa24 Table S1 P77'),
-        'old-008': (10, 16, 'Zhang22DFH layers 3–4, lower assignment contested by YangReview'),
-        'costa-P78': (10, 50, 'Pan20 Heishi, Costa24 S1 P78'),
-        'costa-P80': (50, 40, 'Pan20 Fig. 12 site 1, Costa24 S1 P80'),
-        'costa-P81': (10, 40, 'Pan20 Fig. 12 site 2, Costa24 S1 P81'),
-        'machida-12': (90, 45, 'Machida90 p. 6 B, YangReview Fig. 6b E at 12 only'),
-    }
-    first = {'pan3', 'tumen', 'miy-guan', 'miy-west', 'miy-B07', 'miy-B08'}
-    second = {'costa-P82', 'costa-P83', 'machida-11', 'wang-xiaoshan', 'miy-D03'}
-    totals = {'costa-P79', 'miy-E', 'miy-005', 'miy-021', 'miy-U', 'miy-V', 'sun-DYT'}
-    for row in raw:
-        key = row['EvidenceID']
-        source = sites[key]
-        ref = f"{source['source']}, {source['locator']} [sites.csv {key}]"
-        if key == 'miy-V':
-            # Table 1 (printed p. 89) explicitly links station 102 to column V.
-            row = dict(row, Lat=f"{42+(60+8.5)/3600:.6f}", Lon=f"{128+(40*60+59.9)/3600:.6f}")
-            ref += ', position corrected from Table 1 stop 102'
-        location = (key, row['Site'], row['Lon'], row['Lat'], vent)
-        if northeast_p2 and key in ('old-008', 'yueliangwan'):
-            # Yang §3.1 permits either origin for the basal comendite.
-            # Fix P2 in this interpretation. Never fit two P2 rows at DFH-6.
-            if key == 'old-008':
-                if sum(pairs[key][:2]) != float(row['Thickness']):
-                    raise ValueError('Recheck the DFH-6 layer 3 and 4 sum')
-                basis = 'DFH-6, basal 10 + upper 16 cm in the same core'
-            else:
-                basis = 'YLW, one fen range, no addition across cores'
-            yield reported_bed(row, vent, f'{ref}, {basis}, P2 conditional on basal assignment '
-                               '(YangReview §3.1 allows P1 or P2)', 'P2')
-        elif key in pairs:
-            early, late, citation = pairs[key]
-            if early + late != float(row['Thickness']):
-                raise ValueError(f"Recheck same-section total at {key}")
-            yield phase_row(key+'-P1', *location, 'P1', early, citation,
-                            attribution='ambiguous' if key == 'old-008' else 'certain')
-            yield phase_row(key+'-P2', *location, 'P2', late, citation)
-        elif key == 'sun-SMF':
-            yield phase_row(key+'-P1', *location, 'P1', 20, ref + ', SMF-1')
-            yield phase_row(key+'-P2', *location, 'P2', 20, ref + ', yellow fall between SMF-2 and SMF-3',
-                            kind='interval', upper=30)
-        elif key == 'sun-SMFD':
-            # Same face. The audited 185–205 cm already excludes the mud.
-            # Keep its graphical and black-interbed uncertainty on the upper stack.
-            basal = 60
-            yield phase_row(key+'-P1', *location, 'P1', basal, ref + ', SMFD-1 over peat')
-            yield phase_row(key+'-P2', *location, 'P2', int(row['Lower_cm']) - basal,
-                            ref + ', SMFD-2 to -4 conditional on 60 cm basal fall and primary upper ash',
-                            kind='interval', upper=int(row['Upper_cm']) - basal)
-        elif key == 'sun-YC':
-            yield phase_row(key+'-P1', *location, 'P1', 35, ref + ', YC-1 base hidden', kind='lower_limit')
-            yield phase_row(key+'-P2', *location, 'P2', 60, ref + ', YC-3/4/6/7 only')
-        elif key == 'sun-HSG':
-            yield phase_row(key, *location, 'P2', 20, ref + ', yellow bed above flow', kind='interval', upper=30)
-        elif key in first | second:
-            # The measured fall is a minimum on the event, not on the identified unit.
-            yield phase_row(key, *location, 'P1' if key in first else 'P2',
-                            row['Thickness'] or row['Limit_cm'], ref + ', ' + source['reported_quantity'])
-        elif key in ('miy-B', 'miy-C', 'miy-G'):
-            c = contacts[key]
-            yield phase_row(key, *location, 'P2', c['lower_read_cm'], ref + ', ' + c['field_basis'],
-                            kind='interval', upper=c['upper_read_cm'])
-        elif key == 'miy-X':
-            yield reported_bed(row, vent, ref, 'P1')
-        elif key == 'miy-W':
-            yield reported_bed(row, vent, ref + ', p. 104 B visible, late ash uncertain',
-                               'P1|P1+P2', attribution='ambiguous')
-        elif key in totals:
-            yield reported_bed(row, vent, ref, 'ALL')
-        elif key in ('miy-D', 'miy-F', 'miy-L', 'miy-N', 'sun-NTC',
-                     'zhang-QSH2', 'zhang-QB1', 'zhang-CSL1', 'zhang-SDBH2'):
-            yield reported_bed(row, vent, ref, 'P2')
-        elif key in ('miy-O', 'miy-P', 'miy-Q', 'miy-R', 'miy-S', 'miy-T',
-                     'zhang-CHL1', 'zhang-DFHN1'):
-            yield reported_bed(row, vent, ref, 'P1+P2')
-        elif key == 'yueliangwan':
-            yield reported_bed(row, vent, ref, 'basal_macrotephra', attribution='unknown')
-        else:
-            yield reported_bed(row, vent, ref)
-
-    # Survey coordinates in degrees and minutes plus decimal seconds (E, N).
-    yield phase_row('MORI-3', 'MORI-3', 'Morikawa 3, Mori, Hokkaido',
-                    f"{140+(34*60+14.2531)/3600:.6f}", f"{42+(5*60+6.7508)/3600:.6f}",
-                    vent, 'undifferentiated', 1, '北埋調報 234 森川3遺跡 (2) pp. 6–7, M-25, IV',
-                    kind='interval', upper=3, scope='undifferentiated_distal', attribution='unknown')
-    yield phase_row('MORI-4', 'MORI-4', 'Morikawa 4, Mori, Hokkaido',
-                    f"{140+(34*60+25)/3600:.6f}", f"{42+5/60:.6f}", vent, 'undifferentiated', 8,
-                    '北埋調報 218 森川4遺跡 p. 6, IV, 0–8 cm patch maximum, site abstract B-15-30',
-                    kind='upper_limit', scope='undifferentiated_distal', attribution='unknown')
 
 
 def verify():
@@ -140,7 +39,6 @@ def verify():
     assert all(s['source'] and s['locator'] and s['decision'] for s in evidence)
     assert all(not s['principal_id'] or s['principal_id'] in selected for s in evidence)
     assert len(raw) == len(selected) == len({(float(r['Lat']), float(r['Lon'])) for r in raw})
-    assert phase_bytes(list(phase_rows(raw, sites))) == (ROOT/'data/inputs/b-tm-phases.csv').read_bytes()
     assert {s['id'] for s in evidence if s['kind']} == set(selected)
     for sid, row in selected.items():
         s = sites[sid]

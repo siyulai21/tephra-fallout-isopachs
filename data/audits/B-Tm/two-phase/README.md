@@ -31,17 +31,23 @@ A thickness reported for an individual bed may only give a minimum on the whole 
 
 * At [Dongfanghong DFH-6](https://www.sciencedirect.com/science/article/pii/S1342937X22000016), layers 3 and 4 are in the same core. Enter 10 cm of basal comendite plus 16 cm of upper trachyte **once as 26 cm of P2** (`old-008`). The separate DFHN1 profile keeps its sequence minimum.
 * At [Yueliangwan](https://doi.org/10.1016/j.catena.2021.105857), use the **20–40 cm P2 interval** once for the surveyed fen (`yueliangwan`). The regional lower and upper readings in Fig. 6 do not establish coincident contacts in a single core. Do not add the 0–10 cm basal reading to the 40 cm upper reading or count the YLW1 profile again.
-* For a conservative comparison, call `phase_rows(raw, sites, northeast_p2=False)` in the [replay](../../../../benchmarks/verify_btm_two_phase.py). This retains the separate 10 and 16 cm readings. Only the upper 16 cm enters P2 at DFH-6. The lower 10 cm and the unsplit YLW interval remain unresolved. The combined-bed principal survey is identical under both interpretations.
+* For a conservative comparison, call `btm_phases(raw, sites, northeast_p2=False)` in the [replay](../../../../benchmarks/phase_sources.py). This retains the separate 10 and 16 cm readings. Only the upper 16 cm enters P2 at DFH-6. The lower 10 cm and the unsplit YLW interval remain unresolved. The combined-bed principal survey is identical under both interpretations.
 
 The review revisited the [search and exclusions](search.md), [Yang](yang-crosswalk.csv) and [Costa](costa-crosswalk.csv) crosswalks, and [unlocated reports](unlocated-thicknesses.csv). Searches covered the proximal sequence in Chinese and Korean, Japanese excavation and borehole logs, Primorye peat and marine cores in Russian and English, and the Sea of Japan. [Machida and Arai (1983)](https://doi.org/10.1016/0377-0273%2883%2990007-0), Fig. 3, confirms 1 cm at P129 and only trace at P82/P83. The numbered U-Oki sites are separate. Neither PDC deposits nor interpolated contours enter. Run `python -m benchmarks.verify_sources --case b-tm` to check both editions.
 
 The 森川3遺跡 (2) report used here has SHA-256 `aadc86975fde1ccc37c6bd705d3bdfdf7c2927539fc1ebfa5df6a275b972312a`. For 森川4遺跡 the accessible evidence was the indexed report and site abstract. Search terms included 白頭山 苫小牧 火山灰 層厚 and 森川 遺跡 B-Tm.
 
-### Exploratory transfer to the combined-bed survey
+### Expanded combined-bed survey
+
+[152 reported sites](../../../inputs/b-tm-expanded-reported.csv) · [Fitting input](../../../inputs/b-tm-expanded-fitting.csv) · [Three-scale isopachs](../../../../eruptions/b-tm/results/expanded-transport-trend.png)
+
+This edition puts the stop 102 correction and both new constraints into the combined-bed fit. Reproduce it with `tephra-isopachs fit data/inputs/b-tm-expanded-reported.csv --model angular-reach+transport-trend --numerics accelerated --output results/morikawa` in a fresh directory. The original run used the name `b-tm-transfer` on the plate. The [registry](../../../datasets.json) supplies both the fit input and map hashes.
 
 At base `d3b33665` run `tephra-isopachs fit` with `--model angular-reach+transport-trend --numerics accelerated` on `b-tm` and on a copy of the [reported survey](../../../inputs/b-tm-two-phase-reported.csv). In the copy, replace only the coordinates of `miy-V`, then append `MORI-3` and `MORI-4` in that order using the matching columns of the phase table. Leave the extra vent fields blank. The copy has SHA-256 `e43a14f71fa6ecff953ea1251c5e677e3b2f28b5d78276c30504bd425aab0a75`.
 
-The median integral moved from 38.906 to 38.831 km³. Geographic measured log loss moved from 1.298 to 1.295, minimum exceedance loss from 1.351 to 1.354 and measured 95% coverage stayed at 95.8%. Both excavations fell in the same geographic block. Rebuilding the blocks shifted other test memberships, so these scores describe sensitivity to the survey. The outer band held the same rows, with measured loss 1.035 to 1.030 and coverage 100% in both runs. At the two excavations the extended fit gives about 1.93 cm. The eastern extrapolation remains. The published gap-thinning fit still uses 150 sites.
+The median integral moved from 38.906 to 38.831 km³. Geographic measured log loss moved from 1.298 to 1.295, minimum exceedance loss from 1.351 to 1.354 and measured 95% coverage stayed at 95.8%. Both excavations fell in the same geographic block. Rebuilding the blocks shifted other test memberships, so these scores describe sensitivity to the survey. The outer band held the same rows, with measured loss 1.035 to 1.030 and coverage 100% in both runs. At the two excavations the extended fit gives about 1.93 cm. The eastern extrapolation remains. The 1 cm contour encloses 140 of 152 sites. The widest survey gap spans 113.4° and contains 0.20 km³ of extrapolated material. The published gap-thinning fit still uses 150 sites.
+
+The pointwise quartile surfaces integrate to 24.55 and 61.52 km³. These are separate surfaces without a joint volume interval. Survey-majority extrapolations give 41.38 km³ for the multi-segment exponential, 286.85 km³ for the power law and 215.19 km³ for Weibull. The large spread depends on thinning beyond the survey. Quadrant measured loss changed from 1.677 to 1.675 with coverage 88.7% in both runs.
 
 ## Principal field edition
 

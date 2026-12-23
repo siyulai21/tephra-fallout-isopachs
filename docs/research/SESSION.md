@@ -14,7 +14,7 @@ Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) withi
 
 ## Handover on 23 December 2026 UTC · Changbaishan and Mazama
 
-[B-Tm](../../data/audits/B-Tm/two-phase/README.md) and [Mazama](../../data/audits/Mazama/PHASES.md) bring coverage to 11 of 42 at base d3b33665. The companions add 14 sections and correct Miyamoto V to stop 102. Use P2 at YLW and DFH-6 under the conditional northeastern correlation. The principal maps still use the previous surveys. Keep Saanich B holes separate, group repeats, and distinguish Young’s wider sequence from the climactic target. Only one secure co-ignimbrite constraint enters the phase design. Next priorities include Aniakchak 1931 and Aira Osumi.
+[B-Tm](../../data/audits/B-Tm/two-phase/README.md) and [Mazama](../../data/audits/Mazama/PHASES.md) bring coverage to 11 of 42 at base d3b33665. The companions add 14 sections and correct Miyamoto V to stop 102. Use P2 at YLW and DFH-6 under the conditional northeastern correlation. Expanded transport-trend maps use 152 and 307 sites. The gap-thinning catalogue preserves the 150 and 304-site editions. Keep Saanich B holes separate, group repeats, and distinguish Young’s wider sequence from the climactic target. Only one secure co-ignimbrite constraint enters the phase design. Next priorities include Aniakchak 1931 and Aira Osumi.
 
 ## Handover on 23 December 2026 UTC · Saudi Arabia
 

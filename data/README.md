@@ -11,6 +11,8 @@ Set `"wrapped_archive": false` in [the registry](datasets.json) for a new erupti
 For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`; existing `*-reported.csv` and `*-fitting.csv` remain unchanged.
 
 
+An optional `expanded_survey` links a newer single-field edition to its reported and fitting CSVs, audit and transport-trend map checksums. The case page links these products. Run `python -m benchmarks.phase_sources --verify-companions` to check each expanded survey against its source sections. The master export follows the signed catalogue edition, so a locality appears only once.
+
 ### Phase table columns
 - `SectionID`: Unique ID linking rows demonstrably measured at the exact same physical outcrop/core (never shared across non-coincident nearby coordinates).
 - `Phases`: Exact stratigraphic unit set $S_i$ represented by the row (e.g., A, B, A+B, ALL, or undifferentiated; if ambiguous, list candidate sets separated by `|`, e.g., `A|A+B`).
