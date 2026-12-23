@@ -144,6 +144,8 @@ for panel, path in [("M", "obs-000.png"), ("C", "conf-000.png")]:
 
 **Thin sections have the largest effect on volume in the tests below.** Removing the 14 thin readings raises the diagnostic estimate by 81%. A point source also misses the sharp local increase on the eastern flank of the northern cone. Treat the estimate as a field-scale reconstruction with substantial extrapolation.
 
+[Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/24f7d19c09258a77cb5ee225395da5cc4bc0d52f/eruptions/al-madinah-1256/results/angular-reach+transport-trend) · [Gap-thinning reconstruction](../../../eruptions/al-madinah-1256/results/angular-reach+gap-thinning/README.md)
+
 All three fits use the same 124 sites, identical held-out IDs and the accelerated implementation at [386ce920](https://github.com/siyulai21/tephra-fallout-isopachs/tree/386ce9203415cdc2a35dbe0b6611f552ed580b95). Run `tephra-isopachs fit al-madinah-1256 --model angular-reach+transport-trend --output results/madinah-transport`. Use a fresh directory for each variant. Gap thinning stays inactive in the full fit and every training split. The two numerical median grids are equal.
 
 | Angular Reach variant | Median integral | Q25 and Q75 integrals | Exponential | Power law | Weibull |

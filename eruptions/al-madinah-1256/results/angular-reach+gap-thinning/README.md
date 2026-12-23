@@ -1,6 +1,6 @@
 # Al Madinah, Harrat Rahat 1256
 
-**Angular Reach + transport trend** · 124 accepted observations · 1256 CE · Composite scoria lapilli and ash fall from the Harrat Rahat fissure
+**Angular Reach + gap thinning** · 124 accepted observations · 1256 CE · Composite scoria lapilli and ash fall from the Harrat Rahat fissure
 
 The whole-Earth median map integrates to **0.007554 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.004269 and 0.01599 km³. These describe local uncertainty. The model supplies no joint volume interval.
 

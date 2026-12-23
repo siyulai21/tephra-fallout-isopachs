@@ -7,6 +7,7 @@ The mapped fallout identifies the reconstruction target. Check the field evidenc
 | Eruption and mapped fallout | Download | Field evidence |
 |---|---|---|
 | [Aira caldera-forming eruption](../../eruptions/aira-osumi/README.md)<br>Ōsumi Plinian pumice fall | [Reported CSV](aira-osumi-field-review-reported.csv) · [Fitting CSV](aira-osumi-field-review-fitting.csv) | [Field audit](../audits/aira-osumi/README.md) |
+| [Al Madinah (Saudi Arabia)](../../eruptions/al-madinah-1256/README.md)<br>Composite scoria lapilli and ash fall from the Harrat Rahat fissure | [Reported CSV](al-madinah-1256-reported.csv) · [Fitting CSV](al-madinah-1256-fitting.csv) · [Phase CSV](al-madinah-1256-phases.csv) | [Field audit](../audits/al-madinah-1256/README.md) |
 | [Aniakchak, 1931 T1](../../eruptions/aniakchak-1931-t1/README.md)<br>Opening magmatic fall, unit T1 | [Reported CSV](aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting CSV](aniakchak-1931-t1-nicholson-2003-fitting.csv) | [Field audit](../audits/aniakchak-1931/README.md) |
 | [Askja eruption](../../eruptions/askja-1875/README.md)<br>Plinian pumice fall, layer D | [Reported CSV](askja-1875-sparks-layer-d-reported.csv) · [Fitting CSV](askja-1875-sparks-layer-d-fitting.csv) | [Field audit](../audits/askja-1875/README.md) |
 | [Aso-4 caldera-forming eruption](../../eruptions/aso-4/README.md)<br>Primary Aso-4 tephra fallout | [Reported CSV](aso-4-occurrence-review-reported.csv) · [Fitting CSV](aso-4-occurrence-review-fitting.csv) | [Field audit](../audits/Aso-4/occurrence-review/README.md) |
