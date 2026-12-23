@@ -20,7 +20,9 @@ For [Taupō](audits/taupo-232/PHASES.md), the register covers the opening ash th
 
 For [Askja](audits/askja-1875/PHASES.md), anonymous C and D dots keep separate section IDs. Two rim logs support sums. Six pits in Seyðisfjörður preserve undivided distal ash. Only one of those pits gives a measured bed thickness.
 
-To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232` or `askja-1875` from the repository root.
+For [El Chichón](audits/el-chichon-1982/PHASES.md), the register separates March A1, early April A2, B and C. Grouped A beds stay together. A marsh core in Tabasco records the eruption without resolving the phase. The original Carey survey still measures B alone.
+
+To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875` or `el-chichon-1982` from the repository root.
 
 ```sh
 source_csv="data/inputs/$slug-expanded-reported.csv"

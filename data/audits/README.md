@@ -15,7 +15,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Cerro Negro, 1995 | [May–December fall](cerro-negro-1995/README.md) across 81 [survey points](cerro-negro-1995/utm.csv), the WSW section and Malpaisillo. |
 | Corbetti | [Wendo Koshe Younger Pumice](corbetti-wkyp/README.md) across 38 terrestrial sections and six Ethiopian lake and wetland records. [Field map key](corbetti-wkyp/field-key.png) |
 | Cotopaxi | [Paired sections in two separate eruptions](cotopaxi/README.md), 43 map depths and two later transect candidates. Held for rights and coordinate checks. |
-| El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) |
+| El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) · [March and April falls](el-chichon-1982/PHASES.md) |
 | El Reventador 2002 | [Survey and airport evidence](reventador-2002/README.md) · [Compaction, near-vent sensitivity and distal forecasts](reventador-2002/RESULTS.md) |
 | Fuji | Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Current field audit](fuji-1707/speedway/README.md) · [Original survey](fuji-1707/README.md) |
 | Fuji, three earlier scoria falls | [Ōsawa](fuji-osawa/README.md) · [S-18](fuji-s18/README.md) · [S-22](fuji-s22/README.md). Each audit distinguishes measured beds, limits, interpreted sections and successive changes in correlation. |

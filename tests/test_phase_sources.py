@@ -275,6 +275,50 @@ def test_askja_fall_packages_and_distal_pits():
             assert fit[key]["Thickness"] == fit[key]["Reported_lower_limit_cm"] == r["Limit_cm"]
 
 
+def test_chichon_logged_falls_and_marsh_core():
+    record = inv.index(datasets(), "slug")["el-chichon-1982"]
+    path = inv.DATA / record["phases_file"]
+    original = inv.rows(inv.DATA / record["reported_file"])
+    assert inv.phase_bytes(list(inv.chichon_phases(original))) == path.read_bytes()
+    p = inv.index(inv.rows(path), "EvidenceID")
+    assert len(p) == 131 and len({r["SectionID"] for r in p.values()}) == 123
+    assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
+    for row in original:
+        bed = p[row["EvidenceID"]]
+        assert bed["Phases"] == "B" and all(bed[k] == v for k, v in row.items())
+    table = read_phases(path)
+    strict = design(table, ("A1", "A2", "B", "C"), undifferentiated_as_total=False)
+    assert tuple(strict.direct(i).sum() for i in range(4)) == (4, 1, 77, 10)
+    assert set(strict.unresolved) == {"EC-POZ", "EC-OST", "EC-NIC", "EC-TEC"}
+    assert strict.operators.count(((0, 1),)) == 28
+    assert strict.operators.count(((0,), (0, 1))) == 7
+    assert not {"EC-SM-3-C", "EC-SM-75-C", "EC-SM-84-C"} & p.keys()
+    assert p["EC-SM-52-A"]["Limit_cm"] == "13"
+    assert p["EC-SM-104-B"]["Limit_cm"] == "0.5"
+    assert p["EC-TEC"]["Kind"] == "upper_limit" and p["EC-TEC"]["Limit_cm"] == "15"
+    assert p["EC-APR3"]["Phases"] == "A2"
+    assert p["EC-POZ"]["Thickness"] == "0.1"  # 1 mm bed at 1 cm depth
+    assert float(p["EC-POZ"]["Lat"]) == pytest.approx(18.496825, abs=1e-6)
+    assert float(p["EC-POZ"]["Lon"]) == pytest.approx(-92.523818, abs=1e-6)
+
+    edition = record["expanded_survey"]
+    survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
+    fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 118
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 116, "interval": 1, "measurement": 1}
+    assert not {"EC-APR3", "EC-NIC", "EC-TEC", "EC-EG-134", "EC-EG-134b"} & survey.keys()
+    assert survey["EC-SM-3b-3.68"]["Limit_cm"] == "5"
+    assert survey["EC-SM-3b-3.7"]["Limit_cm"] == "9"
+    assert survey["EC-EG-133"]["Limit_cm"] == "19"
+    assert survey["EC-SM-107"]["Limit_cm"] == "7"
+    assert survey["EC-SM-104"]["Limit_cm"] == "5.5"
+    assert (fit["EC-OST"]["Lower_cm"], fit["EC-OST"]["Upper_cm"]) == ("15", "20")
+    for key, r in survey.items():
+        if r["Kind"] == "lower_limit":
+            assert fit[key]["Kind"] == "measurement"
+            assert fit[key]["Thickness"] == fit[key]["Reported_lower_limit_cm"] == r["Limit_cm"]
+
+
 def test_mazama_joint_pumices_and_drill_sites():
     path = inv.DATA / "inputs/mazama-phases.csv"
     table = read_phases(path)

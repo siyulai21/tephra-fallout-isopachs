@@ -6,9 +6,11 @@
 
 **[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 63 observations · **0.2815 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/el-chichon-1982-carey-1986-reported.csv) · [Fitting CSV](../../data/inputs/el-chichon-1982-carey-1986-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/el-chichon-1982/provenance.json)
+[Reported CSV](../../data/inputs/el-chichon-1982-carey-1986-reported.csv) · [Fitting CSV](../../data/inputs/el-chichon-1982-carey-1986-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Phase observations](../../data/inputs/el-chichon-1982-phases.csv) · [Field provenance](../../data/audits/el-chichon-1982/provenance.json)
 
-The eastern survey constrains Unit B better than the southwestern flank. An isolated 0.6 cm bed west-southwest of the vent gives little control on the intervening 1 cm contour. Six reported zeros lack detection limits. **The 1 cm line encloses only 47/63 records.**
+**Expanded field survey** · [Reported CSV](../../data/inputs/el-chichon-1982-expanded-reported.csv) · [Fitting CSV](../../data/inputs/el-chichon-1982-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/el-chichon-1982/PHASES.md)
+
+The eastern survey constrains Unit B better than the southwestern flank. An isolated 0.6 cm bed west-southwest of the vent gives little control on the intervening 1 cm contour. Six reported zeros lack detection limits. The expanded survey puts Ostuacán outside the 2 cm contour despite a reported 15–20 cm range. The Pozo Petrolero marsh core is its only measured bed for validation. About 37% of the expanded volume lies beyond the farthest site. **The 1 cm line encloses only 47/63 records.**
 
 ![El Chichón eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
 
