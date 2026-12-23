@@ -181,3 +181,5 @@ Removing both outlying readings beyond the summit cluster (`outer`, Mauna Iki J0
 **Crowded profiles.** Excluding all 29 stations with another centre less than 40 m away (`close`) gives 0.01962 km³. The 10 cm area shrinks from 3.77 to 1.31 km². Because this removes both members of each close pair, it also removes evidence for strong thickness gradients.
 
 In `sliver`, treating the uncertain D193 as a separate >50 cm measurement increases the diagnostic volume by 7% to 0.01813 km³. The trial uses a 50 cm minimum at (−155.286248, 19.396388). The possible station remains excluded because the exposed fragments do not establish a distinct disk.
+
+**Thickest profiles.** Removing all six >50 cm marks (`blue`) leaves 190 sites. The diagnostic estimate falls by 25% to 0.01275 km³, with a vent depth of just 4.29 cm. The resulting grid assigns no area above 5 cm despite the retained 20–50 cm intervals and the 43 cm label. This omission exposes how much the six lower limits control the shape near the crater.
