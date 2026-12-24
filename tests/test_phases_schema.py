@@ -581,3 +581,50 @@ def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys
         assert Decimal(obs["Thickness"] if whole else obs["Limit_cm"]) == floor
         assert fit[key]["Kind"] == "measurement" and Decimal(fit[key]["Thickness"]) == floor
         assert fit[key]["Reported_lower_limit_cm"] == obs["Limit_cm"]
+
+
+def test_monte_burney_mb2_sections_and_registration():
+    slug = "monte-burney-mb2"
+    case = TABLES[slug]
+    folder = DATA / "audits" / slug
+    audit = json.loads((DATA / case["audit"]).read_text())
+    for path, digest in audit["files"].items():
+        assert sha256((DATA / path).read_bytes()).hexdigest() == digest
+
+    ledger = read(folder / "ledger.csv")
+    groups = sections(slug)
+    survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    fit = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
+    assert len(ledger) == len(groups) == len(survey) == 27
+    assert fit.keys() == groups.keys() == survey.keys() == {r["SectionID"] for r in ledger}
+    positions = defaultdict(set)
+    for entry in ledger:
+        key = entry["SectionID"]
+        bed, = groups[key]
+        assert entry["contact_basis"].strip()
+        assert entry["SectionCompleteness"] == bed["SectionCompleteness"]
+        assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
+            "undifferentiated", "undifferentiated_distal", "unknown")
+        assert all(bed[k] == v for k, v in survey[key].items())
+        assert all(entry[k] == bed[k] == fit[key][k] for k in ("Site", "Lon", "Lat"))
+        positions[bed["Lon"], bed["Lat"]].add(key)
+    assert len(positions) == 24
+    assert sorted(sorted(ids) for ids in positions.values() if len(ids) > 1) == [
+        ["GC1", "GC2"], ["PBR", "PH"], ["POR-131", "POR-93"]]
+    assert sum(row["SectionCompleteness"] == "complete" for row in ledger) == 16
+    assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in survey.items()
+            if r["Kind"] == "interval"} == {"EO-1": ("2", "4"), "PA-1": ("2", "5")}
+    assert {k for k, r in survey.items() if r["Kind"] == "lower_limit"} == {"BA1", "LMP1"}
+    registration = json.loads((folder / "registration.json").read_text())
+    for mark in registration["stations"]:
+        if mark["label"] in {"BA1", "LM1"}:
+            key = "BA1" if mark["label"] == "BA1" else "LMP1"
+            assert survey[key]["Limit_cm"] == fit[key]["Thickness"] == "10"
+            assert fit[key]["Kind"] == "measurement"
+            assert float(survey[key]["Lon"]) == mark["lon"]
+            assert float(survey[key]["Lat"]) == mark["lat"]
+    assert survey["MD07-3132"]["Thickness"] == "8"
+    inventory = json.loads((DATA / case["archive_evidence"]).read_text())
+    held = {s["id"] for s in inventory["sites"]}
+    assert {"RTB-1", "ES1", "PMG"} <= held
+    assert held.isdisjoint(survey)
