@@ -57,8 +57,13 @@ def test_millennium_northeast_assignment(tmp_path):
     raw = inv.rows(inv.DATA / "inputs/b-tm-two-phase-reported.csv")
     ledger = inv.index(inv.rows(inv.BTM / "sites.csv"), "id")
     alt = tmp_path / "upper-only.csv"
-    alt.write_bytes(inv.phase_bytes(list(inv.btm_phases(raw, ledger, northeast_p2=False))))
+    phases = list(inv.btm_phases(raw, ledger, northeast_p2=False))
+    # Vary attribution while retaining the same independent section audit.
+    survey = inv.expanded_survey(raw, phases, ("MORI-3", "MORI-4"), ("miy-V",))
+    alt.write_bytes(inv.expanded_phase_bytes("b-tm", phases, survey))
     other = read_phases(alt)
+    assert {r.section: r.section_completeness for r in other.readings} == {
+        r.section: r.section_completeness for r in table.readings}
     assert set(design(other, ("P1", "P2")).unresolved) == {"old-008-P1", "yueliangwan"}
     assert sorted((r.phases, r.reported_cm) for r in other.readings if r.section == "old-008") == [
         ("P1", (10,)), ("P2", (16,))]
@@ -403,11 +408,11 @@ def test_hoei_columns_and_distinct_lake_cores():
     fields = design(table, tuple("ABCDEFGHIJKLMNOPQ"))
     rows = inv.index(inv.rows(path), "EvidenceID")
     assert len({r.section for r in table.readings}) == 112
-    assert len(fields.operators) == 381
+    assert len(fields.operators) == 384
     assert set(fields.assumed_totals) == {"YA-1-YA-T29", "YAM14-05-D"}
     for name in fields.assumed_totals:
         assert fields.operators[fields.evidence.index((name,))] == (tuple(range(17)),)
-    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 379
+    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 382
     assert fields.direct(9).sum() == 12  # J is missing in the KMZ
     assert fields.direct(16).sum() == 4  # insufficient for a standalone Q field
     assert rows["HO-A-040"]["Phases"] == rows["HO-A-060"]["Phases"] == "A|B"

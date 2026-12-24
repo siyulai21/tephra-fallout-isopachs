@@ -4,6 +4,12 @@
 
 The earlier audit missed the explicit 4–5 mm beds in [Morgan et al. 2023, published online 2022](https://doi.org/10.1130/B36190.1), *The dynamic floor of Yellowstone Lake, Wyoming, USA: The last 14 k.y. of hydrothermal explosions, venting, doming, and faulting*. They are now retained individually. The ten ash-bearing cores represent eight reported locations. Seven locations enter the fit. Two pairs share coordinates and are counted once. YL16-6A remains in the ledger as a deformation-qualified record. The model excludes it.
 
+## Local coverage at the seven retained sites
+
+[Morgan et al. (2023), Figs. 4A–B, pp. 553–554 and core descriptions through p. 563](https://doi.org/10.1130/B36190.1) show lake sediment above and below the distinct MZ bed at the depths below. The seven retained [phase records](../../inputs/mazama-phases.csv) therefore have `SectionCompleteness=complete` at the resolution of the logs. This is a statement about recovery of the local bed. Its internal phase identity remains `undifferentiated_distal` with `PhaseAttribution=unknown`. The 4–5 mm range at YL16-2C describes this same bed.
+
+For example, 43 cm separate MZ from the older Elliott’s Crater deposit in YL16-2C and 67 cm in YL92-2A. Where a drive fails to penetrate the older deposit at Elliott’s Crater, the MZ interval above it can still be complete. Neither sediment focusing nor local compaction is corrected. Retain the paired-core exclusions and the separate slump-toe decision.
+
 ![All reported ash-core positions](yellowstone-cores.png)
 
 | Core | Latitude | Longitude | Reported ash | Mazama depth in main text | Decision |

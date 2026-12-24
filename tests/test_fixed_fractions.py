@@ -256,3 +256,104 @@ def test_joint_cli_checks_sequence_identity_and_vent(tmp_path):
         joint_review._sequence(folder, source, [30., 40.], tmp_path / "new")
     with pytest.raises(ValueError, match="does not match"):
         joint_review._sequence(folder, "tambora", [30., 40.], tmp_path / "new")
+
+
+def test_pooled_unit_lobes_preserve_direct_readings_and_total():
+    from src.empirical_isopach.models import lobes
+
+    rows = [("A", x, y, 20./x) for x in (9., 12., 16., 20., 25., 28.)
+            for y in (-2., 0., 2.)] + [("B", 10., 10., 1.)]
+    d = study(rows)
+    g = field()
+    xy = d.table.data.xy
+    z = np.log(10.) * g.at_xy(*xy.T)
+    m = lobes.fit(d, z, "A", bisector_deg=45., branches=("east", "north"))
+    assert m.names == ("east", "north", "B") and m.flanks[0].bands
+    ix = d.direct(0)
+    pred = m.phase_logs(xy, z)
+    np.testing.assert_allclose(logsumexp(pred[ix, :2], axis=1), m.pooled.phase_logs(xy, z)[ix, 0])
+    np.testing.assert_allclose(logsumexp(pred[:, :2], axis=1), m.observed_logs(xy, z)[:, 0])
+    info = fractions.diagnostics(d, g, m)
+    assert info["recombined"]["A"]["direct_locations"] == 18
+    for unit in ("east", "north"):
+        branch = info["phases"][unit]
+        assert branch["direct_locations"] == 0
+        assert branch["geological_screen"]["disposition"] == "withhold"
+    assert sum(row["conditional_km3"] for row in info["phases"].values()) == pytest.approx(within_cells(g)[0])
+    assert sum(m.volumes(g)) == pytest.approx(within_cells(g)[0], rel=1e-12)
+    test = np.array([[0., 0.], [0., -50.], [20., 0.]])
+    adjusted = m.log_shares(test, np.zeros(3))
+    unadjusted = replace(m, flanks=None).log_shares(test, np.zeros(3))
+    assert adjusted[0, 0] == pytest.approx(adjusted[0, 1])
+    assert adjusted[1, 0] < unadjusted[1, 0]
+    np.testing.assert_allclose(adjusted[2], unadjusted[2])
+    with pytest.raises(ValueError, match="two new"):
+        lobes.fit(d, z, "A", bisector_deg=45., branches=("A", "north"))
+
+
+def test_joint_lobes_report_keeps_pooled_evidence_separate(tmp_path, monkeypatch):
+    from src.empirical_isopach.models import joint, joint_review
+
+    g, d = field(), study(DATA)
+    kw = dict(split_lobes=("A", "67.5", "east", "north"))
+    with pytest.raises(ValueError, match="fixed total"):
+        joint.fit(d, sequence=g, **kw)
+    model = joint.fit(d, sequence=g, fixed_total=True, **kw)
+    monkeypatch.setattr(joint_review, "_plate", lambda *a, **kw: None)
+    folder = tmp_path / "both"
+    info = joint_review.write_review(model, folder)
+    assert len(info["recombined"]["A"]["evidence"]) == 3
+    assert info["phases"]["north"]["evidence"] == []
+    assert info["partition"]["opening"]["branches"] == ("east", "north")
+    assert info["total_km3"] == pytest.approx(within_cells(g)[0], rel=1e-12)
+    with np.load(folder / "fields.npz") as packet:
+        assert list(packet["names"]) == ["east", "north", "B"]
+        np.testing.assert_array_equal(packet["total_log10_cm"], g.log10_cm)
+
+
+def test_proximal_term_decays_without_assigning_a_local_ghost():
+    rows = [(u, r, 0., cm) for r in (2., 4., 6., 30., 60., 98.)
+            for u, cm in (("A", 9. if r < 12 else 2.), ("B", 1. if r < 12 else 8.))]
+    d = study(rows, ("A", "B", "ash"))
+    z = np.full(len(rows), np.log(10.))
+    f = fractions.fit(d, z, ghost="ash", proximal=True)
+    assert f.proximal_km == 12.
+    assert 0. < f.coefficients[-1, 0] <= np.log(2.)
+    assert f.coefficients[-1, 2] == 0.
+    xy = np.c_[np.array([0., 12., 120.])*f.earth.axis_scale, np.zeros(3)]
+    np.testing.assert_allclose(f._features(xy, z[:3])[:, -1], [1., .5, 1./101.])
+    np.testing.assert_allclose(logsumexp(f.phase_logs(xy, z[:3]), axis=1), z[:3])
+    # Copies of inner sites and whole-bed readings cannot trigger the extra term.
+    sparse = study(rows[:4]*4 + rows[6:] + [("ALL", 5., 0., 10.)])
+    values = np.full(len(sparse.operators), np.log(10.))
+    assert fractions.fit(sparse, values, proximal=True).proximal_km is None
+
+
+def test_regional_split_retains_pooled_evidence_and_reports_two_sums():
+    from src.empirical_isopach.models import joint, lobes
+
+    rows = [("A", x, y, 10./r) for r in (9., 16., 32., 64.)
+            for offset in (-2., -1., 0., 1., 2.) for x, y in ((offset, r), (r, offset))]
+    d = study([*rows, ("B", 3., 4., 5.)])
+    g = field()
+    xy = d.table.data.xy
+    z = g.at_xy(*xy.T) * np.log(10.)
+    model = joint.fit(d, sequence=g, fixed_total=True, split_lobes=("A", "45", "east", "north"),
+                      regional=True, proximal=True)
+    m = model.fractions
+    assert isinstance(m, lobes.Branches) and all(f.bands for f in m.flanks)
+    assert m.pooled.proximal_km == 12.
+    assert m.pooled.coefficients[4, 0] >= 0.
+    ix = d.direct(0)
+    for logs in [m.free_logs(xy, z), model.phase_logs(xy)]:
+        np.testing.assert_allclose(logsumexp(logs[ix, :2], axis=1), m.pooled.phase_logs(xy, z)[ix, 0])
+    point = np.array([[-140., -140.]])
+    total = np.log(model.total_cm(point))
+    assert logsumexp(m.free_logs(point, total)) < total[0]
+    assert logsumexp(model.phase_logs(point)) == pytest.approx(total[0])
+    with pytest.raises(ValueError, match="only for split"):
+        joint.fit(d, sequence=g, fixed_total=True, regional=True)
+    with pytest.raises(ValueError, match="one flank"):
+        joint.fit(d, use_crosswind=True, regional=True)
+    with pytest.raises(ValueError, match="fixed total"):
+        joint.fit(d, proximal=True)

@@ -14,11 +14,13 @@ Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) withi
 
 ## Handover on 24 December 2026 UTC · Milos
 
-[Firiplaka](../../data/audits/milos-firiplaka/README.md) adds 14 Aegean cores with undivided CA7 fallout. The catalogue has 49 eruptions, 5,802 sites and 27 phase registers. The marine age and onshore biotite ages differ. Resolve the original TR172-26 contact log, the possible pod layer at 53 and the onshore CA7 tie before expanding. The vent is a proxy. Use the linked transport-trend revision for comparison with the gap-thinning atlas.
+[Firiplaka](../../data/audits/milos-firiplaka/README.md) adds 14 Aegean cores with undivided CA7 fallout. The catalogue has 49 eruptions, 5,802 sites and 29 phase registers. The marine age and onshore biotite ages differ. Resolve the original TR172-26 contact log, the possible pod layer at 53 and the onshore CA7 tie before expanding. The vent is a proxy. Use the linked transport-trend revision for comparison with the gap-thinning atlas.
 
-## Handover on 23 December 2026 UTC · Airfall phases
+## Handover on 24 December 2026 UTC · Expansion
 
-[Veiðivötn](../../data/audits/veidivotn-1477/README.md) and [Kikai](../../data/audits/kikai-akahoya/README.md) bring coverage to 26 of 48 eruptions. Kikai adds 27 section positions and the later ash at Miyawaki. The published fit still covers Unit A. Nine [Corbetti](../../data/audits/corbetti-wkyp/README.md) logs now have complete coverage. Source replay and both catalogue checks passed. Seek the Icelandic height sheets behind the loads and a bed-specific U1429 tie. Laacher See and Minoan are next among the missing registers.
+[Laacher See](../../data/audits/Laacher-See/second-review/README.md) and [Minoan](../../data/audits/Minoan/occurrence-review/README.md) bring coverage to 28 of 48. Recheck the Nickenich I–V thickness conflict, the Holzmaar composite and possible repeats near Athinios. Keep the 25 Evans marker groups separate until a cross-panel station key is found. No principal survey inputs changed. Next missing tables include Campanian Ignimbrite and Ilopango.
+
+**Priority 2** verifies the initial conservative automatic `unknown` defaults against primary logs. They do not establish missing material. Resolved 169 [Fuji](../../data/audits/fuji-1707/speedway/README.md) rows and seven [Yellowstone](../../data/audits/Mazama/YELLOWSTONE.md) cores. The latter span MZ but lack a phase split. Revisit Ichikizuka C/D, Hudson, B-Tm and Corbetti. Young A001 still lacks evidence of the late ash or an intact top.
 
 ## Session cadence
 

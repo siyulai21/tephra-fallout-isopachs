@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/mazama-young-sections-reported.csv) · [Fitting CSV](../../data/inputs/mazama-young-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/young-marker-review/provenance.json)
 
-[Phase observations](../../data/inputs/mazama-phases.csv) · [316 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 135 partial, 181 unknown
+[Phase observations](../../data/inputs/mazama-phases.csv) · [316 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 7 complete, 135 partial, 174 unknown
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Mazama/PHASES.md)
 

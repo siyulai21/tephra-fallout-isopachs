@@ -56,6 +56,18 @@ def main(argv=None):
     joint.add_argument("--fixed-total", action="store_true",
                        help="Always partition the sequence fit, even with sufficient phase data")
     joint.add_argument("--ghost", help="Name in --phases lacking direct readings, given a 10%% prior share")
+    joint.add_argument("--from-sections", action="store_true",
+                       help="Fit one sequence constraint per disjoint SectionID, then estimate its shares")
+    flank = joint.add_mutually_exclusive_group()
+    flank.add_argument("--crosswind", action="store_true",
+                       help="Apply experimental crosswind thinning when fitting new fields")
+    flank.add_argument("--regional-flanks", action="store_true",
+                       help="Use stronger supported flank thinning for new fields and split lobes")
+    joint.add_argument("--proximal-shares", action="store_true",
+                       help="Allow a local near-vent contrast when partitioning a fixed total")
+    joint.add_argument("--split-lobes", nargs=4, metavar=("UNIT", "BISECTOR_DEG", "CW", "CCW"),
+                       help="Split a pooled unit on a fixed total. Apply separate crosswind "
+                            "priors to the clockwise and counterclockwise branches.")
     joint.add_argument("--output", required=True, type=Path)
     active = registry()
     models = registry(*reference_models())
@@ -96,14 +108,17 @@ def main(argv=None):
                              undifferentiated_as_total=args.undifferentiated_as_total,
                              latent_phase=args.latent_phase, sequence_fit=args.sequence_fit,
                              sequence_input=args.sequence_input, fixed_total=args.fixed_total,
-                             ghost=args.ghost)
+                             ghost=args.ghost, from_sections=args.from_sections, use_crosswind=args.crosswind,
+                             split_lobes=args.split_lobes, regional=args.regional_flanks,
+                             proximal=args.proximal_shares)
             except (ValueError, FileNotFoundError) as exc:
                 parser.error(str(exc))
         if result.get("partition"):
             print("Using fixed sequence fractions.", result["partition"]["reason"])
+        assumed = result.get("section_fit", {}).get("assumed", result["assumed_totals"])
         print(f"Development sum {result['total_km3']:.5g} km³. "
-              f"Assumed {len(result['assumed_totals'])} undifferentiated total(s). "
-              f"Omitted {len(result['unresolved'])} unresolved record(s). Inspect every phase in {args.output}")
+              f"Assumed {len(assumed)} total(s). "
+              f"Unassigned to phases {len(result['unresolved'])}. Inspect every phase in {args.output}")
         return
     if args.command in ("fit", "global", "compare"):
         from .models.wrapped_angular.report import wrapped_dataset
@@ -166,8 +181,11 @@ def main(argv=None):
             parser.error("Unknown eruption slug")
         with using_numerics(args.numerics):
             report = review(records[args.case], models[args.model], args.reference, args.output, baseline=args.baseline)
-        if "crosswind_support" in report:
-            counts = report["crosswind_support"]
+        counts = report.get("crosswind_support")
+        if counts and "bands" in counts:
+            state = "active" if counts["gradual_transport"] else "inactive"
+            print(f"{len(counts['bands'])} supported crosswind bands. Gradual transport {state}.")
+        elif counts:
             state = "Narrow transport active" if counts["active"] else "Original Angular Reach retained"
             if counts.get("trend_active"):
                 state = "Broad transport trend active"

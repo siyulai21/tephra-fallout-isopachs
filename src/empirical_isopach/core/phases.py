@@ -22,6 +22,7 @@ class Reading:
     scope: str
     attribution: str
     reported_cm: tuple[float, ...]  # Source values for reports, before log transformation.
+    section_completeness: str | None = None  # None for pre-SectionCompleteness files.
 
     def alternatives(self, names):
         """Return competing sets of indices. An empty tuple needs further interpretation."""
@@ -59,8 +60,13 @@ class PhaseTable:
         mask = np.asarray(mask, bool)
         if mask.shape != (len(self.readings),):
             raise ValueError("Use one selection flag per reading")
-        return replace(self, data=self.data.subset(mask),
-                       readings=tuple(self.readings[i] for i in np.flatnonzero(mask)))
+        cut = {self.readings[i].section for i in np.flatnonzero(~mask)}
+        # Deleting a layer invalidates closure, even when every retained
+        # measurement is intact. A whole-section holdout leaves other logs intact.
+        selected = tuple(replace(r, section_completeness="partial")
+                         if r.section in cut and r.section_completeness is not None else r
+                         for r, keep in zip(self.readings, mask, strict=True) if keep)
+        return replace(self, data=self.data.subset(mask), readings=selected)
 
 
 def read_phases(path):
@@ -75,7 +81,7 @@ def read_phases(path):
         if not required <= set(reader.fieldnames or ()):
             raise ValueError("Expected the phase register columns from templates/phases.csv")
         rows = list(reader)
-    seen, sections, readings = set(), {}, []
+    seen, sections, readings, coverage = set(), {}, [], {}
     for idx, xy in zip(data.row_ids, data.xy, strict=True):
         row = rows[idx - 2]
         rid, section, label, scope, attribution = (
@@ -87,6 +93,10 @@ def read_phases(path):
         seen.add(rid)
         if not np.array_equal(sections.setdefault(section, xy), xy):
             raise ValueError(f"{section}: one SectionID cannot span multiple positions")
+        state = row.get("SectionCompleteness")
+        if ("SectionCompleteness" in row and state not in {"complete", "partial", "unknown"}
+                or coverage.setdefault(section, state) != state):
+            raise ValueError(f"{section}: expected a consistent SectionCompleteness")
         if _COMPLETENESS.get(row["Kind"]) != row["ThicknessCompleteness"]:
             raise ValueError(f"{rid}: Kind and ThicknessCompleteness disagree")
         if (scope not in _SCOPES or attribution not in {"certain", "ambiguous", "unknown"}
@@ -100,7 +110,7 @@ def read_phases(path):
             reported = (float(row["Lower_cm"]), float(row["Upper_cm"]))
         else:
             reported = (float(row["Thickness"] if row["Kind"] == "measurement" else row["Limit_cm"]),)
-        readings.append(Reading(rid, section, label, scope, attribution, reported))
+        readings.append(Reading(rid, section, label, scope, attribution, reported, state))
     minimum = data.lower_censored & ~data.interval
     data = replace(data, censored=data.censored & ~minimum, lower_censored=data.interval,
                    reported_minimum=minimum)
@@ -130,7 +140,8 @@ def design(table, names, *, minimum_sections=(), undifferentiated_as_total=True)
 
     By default, outside those sections treat a lone bed labelled
     "undifferentiated" as an observation of the sum. Keep its bounds and source
-    classification. The caller must first exclude known partial packages.
+    classification. Explicitly partial sections contribute only a lower
+    bound on the total. Exclude known partial packages in legacy tables.
     """
     names = tuple(names)
     if (not names or len(names) != len(set(names)) or
@@ -170,6 +181,17 @@ def design(table, names, *, minimum_sections=(), undifferentiated_as_total=True)
                 op = (tuple(range(len(names))),)
             else:
                 op = row.alternatives(names)
+            if row.section_completeness == "partial" and (
+                    row.phases == "ALL" or row.evidence in assumed):
+                # A selected bed cannot put a ceiling on a complete deposit.
+                if data.censored[i] and not data.interval[i]:
+                    if row.evidence in assumed:
+                        assumed.remove(row.evidence)
+                    op = ()
+                else:
+                    data.censored[i] = data.lower_censored[i] = False
+                    data.reported_minimum[i] = True
+                    data.interval_log_upper[i] = np.nan
             if not op:
                 unresolved.append(row.evidence)
                 continue
