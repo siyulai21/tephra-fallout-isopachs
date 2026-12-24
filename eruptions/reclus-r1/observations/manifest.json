@@ -1,0 +1,118 @@
+{
+  "input": "data/inputs/reclus-r1-fitting.csv",
+  "input_sha256": "c4084193b73ddf628c5a9fd01ccd8c843010485b97fbee44daa36a93edc745d4",
+  "presentation": {
+    "title": "Recl\u00fas R1 (southern Patagonia, Chile and Argentina)",
+    "age": "~14.9 cal ka BP",
+    "target": "Whole primary R1 fall, including three successive beds at Lago Dorotea",
+    "age_source": "https://doi.org/10.5027/andgeoV38n1-a06"
+  },
+  "projection": "+proj=laea +lat_0=-50.9395 +lon_0=-73.5802 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -73.5802,
+    -50.9395
+  ],
+  "reported_counts": {
+    "Lower limit": 1,
+    "Measured": 25,
+    "Range": 4
+  },
+  "n_rows": 30,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -30.39328435899141,
+    -368.0964439033404,
+    302.53152210294706,
+    30.39328435899141
+  ],
+  "colour_limits_cm": [
+    1.0,
+    45.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        135.16060169117281,
+        -353.1660904616144,
+        287.60116866122104,
+        -187.77995978129746
+      ],
+      "input_rows": [
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        45.32484212960902,
+        -140.96466186098186,
+        238.2014679737037,
+        -11.783807537343034
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/reclus-r1-reported.csv",
+  "reported_input_sha256": "f53326dbee1292ba4012398906a7efb02569d01d8ea6177e59b9f58982b4bc26",
+  "audit": "data/audits/reclus-r1/provenance.json",
+  "audit_sha256": "68d0f1727c545a574ce98b5eee6d40e50fd6e58d1f9a80540ec7d150c4270d61",
+  "files_sha256": {
+    "overview.png": "156288b58c43a484e3bf32a33c98b5f69e25dd3c663c5d7cbaad7140820122f8",
+    "detail-01.png": "87a19273ce052427637b1983fac7da8ba3c13759cedba5afba1c79d41638d6af",
+    "detail-02.png": "25717c05d39180be09a9e575785ce6f0c849d984d475ed3d8b500d747b459335",
+    "sites.csv": "8f1169ebcc746f1671833e4802acfbecfb6bfb9dcd3279bf906ed0ade7ee8554",
+    "README.md": "f63f6cfc7b830124ed3f43b28cbbebaaa1b251e97ea0fd9f3c53edb0d9d0d79b"
+  }
+}

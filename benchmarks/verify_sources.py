@@ -58,6 +58,7 @@ CHECKS = (
     Check("st_vincent_sequence", ("soufriere-st-vincent-2021",)),
     Check("minimum_fit_inputs --bed-sums cerro-negro-1995", ("cerro-negro-1995",)),
     Check("minimum_fit_inputs --bed-sums kelud-2014", ("kelud-2014",)),
+    Check("minimum_fit_inputs --bed-sums reclus-r1", ("reclus-r1",)),
     Check("minimum_fit_inputs --bed-sums santa-maria-1902", ("santa-maria-1902",)),
     Check("minimum_fit_inputs --bed-sums sunset-crater-1085", ("sunset-crater-1085",)),
     Check("minimum_fit_inputs --bed-sums oldoinyo-lengai-2007", ("oldoinyo-lengai-2007",)),
