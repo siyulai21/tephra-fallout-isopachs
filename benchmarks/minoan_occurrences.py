@@ -9,10 +9,8 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 import numpy as np
-from pyproj import Transformer
 
 from benchmarks.minoan import source_rows
-from benchmarks.phase_sources import phase_bytes, phase_row, reported_bed
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.fitting import fitting_bytes
 
@@ -64,79 +62,6 @@ def verify_publisher_workbook(path, crosswalk):
                 assert same_source_value(crosswalk[index][key], values.get(column)), (index, key)
         seen.add(index)
     assert seen == set(crosswalk)
-
-
-def urbanski_sites():
-    """Register Fig. 3.1 to the same GSHHG extrema as the Bond audit (UTM 35N)."""
-    controls = rows(AUDIT / "bond-1976/registration-controls.csv")
-    project = Transformer.from_crs(4326, 32635, always_xy=True)
-    ll = Transformer.from_crs(32635, 4326, always_xy=True)
-    points = [(230, 40), (422, 607), (147, 519), (99, 133), (132, 323), (550, 314)]
-    xy = np.array([project.transform(float(r["longitude"]), float(r["latitude"]))
-                   for r in controls if r["role"] == "fit"])
-    design = np.column_stack((points, np.ones(len(points))))
-    transform = np.linalg.lstsq(design, xy, rcond=None)[0]
-    assert np.max(np.linalg.norm(design @ transform - xy, axis=1)) < 300
-    # Cape Therma (349,479) could repeat T13-MEG. No independent likelihood.
-    for point, site, cm, kind in [((384, 337), "Phira Quarry", "500", "measurement"),
-                                  ((380, 411), "Cape Athinios", "400", "lower_limit")]:
-        lon, lat = ll.transform(*((*point, 1) @ transform))
-        yield site, f"{lon:.3f}", f"{lat:.3f}", cm, kind
-
-
-def phase_register(accepted, karstens, picks, pulses):
-    """Separate logged POS513 facies and retain field qualifiers on their own targets."""
-    source = {r["evidence_id"]: r for r in karstens if int(r["map_id"]) <= 37}
-    symbols = {r["id"]: r["symbol"] for r in picks}
-    records = []
-    partial = {"K23-101"}  # Pelekita cave, erosion
-    complete = {"BEV-375", "D26-130"}  # Belevi unit E and Letoon L-XII
-    vent = accepted[0]["Vent Lon"], accepted[0]["Vent Lat"]
-    for r in accepted:
-        key, ref = r["EvidenceID"], r["Refs"]
-        assert (r["Vent Lon"], r["Vent Lat"]) == vent
-        if key in symbols or key in {"W20-PHIRA", "T13-MEG", "AKR-CITY"}:
-            # A measurement of A is a minimum only on the wider published target.
-            partial.add(key)
-            if symbols.get(key) == "ordinary" or key in {"W20-PHIRA", "T13-MEG"}:
-                r = dict(r, Kind="measurement", Thickness=r["Limit_cm"], Limit_cm="")
-            records.append(reported_bed(r, vent, ref, "A"))
-        elif key in source and key != "K23-008":  # station 15 replicate envelope
-            log = source[key]
-            a, cia = log["original_plinian_cm"], log["original_coignimbrite_cm"]
-            assert int(a) + int(cia or 0) == int(r["Thickness"] or r["Limit_cm"])
-            if r["Kind"] == "lower_limit":
-                # The open recovery qualifies the sum, with no allocation of the loss.
-                units = "A+CIA" if cia else "A"
-                records.append(reported_bed(r, vent, f"{ref}, recovered P {a} cm" +
-                                            (f" and CD {cia} cm" if cia else ""), units))
-                continue
-            if key != "K23-024":  # S3 diffuse upper interval vs workbook at POS513-41
-                complete.add(key)
-            for unit, value in (("A", a), ("CIA", cia)):
-                if value:
-                    records.append(phase_row(f"{key}-{unit}", key, r["Site"], r["Lon"], r["Lat"],
-                                             vent, unit, value, f"{ref}, {unit} only"))
-        else:
-            # Karstens et al. pp. 3–4: older distal points were assigned to lobes.
-            records.append(reported_bed(r, vent, ref))
-    for n, (site, lon, lat, cm, kind) in enumerate(urbanski_sites(), 1):
-        key = f"U03-{n}"
-        partial.add(key)
-        ref = (f"Urbanski (2003), Kiel d1227, Figs. 3.1–3, locality {n} (approx.), "
-               "A-1-1a/b, last height below break" + (", A-1-2 SE1a–j" if n == 1 else ""))
-        records.append(phase_row(key, key, site, lon, lat, vent, "A", cm, ref, kind=kind))
-    for r in pulses:
-        if not r["facies"].startswith("Precursory fall"):
-            continue
-        key, lo, hi = r["id"], r["lower_cm"], r["upper_cm"]
-        partial.add(key)
-        ref = (f'Evans (2020), Fig. {r["figure"]}, {r["basis"]}, marker '
-               f'({r["source_x_px"]}, {r["source_y_px"]}) px, pulse-markers.csv {key}')
-        records.append(phase_row(key, key, f"Akrotiri peninsula {key}", r["longitude"], r["latitude"],
-                                 vent, "P" + r["pulse"], lo, ref,
-                                 **({} if lo == hi else dict(kind="interval", upper=hi))))
-    return phase_bytes(records, complete=complete, partial=partial)
 
 
 def verify(publisher_workbook=None):
@@ -202,9 +127,6 @@ def verify(publisher_workbook=None):
             assert site["source_kind"] == "lower_limit" and site["limit_cm"] == p["figure_cm"]
     precursor = AUDIT / "precursor"
     pulses = rows(precursor / "pulse-markers.csv")
-    phases = phase_register(accepted, karstens, picks, pulses)
-    assert (ROOT / "data" / registry["phases_file"]).read_bytes() == phases
-    assert sha256(phases).hexdigest() == audit["phases_sha256"]
     grain = rows(precursor / "sample-register.csv")
     assert len(pulses) == len({r["id"] for r in pulses}) == 181
     assert len(grain) == len({r["sample"] for r in grain}) == 74

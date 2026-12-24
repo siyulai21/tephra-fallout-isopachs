@@ -96,6 +96,8 @@ convert lst.png -crop 130x120+280+575 +repage -scale 400% NU01-detail.png
 
 The only pit dot rereads at (345,633) px from the top left, about 6 px across. With north up and 102 px per 5 km, the offset from the town centre (340,612) is 245 m east and 1,029 m south. Apply that vector on WGS84 to [GeoNames](https://download.geonames.org/export/dump/DE.zip) 2863732 (7.32728 E, 50.41421 N), giving 7.331 E, 50.405 N. Independent checks at Kruft (350,675, 2883471), Laacher See (249,610, 2882146) and Plaidt (437,667, 2853471) give pit estimates of (7.330,50.402), (7.337,50.402) and (7.329,50.408). Allow roughly kilometre-scale uncertainty in this sketch. GeoNames data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is a repeat reading by one reviewer.
 
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `a80723654f569827c7b2cd4b10561f9cb8b7839763379aae9fcd2a93f17ad362`.
+
 ## Coverage and reproducibility
 
 The [sector deletion checks](coverage.csv) describe sampling from 50.41667° N, 7.26667° E. Seventy observations are northeast of the vent. The farthest positive site there is Vallensgård Mose at 736 km. The only NW positive is 2.36 km away. The five conditional ceilings may test thickness locally but add no positive reach. Refit with the ceilings omitted and weakened, and test deletion of local envelopes, shared-source ranges, shelter complexes and proximal minima. Existing [model results](../../../../eruptions/laacher-see/README.md) use the previous input.

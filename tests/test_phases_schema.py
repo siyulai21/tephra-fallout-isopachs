@@ -2,6 +2,7 @@
 import csv
 from collections import defaultdict
 from decimal import Decimal
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -179,37 +180,107 @@ def test_hoei_logged_contacts_and_omitted_packages():
 @pytest.mark.parametrize("slug", ["minoan", "laacher-see"])
 def test_phase_backfill_keeps_all_survey_positions(slug):
     groups = sections(slug)
-    for r in read(DATA / TABLES[slug]["reported_file"]):
-        beds = groups[r["EvidenceID"]]
+    case = TABLES[slug]
+    audit = (DATA / case["audit"]).with_name("README.md").read_text()
+    assert sha256((DATA / case["phases_file"]).read_bytes()).hexdigest() in audit
+    for r in read(DATA / case["reported_file"]):
+        key = r["EvidenceID"]
+        beds = groups[key]
         assert beds and all((b["Lon"], b["Lat"]) == (r["Lon"], r["Lat"]) for b in beds)
         if len(beds) > 1:
             assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(r["Thickness"])
+        elif key == "LST-527":
+            assert r["Thickness"] == "9" and endpoints(beds[0]) == (Decimal("7.8"), 8)
+        elif r["Kind"] == "lower_limit" and beds[0]["Kind"] == "measurement":
+            assert key.startswith("BS76-") or key in {"LST-517", "LST-533", "T13-MEG", "W20-PHIRA"}
+            assert beds[0]["Thickness"] == r["Limit_cm"] and beds[0]["SectionCompleteness"] == "partial"
+        else:
+            assert all(beds[0][k] == r[k] for k in ("Kind", "Thickness", "Limit_cm", "Lower_cm", "Upper_cm"))
 
 
 def test_laacher_pit_and_distinct_core_qualifiers():
     groups = sections("laacher-see")
+    ledger = read(DATA / "audits/Laacher-See/second-review/localities.csv")
+    assert set(groups) == {r["id"] for r in ledger if r["kind"]} | {"NU01"}
+    for row in ledger:
+        if row["kind"] and (label := row["phase"]):
+            bed, = groups[row["id"]]
+            assert f"[LSTbase I: {label}]" in bed["Reference"]
+            if label.endswith("?"):
+                assert bed["PhaseAttribution"] == "ambiguous"
+    # Urbanski Fig. 4.2 and Appendix A-2-1. No flow thickness in either reading.
     assert {b["Phases"]: endpoints(b) for b in groups["NU01"]} == {
-        "LLST": (155, 157), "MLST_A": (0, 144), "MLST_B": (140, 185),
-        "MLST_C1+MLST_C2+MLST_C3": (124, 126)}
+        "LLST": (9+43+52+6+30+15, 157), "MLST_A": (0, 301-157),
+        "MLST_B": (10+55+2+(957-884), 10+55+3+55+6+13+14+29),
+        "MLST_C1+MLST_C2+MLST_C3": (18+9+9+10+9+55+14, (1014-957)+55+14)}
     assert {b["SectionCompleteness"] for b in groups["NU01"]} == {"partial"}
-    assert groups["LST-002"][0]["PhaseAttribution"] == "ambiguous"
-    assert groups["LST-275"][0]["Limit_cm"] == "42"
-    assert groups["LST-533"][0]["Thickness"] == "600"
-    assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
+    assert groups["LST-533"][0]["Phases"] == "LLST+MLST_B"
     assert groups["LST-535"][0]["SectionCompleteness"] == "complete"
     assert groups["LST-535"][0]["SequenceScope"] == "undifferentiated_distal"
 
 
-def test_minoan_pulses_plinian_and_dispersed_ash():
+def test_minoan_logged_facies_and_component_qualifiers():
     groups = sections("minoan")
-    assert [(b["Phases"], b["Thickness"]) for b in groups["K23-011"]] == [("A", "25"), ("CIA", "9")]
-    assert groups["K23-010"][0]["Limit_cm"] == "31"
+    audit = DATA / "audits/Minoan/occurrence-review"
+    for r in read(audit / "karstens-crosswalk.csv"):
+        key = r["evidence_id"]
+        if int(r["map_id"]) > 37 or r["disposition"] != "principal" or key == "K23-008":
+            continue
+        a, cia = r["original_plinian_cm"], r["original_coignimbrite_cm"]
+        if r["original_total_cm"].startswith(">"):
+            bed, = groups[key]
+            assert bed["Phases"] == ("A+CIA" if cia else "A")
+            assert int(bed["Limit_cm"]) == int(a) + int(cia or 0)
+        else:
+            assert [(b["Phases"], b["Thickness"]) for b in groups[key]] == [
+                (phase, cm) for phase, cm in [("A", a), ("CIA", cia)] if cm]
     assert endpoints(groups["K23-008"][0]) == (2, 4)
     assert groups["K23-088"][0]["SequenceScope"] == "undifferentiated_distal"
-    assert groups["BS76-01"][0]["Thickness"] == "30"
+    for r in read(audit / "bond-1976/readings.csv"):
+        if "slippage" in r["symbol"]:
+            assert r["id"] not in groups
+        else:
+            bed, = groups[r["id"]]
+            assert bed["Kind"] == ("measurement" if r["symbol"] == "ordinary" else "lower_limit")
+            assert (bed["Phases"], bed["SectionCompleteness"]) == ("A", "partial")
+
+
+def test_minoan_marker_classes_never_merge_across_panels():
+    groups = sections("minoan")
+    marks = read(DATA / "audits/Minoan/occurrence-review/precursor/pulse-markers.csv")
+    eligible = {m["id"]: m for m in marks if m["facies"].startswith("Precursory fall")}
+    assert {k for k in groups if k.startswith("EV-P")} == eligible.keys()
+    assert [sum(m["pulse"] == p for m in eligible.values()) for p in "1234"] == [5, 6, 6, 8]
+    for key, mark in eligible.items():
+        bed, = groups[key]
+        assert (bed["Lon"], bed["Lat"]) == (mark["longitude"], mark["latitude"])
+        assert (bed["Phases"], bed["SectionCompleteness"]) == ("P" + mark["pulse"], "partial")
+        assert endpoints(bed) == (Decimal(mark["lower_cm"]), Decimal(mark["upper_cm"]))
+
+
+def test_urbanski_station_locations():
+    from math import atan2, degrees, hypot
+    import numpy as np
+    from pyproj import Geod, Transformer
+
+    # Fig. 4.1 pit dot relative to Nickenich and the 5 km bar.
+    x, y, _ = Geod(ellps="WGS84").fwd(7.32728, 50.41421, degrees(atan2(5, -21)), 5000*hypot(5, 21)/102)
+    pit = sections("laacher-see")["NU01"][0]
+    assert (pit["Lon"], pit["Lat"]) == (f"{x:.3f}", f"{y:.3f}")
+    # Fig. 3.1 reuses the GSHHG extrema from the Bond audit, projected to UTM 35N.
+    controls = read(DATA / "audits/Minoan/occurrence-review/bond-1976/registration-controls.csv")
+    project = Transformer.from_crs(4326, 32635, always_xy=True)
+    ll = Transformer.from_crs(32635, 4326, always_xy=True)
+    points = [(230, 40), (422, 607), (147, 519), (99, 133), (132, 323), (550, 314)]
+    xy = np.array([project.transform(float(r["longitude"]), float(r["latitude"]))
+                   for r in controls if r["role"] == "fit"])
+    design = np.column_stack((points, np.ones(len(points))))
+    transform = np.linalg.lstsq(design, xy, rcond=None)[0]
+    assert np.max(np.linalg.norm(design @ transform - xy, axis=1)) < 300
+    groups = sections("minoan")
+    for key, x, y in (("U03-1", 384, 337), ("U03-2", 380, 411)):
+        lon, lat = ll.transform(*((x, y, 1) @ transform))
+        bed, = groups[key]
+        assert (bed["Lon"], bed["Lat"]) == (f"{lon:.3f}", f"{lat:.3f}")
     assert groups["U03-1"][0]["Thickness"] == "500" and groups["U03-2"][0]["Limit_cm"] == "400"
     assert "U03-3" not in groups
-    pulses = [beds for k, beds in groups.items() if k.startswith("EV-P")]
-    assert all(len(beds) == 1 and beds[0]["SectionCompleteness"] == "partial" for beds in pulses)
-    assert [sum(b["Phases"] == f"P{n}" for b, in pulses) for n in range(1, 5)] == [5, 6, 6, 8]
-    assert endpoints(groups["EV-P2-17"][0]) == (Decimal("0.5"), Decimal("4.5"))
