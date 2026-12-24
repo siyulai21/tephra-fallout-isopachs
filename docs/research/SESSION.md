@@ -12,13 +12,15 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 24 December 2026 UTC · Expansion
+
+[Campanian](../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md) and [Ilopango](../../data/audits/Ilopango-TBJ/petapilla/README.md) bring coverage to 32 of 50. Survey inputs unchanged. Recheck the 21 grouped PPF logs and SO173-18 longitude. Next tables include Mount St Helens and Calbuco.
+
+Priority 2 checks conservative automatic `unknown` defaults against primary logs. They do not establish missing material. Verified 39 [Hudson](../../data/audits/hudson-1991/PHASES.md) local beds without a pulse tie. Revisit LM06a, B-Tm and Corbetti.
+
 ## Handover on 24 December 2026 UTC · Salak
 
 [Orange Tuff](../../data/audits/salak-orange-tuff/README.md) adds 102 mapped field sites across one continuous Plinian fall. The catalogue has 50 eruptions, 5,904 observations and 30 phase registers. [USGS F7SJ1JJF](https://doi.org/10.5066/F7SJ1JJF) remains inaccessible. Seek its field register to check site identity and contacts, especially A045/A046, A061/A062 and the NW stations. The 29 minima document partial readings. Section coverage remains unresolved at 73 sites. Keep the linked transport-trend revision with the gap-thinning atlas.
-
-## Handover on 24 December 2026 UTC · Milos
-
-[Firiplaka](../../data/audits/milos-firiplaka/README.md) adds 14 Aegean cores with undivided CA7 fallout. The catalogue has 49 eruptions, 5,802 sites and 29 phase registers. The marine age and onshore biotite ages differ. Resolve the original TR172-26 contact log, the possible pod layer at 53 and the onshore CA7 tie before expanding. The vent is a proxy. Use the linked transport-trend revision for comparison with the gap-thinning atlas.
 
 ## Session cadence
 

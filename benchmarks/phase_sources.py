@@ -1335,6 +1335,17 @@ def expanded_phase_bytes(slug, phases, survey):
                 "M2023-YL92-1A", "M2023-YL92-2A", "M2023-YL92-3A"}:
             complete.add(key)
             continue
+        # Streeter §§2.3–2.4, 3.2 and Lawson's contact notes, plus Fagel
+        # Fig. 2. The whole local layer can be visible without a pulse tie.
+        if slug == "hudson-1991" and key in {
+                "H91-C-LS02", "H91-C-LS03", "H91-C-LS04", "H91-C-LS05a",
+                "H91-C-LLP01", "H91-C-LLP02", "H91-C-LLP03a", "H91-C-LLP04",
+                "H91-C-LLP05", "H91-C-LLP06", "H91-C-LM03", "H91-C-LM04", "H91-C-LM05",
+                *(f"H91-C-CCL{lake}_{drive:02d}" for lake in (1, 2, 3) for drive in range(1, 7)),
+                "H91-T-LLP_G04", "H91-T-LLP_G06", "H91-T-LLP_W01", "H91-T-LM_W04",
+                "H91-T-LS_G01", "H91-T-LS_G02", "H91-T-LS_G03", "H91-LJe14B-E1"}:
+            complete.add(key)
+            continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
             continue
         if slug == "b-tm" and (units == {"P1", "P2"} or key == "old-008"):
