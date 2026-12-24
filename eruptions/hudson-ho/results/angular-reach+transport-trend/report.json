@@ -1,0 +1,83 @@
+{
+  "identity": {
+    "model": "angular-reach+transport-trend",
+    "protocol": "angular-reach-transport-trend-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "name": "Hudson, Ho",
+    "input_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619",
+    "inventory_sha256": "91c9ca6ad8960d31d9b9fa23cfba2e360d9732498d5a5e3e0981215945059976",
+    "presentation": {
+      "title": "Hudson Ho (Patagonia, Chile)",
+      "age": "17.37 \u00b1 0.07 cal ka BP",
+      "target": "Whole primary Ho fallout recorded in lake cores east and northeast of Hudson",
+      "age_source": "https://doi.org/10.1007/s00445-015-0991-2"
+    },
+    "reported_source_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619"
+  },
+  "observations": 9,
+  "training_rows": [
+    2,
+    6,
+    3,
+    5,
+    9,
+    7,
+    8,
+    4,
+    10
+  ],
+  "fit": {
+    "model": "angular-reach+transport-trend",
+    "protocol": "angular-reach-transport-trend-v1",
+    "input_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "trend",
+    "protected_arcs_deg": [
+      {
+        "centre": 249.66517759688892,
+        "width": 347.16429348206503
+      }
+    ],
+    "training_bearings": 9,
+    "rings_km": [
+      107.58323582848514,
+      215.1664716569703,
+      430.3329433139406,
+      860.6658866278812
+    ],
+    "station_max_error_log10_cm": 0.0008062563270907486
+  },
+  "validation": {
+    "distal": {
+      "measured": 3,
+      "minimum": 0,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 0.9015938900293298,
+      "minimum_nll": null,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 1.0,
+      "coverage95": 1.0,
+      "checks": true
+    },
+    "geographic": {
+      "measured": 9,
+      "minimum": 0,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 0.7625108510595879,
+      "minimum_nll": null,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 0.7083333333333334,
+      "coverage95": 0.875,
+      "checks": true
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}

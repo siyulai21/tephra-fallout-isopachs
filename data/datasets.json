@@ -1488,6 +1488,24 @@
       "audit_case": "principal",
       "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
       "wrapped_archive": false
+    },
+    {
+      "name": "Hudson, Ho",
+      "slug": "hudson-ho",
+      "presentation": {
+        "title": "Hudson Ho (Patagonia, Chile)",
+        "age": "17.37 ± 0.07 cal ka BP",
+        "target": "Whole primary Ho fallout recorded in lake cores east and northeast of Hudson",
+        "age_source": "https://doi.org/10.1007/s00445-015-0991-2"
+      },
+      "file": "inputs/hudson-ho-fitting.csv",
+      "reported_file": "inputs/hudson-ho-reported.csv",
+      "phases_file": "inputs/hudson-ho-phases.csv",
+      "audit": "audits/hudson-ho/provenance.json",
+      "audit_case": "principal",
+      "archive_evidence": "audits/hudson-ho/archive-sites.json",
+      "wrapped_archive": false,
+      "validation_design": "wrapped-outer-only-v1"
     }
   ]
 }
