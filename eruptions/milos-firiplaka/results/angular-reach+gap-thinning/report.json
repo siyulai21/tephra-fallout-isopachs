@@ -1,7 +1,7 @@
 {
   "identity": {
-    "model": "angular-reach+transport-trend",
-    "protocol": "angular-reach-transport-trend-v1",
+    "model": "angular-reach+gap-thinning",
+    "protocol": "angular-reach-gap-thinning-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
     "engine_sha256": "b43af6dc428430426bbd60ecafdf60b9ad5b05849bf878dd1bd8ae53d3a17b3d",
@@ -34,12 +34,16 @@
     12
   ],
   "fit": {
-    "model": "angular-reach+transport-trend",
-    "protocol": "angular-reach-transport-trend-v1",
+    "model": "angular-reach+gap-thinning",
+    "protocol": "angular-reach-gap-thinning-v1",
     "input_sha256": "dc176eec1ac3ec8d16ba175592fbdee6b9a14e3b6b2cfb21f1f04f5815c897cf",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
+    "gap_thinning": {
+      "centre_deg": 331.38221086271284,
+      "width_deg": 214.1612257949033
+    },
     "protected_arcs_deg": [
       {
         "centre": 306.4549622019285,
@@ -53,7 +57,7 @@
       505.7903228784438,
       1011.5806457568876
     ],
-    "station_max_error_log10_cm": 0.00010307251868790779
+    "station_max_error_log10_cm": 0.00010476547990567742
   },
   "validation": {
     "distal": {
@@ -61,7 +65,7 @@
       "minimum": 0,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.3836578912729363,
+      "measured_nll": 1.3766076886310774,
       "minimum_nll": null,
       "upper_nll": null,
       "interval_nll": null,
@@ -74,11 +78,11 @@
       "minimum": 1,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.3522435952866823,
-      "minimum_nll": 0.38270919377538853,
+      "measured_nll": 1.3695739035616454,
+      "minimum_nll": 0.3943231066737754,
       "upper_nll": null,
       "interval_nll": null,
-      "coverage50": 0.6458333333333333,
+      "coverage50": 0.5625,
       "coverage95": 1.0,
       "checks": true
     },
@@ -87,11 +91,11 @@
       "minimum": 1,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.4524214989189137,
+      "measured_nll": 1.400581503346648,
       "minimum_nll": 0.6010508331528426,
       "upper_nll": null,
       "interval_nll": null,
-      "coverage50": 0.6,
+      "coverage50": 0.9333333333333332,
       "coverage95": 1.0,
       "checks": true
     }
