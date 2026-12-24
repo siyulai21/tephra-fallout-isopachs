@@ -1,0 +1,108 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Reclús R1, southern Patagonia. Whole primary fallout. One disjoint three-bed stack at Lago Dorotea and undifferentiated R1 elsewhere. Include sediment archives with site-specific qualifications. Exclude redistributed ash and sheltered deposits.",
+      "sha256": "f53326dbee1292ba4012398906a7efb02569d01d8ea6177e59b9f58982b4bc26"
+    }
+  },
+  "fitting_sha256": "c4084193b73ddf628c5a9fd01ccd8c843010485b97fbee44daa36a93edc745d4",
+  "rows_fitted": 30,
+  "distinct_fitted_coordinates": 30,
+  "reported_events": {
+    "measurement": 25,
+    "lower_limit": 1,
+    "interval": 4
+  },
+  "archive_records": 10,
+  "vent_lonlat": [
+    -73.5802,
+    -50.9395
+  ],
+  "vent_basis": "GVP 358063, modern Reclús position as proxy for the late-glacial source. See audits/andes-boom/origins.csv.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "unknown": 11,
+      "complete": 19
+    },
+    "phase_rows": {
+      "unknown": 11,
+      "complete": 21
+    }
+  },
+  "bed_sums": {
+    "components": 3,
+    "incomplete_sections": [],
+    "direct_totals": [
+      "ESA",
+      "DL",
+      "JA",
+      "VB",
+      "LA",
+      "PD",
+      "SE",
+      "CB",
+      "LPA",
+      "EO-2",
+      "RTB-2",
+      "CC",
+      "BF",
+      "PA",
+      "PU",
+      "POR",
+      "ORO",
+      "CAB",
+      "CR",
+      "RT",
+      "PH",
+      "CV1",
+      "ES",
+      "CM",
+      "PCH",
+      "RG",
+      "PY",
+      "LL",
+      "PU98"
+    ],
+    "phase_events": {
+      "measurement": 27,
+      "lower_limit": 1,
+      "interval": 4
+    }
+  },
+  "source_sha256": {
+    "S08 Table 1": "b33f834bcdf78355d72c4f398e38dd9125ba40ea7513d81bd2daddce407c556a",
+    "S08 Table 2": "fdf61f7ca0e88806f81d28a2fa2f36c4bbf2249adbfb56bb8060efb22135fe07",
+    "S08 Table 3": "4ca831fa0ecfe802414fe119473e29f06a80e1ff011983473f3ac33f15c22932",
+    "S08 Figure 5": "fd420851f633233c61ead12f8ed06a3f6d1b3d8074439f3e77d04a78acbe5c66",
+    "S08 Figure 6": "6b1499f7989240ed64eb752011149d976d629bd63990bb3f52d3da80e4f61cf7",
+    "S11": "6682d1d08a3e1e1b83534d583e1b40d61533ac761c80a73bf6269db29910c70b",
+    "H89": "bb8e85efd820e2df53b679605814e74cb4e369d2ff3e35b18f0ca27398c4701b",
+    "S92": "6edceb3c554ee68a3f45ec71320cd929071e992dcc1ee0035c4478b45818a246",
+    "D18": "ab9c4b46262e06abaf91d50b8c28827e98bf0a7823b41984b3add9cc1cfd2b58",
+    "S19": "edd75e9b2d7d18c1d4a2a9587e55583a99fae1972c727ebffe0747e27e110558",
+    "S19 Supplementary File 2": "ee6fd52d8b5904dcb53bd5cadc7859e7d0a27187c506fe746943ec0f11ec3b5e",
+    "M21 Stirling": "e9605adad3188df4b307ad4aac50609f3f3431cc527a9609e3f7dadf947d630c",
+    "M15": "8a649d9ca65f9c9c66feb3eb5a38977ac1897b0943c454551ced899aa9af39e9",
+    "M24 Stirling": "6c9704ad6a80bfbdc5811ac2d3a0f0d678a10524f473dbb2ec7c9cadb90fd79f",
+    "PANGAEA.901831": "2a5f3c6956d769f0e8988bbcfb36f0281ccca880f6936572f73281f743a43b73",
+    "Zhu 2014": "7025eeeec6aedf6cd155ab35806b099021e0e6e97b2ccc3997a4281e41c55dc4",
+    "Isla de los Estados": "5ca225e017b38aef4e2737ba1e08b9b719bca99758cb4f4b6f42967b549f57cc",
+    "M23 Stirling": "b662559cdab8a2d4d5ff389e7fc152c124d214a5d1b797b0950211ad9a859d4c",
+    "Hooker’s Point": "ea418348cda6a3609aaca7b3aeadf5c3f6f73abd5bfc67b9526a2ac285ebfe6f",
+    "BOOM": "2122dfd29c9aad78f7e71a5f68a85373de9c28af243dd282d5cf80305e8c1dd0"
+  },
+  "files": {
+    "inputs/reclus-r1-reported.csv": "f53326dbee1292ba4012398906a7efb02569d01d8ea6177e59b9f58982b4bc26",
+    "inputs/reclus-r1-phases.csv": "fe966419a6642d2f89c783b0e767a6043f2d50c3fd305a35955b435f48cf5d5b",
+    "audits/reclus-r1/archive-sites.json": "f44dc837ae225dfcc81af408c74503d36572e14ab2b8d947af8cc0e19ebb8796",
+    "audits/reclus-r1/ledger.csv": "1e6ef7621ea99a06f85aefc1c19f109cec35cf4d9adc6d9c37dbebeeb178aa2f",
+    "audits/reclus-r1/stern/locations.csv": "c5d45ff13267d0945a1349f357dac165c00dae9b3094d271c4cd59451a836b65",
+    "sources/reclus-r1/S11-T1.csv": "1908b4258a128e0ca6aebc812cda30072d4aa171ce771dfd66b55ec2d6462f34",
+    "sources/reclus-r1/S11-T2.csv": "e70319be92fb4b066e05c35fb6b85bc8b295ea1fca9047b63b3257e810e31103",
+    "sources/reclus-r1/D18-sites.csv": "3b31809ed846297915b8586ff384004244c6583d3bbcec714cd8a42e15138ecb",
+    "sources/reclus-r1/D18-layers.csv": "6f8c51830f49adde695c905ba48ae5fe886ba04e4f008748c70406cbd1d52a2a",
+    "sources/reclus-r1/benitez/positions.csv": "411a857df6669acb782ee1c3c00222a79ddd4761e49d99979067abd49475d9c3",
+    "sources/reclus-r1/benitez/M21-levels.csv": "4bcca7a9d67fb2f86f54794f786906c44e9a1df470cdbd3c24c2fe19da5c327c"
+  }
+}

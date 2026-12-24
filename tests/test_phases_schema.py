@@ -396,3 +396,47 @@ def test_urbanski_station_locations():
         assert (bed["Lon"], bed["Lat"]) == (f"{lon:.3f}", f"{lat:.3f}")
     assert groups["U03-1"][0]["Thickness"] == "500" and groups["U03-2"][0]["Limit_cm"] == "400"
     assert "U03-3" not in groups
+
+
+def test_reclus_fall_and_section_evidence():
+    slug = "reclus-r1"
+    case = TABLES[slug]
+    audit = json.loads((DATA / case["audit"]).read_text())
+    for path, digest in audit["files"].items():
+        assert sha256((DATA / path).read_bytes()).hexdigest() == digest
+
+    groups = sections(slug)
+    ledger = read(DATA / "audits" / slug / "ledger.csv")
+    reported = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert len(ledger) == len(groups) == len(reported) == 30
+    assert set(groups) == set(reported) == {r["SectionID"] for r in ledger}
+    assert len({(r["Lon"], r["Lat"]) for r in ledger}) == 30
+    for item in ledger:
+        key = item["SectionID"]
+        beds, total = groups[key], reported[key]
+        assert item["contact_basis"].strip()
+        for bed in beds:
+            assert bed["SectionCompleteness"] == item["SectionCompleteness"]
+            for field in ("Lon", "Lat", "Site"):
+                assert item[field] == bed[field] == total[field]
+        if key == "LD":
+            assert [(b["Phases"], b["Thickness"]) for b in beds] == [
+                ("LD1", "20"), ("LD2", "7"), ("LD3", "10")]
+            assert all(b["SequenceScope"] == "single_phase" for b in beds)
+            assert item["record_cm"] == total["Beds_cm"] == "20+7+10"
+            assert total["Thickness"] == "37"
+        else:
+            bed, = beds
+            assert bed["Phases"] == "undifferentiated"
+            assert bed["SequenceScope"] == "undifferentiated_distal"
+            assert bed["PhaseAttribution"] == "unknown"
+            assert all(bed[k] == v for k, v in total.items() if k != "Beds_cm")
+    assert reported["VB"]["Kind"] == "lower_limit" and reported["VB"]["Limit_cm"] == "40"
+    assert reported["CB"]["Thickness"] == "23"
+    assert reported["LPA"]["Thickness"] == "5"
+    assert reported["RG"]["Thickness"] == "1.5"
+    assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in reported.items()
+            if r["Kind"] == "interval"} == {
+                "CR": ("2", "3"), "PCH": ("2", "3"), "EO-2": ("1", "2"), "RTB-2": ("1", "3")}
+    archive = json.loads((DATA / case["archive_evidence"]).read_text())
+    assert not set(groups).intersection(r["id"] for r in archive["sites"])

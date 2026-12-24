@@ -38,6 +38,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Pelée, 1902 and P5 | [Historical estimates](pelee-1902-may-2/GEOGRAPHY.md) · [Shoreline](pelee-1902-may-2/SHORE.md) · [Outcrop candidates](pelee-1902-may-2/OUTCROPS.md) · [P5 station ranges](pelee-p5-a/RANGES.md) · [Origin-independent test](pelee-p5-a/AFFINE.md) · [Terrain discrepancies](pelee-p5-a/TERRAIN.md) |
 | Oldoinyo Lengai 2007–08 | [Tanzanian sections and field checks](oldoinyo-lengai-2007/README.md) cover the opening ash, main explosions and late activity. [Reconstruction](../../eruptions/oldoinyo-lengai-2007/README.md) |
 | Pinatubo | Layer C field records, source plates, marine stations and archive searches. [Field audit](Pinatubo-1991/reaudit/README.md) |
+| Reclús R1 | [Patagonia field audit](reclus-r1/README.md) and [contact evidence](reclus-r1/ledger.csv) for 30 sites including three beds at Lago Dorotea. |
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
 | Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
