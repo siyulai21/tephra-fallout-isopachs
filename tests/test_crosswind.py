@@ -8,6 +8,7 @@ from src.empirical_isopach.core.distributions import Marginals
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.core.observations import Observations
 from src.empirical_isopach.models.wrapped_angular import crosswind, reach
+from src.empirical_isopach.models.wrapped_angular.parsimonious import RegionalFlanks
 
 EARTH = EarthDomain.wgs84(48.)
 
@@ -107,3 +108,39 @@ def test_uncertainty_and_smooth_handoff():
     # For two thick forecasts, the original narrow weight is retained.
     _, w, _ = crosswind.handoff(pool, xy, np.ones(3), np.zeros(3))
     np.testing.assert_array_equal(w, pool.narrow_weight(xy))
+
+
+def test_regional_flanks_separate_the_rim_and_preserve_forward_coverage():
+    d = plume()
+    prior = RegionalFlanks.from_training(d, 48.)
+    xy = rays(np.repeat([0., 90., -90.], 5), np.tile([5., 12., 50., 120., 500.], 3))
+    side, forward, back = prior.pressure(xy).reshape(3, 5)
+    np.testing.assert_array_equal(forward, 0.)
+    np.testing.assert_array_equal(prior.pressure(d.xy), 0.)
+    for curve in [side, back]:
+        assert curve[0] == 0. < curve[1] < curve[2] <= curve[3] < np.log(32.)
+        assert curve[3] == curve[4]
+    assert back[-1] > crosswind.Flanks.from_training(d, 48.).pressure(xy)[-1]
+    # A ring of very thick inner stations cannot rotate or disable this prior.
+    dense = d.subset(np.r_[np.arange(20), np.arange(18)])
+    dense.xy[20:] = rays(np.arange(0, 360, 20), 5.)
+    dense.log_value[20:] = np.log(5000.)
+    extended = RegionalFlanks.from_training(dense, 48.)
+    np.testing.assert_allclose(extended.pressure(xy), prior.pressure(xy), atol=1e-12)
+    assert not RegionalFlanks.from_training(dense.subset(np.arange(20, 38)), 48.).bands
+    assert prior.pressure(rays(0., EARTH.rho_max))[0] == 0.
+
+
+def test_regional_requires_actual_axial_sites_and_respects_rotation():
+    d = plume().subset(np.arange(18))
+    # The middle is unsampled even though two shore traverses point east on average.
+    d.xy = rays(90 + np.tile([-25, -23, -21, 21, 23, 25], 3),
+                np.repeat([15., 30., 55.], 6))
+    d.log_value[:] = 0.
+    assert crosswind.Flanks.from_training(d, 48.).bands
+    assert not RegionalFlanks.from_training(d, 48.).bands
+    east = RegionalFlanks.from_training(plume(), 48.)
+    north = RegionalFlanks.from_training(plume(-2.), 48.)
+    angles = np.arange(360)
+    np.testing.assert_allclose(east.pressure(rays(angles, 100.)),
+                               north.pressure(rays(angles - 92., 100.)), atol=1e-12)

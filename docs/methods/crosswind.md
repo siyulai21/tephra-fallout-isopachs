@@ -1,6 +1,7 @@
 # Crosswind thinning and complete sections
 
 **Experimental.** Keep [Angular Reach + gap thinning](gap-thinning.md) for publication.
+The [regional flank experiment](regional-flanks.md) strengthens rear thinning and tests a separate near-vent effect.
 These are separate choices. One can thin the base, change what the section constrains,
 or allow a pooled unit to have two lobes while leaving its parent field fixed.
 

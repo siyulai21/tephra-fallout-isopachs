@@ -309,3 +309,51 @@ def test_joint_lobes_report_keeps_pooled_evidence_separate(tmp_path, monkeypatch
     with np.load(folder / "fields.npz") as packet:
         assert list(packet["names"]) == ["east", "north", "B"]
         np.testing.assert_array_equal(packet["total_log10_cm"], g.log10_cm)
+
+
+def test_proximal_term_decays_without_assigning_a_local_ghost():
+    rows = [(u, r, 0., cm) for r in (2., 4., 6., 30., 60., 98.)
+            for u, cm in (("A", 9. if r < 12 else 2.), ("B", 1. if r < 12 else 8.))]
+    d = study(rows, ("A", "B", "ash"))
+    z = np.full(len(rows), np.log(10.))
+    f = fractions.fit(d, z, ghost="ash", proximal=True)
+    assert f.proximal_km == 12.
+    assert 0. < f.coefficients[-1, 0] <= np.log(2.)
+    assert f.coefficients[-1, 2] == 0.
+    xy = np.c_[np.array([0., 12., 120.])*f.earth.axis_scale, np.zeros(3)]
+    np.testing.assert_allclose(f._features(xy, z[:3])[:, -1], [1., .5, 1./101.])
+    np.testing.assert_allclose(logsumexp(f.phase_logs(xy, z[:3]), axis=1), z[:3])
+    # Copies of inner sites and whole-bed readings cannot trigger the extra term.
+    sparse = study(rows[:4]*4 + rows[6:] + [("ALL", 5., 0., 10.)])
+    values = np.full(len(sparse.operators), np.log(10.))
+    assert fractions.fit(sparse, values, proximal=True).proximal_km is None
+
+
+def test_regional_split_retains_pooled_evidence_and_reports_two_sums():
+    from src.empirical_isopach.models import joint, lobes
+
+    rows = [("A", x, y, 10./r) for r in (9., 16., 32., 64.)
+            for offset in (-2., -1., 0., 1., 2.) for x, y in ((offset, r), (r, offset))]
+    d = study([*rows, ("B", 3., 4., 5.)])
+    g = field()
+    xy = d.table.data.xy
+    z = g.at_xy(*xy.T) * np.log(10.)
+    model = joint.fit(d, sequence=g, fixed_total=True, split_lobes=("A", "45", "east", "north"),
+                      regional=True, proximal=True)
+    m = model.fractions
+    assert isinstance(m, lobes.Branches) and all(f.bands for f in m.flanks)
+    assert m.pooled.proximal_km == 12.
+    assert m.pooled.coefficients[4, 0] >= 0.
+    ix = d.direct(0)
+    for logs in [m.free_logs(xy, z), model.phase_logs(xy)]:
+        np.testing.assert_allclose(logsumexp(logs[ix, :2], axis=1), m.pooled.phase_logs(xy, z)[ix, 0])
+    point = np.array([[-140., -140.]])
+    total = np.log(model.total_cm(point))
+    assert logsumexp(m.free_logs(point, total)) < total[0]
+    assert logsumexp(model.phase_logs(point)) == pytest.approx(total[0])
+    with pytest.raises(ValueError, match="only for split"):
+        joint.fit(d, sequence=g, fixed_total=True, regional=True)
+    with pytest.raises(ValueError, match="one flank"):
+        joint.fit(d, use_crosswind=True, regional=True)
+    with pytest.raises(ValueError, match="fixed total"):
+        joint.fit(d, proximal=True)

@@ -10,13 +10,22 @@ from ..core.likelihood import normal_log_event
 from ..core.phases import Design
 from ..core.validation import valid_training
 from .latent import CloudPrior, LatentFall
-from .wrapped_angular import crosswind, gap_thinning
+from .wrapped_angular import crosswind, gap_thinning, parsimonious
 from .wrapped_angular.reach import ProtectedReach
 from .wrapped_angular.regional import Posterior
 from .wrapped_angular.trend import TransportTrend
 
 
 _LOG2 = np.log(2.)
+
+
+def base_method(use_crosswind, regional):
+    """Select the fitter and its receipt name together."""
+    if use_crosswind and regional:
+        raise ValueError("Choose one flank prior")
+    if regional:
+        return parsimonious
+    return crosswind if use_crosswind else gap_thinning
 
 
 def _compact(base):
@@ -208,7 +217,7 @@ def _sequence_logs(sequence, xy):
 
 
 def fit(design: Design, *, latent_power=None, sequence=None, fixed_total=False, ghost=None,
-        use_crosswind=False, sections=None, split_lobes=None):
+        use_crosswind=False, sections=None, split_lobes=None, regional=False, proximal=False):
     """Condition on named phases, then update their scales and thinning jointly.
 
     A direct reading enters only its own gap-thinning fit. No allocation of
@@ -218,7 +227,14 @@ def fit(design: Design, *, latent_power=None, sequence=None, fixed_total=False, 
     to handle sparse phases. This only replaces the direct-support refusal.
     Set fixed_total to require the same sequence even with rich direct data.
     For a validation fold the sequence must be learned on training sites only.
+    Regional thinning applies to new fields or the two branches of a
+    split on a supplied sequence. Proximal offsets affect shares only.
     """
+    method = base_method(use_crosswind, regional)
+    if regional and sequence is not None and split_lobes is None:
+        raise ValueError("A supplied total can use regional flanks only for split lobes")
+    if proximal and not fixed_total:
+        raise ValueError("Proximal shares require a fixed total")
     if sections is not None and (sequence is None or not fixed_total):
         raise ValueError("Use the section reduction with its fixed sequence")
     if split_lobes is not None and (not fixed_total or ghost is not None):
@@ -243,13 +259,14 @@ def fit(design: Design, *, latent_power=None, sequence=None, fixed_total=False, 
 
         total = _sequence_logs(sequence, data.xy)
         if split_lobes is None:
-            shares = fractions.fit(design, total, ghost=ghost, sections=sections)
+            shares = fractions.fit(design, total, ghost=ghost, sections=sections, proximal=proximal)
         else:
             from . import lobes
 
             unit, angle, clockwise, counter = split_lobes
             shares = lobes.fit(design, total, unit, bisector_deg=float(angle),
-                               branches=(clockwise, counter), sections=sections)
+                               branches=(clockwise, counter), sections=sections,
+                               regional=regional, proximal=proximal)
         if hasattr(sequence, "at_xy"):
             shares._check(sequence)
         return Partition(design, sequence, shares, missing, ghost, fixed_total)
@@ -264,8 +281,7 @@ def fit(design: Design, *, latent_power=None, sequence=None, fixed_total=False, 
         CloudPrior.from_training(obs, operators, count, latent_power)
     bases = []
     for sample in samples:
-        fitter = crosswind.fit if use_crosswind else gap_thinning.fit
-        base = fitter(sample, design.table.vent[1])
+        base = method.fit(sample, design.table.vent[1])
         if len(samples) > 1:
             _compact(base)
         bases.append(base)
