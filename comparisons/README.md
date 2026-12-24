@@ -2,9 +2,11 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) for the effects on held-out predictions.
 
-[Angular Reach + gap thinning](../docs/methods/gap-thinning.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-salak-orange-tuff/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + gap thinning](../docs/methods/gap-thinning.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-reclus-r1/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-The primary catalogue has 50 cases and 5,904 observations. [Salak](../eruptions/salak-orange-tuff/README.md) adds 69 thickness readings, 29 minima and four ceilings from the Orange Tuff. The [field audit](../data/audits/salak-orange-tuff/README.md) checks how uncertain sites and the vent choice affect the volume.
+The primary catalogue has 51 cases and 5,934 observations. [Reclús R1](../eruptions/reclus-r1/README.md) adds 25 measurements, four intervals and one minimum in southern Patagonia. The [section ledger](../data/audits/reclus-r1/ledger.csv) separates preservation evidence from phase attribution. All sites occupy one quadrant.
+
+[Salak](../eruptions/salak-orange-tuff/README.md) adds 69 thickness readings, 29 minima and four ceilings from the Orange Tuff. The [field audit](../data/audits/salak-orange-tuff/README.md) checks how uncertain sites and the vent choice affect the volume.
 
 [Firiplaka](../eruptions/milos-firiplaka/README.md) adds 13 measured beds and one core-catcher minimum. Ash in a candidate Trident core is only 3 mm thick. The [sensitivity analysis](../data/audits/milos-firiplaka/README.md) tests how the contours change when that correlation is omitted.
 

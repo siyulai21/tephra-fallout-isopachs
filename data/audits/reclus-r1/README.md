@@ -1,0 +1,129 @@
+# Reclús R1 in southern Patagonia
+
+[Reconstruction](../../../eruptions/reclus-r1/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/reclus-r1-reported.csv) · [Fitting](../../inputs/reclus-r1-fitting.csv) · [Phases](../../inputs/reclus-r1-phases.csv) · [Other archives](archive-sites.json) · [Receipts](provenance.json)
+
+**Thirty sections record fallout from the late-glacial R1 eruption.** They constrain only a fan southeast of Reclús, from 107.8° to 149.5° and 91 to 434 km from the modern volcano. The observations combine open exposures with peat, lake and glaciolacustrine records. Local trapping, focusing, compaction and loss may bias a preserved thickness in either direction. Treat the resulting bulk volume as a spatial reconstruction conditional on those records. No site establishes the proximal maximum.
+
+## Which fall beds belong together?
+
+[Stern et al. 2011, p. 90](https://doi.org/10.5027/andgeoV38n1-a06) explicitly correlate three subdivisions of the white layer in Lago Dorotea PS0402 with successive R1 phases. The **20 cm fine basal fall, 7 cm sandy middle and 10 cm finer upper fall** total 37 cm. LD1–LD3 are local labels in upward order. Dated organic silts below and cover above enclose the stack. The four chemical sample windows in [Table 2](../../sources/reclus-r1/S11-T2.csv) span just 33 cm and repeat the 37 cm total. Only the three disjoint beds enter the phase table. Only the sum enters the fit.
+
+The other 29 sections each record one undifferentiated R1 bed. None can be tied to a particular Dorotea subdivision. The table distinguishes physical preservation from both bed thickness and phase identity. A core with both contacts can record the whole *local* fall without resolving the pulses. The [ledger](ledger.csv) gives the evidence for every decision. **19 complete, 11 unknown and no demonstrated truncated stacks** give 36.7% unknown by physical section, or 11 of 32 phase rows (34.4%). Analytical windows, depth tags and radiocarbon brackets alone cannot establish an intact section. No known subset was fitted as a complete sequence.
+
+Vega Benítez illustrates the distinction. The lower PS0302AT9 bed lies between peat and 1.7 m of laminated sand. Both boundaries are documented, but its reported thickness is **>40 cm**. Retain the strict minimum and use 40 cm for fitting, with held-out exceedance scored separately. The 24 cm upper repeat across that sand is probably redeposited and the higher 1 cm layer belongs to a younger event. The [separate Cerro Benítez core](benitez/README.md) has 23 cm of silty ash between inwash units. Never combine these cores. No density current, ignimbrite, outwash, ash dune or identified secondary layer contributes to a reported sum.
+
+## Finding and joining the observations
+
+The 24 December 2026 search used English and Spanish, including Reclús, Reclus, R1, Recluse and named receiving sections. OpenAlex, Crossref and DataCite were checked against the [earlier regional survey](../andes-boom/README.md), author manuscripts, university repositories, the journal tables and the drilling records. Some long queries were rate limited. Repeated names, shorter queries and reference lists led to additional primary records. A search of the available paper library yielded no additional R1 log.
+
+| Search families and examples | Result and stopping point |
+|---|---|
+| `Reclus R1 tephra Patagonia`, `volcán Reclús tefra R1 espesor Magallanes`, `tefra R1 Última Esperanza`, `ceniza volcán Reclus Patagonia` | Checked both Stern locality lists, the 1992 Spanish paper, the excavation and contact evidence and the alternative core positions. Springer provided individual tables and figures for 2008. The complete subscription PDF was unavailable. |
+| `tefrocronología turbera testigo ceniza Patagonia austral Reclus`, `Reclus R1 peat bog Tierra del Fuego`, `Barking Fox bog Rio Rubens ash`, `Reclus ash Puerto del Hambre Heusser depth bog 685` | Recovered Chorrillo Rosario, the Porvenir section and later Punta Arenas core. Original logs for PAT14, the Barking Fox core and several older coastal bogs remain unresolved. |
+| `Estancia Esmeralda Dawson Strait of Magellan tephra Late glacial`, `Lago Lynch tephra R1 Dawson Yartou`, `Puesto Miguelito tephra Reclus Punta Yartou Patagonia` | The Stirling thesis and 2023–24 studies supply RG, PY, LL, PU98, PCH, new contact evidence for PA and CV1, and two further occurrences. |
+| `Laguna Potrok Aike tephra Reclus`, `5022-2CP PASADO coring location 5022-1A`, `Reclus volcano marine ash cores Magellan Strait`, `Patagonia marine tephra cores Reclus ODP IODP southern Chile fjord` | Checked the Site 2 composite and drill chart. Marine and borehole searches gave no additional assignable primary bed width. No ODP or IODP hole enters the compilation. |
+| `Reclus volcán Patagonia ceniza Tierra del Fuego Malvinas testigos marinos perforación`, `tefra Isla de los Estados Laguna Cascada espesor ceniza`, `R1 Reclus Falkland peat`, `tephra R1 Antarctic Peninsula Scotia Sea sediment cores` | The Cascada horizon and Hooker’s Point glass carry no defensible airfall width. No new distal thickness from the marine, peat or polar leads. |
+
+The [BOOM crosswalk](boom-crosswalk.csv) assigns every one of the 125 Reclús R1 records in the [pinned compilation](https://github.com/consuelola/BOOM/blob/6971f2dc2d5cf945006a06a680e35bda24564218/assets/Data/BOOMDataset.csv) to a decision. Row numbers count the header. A blank supplies no thickness. Analytical repeats, dates and duplicate coordinates supply no extra surveys. **21 fitted site keys** have a counterpart there. PU, CV1, ES, CB, PCH, RG, PY, LL and PU98 extend that list. Row 15871 gives Pampa Alegre the Vega Benítez position and >40 cm. The original ALL bed at Pampa Alegre measures 6 cm. No point was taken from a contour or inferred from a blank map.
+
+## The field sources
+
+**Última Esperanza and Pali Aike.** [S11](../../sources/reclus-r1/AREA.md), pp. 84–91, Figs. 1–5 and Tables 1–3, yields eight usable sections among [12 Table 1 stations](../../sources/reclus-r1/S11-T1.csv). The remaining four are three sheltered records and a well. The [station checks](stern/README.md) and [contact readings](ages/CONTACTS.md) preserve both source and alternate readings. JA is a single 4 cm open excavation, despite two assay labels. DL is 40 cm over dated organic material. At ESA the named ESA-1 sample gives 45 cm over conglomerate. The reported >30 to >50 cm variation along strike supplies neither a closed interval nor additional coordinates. Exclude the windblown cover in Fig. 5A. Use full layers at LA, SE and PD, including 10 cm at LA despite the 1 cm analytical cut.
+
+**Southern Magallanes.** [Stern 2008 Table 1](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/1) lists 20 records. The two Pampa Alegre entries and three Porvenir entries reduce to two localities. One core repeats VB. Exclude two shelters and outwash. This leaves 13 additional sites including CR. Check [Table 2](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/2), [Table 3](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/3) and Figs. 1 and 4–6 alongside [Stern 1992, pp. 135 and 137 and Heusser et al. 1989–90, pp. 39–43](../../sources/reclus-r1/AGES.md).
+
+* PA has a single bed sampled as ALL and 90-05/06. At POR use the [photographed 011198-3](https://link.springer.com/article/10.1007/s00445-007-0148-z/figures/5) at 5 cm. The 93–29 peat record gives 5 cm and the 560 cm core gives 4 cm at the same minute. Keep both alternatives in the audit only. Neither is proven coincident with the photographed bed. Table 3 labels a Porvenir date 93–27B while Table 1 assigns 93–27 to Cabo Cameron. No cross-site transfer.
+* ORO is the 5 cm 90-08 loess exposure in Fig. 5a at Río del Oro. A similar 3 cm occurrence in H89 lacks a separate fix or confirmed tie. CAB is CS-102 in soil on bedrock. Use 2–3 cm at CR from the original measured section and photograph, retaining both endpoints despite the later 3 cm listing. The sampled slice includes peat. The Spanish abstract transposes a date. See [the two QL contacts](ages/CONTACTS.md).
+* RT uses the 3 cm 90-02 record at La Discordia and S08’s 53°16′ S. BOOM gives 53°36′. Smith et al. Table 1 assigns 90-01 at this locality to R1 and gives 1 cm. The [1992 sample inventory](del-carlo/README.md) separates those labels, compositions and limiting ages. The young control on 90-01 contradicts R1. Do not sum or transfer the 1 cm. PH uses the 3 cm bed in HE98-1C at 230 cm in [Fig. 6](https://link.springer.com/article/10.1007/s00445-007-0148-z/figures/6). Ages at 685 and 711 cm do not define a bed.
+
+**New logs and separate cores.** [Mansilla 2015](https://dspace.stir.ac.uk/handle/1893/21979), pp. 34–42, 69 and 74, Figs. 2.1, 2.4, 2.7–8 and Table 3.1, reports the visible cream silt in three bog cores. RG is 567–568.5 cm, PY 929–930 and LL 903.5–904.5. The adjacent analysis columns sample different windows. Use the physical intervals. [McCulloch et al. 2023](https://doi.org/10.1016/j.palaeo.2023.111822), sections 2–3, Fig. 3 and Table 1, describe a 632 cm Russian core taken in 1998. Its 575–578 cm bed is distinct from the older Punta Arenas core sampled at 671 cm. The two entries for the 1998 bed are age ties. The old sampler may have smeared strata. [McCulloch et al. 2021](../../sources/reclus-r1/benitez/README.md), sections 2–3, Fig. 3 and Table 1, confirm the CB bed at 1,011–1,034 cm in the Stirling manuscript.
+
+[McCulloch et al. 2024](https://doi.org/10.1016/j.quascirev.2024.108866), Table 3 and Figs. 6–10, show the PA, PCH and CV1 sections. PCH has approximately 2–3 cm of white tephra between sediments in panel 7c. H89 describes the same regional layer, with intermittent exposure along the coast. Keep the different logged positions and dates distinct. Cabo Valentín I has peat on both sides in the lake sequence. Site II is a separate lens between clay units. Its 10 cm figure describes peat. The intermittent ash at Puesto Miguelito has no reported width.
+
+[Del Carlo et al. 2018](../../sources/reclus-r1/D18.md), pp. 156–159, 163–164, Table 1 and Figs. 1–3, give two R1 sections in nine station records. Use 1–2 cm at EO-2B and 1–3 at RTB-2B. The ash is B at each section. Preserve the [position and dating conflicts](del-carlo/README.md). LA-1B is a different younger event. Do not combine RTB-2 with RT or transfer the younger sample from RTB-1.
+
+
+**Laguna Potrok Aike.** [Smith et al. 2019](https://doi.org/10.1016/j.quascirev.2019.06.001), p. 149 and Fig. 7, place a diffuse initial 5 cm unit at 18.20–18.25 m composite depth. [Supplementary File 2](../andes-boom/witnesses.csv), sheet *Tephra in LPA*, row 54, gives LPA_18.20, 1819.6 cm, 5 cm, Group 3C, R1, primary. Page 151 instead calls it 1.5 cm. Use the matching depth span and detailed inventory. Test the smaller reading. Reject the subsequent reworked facies between 16.47 and 18.20 m. The text also invokes expected regional thickness in discussing the correlation. This is a measured bed with a conditional attribution and an uncertain top. Neither predicted thickness nor the full disturbed interval enters the fit.
+
+## Positions and non-quantitative records
+
+The vent is the [GVP 358063 position](../andes-boom/origins.csv) at 73.5802° W, 50.9395° S. This locates the modern source near the icefield. The late-glacial outlet is uncertain. Coordinates in the files use longitude first, negative west and south. Nine decimal places preserve conversions. The following checks delimit actual precision.
+
+| Record | Check and decision |
+|---|---|
+| S11 | The [station table](stern/locations.csv) and Fig. 2 locate the cores, caves and roads. Convert WGS84 UTM 18S except JA where zone 19S recovers the Río Gallegos Chico site. The other zone falls 412 km away at sea. At DL the prose gives northing 4290421 and the table gives 4290042 with unchanged easting. Use the prose position. They differ by 379 m. |
+| PD | The earlier [basin check](stern/BASINS.md) held Dumestre. The published UTM point falls in a fjord. Use the onshore locality shared by Terrestrial rows 599–600 of [PATICE v2](https://doi.org/10.17632/rjnw46vbdw.2) at 72.435086609° W, 51.805310° S. Row 599 has the same PS0607BT3 run, deeper wood and compatible setting and elevation. It shifts the point 9.45 km. This registers the basin only. It does not equate the two dated samples or establish an exact core fix. |
+| CB, VB | The [DMS record and terrain check](benitez/README.md) put CB 620 m from the grouped S11 coordinate. The published chronologies and core depths differ. Test them separately and together by omission. |
+| S08 and M24 | Verify broad groups against S08 Figs. 1, 4 and H89 Fig. 1. Use M24’s more specific PA gully at 53°04′37″ S, 70°51′58″ W and PCH cliff at 53°26′15″ S, 70°04′07″ W (Figs. 6–7). Table 3’s minutes are coarse. Do not relocate CR to PCH, 2.51 km away. Keep whole-minute positions elsewhere. The older Punta Arenas proxy and the later core in M23 Fig. 2 differ by 533 m. |
+| D18 | Check all sites against Fig. 1 and the [station register](../../sources/reclus-r1/D18-sites.csv). The RTB-2 DMS location is 2.78 km from RT. Keep the printed pair despite the place-name conflict. The BOOM pair moves the section well away from this reach. |
+| PASADO | [Gebhardt and Ohlendorf 2019, PANGAEA.901831](https://doi.org/10.1594/PANGAEA.901831), CC BY 4.0, event ICDP 5022-2CP, gives 51.970530° S, 70.375510° W. The Site 2 composite in Smith et al. matches that event. [Zhu et al. 2014 Fig. 1b](https://doi.org/10.5194/cp-10-2153-2014) places the drill site south of PTA03/12+13 in deep water. The global land mask misses this small lake. Use the register position. |
+
+Full-resolution GSHHG places CAB, PH and CV1 in water. Distances to the nearby mapped shore are roughly 4, 0.9 and 0.6 km. CAB’s offset exceeds simple minute rounding. The Cabo Boquerón road description, H89 regional map and M24 Fig. 8 confirm the intended coasts but cannot fix the historical samples. M15’s LL position falls about 0.26 km inside the lake outline despite the bog description and site map. Keep these four proxies flagged and test their removal. Neither shoreline snapping nor relocation to a different core would be justified. The [observation plates](../../../eruptions/reclus-r1/observations/README.md) use modern relief. They do not represent the proglacial shoreline.
+
+The [other-site register](archive-sites.json) retains ten localities outside the fit. No visibility limit can be inferred. This includes the three [rock shelters](stern/README.md) and Tres Arroyos. A roof can intercept ash and run-in can concentrate it. The reports do not isolate the direct open-air component. AQ and CV additionally have conflicting widths and [DH](herraduras/README.md) has uncertain excavation context. [Cueva del Medio, Fig. 11](https://doi.org/10.4067/S0718-22442015000100010) shows water reworking. The [El Canal and Grey study](https://doi.org/10.5027/andgeoV42n2-a03) describes glacial transport. Do not turn clast diameters into bed thicknesses. Río Turbio is a [river sample](rivers/README.md) without a measured primary bed. S19 Table 1’s three unknown samples add no located exposure.
+
+[Isla de los Estados, p. 90 and unit 4](https://doi.org/10.35537/10915/34395) gives probable R1 at 475 cm in Laguna Cascada. The 5.5 cm interval is host gyttja. The [Hooker’s Point peat section](https://doi.org/10.1002/jqs.3150), Figs. 1–2, records distal glass. [Monteath et al. 2019](https://doi.org/10.1016/j.quageo.2019.01.003) discuss secondary transport. Neither a cryptotephra peak nor a negative search sets a zero or upper limit.
+
+## Age and external comparisons
+
+Use **about 14.9 cal ka BP** from S11 as the catalogue label. The [contact-by-contact age check](ages/README.md) cannot establish a common precise age. In particular, QL-4294 below the CR ash and RC491 below RTB-2B look young. Dates immediately around PA and PCH scatter or reverse. Keep these correlations conditional. The age assigned to R1 as a tie in a later core is not an independent eruption date.
+
+S11 gives **>5 km³**. The [area check](area/README.md) and [volume audit](volume-check/README.md) show that their map and area plot disagree. Their contours have no weight in this fit. The observed sector covers less than an eighth of the compass. Sediment accumulation, a missing proximal field and large unsurveyed areas limit any comparison to a regional volume.
+
+## Sensitivity to the field evidence
+
+The largest change comes from dropping 18 sediment records. The gap-thinning integral rises from 16.57 to 25.93 km³. The reduced survey loses six of the eight sites within 130 km and all three sites beyond 390 km. This comparison cannot distinguish sediment bias from spatial coverage. Switching the LPA reading to 1.5 cm lowers the same integral by 10.0%. Dropping the four positions that plot in water lowers it by 13.4%. The site positions and field interpretations were fixed before scoring. None of these substitutions sets the published inputs.
+
+**Coarse median integrals in bulk km³** use a common 48-angle, 97-radius grid for comparison. The [results](sensitivity.csv) also give areas at 2, 8 and 32 cm and eight outer 2 cm reaches. Refer to the signed case packets for the finer publication grids, integration checks and holdouts. These exploratory refits use no holdouts for selection.
+
+| Change | Sites | Gap thinning | Transport trend |
+|---|---:|---:|---:|
+| Principal records | 30 | 16.57 | 17.59 |
+| Substitute alternative PATICE positions for LA, LD, VB and SE | 30 | 16.56 | 17.60 |
+| Drop CAB, PH, CV1 and LL | 26 | 14.34 | 15.10 |
+| Drop Vega Benítez | 29 | 16.73 | 17.76 |
+| Drop Cerro Benítez | 29 | 16.75 | 17.78 |
+| Drop both Benítez cores | 28 | 16.89 | 17.93 |
+| Drop all lake, mire, bog and peat groups listed below | 12 | 25.93 | 28.02 |
+| Use 1.5 cm at Potrok Aike | 30 | 14.92 | 15.93 |
+| Drop Potrok Aike | 29 | 16.29 | 17.33 |
+| Drop CR, PCH and RTB-2 with age conflicts | 27 | 17.01 | 18.12 |
+| Drop legacy La Discordia, retain RTB-2 | 29 | 16.68 | 17.74 |
+| Drop legacy Punta Arenas core, retain PU98 | 29 | 16.68 | 17.76 |
+| Use all four low endpoints | 30 | 16.90 | 18.00 |
+| Use all four high endpoints | 30 | 16.58 | 17.61 |
+| Drop the four intervals | 26 | 17.91 | 19.02 |
+| Add four sheltered deposits using grouped minima | 34 | 15.14 | 15.90 |
+| Add the alternative shelter readings | 34 | 15.53 | 16.34 |
+
+The broad removal drops LD, VB, LA, PD, SE, CB, LPA, EO-2, CC, BF, PU, PH, ES, CM, RG, PY, LL, PU98. These groups follow the observation setting recorded in the ledger. Glaciolacustrine outcrops remain. The shelter comparisons deliberately admit an uncertain vertical component. The first uses >40 cm for AQ, CV and DH and 4 cm for 3AR. The second substitutes 19 cm at AQ and 37 cm at CV as low alternatives. Both remain outside the publication inputs. For the four position substitutions use the corresponding -P rows in [locations.csv](stern/locations.csv).
+
+To repeat the screen, apply each change independently to the reported records and regenerate fitting bytes with the project’s reported-minimum policy. In accelerated mode fit `angular-reach+gap-thinning` and `angular-reach+transport-trend` at the same vent. For each predictor use `sample_field(Median(fit), data, latitude, n_angles=48, n_radii=97)`, `within_cells(field, [2., 8., 32.])` and every sixth entry of `field.outer_crossings(2.)` clockwise from north. Volumes integrate the entire grid. No regional ellipse or additional detection threshold enters a refit.
+
+## Model comparison and verification
+
+All three fits use identical, buffered training and test IDs. Four geographic folds have 22 training sites each and withhold 7, 8, 7 and 8 sites. The outer-distance test withholds eight. The closest cross-split pair is 10.38 km apart, so nearby core pairs cannot train for each other. No quadrant score exists because the entire survey lies in one quadrant. The table lists measured negative log predictive density in log cm and nominal 95% coverage, geographic then distal. Each populated fold has equal weight. The pointwise quartile integrals are not a joint interval for total volume.
+
+| Model | Median km³ | Q25 / Q75 km³ | Outside hull | Beyond farthest | Loss | Coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| Gap thinning | 16.585 | 8.235 / 38.185 | 88.6% | 19.7% | 0.778 / 0.659 | 100.0% / 100.0% |
+| Transport trend | 17.605 | 8.712 / 40.423 | 88.9% | 19.1% | 0.761 / 0.696 | 100.0% / 100.0% |
+| Smooth narrow | 17.618 | 8.771 / 40.359 | 88.9% | 19.2% | 0.764 / 0.689 | 100.0% / 100.0% |
+
+See the [case page](../../../eruptions/reclus-r1/README.md) for the catalogue edition and linked transport-trend reconstruction. Smooth narrow is a local comparison only. Its mapped 1 cm contour includes all 30 sites. 65.2% of its volume falls in the empty angular sector. Spatial transfer to the unsurveyed sides and to the vent remains untested.
+
+### Replay
+
+The [manifest](provenance.json) records SHA-256 hashes of the working editions. The S08 table hashes refer to the publisher HTML fetched during this search, which can vary with page furniture. The field locators and printed values take precedence over page layout. Papers and third-party workbooks stay outside Git. Use the [project environment](../../../README.md) and fresh output directories.
+
+```sh
+python -m benchmarks.minimum_fit_inputs --bed-sums reclus-r1
+python -m pytest -q tests/test_phases_schema.py -k reclus
+python -m benchmarks.principal_input_figures reclus-r1 --verify
+for method in gap-thinning transport-trend smooth-narrow
+do
+    tephra-isopachs fit reclus-r1 --model angular-reach+"$method" --numerics accelerated --output "results/check-r1-$method"
+done
+python -m scripts.publish_catalogue --verify
+python -m scripts.build_catalogue --verify
+```
