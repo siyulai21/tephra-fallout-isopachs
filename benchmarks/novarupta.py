@@ -357,8 +357,16 @@ def build():
     # The additional profiles, selected PP beds and MP 164 K-192 sample are subsets.
     partial = sections - {o["EvidenceID"] for o in obs}
     partial.update({"PP24", "PP25", "PP45", "K192"})
-    # PP 1791, fig. 20. Till or soil through H, including grouped FGH at S8.
-    phases = phase_bytes(parts, complete={"S6", "S7", "S8"}, partial=partial)
+    # LAYERS.md documents both contacts. Keep the distal beds undivided.
+    complete = {
+        "S6", "S7", "S8",  # PP 1791 Fig. 20, till or soil through H
+        "KAL", "DR43", "DR47", "DR49",  # buried ash in the field sections
+        "P-AFOGNAK", "P-AKALURA", "P-IZHUT", "P-KAZAKOF", "P-KODIAK",
+        "P-MARKA", "P-MISSAK", "P-NARROW_CAPE", "P-PORT_LIONS", "P-PYRAMID",
+        "P-SA", "P-SHARATIN", "P-SPIRIDON", "P-TONKI",  # NRCS typical pedons
+        "525G1", "537G2", "539G3", "640G1", "662K1",  # sediment above and below
+    }
+    phases = phase_bytes(parts, complete=complete, partial=partial)
     if (len({p["EvidenceID"] for p in parts}) != len(parts)
             or not sections.issuperset(o["EvidenceID"] for o in obs)
             or len({(p["SectionID"], p["Lon"], p["Lat"]) for p in parts}) != len(sections)):

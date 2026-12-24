@@ -4,7 +4,7 @@
 
 ## Phase register for the Hōei sequence
 
-The [A–Q register](../../../inputs/fuji-1707-phases.csv) contains **460 observations at 133 sections**. It retains the 69 published positions and the catalogue vent. Another 64 positions comprise six KML stations with later fallout only, 23 mapped Ho-Ia marks, 29 GSJ sections, two excavations or profiles and four records from Lake Yamanaka and its shore. The earlier 0.2436 km³ estimate applies only to the 69-site Speedway edition of A. Do not append those observations to this register.
+The [A–Q register](../../../inputs/fuji-1707-phases.csv) contains **463 observations at 133 sections**. It retains the 69 published positions and the catalogue vent. Another 64 positions comprise six KML stations with later fallout only, 23 mapped Ho-Ia marks, 29 GSJ sections, two excavations or profiles and four records from Lake Yamanaka and its shore. The earlier 0.2436 km³ estimate applies only to the 69-site Speedway edition of A. Do not append those observations to this register.
 
 * [Station matrix](../layer-table.csv) and [conversion check](../../fuji-hoei-revision/magill-review/README.md). Use numerical Miyaji Supplement 2 point labels as cm. The measured axes support that convention at 269 points and the literal loading alone at none. Keep zero, plus and empty labels in the matrix. A plus alone gives no quantitative threshold. For B–Q outside the reference sections, flag a competing measured mark beyond half a centimetre plus half a plot tick as ambiguous. This threshold only screens for conflicting readings. Keep the four southern D labels at 124–127 unresolved because only the whole-sequence plot corroborates them.
 * [Nihon Table 2](../../fuji-hoei-revision/nihon-review/README.md), p. 232, supersedes the two corresponding KML columns. Use all 79 tabulated intervals, including those without grain sizes. They give 17 entries at Dainichido and 16 at Speedway, with 502 and 118 cm preserved respectively. Speedway has C at 12.5 cm, G at 0.2 and no separate D. The competing Dainichido N/O and P/Q boundaries leave 117 and 90 cm combined. Keep the printed assignments for this edition. The [transcript](../../../sources/fuji-hoei-revision/nihon-2011/rows.csv) and original paper were checked again on 24 December 2026.
@@ -16,7 +16,21 @@ The [A–Q register](../../../inputs/fuji-1707-phases.csv) contains **460 observ
 
 * **Complete at Speedway and YM.** In [Miyaji et al., Figs. 3 and 5 and Table 2](https://nihon-u.repo.nii.ac.jp/record/2003942/files/046_P219.pdf#page=5), the 31 SPEED intervals extend from basal A (3.5 cm) to Q (2.5 cm), between the bounding horizons. The D tie closes at the section. The starred rows lack size analyses but still contribute thickness. The 16 entries at HO-028 account for 118 cm. The alternative [Magill readings](../../fuji-hoei-revision/nihon-review/README.md) remain a reason to test the correlation. At YM the two parts of Endo’s buried YM-a bed below account for the full local 15 cm. This resolves 18 rows. The Ichikizuka photograph labels C/D differently from the station matrix. Keep HO-019 unresolved.
 * **Selected coverage.** Each of the 23 [Miyaji 1984 marks](../../fuji-hoei-revision/miyaji-review/README.md) represents Ho-Ia only. [Yubune Castle V](../../fuji-hoei-revision/yubune-2019/README.md) lies beneath later scoria. At Midono, Miyaji Fig. 4 shows J/K incision and later beds missing from the register. For 19 stations including Midono, the [positive grouped labels](../../fuji-hoei-revision/grouped-labels/groups.csv) in Supplement 2 occupy at least one whole set of files with no corresponding recorded bed. This establishes a gap in the *recorded* partition. The disputed lower-case names cannot establish its exact thickness. Withhold the group amounts, leave overlaps unresolved and never infer loss from a blank cell alone. Together these decisions resolve 151 rows as partial.
-* **Ten additional packages at eight GSJ sites.** Follow the [OFR 732 field sheets](../../../sources/fuji-holocene/gsj_openfile_732_3.xlsx) and [bed ledger](../../fuji-hoei-revision/gsj-review/observations.csv). At 011203-1, rows 7, 6 and 5 add Ho-II, III and IV (32, 25 and 74 cm) above the recorded white layer, totalling 139 cm. OFR 601 gives the same Roman units. At the seven other sites use `post_A` for the overlying local beds whose international A–Q boundaries remain unresolved. Column B starts at row 5 and stops immediately above the basal pumice. Check the sum against D5. At 031029-2 allow 170–180 cm above A because [A7 disagrees with B7](../../fuji-hoei-revision/gsj-review/README.md). At 090913-2 use the 330 cm black scoria label in [Yamamoto et al. (2020), Fig. 8](https://doi.org/10.9795/bullgsj.71.517) once alongside the 10 cm basal difference. All eight logs reach the old soil but begin at zero depth. Preservation of the original upper surface remains uncertain.
+* **Thirteen additional packages at eight GSJ sites.** Follow the [OFR 732 field sheets](../../../sources/fuji-holocene/gsj_openfile_732_3.xlsx) and [bed ledger](../../fuji-hoei-revision/gsj-review/observations.csv). At 011203-1, rows 7, 6 and 5 add Ho-II, III and IV (32, 25 and 74 cm) above the recorded white layer, totalling 139 cm. OFR 601 gives the same Roman units. Three logs distinguish the banded pumice described below. At the remaining four sites use `post_A` for the overlying beds without secure A–Q ties. Column B starts at row 5 and stops immediately above the basal pumice. Check the sum against D5. At 031029-2 allow 170–180 cm above A because [A7 disagrees with B7](../../fuji-hoei-revision/gsj-review/README.md). At 090913-2 use the 330 cm black scoria label in [Yamamoto et al. (2020), Fig. 8](https://doi.org/10.9795/bullgsj.71.517) once alongside the 10 cm basal difference. All eight logs reach the old soil but begin at zero depth. Preservation of the original upper surface remains uncertain.
+
+### Banded pumice at three Gotenba sections · 24 December 2026
+
+The [OFR 732 logs](../../../sources/fuji-holocene/gsj_openfile_732_3.xlsx) distinguish white pumice, dense dark andesitic pumice with some white bands and lithics, then black scoriaceous deposits. [OFR 601](../../../sources/fuji-holocene/gsj_openfile_601.xlsx) repeats those beds one row lower on sheets 上高塚, するが台 and 雄鹿道. The last site was then numbered 031029-4. Count each exposure once. Replace each combined upper reading with two disjoint constraints. Column D checks the stack.
+
+| OFR 732 sheet | White A (cm) | Banded pumice (cm) | Overlying package (cm) | D5 (cm) |
+|---|---|---|---|---:|
+| 031029-2 Kamitakatsuka | B8 · 10 | B7 · 15–25 | B5 + B6 · 155 | 180 |
+| 031029-3 Surugadai | B8 · 8 | B7 · 13 | B5 + B6 · 108 | 129 |
+| 031030-4 Ojikamichi | B7 · 12 | B6 · 17 | B5 · 140 | 169 |
+
+[Miyaji (1984), pp. 18–19, Fig. 2b](https://doi.org/10.18940/kazanc.29.1_17) distinguishes an upper darker pumice above the white opening fall and below the black scoria. [Miyaji et al. (2011), p. 221](https://nihon-u.repo.nii.ac.jp/record/2003942/files/046_P219.pdf#page=3) assign Ho-Ib to B and describe a gradation from A. The order supports B as a candidate. The dark banded facies differs from their description of light brownish grey pumice and the logs name only Ho. Mark B ambiguous and leave the overlying package unassigned. Neither contributes a definite phase to the joint fit.
+
+At Kamitakatsuka, B7 and D5 support 15 cm while [A7 minus A6](../../fuji-hoei-revision/gsj-review/kamitakatsuka-check.csv) gives 25 cm. The disagreement belongs to this bed alone. [Yamamoto et al. (2020), Fig. 5](https://doi.org/10.9795/bullgsj.71.517) shows the older section at Loc. 120 and cannot decide between them. None of the three logs verifies an intact top. Keep the expanded survey minima of 180, 129 and 169 cm, respectively.
 
 ### Hongō, Makuiwa and three light grey pumice logs · 24 December 2026
 
@@ -81,7 +95,7 @@ b1a65835d0fa5cbfdc1684061e7a6a117b900be2d14c28e63ea9f76c292b6e1d
 d7dffbacc2704543196421f6d077e49fbe7f9ef99491f64d3e191013dab65ae1
 ```
 
-**Joint support.** Declaring A through Q with `--no-undifferentiated-as-total` gives 393 usable observations and 67 unresolved. Q alone has four direct observations, below the six needed for a separate field. For an exploratory coarser partition, omit isolated N, O, P and Q rows and use the ten explicit N+O+P+Q packages as one Ho-IV field alongside A–M. Leave the full register intact. Do not turn unassigned lake beds into totals.
+**Joint support.** Declaring A through Q with `--no-undifferentiated-as-total` gives 393 usable observations and 70 unresolved. Q alone has four direct observations, below the six needed for a separate field. For an exploratory coarser partition, omit isolated N, O, P and Q rows and use the ten explicit N+O+P+Q packages as one Ho-IV field alongside A–M. Leave the full register intact. Do not turn unassigned lake beds into totals.
 
 ## One exposure, two publications
 
@@ -200,9 +214,9 @@ Use Angular Reach with transport trend for the before and after comparison. The 
 |---|---:|---:|---:|---:|---:|---:|
 | Earlier | 0.275022 | 0.166023 | 0.515976 | 0.192972 | 9.473 | 0.176434 |
 | Revised | 0.328428 | 0.186515 | 0.665799 | 0.194630 | 75.094 | 0.168527 |
+| Regional flanks | 0.304090 | 0.179743 | 0.566851 | 0.189988 | 66.553 | 0.164391 |
 
 The revised transport fit closes 3/3 displayed levels. Its largest bearing gap spans 247.8° and contains 12.0% of the median volume. The power law places 74.975 km³ beyond its outer fitted contour and diverges on an infinite plane.
-| Regional flanks | 0.304090 | 0.179743 | 0.566851 | 0.189988 | 66.553 | 0.164391 |
 
 Holdout columns give negative log loss with counts in parentheses. Coverage uses measured observations and the 95% predictive band. The splits and evidence types can change, so differences are descriptive.
 

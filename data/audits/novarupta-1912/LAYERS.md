@@ -115,3 +115,44 @@ H ash in the [plate audit](PLATE.md). Use one coverage decision for all
 An uncertain internal contact does not truncate the stack. Keep S5 unresolved
 where ignimbrite package 7 interrupts B. The log alone cannot establish
 preservation across that contact. No local totals or missing-bed values are added.
+
+### Buried 1912 sections · 24 December 2026
+
+The [register](../../inputs/novarupta-1912-phases.csv) now identifies **23 more complete local sections**. These logs bound the ash from below and above. None separates Episodes I–III reliably. Retain one `undifferentiated_distal` observation per site with unknown phase attribution. No change to depths, positions, fitting roles or the two `cumulative_all` records.
+
+**Kodiak.** Reopened all 17 [NRCS descriptions](../../sources/novarupta-1912/README.md#sections) and matched every [series revision, pedon ID, depth pair and HTML digest](../../sources/novarupta-1912/soils.csv). For each `P-` row below the Remarks identify the exact interval as 1912 volcanic glass. The Typical Pedon shows continuous C horizons between organic cover and the buried surface. Read the lower boundary of the overlying horizon for the top contact and the lower boundary of the final ash horizon for the base. Wavy refers to shape. Internal C boundaries need not be sharp. All depths are cm below the profile surface.
+
+| Series | Top–base | Cover / ash / substrate | Top and base |
+|---|---:|---|---|
+| AFOGNAK | 4–16 | Oe / C / 2A | Both abrupt smooth |
+| AKALURA | 4–24 | Oe / C / 2A | Both abrupt smooth |
+| IZHUT | 7–30 | Oe / C1–2 / 2A | Both abrupt smooth |
+| KAZAKOF | 8–15 | Oe / C1–2 / 2A1 | Both abrupt wavy |
+| KODIAK | 8–29 | Oe / C1–2 / 2A | Clear wavy, very abrupt wavy |
+| MARKA | 8–34 | Oa / C1–3 / 2A | Abrupt smooth, clear wavy |
+| MISSAK | 4–31 | Oe / C1–2 / 2Oa | Both abrupt wavy |
+| NARROW_CAPE | 3–12 | Oe / C / A | Abrupt smooth, abrupt wavy |
+| PORT_LIONS | 4–18 | Oa / C1–2 / 2A1 | Both abrupt smooth |
+| PYRAMID | 3–21 | Oe / C1–2 / 2A | Both clear smooth |
+| SA | 16–30 | Oi / C1–2 / Oe | Both abrupt smooth |
+| SHARATIN | 8–24 | Oe / C1–2 / 2A1 | Clear wavy, abrupt wavy |
+| SPIRIDON | 8–21 | Oe / C1–2 / 2A | Clear smooth, abrupt smooth |
+| TONKI | 11–34 | Oe / C1 / 2A | Both abrupt smooth |
+
+These decisions concern local coverage. Compaction, roots and possible focusing in the peat depressions or swale remain sources of uncertainty. The two clear boundaries at SHUYAK span only 3 cm of strongly rooted ash on a shoulder. The transition zones could occupy much of the bed. Leave it unknown, as well as YUKUK on a floodplain where early washing cannot be ruled out. KIZHUYAK remains excluded for [alluvial accumulation](README.md#soils).
+
+At [KAL](https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KALSIN.html), the root mat ends abruptly at zero and the four ash horizons end at 1½, 5, 8 and 11 inches. The last has an abrupt wavy contact with 2Ab1. Use the one existing Rieger and Wunderlich profile. The NRCS text explicitly ties the ash to 1912. The HTML SHA-256 is `0f9fed89aa462b7825904317fe4c0873b0c8964fb4ae6cf0b5e7c6b7386b7ac4`. Also checked UGAK and 15 associated or competing series, including Pasagshak, Salonie, Rezanof and Terror Lake. The UGAK road locator remains approximate and its description does not independently tie both volcanic units to 1912. The other descriptions supply no new explicit 1912 local interval.
+
+**Iliamna.** [Detterman and Reed (1973)](https://doi.org/10.3133/b1368A), printed pp. A43, A47, A49 and A51, identify the white marker under the modern root zone. At DR43, ½ inch lies between 2 inches of moss and roots and the organic loam. At DR47, 4 inches lie between 4 inches of roots and older disturbed sandy peat. The disturbance belongs to the substrate. At DR49 the partial lake section includes the entire ¾ inch white layer between 2 inches of roots and organic debris. Exclude the deeper grey ash. At DR14, p. A14, the ash overlies the organic mat at the exposed top. No cover confirms preservation there.
+
+**Shelikof.** Rechecked the [NCEI interval export and Hampton (1983)](../../sources/novarupta-1912/README.md) against the recorded SHA-256 values, Figures 2B and 9, and the [cast matches](../../sources/novarupta-1912/shelikof.csv). In each accepted log below, intervals 1, 2 and 3 meet exactly. The middle interval is logged as ash alone. Mud and sandy mud below abbreviate the IMLGS mud or ooze categories. Where present, use the more specific interval comment. Depths in cm refer to recovered sediment. The matching burial rates support the horizon choice, independently of how much ash the corer recovered.
+
+| Cast | IMLGS number | Cover | Ash | Substrate |
+|---|---|---|---|---|
+| 525G1 | 0166190 | Sandy mud 0–10 | 10–12 | Sandy mud to 78 |
+| 537G2 | 0166215 | Sandy mud 0–8 | 8–12 | Mud to 84 |
+| 539G3 | 0166219 | Mud 0–28 | 28–36 | Mud to 85 |
+| 640G1 | 0162846 | Sandy clay 0–23 | 23–28, sandy base | Sandy mud to 87 |
+| 662K1 | 0162888 | Mud 0–32 | 32–34 | Sandy mud to 41 |
+
+At 662K1 the next ash starts at 41 cm. Keep the two beds separate. Hampton warns about failure to penetrate dense ash (PDF p. 19). The sediment below these five beds distinguishes them from 656K2, which ends in ash and stays partial. Keep 649K2 unresolved because of burrowing in the cover and 657K1 because of the mixed cap. The four deposits thicker than the reported regional maximum retain the [published warnings](README.md#tracing-the-1912-horizon). No new identification from a second cast, a surface interval or a nearby log.

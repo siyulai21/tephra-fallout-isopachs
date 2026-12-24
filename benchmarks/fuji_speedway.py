@@ -143,6 +143,30 @@ def phase_records(opening):
                     yield phase_row(f'{key}-{units}', *location, "+".join(units), r["bed_cm"],
                                     ref + f'B{r["row"]} {r["named_unit"]}', scope="phase_subset")
                 continue
+            if sheet in {"031029-2", "031029-3", "031030-4"}:
+                # The banded andesitic pumice is a discrete bed. Its position
+                # suggests Ho-Ib (B), but the worksheet only names Ho.
+                scoria, pumice, white = beds[:-2], beds[-2], beds[-1]
+                top = sum(int(b["bed_cm"]) for b in scoria)
+                if ("暗色安山岩軽石" not in pumice["facies"] or white["bed_cm"] != row["Thickness"]
+                        or top != int(scoria[-1]["cumulative_cm"])
+                        or top + int(pumice["bed_cm"]) + int(white["bed_cm"]) != int(beds[0]["unit_cm"])):
+                    raise ValueError(f"Review the two pumice beds and scoria at {sheet}")
+                depth = int(pumice["cumulative_cm"]) - top
+                options = {}
+                source = f'B{pumice["row"]} banded andesitic pumice'
+                if sheet == "031029-2":
+                    # A7 minus A6 implies 25 cm, while B7 and D5 imply 15.
+                    options = dict(kind="interval", upper=str(depth))
+                    source += ", alternative depth A7 minus A6"
+                elif depth != int(pumice["bed_cm"]):
+                    raise ValueError(f"Check the pumice depth at {sheet}")
+                yield phase_row(f"{key}-pumice", *location, "B", pumice["bed_cm"], ref + source,
+                                attribution="ambiguous", **options)
+                cells = "B5" if len(scoria) == 1 else "B5:B6"
+                yield phase_row(f"{key}-scoria", *location, "upper_scoria", str(top),
+                                ref + cells + " above banded pumice", scope="phase_subset", attribution="unknown")
+                continue
             # The other logs distinguish the overlying package, without secure A–Q ties.
             if sheet == "090913-2":
                 thickness, source = 330, "B5 with Yamamoto et al. (2020) Fig. 8, black scoria"
@@ -151,12 +175,8 @@ def phase_records(opening):
                 thickness = sum(int(r["bed_cm"]) for r in beds[:-1])
                 source = f'B5:B{beds[-2]["row"]}, above basal pumice'
             assert thickness + int(row["Thickness"]) == int(beds[0]["unit_cm"])
-            options = {}
-            if sheet == "031029-2":
-                options = dict(kind="interval", upper=beds[-2]["cumulative_cm"])
-                source += ", alternative depth A7"
             yield phase_row(f"{key}-later", *location, "post_A", str(thickness), ref + source,
-                            scope="phase_subset", attribution="unknown", **options)
+                            scope="phase_subset", attribution="unknown")
     # OFR 732 also logs fallout without a separable white opening bed.
     # Keep the Tarōbō and FJ338 identity conflicts in the review ledger.
     for site in read_csv(audit / "gsj-review/sites.csv"):

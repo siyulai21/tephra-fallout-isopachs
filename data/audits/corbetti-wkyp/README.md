@@ -27,6 +27,19 @@ The 23 December 2026 check resolves **nine** previously unknown sections as comp
 
 Of the same ten samples, MER287 and MER279-2 are explicit minima. ST2 rows 55, 58, 63, 64 and 66 place MER283, MER286, MER291, MER292 and MER294 **in topsoil**. A bulk sample cannot establish an intact top there. Those five, 16 other field readings without a verified pair of contacts or whole-bed protocol, and the six distal archives remain unknown. The lake correlations identify an event without resolving its pulses. Neither the nearby MER279-1 nor its phase ambiguity can be settled by the MER279-2 minimum.
 
+### Four bounded distal layers · 24 December 2026
+
+Four more [sections](../../inputs/corbetti-wkyp-phases.csv) document the entire local bed, bringing the total to 13 complete, eight partial and 23 unresolved. These cores still have no internal phase assignment. The site evidence for recovery and the geological correlation are separate decisions.
+
+* **GGT-1.** [Bittner et al. (2020), pp. 299–300, Fig. 2](https://doi.org/10.1007/s10933-020-00138-w). The bed at 129 cm sits within the blue 1B segment of Unit IV, surrounded by organic brown mud, away from the splice to 1A. The authors bound the thickness of this discrete grey layer at ≤1 cm. Retain that ceiling and their tentative correlation. The plotted line width has no thickness meaning.
+* **BA-T3.** [Wilkinson-Rowe et al. (2026), pp. 4–6 and 9, Fig. 3 and Table 2](https://doi.org/10.1016/j.quascirev.2025.109685). The visible bed at 4.11 m lies within the upper Babogaya drive in laminated sediment. Continuous lamination separates it from the older shard peak 20 cm below. The authors removed a deeper slump from the composite. Keep 1.5 cm from the description.
+* **HKT-1.** The 2 cm visible bed at 75 cm is internal to the 20–128 cm dark, partly banded organic sequence in BAL-KOR-20-2A. The separate bed at 113 cm belongs to an older eruption. Keep the two apart despite similar chemistry.
+* **WT-1.** The authors identify a single 3 cm fine ash layer at 135 cm within the upper 300 cm of alternating peat and organic silt. Follow the Wergoba site description on p. 4 for BAL-WER-18-1A and 1C. Section 2.2.2 prints BAL-KOR-18-1A/C for that same site. Count the composite once and retain the age warning below.
+
+[Martin-Jones (2016), Table 5.3 and p. 156](https://pure.aber.ac.uk/ws/portalfiles/portal/10753394/Martin_Jones_C_PhD.pdf) calls TT-2 discontinuous. CHT-1 is a concentration peak. Neither record establishes two intact ash contacts. In the [Fontijn station crosswalk](field-marks.csv), ST2 rows 12, 25 and 68 identify soil alternations without bounding a specific WKYP measurement. MER284 and MER293 join the five topsoil sites above (rows 56 and 65). Leave their coverage unresolved.
+
+The [Ghent copy](https://biblio.ugent.be/publication/01M20C1GT1D1Z17RRC464TJTB7/file/01M20DP96Z0PB2BND0HBQSM0QV.pdf) of Bittner and [CSIC copy](https://digital.csic.es/bitstream/10261/418980/1/holocene_explosive_Wilkinson.pdf) of Wilkinson-Rowe used for this check differ in file digest from the earlier downloads. Their SHA-256 values are `9d6ab4f826a4751cb623ceb62201f4ca1f947a798815ca5800aacc7e2bc3d979` and `4dc942a7b48f1ef01f67bb12f06a37623405053203cc1a2dc771c2540224afc5`, respectively.
+
 ## Field map and crosswalk
 
 ![Numbered field readings at the original symbol positions](field-key.png)
