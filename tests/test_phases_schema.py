@@ -593,6 +593,30 @@ def test_hoei_remaining_gsj_profiles_and_preserved_packages():
         assert {r["SectionCompleteness"] for r in beds} == {status}
 
 
+def test_millennium_ash_in_japanese_core_logs():
+    groups = sections("b-tm")
+    # One bounded local deposit per log, with no assumed pulse partition.
+    for key, cm in {
+            "old-033": ("4", "4"),
+            "old-066": ("0.5", "1"), "old-067": ("1", "1"), "old-068": ("1", "1"),
+            "old-080": ("0.5", "0.5"), "jma-V01": ("5", "5"), "jma-V105": ("1", "1"),
+            "kase-nakanogawa": ("1", "1"), "oga-ni": ("0.2", "0.2"), "oga-san": ("0.2", "0.2"),
+            "ogawara12": ("1", "1"), "ogawara95": ("2", "2")}.items():
+        r, = groups[key]
+        assert endpoints(r) == tuple(map(Decimal, cm))
+        assert r["SectionCompleteness"] == "complete"
+        assert (r["SequenceScope"], r["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
+    core, = groups["jma-V01"]
+    assert (core["Lat"], core["Lon"]) == ("43.618444", "144.450167")
+    mire, = groups["tashiro-core"]
+    assert (mire["SectionCompleteness"], mire["Thickness"]) == ("complete", "4")
+    assert (mire["Phases"], mire["PhaseAttribution"]) == ("P2|P1+P2", "ambiguous")
+    assert groups["yueliangwan"][0]["SectionCompleteness"] == "unknown"
+    assert groups["Lv53-27"][0]["SectionCompleteness"] == "unknown"
+    cut, = groups["kase-morikoshi"]
+    assert (cut["SectionCompleteness"], cut["Kind"], cut["Limit_cm"]) == ("partial", "lower_limit", "5")
+
+
 def test_bounded_hokkaido_and_novarupta_profiles():
     groups = sections("b-tm")
     for num in ("046", "047", "043", "057", "074", "044", "059", "034", None):

@@ -434,6 +434,9 @@ def mazama_phases(reported):
     yield from mazama_montana(vent)
 
 
+BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01")
+
+
 def btm_phases(raw, sites, *, northeast_p2=True):
     """Choose one representation per exposure. Use the P2 interpretation at DFH-6 and YLW.
 
@@ -461,6 +464,10 @@ def btm_phases(raw, sites, *, northeast_p2=True):
             # Table 1 (printed p. 89) explicitly links station 102 to column V.
             row = dict(row, Lat=f"{42+(60+8.5)/3600:.6f}", Lon=f"{128+(40*60+59.9)/3600:.6f}")
             ref += ', position corrected from Table 1 stop 102'
+        elif key == 'kase-nakanogawa':
+            # Kase Fig. 3D (**) carries the ash label. The adjacent geoslicer
+            # in 3E (*) is not another measured bed.
+            row = dict(row, Site='Nakanogawa hand core')
         location = (key, row['Site'], row['Lon'], row['Lat'], vent)
         if northeast_p2 and key in ('old-008', 'yueliangwan'):
             # Yang §3.1 permits either origin for the basal comendite.
@@ -510,6 +517,9 @@ def btm_phases(raw, sites, *, northeast_p2=True):
         elif key == 'miy-W':
             yield reported_bed(row, vent, ref + ', p. 104 B visible, late ash uncertain',
                                'P1|P1+P2', attribution='ambiguous')
+        elif key == 'tashiro-core':
+            yield reported_bed(row, vent, ref + ', Shiba10 interprets the basal mixture as P2, '
+                               'minor P1 possible in the same bed', 'P2|P1+P2', attribution='ambiguous')
         elif key in totals:
             yield reported_bed(row, vent, ref, 'ALL')
         elif key in ('miy-D', 'miy-F', 'miy-L', 'miy-N', 'sun-NTC',
@@ -532,6 +542,20 @@ def btm_phases(raw, sites, *, northeast_p2=True):
                     f"{140+(34*60+25)/3600:.6f}", f"{42+5/60:.6f}", vent, 'undifferentiated', 8,
                     '北埋調報 218 森川4遺跡 p. 6, IV, 0–8 cm patch maximum, site abstract B-15-30',
                     kind='upper_limit', scope='undifferentiated_distal', attribution='unknown')
+    # One station and one bed. The two local phreatic layers bracket the soil.
+    yield phase_row('jma-V01', 'jma-V01', 'Atosanupuri, Atosanobori JMA-V01',
+                    f"{144+(27*60+0.6)/3600:.6f}", f"{43+(37*60+6.4)/3600:.6f}",
+                    vent, 'undifferentiated', 192 - 187,
+                    'JMA11 pp. 25–28, JMA11register pp. 401–402 station 1, Hasegawa17 pp. 272–273, '
+                    'Figs. 2–4, B-Tm at 1.87–1.92 m in black soil',
+                    scope='undifferentiated_distal', attribution='unknown')
+
+
+def btm_survey(reported, phases):
+    survey = expanded_survey(reported, phases, BTM_ADDITIONS, ("miy-V",))
+    key = "kase-nakanogawa"
+    index(survey, "EvidenceID")[key]["Site"] = index(phases, "EvidenceID")[key]["Site"]
+    return survey
 
 
 def expanded_survey(reported, phases, additions, relocations=()):
@@ -1427,11 +1451,14 @@ def expanded_phase_bytes(slug, phases, survey):
                 "H91-T-LS_G01", "H91-T-LS_G02", "H91-T-LS_G03", "H91-LJe14B-E1"}:
             complete.add(key)
             continue
-        # Nakanishi et al. (2020) Fig. 1 and Table 2, plus the Kabari
-        # sections in Nakanishi et al. (2024) Fig. 2. No P1/P2 split.
+        # B-Tm/two-phase/README.md records contacts for the Nakanishi
+        # localities and the individual Japanese cores, independently of P1/P2.
         if slug == "b-tm" and key in {
                 "old-046", "old-047", "old-043", "old-057", "old-074",
-                "old-044", "old-059", "old-034", "naka-31"}:
+                "old-044", "old-059", "old-034", "naka-31",
+                "old-033", "old-066", "old-067", "old-068", "old-080", "kase-nakanogawa",
+                "jma-V01", "jma-V105", "oga-ni", "oga-san", "ogawara12",
+                "ogawara95", "tashiro-core"}:
             complete.add(key)
             continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
@@ -1486,7 +1513,7 @@ def verify_companions():
             if not opening_xy <= expanded_xy or len(expanded_xy) != len(survey):
                 raise ValueError(f"Reconcile the {slug} opening stations")
         elif slug == "b-tm":
-            survey = expanded_survey(reported, phases, ("MORI-3", "MORI-4"), ("miy-V",))
+            survey = btm_survey(reported, phases)
         elif slug == "mazama":
             survey = expanded_survey(reported, phases, MAZAMA_ADDITIONS)
         elif slug == "pinatubo-1991-layer-c":

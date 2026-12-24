@@ -1,8 +1,8 @@
 # Millennium Eruption airfall, second field audit
 
-## The two-phase register, 23 December 2026
+## The two-phase register, 24 December 2026
 
-The [phase table](../../../inputs/b-tm-phases.csv) contains **160 readings at 152 sections**. It carries the 150 published localities, replaces the schematic position of section V and adds two Hokkaido excavations. The [principal map](../../../../eruptions/b-tm/README.md) and its combined-bed tables below retain the earlier positions and selection.
+The [phase table](../../../inputs/b-tm-phases.csv) contains **161 readings at 153 sections**. It carries the 150 published localities, replaces the schematic position of section V and adds two Hokkaido excavations and the Atosanupuri borehole. The current survey records the Nakanogawa ash in the hand core labelled in Kase et al. (2022), Fig. 3D. The [principal map](../../../../eruptions/b-tm/README.md) and its combined-bed tables below retain the earlier positions and selection.
 
 ### Position and field checks
 
@@ -12,7 +12,7 @@ The [phase table](../../../inputs/b-tm-phases.csv) contains **160 readings at 15
 
 ### What constrains each phase?
 
-P1 denotes the early, predominantly comenditic fallout, P2 the later, mainly trachytic fallout. The classification follows stratigraphic position. [Costa et al.](https://doi.org/10.1038/s43247-023-01162-0) used shard proportions to partition distal thickness. Those fractions alone cannot establish a bulk split. The companion keeps 101 undifferentiated rows separate from seven observed local packages marked ALL. The [joint reader](../../../../docs/methods/joint-phases.md) assumes totals for the former by default. Use `--no-undifferentiated-as-total` for the 59 resolved observations and alternatives.
+P1 denotes the early, predominantly comenditic fallout, P2 the later, mainly trachytic fallout. The classification follows stratigraphic position. [Costa et al.](https://doi.org/10.1038/s43247-023-01162-0) used shard proportions to partition distal thickness. Those fractions alone cannot establish a bulk split. The companion keeps 101 undifferentiated rows separate from seven observed local packages marked ALL. The [joint reader](../../../../docs/methods/joint-phases.md) assumes totals for the former by default. Use `--no-undifferentiated-as-total` for the 60 resolved observations and alternatives.
 
 | Field evidence | How the companion uses it |
 |---|---|
@@ -39,15 +39,37 @@ The 森川3遺跡 (2) report used here has SHA-256 `aadc86975fde1ccc37c6bd705d3b
 
 ### Expanded combined-bed survey
 
-[152 reported sites](../../../inputs/b-tm-expanded-reported.csv) · [Fitting input](../../../inputs/b-tm-expanded-fitting.csv) · [Three-scale isopachs](../../../../eruptions/b-tm/results/expanded-transport-trend.png)
+[153 reported sites](../../../inputs/b-tm-expanded-reported.csv) · [Fitting input](../../../inputs/b-tm-expanded-fitting.csv) · [Three-scale isopachs](../../../../eruptions/b-tm/results/expanded-transport-trend.png)
 
-This edition puts the stop 102 correction and both new constraints into the combined-bed fit. Reproduce it with `tephra-isopachs fit data/inputs/b-tm-expanded-reported.csv --model angular-reach+transport-trend --numerics accelerated --output results/morikawa` in a fresh directory. The original run used the name `b-tm-transfer` on the plate. The [registry](../../../datasets.json) supplies both the fit input and map hashes.
+At Atosanupuri the deposit is **5 cm** thick, yet the new median surface gives just **0.74 cm**. The closest station, PK-GS1, has 0.5 cm against a fitted 1.02 cm. The 1 cm contour still falls short of the borehole. The sensitivity to this eastern observation is substantial even though the fit misses it locally.
 
-At base `d3b33665` run `tephra-isopachs fit` with `--model angular-reach+transport-trend --numerics accelerated` on `b-tm` and on a copy of the [reported survey](../../../inputs/b-tm-two-phase-reported.csv). In the copy, replace only the coordinates of `miy-V`, then append `MORI-3` and `MORI-4` in that order using the matching columns of the phase table. Leave the extra vent fields blank. The copy has SHA-256 `e43a14f71fa6ecff953ea1251c5e677e3b2f28b5d78276c30504bd425aab0a75`.
+The [registry](../../../datasets.json) identifies the fitting table and map by hash. In a fresh directory run
 
-The median integral moved from 38.906 to 38.831 km³. Geographic measured log loss moved from 1.298 to 1.295, minimum exceedance loss from 1.351 to 1.354 and measured 95% coverage stayed at 95.8%. Both excavations fell in the same geographic block. Rebuilding the blocks shifted other test memberships, so these scores describe sensitivity to the survey. The outer band held the same rows, with measured loss 1.035 to 1.030 and coverage 100% in both runs. At the two excavations the extended fit gives about 1.93 cm. The eastern extrapolation remains. The 1 cm contour encloses 140 of 152 sites. The widest survey gap spans 113.4° and contains 0.20 km³ of extrapolated material. The published gap-thinning fit still uses 150 sites.
+```sh
+tephra-isopachs fit data/inputs/b-tm-expanded-reported.csv --model angular-reach+transport-trend --numerics accelerated --output results/btm-v01
+python -m benchmarks.phase_sources --expanded-plate b-tm results/btm-v01 results/btm-v01.png
+```
 
-The pointwise quartile surfaces integrate to 24.55 and 61.52 km³. These are separate surfaces without a joint volume interval. Survey-majority extrapolations give 41.38 km³ for the multi-segment exponential, 286.85 km³ for the power law and 215.19 km³ for Weibull. The large spread depends on thinning beyond the survey. Quadrant measured loss changed from 1.677 to 1.675 with coverage 88.7% in both runs.
+For the omission comparison use the same CSV path at `56bc7158` (152 sites, including both Morikawa excavations and the section V correction). Nakanogawa's instrument correction leaves the old numerical inputs intact. For the controls use the registered `b-tm` input or change the expanded model to `angular-reach+regional-flanks`. Give each fit its own output directory. The 150-site principal publication remains unchanged.
+
+| Survey and model | Earth integral in km³, median (pointwise Q1, Q3) | Segmented exponential | Power law | Weibull |
+|---|---:|---:|---:|---:|
+| Principal sites, transport trend | 38.91 (24.57, 61.52) | 40.96 | 292.91 | 238.82 |
+| Without V01, transport trend | 38.83 (24.55, 61.52) | 41.38 | 286.85 | 215.19 |
+| With V01, transport trend | 41.61 (26.84, 67.31) | 40.30 | 259.60 | 259.60 |
+| With V01, regional flanks | 41.42 (26.78, 66.70) | 40.21 | 259.45 | 259.45 |
+
+The quartiles integrate separate maps. There is no joint volume interval. The three thickness–area laws use the survey-majority screen and report km³. With V01 the Weibull scale is unidentified and the power and Weibull extrapolations coincide. Their infinite-plane tails diverge. Both large estimates depend heavily on the extrapolation.
+
+| Measured holdout | Mean log loss without → with V01 | 95% coverage without → with V01 | Loss with V01, regional flanks |
+|---|---:|---:|---:|
+| Geographic | 1.29505 → 1.29989 | 95.8% → 97.5% | 1.30563 |
+| Quadrants | 1.67477 → 1.49466 | 88.7% → 90.3% | 1.44818 |
+| Distal | 1.02973 → 1.09519 | 100% → 100% | 1.09519 |
+
+All prior training and test memberships match between the 152- and 153-site surveys. V01 joins the tests in geographic block 3, quadrant 0 and the distal band. The distal training set is unchanged, so the rise in loss comes from scoring the new bed alongside the 22 earlier measurements. Scores average populated folds equally. Quadrant 1 still misses six of 31 measurements at 95%. Regional flanks has the same mean coverages. Treat these comparisons as sensitivity checks. At all distances the fits use minima at their thresholds. Geographic holdout losses for the 34 minima (exceedance), 14 upper limits and 29 intervals change from 1.354, 0.534 and 1.766 to 1.254, 0.643 and 1.786 respectively.
+
+Both expanded models give ten nested contours. The updated transport trend encloses 143 of 153 sites at 1 cm, up from 140 of 152. The eastern reach at that level still exceeds the data at about 1,820 km. The 4 cm contour misses 18 of 37 direct measurements of at least 4 cm. The 4 and 8 cm contours bend inward by about 21° and 22° at the 2% chord scale. Neither model has an inward turn of 45° or an outward turn of 90° at this scale. The largest unsampled sector spans 113.4° clockwise from 171.5°. It contributes 0.18 km³ under transport trend and 0.16 km³ under regional flanks.
 
 ## Principal field edition
 
@@ -91,7 +113,7 @@ Sun’s original chronology remains available by unit and dated material. For ex
 - Twelve finite ranges previously used only as two endpoint sensitivity tables now enter as intervals. Derkachev et al. explicitly describe a 1–15 cm deposit in a set of three named cores. The station-specific 1–2 cm at LV53-29 supersedes that broader range there. LV53-23 and LV53-27 retain the shared envelope and independently recovered cruise positions. Keep the three together when testing dependence. [Site ledger](sites.csv) · [Core coordinate source](https://www.poi.dvo.ru/sites/default/files/Documents/Conference/2023/KMU/results_2023.pdf)
 - Nakanishi’s 42 survey stations have complete dispositions. Seven patch-to-maximum localities supply conditional upper bounds of 1–4 cm if at least one surveyed profile retained representative fallout. Kabari has an independently described 1–2 cm bed. The blank B-Tm cells have neither a verified intact target horizon nor a quantified detection response. [Station cells and counts of checked cores](nakanishi-survey.csv) · [Field table](https://doi.org/10.1016/j.dib.2020.106565) · [Kabari field work](https://doi.org/10.1371/journal.pone.0298720)
 - Dongfanghong DFH-6 has a primary same-core sum of 10 + 16 = 26 cm. Yueliangwan has a locality interval of 20–40 cm. Six more peat profiles give combined-event minima of 5–14 cm. The dated contacts are scaled on each expanded depth panel. Extending the scale through the separate full-height cartoon gives 17.7 cm at DFH6 and 71.8 cm at YLW1, whereas the earlier core and locality readings give 26 and 20–40 cm. The transfer estimates are published for all eight profiles. The total inferred by extrapolating through the overview has insufficient field calibration for a finite upper bound. The authors' station table gives named peatland locations, with N/E headers transposed. [Eight profiles, picks and scale-transfer estimates](peat-profiles.csv) · [Zhang et al.](https://doi.org/10.1016/j.gloplacha.2026.105350)
-- The Kuttara JMA-V105 borehole has a 1 cm bed. Kase’s Nakanogawa geoslicer has a 1 cm bed and Morikoshi preserves at least 5 cm below cultivated soil. Takadai’s 3 cm bed lies about 15 m from the Hinohama survey position and within its 1–4 cm range. Keep the geoslicer reading under the survey ID. Honkayabe 1 supplies a 1–3 cm excavation interval. Tashiro Mire supplies 4 cm between the 58 and 62 cm contacts. Its 3 mm basal analytical sample belongs to that layer. [Tsugaru Strait sections](https://www.jstage.jst.go.jp/article/geosoc/128/1/128_2021.0035/_article/-char/en) · [JMA core](https://www.jma.go.jp/jma/kishou/shingikai/ccpve/CORE/kentou_matome_H28.pdf) · [Tashiro core](https://www.jstage.jst.go.jp/article/geosocabst/2010/0/2010_0_319/_pdf/-char/ja)
+- The Kuttara JMA-V105 borehole has a 1 cm bed. Kase’s Nakanogawa hand core has a 1 cm bed and Morikoshi preserves at least 5 cm below cultivated soil. Takadai’s 3 cm bed lies about 15 m from the Hinohama survey position and within its 1–4 cm range. Keep the geoslicer reading under the survey ID. Honkayabe 1 supplies a 1–3 cm excavation interval. Tashiro Mire supplies 4 cm between the 58 and 62 cm contacts. Its 3 mm basal analytical sample belongs to that layer. [Tsugaru Strait sections](https://www.jstage.jst.go.jp/article/geosoc/128/1/128_2021.0035/_article/-char/en) · [JMA core](https://www.jma.go.jp/jma/kishou/shingikai/ccpve/CORE/kentou_matome_H28.pdf) · [Tashiro core](https://www.jstage.jst.go.jp/article/geosocabst/2010/0/2010_0_319/_pdf/-char/ja)
 - Original field coordinates distinguish the eastern and western Sergeev Plateau peat pits. The eastern pit preserves a 1–1.5 cm bed over dense peat. At the western pit, shards migrated up to 12 cm below the bed, so the source-to-fit table uses the conservative 1 cm minimum. The Shkotovskoe mire maximum (2 cm) and the Muta pockets (1 cm) provide conditional ceilings only if a retained patch preserves at least the representative local thickness. Kit Bay’s published range from several millimetres to 1 cm is represented once across the surveyed locality using a conservative 1 mm lower endpoint. The station inventory locates the surveyed deposits. [Field positions, Table 2](https://doi.org/10.1016/j.quaint.2018.12.006) · [Sergeev field study](https://doi.org/10.1134/S1819714019010056) · [Russian deposit descriptions](https://doi.org/10.31857/S268673972010014X)
 - The Costa supplement supplies two additional named atlas stations, S67-J17 (9 cm) and P128 (10 cm). The principal input retains their unstarred station values. Independent cruise logs and site-level facies descriptions remain outstanding, and a paired omission is registered. [Original supplement](https://doi.org/10.1038/s43247-023-01162-0) · [Field decisions](costa-crosswalk.csv)
 - The prior Sihailongwan, Quanyang and Kushu conditional ceilings remain 0.06, 0.64 and 0.45 cm, respectively. Recovered Greenland size fractions, Ulleung Basin shard counts, Amur Bay mixed sediments and vertical ash spots still lack a total-fall calibration. Pit 120 on the Amur coast has a 1 cm bed conforming to buried microrelief. Primary B-Tm and Mashu-b contribute to some mixed Hokkaido lenses. Their preserved component ceilings require separate retention assumptions. [Archive-specific evidence](archive-evidence.json) · [Original calibration](../cryptotephra-principal.json) · [Size-fraction budget](../greenland-size-fraction.json)
@@ -119,7 +141,24 @@ Do not infer thickness from symbol width, extend this decision to patch-only
 constraints or assign pulses from bed continuity. All nine retain unresolved
 phase attribution and the existing reported qualifiers.
 
-For the remaining 94 readings marked unknown, the reported point depths,
-local ranges or patch limits lack a matching section showing both contacts
-and the extent of any loss. These nine illustrated beds supply no evidence
-of intact tops at neighbouring peatlands or in other cores.
+### Japanese cores reviewed on 24 December 2026
+
+**Atosanupuri, JMA-V01.** The [JMA station and sample registers](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_09.pdf#page=9), pp. 401–402, row 1, locate 跡佐登 at 43°37′06.4″ N, 144°27′00.6″ E, elevation 156.4 m. The [original log](https://www.data.jma.go.jp/vois/data/tokyo/STOCK/kaisetsu/CCPVE/CORE/core_04.pdf), pp. 25–28, Figs. 15–16 and Ats-2, records white glassy ash at **1.87–1.92 m** in black soil between two local units. The recovery gap at 101–150 m lies far below the marker. The logger queried the identification. [Hasegawa, Nakagawa & Miyagi (2017)](https://doi.org/10.5575/geosoc.2016.0051), pp. 272–273 and Figs. 2–4, confirm B-Tm from lithology, stratigraphy and glass chemistry. Their coordinates (43°37′07.28″ N, 144°27′00.02″ E) fall 30 m northwest of the register. Both maps show one northeastern hole. Use JMA's position, treated as WGS84 with at least 30 m uncertainty. The Fig. 3 caption reads JMS-V01.
+
+Enter **5 cm** once as a complete local bed of unresolved phase. Exclude Ma-b above 1.74 m, V01-1 at 1.76–1.83 m and V01-2 at 2.00–2.35 m. The log describes reworking in adjacent deposits. This unusually thick distal ash warrants testing by omission. The closest accepted site, PK-GS1, is 85 km away and has 0.5 cm. Neither the southeastern hole nor the patch descriptions at 274M and 252M give another measured B-Tm thickness.
+
+**Twelve existing sections.** The following logs resolve the initial conservative coverage flags. Each measurement or range describes the whole visible deposit at that site. Only the Tashiro evidence narrows the possible pulse sets.
+
+| Section | Evidence for both contacts |
+|---|---|
+| old-033 | [Hughes et al. (2013)](https://doi.org/10.1016/j.quascirev.2013.01.015), Figs. 1–4, locate UTS06 in Utasai Bog. The B-Tm band around 130–134 cm lies within the peat sequence, with plant remains above and below the UTSm-F/E boundary. Keep the recorded 4 cm. The supplementary UTS-4a and UTS-4b glass analyses supply no separate thicknesses. |
+| old-066, old-067, old-068, old-080 | [Furukawa & Nanayama (2006)](https://doi.org/10.18940/kazan.51.6_351), Fig. 2, Table 1 and pp. 355–359, 363–364. Kn-3 layer 5 (28–29 cm), Tkb-01 layer 4 (50–51 cm) and YDN1 layer 5 (25–26 cm) are discrete massive ash beds enclosed in peat or humic soil. Retain 0.5–1, 1 and 1 cm respectively. Tkb-01 layer 5 is an older uncertain correlation. PK-GS1 layer 4 in organic silt measures **0.5 cm** within the 31–32 cm depth interval. |
+| jma-V105 | [JMA Kuttara log](https://www.jma.go.jp/jma/kishou/shingikai/ccpve/CORE/kentou_matome_H28.pdf#page=34), PDF pp. 31, 34. A 1 cm white layer at 4.95 m lies inside a grey-black paleosol from 4.80 to 5.00 m. Keep the report's stratigraphic correlation. |
+| kase-nakanogawa | [Kase et al. (2022)](https://doi.org/10.5575/geosoc.2021.0035), Results §1(4), log 29–30 cm within black organic soil at 12–33 cm. The B-Tm arrow and dated samples appear on Fig. 3D (hand core), although the text points to 3E (geoslicer). Follow the labelled column for the instrument. Keep one 1 cm observation. |
+| oga-ni, oga-san | [Kamite et al. (2010)](https://doi.org/10.5575/geosoc.116.349), pp. 351–353 and Fig. 2. NMG07-1 at 188 cm and SMG07-1 at 138 cm each have **2 mm** of white ash within laminated sediment. The 1 mm beds 3 cm deeper are Towada-a. NMG07-2 corroborates the sequence without a separate thickness here. |
+| ogawara12, ogawara95 | [Nara et al. (2021)](https://doi.org/10.2343/geochemj.2.0619), Figs. 1c and 2, distinguish the 71–72 cm ash in OG12-2 mud from Towada-a at 77–79 cm. [Fukusawa et al. (1998)](https://ir.lib.shimane-u.ac.jp/3018), pp. 56–58 and Fig. 3, put the upper bed at 345 cm within the laminated interval of OGA95-2. Keep 1 cm and about 2 cm at their own core positions. Omit the lower bed at 358 cm. |
+| tashiro-core | [Shiba et al. (2010)](https://www.jstage.jst.go.jp/article/geosocabst/2010/0/2010_0_319/_pdf/-char/ja), right column. The 8.8 m mire core crosses B-Tm at 58–62 cm and separate Towada-a at 65–76 cm. The authors interpret both glass compositions in the basal 3 mm as co-erupted in P2, allowing little or no P1 in Aomori. Use **P2 or P1+P2** for the one 4 cm bed. The grain ratio cannot determine thickness fractions. |
+
+Kase's **Table 3** gives the dating positions. Table 2 lists diatoms. Retain the coordinates tied to peat dated in the columns. Fig. 2A–D gives slightly different positions for the mapped localities. In order, the latitude/longitude pairs in decimal degrees are 41.778978/141.099443, 41.700415/140.495148, 41.631243/140.428363 and 41.648649/140.427076. Allow about 180, 6, 7 and 32 m respectively for the differences. The Takadai location is uncertain relative to the Hinohama survey footprint. Retain one survey range. Hashikure lacks a calibrated non-detection. Keep the Morikoshi 16–21 cm bed partial because cultivation reaches the top.
+
+Of the **82 unresolved sections**, map points and many marine thicknesses lack individual contact logs. A locality range, patch maximum or analytical interval alone cannot demonstrate preservation. [Search notes](search.md) give examples and follow-up leads.
