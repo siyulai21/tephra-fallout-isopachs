@@ -168,7 +168,9 @@ def test_primary_publication_matches_each_map_and_case():
         report = json.loads((folder / "report.json").read_bytes())
         gap = Gap.from_training(data.xy, EarthDomain.wgs84(meta["vent_lonlat"][1]))
         prior = parsimonious.RegionalFlanks.from_training(data, meta["vent_lonlat"][1])
-        assert report["fit"]["regional_flanks"] == prior.summary()
+        # Trigonometric roundoff differs across numerical libraries.
+        for saved, band in zip(report["fit"]["regional_flanks"], prior.summary(), strict=True):
+            assert saved == pytest.approx(band, rel=0, abs=1e-9)
         assert not prior.pressure(data.xy).any()
         activation = report["fit"]["gap_thinning"]
         if gap is None:
