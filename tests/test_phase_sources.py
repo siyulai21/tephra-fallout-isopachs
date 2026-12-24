@@ -9,8 +9,19 @@ from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.phases import design, read_phases
 
 
+# Station ties reviewed against the original registers and maps.
+BTM_POSITIONS = {
+    "miy-V": ("42.019028", "128.683306"),
+    "old-029": ("41.970000", "140.140000"),
+    "old-052": ("42.655000", "141.698056"),
+    "old-063": ("40.745000", "136.938333"),
+    "old-082": ("35.585556", "135.882500"),
+    "oga-ni": ("39.952953", "139.728045"),
+}
+
+
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
-    ("b-tm", 160, {"MORI-3", "MORI-4"}, 20, 33, 14),
+    ("b-tm", 160, {"MORI-3", "MORI-4", "jma-V01"}, 20, 33, 14),
     ("mazama", 525, set(inv.MAZAMA_ADDITIONS) |
      {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 34, 109),
 ])
@@ -20,9 +31,12 @@ def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, range
     table = read_phases(path)
     raw = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
     assert len(table.readings) == n
-    assert {r.section for r in table.readings} == raw.keys() | extra
+    grouped = {"old-031"} if slug == "b-tm" else set()
+    assert {r.section for r in table.readings} == (raw.keys() - grouped) | extra
     for r in inv.rows(path):
-        if r["SectionID"] in raw and r["SectionID"] != "miy-V":
+        if slug == "b-tm" and r["SectionID"] in BTM_POSITIONS:
+            assert (r["Lat"], r["Lon"]) == BTM_POSITIONS[r["SectionID"]]
+        elif r["SectionID"] in raw:
             assert all(float(r[k]) == float(raw[r["SectionID"]][k]) for k in ("Lon", "Lat"))
     d = table.data
     assert d.reported_minimum.sum() == minima and not (d.reported_minimum & d.censored).any()
@@ -35,8 +49,8 @@ def test_millennium_partitions_and_station_102():
     fields = design(table, ("P1", "P2"))
     assert [fields.direct(i).sum() for i in range(2)] == [15, 28]
     assert not fields.unresolved
-    assert len(fields.assumed_totals) == 101
-    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 59
+    assert len(fields.assumed_totals) == 100
+    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 60
     r = inv.index(inv.rows(path), "EvidenceID")
     assert (r["miy-V"]["Lat"], r["miy-V"]["Lon"]) == ("42.019028", "128.683306")
     assert r["miy-V"]["Phases"] == "ALL" and r["miy-W"]["Phases"] == "P1|P1+P2"
@@ -59,7 +73,7 @@ def test_millennium_northeast_assignment(tmp_path):
     alt = tmp_path / "upper-only.csv"
     phases = list(inv.btm_phases(raw, ledger, northeast_p2=False))
     # Vary attribution while retaining the same independent section audit.
-    survey = inv.expanded_survey(raw, phases, ("MORI-3", "MORI-4"), ("miy-V",))
+    survey = inv.btm_survey(raw, phases)
     alt.write_bytes(inv.expanded_phase_bytes("b-tm", phases, survey))
     other = read_phases(alt)
     assert {r.section: r.section_completeness for r in other.readings} == {
@@ -74,18 +88,24 @@ def test_millennium_northeast_assignment(tmp_path):
 def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
-    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4"}, 152),
+    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01"}, 152),
                                ("mazama", set(inv.MAZAMA_ADDITIONS), 312)):
         record = grouped[slug]
         edition = record["expanded_survey"]
         base = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
         current = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
-        assert len(current) == n and current.keys() == base.keys() | additions
-        changed = {k for k, v in base.items() if current[k] != v}
-        assert changed == ({"miy-V"} if slug == "b-tm" else set())
+        assert len(current) == n and current.keys() - base.keys() == additions
+        assert base.keys() - current.keys() == ({"old-031"} if slug == "b-tm" else set())
+        changed = {k for k in base.keys() & current.keys() if current[k] != base[k]}
         if slug == "b-tm":
-            assert current["miy-V"] == dict(base["miy-V"], Lat="42.019028", Lon="128.683306")
+            assert changed == BTM_POSITIONS.keys() | {"kase-nakanogawa"}
+            for key, (lat, lon) in BTM_POSITIONS.items():
+                assert current[key] == dict(base[key], Lat=lat, Lon=lon, Site=current[key]["Site"])
+            assert current["tashiro-core"]["Thickness"] == base["old-031"]["Thickness"] == "4"
+            assert len({(r["Lat"], r["Lon"]) for r in current.values()}) == n
+            assert current["kase-nakanogawa"] == dict(base["kase-nakanogawa"], Site="Nakanogawa hand core")
         else:
+            assert not changed
             assert current["169S-1033B"]["Thickness"] == current["169S-1034B"]["Thickness"] == "2"
         phases = inv.rows(inv.DATA / record["phases_file"])
         with pytest.raises(ValueError, match="Repeat or composite"):

@@ -8,9 +8,11 @@
 
 [Reported CSV](../../data/inputs/b-tm-two-phase-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-two-phase-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/B-Tm/two-phase/provenance.json)
 
-[Phase observations](../../data/inputs/b-tm-phases.csv) · [152 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 24 complete, 34 partial, 94 unknown
+[Phase observations](../../data/inputs/b-tm-phases.csv) · [152 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 39 complete, 34 partial, 79 unknown
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/b-tm-expanded-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/B-Tm/two-phase/README.md)
+
+The 152-site survey adds Morikawa 3 and 4 and the Atosanupuri borehole. It corrects section V and five Japanese positions, identifies the Nakanogawa hand core and counts Tashirotai once. The map and scores below use the original 150 sites.
 
 The 1 cm lobe extends east well beyond the farthest station at Pashikurunuma, where only 0.5 cm survives. Flank thinning narrows the western return of the contours. Both phases contribute to the mapped fall. The two rim minima of 12 and 15 m exceed the mapped peak. This map retains the schematic position of section V. The phase table uses stop 102, 1.79 km east-northeast, and adds two Morikawa excavations. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

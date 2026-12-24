@@ -12,15 +12,17 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 24 December 2026 UTC · Discovery, Hudson Ho
-
-[Ho](../../data/audits/hudson-ho/README.md) adds nine lake sections, bringing the catalogue to 53 eruptions and 5,970 observations. Mellizas and Élida lack secure upper contacts. Eight lakes cluster 85–107 km east to northeast. Check Shaman chronology, the Élida top and any proximal records. All 53 cases register phase tables.
-
 ## Handover on 24 December 2026 UTC · Expansion, Mazama
 
 [Mazama](../../data/audits/Mazama/PHASES.md) has 525 observations at 321 sections. Logs resolve 14 initial conservative `unknown` flags as complete local deposits. Pulse identity remains open. The expanded survey adds five conditional ceilings in Montana to the earlier 307 sites. The 304-site publication is unchanged.
 
 Seek the MD02-2494 image at 1646 cm and Foy C contacts. Check the RWL-5 east-bank position against original field notes. Keep possible repeats at Craig and Galata out. For Fuji, seek the scoria top and base at SBS03. Its 17 phase values alone cannot settle surface preservation.
+
+## Handover on 24 December 2026 UTC · Expansion, B-Tm
+
+All 53 entries have phase tables. [B-Tm](../../data/audits/B-Tm/two-phase/README.md) adds 5 cm at JMA-V01, corrects five positions and the Nakanogawa sampler, and counts Tashirotai once. Logs resolve 14 coverage flags. Tashiro also narrows to P2 or both phases. The expanded 152-site transport fit gives 41.79 km³ against 38.83 at `56bc7158`. Geographic loss rises from 1.295 to 1.302. The 150-site publication is unchanged. Catalogue checks and source replay passed.
+
+The map gives only 0.74 cm at V01. Seek independent eastern Hokkaido sections and check local concentration. For MG-3 obtain a site-specific correlation before admitting either bed. Seek an exposure coordinate for Otobe and evidence for a second Tashirotai station.
 
 ## Session cadence
 
