@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/calbuco-2015-primary-reported.csv) · [Fitting CSV](../../data/inputs/calbuco-2015-primary-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/calbuco-2015/primary/provenance.json)
 
+[Phase observations](../../data/inputs/calbuco-2015-phases.csv) · [205 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 30 complete, 1 partial, 174 unknown
+
 Repeated crosswind transects support the main lobe of the combined first two pulses. A 239° gap leaves the opposite flank uncertain. The diagnostic 0.5 cm contour retains two loops and misses 15 measured beds and four minima at or above that level. The gap prior cannot establish the thin offshore limit. **The 239.0° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The 1 cm line encloses only 63/205 records.**
 
 ![Calbuco 2015 eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)

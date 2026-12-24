@@ -4,7 +4,7 @@
 
 ## Phase register for the Hōei sequence
 
-The [A–Q register](../../../inputs/fuji-1707-phases.csv) contains **432 observations at 112 sections**. It retains the 69 published positions and the catalogue vent. Another 43 positions comprise six KML stations with later fallout only, 23 mapped Ho-Ia marks, eight GSJ sections, two excavations or profiles and four records from Lake Yamanaka and its shore. The published 0.2436 km³ applies only to the 69-site Speedway edition of A. Do not append those observations to this register.
+The [A–Q register](../../../inputs/fuji-1707-phases.csv) contains **459 observations at 133 sections**. It retains the 69 published positions and the catalogue vent. Another 64 positions comprise six KML stations with later fallout only, 23 mapped Ho-Ia marks, 29 GSJ sections, two excavations or profiles and four records from Lake Yamanaka and its shore. The published 0.2436 km³ applies only to the 69-site Speedway edition of A. Do not append those observations to this register.
 
 * [Station matrix](../layer-table.csv) and [conversion check](../../fuji-hoei-revision/magill-review/README.md). Use numerical Miyaji Supplement 2 point labels as cm. The measured axes support that convention at 269 points and the literal loading alone at none. Keep zero, plus and empty labels in the matrix. A plus alone gives no quantitative threshold. For B–Q outside the reference sections, flag a competing measured mark beyond half a centimetre plus half a plot tick as ambiguous. This threshold only screens for conflicting readings. Keep the four southern D labels at 124–127 unresolved because only the whole-sequence plot corroborates them.
 * [Nihon Table 2](../../fuji-hoei-revision/nihon-review/README.md), p. 232, supersedes the two corresponding KML columns. Use all 79 tabulated intervals, including those without grain sizes. They give 17 entries at Dainichido and 16 at Speedway, with 502 and 118 cm preserved respectively. Speedway has C at 12.5 cm, G at 0.2 and no separate D. The competing Dainichido N/O and P/Q boundaries leave 117 and 90 cm combined. Keep the printed assignments for this edition. The [transcript](../../../sources/fuji-hoei-revision/nihon-2011/rows.csv) and original paper were checked again on 24 December 2026.
@@ -17,6 +17,36 @@ The [A–Q register](../../../inputs/fuji-1707-phases.csv) contains **432 observ
 * **Complete at Speedway and YM.** In [Miyaji et al., Figs. 3 and 5 and Table 2](https://nihon-u.repo.nii.ac.jp/record/2003942/files/046_P219.pdf#page=5), the 31 SPEED intervals extend from basal A (3.5 cm) to Q (2.5 cm), between the bounding horizons. The D tie closes at the section. The starred rows lack size analyses but still contribute thickness. The 16 entries at HO-028 account for 118 cm. The alternative [Magill readings](../../fuji-hoei-revision/nihon-review/README.md) remain a reason to test the correlation. At YM the two parts of Endo’s buried YM-a bed below account for the full local 15 cm. This resolves 18 rows. The Ichikizuka photograph labels C/D differently from the station matrix. Keep HO-019 unresolved.
 * **Selected coverage.** Each of the 23 [Miyaji 1984 marks](../../fuji-hoei-revision/miyaji-review/README.md) represents Ho-Ia only. [Yubune Castle V](../../fuji-hoei-revision/yubune-2019/README.md) lies beneath later scoria. At Midono, Miyaji Fig. 4 shows J/K incision and later beds missing from the register. For 19 stations including Midono, the [positive grouped labels](../../fuji-hoei-revision/grouped-labels/groups.csv) in Supplement 2 occupy at least one whole set of files with no corresponding recorded bed. This establishes a gap in the *recorded* partition. The disputed lower-case names cannot establish its exact thickness. Withhold the group amounts, leave overlaps unresolved and never infer loss from a blank cell alone. Together these decisions resolve 151 rows as partial.
 * **Ten additional packages at eight GSJ sites.** Follow the [OFR 732 field sheets](../../../sources/fuji-holocene/gsj_openfile_732_3.xlsx) and [bed ledger](../../fuji-hoei-revision/gsj-review/observations.csv). At 011203-1, rows 7, 6 and 5 add Ho-II, III and IV (32, 25 and 74 cm) above the recorded white layer, totalling 139 cm. OFR 601 gives the same Roman units. At the seven other sites use `post_A` for the overlying local beds whose international A–Q boundaries remain unresolved. Column B starts at row 5 and stops immediately above the basal pumice. Check the sum against D5. At 031029-2 allow 170–180 cm above A because [A7 disagrees with B7](../../fuji-hoei-revision/gsj-review/README.md). At 090913-2 use the 330 cm black scoria label in [Yamamoto et al. (2020), Fig. 8](https://doi.org/10.9795/bullgsj.71.517) once alongside the 10 cm basal difference. All eight logs reach the old soil but begin at zero depth. Preservation of the original upper surface remains uncertain.
+
+### Additional Japanese field sections
+
+The [OFR 732 station register](../../../sources/fuji-holocene/gsj_openfile_732_2.xlsx)
+and [logs](../../../sources/fuji-holocene/gsj_openfile_732_3.xlsx) supply 27 more
+measurements at 21 sections. Cross-check the sheet code and positive east
+longitude against [sites.csv](../../fuji-hoei-revision/gsj-review/sites.csv).
+Column B gives subbeds in cm, D the named unit. The earlier OFR 601 logs
+are repeat records.
+
+| Section | Ho-I (A+B) | Ho-II (C–F) | Ho-III (G–M) | Ho-IV (N–Q) | Coverage |
+|---|---:|---:|---:|---:|---|
+| 011202-1, B10 to B7 | 4 | 34 | 9 | 15 | D7 checks 62 cm. Soil below. The 8 cm flood bed above could have disturbed the upper contact. Leave recovery unresolved and exclude flood sediment and soil. |
+| 011202-2, B9 to B6 | 2 | 20 | 7 | 45 | D6 checks 74 cm. Both contacts are logged against soils, with 2 cm of cover. Complete. |
+
+Both Ho-I descriptions mix white and black pumice. Neither supplies an
+isolated Unit A value. Keep the four packages once per pit. Another 19 sheets
+give a preserved Ho thickness from the surface without an intact upper
+contact or a secure A–Q split. Keep these as unresolved local packages
+(`Ho`), including the single 78 cm over three facies at 200329-2 and the
+62 cm at 201005-1. The parenthetic 6 cm there could describe clast size.
+At 030227-2 the slump is below the deposit.
+
+Of 31 [Hōei profiles](../../fuji-hoei-revision/gsj-review/README.md), eight
+were already represented. Hold 011130-1 (possible repeat of TRB02 with
+ballistics) and 031031-4 (56 m from FJ338 with conflicting basal descriptions).
+The two soil admixtures at 011202-3 and 191212-2 have no separate fallout
+depth. For most other unresolved sections the original KML records positive
+unit labels without logging either the soil contacts or the state of the top.
+A missing file or an unlabelled unit cannot fill this gap.
 
 ### Lake Yamanaka
 
@@ -43,7 +73,7 @@ b1a65835d0fa5cbfdc1684061e7a6a117b900be2d14c28e63ea9f76c292b6e1d
 d7dffbacc2704543196421f6d077e49fbe7f9ef99491f64d3e191013dab65ae1
 ```
 
-**Joint support.** Declaring A through Q gives 379 usable observations and 43 unresolved. Q alone has four direct observations, below the six needed for a separate field. For an exploratory coarser partition, omit isolated N, O, P and Q rows and use the seven explicit N+O+P+Q packages as one Ho-IV field alongside A–M. Leave the full register intact. Do not turn unassigned lake beds into totals.
+**Joint support.** Declaring A through Q with `--no-undifferentiated-as-total` gives 390 usable observations and 69 unresolved. Q alone has four direct observations, below the six needed for a separate field. For an exploratory coarser partition, omit isolated N, O, P and Q rows and use the ten explicit N+O+P+Q packages as one Ho-IV field alongside A–M. Leave the full register intact. Do not turn unassigned lake beds into totals.
 
 ## One exposure, two publications
 
@@ -98,3 +128,54 @@ python -m benchmarks.fuji_speedway --compare "$out/control" "$out/corrected" > "
 ```
 
 Compare the table with [refinement.csv](refinement.csv) and the diagnostics with each packet's `report.json`, `partitions.json`, `heldout.csv.gz` and `deposit.json`. The two reference fits took about 50–55 seconds each on one thread here. The matched calculation took 17 seconds. To regenerate the five sensitivity alternatives alongside the reference, run `python -m benchmarks.wrapped_angular.survey_sensitivity fuji-1707 --principal "$out/corrected"`. This replaces the current sensitivity table.
+
+## Expanded reconstruction of Hōei airfall
+
+[Reported survey](../../../inputs/fuji-1707-expanded-reported.csv) ·
+[Fitting input](../../../inputs/fuji-1707-expanded-fitting.csv) ·
+[Three-scale transport-trend map](../../../../eruptions/fuji-1707/results/expanded-transport-trend.png)
+
+The 133 positions include all 69 opening survey sites, of which 45 gain
+thickness from co-logged units. The additional 64 positions include the
+21 GSJ profiles recovered above. Use the same vent for this comparison.
+At HO-040 only the 60 cm reading survives the Makuiwa ambiguity. At
+GS732-031029-2 use the lower endpoint for the surviving package. Keep
+the lake boreholes separate from each other and from nearby exposures.
+
+Five sections give whole local depths in cm. Dainichido gives 502,
+Speedway 118, Gimisawa 74, Midono NK86 270 and YM 15. The other 128
+supply minima, including 62 cm under flood cover at Takigahara.
+A lower endpoint on the observed beds does not bound the original
+thickness where redeposition or contamination is possible. See the
+[expanded fit procedure](../../../README.md) for the minimum convention.
+
+### Whole-section checks
+
+Both transport-trend fits integrate the median and pointwise quartile
+maps over Earth in km³. There is no joint volume interval. Geographic
+log losses weight each populated fold equally.
+
+| Survey | Median (Q25, Q75) | Measured loss (n) | 95% coverage | Minimum loss (n) |
+|---|---:|---:|---:|---:|
+| Unit A | 0.27477 (0.168, 0.472) | 1.096 (69) | 92.6% | — |
+| Preserved Hōei fall | 0.27502 (0.166, 0.516) | 1.901 (5) | 100% | 0.819 (128) |
+
+The similar integrals conceal a large thickness deficit. All three
+displayed contours close around the vent and extend east. The 8 cm line
+encloses 120 positions but the 32 cm line misses two of four qualifying
+measurements and 28 of 64 minima. At Gimisawa the grid gives 24.7 cm
+against 74 cm measured. At NK86 it gives 39 cm against 270 cm. The
+247.8° gap in station bearings contributes 11.1% of the median volume.
+
+All 34 outer observations are minima. Their exceedance loss of 0.473
+cannot test how well the model predicts full distal thickness. Quadrant
+losses are 1.889 for measurements and 0.843 for minima. Only five whole
+sections support the coverage calculation. Changing both the target and
+the held-out sites precludes a skill comparison with Unit A. The
+gap-thinning control on the same expanded survey gives 0.268 km³ with
+geographic losses of 1.905 for measurements and 0.830 for minima.
+
+The segmented exponential, power law and Weibull give 0.193, 9.473 and
+0.176 km³. Of the power-law estimate, 9.335 km³ comes from extrapolation
+beyond the outer fitted contour. Its infinite-plane tail diverges. None of
+these comparisons establishes a full eruption volume.

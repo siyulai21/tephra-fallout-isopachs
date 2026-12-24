@@ -24,7 +24,9 @@ For [El Chichón](audits/el-chichon-1982/PHASES.md), the register separates Marc
 
 For [Cerro Hudson](audits/hudson-1991/PHASES.md), two port reports record the first fall. Seven southeast columns resolve part of the second fall into beds. The expanded survey also includes three Argentine field areas and revises two Chilean sections. The signed map retains its original Phase II input.
 
-To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875`, `el-chichon-1982` or `hudson-1991` from the repository root.
+For [Fuji](audits/fuji-1707/speedway/README.md) and [Cordón Caulle](audits/cordon-caulle-2011/README.md), the expanded fields use one constraint per section across the recorded airfall phases. Sum disjoint beds only at the same section. A complete stack supplies its measured total. For partial stacks and those without verified top and base, retain the sum of the known lower endpoints as a minimum. These maps depend heavily on the convention of fitting minima at their thresholds.
+
+To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875`, `el-chichon-1982`, `hudson-1991`, `fuji-1707` or `cordon-caulle-2011` from the repository root.
 
 ```sh
 source_csv="data/inputs/$slug-expanded-reported.csv"

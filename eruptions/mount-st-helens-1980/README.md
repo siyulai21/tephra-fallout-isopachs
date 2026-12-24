@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/mount-st-helens-1980-reinspection-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-reinspection-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mount-st-helens-1980/reinspection/provenance.json)
 
+[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [208 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 4 complete, 22 partial, 182 unknown
+
 Thickness increases east of the vent from 0.5–0.6 cm at WH12 and DZ20_6 to more than 1.5 cm at JD8 and SW379 farther out. Those beds support distal widening of the 1 cm lobe, although SW379 remains outside it. The diagnostic 0.1 cm contour retains two deep bends and the northern spur remains uncertain. **The 181.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The 1 cm line encloses only 102/206 records.**
 
 ![Mount St. Helens eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)

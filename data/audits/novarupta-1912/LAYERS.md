@@ -97,3 +97,21 @@ We appended one minimum per new section to the 72 [reported observations](../../
 The combined change of −8.3% illustrates sensitivity to imposing incomplete depths as point values. It cannot establish the amount missing. Keep these sites for joint reconstruction with bed-specific targets. They add no independent whole-eruption validation. Several sites have only sector or locality proxies.
 
 The [publication rerun](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/novarupta-1912/results/angular-reach+transport-trend/README.md) reproduces the median grid, map, thickness–area curves, station predictions, partitions and holdout rows at `42f30287` byte for byte. The current engine adds footprint diagnostics and stores more decimal places for summary scores. The 2 cm contour contains 65 of 72 sites. The broad southeastern lobe extends between sparse marine stations and the southwest gap still contributes 1.9% of the integral. The 37 cm Kodiak Island section remains outside the 16 cm line. The observation atlas retains the same positions and limits. Three singleton plates now have singular captions.
+
+### Whole local sections in Figure 20
+
+[Hildreth and Fierstein (2012), PP 1791, p. 50, fig. 20 and pp. 71–77](https://www.arlis.org/docs/vol1/D/795250655.pdf#page=66)
+show three bounded profiles from the pre-eruption surface through the terminal
+H ash in the [plate audit](PLATE.md). Use one coverage decision for all
+24 measurements in these logs.
+
+- [S6](logs/S6.png) starts on till. The scale break inside the labelled 375 cm
+  C is graphical. The upper ash cap is present.
+- [S7](logs/S7.png) starts on soil. The interposed Katmai mud between B2 and
+  B3 contributes no airfall thickness. Fallout continues through H.
+- [S8](logs/S8.png) starts on soil and includes the cap within grouped FGH.
+  Retain the C–D package and its E alternative.
+
+An uncertain internal contact does not truncate the stack. Keep S5 unresolved
+where ignimbrite package 7 interrupts B. The log alone cannot establish
+preservation across that contact. No local totals or missing-bed values are added.

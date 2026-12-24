@@ -1246,7 +1246,7 @@ def hudson_survey(phases):
         yield r
 
 
-def section_survey(phases):
+def section_survey(phases, *, use_coverage=False):
     """Single-field sensitivity. Select the strongest retained-package constraint per log."""
     groups = defaultdict(list)
     for r in phases:
@@ -1280,8 +1280,17 @@ def section_survey(phases):
         low = sum(Decimal(r["Thickness"] or r["Lower_cm"] or r["Limit_cm"]) for r in positive)
         row.update(Thickness="", Lower_cm="", Upper_cm="", Kind="lower_limit", Limit_cm=str(low),
                    Reference="Minimum from " + " / ".join(r["Reference"] for r in positive))
-        # The log must identify the opening and both later airborne units.
-        if set(members) in ({"AT1", "AT3", "AT4"}, {"AT1", "AT3+AT4"}):
+        # With audited coverage the union of recorded parts can exhaust
+        # the local sequence even when some eruptive units never arrived.
+        if use_coverage:
+            if len({r["SectionCompleteness"] for r in group}) != 1:
+                raise ValueError(f"Conflicting coverage at {key}")
+            whole = group[0]["SectionCompleteness"] == "complete"
+            if whole and any(r["Kind"] == "lower_limit" for r in group):
+                raise ValueError(f"Review open bound on complete stack at {key}")
+        else:
+            whole = set(members) in ({"AT1", "AT3", "AT4"}, {"AT1", "AT3+AT4"})
+        if whole:
             high = sum(Decimal(r["Thickness"] or r["Upper_cm"] or r["Limit_cm"]) for r in group)
             row.update(Limit_cm="", Reference="Retained package from " + " / ".join(
                 r["Reference"] for r in group))
@@ -1294,6 +1303,15 @@ def section_survey(phases):
             else:
                 row.update(Kind="interval", Lower_cm=str(low), Upper_cm=str(high))
         yield row
+
+
+def preserved_survey(slug, phases):
+    """Expand an opening-fall field to the surviving airfall at each section."""
+    if slug == "fuji-1707":
+        # Baba et al. (2022) §8.2. At MK-4 keep the 60 cm fall once.
+        # The other three possible correlations are unsafe to add to it.
+        phases = [r for r in phases if r["EvidenceID"] not in {"HO-B-040", "HO-C-040", "HO-D-040"}]
+    return list(section_survey(phases, use_coverage=True))
 
 
 def expanded_plate(slug, fit, output):
@@ -1346,6 +1364,13 @@ def expanded_phase_bytes(slug, phases, survey):
                 "H91-T-LS_G01", "H91-T-LS_G02", "H91-T-LS_G03", "H91-LJe14B-E1"}:
             complete.add(key)
             continue
+        # Nakanishi et al. (2020) Fig. 1 and Table 2, plus the Kabari
+        # sections in Nakanishi et al. (2024) Fig. 2. No P1/P2 split.
+        if slug == "b-tm" and key in {
+                "old-046", "old-047", "old-043", "old-057", "old-074",
+                "old-044", "old-059", "old-034", "naka-31"}:
+            complete.add(key)
+            continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
             continue
         if slug == "b-tm" and (units == {"P1", "P2"} or key == "old-008"):
@@ -1374,12 +1399,23 @@ def verify_companions():
                                ("askja-1875", askja_phases),
                                ("el-chichon-1982", chichon_phases),
                                ("hudson-1991", hudson_phases),
+                               ("fuji-1707", None),
+                               ("cordon-caulle-2011", None),
                                ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
         reported = rows(DATA / record["reported_file"])
-        phases = list(build_phases(reported))
+        register = DATA / record["phases_file"]
+        phases = list(build_phases(reported)) if build_phases else rows(register)
         edition = record["expanded_survey"]
-        if slug == "b-tm":
+        if build_phases is None:
+            survey = preserved_survey(slug, phases)
+            # The opening observation can carry a bed ID (HO-A-...) while
+            # the expanded survey carries the shared section ID (HO-...).
+            opening_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in reported}
+            expanded_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in survey}
+            if not opening_xy <= expanded_xy or len(expanded_xy) != len(survey):
+                raise ValueError(f"Reconcile the {slug} opening stations")
+        elif slug == "b-tm":
             survey = expanded_survey(reported, phases, ("MORI-3", "MORI-4"), ("miy-V",))
         elif slug == "mazama":
             survey = expanded_survey(reported, phases, ("169S-1033B", "169S-1034B", "V2023-T1"))
@@ -1391,7 +1427,8 @@ def verify_companions():
             survey = list(hudson_survey(phases))
         else:
             survey = list(section_survey(phases))
-        if expanded_phase_bytes(slug, phases, survey) != (DATA / record["phases_file"]).read_bytes():
+        replay = expanded_phase_bytes(slug, phases, survey) if build_phases else phase_bytes(phases)
+        if replay != register.read_bytes():
             raise ValueError(f"Reconcile the {slug} field register")
         source = DATA / edition["reported_file"]
         if encode(survey) != source.read_bytes():

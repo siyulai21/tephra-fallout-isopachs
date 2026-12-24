@@ -116,6 +116,7 @@ def phase_records(opening):
                                 scope="phase_subset")
 
     logs = read_csv(audit / "gsj-review/observations.csv")
+    basal_sheets = set()
     for row in read_csv(DATA / "inputs/fuji-1707-ho-ia-revision-reported.csv"):
         key = row["EvidenceID"]
         if key.startswith(("MY84-", "GS732-")):
@@ -123,6 +124,7 @@ def phase_records(opening):
                             "A", row["Thickness"], row["Reference"])
         if key.startswith("GS732-"):
             sheet = key[6:]
+            basal_sheets.add(sheet)
             beds = [r for r in logs if r["book"] == "732_3" and r["site_id"] == sheet]
             location = key, row["Site"], row["Lon"], row["Lat"], vent
             ref = f"GSJ OFR 732, workbook 3, sheet {sheet}, "
@@ -145,6 +147,26 @@ def phase_records(opening):
                 source += ", alternative depth A7"
             yield phase_row(f"{key}-later", *location, "post_A", str(thickness), ref + source,
                             scope="phase_subset", attribution="unknown", **options)
+    # OFR 732 also logs fallout without a separable white opening bed.
+    # Keep the Tarōbō and FJ338 identity conflicts in the review ledger.
+    for site in read_csv(audit / "gsj-review/sites.csv"):
+        sheet, depth = site["site_id"], site["surviving_hoei_cm"]
+        if not depth or sheet in basal_sheets or sheet in {"011130-1", "031031-4"}:
+            continue
+        key = f"GS732-{sheet}"
+        location = key, f'{sheet} {site["locality"]}', site["longitude"], site["latitude"], vent
+        ref = f'GSJ OFR 732, register row {site["station_row"]}, workbook 3, sheet {sheet}, '
+        if sheet in {"011202-1", "011202-2"}:
+            beds = [r for r in logs if r["book"] == "732_3" and r["site_id"] == sheet]
+            if sum(int(b["bed_cm"]) for b in beds) != int(depth):
+                raise ValueError(f"Check Ho-I through Ho-IV against the section total at {sheet}")
+            for bed, units in zip(reversed(beds), ("AB", "CDEF", "GHIJKLM", "NOPQ"), strict=True):
+                yield phase_row(f"{key}-{units}", *location, "+".join(units), bed["bed_cm"],
+                                ref + f'B{bed["row"]} {bed["named_unit"]}', scope="phase_subset")
+        else:
+            # D spans the preserved Ho unit even when several facies lack individual depths.
+            yield phase_row(key, *location, "Ho", depth, ref + f'D{site["first_row"]} preserved Ho',
+                            scope="phase_subset", attribution="unknown")
     midono = index(read_csv(audit / "midono-1986/identity.csv"), "key")["NK86-fit"]
     yield phase_row("NK86-HS", "NK86", "Midono", midono["longitude"], midono["latitude"],
                     vent, "ALL", "270", "Nakamura et al. (1986), p. 255, 17 units, approximate Fig. 1 position",
@@ -206,10 +228,12 @@ def build():
         present = {u for r in records if r["SectionID"] == key for u in r["Phases"].split("+")}
         if g["kind"] == "alphabet" and present and present.isdisjoint(g["files"]):
             partial.add(key)
-    phases = phase_bytes(records, complete={"HO-006", "HO-028", "YM"}, partial=partial)
+    # Gimisawa has all four packages between soils. Takigahara has flood cover.
+    phases = phase_bytes(records, complete={"HO-006", "HO-028", "YM", "GS732-011202-2"}, partial=partial)
     files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phases
     receipt["phases_sha256"] = sha256(phases).hexdigest()
-    for p in (groups, DATA / "audits/fuji-hoei-revision/gsj-review/observations.csv"):
+    logs = DATA / "audits/fuji-hoei-revision/gsj-review"
+    for p in (groups, logs / "observations.csv", logs / "sites.csv"):
         receipt["section_sha256"][str(p.relative_to(ROOT))] = sha256(p.read_bytes()).hexdigest()
     receipt["section_sha256"]["data/audits/fuji-1707/yamanaka.csv"] = sha256(
         (audit.parent / "yamanaka.csv").read_bytes()).hexdigest()

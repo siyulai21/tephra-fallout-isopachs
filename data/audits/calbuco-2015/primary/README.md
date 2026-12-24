@@ -99,3 +99,51 @@ python -m benchmarks.wrapped_angular.field_validation --paired
 ~~~
 
 [First survey and older sensitivity replay](../SENSITIVITY.md) · [Current inverse-distance comparison](../../../../comparisons/wrapped-angular-covariance/idw-control/additional/calbuco-2015-337d8d3a0568/scores.csv) · [Evidence changes and contributions](../../../../CONTRIBUTING.md)
+
+## Phase evidence at the 205 stations
+
+The [register](../../../inputs/calbuco-2015-phases.csv) keeps the same
+locations, 137 measurements, 54 ranges, seven minima and seven ceilings.
+The target remains 22–23 April. [Romero et al. (2016)](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
+describe a smaller southeast-directed pulse on 30 April (§2). The reviewed
+tables yield no separately tied 30 April depth. Later sampling alone cannot
+separate that contribution. No third-pulse absence is inferred.
+
+**Two pulses in a single reading.** DF07 has the full 19 cm sequence
+(Fig. 3B–B′ and §4.1). Keep A and B including the internal B1 in P1 and
+C and D in P2 following §4. The 0.5 cm B1 is already inside the total.
+The [other logs](../../../sources/calbuco-2015/Romero-sections.csv) still
+lack a reliable station crosswalk. Fig. 1B locates the station symbols. Fig. 3 places DF05
+at 14 km and Table 2 gives 15 km. Neither a nearby
+Reckziegel station nor similar thickness establishes a match. The
+[Chilean thesis](https://repositorio.uchile.cl/handle/2250/142799) remains
+a lead for KAL locations. The repository returned an access verification
+page in place of the thesis file.
+
+**Six complete cores.** [McNamara et al. (2019), pp. 3, 5–8, Table 1 and
+Figs. 2–4](https://doi.org/10.1007/s00445-019-1270-4) identify both
+contacts at LQ02 and LQ03, with lake sediment capping the ash and a sharp
+base visible on subsampling. Both contain unit 0 (P1) and units 1–3 (P2).
+Keep the tabulated 13 cm in each core, with approximately 12 cm in the
+text. The A–G columns are subsamples. Their boundaries need not follow
+eruptive contacts. At LPT01, LPT05, LPT06 and TLS03 both sediment contacts
+are clear but no secure pulse partition follows. Keep these beds
+undifferentiated. Exclude the two river-influenced cores, the disputed
+EN02 location and the unregistered KAL-26 tie as in the [earlier review](../README.md).
+
+**Original and preserved totals.** Contains data supplied by UKRI.
+Cross-check [BGS 114389](../../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md)
+Table S3 against CalbucoMapLocs D (original total in mm), E–F
+(preserved thickness and notes), matching the site and coordinates.
+At rows 24–26, 114–115, 121–127, 129–132 and 135–141 the original
+total agrees with the retained value or range and its notes. These 23
+local totals are complete for the survey target, with unknown pulse
+shares. Keep the preserved 7–8 cm at CAL112 partial against the original
+10 cm. Neither of its neighbours supplies that difference.
+
+The remaining 174 stations lack evidence of both boundaries or an
+unambiguous original total. These include the questioned 0.5 mm LB230415-6,
+preserved-only depths, land comparisons lacking an exposure description
+and point reports in the [source review](../SEARCH_AND_GAPS.md).
+A strict inequality describes the observation, without proving erosion,
+full recovery or membership of a specific pulse.

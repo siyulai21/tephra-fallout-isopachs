@@ -683,6 +683,19 @@
       },
       "file": "inputs/cordon-caulle-2011-unit-i-fitting.csv",
       "reported_file": "inputs/cordon-caulle-2011-unit-i-reported.csv",
+      "phases_file": "inputs/cordon-caulle-2011-phases.csv",
+      "expanded_survey": {
+        "reported_file": "inputs/cordon-caulle-2011-expanded-reported.csv",
+        "file": "inputs/cordon-caulle-2011-expanded-fitting.csv",
+        "audit": "audits/cordon-caulle-2011/README.md",
+        "presentation": {
+          "title": "Cordón Caulle 2011 eruption",
+          "age": "June 2011",
+          "target": "Units I–III · 4 whole sections and 82 minima"
+        },
+        "input_sha256": "70cf71bded4733f39a99143454b9bc155b10ed6c7364f11c9136e980b99edf93",
+        "map_sha256": "6ac498603a39fe59b810ef6233768886e476418ae7e5ce74bfa06b20d1ddb663"
+      },
       "audit": "audits/cordon-caulle-2011/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json"
@@ -758,6 +771,18 @@
       "file": "inputs/fuji-1707-unit-a-speedway-fitting.csv",
       "reported_file": "inputs/fuji-1707-unit-a-speedway-reported.csv",
       "phases_file": "inputs/fuji-1707-phases.csv",
+      "expanded_survey": {
+        "reported_file": "inputs/fuji-1707-expanded-reported.csv",
+        "file": "inputs/fuji-1707-expanded-fitting.csv",
+        "audit": "audits/fuji-1707/speedway/README.md",
+        "presentation": {
+          "title": "Mount Fuji Hōei eruption",
+          "age": "1707–1708",
+          "target": "Hōei fallout · 5 whole sections and 128 minima"
+        },
+        "input_sha256": "5cbe89e53850659e5ee61a7e3f157c6f6c91a53b814a5b92ded4a52caaa7d361",
+        "map_sha256": "853dc95ef6dba62ce2ce94513df1bbf11b15ea16235893da61e923a73fd95e5e"
+      },
       "audit": "audits/fuji-1707/speedway/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/fuji-1707/archive-sites.json",
@@ -785,6 +810,7 @@
       },
       "file": "inputs/mount-st-helens-1980-reinspection-fitting.csv",
       "reported_file": "inputs/mount-st-helens-1980-reinspection-reported.csv",
+      "phases_file": "inputs/mount-st-helens-1980-phases.csv",
       "audit": "audits/mount-st-helens-1980/reinspection/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
@@ -972,6 +998,7 @@
       },
       "file": "inputs/calbuco-2015-primary-fitting.csv",
       "reported_file": "inputs/calbuco-2015-primary-reported.csv",
+      "phases_file": "inputs/calbuco-2015-phases.csv",
       "audit": "audits/calbuco-2015/primary/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",

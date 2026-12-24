@@ -8,7 +8,9 @@
 
 [Reported CSV](../../data/inputs/fuji-1707-unit-a-speedway-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-unit-a-speedway-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/fuji-1707/speedway/provenance.json)
 
-[Phase observations](../../data/inputs/fuji-1707-phases.csv) · [112 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 4 complete, 44 partial, 64 unknown
+[Phase observations](../../data/inputs/fuji-1707-phases.csv) · [133 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 5 complete, 44 partial, 84 unknown
+
+**Expanded field survey** · [Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/fuji-1707/speedway/README.md)
 
 The narrow eastern tip is sensitive to grid spacing. The unsampled vent peak falls from 279 to 211 m, far above any measured Unit A thickness. Treat that peak as unsupported extrapolation. The 50 and 60 cm readings may belong to the later Ho-Ib fall. The phase register flags both. Its Lake Yamanaka cores give no separate A thickness. **The 277.7° survey gap activates an upwind-thinning prior. Wind direction remains uncertain.**
 

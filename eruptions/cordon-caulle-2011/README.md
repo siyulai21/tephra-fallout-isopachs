@@ -8,6 +8,10 @@
 
 [Reported CSV](../../data/inputs/cordon-caulle-2011-unit-i-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-unit-i-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cordon-caulle-2011/provenance.json)
 
+[Phase observations](../../data/inputs/cordon-caulle-2011-phases.csv) · [86 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 4 complete, 2 partial, 80 unknown
+
+**Expanded field survey** · [Reported CSV](../../data/inputs/cordon-caulle-2011-expanded-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/cordon-caulle-2011/README.md)
+
 Unit I thins southeastward to 0.6 cm at Ingeniero Jacobacci. The 95% prediction intervals covered only 10 of 18 withheld distal measurements. Nineteen reported zeros lack detection limits and cannot locate the edge of the deposit. **The 1 cm line encloses only 59/76 records.**
 
 ![Cordón Caulle 2011 eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)

@@ -12,15 +12,15 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 24 December 2026 UTC · Expansion, Pacific sections
+
+[St Helens](../../data/audits/mount-st-helens-1980/reinspection/README.md), [Calbuco](../../data/audits/calbuco-2015/primary/README.md) and [Cordón Caulle](../../data/audits/cordon-caulle-2011/README.md) bring coverage to 36/51. Added 33 sections including 21 at [Fuji](../../data/audits/fuji-1707/speedway/README.md). Verified 33 B-Tm and Novarupta rows. Expanded Fuji and Caulle surveys cover 133 and 86 positions. Their median integrals (0.275 and 2.022 km³) depend on 128 and 82 minima. The opening units remain separate. Next Sakurajima, Vesuvius 1631 and Hunga. Seek Caulle L logs, the KAL key and Fuji upper contacts.
+
+Priority 2 checks conservative automatic `unknown` defaults against primary logs. They do not establish missing material. Verified 39 [Hudson](../../data/audits/hudson-1991/PHASES.md) local beds without a pulse tie. Revisit LM06a, B-Tm and Corbetti.
+
 ## Handover on 24 December 2026 UTC · Discovery
 
 [Reclús R1](../../data/audits/reclus-r1/README.md) adds 30 Patagonian sections. The catalogue reaches 51 eruptions, 5,934 sites and 33 phase tables. Lago Dorotea preserves three beds. Eleven sections lack contact evidence. All sites are southeast of the vent, so quadrant testing has no training complement. Seek field positions at Cabo Boquerón, Puerto del Hambre, Cabo Valentín and the Lago Lynch bog, plus core logs for the older bog records. Retain transport trend at the linked revision beside the current gap-thinning release.
-
-## Handover on 24 December 2026 UTC · Expansion
-
-[Campanian](../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md) and [Ilopango](../../data/audits/Ilopango-TBJ/petapilla/README.md) bring coverage to 32 of 50. Survey inputs unchanged. Recheck the 21 grouped PPF logs and SO173-18 longitude. Next tables include Mount St Helens and Calbuco.
-
-Priority 2 checks conservative automatic `unknown` defaults against primary logs. They do not establish missing material. Verified 39 [Hudson](../../data/audits/hudson-1991/PHASES.md) local beds without a pulse tie. Revisit LM06a, B-Tm and Corbetti.
 
 ## Session cadence
 

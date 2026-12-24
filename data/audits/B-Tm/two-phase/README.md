@@ -103,3 +103,23 @@ Reconciliation includes all 76 Yang workbook rows and 83 Costa supplement rows, 
 The Korean literature reports 8–9 m at Sinmusong, 2–3 m at Mupho, ranges across crests and valleys, and a typical 1–4 m at the sampled comendite exposures of Iacovino et al. Those observations have value at their published support. Position, preservation, correlation or individual exposure thickness is unresolved. Moving the typical range to each petrological sample or an entire valley range to a village centre would overstate the spatial evidence. [Spatial observations](unlocated-thicknesses.csv) · [Search and registration record](search.md)
 
 The dataset registers grouped omission, weaker-transfer, coordinate and facies alternatives. Future models can test the response of the proximal maximum, northeastern fan and distal geometry to those decisions. The 71-locality map preceded the current 150-site reconstruction. [Sensitivity definitions](sensitivity.json) · [Case home and published results](../../../../eruptions/b-tm/README.md)
+
+### Bounded Hokkaido beds
+
+[Nakanishi et al. (2020), Fig. 1 and Table 2](https://doi.org/10.1016/j.dib.2020.106565)
+pair a local column with a numerical B-Tm bed thickness or range. In the
+[station ledger](nakanishi-survey.csv), 1, 2, 3, 12, 17, 26, 34 and 42
+correspond respectively to old-046, old-047, old-043, old-057, old-074,
+old-044, old-059 and old-034. The logs show peat above and below the
+distinct ash. Mark the visible local bed complete at the resolution of the
+survey. The range spans the locality. The representative column does not
+establish preservation in every drive. At Kabari (naka-31) use the independent
+1–2 cm bed in black peat in [Nakanishi et al. (2024), Fig. 2 and pp. 7–8](https://doi.org/10.1371/journal.pone.0298720).
+Do not infer thickness from symbol width, extend this decision to patch-only
+constraints or assign pulses from bed continuity. All nine retain unresolved
+phase attribution and the existing reported qualifiers.
+
+For the remaining 94 readings marked unknown, the reported point depths,
+local ranges or patch limits lack a matching section showing both contacts
+and the extent of any loss. These nine illustrated beds supply no evidence
+of intact tops at neighbouring peatlands or in other cores.

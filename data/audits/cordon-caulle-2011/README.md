@@ -21,3 +21,101 @@ Each station’s own WGS84 UTM zone controls the transformation. Zones 18S and 1
 ## Survey coverage and sensitivity
 
 Seventy of 76 fitted sections lie east or southeast of the registered source. The west, southwest and northeast 45° sectors have no fitted section. The 1 cm display floor and the unsampled sectors matter when reading the full map. With Jacobacci omitted, the whole-Earth median integral declines from 0.633 to 0.479 km³. Both refits reach the 1 cm level out to 95 km along that bearing on the 5 km sampling grid. The sensitivity refits report all three map integrals, median thickness at four stations and the farthest sampled 1 cm point on the vent–Jacobacci bearing, evaluated every 5 km. [Bearing and distance counts](coverage.csv) · [Wrapped sensitivity](wrapped-sensitivity.csv) · [Case results](../../../eruptions/cordon-caulle-2011/README.md)
+
+## Airfall after the opening phase
+
+The [phase table](../../inputs/cordon-caulle-2011-phases.csv) covers 86 sections.
+It keeps 133 opening readings at the 76 survey stations and 199 later readings
+at 81 stations. Ten sites have quantitative later fall only (005, 053, 063,
+064, 068–070, CC12 MV, CC13 MV and GPS4). They have no measured positive
+opening thickness to add to the Unit I fit.
+
+Checked all 96 rows of [Pistolesi et al. (2015), ESM1](https://doi.org/10.1007/s00445-014-0898-3)
+against the [transcription](layer-table.csv) and transformed each station's
+UTM coordinates in the stated zone. See the [source receipt](../../sources/cordon-caulle-2011/upstream.json)
+and [manuscript](https://flore.unifi.it/bitstream/2158/975999/2/Rosi_800962.pdf),
+lines 207–280 and Fig. 4. Use each centimetre column once.
+
+- **I, 4–5 June.** Split A–F into the finest reported disjoint set that
+  reproduces the total exactly. Otherwise use the printed total. Keep 004
+  together given the 1–2 cm A–B interval. At 026 and 027 the A and B zeros
+  conflict with a positive A–B. GPS 53 and GPS159 have negative subtotals
+  and GPS158 has a nonclosing pair. At 038 the 3 cm is a measurement of C–F,
+  a minimum only for the larger stack.
+- **II, 5–6 June.** G and H are distinct. ESM1 and log 9 put the 3 cm at
+  005 in H, while lines 249–250 name G. Keep one ambiguous observation.
+  Use the station values for G at 055 and H at 013 and 055r where the text
+  gives different precision or thickness. Keep the reported station suffixes.
+- **III, from 7 June.** Use positive K subbeds when they account for the
+  reported package. Otherwise use K tot once. K1 through K5 names the
+  inclusive interval, without asserting deposition of each bed. Fig. 4
+  narrows the package to K1–K2 at 001 and K2–K3 at 070. A blank or zero
+  subtotal cannot cancel positive components at 056, GPS 73, GPS160 or GPS161.
+  At GPS184 retain the direct 4 cm subtotal and flag the conflicting 6 and
+  0.8 cm subcells. Preserve 028 as 1–3 cm. The four separate <0.7 cm
+  bounds at 055r replace the looser <3 cm package.
+- **IV, after 15 June.** The authors describe discontinuous, partly reworked
+  L within 20 km, with no station-specific L column. The regional millimetres
+  to 1–2 cm description supplies no individual depth. [Swanson et al. (2016),
+  Figs. 1–2](https://doi.org/10.4067/S0717-92002016000100009) give four
+  multi-pit means on Route 215 and describe possible compaction and runoff.
+  The plot arrows and longitude transect do not tie individual pits to
+  ESM1 or identify a measured L bed.
+
+Fig. 4 logs 3, 6, 9 and 13 show the local sequence with matching totals at
+001 (45 cm), 066r (2), 005 (8) and CC13 MV (2). Retain those four as
+complete, including the sites without a separable Unit I. At 038 the log
+also depicts A–B. At 067 only K2 has an individual value although log 8
+shows K1–K4. Both sections are partial. At the remaining 80 sections
+(309 readings), ESM1 does not document the intact surface, exposure of
+the basal contact or loss of K5 to wind at each site. Even key sections
+can conflict with the illustrated totals, e.g. 118.5 versus 112 cm at 057.
+Keep coverage unknown without inventing residuals or filling gaps with zeros.
+
+## Expanded reconstruction of Units I–III
+
+[Reported survey](../../inputs/cordon-caulle-2011-expanded-reported.csv) ·
+[Fitting input](../../inputs/cordon-caulle-2011-expanded-fitting.csv) ·
+[Three-scale transport-trend map](../../../eruptions/cordon-caulle-2011/results/expanded-transport-trend.png)
+
+The expanded field retains all 76 opening locations, raises the recorded
+amount at 71 with later airfall, and adds the ten stations with later fall
+only. Compute a single constraint at each of the 86 positions from the
+disjoint register above. At 001 the six opening beds plus 7 cm of K give
+45 cm. At 005 the disputed unit label leaves the same 8 cm total. At 028
+the low endpoint of the K interval plus the opening ash gives at least
+2 cm. At 055r use 0.6 cm plus 0.2 cm as a minimum. The separate upper bounds
+on K remain in the phase table. An unresolved top prevents carrying a
+ceiling through to the combined deposit.
+
+The [expanded fit procedure](../../README.md) fits the 82 minima at their
+thresholds and scores withheld minima by exceedance. The four verified
+depths have ordinary measurement scores. This field represents preserved
+material. Wind loss, unmapped L and differences in survey date limit any
+comparison to total erupted volume.
+
+### What changes when later fall is included
+
+The two transport-trend fits use the same vent. Volumes in km³ integrate
+the median and pointwise quartile maps over Earth. No joint volume interval
+is available. Geographic log losses average populated folds equally.
+
+| Survey | Median (Q25, Q75) | Measured loss (n) | 95% coverage | Minimum loss (n) |
+|---|---:|---:|---:|---:|
+| Unit I | 0.526 (0.337, 0.943) | 1.566 (75) | 83.6% | 7.263 (1) |
+| Units I–III | 2.022 (1.157, 4.055) | 1.258 (4) | 83.3% | 1.361 (82) |
+
+Only two measured sections fall in the expanded outer holdout. Their
+log loss is 2.460 with 50% coverage. Exceedance loss rises to 2.573 for
+20 outer minima and 2.818 for quadrant holdouts. The change of target,
+locations and censoring precludes a skill comparison. The gap-thinning
+control gives the same expanded median integral with geographic losses
+of 1.262 and 1.370. Fitting the segmented exponential, power law and
+Weibull to the expanded contour areas gives 0.996, 4.430 and 4.430 km³.
+The extrapolated tail strongly affects volume.
+
+All seven displayed levels close in single loops. The 1 cm line extends
+232 km east-southeast but misses the 1 cm minimum at CC12 MV (0.84 cm
+on the median grid). Close to the vent the 32 cm line misses six of nine
+qualifying minima and the 45 cm section at 001 (21.4 cm mapped).
+The broad 129.9° gap in station bearings has no direct thickness control.

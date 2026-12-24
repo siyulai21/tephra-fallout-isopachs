@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/b-tm-two-phase-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-two-phase-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/B-Tm/two-phase/provenance.json)
 
-[Phase observations](../../data/inputs/b-tm-phases.csv) · [152 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 15 complete, 34 partial, 103 unknown
+[Phase observations](../../data/inputs/b-tm-phases.csv) · [152 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 24 complete, 34 partial, 94 unknown
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/b-tm-expanded-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/B-Tm/two-phase/README.md)
 
