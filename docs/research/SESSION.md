@@ -12,15 +12,15 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 24 December 2026 UTC · Expansion, nine phase tables
+
+46/52 registered after [Satsuma](../../data/audits/Sakurajima-Satsuma/PHASES.md), [Bunmei and An-ei](../../data/audits/Sakurajima-historical/PHASES.md), Vesuvius 1631, [Hunga](../../data/audits/hunga-2022/PHASES.md) and [four Mocho cases](../../data/sources/mocho-choshuenco/README.md). Added 30 section records, revised five and checked 20 more Hudson pits. Use the expanded surveys for Loc. 2 and HT117. Seek the full Konoo station key. Next Aso-4, YTT, Shikotsu-1, Toya, Tajogaite and Reventador.
+
+Priority 2 checks conservative automatic `unknown` defaults against primary logs. Missing verification does not establish lost ash. Revisit Fuji, Corbetti and the remaining Hudson contacts.
+
 ## Handover on 24 December 2026 UTC · Discovery, Monte Burney MB2
 
 [MB2](../../data/audits/monte-burney-mb2/README.md) adds 27 sections at 24 positions. The 52 eruptions cover 5,961 observations and 37 phase registers. Sixteen sections preserve both contacts. Eleven remain unresolved. All lie southeast. The volume exceeds the historical contour estimate. Priorities are a dated proximal section and original field ties for Escarpada and Hansen.
-
-## Handover on 24 December 2026 UTC · Expansion, Pacific sections
-
-[St Helens](../../data/audits/mount-st-helens-1980/reinspection/README.md), [Calbuco](../../data/audits/calbuco-2015/primary/README.md) and [Cordón Caulle](../../data/audits/cordon-caulle-2011/README.md) bring coverage to 36/51. Added 33 sections including 21 at [Fuji](../../data/audits/fuji-1707/speedway/README.md). Verified 33 B-Tm and Novarupta rows. Expanded Fuji and Caulle surveys cover 133 and 86 positions. Their median integrals (0.275 and 2.022 km³) depend on 128 and 82 minima. The opening units remain separate. Next Sakurajima, Vesuvius 1631 and Hunga. Seek Caulle L logs, the KAL key and Fuji upper contacts.
-
-Priority 2 checks conservative automatic `unknown` defaults against primary logs. They do not establish missing material. Verified 39 [Hudson](../../data/audits/hudson-1991/PHASES.md) local beds without a pulse tie. Revisit LM06a, B-Tm and Corbetti.
 
 ## Session cadence
 

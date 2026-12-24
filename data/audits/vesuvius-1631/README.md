@@ -8,6 +8,14 @@ The principal input represents preserved primary fallout, including late ash. Of
 
 Rebuild both Vesuvius inputs with `python -m benchmarks.mediterranean_airfall`. Use `--verify` to check the saved tables without rewriting them.
 
+## Fall beds by section
+
+The [phase table](../../inputs/vesuvius-1631-phases.csv) has 93 readings at 73 positions. On 24 December 2026 we checked the original field workbook, the [ledger](localities.csv), the villa excavation and the lake record. The signed survey already uses one value per site.
+
+* For each Di Vito station convert I (main fallout) and J (late ash) independently from metres to cm by multiplying by 100. Exclude K and L (lahars). At 20 sites both beds have readings. Their sums reproduce the survey totals but neither cell certifies preservation of the contacts. At 47 sites only the main fall is reported and four have late ash alone. Those selected beds contribute partial sections. Blank cells supply no observation.
+* At the villa, Niihori §4.5 and Appendix 4-6 show the North Wall N6 scoria and ash sequence with its upper ash. The approximately 40 cm G3C-Af package includes the roughly 5 cm lower beds. Keep the intact local total once. Do not subtract rounded values to manufacture a separate upper measurement or transfer this decision to eroded W6/W7.
+* Monticchio A01 spans the local TM23-1 bed from 40 to 41 cm. Both contacts are represented. Its pulse attribution remains unknown and the proposed 1631 correlation rests on two glass analyses and stratigraphy.
+
 ## Field reconciliation
 
 [INGV’s chronology](https://www.ov.ingv.it/index.php/storia-vesuvio/1631) and [Di Vito et al. (2024), §2](https://doi.org/10.5194/se-15-405-2024) describe a major sub-Plinian eruption beginning on 16 December. Rain, currents and lahars complicate attribution after the opening fall. Use the two fallout categories in the [database description](../../sources/vesuvius-pollena-472/zenodo-10814860.json). The authors separately describe primary ash, especially from the final phases. Six paired J values exceed I and one equals I. Appendix C5 describes a main bed and fine ash cap. We interpret these as distinct quantities. The maximum-only stress test below relaxes that assumption. We cannot demonstrate intact preservation at every exposure.

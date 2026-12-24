@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/anei/provenance.json)
 
+[Phase observations](../../data/inputs/sakurajima-anei-phases.csv) · [97 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 6 complete, 0 partial, 91 unknown
+
 Only five quantitative accounts beyond Kyushu constrain the northeastern reach of P2. Akechi records 0.04 cm and the more distant Tatsunokuchi records 0.6 cm. A smooth thinning curve cannot resolve that local contrast.
 
 ![Sakurajima An-ei eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)

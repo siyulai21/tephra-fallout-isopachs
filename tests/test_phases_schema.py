@@ -79,7 +79,9 @@ def endpoints(row):
 
 @pytest.mark.parametrize("slug", ["b-tm", "aira-osumi", "soufriere-st-vincent-2021",
                                    "kelud-2014", "oldoinyo-lengai-2007", "hudson-1991",
-                                   "campanian-ignimbrite", "ilopango-tbj"])
+                                   "campanian-ignimbrite", "ilopango-tbj",
+                                   "sakurajima-satsuma", "sakurajima-bunmei",
+                                   "sakurajima-anei", "hunga-2022", "vesuvius-1631"])
 def test_complete_stacks_agree_with_same_section_in_survey(slug):
     """Use separately tabulated totals only to audit co-logged beds."""
     case = TABLES[slug]
@@ -208,11 +210,97 @@ def test_ilopango_field_stops_and_excavations():
 
 def test_hudson_section_contacts_do_not_assign_pulses():
     groups = sections("hudson-1991")
-    for key in ("H91-C-LM05", "H91-C-CCL1_01", "H91-C-CCL2_06", "H91-T-LM_W04", "H91-LJe14B-E1"):
+    for key in ("H91-C-LM05", "H91-C-CCL1_01", "H91-C-CCL2_06", "H91-T-LM_W04", "H91-LJe14B-E1",
+                *(f"H91-T-CCL{lake}_G{i:02d}" for lake in (1, 2) for i in range(1, 7)),
+                *(f"H91-T-LS_W{i:02d}" for i in range(1, 7)), "H91-T-LS_G05", "H91-T-LS_G06"):
         bed, = groups[key]
         assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("complete", "unknown")
     assert groups["H91-C-LM06a"][0]["SectionCompleteness"] == "unknown"
     assert "H91-T-LS_G04" not in groups
+    assert groups["H91-T-CCL3_G01"][0]["SectionCompleteness"] == "unknown"
+
+
+def expanded_rows(slug):
+    edition = TABLES[slug]["expanded_survey"]
+    result = read(DATA / edition["reported_file"])
+    assert len({(r["Lon"], r["Lat"]) for r in result}) == len(result)
+    return {r["EvidenceID"]: r for r in result}
+
+
+def test_satsuma_fall_only_and_profile_bounds():
+    groups = sections("sakurajima-satsuma")
+    survey = expanded_rows("sakurajima-satsuma")
+    assert len(survey) == 77 and survey.keys() == groups.keys()
+    for section, bounds in {"S2-T8": ("19.2", "32.7"), "S2-T19": ("110.9", "127.6")}.items():
+        beds = groups[section]
+        assert [r["Phases"] for r in beds] == ["P14_lower", "P14_upper"]
+        assert tuple(map(sum, zip(*(endpoints(r) for r in beds)))) == endpoints(survey[section])
+        assert endpoints(survey[section]) == tuple(map(Decimal, bounds))
+    assert all(b["Phases"] != "P14B" for beds in groups.values() for b in beds)
+    for key in ("KG22069", "KG22096"):
+        assert all(b["Phases"] != "P14C" for b in groups[key])
+        assert survey[key]["Kind"] == "lower_limit"
+    for key, lo, hi in [("1A-17", 10, 20), ("1C-07", 15, 20), ("1C-08", 10, 20),
+                        ("1A-08", 40, 50), ("1B-22", 15, 18), ("1B-23", 0, 30)]:
+        assert endpoints(survey["GSJ-" + key]) == (lo, hi)
+    assert groups["GSJ-1B-10"][0]["Thickness"] == survey["GSJ-1B-10"]["Limit_cm"] == "10"
+
+
+def test_kurokami_excavation_uses_separate_horizons():
+    p3 = sections("sakurajima-bunmei")["KURP"]
+    p2 = sections("sakurajima-anei")["KURP"]
+    assert len(p3) == 5 and {b["SectionCompleteness"] for b in p3} == {"partial"}
+    assert tuple(map(sum, zip(*(endpoints(r) for r in p3)))) == (118, 145)
+    assert expanded_rows("sakurajima-bunmei")["KURP"]["Limit_cm"] == "118"
+    assert [r["Thickness"] for r in p2] == ["40", "30", "30"]
+
+
+def test_hunga_preserved_stages_and_marine_caps():
+    groups = sections("hunga-2022")
+    survey = expanded_rows("hunga-2022")
+    assert groups.keys() - survey.keys() == {"BC01", "BC07"}
+    assert len(survey) == 62
+    for key in ("BC01", "BC07"):
+        cap, = groups[key]
+        assert cap["SectionCompleteness"] == "partial" and endpoints(cap) == (0, 3)
+    assert [b["Phases"] for b in groups["HT117_tot"]] == ["S6", "S7", "S8"]
+    for key, floor in (("HT117_tot", "1.5"), ("HT87A", "0.5"), ("HT32", "0.5"), ("HT35", "1")):
+        beds = groups[key]
+        assert {r["SectionCompleteness"] for r in beds} == {"partial"}
+        assert sum(endpoints(b)[0] for b in beds) == Decimal(survey[key]["Limit_cm"]) == Decimal(floor)
+    assert groups["HT116a"][0]["Phases"] == "ALL"
+    assert groups["HT128"][0]["PhaseAttribution"] == "ambiguous"
+
+
+def test_vesuvius_1631_two_fall_columns_only():
+    groups = sections("vesuvius-1631")
+    for r in read(DATA / "audits/vesuvius-1631/localities.csv"):
+        if not r["id"].startswith("DV1631-"):
+            continue
+        cm = {p: (Decimal(r[k]) * 100).quantize(Decimal(1))
+              for p, k in (("main", "main_m"), ("late_ash", "ash_m")) if r[k]}
+        beds = groups.get(r["id"], [])
+        assert {b["Phases"]: Decimal(b["Thickness"]) for b in beds} == cm
+        if len(cm) == 1:
+            assert beds[0]["SectionCompleteness"] == "partial"
+    villa, = groups["SV-G3C"]
+    assert (villa["Phases"], villa["SequenceScope"], villa["Thickness"]) == ("ALL", "cumulative_all", "40")
+
+
+def test_mocho_type_logs_and_cores():
+    n = sections("mocho-neltume")
+    assert [r["Phases"] for r in n["SD6-088"]] == ["MC4A", "MC4B"]
+    assert [r["Thickness"] for r in n["SD6-009"]] == ["300"]
+    e = sections("mocho-pirehueico")["SD6-109"]
+    assert [r["Phases"] for r in e] == ["MC5A", "MC5C", "MC5D", "MC5F"]
+    assert sum(Decimal(r["Thickness"]) for r in e) == 220
+    h = sections("mocho-huilo")
+    assert [r["Thickness"] for r in h["SD6-143"]] == ["166", "10"]
+    assert endpoints(h["MC9-HT03"][0]) == (0, 20)
+    assert endpoints(h["MC9-CT17"][0]) == (Decimal("2.8"), Decimal("3.1"))
+    k = sections("mocho-enco")
+    assert [r["Thickness"] for r in k["SD6-184"]] == ["21", "9", "12"]
+    assert k["MC15-CT53"][0]["Thickness"] == "19.5"
 
 
 def test_kikai_components_and_distal_markers():

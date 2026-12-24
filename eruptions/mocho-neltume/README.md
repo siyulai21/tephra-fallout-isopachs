@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/mocho-neltume-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-neltume-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-neltume/provenance.json)
 
+[Phase observations](../../data/inputs/mocho-neltume-phases.csv) · [64 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 63 partial, 1 unknown
+
 The northern 8 cm fan extends beyond the farthest MC4C sections, which record 7 and 8 cm. The southern flank thins steeply. The Carirriñe core ends within the pumice, so the full deposit there could be thicker.
 
 ![Mocho-Choshuenco, Neltume eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
