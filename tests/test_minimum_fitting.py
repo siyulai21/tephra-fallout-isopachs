@@ -725,3 +725,62 @@ def test_sunset_crater_sections_and_station_ledger():
             vector = scale * offset(r)
             pos = ll.transform(*(vent + vector * (1000 * float(r["distance_km"]) / np.linalg.norm(vector))))
         assert (sites[k]["Lon"], sites[k]["Lat"]) == tuple(f"{v:.6f}" for v in pos)
+
+
+def test_firiplaka_core_intervals_and_single_section_partition():
+    """Replay the marine register, including the second cast, catcher and two pod horizons."""
+    from io import StringIO
+    import json
+
+    root = data_directory()
+    record = next(r for r in datasets() if r["slug"] == "milos-firiplaka")
+    receipt = json.loads((root / record["audit"]).read_bytes())
+    for path, digest in receipt["files"].items():
+        assert sha256((root / path).read_bytes()).hexdigest() == digest, path
+
+    def rows(path):
+        with path.open(encoding="utf-8", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    original = root / "sources/minoan/pangaea_937486.tsv"
+    assert sha256(original.read_bytes()).hexdigest() == receipt["source_sha256"]["10.1594/PANGAEA.937486"]
+    text = original.read_text(encoding="utf-8")
+    source = list(csv.DictReader(StringIO(text[text.index("Event\t"):]), delimiter="\t"))
+    ledger = {r["Event"]: r for r in rows((root / record["audit"]).parent / "stations.csv")}
+    assert {r["Event"] for r in source} == ledger.keys()
+    archive = {r["id"] for r in json.loads((root / record["archive_evidence"]).read_bytes())["sites"]}
+    sites = {r["EvidenceID"]: r for r in rows(root / record["reported_file"])}
+    assert len(archive) == 36 and len(sites) == 14 and not archive.intersection(sites)
+    assert (root / record["file"]).read_bytes() == fitting_bytes(root / record["reported_file"])
+    layers = [r for r in source if "Firiplaka" in r["Eruption"]]
+    assert len(layers) == len({r["Event"] for r in layers}) == 15
+    for layer in layers:
+        event = layer["Event"]
+        entry = ledger[event]
+        assert (entry["Lon"], entry["Lat"]) == (layer["Longitude"], layer["Latitude"])
+        key = "P" + event.split("_")[1].zfill(4)
+        if key in {"P46-1", "P53-1"}:
+            assert key in archive and entry["decision"] == "occurrence_only"
+            continue
+        site = sites[key]
+        assert (site["Site"], site["Lon"], site["Lat"]) == (layer["Station"], entry["Lon"], entry["Lat"])
+        if key == "P02-2":
+            assert layer["Thick [cm]"] == ">5.0" and not layer["Depth top [m]"] and not layer["Depth bot [m]"]
+            assert site["Kind"] == "lower_limit" and site["Limit_cm"] == "5" and not site["Thickness"]
+        else:
+            cm = 100 * (Decimal(layer["Depth bot [m]"]) - Decimal(layer["Depth top [m]"]))
+            assert cm == Decimal(layer["Thick [cm]"]) == Decimal(site["Thickness"]) > 0
+
+    trident = sites["TR172-26"]
+    np.testing.assert_allclose([float(trident[k]) for k in ("Lon", "Lat")],
+                               [26 + 44.5 / 60, 36 + 0.8 / 60], atol=5e-9, rtol=0)
+    assert Decimal(trident["Thickness"]) == Decimal("133.4") - Decimal("133.1")
+    phases = rows(root / record["phases_file"])
+    assert len(phases) == len(sites) and {p["SectionID"] for p in phases} == sites.keys()
+    for p in phases:
+        assert all(p[k] == v for k, v in sites[p["SectionID"]].items())
+        assert p["Phases"] == "undifferentiated" and p["SequenceScope"] == "undifferentiated_distal"
+        assert p["PhaseAttribution"] == "unknown"
+        assert p["ThicknessCompleteness"] == ("minimum" if p["SectionID"] == "P02-2" else "complete")
+    assert {p["SectionID"] for p in phases if p["SectionCompleteness"] == "partial"} == {"P02-2"}
+    assert {p["SectionID"] for p in phases if p["SectionCompleteness"] == "unknown"} == {"P07-1", "P52-1", "TR172-26"}

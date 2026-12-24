@@ -1,0 +1,101 @@
+{
+  "input": "data/inputs/milos-firiplaka-fitting.csv",
+  "input_sha256": "dc176eec1ac3ec8d16ba175592fbdee6b9a14e3b6b2cfb21f1f04f5815c897cf",
+  "presentation": {
+    "title": "Firiplaka tephra (Milos, Greece)",
+    "age": "c. 37 ka",
+    "target": "Undivided primary fallout of the CA7 eruption in the Aegean Sea",
+    "age_source": "https://doi.org/10.1029/2021GC010011"
+  },
+  "projection": "+proj=laea +lat_0=36.674667 +lon_0=24.479633 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    24.479633,
+    36.674667
+  ],
+  "reported_counts": {
+    "Lower limit": 1,
+    "Measured": 13
+  },
+  "n_rows": 14,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -46.65982736262526,
+    -113.71783697329606,
+    277.5866320407562,
+    44.45805043283862
+  ],
+  "colour_limits_cm": [
+    0.3,
+    22.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -32.54681232691049,
+        -55.72545572208451,
+        81.01584819717137,
+        20.744938530983745
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        14
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        124.47303426758532,
+        -102.2284641389607,
+        266.0972592064208,
+        32.96867759850326
+      ],
+      "input_rows": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/milos-firiplaka-reported.csv",
+  "reported_input_sha256": "2b045299ba598d1045546d4dfde1e2d2c98b503c0bbf63930080e9e45d93c4ad",
+  "audit": "data/audits/milos-firiplaka/provenance.json",
+  "audit_sha256": "0289e4f9a25589a4519f13c7fc79c5cbea9520fb085ebf38a76b75ce79686237",
+  "files_sha256": {
+    "overview.png": "cebdb5c2dfec781681a3b0648ee6d4c89f4e082bfa3d11dba8e0f35574cf329b",
+    "detail-01.png": "ca665272772ba85c21562d8217aa99d9cf0f9c577f99bdc387e36e2b04ec3b8a",
+    "detail-02.png": "459329780468ac8afdb0f1a738ab02e51d9aec28fac5c3bed7a935cbe0cebd0c",
+    "sites.csv": "ecb22bf139f14dece3ab01cd39df67d51cfe5721e3cb244ac9d7d7bfca079487",
+    "README.md": "cdf84c234393d4d3c256d7fc3ac62812b080ddf45822ac0383c9c72b9d507a55"
+  }
+}
