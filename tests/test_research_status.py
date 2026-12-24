@@ -50,7 +50,11 @@ def test_source_replay_restores_artifacts_once_only_for_checks_using_a_posterior
         return CompletedProcess(command, 0)
 
     monkeypatch.setattr(verify_sources.subprocess, "run", run)
-    monkeypatch.setattr(wrapped_archive, "restore", lambda: events.append("archive"))
+    def restore(*, comparisons):
+        assert comparisons == (case != "tajogaite-2021")
+        events.append("archive")
+
+    monkeypatch.setattr(wrapped_archive, "restore", restore)
     monkeypatch.setattr(release_artifacts, "ensure_artifacts", lambda: events.append("restore"))
     argv = ["verify_sources", "--case", case]
     monkeypatch.setattr(verify_sources.sys, "argv", [*argv, "--list"])
