@@ -14,7 +14,7 @@ Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) withi
 
 ## Handover on 24 December 2026 UTC · Expansion, buried contacts
 
-Priority 2 checks initial conservative `unknown` defaults against logs. [Novarupta](../../data/audits/novarupta-1912/LAYERS.md) and [Corbetti](../../data/audits/corbetti-wkyp/README.md) gain 23 and four complete local beds respectively, all still undifferentiated. [Fuji](../../data/audits/fuji-1707/speedway/README.md) gains three separate pumice readings at existing sites. B is tentative. The 133 survey constraints are unchanged.
+Priority 2 checks initial conservative `unknown` defaults against logs. [Novarupta](../../data/audits/novarupta-1912/LAYERS.md) and [Corbetti](../../data/audits/corbetti-wkyp/README.md) gain 23 and four complete local beds respectively, all still undifferentiated. [Fuji](../../data/audits/fuji-1707/speedway/README.md) now has 18 separate beds in place of five grouped readings. Three could be B. The 133 survey constraints are unchanged.
 
 Seek Brown Bear logs (Nayudu 1964), a top contact at Hudson LM06a and cover above the Fuji scoria. S5 needs a local contact across the interruption in B. PP 1791 Fig. 37 shows a different site.
 

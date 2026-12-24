@@ -143,29 +143,41 @@ def phase_records(opening):
                     yield phase_row(f'{key}-{units}', *location, "+".join(units), r["bed_cm"],
                                     ref + f'B{r["row"]} {r["named_unit"]}', scope="phase_subset")
                 continue
-            if sheet in {"031029-2", "031029-3", "031030-4"}:
-                # The banded andesitic pumice is a discrete bed. Its position
-                # suggests Ho-Ib (B), but the worksheet only names Ho.
-                scoria, pumice, white = beds[:-2], beds[-2], beds[-1]
-                top = sum(int(b["bed_cm"]) for b in scoria)
-                if ("暗色安山岩軽石" not in pumice["facies"] or white["bed_cm"] != row["Thickness"]
-                        or top != int(scoria[-1]["cumulative_cm"])
-                        or top + int(pumice["bed_cm"]) + int(white["bed_cm"]) != int(beds[0]["unit_cm"])):
-                    raise ValueError(f"Review the two pumice beds and scoria at {sheet}")
-                depth = int(pumice["cumulative_cm"]) - top
-                options = {}
-                source = f'B{pumice["row"]} banded andesitic pumice'
-                if sheet == "031029-2":
-                    # A7 minus A6 implies 25 cm, while B7 and D5 imply 15.
-                    options = dict(kind="interval", upper=str(depth))
-                    source += ", alternative depth A7 minus A6"
-                elif depth != int(pumice["bed_cm"]):
-                    raise ValueError(f"Check the pumice depth at {sheet}")
-                yield phase_row(f"{key}-pumice", *location, "B", pumice["bed_cm"], ref + source,
-                                attribution="ambiguous", **options)
-                cells = "B5" if len(scoria) == 1 else "B5:B6"
-                yield phase_row(f"{key}-scoria", *location, "upper_scoria", str(top),
-                                ref + cells + " above banded pumice", scope="phase_subset", attribution="unknown")
+            if sheet in {"020804-1", "031029-2", "031029-3", "031030-4", "031101-1"}:
+                # OFR 732 measures distinct beds within Ho. Use worksheet row
+                # numbers for local units without an established A–Q tie.
+                upper, basal = beds[:-1], beds[-1]
+                if (basal["bed_cm"] != row["Thickness"]
+                        or sum(int(b["bed_cm"]) for b in beds) != int(beds[0]["unit_cm"])):
+                    raise ValueError(f"Review the preserved Hōei total at {sheet}")
+                pumice = None
+                if sheet in {"031029-2", "031029-3", "031030-4"}:
+                    pumice = upper.pop()
+                    if "暗色安山岩軽石" not in pumice["facies"]:
+                        raise ValueError(f"Check the banded pumice at {sheet}")
+                depth = 0
+                for bed in upper:
+                    depth += int(bed["bed_cm"])
+                    if depth != int(bed["cumulative_cm"]) or "スコリア" not in bed["facies"]:
+                        raise ValueError(f'Check {sheet} B{bed["row"]} against the field log')
+                if pumice:
+                    # Stratigraphic position suggests Ho-Ib (B), but the
+                    # worksheet names only Ho and the colour tie is uncertain.
+                    increment = int(pumice["cumulative_cm"]) - depth
+                    options = {}
+                    source = f'B{pumice["row"]} banded andesitic pumice'
+                    if sheet == "031029-2":
+                        # A7 minus A6 implies 25 cm, while B7 and D5 imply 15.
+                        options = dict(kind="interval", upper=str(increment))
+                        source += ", alternative depth A7 minus A6"
+                    elif increment != int(pumice["bed_cm"]):
+                        raise ValueError(f"Check the pumice depth at {sheet}")
+                    yield phase_row(f"{key}-pumice", *location, "B", pumice["bed_cm"], ref + source,
+                                    attribution="ambiguous", **options)
+                for bed in reversed(upper):
+                    n = bed["row"]
+                    yield phase_row(f"{key}-row{n}", *location, f"Ho_row{n}", bed["bed_cm"],
+                                    ref + f"B{n} thickness, E{n} facies", scope="phase_subset", attribution="unknown")
                 continue
             # The other logs distinguish the overlying package, without secure A–Q ties.
             if sheet == "090913-2":
