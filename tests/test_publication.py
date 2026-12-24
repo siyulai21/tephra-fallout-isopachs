@@ -184,7 +184,7 @@ def test_primary_publication_matches_each_map_and_case():
 
 def test_expanded_publications_use_the_primary_method_on_their_own_survey():
     # Pin the pre-#340 input and map revisions. A later revision of the
-    # same eruption must publish a full packet. verify_companions checks
+    # same eruption must use the primary method. verify_companions checks
     # the complete digests against the actual files.
     historical = {
         "aniakchak-1931-t1": ("4580f7b570d4e68f", "53c3deca"),
@@ -206,26 +206,21 @@ def test_expanded_publications_use_the_primary_method_on_their_own_survey():
             assert historical.get(record["slug"]) == (survey["input_sha256"][:16], survey["map_sha256"][:8])
             continue
         assert survey["model"] == MODEL
-        folder = catalogue.expanded_folder(record)
-        data, _, _, receipt, _ = catalogue.expanded_fit(record, folder, published=True)
-        assert receipt["model"] == MODEL
-        assert receipt["input_sha256"] == survey["input_sha256"]
-        field = read_grid(folder / "median-grid.npz")
-        assert within_cells(field)[0] == pytest.approx(receipt["median_map_volume_km3"], rel=1e-10)
-        sites = pd.read_csv(folder / "sites.csv")
-        np.testing.assert_array_equal(sites.row_id, data.row_ids)
-        np.testing.assert_allclose(field.at_xy(*data.xy.T), np.log10(sites.interpolated_median_cm), atol=1e-9)
+        volume = catalogue.expanded_map(record)
+        assert volume > 0
         case = (catalogue.CASES / record["slug"] / "README.md").read_text(encoding="utf-8")
-        assert f"(results/expanded/{MODEL}/deposit.png)" in case
+        assert "(results/expanded.png)" in case
         assert "expanded-transport-trend.png" not in case
+        assert f"**{catalogue.fmt(volume, '.4g')} km³**" in case
 
 
-@pytest.mark.parametrize("key", ["model", "input_sha256", "map_sha256", "artifacts_sha256"])
+@pytest.mark.parametrize("key", ["model", "input_sha256", "map_sha256", "reported_file"])
 def test_expanded_publication_rejects_a_stale_edition(key):
     record = next(r for r in datasets() if r["slug"] == "mazama")
-    stale = dict(record["expanded_survey"], **{key: TRANSPORT_TREND if key == "model" else "0" * 64})
+    stale = dict(record["expanded_survey"])
+    stale[key] = {"model": TRANSPORT_TREND, "reported_file": record["reported_file"]}.get(key, "0" * 64)
     with pytest.raises(ValueError):
-        catalogue.expanded_fit(dict(record, expanded_survey=stale), catalogue.expanded_folder(record), published=True)
+        catalogue.expanded_map(dict(record, expanded_survey=stale))
 
 
 def test_transport_trend_and_smooth_narrow_share_archived_development_splits():

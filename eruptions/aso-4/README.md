@@ -10,9 +10,7 @@
 
 [Phase observations](../../data/inputs/aso-4-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 17 complete, 2 partial, 99 unknown
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Phase assignments](../../data/audits/Aso-4/occurrence-review/PHASES.md)
-
-[Angular Reach + gap and flank thinning](results/expanded/angular-reach+regional-flanks/README.md) · 118 observations · **570.1 km³** on the [expanded map](results/expanded/angular-reach+regional-flanks/deposit.png) · [Holdouts](results/expanded/angular-reach+regional-flanks/README.md#withheld-field-observations) · [Thickness–area estimates](results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+**Expanded field survey** · [Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **570.1 km³** · [Holdouts, volumes and phase assignments](../../data/audits/Aso-4/occurrence-review/PHASES.md)
 
 The 118-site survey adds two Jōetsu ceilings and corrects four positions, including Hole 1150A. The 116-site map uses the earlier positions.
 

@@ -1472,7 +1472,27 @@ def expanded_plate(slug, fit, output):
     record = index(json.loads((DATA / "datasets.json").read_text())["datasets"], "slug")[slug]
     data, meta, _, receipt, _ = expanded_fit(record, Path(fit))
     receipt["presentation"] = meta["presentation"]
-    plate(output, read_grid(Path(fit) / "median-grid.npz"), data, meta, record["name"], receipt)
+    with io.BytesIO() as png:
+        plate(png, read_grid(Path(fit) / "median-grid.npz"), data, meta, record["name"], receipt)
+        save_expanded_plate(png, output, receipt, meta)
+
+
+def save_expanded_plate(png, output, receipt, meta):
+    """Preserve the pixels and credits, with the exact edition on the single published PNG."""
+    from PIL import Image, PngImagePlugin
+
+    with Image.open(png) as image:
+        info = PngImagePlugin.PngInfo()
+        tags = dict(image.text, Model=receipt["model"], InputSHA256=receipt["input_sha256"],
+                    ReportedSHA256=meta["reported_source_sha256"], MedianGridSHA256=receipt["median_grid_sha256"],
+                    MedianMapKM3=str(receipt["median_map_volume_km3"]))
+        for key, value in tags.items():
+            info.add_text(key, value)
+        # An opaque alpha channel contains no information.
+        opaque = image.mode == "RGBA" and image.getextrema()[3] == (255, 255)
+        pixels = image.convert("RGB") if opaque else image
+        pixels.save(output, format="PNG", optimize=True, dpi=image.info["dpi"], pnginfo=info)
+    print(receipt["model"], sha256(Path(output).read_bytes()).hexdigest())
 
 
 def expanded_phase_bytes(slug, phases, survey):
@@ -1573,7 +1593,7 @@ def novarupta_survey(reported, phases):
 
 def verify_companions():
     """Check component registers, matching single-field surveys and rendered maps together."""
-    from scripts.publish_catalogue import expanded_fit, expanded_folder
+    from scripts.publish_catalogue import expanded_map
     from src.empirical_isopach.core.fitting import fitting_bytes
 
     records = index(json.loads((DATA / "datasets.json").read_text())["datasets"], "slug")
@@ -1640,12 +1660,7 @@ def verify_companions():
         fit = fitting_bytes(source)
         if fit != (DATA / edition["file"]).read_bytes() or sha256(fit).hexdigest() != edition["input_sha256"]:
             raise ValueError(f"Check the {slug} expanded fit")
-        if "model" in edition:
-            expanded_fit(record, expanded_folder(record), published=True)
-        else:
-            image = ROOT / "eruptions" / slug / "results/expanded-transport-trend.png"
-            if sha256(image.read_bytes()).hexdigest() != edition["map_sha256"]:
-                raise ValueError(f"Review the {slug} expanded survey map")
+        expanded_map(record)
         print(slug, len(phases), "phase readings,", len(survey), "expanded observations")
 
 

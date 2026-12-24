@@ -10,9 +10,7 @@
 
 [Phase observations](../../data/inputs/aira-osumi-phases.csv) · [214 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 25 complete, 173 partial, 16 unknown
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/aira-osumi-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-expanded-fitting.csv) · [Phase assignments](../../data/audits/aira-osumi/PHASES.md)
-
-[Angular Reach + gap and flank thinning](results/expanded/angular-reach+regional-flanks/README.md) · 197 observations · **280 km³** on the [expanded map](results/expanded/angular-reach+regional-flanks/deposit.png) · [Holdouts](results/expanded/angular-reach+regional-flanks/README.md#withheld-field-observations) · [Thickness–area estimates](results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+**Expanded field survey** · [Reported CSV](../../data/inputs/aira-osumi-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **280 km³** · [Holdouts, volumes and phase assignments](../../data/audits/aira-osumi/PHASES.md)
 
 The expanded survey includes late ash and 157 minima. Its 95% intervals cover just two of 24 measured distal beds. The map and scores below cover only the 178 Ōsumi pumice observations.
 

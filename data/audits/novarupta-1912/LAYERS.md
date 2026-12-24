@@ -1,8 +1,16 @@
 # What does a thin ash sample represent?
 
-**[Expanded reconstruction](../../../eruptions/novarupta-1912/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 78 sites · **18.301 km³** on the [median map](../../../eruptions/novarupta-1912/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../eruptions/novarupta-1912/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+**[Expanded map](../../../eruptions/novarupta-1912/results/expanded.png)** · Angular Reach with regional flanks · 78 sites · **18.301 km³** of bulk fallout
 
 The 95% prediction intervals cover all 19 distal measurements, but the median smooths the contrast between Kodiak and Shuyak. Measured log loss rises from 1.954 to 2.134 when holding out quadrants.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.462 (62) | 100.0% | 0.677 (10) | — | 3.110 (6) |
+| Quadrants | 2.134 (62) | 93.5% | 0.988 (10) | — | 3.702 (6) |
+| Outer distance band | 1.599 (19) | 100.0% | 1.058 (1) | — | — |
+
+The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 11 displayed levels. The pointwise quartile maps integrate to 10.81 and 32.19 km³. Segmented exponential, power law and Weibull extrapolations give 15.45, 75.51 and 75.51 km³ respectively.
 
 [24 December survey and holdout checks](#island-survey-and-prediction-checks) · 19 December 2026 · [1912 field audit](README.md) · [Layer experiment](../../../comparisons/phase-fields/novarupta/README.md) · [Log cards](PLATE.md)
 

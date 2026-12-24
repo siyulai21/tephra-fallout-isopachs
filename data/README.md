@@ -38,6 +38,8 @@ The [Novarupta revision](audits/novarupta-1912/LAYERS.md#kodiak-and-shuyak) adds
 
 Use the repository’s primary method for every new or refined publication. Check `tephra-isopachs methods` and [the publication guidance](../AGENTS.md). The default is currently `angular-reach+regional-flanks`. An expanded survey and the original catalogue fit can have the same site count and different evidence.
 
+The expanded audit tables report equal-fold mean negative log losses by evidence type. Counts are held-out observations. Coverage refers to 95% predictive intervals for measured beds. Minima enter the fit as points and the score as exceedance events. Quartile volumes integrate pointwise surfaces. They do not form a joint volume interval. The three thickness–area extrapolations can be sensitive to distant unmeasured tails.
+
 Set `slug` to the registry key. Check the expanded `reported_file`, `file` and fitting `input_sha256` first. If the signed publication matches the primary method and both CSVs, leave it in place. Run `python -m scripts.publish_catalogue --verify` to check published editions. A verified fit of the exact survey can supply any missing publication products directly from its grid.
 
 Only when a matching fit is unavailable, use a fresh directory and the CLI default. The fit includes the thickness–area estimates.
@@ -48,13 +50,13 @@ fit_dir="results/$slug-expanded"
 tephra-isopachs fit "$source_csv" --numerics accelerated --output "$fit_dir"
 ```
 
-For a missing or stale publication set `fit_dir` to the matching fit. Stage the map, holdouts and volumes in a new directory, then review them together.
+For a missing or stale publication set `fit_dir` to the verified fit. The following command checks the method, source and fitting files, grid, volume calculations, training and holdout IDs, then draws the map from the saved grid.
 
 ```sh
-python -m scripts.publish_catalogue --stage-expanded "$slug" "$fit_dir" "results/$slug-expanded-review"
+python -m benchmarks.phase_sources --expanded-plate "$slug" "$fit_dir" "results/$slug-expanded.png"
 ```
 
-Place the reviewed directory at `eruptions/<slug>/results/expanded/<model>/`. Record `model`, the SHA-256 of `artifacts.json` as `artifacts_sha256` and that of `deposit.png` as `map_sha256` in `expanded_survey`. Update the field audit and [case links](../scripts/README.md). Verify the companions and both catalogue builders. The image-only editions predating [#340](https://github.com/siyulai21/tephra-fallout-isopachs/pull/340) retain historical transport-trend comparisons until their next revision.
+Review the map at all three scales. Replace the earlier expanded image with `eruptions/<slug>/results/expanded.png` and register the printed `model` and `map_sha256` in `expanded_survey`. The PNG carries the method, median volume and hashes of the reported CSV, fitting CSV and grid. Publish the holdouts, volumes and limitations in the field audit and refresh the [case links](../scripts/README.md). Keep the full fit in the ignored results directory. Verify the companions and both catalogue builders. Unchanged expanded comparisons from before [#340](https://github.com/siyulai21/tephra-fallout-isopachs/pull/340) retain their historical maps until their next revision.
 
 ## Phase table columns
 - `SectionID`: Unique ID linking rows demonstrably measured at the exact same physical outcrop/core (never shared across non-coincident nearby coordinates).

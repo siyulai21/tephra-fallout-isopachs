@@ -1,8 +1,16 @@
 # Millennium Eruption airfall, second field audit
 
-**[Expanded reconstruction](../../../../eruptions/b-tm/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 152 sites · **41.601 km³** on the [median map](../../../../eruptions/b-tm/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../../eruptions/b-tm/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+**[Expanded map](../../../../eruptions/b-tm/results/expanded.png)** · Angular Reach with regional flanks · 152 sites · **41.601 km³** of bulk fallout
 
 At Atosanupuri the interpolated median is 0.74 cm against 5 cm observed. All 22 measured distal beds fall inside their 95% prediction intervals, but the median 1 cm contour still misses that borehole.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.308 (75) | 97.5% | 1.271 (34) | 0.586 (14) | 1.800 (29) |
+| Quadrants | 1.463 (75) | 90.0% | 1.627 (34) | 0.506 (14) | 1.921 (29) |
+| Outer distance band | 1.097 (22) | 100.0% | — | 0.445 (7) | 1.206 (9) |
+
+The [primary fit](../../../README.md#publishing-an-expanded-survey) resolves all 10 displayed levels. The pointwise quartile maps integrate to 26.92 and 66.87 km³. Segmented exponential, power law and Weibull extrapolations give 41.13, 266 and 266 km³ respectively.
 
 ## The two-phase register, 24 December 2026
 

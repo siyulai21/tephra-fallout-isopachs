@@ -1,8 +1,16 @@
 # Aso-4 ash in the Jōetsu cores
 
-**[Expanded reconstruction](../../../../eruptions/aso-4/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 118 sites · **570.08 km³** on the [median map](../../../../eruptions/aso-4/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../../eruptions/aso-4/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+**[Expanded map](../../../../eruptions/aso-4/results/expanded.png)** · Angular Reach with regional flanks · 118 sites · **570.08 km³** of bulk fallout
 
 The 95% prediction intervals cover 19 of 26 measured distal beds. The 1 cm contour extends about 3,630 km from the vent and much of the offshore field remains unsampled.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.365 (89) | 100.0% | 1.082 (3) | 0.566 (11) | 1.750 (15) |
+| Quadrants | 1.853 (89) | 93.6% | 1.843 (3) | 0.435 (11) | 2.246 (15) |
+| Outer distance band | 2.369 (26) | 73.1% | 4.082 (1) | — | 2.056 (3) |
+
+The [primary fit](../../../README.md#publishing-an-expanded-survey) resolves all 7 displayed levels. The pointwise quartile maps integrate to 342.1 and 984.1 km³. Segmented exponential, power law and Weibull extrapolations give 501.2, 1019 and 914 km³ respectively.
 
 [116-site edition](README.md) · [Phase register](../../../inputs/aso-4-phases.csv) · [118-site survey](../../../inputs/aso-4-expanded-reported.csv) · [Fitting data](../../../inputs/aso-4-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/aso-4/results/expanded-transport-trend.png)
 

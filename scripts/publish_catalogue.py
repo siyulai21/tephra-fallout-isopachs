@@ -4,10 +4,10 @@ import argparse
 from collections import Counter
 import csv
 from pathlib import Path
-import shutil
 
 import numpy as np
 import pandas as pd
+from PIL import Image
 
 from benchmarks.wrapped_angular import has_wrapped_archive
 from benchmarks.wrapped_angular.catalogue import ARCHIVE_HEADING, INPUTS, input_page, split_archive
@@ -17,11 +17,11 @@ from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.fitting import fitting_bytes
 from src.empirical_isopach.core.numerics import using_numerics
 from src.empirical_isopach.publication import LABELS, MODEL
-from src.empirical_isopach.publication.packet import FILES, identity, verified, verified_volumes
-from src.empirical_isopach.publication.pages import bends, caution, fmt, packet_page, performance
+from src.empirical_isopach.publication.packet import identity, verified, verified_volumes
+from src.empirical_isopach.publication.pages import bends, caution, fmt, performance
 from src.empirical_isopach.publication.validation import folds, summarize
 from src.empirical_isopach.thickness_area.estimates import FAMILIES
-from src.empirical_isopach.visualization.deposit import direction_note, publish_plate, read_json, write_json
+from src.empirical_isopach.visualization.deposit import direction_note, read_json
 from src.empirical_isopach.visualization.deposit_field import digest
 from src.empirical_isopach.visualization.style import case_summary
 
@@ -38,10 +38,6 @@ TREND_INDEX = ("https://github.com/siyulai21/tephra-fallout-isopachs/blob/"
 
 def folder_for(record):
     return CASES / record["slug"] / "results" / MODEL
-
-
-def expanded_folder(record):
-    return CASES / record["slug"] / "results" / "expanded" / MODEL
 
 
 def reviewed_identity(folder, record, meta, review):
@@ -97,7 +93,7 @@ def check_folds(folder, path, data, meta, slug, report):
                 raise ValueError(f"Fold summary mismatch for {slug} {design} {k}")
 
 
-def expanded_fit(record, folder, *, published=False):
+def expanded_fit(record, folder):
     """Verify the refined CSV edition and its primary fit without fitting any folds."""
     survey = record["expanded_survey"]
     path = ROOT / "data" / survey["file"]
@@ -108,10 +104,6 @@ def expanded_fit(record, folder, *, published=False):
     meta["reported_source_sha256"] = digest(source)
     with using_numerics("accelerated"):
         expected = identity(path, meta, source.stem)
-    if published:
-        if survey.get("model") != MODEL or digest(folder / "artifacts.json") != survey.get("artifacts_sha256"):
-            raise ValueError(f"Unreviewed expanded publication for {source.stem}")
-        expected["engine_sha256"] = read_json(folder / "artifacts.json")["identity"]["engine_sha256"]
     if not verified(folder, expected) or not verified_volumes(folder, folder / "volume-methods"):
         raise ValueError(f"Expected a verified {MODEL} fit for {source.stem}")
     report, receipt, support = (read_json(folder / f"{k}.json") for k in ("report", "deposit", "support"))
@@ -124,38 +116,33 @@ def expanded_fit(record, folder, *, published=False):
     if (report["training_rows"] != data.row_ids.tolist() or report["observations"] != len(data.xy)
             or report["conditional_interval95_km3"] is not None
             or not receipt["integration_passed"] or not receipt["thickness_band"]["passed"]
-            or any(receipt[k] != support[k] for k in ("model", "input_sha256", "median_grid_sha256"))
-            or (published and (receipt["presentation"] != meta["presentation"]
-                               or receipt["figure_sha256"] != survey["map_sha256"]))):
+            or any(receipt[k] != support[k] for k in ("model", "input_sha256", "median_grid_sha256"))):
         raise ValueError(f"Expanded map mismatch for {source.stem}")
     check_folds(folder, path, data, meta, source.stem, report)
     return data, meta, report, receipt, support
 
 
-def stage_expanded(record, fit, output):
-    """Caption a verified CSV fit from its grid, retaining the numerical files verbatim."""
-    data, meta, report, receipt, support = expanded_fit(record, fit)
-    manifest = read_json(fit / "artifacts.json")
-    volumes = read_json(fit / "volume-methods/volume-methods.json")
-    output.mkdir(parents=True, exist_ok=False)
-    for name in FILES:
-        if name not in ("deposit.png", "deposit.json", "README.md"):
-            shutil.copyfile(fit / name, output / name)
-    publish_plate(output, data, meta, record["name"], receipt, wrapped_page=False)
-    title = meta["presentation"]["title"] + " · Expanded field survey"
-    page = packet_page(report, receipt, support).split("\n", 1)[1]
-    (output / "README.md").write_text(f"# {title}\n{page}", encoding="utf-8")
-    for name in ("deposit.png", "deposit.json", "README.md"):
-        manifest["artifacts_sha256"][name] = digest(output / name)
-    write_json(output / "artifacts.json", manifest)
-    (output / "volume-methods").mkdir()
-    for name in volumes["artifacts_sha256"]:
-        shutil.copyfile(fit / "volume-methods" / name, output / "volume-methods" / name)
-    volumes["native_manifest_sha256"] = digest(output / "artifacts.json")
-    write_json(output / "volume-methods/volume-methods.json", volumes)
-    if not verified(output, manifest["identity"]) or not verified_volumes(output, output / "volume-methods"):
-        raise ValueError("Expanded publication failed verification")
-    print(record["slug"], MODEL, receipt["figure_sha256"], volumes["native_manifest_sha256"])
+def expanded_map(record):
+    """Check the published plate against the primary method and both field tables."""
+    survey = record["expanded_survey"]
+    results = CASES / record["slug"] / "results"
+    current = "model" in survey
+    image = results / ("expanded.png" if current else "expanded-transport-trend.png")
+    if digest(image) != survey["map_sha256"]:
+        raise ValueError(f"Review the {record['slug']} expanded survey map")
+    if not current:  # Pre-#340 comparisons
+        return None
+    source = ROOT / "data" / survey["reported_file"]
+    path = ROOT / "data" / survey["file"]
+    presentation = {**record["presentation"], **survey.get("presentation", {})}
+    with Image.open(image) as plate:
+        info = plate.text
+    if (survey["model"] != MODEL or info["Model"] != MODEL
+            or info["Title"] != presentation["title"] or not info["Description"].endswith(LABELS[MODEL])
+            or info["ReportedSHA256"] != digest(source) or fitting_bytes(source) != path.read_bytes()
+            or info["InputSHA256"] != survey["input_sha256"] or digest(path) != survey["input_sha256"]):
+        raise ValueError(f"Stale expanded survey publication for {record['slug']}")
+    return float(info["MedianMapKM3"])
 
 
 def row_for(record, report, deposit, support, review):
@@ -230,16 +217,10 @@ def evidence(record):
     if survey := record.get("expanded_survey"):
         text += (f"\n\n**Expanded field survey** · [Reported CSV]({data}{survey['reported_file']})"
                  f" · [Fitting CSV]({data}{survey['file']})")
-        if "model" in survey:
-            folder = expanded_folder(record)
-            _, _, report, receipt, _ = expanded_fit(record, folder, published=True)
-            home = folder.relative_to(CASES / record["slug"]).as_posix()
-            text += (f" · [Phase assignments]({data}{survey['audit']})\n\n"
-                     f"[{LABELS[MODEL]}]({home}/README.md) · {report['observations']} observations · "
-                     f"**{fmt(receipt['median_map_volume_km3'], '.4g')} km³** on the "
-                     f"[expanded map]({home}/deposit.png) · "
-                     f"[Holdouts]({home}/README.md#withheld-field-observations) · "
-                     f"[Thickness–area estimates]({home}/volume-methods/volume-methods.csv)")
+        volume = expanded_map(record)
+        if volume is not None:
+            text += (f" · [{LABELS[MODEL]} map](results/expanded.png) · **{fmt(volume, '.4g')} km³**"
+                     f" · [Holdouts, volumes and phase assignments]({data}{survey['audit']})")
         else:
             # Pre-#340 comparisons have only a signed image.
             text += (" · [Transport-trend isopachs](results/expanded-transport-trend.png)"
@@ -378,15 +359,8 @@ def build():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--verify", action="store_true")
-    mode.add_argument("--stage-expanded", nargs=3, metavar=("SLUG", "FIT", "OUTPUT"),
-                      help="Stage a primary expanded survey from a signed CSV fit in a new directory")
+    parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    if args.stage_expanded:
-        slug, fit, output = args.stage_expanded
-        record = {r["slug"]: r for r in datasets()}[slug]
-        return stage_expanded(record, Path(fit), Path(output))
     with using_numerics("accelerated"):
         outputs = build()
     for path, content in outputs.items():

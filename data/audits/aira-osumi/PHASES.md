@@ -1,8 +1,16 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
-**[Expanded reconstruction](../../../eruptions/aira-osumi/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 197 sites · **279.95 km³** on the [median map](../../../eruptions/aira-osumi/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../eruptions/aira-osumi/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+**[Expanded map](../../../eruptions/aira-osumi/results/expanded.png)** · Angular Reach with regional flanks · 197 sites · **279.95 km³** of bulk fallout
 
 Only two of the 24 measured distal beds fall inside the 95% prediction intervals. The 157 minima and the change from opening pumice to multi-phase fallout limit comparisons with the 178-site map.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 2.384 (25) | 85.5% | 1.138 (157) | 0.070 (3) | 5.776 (12) |
+| Quadrants | 2.011 (25) | 87.5% | 0.945 (157) | 0.473 (3) | 3.981 (12) |
+| Outer distance band | 5.372 (24) | 8.3% | 3.471 (12) | 0.020 (3) | 6.986 (11) |
+
+The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 7 displayed levels. The pointwise quartile maps integrate to 162.6 and 509.1 km³. Segmented exponential, power law and Weibull extrapolations give 199.4, 1636 and 1636 km³ respectively.
 
 The [phase register](../../inputs/aira-osumi-phases.csv) contains **245 readings from 214 physical sections**, including all 178 earlier sites. It adds 67 readings and 36 sections. U1426 and KH79-3 station 3 each have two cores. The [original survey](README.md) and catalogue volume describe only the opening fall. The [expanded survey](../../inputs/aira-osumi-expanded-reported.csv) follows the airborne sequence. It is a sensitivity test, with 157 minimum thicknesses among 197 stations.
 

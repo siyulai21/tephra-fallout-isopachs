@@ -10,9 +10,7 @@
 
 [Phase observations](../../data/inputs/fuji-1707-phases.csv) · [140 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 40 partial, 92 unknown
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Phase assignments](../../data/audits/fuji-1707/speedway/README.md)
-
-[Angular Reach + gap and flank thinning](results/expanded/angular-reach+regional-flanks/README.md) · 140 observations · **0.3818 km³** on the [expanded map](results/expanded/angular-reach+regional-flanks/deposit.png) · [Holdouts](results/expanded/angular-reach+regional-flanks/README.md#withheld-field-observations) · [Thickness–area estimates](results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+**Expanded field survey** · [Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **0.3818 km³** · [Holdouts, volumes and phase assignments](../../data/audits/fuji-1707/speedway/README.md)
 
 The expanded survey combines eight whole sections and 132 minima for Hōei fallout. The map and scores below use the 69 observations of Unit A alone.
 

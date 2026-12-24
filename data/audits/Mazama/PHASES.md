@@ -1,8 +1,16 @@
 # Mazama field sections, Saanich Inlet drill sites and Montana ash beds
 
-**[Expanded reconstruction](../../../eruptions/mazama/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 312 sites · **99.58 km³** on the [median map](../../../eruptions/mazama/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../eruptions/mazama/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+**[Expanded map](../../../eruptions/mazama/results/expanded.png)** · Angular Reach with regional flanks · 312 sites · **99.58 km³** of bulk fallout
 
 The 95% intervals cover 79.2% of measured beds on average across withheld quadrants. The five Montana ceilings depend on the interpretation of the host sediment.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.974 (49) | 87.5% | 0.678 (132) | 0.221 (101) | 2.934 (30) |
+| Quadrants | 2.358 (49) | 79.2% | 1.456 (132) | 0.108 (101) | 3.566 (30) |
+| Outer distance band | 1.582 (19) | 94.7% | 0.473 (2) | 0.238 (49) | 2.697 (8) |
+
+The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 11 displayed levels. The pointwise quartile maps integrate to 67.99 and 149.9 km³. Segmented exponential, power law and Weibull extrapolations give 88.92, 368.8 and 316.2 km³ respectively.
 
 The [phase table](../../inputs/mazama-phases.csv) has **525 readings at 321 sections**. It covers all [304 climactic records](../../inputs/mazama-young-sections-reported.csv), nine additional Young sections, two marine sites, one trench and five Montana exposures. The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The wider field sequence also contains possible precursors. Keep the two inputs separate.
 
