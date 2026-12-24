@@ -736,7 +736,7 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         rights, dem = COPERNICUS_CREDIT, SOURCE
         if ATLAS_CASE.get() == "spurr-1992":
             dem = "USGS 3DEP / ETOPO / Copernicus GLO-90"
-        elif ATLAS_CASE.get() in {"corbetti-wkyp", "santa-maria-1902", "sunset-crater-1085"}:
+        elif ATLAS_CASE.get() in {"corbetti-wkyp", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}:
             dem = "ETOPO / Copernicus GLO-30/90"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
         elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
@@ -839,7 +839,7 @@ def packet(record):
             manifest["basemap_relief"]["usgs_3dep_sha256"] = digest(
                 SURVEY_RELIEF[slug].parents[1] / "spurr-elevation.npy"
             )
-        elif slug in {"corbetti-wkyp", "santa-maria-1902", "sunset-crater-1085"}:
+        elif slug in {"corbetti-wkyp", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}:
             manifest["basemap_relief"]["source"] = "ETOPO / Copernicus GLO-30/90"
         elif slug in {"al-madinah-1256", "cerro-negro-1995", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
             manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
@@ -935,6 +935,10 @@ def case_page(record, manifest, directory):
         shore = ("[Copernicus GLO-30](../../../data/audits/kelud-2014/terrain.json) supplies 1″ local relief "
                  "and 3″ or 15″ regional crops. Adjacent markers can be closer than the map registration "
                  "accuracy. [Survey reconciliation](../../../data/audits/kelud-2014/README.md#station-maps) · " + shore)
+    elif record["slug"] == "salak-orange-tuff":
+        shore = ("[Copernicus GLO-30](../../../data/audits/salak-orange-tuff/terrain.json) supplies 1″ detail "
+                 "and 3″ overview relief. Positions are approximate. The closest marks are separated by less than "
+                 "their location uncertainty. [Field map and readings](../../../data/audits/salak-orange-tuff/visual/index.md) · " + shore)
     elif record["slug"] == "sunset-crater-1085":
         shore = ("[Copernicus GLO-30](../../../data/audits/sunset-crater-1085/terrain.json) supplies 1″ and 3″ relief. "
                  "Some stations are approximate to several hundred metres. "

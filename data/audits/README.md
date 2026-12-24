@@ -41,7 +41,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Redoubt 2009 | [Event and bed review](redoubt-2009/README.md) of 215 loadings at 141 positions, snow pits and repeated sections. Insufficient single-event thicknesses for a spatial fit. |
 | Sakurajima An-ei and Bunmei | P2 and P3 field stations, excavations, logged outcrops, marine and documentary records. [Historical eruption audits](Sakurajima-historical/README.md) |
 | Sakurajima Satsuma | P14 excavation and core measurements, bounds and excluded readings. [Field audit](Sakurajima-Satsuma/README.md) |
-| Salak, West Java | [Orange Tuff inventory](salak-orange-tuff/README.md) with provisional thickness readings, bounds, terrain controls and chronology. [Visual index](salak-orange-tuff/visual/index.md) |
+| Salak, West Java | [Orange Tuff](salak-orange-tuff/README.md) at 102 mapped sites with provisional positions, thickness bounds, terrain controls and chronology. [Visual index](salak-orange-tuff/visual/index.md) |
 | Santa María, October 1902 | [Field logs and regional returns](santa-maria-1902/README.md), [map stations](santa-maria-1902/marks.csv) and [place matches](santa-maria-1902/places.csv). |
 | Shikotsu | GSJ thickness qualifiers, near-vent logs, distal records and offshore horizons. [Field audit](shikotsu-1/README.md) |
 | Soufrière St Vincent 2021 | [Preserved sequence](soufriere-st-vincent-2021/AIRFALL.md) · [U1 and U2 studies](soufriere-st-vincent-2021/README.md) · [Sections](soufriere-st-vincent-2021/sequence/README.md) · [Density](soufriere-st-vincent-2021/specimens/README.md) |

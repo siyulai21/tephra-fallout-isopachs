@@ -1,0 +1,275 @@
+{
+  "input": "data/inputs/salak-orange-tuff-fitting.csv",
+  "input_sha256": "61afba8a73736cd9c60d72eaf7f2b1279bfd3b803fcd91c067c6dee133549a4b",
+  "presentation": {
+    "title": "Salak Orange Tuff (West Java, Indonesia)",
+    "age": "34.3\u201317.2 cal ka BP",
+    "target": "Whole primary Orange Tuff fall at terrain-registered field sites",
+    "age_source": "https://doi.org/10.1007/s00445-019-1292-y"
+  },
+  "projection": "+proj=laea +lat_0=-6.710277 +lon_0=106.7282584 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    106.7282584,
+    -6.710277
+  ],
+  "reported_counts": {
+    "Lower limit": 29,
+    "Measured": 69,
+    "Upper limit": 4
+  },
+  "n_rows": 102,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -28.171384115112613,
+    -18.038915254866534,
+    16.87013282756,
+    19.071033555341288
+  ],
+  "colour_limits_cm": [
+    10.0,
+    500.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "ETOPO / Copernicus GLO-30/90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "173560a7345abf61d1634434236c5ff47c1aab55ea4524944cc958263415411a"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -25.096346314348455,
+        -2.4755249822813483,
+        -24.375682043265694,
+        -1.7548607111985866
+      ],
+      "input_rows": [
+        32
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -19.821800921300632,
+        -9.959947527761603,
+        -10.24744542086681,
+        1.7886232202271226
+      ],
+      "input_rows": [
+        21,
+        22,
+        23,
+        24,
+        27,
+        28,
+        29,
+        30,
+        36,
+        40,
+        42,
+        49,
+        50,
+        51,
+        53,
+        58,
+        59,
+        61,
+        64,
+        65,
+        73,
+        78
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        -16.659982814758322,
+        11.596886292502514,
+        -15.172750546847148,
+        16.05221912805039
+      ],
+      "input_rows": [
+        2,
+        3
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        -10.24744542086681,
+        -13.319538199857593,
+        -2.1714266784282223,
+        -1.5254002979026415
+      ],
+      "input_rows": [
+        35,
+        37,
+        38,
+        41,
+        44,
+        48,
+        56,
+        57,
+        63,
+        67,
+        92,
+        93,
+        94,
+        95,
+        97,
+        98,
+        99
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        -10.24744542086681,
+        -0.21030687101481405,
+        -2.1714266784282223,
+        9.283044558079107
+      ],
+      "input_rows": [
+        4,
+        5,
+        11,
+        14,
+        15,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        -0.550979582300104,
+        -14.790222358060452,
+        0.9278831279762091,
+        -12.793589674718449
+      ],
+      "input_rows": [
+        100,
+        103
+      ]
+    },
+    {
+      "file": "detail-07.png",
+      "bounds_km": [
+        -2.1714266784282223,
+        -10.090545089942987,
+        2.4660221680809804,
+        -6.534531668404451
+      ],
+      "input_rows": [
+        68,
+        69,
+        71,
+        76,
+        80,
+        81,
+        83,
+        84,
+        86,
+        88,
+        89
+      ]
+    },
+    {
+      "file": "detail-08.png",
+      "bounds_km": [
+        2.5312165757899874,
+        -13.775428693866887,
+        9.793352969451812,
+        -6.395903313265679
+      ],
+      "input_rows": [
+        66,
+        70,
+        72,
+        74,
+        75,
+        77,
+        79,
+        82,
+        85,
+        87,
+        90,
+        91,
+        96,
+        101,
+        102
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        -2.1714266784282223,
+        -6.395903313265679,
+        15.08470713560343,
+        7.617502499969802
+      ],
+      "input_rows": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        16,
+        17,
+        25,
+        26,
+        31,
+        33,
+        34,
+        39,
+        43,
+        45,
+        46,
+        47,
+        52,
+        54,
+        55,
+        60,
+        62
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/salak-orange-tuff-reported.csv",
+  "reported_input_sha256": "895f6e4ac9caf4f0122134780bfe57871b7f4f742ee7d4201dc72536f917c718",
+  "audit": "data/audits/salak-orange-tuff/provenance.json",
+  "audit_sha256": "e46e757279bdb83ed7597282ba01981ab3a148e33c6447347be56d8331c50f73",
+  "files_sha256": {
+    "overview.png": "5f64e73a3493d2ea7d0ae22baf85974f48f23c4396a12981bd81881270072d2a",
+    "detail-01.png": "4b94f7b06a7663c0029223c866b26e526287a660aabfff8d801b79340456bb9d",
+    "detail-02.png": "bb4007d4bb4d753d8ede0c8f9e1340d74eb415f9eca35922fa7ef25c560f54ab",
+    "detail-03.png": "4d51a494025a1fb69dbd8235c5095bede9f1abe5a6b57563e738ff6bd40259e8",
+    "detail-04.png": "e53fc0b08fa9bcd1abc7b9fa34e1e623d6b98e570e5228b41106c07a67decc16",
+    "detail-05.png": "29aa87bf5a16dffe636b82483965d8a6bd6b6a90b692ddb6a85403cadea3e1aa",
+    "detail-06.png": "42fd77cb9405fb6a66083b6dcfa5fc7a41db4ddda4d8fa7dcc64c477048f6e23",
+    "detail-07.png": "589eefa37455edee9d832634d15fa4b71deec220e17df04e3b45940b5c386288",
+    "detail-08.png": "57544bff0a8125c25bd15218b440fcf267d9edc5aec66e1a0ebcdae34518507e",
+    "detail-09.png": "ea9c4a488c5a2ecdf26d57ac6ef1162b7050548f9ceb8aeb8501d934363ea5dd",
+    "sites.csv": "e77d686b5fd18f7517e7e1f2cdefff93fc04bd6b480551fbdf52d193d4ab7df8",
+    "README.md": "3644050077077ac7dacff070b13cc66b4857eca18a244611ca4550000564220d"
+  }
+}

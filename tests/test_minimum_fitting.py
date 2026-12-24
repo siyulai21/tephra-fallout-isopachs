@@ -784,3 +784,43 @@ def test_firiplaka_core_intervals_and_single_section_partition():
         assert p["ThicknessCompleteness"] == ("minimum" if p["SectionID"] == "P02-2" else "complete")
     assert {p["SectionID"] for p in phases if p["SectionCompleteness"] == "partial"} == {"P02-2"}
     assert {p["SectionID"] for p in phases if p["SectionCompleteness"] == "unknown"} == {"P07-1", "P52-1", "TR172-26"}
+
+
+def test_salak_only_placed_field_dots_supply_orange_tuff_thicknesses():
+    """Join the two checked transcripts to one OT section per accepted mark."""
+    import json
+
+    root = data_directory()
+    record = next(r for r in datasets() if r["slug"] == "salak-orange-tuff")
+    audit = (root / record["audit"]).parent
+
+    def rows(path):
+        with path.open(encoding="utf-8", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    marks = {r["candidate"]: r for r in rows(audit / "marks/localities.csv") if r["panel"] == "a"}
+    positions = {r["candidate"]: r for r in rows(audit / "marks/positions.csv")}
+    vent, = (r for r in rows(audit / "registration/features.csv")
+             if (r["panel"], r["method"], r["feature"], r["part"]) == ("a", "terrain", "southwest-crater", "center"))
+    archive = json.loads((root / record["archive_evidence"]).read_bytes())
+    excluded = {r["id"] for r in archive["sites"]}
+    assert excluded == {"A001", "A004", "A005", "A026", "A055"}
+    assert marks["A046"]["decision"] == "unplaced"
+    phases = rows(root / record["phases_file"])
+    assert len(marks) == 108
+    assert len(phases) == len({p["SectionID"] for p in phases}) == 102
+    assert {p["SectionID"] for p in phases} == marks.keys() - excluded - {"A046"}
+    assert (root / record["file"]).read_bytes() == fitting_bytes(root / record["reported_file"])
+    for phase, row in zip(phases, rows(root / record["reported_file"]), strict=True):
+        key = phase["SectionID"]
+        assert row["EvidenceID"] == key and all(phase[k] == v for k, v in row.items())
+        mark, place = marks[key], positions[key]
+        assert (mark["symbol"], mark["quantity"], mark["unit"], place["role"]) == ("dot", "deposit", "cm", "mark")
+        assert (row["Lon"], row["Lat"]) == (place["longitude"], place["latitude"])
+        assert (row["Vent Lon"], row["Vent Lat"]) == (vent["longitude"], vent["latitude"])
+        assert (phase["Phases"], phase["SequenceScope"], phase["PhaseAttribution"]) == ("OT", "single_phase", "certain")
+        op = {"measurement": "", "lower_limit": ">", "upper_limit": "<"}[row["Kind"]]
+        value = row["Limit_cm"] if op else row["Thickness"]
+        assert Decimal(value) > 0 and not row["Thickness" if op else "Limit_cm"]
+        assert mark["first"] == mark["review"] == mark["inscription"] == op + value
+        assert phase["SectionCompleteness"] == ("partial" if op == ">" else "unknown")

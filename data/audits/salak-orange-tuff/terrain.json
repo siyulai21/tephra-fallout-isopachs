@@ -1,0 +1,86 @@
+{
+  "credit": "Produced using Copernicus WorldDEM\u2122-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+  "conditions": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-30. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-30 licence.",
+  "use": "Modern relief for the observation atlas. The regional locators use the packaged ETOPO grid.",
+  "grid": "WGS84 pixel edges west, south, east, north. Bilinear sampling from 1 arcsecond posts. Heights rounded to whole metres, floored at zero. Uncovered ocean filled with zero.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest data/audits/salak-orange-tuff/terrain.json --output data/audits/salak-orange-tuff/terrain.json --assets data/audits/salak-orange-tuff",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_S07_00_E106_00_DEM.tif",
+      "sha256": "4ef7f2d546047858ca149c5888c3217de61d7610edb2acbbf7e35f44697be82a",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S07_00_E106_00_DEM/Copernicus_DSM_COG_10_S07_00_E106_00_DEM.tif",
+      "arcseconds": 1
+    }
+  ],
+  "tiles": [
+    {
+      "case": "salak-orange-tuff",
+      "view": "survey",
+      "file": "west.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        106.49625,
+        -6.805416666666667,
+        106.64041666666667,
+        -6.560138888888889
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S07_00_E106_00_DEM.tif"
+      ],
+      "sha256": "8cd4bdba6d0cefb285a939eaf8ff9960de186924a0599a4e003f3ac78a563b03"
+    },
+    {
+      "case": "salak-orange-tuff",
+      "view": "survey",
+      "file": "central.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        106.63041666666666,
+        -6.849027777777778,
+        106.75541666666666,
+        -6.621527777777778
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S07_00_E106_00_DEM.tif"
+      ],
+      "sha256": "083711e67efa7a80650e3cda6614786c46b7ec686918fc19cb9409df2cb53343"
+    },
+    {
+      "case": "salak-orange-tuff",
+      "view": "survey",
+      "file": "east.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        106.70347222222222,
+        -6.839861111111111,
+        106.86958333333334,
+        -6.636527777777777
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S07_00_E106_00_DEM.tif"
+      ],
+      "sha256": "0cdc3678e9c27555af901477da7269075b5361edb383b741cb84efc7ab56a7b5"
+    },
+    {
+      "case": "salak-orange-tuff",
+      "view": "survey",
+      "file": "overview.npz",
+      "key": "elevation",
+      "arcseconds": 3,
+      "bounds": [
+        106.46819444444445,
+        -6.878472222222222,
+        106.88569444444444,
+        -6.532638888888889
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S07_00_E106_00_DEM.tif"
+      ],
+      "sha256": "9003bb24f4b1f643ee22397d44474dd3038317feec817372f4c223808abfa6ce"
+    }
+  ]
+}
