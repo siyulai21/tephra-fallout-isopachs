@@ -1,6 +1,6 @@
 # Why two 328-station surveys differ
 
-[Every changed record](changes.csv) · [Current input](../../../inputs/chaiten-2008-composite-fitting.csv) · [Superseded input kept for numerical tests](../../../../comparisons/wrapped-angular-covariance/enco-conditioning/chaiten-328/chaiten-2008-may-fitting.csv)
+[Every changed record](changes.csv) · [Current input](../../../inputs/chaiten-2008-composite-fitting.csv) · [Superseded input kept for numerical tests](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/enco-conditioning/chaiten-328/chaiten-2008-may-fitting.csv)
 
 The earlier survey used the direct coordinates then available in the 2016 mass workbooks, registered journal maps, named readings in the text and section drawings. A follow-up search of citations to the journal study recovered the author's doctoral thesis on tephra particle morphology. Despite its title, [Alfano (2011), Appendix A3](https://doi.org/10.13097/archive-ouverte/unige:18489) gives the full station register and layer tables. This discovery required revising the geological interpretation while keeping the earlier input available to reproduce tests of numerical implementations.
 

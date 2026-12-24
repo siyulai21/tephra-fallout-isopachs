@@ -49,7 +49,7 @@ python -m benchmarks.spurr_1992_plates --verify --bulletin /path/to/full-bulleti
 python -m benchmarks.spurr_1992_context /path/to/USGS_1_n62w153.tif /path/to/USGS_1_n62w152.tif /path/to/DomesticNames_AK_Text.zip --verify
 ```
 
-[Plate extraction](../../../benchmarks/spurr_1992_plates.py) verifies every assigned circle and nearby printed label. The optional Bulletin check compares native excerpt pixels with the full scan. [Context extraction](../../../benchmarks/spurr_1992_context.py) verifies each parent checksum before reconstructing the small geospatial extracts.
+[Plate extraction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks/spurr_1992_plates.py) verifies every assigned circle and nearby printed label. The optional Bulletin check compares native excerpt pixels with the full scan. [Context extraction](../../../benchmarks/spurr_1992_context.py) verifies each parent checksum before reconstructing the small geospatial extracts.
 
 ## Observation relief
 

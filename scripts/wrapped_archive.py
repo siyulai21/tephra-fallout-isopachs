@@ -1,4 +1,4 @@
-"""Restore the signed Wrapped maps and former Campanian sensitivity packets for replay."""
+"""Restore the signed Wrapped maps and optional historical comparison fixtures."""
 
 import argparse
 from contextlib import contextmanager
@@ -11,6 +11,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "https://github.com/siyulai21/tephra-fallout-isopachs"
 EDITION = "c00cc436ec2b43e17f998d075ac5e4f38ca95a0f"
+# Last change to the comparison tree, including subsequent documentation fixes.
+COMPARISON_EDITION = "e089e855ebfebc36828be804f9df4eeaeec69ff4"
 WRAPPED = "wrapped-angular-covariance"
 CAMPANIAN = frozenset((
     "wrapped-black-sea-201", "wrapped-northern-bounds-200", "wrapped-northern-flank-195",
@@ -46,12 +48,12 @@ def _git(repo, *args, payload=None, check=True):
 
 
 @contextmanager
-def _source(root, offline):
-    if _git(root, "cat-file", "-e", f"{EDITION}^{{tree}}", check=False).returncode == 0:
+def _source(root, offline, revision):
+    if _git(root, "cat-file", "-e", f"{revision}^{{tree}}", check=False).returncode == 0:
         yield root, False
         return
     if offline:
-        raise FileNotFoundError(f"Wrapped archive revision {EDITION} is unavailable locally")
+        raise FileNotFoundError(f"Wrapped archive revision {revision} is unavailable locally")
     # A shallow checkout needs the pinned tree and just the archived files.
     # Keep its refs, shallow state and object database outside the checkout.
     with tempfile.TemporaryDirectory(prefix="tephra-wrapped-archive-") as tmp:
@@ -61,21 +63,23 @@ def _source(root, offline):
         _git(bare, "config", "remote.origin.promisor", "true")
         _git(bare, "config", "remote.origin.partialclonefilter", "blob:none")
         _git(bare, "fetch", "--quiet", "--depth=1", "--filter=blob:none", "--no-tags",
-             "--no-write-fetch-head", "origin", EDITION)
+             "--no-write-fetch-head", "origin", revision)
         yield bare, True
 
 
-def _entries(repo, slugs):
-    listing = _git(repo, "ls-tree", "-r", "-z", EDITION, "--", "eruptions").stdout
+def _entries(repo, revision, slugs):
+    comparisons = revision == COMPARISON_EDITION
+    folder = f"comparisons/{WRAPPED}" if comparisons else "eruptions"
+    listing = _git(repo, "ls-tree", "-r", "-z", revision, "--", folder).stdout
     entries = {}
     for record in listing.split(b"\0"):
         if not record:
             continue
         info, path = record.decode().split("\t", 1)
         mode, kind, oid = info.split()
-        if not is_archived(path) or (slugs is not None and path.split("/")[1] not in slugs):
+        if not comparisons and (not is_archived(path) or (slugs is not None and path.split("/")[1] not in slugs)):
             continue
-        if mode != "100644" or kind != "blob":
+        if mode not in {"100644", "100755"} or kind != "blob":
             raise ValueError(f"Unexpected archived file type for {path}")
         entries[path] = oid
     if not entries:
@@ -83,13 +87,20 @@ def _entries(repo, slugs):
     return entries
 
 
-def restore(*, root=ROOT, output=None, slugs=None, offline=False):
+def restore(*, root=ROOT, output=None, slugs=None, offline=False, comparisons=False):
     """Materialize only missing archived files. Existing fits are never replaced."""
     root = Path(root).resolve()
     output = Path(output).resolve() if output is not None else root
     slugs = set(slugs) if slugs is not None else None
-    with _source(root, offline) as (repo, partial):
-        all_entries = _entries(repo, slugs)
+    count = _restore_tree(root, output, offline, EDITION, slugs)
+    if comparisons:
+        count += _restore_tree(root, output, offline, COMPARISON_EDITION, None)
+    return count
+
+
+def _restore_tree(root, output, offline, revision, slugs):
+    with _source(root, offline, revision) as (repo, partial):
+        all_entries = _entries(repo, revision, slugs)
         missing = {}
         for name, oid in all_entries.items():
             dst = output / name
@@ -137,8 +148,10 @@ def main():
     parser.add_argument("--case", action="append", help="Restore only these eruption slugs")
     parser.add_argument("--output", type=Path, help="Workspace for the historical results; defaults to the checkout")
     parser.add_argument("--offline", action="store_true", help="Use local Git history only")
+    parser.add_argument("--comparisons", action="store_true", help="Include legacy numerical test fixtures")
     args = parser.parse_args()
-    print(f"Restored {restore(output=args.output, slugs=args.case, offline=args.offline)} archived files")
+    count = restore(output=args.output, slugs=args.case, offline=args.offline, comparisons=args.comparisons)
+    print(f"Restored {count} archived files")
 
 
 if __name__ == "__main__":

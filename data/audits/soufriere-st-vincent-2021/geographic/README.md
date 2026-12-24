@@ -2,7 +2,7 @@
 
 **Southwest performance reverses across the two units.** With every location in that quadrant withheld, the 95% preserved-bed interval covers all 15 U1 measurements. It excludes 12 of the 26 U2 measurements, all above the interval. Geographic blocks give nearly the opposite impression. At the same 15 positions available in both units, these two designs change mean absolute log error from 1.670 to 0.856 in U1 and from 0.218 to 1.306 in U2.
 
-**Status**. Provisional diagnostic of two separately verified principal fits. Release of those fits and the survey register is a separate decision. This study is retrospective, outside the [frozen 29-case study](../../../../comparisons/wrapped-angular-covariance/idw-control/README.md). The [design](DESIGN.md) was recorded at `cfd623523c59377d9186f759739f4a577bd8d2a8` after seeing headline scores. Its opening adjective “pooled” records the initial interpretation of those scores. Rechecking the archive below established that they actually weight occupied folds equally.
+**Status**. Provisional diagnostic of two separately verified principal fits. Release of those fits and the survey register is a separate decision. This study is retrospective, outside the [frozen 29-case study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/idw-control/README.md). The [design](DESIGN.md) was recorded at `cfd623523c59377d9186f759739f4a577bd8d2a8` after seeing headline scores. Its opening adjective “pooled” records the initial interpretation of those scores. Rechecking the archive below established that they actually weight occupied folds equally.
 
 [Survey and observations](../README.md) · [Geographic masks and counts](folds.csv) · [All predictions](predictions.csv) · [Weighting](weighting.csv) · [Training support](groups.csv) · [Matched sites](common-sites.csv) · [Subsequent controlled test design](southwest/DESIGN.md)
 
@@ -32,7 +32,7 @@ Within each case the three designs use the same geometrical training buffer, the
 
 ### Which average is published?
 
-The original report first computes a mean in each held-out group, then gives the occupied groups equal weight. An observation in a smaller group contributes more. The [group weighting study](../../../../comparisons/wrapped-angular-covariance/idw-control/balance/README.md) uses the same distinction. Here each coordinate has one observation within its unit, so equal-location and equal-row means coincide. They can differ from equal-fold means. These are point forecasts under deleted masks. There are no repeated predictive trials for an identical location within one design.
+The original report first computes a mean in each held-out group, then gives the occupied groups equal weight. An observation in a smaller group contributes more. The [group weighting study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/idw-control/balance/README.md) uses the same distinction. Here each coordinate has one observation within its unit, so equal-location and equal-row means coincide. They can differ from equal-fold means. These are point forecasts under deleted masks. There are no repeated predictive trials for an identical location within one design.
 
 | Unit and design | Occupied | Covered rows | Row coverage | Equal folds | Negative log score, equal folds |
 |---|---:|---:|---:|---:|---:|
@@ -47,7 +47,7 @@ For example U1 geographic test coverage is 5/14, 15/15, 12/15 and 15/15 by block
 
 ### Same support for all comparison methods
 
-Apply the [published IDW controls](../../../../comparisons/wrapped-angular-covariance/idw-control/PROTOCOL.md) separately to each archived set. They use WGS84 distances, the nearest 15 distinct training coordinates and all boundary ties within one micrometre. Weight in inverse proportion to squared distance, in thickness or on the log scale. The constant is the exponential of the median of training locations' mean log thicknesses. There are no censored or lower-only rows in these two editions. The measured-only and fitted-point training policies coincide. The whole study is a held-out comparison with the targets as encoded.
+Apply the [published IDW controls](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/idw-control/PROTOCOL.md) separately to each archived set. They use WGS84 distances, the nearest 15 distinct training coordinates and all boundary ties within one micrometre. Weight in inverse proportion to squared distance, in thickness or on the log scale. The constant is the exponential of the median of training locations' mean log thicknesses. There are no censored or lower-only rows in these two editions. The measured-only and fitted-point training policies coincide. The whole study is a held-out comparison with the targets as encoded.
 
 | Equal-fold mean absolute log error | Bed | Primary | Arithmetic IDW | Geometric IDW | Constant |
 |---|---:|---:|---:|---:|---:|

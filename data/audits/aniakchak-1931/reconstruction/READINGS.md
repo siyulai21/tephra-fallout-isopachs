@@ -46,7 +46,7 @@ Distances use the WGS84 inverse from the principal origin to B1 columns D and E 
 
 ## Reproduce the sample check
 
-With the two public downloads available locally, run the [optional source check](../../../../benchmarks/aniakchak_1931_basal.py) from the repository root.
+With the two public downloads available locally, run the [optional source check](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks/aniakchak_1931_basal.py) from the repository root.
 
 ```sh
 python -IS benchmarks/aniakchak_1931_basal.py /path/to/pp1810_appendixB_tablesB1B2.xlsx /path/to/pr126_Appendix-F.zip

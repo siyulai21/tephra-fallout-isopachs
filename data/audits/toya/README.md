@@ -30,7 +30,7 @@ All 62 features of the V03 ash-point layer are present in the ledger. Machida et
 | Tomakomai BT1 | A pure grey-white glass bed at 19.32–19.33 m preserves about 1 cm in quiet subtidal sediment. The authors identify fallout using facies, glass refractive index and major elements. Two different nearby sections each have 30 cm. |
 | Naganuma NGA-1 | The 24.65–25.30 m ash forms a distinct package between peat. One internal sample identifies Tōya. Use a conditional ≤65 cm ceiling on local fallout assuming retention and no material truncation or compaction loss. The 24.4 m ash remains separate. |
 
-The core review records the positions, stratigraphic and chemical evidence, alternative readings and held-out site predictions. [Source excerpts and references](../../sources/toya/core-review-sources.json) · [Local predictions and contour changes](../../../comparisons/wrapped-angular-covariance/core-reinspection/README.md)
+The core review records the positions, stratigraphic and chemical evidence, alternative readings and held-out site predictions. [Source excerpts and references](../../sources/toya/core-review-sources.json) · [Local predictions and contour changes](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/core-reinspection/README.md)
 
 Table 1 prints its coordinates to 0.1 arcminute and does not state a datum. For matching stations the input follows GSJ’s JGD2000 geometry. Decimal places retained from the GIS describe its encoding.
 

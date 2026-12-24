@@ -2,7 +2,7 @@
 
 The β reconstruction changes the integral of the median thickness map by less than **0.5%** for every two-site placement tested. The mapped forest description has a larger effect if treated as a new local observation, with a **4.61% decrease**. Both findings are conditional on the historical fit, including how it handles reported minimum thickness. They cannot establish that either interpretation is correct.
 
-[Input decisions and aliases](README.md) · [All 9 results and 10 probes](wrapped-sensitivity.csv) · [Signed baseline](../../../../comparisons/wrapped-angular-covariance/chaiten-west/before/README.md) · [Field identities](alternatives.csv)
+[Input decisions and aliases](README.md) · [All 9 results and 10 probes](wrapped-sensitivity.csv) · [Signed baseline](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/chaiten-west/before/README.md) · [Field identities](alternatives.csv)
 
 The baseline is the **328-site** survey with the complete Alfano tables, before the additions at [Chumildén](../west/influence/README.md) and [Lago Teo](../teo/influence/README.md). Distinguish this from the [earlier map-based 328](../revisions/README.md). The 330-row tests here add two reconstructed β minima. Neither later site is present. The study tests the two β records together or separately and tests the forest description without those two records. Interactions with other additions remain unknown.
 

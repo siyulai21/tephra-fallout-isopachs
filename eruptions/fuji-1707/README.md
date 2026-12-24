@@ -75,7 +75,7 @@ Two larger uncertainties remain. The two thickest readings, 60 cm at MK-4 and 50
 |---|---:|---:|---:|---:|---:|
 | [Wrapped angular covariance](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/fuji-1707/results/wrapped-angular-covariance/README.md) | **0.244** | 0.159–0.400 | 0.13–1.21 | 1.255 | 89.8% |
 
-The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 62 of 69 fall inside their 95% predictive intervals. The 18 distal tests repeat one geographic block, where [inverse-distance controls](../../comparisons/wrapped-angular-covariance/idw-control/README.md) predict better.
+The median and quartile thickness maps integrate over Earth. The conditional interval comes from coherent whole-deposit draws. Geographic folds have equal weight in the table. Across individual held-out measurements, 62 of 69 fall inside their 95% predictive intervals. The 18 distal tests repeat one geographic block, where [inverse-distance controls](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/idw-control/README.md) predict better.
 
 The upper endpoint of the standard interval is sensitive to simulation depth. The two editions originally stopped at different draw counts. At [16,384 draws per population](../../data/audits/fuji-1707/speedway/README.md#how-stable-is-the-upper-limit) the upper limits are within 0.001 km³ of one another, much closer than the spread between populations.
 

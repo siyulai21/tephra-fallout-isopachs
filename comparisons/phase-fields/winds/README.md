@@ -98,6 +98,6 @@ python -m benchmarks.phase_wind_study --verify
 python -m benchmarks.phase_wind_figure --output /tmp/winds.svg
 ```
 
-[Survey and posterior](../../../benchmarks/phase_winds.py) · [Map integration](../../../benchmarks/phase_wind_maps.py) · [Scoring and comparisons](../../../benchmarks/phase_wind_study.py) · [Figure](../../../benchmarks/phase_wind_figure.py)
+[Survey and posterior](../../../benchmarks/phase_winds.py) · [Map integration](../../../benchmarks/phase_wind_maps.py) · [Scoring and comparisons](../../../benchmarks/phase_wind_study.py) · [Figure](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks/phase_wind_figure.py)
 
 Use `--output NEW_DIRECTORY` in place of `--verify` for new tables. The figure reads the archived means and recomputes the example. [Scores](scores.csv) identify world, long-scale probability, mask, fold, noise repeat and fit. Signed log error is prediction minus truth. Near and far absolute log errors separate the inner and outer two radii. Width uses log units. Blank share errors denote unscored quantities. [Means](means.csv) average the 32 rows in each group. Verification requires the full ordered roster, matching flags and keys, and numeric agreement to absolute $10^{-9}$ plus relative $2\times10^{-8}$. The [checks](READINGS.md) cover numerical changes, independently obtained values, costs and limits.

@@ -177,7 +177,7 @@ def main():
     if not args.list:
         from scripts.wrapped_archive import restore
 
-        restore()
+        restore(comparisons=any(c.command.startswith("wrapped_angular.") for c in checks))
         for record in records:
             if not args.case or record["slug"] in args.case:
                 check_source_files(record)

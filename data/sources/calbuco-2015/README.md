@@ -7,7 +7,7 @@ Mingari et al. published the training and held-out field observations for the Ap
 | [Source dataset](calbuco2015.zip) | `9b271e1a114167fca6e41bac14cc088b1783913b7a22f13e092041399bc619ac` |
 | [Original Figure 2 with contours credited to Romero et al.](calbuco-mingari-fig2.png) | `038d1827e8ea71ca7619789cba85cf2fb25a4f922f83508d19e2a20a75d9333b` |
 
-See the [public locations and hashes of the two UKRI workbooks](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) for Table S3 and the associated location, preservation and grain-size notes. **Contains data supplied by UKRI.** Compare [the signs and ranges](../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md) before reusing any feed value as a measurement.
+See the [public locations and hashes of the two UKRI workbooks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) for Table S3 and the associated location, preservation and grain-size notes. **Contains data supplied by UKRI.** Compare [the signs and ranges](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/calbuco-2015/README.md) before reusing any feed value as a measurement.
 
 ## Lake locations
 

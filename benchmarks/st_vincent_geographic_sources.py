@@ -136,7 +136,14 @@ def capture(root: Path):
 
 
 def verify(root=None):
-    if file_hash(DESIGN) != PLAN_HASH or file_hash(idw.BASE / "PROTOCOL.md") != idw.PROTOCOL:
+    # Only the two IDW links moved. Check the original signed bytes after
+    # reversing exactly this relocation. The numerical receipt stays pinned.
+    original = DESIGN.read_bytes().replace(
+        b"https://github.com/siyulai21/tephra-fallout-isopachs/blob/"
+        b"5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/idw-control/",
+        b"../../../../comparisons/wrapped-angular-covariance/idw-control/",
+    )
+    if sha256(original).hexdigest() != PLAN_HASH or file_hash(idw.BASE / "PROTOCOL.md") != idw.PROTOCOL:
         raise ValueError("Changed comparison design")
     raw = SOURCE.read_bytes()
     if idw.digest(raw) != SOURCE_HASH:

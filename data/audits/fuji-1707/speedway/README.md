@@ -179,7 +179,7 @@ The control uses the [previous 4 cm input](../../../inputs/fuji-1707-unit-a-fitt
 
 Compare like integrals. The difference between numerical rules exceeds the change from the correction. [Reversing the correction](wrapped-sensitivity.csv) recovers the old quadrature. The corrected result agrees with the [earlier sensitivity test](../wrapped-sensitivity.csv), whose input omitted the new citation.
 
-The geographic score improves on average, although the held-out SPEED reading itself fits worse. Its forecast is unchanged when block 2 is withheld. Its cumulative probability falls from 0.3024 to 0.2232. Blocks 0 and 3 improve when SPEED is in training. The 18 distal tests repeat geographic block 3 exactly. The [distance controls](../../../../comparisons/wrapped-angular-covariance/idw-control/README.md) beat the wrapped bed in that band. None of these comparisons is fresh independent validation.
+The geographic score improves on average, although the held-out SPEED reading itself fits worse. Its forecast is unchanged when block 2 is withheld. Its cumulative probability falls from 0.3024 to 0.2232. Blocks 0 and 3 improve when SPEED is in training. The 18 distal tests repeat geographic block 3 exactly. The [distance controls](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/idw-control/README.md) beat the wrapped bed in that band. None of these comparisons is fresh independent validation.
 
 ## Reading the figures
 

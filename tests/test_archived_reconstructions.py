@@ -33,3 +33,10 @@ def test_archived_paths_do_not_include_current_products():
     assert archive_url(archived).endswith(archived)
     with pytest.raises(ValueError, match="wrapped archive"):
         archive_url(f"eruptions/mazama/results/{MODEL}/deposit.png")
+
+
+def test_historical_comparisons_replay_outside_the_index():
+    folder = "comparisons/wrapped-angular-covariance"
+    assert (ROOT / folder / "idw-control/PROTOCOL.md").is_file()
+    if (ROOT / ".git").exists():
+        assert not subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "--", folder])
