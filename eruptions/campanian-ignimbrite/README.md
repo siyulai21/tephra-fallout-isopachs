@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/provenance.json)
 
+[Phase observations](../../data/inputs/campanian-ignimbrite-phases.csv) · [220 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 23 complete, 56 partial, 141 unknown
+
 The 12 cm Y-5 bed at Borshchevo 5 lies outside the 4 cm contour in the northeastern fan. Most distal measurements fall within their 95% prediction intervals, yet the smooth field misses large local variations in the combined ash fall.
 
 ![Campanian Ignimbrite eruption (Campi Flegrei) at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)

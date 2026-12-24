@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/hudson-1991-phase-ii-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-phase-ii-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hudson-1991/provenance.json)
 
-[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [132 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 32 partial, 100 unknown
+[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [132 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 39 complete, 32 partial, 61 unknown
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/hudson-1991/PHASES.md)
 

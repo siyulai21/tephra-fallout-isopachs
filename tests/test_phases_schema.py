@@ -78,7 +78,8 @@ def endpoints(row):
 
 
 @pytest.mark.parametrize("slug", ["b-tm", "aira-osumi", "soufriere-st-vincent-2021",
-                                   "kelud-2014", "oldoinyo-lengai-2007"])
+                                   "kelud-2014", "oldoinyo-lengai-2007", "hudson-1991",
+                                   "campanian-ignimbrite", "ilopango-tbj"])
 def test_complete_stacks_agree_with_same_section_in_survey(slug):
     """Use separately tabulated totals only to audit co-logged beds."""
     case = TABLES[slug]
@@ -101,6 +102,117 @@ def test_intact_local_pair_keeps_two_beds_and_no_extra_observations():
     assert {r["SectionCompleteness"] for r in beds} == {"complete"}
     assert sorted((r["Phases"], Decimal(r["Thickness"])) for r in beds) == [
         ("U1", Decimal("10")), ("U2", Decimal("1.5"))]
+
+
+@pytest.mark.parametrize("slug", ["campanian-ignimbrite", "ilopango-tbj"])
+def test_phase_constraints_trace_to_their_own_logs(slug):
+    case = TABLES[slug]
+    groups = sections(slug)
+    audit = (DATA / case["audit"]).with_name("README.md").read_text(encoding="utf-8")
+    assert sha256((DATA / case["phases_file"]).read_bytes()).hexdigest() in audit
+
+    def value(r):
+        return Decimal(r["Thickness"] or r["Lower_cm"] or r["Limit_cm"])
+
+    for r in read(DATA / case["reported_file"]):
+        key = r["EvidenceID"]
+        assert key in groups
+        for b in groups[key]:
+            assert (r["Lon"], r["Lat"]) == (b["Lon"], b["Lat"])
+        # The two principal minima use a stronger road log at a nearby position.
+        source = {"SM1-P45": "HS83-16", "SM1-P89": "HS83-48"}.get(key, key)
+        # Fig. 4 prints the PPF in whole cm but includes half-cm layers.
+        offset = {"S2-Italia31": "0.5", "SP16-36": "-0.5"}.get(key, "0")
+        assert sum(map(value, groups[source])) == value(r) + Decimal(offset), key
+        if len(groups[key]) == 1 and r["Kind"] in {"interval", "upper_limit"}:
+            assert endpoints(groups[key][0]) == endpoints(r)
+
+
+def test_campanian_medial_layers():
+    groups = sections("campanian-ignimbrite")
+    base = DATA / "audits/Campanian-Ignimbrite"
+    profiles = read(base / "second-review/figures/profiles.csv")
+    layers = read(base / "occurrence-review/plinian-layers.csv")
+    assert len(layers) == 45
+    for station, row in zip(profiles[:45], layers, strict=True):
+        n = int(station["profile"])
+        key = station["match"] or f"SP16-{n:02d}"
+        assert (row["profile"], row["SectionID"], row["PPF_cm"]) == (
+            station["profile"], key, station["printed_cm"])
+        beds = groups[key]
+        assert {b["SectionCompleteness"] for b in beds} == {"partial"}
+        if row["decision"] == "group":
+            whole, = beds
+            assert whole["Phases"] == "+".join(row["fig3"])
+            assert whole["SequenceScope"] == "phase_subset"
+            minimum = row["PPF_cm"].startswith(">") or bool(row["eroded"]) or row["E_cm"].startswith(">")
+            assert (whole["Kind"] == "lower_limit") == minimum
+            continue
+        assert [b["Phases"] for b in beds] == list(row["fig3"])
+        for b in beds:
+            label = row[b["Phases"] + "_cm"]
+            minimum = label.startswith(">") or b["Phases"] == row["eroded"]
+            assert b["Kind"] == ("lower_limit" if minimum else "measurement")
+            assert (b["Limit_cm"] or b["Thickness"]) == label.lstrip(">")
+
+
+def test_campanian_only_partitions_matching_beds():
+    groups = sections("campanian-ignimbrite")
+    for r in read(DATA / "sources/campanian-ignimbrite/Marti-Table1.csv"):
+        beds = groups["T1-" + r["Sample"]]
+        pair = [r["Thickness Plinian (cm)"], r["Thickness Co-ignimbrite (cm)"]]
+        if r["Sample"] in {"TR172-42", "TR171-21", "RC9-189", "RC9-190"}:
+            single, = beds
+            assert single["Phases"] == "undifferentiated"
+            assert sum(map(Decimal, pair)) != Decimal(single["Thickness"])
+        else:
+            assert [b["Phases"] for b in beds] == ["A+B+C+D+E", "Coignimbrite"]
+            assert [b["Thickness"] for b in beds] == pair
+            expected = "certain" if r["Sample"] == "LGdM" else "ambiguous"
+            assert {b["PhaseAttribution"] for b in beds} == {expected}
+    assert endpoints(groups["R03-SM"][0]) == (2000, 2500)
+    assert groups["SP16-01"][0]["Limit_cm"] == "35"
+    assert groups["POS513-32"][0]["SectionCompleteness"] == "partial"
+    assert groups["POS513-53"][0]["Thickness"] == "8.0"
+
+
+def test_ilopango_field_stops_and_excavations():
+    groups = sections("ilopango-tbj")
+    base = DATA / "audits/Ilopango-TBJ"
+    stops = read(base / "field-logs/hart-steen-mcintyre-stops.csv")
+    for s in stops:
+        if not s["sum_cm"]:
+            continue
+        beds = groups[s["id"]]
+        assert {(b["Lon"], b["Lat"]) for b in beds} == {(s["longitude"], s["latitude"])}
+        # At Laguna Seca the 1983 log uses the higher of two published T1 values.
+        endpoint = "Upper_cm" if s["stop"] == "44" else "Lower_cm"
+        total = sum(Decimal(b["Thickness"] or b["Limit_cm"] or b[endpoint]) for b in beds)
+        assert total == Decimal(s["sum_cm"])
+    assert [b["Thickness"] for b in groups["SM1-P45"]] == ["5", "5", "110"]
+    assert groups["SM1-P89"][0]["Thickness"] == "65"
+    assert endpoints(groups["HS83-07"][0]) == (1, 50)
+    assert endpoints(groups["HS83-44"][1]) == (20, 25)
+    assert groups["HS83-48"][-1]["Limit_cm"] == "67"
+    for t in read(base / "reaudit/san-andres-trenches.csv"):
+        name, number = t["excavation"].split()
+        key = "I21-SAN" if t["excavation"] == "Trench 3" else f"I21-SAN-{name[0]}{number}"
+        raw = t["primary_TBJ_m_as_printed"]
+        if raw in {"–", "0.5–0.12"}:
+            assert key not in groups
+        else:
+            bed, = groups[key]
+            assert endpoints(bed) == (0, Decimal(raw.split("–")[-1]) * 100)
+            assert bed["SectionCompleteness"] == "unknown"
+
+
+def test_hudson_section_contacts_do_not_assign_pulses():
+    groups = sections("hudson-1991")
+    for key in ("H91-C-LM05", "H91-C-CCL1_01", "H91-C-CCL2_06", "H91-T-LM_W04", "H91-LJe14B-E1"):
+        bed, = groups[key]
+        assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("complete", "unknown")
+    assert groups["H91-C-LM06a"][0]["SectionCompleteness"] == "unknown"
+    assert "H91-T-LS_G04" not in groups
 
 
 def test_kikai_components_and_distal_markers():
