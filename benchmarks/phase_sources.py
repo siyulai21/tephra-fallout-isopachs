@@ -300,6 +300,41 @@ def kikai(reported):
         yield dict(component_sheets=sheets, nested_tk8=nested, fitted_outcrops=n)
 
 
+# Lemke et al. (1975), Table 4. RWL-5 uses the east-bank Lot 5 proxy.
+# HS-808 names a quarter section, so take all four of its subdivisions.
+MAZAMA_MONTANA = {
+    "L1975-RWL-4": ("H20", "MT200210N0010E0SN120ANESE"),
+    "L1975-RWL-5": ("H20", "MT200220N0060E0SN190L5"),
+    "L1975-RWL-8": ("H21", "MT200220N0010W0SN140ASENW"),
+    "L1975-RWL-9": ("H21", "MT200210N0010E0SN270ASWNE"),
+    "L1975-HS-808": ("H22", "MT200190N0070W0SN320ANENE", "MT200190N0070W0SN320ANWNE",
+                     "MT200190N0070W0SN320ASENE", "MT200190N0070W0SN320ASWNE"),
+}
+MAZAMA_ADDITIONS = ("169S-1033B", "169S-1034B", "V2023-T1", *MAZAMA_MONTANA)
+
+
+def mazama_montana(vent):
+    """Locate the printed package thicknesses for a conditional retention survey."""
+    import shapely
+
+    raw = (DATA / "sources/mazama/lemke1975-parcels.json").read_bytes()
+    if sha256(raw).hexdigest() != "f9faaf32a548412c81ff36d817bbbda696c7f6d0f2b92d5669c0fdd82d380aab":
+        raise ValueError("Check the BLM township survey extract")
+    parcels = {f["attributes"]["SECDIVID"]: shapely.Polygon(f["geometry"]["rings"][0])
+               for f in json.loads(raw)["features"]}
+    logs = index(rows(MAZAMA / "additional-localities.csv"), "record_id")
+    for key, (page, *tracts) in MAZAMA_MONTANA.items():
+        record = logs[key]
+        point = shapely.union_all([parcels[t] for t in tracts]).centroid
+        place = "Lot 5 proxy" if key == "L1975-RWL-5" else "parcel centroid"
+        yield phase_row(
+            key, key, record["locality"], f"{point.x:.6f}", f"{point.y:.6f}", vent,
+            "undifferentiated", record["observed_point_cm"],
+            f"Lemke et al. (1975), Table 4 p. {page}, {key[6:]}. BLM {place}. "
+            "Preserved ash gives a conditional ceiling assuming local retention.",
+            kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
+
+
 def mazama_phases(reported):
     """Preserve Young's wider stratigraphic window separately from the climactic fit."""
     from .mazama_window import MARKERS, read_sections
@@ -396,6 +431,7 @@ def mazama_phases(reported):
         "V2023-T1", "V2023-T1", "Twin Lakes maars fault trench t1", "-121.760138", "43.707660",
         vent, "local_ABC", 70, "Vadman (2023) pp. 20–21, Fig. 6, 0.7–0.8 m including pedogenic A",
         kind="interval", upper=80, scope="phase_subset", attribution="unknown")
+    yield from mazama_montana(vent)
 
 
 def btm_phases(raw, sites, *, northeast_p2=True):
@@ -1366,9 +1402,13 @@ def expanded_phase_bytes(slug, phases, survey):
         units = {r["Phases"] for r in beds}
         if any(r["Kind"] == "lower_limit" for r in beds):
             continue  # phase_bytes preserves loss across the entire section.
-        # Morgan et al. (2023), Fig. 4A–B. Both MZ contacts in the retained
-        # Yellowstone cores, independently of within-bed phase resolution.
+        # Whole local ash beds, independent of pulse identity. See Mazama/PHASES.md
+        # for the contact pairs and reworked caps, and Morgan et al. (2023) Fig. 4.
         if slug == "mazama" and key in {
+                "169S-1033B", "169S-1034B", "M2018-OVERLAND", "M2018-SOLDIER",
+                "S2022-GOOSE", "D2025-LOST", "J1985-FLODELLE",
+                "M2014-CLELAND-F", "S2009-FOY-A", "R2006-CYP-T", "R2006-CYP-W",
+                "B2020-182", "B2020-183", "B2020-184",
                 "M2023-YL16-2C", "M2023-YL16-3A", "M2023-YL16-4C", "M2023-YL16-5A",
                 "M2023-YL92-1A", "M2023-YL92-2A", "M2023-YL92-3A"}:
             complete.add(key)
@@ -1448,7 +1488,7 @@ def verify_companions():
         elif slug == "b-tm":
             survey = expanded_survey(reported, phases, ("MORI-3", "MORI-4"), ("miy-V",))
         elif slug == "mazama":
-            survey = expanded_survey(reported, phases, ("169S-1033B", "169S-1034B", "V2023-T1"))
+            survey = expanded_survey(reported, phases, MAZAMA_ADDITIONS)
         elif slug == "pinatubo-1991-layer-c":
             survey = pinatubo_survey(phases)
         elif slug == "taupo-232":

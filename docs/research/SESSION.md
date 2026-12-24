@@ -16,11 +16,11 @@ Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) withi
 
 [Ho](../../data/audits/hudson-ho/README.md) adds nine lake sections, bringing the catalogue to 53 eruptions and 5,970 observations. Mellizas and Élida lack secure upper contacts. Eight lakes cluster 85–107 km east to northeast. Check Shaman chronology, the Élida top and any proximal records. All 53 cases register phase tables.
 
-## Handover on 24 December 2026 UTC · Expansion, buried contacts
+## Handover on 24 December 2026 UTC · Expansion, Mazama
 
-Priority 2 checks initial conservative `unknown` defaults against logs. [Novarupta](../../data/audits/novarupta-1912/LAYERS.md) and [Corbetti](../../data/audits/corbetti-wkyp/README.md) gain 23 and four complete local beds respectively, all still undifferentiated. [Fuji](../../data/audits/fuji-1707/speedway/README.md) now has 18 separate beds in place of five grouped readings. Three could be B. The 133 survey constraints are unchanged.
+[Mazama](../../data/audits/Mazama/PHASES.md) has 525 observations at 321 sections. Logs resolve 14 initial conservative `unknown` flags as complete local deposits. Pulse identity remains open. The expanded survey adds five conditional ceilings in Montana to the earlier 307 sites. The 304-site publication is unchanged.
 
-Seek Brown Bear logs (Nayudu 1964), a top contact at Hudson LM06a and cover above the Fuji scoria. S5 needs a local contact across the interruption in B. PP 1791 Fig. 37 shows a different site.
+Seek the MD02-2494 image at 1646 cm and Foy C contacts. Check the RWL-5 east-bank position against original field notes. Keep possible repeats at Craig and Galata out. For Fuji, seek the scoria top and base at SBS03. Its 17 phase values alone cannot settle surface preservation.
 
 ## Session cadence
 

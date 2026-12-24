@@ -374,6 +374,24 @@ def test_yellowstone_bed_recovery_is_independent_of_phase_identity():
         assert endpoints(bed) == (Decimal("0.4" if key == "YL16-2C" else "0.5"), Decimal("0.5"))
 
 
+def test_mazama_bounded_sections_exclude_reworked_caps():
+    groups = sections("mazama")
+    logged = {
+        "169S-1033B": (2, 2), "169S-1034B": (2, 2), "M2018-OVERLAND": (8, 8),
+        "M2018-SOLDIER": (4, 4), "S2022-GOOSE": (1, 1), "D2025-LOST": (2, 2),
+        "J1985-FLODELLE": (20, 20), "M2014-CLELAND-F": (4, 5), "S2009-FOY-A": (0, 8),
+        "R2006-CYP-T": (12, 12), "R2006-CYP-W": (8, 8), "B2020-182": (4, 12),
+        "B2020-183": (7, 9), "B2020-184": (10, 30),
+    }
+    for key, bounds in logged.items():
+        bed, = groups[key]
+        assert bed["SectionCompleteness"] == "complete"
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
+        assert endpoints(bed) == bounds
+    for key in ("D2008-EFFINGHAM", "S2009-FOY-C"):
+        assert groups[key][0]["SectionCompleteness"] == "unknown"
+
+
 def test_hoei_logged_contacts_and_omitted_packages():
     groups = sections("fuji-1707")
     for key in ("HO-028", "YM"):
