@@ -77,3 +77,18 @@ On 59 signed folds, averaging eligible folds within eruptions then eruptions equ
 Geographic loss rose 1.407 → 1.422, quadrant 1.877 → 1.924 and distal 1.648 → 1.672. Corresponding candidate 95% coverage was 94.9%, 87.1% and 91.8%.
 At St. Helens the transport change raised distal loss from 2.326 to 2.473. These comparisons include development cases and cannot establish independent skill.
 Keep both the prediction and [visual review](../ADDING_METHOD.md) requirements. Withhold a general replacement.
+
+The catalogue replay used 409 nonempty splits (12,917 test placements with repeats). The 245 splits with an active change were refitted.
+The rest reuse the identical predictive law. Equal-case measured log loss on the **principal inputs** was as follows (parent → candidate).
+
+| Register available | Geographic | Quadrant | Distal |
+| --- | --- | --- | --- |
+| Yes, 26 eruptions | 1.3254 → 1.3312 | 1.8642 → 1.8736 | 1.3933 → 1.3955 |
+| No, 22 eruptions | 1.4121 → 1.4339 | 1.9053 → 1.9376 | 1.7224 → 1.7289 |
+| All eligible | 1.3669 → 1.3804 | 1.8843 → 1.9049 | 1.5507 → 1.5550 |
+
+Only 46, 45 and 46 cases respectively have eligible measured scores. Other bounds retain separate scores.
+The first group can still have a single unit as its principal target. Screen each new section-based parent and each component again.
+For example, at Kikai–Akahoya (`--phases A0 A1 A2 A3 A4a A4b D --from-sections --crosswind`), the 4 and 8 cm total contours have sharp inward turns.
+Ten of eleven phase flags coincide with a strong turn on the parent contour through the flagged point (≥45° within one 2% perimeter step).
+Changing the allocation alone may preserve that feature. This diagnostic is exploratory.
