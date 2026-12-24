@@ -2,7 +2,7 @@
 
 [116-site edition](README.md) · [Phase register](../../../inputs/aso-4-phases.csv) · [118-site survey](../../../inputs/aso-4-expanded-reported.csv) · [Fitting data](../../../inputs/aso-4-expanded-fitting.csv) · [Transport-trend map](../../../../eruptions/aso-4/results/expanded-transport-trend.png)
 
-The expanded survey adds two **conditional upper limits** off central Honshu. Each is the greatest reported thickness of a bioturbated layer. If local mixing kept all the ash in that layer, the ash alone cannot exceed it. Winnowing or mixing outside it could invalidate the ceiling. Use the original survey as the joint omission check.
+The expanded survey adds two **conditional upper limits** off central Honshu. Each is the greatest reported thickness of a bioturbated layer. If local mixing kept all the ash in that layer, the ash alone cannot exceed it. Winnowing or mixing outside it could invalidate the ceiling. The earlier comparison below isolates the two additions before the position changes.
 
 ## Cruise MD179
 
@@ -26,7 +26,67 @@ The register carries each [accepted locality](localities.csv) once, without the 
 * Preserve [Leg 127 hole assignments](odp-leg127-stations.csv), [Expedition 346 log cells](iodp-346-log-cells.csv) and the [U1429B-6H-3 review](../u1429/provenance.json). One 27 cm NK224 observation. At 1150A the overlapping recoveries bound one bed. A sample depth gives no second layer.
 * Mark the eroded Loc. 1 of Shibata et al. and missing base of Takashima-oki BT22 partial. The printed threshold at TKN2003 alone cannot establish truncation. Preserve the three minima, 15 ranges and nine earlier ceilings. See [other evidence](other-evidence.csv) for occurrences without a supported constraint.
 
-## Survey comparison
+## Where the four revised locations come from
+
+Keep the [116-site input](../../../inputs/aso-4-occurrence-review-reported.csv) as the earlier edition. Use the following north and east positions in the phase register and expanded survey. The [station checks](../../../../benchmarks/phase_sources.py) pin both editions by identifier. Distances use the WGS84 ellipsoid. The precision of the decimal conversion does not describe the footprint of a composite core.
+
+| Station | Earlier degrees N, E | Revised degrees N, E | Movement | Primary register |
+|---|---|---|---:|---|
+| ASO-LEGACY-030 | 39.182, 143.367 | 39.1819117, 143.331925 | 3,031 m | [Leg 186 Site 1150, Table T1](https://www-odp.tamu.edu/publications/186_IR/chap_04/c4_t1.htm), Hole A, 39°10.9147′ N, 143°19.9155′ E. [Fig. F1](https://www-odp.tamu.edu/publications/186_IR/chap_04/c4_f1.htm) shows the seismic line crossing. |
+| ASO-LEGACY-021 | 35.583, 135.883 | 35.58555556, 135.8825 | 287 m | [Nakagawa et al.](https://www.sciencedirect.com/science/article/pii/S0277379110004440) and [Maruyama et al., Fig. 1c](https://doi.org/10.5026/jgeography.128.879). Use the SG06 cluster at 35°35′08″ N, 135°52′57″ E. [SG93 is distinct](../../aira-osumi/distal-review.md). |
+| IODP-U1422D | 43.7665, 138.833167 | 43.76649833, 138.832975 | 15 m | [Expedition 346 Site U1422, Table T1](https://publications.iodp.org/proceedings/346/103/103_t1.htm), Hole D, 43°45.9899′ N, 138°49.9785′ E. |
+| IODP-U1425B | 39.49066667, 134.4425 | 39.49079333, 134.44250333 | 14 m | [Site U1425, Table T1](https://publications.iodp.org/proceedings/346/106/106_t1.htm), Hole B, 39°29.4476′ N, 134°26.5502′ E. Keep the 9 cm carrier ceiling. |
+
+[Hunt & Najman (2002)](https://www-odp.tamu.edu/publications/186_SR/VOLUME/CHAPTERS/107.PDF) explain the 47 cm overlap at 1150A. Core 3H-CC at 22–25 cm and 4H-1 at 10–12 cm sample the same horizon. Keep one 2–3 cm range and leave completeness open. At SG06 keep 3.5 cm for SG06-4963. [Smith et al. (2013)](https://doi.org/10.1016/j.quascirev.2013.01.026) also list the deeper SG06-4979. Similar chemistry alone cannot decide whether to pool the thin lower bed. Keep the neighbouring Mikata record separate.
+
+[Regional map](https://publications.iodp.org/proceedings/346/106/106_f1.htm) and hole checks also confirm [U1423B](https://publications.iodp.org/proceedings/346/104/104_t1.htm) and [U1429B](https://publications.iodp.org/proceedings/346/109/109_t2.htm) at published precision. Treat the minor rounding differences at 794A and 797B in the Leg 127 index as such. No change to their hole identities.
+
+## Seventeen intact local intervals
+
+The initial conservative coverage flags left preservation open. Each of the following records now has evidence of ash between bounding units. Keep `undifferentiated_distal` and `PhaseAttribution=unknown` throughout. Thickness refers to preserved bulk material. Compaction, settling in water and sediment focusing can affect the relation to atmospheric fall.
+
+| Section IDs | Evidence for local coverage |
+|---|---|
+| ASO-LEGACY-027 | [Machida, Arai & Momose (1985)](https://doi.org/10.18940/kazanc.30.2_49), Table 1, Fig. 3, pp. 58–59 and Plate 2 photo 3. The 4b Oyama section encloses 3 cm of highly compacted ash in the scoria succession about 7 m below Hakone OP. Do not decompact it or include the higher 2 cm ash. |
+| 041, 044 | Same study, Fig. 6 and p. 64. At 6d the uppermost of three fine ashes in peat is Aso-4 (12 cm) above Tōya and Kp IV. At Biraotori 6e take 10 cm enclosed in peat. Distinguish the nearby Hiroo gravel sequence. |
+| 038, 039, 040 | Same study, pp. 63–65, Fig. 6 and Plate 2 photos 1–2. At 6h, 6i and 6j retain the separate 15 cm rows in Table 1. The continuous beige bed lies below the Kutcharo II/III deposits, with less than 1 cm of organic and iron accumulation at its top. Exclude the overlying flow. |
+| 007, 016, 025, 026, 032, 033, 037 | The same Table 1 (p. 53) gives ash depths checked against [Machida & Arai (1988), Figs. 4a–c and Table 2](https://doi.org/10.4116/jaqua.26.227) and [Arai et al. (1981), Fig. 2 and Table 1](https://doi.org/10.4116/jaqua.20.209). KH84-3-9 at 642.6–649, KH84-3-10 at 549–553, KH77-3-M3 at 963–966, KH82-4-17 at 711–714, KH82-4-16 at 700–702, KH80-3-12 at 143–145 and KH76-2-7 at 395–410 cm are internal beds. At the last site exclude K-Tz at 425–426.5. |
+| 013, OKINAWA-CSH1 | Aoike et al., Fig. 3 and Tables 1–2 show T21 in C9002B 4H at 53.24–53.29 m. [Zou et al. (2020), §4.1 and Fig. 3a](https://doi.org/10.5194/cp-16-387-2020) show the deepest ash at 1570–1602 cm in 17.3 m of sediment. The shallower [AT](../../aira-osumi/PHASES.md) and [K-Ah](../../kikai-akahoya/README.md) layers are distinct. The previous reference to Fig. 2 was incorrect. |
+| IODP-U1422D, IODP-U1423B | Match the shipboard cells to the [1H visual log, p. 34](https://publications.iodp.org/proceedings/346/EXP_REPT/CORES/CORU1422.PDF#page=34) and [2H visual log, p. 24](https://publications.iodp.org/proceedings/346/EXP_REPT/CORES/CORU1423.PDF#page=24). The D hole has vitric ash at 1H-3, 123–124 cm, between clay beds. Soupy disturbance affects section 2. The B hole has a distinct 2H-2, 138–140 cm interval below the separate 133–135 cm scoria. |
+
+Searches followed 阿蘇4火山灰, 屈斜路, 網走, cruise IDs, leg and hole numbers, tephra tables, the earlier omission ledger and the [AT core review](../../aira-osumi/PHASES.md#additional-marine-at-horizons). Keep P129 at the later 493.5–495 cm reading pending resolution of the 1981 start depth of 483.5 cm. P106 has multiple ashes and a later mention of Aso-3-like glass without a demonstrated reassignment of #7. A patch at 855 cm in C3 has no measured width. Seek original logs before changing these. The 1985 paper has SHA-256 `db4cb3dc9a21fe785dbd3d3b14afa0caba4bbee510cf119308c3096e37279a14`.
+
+## Revised 118-site comparison
+
+Use the [expanded survey commands](../../../README.md) with the reported CSV at `0ab3d822` for the previous fit and at this revision for the new one. Both use angular reach with transport trend. The regional flanks comparison uses the revised input. Volumes in km³ integrate the median and pointwise quartile surfaces over Earth. There is no joint volume interval. The last three columns use the site-supported thickness–area fits.
+
+| Survey | Median | Q25 | Q75 | Segmented exponential | Power law | Weibull |
+|---|---:|---:|---:|---:|---:|---:|
+| Previous | 659.559 | 374.741 | 1229.167 | 562.948 | 1218.076 | 1010.388 |
+| Revised | 659.570 | 374.719 | 1229.425 | 563.017 | 1217.731 | 1005.700 |
+| Regional flanks | 570.082 | 342.149 | 984.088 | 501.205 | 1019.313 | 914.048 |
+
+Holdouts give negative log loss by observation type with counts in parentheses. Coverage is for measured beds at 95%. Averages weight populated folds equally. Minima enter the fit at their stated values and are scored separately as exceedances.
+
+| Survey | Holdout | Measured | Coverage | Minimum | Upper | Range |
+|---|---|---:|---:|---:|---:|---:|
+| Previous | geographic | 1.3424 (89) | 100.0% | 1.0819 (3) | 0.5669 (11) | 1.7495 (15) |
+| Previous | quadrants | 1.6912 (89) | 93.6% | 1.8431 (3) | 0.4355 (11) | 2.2459 (15) |
+| Previous | distal | 2.3706 (26) | 73.1% | 4.0847 (1) | — | 2.0579 (3) |
+| Revised | geographic | 1.3424 (89) | 100.0% | 1.0823 (3) | 0.5670 (11) | 1.7495 (15) |
+| Revised | quadrants | 1.6910 (89) | 93.6% | 1.8431 (3) | 0.4355 (11) | 2.2456 (15) |
+| Revised | distal | 2.3694 (26) | 73.1% | 4.0825 (1) | — | 2.0563 (3) |
+| Regional flanks | geographic | 1.3652 (89) | 100.0% | 1.0823 (3) | 0.5658 (11) | 1.7495 (15) |
+| Regional flanks | quadrants | 1.8528 (89) | 93.6% | 1.8431 (3) | 0.4355 (11) | 2.2456 (15) |
+| Regional flanks | distal | 2.3694 (26) | 73.1% | 4.0825 (1) | — | 2.0563 (3) |
+
+All training and test IDs are unchanged within each fold for the before and after 118-site fits. The median rises by 0.0113 km³. Geographic measured loss changes from 1.34245 to 1.34239 and distal loss from 2.37059 to 2.36940. Omitting the four relocated stations altogether gives 658.78 km³, geographic loss 1.3634 and distal coverage 72.0%. The original 116-station transport fit reproduces 660.04 km³.
+
+The new grid gives 4.05 cm at Hole 1150A against 2–3 cm, 8.35 at SG06 against 3.5, 1.68 at U1422D against 1 and 2.45 at U1425B below its 9 cm ceiling. At 3312 the median of 5.31 cm still exceeds the conditional 1.5 cm ceiling. Distal coverage remains 73.1%.
+
+Only three stations constrain the proximal panel. The intermediate contours extend offshore from Kyushu. All seven displayed levels close. The full 1 cm outline reaches about 3,628 km at 66° and contains all stations. A 104.4° gap still accounts for 7.2% of the volume. The power fit extrapolates 811.89 km³ beyond the selected core and diverges on an infinite plane. Treat its large outer contribution as uncertain.
+
+## Previous comparison before the four position corrections
 
 Compare 116 positions with 118 after adding two host-layer ceilings. The expanded geographic test has the same measured count, but the split can change when positions are added.
 
@@ -36,9 +96,9 @@ Use Angular Reach with transport trend for the before and after comparison. The 
 |---|---:|---:|---:|---:|---:|---:|
 | Earlier | 660.042 | 375.209 | 1228.982 | 566.934 | 1210.040 | 962.292 |
 | Revised | 659.559 | 374.741 | 1229.167 | 562.948 | 1218.076 | 1010.388 |
+| Regional flanks | 570.124 | 342.185 | 984.083 | 501.195 | 1019.813 | 919.170 |
 
 The revised transport fit closes 7/7 displayed levels. Its largest bearing gap spans 104.4° and contains 7.2% of the median volume. The power law places 812.453 km³ beyond its outer fitted contour and diverges on an infinite plane.
-| Regional flanks | 570.124 | 342.185 | 984.083 | 501.195 | 1019.813 | 919.170 |
 
 Holdout columns give negative log loss with counts in parentheses. Coverage uses measured observations and the 95% predictive band. The splits and evidence types can change, so differences are descriptive.
 

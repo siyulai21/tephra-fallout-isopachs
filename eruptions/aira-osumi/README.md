@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/aira-osumi-field-review-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/provenance.json)
 
-[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [196 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 12 complete, 172 partial, 12 unknown
+[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [214 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 25 complete, 173 partial, 16 unknown
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/aira-osumi-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/aira-osumi/PHASES.md)
 

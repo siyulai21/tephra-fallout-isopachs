@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/fuji-1707-unit-a-speedway-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-unit-a-speedway-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/fuji-1707/speedway/provenance.json)
 
-[Phase observations](../../data/inputs/fuji-1707-phases.csv) · [133 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 6 complete, 45 partial, 82 unknown
+[Phase observations](../../data/inputs/fuji-1707-phases.csv) · [140 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 40 partial, 92 unknown
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/fuji-1707/speedway/README.md)
 

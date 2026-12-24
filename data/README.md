@@ -30,7 +30,7 @@ For [Satsuma](audits/Sakurajima-Satsuma/PHASES.md) the expanded field replaces t
 
 [Vesuvius 1631](audits/vesuvius-1631/README.md#fall-beds-by-section) separates the main fall and late ash. The [four Mocho-Choshuenco tables](sources/mocho-choshuenco/README.md#airfall-across-phases) recover additional layers and lake sections outside the targets of the original maps.
 
-[Shikotsu](audits/shikotsu-1/PHASES.md) revises the B column at Opoppu and the interpretation of C9001C. [Aso-4](audits/Aso-4/occurrence-review/PHASES.md) adds two MD179 sediment bounds. [Tajogaite](audits/tajogaite-2021/PHASES.md) separates interim beds from later totals and includes three additional sites. The phase tables also retain qualified logs outside these fits. Use each edition on its own.
+[Shikotsu](audits/shikotsu-1/PHASES.md) revises the B column at Opoppu and the interpretation of C9001C. [Aso-4](audits/Aso-4/occurrence-review/PHASES.md) adds two MD179 sediment bounds and revises the coordinates of SG06, 1150A, U1422D and U1425B. [Tajogaite](audits/tajogaite-2021/PHASES.md) separates interim beds from later totals and includes three additional sites. The phase tables also retain qualified logs outside these fits. Use each edition on its own.
 
 To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875`, `el-chichon-1982`, `hudson-1991`, `fuji-1707`, `cordon-caulle-2011`, `sakurajima-satsuma`, `sakurajima-bunmei`, `hunga-2022`, `aso-4`, `shikotsu-1` or `tajogaite-2021` from the repository root.
 

@@ -308,7 +308,7 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 27
+    assert len(groups.keys() - original) == 30
     opening = "A0+A1+A2+A3+A4a+A4b"
     assert [(r["Phases"], r["Thickness"], r["SectionCompleteness"]) for r in groups["KA-MIY88"]] == [
         (opening, "10", "complete"), ("D", "30", "complete")]
@@ -321,15 +321,33 @@ def test_kikai_components_and_distal_markers():
     assert [(r["Phases"], r["Thickness"]) for r in groups["KA-2023020301"]] == [(opening, "119")]
     a2 = [r for beds in groups.values() for r in beds if r["Phases"] == "A2"]
     assert len(a2) == 10 and all(r["Kind"] == "upper_limit" and r["PhaseAttribution"] == "ambiguous" for r in a2)
+    marine = {"KA-KH82-4-8": "5", "KA-KH76-2-7": "12", "KA-CSH1": "32"}
     for key in groups.keys() - original:
         row, = groups[key]
-        assert row["SequenceScope"] == "undifferentiated_distal" and row["SectionCompleteness"] != "complete"
+        assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
+        assert (row["SectionCompleteness"] == "complete") == (key in marine)
+    assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
     assert groups["KA-U1428A"][0]["Thickness"] == "45" and "KA-U1429C" not in groups
     assert groups["KA-SG06-0967"][0]["Thickness"] == "2.8"
     assert endpoints(groups["KA-MD98-2195"][0]) == (0, 90)
     assert endpoints(groups["KA-T-1"][0]) == (0, 40)
+
+
+def test_marine_markers_share_a_core_but_keep_their_own_intervals():
+    kikai, aira, aso = map(sections, ("kikai-akahoya", "aira-osumi", "aso-4"))
+    for core, thickness in (("KH82-4-8", ("5", "5")), ("KH76-2-7", ("12", "10")), ("CSH1", ("32", "12"))):
+        shallow, = kikai["KA-" + core]
+        deep, = aira["AT-" + core]
+        assert (shallow["Thickness"], deep["Thickness"]) == thickness
+        for axis in ("Lon", "Lat"):
+            assert abs(Decimal(shallow[axis]) - Decimal(deep[axis])) < Decimal("1e-8")
+        for bed in (shallow, deep):
+            assert (bed["SectionCompleteness"], bed["SequenceScope"]) == ("complete", "undifferentiated_distal")
+    assert "74–106" in kikai["KA-CSH1"][0]["Reference"]
+    assert "782–794" in aira["AT-CSH1"][0]["Reference"]
+    assert "1570–1602" in aso["OKINAWA-CSH1"][0]["Reference"]
 
 
 def test_veidivotn_preserves_ranges_missing_tops_and_discontinuous_ash():
@@ -392,9 +410,22 @@ def test_mazama_bounded_sections_exclude_reworked_caps():
         assert groups[key][0]["SectionCompleteness"] == "unknown"
 
 
+def test_hoei_preserved_totals_and_basal_pairs():
+    groups = sections("fuji-1707")
+    for mark, basal, rest in (("B015", "4", "85"), ("B018", "4", "68"), ("B032", "10", "209"),
+                              ("B106", "17", "186"), ("B074", "1", "59")):
+        beds = groups["MY84-" + mark]
+        assert [(r["Phases"], r["Thickness"]) for r in beds] == [("A", basal), ("post_A", rest)]
+        assert {r["SectionCompleteness"] for r in beds} == {"unknown"}
+    marks = {k: g for k, g in groups.items() if k.startswith("MY84-A")}
+    assert {k: [r["Thickness"] for r in g] for k, g in marks.items()} == {
+        "MY84-A014": ["37"], "MY84-A044": ["40"], "MY84-A049": ["10"], "MY84-A050": ["10"],
+        "MY84-A051": ["10"], "MY84-A052": ["10"], "MY84-A103": ["20"]}
+
+
 def test_hoei_logged_contacts_and_omitted_packages():
     groups = sections("fuji-1707")
-    for key in ("HO-028", "YM"):
+    for key in ("HO-028", "YM", "YA-1", "MF20-01"):
         assert all(r["SectionCompleteness"] == "complete" for r in groups[key])
     for key in ("HO-020", "HO-023", "TR17"):
         assert all(r["SectionCompleteness"] == "partial" for r in groups[key])
@@ -736,7 +767,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "unknown")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 86, 4), ("fuji-1707", 133, 6)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 86, 4), ("fuji-1707", 140, 8)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     reg = TABLES[slug]
     ed = reg["expanded_survey"]
@@ -817,8 +848,14 @@ def test_new_registers_cover_every_field_station(slug):
             continue
         key = r["EvidenceID"]
         beds = groups[key]
-        assert all((Decimal(b["Lon"]), Decimal(b["Lat"])) ==
-                   (Decimal(r["Lon"]), Decimal(r["Lat"])) for b in beds)
+        xy = (r["Lon"], r["Lat"])
+        if slug == "aso-4":
+            from benchmarks.phase_sources import ASO_POSITIONS
+            if key in ASO_POSITIONS:
+                before, after = ASO_POSITIONS[key]
+                assert xy == before
+                xy = after
+        assert all((Decimal(b["Lon"]), Decimal(b["Lat"])) == tuple(map(Decimal, xy)) for b in beds)
         if key in {"OPP-B1", "S201"} and slug == "shikotsu-1":
             continue  # revised against Figs. 8–9 and the G2 reinspection below
         if slug == "tajogaite-2021" and key.startswith("R"):
@@ -834,6 +871,12 @@ def test_new_registers_cover_every_field_station(slug):
 def test_joetsu_and_shimokita_horizons():
     aso = sections("aso-4")
     assert len(aso) == 118
+    whole = {f"ASO-LEGACY-{n:03d}" for n in (7, 13, 16, 25, 26, 27, 32, 33, 37, 38, 39, 40, 41, 44)}
+    for key in whole | {"OKINAWA-CSH1", "IODP-U1422D", "IODP-U1423B"}:
+        bed, = aso[key]
+        assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("complete", "unknown")
+    assert endpoints(aso["ASO-LEGACY-030"][0]) == (2, 3)
+    assert aso["ASO-LEGACY-030"][0]["Lon"] == "143.331925"
     for key, limit in (("MD179-3296", "6"), ("MD179-3312", "1.5")):
         bed, = aso[key]
         assert (bed["Kind"], bed["Limit_cm"]) == ("upper_limit", limit)

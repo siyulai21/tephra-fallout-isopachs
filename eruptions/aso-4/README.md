@@ -8,11 +8,11 @@
 
 [Reported CSV](../../data/inputs/aso-4-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/provenance.json)
 
-[Phase observations](../../data/inputs/aso-4-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 2 partial, 116 unknown
+[Phase observations](../../data/inputs/aso-4-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 17 complete, 2 partial, 99 unknown
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Aso-4/occurrence-review/PHASES.md)
 
-Two bioturbated horizons off Jōetsu supply conditional upper limits. The 116-site map below predates these cores.
+The 118-site survey adds two Jōetsu ceilings and corrects four positions, including Hole 1150A. The 116-site map uses the earlier positions.
 
 The northeastern lobe reaches the Pacific core east of Shatsky Rise, but its 2.5 cm bed lies outside the 2 cm contour. The 1 cm contour contracts from 1,379 to 836 km due south while its northeastern tip remains 3,615 km away. The southern flank still extends far beyond field control. The 95% prediction intervals covered 18 of 25 withheld distal measurements. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
