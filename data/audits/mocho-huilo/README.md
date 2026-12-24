@@ -1,5 +1,7 @@
 # Huilo · MC9A
 
+See the [section audit](../../sources/mocho-choshuenco/README.md#airfall-across-phases) and [phase table](../../inputs/mocho-huilo-phases.csv) for the other airfall units and the evidence for local completeness. This page describes the signed survey.
+
 [Case and maps](../../../eruptions/mocho-huilo/) · [Source search, bibliography and crosswalk](../../sources/mocho-choshuenco/) · [All 49 decisions](localities.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json)
 
 The main pumice fell 8,422–7,982 cal yr BP. Rawson et al. §3.2.1.3 and Table 6 give 2.2 km³. Exclude the overlying MC9B scoria. The 43 workbook entries and six additional checks yield 37 fitted sites. SD6-136 records 13 cm on the western flank. SD6-174 gives a 40 cm ceiling north of the vent, 0.65 km west of its meridian.

@@ -8,6 +8,12 @@
 
 [Reported CSV](../../data/inputs/hunga-2022-airfall-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hunga-2022/provenance.json)
 
+[Phase observations](../../data/inputs/hunga-2022-phases.csv) · [64 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 7 complete, 7 partial, 50 unknown
+
+**Expanded field survey** · [Reported CSV](../../data/inputs/hunga-2022-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/hunga-2022/PHASES.md)
+
+The 62-position edition replaces the 4 cm minimum at HT117 with ≥1.5 cm of ash above coral sand. Two additional marine ceilings constrain caps alone. The 59-site map below retains the earlier reading.
+
 All 59 sites lie about 57–100 km from the vent. The 1.8 cm bed at site S3 on ʻEua supports southeastward transport, but the 1 cm line runs well beyond the island. The western extent relies on a tentative seabed interpretation. Too few consecutive contours have field support for the three extrapolations. The whole-map integral barely changes. Measured quadrant loss rises from 1.276 to 2.026 when flanks thin into withheld sectors. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Hunga Tonga–Hunga Haʻapai at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)

@@ -161,6 +161,8 @@ def evidence(record):
                  f" · [Fitting CSV]({data}{survey['file']})"
                  " · [Transport-trend isopachs](results/expanded-transport-trend.png)"
                  f" · [Phase assignments and holdout results]({data}{survey['audit']})")
+        if note := survey.get("revision_note"):
+            text += f"\n\n{note}"
     return text
 
 

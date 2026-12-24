@@ -8,6 +8,12 @@
 
 [Reported CSV](../../data/inputs/sakurajima-bunmei-p3-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-p3-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/bunmei/provenance.json)
 
+[Phase observations](../../data/inputs/sakurajima-bunmei-phases.csv) · [114 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 3 complete, 2 partial, 109 unknown
+
+**Expanded field survey** · [Reported CSV](../../data/inputs/sakurajima-bunmei-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Sakurajima-historical/PHASES.md)
+
+The 114-site edition adds five beds at Kurokami as one minimum of 118 cm. The 113-site map below predates that addition.
+
 The 4 cm lobe follows P3 pumice northeast across Kyushu. The proximal 250 cm section is incomplete and northern sections locally include density-current deposits. Treat both thick inner contours and the opposite offshore flank cautiously. The thin western flank pulls in while the northeastern tip persists. **The 182.1° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Sakurajima Bunmei eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)

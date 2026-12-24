@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/mocho-enco-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-enco-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-enco/provenance.json)
 
+[Phase observations](../../data/inputs/mocho-enco-phases.csv) · [43 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 42 partial, 0 unknown
+
 The 8 cm line reaches 53 km at 123° clockwise from north. The western return tightens. The MC15C sections constrain the east-southeast better than the western flank. The vent position is approximate. The archived Wrapped fit produced physically impossible draws and had an unstable volume interval. **The 262.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Mocho-Choshuenco, Enco eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)

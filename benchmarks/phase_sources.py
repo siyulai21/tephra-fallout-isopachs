@@ -1246,7 +1246,7 @@ def hudson_survey(phases):
         yield r
 
 
-def section_survey(phases, *, use_coverage=False):
+def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=False):
     """Single-field sensitivity. Select the strongest retained-package constraint per log."""
     groups = defaultdict(list)
     for r in phases:
@@ -1263,6 +1263,7 @@ def section_survey(phases, *, use_coverage=False):
         row = {k: group[0][k] for k in fields}
         row["EvidenceID"] = key
         if len(group) == 1 and (group[0]["SequenceScope"] == "undifferentiated_distal"
+                                or (preserve_single and group[0]["SectionCompleteness"] != "partial")
                                 or key == "PR126A-56"):
             yield row
             continue
@@ -1290,7 +1291,7 @@ def section_survey(phases, *, use_coverage=False):
                 raise ValueError(f"Review open bound on complete stack at {key}")
         else:
             whole = set(members) in ({"AT1", "AT3", "AT4"}, {"AT1", "AT3+AT4"})
-        if whole:
+        if whole or key in retained:
             high = sum(Decimal(r["Thickness"] or r["Upper_cm"] or r["Limit_cm"]) for r in group)
             row.update(Limit_cm="", Reference="Retained package from " + " / ".join(
                 r["Reference"] for r in group))
@@ -1307,6 +1308,14 @@ def section_survey(phases, *, use_coverage=False):
 
 def preserved_survey(slug, phases):
     """Expand an opening-fall field to the surviving airfall at each section."""
+    if slug in {"sakurajima-satsuma", "sakurajima-bunmei", "hunga-2022"}:
+        # Preserve the field team's undivided readings, including ranges and
+        # ceilings. Two S2 columns bound the surviving fallout between PDCs.
+        # Neither a bulk reading nor that sum establishes intact contacts.
+        # A cap-only ceiling at either Araon box core cannot bound a
+        # missing sequence. section_survey drops these partial ceilings.
+        retained = {"S2-T8", "S2-T19"} if slug == "sakurajima-satsuma" else set()
+        return list(section_survey(phases, use_coverage=True, retained=retained, preserve_single=True))
     if slug == "fuji-1707":
         # Baba et al. (2022) §8.2. At MK-4 keep the 60 cm fall once.
         # The other three possible correlations are unsafe to add to it.
@@ -1360,6 +1369,9 @@ def expanded_phase_bytes(slug, phases, survey):
                 "H91-C-LLP01", "H91-C-LLP02", "H91-C-LLP03a", "H91-C-LLP04",
                 "H91-C-LLP05", "H91-C-LLP06", "H91-C-LM03", "H91-C-LM04", "H91-C-LM05",
                 *(f"H91-C-CCL{lake}_{drive:02d}" for lake in (1, 2, 3) for drive in range(1, 7)),
+                *(f"H91-T-CCL{lake}_G{pit:02d}" for lake in (1, 2) for pit in range(1, 7)),
+                *(f"H91-T-LS_W{pit:02d}" for pit in range(1, 7)),
+                "H91-T-LS_G05", "H91-T-LS_G06",
                 "H91-T-LLP_G04", "H91-T-LLP_G06", "H91-T-LLP_W01", "H91-T-LM_W04",
                 "H91-T-LS_G01", "H91-T-LS_G02", "H91-T-LS_G03", "H91-LJe14B-E1"}:
             complete.add(key)
@@ -1401,6 +1413,9 @@ def verify_companions():
                                ("hudson-1991", hudson_phases),
                                ("fuji-1707", None),
                                ("cordon-caulle-2011", None),
+                               ("sakurajima-satsuma", None),
+                               ("sakurajima-bunmei", None),
+                               ("hunga-2022", None),
                                ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
         reported = rows(DATA / record["reported_file"])

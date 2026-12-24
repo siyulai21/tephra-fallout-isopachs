@@ -1,5 +1,7 @@
 # Pirehueico · MC5
 
+See the [section audit](../../sources/mocho-choshuenco/README.md#airfall-across-phases) and [phase table](../../inputs/mocho-pirehueico-phases.csv) for the other airfall units and the evidence for local completeness. This page describes the signed survey.
+
 [Case and maps](../../../eruptions/mocho-pirehueico/) · [Source search, bibliography and crosswalk](../../sources/mocho-choshuenco/) · [All 45 decisions](localities.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json)
 
 The target is the Plinian fall sequence at 11,549–8,828 cal yr BP. Rawson et al. §3.2.1.2 and Table 6 give a 2.0 km³ fall estimate. Of 31 workbook records and 14 additional checks, 30 positions have usable bed thickness. All are east of the source. Western contours and the near-vent field have little direct support.
