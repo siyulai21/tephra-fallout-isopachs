@@ -647,7 +647,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "unknown")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 86, 4), ("fuji-1707", 133, 5)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 86, 4), ("fuji-1707", 133, 6)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     reg = TABLES[slug]
     ed = reg["expanded_survey"]
@@ -716,3 +716,93 @@ def test_monte_burney_mb2_sections_and_registration():
     held = {s["id"] for s in inventory["sites"]}
     assert {"RTB-1", "ES1", "PMG"} <= held
     assert held.isdisjoint(survey)
+
+
+@pytest.mark.parametrize("slug", ["aso-4", "ytt", "shikotsu-1", "toya", "tajogaite-2021", "reventador-2002"])
+def test_new_registers_cover_every_field_station(slug):
+    case = TABLES[slug]
+    groups = sections(slug)
+    survey = read(DATA / case.get("reported_file", case["file"]))
+    for r in survey:
+        if r.get("Pseudo"):
+            continue
+        key = r["EvidenceID"]
+        beds = groups[key]
+        assert all((Decimal(b["Lon"]), Decimal(b["Lat"])) ==
+                   (Decimal(r["Lon"]), Decimal(r["Lat"])) for b in beds)
+        if key in {"OPP-B1", "S201"} and slug == "shikotsu-1":
+            continue  # revised against Figs. 8–9 and the G2 reinspection below
+        if slug == "tajogaite-2021" and key.startswith("R"):
+            assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(r["Limit_cm"])
+            assert {b["SectionCompleteness"] for b in beds} == {"partial"}
+            continue
+        bed, = beds
+        assert bed["Kind"] == r["Kind"]
+        for name in ("Thickness", "Limit_cm", "Lower_cm", "Upper_cm"):
+            assert Decimal(bed[name] or 0) == Decimal(r[name] or 0)
+
+
+def test_joetsu_and_shimokita_horizons():
+    aso = sections("aso-4")
+    assert len(aso) == 118
+    for key, limit in (("MD179-3296", "6"), ("MD179-3312", "1.5")):
+        bed, = aso[key]
+        assert (bed["Kind"], bed["Limit_cm"]) == ("upper_limit", limit)
+    assert aso["ASO-LEGACY-029"][0]["Thickness"] == "5.5"
+    toya = sections("toya")
+    assert toya["BT1"][0]["SectionCompleteness"] == "complete"
+    assert toya["T054"][0]["Thickness"] == "6.5"
+    assert endpoints(toya["T050"][0]) == (14, 22)
+    g2, = sections("shikotsu-1")["S201"]
+    assert endpoints(g2) == (4, 7 + 4 + 13)
+    assert g2["SectionCompleteness"] == "unknown"
+
+
+def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
+    groups = sections("shikotsu-1")
+    assert [(b["Phases"], b["Thickness"]) for b in groups["OPP-B1"]] == [
+        ("B1a", "10"), ("B1b", "220"), ("B1c", "70"), ("B2d", "60")]
+    assert [r["Thickness"] for r in groups["OPP-A"]] == ["20", "10"]
+    assert groups["OPP-F"][0]["Thickness"] == "30"
+    survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["shikotsu-1"]["expanded_survey"]["reported_file"])}
+    assert len(survey) == 292 and {"OPP-A", "OPP-F"}.isdisjoint(survey)
+    assert survey["OPP-B1"]["Limit_cm"] == "360"
+    assert endpoints(survey["S201"]) == (4, 24)
+    assert survey["S060"]["Limit_cm"] == "600"
+
+
+def test_tajogaite_road_and_conflicting_roof_log():
+    groups = sections("tajogaite-2021")
+    assert [b["Thickness"] for b in groups["R13"]] == ["20", "8", "16", "26"]
+    assert sum(1 for rows in groups.values() if rows[0]["SectionCompleteness"] == "complete") == 263
+    assert tuple(map(sum, zip(*map(endpoints, groups["DSLP-6"])))) == (61, 62)
+    survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["tajogaite-2021"]["expanded_survey"]["reported_file"])}
+    assert len(survey) == 285 and {"DSLP-6", "LP68"}.isdisjoint(survey)
+    assert survey["DSLP-18"]["Limit_cm"] == "60"
+    assert survey["LM"]["Thickness"] == "100"
+    assert endpoints(survey["LP5"]) == (Decimal("73.10"), Decimal("73.97"))
+
+
+def test_hongo_and_the_unresolved_ho_i_contact():
+    groups = sections("fuji-1707")
+    assert [(r["Phases"], r["Thickness"]) for r in groups["HO-072"]] == [("A", "0.2"), ("post_A", "1.8")]
+    assert {r["SectionCompleteness"] for r in groups["HO-072"]} == {"complete"}
+    assert groups["HO-060"][0]["SectionCompleteness"] == "partial"
+    for key in ("020418-3", "020804-2", "020804-5"):
+        row, = groups["GS732-" + key]
+        assert (row["Phases"], row["PhaseAttribution"]) == ("A|B|A+B", "ambiguous")
+        assert row["SectionCompleteness"] == "unknown"
+
+
+def test_bounded_distal_beds_and_interim_ash():
+    groups = sections("ytt")
+    for key in ("T006", "T007"):
+        b, = groups[key]
+        assert (b["SectionCompleteness"], b["SequenceScope"]) == ("complete", "undifferentiated_distal")
+    assert groups["P03"][0]["SectionCompleteness"] == "partial"
+    groups = sections("reventador-2002")
+    assert len(groups) == 68 and {"S4", "S5"}.isdisjoint(groups)
+    assert {k for k, (b,) in groups.items() if b["SectionCompleteness"] == "partial"} == (
+        {f"S{i}" for i in range(1, 37) if i not in (4, 5)} | {"SEQU"})
+    for key in ("S14", "S15"):
+        assert endpoints(groups[key][0]) == (0, Decimal("0.05"))

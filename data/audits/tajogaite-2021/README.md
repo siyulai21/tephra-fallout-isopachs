@@ -1,5 +1,7 @@
 # Tajogaite 2021 · field evidence and reconstruction
 
+[Expanded survey, phase assignments and holdout results](PHASES.md) · The original survey below remains available for comparison.
+
 [Reported observations](../../inputs/tajogaite-2021-field-surveys-reported.csv) · [Fitting input](../../inputs/tajogaite-2021-field-surveys-fitting.csv) · [Decision ledger](localities.csv) · [Provenance](provenance.json) · [Sources, rights and replay](../../sources/tajogaite-2021/README.md)
 
 **282 distinct locations** document the September–December 2021 eruption on La Palma. The target is bulk thickness of accumulated ash and lapilli fallout from this eruption, in centimetres. There are 262 preserved totals and 20 early sums interpreted as conditional minima. This compilation is strongest for comparisons on the island. The extraordinary density of measurements close to the source coexists with the absence of positive thickness readings beyond 21 km. The series of inspections extends to 25.31 km, including field zeros. Most of the current whole-Earth model integral lies beyond that radius. Treat it as a diagnostic extrapolation. The [matched-area and sensitivity analysis](SENSITIVITY.md) separates the island, the distal prediction and published estimates.

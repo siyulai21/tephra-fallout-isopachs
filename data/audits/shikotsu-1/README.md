@@ -1,5 +1,7 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
+[Expanded survey, phase assignments and holdout results](PHASES.md) · The original survey below remains available for comparison.
+
 Spfa-1 records the pumice and ash fallout of the VEI 7 Shikotsu caldera-forming eruption in Hokkaido about 45–46 ka. The principal input includes primary pumice and distal beds correlated with the eruption, including possible co-ignimbrite ash in the Sea of Japan. It excludes the Shikotsu ignimbrite and deposits from other eruptions. The vent is Yamamoto’s published caldera centre at 42.74822° N, 141.33339° E. [GSJ hazard map, Table 7](https://www.gsj.jp/data/ASIA/PDF/GSJ_MAP_ASIA-E_HZD02_2016_D.pdf#page=7) · [Eruption chronology](https://doi.org/10.1186/s40623-025-02255-0) · [Yamamoto, GSJ Open-File 632](https://www.gsj.jp/data/openfile/no0632/gsj_openfile_632.pdf)
 
 ## Locality reconciliation

@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/ytt-second-review-reported.csv) · [Fitting CSV](../../data/inputs/ytt-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/YTT/second-review/provenance.json)
 
+[Phase observations](../../data/inputs/ytt-phases.csv) · [109 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 2 complete, 3 partial, 104 unknown
+
 The broad northwest lobe underestimates beds of 10 and 12 cm at Tejpur and Morgaon. The 95% prediction intervals covered 4 of 7 withheld distal measurements. The 0.1 cm ceiling at Lake Malawi depends on the conversion from shard counts to ash thickness. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 98/109 records.**
 
 ![Youngest Toba Tuff eruption (YTT) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)

@@ -1,5 +1,7 @@
 # Aso-4 fallout occurrence and field review
 
+[Expanded survey, phase assignments and holdout results](PHASES.md) · The original survey below remains available for comparison.
+
 The revised principal dataset contains **116 localities** for primary Aso-4 fallout, dated to 86.4 ± 1.1 ka. There are 89 reported measurements, 3 reported minima, 9 upper limits and 15 two-sided intervals. The 3 minima enter the fit at their reported values. Relative to the preceding 92-site edition, 27 localities entered, two records at Tsurushima became one observation, and the 35 cm Tonokori deposit moved to the flow inventory. The later Wakasa Bay core review moved one patch-bearing sample from the fitted table to the occurrence inventory. The six historical pseudo rows are excluded. Each accepted locality has a stable ID, coordinates, age attribution, source, observation type, original or interpreted value, and a preservation or provenance qualification. [Reported observations](../../../eruptions/Aso-4_occurrence_review.csv) · [Effective fitting data](../../../eruptions/Aso-4_occurrence_review_fit.csv) · [Locality ledger](localities.csv) · [Previous-input crosswalk](previous-input-crosswalk.csv) · [Eruption age](https://doi.org/10.1016/j.jquageo.2019.01.005)
 
 ## Hole 797B and Yasuda

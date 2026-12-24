@@ -1308,6 +1308,17 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
 
 def preserved_survey(slug, phases):
     """Expand an opening-fall field to the surviving airfall at each section."""
+    if slug == "shikotsu-1":
+        # The A and F logs share a reach locator with the B log. Only the
+        # continuous Fig. 8 B column contributes to the single-field minimum.
+        phases = [r for r in phases if r["SectionID"] not in {"OPP-A", "OPP-F"}]
+        return list(section_survey(phases, use_coverage=True, preserve_single=True))
+    if slug == "tajogaite-2021":
+        # Biass et al. (2024), Fig. 3a and supplement pp. 10 and 14.
+        # The damaged roof log has incompatible component and package totals.
+        # LP68 has unresolved exposure on a lava-surrounded property.
+        phases = [r for r in phases if r["SectionID"] not in {"DSLP-6", "LP68"}]
+        return list(section_survey(phases, use_coverage=True, preserve_single=True))
     if slug in {"sakurajima-satsuma", "sakurajima-bunmei", "hunga-2022"}:
         # Preserve the field team's undivided readings, including ranges and
         # ceilings. Two S2 columns bound the surviving fallout between PDCs.
@@ -1415,6 +1426,9 @@ def verify_companions():
                                ("cordon-caulle-2011", None),
                                ("sakurajima-satsuma", None),
                                ("sakurajima-bunmei", None),
+                               ("tajogaite-2021", None),
+                               ("aso-4", None),
+                               ("shikotsu-1", None),
                                ("hunga-2022", None),
                                ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
@@ -1426,7 +1440,8 @@ def verify_companions():
             survey = preserved_survey(slug, phases)
             # The opening observation can carry a bed ID (HO-A-...) while
             # the expanded survey carries the shared section ID (HO-...).
-            opening_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in reported}
+            # The legacy Aso-4 sheet also contains six display-only points.
+            opening_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in reported if not r.get("Pseudo")}
             expanded_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in survey}
             if not opening_xy <= expanded_xy or len(expanded_xy) != len(survey):
                 raise ValueError(f"Reconcile the {slug} opening stations")
