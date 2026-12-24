@@ -12,15 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 24 December 2026 UTC · Salak
+
+[Orange Tuff](../../data/audits/salak-orange-tuff/README.md) adds 102 mapped field sites across one continuous Plinian fall. The catalogue has 50 eruptions, 5,904 observations and 30 phase registers. [USGS F7SJ1JJF](https://doi.org/10.5066/F7SJ1JJF) remains inaccessible. Seek its field register to check site identity and contacts, especially A045/A046, A061/A062 and the NW stations. The 29 minima document partial readings. Section coverage remains unresolved at 73 sites. Keep the linked transport-trend revision with the gap-thinning atlas.
+
 ## Handover on 24 December 2026 UTC · Milos
 
 [Firiplaka](../../data/audits/milos-firiplaka/README.md) adds 14 Aegean cores with undivided CA7 fallout. The catalogue has 49 eruptions, 5,802 sites and 29 phase registers. The marine age and onshore biotite ages differ. Resolve the original TR172-26 contact log, the possible pod layer at 53 and the onshore CA7 tie before expanding. The vent is a proxy. Use the linked transport-trend revision for comparison with the gap-thinning atlas.
-
-## Handover on 24 December 2026 UTC · Expansion
-
-[Laacher See](../../data/audits/Laacher-See/second-review/README.md) and [Minoan](../../data/audits/Minoan/occurrence-review/README.md) bring coverage to 28 of 48. Recheck the Nickenich I–V thickness conflict, the Holzmaar composite and possible repeats near Athinios. Keep the 25 Evans marker groups separate until a cross-panel station key is found. No principal survey inputs changed. Next missing tables include Campanian Ignimbrite and Ilopango.
-
-**Priority 2** verifies the initial conservative automatic `unknown` defaults against primary logs. They do not establish missing material. Resolved 169 [Fuji](../../data/audits/fuji-1707/speedway/README.md) rows and seven [Yellowstone](../../data/audits/Mazama/YELLOWSTONE.md) cores. The latter span MZ but lack a phase split. Revisit Ichikizuka C/D, Hudson, B-Tm and Corbetti. Young A001 still lacks evidence of the late ash or an intact top.
 
 ## Session cadence
 

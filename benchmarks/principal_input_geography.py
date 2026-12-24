@@ -34,6 +34,7 @@ SURVEY_RELIEF = {
     "corbetti-wkyp": ROOT / "data/audits/corbetti-wkyp/terrain.json",
     "sii-aks-1700": ROOT / "data/audits/sii-aks-1700/terrain.json",
     "kelud-2014": ROOT / "data/audits/kelud-2014/terrain.json",
+    "salak-orange-tuff": ROOT / "data/audits/salak-orange-tuff/terrain.json",
     "santa-maria-1902": ROOT / "data/audits/santa-maria-1902/terrain.json",
     "sunset-crater-1085": ROOT / "data/audits/sunset-crater-1085/terrain.json",
     "spurr-1992": ROOT / "data/sources/spurr-1992/relief/terrain.json",
@@ -48,7 +49,8 @@ def survey_tiles(slug):
     for tile in tiles:
         path = receipt.parent / tile["file"]
         allowed = {"cerro-negro-1995": (1,), "kilauea-1924": (1,), "al-madinah-1256": (1,), "oldoinyo-lengai-2007": (1,),
-                   "sii-aks-1700": (1,), "santa-maria-1902": (1, 3), "sunset-crater-1085": (1, 3), "kelud-2014": (1, 3, 15), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
+                   "sii-aks-1700": (1,), "salak-orange-tuff": (1, 3), "santa-maria-1902": (1, 3),
+                   "sunset-crater-1085": (1, 3), "kelud-2014": (1, 3, 15), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
         if (tile["case"] != slug or tile["arcseconds"] not in allowed
                 or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
             raise ValueError(f"Check observation relief for {slug}: {path.name}")
@@ -138,7 +140,7 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
         from src.empirical_isopach.visualization.relief import shade
         z = spurr_elevation(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)))
         rgb = shade(z, mask, x, y)
-    elif (ATLAS_CASE.get() in {"santa-maria-1902", "sunset-crater-1085"} and resolution == MAP_RESOLUTION
+    elif (ATLAS_CASE.get() in {"salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"} and resolution == MAP_RESOLUTION
           and max(np.ptp(x), np.ptp(y)) <= 60):
         from src.empirical_isopach.visualization.relief import sample_relief, shade
         z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)),

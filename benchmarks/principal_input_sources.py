@@ -155,6 +155,8 @@ def provenance_reader(slug):
                 "H": "Majalah Arkeologi Indonesia (2014)",
                 "P": "Malawani et al. (2019) · Fig. 1",
             }[identity[0]]
+        elif slug == "salak-orange-tuff":
+            label = "Harpel et al. (2019) · Fig. 5a"
         elif slug == "santa-maria-1902":
             label = {
                 "W": "Williams & Self (1983) · inset",
