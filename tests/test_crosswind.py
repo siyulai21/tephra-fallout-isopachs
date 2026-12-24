@@ -73,6 +73,22 @@ def constant(z):
     return SimpleNamespace(distribution=distribution)
 
 
+@pytest.mark.parametrize("n,active", [(0, False), (4, True)])
+def test_review_reports_bands_separately_from_transport_centres(monkeypatch, capsys, tmp_path, n, active):
+    from src.empirical_isopach import cli
+    from src.empirical_isopach.models import review
+
+    entry = dict(geological_screen=dict(disposition="inspect"),
+                 grid_peak=dict(cm=50., radius_km=0., nearest_km=1.))
+    report = {"baseline": "gap", "gap": entry, "angular-reach+crosswind": entry,
+              "candidate_checks_passed": True,
+              "crosswind_support": dict(bands=[{} for _ in range(n)], gradual_transport=active)}
+    monkeypatch.setattr(review, "review", lambda *args, **kwargs: report)
+    cli.main(["review", "mazama", "--model", "angular-reach+crosswind", "--output", str(tmp_path)])
+    state = "active" if active else "inactive"
+    assert f"{n} supported crosswind bands. Gradual transport {state}." in capsys.readouterr().out
+
+
 def test_uncertainty_and_smooth_handoff():
     d = plume()
     xy = rays(np.array([0, 90, 120]), 250.)

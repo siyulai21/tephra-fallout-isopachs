@@ -175,8 +175,11 @@ def main(argv=None):
             parser.error("Unknown eruption slug")
         with using_numerics(args.numerics):
             report = review(records[args.case], models[args.model], args.reference, args.output, baseline=args.baseline)
-        if "crosswind_support" in report:
-            counts = report["crosswind_support"]
+        counts = report.get("crosswind_support")
+        if counts and "bands" in counts:
+            state = "active" if counts["gradual_transport"] else "inactive"
+            print(f"{len(counts['bands'])} supported crosswind bands. Gradual transport {state}.")
+        elif counts:
             state = "Narrow transport active" if counts["active"] else "Original Angular Reach retained"
             if counts.get("trend_active"):
                 state = "Broad transport trend active"
