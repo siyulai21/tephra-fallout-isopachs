@@ -1,5 +1,9 @@
 # Millennium Eruption airfall, second field audit
 
+**[Expanded reconstruction](../../../../eruptions/b-tm/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 152 sites · **41.601 km³** on the [median map](../../../../eruptions/b-tm/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../../eruptions/b-tm/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+
+At Atosanupuri the interpolated median is 0.74 cm against 5 cm observed. All 22 measured distal beds fall inside their 95% prediction intervals, but the median 1 cm contour still misses that borehole.
+
 ## The two-phase register, 24 December 2026
 
 The [phase table](../../../inputs/b-tm-phases.csv) contains **160 readings at 152 sections**. It counts the two Tashirotai reports once, updates the position of section V and five Japanese stations and adds two Hokkaido excavations and the Atosanupuri borehole. The current survey records the Nakanogawa ash in the hand core labelled in Kase et al. (2022), Fig. 3D. The [principal map](../../../../eruptions/b-tm/README.md) and its combined-bed tables below retain the earlier positions and selection.
@@ -39,18 +43,11 @@ The 森川3遺跡 (2) report used here has SHA-256 `aadc86975fde1ccc37c6bd705d3b
 
 ### Expanded combined-bed survey
 
-[152 reported sites](../../../inputs/b-tm-expanded-reported.csv) · [Fitting input](../../../inputs/b-tm-expanded-fitting.csv) · [Three-scale isopachs](../../../../eruptions/b-tm/results/expanded-transport-trend.png)
+[152 reported sites](../../../inputs/b-tm-expanded-reported.csv) · [Fitting input](../../../inputs/b-tm-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/b-tm/results/expanded-transport-trend.png)
 
-At Atosanupuri the deposit is **5 cm** thick, yet the median surface gives just **0.74 cm**. The closest station, PK-GS1, has 0.5 cm against a fitted 1.03 cm. The 1 cm contour falls short of the borehole. Omitting Atosanupuri from the corrected survey reduces the median integral by 3.42 km³.
+At Atosanupuri the deposit is **5 cm** thick, yet the transport-trend median surface gives just **0.74 cm**. The closest station, PK-GS1, has 0.5 cm against a fitted 1.03 cm. The 1 cm contour falls short of the borehole. Omitting Atosanupuri from the corrected survey reduces the median integral by 3.42 km³.
 
-The [registry](../../../datasets.json) identifies the fitting table and map by hash. In a fresh directory run
-
-```sh
-tephra-isopachs fit data/inputs/b-tm-expanded-reported.csv --model angular-reach+transport-trend --numerics accelerated --output results/btm-v01
-python -m benchmarks.phase_sources --expanded-plate b-tm results/btm-v01 results/btm-v01.png
-```
-
-Use the same CSV path at `56bc7158` for the prior survey. Both editions have 152 sites. The new edition adds V01, corrects five positions and withdraws the separate Tashirotai map point. Nakanogawa's instrument correction leaves its numerical inputs intact. For individual omission checks drop only the named row from the current CSV. For the overlap sensitivity insert the original old-031 at its former position in the file. Use the registered `b-tm` input for the 150-site control and `angular-reach+regional-flanks` for the additional model check. Give each fit its own output directory. The 150-site principal publication remains unchanged.
+The [registry](../../../datasets.json) identifies the [expanded publication](../../../README.md#publishing-an-expanded-survey) by model and checksums. The historical transport comparisons used `data/inputs/b-tm-expanded-reported.csv` and `--model angular-reach+transport-trend`. Use the same CSV path at `56bc7158` for the prior survey. Both editions have 152 sites. The new edition adds V01, corrects five positions and withdraws the separate Tashirotai map point. Nakanogawa's instrument correction leaves its numerical inputs intact. For individual omission checks drop only the named row from the current CSV. For the overlap sensitivity insert the original old-031 at its former position in the file. Use the registered `b-tm` input for the 150-site control and the published 152-site regional-flanks fit for the corrected survey. Give each fit its own output directory. The 150-site principal publication remains unchanged.
 
 | Survey and model | Earth integral in km³, median (pointwise Q1, Q3) | Segmented exponential | Power law | Weibull |
 |---|---:|---:|---:|---:|

@@ -182,6 +182,52 @@ def test_primary_publication_matches_each_map_and_case():
         assert error == pytest.approx(report["fit"]["station_max_error_log10_cm"], abs=1e-9)
 
 
+def test_expanded_publications_use_the_primary_method_on_their_own_survey():
+    # Pin the pre-#340 input and map revisions. A later revision of the
+    # same eruption must publish a full packet. verify_companions checks
+    # the complete digests against the actual files.
+    historical = {
+        "aniakchak-1931-t1": ("4580f7b570d4e68f", "53c3deca"),
+        "askja-1875": ("774e847a9c088155", "cd8975d7"),
+        "cordon-caulle-2011": ("70cf71bded4733f3", "6ac49860"),
+        "el-chichon-1982": ("3d95c0a816bcaa16", "490dc84f"),
+        "hudson-1991": ("0f66302db96b8edf", "b1e1b343"),
+        "hunga-2022": ("4fb6f7f6ec757d9c", "5c06c001"),
+        "pinatubo-1991-layer-c": ("c5e17733371bafb0", "38dfdbd5"),
+        "sakurajima-bunmei": ("998e42a913c46115", "2f0f226f"),
+        "sakurajima-satsuma": ("a1535c27bb90b771", "d0a69d8c"),
+        "taupo-232": ("9c874ab0437647d5", "bd1e8a20"),
+    }
+    for record in datasets():
+        survey = record.get("expanded_survey")
+        if not survey:
+            continue
+        if "model" not in survey:
+            assert historical.get(record["slug"]) == (survey["input_sha256"][:16], survey["map_sha256"][:8])
+            continue
+        assert survey["model"] == MODEL
+        folder = catalogue.expanded_folder(record)
+        data, _, _, receipt, _ = catalogue.expanded_fit(record, folder, published=True)
+        assert receipt["model"] == MODEL
+        assert receipt["input_sha256"] == survey["input_sha256"]
+        field = read_grid(folder / "median-grid.npz")
+        assert within_cells(field)[0] == pytest.approx(receipt["median_map_volume_km3"], rel=1e-10)
+        sites = pd.read_csv(folder / "sites.csv")
+        np.testing.assert_array_equal(sites.row_id, data.row_ids)
+        np.testing.assert_allclose(field.at_xy(*data.xy.T), np.log10(sites.interpolated_median_cm), atol=1e-9)
+        case = (catalogue.CASES / record["slug"] / "README.md").read_text(encoding="utf-8")
+        assert f"(results/expanded/{MODEL}/deposit.png)" in case
+        assert "expanded-transport-trend.png" not in case
+
+
+@pytest.mark.parametrize("key", ["model", "input_sha256", "map_sha256", "artifacts_sha256"])
+def test_expanded_publication_rejects_a_stale_edition(key):
+    record = next(r for r in datasets() if r["slug"] == "mazama")
+    stale = dict(record["expanded_survey"], **{key: TRANSPORT_TREND if key == "model" else "0" * 64})
+    with pytest.raises(ValueError):
+        catalogue.expanded_fit(dict(record, expanded_survey=stale), catalogue.expanded_folder(record), published=True)
+
+
 def test_transport_trend_and_smooth_narrow_share_archived_development_splits():
     keys = ["eruption", "design", "fold"]
     trend = pd.read_csv("comparisons/transport-trend.csv").set_index(keys).sort_index()

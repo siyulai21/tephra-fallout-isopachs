@@ -20,6 +20,8 @@ python -m scripts.build_catalogue --verify
 python -m scripts.release_artifacts --build-case atlas-only --output results/atlas-review
 ```
 
+For a revised field survey, follow the [expanded publication procedure](../data/README.md#publishing-an-expanded-survey). The case page links each edition to its own map and scores. The builder checks the primary model, both CSVs, the reviewed file hashes, the volume estimates and the training and test IDs without refitting.
+
 For a new case with no historical wrapped edition, set `"wrapped_archive": false` in the registry. Existing entries default to the archived edition. The publication tools preserve their checks, receipts and page sections. A registered `phases_file` appears with the reported and fitting CSVs. The phase rows stay separate from the master export to prevent double counting.
 
 Use the [release procedure](../docs/maintenance/README.md#upload-without-a-personal-token) to publish and verify the atlas. Keep the [earlier comparison tools](../benchmarks/wrapped_angular/README.md) for wrapped products only. A competing smooth-narrow fit uses its own identity and output folder. Its scores never fill a missing primary test.

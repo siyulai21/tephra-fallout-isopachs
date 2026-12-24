@@ -1464,24 +1464,15 @@ def preserved_survey(slug, phases):
 
 
 def expanded_plate(slug, fit, output):
-    """Caption an expanded survey from the matching transport-trend grid."""
-    from src.empirical_isopach.core.observations import read_observations
+    """Caption an expanded survey from a signed primary fit of this exact edition."""
+    from scripts.publish_catalogue import expanded_fit
     from src.empirical_isopach.visualization.deposit_field import read_grid
     from src.empirical_isopach.visualization.deposit_maps import plate
 
     record = index(json.loads((DATA / "datasets.json").read_text())["datasets"], "slug")[slug]
-    edition = record["expanded_survey"]
-    data, meta = read_observations(DATA / edition["file"])
-    receipt = json.loads((Path(fit) / "deposit.json").read_text())
-    grid = Path(fit) / "median-grid.npz"
-    if (receipt["model"] != "angular-reach+transport-trend" or not receipt["integration_passed"]
-            or meta["input_sha256"] != receipt["input_sha256"]
-            or receipt["input_sha256"] != edition["input_sha256"]
-            or sha256(grid.read_bytes()).hexdigest() != receipt["median_grid_sha256"]):
-        raise ValueError(f"Check the signed grid for {slug}")
-    if "presentation" in edition:
-        receipt["presentation"] = dict(record["presentation"], **edition["presentation"])
-    plate(output, read_grid(grid), data, meta, receipt["eruption"], receipt)
+    data, meta, _, receipt, _ = expanded_fit(record, Path(fit))
+    receipt["presentation"] = meta["presentation"]
+    plate(output, read_grid(Path(fit) / "median-grid.npz"), data, meta, record["name"], receipt)
 
 
 def expanded_phase_bytes(slug, phases, survey):
@@ -1582,6 +1573,7 @@ def novarupta_survey(reported, phases):
 
 def verify_companions():
     """Check component registers, matching single-field surveys and rendered maps together."""
+    from scripts.publish_catalogue import expanded_fit, expanded_folder
     from src.empirical_isopach.core.fitting import fitting_bytes
 
     records = index(json.loads((DATA / "datasets.json").read_text())["datasets"], "slug")
@@ -1648,9 +1640,12 @@ def verify_companions():
         fit = fitting_bytes(source)
         if fit != (DATA / edition["file"]).read_bytes() or sha256(fit).hexdigest() != edition["input_sha256"]:
             raise ValueError(f"Check the {slug} expanded fit")
-        image = ROOT / "eruptions" / slug / "results/expanded-transport-trend.png"
-        if sha256(image.read_bytes()).hexdigest() != edition["map_sha256"]:
-            raise ValueError(f"Review the {slug} expanded survey map")
+        if "model" in edition:
+            expanded_fit(record, expanded_folder(record), published=True)
+        else:
+            image = ROOT / "eruptions" / slug / "results/expanded-transport-trend.png"
+            if sha256(image.read_bytes()).hexdigest() != edition["map_sha256"]:
+                raise ValueError(f"Review the {slug} expanded survey map")
         print(slug, len(phases), "phase readings,", len(survey), "expanded observations")
 
 

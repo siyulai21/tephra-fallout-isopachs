@@ -10,7 +10,11 @@
 
 [Phase observations](../../data/inputs/aira-osumi-phases.csv) · [214 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 25 complete, 173 partial, 16 unknown
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/aira-osumi-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/aira-osumi/PHASES.md)
+**Expanded field survey** · [Reported CSV](../../data/inputs/aira-osumi-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-expanded-fitting.csv) · [Phase assignments](../../data/audits/aira-osumi/PHASES.md)
+
+[Angular Reach + gap and flank thinning](results/expanded/angular-reach+regional-flanks/README.md) · 197 observations · **280 km³** on the [expanded map](results/expanded/angular-reach+regional-flanks/deposit.png) · [Holdouts](results/expanded/angular-reach+regional-flanks/README.md#withheld-field-observations) · [Thickness–area estimates](results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+
+The expanded survey includes late ash and 157 minima. Its 95% intervals cover just two of 24 measured distal beds. The map and scores below cover only the 178 Ōsumi pumice observations.
 
 Two outcrops southeast of the vent preserve at least 40 m of Ōsumi pumice each. The map gives only 5.0 and 6.1 m there. The thin offshore margins remain uncertain. The separate expanded survey includes the later co-ignimbrite ash and marine beds. This map covers only the opening pumice. Without continued axial support, the added flank rule stays inactive.
 

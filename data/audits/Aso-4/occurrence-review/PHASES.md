@@ -1,6 +1,10 @@
 # Aso-4 ash in the Jōetsu cores
 
-[116-site edition](README.md) · [Phase register](../../../inputs/aso-4-phases.csv) · [118-site survey](../../../inputs/aso-4-expanded-reported.csv) · [Fitting data](../../../inputs/aso-4-expanded-fitting.csv) · [Transport-trend map](../../../../eruptions/aso-4/results/expanded-transport-trend.png)
+**[Expanded reconstruction](../../../../eruptions/aso-4/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 118 sites · **570.08 km³** on the [median map](../../../../eruptions/aso-4/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../../eruptions/aso-4/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+
+The 95% prediction intervals cover 19 of 26 measured distal beds. The 1 cm contour extends about 3,630 km from the vent and much of the offshore field remains unsampled.
+
+[116-site edition](README.md) · [Phase register](../../../inputs/aso-4-phases.csv) · [118-site survey](../../../inputs/aso-4-expanded-reported.csv) · [Fitting data](../../../inputs/aso-4-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/aso-4/results/expanded-transport-trend.png)
 
 The expanded survey adds two **conditional upper limits** off central Honshu. Each is the greatest reported thickness of a bioturbated layer. If local mixing kept all the ash in that layer, the ash alone cannot exceed it. Winnowing or mixing outside it could invalidate the ceiling. The earlier comparison below isolates the two additions before the position changes.
 
@@ -58,7 +62,7 @@ Searches followed 阿蘇4火山灰, 屈斜路, 網走, cruise IDs, leg and hole 
 
 ## Revised 118-site comparison
 
-Use the [expanded survey commands](../../../README.md) with the reported CSV at `0ab3d822` for the previous fit and at this revision for the new one. Both use angular reach with transport trend. The regional flanks comparison uses the revised input. Volumes in km³ integrate the median and pointwise quartile surfaces over Earth. There is no joint volume interval. The last three columns use the site-supported thickness–area fits.
+The [expanded publication](../../../README.md#publishing-an-expanded-survey) uses regional flanks on the revised input. For the historical comparison both the survey at `0ab3d822` and the revision used `--model angular-reach+transport-trend`. Volumes in km³ integrate the median and pointwise quartile surfaces over Earth. There is no joint volume interval. The last three columns use the site-supported thickness–area fits.
 
 | Survey | Median | Q25 | Q75 | Segmented exponential | Power law | Weibull |
 |---|---:|---:|---:|---:|---:|---:|

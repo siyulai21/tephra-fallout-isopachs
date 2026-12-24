@@ -1,5 +1,9 @@
 # What does a thin ash sample represent?
 
+**[Expanded reconstruction](../../../eruptions/novarupta-1912/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 78 sites · **18.301 km³** on the [median map](../../../eruptions/novarupta-1912/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../eruptions/novarupta-1912/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+
+The 95% prediction intervals cover all 19 distal measurements, but the median smooths the contrast between Kodiak and Shuyak. Measured log loss rises from 1.954 to 2.134 when holding out quadrants.
+
 [24 December survey and holdout checks](#island-survey-and-prediction-checks) · 19 December 2026 · [1912 field audit](README.md) · [Layer experiment](../../../comparisons/phase-fields/novarupta/README.md) · [Log cards](PLATE.md)
 
 **Keep the isolated E and H readings out of the cumulative input.** The 15 readings at the end of [Table 3a](../../sources/novarupta-1912/stations.csv) describe E or H at 14 sections. Juhle Fork section 70 has both. The thickness of the rest of that section is unknown. The [locality ledger](localities.csv) now leaves S76H unlinked. It remains separate from S7 in the evidence and excluded from tests that use S7. No added independent position or cumulative thickness follows from the new section identity.
@@ -204,9 +208,9 @@ At 662K1 the next ash starts at 41 cm. Keep the two beds separate. Hampton warns
 
 ## Island survey and prediction checks
 
-24 December 2026 UTC · [Revised observations](../../inputs/novarupta-1912-expanded-reported.csv) · [Fitting table](../../inputs/novarupta-1912-expanded-fitting.csv) · [Transport-trend map](../../../eruptions/novarupta-1912/results/expanded-transport-trend.png)
+24 December 2026 UTC · [Revised observations](../../inputs/novarupta-1912-expanded-reported.csv) · [Fitting table](../../inputs/novarupta-1912-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/novarupta-1912/results/expanded-transport-trend.png)
 
-**Retain the revised field observations. The map still misses the contrast between the two islands.** The 78 positions supply 62 measurements, 10 minima and six ranges. The 25 other sections in the phase register supply selected beds. The [72-site publication](../../../eruptions/novarupta-1912/README.md) keeps its original signed inputs. The regional-flanks replay and omission checks below are local comparisons.
+**Retain the revised field observations. The map still misses the contrast between the two islands.** The 78 positions supply 62 measurements, 10 minima and six ranges. The 25 other sections in the phase register supply selected beds. The [72-site publication](../../../eruptions/novarupta-1912/README.md) keeps its original signed inputs. The regional-flanks row for 78 sites gives the expanded publication. The transport and omission runs are comparisons.
 
 ### Volume and predictive loss
 
@@ -245,4 +249,4 @@ The thickest doubling level enclosing at least 90% of sites changes from 2 cm (6
 
 The power tail diverges on an infinite plane and the Weibull scale is unidentified. Their matching values reflect the same limiting behaviour. They depend on extrapolated ash and cannot independently corroborate the integrated volume.
 
-For replay, run the [expanded edition commands](../../README.md) for `novarupta-1912` and substitute `angular-reach+regional-flanks` for the second fit. Use fresh output directories. For the two transport checks drop SH-DM, SH-BT and SH-SP together or KN60 and KN62 together from the reported table, preserving order and the revised S5 qualifier. The original controls use the registered slug. Run `python -m benchmarks.novarupta` and `python -m benchmarks.phase_sources --verify-companions` to reconcile the observations and map.
+See the [expanded edition procedure](../../README.md#publishing-an-expanded-survey) for `novarupta-1912`. The historical transport comparisons used `--model angular-reach+transport-trend` in separate directories. For the two transport checks drop SH-DM, SH-BT and SH-SP together or KN60 and KN62 together from the reported table, preserving order and the revised S5 qualifier. The original controls use the registered slug. Run `python -m benchmarks.novarupta` and `python -m benchmarks.phase_sources --verify-companions` to reconcile the observations and map.

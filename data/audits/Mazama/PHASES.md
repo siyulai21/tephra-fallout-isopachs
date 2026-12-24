@@ -1,5 +1,9 @@
 # Mazama field sections, Saanich Inlet drill sites and Montana ash beds
 
+**[Expanded reconstruction](../../../eruptions/mazama/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 312 sites · **99.58 km³** on the [median map](../../../eruptions/mazama/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../eruptions/mazama/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+
+The 95% intervals cover 79.2% of measured beds on average across withheld quadrants. The five Montana ceilings depend on the interpretation of the host sediment.
+
 The [phase table](../../inputs/mazama-phases.csv) has **525 readings at 321 sections**. It covers all [304 climactic records](../../inputs/mazama-young-sections-reported.csv), nine additional Young sections, two marine sites, one trench and five Montana exposures. The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The wider field sequence also contains possible precursors. Keep the two inputs separate.
 
 ## Which units can be reconstructed together?
@@ -99,9 +103,9 @@ RWL-5 has the greatest location uncertainty. The section uses government lots in
 
 ## Expanded climactic survey
 
-[312 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Three-scale isopachs](../../../eruptions/mazama/results/expanded-transport-trend.png)
+[312 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/mazama/results/expanded-transport-trend.png)
 
-Use `tephra-isopachs fit data/inputs/mazama-expanded-reported.csv --model angular-reach+transport-trend --numerics accelerated --output results/mazama-expanded` in a fresh directory. Repeat with `angular-reach+regional-flanks` for the gap and flank comparison. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
+The [expanded publication](../../README.md#publishing-an-expanded-survey) uses the 312-site regional-flanks fit. The historical transport comparison used `--model angular-reach+transport-trend`. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
 
 ### Effect of the Montana limits
 

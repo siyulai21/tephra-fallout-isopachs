@@ -1,6 +1,10 @@
 # Shikotsu · separating fall beds from flow deposits
 
-[Original 292-site survey](README.md) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Revised survey](../../inputs/shikotsu-1-expanded-reported.csv) · [Fitting data](../../inputs/shikotsu-1-expanded-fitting.csv) · [Transport-trend map](../../../eruptions/shikotsu-1/results/expanded-transport-trend.png)
+**[Expanded reconstruction](../../../eruptions/shikotsu-1/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 292 sites · **181.94 km³** on the [median map](../../../eruptions/shikotsu-1/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../eruptions/shikotsu-1/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+
+The revised constraints change the roles of seven readings while retaining all 292 positions. Distal prediction intervals cover 61 of 65 measured beds at the 95% level.
+
+[Original 292-site survey](README.md) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Revised survey](../../inputs/shikotsu-1-expanded-reported.csv) · [Fitting data](../../inputs/shikotsu-1-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/shikotsu-1/results/expanded-transport-trend.png)
 
 The revised field still uses **292 positions**. At Opoppu the mapped section now has at least 360 cm of primary fall. Six earlier depths are measured basal packages. Treating them as minima changes their validation role while preserving the fitted value.
 

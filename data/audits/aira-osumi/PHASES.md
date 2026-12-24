@@ -1,5 +1,9 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
+**[Expanded reconstruction](../../../eruptions/aira-osumi/results/expanded/angular-reach+regional-flanks/README.md)** · Angular Reach with regional flanks · 197 sites · **279.95 km³** on the [median map](../../../eruptions/aira-osumi/results/expanded/angular-reach+regional-flanks/deposit.png) · [Thickness–area estimates](../../../eruptions/aira-osumi/results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
+
+Only two of the 24 measured distal beds fall inside the 95% prediction intervals. The 157 minima and the change from opening pumice to multi-phase fallout limit comparisons with the 178-site map.
+
 The [phase register](../../inputs/aira-osumi-phases.csv) contains **245 readings from 214 physical sections**, including all 178 earlier sites. It adds 67 readings and 36 sections. U1426 and KH79-3 station 3 each have two cores. The [original survey](README.md) and catalogue volume describe only the opening fall. The [expanded survey](../../inputs/aira-osumi-expanded-reported.csv) follows the airborne sequence. It is a sensitivity test, with 157 minimum thicknesses among 197 stations.
 
 ## Interpreting the strata
@@ -72,7 +76,7 @@ The [reported survey](../../inputs/aira-osumi-expanded-reported.csv) uses one lo
 
 ### Current 197-station survey
 
-Use the [expanded survey commands](../../README.md) with the reported CSV at `0ab3d822` for the previous fit and at this revision for the new one. Both use angular reach with transport trend. The regional flanks comparison uses the revised input. Volumes in km³ integrate the median and pointwise quartile surfaces over Earth. There is no joint volume interval. The last three columns use the site-supported thickness–area fits.
+The [expanded publication](../../README.md#publishing-an-expanded-survey) uses regional flanks on the revised input. For the historical comparison both the survey at `0ab3d822` and the revision used `--model angular-reach+transport-trend`. Volumes in km³ integrate the median and pointwise quartile surfaces over Earth. There is no joint volume interval. The last three columns use the site-supported thickness–area fits.
 
 | Survey | Median | Q25 | Q75 | Segmented exponential | Power law | Weibull |
 |---|---:|---:|---:|---:|---:|---:|
@@ -96,7 +100,7 @@ Holdouts give negative log loss by observation type with counts in parentheses. 
 
 **The four southern marine sites strongly affect the result.** Removing KT84-14-P1, KH82-4-8, KH76-2-7 and CSH1 together leaves 193 stations and gives 185.09 km³, geographic measured loss 4.4541 and 32.9% measured coverage. Keeping those four and removing the less secure P104, M2, M4 and M5 readings instead gives 321.47 km³, geographic loss 2.2439 and 84.7% coverage. The marine logs change both the sampled bearings and the distribution of measured depths.
 
-The [revised map](../../../eruptions/aira-osumi/results/expanded-transport-trend.png) closes seven levels. The outer 4 cm line reaches 1,078 km at 72° and contains 191 of 197 observations. The 8 cm line misses eight of thirteen measured beds at least that thick. The western lobe extends past the Okinawa Trough. Near the vent the median is 4.31 and 5.38 m at G016 and G017 against minima of 40 m. At intermediate scale the thick axis extends east across southern Kyushu. Farther out the model gives 6.56 and 6.70 cm at U1428A and U1429C against 8 and 48 cm. The median at C3 is 6.04 cm against 1.5 cm. These discrepancies warrant site checks even where the mapped layers appear continuous.
+The [archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/aira-osumi/results/expanded-transport-trend.png) closes seven levels. The outer 4 cm line reaches 1,078 km at 72° and contains 191 of 197 observations. The 8 cm line misses eight of thirteen measured beds at least that thick. The western lobe extends past the Okinawa Trough. Near the vent the median is 4.31 and 5.38 m at G016 and G017 against minima of 40 m. At intermediate scale the thick axis extends east across southern Kyushu. Farther out the model gives 6.56 and 6.70 cm at U1428A and U1429C against 8 and 48 cm. The median at C3 is 6.04 cm against 1.5 cm. These discrepancies warrant site checks even where the mapped layers appear continuous.
 
 The largest empty sector spans 20.4° and accounts for 3.4% of integrated volume. The power fit extrapolates 1,576.81 km³ beyond the selected core and diverges on an infinite plane. The Weibull scale is unidentified. Its matching estimate supplies no independent confirmation.
 

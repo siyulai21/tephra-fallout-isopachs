@@ -10,7 +10,9 @@
 
 [Phase observations](../../data/inputs/tajogaite-2021-phases.csv) · [287 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 263 complete, 21 partial, 3 unknown
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/tajogaite-2021/PHASES.md)
+**Expanded field survey** · [Reported CSV](../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Phase assignments](../../data/audits/tajogaite-2021/PHASES.md)
+
+[Angular Reach + gap and flank thinning](results/expanded/angular-reach+regional-flanks/README.md) · 285 observations · **0.06897 km³** on the [expanded map](results/expanded/angular-reach+regional-flanks/deposit.png) · [Holdouts](results/expanded/angular-reach+regional-flanks/README.md#withheld-field-observations) · [Thickness–area estimates](results/expanded/angular-reach+regional-flanks/volume-methods/volume-methods.csv)
 
 Las Manchas, LP5 and the road beneath lava at DSLP-18 extend the 282-site survey shown below. Two uncertain exposures remain in the phase register only.
 
