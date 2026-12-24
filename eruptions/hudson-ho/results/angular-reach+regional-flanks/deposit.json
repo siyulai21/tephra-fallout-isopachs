@@ -1,0 +1,503 @@
+{
+  "protocol": "angular-reach-regional-flanks-v1",
+  "model": "angular-reach+regional-flanks",
+  "model_label": "Angular Reach + gap and flank thinning",
+  "domain": "WGS84 whole Earth",
+  "input_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619",
+  "median_map_volume_km3": 22.169749713941265,
+  "thickness_band": {
+    "probabilities": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "volumes_km3": [
+      8.835394403324226,
+      22.169749713941265,
+      71.50326435732151
+    ],
+    "independent_integrals": [
+      {
+        "points_per_scramble": 4096,
+        "km3": [
+          [
+            8.837547808701132,
+            22.175230935119206,
+            71.54532933973624
+          ],
+          [
+            8.830587888779565,
+            22.15761137972026,
+            71.43974781388403
+          ]
+        ],
+        "half_grid_km3": [
+          [
+            8.840410196015338,
+            22.186837941279983,
+            71.65520637570457
+          ],
+          [
+            8.834510474704556,
+            22.16064144784903,
+            71.43020041790787
+          ]
+        ],
+        "relative_change": [
+          0.0007878499509780258,
+          0.0007948759645869434,
+          0.0014768188115013047
+        ]
+      }
+    ],
+    "relative_ratio_change": [
+      5.39925292799559e-05,
+      0.0,
+      0.0006819430470454891
+    ],
+    "definition": "Mean of paired integral ratios times the median grid integral",
+    "passed": true
+  },
+  "outer_contour": {
+    "level_cm": 2.0,
+    "target_fraction": 0.9,
+    "minimum_enclosed": 9,
+    "accepted_rows": 9,
+    "inside": 9,
+    "target_met": true,
+    "next_level_inside": 8,
+    "row_ids": [
+      2,
+      6,
+      3,
+      5,
+      9,
+      7,
+      8,
+      4,
+      10
+    ],
+    "mapped_log10_cm": [
+      1.830456887453248,
+      1.8361300334983026,
+      1.7349662135651498,
+      1.7931625225443641,
+      1.7181342777619941,
+      1.698969703632818,
+      1.4013364397659518,
+      1.6709332833670243,
+      0.3177372905882283
+    ]
+  },
+  "inner_contour": {
+    "level_cm": 64.0,
+    "inside": 2,
+    "row_ids": [
+      2,
+      6
+    ]
+  },
+  "full_bounds_km": [
+    -86.16304977331575,
+    -78.22030706008815,
+    251.5936835494584,
+    196.26372788795766
+  ],
+  "near_bounds_km": [
+    -100.0,
+    -100.0,
+    100.0,
+    100.0
+  ],
+  "reached_antipodal_rim": false,
+  "levels_cm": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0,
+    512.0,
+    1024.0
+  ],
+  "median_grid_sha256": "2c034a8f2e1f9024a6783573d6bb155cfe8847cbe4feebf304d61a286b4a661a",
+  "thickness_area_sha256": "d50892995c4e9f732e7449996670c4dd8bf2806adbc7d2e068db19cba1bbb683",
+  "grid_shape": [
+    193,
+    240
+  ],
+  "independent_integrals": [
+    {
+      "points_per_scramble": 4096,
+      "km3": [
+        22.175230935119206,
+        22.15761137972026
+      ],
+      "half_grid_km3": [
+        22.186837941279983,
+        22.16064144784903
+      ],
+      "relative_change": 0.0007948759645869434
+    }
+  ],
+  "coarse_grid_volume_km3": 22.164621823596192,
+  "lower_quadrature_order_volume_km3": 22.16974968276971,
+  "field_replay_relative_difference": 0.0001501621077164561,
+  "integration_passed": true,
+  "maximum_display_edge_cm": 1.0936487511329847,
+  "antipodal_ring_maximum_cm": 2.5198853080481854e-62,
+  "check_points_x_y_km_log10_cm": [
+    [
+      0.0,
+      0.0,
+      3.2133238758116196
+    ],
+    [
+      0.9545666917195131,
+      1.7561844945471008,
+      3.1782280178988542
+    ],
+    [
+      3.7653335288890273,
+      2.30489436115136,
+      3.1591335481605793
+    ],
+    [
+      9.745028371181744,
+      0.2549055135704067,
+      3.021918838803496
+    ],
+    [
+      18.91144659211193,
+      -10.256930333430654,
+      2.3190606801114013
+    ],
+    [
+      24.820220624151975,
+      -40.45894752348385,
+      0.834505541050678
+    ],
+    [
+      2.744946229106073,
+      -104.71146538799056,
+      -1.4866868580411385
+    ],
+    [
+      -110.45160164092549,
+      -203.20569728896763,
+      -3.4792163266429235
+    ],
+    [
+      -435.68157425324694,
+      -266.6961627832607,
+      -5.966911090789655
+    ],
+    [
+      -1127.5838566024017,
+      -29.494767086663806,
+      -10.284613705944654
+    ],
+    [
+      -2188.2175269314257,
+      1186.8153300070262,
+      -19.209755328940815
+    ],
+    [
+      -2871.913659673616,
+      4681.449283156044,
+      -35.320979037539196
+    ],
+    [
+      -317.61396040002677,
+      12116.019930926186,
+      -67.27199371443884
+    ]
+  ],
+  "eruption": "Hudson, Ho",
+  "presentation": {
+    "title": "Hudson Ho (Patagonia, Chile)",
+    "age": "17.37 \u00b1 0.07 cal ka BP",
+    "target": "Whole primary Ho fallout recorded in lake cores east and northeast of Hudson",
+    "age_source": "https://doi.org/10.1007/s00445-015-0991-2"
+  },
+  "near_half_width_km": 100.0,
+  "near_visible_levels_cm": [
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+  ],
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -86.16304977331575,
+        -78.22030706008815,
+        251.5936835494584,
+        196.26372788795766
+      ],
+      "sites_in_frame": 9,
+      "dem": {
+        "source": "NOAA ETOPO 2022",
+        "arcseconds": 15,
+        "file": "hudson-aysen.npz",
+        "key": "elevation",
+        "sha256": "2c6cc97a85e229ceadedb9927bc4a7ded67f8b8eabb82965fe71a6cc4f961856"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "h",
+        "resolution": "high",
+        "km_per_display_pixel": 0.6755134666455483,
+        "raster_long_side": 901
+      },
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 2.0,
+          "xy_km": [
+            94.06244993491396,
+            -42.67099697867258
+          ],
+          "angle_deg": 11.951253213602833
+        },
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            95.24568897098607,
+            146.1041138089755
+          ],
+          "angle_deg": -0.5130507511546643
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            83.94893550596811,
+            123.53252037736797
+          ],
+          "angle_deg": -0.8056272470141254
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            71.71822186777632,
+            102.7142531526132
+          ],
+          "angle_deg": -0.7661359784687999
+        },
+        {
+          "thickness_cm": 32.0,
+          "xy_km": [
+            58.147501232193235,
+            83.60714811120204
+          ],
+          "angle_deg": 1.0139625541674882
+        },
+        {
+          "thickness_cm": 64.0,
+          "xy_km": [
+            48.63659523908012,
+            66.03771108940612
+          ],
+          "angle_deg": -0.7389796811100678
+        }
+      ]
+    },
+    "proximal": {
+      "bounds_km": [
+        -100.0,
+        -100.0,
+        100.0,
+        100.0
+      ],
+      "sites_in_frame": 8,
+      "dem": {
+        "source": "NOAA ETOPO 2022",
+        "arcseconds": 15,
+        "file": "hudson-aysen.npz",
+        "key": "elevation",
+        "sha256": "2c6cc97a85e229ceadedb9927bc4a7ded67f8b8eabb82965fe71a6cc4f961856"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "h",
+        "resolution": "high",
+        "km_per_display_pixel": 0.4,
+        "raster_long_side": 901
+      },
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 2.0,
+          "xy_km": [
+            -27.494266771442398,
+            65.36580124760542
+          ],
+          "angle_deg": 51.58736589637869
+        },
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            75.31632310786381,
+            -37.29004642595879
+          ],
+          "angle_deg": 9.6659293291364
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            -1.0935886648489372,
+            72.49628813834613
+          ],
+          "angle_deg": 49.57657598716416
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            70.62380778909875,
+            -21.52118737871902
+          ],
+          "angle_deg": 21.34347851244708
+        },
+        {
+          "thickness_cm": 32.0,
+          "xy_km": [
+            13.485095019885875,
+            64.3639933411838
+          ],
+          "angle_deg": 38.63453561414181
+        },
+        {
+          "thickness_cm": 64.0,
+          "xy_km": [
+            48.356200036297,
+            66.04278381050159
+          ],
+          "angle_deg": -0.4290994523750107
+        }
+      ]
+    },
+    "intermediate": {
+      "bounds_km": [
+        -158.6170493829268,
+        -158.6170493829268,
+        158.6170493829268,
+        158.6170493829268
+      ],
+      "sites_in_frame": 8,
+      "dem": {
+        "source": "NOAA ETOPO 2022",
+        "arcseconds": 15,
+        "file": "hudson-aysen.npz",
+        "key": "elevation",
+        "sha256": "2c6cc97a85e229ceadedb9927bc4a7ded67f8b8eabb82965fe71a6cc4f961856"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "h",
+        "resolution": "high",
+        "km_per_display_pixel": 0.6344681975317072,
+        "raster_long_side": 901
+      },
+      "visible_levels_cm": [
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 2.0,
+          "xy_km": [
+            120.94700189329717,
+            -34.476264686421246
+          ],
+          "angle_deg": 21.13732875891479
+        },
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            24.57047309474251,
+            116.96440214175686
+          ],
+          "angle_deg": 42.87171748620377
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            46.90054918810529,
+            115.45487578496932
+          ],
+          "angle_deg": 25.28016680437721
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            85.59188387069992,
+            101.19769686198987
+          ],
+          "angle_deg": -10.789683413447397
+        },
+        {
+          "thickness_cm": 32.0,
+          "xy_km": [
+            77.71000061080031,
+            80.75410019313523
+          ],
+          "angle_deg": -15.768296152075388
+        },
+        {
+          "thickness_cm": 64.0,
+          "xy_km": [
+            50.26135822569779,
+            65.9932265474863
+          ],
+          "angle_deg": -2.249952371819185
+        }
+      ]
+    }
+  },
+  "full_sites": 9,
+  "near_sites": 8,
+  "near_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "tier": "h",
+    "resolution": "high",
+    "km_per_display_pixel": 0.4,
+    "raster_long_side": 901
+  },
+  "full_levels_cm": [
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+  ],
+  "figure_sha256": "4e6d2b0f75299ac1fc8d99158070542c4abe903374b3372bd7a1250e2d7f58d5"
+}

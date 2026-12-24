@@ -1,0 +1,95 @@
+{
+  "input": "data/inputs/hudson-ho-fitting.csv",
+  "input_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619",
+  "presentation": {
+    "title": "Hudson Ho (Patagonia, Chile)",
+    "age": "17.37 \u00b1 0.07 cal ka BP",
+    "target": "Whole primary Ho fallout recorded in lake cores east and northeast of Hudson",
+    "age_source": "https://doi.org/10.1007/s00445-015-0991-2"
+  },
+  "projection": "+proj=laea +lat_0=-45.9 +lon_0=-72.97 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -72.97,
+    -45.9
+  ],
+  "reported_counts": {
+    "Measured": 9
+  },
+  "n_rows": 9,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -14.527635105992445,
+    -14.527635105992445,
+    156.77542935574064,
+    175.94580295035297
+  ],
+  "colour_limits_cm": [
+    2.0,
+    88.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        77.89888025674219,
+        1.3748460097156148,
+        102.65893628826379,
+        53.03883862645053
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        140.72400674529743,
+        159.89438033990976,
+        143.77158175419893,
+        162.94195534881126
+      ],
+      "input_rows": [
+        10
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/hudson-ho-reported.csv",
+  "reported_input_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619",
+  "audit": "data/audits/hudson-ho/provenance.json",
+  "audit_sha256": "b95294b5f48145ab45de8afaa56fc8d0dc6874704c146a0b253ace1efd1ccd11",
+  "files_sha256": {
+    "overview.png": "8de4efef67a198428ef0c57a8719354c04913ea02220752a7c5bd6d107f3dc7a",
+    "detail-01.png": "9e1d90d95210363608c85122eabc0554f431db94748b385a71437a1ee7a4e92f",
+    "detail-02.png": "e5e41ed1a6f86ef1cc832389f7ca765c374312489877c0587c2796eccdfed95b",
+    "sites.csv": "0a3fa0197672d83978c08e15daf0ba07f656b484fbb75333455aa25dfe9d719a",
+    "README.md": "6c02495dde7931df6a724c6dfe67e4c6f664473cf9c563b35be06058642de674"
+  }
+}

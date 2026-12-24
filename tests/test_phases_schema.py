@@ -847,3 +847,42 @@ def test_bounded_distal_beds_and_interim_ash():
         {f"S{i}" for i in range(1, 37) if i not in (4, 5)} | {"SEQU"})
     for key in ("S14", "S15"):
         assert endpoints(groups[key][0]) == (0, Decimal("0.05"))
+
+
+def test_hudson_ho_repeated_drives_and_top_contacts():
+    slug = "hudson-ho"
+    case = TABLES[slug]
+    folder = DATA / "audits" / slug
+    audit = json.loads((DATA / case["audit"]).read_text())
+    for path, digest in audit["files"].items():
+        assert sha256((DATA / path).read_bytes()).hexdigest() == digest
+    groups = sections(slug)
+    survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert read(DATA / case["file"]) == list(survey.values())
+    assert len(groups) == len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 9
+    ledger = read(folder / "ledger.csv")
+    assert groups.keys() == survey.keys() == {r["SectionID"] for r in ledger}
+    for record in ledger:
+        key = record["SectionID"]
+        bed, = groups[key]
+        assert all(bed[k] == v for k, v in survey[key].items())
+        assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
+            "undifferentiated", "undifferentiated_distal", "unknown")
+        assert bed["ThicknessCompleteness"] == "complete"
+        assert bed["SectionCompleteness"] == record["SectionCompleteness"]
+        assert record["contact_basis"].strip()
+        assert record["record_cm"] == bed["Thickness"]
+    assert {k for k, (bed,) in groups.items() if bed["SectionCompleteness"] == "unknown"} == {
+        "PC1106A", "PC1105B"}
+    drives = read(folder / "drives.csv")
+    principal = {r["core"]: r for r in drives if r["decision"] == "principal"}
+    assert len(drives) == 17 and len(principal) == 7
+    assert principal.keys() == {r["station_representative"] for r in drives}
+    assert principal.keys() == survey.keys() - {"CAST01", "LS0604A"}
+    assert all(survey[k]["Thickness"] == r["Ho_cm"] for k, r in principal.items())
+    assert [(r["core"], r["span_cm"], r["Ho_cm"]) for r in drives
+            if r["span_cm"] and r["span_cm"] != r["Ho_cm"]] == [("PC1105B", "12", "18")]
+    assert Decimal(survey["CAST01"]["Thickness"]) == (Decimal("9.17") - Decimal("8.58")) * 100
+    assert survey["LS0604A"]["Thickness"] == "2"
+    assert len(read(folder / "analyses.csv")) == 62
+    assert {r["SectionID"] for r in read(folder / "positions.csv")} == principal.keys()
