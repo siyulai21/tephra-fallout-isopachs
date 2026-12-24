@@ -213,6 +213,12 @@ def distal_beds(profiles):
                  "346-U1428A-1H-2, 73–118 cm, VCD p. 1")
     yield marker("KA-SG06-0967", "Lake Suigetsu SG06-0967", "135.8825000", "35.5855556", "2.8",
                  "Albert et al. (2019), Table 1, B-05-04, base 967.2 cm, Nakagawa et al. SG06 site")
+    yield marker("KA-KH82-4-8", "Philippine Sea KH82-4-8", number(132 + 45.9/60), number(28 + 23.1/60),
+                 24 - 19, "Machida & Arai (1988), Table 2, F10 #1 K-Ah, 19–24 cm, EPMA")
+    yield marker("KA-KH76-2-7", "Philippine Sea KH76-2-7", number(137 + 21/60), number(29 + 23.8/60),
+                 44 - 32, "Machida & Arai (1988), Table 2, H10 #1 K-Ah, 32–44 cm")
+    yield marker("KA-CSH1", "Okinawa Trough CSH1", "128.72333333", "31.22833333", 106 - 74,
+                 "Zou et al. (2020), §4.1, Fig. 3a, CSH1 K-Ah, 74–106 cm, tentative correlation")
 
 
 def miyawaki_beds(site):
@@ -237,7 +243,7 @@ def phase_register(rows, groups, profiles):
             partial.add(key)
             beds.extend(opening_beds(site, groups[key.removeprefix("KA-")]))
     beds.extend(distal_beds(profiles))
-    return phase_bytes(beds, complete={"KA-MIY88"}, partial=partial)
+    return phase_bytes(beds, complete={"KA-MIY88", "KA-KH82-4-8", "KA-KH76-2-7", "KA-CSH1"}, partial=partial)
 
 
 def nearby_sites(rows):

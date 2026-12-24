@@ -1,6 +1,6 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
-The [phase register](../../inputs/aira-osumi-phases.csv) contains **227 readings from 196 physical sections**, including all 178 earlier sites. It adds 49 readings and 18 sections. One is a second hole at U1426. The [original survey](README.md) and catalogue volume describe only the opening fall. The [expanded survey](../../inputs/aira-osumi-expanded-reported.csv) follows the airborne sequence. It is a sensitivity test, with 157 minimum thicknesses among 180 stations.
+The [phase register](../../inputs/aira-osumi-phases.csv) contains **245 readings from 214 physical sections**, including all 178 earlier sites. It adds 67 readings and 36 sections. U1426 and KH79-3 station 3 each have two cores. The [original survey](README.md) and catalogue volume describe only the opening fall. The [expanded survey](../../inputs/aira-osumi-expanded-reported.csv) follows the airborne sequence. It is a sensitivity test, with 157 minimum thicknesses among 197 stations.
 
 ## Interpreting the strata
 
@@ -35,15 +35,76 @@ Patch ceilings require local retention and concentration within the reported env
 | [U1428A](https://publications.iodp.org/proceedings/346/109/109_t1.htm) | [Chapter 109](https://publications.iodp.org/proceedings/346/109/109_3.htm) identifies the lower graded [2H-6 bed](https://publications.iodp.org/proceedings/346/EXP_REPT/CORES/CORU1428.PDF#page=2) at 100–108 cm as AT. Use this shipboard correlation provisionally. Exclude the 71–80 cm bed and the shallower K-Ah. |
 | [U1429C](https://publications.iodp.org/proceedings/346/109/109_t2.htm) | NK458 (58–60) lies within [3H-3, 12–60 cm](https://publications.iodp.org/proceedings/346/EXP_REPT/CORES/CORU1429.PDF#page=46). Take the graded 48 cm bed. The reported drilling disturbance is in section 1. Avoid copying the NK458 assignment to Hole B. |
 
-[Regional stations](https://publications.iodp.org/proceedings/346/107/107_f1.htm) and the [East China Sea track](https://publications.iodp.org/proceedings/346/109/109_f2.htm) corroborate the locations. U1428 and U1429 are independent stations. Whole-bed comparisons should group U1426 repeats or select one hole. The joint partition `AT1 AT3 AT4` gives 176, 18 and 18 direct readings. Exclude the ambiguous Hos-B base and the two unsplit later packages from that direct count. All 12 unsplit distal entries retain `undifferentiated_distal`. Turn off the total assumption for a strict design. None verifies `cumulative_all`.
+[Regional stations](https://publications.iodp.org/proceedings/346/107/107_f1.htm) and the [East China Sea track](https://publications.iodp.org/proceedings/346/109/109_f2.htm) corroborate the locations. U1428 and U1429 are independent stations. Whole-bed comparisons should group U1426 repeats or select one hole. The joint partition `AT1 AT3 AT4` gives 176, 18 and 18 direct readings. Exclude the ambiguous Hos-B base and the two unsplit later packages from that direct count. All 30 unsplit distal entries retain `undifferentiated_distal`. Turn off the total assumption for a strict design. None verifies `cumulative_all`.
 
 On 23 December 2026 UTC searches followed 姶良Tn, 大隅降下軽石, 若狭湾, 芹川, 三方湖, the Kawai locality names, cruise, hole and sample IDs across J-STAGE, GSJ, IODP, JAMSTEC and the previous [review](distal-review.md). Remaining priorities are the original Takanabe position, phase-separated logs in eastern Mikata, and geochemical corroboration of U1428A. The Kasanohara interpolated contacts and the older contours supply no new observations.
 
+## Additional marine AT horizons
+
+The [station transcript](../../sources/aira-osumi/marine-at.csv) records original north and east degrees and minutes, table numbers, sub-bottom depths in cm and any station label in cm. Use degrees plus minutes divided by 60. Retain printed positions without inventing a datum correction for early cruises. The displayed decimals do not indicate navigation precision. The [replay](../../../benchmarks/phase_sources.py) calculates each bed from its own column. The logs resolve 13 complete local intervals, four uncertain and one cut by the end of recovery. None separates the contributing pulses.
+
+* **A81.** [Arai et al. (1981)](https://doi.org/10.4116/jaqua.20.209), Table 1, pp. 213–216, with Figs. 1–3 and 5. Use the AT column of the correlation table. Figure 3 provides a check on station thickness at the solid dots. Ignore every isoline. For P103 and KH69-2-25 the text on p. 212 confirms 2 and 5 cm. The beds at M3, C3, P127 and V28-268 sit within the recovered sequences in Fig. 2. T1 has a distinct bracket inside 360.5 cm of core. Retain the table precision where the map rounds off a bed.
+* **MA88.** [Machida & Arai (1988)](https://doi.org/10.4116/jaqua.26.227), revised Table 2, pp. 238–239 and Figs. 3–4. St. 6920 (F4) has a separate AT at 335–338 cm below the B-Tm and an intervening ash. KT84-14-P1 (C12) at 93–95 cm overlies Ata. KH82-4-8 (F10) and KH76-2-7 (H10) have AT below [K-Ah](../kikai-akahoya/README.md). Keep #2 only for AT. The core logs show sediment on both sides of each horizon.
+* **Z20.** [Zou et al. (2020), §4.1, pp. 391–392, Fig. 3a](https://doi.org/10.5194/cp-16-387-2020). The 17.3 m Okinawa Trough piston core CSH1 contains three distinct ash beds in silt. The middle 782–794 cm bed gives 12 cm. Retain the authors' tentative event tie. The 4 cm sampling step is unrelated to bed thickness.
+
+| A81 station | Evidence and decision in cm |
+|---|---|
+| P104 | #5 and #6 are both labelled AT. The map gives 12, matching 308–320. Allow 12–17 for an additional 298–303 bed of uncertain origin. Exclude the separating 5 cm. |
+| KH77-3-M2 | Use 3–4 from the station numeral and 292–296. The other two AT occurrences at 240 and 265 have depths only. |
+| KH77-3-M4 | The 8 at the station conflicts with 466–484 (18). Keep 8–18 until the original log resolves the discrepancy. |
+| KH77-3-M5 | #4 at 468 has no width. Read the 1 cm station numeral directly. Retain unknown coverage. |
+| P124 | A single AT bracket covers 367.5–371 and 371.5–375.5. Use 3.5 + 4 = 7.5. The half-centimetre gap contributes nothing. |
+| KH79-3 C3 and L3 | Retain the distinct core positions at station 3. C3 crosses the bed at 232.5–234 (1.5). In L3 it reaches the base of the 235 cm core from 215 (Table 1 and Fig. 5). Record a conditional 20 cm minimum for L3 in the register alone. The large disagreement and possible coring effects preclude treating the short core as a second independent estimate. |
+
+The Japanese search followed 姶良Tn, アカホヤ, 日本海, 深海底, the cruise numbers and the earlier [exclusions](distal-review.md), including [Machida & Arai (1983)](https://doi.org/10.1016/0377-0273(83)90007-0). The co-ignimbrite interpretation does not resolve the composition of any one core. At P106 the table assigns the 329–332 interval to Aso-4. P125, P129, V28-271, KH77-3-L4 and KT79-6-19 lack an AT bed in Table 1. P68, KH82-4-23 and KH82-4-15 need numerical contact logs. Avoid scaling schematic columns. Current transport, bioturbation and core expansion could change local loads even at apparently well bounded ashes. The original logs for M4 and L3 would be the most useful checks.
+
+The SHA-256 digests of the checked papers follow in A81, MA88, Z20 order.
+
+```text
+e4d6748a5c29b7403c427e161aa566f34e719e9207cedfcc10acb33777f64776
+38962d12cb118114394f8e7c355327d55bc8ac7d9ce34db35b3d39adb7d45572
+d3b4cb4772891c79ed67f1561310dc16a9330bb56ca0805925131b4ac7b9fd51
+```
+
 ## How much of the airborne deposit does one field recover?
 
-The [reported survey](../../inputs/aira-osumi-expanded-reported.csv) uses one location per station. Omit the repeat at U1426D and 15 borehole ceilings that constrain only AT1. Where only part of the airborne sequence is known, use the lowest supported thickness as a minimum on the retained package. A measured lower endpoint of a single unit leaves the upper end of the sequence open. Where AT1 and later fall are logged together, use the disjoint layers at that exact section, preserving pinch-outs and both endpoints. The [fitting survey](../../inputs/aira-osumi-expanded-fitting.csv) uses 157 minima at their thresholds, 11 measurements, nine ranges and three ceilings. These are different constraints from the original Ōsumi edition.
+The [reported survey](../../inputs/aira-osumi-expanded-reported.csv) uses one location per station. Omit U1426D, KH79-3-L3 and 15 borehole ceilings that constrain only AT1. Where only part of the airborne sequence is known, use the lowest supported thickness as a minimum on the retained package. A measured lower endpoint of a single unit leaves the upper end of the sequence open. Where AT1 and later fall are logged together, use the disjoint layers at that exact section, preserving pinch-outs and both endpoints. The [fitting survey](../../inputs/aira-osumi-expanded-fitting.csv) uses 157 minima at their thresholds, 25 measurements, 12 ranges and three ceilings. These are different constraints from the original Ōsumi edition.
 
-**Prediction at distance is poor.** The [transport-trend map](../../../eruptions/aira-osumi/results/expanded-transport-trend.png) integrates to **168.49 km³**. Integrals of the pointwise quartiles are 92.0 and 335.9 km³. No joint interval is available. The exponential estimate is 119.79 km³. Power law and Weibull both give 1,047.48 km³, with 989.56 km³ beyond the selected core. The Weibull scale is unidentified and the infinite-plane power tail diverges. Do not treat these extrapolations as independent confirmations.
+### Current 197-station survey
+
+Use the [expanded survey commands](../../README.md) with the reported CSV at `0ab3d822` for the previous fit and at this revision for the new one. Both use angular reach with transport trend. The regional flanks comparison uses the revised input. Volumes in km³ integrate the median and pointwise quartile surfaces over Earth. There is no joint volume interval. The last three columns use the site-supported thickness–area fits.
+
+| Survey | Median | Q25 | Q75 | Segmented exponential | Power law | Weibull |
+|---|---:|---:|---:|---:|---:|---:|
+| Previous | 168.493 | 91.998 | 335.851 | 119.793 | 1047.481 | 1047.481 |
+| Revised | 311.047 | 174.985 | 587.834 | 224.400 | 1681.375 | 1681.375 |
+| Regional flanks | 279.950 | 162.569 | 509.112 | 199.363 | 1636.011 | 1636.011 |
+
+Holdouts give negative log loss by observation type with counts in parentheses. Coverage is for measured beds at 95%. Averages weight populated folds equally. Minima enter the fit at their stated values and are scored separately as exceedances.
+
+| Survey | Holdout | Measured | Coverage | Minimum | Upper | Range |
+|---|---|---:|---:|---:|---:|---:|
+| Previous | geographic | 3.7351 (11) | 55.6% | 1.3728 (157) | 0.0235 (3) | 6.7360 (9) |
+| Previous | quadrants | 5.5510 (11) | 16.7% | 1.2021 (157) | 0.0305 (3) | 6.3963 (9) |
+| Previous | distal | 5.5756 (11) | 9.1% | 2.6591 (22) | 0.0092 (3) | 7.4686 (9) |
+| Revised | geographic | 2.2498 (25) | 85.5% | 1.1376 (157) | 0.0703 (3) | 5.7757 (12) |
+| Revised | quadrants | 1.9031 (25) | 87.5% | 0.9442 (157) | 0.4738 (3) | 3.9793 (12) |
+| Revised | distal | 5.3718 (24) | 8.3% | 3.4709 (12) | 0.0203 (3) | 6.9859 (11) |
+| Regional flanks | geographic | 2.3836 (25) | 85.5% | 1.1379 (157) | 0.0703 (3) | 5.7757 (12) |
+| Regional flanks | quadrants | 2.0108 (25) | 87.5% | 0.9447 (157) | 0.4726 (3) | 3.9807 (12) |
+| Regional flanks | distal | 5.3718 (24) | 8.3% | 3.4709 (12) | 0.0203 (3) | 6.9859 (11) |
+
+**The four southern marine sites strongly affect the result.** Removing KT84-14-P1, KH82-4-8, KH76-2-7 and CSH1 together leaves 193 stations and gives 185.09 km³, geographic measured loss 4.4541 and 32.9% measured coverage. Keeping those four and removing the less secure P104, M2, M4 and M5 readings instead gives 321.47 km³, geographic loss 2.2439 and 84.7% coverage. The marine logs change both the sampled bearings and the distribution of measured depths.
+
+The [revised map](../../../eruptions/aira-osumi/results/expanded-transport-trend.png) closes seven levels. The outer 4 cm line reaches 1,078 km at 72° and contains 191 of 197 observations. The 8 cm line misses eight of thirteen measured beds at least that thick. The western lobe extends past the Okinawa Trough. Near the vent the median is 4.31 and 5.38 m at G016 and G017 against minima of 40 m. At intermediate scale the thick axis extends east across southern Kyushu. Farther out the model gives 6.56 and 6.70 cm at U1428A and U1429C against 8 and 48 cm. The median at C3 is 6.04 cm against 1.5 cm. These discrepancies warrant site checks even where the mapped layers appear continuous.
+
+The largest empty sector spans 20.4° and accounts for 3.4% of integrated volume. The power fit extrapolates 1,576.81 km³ beyond the selected core and diverges on an infinite plane. The Weibull scale is unidentified. Its matching estimate supplies no independent confirmation.
+
+**The test locations changed.** Of the earlier sites, 89 switch geographic folds. Twelve leave the distal test and the 17 new stations enter it. Only two of 24 measured outer beds fall inside their nominal 95% bands. This limits interpretation of the volume increase even though geographic coverage improves.
+
+### Previous 180-station survey
+
+The transport-trend map at `0ab3d822` integrates to **168.49 km³**. Integrals of the pointwise quartiles are 92.0 and 335.9 km³. No joint interval is available. The exponential estimate is 119.79 km³. Power law and Weibull both give 1,047.48 km³, with 989.56 km³ beyond the selected core. The Weibull scale is unidentified and the infinite-plane power tail diverges. Do not treat these extrapolations as independent confirmations.
 
 | Holdout | Measured log loss | 95% coverage | Minimum loss | Range loss | Ceiling loss |
 |---|---:|---:|---:|---:|---:|

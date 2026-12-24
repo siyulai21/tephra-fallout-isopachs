@@ -739,6 +739,44 @@ def aira_phases(reported):
         yield phase_row(key, key, name, angle("lon"), angle("lat"), vent, "undifferentiated", cm,
                         ref, scope="undifferentiated_distal", attribution="unknown")
 
+    yield from marine_at(folder / "marine-at.csv", vent)
+
+
+def marine_at(path, vent):
+    """Read cruise positions and AT beds independently of adjacent marker ashes."""
+    citations = {"A81": "Arai et al. (1981), Table 1",
+                 "MA88": "Machida & Arai (1988), Table 2",
+                 "Z20": "Zou et al. (2020), §4.1, Fig. 3a"}
+    for r in rows(path):
+        station = r["station"]
+        key = "AT-" + station
+        lon, lat = (f"{int(r[a + '_deg']) + float(r[a + '_min']) / 60:.8f}" for a in ("lon", "lat"))
+        ref = f"{citations[r['source']]}, {station} AT"
+        if r["sample"]:
+            ref += " #" + r["sample"]
+        ref += ", " + r["top_cm"]
+        if r["base_cm"]:
+            ref += "–" + r["base_cm"]
+        ref += " cm"
+        if r["map_cm"]:
+            ref += ", Fig. 3 point " + r["map_cm"] + " cm"
+        ref += ", " + r["note"]
+        kind, upper = "measurement", None
+        if station == "KH77-3-M5":
+            cm = Decimal(r["map_cm"])  # Table 1 has a depth only.
+        else:
+            cm = Decimal(r["base_cm"]) - Decimal(r["top_cm"])
+            if station == "P124":
+                cm -= Decimal("0.5")  # sediment between two bracketed AT intervals
+            elif station == "P104":
+                kind, upper = "interval", cm + (303 - 298)
+            elif station in {"KH77-3-M2", "KH77-3-M4"}:
+                kind, cm, upper = "interval", Decimal(r["map_cm"]), cm
+            elif station == "KH79-3-L3":
+                kind = "lower_limit"
+        yield phase_row(key, key, station, lon, lat, vent, "undifferentiated", format(cm.normalize(), "f"),
+                        ref, scope="undifferentiated_distal", attribution="unknown", kind=kind, upper=upper)
+
 
 def pinatubo_phases(reported):
     """Keep measured packages, source dates and independently placed map markers distinct."""
@@ -1345,6 +1383,8 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
     for key, group in groups.items():
         if key == "IODP-U1426D":  # retain the independently fingerprinted A hole once
             continue
+        if key == "AT-KH79-3-L3":  # prefer the through-going C3 log at cruise station 3
+            continue
         # One log per shared village proxy. Keep trench 133 and the directly surveyed
         # March profiles at Nicapa and Tectuapan. Other accounts stay in the register.
         if key in {"EC-EG-134", "EC-EG-134b", "EC-NIC", "EC-APR3", "EC-TEC"}:
@@ -1490,6 +1530,12 @@ def expanded_phase_bytes(slug, phases, survey):
                 "ogawara95", "tashiro-core", "old-052", "old-082"}:
             complete.add(key)
             continue
+        if slug == "aira-osumi" and key in {
+                "AT-P103", "AT-KH77-3-M3", "AT-KH79-3-C3", "AT-P124", "AT-P127", "AT-V28-268",
+                "AT-T1", "AT-KH69-2-25", "AT-St.6920", "AT-KT84-14-P1", "AT-KH82-4-8",
+                "AT-KH76-2-7", "AT-CSH1"}:
+            complete.add(key)
+            continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
             continue
         if slug == "b-tm" and (units == {"P1", "P2"} or key == "old-008"):
@@ -1503,6 +1549,16 @@ def expanded_phase_bytes(slug, phases, survey):
               or (slug == "pinatubo-1991-layer-c" and units <= {"C1", "C2", "C1+C2"})):
             partial.add(key)
     return phase_bytes(phases, complete=complete, partial=partial)
+
+
+# Aso-4 occurrence-review/PHASES.md. Only these four station ties change
+# between the historical 116-site edition and the expanded survey (lon, lat).
+ASO_POSITIONS = {
+    "ASO-LEGACY-021": (("135.883", "35.583"), ("135.8825", "35.58555556")),
+    "ASO-LEGACY-030": (("143.367", "39.182"), ("143.331925", "39.1819117")),
+    "IODP-U1422D": (("138.833167", "43.7665"), ("138.832975", "43.76649833")),
+    "IODP-U1425B": (("134.4425", "39.49066667"), ("134.44250333", "39.49079333")),
+}
 
 
 def verify_companions():
@@ -1539,6 +1595,15 @@ def verify_companions():
             # The legacy Aso-4 sheet also contains six display-only points.
             opening_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in reported if not r.get("Pseudo")}
             expanded_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in survey}
+            if slug == "aso-4":
+                original = index([r for r in reported if not r.get("Pseudo")], "EvidenceID")
+                current = index(survey, "EvidenceID")
+                for key, (before, after) in ASO_POSITIONS.items():
+                    for station, xy in ((original[key], before), (current[key], after)):
+                        if (station["Lon"], station["Lat"]) != xy:
+                            raise ValueError(f"Check the Aso-4 location for {key}")
+                    opening_xy.remove(tuple(map(Decimal, before)))
+                    opening_xy.add(tuple(map(Decimal, after)))
             if not opening_xy <= expanded_xy or len(expanded_xy) != len(survey):
                 raise ValueError(f"Reconcile the {slug} opening stations")
         elif slug == "b-tm":

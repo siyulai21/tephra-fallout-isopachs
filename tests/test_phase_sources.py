@@ -113,7 +113,7 @@ def test_expanded_field_editions():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 196, 12, 180),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 214, 30, 197),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -157,6 +157,12 @@ def test_aira_holes_and_disjoint_fall():
     assert "WB6-T4" in r["WAK-WB6"]["Reference"] and r["WAK-WB6"]["Limit_cm"] == "3"
     s = inv.index(list(inv.section_survey(p)), "EvidenceID")
     assert "IODP-U1426D" not in s and s["IODP-U1426A"]["Thickness"] == "12"
+    assert "AT-KH79-3-L3" not in s and s["AT-KH79-3-C3"]["Thickness"] == "1.5"
+    assert r["AT-KH79-3-L3"]["Limit_cm"] == "20" and r["AT-KH79-3-L3"]["SectionCompleteness"] == "partial"
+    assert s["AT-P124"]["Thickness"] == "7.5" and s["AT-CSH1"]["Thickness"] == "12"
+    for name, bounds in (("P104", ("12", "17")), ("KH77-3-M2", ("3", "4")), ("KH77-3-M4", ("8", "18"))):
+        bed = s["AT-" + name]
+        assert (bed["Lower_cm"], bed["Upper_cm"]) == bounds
     assert s["KM99-09"]["Thickness"] == "55" and s["UWA-UT"]["Thickness"] == "38"
     for key, bounds in (("KM99-08", (50, 55)), ("KM99-11", (19, 22)), ("SER-HOSB", (12, 14)),
                         ("WAK-WB3", (11.5, 12))):
@@ -448,7 +454,7 @@ def test_hoei_columns_and_distinct_lake_cores():
     table = read_phases(path)
     fields = design(table, tuple("ABCDEFGHIJKLMNOPQ"))
     rows = inv.index(inv.rows(path), "EvidenceID")
-    assert len({r.section for r in table.readings}) == 133
+    assert len({r.section for r in table.readings}) == 140
     assert len(fields.operators) == 395
     assert set(fields.assumed_totals) == {"YA-1-YA-T29", "YAM14-05-D"}
     for name in fields.assumed_totals:

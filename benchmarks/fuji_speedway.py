@@ -53,6 +53,48 @@ def lake_positions():
     }
 
 
+def miyaji_packages(opening, vent):
+    """Use Fig. 4A station numerals, with the original panel links to Fig. 4B."""
+    review = DATA / "audits/fuji-hoei-revision"
+    marks = index(read_csv(review / "miyaji-review/marks.csv"), "mark")
+    positions = index(read_csv(review / "station-registration/positions.csv"), "mark")
+    for row in opening:
+        key = row["EvidenceID"]
+        if not key.startswith("MY84-B"):
+            continue
+        basal = marks[key.removeprefix("MY84-")]
+        total = basal["total_mark"]
+        if not total:
+            continue
+        # One plotted locality on two panels of the same survey. Do not
+        # transfer depths to the later KML or combine neighbouring marks.
+        if (positions[total]["paired_panel"] != basal["mark"]
+                or basal["basal_cm"] != row["Thickness"]
+                or basal["preserved_cm"] != marks[total]["printed"]):
+            raise ValueError(f"Reconcile the Miyaji panel pair at {key}")
+        remainder = Decimal(basal["preserved_cm"]) - Decimal(row["Thickness"])
+        yield phase_row(f"{key}-later", key, row["Site"], row["Lon"], row["Lat"], vent,
+                        "post_A", str(remainder),
+                        f'Miyaji (1984), Fig. 4A {total} ({basal["preserved_cm"]} cm preserved) '
+                        f'less Fig. 4B {basal["mark"]} ({row["Thickness"]} cm Ho-Ia)',
+                        scope="phase_subset", attribution="unknown")
+
+    # Other plotted sections without a separate basal reading. Hold
+    # A006, A101 and A102 for possible duplication with the later survey.
+    for mark in ("A014", "A044", "A049", "A050", "A051", "A052", "A103"):
+        point, site = marks[mark], positions[mark]
+        if (site["paired_panel"] or point["printed"] != site["reading"]
+                or point["printed"] != point["earlier_transcript_cm"]):
+            raise ValueError(f"Reconcile Miyaji preserved thickness at {mark}")
+        key = f"MY84-{mark}"
+        yield phase_row(key, key, f"Miyaji {mark}", site["longitude"], site["latitude"],
+                        vent, "Ho", point["printed"],
+                        f'Miyaji (1984), p. 21, Fig. 4A {mark} at original pixel '
+                        f'({point["x_px"]}, {point["y_px"]}), preserved Ho, '
+                        f'also Miyaji (1988), Fig. 5 {point["reprint"]}',
+                        scope="phase_subset", attribution="unknown")
+
+
 def phase_records(opening):
     """Keep the published vent for all rows. Never supplement a section with an adjacent pit."""
     vent = tuple(f"{v:.9f}" for v in VENT)
@@ -127,7 +169,8 @@ def phase_records(opening):
 
     logs = read_csv(audit / "gsj-review/observations.csv")
     basal_sheets = set()
-    for row in read_csv(DATA / "inputs/fuji-1707-ho-ia-revision-reported.csv"):
+    revision = read_csv(DATA / "inputs/fuji-1707-ho-ia-revision-reported.csv")
+    for row in revision:
         key = row["EvidenceID"]
         if key.startswith(("MY84-", "GS732-")):
             yield phase_row(key, key, row["Site"], row["Lon"], row["Lat"], vent,
@@ -225,6 +268,7 @@ def phase_records(opening):
     yield phase_row("TR17-V", "TR17", "Yubune Castle", trench["longitude"], trench["latitude"],
                     vent, "A+B", "8", "Katsumata et al. (2019), Figs. 18–19, north wall V, ~8 cm preserved Ho-I",
                     scope="phase_subset")
+    yield from miyaji_packages(revision, vent)
     positions = lake_positions()
     for row in read_csv(DATA / "audits" / SLUG / "yamanaka.csv"):
         section = row["section"]
@@ -271,7 +315,12 @@ def build():
     records = list(phase_records(list(csv.DictReader(source))))
     # Selected Ho-Ia maps, trench V, and Midono erosion (Miyaji 2011 Fig. 4).
     # MK-2, Miyaji et al. (1985), Fig. 2 shows scoria above the recorded pumice.
-    partial = {"TR17", "HO-020", "HO-060"} | {r["SectionID"] for r in records if r["SectionID"].startswith("MY84-")}
+    # The Fig. 4A marks include all preserved fallout. Miyaji (1984), p. 20
+    # warns of erosion but does not identify which sections lost their tops.
+    paired = {r["SectionID"] for r in records if r["Phases"] == "post_A"}
+    partial = {"TR17", "HO-020", "HO-060"} | {
+        r["SectionID"] for r in records if r["SectionID"].startswith("MY84-")
+        and r["Phases"] == "A" and r["SectionID"] not in paired}
     # Only count a documented omission if the entire positive group was left out.
     groups = DATA / "audits/fuji-hoei-revision/grouped-labels/groups.csv"
     for g in read_csv(groups):
@@ -280,11 +329,14 @@ def build():
         if g["kind"] == "alphabet" and present and present.isdisjoint(g["files"]):
             partial.add(key)
     # Gimisawa has all four packages between soils. Takigahara has flood cover.
-    phases = phase_bytes(records, complete={"HO-006", "HO-028", "HO-072", "YM", "GS732-011202-2"}, partial=partial)
+    # Yamamoto et al. (2023), Fig. 2 brackets YA-T29 in silt and IY28a+b in soil.
+    complete = {"HO-006", "HO-028", "HO-072", "YM", "GS732-011202-2", "YA-1", "MF20-01"}
+    phases = phase_bytes(records, complete=complete, partial=partial)
     files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phases
     receipt["phases_sha256"] = sha256(phases).hexdigest()
     logs = DATA / "audits/fuji-hoei-revision/gsj-review"
-    for p in (groups, logs / "observations.csv", logs / "sites.csv"):
+    for p in (groups, logs / "observations.csv", logs / "sites.csv",
+              logs.parent / "miyaji-review/marks.csv", logs.parent / "station-registration/positions.csv"):
         receipt["section_sha256"][str(p.relative_to(ROOT))] = sha256(p.read_bytes()).hexdigest()
     receipt["section_sha256"]["data/audits/fuji-1707/yamanaka.csv"] = sha256(
         (audit.parent / "yamanaka.csv").read_bytes()).hexdigest()
