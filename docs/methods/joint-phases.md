@@ -1,12 +1,12 @@
 # Joint reconstruction from phase and whole-deposit observations
 
-Use [section sums and conditional lobes](crosswind.md) to fit one constraint per complete or partial exposure, or split a measured unit without assigning new phase labels to its readings.
+[Section sums and pooled lobes](crosswind.md)
 
 **Development method.** The published reconstruction remains [Angular Reach + gap thinning](gap-thinning.md). Here a phase means a traceable, non-overlapping package of primary fallout. Delayed settling can give it different boundaries from an eruptive pulse. The sum represents the whole eruption only if the declared partition covers the whole target. Shape review applies to **each phase**. A sum of individually plausible fields can have several axes.
 
-For a suspected package with few or no separate measurements, see [inferring a missing fall from sums](latent-fall.md).
+For unmeasured packages see [inferring a missing fall from sums](latent-fall.md).
 
-For sparse phases supply a verified whole-deposit fit to `joint`. Add `--fixed-total` to hold that field fixed even for well-sampled phases. See [instructions and matched comparisons](fixed-fractions.md).
+For sparse phases supply a verified whole-deposit fit to `joint`. Use [fixed fractions](fixed-fractions.md) with `--fixed-total` for well-sampled phases too.
 
 ## Run a reconstruction
 
