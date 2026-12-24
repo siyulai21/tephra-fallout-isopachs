@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/aso-4-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/provenance.json)
 
-[Phase observations](../../data/inputs/aso-4-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 17 complete, 2 partial, 99 unknown
+[Phase observations](../../data/inputs/aso-4-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 113 complete, 5 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **570.1 km³** · [Holdouts, volumes and phase assignments](../../data/audits/Aso-4/occurrence-review/PHASES.md)
 

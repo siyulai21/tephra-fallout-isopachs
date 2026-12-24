@@ -1,5 +1,11 @@
 # Campanian Ignimbrite worldwide occurrence review
 
+## Local section coverage
+
+**campanian-ignimbrite** · Of the previously undecided sections, 138 were judged complete and 3 partial. Use the five paired Plinian and co-ignimbrite sections and the undivided CI or Y5 marker inventories as local totals or bounds. Allow for material outside the interval at Ohrid where shards enter overlying sediment, CET1 at the erosion surface and the Stalać host horizon.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 The review reconciles **280 site and source decisions** for Plinian and co-ignimbrite airfall from the 39.85 ± 0.14 ka Campanian Ignimbrite. The principal dataset grows from 201 to **220 observations at 218 positions**. Fifteen newly listed localities and four earlier occurrence records acquired quantitative evidence. Rasova’s published maximum replaces its earlier point reading. All 248 earlier decisions are traceable by ID. The 32 new entries include field occurrences and records with gravity transport or inadequate local thickness evidence. [Date of the eruption](https://doi.org/10.1038/srep45940) · [Full locality ledger](localities.csv) · [41 new or revised field assessments](field-records.csv) · [Previous 201-observation audit](../black-sea/README.md)
 
 | Field evidence | Reported measurements | Reported minima | Upper limits | Two-ended ranges |
@@ -41,7 +47,7 @@ Run `python -m benchmarks.european_airfall --verify` to replay the reported and 
 
 The [phase table](../../../inputs/campanian-ignimbrite-phases.csv) has **256 readings in 220 sections**. It uses the same 218 positions and section keys as the [reported survey](../../../inputs/campanian-ignimbrite-occurrence-review-reported.csv). Two pairs of Italian records coincide only at the precision of S2. Keep Italia28/47 and Italia31/60 separate. The published survey retains one observation per log for the principal reconstruction.
 
-SHA-256 of the phase table is `1fb702c9be407117ecfabe1a5bd314422ef3a32cbb3f4851e2dcd7dcfc5fd8b5`.
+SHA-256 of the phase table is `47461dd91676127064745a2bba028e910f1834ecdbc6535c46aff32a15ed63b3`.
 
 ### Medial Plinian pumice fall (PPF)
 
@@ -71,4 +77,4 @@ Ledger SHA-256 is `69364d5e2f8176c9f12defba5881ce3c59e4a2a0fb424753db3a9df7bf233
 * The [POS513 contact intervals](../../../sources/minoan/pangaea_937486.tsv) support 13 complete visible beds. Keep the published 8 cm at 53 (7.5 cm span). At 32 the core catcher interrupts recovery. The [locality logs](localities.csv) and [Aegean panels](aegean/README.md) support nine further bounded beds at LC21, KL51, Co1215, Co1204, MD01-2430, MRS-CS18, MRS-CS27, KC13 and MAR03-49-N13. Their phases remain unresolved. [Lz1120](https://doi.org/10.5194/bg-7-3273-2010) ends after 5 cm of ash, G1 lacks its top and I08T-30.14 has a 7 cm extraction gap. The latter retains a conditional ceiling only.
 * [ODP Leg 160, ch. 5, Hole 964A](https://www-odp.tamu.edu/publications/160_IR/VOLUME/CHAPTERS/ir160_05.pdf) gives 36°15.623′ N, 17°44.990′ E, within 16 m of the [event register](https://www.pangaea.de/expeditions/events/Leg160). Retain that shipboard position. The 3 cm I3 description in Vakhrameeva et al. §4.2.6 identifies the bed. Sample 964A-1H-2-125.5 alone cannot establish recovery at both contacts.
 
-The tally is **23 complete, 56 partial and 141 unknown sections**. The latter include 78 unimodal entries without bounding logs, 38 Y-5 correlations without secure whole-bed coverage, five field-log bounds and 20 diverse host or preservation cases including Co1202 with glass in overlying sediment. Seek the original section sheets before promoting these. [Smith et al.](https://doi.org/10.1007/s00445-016-1037-0) give pooled estimates and [Bellucci et al.](https://amq.aiqua.it/index.php/amq/article/download/569/502) describe adjacent Campanian tuffs. Neither yields a new isolated site reading here.
+The tally is **161 complete and 59 partial sections**. The 141 inferred decisions include 78 unimodal entries without bounding logs, 38 Y-5 correlations without secure whole-bed coverage, five field-log bounds and 20 diverse host or preservation cases including Co1202 with glass in overlying sediment. Seek the original section sheets before promoting these. [Smith et al.](https://doi.org/10.1007/s00445-016-1037-0) give pooled estimates and [Bellucci et al.](https://amq.aiqua.it/index.php/amq/article/download/569/502) describe adjacent Campanian tuffs. Neither yields a new isolated site reading here.

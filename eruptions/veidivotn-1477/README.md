@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-reported.csv) · [Fitting CSV](../../data/inputs/veidivotn-1477-payet-clerc-2026-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/veidivotn-1477/provenance.json)
 
-[Phase observations](../../data/inputs/veidivotn-1477-phases.csv) · [43 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 36 complete, 5 partial, 2 unknown
+[Phase observations](../../data/inputs/veidivotn-1477-phases.csv) · [43 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 36 complete, 7 partial
 
 The basaltic fan curves north toward sections with 1 and 2 cm of fallout. One reference point represents a 28 km explosive fissure segment. Discontinuous beds and sparse distal sections limit the thin outer contour. The south and west returns tighten without shortening the northeastern 1 cm tip. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

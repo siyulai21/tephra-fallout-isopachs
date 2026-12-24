@@ -1,5 +1,11 @@
 # Aira caldera-forming eruption · Ōsumi field audit
 
+## Local section coverage
+
+**aira-osumi** · Of the previously undecided sections, 10 were judged complete and 6 partial. Infer whole local beds at the lake markers, graded WB8, M5 and the Expedition 346 holes. The separate U1426D interval (64–75.5 cm) is intact even though only A enters the survey. Hos-B units a–d span the retained fall beneath reworked e. Keep the reported 12–14 cm bracket separate from the rounded components. The disturbed WAK patches, repeated P104 and M2 levels and M4 break allow missing ash.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 The target is the opening Ōsumi Plinian pumice fall in southern Kyushu, about 30,000 years ago. The GSJ classifies the complete Ito eruption at Aira as VEI 7. Its later Aira-Tn ash and its Tarumizu, Tsumaya and Ito pyroclastic-current deposits are separate units. Kobayashi et al. place the opening vent at or near present Sakurajima. The reconstruction uses JMA’s Minamidake summit coordinate, 31°34′38″ N, 130°39′32″ E, as a proxy for that buried vent. [GSJ hazard map, Table 7](https://www.gsj.jp/data/ASIA/PDF/GSJ_MAP_ASIA-E_HZD02_2016_D.pdf#page=7) · [Eruption chronology](https://doi.org/10.1029/2019GC008874) · [Field paper](https://doi.org/10.18940/kazanc.28.2_129) · [JMA summit coordinates](https://www.data.jma.go.jp/vois/data/fukuoka/506_Sakurajima/506_index.html)
 
 ## Locality reconciliation

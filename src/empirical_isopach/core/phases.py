@@ -94,7 +94,7 @@ def read_phases(path):
         if not np.array_equal(sections.setdefault(section, xy), xy):
             raise ValueError(f"{section}: one SectionID cannot span multiple positions")
         state = row.get("SectionCompleteness")
-        if ("SectionCompleteness" in row and state not in {"complete", "partial", "unknown"}
+        if ("SectionCompleteness" in row and state not in {"complete", "partial"}
                 or coverage.setdefault(section, state) != state):
             raise ValueError(f"{section}: expected a consistent SectionCompleteness")
         if _COMPLETENESS.get(row["Kind"]) != row["ThicknessCompleteness"]:

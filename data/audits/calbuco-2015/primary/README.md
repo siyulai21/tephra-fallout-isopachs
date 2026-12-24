@@ -1,5 +1,11 @@
 # Calbuco 2015 · which measurements describe primary fall?
 
+## Local section coverage
+
+**calbuco-2015** · Of the previously undecided sections, 167 were judged complete and 7 partial. Treat the V and R station inventories of the April deposit as whole local measurements or bounds. The seven open V minima, including Cz.9 and CAL028–030, allow for truncation. Keep their section coverage partial.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **The corrected survey still has 205 sites. Two changed places.** Two documented upper bounds enter and two explicitly non-primary deposits leave. The [reconstruction](../../../../eruptions/calbuco-2015/README.md) estimates the combined airfall of 22–23 April. It cannot apportion the two pulses or remove all later ash, compaction, surface disturbance or lake focusing. The smaller 30 April event lies outside the target. Later measurements are imperfect proxies.
 
 [Reported depths](../../../inputs/calbuco-2015-primary-reported.csv) · [Fitting table](../../../inputs/calbuco-2015-primary-fitting.csv) · [335 decisions](localities.csv) · [30 probes](archive-sites.json) · [Nearby pairs](near-pairs.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json) · [Site atlas](../../../../eruptions/calbuco-2015/observations/README.md)

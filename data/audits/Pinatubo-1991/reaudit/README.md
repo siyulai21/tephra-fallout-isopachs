@@ -1,5 +1,11 @@
 # Pinatubo climactic Layer C
 
+## Local section coverage
+
+**pinatubo-1991-layer-c** · Of the previously undecided sections, 42 were judged complete and 7 partial. Wiesner, Hess and the SO95 inventories report the offshore Pinatubo layer or its host limit after deposition. Infer local coverage for those undivided beds. The K and P observations select A, B, C1 or D and leave other local layers unconstrained.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **16 December 2026 evidence review.** All positions and quantities in the 24 November fit are unchanged. [GIK 17923](source-notes.md#which-core-was-inspected) has a published ash thickness of 2.1 cm despite zero recovery in the ship lists. Two 17953 measurements share just one shipboard surface description. [The likely position error at 17943](source-notes.md#where-was-17943) affects an archive query. [Two airfield limits](../README.md#airfields-and-distal-reports) come from one report. The [sediment traps](source-notes.md#what-did-the-sediment-traps-measure) had collection failures. [Hess group 5](source-notes.md#which-sites-can-be-pooled) pools nearby stations across cruises.
 
 [Test the volume sensitivity](#which-offshore-records-affect-the-reconstruction) of the core readings, airfield limits and offshore reconstructions. The [replay instructions](#reproduce-the-comparison) distinguish a quick check from fitting all 29 alternatives.

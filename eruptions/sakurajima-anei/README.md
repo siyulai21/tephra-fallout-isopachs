@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/anei/provenance.json)
 
-[Phase observations](../../data/inputs/sakurajima-anei-phases.csv) · [97 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 6 complete, 0 partial, 91 unknown
+[Phase observations](../../data/inputs/sakurajima-anei-phases.csv) · [97 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 92 complete, 5 partial
 
 Only five quantitative accounts beyond Kyushu constrain the northeastern reach of P2. Akechi records 0.04 cm and the more distant Tatsunokuchi records 0.6 cm. A smooth thinning curve cannot resolve that local contrast. The 1 cm contour contracts from 20.9 to 13.5 km west while its northeast tip stays near 429 km. The west side remains an extrapolation. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

@@ -658,11 +658,10 @@ def test_sunset_crater_sections_and_station_ledger():
         parts[key].append(r["Phases"])
         status = r["SectionCompleteness"]
         assert statuses.setdefault(key, status) == status
-    assert {k for k, v in statuses.items() if v == "complete"} == {"SC006", "SC012", "SC039"}
-    assert {k for k, v in statuses.items() if v == "unknown"} == {
-        "T30", "T45", "SC034", "SC001", "SC014", "SC028", "SC029",
-        *(k for k in sites if k.startswith("A"))}
-    assert sum(v == "partial" for v in statuses.values()) == 77
+    assert {k for k, v in statuses.items() if v == "complete"} == {
+        "SC006", "SC012", "SC039", "SC034", "SC001", "SC014", "SC028", "SC029"}
+    assert all(statuses[k] == "partial" for k in sites if k.startswith("A"))
+    assert sum(v == "partial" for v in statuses.values()) == 89
     assert parts["H14"] == ["lower", "upper"] and sites["H14"]["Beds_cm"] == "13+13"
 
     xy = Transformer.from_crs(4326, 32612, always_xy=True)
@@ -782,8 +781,7 @@ def test_firiplaka_core_intervals_and_single_section_partition():
         assert p["Phases"] == "undifferentiated" and p["SequenceScope"] == "undifferentiated_distal"
         assert p["PhaseAttribution"] == "unknown"
         assert p["ThicknessCompleteness"] == ("minimum" if p["SectionID"] == "P02-2" else "complete")
-    assert {p["SectionID"] for p in phases if p["SectionCompleteness"] == "partial"} == {"P02-2"}
-    assert {p["SectionID"] for p in phases if p["SectionCompleteness"] == "unknown"} == {"P07-1", "P52-1", "TR172-26"}
+    assert {p["SectionID"] for p in phases if p["SectionCompleteness"] == "partial"} == {"P07-1", "P02-2"}
 
 
 def test_salak_only_placed_field_dots_supply_orange_tuff_thicknesses():
@@ -823,4 +821,4 @@ def test_salak_only_placed_field_dots_supply_orange_tuff_thicknesses():
         value = row["Limit_cm"] if op else row["Thickness"]
         assert Decimal(value) > 0 and not row["Thickness" if op else "Limit_cm"]
         assert mark["first"] == mark["review"] == mark["inscription"] == op + value
-        assert phase["SectionCompleteness"] == ("partial" if op == ">" else "unknown")
+        assert phase["SectionCompleteness"] == ("partial" if op == ">" else "complete")

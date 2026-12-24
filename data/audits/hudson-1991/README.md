@@ -1,5 +1,11 @@
 # Cerro Hudson · 12–15 August 1991
 
+## Local section coverage
+
+**hudson-1991** · Of the previously undecided sections, 16 were judged complete and 25 partial. Use Streeter et al. §§2.3–2.4 and the pit sheets to infer whole beds for stable vegetated LLP and LM sites. Exposed shrub patches, variable CCL3 meadow retention and the diffuse LM06a core margins support partial coverage. Treat the PM and SD thickness reports as local totals or ranges without distinguishing pulses.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Source inventory](../../sources/hudson-1991/README.md) · [Locality ledger](localities.csv) · [Figure readings](figures/README.md) · [Reported observations](../../inputs/hudson-1991-phase-ii-reported.csv) · [Fitting input](../../inputs/hudson-1991-phase-ii-fitting.csv) · [Checksums](provenance.json)
 
 **Edition note.** The [8–15 August register and expanded survey](PHASES.md) add the northern fall and three Argentine field areas. For new work use the revised interval at LLP_W02 and omit the reworked LS_G04. The figures and counts below document the original Phase II edition.

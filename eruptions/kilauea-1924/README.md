@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/kilauea-1924-reported.csv) · [Fitting CSV](../../data/inputs/kilauea-1924-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/79b1858d3c53ec4772d3954530c5d0012361845d/eruptions/kilauea-1924/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/kilauea-1924/provenance.json) · [Field audit and sensitivity](../../data/audits/kilauea-1924/README.md)
 
-[Phase observations](../../data/inputs/kilauea-1924-phases.csv) · [196 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 165 complete, 7 partial, 24 unknown
+[Phase observations](../../data/inputs/kilauea-1924-phases.csv) · [196 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 186 complete, 10 partial
 
 Eight of ten spot depths use provisional figure labels. The 16 cm loop misses 29 of 39 qualifying sites, including most of the thick southern deposits. The 2 cm outline encloses 180 sites but misses J02 to the southwest, where the median gives 1.02 cm against a 20.32 cm minimum. Geographic fold 0 misses both point depths. The median falls below all seven minima and exceeds 21 of 22 upper bounds. Of the integrated volume, 91.4% lies outside the station hull and 70.7% beyond the farthest site. Omitting the Kapāpala road reading reduces the diagnostic estimate by 88%. Using only the keyed classes at all survey disks gives a physically impossible remote maximum. The power law diverges on an infinite plane. Treat the volume as highly uncertain.
 

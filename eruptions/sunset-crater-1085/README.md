@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../data/inputs/sunset-crater-1085-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e80092141134641d874957f472ab85b236bd8137/eruptions/sunset-crater-1085/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/sunset-crater-1085/provenance.json) · [Field audit and sensitivity](../../data/audits/sunset-crater-1085/README.md)
 
-[Phase observations](../../data/inputs/sunset-crater-1085-phases.csv) · [97 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 3 complete, 77 partial, 17 unknown
+[Phase observations](../../data/inputs/sunset-crater-1085-phases.csv) · [97 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 89 partial
 
 The linked transport-trend fit gives the same 0.6989 km³. The 8 cm line reaches 25.7 km ESE, enclosing 95 of 97 sites. It extends west through pits with no preserved bed. In the intermediate view the 64 cm line misses 11 of 23 eligible sections. The proximal 128 cm loop encloses SC034 alone. The median falls below 43 of 89 minima, including 43 cm at T55 (≥173) and 102 cm at Amos H (≥300). The eight measured logs cluster on one transect, limiting the meaning of nominal 95% coverage. About 47% of the volume lies beyond the farthest station. The 14.74 km³ power-law estimate depends on a long unsupported tail. Use the observation atlas for local relief. The map cannot isolate patchy waning ash.
 

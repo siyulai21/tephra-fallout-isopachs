@@ -12,7 +12,7 @@ The [joint model](methods/joint-phases.md) treats a standalone `Phases=undiffere
 - `SequenceScope`: One of `single_phase`, `phase_subset`, `cumulative_all`, `undifferentiated_distal`.
 - `PhaseAttribution`: One of `certain`, `ambiguous`, `unknown`.
 - `ThicknessCompleteness` describes the individual bed or package. Use `complete`, `minimum`, `upper_limit` or `range`.
-- `SectionCompleteness` follows `ThicknessCompleteness` in the CSV. Repeat the same value (`complete`, `partial` or `unknown`) on every row of a physical `SectionID` within that eruption.
+- `SectionCompleteness` follows `ThicknessCompleteness` in the CSV. Repeat the same value (`complete` or `partial`) on every row of a physical `SectionID` within that eruption.
 
 ### Section completeness
 
@@ -22,7 +22,8 @@ In each registered [phase table](../templates/phases.csv), decide whether the re
 |---|---|
 | `complete` | A verified whole local deposit, or a disjoint stack accounting for it from the original base to the intact top. A documented full column can contain fewer phases than the eruption. Check for loss, mixing, omitted beds and sampling before the end. |
 | `partial` | A selected unit, interim accumulation, truncated or eroded log, or other known subset. Individual beds can still have exact measurements. |
-| `unknown` | The evidence leaves coverage unresolved. An unqualified number, a common coordinate or undifferentiated distal ash alone cannot establish completeness. |
+
+When contacts are poorly documented, make a binary judgment from the original survey. For example, a post-eruption inventory of whole local beds can support `complete`. Use `partial` for a likely subset or when the evidence supports only a sampled interval. Document how the survey, host sediment, timing or preservation supports the inference in the case audit. Distinguish inferred coverage from observed contacts. A coordinate, a number or a phase name alone cannot establish completeness. A ceiling on a whole local bed remains a ceiling. `PhaseAttribution` can still be `unknown` for either decision.
 
 Keep a disjoint partition of the observed deposit. Cite the log and supporting contacts or total in the reference or case audit. A total reported for the same section can check the component sum. Never add it as another observation alongside those components. Do not infer zero thickness from a missing or invisible bed. Retain an explicit detection limit as a bound.
 
@@ -33,7 +34,7 @@ For example, suppose A through D erupted and an intact exposure contains only 10
 | S1 | 10 | A | single_phase | complete | complete |
 | S1 | 5 | B | single_phase | complete | complete |
 
-Omit C and D and the redundant total. If the survey measured only A and B and left known beds out, mark both rows `partial`. If the log gives no evidence either way, use `unknown`. If only a verified 15 cm total was reported, use one `ALL` / `cumulative_all` row. Keep undifferentiated ash distinct from a verified total.
+Omit C and D and the redundant total. If the survey measured only A and B and left known beds out, mark both rows `partial`. If only a verified 15 cm total was reported, use one `ALL` / `cumulative_all` row. Keep undifferentiated ash distinct from a verified total.
 
 Recheck the whole section when changing a log. Leave surveys without a phase table unchanged. Run `python -m pytest -q tests/test_phases_schema.py` to check all registered phase tables. This field records source evidence only.
 

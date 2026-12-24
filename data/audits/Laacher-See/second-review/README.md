@@ -1,5 +1,11 @@
 # Laacher See airfall · second field review
 
+## Local section coverage
+
+**laacher-see** · Of the previously undecided sections, 26 were judged complete and 109 partial. The LLST, MLST and ULST component surveys generally isolate one or more members. Treat those selections and unassigned units as partial. LST-565 spans lower through upper members. Use that span and the undivided distal marker inventories as the local deposit.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **149 principal observations at 149 positions**, up from 136. The target combines the lower, middle and upper Laacher See airborne sequence. The reference age of [13,006 ± 9 cal yr BP](https://doi.org/10.1038/s41586-021-03608-x) identifies the eruption. It is not an independent dating result for each archive.
 
 [Reported events](../../../eruptions/Laacher_See_second_review.csv) · [Fitting input](../../../eruptions/Laacher_See_second_review_fit.csv) · [649 locality and source decisions](localities.csv) · [Numbered observation atlas](../../../../eruptions/laacher-see/observations/README.md)
@@ -96,7 +102,7 @@ convert lst.png -crop 130x120+280+575 +repage -scale 400% NU01-detail.png
 
 The only pit dot rereads at (345,633) px from the top left, about 6 px across. With north up and 102 px per 5 km, the offset from the town centre (340,612) is 245 m east and 1,029 m south. Apply that vector on WGS84 to [GeoNames](https://download.geonames.org/export/dump/DE.zip) 2863732 (7.32728 E, 50.41421 N), giving 7.331 E, 50.405 N. Independent checks at Kruft (350,675, 2883471), Laacher See (249,610, 2882146) and Plaidt (437,667, 2853471) give pit estimates of (7.330,50.402), (7.337,50.402) and (7.329,50.408). Allow roughly kilometre-scale uncertainty in this sketch. GeoNames data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is a repeat reading by one reviewer.
 
-Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `a80723654f569827c7b2cd4b10561f9cb8b7839763379aae9fcd2a93f17ad362`.
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `0564aeb285128c6864815017f13301a06ed8d84d60749cec1cf7e25a02abe7ae`.
 
 ## Coverage and reproducibility
 

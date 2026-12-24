@@ -1,5 +1,11 @@
 # Taupō eruption of 232 CE · Rotongaio ash Rn-C
 
+## Local section coverage
+
+**taupo-232** · Of the previously undecided sections, 9 were judged complete and 2 partial. Treat the nine undivided distal marker intervals as whole local layers. W20-7 isolates Y2, and the J10 ceiling concerns the opening units and base of Y5. Both constrain only a subset.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 See the [Y1–Y5 field register and expanded survey](PHASES.md) for the other airfall beds and the limits of combining incomplete logs.
 
 [Case and results](../../../eruptions/taupo-232/README.md) · [Field sources and search](../../sources/taupo-232/README.md) · [All localities](localities.csv) · [Reported](../../inputs/taupo-232-smith-rnc-reported.csv) · [Fitting](../../inputs/taupo-232-smith-rnc-fitting.csv) · [Observation atlas](../../../eruptions/taupo-232/observations/README.md)

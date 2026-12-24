@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/calbuco-2015-primary-reported.csv) · [Fitting CSV](../../data/inputs/calbuco-2015-primary-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/calbuco-2015/primary/provenance.json)
 
-[Phase observations](../../data/inputs/calbuco-2015-phases.csv) · [205 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 30 complete, 1 partial, 174 unknown
+[Phase observations](../../data/inputs/calbuco-2015-phases.csv) · [205 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 197 complete, 8 partial
 
 Repeated crosswind transects support the main lobe of the combined first two pulses. A 239° gap leaves the opposite flank uncertain. The 0.5 cm contour now forms one loop and still misses 15 measured beds and four minima. The 0.1 cm line misses five measured beds instead of seven but conflicts with four limits or ranges instead of three. Check the remaining sharp outward turn and weak offshore control. **The 239.0° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 63/205 records.**
 

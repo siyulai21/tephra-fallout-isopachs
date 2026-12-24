@@ -1,5 +1,11 @@
 # Fuji Speedway and the 1707 opening fall
 
+## Local section coverage
+
+**fuji-1707** · Of the previously undecided sections, 46 were judged complete and 46 partial. Infer whole local coverage for Hōei stacks linking basal A with the late N–Q group, GSJ columns spanning the opening and upper rows, and the mapped Ho and A plus post-A inventories. Exclude the competing HO-019 correlation. Treat isolated opening or southern D marks, ambiguous basal marks and open-ended stacks as partial. Published single-field minima retain their original stricter contact criterion.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **[Expanded map](../../../../eruptions/fuji-1707/results/expanded.png)** · Angular Reach with regional flanks · 140 sites · **0.38185 km³** of bulk fallout
 
 Only eight sections give whole-deposit measurements. The outer holdout contains just one measured bed and 34 minima. A 248° gap in station bearings leaves much of the map unconstrained.

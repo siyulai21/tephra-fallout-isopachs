@@ -521,6 +521,9 @@ def verify_principal(write=False):
     partial = {r["EvidenceID"] for r in rows if r["Kind"] == "lower_limit"}
     beds = list(phase_records(ledger))
     partial.update(r["SectionID"] for r in beds if r["Phases"] == "Apr09_10_24h")
+    # Measured components fall short of the independent survey total.
+    partial.update(f"SVG-{n:02d}" for n in (1, 2, 5, 8, 11, 15, 20, 25, 28, 31, 35, 37, 40, 41, 49, 62))
+    partial.add("SVG-XA")
     phases = phase_bytes(beds, complete=whole, partial=partial)
     phase_path = ROOT / "data" / case["phases_file"]
     if write:

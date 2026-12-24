@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/sakurajima-bunmei-p3-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-p3-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/bunmei/provenance.json)
 
-[Phase observations](../../data/inputs/sakurajima-bunmei-phases.csv) · [114 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 3 complete, 2 partial, 109 unknown
+[Phase observations](../../data/inputs/sakurajima-bunmei-phases.csv) · [114 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 112 complete, 2 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/sakurajima-bunmei-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-bunmei-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Sakurajima-historical/PHASES.md)
 

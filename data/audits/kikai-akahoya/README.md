@@ -1,5 +1,11 @@
 # Kikai–Akahoya eruption · Unit A and later ash
 
+## Local section coverage
+
+**kikai-akahoya** · Of the previously undecided sections, 23 were judged complete and 2 partial. Treat the Nishihara station thicknesses, the U1428A marker and the Suigetsu bed as local K-Ah inventories. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **187 separate sites** constrain the primary ash and pumice fall of the opening Plinian phase. The input has 159 measurements, 18 minima and 10 intervals. It excludes the welded intraplinian current deposits of Unit B, climactic flow deposits, the widespread later Akahoya ash, tsunami sand and reworked material. A volume fitted to this target represents one eruption phase.
 
 [Reported observations](../../inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting observations](../../inputs/kikai-akahoya-unit-a-fitting.csv) · [Localities and decisions](localities.csv) · [All source rows](sections.csv) · [Original files and figure references](../../sources/kikai-akahoya/README.md) · [Checksums](provenance.json)
@@ -14,7 +20,7 @@ At nine outcrops without quantified components, 2022102506 (only 3 cm of A0 agai
 
 ### Additional K-Ah sections
 
-Rechecked the [prior exclusions](search.md) and the [65-profile crosswalk](nishihara.csv). [Nishihara et al. (2022), Table S2, column AA](https://doi.org/10.3389/feart.2022.988373.s004) supplies 21 numeric K-Ah beds and two minima (>15 cm at 37 and 49). The original positions are 87–118 km from the vent. Retain the four named cross-references at their own fixes. No addition to nearby A4b is justified. The 41 blanks and `obs` at 53 lack calibrated detection thresholds. The 23 records and four below are `undifferentiated_distal`. Only the two minima have demonstrably partial coverage. The other 25 have unknown section completeness.
+Rechecked the [prior exclusions](search.md) and the [65-profile crosswalk](nishihara.csv). [Nishihara et al. (2022), Table S2, column AA](https://doi.org/10.3389/feart.2022.988373.s004) supplies 21 numeric K-Ah beds and two minima (>15 cm at 37 and 49). The original positions are 87–118 km from the vent. Retain the four named cross-references at their own fixes. No addition to nearby A4b is justified. The 41 blanks and `obs` at 53 lack calibrated detection thresholds. The 23 records and four below are `undifferentiated_distal`. Only the two minima have demonstrably partial coverage. For the other 25 infer 23 complete and two partial sections as described above.
 
 | Field record | Constraint at the original station |
 |---|---|

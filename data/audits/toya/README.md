@@ -1,5 +1,11 @@
 # Tōya ash field audit
 
+## Local section coverage
+
+**toya** · Of the previously undecided sections, 55 were judged complete and 3 partial. The Tōya station survey describes the visible marker across the area. Infer whole local coverage for the bed measurements, ranges and ceilings. Separate patches at T054 and open minima suggest only part of the local deposit is represented.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 GSJ LVI 5 dates the Tōya caldera-forming eruption in Hokkaido to 109 ± 3 ka, assigns it VEI 7, and maps the widespread airborne ash separately from the ignimbrite. The model origin is 140.845617° E, 42.605148° N, the midpoint of the bounding rectangle of GSJ’s mapped caldera rim. The rim locates the caldera. The ash-producing currents were distributed, and the source map does not locate a single emission point. Proximal ignimbrite thickness, sub-ignimbrite basal fall and pyroclastic surges are outside the mapped target. [GSJ map and explanatory booklet](https://www.gsj.jp/Map/JP/lvi.html#lvi05) · [Original source register](../../sources/toya/README.md)
 
 ## Locality reconciliation

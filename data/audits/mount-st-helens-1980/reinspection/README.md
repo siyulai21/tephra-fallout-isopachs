@@ -1,5 +1,11 @@
 # Mount St. Helens, 18 May 1980
 
+## Local section coverage
+
+**mount-st-helens-1980** · Of the previously undecided sections, 180 were judged complete and 2 partial. The IAVCEI station series is a survey of the May 18 deposit across the fallout area, so treat its undivided measurements as the local bed. The two USGS 359 columns record A3 and B only, without a complete local inventory.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Reported thicknesses](../../../inputs/mount-st-helens-1980-reinspection-reported.csv) · [Fitting input](../../../inputs/mount-st-helens-1980-reinspection-fitting.csv) · [All locality decisions](localities.csv) · [Checksums](provenance.json) · [USGS scans](../../../sources/mount-st-helens-1980/reinspection/README.md) · [Visual index](VISUAL-CHECK.md) · [Source search](SEARCH.md) · [Eyewitnesses](OBSERVERS.md) · [Timing](TIMING.md) · [Field comparison](VOLUME-CHECK.md) · [Influence of field decisions](SENSITIVITY.md) · [Wood traverse](wood/README.md)
 
 **This edition adds 26 locations, most of them measurements of part of the fallout.** The first edition contained 180 local thicknesses, with no points closer than 10 km. The new innermost illustrated bed is about 2.6 km from the vent. The supplements particularly improve coverage north and northwest of the vent. They also make the distinction between *fall from the blast cloud* and *material carried along the ground by the blast* consequential for reconstruction.

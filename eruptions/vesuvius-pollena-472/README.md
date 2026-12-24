@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-pollena-472-di-vito-2024-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vesuvius-pollena-472/provenance.json)
 
-[Phase observations](../../data/inputs/vesuvius-pollena-472-phases.csv) · [127 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 36 complete, 87 partial, 4 unknown
+[Phase observations](../../data/inputs/vesuvius-pollena-472-phases.csv) · [127 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 37 complete, 90 partial
 
 The main sequence and late ash form a northeast lobe. Section 33 records at least 40 cm beyond the 32 cm contour. Only part of the fallout is quantified at 86 sites. The southwest flank has little direct support and its thinning depends on the prior. The Aeclanum sections and Monticchio lake bed extend the phase table only. Treating the theatre and lake as minima raises the integral by 48% in a separate trial. The power-law tail diverges on an infinite plane. **The 222.6° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

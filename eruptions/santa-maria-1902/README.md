@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/santa-maria-1902-reported.csv) · [Fitting CSV](../../data/inputs/santa-maria-1902-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/1abcb56ee72d7f402c838b5911350b4ff17ffb7f/eruptions/santa-maria-1902/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/santa-maria-1902/provenance.json) · [Field audit and sensitivity](../../data/audits/santa-maria-1902/README.md)
 
-[Phase observations](../../data/inputs/santa-maria-1902-phases.csv) · [74 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 32 partial, 42 unknown
+[Phase observations](../../data/inputs/santa-maria-1902-phases.csv) · [74 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 42 complete, 32 partial
 
 The 1 cm contour reaches 429 km WNW. The 128 cm line turns west. The median gives 29 cm at Los Pirineos (≥100), 68 at Helvetia (158) and 14 at Motozintla (40). Both ranges are missed. Quadrant coverage is 60.3%. The thin fan crosses unsampled Pacific waters. In the earlier sensitivity test, omitting the Mexican weather returns reduces the diagnostic integral by 64%. At the 1 mm cutoff the median contains 6.27 km³ versus 8.3 in Williams and Self (1983). Treat the 15.54 km³ power-law extrapolation with caution. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 54/73 records.**
 

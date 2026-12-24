@@ -1,5 +1,11 @@
 # Minoan eruption field and core audit
 
+## Local section coverage
+
+**minoan** · Of the previously undecided sections, 77 were judged complete and 1 partial. The Karstens and Duman distal bed inventories target the combined fall. Accept the paired A and co-ignimbrite beds at K23-024 as one partition and the primary interval at Eph 269 below the reworked cover. The Miletos ceiling relies on a local communication with weak preservation control, so allow for loss.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 The target is primary Plinian and co-ignimbrite fallout from the Late Bronze Age eruption of Santorini (Z-2, 17th–16th century BCE). The revised input contains **168** observations, up from 101. The locality ledger contains **249** decisions, including 81 records retained for occurrence, component, identity or preservation evidence. Each entry records position and its basis, horizon, source, stratigraphic interpretation, units in centimetres, evidence quality, caveat, shared locality group and the accepted CSV row where applicable. Use the crosswalks for every original citation and for readings that have since been superseded. [Locality ledger](localities.csv) · [Reported evidence](../../../eruptions/Minoan_occurrence_review.csv) · [Fitting CSV](../../../eruptions/Minoan_occurrence_review_fit.csv) · [Archive inventory](archive-sites.json) · [Provenance and hashes](provenance.json)
 
 | Reported evidence | Localities | Fitting treatment |
@@ -67,7 +73,7 @@ convert thera.png -crop 90x78+310+439 +repage -scale 400% U03-3.png
 
 [Registration check](../../../../tests/test_phases_schema.py) fits an affine map to the first six [GSHHG controls](bond-1976/registration-controls.csv) in order. From the crop origin, the UTM 35N origin is (348796.4,4040032.1) m. Add (29.142,−1.772) m per pixel right and (−1.465,−29.099) per pixel down. A nine-pixel dot spans about 260 m. The 108 px scale bar projects to 3.15 km versus 3 km. Fit RMS is 166 m. Holdout checks on Therasia east (149,195), Aspronisi (128,428), Nea north (251,300) and Palea west (205,358) differ by 337, 233, 392 and 259 m. The generalized Therasia west outline (46,238) misses by 913 m. Removing each fit control in turn shifts the selected sites by at most 210 m. Treat all three fixes as approximate. Repeated inspection by one reviewer confirmed the numbered dots, height series and break. Test omission of the two selected sections and group nearby fieldwork in future validation.
 
-Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `3f52d8549198653993c44d87aa38977610866c0b69069d90caca1b856d1396e9`.
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `108337e8b4b9943c75737d3c2da5042f3b66ab46a29550044ed64d6dd77d759f`.
 
 ## Where the original site records change the input
 

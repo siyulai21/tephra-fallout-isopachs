@@ -1,5 +1,11 @@
 # Kelud, Java · 13–14 February 2014
 
+## Local section coverage
+
+**kelud-2014** · Of the previously undecided sections, 47 were judged complete and 2 partial. Use the N survey, the W and M locality depths and archaeological H ranges as estimates of local fallout. Allow for partial coverage in the two P host ceilings because burial and the sampled intervals may exclude part of the deposit.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **148 distinct positions** constrain the whole primary airfall sequence. There are 119 measured values, 11 ranges, four minima and 14 ceilings. The [159 phase readings](../../inputs/kelud-2014-phases.csv) preserve the beds behind the [reported observations](../../inputs/kelud-2014-reported.csv). Only the [fitting table](../../inputs/kelud-2014-fitting.csv) treats a minimum as a point. [Observation atlas](../../../eruptions/kelud-2014/observations/README.md) · [Reconstruction](../../../eruptions/kelud-2014/README.md) · [Source and input checksums](provenance.json)
 
 ## What fell

@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/spurr-1992-sequence-reported.csv) · [Fitting CSV](../../data/inputs/spurr-1992-sequence-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/spurr-1992/provenance.json) · [Field audit and sensitivity](../../data/audits/spurr-1992/README.md)
 
-[Phase observations](../../data/inputs/spurr-1992-phases.csv) · [69 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 69 partial, 0 unknown
+[Phase observations](../../data/inputs/spurr-1992-phases.csv) · [69 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 69 partial
 
 All 61 sites give minima. Measured-bed error and coverage are unavailable for the annual deposit. The 16 cm line misses both eastern August minima at A9 and A10. The 4–8 cm contours merge the distinct dispersal axes. The 1 cm contour contracts from 18.9 to 12.7 km due west. The longest radius is still 38.2 km at 346.5°, inside the survey gap. Four qualifying minima fall outside the line. Geographic minimum loss rises from 1.702 to 1.745. The power-law integral diverges on an infinite plane and the Weibull scale is unidentified. The total remains poorly constrained. **The 235.1° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 24/61 records.**
 

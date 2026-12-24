@@ -1,5 +1,11 @@
 # El Chichón, B airfall of 3–4 April 1982
 
+## Local section coverage
+
+**el-chichon-1982** · Of the previously undecided sections, 4 were judged complete and 3 partial. Treat the locality reports of accumulated ash following the explosions as local totals or limits. The EG observations of B and the April 3 reading before the evening explosion select only part of the sequence.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [A1, A2, B and C field register and expanded map](PHASES.md) · [Source files](../../sources/el-chichon-1982/README.md) · [All 69 station decisions](localities.csv) · [Other reports](../../sources/el-chichon-1982/other-reports.csv) · [Coverage](coverage.csv) · [Archive inventory](archive-sites.json) · [Checksums](provenance.json)
 
 The [Smithsonian Global Volcanism Program, volcano 341120](https://volcano.si.edu/volcano.cfm?vn=341120&vtab=Eruptions) assigns **VEI 5 to the 1982 eruption sequence**. The model represents only the **B Plinian fallout** of [Carey and Sigurdsson (1986)](https://doi.org/10.1007/BF01046547), from the phase beginning 4 April at 01:35 UTC, the evening of 3 April locally. The letter refers to the authors' subdivision of the 1982 falls. GVP also uses the label *Tephra unit B* for a much older deposit around 1360 CE. The two stratigraphic classifications must be kept separate.

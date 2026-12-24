@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/sii-aks-1700-reported.csv) · [Fitting CSV](../../data/inputs/sii-aks-1700-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/bf17a2612fb86ca97bd216467b97aa5837ef44ea/eruptions/sii-aks-1700/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/sii-aks-1700/provenance.json) · [Field audit and sensitivity](../../data/audits/sii-aks-1700/README.md)
 
-[Phase observations](../../data/inputs/sii-aks-1700-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 93 complete, 25 partial, 0 unknown
+[Phase observations](../../data/inputs/sii-aks-1700-phases.csv) · [118 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 93 complete, 25 partial
 
 Both periods contribute to the whole-sequence target. The pits do not resolve their separate depths. The northeast trend follows the valley, but the 1 cm contour reaches 18.9 km while the last pit is at 2.72 km. About 75% of the integral lies beyond that radius. Omitting the two outer 3 mm pits more than quadruples the diagnostic volume. The median undershoots 19 of 25 minima and three of four ranges. T92 records at least 150 cm where the map gives 20 cm. T55 has no visible bed. Outer-band coverage is 85.2%. The thin extrapolation makes the volume particularly uncertain.
 

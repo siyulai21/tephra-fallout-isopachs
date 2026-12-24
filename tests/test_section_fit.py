@@ -1,5 +1,6 @@
 """Complete local stacks, one-sided section bounds and conditional shares."""
 import csv
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -53,7 +54,7 @@ def test_unnamed_components_and_mixed_bounds_do_not_duplicate_the_total(tmp_path
         ("b", "complete", "A", (2, 4)), ("b", "complete", "B", "<3"),
         ("c", "partial", "A", (2, 4)), ("c", "partial", "B", 1),
         ("d", "complete", "A", ">6"), ("d", "complete", "B", 1),
-        ("e", "complete", "A", "<3"), ("f", "unknown", "A", "<5")])
+        ("e", "complete", "A", "<3"), ("f", "partial", "A", "<5")])
     q = reduce_sections(t)
     assert q.exact_totals() == pytest.approx({"a": np.log(10)})
     assert q.unbounded == ("f",)
@@ -68,17 +69,26 @@ def test_unnamed_components_and_mixed_bounds_do_not_duplicate_the_total(tmp_path
 
 
 def test_an_explicitly_partial_undifferentiated_bed_never_caps_a_total(tmp_path):
-    t = table(tmp_path, [("a", "unknown", "undifferentiated", (1, 2)),
+    t = table(tmp_path, [("a", "complete", "undifferentiated", (1, 2)),
                          ("b", "partial", "undifferentiated", (2, 4)),
                          ("c", "partial", "undifferentiated", "<3")])
     q = reduce_sections(t)
-    assert q.assumed == ("a",) and q.data.interval.tolist() == [True, False]
+    assert q.assumed == () and q.data.interval.tolist() == [True, False]
     assert q.data.reported_minimum.tolist() == [False, True]
     assert q.unbounded == ("c",)
-    assert reduce_sections(t, assume_undifferentiated=False).data.reported_minimum.all()
+    assert reduce_sections(t, assume_undifferentiated=False).data.reported_minimum.tolist() == [False, True]
     study = design(t, ("A", "B"))
     assert study.table.data.reported_minimum.tolist() == [False, True]
     assert study.unresolved == ("r2",)
+
+
+def test_unknown_coverage_rejected_even_for_an_isolated_bed(tmp_path):
+    with pytest.raises(ValueError, match="SectionCompleteness"):
+        table(tmp_path, [("s", "unknown", "A", 1)])
+    t = table(tmp_path, [("s", "complete", "A", 1)])
+    invalid = replace(t.readings[0], section_completeness="unknown")
+    with pytest.raises(ValueError, match="SectionCompleteness"):
+        reduce_sections(replace(t, readings=(invalid,)))
 
 
 def test_invalid_stack_or_disagreement(tmp_path):
@@ -118,7 +128,7 @@ def test_section_fit_keeps_unnamed_beds_and_one_constraint_per_log(tmp_path, mon
                               exclude=["DV472-146-E"], from_sections=True, use_crosswind=True)
     assert report["base"] == "angular-reach+crosswind"
     section = report["section_fit"]
-    assert len(section["measured_denominators"]) == 36
-    assert len(section["assumed"]) == 1
+    assert len(section["measured_denominators"]) == 37
+    assert not section["assumed"]
     assert set(report["unresolved"]) <= {e for s in section["stacks"] for e in s["evidence"]}
     assert report["total_km3"] == pytest.approx(report["interpolated_total_km3"])

@@ -88,8 +88,8 @@ def phase_bytes(records, *, complete=(), partial=()):
     writer.writeheader()
     for row in records:
         section = row["SectionID"]
-        status = coverage.setdefault(section, row.get("SectionCompleteness", "unknown"))
-        if status not in {"complete", "partial", "unknown"} or row.get("SectionCompleteness", status) != status:
+        status = coverage.setdefault(section, row.get("SectionCompleteness"))
+        if status not in {"complete", "partial"} or row.get("SectionCompleteness", status) != status:
             raise ValueError(f"Inconsistent coverage for {section}")
         writer.writerow(dict(row, SectionCompleteness=status))
     return stream.getvalue().encode()
@@ -1392,7 +1392,8 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
         row = {k: group[0][k] for k in fields}
         row["EvidenceID"] = key
         if len(group) == 1 and (group[0]["SequenceScope"] == "undifferentiated_distal"
-                                or (preserve_single and group[0]["SectionCompleteness"] != "partial")
+                                or (preserve_single and (group[0]["SectionCompleteness"] == "complete"
+                                    or group[0]["Phases"] == "Spfa1_package"))
                                 or key == "PR126A-56"):
             yield row
             continue
@@ -1460,6 +1461,15 @@ def preserved_survey(slug, phases):
         # Baba et al. (2022) §8.2. At MK-4 keep the 60 cm fall once.
         # The other three possible correlations are unsafe to add to it.
         phases = [r for r in phases if r["EvidenceID"] not in {"HO-B-040", "HO-C-040", "HO-D-040"}]
+    # Reproduce the published single-field editions. Only these columns had
+    # independent total evidence at publication. Subsequent judgments for
+    # joint fitting do not turn published minimum readings into measurements.
+    published_whole = {
+        "fuji-1707": {"HO-006", "HO-028", "HO-072", "GS732-011202-2", "NK86", "YM", "YA-1", "MF20-01"},
+        "cordon-caulle-2011": {"PC-001", "PC-005", "PC-066R", "PC-CC13MV"},
+    }
+    if slug in published_whole:
+        return list(section_survey(phases, retained=published_whole[slug]))
     return list(section_survey(phases, use_coverage=True))
 
 
@@ -1559,6 +1569,32 @@ def expanded_phase_bytes(slug, phases, survey):
               or (slug == "taupo-232" and units == {"Y5base"})
               or (slug == "pinatubo-1991-layer-c" and units <= {"C1", "C2", "C1+C2"})):
             partial.add(key)
+    # Infer the remaining local inventories from the survey context documented
+    # in each case README. Never extend an individual phase to a whole deposit
+    # merely because its thickness was measured exactly.
+    for key in groups.keys() - complete - partial:
+        beds = groups[key]
+        if any(r["Kind"] == "lower_limit" or r["Phases"] == "ALL" for r in beds):
+            continue  # handled in phase_bytes
+        marker = all(r["Phases"] == "undifferentiated" for r in beds)
+        if slug == "mazama":
+            whole = marker and key not in {"D2008-EFFINGHAM", "S2009-FOY-C"}
+        elif slug == "b-tm":
+            whole = key not in {"miy-X", "miy-W", "MORI-4", "Lv53-27"}
+        elif slug == "aira-osumi":
+            whole = key in {"SER-HOSB", "SG06-AOS", "BIWA-BT10", "WAK-WB8", "IODP-U1426A", "IODP-U1426D",
+                            "IODP-U1427A", "IODP-U1428A", "IODP-U1429C", "AT-KH77-3-M5"}
+        elif slug == "hudson-1991":
+            whole = marker and not key.startswith(("H91-T-CCL", "H91-C-LM06a"))
+        elif slug == "askja-1875":
+            whole = key == "ASK-SG25"
+        elif slug == "aniakchak-1931-t1":
+            whole = False  # PR126A-56 and PR126A-127
+        elif slug in {"el-chichon-1982", "taupo-232", "pinatubo-1991-layer-c"}:
+            whole = marker
+        else:
+            raise ValueError(f"Review section coverage for {slug} at {key}")
+        (complete if whole else partial).add(key)
     return phase_bytes(phases, complete=complete, partial=partial)
 
 

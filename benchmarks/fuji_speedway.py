@@ -331,6 +331,16 @@ def build():
     # Gimisawa has all four packages between soils. Takigahara has flood cover.
     # Yamamoto et al. (2023), Fig. 2 brackets YA-T29 in silt and IY28a+b in soil.
     complete = {"HO-006", "HO-028", "HO-072", "YM", "GS732-011202-2", "YA-1", "MF20-01"}
+    # Infer intact local stacks from basal A through the late group or the
+    # GSJ and Miyaji bulk logs. Retain omissions and conflicting assignments.
+    for key in {r["SectionID"] for r in records} - complete - partial:
+        beds = [r for r in records if r["SectionID"] == key]
+        if any(r["Phases"] == "ALL" or r["Kind"] == "lower_limit" for r in beds):
+            continue
+        units = {u for r in beds for u in r["Phases"].split("+")}
+        span = "A" in units and bool(units.intersection("NOPQ")) and key != "HO-019"
+        bulk = key.startswith(("MY84-", "GS732-")) and all("|" not in u for u in units)
+        (complete if span or bulk else partial).add(key)
     phases = phase_bytes(records, complete=complete, partial=partial)
     files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phases
     receipt["phases_sha256"] = sha256(phases).hexdigest()

@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-reported.csv) · [Fitting CSV](../../data/inputs/soufriere-st-vincent-2021-sequence-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/soufriere-st-vincent-2021/provenance.json)
 
-[Phase observations](../../data/inputs/soufriere-st-vincent-2021-phases.csv) · [75 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 50 partial, 17 unknown
+[Phase observations](../../data/inputs/soufriere-st-vincent-2021-phases.csv) · [75 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 67 partial
 
 Only 25 sites record preserved sequence depths. The other 48 supply early-unit minima and even the longer sections may lack late ash. The broad 1 cm oval across St Vincent gives little control on the northeastern offshore extent. The separate phase register resolves some U3 and combined U4–7 deposits on land. The two 24-hour observations span only part of the eruption.
 

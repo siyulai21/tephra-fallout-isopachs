@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/tajogaite-2021-field-surveys-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-field-surveys-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/tajogaite-2021/provenance.json)
 
-[Phase observations](../../data/inputs/tajogaite-2021-phases.csv) · [287 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 263 complete, 21 partial, 3 unknown
+[Phase observations](../../data/inputs/tajogaite-2021-phases.csv) · [287 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 265 complete, 22 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **0.06897 km³** · [Holdouts, volumes and phase assignments](../../data/audits/tajogaite-2021/PHASES.md)
 

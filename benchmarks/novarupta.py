@@ -385,6 +385,10 @@ def build():
         "P-SA", "P-SHARATIN", "P-SPIRIDON", "P-TONKI",  # NRCS typical pedons
         "525G1", "537G2", "539G3", "640G1", "662K1",  # sediment above and below
     }
+    # Inferred local deposits and likely subsets, as distinguished in README.
+    partial.update({"S82", "P-SHUYAK", "P-YUKUK", "DR14", "646K1", "647K2", "649K2", "657K1"})
+    complete.update({"S61", "S66", "S83", "S81", "S64", "S62", "FED", "ILI", "KAT",
+                     "TON", "KOD", "KAF", "650K1", "651K1", "BB4", "BB5", "BB16", "BB17", "BB18"})
     phases = phase_bytes(parts, complete=complete, partial=partial)
     if (len({p["EvidenceID"] for p in parts}) != len(parts)
             or not sections.issuperset(o["EvidenceID"] for o in obs)

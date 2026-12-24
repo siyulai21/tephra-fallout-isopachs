@@ -1,5 +1,11 @@
 # Tambora · field edition
 
+## Local section coverage
+
+**tambora** · Of the previously undecided sections, 14 were judged complete and 2 partial. The historical locality depths and mapped or cored ash intervals including G6.5 describe the local fall as a whole. Infer partial coverage at MD98-2160 from top loss and stretching and at GeoB10065-7 from the selected glass interval within ooze.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 ## Phase evidence · 23 December 2026
 
 The [phase table](../../../inputs/tambora-phases.csv) resolves **154 readings at 73 positions**. The [68-site survey](../../../inputs/tambora-1815-reported.csv) remains the input to the published map. Six additional source records contribute eight readings at five additional positions. Several may describe the same locality as an older observation. Use them as alternatives. Never fit the companion alongside the survey totals.

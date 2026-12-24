@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/mocho-neltume-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-neltume-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-neltume/provenance.json)
 
-[Phase observations](../../data/inputs/mocho-neltume-phases.csv) · [64 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 63 partial, 1 unknown
+[Phase observations](../../data/inputs/mocho-neltume-phases.csv) · [64 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 63 partial
 
 The northern 8 cm fan extends beyond the farthest MC4C sections, which record 7 and 8 cm. The southern flank contracts around the vent but still lacks control at thin levels. The Carirriñe core ends within the pumice, so the full deposit there could be thicker. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

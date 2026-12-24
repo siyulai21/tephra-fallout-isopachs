@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/minoan-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/minoan-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Minoan/occurrence-review/provenance.json)
 
-[Phase observations](../../data/inputs/minoan-phases.csv) · [195 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 26 complete, 91 partial, 78 unknown
+[Phase observations](../../data/inputs/minoan-phases.csv) · [195 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 103 complete, 92 partial
 
 The map combines Plinian and co-ignimbrite fallout. Several island sections record only the earlier pumice, and walls locally trapped ash at Akrotiri. The distal 0.1 cm contour extends far beyond most marine and lake cores.
 

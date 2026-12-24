@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/toya-field-review-reported.csv) · [Fitting CSV](../../data/inputs/toya-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/toya/provenance.json)
 
-[Phase observations](../../data/inputs/toya-phases.csv) · [60 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 1 partial, 58 unknown
+[Phase observations](../../data/inputs/toya-phases.csv) · [60 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 56 complete, 4 partial
 
 Two southern sections at Onikobe preserve 8 and 10 cm of co-ignimbrite ash beyond the 8 cm line. The broad 2 cm outline encloses both sites. Sparse offshore cores leave the thinner margin uncertain.
 

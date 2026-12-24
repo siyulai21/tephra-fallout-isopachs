@@ -1,5 +1,11 @@
 # Petapilla 2 field coordinates
 
+## Local section coverage
+
+**ilopango-tbj** · Of the previously undecided sections, 62 were judged complete and 21 partial. Infer whole local deposits for the undivided Pedrazzi, Kitamura and distal bed inventories, including bounded local alternatives. Use partial for the uncertain bases at P27 and P77, selected G at P67 and the 65 cm bed at P89 within a ≥118 cm survey entry and the P26, P66, San Andrés, R10-108 and Trapiche ceilings. Those exposures constrain possible airfall within a deposit of uncertain origin or extent.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 The 0.35 cm Tierra Blanca Joven bed belongs to **Petapilla 2**, recovered in 2001 from the western part of La Laguna de Petapilla, Honduras. McNeil’s field report gives the pond position as **14°52.154′ N, 89°06.979′ W** (14.86923333°, −89.11631667°). The report identifies the sector within the pond, and supplies only a pond-level coordinate. The western core preserved the ash horizon below the disturbance in its first metre. [McNeil (2003), pp. 6–8](https://www.famsi.org/reports/01087/01087McNeil01.pdf#page=6)
 
 | Record | Latitude, longitude | How it enters the audit |
@@ -16,11 +22,11 @@ The revised reported and fitting tables each carry the new position on the exist
 
 The [phase table](../../../inputs/ilopango-tbj-phases.csv) records **246 readings in 183 sections at 170 positions**. Each of the 168 survey keys occurs. The additional 15 sections distinguish field records within existing localities. They include two historical stops with their own printed coordinates, 12 further San Andrés excavations and one Tazumal pit. The [principal survey](../../../inputs/ilopango-tbj-petapilla-reported.csv) keeps one constraint per grouped locality. Use the field logs separately for section work.
 
-SHA-256 of the phase table is `0ec81a6617031de91fd51aabc6fe09ae4a45b8e52f90c742b59eadaa8815b29e`.
+SHA-256 of the phase table is `6b1daba15b4010d758d9f314d642137d35fd470c66f19a8e9c477ac0b0bb2ad4`.
 
 ### Section decisions
 
-The 41 multirow logs and 142 one-row sections give **13 complete, 87 partial and 83 unknown**. Read `complete` as coverage of the local airfall. The principal survey includes minima for selected beds, even where the full thickness of that particular bed was measured. For a joint analysis first reconcile the Hart and Pedrazzi unit names and group repeat localities. Their schemes overlap in time. Treating each vocabulary as additional independent phases would count the same eruption twice.
+The 41 multirow logs and 142 one-row sections give **75 complete and 108 partial**. Read `complete` as coverage of the local airfall. The principal survey includes minima for selected beds, even where the full thickness of that particular bed was measured. For a joint analysis first reconcile the Hart and Pedrazzi unit names and group repeat localities. Their schemes overlap in time. Treating each vocabulary as additional independent phases would count the same eruption twice.
 
 * [Hart & Steen-McIntyre, 1983](../field-logs/primary-scans.csv), pp. 17–18 and 35–43, Table 2-1 and Appendix 2-A. The [50 stops](../field-logs/hart-steen-mcintyre-stops.csv) yield 90 rows in 39 sections. Convert metres to cm by multiplying by 100. Separate BasalFine, BasalCoarse, T2 and the fall component of T1 using the [facies review](../field-logs/README.md). Preserve a printed plus on the affected bed. At 7 retain the 1–50 cm coarse interval and ≥190 cm of T2. At 13 a variable lens up to 50 cm gives no uniform floor. At 15 keep both basal ranges and flag the queried 62 cm T1 fall. T2 at 46–48 comprises laminae within one package per stop. The last lamina at 47 reads 0.10+ m on p. 43, giving 8 + 12 + ≥10 cm. At Laguna Seca (44) dark humus brackets the 25 cm lower and 20–25 cm upper falls. The interval spans the 1976 and 1983 descriptions. Wetland retention remains uncertain.
 * [Pedrazzi et al. (2019)](https://doi.org/10.1016/j.jvolgeores.2019.03.006), [SM1 Hoja1](../reaudit/workbook-sections.csv). Work from J, K and P (A, B and G) in cm. Exclude current deposits A0, C, D and F. Allow mixed E once where the section bounds permit. At P61 soil below and 50 cm of cover support a local 36–51 cm total (5 + 1 + 30 plus up to 15 from E). At P27 and P77 cover alone leaves the base unresolved. Keep the alternatives in one row. At P15, P63 and P72 the identified falls bound the floor and H gives a conditional ceiling. P26 and P66 yield only conditional ceilings. P18 retains the queried G interval without using the doubtful 100 cm B reading. At P46 H equals F and G is queried. The P47 conflict remains excluded. P35–37 have both pre- and post-TBJ material. The distal sections at P117 and Petapilla P118 have bounded ash beds. Keep Dull's Cuzcachapa core separate from Llano del Espino where a drive was lost.

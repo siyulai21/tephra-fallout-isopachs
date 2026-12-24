@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/provenance.json)
 
-[Phase observations](../../data/inputs/campanian-ignimbrite-phases.csv) · [220 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 23 complete, 56 partial, 141 unknown
+[Phase observations](../../data/inputs/campanian-ignimbrite-phases.csv) · [220 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 161 complete, 59 partial
 
 The 12 cm Y-5 bed at Borshchevo 5 lies outside the 4 cm contour in the northeastern fan. The 1 cm line contracts from 1,036 to 652 km due south, with its northeastern tip unchanged. The distal intervals cover 49 of 51 measured beds. The combined ash fall varies strongly between nearby sites. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

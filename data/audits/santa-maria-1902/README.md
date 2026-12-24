@@ -1,5 +1,11 @@
 # Santa María, Guatemala · the fall that began on 24 October 1902
 
+## Local section coverage
+
+**santa-maria-1902** · Of the previously undecided sections, 42 were judged complete and 0 partial. The historical station depths are taken to describe local accumulation from the eruption. The P through A logs span basal pumice to terminal ash even where intermediate correlations differ. Keep each alternative attached to its own section.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Reported cm](../../inputs/santa-maria-1902-reported.csv) · [Fitting input](../../inputs/santa-maria-1902-fitting.csv) · [Phase register](../../inputs/santa-maria-1902-phases.csv) · [Observation atlas](../../../eruptions/santa-maria-1902/observations/README.md) · [Source hashes and arithmetic](provenance.json)
 
 The 73 localities include 35 reported depths, 32 minima, four upper limits and two ranges. Distal observations in Mexico carry much of the information on area. The northern flank survey constrains pumice exceptionally well, but says little about the thickness of later ash. The eruption-wide map combines records of different ages and preservation. It cannot recover an uncompacted deposit everywhere.

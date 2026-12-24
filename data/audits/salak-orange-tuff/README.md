@@ -1,5 +1,11 @@
 # Orange Tuff of Salak, West Java
 
+## Local section coverage
+
+**salak-orange-tuff** · Of the previously undecided sections, 73 were judged complete and 0 partial. The Orange Tuff locality survey reports the mapped marker as a unit. Infer whole local deposits for the positive depths and local ceilings while retaining minima as partial. This does not identify individual eruptive pulses.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **102 mapped sections of the late Pleistocene Plinian fall.** The reconstruction uses 69 thickness readings, 29 minima and four upper limits from [Harpel et al. (2019), Fig. 5a](https://doi.org/10.1007/s00445-019-1292-y). The fieldwork covered 170 sites. The map does not identify every exposure or explain every missing thickness. Treat the positions and separation of close sites as provisional until the station register can be reconciled.
 
 [Eruption and maps](../../../eruptions/salak-orange-tuff/README.md) · [Observation atlas](../../../eruptions/salak-orange-tuff/observations/README.md) · [Reported CSV](../../inputs/salak-orange-tuff-reported.csv) · [Fitting CSV](../../inputs/salak-orange-tuff-fitting.csv) · [Phase table](../../inputs/salak-orange-tuff-phases.csv) · [Provenance](provenance.json)
@@ -18,15 +24,15 @@ The [ledger](marks/localities.csv), [coordinates](marks/positions.csv) and [numb
 
 | Evidence | Decision |
 |---|---|
-| 69 positive unbounded readings | Record the measured OT bed. The primary field method rules out reworking but does not certify that both contacts survived. A site may be exposed by erosion (p. 4). Retain `unknown` for section coverage. |
+| 69 positive unbounded readings | Record the measured OT bed. The primary field method rules out reworking but does not certify that both contacts survived. A site may be exposed by erosion (p. 4). Infer complete coverage for these OT readings. |
 | 29 readings marked `>` | Only a minimum is recorded at these exposures. Classify the recorded section as `partial` without assuming whether missing material is above or below. Use the printed endpoint once for fitting and score the exceedance separately. |
-| A015, A021, A090, A096 | Retain `<100`, `<100`, `<53` and `<30` cm as ceilings. The paper does not say whether the field crew saw both contacts. Section coverage is `unknown`. |
+| A015, A021, A090, A096 | Retain `<100`, `<100`, `<53` and `<30` cm as ceilings. The paper does not say whether the field crew saw both contacts. Treat the limits as applying to the whole local bed. |
 | A001 and A004 | The historical squares approximate Cilebut and Bogor. Harpel et al. could not relocate the original observations. Keep the plotted 10 and 25 cm as a sensitivity test. The city reports span 15–30 cm and the authors identify a translation error in the 2–3 m account. |
 | A005, A055 and A026 | `pr` at Bogor and the Banten border denotes presence alone. The printed zero has no stated meaning or detection threshold. These and the historical squares remain in the [five-site inventory](archive-sites.json), with no likelihood contribution. |
 | A045 and A046 | Two labels share one resolvable centre. Retain `>230` once, which the alternative 300 cm also satisfies. A046 lacks a separate position. Test replacement and omission. |
 | A061 and A062 | Keep both 500 cm marks provisionally. The elongated core and two corresponding lithic marks support separate positions about 95 m apart. Test deletion of either and both. See the [overprint review](marks/README.md#difficult-assignments) for these, A051 and A063. |
 
-The resulting **73/102 unknown sections (71.6%)** reflect a specific gap in the source. Figure 2a shows a buried 40–50 cm bed 14 km WNW of Salak. No placed 40–50 cm mark matches that distance and direction. A003 is about 20 km away at 306°. A 14 km WNW ray only approximates the photograph, so test that interval separately. Figures 2b–c show the white unit and basal alteration. Figure 2f shows OT above the Loji unconformity. None supplies a field-dot ID. The estimated thickness of an entire conspicuous bed and the survival of its original upper surface are separate questions.
+The **73 inferred whole sections** lack direct verification of both contacts. Figure 2a shows a buried 40–50 cm bed 14 km WNW of Salak. No placed 40–50 cm mark matches that distance and direction. A003 is about 20 km away at 306°. A 14 km WNW ray only approximates the photograph, so test that interval separately. Figures 2b–c show the white unit and basal alteration. Figure 2f shows OT above the Loji unconformity. None supplies a field-dot ID. The estimated thickness of an entire conspicuous bed and the survival of its original upper surface are separate questions.
 
 The [Table 4 soil check](marks/soils.csv) puts SK11-107 above and SK11-108 below OT at the same reported coordinates, 587 m from the nearest thickness dot, A051. They confirm a bracket there but give no bed depth. SK12-43 lies 34 m from A082, within the marker footprint. It documents the underlying paleosol only. Even a secure match would leave the top unresolved. The [Awibengkok logs](awibengkok/README.md) at BH-01, BH-02 and BH-03 resolve engineering units in a disturbed slope. Replaying the [five papers](../../sources/salak-orange-tuff/awibengkok/papers.csv) and terrain checks gives plotted intervals of 13.11, 2.23 and 5.07 m. None isolates primary fallout. The 5 m at the Garoek road cut is the width of a fault zone. A 13 m design maximum cannot be assigned to intact OT at the nearby 500 cm dots.
 

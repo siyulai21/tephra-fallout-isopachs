@@ -1,5 +1,11 @@
 # Neltume · MC4C
 
+## Local section coverage
+
+**mocho-neltume** · Of the previously undecided sections, 1 were judged complete and 0 partial. The two Palguín descriptions refer to the same MC4 fall. Use their bracket as one whole local deposit. No second station or sum is implied.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 See the [section audit](../../sources/mocho-choshuenco/README.md#airfall-across-phases) and [phase table](../../inputs/mocho-neltume-phases.csv) for the other airfall units and the evidence for local completeness. This page describes the signed survey.
 
 [Case and maps](../../../eruptions/mocho-neltume/) · [Source search, bibliography and crosswalk](../../sources/mocho-choshuenco/) · [All 105 decisions](localities.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json)

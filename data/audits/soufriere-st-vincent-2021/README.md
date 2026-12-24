@@ -1,5 +1,11 @@
 # La Soufrière, St Vincent, April 2021
 
+## Local section coverage
+
+**soufriere-st-vincent-2021** · Of the previously undecided sections, 0 were judged complete and 17 partial. At the 16 numbered sites the disjoint measured beds fall short of the independent total in the Cole locality survey. For example SVG-08 records 2.5 cm of the 3 cm deposit. Keep these subsets and tentative XA partial. The eight verified stacks retain their original classification.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **Principal edition.** [Preserved sequence and inclusion decisions](AIRFALL.md) · [All 73 observations](../../../eruptions/soufriere-st-vincent-2021/observations/README.md) · [Reconstruction and limits](../../../eruptions/soufriere-st-vincent-2021/README.md)
 
 ## Phase register

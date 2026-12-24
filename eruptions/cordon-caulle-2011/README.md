@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/cordon-caulle-2011-unit-i-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-unit-i-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/cordon-caulle-2011/provenance.json)
 
-[Phase observations](../../data/inputs/cordon-caulle-2011-phases.csv) · [86 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 4 complete, 2 partial, 80 unknown
+[Phase observations](../../data/inputs/cordon-caulle-2011-phases.csv) · [86 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 39 complete, 47 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/cordon-caulle-2011-expanded-reported.csv) · [Fitting CSV](../../data/inputs/cordon-caulle-2011-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/cordon-caulle-2011/README.md)
 

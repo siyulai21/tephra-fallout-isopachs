@@ -1,5 +1,11 @@
 # Reclús R1 in southern Patagonia
 
+## Local section coverage
+
+**reclus-r1** · Of the previously undecided sections, 10 were judged complete and 1 partial. Use the enclosed peat and lake markers and the individually described outcrop beds as local deposits. Exclude the dune cover at ESA from the ash. Treat the diffuse, potentially remobilized LPA interval as partial.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Reconstruction](../../../eruptions/reclus-r1/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/reclus-r1-reported.csv) · [Fitting](../../inputs/reclus-r1-fitting.csv) · [Phases](../../inputs/reclus-r1-phases.csv) · [Other archives](archive-sites.json) · [Receipts](provenance.json)
 
 **Thirty sections record fallout from the late-glacial R1 eruption.** They constrain only a fan southeast of Reclús, from 107.8° to 149.5° and 91 to 434 km from the modern volcano. The observations combine open exposures with peat, lake and glaciolacustrine records. Local trapping, focusing, compaction and loss may bias a preserved thickness in either direction. Treat the resulting bulk volume as a spatial reconstruction conditional on those records. No site establishes the proximal maximum.
@@ -8,7 +14,7 @@
 
 [Stern et al. 2011, p. 90](https://doi.org/10.5027/andgeoV38n1-a06) explicitly correlate three subdivisions of the white layer in Lago Dorotea PS0402 with successive R1 phases. The **20 cm fine basal fall, 7 cm sandy middle and 10 cm finer upper fall** total 37 cm. LD1–LD3 are local labels in upward order. Dated organic silts below and cover above enclose the stack. The four chemical sample windows in [Table 2](../../sources/reclus-r1/S11-T2.csv) span just 33 cm and repeat the 37 cm total. Only the three disjoint beds enter the phase table. Only the sum enters the fit.
 
-The other 29 sections each record one undifferentiated R1 bed. None can be tied to a particular Dorotea subdivision. The table distinguishes physical preservation from both bed thickness and phase identity. A core with both contacts can record the whole *local* fall without resolving the pulses. The [ledger](ledger.csv) gives the evidence for every decision. **19 complete, 11 unknown and no demonstrated truncated stacks** give 36.7% unknown by physical section, or 11 of 32 phase rows (34.4%). Analytical windows, depth tags and radiocarbon brackets alone cannot establish an intact section. No known subset was fitted as a complete sequence.
+The other 29 sections each record one undifferentiated R1 bed. None can be tied to a particular Dorotea subdivision. The table distinguishes physical preservation from both bed thickness and phase identity. A core with both contacts can record the whole *local* fall without resolving the pulses. The [ledger](ledger.csv) gives the evidence for every decision. With 19 directly supported whole beds and ten inferred ones, 29 sections are complete and one is partial. Analytical windows, depth tags and radiocarbon brackets alone cannot establish an intact section. No known subset was fitted as a complete sequence.
 
 Vega Benítez illustrates the distinction. The lower PS0302AT9 bed lies between peat and 1.7 m of laminated sand. Both boundaries are documented, but its reported thickness is **>40 cm**. Retain the strict minimum and use 40 cm for fitting, with held-out exceedance scored separately. The 24 cm upper repeat across that sand is probably redeposited and the higher 1 cm layer belongs to a younger event. The [separate Cerro Benítez core](benitez/README.md) has 23 cm of silty ash between inwash units. Never combine these cores. No density current, ignimbrite, outwash, ash dune or identified secondary layer contributes to a reported sum.
 

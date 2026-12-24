@@ -64,7 +64,7 @@ The [station transcript](../../sources/aira-osumi/marine-at.csv) records origina
 | P104 | #5 and #6 are both labelled AT. The map gives 12, matching 308–320. Allow 12–17 for an additional 298–303 bed of uncertain origin. Exclude the separating 5 cm. |
 | KH77-3-M2 | Use 3–4 from the station numeral and 292–296. The other two AT occurrences at 240 and 265 have depths only. |
 | KH77-3-M4 | The 8 at the station conflicts with 466–484 (18). Keep 8–18 until the original log resolves the discrepancy. |
-| KH77-3-M5 | #4 at 468 has no width. Read the 1 cm station numeral directly. Retain unknown coverage. |
+| KH77-3-M5 | #4 at 468 has no width. Read the 1 cm station numeral directly. Treat that numeral as the local marker thickness by inference. |
 | P124 | A single AT bracket covers 367.5–371 and 371.5–375.5. Use 3.5 + 4 = 7.5. The half-centimetre gap contributes nothing. |
 | KH79-3 C3 and L3 | Retain the distinct core positions at station 3. C3 crosses the bed at 232.5–234 (1.5). In L3 it reaches the base of the 235 cm core from 215 (Table 1 and Fig. 5). Record a conditional 20 cm minimum for L3 in the register alone. The large disagreement and possible coring effects preclude treating the short core as a second independent estimate. |
 

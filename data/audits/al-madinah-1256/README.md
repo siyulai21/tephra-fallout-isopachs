@@ -1,5 +1,11 @@
 # Al Madinah, Saudi Arabia · 1256 CE
 
+## Local section coverage
+
+**al-madinah-1256** · Of the previously undecided sections, 1 were judged complete and 0 partial. TS27 gives a less-than-2 cm constraint on the local fall. Read M027 as a ceiling on the entire thin deposit, without resolving its individual phases.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **124 locations on the basalt plain south of Medina** · 110 composite measurements, 13 preservation minima, one upper limit. The two maps describe the same survey. Their 242 printed site readings include 118 pairs.
 
 [Journal station key](key-M.png) · [Conference station key](key-C.png) · [Paired readings and control points](field-marks.csv) · [Observation atlas](../../../eruptions/al-madinah-1256/observations/README.md) · [Fingerprints](provenance.json)

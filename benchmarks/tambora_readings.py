@@ -108,7 +108,9 @@ def phase_observations():
                               attribution="ambiguous" if pair else "unknown"))
     # Named falls in these sources cover only selected parts of the sequence.
     selected = {r["SectionID"] for r in beds if r["Phases"] != "undifferentiated"}
-    return phase_bytes(beds, partial=selected)
+    selected.update({"MD98-2160", "GeoB10065-7"})
+    local = {r["SectionID"] for r in beds if r["Kind"] != "lower_limit"} - selected
+    return phase_bytes(beds, complete=local, partial=selected)
 
 
 def checks():
