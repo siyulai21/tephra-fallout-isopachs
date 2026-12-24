@@ -37,6 +37,7 @@ CHECKS = (
     Check("minimum_fit_inputs --direct-sections sii-aks-1700", ("sii-aks-1700",)),
     Check("minimum_fit_inputs --direct-sections kilauea-1924", ("kilauea-1924",)),
     Check("minimum_fit_inputs --direct-sections corbetti-wkyp", ("corbetti-wkyp",)),
+    Check("minimum_fit_inputs --direct-sections milos-firiplaka", ("milos-firiplaka",)),
     Check("spurr_1992 --verify", ("spurr-1992",)),
     Check("spurr_1992_archive --verify", ("spurr-1992",)),
     Check("mazama_young_centroids --verify", ("mazama",)),
