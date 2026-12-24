@@ -357,7 +357,8 @@ def build():
     # The additional profiles, selected PP beds and MP 164 K-192 sample are subsets.
     partial = sections - {o["EvidenceID"] for o in obs}
     partial.update({"PP24", "PP25", "PP45", "K192"})
-    phases = phase_bytes(parts, partial=partial)
+    # PP 1791, fig. 20. Till or soil through H, including grouped FGH at S8.
+    phases = phase_bytes(parts, complete={"S6", "S7", "S8"}, partial=partial)
     if (len({p["EvidenceID"] for p in parts}) != len(parts)
             or not sections.issuperset(o["EvidenceID"] for o in obs)
             or len({(p["SectionID"], p["Lon"], p["Lat"]) for p in parts}) != len(sections)):

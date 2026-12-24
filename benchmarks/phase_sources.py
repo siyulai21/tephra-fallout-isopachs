@@ -1346,6 +1346,13 @@ def expanded_phase_bytes(slug, phases, survey):
                 "H91-T-LS_G01", "H91-T-LS_G02", "H91-T-LS_G03", "H91-LJe14B-E1"}:
             complete.add(key)
             continue
+        # Nakanishi et al. (2020) Fig. 1 and Table 2, plus the Kabari
+        # sections in Nakanishi et al. (2024) Fig. 2. No P1/P2 split.
+        if slug == "b-tm" and key in {
+                "old-046", "old-047", "old-043", "old-057", "old-074",
+                "old-044", "old-059", "old-034", "naka-31"}:
+            complete.add(key)
+            continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
             continue
         if slug == "b-tm" and (units == {"P1", "P2"} or key == "old-008"):

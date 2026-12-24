@@ -396,3 +396,120 @@ def test_urbanski_station_locations():
         assert (bed["Lon"], bed["Lat"]) == (f"{lon:.3f}", f"{lat:.3f}")
     assert groups["U03-1"][0]["Thickness"] == "500" and groups["U03-2"][0]["Limit_cm"] == "400"
     assert "U03-3" not in groups
+
+
+def test_hoei_remaining_gsj_profiles_and_preserved_packages():
+    groups = sections("fuji-1707")
+    sites = read(DATA / "audits/fuji-hoei-revision/gsj-review/sites.csv")
+    expected = {"GS732-" + s["site_id"]: s for s in sites if s["surviving_hoei_cm"]
+                and s["site_id"] not in {"011130-1", "031031-4"}}
+    assert {k for k in groups if k.startswith("GS732-")} == set(expected)
+    for key, s in expected.items():
+        beds = groups[key]
+        assert all((r["Lon"], r["Lat"]) == (s["longitude"], s["latitude"]) for r in beds)
+        assert sum(endpoints(r)[0] for r in beds) == Decimal(s["surviving_hoei_cm"])
+    for suffix, values, status in (("1", [4, 34, 9, 15], "unknown"), ("2", [2, 20, 7, 45], "complete")):
+        beds = groups["GS732-011202-" + suffix]
+        assert [r["Phases"] for r in beds] == ["A+B", "C+D+E+F", "G+H+I+J+K+L+M", "N+O+P+Q"]
+        assert [Decimal(r["Thickness"]) for r in beds] == values
+        assert {r["SectionCompleteness"] for r in beds} == {status}
+
+
+def test_bounded_hokkaido_and_novarupta_profiles():
+    groups = sections("b-tm")
+    for num in ("046", "047", "043", "057", "074", "044", "059", "034", None):
+        r, = groups["old-" + num if num else "naka-31"]
+        assert (r["SectionCompleteness"], r["PhaseAttribution"]) == ("complete", "unknown")
+        assert r["SequenceScope"] == "undifferentiated_distal"
+    groups = sections("novarupta-1912")
+    for key in ("S6", "S7", "S8"):
+        assert {r["SectionCompleteness"] for r in groups[key]} == {"complete"}
+        assert any("H" in r["Phases"] for r in groups[key])
+    assert groups["S5"][0]["SectionCompleteness"] == "unknown"
+
+
+@pytest.mark.parametrize("slug,extra", [
+    ("calbuco-2015", set()),
+    ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N"}),
+    ("cordon-caulle-2011", {"PC-" + k for k in
+                            ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4")}),
+])
+def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
+    groups = sections(slug)
+    reported = {r["EvidenceID"]: r for r in read(DATA / TABLES[slug]["reported_file"])}
+    assert set(groups) == reported.keys() | extra
+    for key, beds in groups.items():
+        used = set()
+        for bed in beds:
+            units = set(bed["Phases"].replace("|", "+").split("+"))
+            assert used.isdisjoint(units), key
+            used.update(units)
+            if key in reported:
+                for field in ("Lon", "Lat", "Vent Lon", "Vent Lat"):
+                    assert Decimal(bed[field]) == Decimal(reported[key][field])
+        if slug == "calbuco-2015":
+            bed, = beds
+            for field in ("Kind", "Thickness", "Limit_cm", "Lower_cm", "Upper_cm"):
+                assert bed[field] == reported[key][field]
+        elif slug == "cordon-caulle-2011":
+            opening = [r for r in beds if r["Phases"][0] in "ABCDEF"]
+            if key in extra:
+                assert not opening
+            else:
+                total = reported[key]["Thickness"] or reported[key]["Limit_cm"]
+                assert sum(Decimal(r["Thickness"]) for r in opening) == Decimal(total)
+
+
+def test_caulle_station_columns_and_limits():
+    groups = sections("cordon-caulle-2011")
+    table = read(DATA / "audits/cordon-caulle-2011/layer-table.csv")
+    stations = {"PC-" + r["station"].split(" (")[0].replace(" ", "").upper(): r for r in table}
+    for key, beds in groups.items():
+        src = stations[key]
+        for bed in beds:
+            col = bed["EvidenceID"].removeprefix(key + "-").replace("Ktot", "K tot")
+            value = src[col]
+            if value.startswith("<"):
+                assert bed["Kind"] == "upper_limit" and bed["Limit_cm"] == value[1:]
+            elif "-" in value:
+                assert bed["Kind"] == "interval" and endpoints(bed) == tuple(map(Decimal, value.split("-")))
+            else:
+                assert Decimal(bed["Thickness"]) == Decimal(value) > 0
+    assert {b["Phases"] for b in groups["PC-005"]} == {"G|H", "K2", "K3", "K4", "K5"}
+    assert [b["Kind"] for b in groups["PC-055R"]].count("upper_limit") == 4
+    assert sum(Decimal(b["Thickness"]) for b in groups["PC-001"]) == 45
+
+
+def test_calbuco_cores_and_preservation():
+    groups = sections("calbuco-2015")
+    for site in ("LQ02", "LQ03", "LPT01", "LPT05", "LPT06", "TLS03"):
+        bed, = groups["M-" + site]
+        assert bed["SectionCompleteness"] == "complete"
+        assert bed["Phases"] == ("P1+P2" if site.startswith("LQ") else "undifferentiated")
+    assert {"M-LPT07", "M-LPT08", "M-EN02"}.isdisjoint(groups)
+    assert groups["V-CAL112"][0]["SectionCompleteness"] == "partial"
+    assert groups["V-CAL112bis"][0]["SectionCompleteness"] == "complete"
+    assert groups["RO-DF07"][0]["Phases"] == "P1+P2"
+
+
+def test_helens_section_intervals_and_interim_observations():
+    groups = sections("mount-st-helens-1980")
+    path = DATA / "audits/mount-st-helens-1980/reinspection/columns.csv"
+    for r in read(path):
+        if not r["accepted_id"]:
+            continue
+        beds = groups[r["accepted_id"]]
+        if r["status"] == "graphical":
+            assert [b["Phases"] for b in beds] == r["layers"].split(", ")
+            low, high = map(sum, zip(*map(endpoints, beds)))
+            assert low <= Decimal(r["reading_min_cm"]) < Decimal(r["reading_max_cm"]) <= high
+        else:
+            b, = beds
+            assert b["SectionCompleteness"] == "partial"
+            if r["status"] == "component":
+                assert endpoints(b) == (Decimal(r["reading_min_cm"]), Decimal(r["reading_max_cm"]))
+            else:
+                assert (b["Kind"], b["Thickness"]) == ("measurement", "1.7")
+    for key, cm in (("20N", "2.54"), ("22N", "5.08")):
+        b, = groups["MSH-OBS-" + key]
+        assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "unknown")

@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/novarupta-1912-airfall-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/provenance.json)
 
-[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [95 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 2 complete, 33 partial, 60 unknown
+[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [95 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 5 complete, 33 partial, 57 unknown
 
 The three episodes left 37 cm on Kodiak Island, outside the 16 cm contour. Soil sections and offshore cores differ in compaction. A 7 cm bed in a seafloor depression may reflect sediment focusing and remains excluded. The separate phase register adds partial sections with no verified whole-eruption depth.
 

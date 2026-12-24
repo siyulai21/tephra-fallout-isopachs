@@ -112,3 +112,59 @@ python -m pytest tests/test_helens_reinspection.py tests/test_helens_wood.py tes
 ```
 
 Omit `--verify` to regenerate. Omitting `--figures` limits the replay to the numeric audit and the two principal inputs. Use the [paired map procedure](VOLUME-CHECK.md#reproduce-the-physical-checks) separately to regenerate the field-comparison outputs. [Scenario hashes](scenario-inputs.csv) record both input forms before any model comparison. Omitting PP 1250 restores the first edition byte for byte. The other checks omit the 20 component minima, use center readings for all 25 graphical additions while retaining lower-only status for partial beds, move 12 profile-derived sites to their profile positions, omit C7, omit Wood and repeat the four legacy group tests. Randle keeps its printed field value throughout except when its group is removed. These are conditional tests. They do not propagate all registration, preservation, calibration or sampling uncertainty.
+
+## The May 18 phase register
+
+The [phase table](../../../inputs/mount-st-helens-1980-phases.csv) contains
+218 readings at 208 places. The 180 IAVCEI MM readings retain their original
+cm conversion. These point depths do not carry section-by-section contact logs.
+[Timing and chemical samples](TIMING.md) cannot allocate their thicknesses.
+Keep both phase attribution and section coverage unresolved. The
+[leachate study](https://doi.org/10.1007/s00445-015-0945-8) provides no
+additional contact tie. Later eruptions and delayed shedding from vegetation
+do not supply independent May 18 layers.
+
+[USGS PP 1250](https://doi.org/10.3133/pp1250) distinguishes a measured cap
+from a minimum for the larger sequence. For the 13 Fig. 247 caps, five
+Fig. 259 caps and Fig. 359 C8, transfer the full reading interval from
+[columns.csv](columns.csv) to that component alone. The surge-cloud fall
+correlation to A3 in Fig. 247 is tentative. The other six explicitly label
+A3. Exclude direct current deposits A1 and A2. Use the 1.7 cm dry A3
+reading at Randle once, ahead of wet revisits. All 20 are partial sections.
+
+### Internal contacts in Figure 359
+
+The [source search](SEARCH.md) and [numbered station and profile review](VISUAL-CHECK.md)
+link the accepted sections to their map marks and close-ups. No table of
+component depths was recovered for these six stacks. Read [p. 609](../../../sources/mount-st-helens-1980/reinspection/pp1250-p609.png)
+at the x coordinates and bounding strokes in [contacts.csv](../../../sources/mount-st-helens-1980/reinspection/contacts.csv).
+Each row cites inclusive pixel spans from the top of the original scan.
+The internal contacts below descend through the column. Retain grain-size
+subdivisions within B together. For a solid black A3 base allow the first
+two rows of the band at the upper edge.
+
+| Column | Airfall from top down | Internal rows | Coverage |
+|---|---|---|---|
+| A1 | D, B | 692–693 | complete |
+| A3 | D, C, B, A3 | 582–583, 596–598, 1139–1140 | complete |
+| B5 | D, A3 | 1776–1777 | complete |
+| C1 | B, A3 | 2253–2254 | unknown |
+| C2 | B, A3 | 2248–2249 | unknown |
+| C7 | D, C, B, A3 | 2151–2152, 2179–2180, 2212–2213 | complete |
+
+Follow the [scale calculation](GEOMETRY.md). Count pixels between inner
+edges and across outer edges, multiply by 20 cm and divide by 625 and
+621 pixels respectively. Round outward to 0.1 cm. Adjacent intervals share
+a contact and a scale. The outer stack bracket is a check only. The four
+bounded sections reach the waning D cap. At C1 and C2 the B envelope
+ends the drawing, dashed at C1, without establishing preservation of the
+upper surface. In total 184 readings lack section control.
+
+[Two observer accounts](OBSERVERS.md) add time-limited evidence at the
+mapped 20N and 22N symbols. Use one and two inches respectively (2.54 cm
+per inch), retaining the estimates as partial early fallout of unknown
+membership. The 1½ inches next morning at 22N records compaction. Do not
+fit these estimates as complete depths or guaranteed minima. The two
+unlocated terrain ranges, nearby truck sample and the [later eyewitness
+synthesis](https://doi.org/10.1007/s00445-026-02059-4) supply no further
+independent, located section depth here.
