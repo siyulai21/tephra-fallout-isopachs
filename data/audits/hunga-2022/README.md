@@ -1,5 +1,7 @@
 # Hunga Tonga–Hunga Haʻapai · 15 January 2022
 
+**Updated station evidence.** [Wu Appendix B and the expanded field](PHASES.md) supersede the earlier station-access limits and the 4 cm floor at HT117_tot. The three measured post-tsunami ash layers support ≥1.5 cm. The 59-position edition below remains available for comparison.
+
 **Publish provisionally.** We found 58 usable island positions and one plausible western seafloor record. All lie about 57–100 km from the volcano. We retain a single cumulative primary fall field across the 15 January plume stages. Individual sections can be incomplete. No table in this audit resolves all stages at the same set of sites.
 
 [Map and estimates](../../../eruptions/hunga-2022/README.md) · [Results and challenges](RESULTS.md) · [84 field records and decisions](localities.csv) · [Omitted observations](archive-sites.json) · [Source editions](../../sources/hunga-2022/README.md) · [Design](DESIGN.md)

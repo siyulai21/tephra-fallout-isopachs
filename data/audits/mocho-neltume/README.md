@@ -1,5 +1,7 @@
 # Neltume · MC4C
 
+See the [section audit](../../sources/mocho-choshuenco/README.md#airfall-across-phases) and [phase table](../../inputs/mocho-neltume-phases.csv) for the other airfall units and the evidence for local completeness. This page describes the signed survey.
+
 [Case and maps](../../../eruptions/mocho-neltume/) · [Source search, bibliography and crosswalk](../../sources/mocho-choshuenco/) · [All 105 decisions](localities.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json)
 
 Rawson et al. §3.2.1.1 describes a zoned Plinian pumice fall. Its 12,393–10,389 cal yr BP age and 5.3 km³ fall estimate come from Table 6. There are 87 workbook entries and 18 additional checks. Of 63 accepted sites, 33 are north of the source and 16 northeast. Southern contours rely on continuation across the unsurveyed sector.

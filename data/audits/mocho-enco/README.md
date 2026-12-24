@@ -1,5 +1,7 @@
 # Enco · MC15C
 
+See the [section audit](../../sources/mocho-choshuenco/README.md#airfall-across-phases) and [phase table](../../inputs/mocho-enco-phases.csv) for the other airfall units and the evidence for local completeness. This page describes the signed survey.
+
 [Case and maps](../../../eruptions/mocho-enco/) · [Source search, bibliography and crosswalk](../../sources/mocho-choshuenco/) · [All 63 decisions](localities.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json)
 
 The sub-Plinian scoria fall dates to 1,695–1,465 cal yr BP. Rawson et al. §3.2.1.5 and Table 6 give 0.7 km³ of fall and 1.0 km³ of current deposits. [Cottet, p. 211](https://doi.org/10.35537/10915/100076) explicitly assigns VEI 5 to the eruption. [Feignon et al.](https://doi.org/10.1007/s00445-022-01550-y) discuss the 1.7 km³ event and sample VMJ32 from the current deposit. Its clasts supply no extra MC15C measurement.

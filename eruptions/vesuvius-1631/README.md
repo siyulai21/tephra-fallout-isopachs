@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-1631-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vesuvius-1631/provenance.json)
 
+[Phase observations](../../data/inputs/vesuvius-1631-phases.csv) · [73 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 2 complete, 51 partial, 20 unknown
+
 Thick eastern sections support the east-southeast lobe. The 4 cm contour still reaches 36 km due south without thickness stations in that direction. The gap prior reduces the southern reach and leaves the eastern reach nearly identical. The 214° survey gap still contains 47.8% of the median volume. The tentative Monticchio bed and the unsupported southern flank make this reconstruction provisional. The power-law tail diverges on an infinite plane. Its very large whole-Earth estimate shows sensitivity to the distal assumption. **The 213.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain.**
 
 ![Somma–Vesuvius, 1631 eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)

@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/mocho-pirehueico-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-pirehueico-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-pirehueico/provenance.json)
 
+[Phase observations](../../data/inputs/mocho-pirehueico-phases.csv) · [30 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 5 complete, 2 partial, 23 unknown
+
 The eastern 64 cm contour misses beds of 80 and 75 cm at SD6-101 and MC5-CU15. All surveyed sections lie east of the assumed vent. The 95% prediction intervals covered 3 of 7 withheld distal measurements. **The 279.2° survey gap activates an upwind-thinning prior. Wind direction remains uncertain.**
 
 ![Mocho-Choshuenco, Pirehueico eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)

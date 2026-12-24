@@ -26,7 +26,11 @@ For [Cerro Hudson](audits/hudson-1991/PHASES.md), two port reports record the fi
 
 For [Fuji](audits/fuji-1707/speedway/README.md) and [Cordón Caulle](audits/cordon-caulle-2011/README.md), the expanded fields use one constraint per section across the recorded airfall phases. Sum disjoint beds only at the same section. A complete stack supplies its measured total. For partial stacks and those without verified top and base, retain the sum of the known lower endpoints as a minimum. These maps depend heavily on the convention of fitting minima at their thresholds.
 
-To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875`, `el-chichon-1982`, `hudson-1991`, `fuji-1707` or `cordon-caulle-2011` from the repository root.
+For [Satsuma](audits/Sakurajima-Satsuma/PHASES.md) the expanded field replaces two mixed columns with preserved fall intervals and restores both endpoints of three archaeological ranges. [Bunmei and An-ei](audits/Sakurajima-historical/PHASES.md) share one excavation with different preservation. For [Hunga](audits/hunga-2022/PHASES.md), three Nomuka-iki layers replace a disputed bulk minimum. Two marine ceilings apply only to individual caps. These editions retain independently reported undivided readings even where the original contacts are uncertain.
+
+[Vesuvius 1631](audits/vesuvius-1631/README.md#fall-beds-by-section) separates the main fall and late ash. The [four Mocho-Choshuenco tables](sources/mocho-choshuenco/README.md#airfall-across-phases) recover additional layers and lake sections outside the targets of the original maps.
+
+To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875`, `el-chichon-1982`, `hudson-1991`, `fuji-1707`, `cordon-caulle-2011`, `sakurajima-satsuma`, `sakurajima-bunmei` or `hunga-2022` from the repository root.
 
 ```sh
 source_csv="data/inputs/$slug-expanded-reported.csv"

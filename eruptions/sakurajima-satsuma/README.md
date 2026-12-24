@@ -8,6 +8,12 @@
 
 [Reported CSV](../../data/inputs/sakurajima-satsuma-p14-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-p14-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-Satsuma/provenance.json)
 
+[Phase observations](../../data/inputs/sakurajima-satsuma-phases.csv) · [77 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 12 complete, 4 partial, 61 unknown
+
+**Expanded field survey** · [Reported CSV](../../data/inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Sakurajima-Satsuma/PHASES.md)
+
+The 77-site edition supersedes the mixed 95 cm at Loc. 2 with 19.2–32.7 cm of preserved fall and restores three reported ranges. The 57-site map below retains the earlier readings.
+
 The southern 8 cm lobe extends toward an incomplete section about 120 km from the vent with at least 10 cm of P14. A western core records only 0.8 cm. The thin offshore margin is weakly constrained.
 
 ![Sakurajima Satsuma eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)

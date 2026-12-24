@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/mocho-huilo-field-sections-reported.csv) · [Fitting CSV](../../data/inputs/mocho-huilo-field-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mocho-huilo/provenance.json)
 
+[Phase observations](../../data/inputs/mocho-huilo-phases.csv) · [39 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 2 complete, 37 partial, 0 unknown
+
 Two eastern MC9A sections record 20 and 25 cm near the end of the survey. A 330 cm bed to the southeast falls outside the 256 cm contour. Sparse southern observations leave the thin margin poorly constrained.
 
 ![Mocho-Choshuenco, Huilo eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
