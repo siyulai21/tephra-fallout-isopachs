@@ -513,3 +513,27 @@ def test_helens_section_intervals_and_interim_observations():
     for key, cm in (("20N", "2.54"), ("22N", "5.08")):
         b, = groups["MSH-OBS-" + key]
         assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "unknown")
+
+
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 86, 4), ("fuji-1707", 133, 5)])
+def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
+    reg = TABLES[slug]
+    ed = reg["expanded_survey"]
+    survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
+    fit = {r["EvidenceID"]: r for r in read(DATA / ed["file"])}
+    groups = sections(slug)
+    assert fit.keys() == survey.keys() == groups.keys()
+    assert len(survey) == surveys
+    assert sum(r["Kind"] == "measurement" for r in survey.values()) == totals
+    for key, beds in groups.items():
+        if key == "HO-040":
+            beds = [r for r in beds if r["EvidenceID"] == "HO-A-040"]
+        floor = sum(Decimal(r["Thickness"] or r["Lower_cm"] or r["Limit_cm"])
+                    for r in beds if r["Kind"] != "upper_limit")
+        obs = survey[key]
+        assert {(r["Lon"], r["Lat"]) for r in beds} == {(obs["Lon"], obs["Lat"])}
+        whole = beds[0]["SectionCompleteness"] == "complete"
+        assert obs["Kind"] == ("measurement" if whole else "lower_limit")
+        assert Decimal(obs["Thickness"] if whole else obs["Limit_cm"]) == floor
+        assert fit[key]["Kind"] == "measurement" and Decimal(fit[key]["Thickness"]) == floor
+        assert fit[key]["Reported_lower_limit_cm"] == obs["Limit_cm"]

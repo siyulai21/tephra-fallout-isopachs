@@ -14,7 +14,7 @@ Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) withi
 
 ## Handover on 24 December 2026 UTC · Expansion, Pacific sections
 
-[St Helens](../../data/audits/mount-st-helens-1980/reinspection/README.md), [Calbuco](../../data/audits/calbuco-2015/primary/README.md) and [Cordón Caulle](../../data/audits/cordon-caulle-2011/README.md) bring coverage to 35/50. Added 33 sections to phase tables including 21 at Fuji. Verified 33 B-Tm and Novarupta rows. Survey inputs unchanged. Next Sakurajima, Vesuvius 1631 and Hunga. Seek Caulle L logs, the KAL key and Fuji upper contacts.
+[St Helens](../../data/audits/mount-st-helens-1980/reinspection/README.md), [Calbuco](../../data/audits/calbuco-2015/primary/README.md) and [Cordón Caulle](../../data/audits/cordon-caulle-2011/README.md) bring coverage to 35/50. Added 33 sections including 21 at [Fuji](../../data/audits/fuji-1707/speedway/README.md). Verified 33 B-Tm and Novarupta rows. Expanded Fuji and Caulle surveys cover 133 and 86 positions. Their median integrals (0.275 and 2.022 km³) depend on 128 and 82 minima. The opening units remain separate. Next Sakurajima, Vesuvius 1631 and Hunga. Seek Caulle L logs, the KAL key and Fuji upper contacts.
 
 ## Handover on 24 December 2026 UTC · Expansion
 

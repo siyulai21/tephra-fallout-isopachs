@@ -128,3 +128,54 @@ python -m benchmarks.fuji_speedway --compare "$out/control" "$out/corrected" > "
 ```
 
 Compare the table with [refinement.csv](refinement.csv) and the diagnostics with each packet's `report.json`, `partitions.json`, `heldout.csv.gz` and `deposit.json`. The two reference fits took about 50–55 seconds each on one thread here. The matched calculation took 17 seconds. To regenerate the five sensitivity alternatives alongside the reference, run `python -m benchmarks.wrapped_angular.survey_sensitivity fuji-1707 --principal "$out/corrected"`. This replaces the current sensitivity table.
+
+## Expanded reconstruction of Hōei airfall
+
+[Reported survey](../../../inputs/fuji-1707-expanded-reported.csv) ·
+[Fitting input](../../../inputs/fuji-1707-expanded-fitting.csv) ·
+[Three-scale transport-trend map](../../../../eruptions/fuji-1707/results/expanded-transport-trend.png)
+
+The 133 positions include all 69 opening survey sites, of which 45 gain
+thickness from co-logged units. The additional 64 positions include the
+21 GSJ profiles recovered above. Use the same vent for this comparison.
+At HO-040 only the 60 cm reading survives the Makuiwa ambiguity. At
+GS732-031029-2 use the lower endpoint for the surviving package. Keep
+the lake boreholes separate from each other and from nearby exposures.
+
+Five sections give whole local depths in cm. Dainichido gives 502,
+Speedway 118, Gimisawa 74, Midono NK86 270 and YM 15. The other 128
+supply minima, including 62 cm under flood cover at Takigahara.
+A lower endpoint on the observed beds does not bound the original
+thickness where redeposition or contamination is possible. See the
+[expanded fit procedure](../../../README.md) for the minimum convention.
+
+### Whole-section checks
+
+Both transport-trend fits integrate the median and pointwise quartile
+maps over Earth in km³. There is no joint volume interval. Geographic
+log losses weight each populated fold equally.
+
+| Survey | Median (Q25, Q75) | Measured loss (n) | 95% coverage | Minimum loss (n) |
+|---|---:|---:|---:|---:|
+| Unit A | 0.27477 (0.168, 0.472) | 1.096 (69) | 92.6% | — |
+| Preserved Hōei fall | 0.27502 (0.166, 0.516) | 1.901 (5) | 100% | 0.819 (128) |
+
+The similar integrals conceal a large thickness deficit. All three
+displayed contours close around the vent and extend east. The 8 cm line
+encloses 120 positions but the 32 cm line misses two of four qualifying
+measurements and 28 of 64 minima. At Gimisawa the grid gives 24.7 cm
+against 74 cm measured. At NK86 it gives 39 cm against 270 cm. The
+247.8° gap in station bearings contributes 11.1% of the median volume.
+
+All 34 outer observations are minima. Their exceedance loss of 0.473
+cannot test how well the model predicts full distal thickness. Quadrant
+losses are 1.889 for measurements and 0.843 for minima. Only five whole
+sections support the coverage calculation. Changing both the target and
+the held-out sites precludes a skill comparison with Unit A. The
+gap-thinning control on the same expanded survey gives 0.268 km³ with
+geographic losses of 1.905 for measurements and 0.830 for minima.
+
+The segmented exponential, power law and Weibull give 0.193, 9.473 and
+0.176 km³. Of the power-law estimate, 9.335 km³ comes from extrapolation
+beyond the outer fitted contour. Its infinite-plane tail diverges. None of
+these comparisons establishes a full eruption volume.
