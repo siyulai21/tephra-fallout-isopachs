@@ -1,7 +1,7 @@
 {
   "identity": {
-    "model": "angular-reach+transport-trend",
-    "protocol": "angular-reach-transport-trend-v1",
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
     "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
@@ -29,12 +29,32 @@
     10
   ],
   "fit": {
-    "model": "angular-reach+transport-trend",
-    "protocol": "angular-reach-transport-trend-v1",
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
     "input_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
+    "regional_flanks": [
+      {
+        "start_km": 33.941125496954285,
+        "axis_deg": 70.802269471274,
+        "gap_deg": 315.01070905743217,
+        "centre_deg": 243.85149875830857,
+        "strength": 1.0
+      },
+      {
+        "start_km": 48.0,
+        "axis_deg": 70.802269471274,
+        "gap_deg": 315.01070905743217,
+        "centre_deg": 243.85149875830857,
+        "strength": 1.0
+      }
+    ],
+    "gap_thinning": {
+      "centre_deg": 243.85149875830857,
+      "width_deg": 315.01070905743217
+    },
     "protected_arcs_deg": [
       {
         "centre": 249.66517759688892,
@@ -48,7 +68,7 @@
       430.3329433139406,
       860.6658866278812
     ],
-    "station_max_error_log10_cm": 0.0008062563270907486
+    "station_max_error_log10_cm": 0.0011657037780735124
   },
   "validation": {
     "distal": {
@@ -56,11 +76,11 @@
       "minimum": 0,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 0.9015938900293298,
+      "measured_nll": 0.9396968884596667,
       "minimum_nll": null,
       "upper_nll": null,
       "interval_nll": null,
-      "coverage50": 1.0,
+      "coverage50": 0.3333333333333333,
       "coverage95": 1.0,
       "checks": true
     },
@@ -69,7 +89,7 @@
       "minimum": 0,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 0.7625108510595879,
+      "measured_nll": 0.725851548723278,
       "minimum_nll": null,
       "upper_nll": null,
       "interval_nll": null,

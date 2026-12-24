@@ -1,23 +1,48 @@
-# Hudson Ho · southern Patagonia, Chile
+# Hudson Ho (Patagonia, Chile)
 
-[Field audit](../../data/audits/hudson-ho/README.md) · [Section ledger](../../data/audits/hudson-ho/ledger.csv) · [Reported CSV](../../data/inputs/hudson-ho-reported.csv) · [Fitting CSV](../../data/inputs/hudson-ho-fitting.csv) · [Phase observations](../../data/inputs/hudson-ho-phases.csv) · [Observation atlas](observations/README.md)
+**Eruption age** 17.37 ± 0.07 cal ka BP · **Mapped fallout** Whole primary Ho fallout recorded in lake cores east and northeast of Hudson. [Dating reference](https://doi.org/10.1007/s00445-015-0991-2)
 
-## Whole late-glacial Ho deposit
+## Primary reconstruction
 
-[Weller et al.](https://doi.org/10.1007/s00445-015-0991-2) assign the Ho marker (Z2) an age of 17,370 ± 70 cal yr BP. This reconstruction uses nine lake sections and the entire primary event bed at each. The logs do not resolve the order or thicknesses of individual pulses. Keep the mafic and felsic populations in one undifferentiated package. Seven sections have evidence for complete local recovery. The Mellizas drive join and the conflicting top depth at Élida leave two unknown (22.2%).
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 9 observations · **22.17 km³** of bulk fallout on the median map.
 
-Eight stations lie 85–107 km east to northeast of the modern caldera. [Lago Shaman](https://doi.org/10.5027/andgeoV42n2-a02) at 215 km contributes a 2 cm bed whose chemistry supports Ho despite a discrepancy with the local age model. One core per mapped station keeps repeated drives out of the validation folds. The [audit](../../data/audits/hudson-ho/README.md) records all alternatives.
+[Reported CSV](../../data/inputs/hudson-ho-reported.csv) · [Fitting CSV](../../data/inputs/hudson-ho-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/7f25518e6666ac46193bf083eba3659ee8bae293/eruptions/hudson-ho/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/hudson-ho/provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-ho/README.md)
 
-![Hudson Ho transport-trend reconstruction at three scales](results/angular-reach+transport-trend/deposit.png)
+[Phase observations](../../data/inputs/hudson-ho-phases.csv) · [9 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 7 complete, 0 partial, 2 unknown
 
-## Angular Reach with transport trend
+Eight lake cores lie 85–107 km east to northeast. The 2 cm line just includes the disputed Shaman bed at 215 km (2.08 cm modeled). The 32 cm contour separates the seven thicker records from Élida and Shaman. At 64 cm it misses Churrasco, Mellizas and Tranquilo and encloses El Toro (50 cm). No proximal record constrains the 16.3 m peak. The western closure depends on extrapolation and 97.5% of the median volume lies outside the site hull. Basin focusing may affect bed thicknesses. Omitting El Toro raises the coarse volume estimate by 66%. The three classical laws lack enough supported contours. One of two measurements falls outside the 95% interval in the Quijada–Élida holdout. All three distal records fall inside 95% but just one inside 50%. All nine lie in one quadrant. Only outer holdouts are feasible. **The 315.0° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
-The median thickness field integrates to **24.564 km³** of bulk ash. Integrating the pointwise quartiles gives 9.378 and 87.270 km³. No joint volume interval is available. The 315° gap in survey bearings contains 54.4% of the median volume. The fractions outside the survey hull (97.7%) and beyond the farthest site (1.9%) overlap.
+![Hudson Ho (Patagonia, Chile) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-No contour qualifies for the three classical continuations. At most 15.3% of a candidate perimeter falls in the survey hull. The exponential, power-law and Weibull entries are therefore blank. [Weller et al. 2014](https://doi.org/10.1007/s00445-014-0831-9) suggest >20 km³ by comparison with younger eruptions. That estimate and these integrations depend on extrapolation. The lake records constrain neither the proximal thickness nor the western limit.
+The 2 cm outer contour encloses 9 of 9 accepted records. The largest gap between station bearings spans 315.0° clockwise from 86.3°. It accounts for **11.3 km³ (51.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
-The full map places Shaman just inside 2 cm and all eight closer records inside 16 cm. The 32 cm line separates the seven thicker sites from Élida and Shaman. At 64 cm the map misses Churrasco, Mellizas and Tranquilo. It includes El Toro at a modeled 68.6 cm against a 50 cm bed. None of the sites samples the 16.6 m vent peak or the southwest flank. Even the closest view begins with an 85 km gap from the vent to the first observation. The outer and intermediate views show a smooth eastward extension, with no measured control on the western closure. In the Quijada–Élida holdout only one of the two beds falls within the 95% interval.
+### Geometry and prediction
 
-The four geographic holdouts have mean log loss 0.763 and 87.5% coverage of nominal 95% intervals across nine measurements, averaging folds equally. Withholding Tranquilo, Unco and Shaman together gives distal loss 0.902 and coverage 100.0%. The nine sites support outer folds only. All occupy one quadrant, leaving no training complement for that test.
+The median grid peaks at 1.63e+03 cm at the vent. The nearest accepted site is 85.2 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
-[Fit and scores](results/angular-reach+transport-trend/report.json) · [Folds](results/angular-reach+transport-trend/folds.csv) · [Support](results/angular-reach+transport-trend/support.json) · [Median grid](results/angular-reach+transport-trend/median-grid.npz) · [All volume methods](results/angular-reach+transport-trend/volume-methods/volume-methods.csv)
+| Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
+|---|---:|---:|---:|---:|---:|
+| Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
+
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
+
+| Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 9 | 0.726 | 87.5% | 0 | — |
+| Quadrants | No eligible split | — | — | — | — |
+| Outer distance band | 3 | 0.940 | 100.0% | 0 | — |
+
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
+
+### How much depends on the thinning law?
+
+| Median map | Exponential segments | Power law | Weibull |
+|---:|---:|---:|---:|
+| 22.17 | — | — | — |
+
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 8.84 and 71.5 km³. The model supplies no joint volume interval. There are too few consecutive supported contours for the three extrapolations.
+
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
+
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+regional-flanks/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+regional-flanks/median-grid.npz) · [Reconstruction files](results/angular-reach+regional-flanks/README.md)
