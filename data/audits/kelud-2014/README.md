@@ -71,6 +71,22 @@ M218 has a B occurrence beneath C′ without a measurable base. M224 shows C. M2
 - At F3, K115 in Fig. 4 spans about 18 units against an 87-unit 10 cm bar at the left log edge, giving ~2 cm. K116 supplies ~3 cm of pumice. Their 5 cm sum excludes the surge below. Omitting the uncertain lofted component leaves 3 cm.
 - At T1 the text calls 3-TF both the package and the upper bed. Fig. 4 labels K110, K111 and K112 separately. Use 0.5 + 1–2 + 3 cm, retaining 4.5–5.5 cm. The scaled drawing suggests ~4 cm for K112, giving ~5.5 cm with the drawn lower beds. Treating 3 cm as the entire sequence is tested separately. No other site receives these increments.
 
+### Which sections span the local fall?
+
+[Goode et al.](https://doi.org/10.1016/j.jvolgeores.2018.02.005), [author's proof](https://hdl.handle.net/2292/41936), Fig. 4, Table 3 and §4.2.3 (PDF pp. 7, 9, 11) identify 3-TF as the topmost 2014 deposit at all eight sampled fall sites. Read downward from that surface. Use the text thicknesses because the logs have different scales.
+
+| Section | Fall from top to base | Lower contact |
+|---|---|---|
+| GS1, GS2 | 5 cm B each, K35 and K62 | Thin soil on the 1990 deposits |
+| GS3, GS4 | 3 cm B each, K75 and K105 | Same buried soil |
+| GF2, GF5 | About 3 cm B each, K46 and the unnumbered fall | Directly on the overbank surge sequence. Exclude that sequence. |
+
+Each of these six logs accounts for the local fall in one bed. Mark the section complete. Keep K115 at GF3 and the two lower falls at GT1 confined to those sections. No zero or additional total is needed. Proof SHA-256 `ede1a7e11a068b5f4bfc20fc37843aa53a8e9a8e7b43bdd4d358ea583e086a4d`.
+
+[Nakada et al.](https://doi.org/10.20965/jdr.2016.p0053), pp. 54–56, Figs. 2 and 3b, show the rule at the soil contact through the exposed ash surface on 1 March. N97 is the sole 4.5 cm mark west of the vent. The authors describe retention among pineapple stems even after rain. Mark this local blanket complete while leaving the phases undivided. This is a field interpretation. Compaction and some loss remain possible. Keep the plotted position approximate (8.8 km from the vent versus about 5 km stated for the observatory). The observers' earlier 10 cm at the hard surface cannot supply a second bed or a correction.
+
+The 2.5 cm on the Kediri playing field (Fig. 3a) may overlap the rounded 2.4 cm city mark N78. The parking area (Fig. 3c) has multiple candidate marks. Keep both photographs as checks without assigning new locations. The Maeno and Nakada city reports do not establish when deposition ended at each W site. The B-rich regional plume alone cannot identify every grain there. Further searches under Kelut, Kelud and *ketebalan abu* for district surveys, reservoir deposits and offshore cores yielded no additional uniquely located, isolated fall thickness.
+
 ### Receiving archives
 
 **H1–H3.** The [15 February report](https://hurahura.wordpress.com/2014/02/15/sejumlah-candi-ditutup-mencegah-kerusakan-akibat-erupsi-gunung-kelud/) places the three Magelang temples within one 3–5 mm span. Retain that shared interval at Borobudur, Mendut and Pawon with [UNESCO property references 592-001 to 003](https://whc.unesco.org/en/list/592/maps). These are temple proxies. [ANTARA on 14 February](https://jateng.antaranews.com/amp/berita/92290/hujan-abu-kelud-stupa-candi-borobudur-ditutup-terpaulin) and the [conservation account](https://borobudurpedia.id/ensiklopedia/abu/) support Borobudur. Exclude the 2010 Merapi comparison. Test the three-site weight against Borobudur alone and against omission.

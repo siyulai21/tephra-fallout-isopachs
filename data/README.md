@@ -32,7 +32,9 @@ For [Satsuma](audits/Sakurajima-Satsuma/PHASES.md) the expanded field replaces t
 
 [Shikotsu](audits/shikotsu-1/PHASES.md) revises the B column at Opoppu and the interpretation of C9001C. [Aso-4](audits/Aso-4/occurrence-review/PHASES.md) adds two MD179 sediment bounds and revises the coordinates of SG06, 1150A, U1422D and U1425B. [Tajogaite](audits/tajogaite-2021/PHASES.md) separates interim beds from later totals and includes three additional sites. The phase tables also retain qualified logs outside these fits. Use each edition on its own.
 
-To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875`, `el-chichon-1982`, `hudson-1991`, `fuji-1707`, `cordon-caulle-2011`, `sakurajima-satsuma`, `sakurajima-bunmei`, `hunga-2022`, `aso-4`, `shikotsu-1` or `tajogaite-2021` from the repository root.
+The [Novarupta revision](audits/novarupta-1912/LAYERS.md#kodiak-and-shuyak) adds six island profiles and treats the preserved Lower Mageik Creek stack as a minimum. Two additional local sections enter only the phase register.
+
+To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875`, `el-chichon-1982`, `hudson-1991`, `fuji-1707`, `cordon-caulle-2011`, `sakurajima-satsuma`, `sakurajima-bunmei`, `hunga-2022`, `aso-4`, `shikotsu-1`, `novarupta-1912` or `tajogaite-2021` from the repository root.
 
 ```sh
 source_csv="data/inputs/$slug-expanded-reported.csv"

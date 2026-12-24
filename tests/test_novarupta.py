@@ -39,9 +39,9 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
     table = nova.read_csv(nova.PHASES)
     assert list(table[0]) == (nova.ROOT / "templates/phases.csv").read_text().strip().split(",")
     rows = {r["EvidenceID"]: r for r in table}
-    assert len(rows) == len(table) == 154
+    assert len(rows) == len(table) == 162
     sections = {r["SectionID"] for r in table}
-    assert len(sections) == 95 and len({(r["Lon"], r["Lat"]) for r in table}) == 94
+    assert len(sections) == 103 and len({(r["Lon"], r["Lat"]) for r in table}) == 102
     principal = by_id("principal")
     assert principal.keys() <= sections
     assert {k for k, r in rows.items() if r["SequenceScope"] == "cumulative_all"} == {"PP21", "S9"}
@@ -61,6 +61,27 @@ def test_phase_register_distinguishes_sections_components_and_wholes():
             assert r["Phases"] == "undifferentiated" and r["PhaseAttribution"] == "unknown"
         assert r["ThicknessCompleteness"] == {
             "lower_limit": "minimum", "measurement": "complete", "interval": "range"}[r["Kind"]]
+
+
+def test_island_logs_and_lower_mageik_revision():
+    from benchmarks.phase_sources import novarupta_survey
+
+    phases = nova.read_csv(nova.PHASES)
+    opening = nova.read_csv(nova.REPORTED)
+    revised = novarupta_survey(opening, phases)
+    assert revised == nova.read_csv(nova.REPORTED.with_name("novarupta-1912-expanded-reported.csv"))
+    rows = {r["EvidenceID"]: r for r in revised}
+    assert rows.keys() - {r["EvidenceID"] for r in opening} == {
+        "KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC"}
+    assert [r["EvidenceID"] for r in opening if r != rows[r["EvidenceID"]]] == ["S5"]
+    assert (rows["S5"]["Kind"], rows["S5"]["Limit_cm"], rows["S5"]["Thickness"]) == (
+        "lower_limit", "341", "")
+    assert [rows[k]["Thickness"] for k in ("KN60", "KN62", "SH-SC")] == ["27.94", "30.48", "4"]
+    for key, lo, hi in (("SH-BT", "2", "5"), ("SH-DM", "1", "4"), ("SH-SP", "1", "4")):
+        assert (rows[key]["Kind"], rows[key]["Lower_cm"], rows[key]["Upper_cm"]) == ("interval", lo, hi)
+    for key, unit, cm in (("S14", "D", "220"), ("PP46", "AshI", "14")):
+        bed, = [r for r in phases if r["SectionID"] == key]
+        assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == (unit, cm, "partial")
 
 
 def test_phase_contacts_close_within_each_exposure():

@@ -8,7 +8,11 @@
 
 [Reported CSV](../../data/inputs/novarupta-1912-airfall-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/provenance.json)
 
-[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [95 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 28 complete, 33 partial, 34 unknown
+[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [103 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 40 complete, 36 partial, 27 unknown
+
+**Expanded field survey** · [Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/novarupta-1912/LAYERS.md)
+
+The 78-site survey adds two Kodiak soil profiles and four Shuyak marsh sections. Ignimbrite eroded B2 at Lower Mageik Creek, so 341 cm is a minimum. The 72-site map and scores below retain the earlier reading.
 
 The three episodes left 37 cm on Kodiak Island, outside the 16 cm contour. Soil sections and offshore cores differ in compaction. A 7 cm bed in a seafloor depression may reflect sediment focusing and remains excluded. The separate phase register adds partial sections with no verified whole-eruption depth. The thin northwestern shoulder contracts. Its reach and the bend west of the vent remain weakly constrained. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

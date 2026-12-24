@@ -664,20 +664,38 @@ def test_bounded_hokkaido_and_novarupta_profiles():
     for key in ("S6", "S7", "S8"):
         assert {r["SectionCompleteness"] for r in groups[key]} == {"complete"}
         assert any("H" in r["Phases"] for r in groups[key])
-    assert groups["S5"][0]["SectionCompleteness"] == "unknown"
+    mageik = groups["S5"]
+    assert len(mageik) == 9 and {r["SectionCompleteness"] for r in mageik} == {"partial"}
+    eroded, = [r for r in mageik if r["Kind"] != "measurement"]
+    assert (eroded["Phases"], eroded["Kind"], eroded["Limit_cm"]) == ("B2", "lower_limit", "21.651")
 
 
 def test_novarupta_buried_sections_keep_their_distal_scope():
     groups = sections("novarupta-1912")
     soils = {key for key in groups if key.startswith("P-")} - {"P-SHUYAK", "P-YUKUK"}
     assert len(soils) == 14
-    for key in soils | {"KAL", "DR43", "DR47", "DR49", "525G1", "537G2", "539G3", "640G1", "662K1"}:
+    sampled = {"S57", "S58", "S59", "S60", "S63", "S65"}
+    islands = {"KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC"}
+    buried = {"KAL", "DR43", "DR47", "DR49", "525G1", "537G2", "539G3", "640G1", "662K1"}
+    for key in soils | sampled | islands | buried:
         bed, = groups[key]
         assert bed["SectionCompleteness"] == "complete"
         assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
     for key in ("P-SHUYAK", "P-YUKUK", "DR14", "649K2", "657K1", "646K1"):
         assert groups[key][0]["SectionCompleteness"] == "unknown"
     assert groups["656K2"][0]["SectionCompleteness"] == "partial"
+
+
+def test_kelud_whole_local_falls_keep_their_observed_units():
+    groups = sections("kelud-2014")
+    for key in ("GS1", "GS2", "GS3", "GS4", "GF2", "GF5"):
+        bed, = groups[key]
+        assert (bed["Phases"], bed["SectionCompleteness"]) == ("B", "complete")
+    assert {r["Phases"] for r in groups["GF3"]} == {"K115", "B"}
+    assert {r["Phases"] for r in groups["GT1"]} == {"TFa", "TFb", "B"}
+    plot, = groups["N97"]
+    assert (plot["Thickness"], plot["SectionCompleteness"], plot["PhaseAttribution"]) == (
+        "4.5", "complete", "unknown")
 
 
 @pytest.mark.parametrize("slug,extra", [

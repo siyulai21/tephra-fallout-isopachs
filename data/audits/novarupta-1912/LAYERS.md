@@ -1,8 +1,8 @@
 # What does a thin ash sample represent?
 
-19 December 2026 · [1912 field audit](README.md) · [Layer experiment](../../../comparisons/phase-fields/novarupta/README.md) · [Log cards](PLATE.md)
+[24 December survey and holdout checks](#island-survey-and-prediction-checks) · 19 December 2026 · [1912 field audit](README.md) · [Layer experiment](../../../comparisons/phase-fields/novarupta/README.md) · [Log cards](PLATE.md)
 
-**Adopt the sample identities. Keep the cumulative input unchanged.** The 15 readings at the end of [Table 3a](../../sources/novarupta-1912/stations.csv) describe E or H at 14 sections. Juhle Fork section 70 has both. The thickness of the rest of that section is unknown. The [locality ledger](localities.csv) now leaves S76H unlinked. It remains separate from S7 in the evidence and excluded from tests that use S7. No added independent position or cumulative thickness follows from the new section identity.
+**Keep the isolated E and H readings out of the cumulative input.** The 15 readings at the end of [Table 3a](../../sources/novarupta-1912/stations.csv) describe E or H at 14 sections. Juhle Fork section 70 has both. The thickness of the rest of that section is unknown. The [locality ledger](localities.csv) now leaves S76H unlinked. It remains separate from S7 in the evidence and excluded from tests that use S7. No added independent position or cumulative thickness follows from the new section identity.
 
 ## What can anchor a layer field?
 
@@ -45,20 +45,20 @@ Four specialists checked the nine profiles, Table 3a identities and archives, ad
 
 23 December 2026 UTC · [Phase CSV](../../inputs/novarupta-1912-phases.csv) · [Six new sections](../../sources/novarupta-1912/proximal.csv) · [Replay and checksums](provenance.json)
 
-The register has **154 rows, 95 sections and 94 working positions**. The 72 sections in the cumulative survey contribute 128 rows. Four E and eleven H thicknesses from Table 3a add 14 section numbers and 13 positions. Six photo captions and three further USGS sections contribute another 11 components at nine positions. West Mageik Lake gains a direct E range within the existing PP24 section. The 14 [archive candidates](archive-sites.json) still lack dependable attribution or thickness. They remain searchable separately.
+The register now has **162 rows, 103 sections and 102 working positions**. The 78 sections in the revised survey contribute 134 rows. S14 and PP46 each add one partial observation. Four E and eleven H thicknesses from Table 3a add 14 section numbers and 13 positions. Six photo captions and three further USGS sections contribute another 11 components at nine positions. West Mageik Lake gains a direct E range within the existing PP24 section. The 14 [archive candidates](archive-sites.json) still lack dependable attribution or thickness. They remain searchable separately.
 
 Use the register **instead of** the overlapping survey readings for a component analysis. Block repeated SectionIDs and the possible aliases S7/S76, S4/S37 and PP45/S84 together in prediction tests. Never join sections by a common map position, local name or thickness. Keep the two ENE sites in the same holdout. Neither the earlier [experiment](../../../comparisons/phase-fields/novarupta/README.md) nor the published 72-site fit used this register.
 
 ### What each row covers
 
 * A and B belong to Episode I, C through E to II, F through H to III. B1–3 and F1–2 subdivide B and F. E and H include delayed settling. Attribution refers to the **bed**, independent of shard provenance or confidence in the 1912 correlation. A complete reading covers its stated bed or preserved package. A lower limit denotes the surviving part. Missing beds have no assigned zero.
-* [Figure 20](PLATE.md) supplies 60 components at S1–8. Within each section sum only the positive-phase contacts, using printed centimetres before scaling. The third decimal permits arithmetic checks only. The lower C at S1, irregular basal B3 at S2, A over ignimbrite at S3 and two clear A bands at S4 are minima. Preserve the tentative S1 assignments as one F+G amount across three fall beds. At S3 pool B and pool F+G+H across uncertain subdivisions. S4 excludes the clastic B1 candidate. The S5 Package 7 interruption may conceal losses. Preserve the separate 375 cm C at S6. Remove collapse mud from the S7 sum. At S5–7 the D band may include E, as may CD at S8. Join only the two compositional parts of B at S8. Keep its 9.5 cm station reading as an alternative to scaled FGH.
+* [Figure 20](PLATE.md) supplies 60 components at S1–8. Within each section sum only the positive-phase contacts, using printed centimetres before scaling. The third decimal permits arithmetic checks only. The lower C at S1, irregular basal B3 at S2, A over ignimbrite at S3 and two clear A bands at S4 are minima. Preserve the tentative S1 assignments as one F+G amount across three fall beds. At S3 pool B and pool F+G+H across uncertain subdivisions. S4 excludes the clastic B1 candidate. At S5, package 7 removed part of B2. Preserve the separate 375 cm C at S6. Remove collapse mud from the S7 sum. At S5–7 the D band may include E, as may CD at S8. Join only the two compositional parts of B at S8. Keep its 9.5 cm station reading as an alternative to scaled FGH.
 * At S9 the Uganik Bay log and six colour zones K-688–693 span the succession. Use the printed 24 cm once. Keep the graphical 25.874 cm sum in [episodes.csv](episodes.csv). PP1791 Fig. 21 explicitly identifies A–H at PP21, 23 cm. These are the two verified `cumulative_all` entries. The other profiles lack equally clear coverage. S82 explicitly carries the alternative `F+G+H|ALL`. K-192 has sample cuts of 6, 6 and 7 cm with unknown phase boundaries. Keep the 19 cm package together. Undifferentiated distal observations retain reported censoring, including Seldovia and the 656K2 core base.
 * [PP1791](https://doi.org/10.3133/pp1791) Fig. 24, p. 54 gives **3–4 cm of E** within ~30 cm of II–III. Use the range here and the approximate preserved sum only in the cumulative survey. The similarly thick underlying ignimbrite contributes nothing. Fig. 25, p. 55 supplies CD 2.4 m and E 4 cm, with no depth for FG remnants. Fig. 45, p. 72 supplies CD 13, E 9, FG ~70 and H 4 cm. These reproduce the reported 244 and 96 cm minima above nonfall deposits.
 
 ### Partial sections in PP1791
 
-The [additional sheet](../../sources/novarupta-1912/partial.csv) preserves three locality descriptions. The proxy positions are appropriate for regional screening. Do not use their decimal places to infer the precise outcrop.
+The [additional sheet](../../sources/novarupta-1912/partial.csv) preserves the three original locality descriptions and S14 and PP46 below. The proxy positions are appropriate for regional screening. Do not use their decimal places to infer the precise outcrop.
 
 * **PP15**, Fig. 15, p. 45. A 1.4 m and B 1.0 m above till, then 1.6 m preserved C beneath an erosion surface. Convert to 140, 100 and ≥160 cm at one exposure. At least 400 cm survives. Use the stated 10 km SE at the sector centre (135°). The additional description places the cut 4 km south of the caldera rim. The 4 km wide caldera is centred ~10 km east of Novarupta (Figs. 70, 134). Both offsets are approximate. Keep this truncated C distinct from the deeper South Trident log S6 and alluvial S7.
 * **PP67**, Fig. 67, p. 100. About 0.5 m of II and III dacite fall between ignimbrite and brown mudflows. Retain 50 cm as a partial package with unresolved individual layers. Use the Knife Creek mouth (GNIS 1404848), 17.05 km from the dome. Fig. 30 and p. 59 identify Three Forks by the confluence at 17 km. The cut lies just east. Keep separate from S33 and S69, whose measurements are confined to E.
@@ -112,9 +112,54 @@ H ash in the [plate audit](PLATE.md). Use one coverage decision for all
 - [S8](logs/S8.png) starts on soil and includes the cap within grouped FGH.
   Retain the C–D package and its E alternative.
 
-An uncertain internal contact does not truncate the stack. Keep S5 unresolved
-where ignimbrite package 7 interrupts B. The log alone cannot establish
-preservation across that contact. No local totals or missing-bed values are added.
+### Lower Mageik Creek
+
+[Fierstein and Hildreth (1992)](https://doi.org/10.1007/BF00430778) (FH92), p. 663, identify **section 5** in Fig. 3 and describe the ignimbrite cutting B2 along the creek axis. Table 2, p. 653, ties the samples K-822 and K-823 to that section. The [2012 log](logs/S5.png) places package 7 directly over B2. The printed 4–23 cm describes variability along the creek. It cannot replace the specific drawn remnant or bound the thickness lost.
+
+The B2 contacts at 586.9429 and 573.3597 points on [Fig. 20](PLATE.md) give 21.651 cm at 100 cm per 62.73831 points. Flag this amount as a minimum. Exclude package 7 itself. All nine disjoint rows share `partial`. The retained sum of about 341.12 cm rounds down to **≥341 cm** for the [revised survey](../../inputs/novarupta-1912-expanded-reported.csv) only. Keep the [earlier ledger](localities.csv) and signed 72-site results recoverable. The fit still uses 341 cm as a point and tests the withheld minimum one-sided.
+
+### Distal sections sampled at both ends
+
+FH92 Table 3a, pp. 655–656, pairs the total column with sample positions. On the islands the white basal ash is zone 1 and the light-grey cap is zone 6 (pp. 676–678). Elsewhere the authors explicitly identify top and base samples of visually homogeneous ash. These pairs support whole **local** beds. There is no need for a specimen of every intervening zone. The upper zones contain mixed contributions from successive episodes, so all six stay `undifferentiated_distal` with unknown phase attribution.
+
+| Section | Retained cm | Base → cap in Table 3a |
+|---|---:|---|
+| S57, Kodiak NW | 2 | K-678 (1) → K-679 (6) |
+| S58, Kodiak NW | 12–13.5 | K-674 (1) → K-672 (6) |
+| S59, north Kodiak | 21–25 | K-663 (1) → K-660 (6) |
+| S60, Afognak | 10.5 | K-709 (1) → K-707 (6) |
+| S63, Brooks Camp | 20 | K-474 (base) → K-473 (top) |
+| S65, Naknek Lake | 28–29 | K-853 (base) → K-854 (top) |
+
+S61 has only zones 3–4 and 6 sampled. One unidentified level at S62 or S66, the base alone at S64 and the top alone at S81 and S83 leave preservation unresolved. Retain the FGH alternative at S82. No change to the S9 total or the E and H sample-only rows.
+
+### Kodiak and Shuyak
+
+![Numbered map of the eight additions on USGS sheets and the 1912 geologic map](stations.jpg)
+
+[Source fields](../../sources/novarupta-1912/island-sections.csv) · [Control points and original maps](../../sources/novarupta-1912/README.md#island-locations-and-photo-scales) · [Partial logs](../../sources/novarupta-1912/partial.csv)
+
+**1–4.** [Shennan et al. (2018)](https://doi.org/10.1016/j.quascirev.2018.10.028), Fig. 3 and §§4.1–4.4, identify the 1912 marker in four Shuyak Island marshes. Their radiocarbon table and profiles of the sediment *below* the ash do not give its thickness at the first three. Use one vertical strip in each labelled outcrop photograph. The white or pink band lies under younger peat and above a separate silt or peat unit. Its two edges are visible. Do not include the grey silt, underlying gravel, yellow dotted horizons or the higher 1964 contact. All four sections are locally complete and remain undivided.
+
+[![Calibrations and enlarged contact windows on three Shuyak field logs](bands.jpg)](bands.jpg)
+
+Photo details from [Shennan et al.](https://eprints.whiterose.ac.uk/137583/1/1-s2.0-S0277379118305468-main.pdf), © 2018 the authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped, enlarged and marked in cyan. Coordinates below are original JPEG pixels from the upper left. At each strip take the shallowest plausible base minus deepest top and the deepest base minus shallowest top. Multiply by 25 cm divided by the nearby box height. Round outward to centimetres. The inserted scale agrees to within a few percent but the camera angle and irregular margins preclude precise points.
+
+| ID and figure | x strip | Top y | Base y | Box px | Span px | Retain cm |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 · SH-DM, Fig. 8, p. 387 | 1017–1036 | 462–476 | 490–496 | 224 | 14–34 | 1–4 |
+| 2 · SH-BT, Fig. 5, p. 385 | 1218–1246 | 306–314 | 343–349 | 245 | 29–43 | 2–5 |
+| 3 · SH-SP, Fig. 10, p. 388 | 997–1021 | 134–138 | 144–151 | 125 | 6–17 | 1–4 |
+
+Use Deer outcrop 2, Bear Trail outcrop 8 and the Skiff Passage lagoon edge. At **4 · SH-SC**, South Carry Inlet, use the explicit 4 cm white bed at about 20 cm depth (§4.4, p. 389, Fig. 12) once for the paired cores. Separate the deeper tephras in limnic mud. Deformation after 1964 changed the shoreline. Allow hundreds of metres for the proxies. Test the marsh cluster together in future prediction work. Its nearest member is 8.5 km from the S61 island proxy. Possible overlap with historical Shuyak work remains. The NRCS P-SHUYAK type pedon is on another island.
+
+**5–6.** [Kellogg and Nygard (1951)](https://upload.wikimedia.org/wikipedia/commons/a/a7/Exploratory_study_of_the_principal_soil_groups_of_Alaska_%28IA_exploratorystudy07kell%29.pdf#page=118), USDA Agriculture Monograph 7, pp. 110–113, Table 20 and Figs. 44–45, identify the recent blanket as 1912 ash. At **KN60** use the undisturbed plot uphill from the garden north of Buskin Lake (also Bushkin). The horizons at 0–2, 2–6 and 6–11 inches run from the root mat to buried tundra. The measured contacts give 11 inches (27.94 cm) despite the rounded foot in the caption. At **KN62**, on level grazing land at the head of Middle Bay, the little-altered 0–12 inch unit rests on the buried organic-rich alluvial surface. Retain 30.48 cm. Both are local whole sections with uncertain phase composition. Allow kilometre-scale position error. The nearest earlier stations are 6.9 and 8.8 km away. Ridge profile 63 remains a 10 inch candidate with an unresolved position and disturbance history.
+
+**7 · S14.** FH92 p. 672 explicitly describes 2.2 m of ungraded Plinian D at section 14, about 1 km west of the vent. Retain 220 cm. The 6.2 m reported for C (p. 670) bounds the preserved C contribution if it includes the block-rich flow. Fig. 12, p. 667, names sections 14 and 15 in connection with this flow. We could not establish whether the authors removed the flow thickness or whether its basal contact eroded underlying fall. Keep 620 cm as a comparison only. Do not apply a regional flow thickness or infer a local E from flows in the same time interval.
+
+**8 · PP46.** [PP1791, p. 73, Fig. 46](https://www.arlis.org/docs/vol1/D/795250655.pdf#page=89) distinguishes a settled 14 cm pale ash bed (`AshI`) on the margin of the package 9 flow below C. The name denotes only this local settling interval between Episodes I and II. It does not correlate a new regional bed between B and C (p. 88). Exclude the flow, the 3.5 m reported for C **nearby**, and the fluvially reworked material at the Fig. 17 exposure. Group this proxy with S2 in future local holdouts. Both 7 and 8 constrain individual beds only. Neither supplies a whole local total.
+
+**Other checks.** The published [Blong et al.](https://doi.org/10.1186/s13617-017-0059-4) X7 mean is 160.4 mm with SD 61.8 mm over 120 m (Table 5). Fig. 3 places the transect near 57.59° N, 152.43° W, about 5 km from KAL. Only six of 24 cuts retain three recognizable layers, and contacts at the top are diffuse or mixed. Keep the aggregate as a comparison without assigning the mean to an individual section. The island-wide mean pools 26 sites. Rechecking the Shelikof cast data and Hampton's logs did not resolve the mixed or burrowed caps below. Searches for Novarupta, Katmai, Valley of Ten Thousand Smokes, Kodiak and Shuyak soil, peat and core sections found no new attributable thickness in the other retrieved marine records. Revisit the original section 14 drawing and the 58 island field logs if accessible.
 
 ### Buried 1912 sections · 24 December 2026
 
@@ -156,3 +201,48 @@ At [KAL](https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KALSIN.html), the root m
 | 662K1 | 0162888 | Mud 0–32 | 32–34 | Sandy mud to 41 |
 
 At 662K1 the next ash starts at 41 cm. Keep the two beds separate. Hampton warns about failure to penetrate dense ash (PDF p. 19). The sediment below these five beds distinguishes them from 656K2, which ends in ash and stays partial. Keep 649K2 unresolved because of burrowing in the cover and 657K1 because of the mixed cap. The four deposits thicker than the reported regional maximum retain the [published warnings](README.md#tracing-the-1912-horizon). No new identification from a second cast, a surface interval or a nearby log.
+
+## Island survey and prediction checks
+
+24 December 2026 UTC · [Revised observations](../../inputs/novarupta-1912-expanded-reported.csv) · [Fitting table](../../inputs/novarupta-1912-expanded-fitting.csv) · [Transport-trend map](../../../eruptions/novarupta-1912/results/expanded-transport-trend.png)
+
+**Retain the revised field observations. The map still misses the contrast between the two islands.** The 78 positions supply 62 measurements, 10 minima and six ranges. The 25 other sections in the phase register supply selected beds. The [72-site publication](../../../eruptions/novarupta-1912/README.md) keeps its original signed inputs. The regional-flanks replay and omission checks below are local comparisons.
+
+### Volume and predictive loss
+
+Both fits used the accelerated backend at revision `681cb98e`. The integral of the median thickness map changes by −0.15 km³ with transport trend and −0.18 km³ with regional flanks. The outer columns of each volume triplet integrate the pointwise quartile maps. No joint volume interval is available. The remaining columns give measured log loss and 95% coverage by holdout design. Lower loss is better.
+
+| Angular Reach run | Sites | Q25 / median / Q75 (km³) | Geographic | Quadrant | Distal |
+|---|---:|---:|---:|---:|---:|
+| Transport trend, original | 72 | 11.22 / 19.37 / 35.03 | 1.522 · 95% | 1.699 · 96.7% | 1.571 · 100% |
+| Transport trend, revised | 78 | 11.14 / 19.22 / 34.84 | 1.428 · 100% | 1.854 · 95.9% | 1.570 · 100% |
+| Without three photographic ranges | 75 | 11.22 / 19.35 / 35.00 | 1.495 · 96.4% | 1.704 · 97.6% | 1.667 · 100% |
+| Without the two soil profiles | 76 | 11.13 / 19.22 / 34.87 | 1.484 · 98.2% | 1.843 · 95.7% | 1.561 · 100% |
+| Regional flanks, original | 72 | 10.91 / 18.48 / 32.48 | 1.557 · 95% | 1.954 · 95.8% | 1.597 · 100% |
+| Regional flanks, revised | 78 | 10.81 / 18.30 / 32.19 | 1.462 · 100% | 2.134 · 93.5% | 1.599 · 100% |
+
+Use equal weights for populated folds. The two full holdouts each test 60 → 62 measurements. The distal test changes from 17 to 19 measurements, adding KN62 and P-IZHUT. The four Shuyak sites travel together in geographic block 3 and quadrant 0, the Kodiak pair in block 2 and quadrant 1. Five earlier sites change geographic block. In quadrant 1 the revised transport map covers 36 of 41 withheld measurements at 95%. Quadrant 2 has no withheld measurements. The changing scores reflect both membership and the changed status of S5. They do not establish an improvement on a fixed test set.
+
+| Event loss, original → revised | Geographic | Quadrant | Distal |
+|---|---:|---:|---:|
+| Transport trend, minima | 0.682 → 0.651 | 0.950 → 0.946 | 0.899 → 1.058 |
+| Transport trend, intervals | 3.659 → 3.065 | 4.150 → 3.411 | — |
+| Regional flanks, minima | 0.707 → 0.677 | 0.999 → 0.988 | 0.899 → 1.058 |
+| Regional flanks, intervals | 3.710 → 3.110 | 4.620 → 3.702 | — |
+
+Score the nine → ten minima by exceedance and three → six intervals by their probability mass. Only one minimum and no interval enters each distal test. No upper limits enter these editions. All six numerical integrations and fold checks passed.
+
+### Field interpretation
+
+At KN60 and KN62 the transport map gives 9.55 and 8.92 cm against 27.94 and 30.48 cm. Omitting both gives 9.51 and 8.88 cm. The X7 road cut mean of 16.04 cm also exceeds the 8.47 cm mapped near its position. The location, read for comparison from Blong Fig. 3, is approximately 534300 E, 6383600 N in UTM 5N. Across the four Shuyak marshes the model gives 5.77–5.96 cm, above the three photographic ranges and the 4 cm core interpretation. Withholding the three ranges raises their local medians to 6.17–6.24 cm. Check microrelief, retention and soil versus marsh compaction before attributing these differences to transport.
+
+The thickest doubling level enclosing at least 90% of sites changes from 2 cm (65/72) to 1 cm (75/78). Both 2 cm contours reach about 449 km. The revised 1 cm line reaches about 582 km at 106.5°, with two of 61 qualifying measurements outside. The 16 cm line misses 16 of 32. All 11 displayed levels resolve as single loops, with two inward bends ≥20° and none ≥45° at the 2% chord scale. The 67.5° gap clockwise from south contributes 0.365 km³ under transport trend. This sector and the distal Gulf are poorly constrained.
+
+| Revised extrapolation (km³) | Segmented exponential | Power law | Weibull |
+|---|---:|---:|---:|
+| Transport trend | 15.48 | 75.70 | 75.70 |
+| Regional flanks | 15.45 | 75.51 | 75.51 |
+
+The power tail diverges on an infinite plane and the Weibull scale is unidentified. Their matching values reflect the same limiting behaviour. They depend on extrapolated ash and cannot independently corroborate the integrated volume.
+
+For replay, run the [expanded edition commands](../../README.md) for `novarupta-1912` and substitute `angular-reach+regional-flanks` for the second fit. Use fresh output directories. For the two transport checks drop SH-DM, SH-BT and SH-SP together or KN60 and KN62 together from the reported table, preserving order and the revised S5 qualifier. The original controls use the registered slug. Run `python -m benchmarks.novarupta` and `python -m benchmarks.phase_sources --verify-companions` to reconcile the observations and map.
