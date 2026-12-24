@@ -418,6 +418,8 @@ def test_hoei_columns_and_distinct_lake_cores():
     for name in ("GS732-020418-3", "GS732-020804-2", "GS732-020804-5"):
         assert fields.operators[fields.evidence.index((name,))] == ((0,), (1,), (0, 1))
     assert "HO-072-later" in fields.unresolved
+    local_beds = {key for key, r in rows.items() if r["Phases"].startswith("Ho_row") or key.endswith("-pumice")}
+    assert len(local_beds) == 18 and local_beds <= set(fields.unresolved)
     assert fields.direct(9).sum() == 12  # J is missing in the KMZ
     assert fields.direct(16).sum() == 4  # insufficient for a standalone Q field
     assert rows["HO-A-040"]["Phases"] == rows["HO-A-060"]["Phases"] == "A|B"

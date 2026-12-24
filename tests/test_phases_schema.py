@@ -355,6 +355,14 @@ def test_corbetti_logged_stacks_and_topsoil():
         assert groups[key][0]["SectionCompleteness"] == "unknown"
     for key in ("MER287", "MER279-2"):
         assert groups[key][0]["SectionCompleteness"] == "partial"
+    for key in ("GGT-1", "BA-T3", "HKT-1", "WT-1"):
+        bed, = groups[key]
+        assert bed["SectionCompleteness"] == "complete"
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
+    ggt, = groups["GGT-1"]
+    assert (ggt["Kind"], Decimal(ggt["Limit_cm"])) == ("upper_limit", 1)
+    for key in ("TT-2", "CHT-1"):
+        assert groups[key][0]["SectionCompleteness"] == "unknown"
 
 
 def test_yellowstone_bed_recovery_is_independent_of_phase_identity():
@@ -374,7 +382,27 @@ def test_hoei_logged_contacts_and_omitted_packages():
         assert all(r["SectionCompleteness"] == "partial" for r in groups[key])
     assert [(r["Phases"], r["Thickness"]) for r in groups["GS732-011203-1"]] == [
         ("A", "8"), ("N+O+P+Q", "74"), ("G+H+I+J+K+L+M", "25"), ("C+D+E+F", "32")]
-    assert tuple(map(sum, zip(*map(endpoints, groups["GS732-031029-2"])))) == (180, 190)
+    # OFR 732, workbook 3. Compare the separate B cells in basal-to-top order.
+    for sheet, opening, banded, upper, total in (
+        ("020804-1", 9, None, [20, 5, 26], (60, 60)),
+        ("031029-2", 10, (15, 25), [50, 105], (180, 190)),
+        ("031029-3", 8, (13, 13), [45, 63], (129, 129)),
+        ("031030-4", 12, (17, 17), [140], (169, 169)),
+        ("031101-1", 17, None, [20, 53, 82, 55, 12, 60, 110], (409, 409)),
+    ):
+        beds = groups["GS732-" + sheet]
+        assert tuple(map(sum, zip(*map(endpoints, beds)))) == total
+        assert {r["SectionCompleteness"] for r in beds} == {"unknown"}
+        first, *rest = beds
+        assert (first["Phases"], Decimal(first["Thickness"])) == ("A", opening)
+        if banded:
+            candidate, *rest = rest
+            assert (candidate["Phases"], candidate["PhaseAttribution"], endpoints(candidate)) == (
+                "B", "ambiguous", banded)
+        assert [Decimal(r["Thickness"]) for r in rest] == upper
+        for i, bed in enumerate(reversed(rest), start=5):
+            assert (bed["Phases"], bed["PhaseAttribution"]) == (f"Ho_row{i}", "unknown")
+            assert f"sheet {sheet}, B{i} " in bed["Reference"]
 
 
 @pytest.mark.parametrize("slug", ["minoan", "laacher-see"])
@@ -558,6 +586,19 @@ def test_bounded_hokkaido_and_novarupta_profiles():
         assert {r["SectionCompleteness"] for r in groups[key]} == {"complete"}
         assert any("H" in r["Phases"] for r in groups[key])
     assert groups["S5"][0]["SectionCompleteness"] == "unknown"
+
+
+def test_novarupta_buried_sections_keep_their_distal_scope():
+    groups = sections("novarupta-1912")
+    soils = {key for key in groups if key.startswith("P-")} - {"P-SHUYAK", "P-YUKUK"}
+    assert len(soils) == 14
+    for key in soils | {"KAL", "DR43", "DR47", "DR49", "525G1", "537G2", "539G3", "640G1", "662K1"}:
+        bed, = groups[key]
+        assert bed["SectionCompleteness"] == "complete"
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
+    for key in ("P-SHUYAK", "P-YUKUK", "DR14", "649K2", "657K1", "646K1"):
+        assert groups[key][0]["SectionCompleteness"] == "unknown"
+    assert groups["656K2"][0]["SectionCompleteness"] == "partial"
 
 
 @pytest.mark.parametrize("slug,extra", [
