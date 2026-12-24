@@ -38,6 +38,7 @@ CHECKS = (
     Check("minimum_fit_inputs --direct-sections kilauea-1924", ("kilauea-1924",)),
     Check("minimum_fit_inputs --direct-sections corbetti-wkyp", ("corbetti-wkyp",)),
     Check("minimum_fit_inputs --direct-sections milos-firiplaka", ("milos-firiplaka",)),
+    Check("minimum_fit_inputs --direct-sections monte-burney-mb2", ("monte-burney-mb2",)),
     Check("minimum_fit_inputs --direct-sections salak-orange-tuff", ("salak-orange-tuff",)),
     Check("pacific_salak_registration --verify", ("salak-orange-tuff",)),
     Check("pacific_salak_marks --verify", ("salak-orange-tuff",)),
