@@ -1,6 +1,6 @@
-# Mazama field sections and the two Saanich Inlet drill sites
+# Mazama field sections, Saanich Inlet drill sites and Montana ash beds
 
-The [phase table](../../inputs/mazama-phases.csv) has **520 readings at 316 sections**. It covers all [304 climactic records](../../inputs/mazama-young-sections-reported.csv), nine additional Young sections, two marine sites and one trench. The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The wider field sequence also contains possible precursors. Keep the two inputs separate.
+The [phase table](../../inputs/mazama-phases.csv) has **525 readings at 321 sections**. It covers all [304 climactic records](../../inputs/mazama-young-sections-reported.csv), nine additional Young sections, two marine sites, one trench and five Montana exposures. The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The wider field sequence also contains possible precursors. Keep the two inputs separate.
 
 ## Which units can be reconstructed together?
 
@@ -11,7 +11,7 @@ The [phase table](../../inputs/mazama-phases.csv) has **520 readings at 316 sect
 | BAB, LPU, DAB, UPU | 56, 98, 49, 109 | Each constrains its own field, including eight ash ceilings. |
 | Joined LPU+UPU | 6 | A single observation of the two pumices. Both ash units and the later cap remain separate. |
 | CIA | 2 | Newberry supplies a conditional minimum. The Mount Bachelor contact is disputed. |
-| Unseparated distal fallout | 171 | The [joint reader](../../../docs/methods/joint-phases.md) assumes totals by default. None establishes the full five-unit window. |
+| Unseparated distal fallout | 176 | The [joint reader](../../../docs/methods/joint-phases.md) assumes totals by default. A complete local bed does not establish the presence of all five units. |
 | Other local components | 29 | Correlation remains unknown. Keep the upland beds at Antelope Unit, Huckleberry Springs and South Ice Cave and the LU4 bed in Connley Cave 2 out of assumed totals. See the [site ledger](LOCALITIES.md). |
 
 For a resolved-bed analysis use `--no-undifferentiated-as-total`. The five labels give 319 usable observations under that setting. Only **one** CIA reading is secure enough for assignment, insufficient for a separate fitted field. A four-bed analysis must first omit CIA and must exclude unseparated beds that could include later ash. A climactic analysis must also resolve the lower pumice chronology. See the [window comparison](../../../comparisons/phase-fields/mazama/README.md).
@@ -60,11 +60,67 @@ The 23 December 2026 review covered Crater Lake and Mazama, fall and vitric ash,
 | Patterson and Kumar 2002 | `3154ca62ff8a209f651a61a2255a4c8d05bf5e1605bd07df96bdcf129eaad02e` |
 | Vadman 2023 | `ed2748baba5653ab4fed6806eb6834a251afe62221e01f6b8cc42c2cf70a8f76` |
 
+## Which sections preserve the whole local deposit?
+
+The 24 December 2026 review changes 14 `SectionCompleteness` values from `unknown` to `complete`. The logs bracket the local bed. None resolves the individual phases. Keep each as one `undifferentiated_distal` row with `PhaseAttribution=unknown`. Across the register, 21 sections are complete, 135 partial and 165 unresolved.
+
+| Section | Evidence for the base and top |
+|---|---|
+| 169S-1033B and 169S-1034B | The [shipboard sections](#new-marine-and-land-records) place both ends of the ash inside recovered core. Fig. 11 shows laminated mud bounding the pale 1033B bed. Tables 5–6 give matching 2 cm intervals in the neighbouring holes. |
+| M2018-OVERLAND and M2018-SOLDIER | [Munroe et al. (2018)](https://doi.org/10.1130/2018.2536(03)), pp. 41–42 and 47, identify primary ash at 337–345 and 194–198 cm respectively. Keep 8 and 4 cm. The overlying 10 and 5 cm contain reworked tephra and organic sediment. |
+| S2022-GOOSE | [Schiller et al. (2022)](https://doi.org/10.1017/qua.2021.42), Fig. 2 and Unit II description. The 619–620 cm white glass bed lies within the GOS18-1D drive. The 458–458.5 cm mixed ash used to align the cores is a different deposit. |
+| D2025-LOST | [Duncan et al. (2025)](https://doi.org/10.3389/fevo.2025.1504983), §§2.3 and 3.1 and Fig. 3. A compact 2 cm bed separates gyttja above and below. The authors give 207–209 cm in the piston core and 204–206 cm in the stratigraphy. Count one bed. Exclude displaced flecks at 228–233 cm. |
+| J1985-FLODELLE | [Johnson et al. (1985)](https://doi.org/10.3133/ofr85443), Unit G, Figs. 9–11. The eastern lower mine cut shows a pure, flat-topped bed about 20 cm thick between F and H. Avoid the eroded channels and thicker marginal accumulations elsewhere in the meadow. |
+| M2014-CLELAND-F | [Mihindukulasooriya (2014)](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=kent1416567848&disposition=inline), pp. 92, 118, 142 and 181. In F-09 the fine sand ash at 209–214 cm lies between laminated mud units. The upper mud shows reworking. The text also gives 209–213 cm, so keep the 4–5 cm interval. |
+| S2009-FOY-A | [Shuman et al. (2009)](https://doi.org/10.1016/j.quascirev.2009.03.003), Figs. 6b and 7c. Core A, drive 4, shows the ash between carbonate sand and massive marl inside one 20–40 cm window. Drying cracks and possible shrinkage qualify the 8 cm ceiling. Core C has an analogous transition but no equivalent contact image. Leave C unresolved. |
+| B2020-182, 183, 184 and R2006-CYP-T, W | [Robertson (2006)](principal-ranges/source-notes.md), pp. 164–165, Table 4.5 and Appendix 8. The author identifies primary bands by clear upper and lower boundaries and little or no mixing. All 11 [retained tests](principal-ranges/cypress-sections.csv) meet that criterion. H, Q and X retain their existing ranges across individual completed logs. T and W use only their primary auger beds at 280–292 and 282–290 cm. Exclude the possible secondary band at T and never sum neighbouring holes. |
+
+At Effingham Inlet [Dallimore et al. (2008)](https://doi.org/10.1139/E08-042), pp. 1351–1352, identify 0.5 cm of ash at 1646 cm in MD02-2494. A hand sample and bracketing dates leave both contact conditions unresolved. Seek the core image across that depth. The [source register](../../sources/mazama/source-manifest.csv) identifies the editions checked.
+
+## Montana ash beds
+
+[Lemke, Mudge, Wilcox and Powers (1975)](https://doi.org/10.3133/b1395H), Table 4 on pp. H20–H22, give measured thicknesses and land descriptions. Footnote 1 credits E. K. Maughan’s field notes for the geology at RWL-4, 8 and 9. The [earlier inventory](additional-localities.csv) preserves all 23 transcriptions. We checked the original columns against [Fig. 2 and the site descriptions](https://pubs.usgs.gov/bul/1395h/report.pdf#page=10). Use the authors’ rounded centimetres. The two HS-808 specimens sample one bed. No contour enters the readings.
+
+| ID after L1975- · page | Specimen | Montana principal meridian, township / range / section | Host below → above | Printed ft → cm | Latitude, longitude |
+|---|---|---|---|---:|---|
+| RWL-4 · H20 | 68W127 | 21N 1E 12 NE¼ SE¼ | Terrace silt → silt, creek exposure | 0.2 → 6 | 47.587475, −111.540764 |
+| RWL-5 · H20 | 68W128 | 22N 6E 19 SE¼ NW¼ | Clayey silt → clayey silt, east bank of Missouri River | 0.3 → 9 | 47.649928, −111.017699 |
+| RWL-8 · H21 | 68W131 | 22N 1W 14 SE¼ NW¼ | Mixed gravel and clay → silty clay, Spring Coulee | 0.5 → 15 | 47.663361, −111.701455 |
+| RWL-9 · H21 | 68W132 | 21N 1E 27 SW¼ NE¼ | Fossil soil → silty clay to silty sand | 0.4 → 12 | 47.547609, −111.588630 |
+| HS-808 · H22 | 68W149, 69W17 | 19N 7W 32 NE¼ | Clayey silt → clayey gravel, roadcut | 0.2 → 6 | 47.360832, −112.517132 |
+
+**Positions.** The [BLM National PLSS survey](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3) supplies the [eight public parcel polygons](../../sources/mazama/lemke1975-parcels.json) retrieved 24 December 2026. Query layer 3 by the `SECDIVID` values in [the replay](../../../benchmarks/phase_sources.py), returning that field and geometry in EPSG:4326. Take the planar centroid after joining the four subdivisions for HS-808. Use single polygons elsewhere. The maximum distances to parcel vertices are about 0.57 km and 0.27–0.29 km respectively. Decimal precision allows replay. The coordinates approximate outcrops.
+
+RWL-5 has the greatest location uncertainty. The section uses government lots in place of the printed subdivisions. Use Lot 5 as a proxy in the southeast of the northwest quarter. Its centroid lies about 130 m east of the [USGS mapped river](https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/9) at that latitude, consistent with the stream exposure in partly windblown colluvium. This is a geographic approximation only. The five stations lie 898–1,013 km from the vent at 53.6–55.1°, at least 107 km from any previous survey station. They extend one narrow sector.
+
+**Conditional upper limits.** Each selected log gives a positive bed thickness between named sediments with no reported pinch-out or internal lens. The authors assign the ash to Mazama on regional and mineralogical grounds (pp. H19, H23–H30). Individual ages and pulse identities are unresolved. Local fallout can occupy at most the logged package **if** it was retained without appreciable compaction. Imported ash or admixed sediment can make the package thicker. Erosion, wind export or compaction can invalidate the ceiling. Keep section coverage unknown and omit the group in the comparison below. The principal survey retains its [original exclusion](LATE_SOURCE_REVIEW.md).
+
+**Other records.** RWL-1 wedges out in pond deposits. RWL-2 has only a central section location and an unexplained 52 cm terrace accumulation. RWL-3 and 7 pinch out near Craig and RWL-6 includes the concentrated Galata channel fill. RWL-11, 13, 14 and HS-91 mix ash and sediment. HS-92, HS-176, 69W23 and 69W10 include pinch-outs or lenses. HS-94a and HS-522 lack surveyed positions and Fig. 2 has a conflicting number for the latter. Peat separates HS-204B and HS-206 at one location. At HS-255 reconcile burial depth with the exposed section height before transfer.
+
 ## Expanded climactic survey
 
-[307 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Three-scale isopachs](../../../eruptions/mazama/results/expanded-transport-trend.png)
+[312 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Three-scale isopachs](../../../eruptions/mazama/results/expanded-transport-trend.png)
 
-This edition transfers the Saanich transect and the Twin Lakes trench into the climactic fit. Reproduce it with `tephra-isopachs fit data/inputs/mazama-expanded-reported.csv --model angular-reach+transport-trend --numerics accelerated --output results/saanich` in a fresh directory. The original run used the name `mazama-transfer` on the plate. The [registry](../../datasets.json) supplies both the fit input and map hashes.
+Use `tephra-isopachs fit data/inputs/mazama-expanded-reported.csv --model angular-reach+transport-trend --numerics accelerated --output results/mazama-expanded` in a fresh directory. Repeat with `angular-reach+regional-flanks` for the gap and flank comparison. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
+
+### Effect of the Montana limits
+
+The expanded survey has 49 measured beds, 132 minima, 101 upper limits and 30 ranges. The five new limits reduce the transport-trend median integral by **2.523 km³**. Geographic log loss on measured beds increases while coverage improves. Scores average over populated folds, with lower loss preferred.
+
+| Model and sites | Median km³ | Geographic loss | Geographic 95% coverage | Geographic minimum / ceiling / range loss | Quadrant measured loss | Outer measured loss |
+|---|---:|---:|---:|---:|---:|---:|
+| Transport trend, 307 | 102.637 | 1.890 | 86.5% | 0.688 / 0.213 / 3.084 | 2.382 | 1.563 |
+| Transport trend, 312 | 100.113 | 1.939 | 87.5% | 0.676 / 0.227 / 2.903 | 2.367 | 1.582 |
+| Regional flanks, 307 | 102.104 | 1.924 | 86.5% | 0.691 / 0.206 / 3.114 | 2.370 | 1.563 |
+| Regional flanks, 312 | 99.580 | 1.974 | 87.5% | 0.678 / 0.221 / 2.934 | 2.358 | 1.582 |
+
+All five sites fall together in geographic fold 2, quadrant 0 and the outer band. Four original sites changed geographic folds. The outer test changed from 20 measured beds to 19 and coverage from 95.0% to 94.7%. Existing quadrant memberships are stable and measured coverage remains 79.2%. In quadrant 0 the same 84 training rows predict 75 previous ceilings plus five new ones. From `folds.csv`, subtract the previous upper loss times 75 from the new loss times 80 and divide by five. The new ceilings average 0.065 loss in either model. Their agreement with the predictions gives little leverage on absolute thickness.
+
+The 312-site transport-trend map gives 2.44, 2.19, 2.51, 2.46 and 2.97 cm in table order. All five lie inside the 2 cm contour and below their ceilings. The northeast lobe persists. The 1 cm contour encloses 283 of 312 sites and all 11 displayed levels form single loops. The largest angular gap still spans 63.2° and contains 2.36 km³ of extrapolation. Both Saanich beds and the Twin Lakes interval still exceed their mapped medians (0.93, 0.93 and 36.7 cm).
+
+Pointwise quartile surfaces integrate to 68.17 and 151.44 km³ for transport trend and 67.99 and 149.89 km³ for regional flanks. Neither model supplies a joint volume interval. Survey-majority fits of the multi-segment exponential, power law and Weibull give 88.94, 368.85 and 316.35 km³ for transport trend and 88.92, 368.78 and 316.21 km³ for regional flanks. The distal extrapolation remains sensitive to the thinning law. The principal map and scores still refer to the original 304 sites.
+
+### Earlier 307-site survey with Saanich and Twin Lakes
 
 At base `d3b33665`, compare `mazama` with a copy of the [reported survey](../../inputs/mazama-young-sections-reported.csv) using `tephra-isopachs fit` with `--model angular-reach+transport-trend --numerics accelerated`. Append `169S-1033B`, `169S-1034B` and `V2023-T1` in that order using matching phase-table columns. Leave both vent fields and unmatched fields blank in these three rows. The copy has SHA-256 `8b133f7648a6300e499dc02d5c8455933138fc90d4db2cdb0693872003fc8d51`. This assumes all three packages represent local climactic fall. The nine additional Young sections lack an isolated climactic reading. A joined lower and upper pumice thickness can exceed the climactic part, while unmeasured ash can increase the total. Thus the joined number does not even give a one-sided bound on the climactic deposit. The three isolated basal ash readings also lack a secure tie to that window. All nine belong in the phase register.
 

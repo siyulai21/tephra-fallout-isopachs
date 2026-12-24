@@ -11,8 +11,8 @@ from src.empirical_isopach.core.phases import design, read_phases
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 160, {"MORI-3", "MORI-4"}, 20, 33, 14),
-    ("mazama", 520, {"169S-1033B", "169S-1034B", "V2023-T1"} |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 34, 104),
+    ("mazama", 525, set(inv.MAZAMA_ADDITIONS) |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 34, 109),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -75,7 +75,7 @@ def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4"}, 152),
-                               ("mazama", {"169S-1033B", "169S-1034B", "V2023-T1"}, 307)):
+                               ("mazama", set(inv.MAZAMA_ADDITIONS), 312)):
         record = grouped[slug]
         edition = record["expanded_survey"]
         base = inv.index(inv.rows(inv.DATA / record["reported_file"]), "EvidenceID")
@@ -383,7 +383,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 109, 1]
-    assert len(fields.assumed_totals) == 171 and len(fields.unresolved) == 30
+    assert len(fields.assumed_totals) == 176 and len(fields.unresolved) == 30
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"}
     assert {"B2020-026", "B2020-033", "B2020-038", "S2023-CONNLEY2"} <= set(fields.unresolved)
@@ -400,6 +400,27 @@ def test_mazama_joint_pumices_and_drill_sites():
     assert r["169S-1033B"]["Lat"] == "48.590650" and r["169S-1034B"]["Lat"] == "48.633333"
     for hole in ("169S-1033B", "169S-1034B"):
         assert r[hole]["Thickness"] == "2" and hole in fields.assumed_totals
+
+
+def test_mazama_montana_package_ceilings_are_survey_limits():
+    expected = {
+        "L1975-RWL-4": ("-111.540764", "47.587475", "6"),
+        "L1975-RWL-5": ("-111.017699", "47.649928", "9"),
+        "L1975-RWL-8": ("-111.701455", "47.663361", "15"),
+        "L1975-RWL-9": ("-111.588630", "47.547609", "12"),
+        "L1975-HS-808": ("-112.517132", "47.360832", "6"),
+    }
+    for suffix in ("phases", "expanded-reported", "expanded-fitting"):
+        rows = inv.rows(inv.DATA / f"inputs/mazama-{suffix}.csv")
+        sites = inv.index([r for r in rows if r["EvidenceID"].startswith("L1975-")], "EvidenceID")
+        assert sites.keys() == expected.keys()
+        for key, row in sites.items():
+            assert (row["Lon"], row["Lat"], row["Limit_cm"]) == expected[key]
+            assert row["Kind"] == "upper_limit" and not row["Thickness"]
+            if suffix == "phases":
+                assert row["SectionID"] == key and row["SectionCompleteness"] == "unknown"
+                assert row["SequenceScope"] == "undifferentiated_distal"
+                assert row["PhaseAttribution"] == "unknown"
 
 
 def test_hoei_columns_and_distinct_lake_cores():

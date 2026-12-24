@@ -8,9 +8,11 @@
 
 [Reported CSV](../../data/inputs/mazama-young-sections-reported.csv) · [Fitting CSV](../../data/inputs/mazama-young-sections-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Mazama/young-marker-review/provenance.json)
 
-[Phase observations](../../data/inputs/mazama-phases.csv) · [316 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 7 complete, 135 partial, 174 unknown
+[Phase observations](../../data/inputs/mazama-phases.csv) · [321 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 21 complete, 135 partial, 165 unknown
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Mazama/PHASES.md)
+
+The 312-site survey adds two Saanich drill sites, one Twin Lakes trench and five conditional upper limits in Montana. The map and scores below use the original 304 sites.
 
 The northeastern lobe gives about 1.8 cm where Cypress Hills preserves 8 and 12 cm beds. Near the vent, 106 sections from Young supply only upper pumice minima for the climactic fall. Some lower pumice may predate the climax. The separate phase table includes both pumices, the basal and divider ashes, the Saanich Inlet cores and the Twin Lakes trench. Its wider sequence cannot be interpreted as one climactic fall. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
