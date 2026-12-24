@@ -154,3 +154,62 @@ def test_corbetti_logged_stacks_and_topsoil():
         assert groups[key][0]["SectionCompleteness"] == "unknown"
     for key in ("MER287", "MER279-2"):
         assert groups[key][0]["SectionCompleteness"] == "partial"
+
+
+def test_yellowstone_bed_recovery_is_independent_of_phase_identity():
+    cores = {k[6:]: v for k, v in sections("mazama").items() if k.startswith("M2023-YL")}
+    assert set(cores) == {"YL16-2C", "YL16-3A", "YL16-4C", "YL16-5A", "YL92-1A", "YL92-2A", "YL92-3A"}
+    for key, (bed,) in cores.items():
+        assert bed["SectionCompleteness"] == "complete"
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
+        assert endpoints(bed) == (Decimal("0.4" if key == "YL16-2C" else "0.5"), Decimal("0.5"))
+
+
+def test_hoei_logged_contacts_and_omitted_packages():
+    groups = sections("fuji-1707")
+    for key in ("HO-028", "YM"):
+        assert all(r["SectionCompleteness"] == "complete" for r in groups[key])
+    for key in ("HO-020", "HO-023", "TR17"):
+        assert all(r["SectionCompleteness"] == "partial" for r in groups[key])
+    assert [(r["Phases"], r["Thickness"]) for r in groups["GS732-011203-1"]] == [
+        ("A", "8"), ("N+O+P+Q", "74"), ("G+H+I+J+K+L+M", "25"), ("C+D+E+F", "32")]
+    assert tuple(map(sum, zip(*map(endpoints, groups["GS732-031029-2"])))) == (180, 190)
+
+
+@pytest.mark.parametrize("slug", ["minoan", "laacher-see"])
+def test_phase_backfill_keeps_all_survey_positions(slug):
+    groups = sections(slug)
+    for r in read(DATA / TABLES[slug]["reported_file"]):
+        beds = groups[r["EvidenceID"]]
+        assert beds and all((b["Lon"], b["Lat"]) == (r["Lon"], r["Lat"]) for b in beds)
+        if len(beds) > 1:
+            assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(r["Thickness"])
+
+
+def test_laacher_pit_and_distinct_core_qualifiers():
+    groups = sections("laacher-see")
+    assert {b["Phases"]: endpoints(b) for b in groups["NU01"]} == {
+        "LLST": (155, 157), "MLST_A": (0, 144), "MLST_B": (140, 185),
+        "MLST_C1+MLST_C2+MLST_C3": (124, 126)}
+    assert {b["SectionCompleteness"] for b in groups["NU01"]} == {"partial"}
+    assert groups["LST-002"][0]["PhaseAttribution"] == "ambiguous"
+    assert groups["LST-275"][0]["Limit_cm"] == "42"
+    assert groups["LST-533"][0]["Thickness"] == "600"
+    assert endpoints(groups["LST-527"][0]) == (Decimal("7.8"), 8)
+    assert groups["LST-535"][0]["SectionCompleteness"] == "complete"
+    assert groups["LST-535"][0]["SequenceScope"] == "undifferentiated_distal"
+
+
+def test_minoan_pulses_plinian_and_dispersed_ash():
+    groups = sections("minoan")
+    assert [(b["Phases"], b["Thickness"]) for b in groups["K23-011"]] == [("A", "25"), ("CIA", "9")]
+    assert groups["K23-010"][0]["Limit_cm"] == "31"
+    assert endpoints(groups["K23-008"][0]) == (2, 4)
+    assert groups["K23-088"][0]["SequenceScope"] == "undifferentiated_distal"
+    assert groups["BS76-01"][0]["Thickness"] == "30"
+    assert groups["U03-1"][0]["Thickness"] == "500" and groups["U03-2"][0]["Limit_cm"] == "400"
+    assert "U03-3" not in groups
+    pulses = [beds for k, beds in groups.items() if k.startswith("EV-P")]
+    assert all(len(beds) == 1 and beds[0]["SectionCompleteness"] == "partial" for beds in pulses)
+    assert [sum(b["Phases"] == f"P{n}" for b, in pulses) for n in range(1, 5)] == [5, 6, 6, 8]
+    assert endpoints(groups["EV-P2-17"][0]) == (Decimal("0.5"), Decimal("4.5"))

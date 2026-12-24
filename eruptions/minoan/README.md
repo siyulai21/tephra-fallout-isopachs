@@ -8,6 +8,8 @@
 
 [Reported CSV](../../data/inputs/minoan-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/minoan-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Minoan/occurrence-review/provenance.json)
 
+[Phase observations](../../data/inputs/minoan-phases.csv) · [195 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 26 complete, 91 partial, 78 unknown
+
 The map combines Plinian and co-ignimbrite fallout. Several island sections record only the earlier pumice, and walls locally trapped ash at Akrotiri. The distal 0.1 cm contour extends far beyond most marine and lake cores.
 
 ![Minoan eruption of Santorini (Thera) at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)

@@ -408,11 +408,11 @@ def test_hoei_columns_and_distinct_lake_cores():
     fields = design(table, tuple("ABCDEFGHIJKLMNOPQ"))
     rows = inv.index(inv.rows(path), "EvidenceID")
     assert len({r.section for r in table.readings}) == 112
-    assert len(fields.operators) == 381
+    assert len(fields.operators) == 384
     assert set(fields.assumed_totals) == {"YA-1-YA-T29", "YAM14-05-D"}
     for name in fields.assumed_totals:
         assert fields.operators[fields.evidence.index((name,))] == (tuple(range(17)),)
-    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 379
+    assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 382
     assert fields.direct(9).sum() == 12  # J is missing in the KMZ
     assert fields.direct(16).sum() == 4  # insufficient for a standalone Q field
     assert rows["HO-A-040"]["Phases"] == rows["HO-A-060"]["Phases"] == "A|B"

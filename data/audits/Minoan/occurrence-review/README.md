@@ -33,6 +33,40 @@ Forty-two ordinary sites and four open-star eroded sections enter as combined-ev
 
 Evans’s separate field survey records the early deposits exposed beneath the main pumice. The archive transcribes all 74 sample entries in Tables 5–8 and locates 181 visible marker groups on Figures 13–16. Individual pulse observations, printed thickness classes, field non-detections and overlapping rings are distinguished. The author attributes several northern or quarry deposits to lateral emplacement. The registered main-phase fit uses its original phase definition. [Precursor measurements, sample register, numbered figures and close-ups](precursor/README.md)
 
+## Phase register and field coverage
+
+The [phase table](../../../inputs/minoan-phases.csv) has **217 rows under 195 section identifiers**. It includes all 168 positions in the principal survey, 25 positive precursor marker groups and two further Plinian profiles. Marker identifiers need not represent independent exposures. The published main-event input and holdouts retain their original scope.
+
+* **Early fallout P1–P4.** The [numbered Evans maps and detail sheets](precursor/README.md) locate 5, 6, 6 and 8 eligible groups. Use the five printed P1 values. For P2 the Fig. 14 caption bounds each positive at 0.5–4.5 cm. For P3 and P4 carry each visible positive class or envelope where colours overlap. The 147 non-detections give no calibrated threshold. Nine positive groups have northern or quarry emplacement and preservation concerns. Keep those outside the register. Do not join nearby symbols from separate panels or infer a full column at a pulse marker.
+* **Plinian A.** The [Bond & Sparks symbol audit](bond-1976/README.md) supports 42 measured beds, four eroded minima and two exclusions for slippage. Wulf’s Phira and Tema’s Megalochori thicknesses also measure A. All constrain only part of the local sequence. Keep the Akrotiri building minimum. At Pelekita Cave retain the measured range within a probably eroded section.
+* **Marine fallout.** [Karstens et al. (2023), Fig. 1, Methods and Supplementary Note 1](https://doi.org/10.1038/s41467-023-38176-3) distinguish basal Plinian (P), flow-derived (F) and upper co-ignimbrite or dispersed fall (CD, here CIA) on POS513. Use the [original workbook columns](karstens-crosswalk.csv). Split the 22 measured pairs and drop F. For instance, POS513-20 has 25 cm of A and 9 cm of CIA, excluding 15 cm of flow. At -19, -25 and -37 retain the recovered pair as a single qualified lower bound. The workbook flags the recovery as open without specifying the loss per component. Single recovered minima also remain partial.
+* The authors report full sediment recovery and a facies inspection of all cores. Accept local coverage on unqualified measured POS513 logs including those with only one fall unit. [Supplementary Figs. S3–4](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-38176-3/MediaObjects/41467_2023_38176_MOESM1_ESM.pdf#page=3) qualify this at -41. The gross 66 cm section includes a flow and a diffuse upper contact. Retain the 28 and 4 cm workbook readings with unresolved coverage. The -15 and -21 replicate envelope stays undivided. Check sensitivity to the dispersed fraction before treating these as pristine airfall.
+* **Other archives.** Karstens et al., pp. 3–4 explain the lack of partition information for older observations. A lobe allocation cannot identify the phase of a distal bed. Use the reviewed field constraints, including the 2 cm cap at MAR03-28, the 196 cm succession at V10-50 and the separate Black Sea events. [Belevi](localities.csv) Eph 375 spans a homogeneous 1.84–1.77 m bed (unit E, §5.1.5). Eph 269 has 3 cm of primary material beneath 44 cm of reworked sediment, leaving preservation uncertain. Letoon L-XII has a separate 46–50 cm bed above tsunami sand. The last and Eph 375 support complete local recovery without phase resolution.
+
+The 24 December 2026 search revisited the [receipts](source-receipts.csv), POS513 and TR171/172 registers, Expedition 398 holes, Turkish sediment logs, Evans’s thesis, the Duman workbook, Karstens paper and supplement and the Greek field gazetteer. No new primary thickness was isolated from the gross IODP units. The receiving-basin records still need individual facies ties, particularly the Black Sea and older marine surveys.
+
+### Three sections in the Kiel dissertation
+
+[Urbanski (2003), Fig. 3.1](https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00001227/d1227.pdf#page=24) supplies three numbered station symbols. [Figs. 3.2–3](https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00001227/d1227.pdf#page=26) show the exposures and stratigraphic stages. Use the **height** column of [Appendix A-1-1a/b](https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00001227/d1227.pdf#page=109) up to the phreatomagmatic break. The neighbouring columns give clast sizes. Do not use the overlying 555, 420 or 270 cm sampling heights or any map contour.
+
+| Locator from upper left (px) | Field observation and decision |
+|---|---|
+| 1 · (384,337) | U03-1 Phira Quarry, 25.433 E, 36.401 N. A-1-2 independently specifies SE1a–j, ten adjoining 50 cm intervals from 0–500 cm. Retain 500 cm. The separately positioned Wulf sample is about 1.49 km away. |
+| 2 · (380,411) | U03-2 Cape Athinios, 25.431 E, 36.381 N. Stage heights run 40–400 cm before the break. Without the same explicit interval key as Phira, retain 400 cm as a minimum. Flag possible dependence with BS76-28 about 470 m away (420 cm). |
+| 3 · (349,479) | Cape Therma, about 25.420 E, 36.364 N. Last stage 250 cm. Within about 300 m of T13-MEG at the same thickness and close to BS76-32. Hold pending a wall identity check. |
+
+The paper and working images stay outside Git. SHA-256 for the source is `d2ebd1351aa8c88fed3220347faf6516481bc3ade1fa893e6aab7a47620e2b90`. To review the unmarked panel, numbered overlay and three details in a private directory containing `d1227.pdf`, run
+
+```sh
+pdftoppm -f 24 -l 24 -singlefile -scale-to 2200 -x 185 -y 1283 -W 610 -H 620 -png d1227.pdf thera
+convert thera.png -fill none -stroke navy -strokewidth 2 -draw 'circle 384,337 394,337 circle 380,411 390,411 circle 349,479 359,479' thera-check.png
+convert thera.png -crop 90x78+345+297 +repage -scale 400% U03-1.png
+convert thera.png -crop 90x78+341+371 +repage -scale 400% U03-2.png
+convert thera.png -crop 90x78+310+439 +repage -scale 400% U03-3.png
+```
+
+[Registration replay](../../../../benchmarks/minoan_occurrences.py) fits an affine map to the first six [GSHHG controls](bond-1976/registration-controls.csv) in order. From the crop origin, the UTM 35N origin is (348796.4,4040032.1) m. Add (29.142,−1.772) m per pixel right and (−1.465,−29.099) per pixel down. A nine-pixel dot spans about 260 m. The 108 px scale bar projects to 3.15 km versus 3 km. Fit RMS is 166 m. Holdout checks on Therasia east (149,195), Aspronisi (128,428), Nea north (251,300) and Palea west (205,358) differ by 337, 233, 392 and 259 m. The generalized Therasia west outline (46,238) misses by 913 m. Removing each fit control in turn shifts the selected sites by at most 210 m. Treat all three fixes as approximate. Repeated inspection by one reviewer confirmed the numbered dots, height series and break. Test omission of the two selected sections and group nearby fieldwork in future validation.
+
 ## Where the original site records change the input
 
 | Region or site | Field decision |

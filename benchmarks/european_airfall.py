@@ -5,10 +5,14 @@ import csv
 from decimal import Decimal
 from hashlib import sha256
 import json
+from math import atan2, degrees, hypot
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
+from pyproj import Geod
+
+from benchmarks.phase_sources import phase_bytes, phase_row, reported_bed
 from benchmarks.sakurajima_satsuma import csv_bytes, sheet
 from src.empirical_isopach.core.fitting import fitting_bytes
 
@@ -100,6 +104,60 @@ def laacher():
     if decisions or len(rows) != 643:
         raise ValueError("Laacher See source addresses or locality count changed")
     return rows
+
+
+def laacher_phases(stations, fitted, vent):
+    """Preserve LSTbase column I and the actual scope of the revised field constraint."""
+    c = "MLST_C1+MLST_C2+MLST_C3"
+    middle = f"MLST_A+MLST_B+{c}"
+    labels = {
+        "LLST": "LLST", "ULST": "ULST", "MLST": middle,
+        "MLST-B": "MLST_B", "MLST-C": c, "MLST-C1": "MLST_C1", "MLST-C3": "MLST_C3",
+        "MLST-B or C2": "MLST_B|MLST_C2", "MLST-B, ULST": "MLST_B+ULST",
+        "MLST-B, MLST-C, ULST": f"MLST_B+{c}+ULST", "MLST-C; ULST": f"{c}+ULST",
+        "LLST/MLST-B": "LLST+MLST_B", "LLST/MLST B": "LLST+MLST_B",
+        "LLST/MLST-C 2": "LLST+MLST_C2", "LLST/MLST-C1 and 3": "LLST+MLST_C1+MLST_C3",
+        "LLST and MLST-C": f"LLST+{c}", "LLST and MLST-B/C1/3": "LLST+MLST_B+MLST_C1+MLST_C3",
+        "LLST/MLST-A,B,C/ULST": f"LLST+{middle}+ULST",
+    }
+    records = []
+    for r, site in zip(stations, fitted, strict=True):
+        key, raw = site["id"], site.get("phase", "")
+        ref = r["Reference"] + (f" [LSTbase I: {raw}]" if raw else "")
+        if key in {"LST-517", "LST-533"}:  # component amounts bound the whole eruption
+            r = dict(r, Kind="measurement", Thickness=r["Limit_cm"], Limit_cm="")
+        if key == "LST-527":
+            # One identified composite at the lake proxy in place of the pooled locality.
+            r = dict(r, Site="Holzmaar HZM-B/C", Thickness="", Kind="interval", Lower_cm="7.8", Upper_cm="8")
+            ref += " HZM-B/C, Lotter et al. (1995) Tables 1, 3, 941.5–949.3 cm, rounded 941–949 cm"
+        if raw in {"", "Various"}:
+            local = raw == "Various" or key in {"LST-501", "LST-516", "LST-529", "LST-542"}
+            records.append(reported_bed(r, vent, ref, "unassigned" if local else "undifferentiated",
+                                        attribution="unknown", scope="phase_subset" if local else None))
+        else:
+            uncertain = raw.endswith("?") or key in {"LST-018", "LST-269", "LST-305", "LST-565"}
+            records.append(reported_bed(r, vent, ref, labels[raw.removesuffix("?")],
+                                        attribution="ambiguous" if uncertain else "certain"))
+
+    # One pit, Urbanski Fig. 4.2 versus A-2-1. Quote the envelope of the two
+    # readings. Exclude Trass, OBB-A/C and Flow I–III from both endpoints.
+    pit = "NU01"
+    # Fig. 4.1, nearest town centre to pit dot. Independent control offsets in audit.
+    lon, lat, _ = Geod(ellps="WGS84").fwd(7.32728, 50.41421, degrees(atan2(5, -21)),
+                                         5000 * hypot(5, 21) / 102)
+    location = pit, "Nickenich pumice pit (approx.)", f"{lon:.3f}", f"{lat:.3f}", vent
+    ref = "Urbanski (2003), Kiel d1227, Figs. 4.1–2 and Appendix A-2-1, "
+    for tag, units, lo, hi, note in [
+        ("L", "LLST", 9+43+52+6+30+15, 157, "LLST a–f to DDS"),
+        ("B", "MLST_B", 10+55+2+(957-884), 10+55+3+55+6+13+14+29, "HBB-II/I, OBB-E/D/B, I–V"),
+        ("C", c, 18+9+9+10+9+55+14, (1014-957)+55+14, "VI–X, C3 and transition above Flow I"),
+    ]:
+        records.append(phase_row(f"{pit}-{tag}", *location, units, str(lo), ref + note,
+                                 kind="interval", upper=str(hi), scope="phase_subset" if tag == "C" else "single_phase"))
+    records.append(phase_row(f"{pit}-A", *location, "MLST_A", "144",
+                             ref + "HBB-IV gross interbeds, conditional cap", kind="upper_limit"))
+    return phase_bytes(records, complete={"LST-143", "LST-481", "LST-527", "LST-535", "LST-624"},
+                       partial={"LST-517", "LST-533", pit})
 
 
 def campanian():
@@ -261,6 +319,10 @@ def build(slug, revised=False, northern=False, refined=False, black_sea=False, o
             for r in fitted if r["review_group"] == "conditional ceiling"]
         metrics = coverage(slug, rows)
         files[base / "coverage.csv"] = csv_bytes(list(metrics[0]), metrics)
+    if revised and slug == LST:
+        phases = laacher_phases(stations, fitted, vent)
+        files[Path("data/inputs/laacher-see-phases.csv")] = phases
+        provenance["phases_sha256"] = sha256(phases).hexdigest()
     files[base / "provenance.json"] = json_bytes(provenance)
     return files
 
