@@ -1561,6 +1561,25 @@ ASO_POSITIONS = {
 }
 
 
+def novarupta_survey(reported, phases):
+    """Carry forward the 72 original sections, correcting the shaved B2 contact."""
+    additions = ("KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC")
+    survey = expanded_survey(reported, phases, additions)
+    mageik = index(survey, "EvidenceID")["S5"]
+    parts = [r for r in phases if r["SectionID"] == "S5"]
+    if (len(parts) != 9 or {r["SectionCompleteness"] for r in parts} != {"partial"}
+            or {(r["Lon"], r["Lat"]) for r in parts} != {(mageik["Lon"], mageik["Lat"])}
+            or [r["Phases"] for r in parts if r["Kind"] != "measurement"] != ["B2"]
+            or index(parts, "Phases")["B2"]["Kind"] != "lower_limit"):
+        raise ValueError("Check the disjoint Lower Mageik Creek section")
+    preserved = sum(Decimal(r["Thickness"] or r["Limit_cm"]) for r in parts)
+    if int(preserved) != Decimal(mageik["Thickness"]):
+        raise ValueError("Recheck the whole-centimetre minimum at S5")
+    mageik.update(Kind="lower_limit", Thickness="", Limit_cm=str(int(preserved)))
+    mageik["Reference"] += ", B2 eroded (Fierstein and Hildreth 1992 p. 663 Fig. 3 section 5)"
+    return survey
+
+
 def verify_companions():
     """Check component registers, matching single-field surveys and rendered maps together."""
     from src.empirical_isopach.core.fitting import fitting_bytes
@@ -1582,6 +1601,7 @@ def verify_companions():
                                ("aso-4", None),
                                ("shikotsu-1", None),
                                ("hunga-2022", None),
+                               ("novarupta-1912", None),
                                ("pinatubo-1991-layer-c", pinatubo_phases)):
         record = records[slug]
         reported = rows(DATA / record["reported_file"])
@@ -1589,7 +1609,8 @@ def verify_companions():
         phases = list(build_phases(reported)) if build_phases else rows(register)
         edition = record["expanded_survey"]
         if build_phases is None:
-            survey = preserved_survey(slug, phases)
+            survey = (novarupta_survey(reported, phases) if slug == "novarupta-1912"
+                      else preserved_survey(slug, phases))
             # The opening observation can carry a bed ID (HO-A-...) while
             # the expanded survey carries the shared section ID (HO-...).
             # The legacy Aso-4 sheet also contains six display-only points.

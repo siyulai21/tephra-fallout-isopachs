@@ -49,3 +49,41 @@ Produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Def
 The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90. Subsequent redistribution of the derived arrays and imagery is subject to article 6 of the [GLO-90 licence](../../../src/empirical_isopach/assets/relief/README.md).
 
 Other than the public-domain plate and derived terrain, this release contains our own numerical reductions, interpretation and outputs. No publication PDFs, publisher figures, access credentials, service responses or institutional copies are included.
+
+## Island locations and photo scales
+
+[Decisions, map and enlarged logs](../../audits/novarupta-1912/LAYERS.md#kodiak-and-shuyak) · [Island readings](island-sections.csv) · [Selected local beds](partial.csv)
+
+The soil descriptions and marsh study identify individual profiles but do not tabulate their coordinates. Use the original USGS Historical Topographic Map Collection GeoPDFs below (public domain, 1:63,360). Read pixel/line coordinates at GDAL's 150 dpi rendering, upper left origin, and transform each point with `gdaltransform -t_srs EPSG:4326 sheet.pdf`. Preserve the transformed digits for replay only. The [numbered key](../../audits/novarupta-1912/stations.jpg) adds approximate locations to clipped USGS maps. It contains no satellite imagery.
+
+| IDs | Original | Pixel x, y | Geographic check |
+|---|---|---|---|
+| 1–4 | [Afognak C-2 and C-3, 1952](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/AK/63360/AK_Afognak%20C-2%20and%20C-3_353918_1952_63360_geo.pdf) | 1445.99, 1954.95 · 1533.30, 2097.73 · 1500.30, 2036.85 · 1449.38, 2219.76 | Two Skiff Passage arms, Bear Trail clearing and the clearing NW of the former lake at South Carry |
+| 5 | [Kodiak D-2, 1949](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/AK/63360/AK_Kodiak%20D-2_356829_1949_63360_geo.pdf) | 933, 2393 | South-facing ground north of upper Buskin Lake, above the valley floor |
+| 6 | [Kodiak C-2, 1949](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/AK/63360/AK_Kodiak%20C-2_356804_1949_63360_geo.pdf) | 1197, 1235 | Level floor inland of the tidal flat near Tiller, inside the road bend |
+
+For [Shennan et al. (2018)](https://eprints.whiterose.ac.uk/137583/1/1-s2.0-S0277379118305468-main.pdf) extract the native JPEGs with `pdfimages -f 4 -l 10 -j shuyak.pdf marsh`. Fig. 3 is image 000. Use its panel B crop (845,12), 801 × 930 pixels. Regress four corresponding mile lines in each direction against the Afognak sheet crop (1070,1540), 760 × 840. Local x lines 119/300/482/664 map to 168/318/468/618, y 215/424/631/842 to 267/417.5/568.5/719. RMS residuals are 0.23 and 0.70 sheet pixels. The article stretches the two axes differently. Frame transfer, shoreline change and a schematic match to the aerial image dominate these residuals.
+
+In the Fig. 3 detail crop (0,905), 1659 × 1428 resized to width 1150, linearly map the laboratory markers from each image rectangle to its panel B frame. Coordinates in the table are local to the corresponding crop. Use the paired core centre at F. Compare open ground with the pre-1964 shoreline as directed by the caption.
+
+| Panel | Detail x / y extents | Dot x, y | Panel B x / y extents | Projected x, y in B |
+|---|---|---|---|---|
+| C | 11–516 / 14–480 | 186, 342 | 345–419 / 372–440 | 370.64, 419.86 |
+| D | 524–1139 / 14–480 | 825, 339 | 449–505 / 587–631 | 476.41, 617.69 |
+| E | 11–640 / 492–979 | 522, 822 | 382–449 / 492–553 | 436.43, 533.33 |
+| F | 649–1138 / 492–979 | 741, 798 | 355–460 / 712–831 | 374.75, 786.77 |
+
+For thickness use the original outcrop images 004 (1895 × 1198), 002 (1777 × 999) and 006 (1954 × 729), respectively. The first white box spans approximately y 458–682, 339–584 and 59–184. Compare the independent right-hand scales of about 8.7, 9.8 and 5.1 px/cm. See [contact picks and rights](../../audits/novarupta-1912/LAYERS.md#kodiak-and-shuyak).
+
+For **7**, use the 1 km west offset as published. [DGGS MP165](https://doi.org/10.14509/30059), worksheet row 282, citation 125, station 6034871, places section 14 at 58.265° N, 155.175° W (approximate NAD83), about 0.93 km at 267°. For **8**, use [PP1791 Fig. 5](https://www.arlis.org/docs/vol1/D/795250655.pdf#page=24). On PDF page 24 scaled to height 4440 px, crop x 1770, y 1515, width 770, height 650. From dome (87,526) to the channel below Glacier 4 (355,302), the displacement is 268 east and 224 north against ~355 px per 5 km. Use 5 km at 50° with kilometre-scale uncertainty. Fig. 46 gives no coordinates. No contour values enter either reading.
+
+SHA-256 of the reviewed files, retained outside Git.
+
+| File | SHA-256 |
+|---|---|
+| Shennan et al., White Rose 137583 | `d69dda8ec656a73561786d56494109867f76a121d3438b2df627af6af684bfc7` |
+| Kellogg and Nygard, scan exploratorystudy07kell | `d6ce3d09e1a616071f62ae81d15caf18b8bde91981a05d6afb444d69f3522c7f` |
+| Afognak 353918 | `407e8eeef968848365d68a9399a9cfc1843f3e4fa0521e93bef4e4f91c0e743c` |
+| Kodiak 356829 | `5d365e9d052a30831d89015ea3506cf76f21cc475ef14f7e808da35dfe5c7865` |
+| Kodiak 356804 | `2905157117404787b12341b736b323bc4a83e010e0338459476e9011bb6c9a9f` |
+| MP165 ZIP | `9d7dfcc4b50417ac3ac9ef6e76f2929cb8febc8e860360ed6c221885dc9b2fb5` |

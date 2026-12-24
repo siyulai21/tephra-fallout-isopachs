@@ -270,6 +270,10 @@ def align_detail_panels(slug, xy, panels):
                   (55., -95., 127., -45.), (145., -63., 173., -38.), (154., -92., 178., -64.),
                   (51., 157., 83., 178.), (47., 80., 118., 145.), (180., 120., 210., 145.),
                   (558., 240., 613., 284.), (57., -296., 137., -212.), (383., -51., 426., -9.)]
+        # The Shuyak marshes lie north of the original Afognak frame.
+        shuyak = (148.8, 34.2, 153.6, 39.1)
+        if ((xy >= shuyak[:2]) & (xy <= shuyak[2:])).all(axis=1).any():
+            frames.append(shuyak)
         return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
                 for b in frames], []
     if slug == "hunga-2022":

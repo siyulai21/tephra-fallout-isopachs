@@ -1201,7 +1201,20 @@
       "phases_file": "inputs/novarupta-1912-phases.csv",
       "audit": "audits/novarupta-1912/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/novarupta-1912/archive-sites.json"
+      "archive_evidence": "audits/novarupta-1912/archive-sites.json",
+      "expanded_survey": {
+        "reported_file": "inputs/novarupta-1912-expanded-reported.csv",
+        "revision_note": "The 78-site survey adds two Kodiak soil profiles and four Shuyak marsh sections. Ignimbrite eroded B2 at Lower Mageik Creek, so 341 cm is a minimum. The 72-site map and scores below retain the earlier reading.",
+        "file": "inputs/novarupta-1912-expanded-fitting.csv",
+        "audit": "audits/novarupta-1912/LAYERS.md",
+        "presentation": {
+          "title": "Novarupta (Katmai)",
+          "age": "6–8 June 1912",
+          "target": "Primary airfall · Episodes I–III and undivided island ash"
+        },
+        "input_sha256": "675ce839ee1119492d0b94e3208dc48484944b588220f40acf46fffa28ccabb5",
+        "map_sha256": "e5fd16fce6158a7e3475d464939146c916777703cb5a344ecc37732575223b02"
+      }
     },
     {
       "name": "El Reventador, 3 November 2002",

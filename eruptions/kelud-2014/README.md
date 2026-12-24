@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/kelud-2014-reported.csv) · [Fitting CSV](../../data/inputs/kelud-2014-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/8d20f38b3a117fcfb8bf0214430b62e3e8f83726/eruptions/kelud-2014/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/kelud-2014/provenance.json) · [Field audit and sensitivity](../../data/audits/kelud-2014/README.md)
 
-[Phase observations](../../data/inputs/kelud-2014-phases.csv) · [148 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 88 complete, 4 partial, 56 unknown
+[Phase observations](../../data/inputs/kelud-2014-phases.csv) · [148 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 95 complete, 4 partial, 49 unknown
 
 The 1 cm outline extends 53 km WNW with the main fan but encloses only 85 of 148 sites. The 8–16 cm contours turn NE toward the B and D sections. The median gives 18.9 cm at M217 (≥37), 17.9 cm at M334 (31) and 0.18 cm in south Yogyakarta (2). It exceeds five ceilings and misses ten ranges. Quadrant coverage is 57.2%, including a southeast fold with just one measured bed. About 36% of the volume lies beyond the last station. In the earlier test, omitting the nine westernmost sites cuts the diagnostic integral by two thirds. Treat the far-field volume and the power-law (1.98 km³) and Weibull (1.98 km³) extrapolations cautiously. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 85/148 records.**
 

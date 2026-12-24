@@ -4,9 +4,13 @@
 
 **Publish provisionally.** We recovered 72 distinct working locations for cumulative primary fallout from the three explosive episodes of 6–8 June 1912 and their delayed settling. The 60 measurements, three ranges and nine preserved minima are thicknesses in different states of preservation. They mix fresh estimates, old soil horizons and submarine beds. No common correction for compaction or losses is supported. Ignimbrite, surges, collapse mud and redeposition are outside the target.
 
-The [phase register](../../inputs/novarupta-1912-phases.csv) covers 95 sections, including 23 outside the fit. The [bed assignments and near-vent station checks](LAYERS.md#phase-register-for-episodes-iiii) explain which components overlap survey totals.
+**Field revision.** The [78-site survey](../../inputs/novarupta-1912-expanded-reported.csv) adds two Kodiak soil profiles and four Shuyak marsh sections. At Lower Mageik Creek the flow cut into B2. Retain ≥341 cm and fit the stated minimum in the [revised input](../../inputs/novarupta-1912-expanded-fitting.csv). The 72-site edition, cards and original locality ledger above describe the earlier fit.
+
+The [phase register](../../inputs/novarupta-1912-phases.csv) covers 103 sections, including 25 outside the revised survey. The [bed assignments and near-vent station checks](LAYERS.md#phase-register-for-episodes-iiii) explain which components overlap survey totals.
 
 ## Counting the evidence
+
+This table describes the original 72 positions. The [revision](LAYERS.md#island-survey-and-prediction-checks) adds three measurements and three ranges and reclassifies one original measurement as a minimum.
 
 | Source | Ledger entries | In fit | Rule |
 |---|---:|---:|---|
@@ -50,10 +54,10 @@ We used the Novarupta dome at 58.2654° N, 155.1591° W, also for reports histor
 
 Take the difference between the top and base contacts in the typical profile. MARKA's 8–34 cm gives 26 cm even though the general range ends at 25. Keep SHUYAK's 3 cm on a rooted shoulder provisionally. A series can occur far from the place that gave it its name. The KALSIN description repeats the older survey's four contacts and buried horizons. Count the 11 inches once. **Decline KIZHUYAK** for the principal input. Its 9–105 cm interval includes an 80 cm middle horizon on a floodplain. The associated series descriptions and older survey indicate excessive alluvial accumulation. With possible losses as well, there is no secure primary fraction or bound. Test all 96 cm separately.
 
-Check for repeated profiles and recover survey locations before extending the set.
+The [island review](LAYERS.md#kodiak-and-shuyak) now locates profiles 60 and 62 and all four Shuyak marsh sections. Keep the following limits on additional observations.
 
 * [Kellogg and Nygard 1951, Table 20](https://upload.wikimedia.org/wikipedia/commons/a/a7/Exploratory_study_of_the_principal_soil_groups_of_Alaska_%28IA_exploratorystudy07kell%29.pdf#page=118) gives 11, 12 and 10 inches for Buskin valley, Middle Bay and the ridge toward Kalsin (60, 62 and 63). The third appears again in the later soil survey's Table 8 and may have been disturbed. The UGAK road description also needs reconciliation with historical road alignments.
-* [Blong et al. 2017](https://doi.org/10.1186/s13617-017-0059-4), Table 5, X7 near Kalsin Bay, gives a 16.04 cm mean across 24 readings over 120 m with the three layers present in only six. Do not count them as 24 new totals. [Shennan et al. 2018](https://doi.org/10.1016/j.quascirev.2018.10.028), p. 389, gives 4 cm at South Carry Inlet Marsh. Locate the sampled marsh profile separately from the namesake SHUYAK series.
+* [Blong et al. 2017](https://doi.org/10.1186/s13617-017-0059-4), Table 5, X7 near Kalsin Bay, gives a 16.04 cm mean across 24 readings over 120 m with the three layers present in only six. Mixing and diffusion at the top preclude a common original contact. Retain the transect summary for comparison. The [South Carry Inlet](https://doi.org/10.1016/j.quascirev.2018.10.028) 4 cm reading is separate from the namesake SHUYAK series.
 
 ### Shelikof Strait
 

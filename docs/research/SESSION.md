@@ -12,17 +12,17 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 24 December 2026 UTC · Expansion, B-Tm
-
-All 53 entries have phase tables. [B-Tm](../../data/audits/B-Tm/two-phase/README.md) adds 5 cm at JMA-V01, corrects five positions and the Nakanogawa sampler, and counts Tashirotai once. Logs resolve 14 coverage flags. Tashiro also narrows to P2 or both phases. The expanded 152-site transport fit gives 41.79 km³ against 38.83 at `56bc7158`. Geographic loss rises from 1.295 to 1.302. The 150-site publication is unchanged. Catalogue checks and source replay passed.
-
-The map gives only 0.74 cm at V01. Seek independent eastern Hokkaido sections and check local concentration. For MG-3 obtain a site-specific correlation before admitting either bed. Seek an exposure coordinate for Otobe and evidence for a second Tashirotai station.
-
 ## Handover on 24 December 2026 UTC · Expansion, Japan
 
 [Fuji](../../data/audits/fuji-1707/speedway/README.md) adds seven Ho sections and strengthens five minima. Two enclosed lake or shore sequences resolve three coverage flags. Five basal-only flags reopen after adding the remainder. Check upper preservation at SBS03 and repeats A006, A101, A102.
 
 [Aira](../../data/audits/aira-osumi/PHASES.md) adds 18 cores, using 17 in the fit. Seek original M4 and L3 logs. The revised distal interval covers 2 of 24 measurements. Check the four southern stations that drive much of the volume change. [Kikai](../../data/audits/kikai-akahoya/README.md) adds three beds in some of the same cores. [Aso-4](../../data/audits/Aso-4/occurrence-review/PHASES.md) resolves 17 coverage flags and revises four positions including ODP 1150A. Check P129 depth and P106 chemistry. All 53 entries have phase tables. Focus next on source logs for remaining unknowns.
+
+## Handover on 24 December 2026 UTC · Expansion, Alaska and Java
+
+[Novarupta](../../data/audits/novarupta-1912/LAYERS.md#island-survey-and-prediction-checks) adds six island profiles and two local beds. S5 retains ≥341 cm after B2 erosion. Of 22 coverage flags resolved, 15 are here and seven at [Kelud](../../data/audits/kelud-2014/README.md#which-sections-span-the-local-fall). All 53 cases have phase tables. The 78-site transport fit gives 19.22 km³ against 19.37. Geographic loss falls to 1.428, quadrant loss rises to 1.854. The older 72-site publication is unchanged.
+
+Check section 14 for the separation of flow and C. Seek the 58 island logs and examine the Kodiak low bias. Confirm the N97 map tie near the Kelud observatory.
 
 ## Session cadence
 

@@ -275,10 +275,12 @@ def plate_parts():
         groups.setdefault((f"S{n}", unit), []).append(bed)
     for (key, unit), beds in groups.items():
         cm = f"{sum(map(bed_cm, beds)):.3f}".rstrip("0").rstrip(".")
-        if (key, unit) in {("S1", "C"), ("S2", "B3"), ("S3", "A"), ("S4", "A")}:
+        if (key, unit) in {("S1", "C"), ("S2", "B3"), ("S3", "A"), ("S4", "A"), ("S5", "B2")}:
             cm = ">" + cm
         labels = ", ".join(r["bed"] + (" printed " + r["label_cm"] + " cm" if r["label_cm"]
                                       else " scaled") for r in beds)
+        if (key, unit) == ("S5", "B2"):
+            labels += ", shaved beneath ignimbrite (Fierstein and Hildreth 1992 p. 663 Fig. 3 section 5)"
         yield key, unit, cm, labels
 
 
@@ -315,6 +317,18 @@ def phase_rows(ledger):
             key = "S" + r["section"]
             yield phase(observation(sites[key + r["group"]], r["cm"]), key, r["group"])
 
+    for r in read_csv(SOURCE / "island-sections.csv"):
+        key = r["section"]
+        xy = float(r["longitude"]), float(r["latitude"])
+        cm = r["reported"]
+        if r["unit"] == "in":
+            cm = str(Decimal(cm) * Decimal("2.54"))
+        elif r["unit"] != "cm":
+            raise ValueError(f"Check units at {key}")
+        ref = f"{r['source']}, {r['reported']} {r['unit']}, {r['position']}"
+        site = record(key, r["site"], xy, ref, cm, "Undivided island ash")
+        yield phase(observation(site, cm), key, "undifferentiated", scope="undifferentiated_distal")
+
     for r in read_csv(SOURCE / "partial.csv"):
         key = r["section"]
         xy = (float(r["longitude"]), float(r["latitude"])) if r["latitude"] else polar(r)
@@ -323,7 +337,8 @@ def phase_rows(ledger):
             cm = format((Decimal(raw.lstrip("~>")) * factor).normalize(), "f")
             if raw.startswith(">"):
                 cm = ">" + cm
-            ref = f"PP1791 {r['source']}, {raw} {r['unit']}, {r['position']}"
+            prefix = "PP1791 " if key.startswith("PP") else ""
+            ref = f"{prefix}{r['source']}, {raw} {r['unit']}, {r['position']}"
             site = record(key + "-" + unit, r["site"], xy, ref, cm, "Partial section")
             scope = "phase_subset" if unit == "undifferentiated" else "single_phase"
             yield phase(observation(site, cm), key, unit, scope=scope)
@@ -355,10 +370,14 @@ def build():
     parts = list(phase_rows(ledger))
     sections = {p["SectionID"] for p in parts}
     # The additional profiles, selected PP beds and MP 164 K-192 sample are subsets.
-    partial = sections - {o["EvidenceID"] for o in obs}
+    islands = {r["section"] for r in read_csv(SOURCE / "island-sections.csv")}
+    partial = sections - {o["EvidenceID"] for o in obs} - islands
     partial.update({"PP24", "PP25", "PP45", "K192"})
     # LAYERS.md documents both contacts. Keep the distal beds undivided.
     complete = {
+        "KN60", "KN62",  # USDA profiles to buried soil
+        "SH-DM", "SH-BT", "SH-SP", "SH-SC",  # Shuyak marsh logs
+        "S57", "S58", "S59", "S60", "S63", "S65",  # FH92 Table 3a, both ends sampled
         "S6", "S7", "S8",  # PP 1791 Fig. 20, till or soil through H
         "KAL", "DR43", "DR47", "DR49",  # buried ash in the field sections
         "P-AFOGNAK", "P-AKALURA", "P-IZHUT", "P-KAZAKOF", "P-KODIAK",
