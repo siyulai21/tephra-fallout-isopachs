@@ -80,3 +80,46 @@ Searched English and Spanish by volcano and by receiving archive. OpenAlex, Cros
 | 15845–15856 | OT, POR, RUS, ORO, LP, CM and PH repeats. Use 6 cm for OT from the actual station row in S08 over the exported 3. Sahlstein and Salmi #16 have chemistry and a common source placeholder at 52.325° S, 73.38° W. [S08 Table 5](https://link.springer.com/article/10.1007/s00445-007-0148-z/tables/5) supplies no station widths for them. |
 
 Stop at the available logs and site evidence. Priority leads are a dated proximal section, a new western transect, the Hansen field notes, and original core logs that settle the conflicts above. Another analysis of the same glass samples would leave these gaps open.
+
+## How far do the observations constrain volume?
+
+[Transport trend](https://github.com/siyulai21/tephra-fallout-isopachs/tree/3038e6a49dad58a0f3684924defe307c31225f22/eruptions/monte-burney-mb2/results/angular-reach+transport-trend) and the [live gap-thinning fit](../../../eruptions/monte-burney-mb2/results/angular-reach+gap-thinning) use identical inputs and held-out rows. Each entry below comes from a full publication run. The two quartile integrals describe pointwise maps. They do not bound a joint volume distribution.
+
+| Model | Median km³ | Quartile integrals km³ | Outside hull | Beyond last site | Geographic loss | Distal loss | Geographic / distal 95% coverage |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Transport trend | 12.184 | 5.93–27.72 | 93.1% | 52.8% | 0.909 | 1.654 | 100.0% / 85.7% |
+| Gap thinning | 11.946 | 5.78–27.32 | 93.1% | 53.5% | 0.867 | 1.672 | 100.0% / 85.7% |
+
+Losses are mean negative log predictive densities for measurements. Geographic means weight the four folds equally. They cover 23 measured profiles. Both minima occur in the nearest group, and the two ranges fall in separate geographic groups. No shared coordinate crosses a training and holdout boundary. The distal holdout comprises RG, MD07-3132, PY, CM, LL, RUS and SM. There is no training complement for a quadrant test. Only 14.3% and 14.3% of distal measurements fall inside the respective central 50% predictive intervals.
+
+The exponential, power-law and Weibull volumes are 9.95, 1,401.05, 7.10 km³ with transport trend and 10.51, 726.45, 7.48 km³ with gap thinning, in that order. The power-law tail diverges on an infinite plane. Even the finite Earth cutoff gives a physically implausible extrapolation. K03 estimated **2.8 ± 0.3 km³** from mapped isopachs. The much greater volumes integrated here depend heavily on the unobserved outer deposit. The two models share that weakness.
+
+## How much do individual field decisions matter?
+
+The [paired sensitivity results](sensitivity.csv) use fresh accelerated full-data fits and the same lower-bound rule. For each case evaluate gap thinning and its underlying transport fit on a common coarse grid of 48 bearings and 97 radii. Integrate median thickness by cell and record the areas above 2, 8 and 32 cm and the 2 cm reaches every 45° clockwise from north. Compare with `base` on that grid. The publication fits above use a finer grid. There is no selection or weighting by holdout performance. Rows adding uncertain evidence are diagnostic only and never enter the registered CSVs.
+
+| Scenario | Change | Sections | Transport km³ | Gap km³ |
+|---|---|---:|---:|---:|
+| `base` | All 27 sections, reference grid for these comparisons | 27 | 12.13 | 11.89 |
+| `omit-unknown` | Retain only the 16 sections with contact evidence | 16 | 13.50 | 13.35 |
+| `omit-MD07-3132` | Omit Whiteside Channel | 26 | 11.81 | 11.55 |
+| `omit-weak` | Omit LMP1, LP, SKY1, EO-1, PA-1, POR-93 and MD07-3132 together | 20 | 10.77 | 10.57 |
+| `alternate-Sky` | Move Sky-1 to the S08 table position | 27 | 12.19 | 11.92 |
+| `ES1` | Test 10 cm at the K13 station despite the horizon conflict | 28 | 11.66 | 11.40 |
+| `PMG` | Test 13–15 cm once at the PMG group coordinate | 28 | 12.01 | 11.78 |
+| `omit-K13` | Omit both >10 cm lower bounds | 25 | 10.14 | 9.91 |
+| `omit-LP` | Omit the river-sediment sample | 26 | 12.20 | 11.97 |
+| `omit-LMP1` | Omit the provisional LM1 match | 26 | 11.21 | 10.99 |
+| `omit-SKY1` | Omit the field-offset position | 26 | 13.06 | 12.83 |
+| `PBR-4` | Substitute the S08 thickness of 4 cm for the 7 cm log | 27 | 11.03 | 10.80 |
+| `CH1-min` | Use >10 cm from K13 instead of the 6 cm log | 27 | 12.81 | 12.57 |
+| `omit-ages` | Omit tentative correlations EO-1 and PA-1 | 25 | 11.69 | 11.46 |
+| `omit-doubles` | One row at each shared coordinate, omit POR-93, PH and GC2 | 24 | 15.22 | 14.96 |
+| `omit-doubles-alt` | Other member at each, omit POR-131, PBR and GC1 | 24 | 10.69 | 10.47 |
+| `omit-aquatic` | Omit BA1, LMP1, CH1, RG, LP and MD07-3132 | 21 | 9.13 | 8.92 |
+| `omit-water` | Omit four coastal or lake-mask mismatches, PBR, PH, CV and LL | 23 | 11.60 | 11.36 |
+| `H-vent` | Test the Hansen 5–10 cm interval with the vent registration | 28 | 12.94 | 12.65 |
+| `H-ticks` | Test the same interval with the latitude ticks | 28 | 12.58 | 12.31 |
+| `flank` | Test >500 cm at the centre of the reported sector, 2.5 km at 112.5° | 28 | 9.92 | 9.55 |
+
+Removing both lower limits changes volume by -16.4% and -16.6% respectively. Removing the marine core alone changes it by -2.6% and -2.8%. Retaining only sections with verified contacts lengthens the southeast 2 cm reach from about 446 to 534 km with gap thinning. That narrow sample also drops San Martín, the most distant 1 cm control. Keeping one record per shared coordinate gives 10.47 or 14.96 km³ under gap thinning, depending on which member of each pair is retained. These tests jointly change the thicknesses and the sample weights, so the difference cannot be attributed to geographic precision alone. The two Hansen positions and the provisional flank test explore unresolved geography. The flank test imposes a large proximal thickness while allowing a different decay with distance. None of these alternatives fills the large unsampled arc.

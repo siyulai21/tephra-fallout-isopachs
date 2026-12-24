@@ -1,10 +1,10 @@
 # Monte Burney, MB2
 
-**Angular Reach + transport trend** · 27 accepted observations · ~4.2 cal ka BP · Whole primary MB2 fallout, including terrestrial, lake and marine sections
+**Angular Reach + gap thinning** · 27 accepted observations · ~4.2 cal ka BP · Whole primary MB2 fallout, including terrestrial, lake and marine sections
 
-The whole-Earth median map integrates to **12.18 km³**. The pointwise 25th and 75th percentile surfaces integrate to 5.93 and 27.72 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **11.95 km³**. The pointwise 25th and 75th percentile surfaces integrate to 5.785 and 27.32 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
-Numerical stability does not establish geological accuracy. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** The 296.5° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 
@@ -12,9 +12,9 @@ Numerical stability does not establish geological accuracy. Predictions extend t
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 23 | 0.909 | 100.0% | 2 | 0.293 |
+| Geographic blocks | 23 | 0.867 | 100.0% | 2 | 0.436 |
 | Quadrants | No eligible split | — | — | — | — |
-| Outer distance band | 7 | 1.654 | 85.7% | 0 | — |
+| Outer distance band | 7 | 1.672 | 85.7% | 0 | — |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -29,15 +29,15 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 296.5° clockwise from 168.6°. It accounts for **4.47 km³ (36.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 296.5° clockwise from 168.6°. It accounts for **4.34 km³ (36.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
 | 2 | 468 km | 142.5° | 0/22 | 0/2 | 0 | 0 |
-| 4 | 304 km | 150.0° | 5/12 | 0/2 | 2 | 0 |
-| 8 | 109 km | 153.0° | 2/3 | 0/2 | 2 | 0 |
+| 4 | 303 km | 148.5° | 6/12 | 0/2 | 1 | 0 |
+| 8 | 83.2 km | 145.5° | 2/3 | 1/2 | 2 | 0 |
 
 ## Thickness and area
 
