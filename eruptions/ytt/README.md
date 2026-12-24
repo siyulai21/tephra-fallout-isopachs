@@ -4,34 +4,34 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 109 observations · **1718 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 109 observations · **1718 km³** of bulk fallout on the median map.
 
 [Reported CSV](../../data/inputs/ytt-second-review-reported.csv) · [Fitting CSV](../../data/inputs/ytt-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/YTT/second-review/provenance.json)
 
-The broad northwest lobe underestimates beds of 10 and 12 cm at Tejpur and Morgaon. The 95% prediction intervals covered just four of seven withheld distal measurements. The 0.1 cm ceiling at Lake Malawi depends on the conversion from shard counts to ash thickness. **The 1 cm line encloses only 98/109 records.**
+The broad northwest lobe underestimates beds of 10 and 12 cm at Tejpur and Morgaon. The 95% prediction intervals covered 4 of 7 withheld distal measurements. The 0.1 cm ceiling at Lake Malawi depends on the conversion from shard counts to ash thickness. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 98/109 records.**
 
-![Youngest Toba Tuff eruption (YTT) at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
+![Youngest Toba Tuff eruption (YTT) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
 The 1 cm outer contour encloses 98 of 109 accepted records. The largest gap between station bearings spans 68.0° clockwise from 81.9°. It accounts for **250 km³ (14.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 358 cm 5.38 km from the vent at 13.5° clockwise from north. The nearest accepted site is 33 km from this peak. Check the [station predictions](results/angular-reach+gap-thinning/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 358 cm 5.38 km from the vent at 13.5° clockwise from north. The nearest accepted site is 33 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
 | Displayed | 9/9 | 9 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
-Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+gap-thinning/support.json) · [Each contour and its field support](results/angular-reach+gap-thinning/README.md#shape-and-field-support)
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 71 | 1.816 | 87.6% | 3 | 0.893 |
-| Quadrants | 71 | 1.881 | 98.9% | 3 | 1.241 |
+| Geographic blocks | 71 | 1.833 | 87.6% | 3 | 0.937 |
+| Quadrants | 71 | 1.939 | 98.9% | 3 | 1.274 |
 | Outer distance band | 7 | 2.297 | 57.1% | 0 | — |
 
-Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+gap-thinning/folds.csv) · [Fit diagnostics](results/angular-reach+gap-thinning/report.json) · [Map checks](results/angular-reach+gap-thinning/deposit.json)
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
 ### How much depends on the thinning law?
 
@@ -41,9 +41,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.05e+03 and 2.85e+03 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
-![Thickness and square root of area for the primary reconstruction](results/angular-reach+gap-thinning/volume-methods/thickness-area.png)
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+gap-thinning/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+gap-thinning/median-grid.npz) · [Reconstruction files](results/angular-reach+gap-thinning/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+regional-flanks/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+regional-flanks/median-grid.npz) · [Reconstruction files](results/angular-reach+regional-flanks/README.md)
 
 ## Wrapped angular covariance archive
 

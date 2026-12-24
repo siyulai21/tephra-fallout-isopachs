@@ -1,0 +1,156 @@
+{
+  "identity": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "name": "Corbetti, Wendo Koshe Younger Pumice",
+    "input_sha256": "c62b90642a3a0838c8800d6c8194c4d16eb35da45f169881623970aa5122057a",
+    "inventory_sha256": "d85087a0a501cc1cd03b9eaa5ca98d41e24c548638450a17e9b984cd933276f9",
+    "presentation": {
+      "title": "Corbetti (Ethiopia)",
+      "age": "1.2\u20131.6 ka BP",
+      "target": "Wendo Koshe Younger Pumice and its distal ash",
+      "age_source": "https://doi.org/10.1016/j.quascirev.2025.109685"
+    },
+    "reported_source_sha256": "25a6b46ec06bff8b3ce3a0dcebd231b6d73b157c035f84f4c37ca13ef6d18d32"
+  },
+  "observations": 44,
+  "training_rows": [
+    41,
+    40,
+    3,
+    4,
+    37,
+    33,
+    19,
+    5,
+    38,
+    14,
+    7,
+    35,
+    36,
+    6,
+    13,
+    34,
+    2,
+    8,
+    9,
+    10,
+    11,
+    12,
+    30,
+    39,
+    16,
+    29,
+    27,
+    18,
+    26,
+    20,
+    28,
+    31,
+    32,
+    23,
+    25,
+    24,
+    21,
+    15,
+    17,
+    22,
+    43,
+    44,
+    45,
+    42
+  ],
+  "fit": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "input_sha256": "c62b90642a3a0838c8800d6c8194c4d16eb35da45f169881623970aa5122057a",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "trend",
+    "gap_thinning": null,
+    "protected_arcs_deg": [
+      {
+        "centre": 277.22851914537426,
+        "width": 132.19676882477816
+      }
+    ],
+    "training_bearings": 44,
+    "rings_km": [
+      94.83966090176423,
+      189.67932180352847,
+      379.35864360705693,
+      758.7172872141139
+    ],
+    "station_max_error_log10_cm": 0.0003733101720314602,
+    "regional_flanks": [
+      {
+        "start_km": 8.485281374238571,
+        "axis_deg": 76.28286949634071,
+        "gap_deg": 104.95447675635587,
+        "centre_deg": 158.65289635480727,
+        "strength": 0.010038662253343792
+      },
+      {
+        "start_km": 12.0,
+        "axis_deg": 82.32832484394838,
+        "gap_deg": 104.95447675635587,
+        "centre_deg": 158.65289635480727,
+        "strength": 0.014440553383614193
+      }
+    ],
+    "gap_thinning_reference": {
+      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
+      "artifacts_sha256": "579def28e107f35e4b2bf162812d2a05de1b26e536d28351152e734f341e6ca5",
+      "median_grid": "shifted",
+      "identical_folds": [
+        "geographic-2"
+      ]
+    }
+  },
+  "validation": {
+    "distal": {
+      "measured": 9,
+      "minimum": 0,
+      "upper": 2,
+      "interval": 0,
+      "measured_nll": 2.090114267189156,
+      "minimum_nll": null,
+      "upper_nll": 0.05010503910709477,
+      "interval_nll": null,
+      "coverage50": 0.5555555555555556,
+      "coverage95": 0.7777777777777778,
+      "checks": true
+    },
+    "geographic": {
+      "measured": 34,
+      "minimum": 8,
+      "upper": 2,
+      "interval": 0,
+      "measured_nll": 1.3996564299541272,
+      "minimum_nll": 0.3752347202125672,
+      "upper_nll": 0.41134495673886545,
+      "interval_nll": null,
+      "coverage50": 0.4092261904833333,
+      "coverage95": 0.9409722222222222,
+      "checks": true
+    },
+    "quadrants": {
+      "measured": 34,
+      "minimum": 8,
+      "upper": 2,
+      "interval": 0,
+      "measured_nll": 1.4382538489444547,
+      "minimum_nll": 0.33069658563115356,
+      "upper_nll": 0.2827487711819945,
+      "interval_nll": null,
+      "coverage50": 0.5181623931623932,
+      "coverage95": 0.9861111111111112,
+      "checks": true
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}

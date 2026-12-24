@@ -14,7 +14,7 @@ from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.earth import EarthDomain
 from src.empirical_isopach.core.numerics import using_numerics
 from src.empirical_isopach.models import SMOOTH_NARROW, TRANSPORT_TREND
-from src.empirical_isopach.models.wrapped_angular import report as wrapped
+from src.empirical_isopach.models.wrapped_angular import gap_thinning, parsimonious, report as wrapped
 from src.empirical_isopach.models.wrapped_angular.gap_thinning import Gap
 from src.empirical_isopach.publication import MODEL, packet, predictor
 from src.empirical_isopach.publication.maps import thickness_band
@@ -28,16 +28,20 @@ def test_cli_primary_default_and_historical_opt_in(monkeypatch, tmp_path):
     monkeypatch.setattr(packet, "fit_dataset", lambda *a, **k: seen.append((k["method"], k["numerics"])))
     monkeypatch.setattr(wrapped, "wrapped_dataset", lambda *a, **k: seen.append(("archive", k["numerics"])))
     args = ["fit", "mazama", "--output", str(tmp_path)]
-    assert predictor().name == MODEL
+    assert predictor().name == MODEL == "angular-reach+regional-flanks"
+    assert predictor().fit is parsimonious.fit
+    assert predictor(gap_thinning.NAME).fit is gap_thinning.fit
     cli.main(args)
     cli.main(args + ["--model", MODEL])
+    cli.main(args + ["--model", gap_thinning.NAME])
     cli.main(args + ["--model", "angular-reach", "--transport", "transport-trend"])
     cli.main(args + ["--model", TRANSPORT_TREND])
     cli.main(args + ["--model", SMOOTH_NARROW])
     cli.main(args + ["--model", "angular-reach", "--transport", "narrow-transport"])
     cli.main(args + ["--model", "wrapped-angular-covariance"])
     cli.main(["compare", *args[1:]])
-    assert seen == ([(MODEL, "accelerated")]*2 + [(TRANSPORT_TREND, "accelerated")]*2
+    assert seen == ([(MODEL, "accelerated")]*2 + [(gap_thinning.NAME, "accelerated")]
+                    + [(TRANSPORT_TREND, "accelerated")]*2
                     + [(SMOOTH_NARROW, "accelerated")]*2 + [("archive", "reference")]*2)
     assert predictor(SMOOTH_NARROW).fit.keywords == {"transport": "narrow-transport"}
     with pytest.raises(SystemExit):
@@ -85,6 +89,11 @@ def test_refuse_mixed_editions_and_changed_splits(tmp_path):
         with pytest.raises(FileExistsError):
             packet.fit_dataset(record["path"], folder, resume=True, method=SMOOTH_NARROW)
         scores = pd.read_csv(folder / "folds.csv")
+        for key in ("flank_bands", "flank_test_positions"):
+            incorrect = scores.copy()
+            incorrect.loc[0, key] += 1
+            with pytest.raises(ValueError, match="partition"):
+                packet.folds(record["path"], data, meta, record["slug"], signed=incorrect)
         scores.loc[0, "split_sha256"] = "changed"
         with pytest.raises(ValueError, match="partition"):
             packet.folds(record["path"], data, meta, record["slug"], signed=scores)
@@ -158,6 +167,9 @@ def test_primary_publication_matches_each_map_and_case():
         np.testing.assert_allclose(mapped, np.log10(sites.interpolated_median_cm), atol=1e-9)
         report = json.loads((folder / "report.json").read_bytes())
         gap = Gap.from_training(data.xy, EarthDomain.wgs84(meta["vent_lonlat"][1]))
+        prior = parsimonious.RegionalFlanks.from_training(data, meta["vent_lonlat"][1])
+        assert report["fit"]["regional_flanks"] == prior.summary()
+        assert not prior.pressure(data.xy).any()
         activation = report["fit"]["gap_thinning"]
         if gap is None:
             assert activation is None

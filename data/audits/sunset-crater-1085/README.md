@@ -154,7 +154,7 @@ marked.save(source / "contacts.png")
 
 ## Sensitivity and holdouts
 
-[Diagnostic fits](sensitivity.csv) · [Fold scores](../../../eruptions/sunset-crater-1085/results/angular-reach+gap-thinning/folds.csv) · [Station predictions](../../../eruptions/sunset-crater-1085/results/angular-reach+gap-thinning/sites.csv)
+[Diagnostic fits](sensitivity.csv) · [Fold scores](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/sunset-crater-1085/results/angular-reach+gap-thinning/folds.csv) · [Station predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/sunset-crater-1085/results/angular-reach+gap-thinning/sites.csv)
 
 The median surface integrates to **0.6989 km³** of bulk airfall. The standard transport-trend and gap-thinning fits agree at the reported precision. The gap correction is inactive here and on every holdout. The smooth-narrow comparison integrates to 0.6007 km³. Pointwise quartile surfaces for the standard fit give 0.467 and 1.273 km³, without a joint volume interval.
 

@@ -4,7 +4,7 @@ Document the proposed geometry or observation change, affected inputs and why th
 
 ## Visual and geological review of isopachs
 
-Give geological plausibility and quantitative prediction **equal weight** in choosing a reconstruction. Record each judgment separately. Require both to be satisfactory before recommending a replacement. The publication model is [Angular Reach + gap thinning](methods/gap-thinning.md). Compare it first with [Angular Reach + smooth narrow](methods/angular-reach.md#second-choice-smooth-narrow), the designated second choice. A material failure or unresolved conflict in either assessment makes that case provisional. Publish negative comparisons with the warning beside the map and volume.
+Give geological plausibility and quantitative prediction **equal weight** in choosing a reconstruction. Record each judgment separately. Require both to be satisfactory before recommending a replacement. The publication model is [Angular Reach + gap and flank thinning](methods/regional-flanks.md). Compare it first with [Angular Reach + smooth narrow](methods/angular-reach.md#second-choice-smooth-narrow), the designated second choice. A material failure or unresolved conflict in either assessment makes that case provisional. Publish negative comparisons with the warning beside the map and volume.
 
 Apply these checks to existing and new methods for every eruption. Judge each isopach on its own and as part of the complete set.
 
@@ -22,7 +22,7 @@ Apply these checks to existing and new methods for every eruption. Judge each is
 
 ## Quantifying contour shape
 
-Match thicknesses and grid resolution where possible. Report the radial and angular node counts for each fit. Check differences again at a common resolution when comparing a refined tip to a coarser grid. Record the union of the doubling levels from both maps, even where one model never reaches a level. Check 0.1, 0.25 and 0.5 cm separately to expose thin tails beyond the display range. Calculate on complete outlines before cropping the three map views. The [review command](../src/empirical_isopach/models/README.md#run-a-comparison) compares a candidate to the signed publication grid. For example, to compare original Angular Reach against the published gap-thinning grid, run
+Match thicknesses and grid resolution where possible. Report the radial and angular node counts for each fit. Check differences again at a common resolution when comparing a refined tip to a coarser grid. Record the union of the doubling levels from both maps, even where one model never reaches a level. Check 0.1, 0.25 and 0.5 cm separately to expose thin tails beyond the display range. Calculate on complete outlines before cropping the three map views. The [review command](../src/empirical_isopach/models/README.md#run-a-comparison) compares a candidate to the signed publication grid. For example, to compare original Angular Reach against the published grid with gap and flank thinning, run
 
 ```sh
 tephra-isopachs review mount-st-helens-1980 --model angular-reach \

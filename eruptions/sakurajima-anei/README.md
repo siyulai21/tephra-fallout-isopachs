@@ -4,46 +4,46 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + gap thinning](../../docs/methods/gap-thinning.md)** · 97 observations · **2.856 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 97 observations · **2.74 km³** of bulk fallout on the median map.
 
 [Reported CSV](../../data/inputs/sakurajima-anei-second-review-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-anei-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-historical/anei/provenance.json)
 
-Only five quantitative accounts beyond Kyushu constrain the northeastern reach of P2. Akechi records 0.04 cm and the more distant Tatsunokuchi records 0.6 cm. A smooth thinning curve cannot resolve that local contrast.
+Only five quantitative accounts beyond Kyushu constrain the northeastern reach of P2. Akechi records 0.04 cm and the more distant Tatsunokuchi records 0.6 cm. A smooth thinning curve cannot resolve that local contrast. The 1 cm contour contracts from 20.9 to 13.5 km west while its northeast tip stays near 429 km. The west side remains an extrapolation. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
-![Sakurajima An-ei eruption at full, proximal and intermediate scales](results/angular-reach+gap-thinning/deposit.png)
+![Sakurajima An-ei eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 4 cm outer contour encloses 88 of 97 accepted records. The largest gap between station bearings spans 107.2° clockwise from 202.5°. It accounts for **0.0499 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 88 of 97 accepted records. The largest gap between station bearings spans 107.2° clockwise from 202.5°. It accounts for **0.0365 km³ (1.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 436 cm at the vent. The nearest accepted site is 2.23 km from this peak. Check the [station predictions](results/angular-reach+gap-thinning/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 436 cm at the vent. The nearest accepted site is 2.23 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
 | Displayed | 6/6 | 6 | 0 (0) | 0 (0) | 0 (0) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
-Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+gap-thinning/support.json) · [Each contour and its field support](results/angular-reach+gap-thinning/README.md#shape-and-field-support)
+Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 84 | 1.706 | 88.6% | 5 | 0.426 |
-| Quadrants | 84 | 1.503 | 90.4% | 5 | 0.270 |
+| Geographic blocks | 84 | 1.704 | 88.6% | 5 | 0.475 |
+| Quadrants | 84 | 1.494 | 90.4% | 5 | 0.350 |
 | Outer distance band | 18 | 2.260 | 77.8% | 3 | 0.545 |
 
-Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+gap-thinning/folds.csv) · [Fit diagnostics](results/angular-reach+gap-thinning/report.json) · [Map checks](results/angular-reach+gap-thinning/deposit.json)
+Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
 ### How much depends on the thinning law?
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 2.856 | 0.2484 | 1.419 | 0.3606 |
+| 2.74 | 0.2373 | 1.258 | 0.3006 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.16 and 7.77 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 1.13 and 7.17 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
-![Thickness and square root of area for the primary reconstruction](results/angular-reach+gap-thinning/volume-methods/thickness-area.png)
+![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 
-[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+gap-thinning/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+gap-thinning/median-grid.npz) · [Reconstruction files](results/angular-reach+gap-thinning/README.md)
+[Primary volume and validation table](results/principal-volumes.csv) · [All thinning laws and screens](results/angular-reach+regional-flanks/volume-methods/volume-methods.csv) · [Median grid](results/angular-reach+regional-flanks/median-grid.npz) · [Reconstruction files](results/angular-reach+regional-flanks/README.md)
 
 ## Wrapped angular covariance archive
 

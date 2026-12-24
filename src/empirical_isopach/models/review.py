@@ -107,9 +107,7 @@ def pair(record, model, reference, *, baseline=None):
     if isinstance(fit, Crosswind):
         receipt["crosswind_support"] = dict(
             gradual_transport=isinstance(parent, reach.ProtectedReach),
-            bands=[dict(start_km=b.radius, axis_deg=np.degrees(b.axis) % 360.,
-                        gap_deg=np.degrees(2*b.half), centre_deg=np.degrees(b.centre) % 360.,
-                        strength=b.weight) for b in fit.flanks.bands])
+            bands=fit.flanks.summary())
     bearings = max(len(reference_grid.angles), 720 if isinstance(parent, reach.ProtectedReach) else 240)
     fields = [reference_grid, sample_field(Median(fit), data, latitude, n_angles=bearings)]
     if model.name in (SMOOTH_NARROW, f"{reach.FAMILY}+{NARROW}", f"{reach.FAMILY}+{reach.TREND}"):

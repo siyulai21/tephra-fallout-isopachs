@@ -1,4 +1,4 @@
-"""Experimental flank thinning on top of Angular Reach + gap thinning.
+"""Flank thinning on top of Angular Reach + gap thinning.
 
 All bearings are clockwise from north in the unwarped equal-area chart.
 There are no artificial observations or coast classifications.
@@ -88,6 +88,12 @@ class Flanks:
                 if weight > 0:
                     bands.append(Band(radius, axis, centre, width/2, weight))
         return cls(earth, tuple(bands))
+
+    def summary(self):
+        """Report the training support used for each angular correction."""
+        return [dict(start_km=b.radius, axis_deg=float(np.degrees(b.axis) % 360.),
+                     gap_deg=float(np.degrees(2*b.half)), centre_deg=float(np.degrees(b.centre) % 360.),
+                     strength=float(b.weight)) for b in self.bands]
 
     def pressure(self, xy):
         """Positive natural-log attenuation, bounded by ln 4 and zero at training sites."""

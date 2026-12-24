@@ -1,10 +1,10 @@
 # Fallout models
 
-[Angular Reach + gap thinning](../../../docs/methods/gap-thinning.md) is the primary reconstruction. [Angular Reach + smooth narrow](../../../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice. Both build on [Wrapped angular covariance](wrapped_angular/README.md). Transport trend, Wrapped and original Angular Reach remain explicit comparators. See the [paired 38-eruption review](../../../docs/methods/model-retirement.md) for the earlier predictors and their score and shape tradeoffs.
+[Angular Reach + gap and flank thinning](../../../docs/methods/regional-flanks.md) is the primary reconstruction. [Angular Reach + smooth narrow](../../../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice. Both build on [Wrapped angular covariance](wrapped_angular/README.md). Transport trend, Wrapped and original Angular Reach remain explicit comparators. See the [paired 38-eruption review](../../../docs/methods/model-retirement.md) for the earlier predictors and their score and shape tradeoffs.
 
 [Joint phase reconstruction](../../../docs/methods/joint-phases.md) is a development option for registered phase tables, measured subsets and cumulative thicknesses.
 
-[Gap thinning](../../../docs/methods/gap-thinning.md) bounds edge growth in empty sectors wider than a half-circle and models uncertainty from disagreement with the unwarped fit. The paired holdouts improve in quadrants and worsen in geographic blocks. Use `--model angular-reach+transport-trend` to run the previous primary without the gap prior.
+[Gap thinning](../../../docs/methods/gap-thinning.md) bounds edge growth in empty sectors wider than a half-circle and models uncertainty from disagreement with the unwarped fit. The primary method adds a distance-dependent flank penalty and a smoother transition for narrow transport. Use `--model angular-reach+gap-thinning` for the preceding fit or `--model angular-reach+transport-trend` for its parent.
 
 For wrapped, Angular Reach and sparse flank, `benchmark` and `review` accept [localized transport](../../../docs/methods/angular-reach.md#localized-transport-for-the-wrapped-family). Use `--transport localized-transport` to let the dispersal direction vary with distance or `--transport narrow-transport` to also resolve narrower distal changes. The wrapped `fit` command supports both. With Angular Reach, narrow transport now requires [repeated crosswind contrasts](../../../docs/methods/angular-reach.md#where-narrow-transport-changes-angular-reach). Otherwise it returns original Angular Reach. Check activation in the review output. Gains in distal prediction vary by survey. For the second choice use `--model angular-reach+smooth-narrow`. It runs the same predictor as `--model angular-reach --transport narrow-transport`.
 
@@ -87,7 +87,7 @@ Install the project and run from a checkout containing the reference grids and s
 ```sh
 tephra-isopachs methods
 tephra-isopachs benchmark --reference eruptions --output folds.csv
-tephra-isopachs benchmark --model angular-reach+gap-thinning --model angular-reach+smooth-narrow --reference eruptions --output preferred.csv
+tephra-isopachs benchmark --model angular-reach+regional-flanks --model angular-reach+smooth-narrow --reference eruptions --output preferred.csv
 tephra-isopachs review vesuvius-1631 --model angular-reach+smooth-narrow --output paired
 tephra-isopachs benchmark --case aira-osumi --model advective-settling --reference eruptions --output plume.csv
 tephra-isopachs review aira-osumi --model advective-settling --reference eruptions --output reviews

@@ -1,0 +1,173 @@
+{
+  "identity": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "name": "Hunga Tonga\u2013Hunga Ha\u02bbapai, 15 January 2022",
+    "input_sha256": "cd7320dbce411b14ed2eacf1e6effefbe34e2946cbe54d063df22e75931a9c73",
+    "inventory_sha256": "3ba6c86dbfc4c29435b8a12ffbbde9879f517d63ad9366fda90f60f3967ae28c",
+    "presentation": {
+      "title": "Hunga Tonga\u2013Hunga Ha\u02bbapai",
+      "age": "15 January 2022",
+      "target": "Primary airfall, provisional western cap",
+      "age_source": "https://doi.org/10.1007/s00445-024-01744-6"
+    },
+    "reported_source_sha256": "1dd53f2bbbe98a8a2ef14a6feb6fcda8619a6f338fa6ba77fc22662cafd31d88"
+  },
+  "observations": 59,
+  "training_rows": [
+    60,
+    9,
+    8,
+    10,
+    11,
+    7,
+    6,
+    39,
+    12,
+    38,
+    40,
+    13,
+    37,
+    14,
+    57,
+    36,
+    35,
+    16,
+    15,
+    34,
+    42,
+    33,
+    41,
+    46,
+    32,
+    43,
+    44,
+    17,
+    18,
+    26,
+    19,
+    45,
+    25,
+    30,
+    20,
+    24,
+    29,
+    31,
+    21,
+    23,
+    22,
+    28,
+    27,
+    48,
+    47,
+    59,
+    58,
+    51,
+    2,
+    50,
+    3,
+    49,
+    53,
+    56,
+    54,
+    5,
+    55,
+    4,
+    52
+  ],
+  "fit": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "input_sha256": "cd7320dbce411b14ed2eacf1e6effefbe34e2946cbe54d063df22e75931a9c73",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "trend",
+    "protected_arcs_deg": [
+      {
+        "centre": 291.6240651070734,
+        "width": 231.88143875571237
+      }
+    ],
+    "training_bearings": 59,
+    "rings_km": [
+      50.06650516830689,
+      100.13301033661378,
+      200.26602067322756,
+      400.5320413464551
+    ],
+    "station_max_error_log10_cm": 7.536407908970144e-05,
+    "gap_thinning": null,
+    "regional_flanks": [
+      {
+        "start_km": 24.0,
+        "axis_deg": 134.4748897364213,
+        "gap_deg": 147.31268125327856,
+        "centre_deg": 333.7610863526612,
+        "strength": 5.55161086041008e-06
+      },
+      {
+        "start_km": 33.941125496954285,
+        "axis_deg": 134.98860800035754,
+        "gap_deg": 147.31268125327856,
+        "centre_deg": 333.7610863526612,
+        "strength": 2.424340055784969e-05
+      }
+    ],
+    "gap_thinning_reference": {
+      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
+      "artifacts_sha256": "f74c2d1e3136e24e038e7b5ff6b0e84b836da7a68c611298a813295d985e9c27",
+      "median_grid": "shifted",
+      "identical_folds": [
+        "geographic-0",
+        "geographic-1",
+        "geographic-2"
+      ]
+    }
+  },
+  "validation": {
+    "distal": {
+      "measured": 14,
+      "minimum": 0,
+      "upper": 0,
+      "interval": 1,
+      "measured_nll": -0.05959996642145996,
+      "minimum_nll": null,
+      "upper_nll": null,
+      "interval_nll": 1.570243307251891,
+      "coverage50": 0.9285714285714286,
+      "coverage95": 1.0,
+      "checks": true
+    },
+    "geographic": {
+      "measured": 51,
+      "minimum": 3,
+      "upper": 1,
+      "interval": 4,
+      "measured_nll": 0.5301496771572816,
+      "minimum_nll": 2.1673741780087443,
+      "upper_nll": 3.236459385,
+      "interval_nll": 3.028598792113132,
+      "coverage50": 0.5340909091,
+      "coverage95": 0.9791666666666666,
+      "checks": true
+    },
+    "quadrants": {
+      "measured": 51,
+      "minimum": 3,
+      "upper": 1,
+      "interval": 4,
+      "measured_nll": 2.026080845388762,
+      "minimum_nll": 1.7810365229803222,
+      "upper_nll": 0.574684855395283,
+      "interval_nll": 2.811908136876339,
+      "coverage50": 0.5,
+      "coverage95": 1.0,
+      "checks": true
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}

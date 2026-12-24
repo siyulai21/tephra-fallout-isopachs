@@ -1,0 +1,88 @@
+{
+  "protocol": "angular-reach-regional-flanks-v1-thickness-area",
+  "algorithm_sha256": "de16da821895ed13d8bab6101c923b234ba9cf15b9f9508b10ad0e0e5a804c6a",
+  "input_sha256": "7fb4a1b84b76e483b218f85f0a1a9a986b7f9926862007ded8c2e537869ba7e9",
+  "native_manifest_sha256": "cc6bee1f80c53f64c4faf2a6bb15b2593f47af088e9d3b266d0e86a1d5154820",
+  "native_median_grid_sha256": "c5dd2dc48784144cb59d3ee85fe63fa8beb0adebef28c859acffb3fd4ef9ca30",
+  "observation_model": "all-site",
+  "training_rows": [
+    2,
+    3,
+    6,
+    5,
+    4,
+    7,
+    21,
+    9,
+    15,
+    22,
+    27,
+    10,
+    16,
+    8,
+    23,
+    24,
+    17,
+    18,
+    28,
+    11,
+    12,
+    25,
+    13,
+    20,
+    26,
+    19,
+    14
+  ],
+  "whole_earth_area_km2": 510065621.7240883,
+  "direct_km3": 8.895231010800565,
+  "principal_screen": "site-brackets-only",
+  "fits": {
+    "site-brackets-only": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.015060485359516318
+      },
+      "identifiable_counts": [
+        1,
+        2
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            101.14928317041888
+          ],
+          "log_thickness": [
+            1.9175807553889073
+          ],
+          "rates": [
+            0.005516824586228031
+          ],
+          "counts": [
+            5
+          ]
+        },
+        "power law": {
+          "reference": 159.7175218974257,
+          "log_thickness": 1.5595811562598774,
+          "exponent": 0.8495033459220358
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 159.7175218974257,
+          "log_thickness": 1.6042558653547132,
+          "rate": 0.6387855093160892,
+          "shape": 1.7729591569504952,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    }
+  },
+  "artifacts_sha256": {
+    "contour-selection.csv": "f0618c40d533e2405f6dd7eaf07a7da2c8e7a209c3436ae83840079d8312bf29",
+    "profiles.csv": "92a550a52e6131d7be7d786a4392253e884148cd4071a4c399a38aa66253f788",
+    "thickness-area.png": "6e80c1b67ef542de4b1c6cf45ee156e92d9c55fec8d49cf84396dcde951f06de",
+    "volume-methods.csv": "7c66871d9c3f8d9d15b24c6bec5e00cd3319f9c261fcc01af635191102fb48ba"
+  },
+  "model": "angular-reach+regional-flanks"
+}

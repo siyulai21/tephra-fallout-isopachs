@@ -2,19 +2,21 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) for the effects on held-out predictions.
 
-[Angular Reach + gap thinning](../docs/methods/gap-thinning.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-monte-burney-mb2/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + gap and flank thinning](../docs/methods/regional-flanks.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-regional-flanks/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-The primary catalogue has 52 cases and 5,961 observations. [Monte Burney MB2](../eruptions/monte-burney-mb2/README.md) adds 23 measurements, two ranges and two minima. The [field audit](../data/audits/monte-burney-mb2/README.md) examines the influence of lake and marine records, contested positions and incomplete documentation.
+The primary catalogue has 52 cases and 5,961 observations. [Compare the maps and prediction scores](../docs/methods/regional-flanks.md#publication-comparison). The field audits below retain the sensitivity tests for their original models.
 
-[Reclús R1](../eruptions/reclus-r1/README.md) adds 25 measurements, four intervals and one minimum in southern Patagonia. The [section ledger](../data/audits/reclus-r1/ledger.csv) separates preservation evidence from phase attribution. All sites occupy one quadrant.
+[Monte Burney MB2](../eruptions/monte-burney-mb2/README.md) adds 23 measurements, two ranges and two minima. The [field audit](../data/audits/monte-burney-mb2/README.md) examines the influence of lake and marine records, contested positions and incomplete documentation. The 2 cm line contracts from 320 to 154 km due south while the southeastern tip remains close to 466 km.
+
+[Reclús R1](../eruptions/reclus-r1/README.md) adds 25 measurements, four intervals and one minimum in southern Patagonia. The [section ledger](../data/audits/reclus-r1/ledger.csv) separates preservation evidence from phase attribution. All sites occupy one quadrant. Flank thinning reduces the median integral from 16.59 to 12.31 km³, with about 85% still outside the site hull.
 
 [Salak](../eruptions/salak-orange-tuff/README.md) adds 69 thickness readings, 29 minima and four ceilings from the Orange Tuff. The [field audit](../data/audits/salak-orange-tuff/README.md) checks how uncertain sites and the vent choice affect the volume.
 
-[Firiplaka](../eruptions/milos-firiplaka/README.md) adds 13 measured beds and one core-catcher minimum. Ash in a candidate Trident core is only 3 mm thick. The [sensitivity analysis](../data/audits/milos-firiplaka/README.md) tests how the contours change when that correlation is omitted.
+[Firiplaka](../eruptions/milos-firiplaka/README.md) adds 13 measured beds and one core-catcher minimum. Flank thinning reduces the median integral from 2.67 to 2.10 km³. Ash in a candidate Trident core is only 3 mm thick. The [sensitivity analysis](../data/audits/milos-firiplaka/README.md) tests how the contours change when that correlation is omitted.
 
 [Sunset Crater](../eruptions/sunset-crater-1085/README.md) adds eight measured profiles and 89 minima. The median map integrates to 0.699 km³. Only one of the nine sites with at least 128 cm lies inside the 128 cm contour. [The field audit](../data/audits/sunset-crater-1085/README.md#sensitivity-and-holdouts) covers preservation, survey reach and the effect of two conflicting table positions.
 
-[Santa María](../eruptions/santa-maria-1902/README.md) adds 35 depths, 32 minima, two ranges and four ceilings. The median map integrates to 7.127 km³. [Omitting the Mexican observatory returns](../data/audits/santa-maria-1902/README.md#sensitivity-and-holdouts) reduces the diagnostic estimate by 64%.
+[Santa María](../eruptions/santa-maria-1902/README.md) adds 35 depths, 32 minima, two ranges and four ceilings. The median map integrates to 6.778 km³, including [6.272 km³ within the 1 mm contour](../data/audits/santa-maria-1902/README.md#comparison-with-historical-estimates). [Omitting the Mexican observatory returns](../data/audits/santa-maria-1902/README.md#sensitivity-and-holdouts) reduced the earlier diagnostic estimate by 64%.
 
 [Kelud](../eruptions/kelud-2014/README.md) adds 119 measurements, four minima, 11 ranges and 14 upper limits. Its [nine westernmost sites](../data/audits/kelud-2014/README.md#sensitivity-and-holdouts) strongly constrain the thin distal deposit.
 
@@ -22,13 +24,13 @@ The primary catalogue has 52 cases and 5,961 observations. [Monte Burney MB2](..
 
 [Cerro Negro](../eruptions/cerro-negro-1995/README.md) has only partial sections. Its withheld scores measure how well predictions meet those minima. [Sensitivity to the June observation](../data/audits/cerro-negro-1995/README.md#sensitivity-to-the-field-evidence) matters for the northern extrapolation.
 
-At [Kīlauea](../eruptions/kilauea-1924/README.md) both methods give 0.01696 km³. The map misses all seven minima and [91% of the volume lies outside the station hull](../data/audits/kilauea-1924/README.md#volume-and-withheld-predictions).
+At [Kīlauea](../eruptions/kilauea-1924/README.md) the median integral stays at 0.01696 km³. The map misses all seven minima and [91% of the volume lies outside the station hull](../data/audits/kilauea-1924/README.md#volume-and-withheld-predictions).
 
-At [Al Madinah](../eruptions/al-madinah-1256/README.md) both gap thinning and transport trend give 0.007554 km³. Omitting the [14 thinnest sites](../data/audits/al-madinah-1256/README.md#sensitivity-to-field-decisions) raises the diagnostic estimate by 81%.
+At [Al Madinah](../eruptions/al-madinah-1256/README.md) the median integral stays at 0.007554 km³. Omitting the [14 thinnest sites](../data/audits/al-madinah-1256/README.md#sensitivity-to-field-decisions) raises the diagnostic estimate by 81%.
 
-At [Corbetti](../eruptions/corbetti-wkyp/README.md), gap thinning and transport trend give the same 4.583 km³ volume. The [field checks](../data/audits/corbetti-wkyp/README.md#volume-and-withheld-predictions) show how the distal beds affect that estimate.
+At [Corbetti](../eruptions/corbetti-wkyp/README.md), the median integral decreases from 4.583 to 4.579 km³. The [field checks](../data/audits/corbetti-wkyp/README.md#volume-and-withheld-predictions) show how the distal beds affect that estimate.
 
-[Oldoinyo Lengai](../eruptions/oldoinyo-lengai-2007/README.md) adds 146 sites with 66.2% quadrant coverage and 80.6% of the median volume beyond the farthest station. [Mount Spurr 1992](../eruptions/spurr-1992/README.md) adds 61 minima to the 38 historical surveys. Compare its current exceedance losses with the earlier transport-trend values of 1.661 and 2.204. The [comparison on the same splits](../data/audits/spurr-1992/README.md#volume-and-held-out-minima) is separate from the historical 320 tests. Spurr has no measured annual totals for coverage.
+[Oldoinyo Lengai](../eruptions/oldoinyo-lengai-2007/README.md) adds 146 sites with 66.2% quadrant coverage and 80.6% of the median volume beyond the farthest station. [Mount Spurr 1992](../eruptions/spurr-1992/README.md) adds 61 minima to the 38 historical surveys. Its geographic and distal exceedance losses are 1.745 and 2.206, compared with 1.661 and 2.204 for transport trend. The [comparison on the same splits](../data/audits/spurr-1992/README.md#volume-and-held-out-minima) is separate from the historical 320 tests. Spurr has no measured annual totals for coverage.
 
 [Geological review at all three scales](../eruptions/README.md) pairs each plate with geographic predictions. [Vesuvius 1631](../eruptions/vesuvius-1631/README.md#primary-reconstruction) shows why a high coverage score can coexist with a poorly supported dispersal direction.
 
@@ -36,7 +38,7 @@ At [Corbetti](../eruptions/corbetti-wkyp/README.md), gap thinning and transport 
 
 ### Effect on bulk volume
 
-Compare the [new estimates](principal-volumes.csv) with the [previous wrapped estimates](wrapped-volumes.csv) on the 4,698 observations shared by both editions. In 14 of 38 cases the median map integral changes by more than 10%. The largest relative shifts are [Tajogaite](../eruptions/tajogaite-2021/README.md) from 0.141 to 0.0687 km³ and [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md) from 0.579 to 0.841 km³. A coastal sampling limit at Tajogaite and the thin distal lobe at St. Helens make the volume sensitive to the inferred footprint. Both estimates include fallout beyond the displayed contours. The change measures sensitivity to the model. Neither survey establishes the true bulk volume.
+Compare the [new estimates](principal-volumes.csv) with the [previous wrapped estimates](wrapped-volumes.csv) on the 4,698 observations shared by both editions. In 14 of 38 cases the median map integral changes by more than 10%. The largest relative shifts are [Tajogaite](../eruptions/tajogaite-2021/README.md) from 0.141 to 0.0687 km³, [Vesuvius 1631](../eruptions/vesuvius-1631/README.md) from 1.111 to 0.680 km³ and [Mount St. Helens](../eruptions/mount-st-helens-1980/README.md) from 0.579 to 0.794 km³. A coastal sampling limit at Tajogaite, a wide angular gap at Vesuvius and the thin distal lobe at St. Helens make the volumes sensitive to the inferred footprint. All integrals include fallout beyond the displayed contours.
 
 ## Earlier experiments and wrapped archive
 

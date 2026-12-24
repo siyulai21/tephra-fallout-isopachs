@@ -1,14 +1,87 @@
-# A conservative flank for a sampled dispersal axis
+# Angular Reach with gap and flank thinning
 
-**Development only.** Use this scenario to ask how far a flank needs to spread given the available evidence.
-A gap can be a survey boundary. Predictions into artificially emptied sectors and mapped shape are both reported.
-Keep [Angular Reach + gap thinning](gap-thinning.md) for publication.
+**Primary model for the [eruption catalogue](../../eruptions/README.md).**
+`angular-reach+regional-flanks` keeps the [wide-gap prior](gap-thinning.md) and steepens thinning
+along unsampled flanks when the survey continues forward. A changing axis can support different
+flanks at different distances. If forward evidence also ends, the method adds no further penalty.
+Empty sectors can reflect field access, erosion or a coastline. Treat the smaller footprint as
+a conservative extrapolation. The method does not identify the wind or impose zero thickness.
+
+The default `fit` produces one field for the registered fallout target. It also uses the gradual
+[broad-to-narrow transition](crosswind.md) to reduce protrusions on thin contours.
+Keep [smooth narrow](angular-reach.md#second-choice-smooth-narrow) as the second choice.
+Phase allocation, proposed lobe splits and the separate near-vent experiment remain development options.
 
 ```sh
-tephra-isopachs review spurr-1992 --model angular-reach+regional-flanks --reference eruptions --output results/spurr-flanks
+tephra-isopachs fit spurr-1992 --output results/spurr-regional
+tephra-isopachs benchmark --model angular-reach+gap-thinning --model angular-reach+regional-flanks --reference eruptions --output results/paired.csv
+tephra-isopachs review spurr-1992 --model angular-reach+gap-thinning --reference eruptions --output results/spurr-flanks
 tephra-isopachs joint mazama --phases BAB LPU DAB UPU CIA --from-sections --regional-flanks \
   --split-lobes LPU 67.5 ELPU NLPU --output results/mazama-flanks
 ```
+
+## Publication comparison
+
+The [52 current reconstructions](../../comparisons/principal-volumes.csv) and the
+[gap-only edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/comparisons/principal-volumes.csv)
+use the same 5,961 observations. The reason to adopt flank thinning is to limit unsupported spread
+while preserving the sampled lobe. Give the prediction losses below equal weight when judging a
+particular reconstruction. These surveys informed development.
+
+![Contours before and after flank thinning for Spurr, Aso-4, An-ei, Vesuvius and Mount St. Helens](regional-flanks.png)
+
+Distances are outer crossings on vent-centred equal-area rays. The 1 cm An-ei and 0.1 cm St. Helens lines are diagnostics.
+The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-regional-flanks/three-scale-atlas.pdf)
+uses the [supported plotting range](../OUTPUTS.md).
+
+| Deposit | Change in reach | Median bulk km³, previous → current | Remaining concern |
+| --- | --- | ---: | --- |
+| [Spurr](../../eruptions/spurr-1992/README.md) | 1 cm west, 18.9 → 12.7 km | 0.719 → 0.603 | The longest radius still lies in the gap. Geographic loss on minima rises from 1.702 to 1.745. |
+| [Aso-4](../../eruptions/aso-4/README.md) | 1 cm south, 1,379 → 836 km | 660 → 570 | The northeastern tip stays at 3,615 km. The southern edge remains poorly constrained. |
+| [An-ei](../../eruptions/sakurajima-anei/README.md) | 1 cm west, 20.9 → 13.5 km | 2.856 → 2.740 | The 429 km northeastern tip persists. Western reach lacks field control. |
+| [Vesuvius 1631](../../eruptions/vesuvius-1631/README.md) | 4 cm southwest, 22.6 → 12.4 km | 0.787 → 0.680 | The 214° gap still accounts for 39.8% of the volume. |
+| [St. Helens](../../eruptions/mount-st-helens-1980/README.md) | The 0.1 cm spur disappears. The 1 cm tip stays near 440 km. | 0.841 → 0.794 | The secondary high remains. Volume where the median is thinner than 0.1 cm falls from 0.198 to 0.151 km³. |
+
+The extra flank rule activates on 37 maps. The other 15, including Ōsumi and Tajogaite, retain their
+median grids. Calbuco and St. Helens also use the gradual transport transition, so changes there
+combine both effects. Seven median volumes fall by over 10%. The largest reductions are Reclús R1
+(26%), Monte Burney MB2 (26%) and Firiplaka (21%), where about 85%, 91% and 75% of the new volumes lie outside the station hull.
+
+**Visual and geological review.** Compare the thin tails, full deposits, intermediate and proximal
+views, including how the inner contours join the main lobe. At 0.1 cm, 0.25 cm and doubling levels
+from 0.5 cm to each peak, the [shape screen](../ADDING_METHOD.md#quantifying-contour-shape)
+covers 553 levels. With a 2% perimeter step, inward bends of at least 20° fall from 32 to 24.
+All four bends of at least 45° disappear. Outward turns of at least 90° rise from 16 to 17.
+Calbuco gains one such turn and its 0.1 cm line conflicts with four limits or ranges, up from three.
+At a 5% step two deep inward bends remain. No input changes sides of the 1 cm contour.
+This last check measures consistency at known sites only.
+
+**Held-out predictions.** Lower negative log scores are better. Average each metric over eligible
+folds within a case, then give cases equal weight. The table compares the earlier and current models
+on 436 identical splits with 13,251 test placements including repeats. Measured coverage uses nominal
+95% predictive intervals. Minima use an exceedance score.
+
+| Split | Cases with measurements | Measured loss | Measured coverage | Cases with minima | Minimum loss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Geographic | 50 | 1.336 → 1.364 | 93.2% → 92.9% | 46 | 1.394 → 1.407 |
+| Quadrants | 47 | 1.853 → 1.907 | 88.8% → 88.5% | 44 | 1.322 → 1.360 |
+| Distal | 50 | 1.521 → 1.527 | 89.6% → 89.4% | 26 | 1.923 → 1.923 |
+
+Measured loss worsens in every design on average. At [Hunga](../../eruptions/hunga-2022/README.md),
+the all-site median volume barely changes but measured quadrant loss rises from 1.276 to 2.026.
+Dropping a transect can turn an observed lobe into an empty sector. At St. Helens the distal
+intervals cover 41 of 52 measurements, up from 40, while loss rises from 2.326 to 2.473.
+Use the earlier fit as a sensitivity check where access or preservation could explain missing beds.
+
+**Replay.** Each case records the earlier input and grid provenance in `report.json`. For an
+unchanged transport law the new log₁₀ grid equals the signed gap-only grid minus the local
+natural-log penalty divided by ln 10. Recheck active fits at stations and sampled nodes, recompute
+the quartile integrals, and resample both changed transport fields on 720 rays. The prior stays
+zero at all training positions. In each fold rebuild the axis and gaps from training positions
+alone. The flank penalty affects 3,694 held-out positions in 237 folds. Of the 436 splits, 198
+retain identical predictions, 36 reuse [paired fits](https://github.com/siyulai21/tephra-fallout-isopachs/pull/331)
+with the same inputs and split identifiers and 202 use fresh refits. The benchmark command above
+can recompute all the folds from scratch.
 
 ## Distinguishing a missing flank from a missing axis
 

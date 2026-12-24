@@ -1,0 +1,183 @@
+{
+  "identity": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "name": "Mocho-Choshuenco, Neltume eruption",
+    "input_sha256": "053d9e1e4991cce8e68c01e65d7b910262b9f7786b80648e58b1a91ee9ecbb4f",
+    "inventory_sha256": "36049417cd125c1fb0c3dc24db8df982334edd19443e28bb82bae5947e3c6a5f",
+    "presentation": {
+      "title": "Mocho-Choshuenco, Neltume eruption",
+      "age": "12,393\u201310,389 cal yr BP",
+      "target": "Main pumice fall, MC4C",
+      "age_source": "https://doi.org/10.1016/j.jvolgeores.2015.04.003"
+    },
+    "reported_source_sha256": "abe147c5af77904fce2cdf1d49045a7ccb077b71d2add1b7dda2f866c5ad0f90"
+  },
+  "observations": 63,
+  "training_rows": [
+    53,
+    11,
+    52,
+    51,
+    60,
+    29,
+    33,
+    50,
+    54,
+    34,
+    13,
+    6,
+    3,
+    32,
+    47,
+    59,
+    48,
+    35,
+    24,
+    46,
+    49,
+    44,
+    45,
+    12,
+    43,
+    25,
+    58,
+    31,
+    56,
+    30,
+    10,
+    26,
+    36,
+    15,
+    21,
+    37,
+    28,
+    57,
+    41,
+    40,
+    39,
+    38,
+    55,
+    7,
+    27,
+    9,
+    42,
+    2,
+    5,
+    4,
+    14,
+    16,
+    64,
+    63,
+    62,
+    8,
+    61,
+    22,
+    19,
+    20,
+    23,
+    18,
+    17
+  ],
+  "fit": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "input_sha256": "053d9e1e4991cce8e68c01e65d7b910262b9f7786b80648e58b1a91ee9ecbb4f",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "trend",
+    "protected_arcs_deg": [
+      {
+        "centre": 188.1814950324156,
+        "width": 233.82756289778018
+      }
+    ],
+    "training_bearings": 63,
+    "rings_km": [
+      36.91615817156331,
+      73.83231634312662,
+      147.66463268625324,
+      295.3292653725065
+    ],
+    "station_max_error_log10_cm": 0.0004151392049642766,
+    "gap_thinning": null,
+    "regional_flanks": [
+      {
+        "start_km": 12.0,
+        "axis_deg": 4.6520191747494986,
+        "gap_deg": 259.3247348723266,
+        "centre_deg": 198.82499257852223,
+        "strength": 0.9705000338032839
+      },
+      {
+        "start_km": 16.970562748477143,
+        "axis_deg": 7.224508791377143,
+        "gap_deg": 259.3247348723266,
+        "centre_deg": 198.82499257852223,
+        "strength": 0.9425608819969532
+      },
+      {
+        "start_km": 24.0,
+        "axis_deg": 9.09518073358221,
+        "gap_deg": 272.28514226012504,
+        "centre_deg": 205.30519627242148,
+        "strength": 1.0
+      }
+    ],
+    "gap_thinning_reference": {
+      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
+      "artifacts_sha256": "b74e2474b41c3bec48b2575ed2d60a96a1c5bea08b97e4346f01457c81601981",
+      "median_grid": "shifted",
+      "identical_folds": [
+        "distal-0",
+        "geographic-3"
+      ]
+    }
+  },
+  "validation": {
+    "distal": {
+      "measured": 15,
+      "minimum": 0,
+      "upper": 0,
+      "interval": 1,
+      "measured_nll": 1.237349187,
+      "minimum_nll": null,
+      "upper_nll": null,
+      "interval_nll": 2.783675444,
+      "coverage50": 0.6666666667,
+      "coverage95": 1.0,
+      "checks": true
+    },
+    "geographic": {
+      "measured": 57,
+      "minimum": 3,
+      "upper": 0,
+      "interval": 3,
+      "measured_nll": 1.4418399927440522,
+      "minimum_nll": 0.7888924236277658,
+      "upper_nll": null,
+      "interval_nll": 3.508645959139515,
+      "coverage50": 0.4974244505423077,
+      "coverage95": 0.9423076923076923,
+      "checks": true
+    },
+    "quadrants": {
+      "measured": 57,
+      "minimum": 3,
+      "upper": 0,
+      "interval": 3,
+      "measured_nll": 1.8507718887772682,
+      "minimum_nll": 0.09093633843416822,
+      "upper_nll": null,
+      "interval_nll": 3.7964452082254,
+      "coverage50": 0.4426392572944297,
+      "coverage95": 0.9519230769230769,
+      "checks": true
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}

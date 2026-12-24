@@ -1,6 +1,6 @@
 # Retire five experimental fallout predictors
 
-This development comparison selected **Angular Reach + transport trend** for publication and **Angular Reach + smooth narrow** as its second choice. The newer publication uses [gap thinning](gap-thinning.md). Explicit Wrapped and original Angular Reach controls remain available for paired comparisons. Both preferred variants use the same Wrapped angular covariance implementation and train on the same accepted observations. Retain its shared regional covariance code. The regional overlap experiment used a separate Gaussian process.
+This development comparison selected **Angular Reach + transport trend** for publication and **Angular Reach + smooth narrow** as its second choice. The current publication uses [gap and flank thinning](regional-flanks.md). Explicit Wrapped and original Angular Reach controls remain available for paired comparisons. Both preferred variants use the same Wrapped angular covariance implementation and train on the same accepted observations. Retain its shared regional covariance code. The regional overlap experiment used a separate Gaussian process.
 
 The [pre-cleanup edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f) retains the retired predictors, their tests and previously published packets. This [supervisor directive](https://github.com/siyulai21/tephra-fallout-isopachs/issues/293) concerns the 38 matching edition pairs. New eruption submissions have their own review.
 

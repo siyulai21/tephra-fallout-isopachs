@@ -1,7 +1,6 @@
 # Crosswind thinning and complete sections
 
-**Experimental.** Keep [Angular Reach + gap thinning](gap-thinning.md) for publication.
-The [regional flank experiment](regional-flanks.md) strengthens rear thinning and tests a separate near-vent effect.
+**Earlier experiment.** The [publication model](regional-flanks.md) retains the transport transition and strengthens rear thinning. Its additional forward-support condition limits activation at survey boundaries. The separate near-vent experiment is off.
 These are separate choices. One can thin the base, change what the section constrains,
 or allow a pooled unit to have two lobes while leaving its parent field fixed.
 
@@ -50,11 +49,11 @@ At Pollena, four spatial folds holding the same training-only section field fixe
 
 ```sh
 tephra-isopachs joint mazama --phases BAB LPU DAB UPU CIA --fixed-total \
-  --sequence-fit eruptions/mazama/results/angular-reach+gap-thinning --sequence-input mazama \
+  --sequence-fit eruptions/mazama/results/angular-reach+regional-flanks --sequence-input mazama \
   --split-lobes LPU 67.5 ELPU NLPU --output results/mazama-pair
 ```
 
-This example locks the published sequence. For a new section-based parent replace both sequence options and `--fixed-total` with `--from-sections`.
+This example locks the current published sequence. To recover the previous gap-only parent, use the [earlier edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/mazama/results/angular-reach+gap-thinning) with its matching input. For a new section-based parent replace both sequence options and `--fixed-total` with `--from-sections`.
 Use `--crosswind` only for newly fitted fields. The split itself always uses separate flank priors.
 Specify the pooled unit, bisector in degrees, then the clockwise and counterclockwise names.
 The [two-branch hypothesis](fixed-fractions.md) fits one bounded contrast on the pooled unit. Its smooth kernels give fractional membership at each pooled reading.

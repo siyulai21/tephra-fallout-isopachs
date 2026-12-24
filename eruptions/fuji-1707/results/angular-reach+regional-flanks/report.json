@@ -1,0 +1,201 @@
+{
+  "identity": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "name": "Mount Fuji H\u014dei eruption",
+    "input_sha256": "c79126d63392d59b5d34af0546fbe8ef747a015417e2911d5371f3566286cb78",
+    "inventory_sha256": "b07449a2a52087d568304ffa460acc02dcd699220a42ae83d84eb0c80a8f8502",
+    "presentation": {
+      "title": "Mount Fuji H\u014dei eruption",
+      "age": "16 December 1707",
+      "target": "Opening Plinian fall, Unit A",
+      "age_source": "https://doi.org/10.1007/s00445-015-0967-2"
+    },
+    "reported_source_sha256": "c79126d63392d59b5d34af0546fbe8ef747a015417e2911d5371f3566286cb78"
+  },
+  "observations": 69,
+  "training_rows": [
+    38,
+    53,
+    54,
+    55,
+    58,
+    2,
+    37,
+    64,
+    65,
+    3,
+    66,
+    4,
+    67,
+    68,
+    69,
+    51,
+    70,
+    7,
+    8,
+    6,
+    5,
+    57,
+    9,
+    39,
+    10,
+    17,
+    12,
+    40,
+    18,
+    14,
+    15,
+    19,
+    11,
+    16,
+    22,
+    13,
+    21,
+    20,
+    42,
+    41,
+    52,
+    27,
+    26,
+    36,
+    28,
+    23,
+    24,
+    25,
+    45,
+    31,
+    34,
+    29,
+    33,
+    30,
+    44,
+    43,
+    32,
+    35,
+    56,
+    46,
+    47,
+    48,
+    50,
+    49,
+    62,
+    61,
+    59,
+    60,
+    63
+  ],
+  "fit": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "input_sha256": "c79126d63392d59b5d34af0546fbe8ef747a015417e2911d5371f3566286cb78",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "trend",
+    "gap_thinning": {
+      "centre_deg": 253.5914024674974,
+      "width_deg": 277.74546409849904
+    },
+    "protected_arcs_deg": [
+      {
+        "centre": 254.3659171589321,
+        "width": 282.7754507361922
+      }
+    ],
+    "training_bearings": 69,
+    "rings_km": [
+      62.93667961575026,
+      125.87335923150052,
+      251.74671846300103,
+      503.49343692600206
+    ],
+    "station_max_error_log10_cm": 0.000781152950656061,
+    "initial_station_error_log10_cm": 0.004109368632955024,
+    "regional_flanks": [
+      {
+        "start_km": 6.0,
+        "axis_deg": 80.52990859401241,
+        "gap_deg": 306.6352474588985,
+        "centre_deg": 256.4766181634313,
+        "strength": 0.5
+      },
+      {
+        "start_km": 8.485281374238571,
+        "axis_deg": 81.18807905115924,
+        "gap_deg": 306.6352474588985,
+        "centre_deg": 256.4766181634313,
+        "strength": 0.84375
+      },
+      {
+        "start_km": 12.0,
+        "axis_deg": 82.3616371315224,
+        "gap_deg": 310.93293718324776,
+        "centre_deg": 257.60376772387605,
+        "strength": 1.0
+      },
+      {
+        "start_km": 16.970562748477143,
+        "axis_deg": 83.24680853078027,
+        "gap_deg": 322.87024846086064,
+        "centre_deg": 260.2411250563992,
+        "strength": 1.0
+      }
+    ],
+    "gap_thinning_reference": {
+      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
+      "artifacts_sha256": "3554f6f490ef88a90e94cc98bef8a0d4660039771a1f8979745a8b35700f9e94",
+      "median_grid": "shifted",
+      "identical_folds": [
+        "distal-0",
+        "geographic-0",
+        "geographic-3"
+      ]
+    }
+  },
+  "validation": {
+    "distal": {
+      "measured": 18,
+      "minimum": 0,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 1.255715174,
+      "minimum_nll": null,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 0.4444444444,
+      "coverage95": 1.0,
+      "checks": true
+    },
+    "geographic": {
+      "measured": 69,
+      "minimum": 0,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 1.1314203776400111,
+      "minimum_nll": null,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 0.5522875816794117,
+      "coverage95": 0.911764705875,
+      "checks": true
+    },
+    "quadrants": {
+      "measured": 69,
+      "minimum": 0,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 2.116846103266604,
+      "minimum_nll": null,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 0.2642857142857143,
+      "coverage95": 0.775,
+      "checks": true
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}

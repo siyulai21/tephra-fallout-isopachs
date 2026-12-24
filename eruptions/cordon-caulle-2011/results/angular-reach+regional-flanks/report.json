@@ -1,0 +1,225 @@
+{
+  "identity": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "name": "Cord\u00f3n Caulle 2011 eruption",
+    "input_sha256": "1943ae6ed6172a4a11ac851996a31c06b7c58402a6833cd008aa91f0af414b3e",
+    "inventory_sha256": "e64881f345e9d5b89f263360375f4fd9e09f2211cbebfd32dd2b3b2d576d6ee4",
+    "presentation": {
+      "title": "Cord\u00f3n Caulle 2011 eruption",
+      "age": "4\u20135 June 2011",
+      "target": "Unit I pumice and ash fallout (layers A\u2013F)",
+      "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
+    },
+    "reported_source_sha256": "9ad111a8657e820e31ccca0d914262d75d28615d8624839751b49dba17b1d525"
+  },
+  "observations": 76,
+  "training_rows": [
+    68,
+    69,
+    70,
+    71,
+    67,
+    75,
+    76,
+    8,
+    74,
+    9,
+    73,
+    72,
+    10,
+    11,
+    7,
+    54,
+    2,
+    55,
+    12,
+    3,
+    56,
+    47,
+    62,
+    77,
+    46,
+    4,
+    48,
+    5,
+    13,
+    63,
+    15,
+    64,
+    41,
+    6,
+    16,
+    14,
+    17,
+    60,
+    51,
+    59,
+    18,
+    57,
+    61,
+    45,
+    58,
+    19,
+    24,
+    65,
+    20,
+    21,
+    40,
+    66,
+    25,
+    22,
+    26,
+    39,
+    23,
+    27,
+    30,
+    44,
+    28,
+    50,
+    31,
+    29,
+    49,
+    36,
+    32,
+    53,
+    33,
+    37,
+    38,
+    34,
+    35,
+    52,
+    43,
+    42
+  ],
+  "fit": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "input_sha256": "1943ae6ed6172a4a11ac851996a31c06b7c58402a6833cd008aa91f0af414b3e",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "trend",
+    "protected_arcs_deg": [
+      {
+        "centre": 243.50137384176955,
+        "width": 174.58237118658624
+      }
+    ],
+    "training_bearings": 76,
+    "rings_km": [
+      118.11278079517894,
+      236.22556159035787,
+      472.45112318071574,
+      944.9022463614315
+    ],
+    "station_max_error_log10_cm": 0.0006597787979305547,
+    "gap_thinning": null,
+    "regional_flanks": [
+      {
+        "start_km": 6.0,
+        "axis_deg": 145.4808823930032,
+        "gap_deg": 294.5959254317966,
+        "centre_deg": 305.6076227000708,
+        "strength": 0.5
+      },
+      {
+        "start_km": 8.485281374238571,
+        "axis_deg": 140.87068526746106,
+        "gap_deg": 294.5959254317966,
+        "centre_deg": 305.6076227000708,
+        "strength": 0.84375
+      },
+      {
+        "start_km": 12.0,
+        "axis_deg": 131.37965334334163,
+        "gap_deg": 294.5959254317966,
+        "centre_deg": 305.6076227000708,
+        "strength": 1.0
+      },
+      {
+        "start_km": 16.970562748477143,
+        "axis_deg": 126.60132693497195,
+        "gap_deg": 297.98932682926284,
+        "centre_deg": 303.9109220013378,
+        "strength": 1.0
+      },
+      {
+        "start_km": 24.0,
+        "axis_deg": 123.21336872667733,
+        "gap_deg": 311.55448107342556,
+        "centre_deg": 297.1283448792564,
+        "strength": 1.0
+      },
+      {
+        "start_km": 33.941125496954285,
+        "axis_deg": 119.20377742054703,
+        "gap_deg": 314.0655043610693,
+        "centre_deg": 295.8728332354345,
+        "strength": 1.0
+      },
+      {
+        "start_km": 48.0,
+        "axis_deg": 118.94562586976207,
+        "gap_deg": 314.0655043610693,
+        "centre_deg": 295.8728332354345,
+        "strength": 1.0
+      }
+    ],
+    "gap_thinning_reference": {
+      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
+      "artifacts_sha256": "28bf44311fa8e3bf11b74a90941f4a43ec4c49a0fb16fb20f4b12f918a93f003",
+      "median_grid": "shifted",
+      "identical_folds": [
+        "geographic-1",
+        "quadrants-1",
+        "quadrants-3"
+      ]
+    }
+  },
+  "validation": {
+    "distal": {
+      "measured": 18,
+      "minimum": 1,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 3.1677273643048824,
+      "minimum_nll": 7.398390343934333,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 0.05555555555555555,
+      "coverage95": 0.5555555555555556,
+      "checks": true
+    },
+    "geographic": {
+      "measured": 75,
+      "minimum": 1,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 1.562285432239609,
+      "minimum_nll": 7.262692660253577,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 0.46125730994809944,
+      "coverage95": 0.8362573099415205,
+      "checks": true
+    },
+    "quadrants": {
+      "measured": 75,
+      "minimum": 1,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 4.8715960785,
+      "minimum_nll": 3.107090027,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 0.0,
+      "coverage95": 0.5,
+      "checks": true
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}
