@@ -137,7 +137,7 @@ class CrosswindSupport:
                  and np.any(_distance(theta[i], far) <= TURN / 16 + ANGLE_TOL)]
         return cls(far, np.column_stack((theta[inner], radius[inner])))
 
-    def weight(self, theta, radius):
+    def weight(self, theta, radius, *, gradual=False):
         """Average smooth windows so dense traverses cannot steepen a shoulder."""
         from .geometry import BANDS
 
@@ -145,7 +145,9 @@ class CrosswindSupport:
             return _smooth((edge - _distance(theta, centre)) / (TURN / 16))
 
         outer = sum(bearing(t, TURN / 6) for t in self.far) / len(self.far)
-        outer *= _smooth(radius / (2 * BANDS[2]) - 1.)
+        ratio = radius / (2 * BANDS[2])
+        outer *= (_smooth(np.log2(np.maximum(ratio, 1.)) / 2.) if gradual
+                  else _smooth(ratio - 1.))
         if not len(self.near):
             return outer
         with np.errstate(divide="ignore"):
@@ -206,7 +208,7 @@ class ProtectedReach:
     earth: EarthDomain
     support: CrosswindSupport
 
-    def narrow_weight(self, xy):
+    def narrow_weight(self, xy, *, gradual=False):
         from .geometry import BANDS
 
         axis = self.earth.axis_scale
@@ -214,7 +216,7 @@ class ProtectedReach:
         theta, r = np.arctan2(x, y), np.hypot(x, y)
         # Direction must disappear at the vent and at its antipode.
         local = _smooth(np.minimum(r, self.earth.rho_max - r) / BANDS[2])
-        weight = self.support.weight(theta, r) * _smooth((self.earth.rho_max - r) / BANDS[2])
+        weight = self.support.weight(theta, r, gradual=gradual) * _smooth((self.earth.rho_max - r) / BANDS[2])
         for centre, width in self.gaps:
             angle = _distance(theta, centre)
             strength = _smooth((width - TURN / 3) / (TURN / 6))

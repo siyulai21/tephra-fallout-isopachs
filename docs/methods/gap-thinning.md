@@ -1,5 +1,7 @@
 # When should a wide gap imply faster thinning?
 
+The [experimental crosswind correction](crosswind.md) follows changing sampled directions and tests the thin shoulder at Mount St. Helens.
+
 **Primary publication model.** For an empty sector wider than a half-circle, `angular-reach+gap-thinning` bounds the regional median and uses disagreement between two fits to model uncertainty about an unobserved bed. The founder selected this [Angular Reach](angular-reach.md) variant for the [catalogue and atlases](../../eruptions/README.md) to limit unsupported widening into potential upwind sectors. The development tests improve prediction into withheld quadrants and reduce a western overextension at Mount Spurr. Geographic loss and missed minima increase. Use [smooth narrow](angular-reach.md#second-choice-smooth-narrow) as the second choice.
 
 ## Why an edge can grow

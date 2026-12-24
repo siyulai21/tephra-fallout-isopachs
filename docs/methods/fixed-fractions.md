@@ -1,5 +1,7 @@
 # Spatial phase fractions on a fixed fallout field
 
+For measured local denominators and a reproducible two-lobe split, see [crosswind thinning and complete sections](crosswind.md).
+
 A way to ask **how much of this particular deposit could belong to each phase?** Keep every isopach and the bulk volume of an [Angular Reach + gap thinning](gap-thinning.md) sequence field. Estimate composition only. This is a conditional development tool. The published model, case inputs, maps and validation remain unchanged. Use the [joint reconstruction](joint-phases.md) if component evidence should also change the total.
 
 ## Run the joint model with a whole-deposit fit
