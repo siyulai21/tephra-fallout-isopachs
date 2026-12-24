@@ -1,0 +1,352 @@
+{
+  "source": "https://www.scielo.cl/pdf/ainpat/v41n2/art01.pdf#page=4",
+  "paper_sha256": "104c856d20ee5765cc76eaec6d4ad7e75a1d39a37bcd083ababbf9869f8efa64",
+  "figure": "Kilian et al. (2013) Fig. 2, printed p. 8. Embedded JPEG, object 8.",
+  "image_sha256": "419231872b1b3975a5adf60044f360a82e7e06c10da485e403018499371439c0",
+  "width": 1499,
+  "height": 1179,
+  "pixel_origin": "Upper left pixel centre (0,0), x right, y down. Only station positions read.",
+  "model": "UTM 18S WGS84 (EPSG 32718). E = E0 + sx * x, N = N0 - sy * y. Least squares on graticule edge labels. Residuals in approximate pixels (462 per degree longitude, 762 per degree latitude).",
+  "E0_sx_N0_sy": [
+    587746.9234583024,
+    146.3933323953905,
+    4212177.391884186,
+    146.26521569429386
+  ],
+  "ticks": [
+    {
+      "x": 99.5,
+      "y": 42.5,
+      "axis": "longitude",
+      "value": -73.5,
+      "residual_px": 0.003,
+      "withheld_px": 0.004
+    },
+    {
+      "x": 332.5,
+      "y": 42.5,
+      "axis": "longitude",
+      "value": -73.0,
+      "residual_px": -0.094,
+      "withheld_px": -0.115
+    },
+    {
+      "x": 566.0,
+      "y": 42.5,
+      "axis": "longitude",
+      "value": -72.5,
+      "residual_px": 0.19,
+      "withheld_px": 0.212
+    },
+    {
+      "x": 799.0,
+      "y": 42.5,
+      "axis": "longitude",
+      "value": -72.0,
+      "residual_px": -0.164,
+      "withheld_px": -0.179
+    },
+    {
+      "x": 1033.0,
+      "y": 42.5,
+      "axis": "longitude",
+      "value": -71.5,
+      "residual_px": 0.299,
+      "withheld_px": 0.339
+    },
+    {
+      "x": 1267.0,
+      "y": 42.5,
+      "axis": "longitude",
+      "value": -71.0,
+      "residual_px": 0.561,
+      "withheld_px": 0.706
+    },
+    {
+      "x": 301.0,
+      "y": 1173.0,
+      "axis": "longitude",
+      "value": -73.0,
+      "residual_px": -0.087,
+      "withheld_px": -0.11
+    },
+    {
+      "x": 526.5,
+      "y": 1173.0,
+      "axis": "longitude",
+      "value": -72.5,
+      "residual_px": 0.085,
+      "withheld_px": 0.097
+    },
+    {
+      "x": 752.0,
+      "y": 1173.0,
+      "axis": "longitude",
+      "value": -72.0,
+      "residual_px": 0.112,
+      "withheld_px": 0.123
+    },
+    {
+      "x": 977.5,
+      "y": 1173.0,
+      "axis": "longitude",
+      "value": -71.5,
+      "residual_px": -0.035,
+      "withheld_px": -0.039
+    },
+    {
+      "x": 1202.5,
+      "y": 1173.0,
+      "axis": "longitude",
+      "value": -71.0,
+      "residual_px": -0.897,
+      "withheld_px": -1.1
+    },
+    {
+      "x": 1429.5,
+      "y": 1173.0,
+      "axis": "longitude",
+      "value": -70.5,
+      "residual_px": 0.054,
+      "withheld_px": 0.078
+    },
+    {
+      "x": 1449.5,
+      "y": 260.0,
+      "axis": "latitude",
+      "value": -52.5,
+      "residual_px": -0.093,
+      "withheld_px": -0.523
+    },
+    {
+      "x": 1449.5,
+      "y": 641.0,
+      "axis": "latitude",
+      "value": -53.0,
+      "residual_px": 0.312,
+      "withheld_px": 0.469
+    },
+    {
+      "x": 1449.5,
+      "y": 1023.0,
+      "axis": "latitude",
+      "value": -53.5,
+      "residual_px": -0.221,
+      "withheld_px": -1.242
+    }
+  ],
+  "stations": [
+    {
+      "id": 1,
+      "label": "PALM1",
+      "x": 13.5,
+      "y": 432.3,
+      "centroid_px": [
+        13.54,
+        432.32
+      ],
+      "lon": -73.669104023,
+      "lat": -52.801801398,
+      "decision": "No MB2 width identified"
+    },
+    {
+      "id": 2,
+      "label": "TML",
+      "x": 17.7,
+      "y": 522.2,
+      "centroid_px": [
+        17.74,
+        522.21
+      ],
+      "lon": -73.656340503,
+      "lat": -52.91987333,
+      "decision": "No MB2 width identified"
+    },
+    {
+      "id": 3,
+      "label": "BA1",
+      "x": 195.4,
+      "y": 356.2,
+      "centroid_px": [
+        195.32,
+        356.16
+      ],
+      "lon": -73.27822864,
+      "lat": -52.696697484,
+      "decision": "Fit, >10 cm (p. 12)"
+    },
+    {
+      "id": 4,
+      "label": "LM1",
+      "x": 217.3,
+      "y": 404.5,
+      "centroid_px": [
+        217.31,
+        404.5
+      ],
+      "lon": -73.228238612,
+      "lat": -52.759478573,
+      "decision": "Fit, provisional LMP1 >10 cm (p. 12)"
+    },
+    {
+      "id": 5,
+      "label": "MA1",
+      "x": 355.3,
+      "y": 421.1,
+      "centroid_px": null,
+      "lon": -72.928018345,
+      "lat": -52.776444112,
+      "decision": "Ambiguous label, no transfer to cave"
+    },
+    {
+      "id": 6,
+      "label": "GC2",
+      "x": 341.7,
+      "y": 448.3,
+      "centroid_px": [
+        341.75,
+        448.34
+      ],
+      "lon": -72.95583847,
+      "lat": -52.812697884,
+      "decision": "Check on tabulated GC-2 position"
+    },
+    {
+      "id": 7,
+      "label": "CH1",
+      "x": 367.5,
+      "y": 459.5,
+      "centroid_px": [
+        367.53,
+        459.64
+      ],
+      "lon": -72.899128464,
+      "lat": -52.826436589,
+      "decision": "Check on tabulated CH-1 position"
+    },
+    {
+      "id": 8,
+      "label": "EN1",
+      "x": 412.9,
+      "y": 447.0,
+      "centroid_px": [
+        412.95,
+        446.99
+      ],
+      "lon": -72.801389692,
+      "lat": -52.808226535,
+      "decision": "Occurrence, no numerical width"
+    },
+    {
+      "id": 9,
+      "label": "ME1",
+      "x": 515.3,
+      "y": 390.7,
+      "centroid_px": [
+        515.29,
+        390.72
+      ],
+      "lon": -72.583293108,
+      "lat": -52.729937721,
+      "decision": "Occurrence, no numerical width"
+    },
+    {
+      "id": 10,
+      "label": "VO1",
+      "x": 519.5,
+      "y": 466.6,
+      "centroid_px": [
+        519.46,
+        466.56
+      ],
+      "lon": -72.568642559,
+      "lat": -52.829462328,
+      "decision": "Occurrence, no numerical width"
+    },
+    {
+      "id": 11,
+      "label": "ES1",
+      "x": 668.3,
+      "y": 272.1,
+      "centroid_px": [
+        668.33,
+        272.19
+      ],
+      "lon": -72.26172558,
+      "lat": -52.566947796,
+      "decision": "Tie to SKY1 only, age conflict"
+    },
+    {
+      "id": 12,
+      "label": "BW2",
+      "x": 732.4,
+      "y": 246.4,
+      "centroid_px": [
+        732.44,
+        246.36
+      ],
+      "lon": -72.125659269,
+      "lat": -52.529915422,
+      "decision": "Occurrence, no numerical width"
+    },
+    {
+      "id": 13,
+      "label": "EC",
+      "x": 791.4,
+      "y": 226.6,
+      "centroid_px": [
+        791.44,
+        226.63
+      ],
+      "lon": -72.000280969,
+      "lat": -52.500756523,
+      "decision": "No MB2 width identified"
+    },
+    {
+      "id": 14,
+      "label": "ALTA1",
+      "x": 780.8,
+      "y": 266.8,
+      "centroid_px": [
+        780.82,
+        266.77
+      ],
+      "lon": -72.019535364,
+      "lat": -52.554122878,
+      "decision": "Occurrence, no numerical width"
+    },
+    {
+      "id": 15,
+      "label": "SK1",
+      "x": 929.5,
+      "y": 328.2,
+      "centroid_px": [
+        929.55,
+        328.11
+      ],
+      "lon": -71.692907347,
+      "lat": -52.626213123,
+      "decision": "Occurrence, separate from Sky-1"
+    },
+    {
+      "id": 16,
+      "label": "OTW2",
+      "x": 909.8,
+      "y": 638.8,
+      "centroid_px": [
+        909.81,
+        638.8
+      ],
+      "lon": -71.704700465,
+      "lat": -53.035125781,
+      "decision": "Reported group, no clear line at 4150"
+    }
+  ],
+  "date": "2026-12-24",
+  "reread": "Same-reader label and position check on original. Independent pixel calculation at R>159, G<100, B<100 and R-G>105. Nearest eight-connected component centroid within 2 px. MA1 intersects the red frame and remains a visual pick.",
+  "sky1": {
+    "description": "7 km NE from ES1, Kilian et al. (2003), along WGS84 geodesic at 45 degrees. Approximate.",
+    "lon": -72.1888018127797,
+    "lat": -52.522444277933836
+  }
+}
