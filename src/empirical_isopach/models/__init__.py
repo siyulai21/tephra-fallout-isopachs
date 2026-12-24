@@ -82,13 +82,15 @@ def registry(*additional: Model) -> dict[str, Model]:
 
 def reference_models() -> tuple[Model, ...]:
     """Opt-in comparisons outside the two publication methods."""
-    from .wrapped_angular import crosswind, reach
+    from .wrapped_angular import crosswind, parsimonious, reach
     from .wrapped_angular.fitting import condition
     from .wrapped_angular.packet import FAMILY
 
     return (
         Model(crosswind.NAME, "Experimental gap thinning with range-dependent crosswind support",
               crosswind.fit, wrapped_checks),
+        Model(parsimonious.NAME, "Experimental regional thinning in unsampled flanks behind a sampled axis",
+              parsimonious.fit, wrapped_checks),
         Model(TRANSPORT_TREND, "Earlier Angular Reach with a protected distal transport trend",
               partial(reach.fit, transport=reach.TREND), wrapped_checks),
         Model(FAMILY, "Historical wrapped angular covariance", condition, wrapped_checks),

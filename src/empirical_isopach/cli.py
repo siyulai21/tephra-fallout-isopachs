@@ -58,8 +58,13 @@ def main(argv=None):
     joint.add_argument("--ghost", help="Name in --phases lacking direct readings, given a 10%% prior share")
     joint.add_argument("--from-sections", action="store_true",
                        help="Fit one sequence constraint per disjoint SectionID, then estimate its shares")
-    joint.add_argument("--crosswind", action="store_true",
+    flank = joint.add_mutually_exclusive_group()
+    flank.add_argument("--crosswind", action="store_true",
                        help="Apply experimental crosswind thinning when fitting new fields")
+    flank.add_argument("--regional-flanks", action="store_true",
+                       help="Use stronger supported flank thinning for new fields and split lobes")
+    joint.add_argument("--proximal-shares", action="store_true",
+                       help="Allow a local near-vent contrast when partitioning a fixed total")
     joint.add_argument("--split-lobes", nargs=4, metavar=("UNIT", "BISECTOR_DEG", "CW", "CCW"),
                        help="Split a pooled unit on a fixed total. Apply separate crosswind "
                             "priors to the clockwise and counterclockwise branches.")
@@ -104,7 +109,8 @@ def main(argv=None):
                              latent_phase=args.latent_phase, sequence_fit=args.sequence_fit,
                              sequence_input=args.sequence_input, fixed_total=args.fixed_total,
                              ghost=args.ghost, from_sections=args.from_sections, use_crosswind=args.crosswind,
-                             split_lobes=args.split_lobes)
+                             split_lobes=args.split_lobes, regional=args.regional_flanks,
+                             proximal=args.proximal_shares)
             except (ValueError, FileNotFoundError) as exc:
                 parser.error(str(exc))
         if result.get("partition"):

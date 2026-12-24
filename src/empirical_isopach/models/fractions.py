@@ -71,6 +71,7 @@ class Fractions(Allocation):
     anchor: float | None = None
     tail: tuple[int, float, float] | None = None
     opening: object | None = None
+    proximal_km: float | None = None
 
     def _features(self, xy, total):
         # Bounded slope against log thickness. Pure profile fields preserve the
@@ -88,10 +89,14 @@ class Fractions(Allocation):
             deficit = np.maximum(self.anchor - total, 0.)
             scale *= deficit**2 / (9. + deficit**2)
         features = np.column_stack((np.ones(len(total)), profile, planar * scale[:, None]))
-        if self.opening is None:
-            return features
-        kernels = self.opening.kernels(xy, self.earth)
-        return np.column_stack((features, logsumexp(kernels, axis=1)))
+        if self.opening is not None:
+            kernels = self.opening.kernels(xy, self.earth)
+            features = np.column_stack((features, logsumexp(kernels, axis=1)))
+        if self.proximal_km is not None:
+            # A near-source contrast is local. Its logit contribution has
+            # zero gradient at the vent and decays as inverse distance squared.
+            features = np.column_stack((features, 1. / (1. + r2 / self.proximal_km**2)))
+        return features
 
     def log_shares(self, xy, total):
         xy, total = np.asarray(xy, float), np.asarray(total, float)
@@ -160,7 +165,7 @@ def _objective(data, operators, total, features, start, scales):
 
 
 def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slope=None,
-        sections=None, opening=None):
+        sections=None, opening=None, proximal=False):
     """Estimate shares conditional on the given total at the training coordinates.
 
     Supply a design whose ALL rows cover every named phase, including any
@@ -173,6 +178,8 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
     than any fraction-bearing training point get different allocations.
     Supply the original section reduction to learn composition against
     measured local totals where available, even with unnamed components.
+    Set proximal to let near-vent phase proportions depart from the regional
+    relationship where measurements span both distance scales.
     """
     if tail_slope is not None and (ghost is None or not -.9 <= tail_slope <= .9):
         raise ValueError("A tail scenario needs a declared ghost and slope in [-0.9, 0.9]")
@@ -208,9 +215,19 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
         raise ValueError("The same location must have a single fixed total")
     r = earth.rho(pts)
     length = np.median(r[r > 0]) if (r > 0).any() else 1.
+    local = None
+    if proximal:
+        from .wrapped_angular.reach import CORE_KM
+
+        if mode != "anchored":
+            raise ValueError("Proximal offsets require anchored shares")
+        transition = 4 * CORE_KM
+        if np.count_nonzero(r <= transition) >= 3 and np.count_nonzero(r >= 2*transition) >= 3:
+            local = transition
+            start = np.vstack((start, np.zeros(k)))
     anchor = float(total.max()) if mode == "anchored" else None
     model = Fractions(study.names, earth, float(np.median(total[ids])), float(length), start,
-                      anchor, opening=opening)
+                      anchor, opening=opening, proximal_km=local)
     features = model._features(data.xy, total)
     direct = np.array([len(np.unique(data.xy[study.direct(i)[keep]], axis=0)) for i in range(k)])
     scales = np.zeros_like(start)
@@ -226,11 +243,16 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
         # coefficients can be learned from data on its sum alone.
         scales[4, opening.column] = 1.
         caps.append(3.)
+    if local is not None:
+        # One pooled, regularised departure per directly observed unit.
+        # Do not give an unobserved phase its own near-vent anomaly.
+        scales[-1] = .5 * direct / (direct + 8.)
+        caps.append(np.log(2.))
     limits = np.broadcast_to(np.array(caps)[:, None], scales.shape)
     bounds = np.divide(limits, scales, out=np.zeros_like(scales), where=scales > 0).ravel()
     lower = -bounds
     if opening is not None:
-        lower[4*k:] = 0.
+        lower[4*k:5*k] = 0.
     # A complete 10 + 5 cm log supplies proportions 10/15 and 5/15 even
     # where the regional median is 20. Use the predicted field for the
     # spatial features. The measured denominator only enters the response.
@@ -245,7 +267,7 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
     if not result.success or not np.isfinite(result.fun):
         raise ValueError(f"Fraction calibration failed: {result.message}")
     tail = None if tail_slope is None else (j, float(total.min()), tail_slope)
-    return Fractions(study.names, earth, model.centre, model.radius, decode(result.x), anchor, tail, opening)
+    return Fractions(study.names, earth, model.centre, model.radius, decode(result.x), anchor, tail, opening, local)
 
 
 def _phase_screen(report, n):
