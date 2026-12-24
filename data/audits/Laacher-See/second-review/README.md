@@ -56,6 +56,48 @@ At [Körslättamossen](https://doi.org/10.1002/jqs.3033) the observed 285.5–28
 
 At Nahe the 2 cm peak bin supplies 320 shard·cm/g. Conversion to shards per area requires dry sediment density. Stará Jímka preserves a strong peak at 39–41 cm, separate from the younger Vedde Ash. At Plešné Lake 2107.2 cm is a horizon depth in a searched interval. Trzechowskie, Slotseng, Węgliny and Tiefer See also lack demonstrated bulk contacts or a full transfer calibration. Unreported beds, trace glass, disputed ages and unsurveyed areas supply no zero and no universal visibility threshold. [Evidence inventory](archive-probes.json)
 
+## Lower, middle and upper fallout
+
+The [phase table](../../../inputs/laacher-see-phases.csv) covers the 149 survey positions and one additional pit. It contains 153 constraints. The 24 December 2026 review traced Laacher See, Laacher Bims, LST, Britzbänke, Nickenich, the named soil profiles and lake series through the [649 decisions](localities.csv), German logs and field literature. A reported site range, core group or settlement proxy remains one record. It cannot link beds at different coordinates.
+
+Use [Riede’s original LSTbase](https://doi.org/10.5281/zenodo.13732535), column I, with the literal label in the reference. LLST and ULST name the lower and upper units. MLST spans A, B and C, with C1–C3 kept distinct where known. A combined label on one row describes one package. A question mark, competing B/C2 assignments or an unresolved slash grouping keeps attribution ambiguous. Kruft has an explicit joint attribution. A selected 240 cm LLST at Geilen and 600 cm LLST plus MLST-B at Kruft are measurements of those components and minima on the principal target. Keep nearby unassigned quarry packages separate from undifferentiated distal ash. No full local sequence follows from the label alone.
+
+**Coverage.** [Hahn & Opp, Table 1](https://www.hlnug.de/fileadmin/shop/publikationen/geologie/geologisches_jahrbuch/Geologisches%20Jahrbuch%20Hessen%202011%20Band%20137.pdf#page=69) confirms the 35, 35 and 42 cm minima below disturbed soil at Eiserne Hand, Neuhäusel and Hassenhausen. The last log is open below. The soil horizons supply no independent eruptive boundaries. Retain uncertainty for site groups such as Gerzensee and the centre-to-margin range at Kleines Fercher Moor. Five logs resolve a local bed.
+
+| ID | Evidence for coverage |
+|---|---|
+| LST-143, LST-624 | [Birks & Lotter (1994), Figs. 2–3](https://doi.org/10.1007/BF00677991). RO-6 contains 10 mm within fine-detritus gyttja. RL-250 has 5 mm in lake marl at 776.5 cm. |
+| LST-481 | [Chen’s LUTTERS2 log](https://doi.org/10.1594/PANGAEA.56808) brackets the ash at 845–870 cm in a 10.67 m profile of muds and peat. Its internal correlation remains tentative. |
+| LST-527 | [Lotter et al. (1995), Tables 1 and 3](https://doi.org/10.1007/BF00682592) show the homogeneous bed between laminated gyttjas in overlapping HZM-B/C cores. The 941.5–949.3 cm interval gives 7.8 cm. Rounded contacts give 8 cm, also reported for HZM by Birks & Lotter. Use 7.8–8 cm once at the lake proxy. The principal 9 cm refers to a wider B/E/F/D/C/P/H/Q/G group with no unique drive. Check that group before revising the survey. |
+| LST-535 | [Brauer et al. (2000), Meerfelder Maar](https://doi.org/10.1017/S0033822200030307) report 7 cm of dark coarse sand at 8.40 m within the lake profile, separate from the younger 0.3 mm Ulmener marker. Phase unknown. |
+
+**Why 135 coverage decisions remain unknown.** The [locality ledger](localities.csv) still leaves 74 measurements, 53 ranges and eight ceilings without a secure whole-section interpretation. Only 45 of these have any entry in depth column L. Thirteen give a hyphenated depth range. Stratigraphic windows can be broader than the named bed (Sawallisches Luch and Schwanensee), include a hiatus or secondary sediment (Rotes Moor and Hohe Wurzel), or combine exposures (Brey). Even where the endpoints agree arithmetically, check the original contacts before promoting them. Priority follow-ups are Strahl’s BRE-D and WIT E profiles and Enters et al.’s SAC05/15. The catalogue’s primary-fall classification concerns emplacement.
+
+### NU01 · Nickenich pit
+
+[Urbanski (2003), Fig. 4.1](https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00001227/d1227.pdf#page=56) identifies the single sampling pit south of the village. The [section, Fig. 4.2](https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00001227/d1227.pdf#page=59) and [Appendix A-2-1](https://macau.uni-kiel.de/servlets/MCRFileNodeServlet/dissertation_derivate_00001227/d1227.pdf#page=133) give two readings of the same sequence. Report the span of those readings in cm. No contour or other pit contributes. The diagram spans more material than can be assigned to fallout, so the register is partial.
+
+| Package | Reading and choice |
+|---|---|
+| LLST | Clay through Double Devonian Slate. Six beds of 9, 43, 52, 6, 30 and 15 sum to 155. The plate ends at 157. |
+| MLST-A | HBB-IV spans 157–301. Allow at most 144 of primary fall if the ash and lapilli sequence contains the whole retained component. No separated thickness. |
+| MLST-B | HBB-II/I give 4 + 6. OBB-E/D give 14 + 41. OBB-B reads 2 or 3. I–V span 884–957 on the plate, versus 55 + (5–6) + (12–13) + 14 + 29 in the appendix. The large discrepancy starts with layer I. Keep 140–185 and test omission before inferring a proximal gradient. |
+| MLST-C | VI–X give 55–56 in the text and 57 on the plate. Add the 55 cm C3 fall and 14 cm transitional fall above Flow I, following the plate’s C3 boundary. The transitional assignment is conditional. Retain 124–126. |
+
+Exclude the HBB-III Trass, OBB-A/C ash flows (p. 48) and flows I–III. The contact printed 1762 above 1203 and below 1529 cannot support a thickness. Later lapilli, ash, surge and soil intervals give no secure ULST fall total. Seek a surveyed pit coordinate, a check on field layer I and a process-resolved upper log. Neither Krufter Ofen soil profile identifies this pit.
+
+For a private visual check use the Kiel PDF (SHA-256 `d2ebd1351aa8c88fed3220347faf6516481bc3ade1fa893e6aab7a47620e2b90`). Keep the paper and images outside Git. The following commands recreate the original, locator and detail in a temporary folder containing `d1227.pdf`.
+
+```sh
+pdftoppm -f 56 -l 56 -singlefile -scale-to 1230 -png d1227.pdf lst
+convert lst.png -fill none -stroke red -strokewidth 2 -draw 'circle 345,633 353,633' lst-NU01.png
+convert lst.png -crop 130x120+280+575 +repage -scale 400% NU01-detail.png
+```
+
+The only pit dot rereads at (345,633) px from the top left, about 6 px across. With north up and 102 px per 5 km, the offset from the town centre (340,612) is 245 m east and 1,029 m south. Apply that vector on WGS84 to [GeoNames](https://download.geonames.org/export/dump/DE.zip) 2863732 (7.32728 E, 50.41421 N), giving 7.331 E, 50.405 N. Independent checks at Kruft (350,675, 2883471), Laacher See (249,610, 2882146) and Plaidt (437,667, 2853471) give pit estimates of (7.330,50.402), (7.337,50.402) and (7.329,50.408). Allow roughly kilometre-scale uncertainty in this sketch. GeoNames data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This is a repeat reading by one reviewer.
+
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `a80723654f569827c7b2cd4b10561f9cb8b7839763379aae9fcd2a93f17ad362`.
+
 ## Coverage and reproducibility
 
 The [sector deletion checks](coverage.csv) describe sampling from 50.41667° N, 7.26667° E. Seventy observations are northeast of the vent. The farthest positive site there is Vallensgård Mose at 736 km. The only NW positive is 2.36 km away. The five conditional ceilings may test thickness locally but add no positive reach. Refit with the ceilings omitted and weakened, and test deletion of local envelopes, shared-source ranges, shelter complexes and proximal minima. Existing [model results](../../../../eruptions/laacher-see/README.md) use the previous input.

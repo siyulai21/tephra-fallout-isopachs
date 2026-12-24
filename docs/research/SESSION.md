@@ -12,13 +12,15 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
+## Handover on 24 December 2026 UTC · Expansion
+
+[Laacher See](../../data/audits/Laacher-See/second-review/README.md) and [Minoan](../../data/audits/Minoan/occurrence-review/README.md) bring coverage to 28 of 48. Recheck the Nickenich I–V thickness conflict, the Holzmaar composite and possible repeats near Athinios. Keep the 25 Evans marker groups separate until a cross-panel station key is found. No principal survey inputs changed. Next missing tables include Campanian Ignimbrite and Ilopango.
+
+**Priority 2** verifies the initial conservative automatic `unknown` defaults against primary logs. They do not establish missing material. Resolved 169 [Fuji](../../data/audits/fuji-1707/speedway/README.md) rows and seven [Yellowstone](../../data/audits/Mazama/YELLOWSTONE.md) cores. The latter span MZ but lack a phase split. Revisit Ichikizuka C/D, Hudson, B-Tm and Corbetti. Young A001 still lacks evidence of the late ash or an intact top.
+
 ## Handover on 23 December 2026 UTC · Airfall phases
 
 [Veiðivötn](../../data/audits/veidivotn-1477/README.md) and [Kikai](../../data/audits/kikai-akahoya/README.md) bring coverage to 26 of 48 eruptions. Kikai adds 27 section positions and the later ash at Miyawaki. The published fit still covers Unit A. Nine [Corbetti](../../data/audits/corbetti-wkyp/README.md) logs now have complete coverage. Source replay and both catalogue checks passed. Seek the Icelandic height sheets behind the loads and a bed-specific U1429 tie. Laacher See and Minoan are next among the missing registers.
-
-## Handover on 23 December 2026 UTC · Sunset Crater
-
-[Sunset Crater](../../data/audits/sunset-crater-1085/README.md) adds 97 Arizona sections and 227 phase readings. The catalogue has 48 eruptions and 24 phase registers. Check the original Amos logs and distal ash chemistry before extending beyond the field survey. Resolve T23 and T37 with field GPS if available. The power-law tail reaches 14.74 km³ against 0.699 from the median grid.
 
 ## Session cadence
 

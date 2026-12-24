@@ -1328,6 +1328,13 @@ def expanded_phase_bytes(slug, phases, survey):
         units = {r["Phases"] for r in beds}
         if any(r["Kind"] == "lower_limit" for r in beds):
             continue  # phase_bytes preserves loss across the entire section.
+        # Morgan et al. (2023), Fig. 4A–B. Both MZ contacts in the retained
+        # Yellowstone cores, independently of within-bed phase resolution.
+        if slug == "mazama" and key in {
+                "M2023-YL16-2C", "M2023-YL16-3A", "M2023-YL16-4C", "M2023-YL16-5A",
+                "M2023-YL92-1A", "M2023-YL92-2A", "M2023-YL92-3A"}:
+            complete.add(key)
+            continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
             continue
         if slug == "b-tm" and (units == {"P1", "P2"} or key == "old-008"):

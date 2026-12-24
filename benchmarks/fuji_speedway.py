@@ -115,11 +115,36 @@ def phase_records(opening):
                                 f"Miyaji et al. (2011), Supplement 2, loc-id={n} {tag} once",
                                 scope="phase_subset")
 
+    logs = read_csv(audit / "gsj-review/observations.csv")
     for row in read_csv(DATA / "inputs/fuji-1707-ho-ia-revision-reported.csv"):
         key = row["EvidenceID"]
         if key.startswith(("MY84-", "GS732-")):
             yield phase_row(key, key, row["Site"], row["Lon"], row["Lat"], vent,
                             "A", row["Thickness"], row["Reference"])
+        if key.startswith("GS732-"):
+            sheet = key[6:]
+            beds = [r for r in logs if r["book"] == "732_3" and r["site_id"] == sheet]
+            location = key, row["Site"], row["Lon"], row["Lat"], vent
+            ref = f"GSJ OFR 732, workbook 3, sheet {sheet}, "
+            if sheet == "011203-1":
+                for r, units in zip(beds[:-1], ("NOPQ", "GHIJKLM", "CDEF"), strict=True):
+                    yield phase_row(f'{key}-{units}', *location, "+".join(units), r["bed_cm"],
+                                    ref + f'B{r["row"]} {r["named_unit"]}', scope="phase_subset")
+                continue
+            # The other logs distinguish the overlying package, without secure A–Q ties.
+            if sheet == "090913-2":
+                thickness, source = 330, "B5 with Yamamoto et al. (2020) Fig. 8, black scoria"
+            else:
+                assert beds[-1]["bed_cm"] == row["Thickness"]
+                thickness = sum(int(r["bed_cm"]) for r in beds[:-1])
+                source = f'B5:B{beds[-2]["row"]}, above basal pumice'
+            assert thickness + int(row["Thickness"]) == int(beds[0]["unit_cm"])
+            options = {}
+            if sheet == "031029-2":
+                options = dict(kind="interval", upper=beds[-2]["cumulative_cm"])
+                source += ", alternative depth A7"
+            yield phase_row(f"{key}-later", *location, "post_A", str(thickness), ref + source,
+                            scope="phase_subset", attribution="unknown", **options)
     midono = index(read_csv(audit / "midono-1986/identity.csv"), "key")["NK86-fit"]
     yield phase_row("NK86-HS", "NK86", "Midono", midono["longitude"], midono["latitude"],
                     vent, "ALL", "270", "Nakamura et al. (1986), p. 255, 17 units, approximate Fig. 1 position",
@@ -171,10 +196,21 @@ def build():
                                  for p in (table, nihon.SOURCE / "panels.json")}
     receipt["article_sha256"] = panels["sha256"]
     source = io.StringIO(files[Path(f"{base}-reported.csv")].decode("utf-8-sig"))
-    # Miyaji Table 2 verifies A–Q at DND. The SBS03 readings conflict with Magill.
-    phases = phase_bytes(list(phase_records(list(csv.DictReader(source)))), complete={"HO-006"})
+    records = list(phase_records(list(csv.DictReader(source))))
+    # Selected Ho-Ia maps, trench V, and Midono erosion (Miyaji 2011 Fig. 4).
+    partial = {"TR17", "HO-020"} | {r["SectionID"] for r in records if r["SectionID"].startswith("MY84-")}
+    # Only count a documented omission if the entire positive group was left out.
+    groups = DATA / "audits/fuji-hoei-revision/grouped-labels/groups.csv"
+    for g in read_csv(groups):
+        key = f'HO-{int(g["loc_id"]):03d}'
+        present = {u for r in records if r["SectionID"] == key for u in r["Phases"].split("+")}
+        if g["kind"] == "alphabet" and present and present.isdisjoint(g["files"]):
+            partial.add(key)
+    phases = phase_bytes(records, complete={"HO-006", "HO-028", "YM"}, partial=partial)
     files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phases
     receipt["phases_sha256"] = sha256(phases).hexdigest()
+    for p in (groups, DATA / "audits/fuji-hoei-revision/gsj-review/observations.csv"):
+        receipt["section_sha256"][str(p.relative_to(ROOT))] = sha256(p.read_bytes()).hexdigest()
     receipt["section_sha256"]["data/audits/fuji-1707/yamanaka.csv"] = sha256(
         (audit.parent / "yamanaka.csv").read_bytes()).hexdigest()
     files[audit / "provenance.json"] = json_bytes(receipt)
