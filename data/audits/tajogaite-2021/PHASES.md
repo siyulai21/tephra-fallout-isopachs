@@ -1,6 +1,18 @@
 # Tajogaite · from the first falls to the December shutdown
 
-[Signed survey](README.md) · [340 readings at 287 sections](../../inputs/tajogaite-2021-phases.csv) · [285-site expansion](../../inputs/tajogaite-2021-expanded-reported.csv) · [Fitting data](../../inputs/tajogaite-2021-expanded-fitting.csv) · [Transport-trend map](../../../eruptions/tajogaite-2021/results/expanded-transport-trend.png)
+**[Expanded map](../../../eruptions/tajogaite-2021/results/expanded.png)** · Angular Reach with regional flanks · 285 sites · **0.068965 km³** of bulk fallout
+
+The 95% intervals cover 69 of 72 measured distal beds. The 1 cm contour misses eight of the 234 measured beds at least that thick.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.089 (263) | 98.8% | 0.279 (21) | — | 6.017 (1) |
+| Quadrants | 1.221 (263) | 95.9% | 0.402 (21) | — | 6.397 (1) |
+| Outer distance band | 1.431 (72) | 95.8% | — | — | — |
+
+The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 6 displayed levels. The pointwise quartile maps integrate to 0.02918 and 0.2071 km³. Segmented exponential, power law and Weibull extrapolations give 0.02097, 2.13 and 0.01754 km³ respectively.
+
+[Signed survey](README.md) · [340 readings at 287 sections](../../inputs/tajogaite-2021-phases.csv) · [285-site expansion](../../inputs/tajogaite-2021-expanded-reported.csv) · [Fitting data](../../inputs/tajogaite-2021-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/tajogaite-2021/results/expanded-transport-trend.png)
 
 The expanded map uses three additional ground or outcrop constraints. Two more logs inform the stratigraphy only. The earlier [search and exclusions](SEARCH.md), [position audit](POSITION.md) and [building study](CORAZONCILLO.md) remain the record of rejected readings, alternatives and previous treatment of these sites.
 

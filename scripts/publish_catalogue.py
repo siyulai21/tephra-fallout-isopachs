@@ -7,12 +7,14 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from PIL import Image
 
 from benchmarks.wrapped_angular import has_wrapped_archive
 from benchmarks.wrapped_angular.catalogue import ARCHIVE_HEADING, INPUTS, input_page, split_archive
 from scripts.release_artifacts import RELEASE
 from src.empirical_isopach.core.audit import audited_data
 from src.empirical_isopach.core.catalog import datasets
+from src.empirical_isopach.core.fitting import fitting_bytes
 from src.empirical_isopach.core.numerics import using_numerics
 from src.empirical_isopach.publication import LABELS, MODEL
 from src.empirical_isopach.publication.packet import identity, verified, verified_volumes
@@ -72,6 +74,11 @@ def checked(record, review):
             or any(deposit[k] != src[k] for src in (support, review)
                    for k in ("input_sha256", "median_grid_sha256"))):
         raise ValueError(f"Check observations, map scope and geological review for {slug}")
+    check_folds(folder, path, data, meta, slug, report)
+    return report, deposit, support
+
+
+def check_folds(folder, path, data, meta, slug, report):
     scores = pd.read_csv(folder / "folds.csv")
     frame, groups = folds(path, data, meta, slug, signed=scores)
     if groups != read_json(folder / "partitions.json"):
@@ -84,7 +91,58 @@ def checked(record, review):
             saved = report["validation"][design][k]
             if saved != value and (None in (saved, value) or not np.isclose(saved, value, rtol=1e-8, atol=1e-10)):
                 raise ValueError(f"Fold summary mismatch for {slug} {design} {k}")
-    return report, deposit, support
+
+
+def expanded_fit(record, folder):
+    """Verify the refined CSV edition and its primary fit without fitting any folds."""
+    survey = record["expanded_survey"]
+    path = ROOT / "data" / survey["file"]
+    source = ROOT / "data" / survey["reported_file"]
+    data, meta = audited_data(path)
+    if fitting_bytes(source) != path.read_bytes() or meta["input_sha256"] != survey["input_sha256"]:
+        raise ValueError(f"Expanded input mismatch for {source.stem}")
+    meta["reported_source_sha256"] = digest(source)
+    with using_numerics("accelerated"):
+        expected = identity(path, meta, source.stem)
+    if not verified(folder, expected) or not verified_volumes(folder, folder / "volume-methods"):
+        raise ValueError(f"Expected a verified {MODEL} fit for {source.stem}")
+    report, receipt, support = (read_json(folder / f"{k}.json") for k in ("report", "deposit", "support"))
+    volumes = read_json(folder / "volume-methods/volume-methods.json")
+    if (volumes["input_sha256"] != meta["input_sha256"] or volumes["training_rows"] != report["training_rows"]
+            or not np.isclose(volumes["direct_km3"], receipt["median_map_volume_km3"], rtol=1e-10, atol=0)):
+        raise ValueError(f"Expanded volume mismatch for {source.stem}")
+    meta.update(catalogue_name=record["name"],
+                presentation={**record["presentation"], **survey.get("presentation", {})})
+    if (report["training_rows"] != data.row_ids.tolist() or report["observations"] != len(data.xy)
+            or report["conditional_interval95_km3"] is not None
+            or not receipt["integration_passed"] or not receipt["thickness_band"]["passed"]
+            or any(receipt[k] != support[k] for k in ("model", "input_sha256", "median_grid_sha256"))):
+        raise ValueError(f"Expanded map mismatch for {source.stem}")
+    check_folds(folder, path, data, meta, source.stem, report)
+    return data, meta, report, receipt, support
+
+
+def expanded_map(record):
+    """Check the published plate against the primary method and both field tables."""
+    survey = record["expanded_survey"]
+    results = CASES / record["slug"] / "results"
+    current = "model" in survey
+    image = results / ("expanded.png" if current else "expanded-transport-trend.png")
+    if digest(image) != survey["map_sha256"]:
+        raise ValueError(f"Review the {record['slug']} expanded survey map")
+    if not current:  # Pre-#340 comparisons
+        return None
+    source = ROOT / "data" / survey["reported_file"]
+    path = ROOT / "data" / survey["file"]
+    presentation = {**record["presentation"], **survey.get("presentation", {})}
+    with Image.open(image) as plate:
+        info = plate.text
+    if (survey["model"] != MODEL or info["Model"] != MODEL
+            or info["Title"] != presentation["title"] or not info["Description"].endswith(LABELS[MODEL])
+            or info["ReportedSHA256"] != digest(source) or fitting_bytes(source) != path.read_bytes()
+            or info["InputSHA256"] != survey["input_sha256"] or digest(path) != survey["input_sha256"]):
+        raise ValueError(f"Stale expanded survey publication for {record['slug']}")
+    return float(info["MedianMapKM3"])
 
 
 def row_for(record, report, deposit, support, review):
@@ -158,9 +216,15 @@ def evidence(record):
                  f"{counts['complete']} complete, {counts['partial']} partial, {counts['unknown']} unknown")
     if survey := record.get("expanded_survey"):
         text += (f"\n\n**Expanded field survey** · [Reported CSV]({data}{survey['reported_file']})"
-                 f" · [Fitting CSV]({data}{survey['file']})"
-                 " · [Transport-trend isopachs](results/expanded-transport-trend.png)"
-                 f" · [Phase assignments and holdout results]({data}{survey['audit']})")
+                 f" · [Fitting CSV]({data}{survey['file']})")
+        volume = expanded_map(record)
+        if volume is not None:
+            text += (f" · [{LABELS[MODEL]} map](results/expanded.png) · **{fmt(volume, '.4g')} km³**"
+                     f" · [Holdouts, volumes and phase assignments]({data}{survey['audit']})")
+        else:
+            # Pre-#340 comparisons have only a signed image.
+            text += (" · [Transport-trend isopachs](results/expanded-transport-trend.png)"
+                     f" · [Phase assignments and holdout results]({data}{survey['audit']})")
         if note := survey.get("revision_note"):
             text += f"\n\n{note}"
     return text

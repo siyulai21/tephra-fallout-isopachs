@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [294 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 12 partial, 282 unknown
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/shikotsu-1/PHASES.md)
+**Expanded field survey** · [Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **181.9 km³** · [Holdouts, volumes and phase assignments](../../data/audits/shikotsu-1/PHASES.md)
 
 The expanded survey uses ≥360 cm at Opoppu and treats six measured basal packages as minima for the eruption. At C9001C, 4–24 cm brackets the relogged deposit. The map below retains the earlier constraints.
 

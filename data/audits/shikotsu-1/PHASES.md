@@ -1,6 +1,18 @@
 # Shikotsu · separating fall beds from flow deposits
 
-[Original 292-site survey](README.md) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Revised survey](../../inputs/shikotsu-1-expanded-reported.csv) · [Fitting data](../../inputs/shikotsu-1-expanded-fitting.csv) · [Transport-trend map](../../../eruptions/shikotsu-1/results/expanded-transport-trend.png)
+**[Expanded map](../../../eruptions/shikotsu-1/results/expanded.png)** · Angular Reach with regional flanks · 292 sites · **181.94 km³** of bulk fallout
+
+The revised constraints change the roles of seven readings while retaining all 292 positions. Distal prediction intervals cover 61 of 65 measured beds at the 95% level.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.322 (231) | 95.5% | 1.422 (47) | 0.487 (5) | 1.774 (9) |
+| Quadrants | 1.740 (231) | 98.2% | 1.000 (47) | 0.381 (5) | 1.420 (9) |
+| Outer distance band | 1.767 (65) | 93.8% | 3.154 (2) | 1.252 (2) | 2.140 (4) |
+
+The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 6 displayed levels. The pointwise quartile maps integrate to 112.4 and 303.5 km³. Segmented exponential, power law and Weibull extrapolations give 153.1, 1754 and 1754 km³ respectively.
+
+[Original 292-site survey](README.md) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Revised survey](../../inputs/shikotsu-1-expanded-reported.csv) · [Fitting data](../../inputs/shikotsu-1-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/shikotsu-1/results/expanded-transport-trend.png)
 
 The revised field still uses **292 positions**. At Opoppu the mapped section now has at least 360 cm of primary fall. Six earlier depths are measured basal packages. Treating them as minima changes their validation role while preserving the fitted value.
 

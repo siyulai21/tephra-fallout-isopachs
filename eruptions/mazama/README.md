@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/mazama-phases.csv) · [321 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 21 complete, 135 partial, 165 unknown
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Mazama/PHASES.md)
+**Expanded field survey** · [Reported CSV](../../data/inputs/mazama-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mazama-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **99.58 km³** · [Holdouts, volumes and phase assignments](../../data/audits/Mazama/PHASES.md)
 
 The 312-site survey adds two Saanich drill sites, one Twin Lakes trench and five conditional upper limits in Montana. The map and scores below use the original 304 sites.
 

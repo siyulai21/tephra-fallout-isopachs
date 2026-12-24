@@ -1464,24 +1464,35 @@ def preserved_survey(slug, phases):
 
 
 def expanded_plate(slug, fit, output):
-    """Caption an expanded survey from the matching transport-trend grid."""
-    from src.empirical_isopach.core.observations import read_observations
+    """Caption an expanded survey from a signed primary fit of this exact edition."""
+    from scripts.publish_catalogue import expanded_fit
     from src.empirical_isopach.visualization.deposit_field import read_grid
     from src.empirical_isopach.visualization.deposit_maps import plate
 
     record = index(json.loads((DATA / "datasets.json").read_text())["datasets"], "slug")[slug]
-    edition = record["expanded_survey"]
-    data, meta = read_observations(DATA / edition["file"])
-    receipt = json.loads((Path(fit) / "deposit.json").read_text())
-    grid = Path(fit) / "median-grid.npz"
-    if (receipt["model"] != "angular-reach+transport-trend" or not receipt["integration_passed"]
-            or meta["input_sha256"] != receipt["input_sha256"]
-            or receipt["input_sha256"] != edition["input_sha256"]
-            or sha256(grid.read_bytes()).hexdigest() != receipt["median_grid_sha256"]):
-        raise ValueError(f"Check the signed grid for {slug}")
-    if "presentation" in edition:
-        receipt["presentation"] = dict(record["presentation"], **edition["presentation"])
-    plate(output, read_grid(grid), data, meta, receipt["eruption"], receipt)
+    data, meta, _, receipt, _ = expanded_fit(record, Path(fit))
+    receipt["presentation"] = meta["presentation"]
+    with io.BytesIO() as png:
+        plate(png, read_grid(Path(fit) / "median-grid.npz"), data, meta, record["name"], receipt)
+        save_expanded_plate(png, output, receipt, meta)
+
+
+def save_expanded_plate(png, output, receipt, meta):
+    """Preserve the pixels and credits, with the exact edition on the single published PNG."""
+    from PIL import Image, PngImagePlugin
+
+    with Image.open(png) as image:
+        info = PngImagePlugin.PngInfo()
+        tags = dict(image.text, Model=receipt["model"], InputSHA256=receipt["input_sha256"],
+                    ReportedSHA256=meta["reported_source_sha256"], MedianGridSHA256=receipt["median_grid_sha256"],
+                    MedianMapKM3=str(receipt["median_map_volume_km3"]))
+        for key, value in tags.items():
+            info.add_text(key, value)
+        # An opaque alpha channel contains no information.
+        opaque = image.mode == "RGBA" and image.getextrema()[3] == (255, 255)
+        pixels = image.convert("RGB") if opaque else image
+        pixels.save(output, format="PNG", optimize=True, dpi=image.info["dpi"], pnginfo=info)
+    print(receipt["model"], sha256(Path(output).read_bytes()).hexdigest())
 
 
 def expanded_phase_bytes(slug, phases, survey):
@@ -1582,6 +1593,7 @@ def novarupta_survey(reported, phases):
 
 def verify_companions():
     """Check component registers, matching single-field surveys and rendered maps together."""
+    from scripts.publish_catalogue import expanded_map
     from src.empirical_isopach.core.fitting import fitting_bytes
 
     records = index(json.loads((DATA / "datasets.json").read_text())["datasets"], "slug")
@@ -1648,9 +1660,7 @@ def verify_companions():
         fit = fitting_bytes(source)
         if fit != (DATA / edition["file"]).read_bytes() or sha256(fit).hexdigest() != edition["input_sha256"]:
             raise ValueError(f"Check the {slug} expanded fit")
-        image = ROOT / "eruptions" / slug / "results/expanded-transport-trend.png"
-        if sha256(image.read_bytes()).hexdigest() != edition["map_sha256"]:
-            raise ValueError(f"Review the {slug} expanded survey map")
+        expanded_map(record)
         print(slug, len(phases), "phase readings,", len(survey), "expanded observations")
 
 

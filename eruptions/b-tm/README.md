@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/b-tm-phases.csv) · [152 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 39 complete, 34 partial, 79 unknown
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/b-tm-expanded-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/B-Tm/two-phase/README.md)
+**Expanded field survey** · [Reported CSV](../../data/inputs/b-tm-expanded-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **41.6 km³** · [Holdouts, volumes and phase assignments](../../data/audits/B-Tm/two-phase/README.md)
 
 The 152-site survey adds Morikawa 3 and 4 and the Atosanupuri borehole. It corrects section V and five Japanese positions, identifies the Nakanogawa hand core and counts Tashirotai once. The map and scores below use the original 150 sites.
 

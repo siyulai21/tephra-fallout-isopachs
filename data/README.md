@@ -10,7 +10,7 @@ Set `"wrapped_archive": false` in [the registry](datasets.json) for a new erupti
 
 For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`. The signed survey retains its original reported and fitting files.
 
-An optional `expanded_survey` links a newer single-field edition to its reported and fitting CSVs, audit and transport-trend map checksums. The case page links these products. Run `python -m benchmarks.phase_sources --verify-companions` to check each expanded survey against its source sections. The master export follows the signed catalogue edition, so a locality appears only once.
+An optional `expanded_survey` links a newer single-field edition to its reported and fitting CSVs, audit and reviewed reconstruction. The case page links these products. Run `python -m benchmarks.phase_sources --verify-companions` to check each expanded survey against its source sections. The master export follows the signed catalogue edition, so a locality appears only once.
 
 For [Aniakchak](audits/aniakchak-1931/PHASES.md) and [Aira](audits/aira-osumi/PHASES.md) the expanded edition changes the target from opening fall to preserved airborne material across phases. Missing beds can leave only a minimum on the sequence. A ceiling on a single bed cannot cap an unknown total. Compare these surveys with care, especially where few complete measurements are available.
 
@@ -34,17 +34,31 @@ For [Satsuma](audits/Sakurajima-Satsuma/PHASES.md) the expanded field replaces t
 
 The [Novarupta revision](audits/novarupta-1912/LAYERS.md#kodiak-and-shuyak) adds six island profiles and treats the preserved Lower Mageik Creek stack as a minimum. Two additional local sections enter only the phase register.
 
-To reproduce an expanded edition in a fresh directory, set `slug` to `aniakchak-1931-t1`, `aira-osumi`, `pinatubo-1991-layer-c`, `taupo-232`, `askja-1875`, `el-chichon-1982`, `hudson-1991`, `fuji-1707`, `cordon-caulle-2011`, `sakurajima-satsuma`, `sakurajima-bunmei`, `hunga-2022`, `aso-4`, `shikotsu-1`, `novarupta-1912` or `tajogaite-2021` from the repository root.
+## Publishing an expanded survey
+
+Use the repository’s primary method for every new or refined publication. Check `tephra-isopachs methods` and [the publication guidance](../AGENTS.md). The default is currently `angular-reach+regional-flanks`. An expanded survey and the original catalogue fit can have the same site count and different evidence.
+
+The expanded audit tables report equal-fold mean negative log losses by evidence type. Counts are held-out observations. Coverage refers to 95% predictive intervals for measured beds. Minima enter the fit as points and the score as exceedance events. Quartile volumes integrate pointwise surfaces. They do not form a joint volume interval. The three thickness–area extrapolations can be sensitive to distant unmeasured tails.
+
+Set `slug` to the registry key. Check the expanded `reported_file`, `file` and fitting `input_sha256` first. If the signed publication matches the primary method and both CSVs, leave it in place. Run `python -m scripts.publish_catalogue --verify` to check published editions. A verified fit of the exact survey can supply any missing publication products directly from its grid.
+
+Only when a matching fit is unavailable, use a fresh directory and the CLI default. The fit includes the thickness–area estimates.
 
 ```sh
 source_csv="data/inputs/$slug-expanded-reported.csv"
 fit_dir="results/$slug-expanded"
-tephra-isopachs fit "$source_csv" --model angular-reach+transport-trend --numerics accelerated --output "$fit_dir"
-tephra-isopachs volumes "$source_csv" --fit "$fit_dir" --output "$fit_dir/volume-methods"
-python -m benchmarks.phase_sources --expanded-plate "$slug" "$fit_dir" "$fit_dir/expanded-transport-trend.png"
+tephra-isopachs fit "$source_csv" --numerics accelerated --output "$fit_dir"
 ```
 
-### Phase table columns
+For a missing or stale publication set `fit_dir` to the verified fit. The following command checks the method, source and fitting files, grid, volume calculations, training and holdout IDs, then draws the map from the saved grid.
+
+```sh
+python -m benchmarks.phase_sources --expanded-plate "$slug" "$fit_dir" "results/$slug-expanded.png"
+```
+
+Review the map at all three scales. Replace the earlier expanded image with `eruptions/<slug>/results/expanded.png` and register the printed `model` and `map_sha256` in `expanded_survey`. The PNG carries the method, median volume and hashes of the reported CSV, fitting CSV and grid. Publish the holdouts, volumes and limitations in the field audit and refresh the [case links](../scripts/README.md). Keep the full fit in the ignored results directory. Verify the companions and both catalogue builders. Unchanged expanded comparisons from before [#340](https://github.com/siyulai21/tephra-fallout-isopachs/pull/340) retain their historical maps until their next revision.
+
+## Phase table columns
 - `SectionID`: Unique ID linking rows demonstrably measured at the exact same physical outcrop/core (never shared across non-coincident nearby coordinates).
 - `Phases`: Exact stratigraphic unit set $S_i$ represented by the row (e.g., A, B, A+B, ALL, or undifferentiated; if ambiguous, list candidate sets separated by `|`, e.g., `A|A+B`).
 - `SequenceScope`: One of `single_phase`, `phase_subset`, `cumulative_all`, `undifferentiated_distal`.

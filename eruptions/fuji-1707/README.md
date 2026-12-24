@@ -10,7 +10,9 @@
 
 [Phase observations](../../data/inputs/fuji-1707-phases.csv) · [140 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 8 complete, 40 partial, 92 unknown
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/fuji-1707/speedway/README.md)
+**Expanded field survey** · [Reported CSV](../../data/inputs/fuji-1707-expanded-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **0.3818 km³** · [Holdouts, volumes and phase assignments](../../data/audits/fuji-1707/speedway/README.md)
+
+The expanded survey combines eight whole sections and 132 minima for Hōei fallout. The map and scores below use the 69 observations of Unit A alone.
 
 The narrow eastern tip is sensitive to grid spacing. The unsampled vent peak is about 211 m, far above any measured Unit A thickness. Treat that peak as unsupported extrapolation. The 50 and 60 cm readings may belong to the later Ho-Ib fall. The phase register flags both. Its Lake Yamanaka cores give no separate A thickness. **The 277.7° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

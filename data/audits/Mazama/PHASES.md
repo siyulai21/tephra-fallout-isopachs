@@ -1,5 +1,17 @@
 # Mazama field sections, Saanich Inlet drill sites and Montana ash beds
 
+**[Expanded map](../../../eruptions/mazama/results/expanded.png)** · Angular Reach with regional flanks · 312 sites · **99.58 km³** of bulk fallout
+
+The 95% intervals cover 79.2% of measured beds on average across withheld quadrants. The five Montana ceilings depend on the interpretation of the host sediment.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.974 (49) | 87.5% | 0.678 (132) | 0.221 (101) | 2.934 (30) |
+| Quadrants | 2.358 (49) | 79.2% | 1.456 (132) | 0.108 (101) | 3.566 (30) |
+| Outer distance band | 1.582 (19) | 94.7% | 0.473 (2) | 0.238 (49) | 2.697 (8) |
+
+The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 11 displayed levels. The pointwise quartile maps integrate to 67.99 and 149.9 km³. Segmented exponential, power law and Weibull extrapolations give 88.92, 368.8 and 316.2 km³ respectively.
+
 The [phase table](../../inputs/mazama-phases.csv) has **525 readings at 321 sections**. It covers all [304 climactic records](../../inputs/mazama-young-sections-reported.csv), nine additional Young sections, two marine sites, one trench and five Montana exposures. The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The wider field sequence also contains possible precursors. Keep the two inputs separate.
 
 ## Which units can be reconstructed together?
@@ -99,9 +111,9 @@ RWL-5 has the greatest location uncertainty. The section uses government lots in
 
 ## Expanded climactic survey
 
-[312 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Three-scale isopachs](../../../eruptions/mazama/results/expanded-transport-trend.png)
+[312 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/mazama/results/expanded-transport-trend.png)
 
-Use `tephra-isopachs fit data/inputs/mazama-expanded-reported.csv --model angular-reach+transport-trend --numerics accelerated --output results/mazama-expanded` in a fresh directory. Repeat with `angular-reach+regional-flanks` for the gap and flank comparison. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
+The [expanded publication](../../README.md#publishing-an-expanded-survey) uses the 312-site regional-flanks fit. The historical transport comparison used `--model angular-reach+transport-trend`. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
 
 ### Effect of the Montana limits
 

@@ -10,7 +10,7 @@
 
 [Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [103 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 40 complete, 36 partial, 27 unknown
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/novarupta-1912/LAYERS.md)
+**Expanded field survey** · [Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **18.3 km³** · [Holdouts, volumes and phase assignments](../../data/audits/novarupta-1912/LAYERS.md)
 
 The 78-site survey adds two Kodiak soil profiles and four Shuyak marsh sections. Ignimbrite eroded B2 at Lower Mageik Creek, so 341 cm is a minimum. The 72-site map and scores below retain the earlier reading.
 
