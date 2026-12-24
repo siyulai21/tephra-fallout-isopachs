@@ -1,7 +1,7 @@
 {
   "identity": {
-    "model": "angular-reach+transport-trend",
-    "protocol": "angular-reach-transport-trend-v1",
+    "model": "angular-reach+gap-thinning",
+    "protocol": "angular-reach-gap-thinning-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
     "engine_sha256": "c60c857cd35312e7ff44d8263f5cab6e752059f168fa694e53ec6653a463806c",
@@ -50,12 +50,16 @@
     30
   ],
   "fit": {
-    "model": "angular-reach+transport-trend",
-    "protocol": "angular-reach-transport-trend-v1",
+    "model": "angular-reach+gap-thinning",
+    "protocol": "angular-reach-gap-thinning-v1",
     "input_sha256": "c4084193b73ddf628c5a9fd01ccd8c843010485b97fbee44daa36a93edc745d4",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
+    "gap_thinning": {
+      "centre_deg": 308.6527639611004,
+      "width_deg": 318.2880329834594
+    },
     "protected_arcs_deg": [
       {
         "centre": 312.8491003076782,
@@ -69,7 +73,7 @@
       867.4983462990728,
       1734.9966925981455
     ],
-    "station_max_error_log10_cm": 0.00017399256956079912
+    "station_max_error_log10_cm": 0.00016092498946812528
   },
   "validation": {
     "distal": {
@@ -77,10 +81,10 @@
       "minimum": 0,
       "upper": 0,
       "interval": 2,
-      "measured_nll": 0.6955925604835693,
+      "measured_nll": 0.6588209895743347,
       "minimum_nll": null,
       "upper_nll": null,
-      "interval_nll": 1.366640825392134,
+      "interval_nll": 1.3279557492572347,
       "coverage50": 0.5,
       "coverage95": 1.0,
       "checks": true
@@ -90,11 +94,11 @@
       "minimum": 1,
       "upper": 0,
       "interval": 4,
-      "measured_nll": 0.7608988410374976,
-      "minimum_nll": 1.2909552691414428,
+      "measured_nll": 0.7777064233384543,
+      "minimum_nll": 1.2934797945348906,
       "upper_nll": null,
-      "interval_nll": 1.7424268180066196,
-      "coverage50": 0.6726190476190477,
+      "interval_nll": 1.6692242692079902,
+      "coverage50": 0.636904761904762,
       "coverage95": 1.0,
       "checks": true
     }

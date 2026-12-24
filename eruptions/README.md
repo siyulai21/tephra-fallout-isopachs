@@ -2,11 +2,11 @@
 
 ## Angular Reach + gap thinning
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-salak-orange-tuff/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · [Earlier transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-reclus-r1/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/gap-thinning.md) · [Earlier transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
 
-**50 eruptions · 5,904 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
+**51 eruptions · 5,934 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
 
-Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.358 and 1.536 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
+Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.346 and 1.518 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
 
 | Eruption and mapped fallout | Sites | Median km³ | Gap volume | Geographic coverage | Distal coverage |
 |---|---:|---:|---:|---:|---:|
@@ -41,6 +41,7 @@ Gap volume is the share between the two most widely separated adjacent station b
 | [Novarupta (Katmai) · 6–8 June 1912](novarupta-1912/README.md)<br>Primary airfall, Episodes I–III | 72 | 19.37 | 1.9% | 95.0% | 100.0% |
 | [Oldoinyo Lengai (Tanzania) · 2007–08 CE](oldoinyo-lengai-2007/README.md)<br>Cumulative ash and lapilli fall across all explosive phases | 146 | 0.08778 | 12.9% | 98.4% | 100.0% |
 | [Mount Pinatubo climactic eruption · 15 June 1991 CE](pinatubo-1991-layer-c/README.md)<br>Climactic Layer C airfall · **check warnings** | 235 | 5.553 | 2.2% | 97.3% | 57.7% |
+| [Reclús R1 (southern Patagonia, Chile and Argentina) · ~14.9 cal ka BP](reclus-r1/README.md)<br>Whole primary R1 fall, including three successive beds at Lago Dorotea · **check warnings** | 30 | 16.59 | 64.3% | 100.0% | 100.0% |
 | [El Reventador (Ecuador) · 3 November 2002](reventador-2002/README.md)<br>Ash fall observed 3–6 November, mixed compaction · **check warnings** | 68 | 0.08529 | 10.2% | 86.1% | 50.0% |
 | [Sakurajima An-ei eruption · 1779–1782 CE](sakurajima-anei/README.md)<br>P2 airfall | 97 | 2.856 | 1.7% | 88.6% | 77.8% |
 | [Sakurajima Bunmei eruption · 1471–1476 CE](sakurajima-bunmei/README.md)<br>P3 Plinian airfall · **check warnings** | 113 | 0.5819 | 10.2% | 86.9% | 100.0% |

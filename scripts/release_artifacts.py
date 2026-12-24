@@ -16,7 +16,7 @@ MANIFEST = Path(__file__).with_name("release-artifacts.sha256")
 SOURCE = "f9da69d001011a9e3653ea4afd4e78e09833502c"
 DOWNLOADS = "https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/"
 ARCHIVE_RELEASE = DOWNLOADS + "atlas-contour-bands/"
-RELEASE = DOWNLOADS + "atlas-salak-orange-tuff/"
+RELEASE = DOWNLOADS + "atlas-reclus-r1/"
 # Each earlier posterior stays on its original release when the atlas gains a plate.
 POSTERIORS = {
     "vesuvius-1631-posterior.npz": DOWNLOADS + "artifacts-vesuvius-1631/",

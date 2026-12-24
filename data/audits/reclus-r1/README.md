@@ -69,3 +69,61 @@ The [other-site register](archive-sites.json) retains ten localities outside the
 Use **about 14.9 cal ka BP** from S11 as the catalogue label. The [contact-by-contact age check](ages/README.md) cannot establish a common precise age. In particular, QL-4294 below the CR ash and RC491 below RTB-2B look young. Dates immediately around PA and PCH scatter or reverse. Keep these correlations conditional. The age assigned to R1 as a tie in a later core is not an independent eruption date.
 
 S11 gives **>5 km³**. The [area check](area/README.md) and [volume audit](volume-check/README.md) show that their map and area plot disagree. Their contours have no weight in this fit. The observed sector covers less than an eighth of the compass. Sediment accumulation, a missing proximal field and large unsurveyed areas limit any comparison to a regional volume.
+
+## Sensitivity to the field evidence
+
+The largest change comes from dropping 18 sediment records. The gap-thinning integral rises from 16.57 to 25.93 km³. The reduced survey loses six of the eight sites within 130 km and all three sites beyond 390 km. This comparison cannot distinguish sediment bias from spatial coverage. Switching the LPA reading to 1.5 cm lowers the same integral by 10.0%. Dropping the four positions that plot in water lowers it by 13.4%. The site positions and field interpretations were fixed before scoring. None of these substitutions sets the published inputs.
+
+**Coarse median integrals in bulk km³** use a common 48-angle, 97-radius grid for comparison. The [results](sensitivity.csv) also give areas at 2, 8 and 32 cm and eight outer 2 cm reaches. Refer to the signed case packets for the finer publication grids, integration checks and holdouts. These exploratory refits use no holdouts for selection.
+
+| Change | Sites | Gap thinning | Transport trend |
+|---|---:|---:|---:|
+| Principal records | 30 | 16.57 | 17.59 |
+| Substitute alternative PATICE positions for LA, LD, VB and SE | 30 | 16.56 | 17.60 |
+| Drop CAB, PH, CV1 and LL | 26 | 14.34 | 15.10 |
+| Drop Vega Benítez | 29 | 16.73 | 17.76 |
+| Drop Cerro Benítez | 29 | 16.75 | 17.78 |
+| Drop both Benítez cores | 28 | 16.89 | 17.93 |
+| Drop all lake, mire, bog and peat groups listed below | 12 | 25.93 | 28.02 |
+| Use 1.5 cm at Potrok Aike | 30 | 14.92 | 15.93 |
+| Drop Potrok Aike | 29 | 16.29 | 17.33 |
+| Drop CR, PCH and RTB-2 with age conflicts | 27 | 17.01 | 18.12 |
+| Drop legacy La Discordia, retain RTB-2 | 29 | 16.68 | 17.74 |
+| Drop legacy Punta Arenas core, retain PU98 | 29 | 16.68 | 17.76 |
+| Use all four low endpoints | 30 | 16.90 | 18.00 |
+| Use all four high endpoints | 30 | 16.58 | 17.61 |
+| Drop the four intervals | 26 | 17.91 | 19.02 |
+| Add four sheltered deposits using grouped minima | 34 | 15.14 | 15.90 |
+| Add the alternative shelter readings | 34 | 15.53 | 16.34 |
+
+The broad removal drops LD, VB, LA, PD, SE, CB, LPA, EO-2, CC, BF, PU, PH, ES, CM, RG, PY, LL, PU98. These groups follow the observation setting recorded in the ledger. Glaciolacustrine outcrops remain. The shelter comparisons deliberately admit an uncertain vertical component. The first uses >40 cm for AQ, CV and DH and 4 cm for 3AR. The second substitutes 19 cm at AQ and 37 cm at CV as low alternatives. Both remain outside the publication inputs. For the four position substitutions use the corresponding -P rows in [locations.csv](stern/locations.csv).
+
+To repeat the screen, apply each change independently to the reported records and regenerate fitting bytes with the project’s reported-minimum policy. In accelerated mode fit `angular-reach+gap-thinning` and `angular-reach+transport-trend` at the same vent. For each predictor use `sample_field(Median(fit), data, latitude, n_angles=48, n_radii=97)`, `within_cells(field, [2., 8., 32.])` and every sixth entry of `field.outer_crossings(2.)` clockwise from north. Volumes integrate the entire grid. No regional ellipse or additional detection threshold enters a refit.
+
+## Model comparison and verification
+
+All three fits use identical, buffered training and test IDs. Four geographic folds have 22 training sites each and withhold 7, 8, 7 and 8 sites. The outer-distance test withholds eight. The closest cross-split pair is 10.38 km apart, so nearby core pairs cannot train for each other. No quadrant score exists because the entire survey lies in one quadrant. The table lists measured negative log predictive density in log cm and nominal 95% coverage, geographic then distal. Each populated fold has equal weight. The pointwise quartile integrals are not a joint interval for total volume.
+
+| Model | Median km³ | Q25 / Q75 km³ | Outside hull | Beyond farthest | Loss | Coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| Gap thinning | 16.585 | 8.235 / 38.185 | 88.6% | 19.7% | 0.778 / 0.659 | 100.0% / 100.0% |
+| Transport trend | 17.605 | 8.712 / 40.423 | 88.9% | 19.1% | 0.761 / 0.696 | 100.0% / 100.0% |
+| Smooth narrow | 17.618 | 8.771 / 40.359 | 88.9% | 19.2% | 0.764 / 0.689 | 100.0% / 100.0% |
+
+See the [case page](../../../eruptions/reclus-r1/README.md) for the catalogue edition and linked transport-trend reconstruction. Smooth narrow is a local comparison only. Its mapped 1 cm contour includes all 30 sites. 65.2% of its volume falls in the empty angular sector. Spatial transfer to the unsurveyed sides and to the vent remains untested.
+
+### Replay
+
+The [manifest](provenance.json) records SHA-256 hashes of the working editions. The S08 table hashes refer to the publisher HTML fetched during this search, which can vary with page furniture. The field locators and printed values take precedence over page layout. Papers and third-party workbooks stay outside Git. Use the [project environment](../../../README.md) and fresh output directories.
+
+```sh
+python -m benchmarks.minimum_fit_inputs --bed-sums reclus-r1
+python -m pytest -q tests/test_phases_schema.py -k reclus
+python -m benchmarks.principal_input_figures reclus-r1 --verify
+for method in gap-thinning transport-trend smooth-narrow
+do
+    tephra-isopachs fit reclus-r1 --model angular-reach+"$method" --numerics accelerated --output "results/check-r1-$method"
+done
+python -m scripts.publish_catalogue --verify
+python -m scripts.build_catalogue --verify
+```
