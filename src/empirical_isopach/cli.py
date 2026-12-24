@@ -56,6 +56,13 @@ def main(argv=None):
     joint.add_argument("--fixed-total", action="store_true",
                        help="Always partition the sequence fit, even with sufficient phase data")
     joint.add_argument("--ghost", help="Name in --phases lacking direct readings, given a 10%% prior share")
+    joint.add_argument("--from-sections", action="store_true",
+                       help="Fit one sequence constraint per disjoint SectionID, then estimate its shares")
+    joint.add_argument("--crosswind", action="store_true",
+                       help="Apply experimental crosswind thinning when fitting new fields")
+    joint.add_argument("--split-lobes", nargs=4, metavar=("UNIT", "BISECTOR_DEG", "CW", "CCW"),
+                       help="Split a pooled unit on a fixed total. Apply separate crosswind "
+                            "priors to the clockwise and counterclockwise branches.")
     joint.add_argument("--output", required=True, type=Path)
     active = registry()
     models = registry(*reference_models())
@@ -96,14 +103,16 @@ def main(argv=None):
                              undifferentiated_as_total=args.undifferentiated_as_total,
                              latent_phase=args.latent_phase, sequence_fit=args.sequence_fit,
                              sequence_input=args.sequence_input, fixed_total=args.fixed_total,
-                             ghost=args.ghost)
+                             ghost=args.ghost, from_sections=args.from_sections, use_crosswind=args.crosswind,
+                             split_lobes=args.split_lobes)
             except (ValueError, FileNotFoundError) as exc:
                 parser.error(str(exc))
         if result.get("partition"):
             print("Using fixed sequence fractions.", result["partition"]["reason"])
+        assumed = result.get("section_fit", {}).get("assumed", result["assumed_totals"])
         print(f"Development sum {result['total_km3']:.5g} km³. "
-              f"Assumed {len(result['assumed_totals'])} undifferentiated total(s). "
-              f"Omitted {len(result['unresolved'])} unresolved record(s). Inspect every phase in {args.output}")
+              f"Assumed {len(assumed)} total(s). "
+              f"Unassigned to phases {len(result['unresolved'])}. Inspect every phase in {args.output}")
         return
     if args.command in ("fit", "global", "compare"):
         from .models.wrapped_angular.report import wrapped_dataset

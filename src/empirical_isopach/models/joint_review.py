@@ -143,27 +143,45 @@ def _plate(path, grid, data, title, volume, *, whole=None, latent=False):
 
 def _conditional(model, output, grids, report):
     from .fractions import diagnostics
+    from .lobes import Branches
 
     study, shares = model.design, model.fractions
     details = diagnostics(study, model.sequence, shares)
     report.update(details)
+    paired = isinstance(shares, Branches)
+    fit = shares.pooled if paired else shares
     report["partition"] = dict(
         reason="Required fixed total" if model.forced else "Insufficient independent phase support",
-        unsupported=model.unsupported, ghost=model.ghost, coefficients=shares.coefficients.tolist(),
-        centre=shares.centre, radius=shares.radius, anchor=shares.anchor)
-    for i, (name, grid) in enumerate(zip(study.names, grids, strict=True)):
+        unsupported=model.unsupported, ghost=model.ghost, coefficients=fit.coefficients.tolist(),
+        centre=fit.centre, radius=fit.radius, anchor=fit.anchor)
+    if paired:
+        col = fit.opening.column
+        unit = study.names[col]
+        report["partition"]["opening"] = dict(
+            observed_units=study.names, pooled=unit, branches=shares.names[col:col+2],
+            bisector_deg=np.degrees(fit.opening.bisector), radius_km=fit.opening.radius,
+            bands=[[asdict(b) for b in f.bands] for f in shares.flanks] if shares.flanks else None,
+            warning="Hypothetical lobes. Field observations constrain only their sum.")
+        row = report["recombined"][unit]
+        row["evidence"] = [study.evidence[j] for j in np.flatnonzero(study.direct(col))]
+        _plate(output / "recombined.png", sum_grid(grids[col:col+2]), study.table.data.subset(study.direct(col)),
+               f"{unit} (recombined)", row["conditional_km3"])
+    for number, (name, grid) in enumerate(zip(shares.names, grids, strict=True), 1):
         row = report["phases"][name]
         row["volume_km3"] = row["conditional_km3"]
+        branch = name not in study.names
+        i = fit.opening.column if branch else study.names.index(name)
         mask = study.direct(i)
-        row["evidence"] = [study.evidence[j] for j in np.flatnonzero(mask)]
+        row["evidence"] = [] if branch else [study.evidence[j] for j in np.flatnonzero(mask)]
         label = row["geological_screen"]["disposition"]
         if not mask.any():
             mask = [any(i in group for group in op) for op in study.operators]
-        _plate(output / f"phase-{i+1}.png", grid, study.table.data.subset(mask),
+        _plate(output / f"phase-{number}.png", grid, study.table.data.subset(mask),
                f"{name} (conditional, {label})", row["volume_km3"], latent=not row["direct_locations"])
 
 
-def write_review(model, output, *, excluded=(), minimum_sections=(), sequence_record=None):
+def write_review(model, output, *, excluded=(), minimum_sections=(), sequence_record=None,
+                 sections=None, use_crosswind=False):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     study = model.design
@@ -172,10 +190,12 @@ def write_review(model, output, *, excluded=(), minimum_sections=(), sequence_re
     grids = fields(model)
     total = model.sequence if conditional else sum_grid(grids)
     np.savez_compressed(output / "fields.npz", radii_km=total.radii, axis=total.axis,
-                        names=np.array(study.names), vent_lonlat=table.vent,
+                        names=np.array(model.fractions.names if conditional else study.names),
+                        vent_lonlat=table.vent,
                         phase_log10_cm=[g.log10_cm for g in grids], total_log10_cm=total.log10_cm)
     report = dict(status="development only, no joint interval or coverage guarantee",
-                  base=joint.gap_thinning.NAME, numerics=current_backend().name,
+                  base=joint.crosswind.NAME if use_crosswind else joint.gap_thinning.NAME,
+                  numerics=current_backend().name,
                   input_sha256=table.sha256, vent_lonlat=table.vent, excluded=sorted(excluded),
                   assumed_totals=study.assumed_totals,
                   assumed_total_constraints=_assumed_constraints(study),
@@ -192,7 +212,20 @@ def write_review(model, output, *, excluded=(), minimum_sections=(), sequence_re
     report["total_km3"] = sum(r["volume_km3"] for r in report["phases"].values())
     all_phases = (tuple(range(len(study.names))),)
     whole = np.array([op == all_phases for op in study.operators], dtype=bool)
-    _plate(output / "sum.png", total, table.data, "Sum of declared phases", report["total_km3"], whole=whole)
+    if sections is not None:
+        report["section_fit"] = dict(
+            assumed=sections.assumed, unbounded=sections.unbounded,
+            measured_denominators=sorted(sections.exact_totals()),
+            stacks=[dict(section=name, evidence=ids, kind=kind, completeness=sections.completeness[i],
+                         value_cm=float(np.exp(sections.data.log_value[i])),
+                         upper_cm=float(np.exp(sections.data.interval_log_upper[i])) if kind == "range" else None)
+                    for i, (name, ids, kind) in enumerate(zip(
+                        sections.ids, sections.evidence, np.select(
+                            [sections.data.interval, sections.data.censored, sections.data.reported_minimum],
+                            ["range", "upper", "minimum"], "measured"), strict=True))])
+        _plate(output / "sum.png", total, sections.data, "One constraint per section", report["total_km3"])
+    else:
+        _plate(output / "sum.png", total, table.data, "Sum of declared phases", report["total_km3"], whole=whole)
     (output / "review.json").write_text(json.dumps(report, indent=2, allow_nan=False,
                                                    default=lambda v: v.item()) + "\n")
     return report
@@ -257,7 +290,8 @@ def _sequence(folder, source, vent, output):
 
 def run(source, phases, output, *, exclude=(), minimum_sections=(),
         undifferentiated_as_total=True, latent_phase=None, sequence_fit=None,
-        sequence_input=None, fixed_total=False, ghost=None):
+        sequence_input=None, fixed_total=False, ghost=None, from_sections=False, use_crosswind=False,
+        split_lobes=None):
     """Use a registered companion alone, or an explicit template-format CSV."""
     if Path(output).exists():
         raise ValueError("Use a fresh joint output directory")
@@ -267,22 +301,49 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(),
         raise ValueError("Unknown excluded EvidenceID")
     if any(r.section in minimum_sections and r.evidence in exclude for r in table.readings):
         raise ValueError("Cannot partially omit a section selected for minimum reconstruction")
+    if from_sections and (sequence_fit is not None or sequence_input is not None
+                          or minimum_sections or latent_phase is not None):
+        raise ValueError("Section fitting builds its own sequence. Use --ghost for an unmeasured phase")
     if latent_phase is not None:
         phases = (*phases, latent_phase)
-    if undifferentiated_as_total:
+    if undifferentiated_as_total and not from_sections:
         removed = {r.section for r in table.readings if r.evidence in exclude}
         if any(r.section in removed and r.evidence not in exclude and r.phases == "undifferentiated"
                for r in table.readings):
             raise ValueError("Cannot convert a remaining component to a total after exclusions")
     table = table.select([row.evidence not in exclude for row in table.readings])
     compiled = design(table, phases, minimum_sections=minimum_sections,
-                      undifferentiated_as_total=undifferentiated_as_total)
+                      undifferentiated_as_total=undifferentiated_as_total and not from_sections)
+    if from_sections:
+        from ..core.sections import reduce_sections
+        from ..visualization.deposit_field import sample_field
+        from . import wrapped_checks
+        from .wrapped_angular.reach import ProtectedReach
+
+        sections = reduce_sections(table, assume_undifferentiated=undifferentiated_as_total)
+        if not joint.valid_training(sections.data):
+            raise ValueError("Insufficient independent section support")
+        fitter = joint.crosswind.fit if use_crosswind else joint.gap_thinning.fit
+        base = fitter(sections.data.canonical(), table.vent[1])
+        if not wrapped_checks(base):
+            raise ValueError("Section field failed numerical checks")
+        joint._compact(base)
+        parent = base.base if use_crosswind else base
+        parent = parent.current if isinstance(parent, joint.gap_thinning.GapThinning) else parent
+        grid = sample_field(review.Median(base), sections.data, table.vent[1],
+                            n_angles=720 if isinstance(parent, ProtectedReach) else 240)
+        model = joint.fit(compiled, sequence=grid, fixed_total=True, ghost=ghost, sections=sections,
+                          split_lobes=split_lobes)
+        return write_review(model, output, excluded=exclude, sections=sections,
+                            sequence_record=dict(source="section sums", input_sha256=table.sha256),
+                            use_crosswind=use_crosswind)
     if (sequence_fit is None) != (sequence_input is None):
         raise ValueError("Supply both --sequence-fit and --sequence-input")
     grid = record = None
     if sequence_fit is not None:
         grid, record = _sequence(sequence_fit, sequence_input, table.vent, output)
     model = joint.fit(compiled, latent_power=1.5 if latent_phase is not None else None,
-                      sequence=grid, fixed_total=fixed_total, ghost=ghost)
+                      sequence=grid, fixed_total=fixed_total, ghost=ghost, use_crosswind=use_crosswind,
+                      split_lobes=split_lobes)
     return write_review(model, output, excluded=exclude, minimum_sections=minimum_sections,
-                        sequence_record=record)
+                        sequence_record=record, use_crosswind=use_crosswind)

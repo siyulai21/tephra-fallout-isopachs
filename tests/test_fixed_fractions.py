@@ -256,3 +256,56 @@ def test_joint_cli_checks_sequence_identity_and_vent(tmp_path):
         joint_review._sequence(folder, source, [30., 40.], tmp_path / "new")
     with pytest.raises(ValueError, match="does not match"):
         joint_review._sequence(folder, "tambora", [30., 40.], tmp_path / "new")
+
+
+def test_pooled_unit_lobes_preserve_direct_readings_and_total():
+    from src.empirical_isopach.models import lobes
+
+    rows = [("A", x, y, 20./x) for x in (9., 12., 16., 20., 25., 28.)
+            for y in (-2., 0., 2.)] + [("B", 10., 10., 1.)]
+    d = study(rows)
+    g = field()
+    xy = d.table.data.xy
+    z = np.log(10.) * g.at_xy(*xy.T)
+    m = lobes.fit(d, z, "A", bisector_deg=45., branches=("east", "north"))
+    assert m.names == ("east", "north", "B") and m.flanks[0].bands
+    ix = d.direct(0)
+    pred = m.phase_logs(xy, z)
+    np.testing.assert_allclose(logsumexp(pred[ix, :2], axis=1), m.pooled.phase_logs(xy, z)[ix, 0])
+    np.testing.assert_allclose(logsumexp(pred[:, :2], axis=1), m.observed_logs(xy, z)[:, 0])
+    info = fractions.diagnostics(d, g, m)
+    assert info["recombined"]["A"]["direct_locations"] == 18
+    for unit in ("east", "north"):
+        branch = info["phases"][unit]
+        assert branch["direct_locations"] == 0
+        assert branch["geological_screen"]["disposition"] == "withhold"
+    assert sum(row["conditional_km3"] for row in info["phases"].values()) == pytest.approx(within_cells(g)[0])
+    assert sum(m.volumes(g)) == pytest.approx(within_cells(g)[0], rel=1e-12)
+    test = np.array([[0., 0.], [0., -50.], [20., 0.]])
+    adjusted = m.log_shares(test, np.zeros(3))
+    unadjusted = replace(m, flanks=None).log_shares(test, np.zeros(3))
+    assert adjusted[0, 0] == pytest.approx(adjusted[0, 1])
+    assert adjusted[1, 0] < unadjusted[1, 0]
+    np.testing.assert_allclose(adjusted[2], unadjusted[2])
+    with pytest.raises(ValueError, match="two new"):
+        lobes.fit(d, z, "A", bisector_deg=45., branches=("A", "north"))
+
+
+def test_joint_lobes_report_keeps_pooled_evidence_separate(tmp_path, monkeypatch):
+    from src.empirical_isopach.models import joint, joint_review
+
+    g, d = field(), study(DATA)
+    kw = dict(split_lobes=("A", "67.5", "east", "north"))
+    with pytest.raises(ValueError, match="fixed total"):
+        joint.fit(d, sequence=g, **kw)
+    model = joint.fit(d, sequence=g, fixed_total=True, **kw)
+    monkeypatch.setattr(joint_review, "_plate", lambda *a, **kw: None)
+    folder = tmp_path / "both"
+    info = joint_review.write_review(model, folder)
+    assert len(info["recombined"]["A"]["evidence"]) == 3
+    assert info["phases"]["north"]["evidence"] == []
+    assert info["partition"]["opening"]["branches"] == ("east", "north")
+    assert info["total_km3"] == pytest.approx(within_cells(g)[0], rel=1e-12)
+    with np.load(folder / "fields.npz") as packet:
+        assert list(packet["names"]) == ["east", "north", "B"]
+        np.testing.assert_array_equal(packet["total_log10_cm"], g.log10_cm)

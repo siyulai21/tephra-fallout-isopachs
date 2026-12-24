@@ -21,6 +21,7 @@ from ..visualization.deposit_field import digest, doubling_levels, read_grid, sa
 from ..visualization import deposit_maps as maps
 from . import SMOOTH_NARROW, naturalness, wrapped_checks
 from .wrapped_angular import reach
+from .wrapped_angular.crosswind import Crosswind
 from .wrapped_angular.gap_thinning import GapThinning
 from .wrapped_angular.geometry import NARROW
 from .wrapped_angular.packet import FAMILY
@@ -35,7 +36,7 @@ class Median:
 
     def central(self, xy):
         def median(points):
-            if isinstance(self.field, (TransportTrend, GapThinning)):
+            if isinstance(self.field, (TransportTrend, GapThinning, Crosswind)):
                 return self.field.median(points)
             return self.field.distribution(points).quantile(.5)
 
@@ -98,10 +99,17 @@ def pair(record, model, reference, *, baseline=None):
     receipt["candidate_checks_passed"] = bool(model.check(fit)) if model.check else None
     # Resolve narrow distal caps directly. At 400 km the usual 1.5° step
     # leaves more than 10 km between rays and can polygonize a curved tip.
-    if isinstance(fit, GapThinning):
-        receipt["gap_thinning"] = dict(centre_deg=np.degrees(fit.gap.centre) % 360.,
-                                        width_deg=np.degrees(fit.gap.width))
-    parent = fit.current if isinstance(fit, GapThinning) else fit
+    base = fit.base if isinstance(fit, Crosswind) else fit
+    if isinstance(base, GapThinning):
+        receipt["gap_thinning"] = dict(centre_deg=np.degrees(base.gap.centre) % 360.,
+                                        width_deg=np.degrees(base.gap.width))
+    parent = base.current if isinstance(base, GapThinning) else base
+    if isinstance(fit, Crosswind):
+        receipt["crosswind_support"] = dict(
+            gradual_transport=isinstance(parent, reach.ProtectedReach),
+            bands=[dict(start_km=b.radius, axis_deg=np.degrees(b.axis) % 360.,
+                        gap_deg=np.degrees(2*b.half), centre_deg=np.degrees(b.centre) % 360.,
+                        strength=b.weight) for b in fit.flanks.bands])
     bearings = max(len(reference_grid.angles), 720 if isinstance(parent, reach.ProtectedReach) else 240)
     fields = [reference_grid, sample_field(Median(fit), data, latitude, n_angles=bearings)]
     if model.name in (SMOOTH_NARROW, f"{reach.FAMILY}+{NARROW}", f"{reach.FAMILY}+{reach.TREND}"):

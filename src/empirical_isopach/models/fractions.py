@@ -12,53 +12,11 @@ from ..visualization.deposit_field import PolarField
 
 
 @dataclass(frozen=True)
-class Fractions:
-    """Conditional estimates in the equal-area chart. Log thickness is in natural log cm."""
+class Allocation:
+    """Positive shares on a common total, including within-cell integration."""
 
     names: tuple[str, ...]
     earth: EarthDomain
-    centre: float
-    radius: float
-    coefficients: np.ndarray
-    anchor: float | None = None
-    tail: tuple[int, float, float] | None = None
-
-    def _features(self, xy, total):
-        # Bounded slope against log thickness. Pure profile fields preserve the
-        # entire level-set family, even outside the measured thickness range.
-        profile = 4. * np.tanh((total - self.centre) / 4.)
-        axis = self.earth.axis_scale
-        planar = xy * [1 / axis, axis]
-        r2 = np.sum(planar**2, axis=1)
-        scale = (1. - r2 / self.earth.rho_max**2) / np.sqrt(self.radius**2 + r2)
-        # Cubic onset prevents a new first derivative at the vent.
-        scale *= r2 / (r2 + .25 * self.radius**2)
-        if self.anchor is not None:
-            # Flatten the tilt both at the vent and above the training maximum.
-            # Its derivative in log thickness is bounded by sqrt(3)/8.
-            deficit = np.maximum(self.anchor - total, 0.)
-            scale *= deficit**2 / (9. + deficit**2)
-        return np.column_stack((np.ones(len(total)), profile, planar * scale[:, None]))
-
-    def log_shares(self, xy, total):
-        xy, total = np.asarray(xy, float), np.asarray(total, float)
-        if (total.ndim != 1 or xy.shape != (len(total), 2)
-                or not np.isfinite(total).all() or not np.isfinite(xy).all()):
-            raise ValueError("Supply a finite log total for each coordinate")
-        if np.any(self.earth.rho(xy) > self.earth.rho_max * (1. + 1e-12)):
-            raise ValueError("Location outside the equal-area Earth chart")
-        if self.tail is None:
-            logits = self._features(xy, total) @ self.coefficients
-        else:
-            # Two continuations can have identical likelihood. Compress the
-            # unobserved decline and assign the rest to a ghost logit. The
-            # logit slope differences remain convex combinations of slopes.
-            column, threshold, slope = self.tail
-            d = np.maximum(threshold - total, 0.)
-            shift = d + .25 * np.expm1(-4. * d)
-            logits = self._features(xy, total + shift) @ self.coefficients
-            logits[:, column] += slope * shift
-        return log_softmax(logits, axis=1)
 
     def phase_logs(self, xy, total):
         """Add shares after evaluating the fixed field, including off the mesh."""
@@ -101,6 +59,59 @@ class Fractions:
                 volume = (rho*dr).ravel().repeat(len(angles)) * np.exp(total)
                 result += wa*wr * (volume @ shares)
         return result * (1e-5 * step)
+
+
+@dataclass(frozen=True)
+class Fractions(Allocation):
+    """Conditional estimates in the equal-area chart. Log thickness is in natural log cm."""
+
+    centre: float
+    radius: float
+    coefficients: np.ndarray
+    anchor: float | None = None
+    tail: tuple[int, float, float] | None = None
+    opening: object | None = None
+
+    def _features(self, xy, total):
+        # Bounded slope against log thickness. Pure profile fields preserve the
+        # entire level-set family, even outside the measured thickness range.
+        profile = 4. * np.tanh((total - self.centre) / 4.)
+        axis = self.earth.axis_scale
+        planar = xy * [1 / axis, axis]
+        r2 = np.sum(planar**2, axis=1)
+        scale = (1. - r2 / self.earth.rho_max**2) / np.sqrt(self.radius**2 + r2)
+        # Cubic onset prevents a new first derivative at the vent.
+        scale *= r2 / (r2 + .25 * self.radius**2)
+        if self.anchor is not None:
+            # Flatten the tilt both at the vent and above the training maximum.
+            # Its derivative in log thickness is bounded by sqrt(3)/8.
+            deficit = np.maximum(self.anchor - total, 0.)
+            scale *= deficit**2 / (9. + deficit**2)
+        features = np.column_stack((np.ones(len(total)), profile, planar * scale[:, None]))
+        if self.opening is None:
+            return features
+        kernels = self.opening.kernels(xy, self.earth)
+        return np.column_stack((features, logsumexp(kernels, axis=1)))
+
+    def log_shares(self, xy, total):
+        xy, total = np.asarray(xy, float), np.asarray(total, float)
+        if (total.ndim != 1 or xy.shape != (len(total), 2)
+                or not np.isfinite(total).all() or not np.isfinite(xy).all()):
+            raise ValueError("Supply a finite log total for each coordinate")
+        if np.any(self.earth.rho(xy) > self.earth.rho_max * (1. + 1e-12)):
+            raise ValueError("Location outside the equal-area Earth chart")
+        if self.tail is None:
+            logits = self._features(xy, total) @ self.coefficients
+        else:
+            # Two continuations can have identical likelihood. Compress the
+            # unobserved decline and assign the rest to a ghost logit. The
+            # logit slope differences remain convex combinations of slopes.
+            column, threshold, slope = self.tail
+            d = np.maximum(threshold - total, 0.)
+            shift = d + .25 * np.expm1(-4. * d)
+            logits = self._features(xy, total + shift) @ self.coefficients
+            logits[:, column] += slope * shift
+        return log_softmax(logits, axis=1)
 
 
 def _coordinates(field, rho, angles):
@@ -148,7 +159,8 @@ def _objective(data, operators, total, features, start, scales):
     return objective, decode
 
 
-def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slope=None):
+def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slope=None,
+        sections=None, opening=None):
     """Estimate shares conditional on the given total at the training coordinates.
 
     Supply a design whose ALL rows cover every named phase, including any
@@ -159,6 +171,8 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
     preserve the peak.
     For a sensitivity test set tail_slope to ±0.9. Only totals thinner
     than any fraction-bearing training point get different allocations.
+    Supply the original section reduction to learn composition against
+    measured local totals where available, even with unnamed components.
     """
     if tail_slope is not None and (ghost is None or not -.9 <= tail_slope <= .9):
         raise ValueError("A tail scenario needs a declared ghost and slope in [-0.9, 0.9]")
@@ -168,7 +182,9 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
         raise ValueError("Supply one finite log total per design row")
     if mode not in ("constant", "profile", "directional", "anchored"):
         raise ValueError("Choose constant, profile, directional or anchored")
-    start = np.zeros((4, k))
+    if opening is not None and (mode != "anchored" or k < 2 or ghost is not None):
+        raise ValueError("Paired lobes require an anchored multi-unit design without a ghost prior")
+    start = np.zeros((4 + int(opening is not None), k))
     if ghost is not None:
         if ghost not in study.names or k < 2 or not 0. < prior < 1.:
             raise ValueError("Specify a missing phase and a prior strictly between zero and one")
@@ -193,7 +209,8 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
     r = earth.rho(pts)
     length = np.median(r[r > 0]) if (r > 0).any() else 1.
     anchor = float(total.max()) if mode == "anchored" else None
-    model = Fractions(study.names, earth, float(np.median(total[ids])), float(length), start, anchor)
+    model = Fractions(study.names, earth, float(np.median(total[ids])), float(length), start,
+                      anchor, opening=opening)
     features = model._features(data.xy, total)
     direct = np.array([len(np.unique(data.xy[study.direct(i)[keep]], axis=0)) for i in range(k)])
     scales = np.zeros_like(start)
@@ -201,17 +218,34 @@ def fit(study, log_total_cm, *, mode="anchored", ghost=None, prior=.1, tail_slop
     if mode != "constant":
         scales[1] = .35
     if mode in ("directional", "anchored"):
-        scales[2:] = .8 * direct / (direct + 8.)
+        scales[2:4] = .8 * direct / (direct + 8.)
     slope = .25 if mode == "anchored" else .4
-    limits = np.broadcast_to(np.array([np.inf, slope, .75, .75])[:, None], scales.shape)
+    caps = [np.inf, slope, .75, .75]
+    if opening is not None:
+        # Only the pooled unit has an extra contrast. No separate
+        # coefficients can be learned from data on its sum alone.
+        scales[4, opening.column] = 1.
+        caps.append(3.)
+    limits = np.broadcast_to(np.array(caps)[:, None], scales.shape)
     bounds = np.divide(limits, scales, out=np.zeros_like(scales), where=scales > 0).ravel()
-    fun, decode = _objective(data, operators, total, features, start, scales)
+    lower = -bounds
+    if opening is not None:
+        lower[4*k:] = 0.
+    # A complete 10 + 5 cm log supplies proportions 10/15 and 5/15 even
+    # where the regional median is 20. Use the predicted field for the
+    # spatial features. The measured denominator only enters the response.
+    response_scale = total
+    if sections is not None:
+        observed = sections.exact_totals()
+        response_scale = np.array([observed.get(study.table.readings[i].section, values[i])
+                                   for i in np.flatnonzero(keep)])
+    fun, decode = _objective(data, operators, response_scale, features, start, scales)
     result = minimize(fun, np.zeros(start.size), jac=True, method="L-BFGS-B",
-                      bounds=list(zip(-bounds, bounds)), options={"maxiter": 500, "ftol": 1e-11})
+                      bounds=list(zip(lower, bounds)), options={"maxiter": 500, "ftol": 1e-11})
     if not result.success or not np.isfinite(result.fun):
         raise ValueError(f"Fraction calibration failed: {result.message}")
     tail = None if tail_slope is None else (j, float(total.min()), tail_slope)
-    return Fractions(study.names, earth, model.centre, model.radius, decode(result.x), anchor, tail)
+    return Fractions(study.names, earth, model.centre, model.radius, decode(result.x), anchor, tail, opening)
 
 
 def _phase_screen(report, n):
@@ -250,16 +284,25 @@ def reconstruct(study, field, *, mode="anchored", ghost=None, prior=.1, tail_slo
 
 
 def diagnostics(study, field, model):
-    """Check a fitted partition on its original grid, without refitting."""
-    from . import joint_review, review
+    """Screen each component. A pooled measurement cannot witness either lobe."""
+    from . import joint_review, lobes, review
 
     data = study.table.data
     total = field.at_xy(*data.xy.T) * np.log(10.)
     grids = model.grids(field)
     volumes = model.volumes(field)
     phases = {}
-    for i, (name, grid, volume) in enumerate(zip(study.names, grids, volumes, strict=True)):
-        direct = data.subset(study.direct(i))
+    paired = isinstance(model, lobes.Branches)
+    if (model.pooled.names if paired else model.names) != study.names:
+        raise ValueError("The fitted partition and observation names must agree")
+    outputs = list(zip(model.names, grids, volumes, strict=True))
+    if paired:
+        j = model.pooled.opening.column
+        outputs.append((study.names[j], joint_review.sum_grid(grids[j:j+2]), volumes[j:j+2].sum()))
+    for name, grid, volume in outputs:
+        mask = (study.direct(study.names.index(name)) if name in study.names
+                else np.zeros(len(data.xy), dtype=bool))
+        direct = data.subset(mask)
         levels = joint_review.levels(grid)
         peak_log10 = grid.log10_cm.max()
         if peak_log10 < -1.:
@@ -286,5 +329,10 @@ def diagnostics(study, field, model):
         if low > z + 1.e-10:
             excess.append(dict(section=section, lower_sum_cm=float(np.exp(low)),
                                fixed_cm=float(np.exp(z)), evidence=[study.evidence[i] for i in rows]))
-    return dict(phases=phases, section_excess=excess, unresolved=study.unresolved,
-                assumed_totals=study.assumed_totals)
+    result = dict(phases=phases, section_excess=excess, unresolved=study.unresolved,
+                  assumed_totals=study.assumed_totals)
+    if paired:
+        # Never count the pooled volume twice.
+        parent = study.names[j]
+        result["recombined"] = {parent: phases.pop(parent)}
+    return result
