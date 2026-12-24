@@ -48,6 +48,40 @@ Use the centre of the mapped southwest crater at 106.7282584° E, 6.7102770° S.
 The highest-value follow-up is the original field register with coordinates, measured thickness, qualifiers, cover and section notes. Reconcile it by physical exposure in both directions before replacing the map positions. A geochemically matched distal section or a located Figure 2 exposure would also justify a revision. Further repeats of the same regional mapping cannot recover those fields.
 
 
+## Field decisions and sensitivity
+
+The [35 comparisons](sensitivity.csv) distinguish readings that control the map from readings that moved the estimate very little. Each row describes a full-data refit on a coarser grid. These exploratory changes leave the published inputs and the prediction tests fixed. The reference volume on this grid is 2.384 km³, within 0.001 km³ of the signed reconstruction.
+
+* **Northwest.** A002 and A003 read 30 and 40 cm. Their respective medians are 44 and 59 cm. Removing one gives 2.601 or 2.507 km³. Removing both gives **3.101 km³** and moves the NW crossing at 16 cm from 33.7 to 46.2 km. The schematic WNW photograph gives 2.372 km³. The two historical squares give a test in the opposite direction. Adding their printed values reduces the estimate to 2.073 km³. The baseline predictions there are 29 and 43 cm. Relocating these observations would help distinguish a thin northern margin from a broad western deposit.
+* **West.** A035, on the outer flank of the survey, has 100 cm against a median of 54 cm. Its omission reduces volume to 2.173 km³. A063 reads 15 cm against 99 cm predicted, close to 82 cm at A064. Its omission raises volume to 2.619 km³. Removing the four western neighbours together gives 2.546 km³. The field descriptions provide no evidence of transport at either dot. Keep both in the fit.
+* **Close sites and bounds.** The alternative at A045 gives 2.382 km³. Removing the point gives 2.389 km³. Omitting A061 or A062 gives 2.398 or 2.397 km³ and removing both gives 2.416 km³. Removing all three 500 cm sites gives 2.402 km³. Keeping just one member of each of the three close pairs with matching printed values gives 2.411 or 2.404 km³. All 15 pairs within 380 m (WGS84) stay together in every training or test split. That protects the comparison from splitting these pairs even where the identity of an exposure is uncertain. Removing all minima gives 2.421 km³. Removing only the ceilings gives 2.412 km³ and removing every bound gives 2.473 km³. The minima carry information even though the medians fall short of 12 of them. Two medians exceed their upper limits.
+* **Vent.** Moving to Cibeureum gives 2.424 km³ and shortens the western 16 cm reach from 40.0 to 30.9 km relative to that new origin. Transferring both sites and crater to the graticule gives 2.389 km³. A similar integral cannot resolve the geological attribution.
+
+The signed transport-trend and gap-thinning maps give identical numerical grids, test partitions and validation summaries. No gap adjustment acts here. A separate local smooth-narrow run on the same nine splits gives 2.138 km³, with geographic, quadrant and distal log losses of 0.920, 0.869 and 0.995 for measurements and 0.890, 0.943 and 0.749 for minima. Nominal 95% coverage is unchanged. The modest gain for measured beds comes with poorer exceedance scores. All three fits passed their numerical and fold checks.
+
+The main map has no direct control inside 5.36 km or beyond 24.8 km. Its peak is about 266 cm. Even neighbouring A009 and A010 read 400 and 125 cm against medians of 183 and 181 cm. The 32, 64 and 128 cm loops are smooth and nested. They cannot reproduce these local contrasts. The untested western extension and the missing thin fringe affect the volume far more than the precision of integration suggests.
+
+For the 76.1–215.3 cm survey-majority band the power law diverges on an infinite plane. Even when stopped at the surface area of Earth it assigns 1,082.5 km³ to the distal continuation alone. Using the site brackets reduces its total to 93.9 km³, still implausible. Harpel et al. (pp. 11–12) suggest 2.5 km³ as a minimum from exponential thinning. They obtain 2 km³ from Weibull and 11 km³ from a power law with a 1,000 km square-root-area limit. The signed median is smaller than their proposed minimum. Deposits outside the survey remain a major uncertainty. Those contours and cutoffs serve only for comparison.
+
+### Replaying the comparisons
+
+Start each change from the reported rows. In `omit-A…` drop just the named ID. For `omit-minima`, `omit-upper` or `omit-limits` drop lower, upper or both types of limits. The `north`, `east`, `south` and `west` cases use the corresponding panel-a crater edge in [features.csv](registration/features.csv). `Cibeureum` uses its terrain centre and `GVP` uses 106.733° E, 6.716° S. Only `graticule` moves the survey too, using the alternative longitudes and latitudes in the positions table.
+
+| Scenario | Change to the reference survey |
+|---|---|
+| `historical` | Add 10 and 25 cm at A001 and A004, respectively. |
+| `WNW-photo` | Add 40–50 cm as an interval at a schematic WGS84 offset of 14 km on bearing 292.5° from the crater. |
+| `use-300` | Replace the minimum at A045 with A046 as a 300 cm measurement at the shared centre. |
+| `keep-first`, `keep-second` | Drop the second or first member, respectively, of A028/A029, A036/A037 and A061/A062. |
+| `omit-pair`, `omit-500` | Drop A061 and A062. For the second test also drop A044. |
+| `omit-NW`, `omit-NE` | Drop A002 and A003 in the NW test. Drop A008, A018 and A019 in the NE test. |
+| `omit-SE` | Drop A090, A095, A096, A106, A107 and A108. |
+| `western-group` | Drop A058, A063, A064 and A066. |
+| `mixed-four` | The first grouping by consecutive IDs removed A063–A066. A coordinate check puts A065 to the southeast. Retain this run for traceability and use `western-group` for the western comparison. |
+
+Regenerate each fitting file with `fitting_bytes` and read with `audited_data`. Use accelerated numerics. The five rows per change give Angular Reach with gap thinning, transport trend, smooth narrow, original Angular Reach and wrapped angular covariance, respectively. The fits can share their identical component solutions. Check each with `wrapped_checks`. Use `sample_field(Median(fit), data, latitude, n_angles=48, n_radii=97)`, `within_cells(field, [16., 64., 256.])` and `field.outer_crossings(16.)[::6]`. The latter give the outermost 16 cm radii on the equal-area chart every 45° clockwise from north. Small areas near the maximum vary with resolution. Use the signed maps for publication.
+
+
 ## Reproduce
 
 Use a disposable checkout with the project dependencies. The [source archive](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-data-sources-archive) restores the original plate and the numbered overlay for the visual check. Keep the extracted files outside the commit.
