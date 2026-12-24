@@ -611,6 +611,12 @@ def test_millennium_ash_in_japanese_core_logs():
     mire, = groups["tashiro-core"]
     assert (mire["SectionCompleteness"], mire["Thickness"]) == ("complete", "4")
     assert (mire["Phases"], mire["PhaseAttribution"]) == ("P2|P1+P2", "ambiguous")
+    assert "old-031" not in groups and "old-031" in mire["Reference"]
+    port, = groups["old-052"]
+    assert (port["SectionCompleteness"], port["Thickness"]) == ("complete", "2")
+    lake, = groups["old-082"]
+    assert (lake["SectionCompleteness"], lake["Kind"], lake["Limit_cm"]) == ("complete", "upper_limit", "0.1")
+    assert all(b["SequenceScope"] == "undifferentiated_distal" for b in (port, lake))
     assert groups["yueliangwan"][0]["SectionCompleteness"] == "unknown"
     assert groups["Lv53-27"][0]["SectionCompleteness"] == "unknown"
     cut, = groups["kase-morikoshi"]

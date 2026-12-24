@@ -435,6 +435,20 @@ def mazama_phases(reported):
 
 
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01")
+# Revised station support in the expanded edition. The original 150-site
+# publication keeps its own coordinates and figure-to-site links.
+BTM_LOCATIONS = {
+    "old-029": ("Otobe, Machida NJ1 (locality)", 41.97, 140.14,
+                "Machida90 Fig. 1 NJ1, GSI Otobe coastal settlement, allow 20 km"),
+    "old-052": ("Tomakomai Port, section t", 42 + 39/60 + 18/3600, 141 + 41/60 + 53/3600,
+                "Machida83 Figs. 1 and 3 section t, peat between Ta-b and Ta-c, McLean16 §2.1"),
+    "old-063": ("Sea of Japan P129", 40 + 44.7/60, 136 + 56.3/60,
+                "Machida83 Fig. 3e, 1 cm, Arai81 Table 1 p. 216 P129 station header"),
+    "old-082": ("Lake Suigetsu SG06-0226", 35 + 35/60 + 8/3600, 135 + 52/60 + 57/3600,
+                "McLean16 §3.1 D-01 in overlapping cores, Nakagawa12 SG06 drilling site"),
+    "oga-ni": ("Lake Ni-no-Megata NMG07-1", 39.952953, 139.728045,
+               "Kamite10 Fig. 1c NMG07-1, GSI shoreline registration in the expanded audit"),
+}
 
 
 def btm_phases(raw, sites, *, northeast_p2=True):
@@ -460,7 +474,17 @@ def btm_phases(raw, sites, *, northeast_p2=True):
         key = row['EvidenceID']
         source = sites[key]
         ref = f"{source['source']}, {source['locator']} [sites.csv {key}]"
-        if key == 'miy-V':
+        if key == 'old-031':
+            # NJ3 identifies Tashirotai. No independently located second
+            # exposure for the same 4 cm at this mire. Keep Shiba's core.
+            if row['Thickness'] != '4' or row['Kind'] != 'measurement':
+                raise ValueError('Recheck Machida NJ3 against the Tashiro core')
+            continue
+        if key in BTM_LOCATIONS:
+            site, lat, lon, evidence = BTM_LOCATIONS[key]
+            row = dict(row, Site=site, Lat=f"{lat:.6f}", Lon=f"{lon:.6f}")
+            ref += ', expanded position from ' + evidence
+        elif key == 'miy-V':
             # Table 1 (printed p. 89) explicitly links station 102 to column V.
             row = dict(row, Lat=f"{42+(60+8.5)/3600:.6f}", Lon=f"{128+(40*60+59.9)/3600:.6f}")
             ref += ', position corrected from Table 1 stop 102'
@@ -518,7 +542,10 @@ def btm_phases(raw, sites, *, northeast_p2=True):
             yield reported_bed(row, vent, ref + ', p. 104 B visible, late ash uncertain',
                                'P1|P1+P2', attribution='ambiguous')
         elif key == 'tashiro-core':
-            yield reported_bed(row, vent, ref + ', Shiba10 interprets the basal mixture as P2, '
+            if row['Thickness'] != '4' or row['Kind'] != 'measurement':
+                raise ValueError('Recheck Tashiro against Machida NJ3')
+            yield reported_bed(row, vent, ref + ', Machida90 Fig. 1 NJ3 (old-031) corroborates 4 cm '
+                               'at mire scale, Shiba10 interprets the basal mixture as P2, '
                                'minor P1 possible in the same bed', 'P2|P1+P2', attribution='ambiguous')
         elif key in totals:
             yield reported_bed(row, vent, ref, 'ALL')
@@ -552,9 +579,11 @@ def btm_phases(raw, sites, *, northeast_p2=True):
 
 
 def btm_survey(reported, phases):
-    survey = expanded_survey(reported, phases, BTM_ADDITIONS, ("miy-V",))
-    key = "kase-nakanogawa"
-    index(survey, "EvidenceID")[key]["Site"] = index(phases, "EvidenceID")[key]["Site"]
+    retained = [row for row in reported if row["EvidenceID"] != "old-031"]
+    survey = expanded_survey(retained, phases, BTM_ADDITIONS, ("miy-V", *BTM_LOCATIONS))
+    by_site, evidence = index(survey, "EvidenceID"), index(phases, "EvidenceID")
+    for key in (*BTM_LOCATIONS, "kase-nakanogawa"):
+        by_site[key]["Site"] = evidence[key]["Site"]
     return survey
 
 
@@ -1458,7 +1487,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 "old-044", "old-059", "old-034", "naka-31",
                 "old-033", "old-066", "old-067", "old-068", "old-080", "kase-nakanogawa",
                 "jma-V01", "jma-V105", "oga-ni", "oga-san", "ogawara12",
-                "ogawara95", "tashiro-core"}:
+                "ogawara95", "tashiro-core", "old-052", "old-082"}:
             complete.add(key)
             continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):

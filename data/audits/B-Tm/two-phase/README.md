@@ -2,7 +2,7 @@
 
 ## The two-phase register, 24 December 2026
 
-The [phase table](../../../inputs/b-tm-phases.csv) contains **161 readings at 153 sections**. It carries the 150 published localities, replaces the schematic position of section V and adds two Hokkaido excavations and the Atosanupuri borehole. The current survey records the Nakanogawa ash in the hand core labelled in Kase et al. (2022), Fig. 3D. The [principal map](../../../../eruptions/b-tm/README.md) and its combined-bed tables below retain the earlier positions and selection.
+The [phase table](../../../inputs/b-tm-phases.csv) contains **160 readings at 152 sections**. It counts the two Tashirotai reports once, updates the position of section V and five Japanese stations and adds two Hokkaido excavations and the Atosanupuri borehole. The current survey records the Nakanogawa ash in the hand core labelled in Kase et al. (2022), Fig. 3D. The [principal map](../../../../eruptions/b-tm/README.md) and its combined-bed tables below retain the earlier positions and selection.
 
 ### Position and field checks
 
@@ -12,7 +12,7 @@ The [phase table](../../../inputs/b-tm-phases.csv) contains **161 readings at 15
 
 ### What constrains each phase?
 
-P1 denotes the early, predominantly comenditic fallout, P2 the later, mainly trachytic fallout. The classification follows stratigraphic position. [Costa et al.](https://doi.org/10.1038/s43247-023-01162-0) used shard proportions to partition distal thickness. Those fractions alone cannot establish a bulk split. The companion keeps 101 undifferentiated rows separate from seven observed local packages marked ALL. The [joint reader](../../../../docs/methods/joint-phases.md) assumes totals for the former by default. Use `--no-undifferentiated-as-total` for the 60 resolved observations and alternatives.
+P1 denotes the early, predominantly comenditic fallout, P2 the later, mainly trachytic fallout. The classification follows stratigraphic position. [Costa et al.](https://doi.org/10.1038/s43247-023-01162-0) used shard proportions to partition distal thickness. Those fractions alone cannot establish a bulk split. The companion keeps 100 undifferentiated rows separate from seven observed local packages marked ALL. The [joint reader](../../../../docs/methods/joint-phases.md) assumes totals for the former by default. Use `--no-undifferentiated-as-total` for the 60 resolved observations and alternatives.
 
 | Field evidence | How the companion uses it |
 |---|---|
@@ -39,9 +39,9 @@ The 森川3遺跡 (2) report used here has SHA-256 `aadc86975fde1ccc37c6bd705d3b
 
 ### Expanded combined-bed survey
 
-[153 reported sites](../../../inputs/b-tm-expanded-reported.csv) · [Fitting input](../../../inputs/b-tm-expanded-fitting.csv) · [Three-scale isopachs](../../../../eruptions/b-tm/results/expanded-transport-trend.png)
+[152 reported sites](../../../inputs/b-tm-expanded-reported.csv) · [Fitting input](../../../inputs/b-tm-expanded-fitting.csv) · [Three-scale isopachs](../../../../eruptions/b-tm/results/expanded-transport-trend.png)
 
-At Atosanupuri the deposit is **5 cm** thick, yet the new median surface gives just **0.74 cm**. The closest station, PK-GS1, has 0.5 cm against a fitted 1.02 cm. The 1 cm contour still falls short of the borehole. The sensitivity to this eastern observation is substantial even though the fit misses it locally.
+At Atosanupuri the deposit is **5 cm** thick, yet the median surface gives just **0.74 cm**. The closest station, PK-GS1, has 0.5 cm against a fitted 1.03 cm. The 1 cm contour falls short of the borehole. Omitting Atosanupuri from the corrected survey reduces the median integral by 3.42 km³.
 
 The [registry](../../../datasets.json) identifies the fitting table and map by hash. In a fresh directory run
 
@@ -50,26 +50,29 @@ tephra-isopachs fit data/inputs/b-tm-expanded-reported.csv --model angular-reach
 python -m benchmarks.phase_sources --expanded-plate b-tm results/btm-v01 results/btm-v01.png
 ```
 
-For the omission comparison use the same CSV path at `56bc7158` (152 sites, including both Morikawa excavations and the section V correction). Nakanogawa's instrument correction leaves the old numerical inputs intact. For the controls use the registered `b-tm` input or change the expanded model to `angular-reach+regional-flanks`. Give each fit its own output directory. The 150-site principal publication remains unchanged.
+Use the same CSV path at `56bc7158` for the prior survey. Both editions have 152 sites. The new edition adds V01, corrects five positions and withdraws the separate Tashirotai map point. Nakanogawa's instrument correction leaves its numerical inputs intact. For individual omission checks drop only the named row from the current CSV. For the overlap sensitivity insert the original old-031 at its former position in the file. Use the registered `b-tm` input for the 150-site control and `angular-reach+regional-flanks` for the additional model check. Give each fit its own output directory. The 150-site principal publication remains unchanged.
 
 | Survey and model | Earth integral in km³, median (pointwise Q1, Q3) | Segmented exponential | Power law | Weibull |
 |---|---:|---:|---:|---:|
 | Principal sites, transport trend | 38.91 (24.57, 61.52) | 40.96 | 292.91 | 238.82 |
-| Without V01, transport trend | 38.83 (24.55, 61.52) | 41.38 | 286.85 | 215.19 |
-| With V01, transport trend | 41.61 (26.84, 67.31) | 40.30 | 259.60 | 259.60 |
-| With V01, regional flanks | 41.42 (26.78, 66.70) | 40.21 | 259.45 | 259.45 |
+| Prior survey, transport trend | 38.83 (24.55, 61.52) | 41.38 | 286.85 | 215.19 |
+| Corrected survey, transport trend | 41.79 (26.99, 67.46) | 41.22 | 266.13 | 266.13 |
+| Corrected survey, regional flanks | 41.60 (26.92, 66.87) | 41.13 | 265.97 | 265.97 |
+| Omit V01, transport trend | 38.37 (24.17, 60.73) | 42.31 | 273.97 | 140.34 |
+| Omit Otobe, transport trend | 41.53 (26.88, 66.97) | 40.76 | 264.49 | 264.49 |
+| Restore old-031, transport trend | 42.04 (27.19, 67.80) | 41.43 | 266.12 | 266.12 |
 
-The quartiles integrate separate maps. There is no joint volume interval. The three thickness–area laws use the survey-majority screen and report km³. With V01 the Weibull scale is unidentified and the power and Weibull extrapolations coincide. Their infinite-plane tails diverge. Both large estimates depend heavily on the extrapolation.
+The quartiles integrate separate maps. There is no joint volume interval. The three thickness–area laws use the survey-majority screen and report km³. In both corrected models the Weibull scale is unidentified and the power and Weibull extrapolations coincide. Their infinite-plane tails diverge. These large estimates depend heavily on extrapolation.
 
-| Measured holdout | Mean log loss without → with V01 | 95% coverage without → with V01 | Loss with V01, regional flanks |
+| Measured holdout | Mean log loss, prior → corrected | 95% coverage, prior → corrected | Corrected regional flanks loss |
 |---|---:|---:|---:|
-| Geographic | 1.29505 → 1.29989 | 95.8% → 97.5% | 1.30563 |
-| Quadrants | 1.67477 → 1.49466 | 88.7% → 90.3% | 1.44818 |
-| Distal | 1.02973 → 1.09519 | 100% → 100% | 1.09519 |
+| Geographic | 1.29505 → 1.30183 | 95.8% → 97.5% | 1.30759 |
+| Quadrants | 1.67477 → 1.50900 | 88.7% → 90.0% | 1.46334 |
+| Distal | 1.02973 → 1.09699 | 100% → 100% | 1.09699 |
 
-All prior training and test memberships match between the 152- and 153-site surveys. V01 joins the tests in geographic block 3, quadrant 0 and the distal band. The distal training set is unchanged, so the rise in loss comes from scoring the new bed alongside the 22 earlier measurements. Scores average populated folds equally. Quadrant 1 still misses six of 31 measurements at 95%. Regional flanks has the same mean coverages. Treat these comparisons as sensitivity checks. At all distances the fits use minima at their thresholds. Geographic holdout losses for the 34 minima (exceedance), 14 upper limits and 29 intervals change from 1.354, 0.534 and 1.766 to 1.254, 0.643 and 1.786 respectively.
+Scores average populated folds equally. Of the retained sites only old-036 changes geographic test block (3 to 2). It replaces old-031 in block 2. V01 joins block 3 and quadrant 0. The distal test exchanges old-031 for V01, keeping 22 measurements and unchanged training membership. Training coordinates changed. Quadrant 1 still misses six of 30 measurements at 95%. Regional flanks gives the same mean coverages. At all distances the fits use minima at their thresholds. Geographic holdout losses for the 34 minima (exceedance), 14 upper limits and 29 intervals change from 1.354, 0.534 and 1.766 to 1.24249, 0.654 and 1.786 respectively. These are sensitivity comparisons. Omitting V01, omitting Otobe and restoring old-031 give geographic losses of 1.30091, 1.30238 and 1.30228 with rebuilt blocks.
 
-Both expanded models give ten nested contours. The updated transport trend encloses 143 of 153 sites at 1 cm, up from 140 of 152. The eastern reach at that level still exceeds the data at about 1,820 km. The 4 cm contour misses 18 of 37 direct measurements of at least 4 cm. The 4 and 8 cm contours bend inward by about 21° and 22° at the 2% chord scale. Neither model has an inward turn of 45° or an outward turn of 90° at this scale. The largest unsampled sector spans 113.4° clockwise from 171.5°. It contributes 0.18 km³ under transport trend and 0.16 km³ under regional flanks.
+Both corrected models give ten nested contours. The transport trend encloses 142 of 152 sites at 1 cm, up from 140. Its 1 cm reach extends beyond the observations to 1,848 km at 93°. The 4 cm contour misses 17 of 36 direct measurements of at least 4 cm. The 8 cm contour bends inward by about 20° near DFH-6 at the 2% chord scale. Neither model has an inward turn of 45° or an outward turn of 90° at this scale. The largest unsampled sector spans 113.4° clockwise from 171.5°. It contributes 0.19 km³ under transport trend and 0.17 km³ under regional flanks.
 
 ## Principal field edition
 
@@ -147,7 +150,7 @@ phase attribution and the existing reported qualifiers.
 
 Enter **5 cm** once as a complete local bed of unresolved phase. Exclude Ma-b above 1.74 m, V01-1 at 1.76–1.83 m and V01-2 at 2.00–2.35 m. The log describes reworking in adjacent deposits. This unusually thick distal ash warrants testing by omission. The closest accepted site, PK-GS1, is 85 km away and has 0.5 cm. Neither the southeastern hole nor the patch descriptions at 274M and 252M give another measured B-Tm thickness.
 
-**Twelve existing sections.** The following logs resolve the initial conservative coverage flags. Each measurement or range describes the whole visible deposit at that site. Only the Tashiro evidence narrows the possible pulse sets.
+**Twelve core and soil records.** The following logs resolve twelve conservative coverage flags. The Tomakomai and Suigetsu checks below resolve two more. Each constraint describes the visible deposit at its site. Only Tashiro also narrows the possible pulse sets. Of the original 94 sections with unknown coverage, 14 are now complete and one is grouped with Tashiro. That grouping contributes no resolved flag.
 
 | Section | Evidence for both contacts |
 |---|---|
@@ -161,4 +164,20 @@ Enter **5 cm** once as a complete local bed of unresolved phase. Exclude Ma-b ab
 
 Kase's **Table 3** gives the dating positions. Table 2 lists diatoms. Retain the coordinates tied to peat dated in the columns. Fig. 2A–D gives slightly different positions for the mapped localities. In order, the latitude/longitude pairs in decimal degrees are 41.778978/141.099443, 41.700415/140.495148, 41.631243/140.428363 and 41.648649/140.427076. Allow about 180, 6, 7 and 32 m respectively for the differences. The Takadai location is uncertain relative to the Hinohama survey footprint. Retain one survey range. Hashikure lacks a calibrated non-detection. Keep the Morikoshi 16–21 cm bed partial because cultivation reaches the top.
 
-Of the **82 unresolved sections**, map points and many marine thicknesses lack individual contact logs. A locality range, patch maximum or analytical interval alone cannot demonstrate preservation. [Search notes](search.md) give examples and follow-up leads.
+The **79 unresolved sections** include map points and marine records without individual contact logs. A locality range, patch maximum or analytical interval alone cannot demonstrate preservation. [Search notes](search.md) give examples and follow-up leads.
+
+### Five position corrections and the Tashirotai overlap
+
+The 150-site edition retains the original positions in [sites.csv](sites.csv). The expanded survey and phase table use the same corrected positions. Separations use WGS84. Allow for unknown historical datums. Decimal places preserve the conversion or the map calculation.
+
+| ID and original latitude, longitude | Primary evidence and treatment |
+|---|---|
+| old-063 · 40.72251058, 136.9520756 | [Machida & Arai (1983)](https://doi.org/10.1016/0377-0273%2883%2990007-0), Fig. 3e and its caption identify **P129** at the 1 cm point southwest of KH77-3-M5. [Arai et al. (1981)](https://doi.org/10.4116/jaqua.20.209), Table 1, p. 216, register P129 at **40°44.7′ N, 136°56.3′ E** (3,230 m water, core 520 cm), 2.75 km from the plotted estimate. Use the register to 0.1′. Its sample 4 at 33 cm has a tentative correlation. The 1 cm comes from the later labelled point, also visible in the 1990 map. Keep the discrepancy with Costa P08 (0.1 cm) in the [crosswalk](costa-crosswalk.csv). |
+| old-052 · 42.67684122, 141.7513692 | Machida & Arai, p. 154 and Figs. 1, 3, tie section **t** to the coastal **2 cm** point at Tomakomai. [McLean et al. (2016)](https://doi.org/10.1016/j.quascirev.2016.08.022), §2.1 and §3.1, resample the type locality at **42°39′18″ N, 141°41′53″ E**, 5.00 km southwest of the digitization. Both papers place the ash between Ta-c and Ta-b. Fig. 1 shows peat on both sides, supporting a complete local section. Allow for the footprint of the reference exposure. Count the ledger's `tomakomai-port` once here. Costa's port name on P21 conflicts with the leader to t. Leave the inland 1 cm point (old-065) separate. NJ4 offshore is a trace. |
+| old-082 · 35.583478, 135.883813 | The [SG06 drilling position](https://doi.org/10.1016/j.quascirev.2010.12.013) of **35°35′08″ N, 135°52′57″ E** moves this bed 259 m northwest. The [drill-site comparison](../../aira-osumi/distal-review.md) and [Maruyama et al. (2019), Fig. 1c](https://doi.org/10.5026/jgeography.128.879) distinguish the SG06 group from SG93 and SG14. McLean §3.1 describes SG06-0226 in overlapping sections, with sediment checked on both sides, a composite depth of 225.5 cm and a D-01 sample at 104.7 cm. Use the group position for the four offset holes, allowing for their separation. Record complete coverage of the visible bed and preserve **<1 mm** as an upper bound of 0.1 cm. |
+| oga-ni · 39.952222, 139.728889 | The maar centre misses the actual NMG07-1 symbol in [Kamite et al., Fig. 1c](https://doi.org/10.5575/geosoc.116.349) by **109 m**. Use **39.952953, 139.728045** with about 40 m allowance. The same 2 mm bed remains. The other drive NMG07-2 lies farther south. |
+| old-029 · 41.60846323, 140.0429955 | [Machida, Moriwaki & Zhao (1990)](https://hdl.handle.net/10748/3613), Fig. 1, labels the west-coast **4 cm** reading NJ1, Otobe. The inherited point is in the mountains about 41 km south of this settlement. Use **41.97, 140.14** for the [coastal locality at 乙部](https://maps.gsi.go.jp/#14/41.97/140.14/) with a 20 km allowance. The town symbol is near 41.9686, 140.1356. The exposure itself has no surveyed coordinate here. Keep the southern 5 cm point and the 4 cm point toward Funka Bay separate. |
+
+**NJ3, Tashirotai.** The same Fig. 1 explicitly names the 4 cm point east of the western Aomori cluster. Yang's plotted coordinate for old-031 (40.5305674, 140.9185578) lies **17 km** south of the [named mire](https://doi.org/10.1111/nph.12960) at 40°41′ N, 140°55′ E. The caption and glass analyses locate the earlier sample only at mire scale. The later 8.8 m log gives the same thickness and a defined sequence. Keep old-031 as corroboration of `tashiro-core` and withdraw its separate spatial weight. The sources establish neither a common drive nor two independently positioned stations. The phase alternatives come only from Shiba. Costa P27, labelled o in the western group, cannot identify the NJ3 core.
+
+**NMG07-1 registration.** On the J-STAGE PDF (SHA-256 `831426ac586b4c9947477f57ac08835f17e33446b19c030cb4be9d112c105c18`), render page 2 with Poppler `pdftoppm -f 2 -l 2 -scale-to 5200 -x 2405 -y 487 -W 609 -H 910 -singlefile -png`. Coordinates run right and down from the crop's upper left. Register the north-up outer **shoreline** to the [GSI standard map](https://maps.gsi.go.jp/#16/39.952953/139.728045/), zoom 16, Web Mercator mosaic starting at tile 58204,24821 (256 px tiles). The west and east extremes give x 43–416 → 110–307, the north and south extremes y 38–436 → 122–327. Linear interpolation on each axis sends the centre (181,169) to (182.89,189.47). The 104 px scale bar represents 100 m. Each target pixel spans 1.83 m. The northeastern tip (325,40) and southern toe (151,436) map within 9 target pixels of the corresponding shore features at (263,123) and (175,327). Reprojection to the original panel gives (180.97,169.02) inside the 17 px dot. The allowance covers the symbol, shoreline mismatch and possible lake-level change. At San-no-Megata, Fig. 1d gives a shift of only about 25 m, within that allowance.

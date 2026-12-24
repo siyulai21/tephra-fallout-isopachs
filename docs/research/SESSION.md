@@ -20,9 +20,9 @@ Seek the MD02-2494 image at 1646 cm and Foy C contacts. Check the RWL-5 east-ban
 
 ## Handover on 24 December 2026 UTC · Expansion, B-Tm
 
-All 53 catalogue entries have phase tables. [B-Tm](../../data/audits/B-Tm/two-phase/README.md) adds 5 cm at JMA-V01, corrects the Nakanogawa sampler and resolves 12 conservative section flags. Tashiro also narrows to P2 or both phases. Keep one bed there. The 153-site transport fit gives 41.61 km³ against 38.83 without V01 at `56bc7158`. The 150-site publication is unchanged. Both catalogue checks and source replay passed.
+All 53 entries have phase tables. [B-Tm](../../data/audits/B-Tm/two-phase/README.md) adds 5 cm at JMA-V01, corrects five positions and the Nakanogawa sampler, and counts Tashirotai once. Logs resolve 14 coverage flags. Tashiro also narrows to P2 or both phases. The expanded 152-site transport fit gives 41.79 km³ against 38.83 at `56bc7158`. Geographic loss rises from 1.295 to 1.302. The 150-site publication is unchanged. Catalogue checks and source replay passed.
 
-The map gives only 0.74 cm at V01. Seek independent eastern Hokkaido sections and check local concentration. For MG-3 obtain a site-specific correlation before admitting either bed. For Fuji, the SBS03 surface still needs verification.
+The map gives only 0.74 cm at V01. Seek independent eastern Hokkaido sections and check local concentration. For MG-3 obtain a site-specific correlation before admitting either bed. Seek an exposure coordinate for Otobe and evidence for a second Tashirotai station.
 
 ## Session cadence
 
