@@ -1,6 +1,6 @@
 # Salak, Orange Tuff
 
-**Angular Reach + transport trend** · 102 accepted observations · 34.3–17.2 cal ka BP · Whole primary Orange Tuff fall at terrain-registered field sites
+**Angular Reach + gap thinning** · 102 accepted observations · 34.3–17.2 cal ka BP · Whole primary Orange Tuff fall at terrain-registered field sites
 
 The whole-Earth median map integrates to **2.383 km³**. The pointwise 25th and 75th percentile surfaces integrate to 1.612 and 3.8 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
