@@ -1,0 +1,698 @@
+{
+  "protocol": "angular-reach-regional-flanks-v1",
+  "model": "angular-reach+regional-flanks",
+  "model_label": "Angular Reach + gap and flank thinning",
+  "domain": "WGS84 whole Earth",
+  "input_sha256": "564cf80b7ace2b3a7304ab9642e134e155ec45547ef748c11113dfb80b76c27c",
+  "median_map_volume_km3": 0.03202396945326898,
+  "thickness_band": {
+    "probabilities": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "volumes_km3": [
+      0.021039907278611842,
+      0.03202396945326898,
+      0.05232260908159761
+    ],
+    "independent_integrals": [
+      {
+        "points_per_scramble": 4096,
+        "km3": [
+          [
+            0.021058937846636157,
+            0.032046581877063524,
+            0.05234848010483636
+          ],
+          [
+            0.02102031623411954,
+            0.03200049481477939,
+            0.0522953133957583
+          ]
+        ],
+        "half_grid_km3": [
+          [
+            0.021076080789395477,
+            0.03208202658671506,
+            0.05240980685924805
+          ],
+          [
+            0.02087510260519497,
+            0.031827129421926434,
+            0.052095475639623315
+          ]
+        ],
+        "relative_change": [
+          0.0030435588501512845,
+          0.0021534266718371553,
+          0.0013236427798511974
+        ]
+      }
+    ],
+    "relative_ratio_change": [
+      0.0008951078680302649,
+      0.0,
+      0.0008353367803668466
+    ],
+    "definition": "Mean of paired integral ratios times the median grid integral",
+    "passed": true
+  },
+  "outer_contour": {
+    "level_cm": 1.0,
+    "target_fraction": 0.9,
+    "minimum_enclosed": 66,
+    "accepted_rows": 73,
+    "inside": 68,
+    "target_met": true,
+    "next_level_inside": 57,
+    "row_ids": [
+      32,
+      21,
+      3,
+      33,
+      23,
+      34,
+      2,
+      36,
+      7,
+      22,
+      6,
+      74,
+      43,
+      4,
+      5,
+      64,
+      72,
+      37,
+      38,
+      45,
+      73,
+      46,
+      68,
+      63,
+      69,
+      70,
+      71,
+      66,
+      56,
+      57,
+      62,
+      67,
+      61,
+      55,
+      51,
+      60,
+      58,
+      50,
+      48,
+      59,
+      52,
+      49,
+      11,
+      26,
+      53,
+      20,
+      47,
+      65,
+      39,
+      19,
+      44,
+      18,
+      31,
+      12,
+      17,
+      54,
+      42,
+      24,
+      16,
+      25,
+      35,
+      29,
+      40,
+      14,
+      15,
+      13,
+      41,
+      9,
+      30,
+      27,
+      8,
+      28,
+      10
+    ],
+    "mapped_log10_cm": [
+      -0.21636778542995427,
+      -0.028845087730186278,
+      0.20356569029636012,
+      0.2648720915996644,
+      0.28505275133913366,
+      0.26709303694075126,
+      0.055389956212177904,
+      -0.006878964523825524,
+      0.450153583896281,
+      0.3020670743339495,
+      0.5203527440147377,
+      0.016087938566842517,
+      0.7245659598307992,
+      0.7512931840375813,
+      0.8261450202657395,
+      0.8279532597228998,
+      0.8524190451507244,
+      0.6605242485804703,
+      0.6365403191253058,
+      0.87467216178445,
+      0.889384468993825,
+      0.8256594475873092,
+      0.9762467516896474,
+      0.9798543392046525,
+      1.0724274860193421,
+      1.3002258804505378,
+      1.341194904136553,
+      1.414995536046122,
+      1.4070810327171273,
+      1.4024075665736162,
+      1.3984400746232142,
+      1.3871905241296734,
+      1.3821780662952596,
+      1.3705211063179583,
+      0.8222559514941559,
+      1.3456657693933496,
+      1.3441454263208064,
+      0.8232051231650792,
+      0.6894279207682374,
+      1.2642840163006226,
+      0.8971657122640829,
+      0.8150902708709107,
+      1.0816975222494416,
+      0.01605185282603062,
+      0.859020672900171,
+      0.7894828723649413,
+      1.0595955947104854,
+      1.1104403938058942,
+      1.068661504980295,
+      0.8553755543380086,
+      1.0087475062257218,
+      0.848668349521525,
+      0.8092855116017553,
+      0.9462354719936954,
+      0.9190481738256324,
+      0.9827725691551341,
+      0.6171785413949578,
+      -0.0653565063843695,
+      0.9645161556278928,
+      -0.04962070484698208,
+      0.8550474359300566,
+      0.23628366120329714,
+      0.9057902109685372,
+      0.840387826789858,
+      0.8535208650781838,
+      0.7297575650273121,
+      0.5222067706132062,
+      0.3188101585321488,
+      0.4231057639079603,
+      0.003700250900006608,
+      0.1336388565533807,
+      0.1741037144643364,
+      0.5932658370710009
+    ]
+  },
+  "inner_contour": {
+    "level_cm": 16.0,
+    "inside": 12,
+    "row_ids": [
+      70,
+      71,
+      66,
+      56,
+      57,
+      62,
+      67,
+      61,
+      55,
+      60,
+      58,
+      59
+    ]
+  },
+  "full_bounds_km": [
+    -15.749663503469284,
+    -12.181596558208426,
+    20.35043968590592,
+    13.80723515397358
+  ],
+  "near_bounds_km": [
+    -3.0,
+    -3.0,
+    3.0,
+    3.0
+  ],
+  "reached_antipodal_rim": false,
+  "levels_cm": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0
+  ],
+  "median_grid_sha256": "624816e19d5aef85fcd831f2585fa17765e5e8ea324ad4792ef0a7a2427822b8",
+  "thickness_area_sha256": "0635f7bd8f73e57935ab465a720f08ecc513d7b5efe321e8f4848d9950cdfd84",
+  "grid_shape": [
+    193,
+    240
+  ],
+  "independent_integrals": [
+    {
+      "points_per_scramble": 4096,
+      "km3": [
+        0.032046581877063524,
+        0.03200049481477939
+      ],
+      "half_grid_km3": [
+        0.03208202658671506,
+        0.031827129421926434
+      ],
+      "relative_change": 0.0021534266718371553
+    }
+  ],
+  "coarse_grid_volume_km3": 0.03206134276919823,
+  "lower_quadrature_order_volume_km3": 0.03202397138142023,
+  "field_replay_relative_difference": 1.3462202173464277e-05,
+  "integration_passed": true,
+  "maximum_display_edge_cm": 0.6709973750649022,
+  "antipodal_ring_maximum_cm": 1.5188081597042331e-34,
+  "check_points_x_y_km_log10_cm": [
+    [
+      0.0,
+      0.0,
+      1.4453847512408409
+    ],
+    [
+      0.0733531754857803,
+      0.13481382486359408,
+      1.4442242088984614
+    ],
+    [
+      0.3648983834994023,
+      0.22313678026583506,
+      1.4391670227224267
+    ],
+    [
+      1.1909881502222464,
+      0.031121119470741625,
+      1.4058175087807465
+    ],
+    [
+      2.9147742753151764,
+      -1.579243986905321,
+      1.160536278502076
+    ],
+    [
+      4.824381680837148,
+      -7.856014060149494,
+      0.17971996094064427
+    ],
+    [
+      0.6728615447570786,
+      -25.641164983765222,
+      -1.1034214830881521
+    ],
+    [
+      -34.1444191805648,
+      -62.75310805556252,
+      -2.168242261089334
+    ],
+    [
+      -169.85281525991124,
+      -103.86565693362796,
+      -3.579089050997898
+    ],
+    [
+      -554.3808890476328,
+      -14.48625150227389,
+      -5.567645299850316
+    ],
+    [
+      -1356.7684563619375,
+      735.1061262199172,
+      -8.59247815940309
+    ],
+    [
+      -2245.6520703657093,
+      3656.815609982067,
+      -14.037698138514454
+    ],
+    [
+      -313.20343642276055,
+      11935.44355354349,
+      -28.951067685484887
+    ]
+  ],
+  "eruption": "La Soufri\u00e8re, St Vincent, April 2021",
+  "observation_policy": {
+    "name": "lower-only-at-reported-minimum-v1",
+    "fitted_points": 73,
+    "reported_minima_shown_as_points": [
+      4,
+      5,
+      8,
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      23,
+      24,
+      25,
+      27,
+      28,
+      30,
+      31,
+      33,
+      35,
+      37,
+      40,
+      43,
+      44,
+      45,
+      47,
+      49,
+      50,
+      51,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      60,
+      61,
+      62,
+      63,
+      64,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73
+    ],
+    "upper_limits": 0,
+    "intervals": 0,
+    "reported_source_sha256": "3ec92d78bfb82875a1b626d34bbc0d3ebb772fdbb5cff4d1cad42403abbfcc2d"
+  },
+  "presentation": {
+    "title": "La Soufri\u00e8re, St Vincent, April 2021",
+    "age": "9\u201322 April 2021 CE",
+    "target": "Preserved U1\u2013U7 fallout with early-unit minima",
+    "age_source": "https://doi.org/10.1144/SP539-2022-292"
+  },
+  "near_half_width_km": 3.0,
+  "near_visible_levels_cm": [
+    8.0,
+    16.0
+  ],
+  "map_views": {
+    "full": {
+      "bounds_km": [
+        -15.749663503469284,
+        -12.181596558208426,
+        20.35043968590592,
+        13.80723515397358
+      ],
+      "sites_in_frame": 73,
+      "dem": {
+        "source": "Copernicus GLO-90",
+        "arcseconds": 3,
+        "file": "st-vincent-survey.npz",
+        "key": "elevation",
+        "sha256": "e2b83c311011147f3cccbf70f5368c3f6f2ac5ce80a324d1291b346b03173468"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "f",
+        "resolution": "full",
+        "km_per_display_pixel": 0.07220020637875041,
+        "raster_long_side": 901,
+        "st_vincent": {
+          "source": "\u00a9 ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+          "file": "st-vincent-worldcover-2020.bits.gz",
+          "packed_sha256": "38e971ae095b58e5ba6c4a6f740e2c4d11cec243376d5b8522de9a54d98f4e98",
+          "bounds_lonlat": [
+            -61.32,
+            13.11,
+            -61.06,
+            13.4
+          ],
+          "pixels_per_degree": 12000,
+          "doi": "https://doi.org/10.5281/zenodo.5571936",
+          "usage": "Pre-eruption land mask for display"
+        }
+      },
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 1.0,
+          "xy_km": [
+            1.7992858362911548,
+            10.12626089261365
+          ],
+          "angle_deg": 23.279564176982348
+        },
+        {
+          "thickness_cm": 2.0,
+          "xy_km": [
+            -0.9493639325401801,
+            -7.469006599341185
+          ],
+          "angle_deg": -0.2570767956402142
+        },
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            -0.22897755745275816,
+            -5.5623943718253415
+          ],
+          "angle_deg": -0.010281525125147187
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            0.050209041960165735,
+            -3.938407367805091
+          ],
+          "angle_deg": 0.07784574102455367
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            1.2537948819407987,
+            2.346359418341926
+          ],
+          "angle_deg": -0.536406028044676
+        }
+      ]
+    },
+    "proximal": {
+      "bounds_km": [
+        -3.0,
+        -3.0,
+        3.0,
+        3.0
+      ],
+      "sites_in_frame": 13,
+      "dem": {
+        "source": "Copernicus GLO-30",
+        "arcseconds": 1,
+        "file": "st-vincent-island.npz",
+        "key": "elevation",
+        "sha256": "4590987b3cb2e39f168fbf21c79f43f3ce3c5bec9a4272d54b3691848babd532"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "f",
+        "resolution": "full",
+        "km_per_display_pixel": 0.012,
+        "raster_long_side": 901,
+        "st_vincent": {
+          "source": "\u00a9 ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+          "file": "st-vincent-worldcover-2020.bits.gz",
+          "packed_sha256": "38e971ae095b58e5ba6c4a6f740e2c4d11cec243376d5b8522de9a54d98f4e98",
+          "bounds_lonlat": [
+            -61.32,
+            13.11,
+            -61.06,
+            13.4
+          ],
+          "pixels_per_degree": 12000,
+          "doi": "https://doi.org/10.5281/zenodo.5571936",
+          "usage": "Pre-eruption land mask for display"
+        }
+      },
+      "visible_levels_cm": [
+        8.0,
+        16.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            -2.2881436659969783,
+            2.312049806781065
+          ],
+          "angle_deg": 39.75264078445522
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            -0.749777246647148,
+            1.8643647117392632
+          ],
+          "angle_deg": 28.246232454273724
+        }
+      ]
+    },
+    "intermediate": {
+      "bounds_km": [
+        -7.81353435122146,
+        -7.81353435122146,
+        7.81353435122146,
+        7.81353435122146
+      ],
+      "sites_in_frame": 61,
+      "dem": {
+        "source": "Copernicus GLO-30",
+        "arcseconds": 1,
+        "file": "st-vincent-island.npz",
+        "key": "elevation",
+        "sha256": "4590987b3cb2e39f168fbf21c79f43f3ce3c5bec9a4272d54b3691848babd532"
+      },
+      "shoreline": {
+        "source": "GSHHG 2.3.7",
+        "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+        "tier": "f",
+        "resolution": "full",
+        "km_per_display_pixel": 0.03125413740488584,
+        "raster_long_side": 901,
+        "st_vincent": {
+          "source": "\u00a9 ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+          "file": "st-vincent-worldcover-2020.bits.gz",
+          "packed_sha256": "38e971ae095b58e5ba6c4a6f740e2c4d11cec243376d5b8522de9a54d98f4e98",
+          "bounds_lonlat": [
+            -61.32,
+            13.11,
+            -61.06,
+            13.4
+          ],
+          "pixels_per_degree": 12000,
+          "doi": "https://doi.org/10.5281/zenodo.5571936",
+          "usage": "Pre-eruption land mask for display"
+        }
+      },
+      "visible_levels_cm": [
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0
+      ],
+      "contour_labels": [
+        {
+          "thickness_cm": 1.0,
+          "xy_km": [
+            -5.703502125081798,
+            5.784905670436114
+          ],
+          "angle_deg": 33.67296864855052
+        },
+        {
+          "thickness_cm": 2.0,
+          "xy_km": [
+            5.141091237250123,
+            -6.819469179798061
+          ],
+          "angle_deg": 14.47249042842754
+        },
+        {
+          "thickness_cm": 2.0,
+          "xy_km": [
+            -3.600748264495202,
+            4.934359917033639
+          ],
+          "angle_deg": 33.85689274150276
+        },
+        {
+          "thickness_cm": 4.0,
+          "xy_km": [
+            3.4744982690768254,
+            -5.105195867049574
+          ],
+          "angle_deg": 15.200688956372616
+        },
+        {
+          "thickness_cm": 8.0,
+          "xy_km": [
+            0.10399998009008726,
+            -3.9379702275181536
+          ],
+          "angle_deg": 0.48947535004949444
+        },
+        {
+          "thickness_cm": 16.0,
+          "xy_km": [
+            0.8932440378962241,
+            2.329474692468704
+          ],
+          "angle_deg": 4.720577379308725
+        }
+      ]
+    }
+  },
+  "full_sites": 73,
+  "near_sites": 13,
+  "near_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "tier": "f",
+    "resolution": "full",
+    "km_per_display_pixel": 0.012,
+    "raster_long_side": 901,
+    "st_vincent": {
+      "source": "\u00a9 ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium",
+      "file": "st-vincent-worldcover-2020.bits.gz",
+      "packed_sha256": "38e971ae095b58e5ba6c4a6f740e2c4d11cec243376d5b8522de9a54d98f4e98",
+      "bounds_lonlat": [
+        -61.32,
+        13.11,
+        -61.06,
+        13.4
+      ],
+      "pixels_per_degree": 12000,
+      "doi": "https://doi.org/10.5281/zenodo.5571936",
+      "usage": "Pre-eruption land mask for display"
+    }
+  },
+  "full_levels_cm": [
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0
+  ],
+  "figure_sha256": "fa135a5856e9a997f20981cedc64916c8ac0551d7f9c39b9caaca7b081986057"
+}

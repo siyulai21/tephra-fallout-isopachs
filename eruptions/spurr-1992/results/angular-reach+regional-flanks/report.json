@@ -1,0 +1,221 @@
+{
+  "identity": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "name": "Mount Spurr, 1992",
+    "input_sha256": "ba0b4ccdb2d58413135f60af03f35694575cb160ecde80d837ec640865c5d443",
+    "inventory_sha256": "ca06387ad628fd076a6a2363f75798322020f1eb9b55f38820c20f0c0ab3181e",
+    "presentation": {
+      "title": "Mount Spurr, Crater Peak (Alaska)",
+      "age": "1992 CE",
+      "target": "June, August and September primary fallout, partial-section minima",
+      "age_source": "https://doi.org/10.3133/ofr01370"
+    },
+    "reported_source_sha256": "e1d43ea7b31f600dae8a9aecb7c75b3f0ccee71184eb96dc4b83316e8a9f6815"
+  },
+  "observations": 61,
+  "training_rows": [
+    9,
+    3,
+    8,
+    2,
+    7,
+    4,
+    35,
+    5,
+    12,
+    13,
+    6,
+    17,
+    14,
+    62,
+    18,
+    15,
+    16,
+    19,
+    10,
+    37,
+    20,
+    36,
+    24,
+    21,
+    61,
+    38,
+    23,
+    22,
+    39,
+    25,
+    26,
+    41,
+    40,
+    27,
+    11,
+    43,
+    28,
+    42,
+    29,
+    44,
+    45,
+    46,
+    47,
+    30,
+    34,
+    31,
+    48,
+    33,
+    32,
+    49,
+    50,
+    51,
+    55,
+    52,
+    53,
+    56,
+    54,
+    57,
+    58,
+    59,
+    60
+  ],
+  "fit": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "input_sha256": "ba0b4ccdb2d58413135f60af03f35694575cb160ecde80d837ec640865c5d443",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "trend",
+    "gap_thinning": {
+      "centre_deg": 231.7285694981087,
+      "width_deg": 235.0703218841787
+    },
+    "protected_arcs_deg": [
+      {
+        "centre": 231.5464226374124,
+        "width": 241.7726077337894
+      }
+    ],
+    "training_bearings": 61,
+    "rings_km": [
+      212.05711827822608,
+      424.11423655645217,
+      848.2284731129043,
+      1696.4569462258087
+    ],
+    "station_max_error_log10_cm": 0.0005352842214057518,
+    "regional_flanks": [
+      {
+        "start_km": 6.0,
+        "axis_deg": 61.67499084725906,
+        "gap_deg": 235.0703218841787,
+        "centre_deg": 231.7285694981087,
+        "strength": 0.2522399434442264
+      },
+      {
+        "start_km": 8.485281374238571,
+        "axis_deg": 48.733169124550265,
+        "gap_deg": 245.08853315868495,
+        "centre_deg": 226.71946386085554,
+        "strength": 0.4163814300487325
+      },
+      {
+        "start_km": 33.941125496954285,
+        "axis_deg": 50.691299392515475,
+        "gap_deg": 252.16529124991268,
+        "centre_deg": 230.25784290646942,
+        "strength": 0.6306672179545213
+      },
+      {
+        "start_km": 48.0,
+        "axis_deg": 62.02659263609433,
+        "gap_deg": 252.16529124991268,
+        "centre_deg": 230.25784290646942,
+        "strength": 0.8578376908656458
+      },
+      {
+        "start_km": 67.88225099390857,
+        "axis_deg": 69.68124164183351,
+        "gap_deg": 262.1124455904509,
+        "centre_deg": 235.2314200767385,
+        "strength": 0.984010656869222
+      },
+      {
+        "start_km": 96.0,
+        "axis_deg": 73.54967083478357,
+        "gap_deg": 266.13931045394327,
+        "centre_deg": 237.24485250848474,
+        "strength": 0.9996761968321697
+      },
+      {
+        "start_km": 135.76450198781714,
+        "axis_deg": 62.83921343343223,
+        "gap_deg": 266.13931045394327,
+        "centre_deg": 237.24485250848474,
+        "strength": 0.9064010888139562
+      }
+    ],
+    "gap_thinning_reference": {
+      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
+      "artifacts_sha256": "0979ab644cc2826d1e32ee5ffbc7a01e32bd455a55801bb00722bd30e4056042",
+      "median_grid": "shifted",
+      "identical_folds": [
+        "distal-0",
+        "geographic-2",
+        "quadrants-0"
+      ],
+      "paired_regional_folds": [
+        "geographic-0",
+        "geographic-1",
+        "geographic-3",
+        "quadrants-1",
+        "quadrants-3"
+      ],
+      "paired_model_revision": "2137fb8f141ca3ab1743f0f3656ceac84ccf5c1c"
+    }
+  },
+  "validation": {
+    "distal": {
+      "measured": 0,
+      "minimum": 16,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": null,
+      "minimum_nll": 2.205951411,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": null,
+      "coverage95": null,
+      "checks": true
+    },
+    "geographic": {
+      "measured": 0,
+      "minimum": 61,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": null,
+      "minimum_nll": 1.744549508453587,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": null,
+      "coverage95": null,
+      "checks": true
+    },
+    "quadrants": {
+      "measured": 0,
+      "minimum": 61,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": null,
+      "minimum_nll": 1.1720474713830686,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": null,
+      "coverage95": null,
+      "checks": true
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}

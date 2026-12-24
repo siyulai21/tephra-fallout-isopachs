@@ -1,10 +1,10 @@
 # How far does fallout extend beyond the survey?
 
-[Angular Reach + gap thinning](gap-thinning.md) supplies the current maps, volume tables, and catalogue predictions. This guide records the methods that led to it. The earlier complete account has the matched plates, case-by-case comparisons, equations, and sensitivity tests. [Full development record at a71ab54b](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/docs/methods/angular-reach.md)
+[Angular Reach + gap and flank thinning](regional-flanks.md) supplies the current maps, volume tables, and catalogue predictions. This guide records the methods that led to it. The earlier complete account has the matched plates, case-by-case comparisons, equations, and sensitivity tests. [Full development record at a71ab54b](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/docs/methods/angular-reach.md)
 
 ## Distal transport trend
 
-The previous publication model, `angular-reach+transport-trend`, supplies the starting field for gap thinning. It transfers broad changes in thinning across well-sampled directions. Sharp crosswind structure requires replicated transects. The model retains the original Angular Reach prediction inside protected sectors. The wide-gap prior in the current model can also reduce that prediction when the shape still extends into a possible upwind sector. [Publication limits](../OUTPUTS.md) · [Wide-gap rule](gap-thinning.md#two-training-fits-and-a-one-sided-bound)
+An earlier publication model, `angular-reach+transport-trend`, supplies the starting field for gap thinning. It transfers broad changes in thinning across well-sampled directions. Sharp crosswind structure requires replicated transects. The model retains the original Angular Reach prediction inside protected sectors. The wide-gap prior in the current model can also reduce that prediction when the shape still extends into a possible upwind sector. [Publication limits](../OUTPUTS.md) · [Wide-gap rule](gap-thinning.md#two-training-fits-and-a-one-sided-bound)
 
 ### Second choice, smooth narrow
 

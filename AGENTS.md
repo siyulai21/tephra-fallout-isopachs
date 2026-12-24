@@ -32,7 +32,7 @@ Expand the [worldwide catalogue](docs/research/CHARTER.md#1-mission) of explosiv
 
 ## Run and publish
 
-Use [Angular Reach + gap thinning](docs/methods/gap-thinning.md) for primary products. Angular Reach + smooth narrow is second choice. Give [geological review and contour metrics](docs/ADDING_METHOD.md) equal standing with prediction. Freeze evidence, alternatives, criteria and test splits before experiments. Protect withheld tests from tuning. Label follow-ups suggested by results as exploratory. Run a registered eruption or accepted CSV in a fresh ignored destination.
+Use [Angular Reach + gap and flank thinning](docs/methods/regional-flanks.md) for primary products. Angular Reach + smooth narrow is second choice. Give [geological review and contour metrics](docs/ADDING_METHOD.md) equal standing with prediction. Freeze evidence, alternatives, criteria and test splits before experiments. Protect withheld tests from tuning. Label follow-ups suggested by results as exploratory. Run a registered eruption or accepted CSV in a fresh ignored destination.
 
 ```sh
 tephra-isopachs fit ERUPTION_OR_CSV --output results/new-case
@@ -42,7 +42,7 @@ Use registry slugs and identify dataset edition and role. For principal input ch
 
 Apply the [map and volume rules](docs/OUTPUTS.md) at all three scales. Use solid uniform median lines from the thickest doubling level in cm covering at least 90% of modeled records (floor 1 cm) to the thickest connected level containing the vent and a modeled observation. Retain support and extrapolation warnings. Use downward triangles for upper limits. Inspect labels, relief and contours. Redraw figure-only changes from signed grids.
 
-Publish reviewed results under `eruptions/<slug>/results/angular-reach+gap-thinning/`. Refresh case reviews, tables and atlases with the [publication tools](scripts/README.md). Preserve earlier editions. Link both CSVs, audit and observation atlas from the case. Include Earth integrals of median and pointwise quartile maps, a joint volume interval only where coherent draws exist, [three thickness–area laws](docs/methods/wrapped-volume.md), held-out scores, coverage failures, extrapolation and geological qualifications beside volumes. Carry justified corrections through affected data, methods, fits, catalogue, atlas and field validation.
+Publish reviewed results under `eruptions/<slug>/results/angular-reach+regional-flanks/`. Refresh case reviews, tables and atlases with the [publication tools](scripts/README.md). Preserve earlier editions. Link both CSVs, audit and observation atlas from the case. Include Earth integrals of median and pointwise quartile maps, a joint volume interval only where coherent draws exist, [three thickness–area laws](docs/methods/wrapped-volume.md), held-out scores, coverage failures, extrapolation and geological qualifications beside volumes. Carry justified corrections through affected data, methods, fits, catalogue, atlas and field validation.
 
 ## Verify and preserve
 

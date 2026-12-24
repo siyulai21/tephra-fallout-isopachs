@@ -8,7 +8,8 @@ import pandas as pd
 
 from ..core.earth import EarthDomain
 from ..models.benchmark import DESIGNS, KINDS, METRICS, partitions, scores
-from ..models.wrapped_angular.gap_thinning import Gap
+from ..models.wrapped_angular.gap_thinning import Gap, NAME as GAP_THINNING
+from ..models.wrapped_angular.parsimonious import RegionalFlanks
 from . import MODEL, predictor
 
 
@@ -16,7 +17,7 @@ def folds(path, data, meta, slug, *, signed=None, method=MODEL):
     """Fit fresh folds, or verify a complete, previously benchmarked set for this edition."""
     model = predictor(method)
     latitude = meta["vent_lonlat"][1]
-    domain = EarthDomain.wgs84(latitude) if method == MODEL else None
+    domain = EarthDomain.wgs84(latitude) if method in (MODEL, GAP_THINNING) else None
     groups = {}
     rows = []
     for design in DESIGNS:
@@ -33,6 +34,10 @@ def folds(path, data, meta, slug, *, signed=None, method=MODEL):
                        split_sha256=sha256(json.dumps(ids, sort_keys=True).encode()).hexdigest())
             if domain is not None:
                 row["gap_thinning_active"] = Gap.from_training(train.xy, domain) is not None
+            if method == MODEL:
+                prior = RegionalFlanks.from_training(train, latitude)
+                row["flank_bands"] = len(prior.bands)
+                row["flank_test_positions"] = int(np.count_nonzero(prior.pressure(test.xy) > 0.))
             if signed is None:
                 fit = model.fit(train, latitude)
                 row.update(checks=model.check(fit), **scores(fit, test))

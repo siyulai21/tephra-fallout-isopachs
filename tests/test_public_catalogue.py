@@ -149,7 +149,7 @@ def test_downloads_and_every_published_level():
         base = export.ROOT / "eruptions" / slug / "results" / export.MODEL
         receipt = json.loads((base / "deposit.json").read_bytes())
         properties = vent["properties"]
-        assert properties["model"] == receipt["model"] == "angular-reach+gap-thinning"
+        assert properties["model"] == receipt["model"] == "angular-reach+regional-flanks"
         assert properties["input_sha256"] == receipt["input_sha256"]
         assert properties["median_grid_sha256"] == receipt["median_grid_sha256"] == layer["grids"][slug]
         assert properties["review"].strip()
@@ -225,6 +225,8 @@ def test_atlas_scores_are_measured_beds_from_the_same_model_and_input():
         p = feature["properties"]
         packet = export.ROOT / "eruptions" / p["slug"] / "results" / export.MODEL
         report = json.loads((packet / "report.json").read_bytes())
+        assert p["flank_bands"] == len(report["fit"]["regional_flanks"])
+        assert p["gradual_transport"] is (report["fit"]["branch"] == "crosswind")
         assert p["gap_thinning_active"] is (report["fit"]["gap_thinning"] is not None)
         with (packet / "folds.csv").open(encoding="utf-8") as stream:
             folds = list(csv.DictReader(stream))

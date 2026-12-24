@@ -2,7 +2,7 @@
 
 [Section sums and pooled lobes](crosswind.md)
 
-**Development method.** The published reconstruction remains [Angular Reach + gap thinning](gap-thinning.md). Here a phase means a traceable, non-overlapping package of primary fallout. Delayed settling can give it different boundaries from an eruptive pulse. The sum represents the whole eruption only if the declared partition covers the whole target. Shape review applies to **each phase**. A sum of individually plausible fields can have several axes.
+**Development method.** The published reconstruction uses [Angular Reach + gap and flank thinning](regional-flanks.md). Here a phase means a traceable, non-overlapping package of primary fallout. Delayed settling can give it different boundaries from an eruptive pulse. The sum represents the whole eruption only if the declared partition covers the whole target. Shape review applies to **each phase**. A sum of individually plausible fields can have several axes.
 
 For unmeasured packages see [inferring a missing fall from sums](latent-fall.md).
 

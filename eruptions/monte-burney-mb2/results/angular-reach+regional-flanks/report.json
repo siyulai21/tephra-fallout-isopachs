@@ -1,0 +1,145 @@
+{
+  "identity": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "name": "Monte Burney, MB2",
+    "input_sha256": "7fb4a1b84b76e483b218f85f0a1a9a986b7f9926862007ded8c2e537869ba7e9",
+    "inventory_sha256": "5e290181faabf0bba70123ff736c0016569432e6a8897aa7b40d407cc53b3cec",
+    "presentation": {
+      "title": "Monte Burney MB2 (southern Patagonia, Chile)",
+      "age": "~4.2 cal ka BP",
+      "target": "Whole primary MB2 fallout, including terrestrial, lake and marine sections",
+      "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
+    },
+    "reported_source_sha256": "56eab1969ce5aeba6ac18126f304a5c6f61e9856ba1e6d6ca382c26f19d4359a"
+  },
+  "observations": 27,
+  "training_rows": [
+    2,
+    3,
+    6,
+    5,
+    4,
+    7,
+    21,
+    9,
+    15,
+    22,
+    27,
+    10,
+    16,
+    8,
+    23,
+    24,
+    17,
+    18,
+    28,
+    11,
+    12,
+    25,
+    13,
+    20,
+    26,
+    19,
+    14
+  ],
+  "fit": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "input_sha256": "7fb4a1b84b76e483b218f85f0a1a9a986b7f9926862007ded8c2e537869ba7e9",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "trend",
+    "gap_thinning": {
+      "centre_deg": 316.83216554154154,
+      "width_deg": 296.4553620649457
+    },
+    "protected_arcs_deg": [
+      {
+        "centre": 317.7182874170251,
+        "width": 302.68369652131923
+      }
+    ],
+    "training_bearings": 24,
+    "rings_km": [
+      166.58420699917798,
+      333.16841399835596,
+      666.3368279967119,
+      1332.6736559934238
+    ],
+    "station_max_error_log10_cm": 0.0002783465438488397,
+    "regional_flanks": [
+      {
+        "start_km": 48.0,
+        "axis_deg": 122.78108476850853,
+        "gap_deg": 298.68340741764894,
+        "centre_deg": 315.71814286519,
+        "strength": 1.0
+      },
+      {
+        "start_km": 67.88225099390857,
+        "axis_deg": 121.75632441577552,
+        "gap_deg": 333.78689411119376,
+        "centre_deg": 298.16639951841756,
+        "strength": 1.0
+      },
+      {
+        "start_km": 96.0,
+        "axis_deg": 122.79809768244253,
+        "gap_deg": 337.787183214864,
+        "centre_deg": 300.16654407025266,
+        "strength": 1.0
+      },
+      {
+        "start_km": 135.76450198781714,
+        "axis_deg": 122.79809768244253,
+        "gap_deg": 337.787183214864,
+        "centre_deg": 300.16654407025266,
+        "strength": 1.0
+      }
+    ],
+    "gap_thinning_reference": {
+      "git_revision": "6d05b152351c63cff0a05683373be0679166427b",
+      "artifacts_sha256": "115ea7c4e0f1422b0e015ca2462c6337b12df7899af70b8ebd0c3120976c3587",
+      "median_grid": "shifted",
+      "identical_folds": [
+        "distal-0",
+        "geographic-2",
+        "geographic-3"
+      ]
+    }
+  },
+  "validation": {
+    "distal": {
+      "measured": 7,
+      "minimum": 0,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 1.672175365,
+      "minimum_nll": null,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 0.1428571429,
+      "coverage95": 0.8571428571,
+      "checks": true
+    },
+    "geographic": {
+      "measured": 23,
+      "minimum": 2,
+      "upper": 0,
+      "interval": 2,
+      "measured_nll": 0.8674101636346712,
+      "minimum_nll": 0.43646212146529084,
+      "upper_nll": null,
+      "interval_nll": 0.7161091315718096,
+      "coverage50": 0.43333333333333335,
+      "coverage95": 1.0,
+      "checks": true
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}

@@ -108,6 +108,8 @@ Published curves and regional estimates serve as context only. This is a search 
 
 ## Sensitivity and holdouts
 
+These tests describe the [earlier gap-thinning edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/santa-maria-1902/README.md). See the [current case](../../../eruptions/santa-maria-1902/README.md) for the added flank thinning and the comparison below for both estimates at 1 mm.
+
 ![Observations over the fitted field with local terrain and the Chiapas station returns](terrain-check.png)
 
 [Diagnostic refits](sensitivity.csv) use the same cm convention, lower-limit translation, accelerated gap-thinning predictor and a 193-radius × 60-bearing grid throughout. Refit each dataset from scratch, integrate the median with `within_cells` at 1, 2 and 5 cm and evaluate the centre and cardinal points at 1 km. The reference is 7.095 km³ on this diagnostic grid. The publication grid has 240 bearings and gives 7.127 km³. These comparisons explore the field evidence. They do not propagate location, preservation or source uncertainty into the model intervals. The checks column records the numerical fit check.
@@ -132,6 +134,13 @@ Approximately 24% of the median volume is at thicknesses below 1 cm, 15.7% outsi
 
 ### Comparison with historical estimates
 
-[Williams & Self (1983)](https://doi.org/10.1016/0377-0273%2883%2990083-5) obtained 8.3 km³ for Plinian fallout within their 1 mm isopach. At that threshold the present field covers about 215,651 km² and contains **6.062 km³**. Another 1.065 km³ lies below 1 mm. To reproduce the comparison, split the published polar grid at angular crossings of −1 in log₁₀ cm. Use [the survey integrator](../../../benchmarks/wrapped_angular/survey_extent.py) with `sublevel_pieces(r, ray, ray, -1.)` to integrate the thinner part and subtract it from the full integral. Angular orders 6 and 12 agree within 0.000001 km³. This matches a thickness cutoff, not the outline of the earlier survey.
+[Williams & Self (1983)](https://doi.org/10.1016/0377-0273%2883%2990083-5) obtained 8.3 km³ for Plinian fallout within their 1 mm isopach. Integrating the complete columns where the median reaches 0.1 cm gives the following results. The two models share the same 73 sites.
 
-[Berry et al. (2021)](https://doi.org/10.1016/j.jvolgeores.2020.107167) report **at least 11.4 km³** using historical extensions of the mapped deposit. Sapper (1904, p. 67) estimated about 5.45 km³, mainly from early readings. The present all-phase median falls below both modern reconstructions despite the broader stratigraphic target. Likely sources of divergence include the lack of numerical depths at most regional survey dots, use of preserved minima as fitting points and different treatment of qualitative ash reports. The data do not determine their separate effects. These estimates share evidence, so the comparison is a check on scale and interpretation. The inferred dense-rock volume and crystal-based missing fines in the 1983 paper cannot be used as bulk thickness observations.
+| Fit | Area at or above 1 mm (km²) | Within 1 mm line (km³) | Thinner region (km³) | Whole Earth (km³) |
+|---|---:|---:|---:|---:|
+| Gap thinning | 482,880 | 6.572 | 0.556 | 7.127 |
+| Gap and flank thinning | 437,640 | 6.272 | 0.506 | 6.778 |
+
+**Cutoff correction.** The previous comparison assigned 215,651 km² and 6.062 km³ to 1 mm. Those values reproduce at exp(−1) cm, about 3.68 mm. The stored grid uses log₁₀ cm, but [angular_rays](../../../benchmarks/wrapped_angular/survey_extent.py) returns natural logs. Split the angular intervals at grid crossings of −1, then clip the rays at ln(0.1). Subtract [grid_below(field, 0.1, order)](../../../benchmarks/novarupta_exponential.py) from the full integral. Angular orders 6 and 12 agree within 0.000001 km³. The correction leaves each whole-Earth integral unchanged. Columns are rounded independently. The comparison matches the thickness threshold, while the survey footprints differ.
+
+[Berry et al. (2021)](https://doi.org/10.1016/j.jvolgeores.2020.107167) report **at least 11.4 km³** using historical extensions of the mapped deposit. Sapper (1904, p. 67) estimated about 5.45 km³, mainly from early readings. Both all-phase median volumes fall below the two modern reconstructions despite the broader stratigraphic target. Likely sources of divergence include the lack of numerical depths at most regional survey dots, use of preserved minima as fitting points and different treatment of qualitative ash reports. The data do not determine their separate effects. These estimates share evidence, so the comparison is a check on scale and interpretation. The inferred dense-rock volume and crystal-based missing fines in the 1983 paper cannot be used as bulk thickness observations.

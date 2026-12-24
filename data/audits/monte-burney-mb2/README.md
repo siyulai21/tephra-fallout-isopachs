@@ -83,7 +83,7 @@ Stop at the available logs and site evidence. Priority leads are a dated proxima
 
 ## How far do the observations constrain volume?
 
-[Transport trend](https://github.com/siyulai21/tephra-fallout-isopachs/tree/3038e6a49dad58a0f3684924defe307c31225f22/eruptions/monte-burney-mb2/results/angular-reach+transport-trend) and the [live gap-thinning fit](../../../eruptions/monte-burney-mb2/results/angular-reach+gap-thinning) use identical inputs and held-out rows. Each entry below comes from a full publication run. The two quartile integrals describe pointwise maps. They do not bound a joint volume distribution.
+[Transport trend](https://github.com/siyulai21/tephra-fallout-isopachs/tree/3038e6a49dad58a0f3684924defe307c31225f22/eruptions/monte-burney-mb2/results/angular-reach+transport-trend) and the [previous gap-thinning fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/6d05b152351c63cff0a05683373be0679166427b/eruptions/monte-burney-mb2/results/angular-reach+gap-thinning) use identical inputs and held-out rows. Each entry below comes from a full publication run. The two quartile integrals describe pointwise maps. They do not bound a joint volume distribution.
 
 | Model | Median km³ | Quartile integrals km³ | Outside hull | Beyond last site | Geographic loss | Distal loss | Geographic / distal 95% coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|

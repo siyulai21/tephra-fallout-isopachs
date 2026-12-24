@@ -6,7 +6,8 @@ from scipy.stats import qmc
 from ..core.earth import EarthDomain
 from ..core.numerics import current_backend
 from ..models.review import Median
-from ..models.wrapped_angular.gap_thinning import GapThinning
+from ..models.wrapped_angular.crosswind import Crosswind
+from ..models.wrapped_angular.gap_thinning import GapThinning, NAME as GAP_THINNING
 from ..models.wrapped_angular.reach import ProtectedReach
 from ..models.wrapped_angular.trend import TransportTrend
 from ..visualization.deposit_field import sample_field
@@ -57,14 +58,17 @@ def product_surface(data, meta, *, path=None, archives=None, method=MODEL):
     latitude = meta["vent_lonlat"][1]
     model = predictor(method)
     fit = model.fit(data, latitude)
-    gap = fit.gap if isinstance(fit, GapThinning) else None
-    parent = fit.current if gap is not None else fit
+    base = fit.base if isinstance(fit, Crosswind) else fit
+    gap = base.gap if isinstance(base, GapThinning) else None
+    parent = base.current if gap is not None else base
     crosswind = isinstance(parent, ProtectedReach)
     view = Median(fit)
     info = dict(model=method, protocol=PROTOCOLS[method], input_sha256=meta["input_sha256"],
                 numerical_backend=current_backend().name, numerical_checks_passed=model.check(fit),
                 branch="crosswind" if crosswind else "trend" if isinstance(parent, TransportTrend) else "original")
-    if method == MODEL:
+    if isinstance(fit, Crosswind):
+        info["regional_flanks"] = fit.flanks.summary()
+    if method in (MODEL, GAP_THINNING):
         info["gap_thinning"] = None if gap is None else {
             "centre_deg": float(np.degrees(gap.centre) % 360),
             "width_deg": float(np.degrees(gap.width)),

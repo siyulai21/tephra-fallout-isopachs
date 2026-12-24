@@ -246,9 +246,10 @@ def test_joint_partition_review_reports_ghost_and_conditional_volume(tmp_path, m
 def test_joint_cli_checks_sequence_identity_and_vent(tmp_path):
     from pathlib import Path
     from src.empirical_isopach.models import joint_review
+    from src.empirical_isopach.publication import MODEL
 
     source = "vesuvius-pollena-472"
-    folder = Path(__file__).resolve().parents[1] / "eruptions" / source / "results" / "angular-reach+gap-thinning"
+    folder = Path(__file__).resolve().parents[1] / "eruptions" / source / "results" / MODEL
     with pytest.raises(ValueError, match="both"):
         joint_review.run(source, ["472_PRIM", "472_ASH"], tmp_path / "new",
                          exclude=["DV472-146-E"], sequence_fit=folder)

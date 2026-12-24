@@ -1,17 +1,19 @@
 """Primary catalogue products and their reproducible field definition."""
 
 from ..models import SMOOTH_NARROW, TRANSPORT_TREND, reference_models, registry
-from ..models.wrapped_angular import gap_thinning
+from ..models.wrapped_angular import gap_thinning, parsimonious
 
-MODEL = gap_thinning.NAME
-PROTOCOL = "angular-reach-gap-thinning-v1"
+MODEL = parsimonious.NAME
+PROTOCOL = "angular-reach-regional-flanks-v1"
 PROTOCOLS = {
     MODEL: PROTOCOL,
+    gap_thinning.NAME: "angular-reach-gap-thinning-v1",
     SMOOTH_NARROW: "angular-reach-smooth-narrow-v1",
     TRANSPORT_TREND: "angular-reach-transport-trend-v1",
 }
 LABELS = {
-    MODEL: "Angular Reach + gap thinning",
+    MODEL: "Angular Reach + gap and flank thinning",
+    gap_thinning.NAME: "Angular Reach + gap thinning",
     SMOOTH_NARROW: "Angular Reach + smooth narrow",
     TRANSPORT_TREND: "Angular Reach + transport trend",
 }

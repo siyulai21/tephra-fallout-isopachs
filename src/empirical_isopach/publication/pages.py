@@ -12,6 +12,9 @@ def caution(receipt, report):
     if gap := report["fit"].get("gap_thinning"):
         notes.append(f"The {gap['width_deg']:.1f}° survey gap activates an upwind-thinning prior. "
                      "Wind direction remains uncertain.")
+    if report["fit"].get("regional_flanks"):
+        notes.append("The fitted axis has forward observations where flank thinning begins. "
+                     "A survey boundary could also explain the empty flank.")
     if not report["fit"]["numerical_checks_passed"] or not all(
             row["checks"] for row in report["validation"].values()):
         notes.append("At least one mixture fit failed a numerical check.")

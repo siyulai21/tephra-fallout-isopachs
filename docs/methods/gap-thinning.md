@@ -2,7 +2,7 @@
 
 The [experimental crosswind correction](crosswind.md) follows changing sampled directions and tests the thin shoulder at Mount St. Helens.
 
-**Primary publication model.** For an empty sector wider than a half-circle, `angular-reach+gap-thinning` bounds the regional median and uses disagreement between two fits to model uncertainty about an unobserved bed. The founder selected this [Angular Reach](angular-reach.md) variant for the [catalogue and atlases](../../eruptions/README.md) to limit unsupported widening into potential upwind sectors. The development tests improve prediction into withheld quadrants and reduce a western overextension at Mount Spurr. Geographic loss and missed minima increase. Use [smooth narrow](angular-reach.md#second-choice-smooth-narrow) as the second choice.
+**Earlier edition and component of the [primary model](regional-flanks.md).** For an empty sector wider than a half-circle, `angular-reach+gap-thinning` bounds the regional median and uses disagreement between two fits to model uncertainty about an unobserved bed. The founder selected this [Angular Reach](angular-reach.md) variant for the [preceding catalogue](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md) to limit unsupported widening into potential upwind sectors. The development tests improve prediction into withheld quadrants and reduce a western overextension at Mount Spurr. Geographic loss and missed minima increase. Use [smooth narrow](angular-reach.md#second-choice-smooth-narrow) as the second choice.
 
 ## Why an edge can grow
 
@@ -62,11 +62,11 @@ The published comparison uses the [preceding catalogue at a71ab54b](https://gith
 
 The rule activates in 11 of 40 full fits. The other 29 median grids, view frames and direct volumes are identical to the preceding edition. The published split scores reproduce the mean measured losses above to four decimal places. The contour review used common frames at all three scales. Across the published levels and the three diagnostic thin levels, both editions have 27 inward bends of at least 20°, including four of at least 45°, and 16 outward bends of at least 90° at the 2% chord scale.
 
-At [Vesuvius 1631](../../eruptions/vesuvius-1631/README.md), the 4 cm contour reaches 36.3 km due south after thinning, down from 39.9 km. To the east its reach stays at 50.5 km. The survey gap still contains 47.8% of the integrated median volume and the southern flank remains provisional. At [Reventador](../../eruptions/reventador-2002/README.md) the 2 cm contour loses its last enclosed field site and drops off the plate. The 0.5 cm diagnostic line misses two more measured beds. Inspect these limitations alongside the [case-by-case volumes and scores](../../comparisons/principal-volumes.csv).
+At [Vesuvius 1631](../../eruptions/vesuvius-1631/README.md), the 4 cm contour reaches 36.3 km due south after thinning, down from 39.9 km. To the east its reach stays at 50.5 km. The survey gap still contains 47.8% of the integrated median volume and the southern flank remains provisional. At [Reventador](../../eruptions/reventador-2002/README.md) the 2 cm contour loses its last enclosed field site and drops off the plate. The 0.5 cm diagnostic line misses two more measured beds. Inspect these limitations alongside the [case-by-case volumes and scores](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/comparisons/principal-volumes.csv).
 
 ## Reproduce
 
-Write to fresh destinations. The benchmark command refits even the identical splits. The review compares the earlier trend with the signed gap-thinning publication. Repeat the review with each registry slug. For the intervening levels call `review.support` on the same fields with the doubling sequence extended to 1 cm.
+Write to fresh destinations. The benchmark command refits even the identical splits. For the historical review run the commands at the preceding catalogue revision. It compares the earlier trend with the signed gap-thinning publication. Repeat the review with each registry slug. For the intervening levels call `review.support` on the same fields with the doubling sequence extended to 1 cm.
 
 ```sh
 tephra-isopachs benchmark --model angular-reach+transport-trend --model angular-reach+gap-thinning \

@@ -2,23 +2,23 @@
 
 For measured local denominators and a reproducible two-lobe split, see [crosswind thinning and complete sections](crosswind.md).
 
-A way to ask **how much of this particular deposit could belong to each phase?** Keep every isopach and the bulk volume of an [Angular Reach + gap thinning](gap-thinning.md) sequence field. Estimate composition only. This is a conditional development tool. The published model, case inputs, maps and validation remain unchanged. Use the [joint reconstruction](joint-phases.md) if component evidence should also change the total.
+A way to ask **how much of this particular deposit could belong to each phase?** Keep every isopach and the bulk volume of a verified [Angular Reach sequence field](regional-flanks.md). Estimate composition only. This is a conditional development tool. The published model, case inputs, maps and validation remain unchanged. Use the [joint reconstruction](joint-phases.md) if component evidence should also change the total.
 
 ## Run the joint model with a whole-deposit fit
 
 The joint model now has two routes. With a verified sequence field it keeps the original joint fit wherever each phase has enough direct support. If one or more phases lack that support, it estimates anchored shares of the supplied field. Numerical failures still propagate. Without a sequence, unsupported designs still stop. To fix the total even on rich data use `--fixed-total`.
 
-Run from an [installed checkout](../../README.md). At Santa María the S, R and A packages need shared support. At Pollena the two direct fields are feasible. Keep US2 instead of the overlapping US1 alternative at Pozzonuovo.
+Run from an [installed checkout](../../README.md). The commands use the current publication. For the earlier comparisons, use the [preceding edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/b792e3cea973597f99f1ccfe86d644686d669498/eruptions/README.md) and its `angular-reach+gap-thinning` packet. At Santa María the S, R and A packages need shared support. At Pollena the two direct fields are feasible. Keep US2 instead of the overlapping US1 alternative at Pozzonuovo.
 
 ```sh
 tephra-isopachs joint santa-maria-1902 --phases P S R A \
   --sequence-input santa-maria-1902 \
-  --sequence-fit eruptions/santa-maria-1902/results/angular-reach+gap-thinning \
+  --sequence-fit eruptions/santa-maria-1902/results/angular-reach+regional-flanks \
   --output results/santa-maria-shared
 
 tephra-isopachs joint vesuvius-pollena-472 --phases 472_PRIM 472_ASH \
   --exclude DV472-146-E --fixed-total --sequence-input vesuvius-pollena-472 \
-  --sequence-fit eruptions/vesuvius-pollena-472/results/angular-reach+gap-thinning \
+  --sequence-fit eruptions/vesuvius-pollena-472/results/angular-reach+regional-flanks \
   --output results/pollena-fixed
 ```
 
