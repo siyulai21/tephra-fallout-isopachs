@@ -105,6 +105,16 @@ def phase_records(opening):
                     unit = "A|B"
             yield phase_row(key, *location, unit, cm, ref, attribution=attr)
 
+        if n == 72:
+            # Magill et al. (2015), p. 4 explicitly nest A within one
+            # campus total. Retain the remainder once without a B–Q split.
+            opening_cm = Decimal(basal["HO-A-072"]["Thickness"])
+            if opening_cm != Decimal("0.2"):
+                raise ValueError("Recheck the 2 mm A bed within 20 mm at Hongō")
+            yield phase_row("HO-072-later", *location, "post_A", str(2 - opening_cm),
+                            "Magill et al. (2015), p. 4, Hongō, approximate 20 mm total less 2 mm A",
+                            scope="phase_subset", attribution="unknown")
+
         # A Roman package replaces every occupied label, including any internal plot marks.
         for group, units in (("III", "GHIJKLM"), ("IV", "NOPQ")):
             tag = site[units[0]].removesuffix("kg/m^2")
@@ -163,6 +173,14 @@ def phase_records(opening):
             for bed, units in zip(reversed(beds), ("AB", "CDEF", "GHIJKLM", "NOPQ"), strict=True):
                 yield phase_row(f"{key}-{units}", *location, "+".join(units), bed["bed_cm"],
                                 ref + f'B{bed["row"]} {bed["named_unit"]}', scope="phase_subset")
+        elif site["category"] == "pale grey":
+            # One matrix-free, light grey pumice fall on soil. Miyaji
+            # (2011, p. 221) allows both A and B, with a gradational boundary.
+            bed, = (r for r in logs if r["book"] == "732_3" and r["site_id"] == sheet)
+            if bed["facies"] != "明灰色軽石粗粒火山礫．淘汰良，基質欠く．" or bed["bed_cm"] != depth:
+                raise ValueError(f"Review the basal pumice correlation at {sheet}")
+            yield phase_row(key, *location, "A|B|A+B", depth, ref + 'D5 preserved Ho',
+                            scope="phase_subset", attribution="ambiguous")
         else:
             # D spans the preserved Ho unit even when several facies lack individual depths.
             yield phase_row(key, *location, "Ho", depth, ref + f'D{site["first_row"]} preserved Ho',
@@ -220,7 +238,8 @@ def build():
     source = io.StringIO(files[Path(f"{base}-reported.csv")].decode("utf-8-sig"))
     records = list(phase_records(list(csv.DictReader(source))))
     # Selected Ho-Ia maps, trench V, and Midono erosion (Miyaji 2011 Fig. 4).
-    partial = {"TR17", "HO-020"} | {r["SectionID"] for r in records if r["SectionID"].startswith("MY84-")}
+    # MK-2, Miyaji et al. (1985), Fig. 2 shows scoria above the recorded pumice.
+    partial = {"TR17", "HO-020", "HO-060"} | {r["SectionID"] for r in records if r["SectionID"].startswith("MY84-")}
     # Only count a documented omission if the entire positive group was left out.
     groups = DATA / "audits/fuji-hoei-revision/grouped-labels/groups.csv"
     for g in read_csv(groups):
@@ -229,7 +248,7 @@ def build():
         if g["kind"] == "alphabet" and present and present.isdisjoint(g["files"]):
             partial.add(key)
     # Gimisawa has all four packages between soils. Takigahara has flood cover.
-    phases = phase_bytes(records, complete={"HO-006", "HO-028", "YM", "GS732-011202-2"}, partial=partial)
+    phases = phase_bytes(records, complete={"HO-006", "HO-028", "HO-072", "YM", "GS732-011202-2"}, partial=partial)
     files[DATA / "inputs" / f"{SLUG}-phases.csv"] = phases
     receipt["phases_sha256"] = sha256(phases).hexdigest()
     logs = DATA / "audits/fuji-hoei-revision/gsj-review"

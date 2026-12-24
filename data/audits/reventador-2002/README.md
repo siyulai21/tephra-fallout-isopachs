@@ -40,3 +40,12 @@ Separate searches for outlying reports and a fresh check of the airport history 
 | Thickness and state | 7d1a6bfcc46a1d19940c79ed4e78257d7aad88dfe88918c6f75926b772f0fb85 |
 | Additional deposits | 13b767bf784195dfbf09574b798ea67ee33b666befa25ede600bdb57f32631cb |
 | Airport | d019dc1c2676ab57802ad3916d497adc7603b030c036da3a50305d1a4900acdb |
+
+## When the bed was measured
+
+The [phase register](../../inputs/reventador-2002-phases.csv) preserves 68 localities. Use the positive raw depths of Appendix A1 once per station, including the two upper limits. The [station table](../../sources/reventador-2002/survey.csv) keeps all 69 survey positions, including S4 and S5 without a usable constraint. SEQU contributes the independent facility range. Replay with `python -m benchmarks.reventador --pdf PATH` against the [original appendix](https://ars.els-cdn.com/content/image/1-s2.0-S0895981126000490-mmc1.pdf). Rechecked on 24 December 2026. The [corrigendum](https://doi.org/10.1016/j.jsames.2026.106312) corrects Table 3 typography.
+
+* S1–3, S6–36 and the airport were measured during the 3–4 November emergency while ash was still settling. `interim` denotes an observation window. The included pulses are unknown. At S14–15, <0.5 mm is <0.05 cm at that time. The limit cannot cap later accumulation.
+* S37–47 were surveyed on 5 November while aggregates could still fall. S48–69 followed on the sixth. Without station-specific end times and contacts, the 33 late measurements remain undifferentiated. Rain compaction by itself cannot show whether a bed is missing.
+* Appendix A2 records repeated sampling at S8. A3 describes superficial compaction and the fine upper sublayer. Neither supplies an independent phase increment. The raw, loose and compacted estimates describe the same ash.
+* The municipal Cayambe estimate still conflicts with S37. The Antizana archive returned an access page in this review. Retain the pit as an omission challenge under the ice and melt qualifications above. No conversion of the pit width to fresh fall.

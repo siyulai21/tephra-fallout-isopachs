@@ -177,6 +177,20 @@
       "published_paths": {
         "file": "eruptions/Aso-4_occurrence_review_fit.csv",
         "reported_file": "eruptions/Aso-4_occurrence_review.csv"
+      },
+      "phases_file": "inputs/aso-4-phases.csv",
+      "expanded_survey": {
+        "reported_file": "inputs/aso-4-expanded-reported.csv",
+        "revision_note": "Two bioturbated horizons off Jōetsu supply conditional upper limits. The 116-site map below predates these cores.",
+        "file": "inputs/aso-4-expanded-fitting.csv",
+        "audit": "audits/Aso-4/occurrence-review/PHASES.md",
+        "presentation": {
+          "title": "Aso-4 caldera-forming eruption",
+          "age": "86.4 ± 1.1 ka",
+          "target": "Fallout with two MD179 sediment bounds · 118 sites"
+        },
+        "input_sha256": "9fab549513b1f5bc6dbfef2b210492056919b74bf707108fc783ccb3e1295e6b",
+        "map_sha256": "bac97df9dc89c53e332b06e706b8ce6f52f8deae3b9d2a1927846cb08a934baa"
       }
     },
     {
@@ -256,7 +270,8 @@
       "published_paths": {
         "file": "eruptions/YTT_second_review_minimum_fit.csv",
         "reported_file": "eruptions/YTT_second_review.csv"
-      }
+      },
+      "phases_file": "inputs/ytt-phases.csv"
     },
     {
       "name": "Minoan",
@@ -699,6 +714,20 @@
       "published_paths": {
         "file": "eruptions/Shikotsu_1_fit.csv",
         "reported_file": "eruptions/Shikotsu_1.csv"
+      },
+      "phases_file": "inputs/shikotsu-1-phases.csv",
+      "expanded_survey": {
+        "reported_file": "inputs/shikotsu-1-expanded-reported.csv",
+        "revision_note": "The expanded survey uses ≥360 cm at Opoppu and treats six measured basal packages as minima for the eruption. At C9001C, 4–24 cm brackets the relogged deposit. The map below retains the earlier constraints.",
+        "file": "inputs/shikotsu-1-expanded-fitting.csv",
+        "audit": "audits/shikotsu-1/PHASES.md",
+        "presentation": {
+          "title": "Shikotsu caldera-forming eruption",
+          "age": "ca. 45–46 ka",
+          "target": "Preserved fallout · 292 sites, revised Opoppu minimum"
+        },
+        "input_sha256": "a0b2f9cea7686c64fc585d0b0bb623fc3be23926126cb60580779fd3e101a708",
+        "map_sha256": "525616e8d4a22ada7ad1a45e0efa702d8129e1ee0168dbf38fb05396bc664c8b"
       }
     },
     {
@@ -742,7 +771,8 @@
       "reported_file": "inputs/toya-field-review-reported.csv",
       "audit": "audits/toya/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/toya/archive-sites.json"
+      "archive_evidence": "audits/toya/archive-sites.json",
+      "phases_file": "inputs/toya-phases.csv"
     },
     {
       "name": "El Chichón eruption",
@@ -807,10 +837,10 @@
         "presentation": {
           "title": "Mount Fuji Hōei eruption",
           "age": "1707–1708",
-          "target": "Hōei fallout · 5 whole sections and 128 minima"
+          "target": "Hōei fallout · 6 whole sections and 127 minima"
         },
-        "input_sha256": "5cbe89e53850659e5ee61a7e3f157c6f6c91a53b814a5b92ded4a52caaa7d361",
-        "map_sha256": "853dc95ef6dba62ce2ce94513df1bbf11b15ea16235893da61e923a73fd95e5e"
+        "input_sha256": "ddc7151bfc0c3e39492b1e0d484e4a7376f8d3d4c2622987e02574fed07adefd",
+        "map_sha256": "2da9662222bd92cb486387b26c82bc41a17697771caad691d202719ae51dc990"
       },
       "audit": "audits/fuji-1707/speedway/provenance.json",
       "audit_case": "principal",
@@ -1059,7 +1089,21 @@
       "reported_file": "inputs/tajogaite-2021-field-surveys-reported.csv",
       "audit": "audits/tajogaite-2021/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/tajogaite-2021/archive-sites.json"
+      "archive_evidence": "audits/tajogaite-2021/archive-sites.json",
+      "phases_file": "inputs/tajogaite-2021-phases.csv",
+      "expanded_survey": {
+        "reported_file": "inputs/tajogaite-2021-expanded-reported.csv",
+        "revision_note": "Las Manchas, LP5 and the road beneath lava at DSLP-18 extend the 282-site survey shown below. Two uncertain exposures remain in the phase register only.",
+        "file": "inputs/tajogaite-2021-expanded-fitting.csv",
+        "audit": "audits/tajogaite-2021/PHASES.md",
+        "presentation": {
+          "title": "Tajogaite eruption, La Palma",
+          "age": "19 September–13 December 2021",
+          "target": "Ash and lapilli at 285 sites · three additional sections"
+        },
+        "input_sha256": "e323b066395aa16ab119d5df0dcc29513f7252e7fe2ef5e5de30d01723aaf1c4",
+        "map_sha256": "99a23d5b4b862879384a6a97c1bc648a1a09b320e53b8f98501e545859f2ae27"
+      }
     },
     {
       "name": "Aniakchak, 1931 T1",
@@ -1161,7 +1205,8 @@
       "file": "inputs/reventador-2002-survey-observations.csv",
       "audit": "audits/reventador-2002/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/reventador-2002/archive-sites.json"
+      "archive_evidence": "audits/reventador-2002/archive-sites.json",
+      "phases_file": "inputs/reventador-2002-phases.csv"
     },
     {
       "name": "Somma–Vesuvius, December 1631",

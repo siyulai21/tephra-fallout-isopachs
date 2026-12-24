@@ -8,6 +8,12 @@
 
 [Reported CSV](../../data/inputs/tajogaite-2021-field-surveys-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-field-surveys-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/tajogaite-2021/provenance.json)
 
+[Phase observations](../../data/inputs/tajogaite-2021-phases.csv) · [287 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 263 complete, 21 partial, 3 unknown
+
+**Expanded field survey** · [Reported CSV](../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/tajogaite-2021/PHASES.md)
+
+Las Manchas, LP5 and the road beneath lava at DSLP-18 extend the 282-site survey shown below. Two uncertain exposures remain in the phase register only.
+
 Stations surround the vent. The shoreline limits survey distance across many bearings, so marine gaps give little evidence for upwind thinning. The smooth inner contours miss 182 and 190 cm beds close to the evolving fissure. The flank rule leaves this map unchanged.
 
 ![Tajogaite eruption, La Palma at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
