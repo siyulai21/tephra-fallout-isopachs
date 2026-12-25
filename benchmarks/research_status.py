@@ -95,14 +95,15 @@ def check_rows(atlas, obs, report, volume, extent):
         raise ValueError("Site index and detail plate assignments disagree")
 
 
-def check_sources(record, data, obs, identity, probe):
-    """Bind the current edition to the atlas, fitted model and archive predictions."""
+def check_sources(record, data, obs, identity, probe, *, atlas_record=None):
+    """Check the living atlas and the archive against their respective sources."""
+    atlas_record = atlas_record or record
     for key, field in (("file", "input"), ("reported_file", "reported_input"), ("audit", "audit")):
-        if key not in record:
+        if key not in atlas_record:
             if field in obs or field + "_sha256" in obs:
                 raise ValueError(f"Atlas contains unregistered {field}")
             continue
-        path = member(data, record[key])
+        path = member(data, atlas_record[key])
         if obs[field] != path.relative_to(data.parent).as_posix() or digest(path) != obs[field + "_sha256"]:
             raise ValueError(f"Atlas refers to another {field}")
     if "row_sources" in obs or "row_sources_sha256" in obs:
@@ -227,7 +228,7 @@ def check_summary(record, folder, catalogue, report, deposit):
             raise ValueError(f"Volume summary disagrees with {key}")
 
 
-def inspect(record, root, extent, verify, catalogue=None):
+def inspect(record, root, extent, verify, catalogue=None, *, atlas_record=None):
     """Link source, fit, observation plates, volume laws and the survey assessment."""
     data = member(root, "data")
     slug = record["slug"]
@@ -241,10 +242,24 @@ def inspect(record, root, extent, verify, catalogue=None):
     volume = document(laws, "volume-methods.json")
     deposit = document(folder, "deposit.json")
     probe = document(folder, "archive-probes.json")
-    inventory = check_sources(record, data, obs, receipt["identity"], probe)
+    inventory = check_sources(record, data, obs, receipt["identity"], probe, atlas_record=atlas_record)
     if obs["presentation"] != record["presentation"]:
         raise ValueError("Observation atlas and registry descriptions disagree")
     fit_hash = obs["input_sha256"]
+    if atlas_record and atlas_record["file"] != record["file"]:
+        # A corrected edition can share row numbers only for the same ordered sites.
+        def station_ids(edition):
+            with member(data, edition["file"]).open(encoding="utf-8-sig", newline="") as f:
+                return [r["EvidenceID"] for r in csv.DictReader(f, strict=True)]
+
+        ids = station_ids(record)
+        if not all(ids) or len(ids) != len(set(ids)) or ids != station_ids(atlas_record):
+            raise ValueError("Archive and atlas need a station crosswalk")
+        fit_hash = digest(member(data, record["file"]))
+        audit = json.loads(member(data, record["audit"]).read_bytes())
+        reported = digest(member(data, record["reported_file"]))
+        if audit["fitting_sha256"] != fit_hash or audit["cases"][record["audit_case"]]["sha256"] != reported:
+            raise ValueError("Archived survey differs from its original audit")
     for label, doc in (("fit", receipt["identity"]), ("report", report),
                        ("volume laws", volume), ("map", deposit), ("survey extent", extent)):
         if doc["input_sha256"] != fit_hash:
@@ -282,6 +297,7 @@ def inspect(record, root, extent, verify, catalogue=None):
 
 def status(records, root=ROOT, *, verify=False):
     errors = {}
+    current = {r["slug"]: r for r in records}
     try:
         validate(records)
         records = wrapped_records(records)
@@ -306,7 +322,8 @@ def status(records, root=ROOT, *, verify=False):
         if slug not in tables["extent"] or slug not in tables["volumes"]:
             continue
         try:
-            summaries.append(inspect(record, root, tables["extent"][slug], verify, tables["volumes"][slug]))
+            summaries.append(inspect(record, root, tables["extent"][slug], verify, tables["volumes"][slug],
+                                     atlas_record=current[slug]))
         except (KeyError, TypeError, ValueError, OSError, AttributeError, OverflowError, csv.Error) as exc:
             errors[slug] = str(exc)
     return dict(verification="file hashes" if verify else "receipts and file presence",

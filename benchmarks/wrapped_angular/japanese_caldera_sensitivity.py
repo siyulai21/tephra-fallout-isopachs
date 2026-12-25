@@ -8,7 +8,8 @@ import pandas as pd
 from src.Laea import make_laea_transform
 from benchmarks.japanese_caldera_airfall import CASES, ROOT, read_csv
 from src.empirical_isopach.core.audit import audited_data
-from src.empirical_isopach.core.catalog import resolve_dataset
+from src.empirical_isopach.core.catalog import datasets
+from benchmarks.wrapped_angular import wrapped_records
 from src.empirical_isopach.models.wrapped_angular.fitting import fit
 from src.empirical_isopach.models.wrapped_angular.integrate import integrate
 from src.empirical_isopach.models.wrapped_angular.report import numerical_checks
@@ -75,7 +76,7 @@ def alternatives(slug, ids, records):
 
 
 def run(slug, verify):
-    path = resolve_dataset(slug)
+    path = next(r["path"] for r in wrapped_records(datasets()) if r["slug"] == slug)
     data, meta = audited_data(path)
     ids = pd.read_csv(path).EvidenceID.to_numpy()[data.row_ids - 2]
     audit = ROOT / "data/audits" / slug

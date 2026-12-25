@@ -78,6 +78,14 @@ def field_records(slug, rows):
                 raise ValueError(f"Field decision does not match source at {key}")
             if d["site"]:
                 r["site"] = d["site"]
+            if slug == "shikotsu-1" and key == "S190":
+                # Aoki et al. (2000), Table 1 C. Preserve the GSJ point in the profile.
+                if (r["longitude"], r["latitude"]) != ("152.490000000", "40.053166667"):
+                    raise ValueError(f"Review the position override for {key}")
+                np.testing.assert_allclose([float(d["lon"]), float(d["lat"])],
+                                           [152 + 29.43 / 60, 40 + 3.19 / 60], rtol=0, atol=1e-9)
+                r["profile"] += f"; GSJ position {r['longitude']} E, {r['latitude']} N"
+                r.update(longitude=d["lon"], latitude=d["lat"])
             r["reference"] += " / " + d["reference"]
             r.update(kind="", accepted_id="", reading="", value_cm="", upper_cm="")
         else:
@@ -323,7 +331,13 @@ def build(slug):
     rows, registration = osumi() if slug == "aira-osumi" else shikotsu()
     stem, vent, definition = CASES[slug]
     data = ROOT / "data/eruptions"
-    files = publication_files(slug, vent, definition, rows, data / f"{stem}.csv", data / f"{stem}_fit.csv")
+    if slug == "shikotsu-1":
+        # The legacy Shikotsu_1 pair is the signed input to the wrapped archive.
+        data = ROOT / "data/inputs"
+        reported, fitting = (data / f"{slug}-field-review-{role}.csv" for role in ("reported", "fitting"))
+    else:
+        reported, fitting = data / f"{stem}.csv", data / f"{stem}_fit.csv"
+    files = publication_files(slug, vent, definition, rows, reported, fitting)
     if registration:
         audit = ROOT / "data/audits" / slug
         files[audit / "map-registration.csv"] = csv_bytes(list(registration[0]), registration)

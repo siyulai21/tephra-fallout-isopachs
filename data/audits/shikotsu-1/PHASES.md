@@ -1,20 +1,18 @@
 # Shikotsu · separating fall beds from flow deposits
 
-**[Expanded map](../../../eruptions/shikotsu-1/results/expanded.png)** · Angular Reach with regional flanks · 292 sites · **181.94 km³** of bulk fallout
+**[Expanded map](../../../eruptions/shikotsu-1/results/expanded.png)** · Angular Reach with regional flanks · 292 sites · **154.71 km³** of bulk fallout
 
-The revised constraints change the roles of seven readings while retaining all 292 positions. Distal prediction intervals cover 61 of 65 measured beds at the 95% level.
+Both current surveys incorporate the [Pacific core review](README.md#pacific-core-corrections). The expanded survey raises the Opoppu minimum to 360 cm and treats six measured basal packages as minima for the broader target. These six enter the fit at their measured depths. The distal 95% prediction intervals cover 60 of 62 measured beds.
 
 | Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 1.322 (231) | 95.5% | 1.422 (47) | 0.487 (5) | 1.774 (9) |
-| Quadrants | 1.740 (231) | 98.2% | 1.000 (47) | 0.381 (5) | 1.420 (9) |
-| Outer distance band | 1.767 (65) | 93.8% | 3.154 (2) | 1.252 (2) | 2.140 (4) |
+| Geographic blocks | 1.292 (228) | 96.3% | 1.528 (48) | 0.428 (6) | 1.974 (10) |
+| Quadrants | 1.714 (228) | 98.8% | 1.091 (48) | 0.294 (6) | 2.132 (10) |
+| Outer distance band | 1.631 (62) | 96.8% | 3.737 (3) | 0.845 (3) | 2.981 (5) |
 
-The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 6 displayed levels. The pointwise quartile maps integrate to 112.4 and 303.5 km³. Segmented exponential, power law and Weibull extrapolations give 153.1, 1754 and 1754 km³ respectively.
+The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all six displayed levels. The pointwise quartile maps integrate to 96.23 and 256.20 km³. Segmented exponential, power law and Weibull extrapolations give 130.27, 1172.64 and 903.83 km³ respectively. Extrapolation beyond the outer fitted contour contributes over 800 km³ to each of the last two estimates.
 
-[Original 292-site survey](README.md) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Revised survey](../../inputs/shikotsu-1-expanded-reported.csv) · [Fitting data](../../inputs/shikotsu-1-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/shikotsu-1/results/expanded-transport-trend.png)
-
-The revised field still uses **292 positions**. At Opoppu the mapped section now has at least 360 cm of primary fall. Six earlier depths are measured basal packages. Treating them as minima changes their validation role while preserving the fitted value.
+[Principal survey](README.md) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Expanded survey](../../inputs/shikotsu-1-expanded-reported.csv) · [Fitting data](../../inputs/shikotsu-1-expanded-fitting.csv)
 
 ## 覚生川 · what can be added at Opoppu
 
@@ -33,39 +31,19 @@ B2a and B2b alternate surge and fall without separate numerical fall depths. B2c
 * S060 Bibi (WS-7-1), A11 and A13 (GSJ LVI 2 photographs), KHD-1, NGA-2 and L1 (Oka sections) isolate fall below current deposits. Preserve 600, 400, 50, 110, 30 and 30 cm as bed depths, respectively. They now supply minima for the broader target. A12, HAM-3 and Misawa already had open lower bounds. Use the 450 cm B1 trench minimum once at the published Misawa proxy. The earlier pit 123 m away supplies no increment.
 * The [398 candidates](localities.csv) and [second review](second-review.md) distinguish mixed columns, offshore envelopes and Yamagata point symbols. The Spfa-1 name alone cannot distinguish a particular pulse, resolve co-ignimbrite material or demonstrate recovery of the whole fall. Keep both guide-stop ceilings conditional on the exposed packages. No extension of them to unseen beds.
 * In [Aoike et al. (2010)](https://www.palaeo-soc-japan.jp/publications/87%20Aoike%20et%20al.pdf), T11 at C9001A, C9002B and C9001C spans 28.40–28.56, 29.47–29.62 and 30.30–30.39 m. These give the earlier S199–201 readings of 16, 15 and 9 cm. The 7 cm NP02 bed and 7 cm 1150A host ceiling remain different kinds of evidence.
-* **Revise S201 only.** [Matsu’ura & Komatsubara (2018), §4.1 pp. 8–9, Fig. 3 and Table 2](https://doi.org/10.5918/jamstecr.26.1) re-examined C9001C. G2 at 30.24–30.48 m comprises 7 cm of clay with pumice, 4 cm of pumice, then 13 cm of clay with dense pumice. Upper contacts are unclear. Use **4–24 cm** as a conditional retained-ash range. The lower endpoint requires primary origin of the central pumice and the upper assumes no export from the host. The earlier 9 cm observation lies inside this range. The comparison below also holds S201 at 9 cm. Do not use the 30.21–30.51 m glass sampling span or add the reworked G1.3 and G1.4 spikes. Preserve S199 and S200 as measured in other holes.
+* **S201 in both surveys.** [Matsu’ura & Komatsubara (2018), §4.1 pp. 8–9, Fig. 3 and Table 2](https://doi.org/10.5918/jamstecr.26.1) re-examined C9001C. G2 at 30.24–30.48 m comprises 7 cm of clay with pumice, 4 cm of pumice, then 13 cm of clay with dense pumice. Upper contacts are unclear. Use **4–24 cm** as a conditional retained-ash range. The lower endpoint requires primary origin of the central pumice and the upper assumes no export from the host. The earlier 9 cm observation lies inside this range. Do not use the 30.21–30.51 m glass sampling span or add the reworked G1.3 and G1.4 spikes. Preserve S199 and S200 as measured in other holes.
 * Rechecked [Nakamura et al. (2013), Table 1 and §5.5](https://doi.org/10.3720/japt.78.79). Keep 3296 #14-044 (0.1 cm), 3299 #14-135 (0.5 cm) and 3304 #08-139.1 (0.1 cm). The two shallower 3301 patches have redeposition flags and the deepest (#10-076) is a 0.1 cm patch without a representative thickness or a stated local maximum. See [station checks](../../sources/shikotsu-1/README.md) and [the different Aso-4 horizons](../Aso-4/occurrence-review/PHASES.md).
 
 ## Survey comparison
 
-Both surveys have 292 positions. The 9 cm control includes the Opoppu revision and six lower-bound changes but retains the old T11 reading at S201.
+The [previous edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/cfcf6baa4b74a39d345e73b54e1fb96a7bf78b12/data/audits/shikotsu-1/PHASES.md#survey-comparison) preserves the earlier transport-trend comparison, the 9 cm T11 control and the first regional-flanks results. Here all rows use regional flanks. Scores are mean negative log losses for measured beds. Counts differ after the reassessment.
 
-Use Angular Reach with transport trend for the before and after comparison. The last row uses regional flanks on the revised input. All volumes are in km³. The quartiles integrate pointwise surfaces and do not give a joint volume interval.
+| Survey | Bulk km³ | Geographic | Quadrants | Distal | Distal 95% coverage |
+|---|---:|---:|---:|---:|---:|
+| Expanded before Pacific review | 181.94 | 1.3224 | 1.7396 | 1.7671 | 61/65 |
+| Current principal | 154.53 | 1.2882 | 1.7106 | 1.6244 | 61/63 |
+| Current expanded | 154.71 | 1.2925 | 1.7140 | 1.6310 | 60/62 |
 
-| Survey | Median | Q25 | Q75 | Segmented exponential | Power law | Weibull |
-|---|---:|---:|---:|---:|---:|---:|
-| Earlier | 189.815 | 116.002 | 321.252 | 156.370 | 1811.347 | 1811.347 |
-| Revised | 190.314 | 116.375 | 321.890 | 156.824 | 1781.420 | 1781.420 |
+In the expanded survey the new readings at S189, S191 and S192 move three measured beds to range, minimum and ceiling respectively. S190 moves to the cruise longitude. S201 already used the reinspection. The lower measured losses therefore compare different samples. Distal range loss rises from 2.140 for four intervals to 2.981 for five.
 
-The revised transport fit closes 6/6 displayed levels. Its largest bearing gap spans 72.2° and contains 0.6% of the median volume. The power law places 1691.427 km³ beyond its outer fitted contour and diverges on an infinite plane.
-| 9 cm control | 190.013 | 116.169 | 321.446 | 156.613 | 1781.638 | 1781.638 |
-| Regional flanks | 181.939 | 112.424 | 303.494 | 153.113 | 1753.733 | 1753.733 |
-
-Holdout columns give negative log loss with counts in parentheses. Coverage uses measured observations and the 95% predictive band. The splits and evidence types can change, so differences are descriptive.
-
-| Survey | Holdout | Measured | Coverage | Minimum | Upper | Range |
-|---|---|---:|---:|---:|---:|---:|
-| Earlier | geographic | 1.3062 (238) | 95.6% | 1.8482 (41) | 0.5524 (5) | 1.7274 (8) |
-| Earlier | quadrants | 1.4887 (238) | 98.2% | 1.0020 (41) | 0.4075 (5) | 1.3580 (8) |
-| Earlier | distal | 1.6699 (67) | 95.5% | 4.9366 (1) | 1.2774 (2) | 2.3563 (3) |
-| Revised | geographic | 1.3105 (231) | 95.5% | 1.4188 (47) | 0.5565 (5) | 1.7743 (9) |
-| Revised | quadrants | 1.4923 (231) | 98.2% | 0.9976 (47) | 0.4066 (5) | 1.4165 (9) |
-| Revised | distal | 1.6792 (65) | 95.4% | 3.1543 (2) | 1.2759 (2) | 2.0168 (4) |
-| 9 cm control | geographic | 1.3100 (232) | 95.5% | 1.4183 (47) | 0.5544 (5) | 1.7290 (8) |
-| 9 cm control | quadrants | 1.4925 (232) | 98.2% | 1.0036 (47) | 0.4063 (5) | 1.3576 (8) |
-| 9 cm control | distal | 1.6767 (66) | 95.5% | 3.1543 (2) | 1.2759 (2) | 2.3577 (3) |
-| Regional flanks | geographic | 1.3224 (231) | 95.5% | 1.4216 (47) | 0.4868 (5) | 1.7743 (9) |
-| Regional flanks | quadrants | 1.7396 (231) | 98.2% | 1.0002 (47) | 0.3814 (5) | 1.4204 (9) |
-| Regional flanks | distal | 1.7671 (65) | 93.8% | 3.1543 (2) | 1.2519 (2) | 2.1401 (4) |
-
-At Opoppu the revised grid gives 458 cm against a 360 cm minimum. At C9001C it gives 13.5 cm within the 4–24 cm envelope. These are in-sample comparisons. Moving seven readings out of the measured set changes the populations in each score. The Weibull scale is unidentified and its reported volume repeats the power-law limit.
+The expanded median gives 459 cm at Opoppu against the 360 cm minimum and 12.0 cm within the 4–24 cm envelope at C9001C. At S189, S190 and S191 it gives 9.83, 6.00 and 4.59 cm, below all three lower endpoints. These are in-sample checks. The [offshore sensitivity tests](README.md#how-much-the-pacific-readings-matter) quantify the effect of removing distant evidence from the principal survey.

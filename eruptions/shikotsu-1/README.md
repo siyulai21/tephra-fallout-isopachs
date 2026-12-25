@@ -4,25 +4,25 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 292 observations · **181.4 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 292 observations · **154.5 km³** of bulk fallout on the median map.
 
 [Reported CSV](../../data/inputs/shikotsu-1-field-review-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/shikotsu-1/provenance.json)
 
 [Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [294 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 239 complete, 55 partial
 
-**Expanded field survey** · [Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **181.9 km³** · [Holdouts, volumes and phase assignments](../../data/audits/shikotsu-1/PHASES.md)
+**Expanded field survey** · [Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **154.7 km³** · [Holdouts, volumes and phase assignments](../../data/audits/shikotsu-1/PHASES.md)
 
-The expanded survey uses ≥360 cm at Opoppu and treats six measured basal packages as minima for the eruption. At C9001C, 4–24 cm brackets the relogged deposit. The map below retains the earlier constraints.
+Both current surveys use the revised Pacific cores, including ≥8 cm at MR99-K04 PC3 and 4–24 cm at C9001C. The expanded survey also uses ≥360 cm at Opoppu and treats six basal packages as minima.
 
-Pacific core MR99-K04 PC3 preserves 15 cm of Spfa-1 ash beyond the southeastern 8 cm contour. Near the vent, two 11 m sections also exceed the mapped thickness. Three thin Sea of Japan beds may come from co-ignimbrite ash. The northern thin flank contracts. Much of the southeastern reach still lies beyond the cores. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The 8 cm contour reaches 864 km east-southeast. The map gives 4.6 cm at MR99-K04 PC3 and 6.0 cm at MR98-03 PC1, below the preserved minima of 8 and 11.5 cm. At MR99-K04 PC2 the mapped 9.8 cm falls below the 23–28 cm range. Few cores constrain the Pacific tail. Near the vent the 256 cm contour misses 31 of 51 qualifying measurements. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Shikotsu caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 8 cm outer contour encloses 278 of 292 accepted records. The largest gap between station bearings spans 72.2° clockwise from 209.2°. It accounts for **1.1 km³ (0.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 278 of 292 accepted records. The largest gap between station bearings spans 72.2° clockwise from 209.2°. It accounts for **1.16 km³ (0.8%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 721 cm 13.3 km from the vent at 111.0° clockwise from north. The nearest accepted site is 5.26 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 728 cm 13.3 km from the vent at 111.0° clockwise from north. The nearest accepted site is 5.26 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -33,9 +33,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 238 | 1.317 | 95.6% | 41 | 1.848 |
-| Quadrants | 238 | 1.736 | 98.2% | 41 | 1.005 |
-| Outer distance band | 67 | 1.763 | 94.0% | 1 | 4.937 |
+| Geographic blocks | 234 | 1.288 | 96.4% | 42 | 1.806 |
+| Quadrants | 234 | 1.711 | 98.8% | 42 | 1.095 |
+| Outer distance band | 63 | 1.624 | 96.8% | 2 | 4.918 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -43,9 +43,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 181.4 | 152.6 | 1783 | 1783 |
+| 154.5 | 130 | 1192 | 702.9 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 112 and 303 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 96.1 and 256 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 
@@ -63,7 +63,7 @@ Shikotsu’s VEI 7 eruption left metres of pumice in eastern Hokkaido and identi
 |---:|---:|---:|---:|---:|
 | 292 | 238 | 41 | 5 | 8 |
 
-The 398 source records include Gai et al.'s 7 cm NW Pacific NP02 bed at 220–227 cm below seafloor. The excavation and field-guide review recovers 10–40 cm at Kagawa, ≥2 m at Hamaatsuma, a 35 cm distal terrace bed at Shin-Yoshino and conditional ceilings from two scaled field-guide logs. Component thicknesses strengthen the Misawa and Opoppu minima. The seven Yamagata map corrections add two independently fitted sites and revise one fitted thickness. Thirteen further located records have archive predictions only. [Corrected map readings](../../data/audits/shikotsu-1/yamagata-review.md) · [Excavation and field-guide audit](../../data/audits/shikotsu-1/distal-review.md) · [Reported CSV](../../data/inputs/shikotsu-1-field-review-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-field-review-fitting.csv) · [Field audit](../../data/audits/shikotsu-1/README.md) · [Observation atlas and site index](observations/README.md)
+The 398 source records include Gai et al.'s 7 cm NW Pacific NP02 bed at 220–227 cm below seafloor. The excavation and field-guide review recovers 10–40 cm at Kagawa, ≥2 m at Hamaatsuma, a 35 cm distal terrace bed at Shin-Yoshino and conditional ceilings from two scaled field-guide logs. Component thicknesses strengthen the Misawa and Opoppu minima. The seven Yamagata map corrections add two independently fitted sites and revise one fitted thickness. Thirteen further located records have archive predictions only. [Corrected map readings](../../data/audits/shikotsu-1/yamagata-review.md) · [Excavation and field-guide audit](../../data/audits/shikotsu-1/distal-review.md) · [Reported CSV](../../data/eruptions/Shikotsu_1.csv) · [Fitting CSV](../../data/eruptions/Shikotsu_1_fit.csv) · [Field audit](../../data/audits/shikotsu-1/README.md) · [Archived observation atlas and site index](https://github.com/siyulai21/tephra-fallout-isopachs/blob/cfcf6baa4b74a39d345e73b54e1fb96a7bf78b12/eruptions/shikotsu-1/observations/README.md)
 
 ## Volumes and geographic prediction
 

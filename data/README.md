@@ -6,7 +6,7 @@ The source audits explain how published observations became model inputs. An evi
 
 For eruptions with one-sided reported minima, `reported_file` identifies the geological table and `file` identifies the fitting table. Both retain the source row order. [Preparing source and fitting tables](../docs/methods/reported-minimum-fitting.md)
 
-Set `"wrapped_archive": false` in [the registry](datasets.json) for a new eruption first published with Angular Reach and no historical wrapped fit. Older entries require their original files by default. Both editions use the same accepted-input index.
+Set `"wrapped_archive": false` in [the registry](datasets.json) for a new eruption first published with Angular Reach and no historical wrapped fit. Older entries require their original files by default. For a re-audit that preserves station order, mark the original entry in `previous_inputs` with `"wrapped_archive": true` to keep its CSVs, audit and probe inventory tied to the historical fit. The live observation atlas and master export use the current entry. See the [Shikotsu core corrections](audits/shikotsu-1/README.md#pacific-core-corrections).
 
 For multi-phase eruptions, `data/inputs/<slug>-phases.csv` is a companion table registered by optional `phases_file` in `data/datasets.json`. The signed survey retains its original reported and fitting files.
 
@@ -30,7 +30,7 @@ For [Satsuma](audits/Sakurajima-Satsuma/PHASES.md) the expanded field replaces t
 
 [Vesuvius 1631](audits/vesuvius-1631/README.md#fall-beds-by-section) separates the main fall and late ash. The [four Mocho-Choshuenco tables](sources/mocho-choshuenco/README.md#airfall-across-phases) recover additional layers and lake sections outside the targets of the original maps.
 
-[Shikotsu](audits/shikotsu-1/PHASES.md) revises the B column at Opoppu and the interpretation of C9001C. [Aso-4](audits/Aso-4/occurrence-review/PHASES.md) adds two MD179 sediment bounds and revises the coordinates of SG06, 1150A, U1422D and U1425B. [Tajogaite](audits/tajogaite-2021/PHASES.md) separates interim beds from later totals and includes three additional sites. The phase tables also retain qualified logs outside these fits. Use each edition on its own.
+[Shikotsu](audits/shikotsu-1/PHASES.md) uses the [reassessed Pacific cores](audits/shikotsu-1/README.md#pacific-core-corrections) in both surveys. The expanded field revises the B column at Opoppu and the scope of six basal packages. [Aso-4](audits/Aso-4/occurrence-review/PHASES.md) adds two MD179 sediment bounds and revises the coordinates of SG06, 1150A, U1422D and U1425B. [Tajogaite](audits/tajogaite-2021/PHASES.md) separates interim beds from later totals and includes three additional sites. The phase tables also retain qualified logs outside these fits. Use each edition on its own.
 
 The [Novarupta revision](audits/novarupta-1912/LAYERS.md#kodiak-and-shuyak) adds six island profiles and treats the preserved Lower Mageik Creek stack as a minimum. Two additional local sections enter only the phase register.
 

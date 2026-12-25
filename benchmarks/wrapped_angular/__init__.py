@@ -10,4 +10,18 @@ def has_wrapped_archive(record):
 
 
 def wrapped_records(records):
-    return [record for record in records if has_wrapped_archive(record)]
+    """Use the signed historical inputs if the active field survey has changed."""
+    from src.empirical_isopach.core.catalog import data_directory
+
+    selected = []
+    for record in records:
+        if not has_wrapped_archive(record):
+            continue
+        previous = [r for r in record.get("previous_inputs", []) if r.get("wrapped_archive")]
+        if previous:
+            edition, = previous
+            record = {**record, **edition}
+            if "path" in record:
+                record["path"] = data_directory() / edition["file"]
+        selected.append(record)
+    return selected

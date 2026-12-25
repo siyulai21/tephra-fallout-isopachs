@@ -6,7 +6,9 @@ from PIL import Image
 from scipy.ndimage import map_coordinates
 from scipy.optimize import least_squares
 
-from benchmarks.japanese_caldera_airfall import CASES, ROOT, SOURCE, build, read_csv
+from benchmarks.japanese_caldera_airfall import ROOT, SOURCE, build, read_csv
+from benchmarks.wrapped_angular import wrapped_records
+from src.empirical_isopach.core.catalog import datasets, resolve_dataset
 
 
 def test_caldera_inputs_replay_and_spatial_coverage():
@@ -42,7 +44,30 @@ def test_caldera_inputs_replay_and_spatial_coverage():
 
 
 def accepted(slug):
-    return {r["EvidenceID"]: r for r in read_csv(ROOT / "data/eruptions" / f"{CASES[slug][0]}_fit.csv")}
+    return {r["EvidenceID"]: r for r in read_csv(resolve_dataset(slug))}
+
+
+def test_shikotsu_core_constraints_and_archived_station_order():
+    case = next(r for r in datasets() if r["slug"] == "shikotsu-1")
+    original, = wrapped_records([case])
+    old = {r["EvidenceID"]: r for r in read_csv(original["path"])}
+    current = accepted(case["slug"])
+    assert list(old) == list(current)
+    assert [old[k]["Thickness"] for k in ("S189", "S191", "S192")] == ["28", "15", "10"]
+    assert current["S191"]["Thickness"] == current["S191"]["Reported_lower_limit_cm"] == "8"
+    for source in (case["reported_file"], case["expanded_survey"]["reported_file"], case["phases_file"]):
+        rows = {r["EvidenceID"]: r for r in read_csv(ROOT / "data" / source)}
+        assert (rows["S189"]["Lower_cm"], rows["S189"]["Upper_cm"]) == ("23", "28")
+        assert abs(float(rows["S190"]["Lon"]) - (152 + 29.43 / 60)) < 1e-9
+        assert (rows["S191"]["Kind"], rows["S191"]["Limit_cm"]) == ("lower_limit", "8")
+        assert (rows["S192"]["Kind"], rows["S192"]["Limit_cm"]) == ("upper_limit", "10")
+        assert (rows["S201"]["Lower_cm"], rows["S201"]["Upper_cm"]) == ("4", "24")
+        assert {"S193", "S194"}.isdisjoint(rows)
+    phases = {r["SectionID"]: r for r in read_csv(ROOT / "data" / case["phases_file"])}
+    for key in ("S188", "S195", "S196", "S197", "S199", "S200", "KIM-MINA"):
+        assert (phases[key]["SectionCompleteness"], phases[key]["PhaseAttribution"]) == ("complete", "unknown")
+    assert all(phases[key]["SectionCompleteness"] == "partial" for key in ("S189", "S190", "S191", "S192", "S201"))
+    assert phases["KIM-MINA"]["Thickness"] == "41"
 
 
 def test_osumi_minima_duplicates_and_map_readings():
@@ -62,9 +87,12 @@ def test_osumi_minima_duplicates_and_map_readings():
 def test_shikotsu_holes_and_preserved_minima():
     rows = accepted("shikotsu-1")
     for key, minutes, seconds, thickness in [
-        ("S199", 10, 35.90, 16), ("S200", 11, 1.20, 15), ("S201", 10, 38.28, 9)
+        ("S199", 10, 35.90, 16), ("S200", 11, 1.20, 15), ("S201", 10, 38.28, None)
     ]:
-        assert int(rows[key]["Thickness"]) == thickness
+        if thickness is None:
+            assert rows[key]["Kind"] == "interval" and not rows[key]["Thickness"]
+        else:
+            assert int(rows[key]["Thickness"]) == thickness
         assert abs(float(rows[key]["Lat"]) - (41 + minutes / 60 + seconds / 3600)) < 1e-8
     assert rows["S190"]["Thickness"] == rows["S190"]["Reported_lower_limit_cm"] == "11.5"
     assert rows["S031"]["Kind"] == "upper_limit" and rows["S031"]["Limit_cm"] == "10"

@@ -726,14 +726,26 @@
       "audit": "audits/shikotsu-1/provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
-      "published_paths": {
-        "file": "eruptions/Shikotsu_1_fit.csv",
-        "reported_file": "eruptions/Shikotsu_1.csv"
-      },
+      "previous_inputs": [
+        {
+          "file": "eruptions/Shikotsu_1_fit.csv",
+          "reported_file": "eruptions/Shikotsu_1.csv",
+          "audit": "audits/shikotsu-1/original-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-original.json",
+          "wrapped_archive": true,
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Spfa-1 pumice and ash fallout",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          }
+        }
+      ],
       "phases_file": "inputs/shikotsu-1-phases.csv",
       "expanded_survey": {
         "reported_file": "inputs/shikotsu-1-expanded-reported.csv",
-        "revision_note": "The expanded survey uses ≥360 cm at Opoppu and treats six measured basal packages as minima for the eruption. At C9001C, 4–24 cm brackets the relogged deposit. The map below retains the earlier constraints.",
+        "revision_note": "Both current surveys use the revised Pacific cores, including ≥8 cm at MR99-K04 PC3 and 4–24 cm at C9001C. The expanded survey also uses ≥360 cm at Opoppu and treats six basal packages as minima.",
         "file": "inputs/shikotsu-1-expanded-fitting.csv",
         "audit": "audits/shikotsu-1/PHASES.md",
         "presentation": {
@@ -741,9 +753,9 @@
           "age": "ca. 45–46 ka",
           "target": "Preserved fallout · 292 sites, revised Opoppu minimum"
         },
-        "input_sha256": "a0b2f9cea7686c64fc585d0b0bb623fc3be23926126cb60580779fd3e101a708",
+        "input_sha256": "8b109b4823b23accd61b6b8912b63690c9e60a22ef4cb32b5986091340666726",
         "model": "angular-reach+regional-flanks",
-        "map_sha256": "5dbb3ea0c523e3d23260c6550dca2d37a311ed2b665a5e97c4da6bd775c17e1d"
+        "map_sha256": "729de55964165ab4078bdf940f873179dc672498c4cf57a62708d517329289af"
       }
     },
     {

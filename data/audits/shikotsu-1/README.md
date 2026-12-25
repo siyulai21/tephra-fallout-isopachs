@@ -4,9 +4,10 @@
 
 **shikotsu-1** · Of the previously undecided sections, 239 were judged complete and 43 partial. Treat the GSJ Spfa-1 point inventory, the Y00 logs and coherent marker beds as local fallout. Allow for loss in open minima and guide subunits. In Aoki, Yamamoto and Yamauchi (2000, pp. 50–55, NDL 8792211), S188 has a sorted interval, S189 has a disturbed top, S190 has stretching and S191 has a suspect upper 7 cm. Treat the latter three, the clast-bearing S192 and the uncertain upper boundary at S201 as partial. The lake and marine beds at S195–197 and S199–200 appear enclosed.
 
-These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. The Pacific corrections below update thickness bounds independently of those judgments.
 
-[Expanded survey, phase assignments and holdout results](PHASES.md) · The original survey below remains available for comparison.
+
+[Expanded survey, phase assignments and holdout results](PHASES.md) · [Pacific core corrections](#pacific-core-corrections) · [Sensitivity to offshore evidence](#how-much-the-pacific-readings-matter)
 
 Spfa-1 records the pumice and ash fallout of the VEI 7 Shikotsu caldera-forming eruption in Hokkaido about 45–46 ka. The principal input includes primary pumice and distal beds correlated with the eruption, including possible co-ignimbrite ash in the Sea of Japan. It excludes the Shikotsu ignimbrite and deposits from other eruptions. The vent is Yamamoto’s published caldera centre at 42.74822° N, 141.33339° E. [GSJ hazard map, Table 7](https://www.gsj.jp/data/ASIA/PDF/GSJ_MAP_ASIA-E_HZD02_2016_D.pdf#page=7) · [Eruption chronology](https://doi.org/10.1186/s40623-025-02255-0) · [Yamamoto, GSJ Open-File 632](https://www.gsj.jp/data/openfile/no0632/gsj_openfile_632.pdf)
 
@@ -26,9 +27,9 @@ Spfa-1 records the pumice and ash fallout of the VEI 7 Shikotsu caldera-forming 
 | Hamaatsuma and Koinuma excavations | 2 | 1 | Discrete minimum and a disturbed occurrence |
 | Opoppu five-face survey | 1 | 1 | One reach-level B1 minimum |
 | Tokachi terrace and geological sheet localities | 5 | 1 | Shin-Yoshino 35 cm, unlocated thickness and redistributed or unmeasured occurrences |
-| **Total** | **398** | **292** | **238 measurements, 41 reported minima, 8 ranges and 5 upper bounds** |
+| **Total** | **398** | **292** | **234 measurements, 42 minima, 10 ranges and 6 upper bounds** |
 
-The native text field `Thickness1` preserves values that the numeric GIS display field rounds or substitutes. The 80 accepted numerical estimates marked “?” retain the authors’ estimates and qualifiers. Seven bare traces and two bare question marks establish no numeric thickness. S031 supplies the published upper bound <10 cm. For S148, “>30-200” establishes a minimum of 30 cm. Thirteen located records with unresolved field thickness have predictions only, counting the ambiguous 3301 bed once. [Complete locality ledger](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Reported CSV](../../eruptions/Shikotsu_1.csv)
+The native text field `Thickness1` preserves values that the numeric GIS display field rounds or substitutes. The 80 accepted numerical estimates marked “?” retain the authors’ estimates and qualifiers. Seven bare traces and two bare question marks establish no numeric thickness. S031 supplies the published upper bound <10 cm. For S148, “>30-200” establishes a minimum of 30 cm. Thirteen located records with unresolved field thickness have predictions only, counting the ambiguous 3301 bed once. [Complete locality ledger](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Reported CSV](../../inputs/shikotsu-1-field-review-reported.csv)
 
 The second review adds the visible NP02 bed, two conditional offshore upper bounds, four logged onshore sections and 57 mapped field points. [Second field review and source qualifications](second-review.md) · [Yamagata’s numbered map and individual readings](figures/yamagata.md)
 
@@ -44,7 +45,7 @@ Yamamoto’s five sample rows give the site name, distance, thickness and metre-
 
 ## Offshore and lake records
 
-Aoike et al.’s Chikyu hole register, layout and logged T11 depths identify three nearby but distinct falls. The same station coordinates head the 901-C9002A/B row, and T11 occurs in B. C9001A and C9001C are about 100 m apart. The GSJ features reproduce the registered coordinates. [Chikyu Table 1, Figures 5 and 7 and T11 description](https://www.palaeo-soc-japan.jp/publications/87%20Aoike%20et%20al.pdf)
+Aoike et al.’s Chikyu hole register, layout and logged T11 depths locate the same marker in three separate holes. The same station coordinates head the 901-C9002A/B row, and T11 occurs in B. C9001A and C9001C are about 100 m apart. The GSJ features reproduce the registered coordinates. [Chikyu Table 1, Figures 5 and 7 and T11 description](https://www.palaeo-soc-japan.jp/publications/87%20Aoike%20et%20al.pdf)
 
 | Native ID | Expedition and hole | Registered longitude E, latitude N | T11 top–base (m below seafloor) | Bed (cm) |
 |---|---|---|---:|---:|
@@ -52,7 +53,30 @@ Aoike et al.’s Chikyu hole register, layout and logged T11 depths identify thr
 | S200 | 901-C9002B | 142°12′01.97″, 41°11′01.20″ | 29.47–29.62 | 15 |
 | S201 | 902-C9001C | 142°12′04.86″, 41°10′38.28″ | 30.30–30.39 | 9 |
 
-Aoki et al.’s Mirai core table and glass correlations support S188–S191. MR99-K04 PC1, PC2 and PC3 give 12, 28 and 15 cm. MR98-03 PC1 (S190) has disturbed ash at 514–574.5 cm depth and at least 11.5 cm of graded ash at 563–574.5 cm. The horizon limits supply a preserved minimum. The two bare question marks S193 and S194 have different positions from MR98-03 PC2 and PC3, which the paper leaves uncorrelated. Nagahashi et al. independently report 2 mm in Lake Inawashiro, 3 cm off Sendai and 10 cm at Miwa. The 5 cm Okhotsk bed in MD01-2412 is distinct from a 17.2 cm Kutcharo bed in the same core. [Mirai station table, logs and discussion](https://dl.ndl.go.jp/pid/8792211) · [JAMSTEC cruise register](https://doi.org/10.17596/0001906) · [Regional glass correlations](https://doi.org/10.4116/jaqua.57.65)
+## Pacific core corrections
+
+Both current surveys now use the same five corrections. The original [reported](../../eruptions/Shikotsu_1.csv) and [fitting](../../eruptions/Shikotsu_1_fit.csv) tables, [receipt](original-provenance.json) and [inventory](archive-original.json) reproduce the wrapped archive. Its [source crosswalk](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/data/sources/shikotsu-1/field-records.csv) predates this review. Use the [current crosswalk](../../sources/shikotsu-1/field-records.csv) for the field atlas.
+
+[Aoki, Yamamoto & Yamauchi (2000), JAMSTECR 41, Tables 1–2, Figs. 1–2, pp. 50–55](https://dl.ndl.go.jp/pid/8792211) identify Spfa-1 in cores A–D. Their text qualifies the gross depths in the table. Depths increase downcore. [Aoki & Arai (2000), pp. 110, 113, 116–117](https://doi.org/10.4116/jaqua.39.107) identify tephra 5 in LM-8. Keep one undivided ash record per hole. Glass correlations identify the eruption but cannot partition these beds among its airborne pulses.
+
+| ID and horizon | Observed interval in cm | Interpretation for both fields | Local coverage |
+|---|---|---|---|
+| S188 · MR99-K04 PC1 A3 | 225–237 | **12 cm** of sorted glassy ash bounded by sediment, with no disturbance reported at either contact | complete |
+| S189 · MR99-K04 PC2 B4 | 377–405 | **23–28 cm**. The top 5 cm are bioturbated. The graded part extends from 382 to 405 cm. Count from none to all of the mixed cap, conditional on mixing within the retained bed. | partial |
+| S190 · MR98-03 PC1 C5 | 514–574.5 | **≥11.5 cm**. The core stretched. Only the graded 563–574.5 cm package gives a secure minimum. Table 2 and the correlation heading identify C5 despite C6 in the prose. Table 1 gives 40°03.19′ N, 152°29.43′ E, moving 152.4900° E to **152.4905° E**. | partial |
+| S191 · MR99-K04 PC3 D2 | 314–329 | **≥8 cm**. The upper 7 of 15 cm may have moved. On p. 55 the authors explicitly give 8 cm as the minimum. There is no demonstrated upper bound on the original fallout. | partial |
+| S192 · KH94-3 LM8, tephra 5 | 345–355 | **≤10 cm**. The fine ash includes rounded drift pumice 3–5 mm across. The gross bed bounds the primary share under local retention and comparable packing. Clast diameters give no separable layer depth. | partial |
+| S201 · 902-C9001C G2 | 3024–3048 | **4–24 cm**. [Matsu’ura & Komatsubara (2018), §4.1, Fig. 3 and Table 2](https://doi.org/10.5918/jamstecr.26.1) distinguish 4 cm of pumice within 24 cm of pumice-bearing material. The range assumes a primary central bed and retention in that envelope. It replaces the earlier T11 point in the principal survey. The expanded survey already used this range. | partial |
+
+The envelopes at S189, S192 and S201 concern preserved thickness. Export or compaction could invalidate their ceilings as estimates of initial fallout. The sensitivity checks below relax the first two ceilings and test the older S201 point separately. The two minima enter fitting at their thresholds and score as one-sided events when withheld. S190 and S191 belong to undifferentiated distal fallout. Their graded portions are partial. For a joint partition, use an explicit `--minimum-section` per core or exclude them from whole-deposit selection. Neither identifies a particular proximal unit.
+
+### Which logs bound a local deposit
+
+* [Nagahashi et al. (2018), pp. 67–70, Fig. 2, Table 1 and glass analyses](https://doi.org/10.4116/jaqua.57.65) show **S195** as a discrete 0.2 cm bed in the upper Inawashiro Formation between separate A2123 and A2365 horizons. The 2 mm reading comes from the text. At **S196** the 10 cm pink, weakly laminated ash at Miwa lies above soil and below a 3 cm ash attributed tentatively to Mashu. The reworked bed lies farther up. **S197** is the 3 cm A296 bed (JT50) in intervening sediment. Adjacent A060 and A367 patches and A443 are separate. The [SO219A/2 station register](https://doi.org/10.1594/PANGAEA.838264) gives 38.191117° N, 143.554150° E at the start, within 2 m of the published whole-second coordinates. Retain those coordinates. The track midpoint and end are separate navigation fixes.
+* [Aoike et al. (2010), Tables 1 and 3, Fig. 3 and accompanying text](https://www.palaeo-soc-japan.jp/publications/87%20Aoike%20et%20al.pdf) show T11 enclosed by silty clay at **S199** and **S200**, with top and base in the logs above. Mark both complete. The later [reinspection of S201](PHASES.md#other-logs-and-offshore-checks) reports unclear contacts in a different hole. Treat S201 as partial. Use the retained 4–24 cm range in both current surveys. The 9 cm in the table is the earlier T11 assessment.
+* [Kimura et al. (2014), GSJ Open-File 590, §§2–3 and Table 1](https://www.gsj.jp/publications/pub/openfile/openfile0590.html) log **KIM-MINA** as a complete 41 cm pumiceous ash layer between medium sand at 8.00–8.34 m and older Kt-1 at 8.75–8.82 m. The 8.65–8.75 m chemical sample covers only its bottom 10 cm. The gap begins at 8.82 m in the older sequence. Keep Spfl above the sand out of the total. The log does not resolve the airborne pulses within v-12.
+* On p. 55 Aoki et al. locate **S193** at KH81-3-2 (38°41.1′ N, 148°29.9′ E) and **S194** at KH77-1-6 (39°41.1′ N, 145°22.2′ E). Both exactly match the GSJ question marks. Record both identities in the occurrence inventory. Neither has a defensible thickness from this account. The numeric GIS placeholder and the minimum at D2 cannot constrain either one. The next leads are Machida et al. (1984), pp. 9–12, and Aoki & Machida (1996), pp. 78–79, cited as references 10 and 8. Searches by hole ID and Japanese title did not recover a measured interval.
+* The 5 cm Okhotsk bed in MD01-2412 remains distinct from the 17.2 cm Kutcharo horizon. For most other sites the [GSJ feature layer](../../sources/shikotsu-1/README.md) and [Yamagata symbols](yamagata-review.md) supply a thickness without an enclosing local log. The [MD179 logs](https://doi.org/10.3720/japt.78.79) distinguish beds from patches but the secondary explosion mechanism proposed in §5.5 does not identify a unique phase. The [field guide](https://doi.org/10.5575/geosoc.2018.0038) shows poorly sorted upper material at Stop 4. Neither its scaled package nor the Stop 5 column establishes an intact fallout-only top. The [Chitose sheet](https://www.gsj.jp/data/openfile/no0775/04042_1980/index.html) gives 35 cm at Shin-Yoshino without both contacts. The Opoppu A, B and F exposures and the intervening current deposits have [separate evidence](PHASES.md#other-logs-and-offshore-checks). No thickness was inferred from a contour.
 
 Five GSJ symbols (S207–S211) fall 25–32 km from the closest of the four actual MD179 cruise stations. Nakamura et al. describe six Spfa-1 horizons. Bedding at 3296, a thin layer at 3299 and a thin layer at 3304 supply 0.1, 0.5 and 0.1 cm. Core 3301 contains three patches. Two younger repetitions are flagged as possibly redeposited. The remaining patch establishes ash presence but cannot establish continuous bed thickness. The authors consider a same-eruption co-ignimbrite origin for this distal glass. [Nakamura et al., Table 1 and §5.5](https://doi.org/10.3720/japt.78.79) · [Cruise and station sources](../../sources/shikotsu-1/README.md)
 
@@ -62,4 +86,19 @@ The December 5, 2026 search followed 支笏第1テフラ, 支笏降下軽石, Sp
 
 The survey spans 9.9–1,078.6 km. Of 292 fitted sites, 173 lie east and 73 northeast. One site lies west and one northwest. The Pacific cores constrain the far southeast extension. Individual field logs for many estimated GSJ readings remain unresolved. [Counts by bearing and distance](coverage.csv) · [Observation atlas](../../../eruptions/shikotsu-1/observations/README.md)
 
-The principal median map integrates to 237.6 km³. Omitting the Kagawa paleodune section gives 237.5 km³, using the older Misawa minimum gives 237.5 km³ and removing both guide-stop ceilings gives 237.3 km³. Removing the Opoppu reach gives 238.5 km³. Offshore leverage is much larger. Omitting NP02 alone gives 261.8 km³ and removing the four far-Pacific cores together gives 96.0 km³. [All evidence refits](wrapped-sensitivity.csv) · [Current case](../../../eruptions/shikotsu-1/README.md)
+## How much the Pacific readings matter
+
+These are whole-Earth median integrals with [Angular Reach and regional flanks](../../../docs/methods/regional-flanks.md). The omission and weaker-bound fits are local checks on the current field survey. Reproduce each by editing a **copy** of the [reported CSV](../../inputs/shikotsu-1-field-review-reported.csv) as indicated and running the default fit. Keep the same solver and holdout designs. Removing sites changes the fold populations.
+
+| Input | Sites | Bulk km³ | Geographic loss | Quadrant loss | Distal loss |
+|---|---:|---:|---:|---:|---:|
+| [Before this core review](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/eruptions/shikotsu-1/results/angular-reach%2Bregional-flanks/report.json) | 292 | 181.45 | 1.3175 | 1.7364 | 1.7629 |
+| [Revised field survey](../../../eruptions/shikotsu-1/README.md) | 292 | 154.53 | 1.2882 | 1.7106 | 1.6244 |
+| S201 at the earlier 9 cm | 292 | 154.16 | 1.2887 | 1.7114 | 1.6308 |
+| S189 as ≥23 cm, omit S192 | 291 | 154.78 | 1.2710 | 1.7072 | 1.6151 |
+| Omit S191 | 291 | 135.54 | 1.2706 | 1.7095 | 1.6151 |
+| Omit S189 through S192 | 288 | 94.15 | 1.3022 | 1.6908 | 1.5961 |
+
+Measured loss falls in all three designs as four beds move out of the measured group. The distal 95% interval now covers 61 of 63 measurements, previously 63 of 67. Distal range loss rises from 2.356 for three intervals to 2.981 for five. The mapped medians of 9.84, 6.01 and 4.59 cm at S189–191 fall below all three lower endpoints. Relaxing the S189 and S192 ceilings changes the integral by 0.25 km³. Removing the four distant controls reduces it by 60.38 km³. The sparse Pacific tail remains the main concern.
+
+The archived wrapped median map integrates to 237.6 km³. Omitting the Kagawa paleodune section gives 237.5 km³, using the older Misawa minimum gives 237.5 km³ and removing both guide-stop ceilings gives 237.3 km³. Removing the Opoppu reach gives 238.5 km³. Offshore leverage is much larger. Omitting NP02 alone gives 261.8 km³ and removing the four far-Pacific cores together gives 96.0 km³. [All evidence refits](wrapped-sensitivity.csv) · [Current case](../../../eruptions/shikotsu-1/README.md)
