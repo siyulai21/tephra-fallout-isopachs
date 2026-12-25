@@ -1011,3 +1011,43 @@ def test_hudson_ho_repeated_drives_and_top_contacts():
     assert survey["LS0604A"]["Thickness"] == "2"
     assert len(read(folder / "analyses.csv")) == 62
     assert {r["SectionID"] for r in read(folder / "positions.csv")} == principal.keys()
+
+
+def test_mentolat_men1_local_totals_and_distal_beds():
+    slug = "mentolat-men1"
+    case = TABLES[slug]
+    audit = json.loads((DATA / case["audit"]).read_text())
+    for path, digest in audit["files"].items():
+        assert sha256((DATA / path).read_bytes()).hexdigest() == digest
+    ledger = read(DATA / Path(case["audit"]).parent / "ledger.csv")
+    groups = sections(slug)
+    survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert read(DATA / case["file"]) == list(survey.values())
+    assert len(ledger) == len(groups) == len({(r["Lon"], r["Lat"]) for r in ledger}) == 17
+    assert groups.keys() == survey.keys() == {r["SectionID"] for r in ledger}
+    for entry in ledger:
+        key = entry["SectionID"]
+        bed, = groups[key]
+        assert all(bed[k] == v for k, v in survey[key].items())
+        assert (bed["Lon"], bed["Lat"]) == (entry["Lon"], entry["Lat"])
+        assert bed["SectionCompleteness"] == entry["SectionCompleteness"]
+        assert entry["contact_basis"].strip()
+        assert bed["ThicknessCompleteness"] == QUALIFIERS[bed["Kind"]]
+        if key in {"T-03", "T-36"}:
+            assert (bed["Phases"], bed["SequenceScope"]) == ("ALL", "cumulative_all")
+        else:
+            assert (bed["Phases"], bed["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")
+        if bed["Kind"] == "measurement":
+            assert bed["Thickness"] == entry["record_cm"]
+    assert {k: bed["SectionCompleteness"] for k, (bed,) in groups.items()} == {
+        k: "partial" if k == "PC0901A" else "complete" for k in survey}
+    assert {r["SectionID"] for r in ledger if "Infer " in r["contact_basis"]} == {
+        "LS0604A", "PC0901A", "PC0904A", "PC14-01-11-14", "PC14-01-25-30", "PC14-02-06-10"}
+    assert [survey[k]["Thickness"] for k in ("T-03", "T-36", "LLM0115B", "LJU0115B")] == ["18", "15", "1", "0.5"]
+    assert float(survey["T-36"]["Lat"]) == pytest.approx(-(45 + 23.7 / 60))
+    assert float(survey["T-36"]["Lon"]) == pytest.approx(-(72 + 29 / 60))
+    assert [r["record_cm"] for r in ledger if r["source"] == "S16"] == list("433222112")
+    marine, diffuse = survey["MD07-3117"], survey["LS0604A"]
+    assert (marine["Kind"], marine["Lower_cm"], marine["Upper_cm"]) == ("interval", "7", "9")
+    assert (diffuse["Kind"], diffuse["Limit_cm"]) == ("upper_limit", "5")
+    assert marine["Thickness"] == diffuse["Thickness"] == ""

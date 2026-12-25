@@ -2,9 +2,11 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) for the effects on held-out predictions.
 
-[Angular Reach + gap and flank thinning](../docs/methods/regional-flanks.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-hudson-ho/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + gap and flank thinning](../docs/methods/regional-flanks.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-mentolat-men1/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-The primary catalogue has 53 cases and 5,970 observations. [Compare the maps and prediction scores](../docs/methods/regional-flanks.md#publication-comparison). The field audits below retain the sensitivity tests for their original models.
+The primary catalogue has 54 cases and 5,987 observations. [Compare the maps and prediction scores](../docs/methods/regional-flanks.md#publication-comparison). The field audits below retain the sensitivity tests for their original models.
+
+[Mentolat MEN1](../eruptions/mentolat-men1/README.md) adds 17 records in Chile and Argentina. The [field audit](../data/audits/mentolat-men1/README.md) compares the older Coyhaique lake assignments with revised ages and tests how uncertain correlations affect volume and reach.
 
 [Hudson Ho](../eruptions/hudson-ho/README.md) adds nine late-glacial lake sections. The [field audit](../data/audits/hudson-ho/README.md) tests repeated cores, conflicting contact depths and the effect of the single distant correlation at Lago Shaman.
 

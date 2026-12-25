@@ -12,11 +12,9 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 24 December 2026 UTC · Expansion, Alaska and Java
+## Handover on 25 December 2026 UTC · Discovery, Mentolat
 
-[Novarupta](../../data/audits/novarupta-1912/LAYERS.md#island-survey-and-prediction-checks) adds six island profiles and two local beds. S5 retains ≥341 cm after B2 erosion. Of 22 coverage flags resolved, 15 are here and seven at [Kelud](../../data/audits/kelud-2014/README.md#which-sections-span-the-local-fall). All 53 cases have phase tables. The 78-site transport fit gives 19.22 km³ against 19.37. Geographic loss falls to 1.428, quadrant loss rises to 1.854. The older 72-site publication is unchanged.
-
-Check section 14 for the separation of flow and C. Seek the 58 island logs and examine the Kodiak low bias. Confirm the N97 map tie near the Kelud observatory.
+[MEN1](../../data/audits/mentolat-men1/README.md) adds 17 sections including one fjord interval and one diffuse upper bound. Six coverage decisions are inferred, including partial recovery at Pepa. The catalogue has 54 cases with phase tables and 5,987 accepted sites. Compare the T-03 road cut with the later paper on early-Holocene Río Mañiguales ash. Seek dates for upper Río Cisnes. Keep Coyhaique Q3 separate. Compare [Discovery instructions](../schedules/tephra-discovery.md) with the live schedule each session.
 
 ## Handover on 24 December 2026 UTC · Expansion, section coverage
 
