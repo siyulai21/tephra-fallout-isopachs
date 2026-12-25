@@ -4,17 +4,17 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "engine_sha256": "7db8105ce4f014fc2373fcc9e9d6da6952d9de0e4d9a218abcc91116e08917f3",
     "name": "Shikotsu caldera-forming eruption",
-    "input_sha256": "33d7981548aee7cb6f309b8a07e46286594bad13a91c0842352e6dd8e66ba909",
-    "inventory_sha256": "49e622d4cf1ade03fc8bc86fb64b696268172b7862b12ab5c4e60917b93402df",
+    "input_sha256": "cae8256aecad23d5af982e80e30d86e7f26a65b40bb51bef7945dce18723beb3",
+    "inventory_sha256": "683d2691b24fe188f8dbe030412077f4365dac4d0d48aca2f6f37d6d14327cdc",
     "presentation": {
       "title": "Shikotsu caldera-forming eruption",
       "age": "ca. 45\u201346 ka",
       "target": "Spfa-1 pumice and ash fallout",
       "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
     },
-    "reported_source_sha256": "0b7a4f2cdea33764291732e62d265f4a02eb7f320d0fa0bde56f4d46feb58bd4"
+    "reported_source_sha256": "1e5c65b9aa40ef8ecc2efe900ed9ee417dc8dcb5cf4d66bab17f807d78c0cfe5"
   },
   "observations": 292,
   "training_rows": [
@@ -314,10 +314,20 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "33d7981548aee7cb6f309b8a07e46286594bad13a91c0842352e6dd8e66ba909",
+    "input_sha256": "cae8256aecad23d5af982e80e30d86e7f26a65b40bb51bef7945dce18723beb3",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
+    "regional_flanks": [
+      {
+        "start_km": 384.0,
+        "axis_deg": 119.366837151337,
+        "gap_deg": 257.34057443062636,
+        "centre_deg": 335.39585139867876,
+        "strength": 1.0
+      }
+    ],
+    "gap_thinning": null,
     "protected_arcs_deg": [],
     "training_bearings": 292,
     "rings_km": [
@@ -326,65 +336,46 @@
       2154.117502952948,
       4308.235005905896
     ],
-    "station_max_error_log10_cm": 0.0003505739994942303,
-    "gap_thinning": null,
-    "regional_flanks": [
-      {
-        "start_km": 384.0,
-        "axis_deg": 122.46402427166413,
-        "gap_deg": 257.34149070162766,
-        "centre_deg": 335.3963095341794,
-        "strength": 1.0
-      }
-    ],
-    "gap_thinning_reference": {
-      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
-      "artifacts_sha256": "ce2fc9df03e4711960719998e269b3be50d3359e78ac88b6a7c8384bfd418357",
-      "median_grid": "shifted",
-      "identical_folds": [
-        "geographic-2",
-        "geographic-3"
-      ]
-    }
+    "station_max_error_log10_cm": 0.0003557752291027949
   },
   "validation": {
     "distal": {
-      "measured": 67,
-      "minimum": 1,
-      "upper": 2,
-      "interval": 3,
-      "measured_nll": 1.7628596643651666,
-      "minimum_nll": 4.936564116642119,
-      "upper_nll": 1.2536712866492588,
-      "interval_nll": 2.3563424204006207,
-      "coverage50": 0.2835820895522388,
-      "coverage95": 0.9402985074626866,
+      "measured": 63,
+      "minimum": 2,
+      "upper": 3,
+      "interval": 5,
+      "measured_nll": 1.6243512979532981,
+      "minimum_nll": 4.918475378176087,
+      "upper_nll": 0.8464626444973774,
+      "interval_nll": 2.980684161948445,
+      "coverage50": 0.30158730158730157,
+      "coverage95": 0.9682539682539683,
       "checks": true
     },
     "geographic": {
-      "measured": 238,
-      "minimum": 41,
-      "upper": 5,
-      "interval": 8,
-      "measured_nll": 1.3174765581273005,
-      "minimum_nll": 1.8481595087489238,
-      "upper_nll": 0.4851947477952505,
-      "interval_nll": 1.7274416151813212,
-      "coverage50": 0.41356534089999997,
-      "coverage95": 0.9564867424250001,
+      "measured": 234,
+      "minimum": 42,
+      "upper": 6,
+      "interval": 10,
+      "measured_nll": 1.288211938813027,
+      "minimum_nll": 1.8057765776393517,
+      "upper_nll": 0.42744056174070877,
+      "interval_nll": 1.9730766525928636,
+      "coverage50": 0.43273809523809526,
+      "coverage95": 0.963938492063492,
       "checks": true
     },
     "quadrants": {
-      "measured": 238,
-      "minimum": 41,
-      "upper": 5,
-      "interval": 8,
-      "measured_nll": 1.7363654860933293,
-      "minimum_nll": 1.004572291695893,
-      "upper_nll": 0.38189191598293687,
-      "interval_nll": 1.359318162165667,
-      "coverage50": 0.40995709925566043,
-      "coverage95": 0.9820786228160329,
+      "measured": 234,
+      "minimum": 42,
+      "upper": 6,
+      "interval": 10,
+      "measured_nll": 1.7105790968240868,
+      "minimum_nll": 1.095455181837759,
+      "upper_nll": 0.29492801889076214,
+      "interval_nll": 2.1332674499495328,
+      "coverage50": 0.39020601700457813,
+      "coverage95": 0.9878821942446043,
       "checks": true
     }
   },

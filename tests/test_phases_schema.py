@@ -759,7 +759,16 @@ def test_caulle_station_columns_and_limits():
                 assert Decimal(bed["Thickness"]) == Decimal(value) > 0
     assert {b["Phases"] for b in groups["PC-005"]} == {"G|H", "K2", "K3", "K4", "K5"}
     assert [b["Kind"] for b in groups["PC-055R"]].count("upper_limit") == 4
-    assert sum(Decimal(b["Thickness"]) for b in groups["PC-001"]) == 45
+    # Pistolesi et al. Fig. 4 and ESM1. A local column can close without Unit I.
+    for station, total in {"001": 45, "066R": 2, "005": 8, "CC13MV": 2}.items():
+        stack = groups["PC-" + station]
+        assert {r["SectionCompleteness"] for r in stack} == {"complete"}
+        assert sum(Decimal(r["Thickness"]) for r in stack) == total
+    for station in ("055", "057", "004", "013", "055R", "067", "070", "038", "035", "GPS184"):
+        assert {r["SectionCompleteness"] for r in groups["PC-" + station]} == {"partial"}
+    k = stations["PC-GPS184"]
+    assert Decimal(k["K1"]) + Decimal(k["K2"]) > Decimal(k["K tot"])
+    assert [r["Thickness"] for r in groups["PC-GPS184"] if r["Phases"].startswith("K")] == [k["K tot"]]
 
 
 def test_calbuco_cores_and_preservation():
@@ -890,8 +899,8 @@ def test_new_registers_cover_every_field_station(slug):
                 assert xy == before
                 xy = after
         assert all((Decimal(b["Lon"]), Decimal(b["Lat"])) == tuple(map(Decimal, xy)) for b in beds)
-        if key in {"OPP-B1", "S201"} and slug == "shikotsu-1":
-            continue  # revised against Figs. 8–9 and the G2 reinspection below
+        if key == "OPP-B1" and slug == "shikotsu-1":
+            continue  # revised against Figs. 8–9 below
         if slug == "tajogaite-2021" and key.startswith("R"):
             assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(r["Limit_cm"])
             assert {b["SectionCompleteness"] for b in beds} == {"partial"}

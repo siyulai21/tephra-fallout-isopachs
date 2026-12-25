@@ -2,7 +2,7 @@
 
 ## Local section coverage
 
-**cordon-caulle-2011** · Of the previously undecided sections, 35 were judged complete and 45 partial. Pistolesi et al. Fig. 4 and the station log distinguish the opening A package and late K sequence. Infer local coverage for columns spanning A through K5, allowing discontinuous intervening beds. Treat open ends and the disputed sums at 004, 055 and 057 as partial. Do not borrow a terminal bed from another station. This inference does not revise the more conservative published single-field bounds.
+**cordon-caulle-2011** · Of the 86 sections, 38 are complete and 48 partial. Four complete sections have corroborating illustrated totals. For 34 others infer coverage from a basal opening package and the late K sequence, allowing discontinuous intervening beds. An inclusive K subtotal can represent that sequence even where the individual subbeds are unresolved. Treat open ends and contradictory stacks as partial. See the [station checks](#checking-the-illustrated-columns) for the revision at GPS184.
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
@@ -68,15 +68,37 @@ lines 207–280 and Fig. 4. Use each centimetre column once.
   The plot arrows and longitude transect do not tie individual pits to
   ESM1 or identify a measured L bed.
 
-Fig. 4 logs 3, 6, 9 and 13 show the local sequence with matching totals at
-001 (45 cm), 066r (2), 005 (8) and CC13 MV (2). Retain those four as
-complete, including the sites without a separable Unit I. At 038 the log
-also depicts A–B. At 067 only K2 has an individual value although log 8
-shows K1–K4. Both sections are partial. At the remaining 80 sections
-(309 readings), ESM1 does not document the intact surface, exposure of
-the basal contact or loss of K5 to wind at each site. Even key sections
-can conflict with the illustrated totals, e.g. 118.5 versus 112 cm at 057.
-Use the inferred coverage decisions above. Leave residuals and unobserved beds out.
+### Checking the illustrated columns
+
+Compare [Pistolesi et al., Fig. 4](https://flore.unifi.it/bitstream/2158/975999/2/Rosi_800962.pdf)
+with the [ESM1 station rows](layer-table.csv). The first seven station names
+carry the log number in parentheses. Logs 8–13 identify the stations by name.
+All depths below are in cm. Use the printed totals as checks only. The sketches
+do not give a thickness scale for individual layers.
+
+| Log | Station | Fig. 4 total | Disjoint ESM1 stack | Section decision |
+|---|---|---:|---|---|
+| 1 | 055, vent | 12 | 5 + 3.5 + 3 = 11.5 | Partial. The amounts disagree and later L is possible near the vent. |
+| 2 | 057, Río Gol Gol | 112 | 86 + 7 + 25.5 = 118.5 | Partial. All six opening beds and the K components close internally, but the stack exceeds the illustrated total. |
+| 3 | 001, Paso Cardenal Samoré | 45 | 38 + 7 = 45 | Complete through the local K1–K2 cap. |
+| 4 | 004, Lago Espejo | 14 | 4 + 6 + 4.6 = 14.6 | Partial. Keep the A–F package once. The 1–2 A–B range is within that package. |
+| 5 | 013, Villa La Angostura | 12 | 4 + 3.5 + 4 = 11.5 | Partial. The log groups K3–K5 above K2. ESM1 gives values through K4 and leaves K5 open. |
+| 6 | 066r, Bariloche | 2 | A–F alone = 2 | Complete. The illustrated local column ends with Unit I. |
+| 7 | 055r, Ingeniero Jacobacci | 6.5 | 0.6 + 0.2 and four K beds each <0.7 | Partial. Even the sum of the upper endpoints gives only 3.6. Preserve the four limits. |
+| 8 | 067 | 32 | 5 + 17 + 8 + 1.5 = 31.5 | Partial. The log includes K1, K3 and K4 in addition to the quantified K2. |
+| 9 | 005 | 8 | 3 + 5 = 8 | Complete. The G or H conflict affects attribution alone. |
+| 10 | 070 | 5 | 1.5 + 4 = 5.5 | Partial. The log supports G plus K2–K3. Keep the K subtotal once despite the difference. |
+| 11 | 038 | 5 | 3 + 0.2 + 1.7 = 4.9 | Partial. The log shows basal A–B below the measured C–F. |
+| 12 | 035 | 4 | 1.5 + 0.4 + 1.1 = 3 | Partial. The upper K interval is unresolved. |
+| 13 | CC13 MV | 2 | K alone = 2 | Complete. K accounts for the illustrated local deposit. |
+
+Small discrepancies could reflect rounding. They cannot identify a missing
+bed or justify allocating the difference to one phase. At **GPS184**,
+ESM1 row 68 gives K1 = 6 and K2 = 0.8 but K tot = 4. No illustrated column
+resolves this conflict. The initial coverage review treated that subtotal as
+the full local cap. Withdraw that inference on all four rows. Keep the direct
+package once and the existing 0.9 + 0.9 + 2.9 + 4 = 8.7 minimum for the
+published expanded survey. No Unit I reading changes.
 
 ## Expanded reconstruction of Units I–III
 
