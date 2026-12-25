@@ -1,4 +1,4 @@
-Last-Updated-UTC: 2026-12-25T00:05Z
+Last-Updated-UTC: 2026-12-25T00:15Z
 Execute one authorized DATASET EXPANSION, REFINEMENT & PHASE-ATTRIBUTE AUDIT session on siyulai21/tephra-fallout-isopachs.
 
 1. Pull origin/main and always branch fresh from origin/main (never merge or push an un-rebased branch created before a repo purge). Read AGENTS.md and docs/research/CHARTER.md.
