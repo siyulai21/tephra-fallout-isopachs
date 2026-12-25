@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/taupo-232-smith-rnc-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-smith-rnc-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/taupo-232/provenance.json)
 
-[Phase observations](../../data/inputs/taupo-232-phases.csv) · [266 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 255 partial, 11 unknown
+[Phase observations](../../data/inputs/taupo-232-phases.csv) · [266 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 9 complete, 257 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/taupo-232-expanded-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/taupo-232/PHASES.md)
 

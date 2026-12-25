@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/hunga-2022-airfall-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hunga-2022/provenance.json)
 
-[Phase observations](../../data/inputs/hunga-2022-phases.csv) · [64 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 7 complete, 7 partial, 50 unknown
+[Phase observations](../../data/inputs/hunga-2022-phases.csv) · [64 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 56 complete, 8 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/hunga-2022-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/hunga-2022/PHASES.md)
 

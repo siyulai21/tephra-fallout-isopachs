@@ -4,7 +4,7 @@ This follow-up to the [original plan](../PLAN.md) specifies numerical choices af
 
 ## Fixed comparisons
 
-Keep all 328 original rows from fitting SHA-256 `ac6e93ea0f659bc2581f74319f64a8321573d68b1dd7751a81de01843861d15b`. Omission is the [earlier fit](../../../../../comparisons/wrapped-angular-covariance/chaiten-west/before/). The coastal survey appends one estimate of 2 mm at the settlement, fitting SHA-256 `bb125a01929f738f46022eeedba6a1afcdc004fba259e064268e65a690a88927`. Make these **five single changes** to that coastal survey, each independently.
+Keep all 328 original rows from fitting SHA-256 `ac6e93ea0f659bc2581f74319f64a8321573d68b1dd7751a81de01843861d15b`. Omission is the [earlier fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/chaiten-west/before). The coastal survey appends one estimate of 2 mm at the settlement, fitting SHA-256 `bb125a01929f738f46022eeedba6a1afcdc004fba259e064268e65a690a88927`. Make these **five single changes** to that coastal survey, each independently.
 
 1. Move the estimate from the settlement (GeoNames 3884914) to the official label for locality 104012008, a displacement of 2.30 km.
 2. At the settlement use a 1 mm point estimate.

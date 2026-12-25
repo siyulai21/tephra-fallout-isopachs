@@ -1,5 +1,11 @@
 # Cordón Caulle Unit I field audit
 
+## Local section coverage
+
+**cordon-caulle-2011** · Of the previously undecided sections, 35 were judged complete and 45 partial. Pistolesi et al. Fig. 4 and the station log distinguish the opening A package and late K sequence. Infer local coverage for columns spanning A through K5, allowing discontinuous intervening beds. Treat open ends and the disputed sums at 004, 055 and 057 as partial. Do not borrow a terminal bed from another station. This inference does not revise the more conservative published single-field bounds.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 The target is the primary A–F airfall erupted on 4–5 June 2011, the first 24–30 hours of the Puyehue–Cordón Caulle episode. The 96 surveyed sections form one opening-phase dataset. Deposits G, H and K were produced by later activity. Ballistic blocks, pyroclastic density currents, resuspended ash and the rhyolite lava flow have separate emplacement histories. The vent study reports 40°32′ S, 72°08′ W to minute precision. This origin represents the vent area throughout Unit I. [Source register](../../sources/cordon-caulle-2011/README.md)
 
 ## From the survey to 76 fitted sections
@@ -70,7 +76,7 @@ shows K1–K4. Both sections are partial. At the remaining 80 sections
 (309 readings), ESM1 does not document the intact surface, exposure of
 the basal contact or loss of K5 to wind at each site. Even key sections
 can conflict with the illustrated totals, e.g. 118.5 versus 112 cm at 057.
-Keep coverage unknown without inventing residuals or filling gaps with zeros.
+Use the inferred coverage decisions above. Leave residuals and unobserved beds out.
 
 ## Expanded reconstruction of Units I–III
 

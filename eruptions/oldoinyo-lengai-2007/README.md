@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/oldoinyo-lengai-2007-sequence-reported.csv) · [Fitting CSV](../../data/inputs/oldoinyo-lengai-2007-sequence-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/oldoinyo-lengai-2007/provenance.json) · [Field audit and sensitivity](../../data/audits/oldoinyo-lengai-2007/README.md)
 
-[Phase observations](../../data/inputs/oldoinyo-lengai-2007-phases.csv) · [146 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 132 complete, 14 partial, 0 unknown
+[Phase observations](../../data/inputs/oldoinyo-lengai-2007-phases.csv) · [146 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 132 complete, 14 partial
 
 The 16 cm contour encloses both thick profiles, but the map gives 18.1 cm at South Crater (84–85 cm) and 16.8 cm on the west slope (≥51 cm). The 8 cm line misses eight of nine measured beds at least that thick. The 4 cm lobe points toward the northern pair. The 2 and 1 cm lines reach 19 and 37 km west, far beyond the western traverse. The northeast lacks stations over 66.6°. Fully 80.6% of the median volume lies beyond the farthest station radius. Quadrant coverage is 66.2%. Omitting the Engare Sero area minimum increases median volume by 56% on a coarser grid. Treat the whole-Earth estimate as provisional. The power-law tail diverges on an infinite plane.
 

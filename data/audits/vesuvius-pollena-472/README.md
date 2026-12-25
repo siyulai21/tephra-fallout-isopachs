@@ -1,5 +1,11 @@
 # Somma–Vesuvius · Pollena, 472 CE
 
+## Local section coverage
+
+**vesuvius-pollena-472** · Of the previously undecided sections, 1 were judged complete and 3 partial. DV472-101 preserves primary fall and overlying ash together. The single primary or fine beds at DV472-146 and AEC-B10 select only one part. Treat the disputed lake interval as partial given uncertain recovery and attribution.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 The [Smithsonian Global Volcanism Program](https://volcano.si.edu/volcano.cfm?vn=211020&vtab=Eruptions) dates the start to 5 November 472 CE and lists **VEI 5**. The 6 November end date is uncertain. The classification is disputed. [Giudicepietro et al. (2025)](https://doi.org/10.1038/s41598-025-18441-9) give VEI 4, and [Vona et al. (2020)](https://doi.org/10.1016/j.lithos.2020.105658) describe this sub-Plinian eruption type as VEI 4. Selection here follows the GVP event classification. The model reconstructs one component of the eruption and cannot resolve that disagreement. The separate 1631 event, listed as VEI 5 with a question mark by GVP, stays outside this case.
 
 ## Deposit and field units

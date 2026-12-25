@@ -8,7 +8,7 @@
 
 [Reported and fitting CSV](../../data/inputs/reventador-2002-survey-observations.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/reventador-2002/provenance.json)
 
-[Phase observations](../../data/inputs/reventador-2002-phases.csv) · [68 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 35 partial, 33 unknown
+[Phase observations](../../data/inputs/reventador-2002-phases.csv) · [68 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 22 complete, 46 partial
 
 Only three readings lie within 50 km of the crater. Rain compacted some beds before measurement. All 14 withheld distal measurements were below 1 cm and 7 fell within the 95% prediction intervals. The 1 cm contour encloses 17 of 68 sites. The 2 cm contour no longer encloses a modeled site and is omitted from the published plate. The diagnostic 0.5 cm line misses nine qualifying measured beds. The eastern extent remains uncertain. **The 209.5° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 17/68 records.**
 

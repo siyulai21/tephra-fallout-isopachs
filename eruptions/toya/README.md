@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/toya-field-review-reported.csv) · [Fitting CSV](../../data/inputs/toya-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/toya/provenance.json)
 
-[Phase observations](../../data/inputs/toya-phases.csv) · [60 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 1 partial, 58 unknown
+[Phase observations](../../data/inputs/toya-phases.csv) · [60 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 56 complete, 4 partial
 
 Two southern sections at Onikobe preserve 8 and 10 cm of co-ignimbrite ash beyond the 8 cm line. The broad 2 cm outline encloses both sites. Sparse offshore cores leave the thinner margin uncertain.
 
@@ -109,4 +109,4 @@ GSJ’s independently drawn isopachs give 67–85 km³ of bulk Tōya ash, equiva
 
 The GSJ ceiling of 10 cm at Takushin conflicts with the 100 cm printed in the original field table. Omitting it gives 43.1 km³. Substituting 100 cm gives 51.9 km³. Omitting the three dispersed-ash ceilings gives 46.9 km³. These differences are material alongside the conditional uncertainty for the selected observations. [All sensitivity refits](../../data/audits/toya/wrapped-sensitivity.csv) · [Locality-by-locality decisions](../../data/audits/toya/localities.csv)
 
-Before admission, the regional field at Tomakomai BT1 had a median of 32.6 cm. Including the roughly 1 cm bed brings the fitted median to 21.8 cm. Karumai and Ninomiya still each record 30 cm within 13 km. At Naganuma the fitted 21.2 cm satisfies the conditional 65 cm ceiling. The offshore GH99-1246 assignment remains provisional. [Core evidence, predictive intervals and local refits](../../comparisons/wrapped-angular-covariance/core-reinspection/README.md) · [Preceding 57-site map](https://github.com/siyulai21/tephra-fallout-isopachs/tree/fce3d34f8b41bc1d48ac0fcd7ed1f74971797b8c/eruptions/toya)
+Before admission, the regional field at Tomakomai BT1 had a median of 32.6 cm. Including the roughly 1 cm bed brings the fitted median to 21.8 cm. Karumai and Ninomiya still each record 30 cm within 13 km. At Naganuma the fitted 21.2 cm satisfies the conditional 65 cm ceiling. The offshore GH99-1246 assignment remains provisional. [Core evidence, predictive intervals and local refits](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/core-reinspection/README.md) · [Preceding 57-site map](https://github.com/siyulai21/tephra-fallout-isopachs/tree/fce3d34f8b41bc1d48ac0fcd7ed1f74971797b8c/eruptions/toya)

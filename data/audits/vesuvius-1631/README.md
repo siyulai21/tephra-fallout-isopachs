@@ -1,5 +1,11 @@
 # Somma–Vesuvius, December 1631
 
+## Local section coverage
+
+**vesuvius-1631** · Of the previously undecided sections, 20 were judged complete and 0 partial. The paired DV logs record the main fall and late ash at the same exposure. Infer that these beds account for the local airborne succession, without inserting a separate total or any flow material.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 The principal input represents preserved primary fallout, including late ash. Of [575 reviewed records](localities.csv), 73 supply thickness at distinct coordinates. The two primary columns are disjoint. A missing layer supplies no zero. Fit an incomplete section at the preserved minimum and score it as a one-sided event. [Reported CSV](../../inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../inputs/vesuvius-1631-airfall-fitting.csv) · [Hashes](provenance.json)
 
 - Di Vito et al. (2024), [Zenodo 10814860](https://doi.org/10.5281/zenodo.10814860), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Original field database and credits](../../sources/vesuvius-pollena-472/README.md). Columns I and J give 67 main-sequence and 24 ash readings across 71 sites. At 20 the sum is available. We inferred metres from the paper, converted to cm and transformed WGS 84 UTM 33N positions to longitude and latitude. Ignore lahar columns K and L. Erosion column M applies only to 472.

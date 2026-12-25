@@ -11,7 +11,7 @@ def pytest_sessionstart(session):
     # Older evidence tests read the signed replay fixtures during collection.
     from scripts.wrapped_archive import restore
 
-    restore()
+    restore(comparisons=True)
 
 
 @pytest.fixture(scope="session")

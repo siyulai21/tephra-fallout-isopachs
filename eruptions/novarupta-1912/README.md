@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/novarupta-1912-airfall-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/provenance.json)
 
-[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [103 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 40 complete, 36 partial, 27 unknown
+[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [103 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 59 complete, 44 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **18.3 km³** · [Holdouts, volumes and phase assignments](../../data/audits/novarupta-1912/LAYERS.md)
 

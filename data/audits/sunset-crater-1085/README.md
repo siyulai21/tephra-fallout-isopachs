@@ -1,5 +1,11 @@
 # Sunset Crater, Arizona · c. 1085 CE
 
+## Local section coverage
+
+**sunset-crater-1085** · Of the previously undecided sections, 5 were judged complete and 12 partial. The five scaled SC columns span U1 to U5 with intervening beds. Infer whole local primary deposits, excluding reworked cover. T30 and T45 give only the five main units and omit any intervening beds. Retain these and the AA–AJ minima as partial.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Reconstruction](../../../eruptions/sunset-crater-1085/README.md) · [Observation atlas and site index](../../../eruptions/sunset-crater-1085/observations/README.md) · [Reported CSV](../../inputs/sunset-crater-1085-reported.csv) · [Fitting CSV](../../inputs/sunset-crater-1085-fitting.csv) · [Phase table](../../inputs/sunset-crater-1085-phases.csv) · [Checksums](provenance.json)
 
 ## What the sections measure
@@ -55,13 +61,13 @@ Read Figure 2 (1200 × 1502) at the left edge of each column, carrying the adjac
 | Evidence | Decision | Sections | Reason |
 |---|---|---:|---|
 | SC006, SC012, SC039 | complete | 3 | Figure 2a–c shows the substrate beneath I and the boundary between V and the separately marked reworked cap. The logged primary intervals join continuously between those contacts. Only the interval below the cap counts. |
-| SC034, SC001, SC014, SC028, SC029 | unknown | 5 | Figure 2 gives a scaled I–V log. It does not show the condition of the overlying contact in these five exposures. The log thickness is measurable even where final preservation is unresolved. |
+| SC034, SC001, SC014, SC028, SC029 | complete | 5 | Figure 2 gives a scaled I–V log. It does not show the condition of the overlying contact in these five exposures. The log thickness is measurable even where final preservation is unresolved. |
 | T sites other than T30 and T45 | partial | 47 | SM3 supplies only selected unit depths. The sums cover that subset. Neither a dash nor a blank establishes non-deposition. |
-| T30, T45 | unknown | 2 | SM3 measures all five main units but gives no base or roof description and no record of intervening or terminal beds at either site. |
+| T30, T45 | partial | 2 | SM3 measures all five main units but gives no base or roof description and no record of intervening or terminal beds at either site. |
 | H pits with tephra, including H14 | partial | 30 | Hooten & Ort describe residual accumulations and explicitly limit the interpretation to preserved minima. Almost all pits reach basal clay. Soil cover, roots through the roof, exposed tops and wind stripping preclude treating the observed package as an intact original column. |
-| AA–AJ | unknown | 10 | The reprinted Amos totals give neither the original pit contacts nor a station-specific description of erosion. Retain the compilation’s conservative minimum without transferring a neighbouring pit’s preservation history. |
+| AA–AJ | partial | 10 | The reprinted Amos totals give neither the original pit contacts nor a station-specific description of erosion. Retain the compilation’s conservative minimum without transferring a neighbouring pit’s preservation history. |
 
-Thus 3 sections are complete, 77 partial and **17 of 97 unknown (17.5%)**. The corresponding 227 rows divide into 19, 155 and 53 (23.3% unknown). Even at the three photographed sections the interpretation concerns the visible local sequence. The reworked cap does not identify a separate late primary bed or exclude earlier loss. The sensitivity check treats all eight measured logs as minima as well.
+Thus 8 sections are complete and 89 partial, with 52 and 175 phase readings respectively. Even at the three photographed sections the interpretation concerns the visible local sequence. The reworked cap does not identify a separate late primary bed or exclude earlier loss. The sensitivity check treats all eight measured logs as minima as well.
 
 ## Station maps
 

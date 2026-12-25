@@ -1,5 +1,11 @@
 # Shikotsu caldera-forming eruption · Spfa-1 field audit
 
+## Local section coverage
+
+**shikotsu-1** · Of the previously undecided sections, 239 were judged complete and 43 partial. Treat the GSJ Spfa-1 point inventory, the Y00 logs and coherent marker beds as local fallout. Allow for loss in open minima and guide subunits. In Aoki, Yamamoto and Yamauchi (2000, pp. 50–55, NDL 8792211), S188 has a sorted interval, S189 has a disturbed top, S190 has stretching and S191 has a suspect upper 7 cm. Treat the latter three, the clast-bearing S192 and the uncertain upper boundary at S201 as partial. The lake and marine beds at S195–197 and S199–200 appear enclosed.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Expanded survey, phase assignments and holdout results](PHASES.md) · The original survey below remains available for comparison.
 
 Spfa-1 records the pumice and ash fallout of the VEI 7 Shikotsu caldera-forming eruption in Hokkaido about 45–46 ka. The principal input includes primary pumice and distal beds correlated with the eruption, including possible co-ignimbrite ash in the Sea of Japan. It excludes the Shikotsu ignimbrite and deposits from other eruptions. The vent is Yamamoto’s published caldera centre at 42.74822° N, 141.33339° E. [GSJ hazard map, Table 7](https://www.gsj.jp/data/ASIA/PDF/GSJ_MAP_ASIA-E_HZD02_2016_D.pdf#page=7) · [Eruption chronology](https://doi.org/10.1186/s40623-025-02255-0) · [Yamamoto, GSJ Open-File 632](https://www.gsj.jp/data/openfile/no0632/gsj_openfile_632.pdf)

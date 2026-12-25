@@ -4,7 +4,7 @@ The original packet retains its release wording. Its geographic coverage is an [
 
 The [separate inclusion study](../influence/README.md) measures the effect of fitting this estimate. The predictions below precede its inclusion.
 
-[Evidence checklist](../CHECKLIST.md) · [Exploratory plan](../PLAN.md) · [Original fit](../../../../../comparisons/wrapped-angular-covariance/chaiten-west/before/) · [Calculation](../../../../../benchmarks/andes_chaiten_challenge.py) · [Receipt](receipt.json) · [Checksums](SHA256SUMS)
+[Evidence checklist](../CHECKLIST.md) · [Exploratory plan](../PLAN.md) · [Original fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/chaiten-west/before) · [Calculation](../../../../../benchmarks/andes_chaiten_challenge.py) · [Receipt](receipt.json) · [Checksums](SHA256SUMS)
 
 **Chumildén is a large local discrepancy even after allowing a new bed to vary around the modeled field.** The [field report, pp. 66–67](https://www.ign.gob.ar/descargas/cnuggi/chaiten.pdf#page=66), estimates about **2 mm** of fine ash by 2 June 2008. The 328-site survey gives a new-bed median of **0.00839 mm** at the named settlement, a factor of **238** below that estimate. Among 462 positions in the wider census locality, including its sampled boundary, even the largest pointwise 97.5th percentile for a new bed is **0.185 mm**.
 

@@ -49,7 +49,7 @@ The viable next check is to locate the original Beget–Miller isopach measureme
 
 ## Replay and verification
 
-[Receipt](receipt.json) · [Test code](../../../../../tests/test_spurr_1992_figure9.py) · [Plot code](../../../../../benchmarks/spurr_1992_figure9_plot.py)
+[Receipt](receipt.json) · [Test code](../../../../../tests/test_spurr_1992_figure9.py) · [Plot code](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks/spurr_1992_figure9_plot.py)
 
 Run from the repository root. The first command uses only the Python standard library, the archived OFR and the native drawing ledger. The tests and plot use the project environment. The last command optionally verifies the native paths directly from the source PDF with PyMuPDF 1.26.6.
 

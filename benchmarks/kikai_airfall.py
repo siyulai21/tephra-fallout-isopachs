@@ -243,7 +243,11 @@ def phase_register(rows, groups, profiles):
             partial.add(key)
             beds.extend(opening_beds(site, groups[key.removeprefix("KA-")]))
     beds.extend(distal_beds(profiles))
-    return phase_bytes(beds, complete={"KA-MIY88", "KA-KH82-4-8", "KA-KH76-2-7", "KA-CSH1"}, partial=partial)
+    partial.update({"KA-T-1", "KA-MD98-2195"})
+    whole = {"KA-MIY88", "KA-KH82-4-8", "KA-KH76-2-7", "KA-CSH1", "KA-U1428A", "KA-SG06-0967"}
+    whole.update(r["SectionID"] for r in beds
+                 if r["SectionID"].startswith("KA-N22-") and r["Kind"] != "lower_limit")
+    return phase_bytes(beds, complete=whole, partial=partial)
 
 
 def nearby_sites(rows):

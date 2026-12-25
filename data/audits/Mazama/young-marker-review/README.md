@@ -1,5 +1,11 @@
 # Young’s Mazama field sections
 
+## Local section coverage
+
+**mazama** · Of the previously undecided sections, 152 were judged complete and 13 partial. Young’s isolated beds, the three upland falls, LU4 and the local pedogenic sequence constrain parts of the eruption. Treat the distal compilation and enclosed ash horizons as local inventories, including the five Montana host ceilings. At Effingham and Foy C the sampling evidence is too limited to extend to the whole fall. The Yellowstone contact decisions stand.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 See the [phase register](../PHASES.md) for the wider sequence, including nine additional sections with basal ash or joined pumice. The markers below locate the same sections in both editions.
 
 The contributor’s six annotated map crops identify the centres of **12 overprinted field symbols**. Registering them to Young’s Appendix 1d and joining them to the thickness column of Appendix 1c restores three independent sections and corrects the positions of two existing observations. Young’s numbered Appendix sections now supply 106 of the 304 principal Mazama localities. The 25 distant sites in Young’s Table 1.1 use a separate numbering system. [Numbered appendix map](appendix-index.png) · [Contributor marks beside the original print](source-comparison.png) · [All 138 Appendix section decisions](section-register.csv)

@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/kikai-akahoya/provenance.json)
 
-[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [217 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 4 complete, 188 partial, 25 unknown
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [217 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 27 complete, 190 partial
 
 Eastern outcrops support the elongate 2 cm lobe but leave its continuity across open water uncertain. At 110 surveyed outcrops the only recorded component is A4b. Other parts of Unit A may also have fallen there. The western return draws closer to the vent. The local high to the east persists. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

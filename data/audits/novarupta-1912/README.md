@@ -1,5 +1,11 @@
 # Novarupta · What do the 1912 sections measure?
 
+## Local section coverage
+
+**novarupta-1912** · Of the previously undecided sections, 19 were judged complete and 8 partial. Treat field totals and buried ash intervals as local deposits. At Hidden Harbor the end of FGH may be the only sampled part. Allow for incomplete exposure at the two P localities and DR14 and uncertain recovered margins in the composite or mixed marine sections 646K1, 647K2, 649K2 and 657K1.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Reconstruction](../../../eruptions/novarupta-1912/README.md) · [Source register](../../sources/novarupta-1912/README.md) · [Station decisions](localities.csv) · [Log cards](PLATE.md) · [Sensitivity and prediction](RESULTS.md)
 
 **Publish provisionally.** We recovered 72 distinct working locations for cumulative primary fallout from the three explosive episodes of 6–8 June 1912 and their delayed settling. The 60 measurements, three ranges and nine preserved minima are thicknesses in different states of preservation. They mix fresh estimates, old soil horizons and submarine beds. No common correction for compaction or losses is supported. Ignimbrite, surges, collapse mud and redeposition are outside the target.

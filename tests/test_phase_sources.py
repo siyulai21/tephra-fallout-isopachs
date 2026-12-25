@@ -48,8 +48,8 @@ def test_millennium_partitions_and_station_102():
     table = read_phases(path)
     fields = design(table, ("P1", "P2"))
     assert [fields.direct(i).sum() for i in range(2)] == [15, 28]
-    assert not fields.unresolved
-    assert len(fields.assumed_totals) == 100
+    assert fields.unresolved == ("MORI-4",)
+    assert len(fields.assumed_totals) == 99
     assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 60
     r = inv.index(inv.rows(path), "EvidenceID")
     assert (r["miy-V"]["Lat"], r["miy-V"]["Lon"]) == ("42.019028", "128.683306")
@@ -78,7 +78,7 @@ def test_millennium_northeast_assignment(tmp_path):
     other = read_phases(alt)
     assert {r.section: r.section_completeness for r in other.readings} == {
         r.section: r.section_completeness for r in table.readings}
-    assert set(design(other, ("P1", "P2")).unresolved) == {"old-008-P1", "yueliangwan"}
+    assert set(design(other, ("P1", "P2")).unresolved) == {"old-008-P1", "yueliangwan", "MORI-4"}
     assert sorted((r.phases, r.reported_cm) for r in other.readings if r.section == "old-008") == [
         ("P1", (10,)), ("P2", (16,))]
     assert [r for r in other.readings if r.section not in sites] == [
@@ -112,8 +112,15 @@ def test_expanded_field_editions():
             inv.expanded_survey(list(current.values()), phases, sorted(additions))
 
 
+def test_serialization_requires_a_binary_section_decision():
+    bed = inv.rows(inv.DATA / "inputs/b-tm-phases.csv")[0]
+    for status in ("unknown", "", None):
+        with pytest.raises(ValueError, match="coverage"):
+            inv.phase_bytes([dict(bed, SectionCompleteness=status)])
+
+
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 214, 30, 197),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 214, 28, 197),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -286,7 +293,7 @@ def test_askja_fall_packages_and_distal_pits():
     names = ("IA", "B", "C1", "C2ash", "D")
     strict = design(table, names, undifferentiated_as_total=False)
     assert len(strict.unresolved) == 6 and not strict.assumed_totals
-    assert len(design(table, names).assumed_totals) == 6
+    assert design(table, names).assumed_totals == ("ASK-SG25",)
     assert tuple(strict.direct(i).sum() for i in range(5)) == (1, 1, 2, 0, 136)
     assert strict.operators.count(((2,), (2, 3))) == 66
     assert p["ASK-X1-IA"]["Kind"] == "upper_limit" and p["ASK-X1-IA"]["Limit_cm"] == "11"
@@ -409,9 +416,9 @@ def test_mazama_joint_pumices_and_drill_sites():
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 109, 1]
-    assert len(fields.assumed_totals) == 176 and len(fields.unresolved) == 30
+    assert len(fields.assumed_totals) == 175 and len(fields.unresolved) == 31
     assert set(fields.assumed_totals) == {
-        r.evidence for r in table.readings if r.scope == "undifferentiated_distal"}
+        r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}
     assert {"B2020-026", "B2020-033", "B2020-038", "S2023-CONNLEY2"} <= set(fields.unresolved)
     assert {"B2020-046-CIA", "V2023-T1", "W2015-RM-V3", "Y1990-C-NEW-fall",
             "Y1990-C-NEW-sand"} <= set(fields.unresolved)
@@ -444,7 +451,7 @@ def test_mazama_montana_package_ceilings_are_survey_limits():
             assert (row["Lon"], row["Lat"], row["Limit_cm"]) == expected[key]
             assert row["Kind"] == "upper_limit" and not row["Thickness"]
             if suffix == "phases":
-                assert row["SectionID"] == key and row["SectionCompleteness"] == "unknown"
+                assert row["SectionID"] == key and row["SectionCompleteness"] == "complete"
                 assert row["SequenceScope"] == "undifferentiated_distal"
                 assert row["PhaseAttribution"] == "unknown"
 

@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/vesuvius-1631-airfall-reported.csv) · [Fitting CSV](../../data/inputs/vesuvius-1631-airfall-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/vesuvius-1631/provenance.json)
 
-[Phase observations](../../data/inputs/vesuvius-1631-phases.csv) · [73 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 2 complete, 51 partial, 20 unknown
+[Phase observations](../../data/inputs/vesuvius-1631-phases.csv) · [73 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 22 complete, 51 partial
 
 Thick eastern sections support the east-southeast lobe. The 4 cm radius contracts from 22.6 to 12.4 km southwest and from 36.3 to 18.2 km due south. It still reaches about 50 km east. The 214° survey gap contains 39.8% of the median volume. The tentative Monticchio bed and the unsupported southern flank make this reconstruction provisional. The power-law tail diverges on an infinite plane. Its very large whole-Earth estimate shows sensitivity to the distal assumption. **The 213.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

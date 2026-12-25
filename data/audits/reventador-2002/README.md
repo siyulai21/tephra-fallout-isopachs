@@ -1,5 +1,11 @@
 # El Reventador on 3 November 2002
 
+## Local section coverage
+
+**reventador-2002** · Of the previously undecided sections, 22 were judged complete and 11 partial. In Le Pennec et al. Appendix A1 the observers still saw aggregate fallout on 5 November. Treat S37–47 as interim. Infer that the final traverse on 6 November (S48–69) captured the rain-compacted local sheet. Station end times remain uncertain.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **Adopt 68 localities for the ash layer seen during 3–6 November.** They include 65 site depths, two upper limits and a facility range. The layer can include several falls. Weather and elapsed time vary across the survey. Use the map as a provisional reconstruction of preserved thickness during the emergency. A full-event or uniform dry volume would need better evidence near the cone, under the eastern cloud and through time.
 
 [Case](../../../eruptions/reventador-2002/README.md) · [Observation maps](../../../eruptions/reventador-2002/observations/README.md) · [Ledger](localities.csv) · [Source and credit](../../sources/reventador-2002/README.md) · [Design](DESIGN.md) · [Fit roster](ROSTER.md) · [Results](RESULTS.md)

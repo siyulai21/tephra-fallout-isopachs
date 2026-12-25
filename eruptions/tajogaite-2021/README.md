@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/tajogaite-2021-field-surveys-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-field-surveys-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/tajogaite-2021/provenance.json)
 
-[Phase observations](../../data/inputs/tajogaite-2021-phases.csv) · [287 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 263 complete, 21 partial, 3 unknown
+[Phase observations](../../data/inputs/tajogaite-2021-phases.csv) · [287 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 265 complete, 22 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/tajogaite-2021-expanded-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **0.06897 km³** · [Holdouts, volumes and phase assignments](../../data/audits/tajogaite-2021/PHASES.md)
 
@@ -77,11 +77,11 @@ The [584 source records](../../data/audits/tajogaite-2021/localities.csv) includ
 
 The map integrals use pointwise thickness quantiles. The conditional interval uses spatially coherent draws. Its upper endpoint changed from about 597 to 181, 280 and 279 km³ with increasing draw counts. The final refinement meets the numerical criterion. It cannot validate the distal decay.
 
-In a [development test](../../comparisons/wrapped-angular-covariance/partial-exposure/README.md), fitting the 20 partial sums as lower bounds raises the median integral by quadrature from 0.14055 to 0.16360 km³ (+16.4%). Of the 0.0231 km³ increase, 0.0208 lies beyond 30 km, outside the survey. This contrast mostly measures how the model extends the deposit offshore.
+In a [development test](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/partial-exposure/README.md), fitting the 20 partial sums as lower bounds raises the median integral by quadrature from 0.14055 to 0.16360 km³ (+16.4%). Of the 0.0231 km³ increase, 0.0208 lies beyond 30 km, outside the survey. This contrast mostly measures how the model extends the deposit offshore.
 
 The geographic forecasts cover 260 of 262 measured beds in their nominal 95% intervals. The table weights populated folds equally. The 20 partial sums enter training as points at their reported minima. In validation each minimum contributes a one-sided exceedance score, averaging 0.225. The original packet also reports coverage across all points fitted at their recorded amounts, including minima.
 
-[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Local interpolation comparisons](../../comparisons/wrapped-angular-covariance/idw-control/README.md#separate-editions)
+[Volume and validation table](results/wrapped-volumes.csv) · [Fit diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/report.json) · [Held-out predictions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/tajogaite-2021/results/wrapped-angular-covariance/heldout.csv.gz) · [Field-validation scores](../../comparisons/field-validation.csv) · [Local interpolation comparisons](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/idw-control/README.md#separate-editions)
 
 ## Isopachs at three scales
 

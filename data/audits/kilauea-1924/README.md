@@ -1,5 +1,11 @@
 # Kīlauea, Hawaiʻi · May 1924
 
+## Local section coverage
+
+**kilauea-1924** · Of the previously undecided sections, 21 were judged complete and 3 partial. The D-series limits refer to cumulative fallout at those stations. Keep their upper bounds on the whole deposit. The J reports are tied to individual observations during the sequence and may miss subsequent ash.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **196 quantitative sites** span the summit of Kīlauea and the Kaʻū road. The deposit consists of ash and lapilli from more than 50 explosions at Halemaʻumaʻu, 11–27 May. Only **10** sites have adopted point thicknesses. Another **157** have positive intervals, **22** have upper bounds and **7** have lower bounds.
 
 [Station key](key-D.png) · [South rim detail](key-rim.png) · [Historical locations](road.png) · [Transcription](field-marks.csv) · [Site index and 22 detail plates](../../../eruptions/kilauea-1924/observations/README.md)

@@ -70,7 +70,7 @@ August deposition fits the broad geography. The archived pit is 493 m from A4 (4
 
 The [source ledger](sources.csv) identifies the DGGS archives, reports, map attachment and thesis by URL and SHA-256. The [survey source ledger](../../../sources/spurr-1992/files.csv) identifies the USGS reports, GNIS and 3DEP sources. This project selected factual metadata, joined records, converted dates and coordinates, read marks and compared locations. These interpretations are the project's own. The State of Alaska, Department of Natural Resources and DGGS have not endorsed these changes. No journal image or thesis page is reproduced here.
 
-The [offline diagnostic](../../../../benchmarks/spurr_1992_archive.py) reads the compact extracts and original survey ledgers. The [map](../../../../benchmarks/spurr_1992_archive_map.py) uses the calculated positions. Tests include a separate trigonometric check from native mark centres. From the repository root run
+The [offline diagnostic](../../../../benchmarks/spurr_1992_archive.py) reads the compact extracts and original survey ledgers. The [map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks/spurr_1992_archive_map.py) uses the calculated positions. Tests include a separate trigonometric check from native mark centres. From the repository root run
 
 ```sh
 python -m benchmarks.spurr_1992_archive --verify

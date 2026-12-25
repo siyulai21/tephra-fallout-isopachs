@@ -1,5 +1,11 @@
 # An-ei P2 field audit
 
+## Local section coverage
+
+**sakurajima-anei** · Of the previously undecided sections, 86 were judged complete and 5 partial. Read the P2 bulk logs and undivided An’ei station reports as the local preserved event. Assign the open minima, including the Iji exposures, to partial coverage because the recorded thickness does not close the column. Keep the cultivation and preservation caveats on conditional bounds.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 The [section audit](../PHASES.md) splits the 100 cm Kurokami P2 bed into three units and checks the contacts at six sites. The signed survey already includes the excavation once.
 
 The November 1779 Plinian fall at Sakurajima now has **97 quantitative localities**. This review added 23 to the preceding 74. It also retained 37 new comparisons, unlocated readings, occurrences and exclusions. The 306-record locality ledger spans the compiler's full field and excavation lists, published stations, historical records and later searches. Some ledger entries group explicitly regional reports or soil series. There are 84 measured or approximately measured thicknesses, five source or interpreted minima, one conditional upper limit and seven ranges. Five minima are fitted at their thresholds and retain the original qualifier. Both endpoints of every range enter the fit. [Field ledger](localities.csv) · [23 numerical records with source links](../../../sources/sakurajima-historical/anei-review/field-records.csv) · [37 additional decisions](../../../sources/sakurajima-historical/anei-review/other-records.csv) · [Fitting and reported tables](../../../inputs/README.md) · [Accepted case and map](../../../../eruptions/sakurajima-anei/README.md)

@@ -1,6 +1,6 @@
 # Wrapped angular covariance
 
-This is the historical reconstruction and the parent of both preferred models. For new products see [Angular Reach + transport trend](angular-reach.md). The wrapped model estimates primary fallout thickness across Earth. Thinning can change with distance and bearing. All accepted observations, including near-vent sections, condition the same wrapped field and thinning parameters. Each eruption uses the same likelihood and prior families. [Matched results and three-scale review](../../comparisons/README.md)
+This is the historical reconstruction and the parent of both preferred models. For new products see [Angular Reach + regional flanks](regional-flanks.md). The wrapped model estimates primary fallout thickness across Earth. Thinning can change with distance and bearing. All accepted observations, including near-vent sections, condition the same wrapped field and thinning parameters. Each eruption uses the same likelihood and prior families. [Matched results and three-scale review](../../comparisons/README.md)
 
 For a sensitivity fit, [dispersed transport](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) changes the thinning kernel and limits growth of the spatial prior. It reduced distal bias on the development surveys but can miss broad deposits.
 
@@ -36,7 +36,7 @@ Here $h_s$ is the angular taper above. The difference restores directional freed
 
 These are regularization choices. The 3, 12 and 48 km bands come from the existing radial basis. They set no physical boundary for a crater, ring fissure, deposition mechanism or dispersal fan. Dense, nearly coincident surveys and uncertain vent positions can still mislead the prior. The support calculation uses geometry alone, so a site with a weak upper bound can contribute as much geometric information as one with a measured bed. The observation likelihood distinguishes their evidence. Joint conditioning also lets proximal observations move thin outer contours long after the direct local term has decayed.
 
-Active fits store $A$ and the new coefficients in a v6 posterior. With zero support the model reduces exactly to the prior `crosswind-polar` basis and records the effective v3 protocol. Force that reference on any survey with `--transport crosswind-polar`. [Matched maps, sector tests and remaining limitations](../../comparisons/wrapped-angular-covariance/local-direction/README.md)
+Active fits store $A$ and the new coefficients in a v6 posterior. With zero support the model reduces exactly to the prior `crosswind-polar` basis and records the effective v3 protocol. Force that reference on any survey with `--transport crosswind-polar`. [Matched maps, sector tests and remaining limitations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/local-direction/README.md)
 
 ## What a site measures
 
@@ -48,9 +48,9 @@ The registered vent is the origin. Rim and flank observations can affect contour
 
 The released all-bearing fit screens 225,792 combinations of regional geometry, covariance and observation scatter. The two-reach fit screens 677,376 combinations. Gaussian conditioning gives the exact point likelihood. A marginal screen retains at least 99.999% of its proposal mass. The code recomputes correlated bounded-event likelihoods for retained candidates, uses two independently scrambled importance populations to correct the bounded Gaussian proposal, and records residuals, effective sample sizes and evidence differences. [Regional inference](../../src/empirical_isopach/models/wrapped_angular/regional.py) · [All-site likelihood](../../src/empirical_isopach/models/wrapped_angular/fitting.py)
 
-Read `screen_mass_retained` and `screen_retained` as the fraction of **product-screen mass** kept at the first selection. For each candidate this uses the exact point likelihood times the product of marginal interval and upper-limit probabilities conditional on those points. With correlated bounds the joint probabilities may rank candidates differently. Even very high retention by this diagnostic can coexist with [substantial omitted joint probability](../../comparisons/wrapped-angular-covariance/calibration/screen/README.md). The later weight floor and finite sampling are separate sources of error. A small probability alone gives no bound on the lost expectation of a volume with an unbounded upper tail.
+Read `screen_mass_retained` and `screen_retained` as the fraction of **product-screen mass** kept at the first selection. For each candidate this uses the exact point likelihood times the product of marginal interval and upper-limit probabilities conditional on those points. With correlated bounds the joint probabilities may rank candidates differently. Even very high retention by this diagnostic can coexist with [substantial omitted joint probability](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/screen/README.md). The later weight floor and finite sampling are separate sources of error. A small probability alone gives no bound on the lost expectation of a volume with an unbounded upper tail.
 
-The marginal quantile solver finishes unconverged Newton iterations by bisecting the remaining bracket. In mixtures with widely separated components, a nearly flat CDF can also cause premature convergence. The [solver study](../../comparisons/wrapped-angular-covariance/enco-quantiles/README.md) documents counterexamples, tests a signed-tail calculation and compares sampled map quartiles.
+The marginal quantile solver finishes unconverged Newton iterations by bisecting the remaining bracket. In mixtures with widely separated components, a nearly flat CDF can also cause premature convergence. The [solver study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/enco-quantiles/README.md) documents counterexamples, tests a signed-tail calculation and compares sampled map quartiles.
 
 The principal bulk volume integrates the pointwise median primary thickness over the physical Earth. Integrated pointwise quartiles accompany that estimate. A separate 95% interval integrates coherent fields, each with one set of coefficients. The whole-field interval uses two independent populations refined from 256 to as many as 65,536 draws per population when smaller runs remain unstable. Both interval endpoints and the median must stabilize under spatial integration, sampling refinement and comparison of the populations. The volume computation uses positive quadrature in disk annuli. The published map is also integrated on its polar grid and checked with independently scrambled coordinates. The recorded annulus at the farthest station exposes the contribution beyond the survey. [Earth integrals](../../src/empirical_isopach/models/wrapped_angular/integrate.py) · [Alternative distal laws](wrapped-volume.md)
 
@@ -60,49 +60,7 @@ The principal bulk volume integrates the pointwise median primary thickness over
 
 A refit can change the continuation, which alternatives survive screening and the numerical integration over unobserved beds. For a separate diagnostic, start with the **same finite mixture** fitted without the site. Ask how much one report would change that mixture under its own predictive model. Check a refit as well. Disagreement can flag sensitivity to changes in the fit. It cannot identify the correct observation or the cause of the discrepancy.
 
-Use the [one-report update](../../benchmarks/wrapped_angular/bed_update.py) with a training-only regional `Posterior` in memory. Get this from `fitting.fit(training_subset, latitude)[1]` in the wrapped model. A bare `Posterior.fit` defaults to the original continuation. A saved regional field or draw bank alone lacks the training state required here. Exclude any historical source addition. The new row must have its original ID, the same coordinate system, units and error convention, and no duplicate or derived counterpart in training. Check those conditions, the survey hashes and fit diagnostics separately. Row ID disjointness alone cannot establish independence. The update uses the supplied likelihood flags, including the point convention for reported minima. To explore a minimum as a lower limit, pass `row.reported_bounds()` separately.
-
-```python
-from benchmarks.wrapped_angular.bed_update import condition_on_bed
-from benchmarks.wrapped_angular.enco_draws import quadrature
-
-update = condition_on_bed(posterior, row)
-fields = update.draw(16384, seed=46251)
-annuli = quadrature(posterior, fields, domain, edges, rule)
-volumes_km3 = annuli.sum(axis=1)
-```
-
-Here `domain`, `edges` and `rule` are the WGS84 domain, full projected annuli and polar quadrature for the fit. Use the same fields across grid refinements. The sample size is illustrative. Check fresh populations and [quantile precision](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) before interpreting differences. Inspect changes in component weights. Concentration on very few retained states or a very surprising report calls for particular scrutiny of the training approximation.
-
-**Derivation.** In each retained component, including its completion of any training bounds, write $\beta$ for the primary coefficients with posterior mean $m$ and covariance $C$. Let $Y$ be the new preserved-bed log reading with conditional mean $\mu$ and variance $v$ from the bed predictor, including local preservation and supplied error. Let $B$ be the training basis, $b$ the new basis column, $K$ the covariance of training observations including noise and training ridge, and $h$ their prior covariance vector with $Y$. Gaussian conditioning gives
-
-$$
-a = \frac{\operatorname{Cov}(\beta,Y\mid\text{training})}{\sqrt v}
-  = \frac{b-B^\top K^{-1}h}{\sqrt v}.
-$$
-
-With independent errors $h=Bb$ and $a=Cb/\sqrt v$. Shared local residuals add their cross-covariance to $h$. Omitting it can change the primary field even at a previously sampled location. Use the predictor's variance convention at the query, without a second training ridge.
-
-Multiply each mixture weight by the component's log-thickness **density** at a point, or its **probability** of the reported range or half-line. Normalize. `log_score` is the log marginal density or log marginal probability respectively. Compare like quantities only. Given the selected component, take $Z=(Y-\mu)/\sqrt v$ at the observed point or sample a standard normal truncated to the standardized event. The coherent coefficients are
-
-$$
-\beta=m+aZ+\epsilon,\qquad \epsilon\sim N(0,C-aa^\top),\quad \epsilon\perp Z.
-$$
-
-One $Z$ and one coefficient vector apply everywhere in a draw. Generate independent Gaussian innovations in stratum order before evaluating covariance groups. This preserves the conditional law. Allocating them as groups are visited would also give independent innovations, but a single changed group assignment could shift the random inputs to many unaffected draws at the same seed. Indexing by stratum removes that source of variation. It does not make two approximations identical or imply that the selected components match. The regional field excludes local observational scatter. For a point, `update.point_field()` also gives a Gaussian mixture for analytical primary predictions. Truncation generally leaves a non-Gaussian component. Replacing a bound by its endpoint or by a conditional mean drops uncertainty.
-
-**Check coherent draws against an analytic mean.** Use `update.log_expected_cm(xy)` on blocks of projected coordinates. It returns the logarithm of the conditional **arithmetic mean** primary thickness in cm. Let $X$ be the log thickness at one cell with component mean $\nu$, variance $S$ and $c=\operatorname{Cov}(X,Z)$ under the training fit. Within this component $X=\nu+cZ+\eta$, where $\eta$ is independent of $Z$ and has variance $S-c^2$. Write $E$ for the allowed standardized report interval. Completing the square gives
-
-$$
-\log \operatorname{E}[\exp X\mid E]
- = \nu + S/2 + \log P(Z \in E-c) - \log P(Z \in E).
-$$
-
-For a point $z$, replace the log probability difference by $cz-c^2/2$. A zero residual can lower the mean through variance contraction. The implementation scales each truncated Gaussian integral by its peak and keeps the original interval width. For a finite tail interval of width $w$ beginning $d$ standard deviations from the Gaussian peak, it uses a second-order midpoint expansion of the integral when $w(1+d)<10^{-3}$.
-
-Combine these conditional means with the **updated** component probabilities. The method keeps both factors in log space. For positive quadrature weights $A_j$ in km², use `logsumexp(log_expected_cm + np.log(area_km2)) - np.log(1e5)` for log expected km³. Combine partial sums across blocks in log space. Compare with the mean of coherent volumes on the same grid. Rare components may carry substantial expected thickness and still be absent from a finite sample. This check gives neither a volume quantile nor a prescription to replace the integral of the pointwise median.
-
-`update.log_weights` preserves log probabilities even if exponentiation underflows. `weights` and `point_field()` reject a lost component in ordinary probabilities. The stratified sampler selects against the cumulative log probabilities. This avoids forming tiny individual weights as ordinary numbers. Components can still vanish at the precision of the cumulative sum or the uniform variates. For example, the smallest positive uniform in the first of $n$ strata here is $2^{-53}/n$. Compare simulation with the analytic mean before using it to assess tails. Finite precision can still limit log scores, moment contributions, extremely narrow bins and sampled frequencies. Recheck tail arithmetic separately if needed. The [synthetic tests](../../tests/test_bed_update.py) compare the point result with simultaneous conditioning, integrate over report values, exercise shared residuals, check truncated moments and recover the original mean by combining complementary events. All of these checks are conditional on the retained support and its approximation to training uncertainty. Published fits stay unchanged.
+The [one-bed update](wrapped-bed-update.md) gives the code, conditional moment equations and numerical checks for that diagnostic.
 
 ## All-bearing continuation
 
@@ -133,15 +91,15 @@ Use different output directories for different runs. The report and publication 
 
 **Reader compatibility.** Use the [implementation at 5570b366](https://github.com/siyulai21/tephra-fallout-isopachs/tree/5570b366e13399526e18171dbd93b0278c415418) or its successors to read non-reference posteriors. Earlier readers can silently use the reference solver. For a saved field use `open_field` and `MapView.values` or `Deposit.quantiles`. The bare distribution's quantile solver follows the current Python context. A historical posterior without a backend field uses the reference implementation.
 
-[Grouped likelihood checks](../../comparisons/wrapped-angular-covariance/enco-conditioning/README.md) · [Mixture solver and plateau example](../../comparisons/wrapped-angular-covariance/enco-quantiles/README.md) · [End-to-end comparison protocol](../../comparisons/wrapped-angular-covariance/enco-quantiles/integration.md)
+[Grouped likelihood checks](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/enco-conditioning/README.md) · [Mixture solver and plateau example](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/enco-quantiles/README.md) · [End-to-end comparison protocol](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/enco-quantiles/integration.md)
 
 ## Two transport reaches
 
-All principal reconstructions use the all-bearing continuation. The two-reach comparison uses the 194-reading Campanian dataset. The subsequent field audit tests an Adriatic core on the common all-bearing method. [Thirteen-eruption comparison](../../comparisons/wrapped-angular-covariance/campanian-flank/README.md) · [Adriatic constraint and matched forecasts](../../comparisons/wrapped-angular-covariance/campanian-northern-evidence/README.md)
+All principal reconstructions use the all-bearing continuation. The two-reach comparison uses the 194-reading Campanian dataset. The subsequent field audit tests an Adriatic core on the common all-bearing method. [Thirteen-eruption comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/campanian-flank/README.md) · [Adriatic constraint and matched forecasts](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/campanian-northern-evidence/README.md)
 
 The optional `--transport two-reach` fit allows a compact background and an advected component to contribute to primary thickness simultaneously. If the advected component has core scale $s$ and downwind attenuation length $L$, the compact component uses the same core, zero drift and attenuation length $L_c=\min(L,\sqrt{sL})$. This takes the midpoint on the logarithmic distance scale when $s<L$. Both scales already occur in the advected transport profile. Both component profiles are normalized at the vent. The regional mean is the log of $(1-f)T_{\rm advected}+fT_{\rm compact}$. A shared wrapped residual field can turn or split the resulting footprint. The fraction $f$ describes the compact component's share of mean thickness at the source. An interpretation as a mass fraction or named eruption phase would require independent evidence.
 
-The fit integrates a uniform prior on $f$ with three Gauss–Legendre nodes. Each field draw carries a single fraction across the whole Earth. The likelihood uses every training row with the same preserved-bed scatter, bounds and conditional volume calculation as the standard fit. The archived Campanian experiment records the earlier model's geographic sensitivity and field evidence. [Campanian experiment and survey atlas](../../comparisons/wrapped-angular-covariance/campanian-flank/README.md)
+The fit integrates a uniform prior on $f$ with three Gauss–Legendre nodes. Each field draw carries a single fraction across the whole Earth. The likelihood uses every training row with the same preserved-bed scatter, bounds and conditional volume calculation as the standard fit. The archived Campanian experiment records the earlier model's geographic sensitivity and field evidence. [Campanian experiment and survey atlas](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/campanian-flank/README.md)
 
 ```sh
 tephra-isopachs fit campanian-ignimbrite --transport two-reach --output results/campanian-two-reach

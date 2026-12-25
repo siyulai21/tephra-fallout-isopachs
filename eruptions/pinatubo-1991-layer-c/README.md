@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-reported.csv) · [Fitting CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Pinatubo-1991/reaudit/provenance.json)
 
-[Phase observations](../../data/inputs/pinatubo-1991-layer-c-phases.csv) · [363 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 314 partial, 49 unknown
+[Phase observations](../../data/inputs/pinatubo-1991-layer-c-phases.csv) · [363 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 42 complete, 321 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/pinatubo-1991-layer-c-expanded-reported.csv) · [Fitting CSV](../../data/inputs/pinatubo-1991-layer-c-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/Pinatubo-1991/PHASES.md)
 
@@ -81,7 +81,7 @@ The pointwise thickness quartiles are integrated over the same Earth domain as t
 
 The 1 cm outer isopach encloses 207 of 235 modeled records. At the 1 cm minimum, coverage is below the 90% target. The 8 cm innermost level encloses the vent and 78 modeled records in one connected footprint. Circles show point thicknesses, downward triangles show upper limits and squares show ranges. [Median thickness grid](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/pinatubo-1991-layer-c/results/wrapped-angular-covariance/median-grid.npz) · [Map and volume record](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/pinatubo-1991-layer-c/results/wrapped-angular-covariance/deposit.json)
 
-The nearest station lies outside the high contours around the vent. The local direction rule retains the existing field here. The closest 13 cm crossing is 4.25 km away, compared with 2.61 km for the experimental tilt. These diagnostic levels exceed the 8 cm publication limit. [Compare the 12–14 cm contours](../../comparisons/wrapped-angular-covariance/local-direction/README.md#pinatubo)
+The nearest station lies outside the high contours around the vent. The local direction rule retains the existing field here. The closest 13 cm crossing is 4.25 km away, compared with 2.61 km for the experimental tilt. These diagnostic levels exceed the 8 cm publication limit. [Compare the 12–14 cm contours](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/local-direction/README.md#pinatubo)
 
 **Geological review. Defer interpreting the affected feature.** The cropped 4 and 8 cm arcs curve around the northeast flank, but the 8 cm line leaves several eastern 15–18 cm beds outside. The 8 cm loop closes offshore southwest near an 8.5–9 cm core, while the 1–4 cm arcs continue beyond the western and southern edges. The westward 1–8 cm fan misses a 3.1–3.4 cm interval just outside the 1 cm line 438 km west and a 1.3–1.6 cm bed off-panel 533 km west. Check how much of the western SO-140-04 and SO-132-07 beds belongs to Layer C and compare the eastern 8 cm boundary with complete sections.
 

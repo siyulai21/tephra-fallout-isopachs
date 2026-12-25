@@ -1,5 +1,11 @@
 # Corbetti, Ethiopia · Wendo Koshe Younger Pumice
 
+## Local section coverage
+
+**corbetti-wkyp** · Of the previously undecided sections, 18 were judged complete and 5 partial. Infer whole beds for the mapped WKYP thicknesses and the TT-2 and CHT-1 distal intervals. Use partial for the five MER logs ending in soil where the original upper surface is poorly preserved.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Case and maps](../../../eruptions/corbetti-wkyp/README.md) · [44 sections](../../inputs/corbetti-wkyp-reported.csv) · [Phase register](../../inputs/corbetti-wkyp-phases.csv) · [Fitting rows](../../inputs/corbetti-wkyp-fitting.csv) · [Source hashes](provenance.json)
 
 The eruption spread thick pumice east towards Shashemene. Fine ash also reached lake basins more than 150 km away. The main uncertainty in bulk volume is how much thin ash fell between and beyond these isolated cores.
@@ -29,7 +35,7 @@ Of the same ten samples, MER287 and MER279-2 are explicit minima. ST2 rows 55, 5
 
 ### Four bounded distal layers · 24 December 2026
 
-Four more [sections](../../inputs/corbetti-wkyp-phases.csv) document the entire local bed, bringing the total to 13 complete, eight partial and 23 unresolved. These cores still have no internal phase assignment. The site evidence for recovery and the geological correlation are separate decisions.
+Four more [sections](../../inputs/corbetti-wkyp-phases.csv) document the entire local bed, bringing the directly supported total to 13 complete and eight partial before the 23 coverage judgments above. These cores still have no internal phase assignment. The site evidence for recovery and the geological correlation are separate decisions.
 
 * **GGT-1.** [Bittner et al. (2020), pp. 299–300, Fig. 2](https://doi.org/10.1007/s10933-020-00138-w). The bed at 129 cm sits within the blue 1B segment of Unit IV, surrounded by organic brown mud, away from the splice to 1A. The authors bound the thickness of this discrete grey layer at ≤1 cm. Retain that ceiling and their tentative correlation. The plotted line width has no thickness meaning.
 * **BA-T3.** [Wilkinson-Rowe et al. (2026), pp. 4–6 and 9, Fig. 3 and Table 2](https://doi.org/10.1016/j.quascirev.2025.109685). The visible bed at 4.11 m lies within the upper Babogaya drive in laminated sediment. Continuous lamination separates it from the older shard peak 20 cm below. The authors removed a deeper slump from the composite. Keep 1.5 cm from the description.

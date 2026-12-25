@@ -1,5 +1,11 @@
 # Millennium Eruption airfall, second field audit
 
+## Local section coverage
+
+**b-tm** · Of the previously undecided sections, 75 were judged complete and 4 partial. Treat the B-Tm station inventory and identified marker intervals as the local deposit. Include the single trachytic fall at Costa P82 and the fen range at Yueliangwan without adding other cores. Retain their P2 assignments. The Miyamoto logs leave late ash in doubt, Mori IV is a patch maximum and the Lv53-27 interval has uncertain margins. Treat these four as subsets.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **[Expanded map](../../../../eruptions/b-tm/results/expanded.png)** · Angular Reach with regional flanks · 152 sites · **41.601 km³** of bulk fallout
 
 At Atosanupuri the interpolated median is 0.74 cm against 5 cm observed. All 22 measured distal beds fall inside their 95% prediction intervals, but the median 1 cm contour still misses that borehole.
@@ -169,7 +175,7 @@ Enter **5 cm** once as a complete local bed of unresolved phase. Exclude Ma-b ab
 
 Kase's **Table 3** gives the dating positions. Table 2 lists diatoms. Retain the coordinates tied to peat dated in the columns. Fig. 2A–D gives slightly different positions for the mapped localities. In order, the latitude/longitude pairs in decimal degrees are 41.778978/141.099443, 41.700415/140.495148, 41.631243/140.428363 and 41.648649/140.427076. Allow about 180, 6, 7 and 32 m respectively for the differences. The Takadai location is uncertain relative to the Hinohama survey footprint. Retain one survey range. Hashikure lacks a calibrated non-detection. Keep the Morikoshi 16–21 cm bed partial because cultivation reaches the top.
 
-The **79 unresolved sections** include map points and marine records without individual contact logs. A locality range, patch maximum or analytical interval alone cannot demonstrate preservation. [Search notes](search.md) give examples and follow-up leads.
+The **79 sections judged from context** include map points and marine records without individual contact logs. A locality range, patch maximum or analytical interval alone cannot demonstrate preservation. [Search notes](search.md) give examples and follow-up leads.
 
 ### Five position corrections and the Tashirotai overlap
 

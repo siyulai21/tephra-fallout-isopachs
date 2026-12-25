@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aniakchak-1931/provenance.json)
 
-[Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [58 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 56 partial, 2 unknown
+[Phase observations](../../data/inputs/aniakchak-1931-t1-phases.csv) · [58 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 58 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/aniakchak-1931-t1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aniakchak-1931-t1-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/aniakchak-1931/PHASES.md)
 

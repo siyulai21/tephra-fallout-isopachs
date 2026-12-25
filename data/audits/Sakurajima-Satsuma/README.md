@@ -1,5 +1,11 @@
 # Satsuma primary fallout evidence
 
+## Local section coverage
+
+**sakurajima-satsuma** · Of the previously undecided sections, 60 were judged complete and 1 partial. Treat the Nishihara P14 bulk measurements, lower and upper fall pairs at T8 and T19 and GSJ station inventory as the local airfall. Exclude the intervening density currents. The open minimum at 1B-03 allows missing material.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **Revised fallout selection.** The [77-section survey](PHASES.md) replaces the mixed 95 cm at Loc. 2 with 19.2–32.7 cm of preserved fall, restores three two-sided intervals and adds 20 sites. The results below describe the original survey.
 
 **Fifty measured thicknesses, five lower bounds and two upper bounds** enter the [published wrapped fit](../../../eruptions/sakurajima-satsuma/README.md). There are at least two measured beds in every 45° sector from the Kitadake reference. The 202-row ledger covers all 65 field sections, all 132 archaeological sites and five additional literature records. Each accepted row has a unique site coordinate and an identifier that follows it into the fit. [Reported data](../../inputs/sakurajima-satsuma-p14-reported.csv) · [Fitting input](../../inputs/sakurajima-satsuma-p14-fitting.csv) · [Source transcription](../../eruptions/Sakurajima_Satsuma.csv) · [Full ledger](selection.csv) · [Source files and fingerprints](../../sources/sakurajima-satsuma/README.md)

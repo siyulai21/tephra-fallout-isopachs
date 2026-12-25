@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/shikotsu-1-field-review-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/shikotsu-1/provenance.json)
 
-[Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [294 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 12 partial, 282 unknown
+[Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [294 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 239 complete, 55 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Angular Reach + gap and flank thinning map](results/expanded.png) · **181.9 km³** · [Holdouts, volumes and phase assignments](../../data/audits/shikotsu-1/PHASES.md)
 

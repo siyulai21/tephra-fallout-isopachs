@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/tambora-1815-reported.csv) · [Fitting CSV](../../data/inputs/tambora-1815-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/tambora-1815/sequence/provenance.json)
 
-[Phase observations](../../data/inputs/tambora-phases.csv) · [143 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 127 partial, 16 unknown
+[Phase observations](../../data/inputs/tambora-phases.csv) · [143 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 14 complete, 129 partial
 
 The 2 cm line extends about 607 km west. Partial sections and historical accounts provide little control on the broad offshore flanks. With the outer band withheld, all 51 training records are minima. Basal F-1 may predate April and some late ash is missing. Substituting just the 1 cm Sanggar F-6 bed for nearby SC62 in an earlier sensitivity test cuts outer coverage from 11/12 to 1/12. The estimate remains provisional. Measured geographic loss rises from 1.409 to 1.618 with flank thinning. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

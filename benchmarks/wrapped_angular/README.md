@@ -17,7 +17,7 @@ For changes to the isopach figure, `python -m benchmarks.wrapped_angular.redraw`
 
 To refit from accepted data, run `tephra-isopachs fit b-tm --model wrapped-angular-covariance --output results/btm`. To recalculate the volume estimates on the signed field, run `tephra-isopachs volumes b-tm --fit results/btm`. The solver saves fit, integration and prediction diagnostics with each result. [Case catalogue](../../eruptions/README.md) · [Model](../../docs/methods/wrapped-angular-covariance.md)
 
-The [local direction comparison](../../comparisons/wrapped-angular-covariance/local-direction/README.md#reproduction) reproduces the paired maps, held-out scores, local sector tests and the independent check of grid medians.
+The [local direction comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/local-direction/README.md#reproduction) reproduces the paired maps, held-out scores, local sector tests and the independent check of grid medians.
 
 The known-volume check evaluates the frozen truth fields and simulates posteriors with the current continuation.
 
@@ -26,10 +26,10 @@ mkdir -p results
 python -m benchmarks.wrapped_angular.known --output results/known-volume.csv
 ```
 
-[Published known-volume outcomes](../../comparisons/wrapped-angular-covariance/known-volume.csv) · [Scientific limitations](../../comparisons/README.md)
+[Published known-volume outcomes](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/known-volume.csv) · [Scientific limitations](../../comparisons/README.md)
 
-The original Campanian flank study crosses the 128- and 194-reading audits and compares two transport profiles on thirteen surveys. Run `python -m benchmarks.wrapped_angular.verify_flank` at the archived publication revision to replay the original principal packets and paired forecasts. [Campanian transport study](../../comparisons/wrapped-angular-covariance/campanian-flank/README.md) · [Archived study revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e02faca1cced7cb636293c36d3bf300eb4fa35e0)
+The original Campanian flank study crosses the 128- and 194-reading audits and compares two transport profiles on thirteen surveys. Run `python -m benchmarks.wrapped_angular.verify_flank` at the archived publication revision to replay the original principal packets and paired forecasts. [Campanian transport study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/campanian-flank/README.md) · [Archived study revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e02faca1cced7cb636293c36d3bf300eb4fa35e0)
 
-The 195-reading edition uses the catalogue’s all-bearing transport profile and adds a field constraint from the central Adriatic. The preservation study compares this constraint, a weaker bound and omission on the same geographic folds. [Maps, validation and rebuild commands](../../comparisons/wrapped-angular-covariance/campanian-northern-evidence/README.md)
+The 195-reading edition uses the catalogue’s all-bearing transport profile and adds a field constraint from the central Adriatic. The preservation study compares this constraint, a weaker bound and omission on the same geographic folds. [Maps, validation and rebuild commands](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/campanian-northern-evidence/README.md)
 
-The 200-reading Campanian edition replays the original shard counts, visible-bed calibration, group deletions, alternative archive transfers and identical geographic test events. [Field-bound sensitivity study and commands](../../comparisons/wrapped-angular-covariance/campanian-northern-bounds/README.md)
+The 200-reading Campanian edition replays the original shard counts, visible-bed calibration, group deletions, alternative archive transfers and identical geographic test events. [Field-bound sensitivity study and commands](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/campanian-northern-bounds/README.md)

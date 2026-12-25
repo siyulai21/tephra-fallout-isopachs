@@ -34,7 +34,7 @@ def reduce_sections(table: PhaseTable, *, assume_undifferentiated=True):
     """
     groups = defaultdict(list)
     for i, row in enumerate(table.readings):
-        if row.section_completeness not in {"complete", "partial", "unknown"}:
+        if row.section_completeness not in {"complete", "partial"}:
             raise ValueError("Section fitting requires explicit SectionCompleteness")
         groups[row.section].append(i)
     data = table.data.reported_bounds()

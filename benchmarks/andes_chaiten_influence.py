@@ -19,7 +19,8 @@ from benchmarks.european_airfall import COLUMNS, json_bytes, read_csv
 from benchmarks.sakurajima_satsuma import csv_bytes
 
 OUT = west.OUT / "influence"
-PLAN = "047430ccd3b3925cb0f3ff552be2981547b0a5211e3836afcbe8bc8ac0c1bdc9"
+# The only plan edit points the earlier fit at its immutable archive.
+PLAN = "54afe2dbed4881c1706466a032a2d32cb52ff4f1a8f7c3dc81115829aae8d07c"
 COAST = "bb125a01929f738f46022eeedba6a1afcdc004fba259e064268e65a690a88927"
 BEFORE = ROOT / "comparisons/wrapped-angular-covariance/chaiten-west/before"
 CASES = ("omit", "coastal", "locality", "1-mm", "4-mm", "interval", "logSD")

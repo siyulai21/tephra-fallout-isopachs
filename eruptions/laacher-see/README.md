@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/laacher-see-second-review-reported.csv) · [Fitting CSV](../../data/inputs/laacher-see-second-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Laacher-See/second-review/provenance.json)
 
-[Phase observations](../../data/inputs/laacher-see-phases.csv) · [150 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 5 complete, 10 partial, 135 unknown
+[Phase observations](../../data/inputs/laacher-see-phases.csv) · [150 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 31 complete, 119 partial
 
 The northeastern 1 cm lobe falls short of the 2 cm bed at Horst and the 1 cm bed at Herthamoor. Farther southeast, the 100 cm section at Mönchhof lies outside the 16 cm line. One smooth surface combines three fall units. The western edge tightens at intermediate distances. Both broad distal lobes persist. Measured geographic loss rises from 1.661 to 1.885. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 84/149 records.**
 

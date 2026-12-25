@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/askja-1875-sparks-layer-d-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-sparks-layer-d-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/askja-1875/provenance.json)
 
-[Phase observations](../../data/inputs/askja-1875-phases.csv) · [208 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 202 partial, 6 unknown
+[Phase observations](../../data/inputs/askja-1875-phases.csv) · [208 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 1 complete, 207 partial
 
 **Expanded field survey** · [Reported CSV](../../data/inputs/askja-1875-expanded-reported.csv) · [Fitting CSV](../../data/inputs/askja-1875-expanded-fitting.csv) · [Transport-trend isopachs](results/expanded-transport-trend.png) · [Phase assignments and holdout results](../../data/audits/askja-1875/PHASES.md)
 

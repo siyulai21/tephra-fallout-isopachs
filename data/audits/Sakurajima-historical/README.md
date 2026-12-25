@@ -1,5 +1,11 @@
 # Historical Plinian fallout at Sakurajima
 
+## Local section coverage
+
+**sakurajima-bunmei** · Of the previously undecided sections, 109 were judged complete and 0 partial. Read the P3 locality tables, the paired archaeological context at Yun and Nag and the GSJ point inventory as estimates of the whole local Bunmei fall. The mapped bulk readings do not identify separate pulses. Keep reworked sand out.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 The [section audit](PHASES.md) separates the Kurokami beds of both eruptions and adds that excavation to the Bunmei field. The original surveys below preserve their earlier counts.
 
 The Bunmei (1471–1476, P3) and An-ei (1779–1782, P2) eruptions each have VEI 4 in the Geological Survey of Japan event catalogue. We reconstruct the mapped Plinian fall units. Airborne ash associated with the main An-ei paroxysm extends the coarse pumice field far beyond Kyushu. Flank lava, submarine explosions, rafted pumice and PDCs have separate emplacement histories. The common map origin is JMA's Minamidake reference at 31°34′38″ N, 130°39′32″ E. Both eruptions opened flank vents. [GSJ event records K20-0450 and K20-0360](https://www.gsj.jp/publications/pub/openfile/openfile0776.html) · [GSJ eruption history](https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html) · [JMA summit coordinates](https://www.data.jma.go.jp/vois/data/fukuoka/506_Sakurajima/506_index.html)

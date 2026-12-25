@@ -1,5 +1,11 @@
 # Monte Burney MB2 · southern Patagonia
 
+## Local section coverage
+
+**monte-burney-mb2** · Of the previously undecided sections, 10 were judged complete and 1 partial. Use the ten measured MB2 marker thicknesses in the host sequence as local inventories. The LMP1 minimum does not capture a closed bed and remains partial.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-reported.csv) · [Fit](../../inputs/monte-burney-mb2-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](provenance.json)
 
 **The 27 sections record the full local MB2 fall where preserved.** The sections occupy 24 mapped positions from 41.6 to 333.3 km, at bearings 105–169° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.

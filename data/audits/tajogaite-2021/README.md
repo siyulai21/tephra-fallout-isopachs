@@ -1,5 +1,11 @@
 # Tajogaite 2021 · field evidence and reconstruction
 
+## Local section coverage
+
+**tajogaite-2021** · Of the previously undecided sections, 2 were judged complete and 1 partial. LP5 and LP68 give ranges for bulk outcrop deposits. Use them as estimates of local fallout. The roof sequence at DSLP-6 has a conflicting sum. Allow for an incomplete record even though it spans multiple mapped units.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Expanded survey, phase assignments and holdout results](PHASES.md) · The original survey below remains available for comparison.
 
 [Reported observations](../../inputs/tajogaite-2021-field-surveys-reported.csv) · [Fitting input](../../inputs/tajogaite-2021-field-surveys-fitting.csv) · [Decision ledger](localities.csv) · [Provenance](provenance.json) · [Sources, rights and replay](../../sources/tajogaite-2021/README.md)

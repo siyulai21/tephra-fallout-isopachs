@@ -1,5 +1,11 @@
 # Pirehueico · MC5
 
+## Local section coverage
+
+**mocho-pirehueico** · Of the previously undecided sections, 23 were judged complete and 0 partial. Rawson SD6 reports the bulk MC5 fall at these exposures. Treat those thicknesses and the undivided lake markers as local inventories, with the original uncertainty in unit boundaries.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 See the [section audit](../../sources/mocho-choshuenco/README.md#airfall-across-phases) and [phase table](../../inputs/mocho-pirehueico-phases.csv) for the other airfall units and the evidence for local completeness. This page describes the signed survey.
 
 [Case and maps](../../../eruptions/mocho-pirehueico/) · [Source search, bibliography and crosswalk](../../sources/mocho-choshuenco/) · [All 45 decisions](localities.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json)

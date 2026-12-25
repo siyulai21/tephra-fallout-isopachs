@@ -1,14 +1,20 @@
 # Calbuco 2015 · which measurements describe primary fall?
 
+## Local section coverage
+
+**calbuco-2015** · Of the previously undecided sections, 167 were judged complete and 7 partial. Treat the V and R station inventories of the April deposit as whole local measurements or bounds. The seven open V minima, including Cz.9 and CAL028–030, allow for truncation. Keep their section coverage partial.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **The corrected survey still has 205 sites. Two changed places.** Two documented upper bounds enter and two explicitly non-primary deposits leave. The [reconstruction](../../../../eruptions/calbuco-2015/README.md) estimates the combined airfall of 22–23 April. It cannot apportion the two pulses or remove all later ash, compaction, surface disturbance or lake focusing. The smaller 30 April event lies outside the target. Later measurements are imperfect proxies.
 
 [Reported depths](../../../inputs/calbuco-2015-primary-reported.csv) · [Fitting table](../../../inputs/calbuco-2015-primary-fitting.csv) · [335 decisions](localities.csv) · [30 probes](archive-sites.json) · [Nearby pairs](near-pairs.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json) · [Site atlas](../../../../eruptions/calbuco-2015/observations/README.md)
 
 ## Which evidence changed the input?
 
-**Contains data supplied by UKRI.** [BGS 114389, Open Government Licence and original files](../../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) · [Van Eaton et al. (2016), §2, Table S3](https://doi.org/10.1002/2016GL068076) · [Mingari et al. (2023), POST_DATA, CC BY 4.0](https://doi.org/10.5281/zenodo.7259531) · [Other sources, licences and tables](../../../sources/calbuco-2015/README.md)
+**Contains data supplied by UKRI.** [BGS 114389, Open Government Licence and original files](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) · [Van Eaton et al. (2016), §2, Table S3](https://doi.org/10.1002/2016GL068076) · [Mingari et al. (2023), POST_DATA, CC BY 4.0](https://doi.org/10.5281/zenodo.7259531) · [Other sources, licences and tables](../../../sources/calbuco-2015/README.md)
 
-Start with the [first survey](../README.md). Keep its coordinates and crosswalk. All 163 Van Eaton IDs agree after trimming, and position matching independently recovers the same rows within 0.71 m. Here S is the original Table S3, column D in **cm**. L is CalbucoMapLocs, columns D–F in **mm** except where the text gives another unit. D describes original thickness, E and F preserved thickness. The ledger's `source_value_cm` preserves the numeric feed. The decision and `value_cm` give the interpretation, with `upper_cm` for ranges. Ranges describe one report, not two sites. [Workbook audit and crosswalk](../../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/README.md)
+Start with the [first survey](../README.md). Keep its coordinates and crosswalk. All 163 Van Eaton IDs agree after trimming, and position matching independently recovers the same rows within 0.71 m. Here S is the original Table S3, column D in **cm**. L is CalbucoMapLocs, columns D–F in **mm** except where the text gives another unit. D describes original thickness, E and F preserved thickness. The ledger's `source_value_cm` preserves the numeric feed. The decision and `value_cm` give the interpretation, with `upper_cm` for ranges. Ranges describe one report, not two sites. [Workbook audit and crosswalk](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/README.md)
 
 | Evidence | Decision for the primary fit |
 |---|---|
@@ -52,7 +58,7 @@ A second search in English and Spanish used Calbuco, localities, IDs, survey dat
 | Treat CAL073–079 as <1 mm | 0.55137 | −3.02% |
 | Substitute CAL112 original estimate | 0.56931 | +0.14% |
 
-All rows below the primary fit vary one decision against that edition. Do not add the effects. All passed the regional and numerical integration checks. The common reference uses two quadratures, with 20 radial nodes and 144 bearings per band in the finer one. The published grid has its own small discretization difference. Each fit resolves to the same crosswind continuation. These tests use minima at face value. The [earlier experiments with signs](../../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) also studied a censored-minimum alternative.
+All rows below the primary fit vary one decision against that edition. Do not add the effects. All passed the regional and numerical integration checks. The common reference uses two quadratures, with 20 radial nodes and 144 bearings per band in the finer one. The published grid has its own small discretization difference. Each fit resolves to the same crosswind continuation. These tests use minima at face value. The [earlier experiments with signs](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/calbuco-2015/qualifiers/README.md) also studied a censored-minimum alternative.
 
 About **half the decrease** from first to primary occurs outside the last fitted equal-area radius (509.31 km), from 0.24205 to 0.22992 km³. The area inside 30 km gains about 0.00135 km³. Neither the 10% volume nor the factor-of-two local screening threshold was crossed. The largest local shift between editions is at CAL002, from 0.0142 to 0.0099 cm, both compatible with <1 cm. Returning only CAL006 to the feed range raises the median there by 35%. At CAL093 the smooth median is 0.309 cm in the primary fit and 0.306 cm under the smaller reading. Neither is close to its corresponding observed range. Smoothing cannot adjudicate the units.
 
@@ -76,7 +82,7 @@ The conditional 95% volume interval changed from 0.373–3.224 to 0.357–3.494 
 
 ## Replay
 
-Use the [tested packages](../../../../requirements-tested.txt) and the repository root. The first four checks need no external downloads. The [workbook replay](../../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) checks source identities. With authorized copies add `--workbooks "$WORKBOOKS"` to the ledger check. The 16 comparison fits and two full releases below need fresh scratch space. Their input revision is [acd9e63e](https://github.com/siyulai21/tephra-fallout-isopachs/tree/acd9e63ebb1c7734be5b92525c2ae3f5a648d259/data/inputs), following [design 2779650e](PLAN.md). Use the current comparison program.
+Use the [tested packages](../../../../requirements-tested.txt) and the repository root. The first four checks need no external downloads. The [workbook replay](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md) checks source identities. With authorized copies add `--workbooks "$WORKBOOKS"` to the ledger check. The 16 comparison fits and two full releases below need fresh scratch space. Their input revision is [acd9e63e](https://github.com/siyulai21/tephra-fallout-isopachs/tree/acd9e63ebb1c7734be5b92525c2ae3f5a648d259/data/inputs), following [design 2779650e](PLAN.md). Use the current comparison program.
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
@@ -98,7 +104,7 @@ python -m benchmarks.andes_calbuco_comparison --matched "$d/control" "$d/primary
 python -m benchmarks.wrapped_angular.field_validation --paired
 ~~~
 
-[First survey and older sensitivity replay](../SENSITIVITY.md) · [Current inverse-distance comparison](../../../../comparisons/wrapped-angular-covariance/idw-control/additional/calbuco-2015-337d8d3a0568/scores.csv) · [Evidence changes and contributions](../../../../CONTRIBUTING.md)
+[First survey and older sensitivity replay](../SENSITIVITY.md) · [Current inverse-distance comparison](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/idw-control/additional/calbuco-2015-337d8d3a0568/scores.csv) · [Evidence changes and contributions](../../../../CONTRIBUTING.md)
 
 ## Phase evidence at the 205 stations
 
@@ -132,7 +138,7 @@ undifferentiated. Exclude the two river-influenced cores, the disputed
 EN02 location and the unregistered KAL-26 tie as in the [earlier review](../README.md).
 
 **Original and preserved totals.** Contains data supplied by UKRI.
-Cross-check [BGS 114389](../../../../comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md)
+Cross-check [BGS 114389](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/calbuco-2015/sources/README.md)
 Table S3 against CalbucoMapLocs D (original total in mm), E–F
 (preserved thickness and notes), matching the site and coordinates.
 At rows 24–26, 114–115, 121–127, 129–132 and 135–141 the original

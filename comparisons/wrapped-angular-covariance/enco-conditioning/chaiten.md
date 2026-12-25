@@ -1,5 +1,0 @@
-# Chaitén fitting edition
-
-The [predefined case set](design.md#fixed-comparison) allows the Chaitén survey after its complete fitting table is available. Use the May 2008 principal input `data/inputs/chaiten-2008-may-fitting.csv` with SHA-256 `f7cd88a8dc1bd2dd7d726f5fad36e6169ef96861d075c1854c97afe36df1c5cd`. The assembly reports 328 sites with 10 upper limits, four intervals and five minima fitted at their stated values. Require a matching input digest, training row IDs and vent in the completed case packet.
-
-Apply the [same block, posterior and integrated backend checks](integration.md) as on the seven earlier surveys. This edition arrives after inspecting the seven-survey prototype results. The planned principal packet uses accelerated arithmetic. A replay using grouped proposals alone would consequently provide a weak implementation check. Add a complete same-process comparison against the scalar reference for Chaitén as well as the one specified for Calbuco. Keep the original four paired whole-fit timing cases fixed. Do not add Chaitén to the historical archive or treat these computational checks as scientific validation.

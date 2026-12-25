@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/ilopango-tbj-petapilla-reported.csv) · [Fitting CSV](../../data/inputs/ilopango-tbj-petapilla-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Ilopango-TBJ/petapilla/provenance.json)
 
-[Phase observations](../../data/inputs/ilopango-tbj-phases.csv) · [183 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 13 complete, 87 partial, 83 unknown
+[Phase observations](../../data/inputs/ilopango-tbj-phases.csv) · [183 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 75 complete, 108 partial
 
 The rounded inner contours miss two large minima of 550 and 600 cm north and northwest of the vent. The southeastern lobe extends toward the Osa margin, where a 1 cm minimum gives only a lower bound on the total fall.
 

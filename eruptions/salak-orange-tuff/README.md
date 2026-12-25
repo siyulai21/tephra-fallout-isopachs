@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/salak-orange-tuff-reported.csv) · [Fitting CSV](../../data/inputs/salak-orange-tuff-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/8e1fcc85e9e1bf4c44752b8a70388336d47f8327/eruptions/salak-orange-tuff/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/salak-orange-tuff/provenance.json) · [Field audit and sensitivity](../../data/audits/salak-orange-tuff/README.md)
 
-[Phase observations](../../data/inputs/salak-orange-tuff-phases.csv) · [102 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 29 partial, 73 unknown
+[Phase observations](../../data/inputs/salak-orange-tuff-phases.csv) · [102 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 73 complete, 29 partial
 
 The linked transport-trend grid and catalogue grid agree at 2.383 km³. The 32 cm outline encloses 97/102 sites but misses A019 and runs west to 31 km. At 64 cm it misses two measurements including A035 (100 cm against 54 cm modeled) and two minima. The 128 cm line misses 12 readings and six minima and conflicts with A015 and A021. At A044 the median gives 247 cm against 500 cm measured. No field site lies within 5.35 km of the crater. About 62% of volume lies outside the site hull and 44% beyond 24.8 km. 18 of 19 measured beds fall inside the outer holdout intervals. The power law puts 1,083 km³ in the unsupported tail and is unusable. The map positions and close pairs remain provisional pending the station register.
 

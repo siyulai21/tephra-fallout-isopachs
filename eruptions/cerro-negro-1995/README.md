@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/cerro-negro-1995-reported.csv) · [Fitting CSV](../../data/inputs/cerro-negro-1995-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Transport-trend reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/tree/cc88d77707dea45c151218f0f8aaba049f6127f5/eruptions/cerro-negro-1995/results/angular-reach+transport-trend) · [Field provenance](../../data/audits/cerro-negro-1995/provenance.json) · [Field audit and sensitivity](../../data/audits/cerro-negro-1995/README.md)
 
-[Phase observations](../../data/inputs/cerro-negro-1995-phases.csv) · [83 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 83 partial, 0 unknown
+[Phase observations](../../data/inputs/cerro-negro-1995-phases.csv) · [83 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 0 complete, 83 partial
 
 All 83 observations are partial-sequence minima. Only Malpaisillo constrains the June ash. In the earlier sensitivity test, omitting it lowers the diagnostic volume by 25%. The western fan follows the main dispersal direction, but the median undershoots 59 minima. At K59 it gives 5.4 cm against 49 cm observed. The 4 cm contour misses 11 of 34 qualifying sections. Geographic fold 3 has an exceedance loss of 4.87. About 57% of the integral lies outside the station hull. The power-law tail diverges on an infinite plane. Treat the volume as uncertain. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 58/83 records.**
 

@@ -180,9 +180,11 @@ def pollena_phases(rows):
                           "Wulf et al. (2004), doi:10.1016/j.quaint.2004.01.028, Table 1, TM-2b 35 mm. "
                           "Composite profile, IntChron wulf2007dts lake proxy. Excludes TM-2a (AD 512).",
                           scope="undifferentiated_distal", attribution="unknown"))
-    # E + F with a negative erosion flag. At 101 preservation is unverified.
+    # E + F with a negative erosion flag. At 101 infer coverage from both beds.
     intact = {r["id"] for r in rows if r["kind"] == "measurement" and r["erosion_472"] == "N"}
     partial = {r["id"] for r in rows if r["kind"] == "lower_limit"} | {"AEC-T5b"}
+    intact.add("DV472-101")
+    partial.update({"DV472-146", "AEC-B10", "LGM-BDEJ"})
     return phase_bytes(beds, complete=intact, partial=partial)
 
 

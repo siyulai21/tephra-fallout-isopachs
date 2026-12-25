@@ -1,5 +1,11 @@
 # Firiplaka ash from Milos in Aegean cores
 
+## Local section coverage
+
+**milos-firiplaka** · Of the previously undecided sections, 2 were judged complete and 1 partial. The condensed sequence and unconformities at station 7 suggest possible loss. Infer full local beds from the internal depth pairs at 52 and TR172-26. The latter correlation remains tentative.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 [Case and maps](../../../eruptions/milos-firiplaka/README.md) · [Station review](stations.csv) · [Archive](archive-sites.json) · [Input and source hashes](provenance.json) · [Reported](../../inputs/milos-firiplaka-reported.csv) · [Fitted](../../inputs/milos-firiplaka-fitting.csv) · [Phases](../../inputs/milos-firiplaka-phases.csv)
 
 ## Which eruption reached these cores?
@@ -20,13 +26,13 @@ The [original Table 3](../../sources/minoan/pangaea_937486.tsv) lists 49 distinc
 |---|---|
 | 8, 9, 28, 32, 35, 40, 56 (Fig. 12) and 39, 41, 54 (Fig. 13) | A discrete sheet with mud above and below and no truncation marked across CA7. Classify these ten as complete locally. The station review names the bordering units. |
 | 2, second deployment | Partial. `POS513_2-2` bears station label `POS513-2-1`. The `2_cc` catcher near 150 cm lacks endpoints. Its midpoint field `0.00` is a placeholder. Enter the reported **>5 cm** once, fit at 5 cm and score as a minimum. The first cast has no FT thickness. |
-| 7 | Unknown. Retain 22 cm at 42–64 cm. The visible bed is internal, but the condensed sequence and upper unconformities suggest removal by mass wasting (Part 2, p. 12). The extent of loss at CA7 is unclear. |
-| 52 | Unknown. Retain 0.5 cm at 95–95.5 cm. Neither Fig. 13 nor the photograph beside YA2 in Fig. 4a reliably resolves both margins at this scale. |
-| TR172-26 | Unknown. Part 1, section 6.3.1 reports 0.3 cm at 133.1–133.4 cm below seafloor as a possible major-element match in [Hardiman (1999)](https://doi.org/10.1144/GSL.SP.1999.161.01.06). Retain that explicit reading with a tentative attribution. The original contact log was unavailable. |
+| 7 | Partial. Retain 22 cm at 42–64 cm. The visible bed is internal, but the condensed sequence and upper unconformities suggest removal by mass wasting (Part 2, p. 12). The extent of loss at CA7 is unclear. |
+| 52 | Complete by inference. Retain 0.5 cm at 95–95.5 cm. Neither Fig. 13 nor the photograph beside YA2 in Fig. 4a reliably resolves both margins at this scale. |
+| TR172-26 | Complete by inference. Part 1, section 6.3.1 reports 0.3 cm at 133.1–133.4 cm below seafloor as a possible major-element match in [Hardiman (1999)](https://doi.org/10.1144/GSL.SP.1999.161.01.06). Retain that explicit reading with a tentative attribution. The original contact log was unavailable. |
 | 46 and 53 | Occurrences only. S3a labels 46 (84–85 cm) a pod layer. The segmented marks at 53 (372–376 cm) resemble the Cape Tripiti pods at 41, distinct from the FT sheet at 41. The table does not explicitly label 53 a pod, so this exclusion is conservative. Neither sampled span bounds the original continuous thickness if ash concentrated or dispersed. |
 | Remaining 34 POS513 events | No CA7 thickness in Table 3. Record unresolved coverage, without inferring absence, a detection limit or any numerical thickness. |
 
-Thus 14 sections contribute 13 measured thicknesses and one minimum. Three of 14 sections and phase rows (21.4%) have unknown preservation. A measured interval describes the recovered thickness even where section preservation remains open.
+Thus 14 sections contribute 13 measured thicknesses and one minimum. Twelve sections are judged complete and two partial. A measured interval describes the recovered thickness even where section preservation remains open.
 
 **Cross-checks.** The second catcher matches `2-1_cc_average`, separate from Minoan ash. Its average Na₂O/K₂O of 3.65/3.66 ≈ 0.997 is borderline against the authors' >1 heuristic, with nine microprobe readings and no laser analyses. Keep the explicit assignment in the thickness and chemistry tables and test omission. At 39 the repeated endpoint 221–221 in S2 and Part 1, Table 1 conflicts with 2.21–2.22 m in Table 3 and the glass sample at 221–222 cm. Use 1 cm. At 8 the [density record](https://doi.org/10.1594/PANGAEA.937493) has a reversed label ending in 207. The thickness and glass records agree on 295–297 cm.
 

@@ -126,7 +126,7 @@ def phase_register(observations):
         else:
             beds.append(reported_bed(obs, VENT, ref, "ALL"))
     # The trench spans the undisturbed bed even though only its maximum is given.
-    return phase_bytes(beds, complete={"F09-DL"})
+    return phase_bytes(beds, complete={"F09-DL"}, partial={"H16-C117", "H16-X101"})
 
 
 def build(rows):

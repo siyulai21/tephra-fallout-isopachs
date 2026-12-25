@@ -1,6 +1,10 @@
 # Reproduce the current evidence
 
-Run from the repository root with `.[test]` installed. The [publication tools](../scripts/README.md#publish-the-reviewed-reconstructions) check Angular Reach + transport trend. The wrapped replay and research-status checks retain the earlier model’s own evidence and warnings.
+Run from the repository root with `.[test]` installed. The [publication tools](../scripts/README.md#publish-the-reviewed-reconstructions) check Angular Reach + regional flanks. The wrapped replay and research-status checks retain the earlier model’s own evidence and warnings.
+
+The [legacy release](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-archive) preserves historical studies. The [last comparison tree](https://github.com/siyulai21/tephra-fallout-isopachs/tree/e089e855ebfebc36828be804f9df4eeaeec69ff4/comparisons/wrapped-angular-covariance) includes later documentation fixes. Tests and source replay restore the signed comparison fixtures to an ignored directory. To prepare them manually from full local history, run `python -m scripts.wrapped_archive --offline --comparisons`. Shallow clones can omit `--offline`. Older one-off commands run at the [pre-cleanup revision](https://github.com/siyulai21/tephra-fallout-isopachs/tree/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks).
+
+Keep the two terrain grids in `data/sources` available for live verification. The [Spurr geodesy checks](spurr_1992_geodesy.py) read `spurr-elevation.npy` and [Novarupta terrain](novarupta_terrain.py) reads `relief.npz`. Both supply [principal input maps](principal_input_geography.py).
 
 ```sh
 python -m pytest -q
@@ -32,9 +36,9 @@ Use a clone with the cited revisions in its history. Each study includes command
 - [Recheck Cotopaxi section links and the two transects](../data/audits/cotopaxi/README.md#replay)
 - [Check Novarupta’s three additive thickness fields, sector exclusions and integration over unknown shares](../comparisons/phase-fields/novarupta/README.md#reproduce)
 - [Compare Novarupta layer integrals, coherent draws and survey omissions](../comparisons/novarupta-1912/README.md#reproduce-the-comparison)
-- [Reconstruct geographic partitions and refit the Hudson clusters](../comparisons/wrapped-angular-covariance/calibration/field/README.md#reproduce), [check shared locations](../comparisons/wrapped-angular-covariance/calibration/overlap/README.md#reproduce) and [classify each measured forecast by its training geometry](../comparisons/wrapped-angular-covariance/calibration/extrapolation/README.md#reproduce).
-- [Test spatial quadrature on analytic contours and circular-lens overlaps](../comparisons/wrapped-angular-covariance/calibration/resolution/README.md#verification-and-replay).
-- [Reproduce the upper-tail diagnostics](../comparisons/wrapped-angular-covariance/enco-tail/reproduce.md), including separate checks of sampling, spatial integration and mixture screening.
+- [Reconstruct geographic partitions and refit the Hudson clusters](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/field/README.md#reproduce), [check shared locations](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/overlap/README.md#reproduce) and [classify each measured forecast by its training geometry](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/extrapolation/README.md#reproduce).
+- [Test spatial quadrature on analytic contours and circular-lens overlaps](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/calibration/resolution/README.md#verification-and-replay).
+- [Reproduce the upper-tail diagnostics](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/enco-tail/reproduce.md), including separate checks of sampling, spatial integration and mixture screening.
 
 For all-site sensitivity studies, record the actual mode of each survey with `effective_mode(data.xy, latitude)` in [the packet module](../src/empirical_isopach/models/wrapped_angular/packet.py). Pass that value to `protocol` when checking a signed reference fit. The local-direction adjustment falls back to the polar representation when a survey lacks two independent directions near the vent. A changed set of observations can change the mode.
 

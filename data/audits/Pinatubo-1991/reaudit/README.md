@@ -1,5 +1,11 @@
 # Pinatubo climactic Layer C
 
+## Local section coverage
+
+**pinatubo-1991-layer-c** · Of the previously undecided sections, 42 were judged complete and 7 partial. Wiesner, Hess and the SO95 inventories report the offshore Pinatubo layer or its host limit after deposition. Infer local coverage for those undivided beds. The K and P observations select A, B, C1 or D and leave other local layers unconstrained.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **16 December 2026 evidence review.** All positions and quantities in the 24 November fit are unchanged. [GIK 17923](source-notes.md#which-core-was-inspected) has a published ash thickness of 2.1 cm despite zero recovery in the ship lists. Two 17953 measurements share just one shipboard surface description. [The likely position error at 17943](source-notes.md#where-was-17943) affects an archive query. [Two airfield limits](../README.md#airfields-and-distal-reports) come from one report. The [sediment traps](source-notes.md#what-did-the-sediment-traps-measure) had collection failures. [Hess group 5](source-notes.md#which-sites-can-be-pooled) pools nearby stations across cruises.
 
 [Test the volume sensitivity](#which-offshore-records-affect-the-reconstruction) of the core readings, airfield limits and offshore reconstructions. The [replay instructions](#reproduce-the-comparison) distinguish a quick check from fitting all 29 alternatives.
@@ -142,4 +148,4 @@ The highest-value remaining test is to recover the primary station identificatio
 
 ## Replay
 
-Run `python -m benchmarks.verify_sources --case pinatubo-1991-layer-c` from the repository root. The three Pinatubo modules compare the earlier 208-site products, the revised 235-site input and its ledgers, then the marine decisions and archive probes. Each module writes only with `--prepare`. The original readings and changes are keyed by evidence ID. [Audit provenance](provenance.json) · [Figure replay](../../../../benchmarks/pinatubo_review_figures.py) · [Wrapped verification and fit commands](../../../../benchmarks/wrapped_angular/README.md)
+Run `python -m benchmarks.verify_sources --case pinatubo-1991-layer-c` from the repository root. The three Pinatubo modules compare the earlier 208-site products, the revised 235-site input and its ledgers, then the marine decisions and archive probes. Each module writes only with `--prepare`. The original readings and changes are keyed by evidence ID. [Audit provenance](provenance.json) · [Figure replay](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks/pinatubo_review_figures.py) · [Wrapped verification and fit commands](../../../../benchmarks/wrapped_angular/README.md)

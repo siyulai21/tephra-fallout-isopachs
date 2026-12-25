@@ -1,5 +1,11 @@
 # Youngest Toba Tuff fallout field audit
 
+## Local section coverage
+
+**ytt** · Of the previously undecided sections, 75 were judged complete and 29 partial. Use the reported thickness or range of a discrete Toba marker as the likely local deposit. Treat the isolated primary horizons in terrestrial profiles and the ash-bearing sample spans, smear observations and host ceilings as partial. Mixing or discontinuous recovery can leave material outside those spans.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 The November 2026 second review accepts **109 quantitative observations** of local bulk fallout from the approximately 74 ka Youngest Toba Tuff (YTT). It accounts for all 88 records in the original audit and 169 additional field, sample, survey or comparator records. All 46 previously fitted sites still contribute. Twenty-five previously excluded records and 38 newly identified stations or sections now contribute. Fourteen companion records document additional evidence at sites already represented. [Field ledger](sites.csv) · [Reported input](../../../eruptions/YTT_second_review.csv) · [Fitting input](../../../eruptions/YTT_second_review_minimum_fit.csv) · [Numbered observation maps](../../../../eruptions/ytt/observations/README.md)
 
 | Geological reading | Rows | Treatment for the next fit |

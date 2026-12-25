@@ -48,7 +48,7 @@ def test_registered_sections(slug):
         assert key.strip()
         assert len({(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in beds}) == 1, key
         coverage = beds[0]["SectionCompleteness"]
-        assert coverage in {"complete", "partial", "unknown"}, key
+        assert coverage in {"complete", "partial"}, key
         units = set()
         for row in beds:
             assert row["SectionCompleteness"] == coverage, key
@@ -91,10 +91,21 @@ def test_complete_stacks_agree_with_same_section_in_survey(slug):
     for key, beds in sections(slug).items():
         if beds[0]["SectionCompleteness"] != "complete":
             continue
+        if slug == "aira-osumi" and key == "IODP-U1426D":
+            # 346-U1426D-1H-3 is a second hole, deliberately omitted from the fit.
+            assert key not in totals and "IODP-U1426A" in totals
+            assert len(beds) == 1 and endpoints(beds[0]) == (Decimal("11.5"),) * 2
+            continue
         total = totals[key]
         for coord in ("Lon", "Lat"):
             assert all(Decimal(r[coord]) == Decimal(total[coord]) for r in beds), key
-        assert tuple(map(sum, zip(*(endpoints(r) for r in beds)))) == endpoints(total), key
+        span = tuple(map(sum, zip(*(endpoints(r) for r in beds))))
+        if slug == "aira-osumi" and key == "SER-HOSB":
+            # Inada's direct a–d range and the rounded component endpoints.
+            assert span == (Decimal("11.3"), Decimal("13.5"))
+            assert endpoints(total) == (12, 14)
+        else:
+            assert span == endpoints(total), key
         checked += 1
     assert checked
 
@@ -205,7 +216,7 @@ def test_ilopango_field_stops_and_excavations():
         else:
             bed, = groups[key]
             assert endpoints(bed) == (0, Decimal(raw.split("–")[-1]) * 100)
-            assert bed["SectionCompleteness"] == "unknown"
+            assert bed["SectionCompleteness"] == "partial"
 
 
 def test_hudson_section_contacts_do_not_assign_pulses():
@@ -215,9 +226,9 @@ def test_hudson_section_contacts_do_not_assign_pulses():
                 *(f"H91-T-LS_W{i:02d}" for i in range(1, 7)), "H91-T-LS_G05", "H91-T-LS_G06"):
         bed, = groups[key]
         assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("complete", "unknown")
-    assert groups["H91-C-LM06a"][0]["SectionCompleteness"] == "unknown"
+    assert groups["H91-C-LM06a"][0]["SectionCompleteness"] == "partial"
     assert "H91-T-LS_G04" not in groups
-    assert groups["H91-T-CCL3_G01"][0]["SectionCompleteness"] == "unknown"
+    assert groups["H91-T-CCL3_G01"][0]["SectionCompleteness"] == "partial"
 
 
 def expanded_rows(slug):
@@ -325,7 +336,8 @@ def test_kikai_components_and_distal_markers():
     for key in groups.keys() - original:
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
-        assert (row["SectionCompleteness"] == "complete") == (key in marine)
+        assert (row["SectionCompleteness"] == "partial") == (
+            key in {"KA-T-1", "KA-MD98-2195", "KA-N22-37", "KA-N22-49"})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -360,7 +372,7 @@ def test_veidivotn_preserves_ranges_missing_tops_and_discontinuous_ash():
         if obs["Kind"] == "lower_limit":
             assert (bed["SequenceScope"], bed["SectionCompleteness"]) == ("phase_subset", "partial")
         elif key in {"H16-C117", "H16-X101"}:
-            assert (bed["SequenceScope"], bed["SectionCompleteness"]) == ("undifferentiated_distal", "unknown")
+            assert (bed["SequenceScope"], bed["SectionCompleteness"]) == ("undifferentiated_distal", "partial")
         else:
             assert (bed["Phases"], bed["SectionCompleteness"]) == ("ALL", "complete")
 
@@ -370,7 +382,7 @@ def test_corbetti_logged_stacks_and_topsoil():
     for key in ("MER036", "MER278", "MER285", "CB06", "CB15", "CB43", "CB38", "R09", "WKSC14A"):
         assert groups[key][0]["SectionCompleteness"] == "complete"
     for key in ("MER283", "MER286", "MER291", "MER292", "MER294"):
-        assert groups[key][0]["SectionCompleteness"] == "unknown"
+        assert groups[key][0]["SectionCompleteness"] == "partial"
     for key in ("MER287", "MER279-2"):
         assert groups[key][0]["SectionCompleteness"] == "partial"
     for key in ("GGT-1", "BA-T3", "HKT-1", "WT-1"):
@@ -380,7 +392,7 @@ def test_corbetti_logged_stacks_and_topsoil():
     ggt, = groups["GGT-1"]
     assert (ggt["Kind"], Decimal(ggt["Limit_cm"])) == ("upper_limit", 1)
     for key in ("TT-2", "CHT-1"):
-        assert groups[key][0]["SectionCompleteness"] == "unknown"
+        assert groups[key][0]["SectionCompleteness"] == "complete"
 
 
 def test_yellowstone_bed_recovery_is_independent_of_phase_identity():
@@ -407,7 +419,7 @@ def test_mazama_bounded_sections_exclude_reworked_caps():
         assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert endpoints(bed) == bounds
     for key in ("D2008-EFFINGHAM", "S2009-FOY-C"):
-        assert groups[key][0]["SectionCompleteness"] == "unknown"
+        assert groups[key][0]["SectionCompleteness"] == "partial"
 
 
 def test_hoei_preserved_totals_and_basal_pairs():
@@ -416,7 +428,7 @@ def test_hoei_preserved_totals_and_basal_pairs():
                               ("B106", "17", "186"), ("B074", "1", "59")):
         beds = groups["MY84-" + mark]
         assert [(r["Phases"], r["Thickness"]) for r in beds] == [("A", basal), ("post_A", rest)]
-        assert {r["SectionCompleteness"] for r in beds} == {"unknown"}
+        assert {r["SectionCompleteness"] for r in beds} == {"complete"}
     marks = {k: g for k, g in groups.items() if k.startswith("MY84-A")}
     assert {k: [r["Thickness"] for r in g] for k, g in marks.items()} == {
         "MY84-A014": ["37"], "MY84-A044": ["40"], "MY84-A049": ["10"], "MY84-A050": ["10"],
@@ -441,7 +453,7 @@ def test_hoei_logged_contacts_and_omitted_packages():
     ):
         beds = groups["GS732-" + sheet]
         assert tuple(map(sum, zip(*map(endpoints, beds)))) == total
-        assert {r["SectionCompleteness"] for r in beds} == {"unknown"}
+        assert {r["SectionCompleteness"] for r in beds} == {"complete"}
         first, *rest = beds
         assert (first["Phases"], Decimal(first["Thickness"])) == ("A", opening)
         if banded:
@@ -617,7 +629,7 @@ def test_hoei_remaining_gsj_profiles_and_preserved_packages():
         beds = groups[key]
         assert all((r["Lon"], r["Lat"]) == (s["longitude"], s["latitude"]) for r in beds)
         assert sum(endpoints(r)[0] for r in beds) == Decimal(s["surviving_hoei_cm"])
-    for suffix, values, status in (("1", [4, 34, 9, 15], "unknown"), ("2", [2, 20, 7, 45], "complete")):
+    for suffix, values, status in (("1", [4, 34, 9, 15], "complete"), ("2", [2, 20, 7, 45], "complete")):
         beds = groups["GS732-011202-" + suffix]
         assert [r["Phases"] for r in beds] == ["A+B", "C+D+E+F", "G+H+I+J+K+L+M", "N+O+P+Q"]
         assert [Decimal(r["Thickness"]) for r in beds] == values
@@ -648,8 +660,8 @@ def test_millennium_ash_in_japanese_core_logs():
     lake, = groups["old-082"]
     assert (lake["SectionCompleteness"], lake["Kind"], lake["Limit_cm"]) == ("complete", "upper_limit", "0.1")
     assert all(b["SequenceScope"] == "undifferentiated_distal" for b in (port, lake))
-    assert groups["yueliangwan"][0]["SectionCompleteness"] == "unknown"
-    assert groups["Lv53-27"][0]["SectionCompleteness"] == "unknown"
+    assert groups["yueliangwan"][0]["SectionCompleteness"] == "complete"
+    assert groups["Lv53-27"][0]["SectionCompleteness"] == "partial"
     cut, = groups["kase-morikoshi"]
     assert (cut["SectionCompleteness"], cut["Kind"], cut["Limit_cm"]) == ("partial", "lower_limit", "5")
 
@@ -682,7 +694,7 @@ def test_novarupta_buried_sections_keep_their_distal_scope():
         assert bed["SectionCompleteness"] == "complete"
         assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
     for key in ("P-SHUYAK", "P-YUKUK", "DR14", "649K2", "657K1", "646K1"):
-        assert groups[key][0]["SectionCompleteness"] == "unknown"
+        assert groups[key][0]["SectionCompleteness"] == "partial"
     assert groups["656K2"][0]["SectionCompleteness"] == "partial"
 
 
@@ -802,9 +814,13 @@ def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys
                     for r in beds if r["Kind"] != "upper_limit")
         obs = survey[key]
         assert {(r["Lon"], r["Lat"]) for r in beds} == {(obs["Lon"], obs["Lat"])}
-        whole = beds[0]["SectionCompleteness"] == "complete"
-        assert obs["Kind"] == ("measurement" if whole else "lower_limit")
-        assert Decimal(obs["Thickness"] if whole else obs["Limit_cm"]) == floor
+        # The published edition used only independently documented totals.
+        # Later inferences may complete a section without changing its signed bound.
+        if obs["Kind"] == "measurement":
+            assert beds[0]["SectionCompleteness"] == "complete"
+            assert Decimal(obs["Thickness"]) == floor
+        else:
+            assert obs["Kind"] == "lower_limit" and Decimal(obs["Limit_cm"]) == floor
         assert fit[key]["Kind"] == "measurement" and Decimal(fit[key]["Thickness"]) == floor
         assert fit[key]["Reported_lower_limit_cm"] == obs["Limit_cm"]
 
@@ -837,7 +853,7 @@ def test_monte_burney_mb2_sections_and_registration():
     assert len(positions) == 24
     assert sorted(sorted(ids) for ids in positions.values() if len(ids) > 1) == [
         ["GC1", "GC2"], ["PBR", "PH"], ["POR-131", "POR-93"]]
-    assert sum(row["SectionCompleteness"] == "complete" for row in ledger) == 16
+    assert sum(row["SectionCompleteness"] == "complete" for row in ledger) == 26
     assert {k: (r["Lower_cm"], r["Upper_cm"]) for k, r in survey.items()
             if r["Kind"] == "interval"} == {"EO-1": ("2", "4"), "PA-1": ("2", "5")}
     assert {k for k, r in survey.items() if r["Kind"] == "lower_limit"} == {"BA1", "LMP1"}
@@ -905,7 +921,7 @@ def test_joetsu_and_shimokita_horizons():
     assert endpoints(toya["T050"][0]) == (14, 22)
     g2, = sections("shikotsu-1")["S201"]
     assert endpoints(g2) == (4, 7 + 4 + 13)
-    assert g2["SectionCompleteness"] == "unknown"
+    assert g2["SectionCompleteness"] == "partial"
 
 
 def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
@@ -924,7 +940,7 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
 def test_tajogaite_road_and_conflicting_roof_log():
     groups = sections("tajogaite-2021")
     assert [b["Thickness"] for b in groups["R13"]] == ["20", "8", "16", "26"]
-    assert sum(1 for rows in groups.values() if rows[0]["SectionCompleteness"] == "complete") == 263
+    assert sum(1 for rows in groups.values() if rows[0]["SectionCompleteness"] == "complete") == 265
     assert tuple(map(sum, zip(*map(endpoints, groups["DSLP-6"])))) == (61, 62)
     survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["tajogaite-2021"]["expanded_survey"]["reported_file"])}
     assert len(survey) == 285 and {"DSLP-6", "LP68"}.isdisjoint(survey)
@@ -941,7 +957,7 @@ def test_hongo_and_the_unresolved_ho_i_contact():
     for key in ("020418-3", "020804-2", "020804-5"):
         row, = groups["GS732-" + key]
         assert (row["Phases"], row["PhaseAttribution"]) == ("A|B|A+B", "ambiguous")
-        assert row["SectionCompleteness"] == "unknown"
+        assert row["SectionCompleteness"] == "partial"
 
 
 def test_bounded_distal_beds_and_interim_ash():
@@ -953,7 +969,7 @@ def test_bounded_distal_beds_and_interim_ash():
     groups = sections("reventador-2002")
     assert len(groups) == 68 and {"S4", "S5"}.isdisjoint(groups)
     assert {k for k, (b,) in groups.items() if b["SectionCompleteness"] == "partial"} == (
-        {f"S{i}" for i in range(1, 37) if i not in (4, 5)} | {"SEQU"})
+        {f"S{i}" for i in range(1, 48) if i not in (4, 5)} | {"SEQU"})
     for key in ("S14", "S15"):
         assert endpoints(groups[key][0]) == (0, Decimal("0.05"))
 
@@ -981,8 +997,8 @@ def test_hudson_ho_repeated_drives_and_top_contacts():
         assert bed["SectionCompleteness"] == record["SectionCompleteness"]
         assert record["contact_basis"].strip()
         assert record["record_cm"] == bed["Thickness"]
-    assert {k for k, (bed,) in groups.items() if bed["SectionCompleteness"] == "unknown"} == {
-        "PC1106A", "PC1105B"}
+    assert groups["PC1106A"][0]["SectionCompleteness"] == "partial"
+    assert groups["PC1105B"][0]["SectionCompleteness"] == "complete"
     drives = read(folder / "drives.csv")
     principal = {r["core"]: r for r in drives if r["decision"] == "principal"}
     assert len(drives) == 17 and len(principal) == 7

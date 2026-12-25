@@ -2,7 +2,7 @@
 
 Use the fitting rule at every distance and bearing, including the training set of every holdout fold. Score those forecasts separately according to the field evidence. A source can describe the base of an ash bed and report only its exposed thickness. Fitting that minimum as a point lets residuals increase on either side of the reported value. This can control very thick extrapolations around a cluster of minima. It can also underestimate total fallout where the missing section was thick.
 
-The [comparison of four reporting assumptions](../../comparisons/wrapped-angular-covariance/partial-exposure/README.md) tests the consequences on three development surveys. A threshold model raised the whole-Earth median map integrals by 16–25% but gave conflicting results on measured beds across different holdouts. The physical reason a section was incomplete matters to the interpretation.
+The [comparison of four reporting assumptions](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/partial-exposure/README.md) tests the consequences on three development surveys. A threshold model raised the whole-Earth median map integrals by 16–25% but gave conflicting results on measured beds across different holdouts. The physical reason a section was incomplete matters to the interpretation.
 
 | Field report | Principal fit | Model map |
 |---|---|---|

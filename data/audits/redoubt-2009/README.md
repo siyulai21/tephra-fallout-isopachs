@@ -152,7 +152,7 @@ compares the selected HTML-unescaped, whitespace-normalized caption text.
 A source checksum verifies identity of a file, leaving the manual readings
 open to independent reinspection. The [reader](../../../benchmarks/redoubt_2009_sources.py),
 [checks](../../../benchmarks/redoubt_2009.py),
-[plotter](../../../benchmarks/redoubt_2009_figure.py) and
+[plotter](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/benchmarks/redoubt_2009_figure.py) and
 [tests](../../../tests/test_redoubt_2009.py) document the two stages.
 
 Derived from Schaefer and Wallace (2012), DGGS MP 143, and Mulliken and

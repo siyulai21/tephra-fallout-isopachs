@@ -1,6 +1,6 @@
 # When can phase measurements constrain total volume?
 
-17 December 2026 UTC. Starting tree `6056efdb93faa26545714f8d9715ba44b7279149`. The founder proposed a joint model for phase-resolved proximal sections and cumulative distal beds during the Tambora audit. The director has seen the [site completion study](../wrapped-angular-covariance/enco-pollena-fractions/README.md), the coastal evidence and the [agenda](../../docs/research/README.md). This new development calculation uses no field rows or withheld answers. Commit before computing. It can test identifiability and failure modes only.
+17 December 2026 UTC. Starting tree `6056efdb93faa26545714f8d9715ba44b7279149`. The founder proposed a joint model for phase-resolved proximal sections and cumulative distal beds during the Tambora audit. The director has seen the [site completion study](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/enco-pollena-fractions/README.md), the coastal evidence and the [agenda](../../docs/research/README.md). This new development calculation uses no field rows or withheld answers. Commit before computing. It can test identifiability and failure modes only.
 
 ## Question and construction
 

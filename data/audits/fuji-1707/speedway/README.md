@@ -1,5 +1,11 @@
 # Fuji Speedway and the 1707 opening fall
 
+## Local section coverage
+
+**fuji-1707** · Of the previously undecided sections, 46 were judged complete and 46 partial. Infer whole local coverage for Hōei stacks linking basal A with the late N–Q group, GSJ columns spanning the opening and upper rows, and the mapped Ho and A plus post-A inventories. Exclude the competing HO-019 correlation. Treat isolated opening or southern D marks, ambiguous basal marks and open-ended stacks as partial. Published single-field minima retain their original stricter contact criterion.
+
+These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+
 **[Expanded map](../../../../eruptions/fuji-1707/results/expanded.png)** · Angular Reach with regional flanks · 140 sites · **0.38185 km³** of bulk fallout
 
 Only eight sections give whole-deposit measurements. The outer holdout contains just one measured bed and 34 minima. A 248° gap in station bearings leaves much of the map unconstrained.
@@ -173,7 +179,7 @@ The control uses the [previous 4 cm input](../../../inputs/fuji-1707-unit-a-fitt
 
 Compare like integrals. The difference between numerical rules exceeds the change from the correction. [Reversing the correction](wrapped-sensitivity.csv) recovers the old quadrature. The corrected result agrees with the [earlier sensitivity test](../wrapped-sensitivity.csv), whose input omitted the new citation.
 
-The geographic score improves on average, although the held-out SPEED reading itself fits worse. Its forecast is unchanged when block 2 is withheld. Its cumulative probability falls from 0.3024 to 0.2232. Blocks 0 and 3 improve when SPEED is in training. The 18 distal tests repeat geographic block 3 exactly. The [distance controls](../../../../comparisons/wrapped-angular-covariance/idw-control/README.md) beat the wrapped bed in that band. None of these comparisons is fresh independent validation.
+The geographic score improves on average, although the held-out SPEED reading itself fits worse. Its forecast is unchanged when block 2 is withheld. Its cumulative probability falls from 0.3024 to 0.2232. Blocks 0 and 3 improve when SPEED is in training. The 18 distal tests repeat geographic block 3 exactly. The [distance controls](https://github.com/siyulai21/tephra-fallout-isopachs/blob/5a3f69f0288d586536c63357e11900b2c3789a7a/comparisons/wrapped-angular-covariance/idw-control/README.md) beat the wrapped bed in that band. None of these comparisons is fresh independent validation.
 
 ## Reading the figures
 
