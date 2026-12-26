@@ -1,0 +1,31 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "19423276a466b0b9c17b0243d8b5759a3d7a91271efdf6a2c9f342f4dadb9fb0",
+      "definition": "Sakurajima P3 fallout. Use the bracketed T-6 bed once at Matsumoto. The 17-E log remains in the phase register."
+    }
+  },
+  "accounts": "audits/Sakurajima-historical/matsumoto.md",
+  "previous_audit": "audits/Sakurajima-historical/phase-provenance.json",
+  "phase_register": "inputs/sakurajima-bunmei-phases.csv",
+  "phase_sha256": "f995e5070cceee3124ea40786725814e03e94cc84540c6c0277171a45c061819",
+  "fitting_sha256": "68c4c6dcd569c7ae83ef53771826f373101219fb5380bc53f5da519a60c385b3",
+  "rows_fitted": 115,
+  "reported_events": {
+    "measurement": 105,
+    "lower_limit": 2,
+    "interval": 5,
+    "upper_limit": 3
+  },
+  "source_sha256": {
+    "sources/sakurajima-satsuma/gsj-737.xlsx": "3365307898961dd5baa259b3969e8cf72fed3ae50c405f6398a375a996e90109"
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "IK-MI-SH",
+      "interpreted_upper_cm": 10,
+      "derivation": "Ikuta et al. (2016), pp. 92–93, 102–103, Figs. 1c, 2b and 4–6, doi:10.5575/geosoc.2016.0003. Upper pumice-rich interval at ~3.7–3.6 m elevation. Conditional on local retention.",
+      "qualifications": "The upper envelope applies to local fall if retained without export or substantial compaction. Immediate redeposition and sediment mixing are possible. The lower unsampled horizon contributes no thickness."
+    }
+  ]
+}

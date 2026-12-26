@@ -6,17 +6,17 @@
     "numerical_backend": "accelerated",
     "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Calbuco 2015 eruption",
-    "input_sha256": "81f2f2ea64397ac785205bd36a7c0b7fbe2a1be393728630e42a051b5fcc674b",
+    "input_sha256": "738aff3c55ec4b825c06b7d1f13372ba01c0019b7491fd9a5c66edd9dce0c29c",
     "inventory_sha256": "6b5c660335a4e4f509b7cb0c050f57829b25e0935c4a60973e236c19f9c2b2fc",
     "presentation": {
       "title": "Calbuco 2015 eruption",
       "age": "22\u201323 April 2015",
-      "target": "First two pulses \u00b7 256 sections including the KAL transects",
+      "target": "April fallout \u00b7 257 sites including the Bah\u00eda Craft T7 interval",
       "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
     },
-    "reported_source_sha256": "b6359f7f9be7d1102658a25245580200cd3c6e9e4c39284baf18774f3f11ea7f"
+    "reported_source_sha256": "90d0a5ca9234aed8a29900ab7eb15d3819947e85722a74c27579b5decdf72b10"
   },
-  "observations": 256,
+  "observations": 257,
   "training_rows": [
     139,
     236,
@@ -160,6 +160,7 @@
     35,
     193,
     103,
+    258,
     186,
     188,
     16,
@@ -278,7 +279,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "81f2f2ea64397ac785205bd36a7c0b7fbe2a1be393728630e42a051b5fcc674b",
+    "input_sha256": "738aff3c55ec4b825c06b7d1f13372ba01c0019b7491fd9a5c66edd9dce0c29c",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "crosswind",
@@ -320,31 +321,31 @@
       },
       {
         "start_km": 33.941125496954285,
-        "axis_deg": 45.65970481351439,
+        "axis_deg": 45.87714680199037,
         "gap_deg": 273.4225995013319,
         "centre_deg": 224.75983179360006,
-        "strength": 0.8897037153320444
+        "strength": 0.893243196306361
       },
       {
         "start_km": 48.0,
-        "axis_deg": 42.743248806391705,
+        "axis_deg": 42.890759428303234,
         "gap_deg": 273.4225995013319,
         "centre_deg": 224.75983179360006,
-        "strength": 0.907377646407229
+        "strength": 0.9051157278868694
       },
       {
         "start_km": 67.88225099390857,
-        "axis_deg": 42.07060041206317,
+        "axis_deg": 42.12389507094909,
         "gap_deg": 273.4225995013319,
         "centre_deg": 224.75983179360006,
-        "strength": 0.9174023180535332
+        "strength": 0.9166256188828963
       },
       {
         "start_km": 96.0,
-        "axis_deg": 42.241320509850794,
+        "axis_deg": 42.28820016156753,
         "gap_deg": 273.4225995013319,
         "centre_deg": 224.75983179360006,
-        "strength": 0.9149035366505168
+        "strength": 0.9142119118745681
       },
       {
         "start_km": 135.76450198781714,
@@ -366,18 +367,18 @@
     ],
     "distal_centres": 17,
     "inner_centres": 0,
-    "station_max_error_log10_cm": 0.0010923567925710809
+    "station_max_error_log10_cm": 0.0010970181722808614
   },
   "validation": {
     "distal": {
       "measured": 35,
       "minimum": 2,
       "upper": 4,
-      "interval": 23,
-      "measured_nll": 1.5892715939837347,
-      "minimum_nll": 1.2427745017859049,
-      "upper_nll": 0.11592275839545549,
-      "interval_nll": 2.185794796348017,
+      "interval": 24,
+      "measured_nll": 1.5314857859682849,
+      "minimum_nll": 1.2704993775199298,
+      "upper_nll": 0.11259529019468761,
+      "interval_nll": 2.1753293281440857,
       "coverage50": 0.45714285714285713,
       "coverage95": 1.0,
       "checks": true
@@ -386,24 +387,24 @@
       "measured": 188,
       "minimum": 8,
       "upper": 7,
-      "interval": 53,
-      "measured_nll": 1.3236976250199826,
-      "minimum_nll": 1.6938484726909502,
-      "upper_nll": 1.3349375751826962,
-      "interval_nll": 2.8654593621046103,
-      "coverage50": 0.5839959639769887,
-      "coverage95": 0.9482263335441704,
+      "interval": 54,
+      "measured_nll": 1.3275337582354334,
+      "minimum_nll": 1.75826739055662,
+      "upper_nll": 1.3475521219261568,
+      "interval_nll": 2.8440609254076117,
+      "coverage50": 0.6008568135584265,
+      "coverage95": 0.9405431824786664,
       "checks": true
     },
     "quadrants": {
       "measured": 188,
       "minimum": 8,
       "upper": 7,
-      "interval": 53,
-      "measured_nll": 2.02214115873932,
+      "interval": 54,
+      "measured_nll": 2.0216861195855698,
       "minimum_nll": 4.061362284768539,
       "upper_nll": 0.04581024091150384,
-      "interval_nll": 6.151240406762586,
+      "interval_nll": 6.107793349532021,
       "coverage50": 0.4832719459791283,
       "coverage95": 0.7440147329650092,
       "checks": true

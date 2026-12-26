@@ -6,17 +6,17 @@
     "numerical_backend": "accelerated",
     "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Kurile Lake KO",
-    "input_sha256": "c63a72f983f95581a0fba317f9afc6f6ff3b44fd00f1756d3367c60f91f5a219",
+    "input_sha256": "90f8ebe78cb2236fd1261f42590909c106c0f0cfdddb005fe63cbbf0c79f090b",
     "inventory_sha256": null,
     "presentation": {
       "title": "Kurile Lake KO (Kamchatka, Russia)",
       "age": "8.40 \u00b1 0.02 cal ka BP",
-      "target": "Kurile Lake airfall \u00b7 48 sites including three Sea of Okhotsk cores",
+      "target": "Kurile Lake airfall \u00b7 49 sites including Onekotan and three offshore cores",
       "age_source": "https://doi.org/10.1594/PANGAEA.995594"
     },
-    "reported_source_sha256": "aa44f2531a2730cb17e12211f59418ea117551691a5d86aefd74dd385497a064"
+    "reported_source_sha256": "5bfa928c397061222a4f0d14525da581bbb3728ef168022e93b12e70aaa6dae2"
   },
-  "observations": 48,
+  "observations": 49,
   "training_rows": [
     40,
     46,
@@ -53,6 +53,7 @@
     47,
     49,
     44,
+    50,
     14,
     12,
     11,
@@ -70,17 +71,24 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "c63a72f983f95581a0fba317f9afc6f6ff3b44fd00f1756d3367c60f91f5a219",
+    "input_sha256": "90f8ebe78cb2236fd1261f42590909c106c0f0cfdddb005fe63cbbf0c79f090b",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
     "regional_flanks": [
       {
         "start_km": 271.5290039756343,
-        "axis_deg": 342.8334458867371,
-        "gap_deg": 339.3840247738687,
-        "centre_deg": 160.74253210988968,
-        "strength": 1.0
+        "axis_deg": 333.9352111304841,
+        "gap_deg": 113.89879228419103,
+        "centre_deg": 273.48514835472855,
+        "strength": 0.06332128396130553
+      },
+      {
+        "start_km": 271.5290039756343,
+        "axis_deg": 333.9352111304841,
+        "gap_deg": 225.48523248967768,
+        "centre_deg": 103.79313596779419,
+        "strength": 0.8358690628473296
       },
       {
         "start_km": 384.0,
@@ -99,26 +107,26 @@
     ],
     "gap_thinning": null,
     "protected_arcs_deg": [],
-    "training_bearings": 48,
+    "training_bearings": 49,
     "rings_km": [
       870.9088423755647,
       1741.8176847511295,
       3483.635369502259,
       6967.270739004518
     ],
-    "station_max_error_log10_cm": 0.0008231850367068083
+    "station_max_error_log10_cm": 0.0008030725308705577
   },
   "validation": {
     "distal": {
-      "measured": 11,
+      "measured": 12,
       "minimum": 0,
       "upper": 0,
       "interval": 1,
-      "measured_nll": 1.2964399218073075,
+      "measured_nll": 1.328447303090769,
       "minimum_nll": null,
       "upper_nll": null,
-      "interval_nll": 1.8205536575622392,
-      "coverage50": 0.9090909090909091,
+      "interval_nll": 1.8670994359142101,
+      "coverage50": 0.75,
       "coverage95": 1.0,
       "checks": true
     },
@@ -126,26 +134,26 @@
       "measured": 40,
       "minimum": 5,
       "upper": 0,
-      "interval": 3,
-      "measured_nll": 1.5834755291824398,
-      "minimum_nll": 1.3547156173789086,
+      "interval": 4,
+      "measured_nll": 1.5952752020587788,
+      "minimum_nll": 1.616994616997455,
       "upper_nll": null,
-      "interval_nll": 3.5946557860396324,
-      "coverage50": 0.6551136363636363,
-      "coverage95": 0.9545454545454546,
+      "interval_nll": 3.3900710420754923,
+      "coverage50": 0.5320346320346321,
+      "coverage95": 0.9564393939393939,
       "checks": true
     },
     "quadrants": {
       "measured": 40,
       "minimum": 5,
       "upper": 0,
-      "interval": 3,
-      "measured_nll": 1.972989449724293,
-      "minimum_nll": 1.9085353460228227,
+      "interval": 4,
+      "measured_nll": 2.0124049290706445,
+      "minimum_nll": 1.9663973970024333,
       "upper_nll": null,
-      "interval_nll": 6.105562259719787,
+      "interval_nll": 5.172372768289332,
       "coverage50": 0.5625,
-      "coverage95": 0.8181818181818181,
+      "coverage95": 0.8106060606060606,
       "checks": true
     }
   },

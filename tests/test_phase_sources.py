@@ -21,10 +21,13 @@ BTM_POSITIONS = {
 }
 
 
+RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK"}
+
+
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 161, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012"}, 20, 33, 14),
-    ("mazama", 536, set(inv.MAZAMA_ADDITIONS) |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 33, 122),
+    ("mazama", 541, set(inv.MAZAMA_ADDITIONS) | RAINIER |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 123),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -37,6 +40,8 @@ def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, range
     for r in inv.rows(path):
         if slug == "b-tm" and r["SectionID"] in BTM_POSITIONS:
             assert (r["Lat"], r["Lon"]) == BTM_POSITIONS[r["SectionID"]]
+        elif slug == "mazama" and r["SectionID"] == "B2020-104":
+            assert (r["Lon"], r["Lat"]) == ("-121.6469", "46.9210")
         elif r["SectionID"] in raw:
             assert all(float(r[k]) == float(raw[r["SectionID"]][k]) for k in ("Lon", "Lat"))
     d = table.data
@@ -93,7 +98,7 @@ def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
     for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012"}, 153),
-                               ("mazama", set(inv.MAZAMA_ADDITIONS), 323)):
+                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER, 328)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -109,7 +114,11 @@ def test_expanded_field_editions():
             assert len({(r["Lat"], r["Lon"]) for r in current.values()}) == n
             assert current["kase-nakanogawa"] == dict(base["kase-nakanogawa"], Site="Nakanogawa hand core")
         else:
-            assert changed == {"Y1990-A104"}
+            assert changed == {"Y1990-A104", "B2020-104"}
+            original, revised = base["B2020-104"], current["B2020-104"]
+            assert float(original["Thickness"]) == 6
+            assert (revised["Kind"], revised["Lower_cm"], revised["Upper_cm"]) == ("interval", "5", "6")
+            assert (revised["Lon"], revised["Lat"]) == ("-121.6469", "46.9210")
             before, after = base["Y1990-A104"], current["Y1990-A104"]
             assert (before["Limit_cm"], after["Limit_cm"]) == ("43.0", "30.0")
             assert after == dict(before, Limit_cm="30.0", Evidence=after["Evidence"],
@@ -128,7 +137,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 229, 43, 212),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 230, 44, 213),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -510,7 +519,7 @@ def test_hudson_two_falls_and_partial_columns():
     survey = list(inv.hudson_survey(phases))
     assert inv.expanded_phase_bytes(record["slug"], phases, survey) == path.read_bytes()
     p = inv.index(inv.rows(path), "EvidenceID")
-    assert len(p) == 150 and len({r["SectionID"] for r in p.values()}) == 133
+    assert len(p) == 151 and len({r["SectionID"] for r in p.values()}) == 134
     assert all(r["Reference"] and r["SequenceScope"] != "cumulative_all" for r in p.values())
     table = read_phases(path)
     phases = ("I", "II-A", "II-B", "II-C", "II-late")
@@ -522,15 +531,16 @@ def test_hudson_two_falls_and_partial_columns():
     interim = {f"H91-I0{i}" for i in range(1, 6)}
     assert all(p[k]["PhaseAttribution"] == "ambiguous" for k in interim)
     assert set(design(table, phases).unresolved) == interim
-    assert len(strict.unresolved) == 106
+    assert len(strict.unresolved) == 107
+    assert (p["H91-PC0607B"]["Thickness"], p["H91-PC0607B"]["SectionCompleteness"]) == ("1", "complete")
     assert p["H91-I05"]["Kind"] == "upper_limit" and p["H91-I05"]["Limit_cm"] == "1"
     assert (p["H91-PC"]["Lower_cm"], p["H91-PC"]["Upper_cm"]) == ("0.5", "0.7")
 
     edition = record
     survey = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
     fit = inv.index(inv.rows(inv.DATA / edition["file"]), "EvidenceID")
-    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 128
-    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 27, "interval": 4, "measurement": 97}
+    assert len(survey) == len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 129
+    assert Counter(r["Kind"] for r in survey.values()) == {"lower_limit": 27, "interval": 4, "measurement": 98}
     assert not interim & survey.keys()
     assert {r["EvidenceID"] for r in original} - survey.keys() == {"H91-T-LS_G04"}
     for r in original:
@@ -565,7 +575,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 117, 1]
-    assert len(fields.assumed_totals) == 188 and len(fields.unresolved) == 21
+    assert len(fields.assumed_totals) == 193 and len(fields.unresolved) == 21
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}
     assert "S2023-CONNLEY2" not in {r.evidence for r in table.readings}

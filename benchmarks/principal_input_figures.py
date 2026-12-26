@@ -798,7 +798,7 @@ def packet(record):
     xy, rows, meta, ledger = audited_rows(record)
     bounds = padded_bounds(np.vstack((xy, [0, 0])), .09)
     slug = record["slug"]
-    split_narrow = slug in {"aira-osumi", "kikai-akahoya", "calbuco-2015", LA_PALMA, ST_VINCENT}
+    split_narrow = slug in {"shikotsu-1", "mazama", "aira-osumi", "kikai-akahoya", "calbuco-2015", LA_PALMA, ST_VINCENT}
     panels, splits = align_detail_panels(slug, xy, detail_panels(xy, bounds, split_narrow=split_narrow))
     if slug in CONTEXT_INDEX:
         separate_near_vent_frames(xy, panels, NEAR_VENT[slug][1])

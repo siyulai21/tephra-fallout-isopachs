@@ -2,9 +2,18 @@
 
 [Two-pulse map](../../../eruptions/calbuco-2015/results/angular-reach+regional-flanks/deposit.png) · [Reported field](../../inputs/calbuco-2015-field-review-reported.csv) · [Fitting table](../../inputs/calbuco-2015-field-review-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
 
+## Lago Nahuel Huapi
+
+The [Bahía Craft core audit](BAHIA_CRAFT.md) adds T7, a buried Calbuco
+fall in the Las Piedritas prodelta. The inferred 0.3–1 cm reading
+spans the plotted bed and its radiographic margins. The 3 cm value
+in the study is depth in the core. This brings the survey to **257
+sites and 279 phase rows**. The earlier land survey and comparisons
+below retain their original counts.
+
 ## Chilean station registers
 
-**The December 26 review adds 45 measured sites** to the 211-site survey. The [phase table](../../inputs/calbuco-2015-phases.csv) now has 278 rows at 256 sites. The regional addition is the 23 May 2015 traverse south of Lago Rupanco. KAL-39 through KAL-43 record 0.2, 0.3, 0.8, 1.5 and 1.5 cm at 51–56 km from the catalogue vent. The closest previous stations are 18–21 km away. These are field readings. No contour or regional mean enters the table.
+**The December 26 land review added 45 measured sites** to the 211-site survey. The [phase table](../../inputs/calbuco-2015-phases.csv) then had 278 rows at 256 sites. The regional addition is the 23 May 2015 traverse south of Lago Rupanco. KAL-39 through KAL-43 record 0.2, 0.3, 0.8, 1.5 and 1.5 cm at 51–56 km from the catalogue vent. The closest previous stations are 18–21 km away. These are field readings. No contour or regional mean enters the table.
 
 ### Segura Acevedo, Anexo 2
 

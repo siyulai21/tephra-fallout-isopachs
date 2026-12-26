@@ -407,6 +407,23 @@ def mazama_retained(reported):
                Qualification="Minimum on climactic fallout assuming retention without local thickening of the "
                              "lower two layers. Unknown primary contribution to the reworked cap. Earlier pumice "
                              "and divider ash remain separate in the phase register.")
+    # Mullineaux (1974), measured sections A–D, and the two Rainier
+    # pedons. D is the primary log for the compiled McNeeley reading.
+    sites = index(retained, "EvidenceID")
+    for field in rows(DATA / "audits/Mazama/rainier.csv"):
+        key = field["EvidenceID"]
+        if key == "B2020-104":
+            if sites[key]["Thickness"] != "6":
+                raise ValueError("Check the original McNeeley reading")
+            site = sites[key]
+        else:
+            if key in sites:
+                raise ValueError(f"Duplicate layer O section {key}")
+            site = dict.fromkeys(retained[0], "")
+            site["Pseudo"] = "No"
+            retained.append(site)
+            sites[key] = site
+        site.update(field, ReportedLower_cm=field["Lower_cm"], ReportedUpper_cm=field["Upper_cm"])
     return retained
 
 
@@ -876,6 +893,15 @@ def aira_phases(reported):
         cm = (Decimal(base) - Decimal(top)) * 100
         yield phase_row(key, key, f"Lake Biwa BIW07-{i}", *xy, vent, "undifferentiated",
                         format(cm.normalize(), "f"), ref, scope="undifferentiated_distal", attribution="unknown")
+
+    # Matsumoto trench 1. Layer XII includes both the basal fine ash
+    # and the pumice-bearing upper ash. No regional pulse tie is given.
+    yield phase_row("AT-MAT-T1", "AT-MAT-T1", "Matsumoto excavation, Kunitomi, T-1",
+                    "131.37349", "31.99062", vent, "undifferentiated", 18,
+                    "Miyazaki Prefectural Archaeological Center (2001), report 44, "
+                    "doi:10.24484/sitereports.3823, pp. 72–74, Fig. 43, T-1 XII. "
+                    "AT by facies, 3 + 15 cm. Excavation proxy from Fig. 3, inferred Tokyo datum.",
+                    scope="undifferentiated_distal", attribution="unknown")
 
 
 def ulleung_at(path, vent):
@@ -1580,6 +1606,15 @@ def hudson_phases(reported):
                         scope="undifferentiated_distal", attribution="unknown")
 
 
+    # Stern et al. (2016) Table 1 locates the B core only.
+    key = "H91-PC0607B"
+    yield phase_row(key, key, "Anónima bog PC0607B", "-72.373025000", "-47.245500000", vent,
+                    "undifferentiated", "1",
+                    "Stern et al. (2016), doi:10.5027/andgeoV43n1-a01, §3.3, Table 1, Anónima PC0607B T1 "
+                    "at 7–8 cm, 1 cm. Table 7 analyses PC0607A, 5–6 cm.",
+                    scope="undifferentiated_distal", attribution="unknown")
+
+
 def hudson_survey(phases):
     """Use the final surveys once, with no overlap from the 13 August reports."""
     for r in section_survey(t for t in phases if t["Phases"] != "II-in-progress"):
@@ -1681,6 +1716,9 @@ def calbuco_survey(phases):
                 # CAL112 has a separate original estimate. The surviving range
                 # supplies only a floor for the complete airfall in this edition.
                 basis = "preserved"
+        elif key == "L24-PIE1-10422-T7":
+            basis, date = "Scaled core radiograph and plotted band", "April 2022"
+            qualifier = "Inferred reading range. No separate pulse contacts."
         elif key == "GA-CALRO-2":
             basis, date = "logged fall beds", "06 Jan 2019"
         elif key in kal:
@@ -1719,6 +1757,10 @@ def preserved_survey(slug, phases):
         # Candidate correlations do not divide the measured marker thickness.
         # Only the basal U1 beds beneath currents give new sequence minima.
         return list(section_survey(phases, use_coverage=True, preserve_single=True))
+    if slug == "sakurajima-bunmei":
+        # Matsumoto, Fig. 43. Only trench 6 brackets the thin white ash.
+        # Keep 17-E as a second log within the same excavation footprint.
+        phases = [r for r in phases if r["SectionID"] != "MAT-17E"]
     if slug in {"sakurajima-satsuma", "sakurajima-bunmei", "hunga-2022"}:
         # Preserve the field team's undivided readings, including ranges and
         # ceilings. Two S2 columns bound the surviving fallout between PDCs.
@@ -1761,6 +1803,7 @@ def expanded_phase_bytes(slug, phases, survey):
         # for the contact pairs and reworked caps, and Morgan et al. (2023) Fig. 4.
         if slug == "mazama" and key in {
                 "169S-1033B", "169S-1034B", "M2018-OVERLAND", "M2018-SOLDIER",
+                "M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK",
                 "S2022-GOOSE", "D2025-LOST", "J1985-FLODELLE",
                 "M2014-CLELAND-F", "S2009-FOY-A", "R2006-CYP-T", "R2006-CYP-W",
                 "B2020-182", "B2020-183", "B2020-184",
@@ -1771,7 +1814,7 @@ def expanded_phase_bytes(slug, phases, survey):
         # Streeter §§2.3–2.4, 3.2–3.3 and Lawson's contact notes, plus Fagel
         # Fig. 2. The whole local layer can be visible without a pulse tie.
         if slug == "hudson-1991" and key in {
-                "H91-C-LM06a",
+                "H91-C-LM06a", "H91-PC0607B",
                 *(f"H91-T-CCL{lake}_S{i:02d}" for lake in (1, 2, 3)
                   for i in range(1, 7) if (lake, i) != (2, 6)),
                 "H91-C-LS01", "H91-C-LS02", "H91-C-LS03", "H91-C-LS04", "H91-C-LS05a",
@@ -1801,7 +1844,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 "AT-03GHP-02", "AT-03GHP-03", "AT-03GHP-05", "AT-13PT-P4",
                 "AT-P103", "AT-KH77-3-M3", "AT-KH79-3-C3", "AT-P124", "AT-P127", "AT-V28-268",
                 "AT-T1", "AT-KH69-2-25", "AT-St.6920", "AT-KT84-14-P1", "AT-KH82-4-8",
-                "AT-KH76-2-7", "AT-CSH1"}:
+                "AT-KH76-2-7", "AT-CSH1", "AT-MAT-T1"}:
             complete.add(key)
             continue
         if all(r["SequenceScope"] == "undifferentiated_distal" for r in beds):
@@ -1918,13 +1961,18 @@ def verify_companions():
             # The legacy Aso-4 sheet also contains six display-only points.
             opening_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in reported if not r.get("Pseudo")}
             expanded_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in survey}
-            if slug == "aso-4":
+            if slug in {"aso-4", "sakurajima-bunmei"}:
                 original = index([r for r in reported if not r.get("Pseudo")], "EvidenceID")
                 current = index(survey, "EvidenceID")
-                for key, (before, after) in ASO_POSITIONS.items():
+                positions = ASO_POSITIONS if slug == "aso-4" else {
+                    # Matsumoto, excavation grid in Fig. 3 replaces the site DMS.
+                    "GSJ-1D-08": (("131.37379899999999", "32.003500000000003"),
+                                  ("131.37349", "31.99062")),
+                }
+                for key, (before, after) in positions.items():
                     for station, xy in ((original[key], before), (current[key], after)):
                         if (station["Lon"], station["Lat"]) != xy:
-                            raise ValueError(f"Check the Aso-4 location for {key}")
+                            raise ValueError(f"Check the {slug} location for {key}")
                     opening_xy.remove(tuple(map(Decimal, before)))
                     opening_xy.add(tuple(map(Decimal, after)))
             if not opening_xy <= expanded_xy or len(expanded_xy) != len(survey):

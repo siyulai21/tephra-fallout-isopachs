@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/cordon-caulle-2011-expanded-fitting.csv",
-  "input_sha256": "2561e447f3a64934fbf7bbee97ba81e7b8b7bc9c9b37a21ce8673ca7af745b3a",
+  "input_sha256": "1d4c19b4f039ebb06ce73241f88d41bf7a991b5505bba45d07e87fa559384bee",
   "presentation": {
     "title": "Cord\u00f3n Caulle 2011 eruption",
     "age": "June 2011",
-    "target": "Units I\u2013III and distal fallout \u00b7 4 whole sections and 88 minima",
+    "target": "Preserved fallout \u00b7 93 sites including Bah\u00eda Craft T6",
     "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
   },
   "projection": "+proj=laea +lat_0=-40.533333333 +lon_0=-72.133333333 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,9 +14,9 @@
   ],
   "reported_counts": {
     "Lower limit": 88,
-    "Measured": 4
+    "Measured": 5
   },
-  "n_rows": 92,
+  "n_rows": 93,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -28.734497439097392,
@@ -80,7 +80,8 @@
         66,
         67,
         68,
-        69
+        69,
+        94
       ]
     },
     {
@@ -248,7 +249,7 @@
       6,
       8
     ],
-    "observations": 61,
+    "observations": 62,
     "split_details": [
       {
         "original_detail": 3,
@@ -261,23 +262,23 @@
     ]
   },
   "row_sources": "data/inputs/cordon-caulle-2011-phases.csv",
-  "row_sources_sha256": "67317987457b8eba963ced1e5a4543b292b1bbe6fa90cc4b5692ef4382fcb52c",
+  "row_sources_sha256": "fe44eb191b8888c48a812cb094f5ee87079639f83398a0d0752c9bdbb9c4ee58",
   "reported_input": "data/inputs/cordon-caulle-2011-expanded-reported.csv",
-  "reported_input_sha256": "eb7d4a8b51c7aca06b7b255e12c538ba5b2037e9efa5431b008008fb3c06e1ce",
-  "audit": "data/audits/cordon-caulle-2011/lakes-provenance.json",
-  "audit_sha256": "484d5994eff21557919d55b4af947d59c7db4d265c71d676851c5027febb514e",
+  "reported_input_sha256": "b08651456d6de1c810de3f589af05169033718acc7fcffa73708f2f711b68371",
+  "audit": "data/audits/cordon-caulle-2011/craft-provenance.json",
+  "audit_sha256": "5e71483c475b164dbeb0e9035590d3d0b55fdeb87d9676d7184ff37f0201d6f9",
   "files_sha256": {
-    "overview.png": "7c33dbb03aa8d817d29553b1b7b9fe3e1f0f3d1db89c7df1893fa619821a3e2d",
-    "detail-01.png": "0787229a6a4b54d550879a5e34a3bdf0c397623827c3ada757247dac38212133",
-    "detail-02.png": "665bd465ff18f2518768cac40962d4b9fec9d17e2cda64e8a1afcfb8a836f29d",
-    "detail-03.png": "678120600b6724ec4b0d9f6fb3f0f6bb35c321591cea1e17f37966d4fd14558a",
-    "detail-04.png": "b794c0de001f0529b6979da0747710a027fcd0f71155d9f438983a745ef1043c",
-    "detail-05.png": "3272b43330c278c913a1d860733e2549daf09e5b8333aba6e5aead1bd9c9f1f9",
-    "detail-06.png": "33033ae428b922982f9ae275cf6825d89b34ab131e1129e28c04d0376c72ef59",
-    "detail-07.png": "dea89db5579d0343274689f74cc0eea2a95bfc32c62e1dc3bde6196e6b63fe72",
-    "detail-08.png": "6225aed7e803fcb53e3f5a0ffa1edffcd924b7c85e9b0e9b095205d58122481b",
-    "near-vent.png": "7b29f40aa187af23405a48561dec3df9db3e327c0b771e6fdd822d15639318c7",
-    "sites.csv": "50055af79c3dfc7aed2034d4521185c9fc95cc86940a0a380b9fea66e29d93a0",
-    "README.md": "e0cc362c8967c9974fb242bd20c3ebaee4a610ef9076ab39f87f0a39f2d5dc4f"
+    "overview.png": "a7a80730507502e9011666dfcc931f0f9c62a3e44982eac5ab22fe4273022ee8",
+    "detail-01.png": "35851fce9e98095168fe266c7eeb6e19f0f7e5de0be5caa8d21fd95b1dca44da",
+    "detail-02.png": "eaacbefeb20dd392448816af3702bfbdc8ff85f8fb9f1c4a2eb0072ed25c4989",
+    "detail-03.png": "d6cf47ff047f421760015cf91867ece02b4a961847b2e6dd95f006483152e6c3",
+    "detail-04.png": "ec23748af3c624a77d93f9f6af852d7f1a284652811a4d1f30e13a03513fb0cb",
+    "detail-05.png": "c00d0b1021c9bda3fbfcd4a2679e935178493a4d79e9dcb76ab1a689db45ffbf",
+    "detail-06.png": "822fe6d340daa843279614f02308a4812a1e6b12c17c6e3a574eb34644032f19",
+    "detail-07.png": "a21b455b0b95f7706d8b4de6fa99b593add868772a766e6e69f254f9bd427679",
+    "detail-08.png": "c7ea5b8c9114fedbe5622e78ed3759ca44df58dd2190252b9de9f49e8df7dafb",
+    "near-vent.png": "15c6eff9a3e6545e54700e5ae9f529e8e9bbfc47286169e2474a8b3cda9bada5",
+    "sites.csv": "c95c076167fe36818600fc0854c4e046a72a826671fb3293beeaf73e16e90c57",
+    "README.md": "e91e97bff90f9dd83fee0eff0fe4a8aa22b125e59843656dd4552d001c06731c"
   }
 }

@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/kikai-akahoya-unit-a-reported.csv) · [Fitting CSV](../../data/inputs/kikai-akahoya-unit-a-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/kikai-akahoya/ky-provenance.json)
 
-[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [225 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 32 complete, 193 partial
+[Phase observations](../../data/inputs/kikai-akahoya-phases.csv) · [226 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 33 complete, 193 partial
 
 Unit A trends east to northeast across southern Kyushu. The 2 cm outline extends over unsampled sea, especially along the eastern flank. At the approximate Yoshimoto Bridge core the median is 8.7 cm against 21 cm recovered. This core replaces KA-2023010707 in the outer band. Later K-Ah sections stay outside this field. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

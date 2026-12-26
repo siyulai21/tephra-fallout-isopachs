@@ -2,6 +2,8 @@
 
 **Current primary survey** · [115 sites and holdout scores](../../../eruptions/sakurajima-bunmei/README.md) · [Three-scale map](../../../eruptions/sakurajima-bunmei/results/angular-reach+regional-flanks/deposit.png)
 
+[Matsumoto and the GSJ site notes](matsumoto.md) replace the 1 cm ceiling with the 0.3 cm T-6 bed. A second 0.2 cm exposure at 17-E is retained separately for phase analysis. Eight other P3 readings are scaled section estimates.
+
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
 The same excavation preserves five measurable Bunmei beds with a damaged top and three An-ei units between soils. Keep the beds separate within each eruption. The older maps describe undivided deposits at most other localities.
@@ -16,9 +18,9 @@ The same excavation preserves five measurable Bunmei beds with a damaged top and
 * At Shimayama (pp. 91–92, Fig. 1b), SY3 and SY3CT, No. 3 and SY4 are separate holes within about 30 m. SY3 lies about 0.22 km from P3-L01, inside the 0.31 km registration allowance. Reworked upper material and unresolved overlap with the mapped limit preclude an independent transfer. The SH3 and Shimayama correlations supply no An-ei thickness.
 * [Araya et al. (2024), §3.1](https://doi.org/10.1029/2023JB028558) and [supplement, p. 2, Fig. S1a–b](https://assets-eu.researchsquare.com/files/rs-2138256/v1/21c25f6ef8cc3663d91f65ff.pdf) show the 1471 pumice fall between soils at both outcrops. Use one verified total for the P3 target at each, **210 cm at Yunohira and 10 cm at Nagasakibana**. At Yunohira the four local divisions A–D span about 204 cm by the graphic scale (127.68 PDF points against 62.46 points per metre). Keep the printed 210 cm. The drawing cannot support both that exact total and separate component readings. At Nagasakibana the thin basal bed lies below the 1779 sequence. Neither station is a second face of KURP. The supplement SHA-256 is `f67de6daae2ccb6e971fb21570ce4f64558ef787f9bfd2379facd5bb703c68bf`.
 
-The revised [115-site survey](../../../eruptions/sakurajima-bunmei/README.md) contains 104 measured beds, two minima, five ranges and four upper limits. The [phase register](../../inputs/sakurajima-bunmei-phases.csv) has 119 rows in 113 complete and two partial sections. The [older 114-site file](../../replay/sakurajima-bunmei-kurp-fitting.csv) and [receipt](kurp-provenance.json) retain the pre-Shirahama comparison. SH3-1 appears on [detail 7](../../../eruptions/sakurajima-bunmei/observations/detail-07.png).
+The revised [115-site survey](../../../eruptions/sakurajima-bunmei/README.md) contains 105 measured beds, two minima, five ranges and three upper limits. The [phase register](../../inputs/sakurajima-bunmei-phases.csv) has 120 rows in 113 complete and three partial sections. The [older 114-site file](../../replay/sakurajima-bunmei-kurp-fitting.csv) and [receipt](kurp-provenance.json) retain the pre-Shirahama comparison. SH3-1 appears on [detail 7](../../../eruptions/sakurajima-bunmei/observations/detail-07.png).
 
-### Influence of Shirahama
+### Influence of Shirahama before the Matsumoto revision
 
 With regional flanks the median bulk volume falls from 0.5496 to **0.5454 km³**. The 4 cm outline encloses 109 of 115 sites. Beyond it at SH3-1, the 1.75 cm median lies below the 10 cm ceiling. A 182° gap leaves the western flank poorly constrained. The 32 cm line misses 19 of 43 measured beds at least that thick.
 

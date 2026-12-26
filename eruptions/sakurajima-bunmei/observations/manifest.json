@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/sakurajima-bunmei-expanded-fitting.csv",
-  "input_sha256": "c9085bd2ca8e25fc55c7d91fbcb5587825e7add416a8aea4c4dd42e712577312",
+  "input_sha256": "68c4c6dcd569c7ae83ef53771826f373101219fb5380bc53f5da519a60c385b3",
   "presentation": {
     "title": "Sakurajima Bunmei eruption",
     "age": "1471\u20131476 CE",
-    "target": "P3 fallout \u00b7 115 sections including Kurokami and Shirahama",
+    "target": "P3 fallout \u00b7 115 sites including Matsumoto trench 6",
     "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
   },
   "projection": "+proj=laea +lat_0=31.577222222222222 +lon_0=130.6588888888889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,9 +14,9 @@
   ],
   "reported_counts": {
     "Lower limit": 2,
-    "Measured": 104,
+    "Measured": 105,
     "Range": 5,
-    "Upper limit": 4
+    "Upper limit": 3
   },
   "n_rows": 115,
   "pseudo_rows_omitted": [],
@@ -24,10 +24,10 @@
     -14.305717252915084,
     -12.218409091732374,
     85.14055338104947,
-    55.07190379915226
+    53.64352249346859
   ],
   "colour_limits_cm": [
-    1.0,
+    0.3,
     1000.0
   ],
   "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
@@ -195,7 +195,7 @@
         32.22343190103382,
         4.2602066949461435,
         82.56154858379865,
-        52.49289900190144
+        51.06451769621777
       ],
       "input_rows": [
         34,
@@ -282,23 +282,23 @@
     ]
   },
   "row_sources": "data/inputs/sakurajima-bunmei-phases.csv",
-  "row_sources_sha256": "ebf9fb4b2723c8406ae11c2b82b784232a15b8c18c0f44b5a387fb882b5cd15c",
+  "row_sources_sha256": "f995e5070cceee3124ea40786725814e03e94cc84540c6c0277171a45c061819",
   "reported_input": "data/inputs/sakurajima-bunmei-expanded-reported.csv",
-  "reported_input_sha256": "5ab44718369bfe5135ed0647973243dafd36b65cacd22dc9e06b827525ea8328",
-  "audit": "data/audits/Sakurajima-historical/phase-provenance.json",
-  "audit_sha256": "3b9d7f7f141a8f06baac7490177e2da7eec1f97c0515a4c68d3b4fb05d5620d3",
+  "reported_input_sha256": "19423276a466b0b9c17b0243d8b5759a3d7a91271efdf6a2c9f342f4dadb9fb0",
+  "audit": "data/audits/Sakurajima-historical/matsumoto-provenance.json",
+  "audit_sha256": "a9a0d29ae6a3f1a663d768e573e13a2fe11dd626c89009aaf8dbab9ce4f45014",
   "files_sha256": {
-    "overview.png": "3da37a38f2e69ffa7b642a02bc10dae5bc1560692d7e202a7d4355ef49186366",
-    "detail-01.png": "7ff8a22a2bd5baf82dc9ecb2552f7dfa4545cf58324c9a8857f8b2cdccf19d4b",
-    "detail-02.png": "bf463437720eaf10918bde9957038758b4a95f2b9b8c4f17de6b4845356cb021",
-    "detail-03.png": "ee81676b5c1c6aa9eb8462201555235fcd96e6b9453e8feca4ee33b97ed7b15d",
-    "detail-04.png": "c64964861ecefb9ce43a1029ebcb4a04e2e84bd544ee26d3e389dee52d782897",
-    "detail-05.png": "d26847fafd7254f9d648d32290465c2bbbddca686137236dbf6cbce7cc726bcd",
-    "detail-06.png": "374b39f2ee9e2e3dac8c30c4102abcd7cdd91bb0ca83e33b442ae7aad4f4a576",
-    "detail-07.png": "15b552f00b8a1ba272a36aefb9f6f3711e16409955101aa3a641fea88a9d06f7",
-    "detail-08.png": "9a7fc94051a3fbfaa5056866ceae09672d8950d74cb76d99c69f7b9c6020d9a2",
-    "near-vent.png": "0466fccae9d067415469c6dd0d71dbe46c82c375759547661f68ebfb0c21ffb5",
-    "sites.csv": "b2b4faa077b4ba630b38da6d0074e8b968b6fb60999e8913af174e5a721410b5",
-    "README.md": "38bbcb8f34ecb5ea04af2f38b3cee59086e92beb01708416744a209077cb46b2"
+    "overview.png": "ed31ce10446f8f9bc24d5652701f3560d6ae86df7d82777991d86aa825d4150e",
+    "detail-01.png": "c1e8c337afc76ff40409eb4f3615570b34d6e863e33543ba2690bf00c54b8359",
+    "detail-02.png": "91acaa147e799f62c57514635f74102148ab67fbf7a5e596fbc4b17c6c2f5327",
+    "detail-03.png": "94bc78b43d958d5fca03566f17d67c4b952478cabbe36a2ce7bd9ffae316da06",
+    "detail-04.png": "fd39d94d8c87832204cee5492dc1f02b4e2744d3aef70aeb7c7dfe830541440e",
+    "detail-05.png": "4bc3ed0978e51d0790954d1f21b39f3b44c938da745a5d9d2eec8f6076552473",
+    "detail-06.png": "972a1c809ae8a561d122df3e9e46ab56c60a07768aaf03092930dfd2381bf3ee",
+    "detail-07.png": "89851bb154a0bc2311cf27523a5e3eefb6ef376834e415d5df0d2a808280095d",
+    "detail-08.png": "cd38cba6b348a7f555ff7960ed86df792d92eaa063a4f3229f6525132e1522b0",
+    "near-vent.png": "858c57f3e488aa5b9432fd6b7e9c3135ffe1571597d608f722b11d0f9cf6baeb",
+    "sites.csv": "2b273cfff9fc4fe7869348058b25f91e4b326768c1cf931008a3490239d30d65",
+    "README.md": "92bae6baa46b21f38a17b99b2267f6ed559b75b974a754703e88d228041dc0df"
   }
 }

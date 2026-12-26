@@ -49,8 +49,8 @@ def test_interval_score_in_mixture_and_normal_likelihood():
 def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
     data, meta = audited_data(resolve_dataset("Mazama"))
     assert (len(data.xy), meta["n_measurements"], meta["n_intervals"],
-            meta["n_lower_limits"], meta["n_upper_limits"]) == (323, 180, 29, 0, 114)
-    assert meta["n_reported_measurements"] == 49 and data.reported_minimum.sum() == 131
+            meta["n_lower_limits"], meta["n_upper_limits"]) == (328, 182, 31, 0, 115)
+    assert meta["n_reported_measurements"] == 51 and data.reported_minimum.sum() == 131
     from src.empirical_isopach.core.catalog import data_directory, dataset_record
     record = dataset_record(resolve_dataset("Mazama"))
     pre_paisley, = (item for item in record["previous_inputs"]
@@ -59,8 +59,17 @@ def test_registered_mazama_is_new_input_and_legacy_rows_stay_available():
         previous = list(csv.DictReader(stream))
     cave, = (row for row in previous if row["EvidenceID"] == "S2023-CONNLEY2")
     assert (cave["Kind"], cave["Lower_cm"], cave["Upper_cm"]) == ("interval", "28", "30")
+    pre_rainier, = (item for item in record["previous_inputs"]
+                    if item["file"] == "replay/mazama-pre-rainier-fitting.csv")
+    with (data_directory() / pre_rainier["file"]).open(newline="") as stream:
+        retained = list(csv.DictReader(stream))
+    assert retained == [row for row in previous if row != cave]
     with resolve_dataset("Mazama").open(newline="") as stream:
-        assert list(csv.DictReader(stream)) == [row for row in previous if row != cave]
+        latest = {row["EvidenceID"]: row for row in csv.DictReader(stream)}
+    assert latest.keys() - {r["EvidenceID"] for r in retained} == {
+        "M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK"}
+    assert [r["EvidenceID"] for r in retained if latest[r["EvidenceID"]] != r] == ["B2020-104"]
+    assert latest["B2020-104"]["Kind"] == "interval"
     montana, = (item for item in record["previous_inputs"] if item["file"] == "replay/mazama-montana-fitting.csv")
     before, historical = audited_data(data_directory() / montana["file"])
     assert (len(before.xy), historical["n_measurements"], historical["n_intervals"],

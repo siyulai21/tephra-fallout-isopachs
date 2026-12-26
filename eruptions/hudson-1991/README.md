@@ -1,24 +1,24 @@
 # Cerro Hudson eruption
 
-**Eruption age** 8–15 August 1991 · **Mapped fallout** Both August falls · 27 minima, four ranges and 97 measured beds. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions)
+**Eruption age** 8–15 August 1991 · **Mapped fallout** Both August falls · 27 minima, four ranges and 98 measured beds. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 128 observations · **5.317 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 129 observations · **5.475 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hudson-1991/serena-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-1991/PHASES.md)
+[Reported CSV](../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../data/inputs/hudson-1991-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/hudson-1991/cochrane-provenance.json) · [Field audit and sensitivity](../../data/audits/hudson-1991/PHASES.md)
 
-[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [133 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 93 complete, 40 partial
+[Phase observations](../../data/inputs/hudson-1991-phases.csv) · [134 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 94 complete, 40 partial
 
-The southeast 2 cm contour encloses 123 of 128 positions. The model gives 9.10 cm at Laguna Serena LS01 against the inferred 5.5 cm. Only two port observations constrain the first fall. The 205° gap and a quadrant log loss of 3.29 limit interpretation of the northern lobe and extrapolation between the falls. **The 204.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The 2 cm outline encloses 123 of 129 sites, with a long southeastern tail. At the Anónima bog the median is 0.63 cm against a 1 cm bed. The bog enters the distal holdout. Western closure spans a 205° gap and quadrant loss remains large. **The 204.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Cerro Hudson eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 2 cm outer contour encloses 123 of 128 accepted records. The largest gap between station bearings spans 204.9° clockwise from 169.1°. It accounts for **0.545 km³ (10.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 123 of 129 accepted records. The largest gap between station bearings spans 204.9° clockwise from 169.1°. It accounts for **0.532 km³ (9.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 615 cm at the vent. The nearest accepted site is 35.8 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 639 cm at the vent. The nearest accepted site is 35.8 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 97 | 0.719 | 93.6% | 27 | 1.829 |
-| Quadrants | 97 | 3.291 | 100.0% | 27 | 2.123 |
-| Outer distance band | 24 | 0.808 | 95.8% | 5 | 1.505 |
+| Geographic blocks | 98 | 0.685 | 93.9% | 27 | 2.066 |
+| Quadrants | 98 | 3.286 | 100.0% | 27 | 2.119 |
+| Outer distance band | 25 | 0.815 | 96.0% | 5 | 1.505 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 5.317 | 3.508 | 5.938 | 5.938 |
+| 5.475 | 3.522 | 6.107 | 6.107 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 2.96 and 12 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 3.05 and 12.4 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 
