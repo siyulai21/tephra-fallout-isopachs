@@ -1,0 +1,94 @@
+{
+  "input": "data/inputs/cape-tripiti-fitting.csv",
+  "input_sha256": "7662eaf470b84958081d043600cbb96094c344a1c7216065422f795497bd743a",
+  "presentation": {
+    "title": "Cape Tripiti (Santorini, Greece)",
+    "age": "ca. 27.5 ka BP",
+    "target": "Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4)",
+    "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+  },
+  "projection": "+proj=laea +lat_0=36.404 +lon_0=25.396 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    25.396,
+    36.404
+  ],
+  "reported_counts": {
+    "Measured": 8
+  },
+  "n_rows": 8,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -13.136008029779058,
+    -68.60666756913825,
+    92.77943579848258,
+    42.3547017442814
+  ],
+  "colour_limits_cm": [
+    1.0,
+    100.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -11.85905402662749,
+        -35.783361638541265,
+        35.97487770171011,
+        41.077747741129826
+      ],
+      "input_rows": [
+        2,
+        3,
+        8,
+        9
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        41.03458636728539,
+        -68.60666756913825,
+        92.77943579848258,
+        36.0247362756972
+      ],
+      "input_rows": [
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/cape-tripiti-reported.csv",
+  "reported_input_sha256": "7662eaf470b84958081d043600cbb96094c344a1c7216065422f795497bd743a",
+  "audit": "data/audits/cape-tripiti/provenance.json",
+  "audit_sha256": "b174ad5189e1400c446787fa4e69fc604f17d85f579c504b1f2a707837dc5ac3",
+  "files_sha256": {
+    "overview.png": "d48aa93c503288eaa74fae619fbcd8928cdd5972f9ff8f39e44bccaf8b339343",
+    "detail-01.png": "c572e691dc5d3878d1067ea143262d027a2d36b0052bca28c99faad4a90d7fc5",
+    "detail-02.png": "0e5176fe27d4bfc3073407fa830495a4d8cf1203df7c872515df6f8d4e455321",
+    "sites.csv": "e04ebcbfa05da4165504e10ec5e3533e94eaf2f3685cc33d6f70e9defe6e9186",
+    "README.md": "4b21253a9d3fc0e2874127eea1619eb5084c62a1821e34a80bf014ab73f704f7"
+  }
+}
