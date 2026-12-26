@@ -751,7 +751,7 @@ def figure(path, presentation, description, bounds, vent, xy, rows, norm, kinds,
         elif ATLAS_CASE.get() in {"corbetti-wkyp", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}:
             dem = "ETOPO / Copernicus GLO-30/90"
             rights += "\n" + COPERNICUS_CREDIT.replace("™-90", "™-30")
-        elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-5", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
+        elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
             rights = COPERNICUS_CREDIT.replace("™-90", "™-30")
             dem = SOURCE.replace("GLO-90", "GLO-30")
         attribution = f"Relief · {dem}   |   Shores · GSHHG"
@@ -853,7 +853,7 @@ def packet(record):
             )
         elif slug in {"corbetti-wkyp", "salak-orange-tuff", "santa-maria-1902", "sunset-crater-1085"}:
             manifest["basemap_relief"]["source"] = "ETOPO / Copernicus GLO-30/90"
-        elif slug in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-5", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
+        elif slug in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kelud-2014", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
             manifest["basemap_relief"]["source"] = SOURCE.replace("GLO-90", "GLO-30")
     region = regional_view(slug, xy, panels)
     if region:
@@ -966,7 +966,7 @@ def case_page(record, manifest, directory):
                  "use WorldCover 2021 permanent water where classified. The Garba Guracha marker locates the cirque, "
                  "about 850 m from permanent water. [Position checks](../../../data/audits/corbetti-wkyp/README.md#lake-positions) · "
                  + shore.replace("GSHHG supplies", "Elsewhere GSHHG supplies"))
-    elif record["slug"] in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-5", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
+    elif record["slug"] in {"al-madinah-1256", "cerro-negro-1995", "cotopaxi-layer-3", "cotopaxi-layer-5", "kilauea-1924", "oldoinyo-lengai-2007", "sii-aks-1700"}:
         receipt = os.path.relpath(SURVEY_RELIEF[record["slug"]], directory)
         shore = (f"The survey maps use [1″ Copernicus relief]({receipt}) with "
                  "[the standard credits and licence](../../../src/empirical_isopach/assets/relief/README.md). "

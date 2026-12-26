@@ -16,7 +16,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Cape Tripiti | [Therasia pumice and marine ash](cape-tripiti/README.md) · [POS513 core inventory](cape-tripiti/stations.csv) |
 | Cerro Negro, 1995 | [May–December fall](cerro-negro-1995/README.md) across 81 [survey points](cerro-negro-1995/utm.csv), the WSW section and Malpaisillo. |
 | Corbetti | [Wendo Koshe Younger Pumice](corbetti-wkyp/README.md) across 38 terrestrial sections and six Ethiopian lake and wetland records. [Field map key](corbetti-wkyp/field-key.png) |
-| Cotopaxi | [Paired sections in two separate eruptions](cotopaxi/README.md), 43 map depths across Layers 3 and 5. [Layer 5 intake](cotopaxi-layer-5/README.md) resolves 27 sites including two extra transect outcrops. Layer 3 remains separate. |
+| Cotopaxi | [Paired sections in two separate eruptions](cotopaxi/README.md), 43 map depths across Layers 3 and 5. [Layer 3 pumice](cotopaxi-layer-3/README.md) has 18 whole-bed readings. [Layer 5 scoria](cotopaxi-layer-5/README.md) has 27 including two extra transect outcrops. |
 | El Chichón | B-fall thicknesses, coordinate conflict and six unquantified zero entries. [Field audit](el-chichon-1982/README.md) · [March and April falls](el-chichon-1982/PHASES.md) |
 | El Reventador 2002 | [Survey and airport evidence](reventador-2002/README.md) · [Compaction, near-vent sensitivity and distal forecasts](reventador-2002/RESULTS.md) |
 | Fuji | Opening Hōei Unit A, Tokyo-Hongo reading, placemark crosswalk and unit conversions. [Current field audit](fuji-1707/speedway/README.md) · [Original survey](fuji-1707/README.md) |

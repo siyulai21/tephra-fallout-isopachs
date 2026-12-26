@@ -32,6 +32,7 @@ SURVEY_RELIEF = {
     "cerro-negro-1995": ROOT / "data/audits/cerro-negro-1995/terrain.json",
     "kilauea-1924": ROOT / "data/audits/kilauea-1924/terrain.json",
     "corbetti-wkyp": ROOT / "data/audits/corbetti-wkyp/terrain.json",
+    "cotopaxi-layer-3": ROOT / "data/audits/cotopaxi-layer-3/terrain.json",
     "cotopaxi-layer-5": ROOT / "data/audits/cotopaxi-layer-5/terrain.json",
     "sii-aks-1700": ROOT / "data/audits/sii-aks-1700/terrain.json",
     "kelud-2014": ROOT / "data/audits/kelud-2014/terrain.json",
@@ -50,7 +51,7 @@ def survey_tiles(slug):
     for tile in tiles:
         path = receipt.parent / tile["file"]
         allowed = {"cerro-negro-1995": (1,), "kilauea-1924": (1,), "al-madinah-1256": (1,), "oldoinyo-lengai-2007": (1,),
-                   "cotopaxi-layer-5": (1,), "sii-aks-1700": (1,), "salak-orange-tuff": (1, 3), "santa-maria-1902": (1, 3),
+                   "cotopaxi-layer-3": (1,), "cotopaxi-layer-5": (1,), "sii-aks-1700": (1,), "salak-orange-tuff": (1, 3), "santa-maria-1902": (1, 3),
                    "sunset-crater-1085": (1, 3), "kelud-2014": (1, 3, 15), "corbetti-wkyp": (1, 3, 15)}.get(slug, (3, 15, 30))
         if (tile["case"] != slug or tile["arcseconds"] not in allowed
                 or sha256(path.read_bytes()).hexdigest() != tile["sha256"]):
@@ -150,7 +151,7 @@ def base(ax, bounds, vent, resolution=MAP_RESOLUTION):
             raise ValueError(f"Extend the {ATLAS_CASE.get()} survey relief")
         rgb = shade(z, mask, x, y)
     elif ATLAS_CASE.get() in {"al-madinah-1256", "cerro-negro-1995", "kilauea-1924", "oldoinyo-lengai-2007",
-                              "cotopaxi-layer-5", "sii-aks-1700", "kelud-2014", "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
+                              "cotopaxi-layer-3", "cotopaxi-layer-5", "sii-aks-1700", "kelud-2014", "corbetti-wkyp"} and resolution == MAP_RESOLUTION:
         from src.empirical_isopach.visualization.relief import sample_relief, shade
         tiers = ((1, 30), (3, 60), (15, 500)) if ATLAS_CASE.get() in {"corbetti-wkyp", "kelud-2014"} else ((1, 30),)
         z, tile = sample_relief(lon, lat, mask >= 0, max(np.ptp(x), np.ptp(y)),

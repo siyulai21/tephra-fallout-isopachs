@@ -1,0 +1,105 @@
+{
+  "input": "data/inputs/cotopaxi-layer-3-fitting.csv",
+  "input_sha256": "0bad94b62035d8c2c6eb28595b29b695b558def72c89847e738c39ac7d9f41c8",
+  "presentation": {
+    "title": "Cotopaxi Layer 3 (Ecuador)",
+    "age": "820 \u00b1 80 yr BP",
+    "target": "Entire Layer 3 pumice fall including the upper lithic-rich bed",
+    "age_source": "https://doi.org/10.1029/2021GC009991"
+  },
+  "projection": "+proj=laea +lat_0=-0.683 +lon_0=-78.436 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -78.436,
+    -0.683
+  ],
+  "reported_counts": {
+    "Measured": 18
+  },
+  "n_rows": 18,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -27.348283379337335,
+    -10.622447572430657,
+    2.258115141413174,
+    12.473259884146923
+  ],
+  "colour_limits_cm": [
+    14.0,
+    179.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-30",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "797dcad9d70390b8f175d181515df7759fffe0f72b2f07021cb03dfd74e54069"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -26.467149964724687,
+        -9.74131415781801,
+        -11.739432365032094,
+        2.811938789243658
+      ],
+      "input_rows": [
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        15,
+        16
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -19.823584455644106,
+        2.811938789243658,
+        -4.940963890768717,
+        11.606609267092017
+      ],
+      "input_rows": [
+        2,
+        5,
+        6,
+        13,
+        14,
+        17,
+        18,
+        19
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/cotopaxi-layer-3-reported.csv",
+  "reported_input_sha256": "0bad94b62035d8c2c6eb28595b29b695b558def72c89847e738c39ac7d9f41c8",
+  "audit": "data/audits/cotopaxi-layer-3/provenance.json",
+  "audit_sha256": "e858e12b6c464abb0844a036ca088b8022fea7c9a3994605a76053324a1758f0",
+  "files_sha256": {
+    "overview.png": "e3c94a76e98047a513a5ac5a83f0dc413fc9b3ae40e82d2b616fc825fb85bdbb",
+    "detail-01.png": "ea49e8a689135ab76ade2b360951fbcf39a460d7eded12ac76d0db66ca0440c9",
+    "detail-02.png": "e79a925a1cf655343f37f50a85b48ca015382ab5c90a751fd49833165ed8ecd5",
+    "sites.csv": "24f31d53d0e92fc5a89fb782f8f39301b3935c4339e9a32fb6e513292e6a66a3",
+    "README.md": "9a15e9d72cad08bb157715a96b2b30aa4fcfb10f95bb345f63f045ace484f22f"
+  }
+}

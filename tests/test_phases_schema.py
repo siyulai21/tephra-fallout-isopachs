@@ -2023,3 +2023,29 @@ def test_cotopaxi_layer_5_map_and_transect_crosswalk():
         assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
             "L5", "single_phase", "certain")
         assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
+
+
+def test_cotopaxi_layer_3_whole_beds_and_lithic_only_station():
+    case = TABLES["cotopaxi-layer-3"]
+    groups = sections(case["slug"])
+    ledger = read((DATA / case["audit"]).with_name("marks.csv"))
+    paired = read(DATA / "audits" / "cotopaxi" / "marks.csv")
+    prior = {m["figure_id"]: m["cm"] for m in paired if m["layer"] == "3"}
+    assert len(ledger) == len(prior) == 19
+    for column in ("Map_cm", "Repeat_cm", "Accepted_cm"):
+        assert {m["ID"]: m[column] for m in ledger} == prior
+    assert [m["ID"] for m in ledger if not m["EvidenceID"]] == ["CP013"]
+    assert not prior["CP013"] and "CP013" not in groups
+    field = read(DATA / case["reported_file"])
+    assert field == read(DATA / case["file"])
+    assert len(field) == len(groups) == len({(m["Lon"], m["Lat"]) for m in field}) == 18
+    for mark, row in zip((m for m in ledger if m["EvidenceID"]), field, strict=True):
+        key = row["EvidenceID"]
+        bed, = groups[key]
+        assert key == mark["ID"] == mark["EvidenceID"]
+        assert (row["Lon"], row["Lat"]) == (mark["Lon"], mark["Lat"])
+        assert row["Thickness"] == prior[key]
+        assert all(bed[k] == v for k, v in row.items())
+        assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
+            "ALL", "cumulative_all", "certain")
+        assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
