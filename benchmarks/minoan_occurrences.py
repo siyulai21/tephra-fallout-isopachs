@@ -11,6 +11,7 @@ from zipfile import ZipFile
 import numpy as np
 
 from benchmarks.minoan import source_rows
+from benchmarks.phase_sources import baseline
 from src.empirical_isopach.core.catalog import datasets
 from src.empirical_isopach.core.fitting import fitting_bytes
 
@@ -65,7 +66,8 @@ def verify_publisher_workbook(path, crosswalk):
 
 
 def verify(publisher_workbook=None):
-    registry = next(r for r in datasets() if r["slug"] == "minoan")
+    current = next(r for r in datasets() if r["slug"] == "minoan")
+    registry = baseline(current)
     audit = json.loads((AUDIT / "provenance.json").read_text())
     assert ROOT / "data" / registry["audit"] == AUDIT / "provenance.json"
     for name, value in audit["files"].items():
@@ -88,6 +90,23 @@ def verify(publisher_workbook=None):
                                      ("source_kind", "Kind"), ("thickness_cm", "Thickness"),
                                      ("limit_cm", "Limit_cm"), ("lower_cm", "Lower_cm"), ("upper_cm", "Upper_cm")]:
             assert site[upstream] == record[downstream], (site["id"], upstream)
+    # Apply station corrections after replaying the unmodified compiler crosswalk.
+    marine = json.loads((ROOT / "data" / current["audit"]).read_text())
+    positions = AUDIT / "marine-stations.csv"
+    assert digest(positions) == marine["source_sha256"][str(positions.relative_to(ROOT / "data"))]
+    shifts = {r["id"]: r for r in rows(positions)}
+    assert set(shifts) == {"K23-056", "K23-057", "K23-058", "K23-059"}
+    survey = ROOT / "data" / current["reported_file"]
+    assert digest(survey) == marine["cases"]["principal"]["sha256"]
+    assert digest(current["path"]) == marine["fitting_sha256"]
+    assert current["path"].read_bytes() == fitting_bytes(survey)
+    for prior, new in zip(accepted, rows(survey), strict=True):
+        move = shifts.get(prior["EvidenceID"])
+        if move:
+            assert (prior["Lat"], prior["Lon"]) == (move["old_latitude"], move["old_longitude"])
+            prior = dict(prior, Lat=move["latitude"], Lon=move["longitude"],
+                         Refs=prior["Refs"] + " | Position from " + move["source"] + ".")
+        assert new == prior
     for site in sites:
         assert all(site[k] for k in ("site", "horizon", "source_url", "primary_reference",
                                     "position_basis", "evidence", "quality", "dependence_group"))

@@ -24,7 +24,7 @@ BTM_POSITIONS = {
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
     ("b-tm", 160, {"MORI-3", "MORI-4", "jma-V01"}, 20, 33, 14),
     ("mazama", 537, set(inv.MAZAMA_ADDITIONS) |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 47, 34, 122),
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 34, 122),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -106,7 +106,11 @@ def test_expanded_field_editions():
             assert len({(r["Lat"], r["Lon"]) for r in current.values()}) == n
             assert current["kase-nakanogawa"] == dict(base["kase-nakanogawa"], Site="Nakanogawa hand core")
         else:
-            assert not changed
+            assert changed == {"Y1990-A104"}
+            before, after = base["Y1990-A104"], current["Y1990-A104"]
+            assert (before["Limit_cm"], after["Limit_cm"]) == ("43.0", "30.0")
+            assert after == dict(before, Limit_cm="30.0", Evidence=after["Evidence"],
+                                 Qualification=after["Qualification"])
             assert current["169S-1033B"]["Thickness"] == current["169S-1034B"]["Thickness"] == "2"
         phases = inv.rows(inv.DATA / record["phases_file"])
         with pytest.raises(ValueError, match="Repeat or composite"):

@@ -22,10 +22,40 @@
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
       "file": "inputs/mazama-expanded-fitting.csv",
-      "audit": "audits/Mazama/phase-provenance.json",
+      "audit": "audits/Mazama/young-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-cap-review-fitting.csv",
+          "reported_file": "replay/mazama-pre-cap-review-reported.csv",
+          "audit": "audits/Mazama/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall with conditional Montana and Idaho limits",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-cap-review-phases.csv",
+          "revision": "8af3ff8b39705088df5e388d0064d2056bb07c56",
+          "sha256": "a79de9d2e294f351e78f7ded863608a1263298ed38fbc39a27ad0008c0ea3431",
+          "reported_sha256": "c8b1b016688b6fede4caaadd501e08017ca38b1e847a8bc6f57bf8558f3d475c"
+        },
+        {
+          "audit": "audits/Mazama/phase-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall with conditional Montana and Idaho limits",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "revision": "8af3ff8b39705088df5e388d0064d2056bb07c56",
+          "file": "replay/mazama-pre-cap-review-reported.csv",
+          "sha256": "c8b1b016688b6fede4caaadd501e08017ca38b1e847a8bc6f57bf8558f3d475c"
+        },
         {
           "presentation": {
             "title": "Mount Mazama climactic eruption",
@@ -168,13 +198,43 @@
       "presentation": {
         "title": "Aso-4 caldera-forming eruption",
         "age": "86.4 ± 1.1 ka",
-        "target": "Aso-4 fallout including the Shirouma trench and two MD179 sediment bounds · 119 sites",
+        "target": "Aso-4 fallout including opening 4X pumice, the Shirouma trench and two MD179 sediment bounds · 121 sites",
         "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
       },
       "file": "inputs/aso-4-expanded-fitting.csv",
-      "audit": "audits/Aso-4/occurrence-review/phase-provenance.json",
+      "audit": "audits/Aso-4/occurrence-review/opening-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/aso-4-pre-4x-fitting.csv",
+          "reported_file": "replay/aso-4-pre-4x-reported.csv",
+          "audit": "audits/Aso-4/occurrence-review/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json",
+          "presentation": {
+            "title": "Aso-4 caldera-forming eruption",
+            "age": "86.4 ± 1.1 ka",
+            "target": "Aso-4 fallout including the Shirouma trench and two MD179 sediment bounds · 119 sites",
+            "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
+          },
+          "phases_file": "replay/aso-4-pre-4x-phases.csv",
+          "revision": "8af3ff8b39705088df5e388d0064d2056bb07c56",
+          "sha256": "ea1a562ec0a29f13c3a3aaf5fa51f2ba7d031acbc36fda5dddd3fb4e7bcc3d8b",
+          "reported_sha256": "0709862209fa8bd477f1d9b3f8848f331419efa6dc77d64524d242200ce6ee17"
+        },
+        {
+          "audit": "audits/Aso-4/occurrence-review/phase-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Aso-4 caldera-forming eruption",
+            "age": "86.4 ± 1.1 ka",
+            "target": "Aso-4 fallout including the Shirouma trench and two MD179 sediment bounds · 119 sites",
+            "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
+          },
+          "revision": "8af3ff8b39705088df5e388d0064d2056bb07c56",
+          "file": "replay/aso-4-pre-4x-reported.csv",
+          "sha256": "0709862209fa8bd477f1d9b3f8848f331419efa6dc77d64524d242200ce6ee17"
+        },
         {
           "presentation": {
             "title": "Aso-4 caldera-forming eruption",
@@ -351,9 +411,43 @@
         "proximal_min_half_width_km": 15
       },
       "file": "inputs/minoan-occurrence-review-fitting.csv",
-      "audit": "audits/Minoan/occurrence-review/provenance.json",
+      "audit": "audits/Minoan/occurrence-review/marine-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "eruptions/Minoan_occurrence_review_fit.csv",
+          "reported_file": "eruptions/Minoan_occurrence_review.csv",
+          "audit": "audits/Minoan/occurrence-review/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Minoan/occurrence-review/archive-sites.json",
+          "presentation": {
+            "title": "Minoan eruption of Santorini (Thera)",
+            "age": "17th–16th century BCE",
+            "target": "Plinian and co-ignimbrite airfall",
+            "age_source": "https://doi.org/10.1371/journal.pone.0274835",
+            "proximal_min_half_width_km": 15
+          },
+          "phases_file": "replay/minoan-pre-station-review-phases.csv",
+          "revision": "8af3ff8b39705088df5e388d0064d2056bb07c56",
+          "wrapped_archive": true,
+          "phase_baseline": true,
+          "sha256": "3100861f8169922f7de997f1a235c9fc76dcda0a4ade3a1d39daf0bdfe98e41c",
+          "reported_sha256": "ce798586a99211a846646bb0d752b5e2a65e7de86e8e168f109efd587218ab36"
+        },
+        {
+          "audit": "audits/Minoan/occurrence-review/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Minoan eruption of Santorini (Thera)",
+            "age": "17th–16th century BCE",
+            "target": "Plinian and co-ignimbrite airfall",
+            "age_source": "https://doi.org/10.1371/journal.pone.0274835",
+            "proximal_min_half_width_km": 15
+          },
+          "revision": "8af3ff8b39705088df5e388d0064d2056bb07c56",
+          "file": "eruptions/Minoan_occurrence_review.csv",
+          "sha256": "ce798586a99211a846646bb0d752b5e2a65e7de86e8e168f109efd587218ab36"
+        },
         {
           "file": "eruptions/Minoan_tephra.csv",
           "audit": "audits/Minoan/provenance.json",
@@ -373,11 +467,7 @@
       ],
       "reported_file": "inputs/minoan-occurrence-review-reported.csv",
       "phases_file": "inputs/minoan-phases.csv",
-      "archive_evidence": "audits/Minoan/occurrence-review/archive-sites.json",
-      "published_paths": {
-        "file": "eruptions/Minoan_occurrence_review_fit.csv",
-        "reported_file": "eruptions/Minoan_occurrence_review.csv"
-      }
+      "archive_evidence": "audits/Minoan/occurrence-review/archive-sites.json"
     },
     {
       "name": "Ilopango TBJ (total primary airfall)",
@@ -668,12 +758,44 @@
         "age_source": "https://doi.org/10.1038/srep45940"
       },
       "file": "inputs/campanian-ignimbrite-occurrence-review-fitting.csv",
-      "audit": "audits/Campanian-Ignimbrite/occurrence-review/provenance.json",
+      "audit": "audits/Campanian-Ignimbrite/occurrence-review/marine-provenance.json",
       "audit_case": "principal",
       "reported_file": "inputs/campanian-ignimbrite-occurrence-review-reported.csv",
       "phases_file": "inputs/campanian-ignimbrite-phases.csv",
       "archive_evidence": "audits/Campanian-Ignimbrite/occurrence-review/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "eruptions/Campanian_Ignimbrite_occurrence_review_fit.csv",
+          "reported_file": "eruptions/Campanian_Ignimbrite_occurrence_review.csv",
+          "audit": "audits/Campanian-Ignimbrite/occurrence-review/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Campanian-Ignimbrite/occurrence-review/archive-probes.json",
+          "presentation": {
+            "title": "Campanian Ignimbrite eruption (Campi Flegrei)",
+            "age": "39.85 ± 0.14 ka",
+            "target": "Plinian and co-ignimbrite airfall (Y-5)",
+            "age_source": "https://doi.org/10.1038/srep45940"
+          },
+          "phases_file": "replay/campanian-ignimbrite-pre-station-review-phases.csv",
+          "revision": "8af3ff8b39705088df5e388d0064d2056bb07c56",
+          "wrapped_archive": true,
+          "phase_baseline": true,
+          "sha256": "ee05d686ae8f320b5f6becf8412bf205b7c1c3cdf3ab5fbd19651d34053aaf1b",
+          "reported_sha256": "5fcd4f67ea86ac18a00fed93f5292928ceeea61b5725df0fc10792d32a938f91"
+        },
+        {
+          "audit": "audits/Campanian-Ignimbrite/occurrence-review/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Campanian Ignimbrite eruption (Campi Flegrei)",
+            "age": "39.85 ± 0.14 ka",
+            "target": "Plinian and co-ignimbrite airfall (Y-5)",
+            "age_source": "https://doi.org/10.1038/srep45940"
+          },
+          "revision": "8af3ff8b39705088df5e388d0064d2056bb07c56",
+          "file": "eruptions/Campanian_Ignimbrite_occurrence_review.csv",
+          "sha256": "5fcd4f67ea86ac18a00fed93f5292928ceeea61b5725df0fc10792d32a938f91"
+        },
         {
           "audit": "audits/Campanian-Ignimbrite/provenance.json",
           "audit_case": "principal",
@@ -769,11 +891,7 @@
           "revision": "d15c2be997d63a4a334879a00ab74d65ab1967d4",
           "previous_inputs": []
         }
-      ],
-      "published_paths": {
-        "file": "eruptions/Campanian_Ignimbrite_occurrence_review_fit.csv",
-        "reported_file": "eruptions/Campanian_Ignimbrite_occurrence_review.csv"
-      }
+      ]
     },
     {
       "name": "Aira caldera-forming eruption",
@@ -1214,7 +1332,40 @@
       "phases_file": "inputs/mocho-pirehueico-phases.csv",
       "audit": "audits/mocho-pirehueico/provenance.json",
       "audit_case": "principal",
-      "archive_evidence": "audits/mocho-pirehueico/archive-sites.json"
+      "archive_evidence": "audits/mocho-pirehueico/archive-sites.json",
+      "previous_inputs": [
+        {
+          "presentation": {
+            "title": "Mocho-Choshuenco, Pirehueico eruption",
+            "age": "11,549–8,828 cal yr BP",
+            "target": "Plinian fallout sequence, MC5",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2015.04.003"
+          },
+          "archive_evidence": "audits/mocho-pirehueico/archive-sites.json",
+          "audit_case": "principal",
+          "file": "replay/mocho-pirehueico-pre-column-f-fitting.csv",
+          "reported_file": "replay/mocho-pirehueico-pre-column-f-reported.csv",
+          "phases_file": "replay/mocho-pirehueico-pre-column-f-phases.csv",
+          "audit": "audits/mocho-pirehueico/pre-column-f-provenance.json",
+          "revision": "8af3ff8b39705088df5e388d0064d2056bb07c56",
+          "wrapped_archive": true,
+          "sha256": "a10cf3001625487a3dab491529de915a306113fa60100ba98009aede76554ce4",
+          "reported_sha256": "3a68946f7e0ea00d5a0878145779548a519a32d732a66639d75744d90abb8734"
+        },
+        {
+          "audit": "audits/mocho-pirehueico/pre-column-f-provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Mocho-Choshuenco, Pirehueico eruption",
+            "age": "11,549–8,828 cal yr BP",
+            "target": "Plinian fallout sequence, MC5",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2015.04.003"
+          },
+          "revision": "8af3ff8b39705088df5e388d0064d2056bb07c56",
+          "file": "replay/mocho-pirehueico-pre-column-f-reported.csv",
+          "sha256": "3a68946f7e0ea00d5a0878145779548a519a32d732a66639d75744d90abb8734"
+        }
+      ]
     },
     {
       "name": "Mocho-Choshuenco, Huilo eruption",

@@ -1,5 +1,31 @@
 # Minoan eruption field and core audit
 
+## Core positions checked against cruise records
+
+The [station corrections](marine-stations.csv) supersede the coordinates in the [earlier locality ledger](localities.csv) only for the listed IDs. Retain every bed, qualifier and eruption assignment. The [reported survey](../../../inputs/minoan-occurrence-review-reported.csv) counts each log once. All rows at each affected [section](../../../inputs/minoan-phases.csv) move together. A shared core can record different eruptions at different depths.
+
+Four Minoan beds in R/V Vema piston cores had compilation positions 1.4–11.1 km from the station readings. Match the printed core number to the 1956 V10 event list. Compare the [Karstens map entries 56–59](karstens-crosswalk.csv), [Downey (2011), p. 153](https://www.maajournal.com/index.php/maa/article/download/258/204/390) and [Campanian station checks](../../Campanian-Ignimbrite/occurrence-review/marine-stations.csv).
+
+| Map | Core | Position used, north and east | Fallout |
+|---|---|---|---|
+| 56 | V10-49 | 4 August, 36.083°, 26.833°, depth 1,170 m. [Engwell et al., Table 1](https://doi.org/10.1144/SP398.7), no. 37, agrees to two decimals. The earlier map point lay 11,121 m away. | 52 cm |
+| 57 | V10-50 | 35°57.47′, 27°04.45′. Downey and the event register agree on 2,547 m depth. | 196 cm, one interval from 274 to 470 cm |
+| 58 | V10-52 | 5 August, 35.000°, 27.817°, depth 2,595 m. | 3 cm |
+| 59 | V10-58 | 35°40.30′, 26°18.00′. Both sources give 2,283 m depth. | ≥59 cm, retain the preservation warning |
+
+Downey reports fractions of a minute for cores 50 and 58. The event register gives 35.950°, 27.067° and 35.667°, 26.300° respectively, consistent with dropping fractional minutes before converting. Use the direct printed minutes at these two stations. V10-49 and V10-58 also contain older Y-5 beds. Those measurements stay in their own eruption.
+
+Decimal degrees are degrees plus minutes divided by 60. Retained decimal places support reproducibility and do not imply modern GPS accuracy. Offsets use the great-circle distance from each previous location with mean radius 6,371.0088 km. Event dates and elevations in the ledger refer to the ship deployments.
+
+| Source inspected | SHA-256 of the retrieved edition |
+|---|---|
+| [V10 events](https://www.pangaea.de/expeditions/events/V10?format=textfile) | `3de3f6c9992062e4a48adbf925ed649d114c1c9e9599bdb7a2d07c80cf902809` |
+| [downey](https://www.maajournal.com/index.php/maa/article/download/258/204/390) | `b5e6b8aaae2fd6948bad48a0eb6a09655ea97377d3dcd3c91be09577d278e009` |
+
+### Effect on the Z-2 fit
+
+The [revised fit](../../../../eruptions/minoan/README.md) gives **34.11 km³** against 34.06 previously. Intervals cover 30 of 31 outer measurements in both editions. The median at V10-50 is only 14.1 cm against a reported 196 cm. At V10-58 it is 11.4 cm against a minimum of 59 cm. Check the primary fabric and possible sediment focusing separately from the positional correction.
+
 ## Local section coverage
 
 **minoan** · Of the previously undecided sections, 77 were judged complete and 1 partial. The Karstens and Duman distal bed inventories target the combined fall. Accept the paired A and co-ignimbrite beds at K23-024 as one partition and the primary interval at Eph 269 below the reworked cover. The Miletos ceiling relies on a local communication with weak preservation control, so allow for loss.
@@ -73,7 +99,7 @@ convert thera.png -crop 90x78+310+439 +repage -scale 400% U03-3.png
 
 [Registration check](../../../../tests/test_phases_schema.py) fits an affine map to the first six [GSHHG controls](bond-1976/registration-controls.csv) in order. From the crop origin, the UTM 35N origin is (348796.4,4040032.1) m. Add (29.142,−1.772) m per pixel right and (−1.465,−29.099) per pixel down. A nine-pixel dot spans about 260 m. The 108 px scale bar projects to 3.15 km versus 3 km. Fit RMS is 166 m. Holdout checks on Therasia east (149,195), Aspronisi (128,428), Nea north (251,300) and Palea west (205,358) differ by 337, 233, 392 and 259 m. The generalized Therasia west outline (46,238) misses by 913 m. Removing each fit control in turn shifts the selected sites by at most 210 m. Treat all three fixes as approximate. Repeated inspection by one reviewer confirmed the numbered dots, height series and break. Test omission of the two selected sections and group nearby fieldwork in future validation.
 
-Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `108337e8b4b9943c75737d3c2da5042f3b66ab46a29550044ed64d6dd77d759f`.
+Run `python -m pytest -q tests/test_phases_schema.py` to check the source crosswalk, station registration and preservation of the reported constraints. Phase table SHA-256 `6f31a08f8b5bcfba6554c61356355fde9713dc574cc4990df7e678a701731057`.
 
 ## Where the original site records change the input
 

@@ -1,6 +1,6 @@
 {
   "input": "data/inputs/mocho-pirehueico-field-sections-fitting.csv",
-  "input_sha256": "a10cf3001625487a3dab491529de915a306113fa60100ba98009aede76554ce4",
+  "input_sha256": "433d0284d29861f641a696a80886a06e33d198b25111854cf38def162b85daea",
   "presentation": {
     "title": "Mocho-Choshuenco, Pirehueico eruption",
     "age": "11,549\u20138,828 cal yr BP",
@@ -14,10 +14,10 @@
   ],
   "reported_counts": {
     "Lower limit": 1,
-    "Measured": 26,
+    "Measured": 27,
     "Range": 3
   },
-  "n_rows": 30,
+  "n_rows": 31,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -5.846251138801698,
@@ -81,6 +81,18 @@
     {
       "file": "detail-02.png",
       "bounds_km": [
+        10.649287626233916,
+        7.551969737763649,
+        11.875701198462538,
+        8.778383309992272
+      ],
+      "input_rows": [
+        32
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
         25.746110310470876,
         -8.724237972293729,
         69.0026572896135,
@@ -105,7 +117,7 @@
       ]
     },
     {
-      "file": "detail-03.png",
+      "file": "detail-04.png",
       "bounds_km": [
         49.78085656489085,
         38.83772486467938,
@@ -133,18 +145,19 @@
     "observations": 14
   },
   "row_sources": "data/audits/mocho-pirehueico/localities.csv",
-  "row_sources_sha256": "4a23a11f0aaada044309568f7bba0d0fd6b835f81b1fa1110a7e60750a449305",
+  "row_sources_sha256": "d07682a6ca1e82752bdbd844eebaacb4f8a59a34cc711e272c2e6a9fb8c54299",
   "reported_input": "data/inputs/mocho-pirehueico-field-sections-reported.csv",
-  "reported_input_sha256": "3a68946f7e0ea00d5a0878145779548a519a32d732a66639d75744d90abb8734",
+  "reported_input_sha256": "151da71b8dc545cacea3f79542a1aeeccd4a2b1bb267ff1f31f152c33ede634f",
   "audit": "data/audits/mocho-pirehueico/provenance.json",
-  "audit_sha256": "53ca3488bed21da0ce9fbdb1481706a683638bb20674c590caab8482f39eae0a",
+  "audit_sha256": "9ebaa1ed235b9e6de597b431daffc284511860796fd289752561bac0846ae894",
   "files_sha256": {
-    "overview.png": "e8e733f179dc2ea226b9899a8311b2279eb4a1755ec2856f2da433010ed26432",
-    "detail-01.png": "c3436ca8c20eccbd6047a2edd417fe56e087d26324f9e778966c9b56fee11f80",
-    "detail-02.png": "db723db6caffff1b79350b757e6fd672213c0525bffca205c2ba89cd76f9216e",
-    "detail-03.png": "79823e3428a5d97c061bd14de40da4a72593b8ce799bdb11e4c3b1237d1ef6a9",
-    "near-vent.png": "efff13f65e4dd0be132aaa59b8e308672304d763bb5137d14fdd3079ab986024",
-    "sites.csv": "c73674f1bec15628c0930efa626fea2e8cfcebaa538942d59c58ac1858addf99",
-    "README.md": "2a50d0ee32f70c7b607d007a33d19a5ae0b739f3dc8e1bbe621631ccbb79a441"
+    "overview.png": "3671588d707dcff8e1d0c8441638b21aad5f046253f2bfc4e888786d394ef5b6",
+    "detail-01.png": "b7e2210aa903ac6464ac996f3157c1a956a2e931415db63579784c330480335c",
+    "detail-02.png": "5a7fd3e06b135fbdd77e4b6452f7b89a21b2adc0813d988311d1199fca251d52",
+    "detail-03.png": "1595e236738f1b956abb914bf0a3af649a9c11589658d097f9a96cabda292404",
+    "detail-04.png": "f1a932023b306a52b94f2f81d7c0ad8d153857b9731bdf16e0f6d3813bff5c6d",
+    "near-vent.png": "61de3083f51c1dff206a9624a9efa93723245d408c3125d27a3a232c46aff7a5",
+    "sites.csv": "9e405ec17c6d09787837bc27b8f272af5fce2169dce54d24d6cecc0377695bcc",
+    "README.md": "f802feb5bad8c6fa117bb442d51542bf1f1f3375be57b3033f30ad71cbed37f0"
   }
 }

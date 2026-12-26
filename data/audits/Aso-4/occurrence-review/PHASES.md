@@ -1,8 +1,12 @@
 # Aso-4 ash in the Jōetsu cores
 
-**Current primary survey** · [119 sites and holdout scores](../../../../eruptions/aso-4/README.md) · [Three-scale map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [121 sites and holdout scores](../../../../eruptions/aso-4/README.md) · [Three-scale map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)
 
-The [Shirouma and Adachi review](shirouma.md) adds the trench mean of 3 cm and reclassifies Adachi’s 4 cm as a preserved minimum. The point used for fitting at Adachi stays at 4 cm. The [current regional-flanks fit](../../../../eruptions/aso-4/README.md) gives 571.48 km³. Measured outer-band coverage remains 19/26. Geographic coverage falls to 93.9%. Compare the [118-site survey](../../../replay/aso-4-pre-shirouma-reported.csv) below. Its measured set included Adachi and excluded Shirouma.
+The [two 4X logs](opening-fall.md) establish 130 cm at Kurumiwara and 38 cm at Hinatame. Treat each as a measured opening bed and a minimum on total fallout. The fitted surface gives 87.6 and 85.8 cm respectively. Neither value represents a resolved interface with the overlying current. The [new fit](../../../../eruptions/aso-4/README.md) gives 576.9 km³ with measured geographic coverage of 95.4%. The outer band still covers 19 of 26 measured beds, with mean log loss changing from 2.374 to 2.381. Two proximal minima give little leverage on the unsampled distal tail.
+
+## Previous regional-flanks fit at 119 sites
+
+The [Shirouma and Adachi review](shirouma.md) adds the trench mean of 3 cm and reclassifies Adachi’s 4 cm as a preserved minimum. The point used for fitting at Adachi stays at 4 cm. The [119-site fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/8af3ff8b39705088df5e388d0064d2056bb07c56/eruptions/aso-4/README.md) gives 571.48 km³. Measured outer-band coverage remains 19/26. Geographic coverage falls to 93.9%. Compare the [118-site survey](../../../replay/aso-4-pre-shirouma-reported.csv) below with the [119-site inputs](../../../replay/aso-4-pre-4x-reported.csv). Its measured set included Adachi and excluded Shirouma.
 
 ## Previous regional-flanks fit at 118 sites
 
@@ -20,7 +24,7 @@ The [primary fit](../../../README.md#publishing-an-expanded-survey) resolves all
 
 ## Survey history
 
-[116-site edition](README.md) · [Phase register](../../../inputs/aso-4-phases.csv) · [119-site survey](../../../inputs/aso-4-expanded-reported.csv) · [Fitting data](../../../inputs/aso-4-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/aso-4/results/expanded-transport-trend.png)
+[116-site edition](README.md) · [Phase register](../../../inputs/aso-4-phases.csv) · [121-site survey](../../../inputs/aso-4-expanded-reported.csv) · [Fitting data](../../../inputs/aso-4-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/aso-4/results/expanded-transport-trend.png)
 
 The expanded survey adds two **conditional upper limits** off central Honshu. Each is the greatest reported thickness of a bioturbated layer. If local mixing kept all the ash in that layer, the ash alone cannot exceed it. Winnowing or mixing outside it could invalidate the ceiling. The earlier comparison below isolates the two additions before the position changes.
 

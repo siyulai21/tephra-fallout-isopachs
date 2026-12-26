@@ -4,24 +4,26 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "46a81274cd069a2443c08230897421629693ac5b9adbcc51739d27a834e46483",
+    "engine_sha256": "0346bcc47c40e07467605e3f97ce9a026e78f27878d4fa3e8ef636a6a34f4bb6",
     "name": "Aso-4",
-    "input_sha256": "ea1a562ec0a29f13c3a3aaf5fa51f2ba7d031acbc36fda5dddd3fb4e7bcc3d8b",
+    "input_sha256": "c0df59d121af83afc3013fa2d30f28b822da40b5834053d34086523c61e000b7",
     "inventory_sha256": "d2337d560c4e763efa3e3b2a9638d3dacb4a50091155ff3d85c58b73ea44b9f8",
     "presentation": {
       "title": "Aso-4 caldera-forming eruption",
       "age": "86.4 \u00b1 1.1 ka",
-      "target": "Aso-4 fallout including the Shirouma trench and two MD179 sediment bounds \u00b7 119 sites",
+      "target": "Aso-4 fallout including opening 4X pumice, the Shirouma trench and two MD179 sediment bounds \u00b7 121 sites",
       "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
     },
-    "reported_source_sha256": "0709862209fa8bd477f1d9b3f8848f331419efa6dc77d64524d242200ce6ee17"
+    "reported_source_sha256": "861ab995b7bf28cb6275be9f60dceddee71ce751198c272faaf06fb62eff1ec7"
   },
-  "observations": 119,
+  "observations": 121,
   "training_rows": [
     102,
     86,
     14,
     90,
+    121,
+    122,
     4,
     87,
     48,
@@ -141,7 +143,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "ea1a562ec0a29f13c3a3aaf5fa51f2ba7d031acbc36fda5dddd3fb4e7bcc3d8b",
+    "input_sha256": "c0df59d121af83afc3013fa2d30f28b822da40b5834053d34086523c61e000b7",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -189,49 +191,49 @@
         "width": 125.76470532470752
       }
     ],
-    "training_bearings": 119,
+    "training_bearings": 121,
     "rings_km": [
       1515.868424174555,
       3031.73684834911,
       6063.47369669822,
       12126.94739339644
     ],
-    "station_max_error_log10_cm": 0.0003695003514817552
+    "station_max_error_log10_cm": 0.00036642625807870033
   },
   "validation": {
     "distal": {
       "measured": 26,
       "minimum": 1,
-      "upper": 0,
+      "upper": 1,
       "interval": 3,
-      "measured_nll": 2.3739497911426093,
-      "minimum_nll": 4.110900214734791,
-      "upper_nll": null,
-      "interval_nll": 2.0631141146829357,
-      "coverage50": 0.34615384615384615,
+      "measured_nll": 2.3811833900874593,
+      "minimum_nll": 4.060626296546542,
+      "upper_nll": 0.008515600625038061,
+      "interval_nll": 2.05835502727023,
+      "coverage50": 0.3076923076923077,
       "coverage95": 0.7307692307692307,
       "checks": true
     },
     "geographic": {
       "measured": 89,
-      "minimum": 4,
+      "minimum": 6,
       "upper": 11,
       "interval": 15,
-      "measured_nll": 1.3934601271053617,
-      "minimum_nll": 1.0354003032847137,
-      "upper_nll": 0.5800286803340436,
-      "interval_nll": 1.7927218058206984,
-      "coverage50": 0.5139568764568765,
-      "coverage95": 0.9394230769230769,
+      "measured_nll": 1.3946058458080957,
+      "minimum_nll": 1.0598996941653107,
+      "upper_nll": 0.6369780384724691,
+      "interval_nll": 1.7854787543790755,
+      "coverage50": 0.4805788626154759,
+      "coverage95": 0.9537037037037037,
       "checks": true
     },
     "quadrants": {
       "measured": 89,
-      "minimum": 4,
+      "minimum": 6,
       "upper": 11,
       "interval": 15,
-      "measured_nll": 1.845411832714275,
-      "minimum_nll": 1.923473491328354,
+      "measured_nll": 1.8137347713997143,
+      "minimum_nll": 1.1350912299388918,
       "upper_nll": 0.4354715973569162,
       "interval_nll": 2.2455781957339203,
       "coverage50": 0.2606707317073171,

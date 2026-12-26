@@ -1083,7 +1083,11 @@ def test_new_registers_cover_every_field_station(slug):
 
 def test_joetsu_and_shimokita_horizons():
     aso = sections("aso-4")
-    assert len(aso) == 119
+    assert len(aso) == 121
+    for key, cm in (("AS10042", "130"), ("TK2751", "38")):
+        bed, = aso[key]
+        assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("4X", cm, "partial")
+        assert expanded_rows("aso-4")[key]["Limit_cm"] == cm
     assert aso["SHIROUMA-IS87"][0]["Thickness"] == "3"
     assert expanded_rows("aso-4")["ASO-LEGACY-018"]["Limit_cm"] == "4"
     whole = {f"ASO-LEGACY-{n:03d}" for n in (7, 13, 16, 25, 26, 27, 32, 33, 37, 38, 39, 40, 41, 44)}
@@ -1529,3 +1533,68 @@ def test_upper_scoriae_2_rim_and_cored_fallout():
         if key.startswith("P") or key == "KL49":
             assert (bed["Phases"], bed["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")
             assert bed["SectionCompleteness"] == ("partial" if key in {"KL49", "P27-1"} else "complete")
+
+
+def test_mazama_section_104_discards_only_the_disturbed_cap():
+    rows = {b["Phases"]: b for b in sections("mazama")["Y1990-A104"]}
+    assert {k: v["Thickness"] for k, v in rows.items()} == {"LPU": "4", "DAB": "0.5", "UPU": ""}
+    assert rows["UPU"]["Limit_cm"] == "30"
+    assert rows["UPU"]["Kind"] == "lower_limit"
+    assert {r["SectionCompleteness"] for r in rows.values()} == {"partial"}
+
+
+def test_pirehueico_f_is_one_undivided_fall_at_the_paired_field_locality():
+    bed, = sections("mocho-pirehueico")["MC5-F"]
+    assert (bed["Thickness"], bed["Phases"], bed["PhaseAttribution"]) == ("20", "MC5_bulk", "unknown")
+    assert (Decimal(bed["Lon"]), Decimal(bed["Lat"])) == (Decimal("-71.895392"), Decimal("-39.853387"))
+    assert "MC9-F" not in sections("mocho-huilo")
+
+
+def test_sunset_crater_samples_have_no_invented_depths():
+    groups = sections("sunset-crater-1085")
+    samples = read(DATA / "audits/sunset-crater-1085/sampled-units.csv")
+    keys = {(r["SectionID"], r["Unit"]) for r in samples}
+    assert len(keys) == len(samples) == 28
+    assert len({key for key, _ in keys} & groups.keys()) == 21
+    assert {key for key, _ in keys} - groups.keys() == {"T16", "T43"}
+    for key, unit in keys:
+        for bed in groups.get(key, []):
+            assert bed["SectionCompleteness"] == "partial"
+            assert unit not in bed["Phases"].split("+")
+
+
+def test_mediterranean_core_logs_move_whole_sections_without_changing_beds():
+    positions = {}
+    for slug, count in (("campanian-ignimbrite", 27), ("minoan", 4)):
+        case = TABLES[slug]
+        archive, = (e for e in case["previous_inputs"] if e.get("phase_baseline"))
+        ledger = read((DATA / case["audit"]).with_name("marine-stations.csv"))
+        shifts = {r["id"]: r for r in ledger}
+        assert len(shifts) == len(ledger) == count
+        for table, field in (("reported_file", "EvidenceID"), ("phases_file", "SectionID")):
+            seen = set()
+            for orig, row in zip(read(DATA / archive[table]), read(DATA / case[table]), strict=True):
+                key = row[field]
+                if key not in shifts:
+                    assert orig == row
+                    continue
+                seen.add(key)
+                r = shifts[key]
+                assert (orig["Lon"], orig["Lat"]) == (r["old_longitude"], r["old_latitude"])
+                assert (row["Lon"], row["Lat"]) == (r["longitude"], r["latitude"])
+                ref = "Reference" if "Reference" in row else "Refs"
+                assert row == dict(orig, Lon=r["longitude"], Lat=r["latitude"],
+                                   **{ref: orig[ref] + " | Position from " + r["source"] + "."})
+            assert seen == shifts.keys()
+        for row in read(DATA / case["reported_file"]):
+            site = row["Site"].split(" (")[0]
+            if site.startswith(("TR17", "V10-")):
+                xy = (Decimal(row["Lon"]), Decimal(row["Lat"]))
+                assert positions.setdefault(site, xy) == xy
+        for r in ledger:
+            if r["latitude_d"]:
+                for c in ("latitude", "longitude"):
+                    deg = Decimal(r[c + "_d"]) + Decimal(r[c + "_min"]) / 60
+                    assert abs(Decimal(r[c]) - deg) <= Decimal("5e-9")
+    assert positions["V10-49"] == (Decimal("26.833"), Decimal("36.083"))
+    assert positions["V10-58"] == (Decimal("26.3"), Decimal("35.67166667"))

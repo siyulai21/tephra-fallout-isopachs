@@ -15,7 +15,7 @@ import numpy as np
 from src.empirical_isopach.core.catalog import data_directory
 from src.empirical_isopach.models.wrapped_angular.report import wrapped_dataset
 
-SOURCE = "inputs/campanian-ignimbrite-occurrence-review-reported.csv"
+SOURCE = "eruptions/Campanian_Ignimbrite_occurrence_review.csv"
 SHA256 = "5fcd4f67ea86ac18a00fed93f5292928ceeea61b5725df0fc10792d32a938f91"
 
 

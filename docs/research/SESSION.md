@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 26 December 2026 UTC · Expansion, lake and marine logs
-
-The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-marine-logs) covers 57 cases and 6,511 observations. [Mount St. Helens](../../data/audits/mount-st-helens-1980/preserved-beds.md), [Tōya](../../data/audits/toya/sanriku.md) and [Hudson](../../data/audits/hudson-1991/PHASES.md) gain 13 sites. Seek original contacts at LS01 and the Suzukawa quarry fix. [YTT](../../data/audits/YTT/marine.md) has 15 refined positions, two revised ranges and four disturbed sections. Shikotsu and Calbuco gain phase evidence only. For Novarupta seek the Skilak SK-T2b section image. Sample spacing alone gives no thickness.
-
 ## Handover on 26 December 2026 UTC · Discovery, Upper Scoriae 2
 
 [Upper Scoriae 2](../../data/audits/upper-scoriae-2/README.md) adds 16 rim sites and eight Aegean cores to the [lake and marine edition](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-marine-logs). The atlas now covers 58 eruptions and 6,535 sites. The western core and the tentative upper X-1 bed at KL49 strongly affect volume. Seek original Phira logs, independent dating of KL49 and hole-specific correlations from IODP 398. Keep D05 and SAN15-27 as alternatives pending separate exposure ties.
+
+## Handover on 26 December 2026 UTC · Expansion, opening falls and core positions
+
+The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-aso-4x-and-core-stations) covers 58 eruptions and 6,538 observations. Two [Aso-4X beds](../../data/audits/Aso-4/occurrence-review/opening-fall.md), [Pirehueico F](../../data/audits/mocho-pirehueico/README.md#pirehueico-at-column-f), [Mazama 104](../../data/audits/Mazama/PHASES.md) and 31 Y-5/Z-2 station positions update five primary fits. Shikotsu and Sunset Crater change phase evidence only. Seek a glass analysis of 140114-03E to test the competing MC9 reading. Keep the two Vema deposits separate and verify the Trident 172-42 water depth if navigation sheets emerge.
 
 ## Session cadence
 
