@@ -166,11 +166,13 @@ def _objective(data, prior, matrix, slopes, background, normalization):
     return evaluate
 
 
-def _worst_indent(logs, radii):
+def _worst_indent(logs, radii, *, near_peak=False):
     """Approximate inward turns over 2% of the outer loop on a training mesh."""
     # Interleave contours at roughly half a doubling. Measure relative
     # to the core so recalibration cannot choose which bends to hide.
     levels = logs[0, 0] - np.arange(.35, min(14., max(3., logs[0, 0]+3.)), .35)
+    if near_peak:
+        levels = np.r_[logs[0, 0] - .35*np.arange(1, 4)/4, levels]
     envelope = np.maximum.accumulate(logs[::-1], axis=0)[::-1]
     idx = (envelope[:, :, None] >= levels).sum(axis=0)
     usable = np.all((idx > 0) & (idx < len(radii)), axis=0)
@@ -192,7 +194,7 @@ def _worst_indent(logs, radii):
     return max(0., -turn.min())
 
 
-def _screen(shape, transport):
+def _screen(shape, transport, *, near_peak=False):
     """Check the proposed field before the monotone calibration."""
     a = np.arange(180)*np.pi/90. + transport.centre
     axis = shape.earth.axis_scale
@@ -202,10 +204,11 @@ def _screen(shape, transport):
         logs = shape.log_cm(pts*[axis, 1./axis]) + transport.change(pts)
     else:
         logs = replace(shape, transport=transport).log_cm(pts*[axis, 1./axis])
-    return _worst_indent(logs.reshape(len(r), -1), r), float(logs.max() - logs[0])
+    bend = _worst_indent(logs.reshape(len(r), -1), r, near_peak=near_peak)
+    return bend, float(logs.max() - logs[0])
 
 
-def fit(shape, data, *, conditional=None, core=False):
+def fit(shape, data, *, conditional=None, core=False, backtrack=False):
     """Use only the owner's sites or bounded excesses to steer the correction."""
     if shape.pooled:
         return shape  # Membership in an unresolved split is not a measured direction.
@@ -244,6 +247,18 @@ def fit(shape, data, *, conditional=None, core=False):
     if conditional is not None:
         return replace(shape, transport=fitted)
     indent, peak_gain = _screen(shape, fitted)
+    if backtrack and (indent >= 18. or peak_gain > 1.e-8):
+        # Try the same smooth displacement with less amplitude. Never relax
+        # the bend or peak test. The unsteered fit can still win on the data.
+        base = footprints.event(data, original.log_cm(data.xy), robust=1.5)[0].sum()
+        for fraction in (.5, .25):
+            trial = replace(fitted, coefficients=result.x*fraction)
+            bend, gain = _screen(shape, trial, near_peak=True)
+            if bend < 18. and gain <= 1.e-8:
+                z = replace(shape, transport=trial).log_cm(data.xy)
+                if footprints.event(data, z, robust=1.5)[0].sum() < base:
+                    fitted, indent, peak_gain = trial, bend, gain
+                    break
     checks = dict(proposed_indent_deg=indent, proposed_peak_log_gain=peak_gain)
     if indent >= 18. or peak_gain > 1.e-8:
         # Roll back the taper and attenuation with the coefficients.
