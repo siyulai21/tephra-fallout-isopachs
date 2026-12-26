@@ -2,7 +2,7 @@
 
 [Design and interpretation](../../../audits/fuji-hoei-revision/opening-study/PROTOCOL.md) · [Frozen partitions](released-folds.json)
 
-Use the original 69 positive locations in [the 1707 Unit A input](../../../inputs/fuji-1707-unit-a-fitting.csv). The [source candidate](../opening-candidate/README.md) changes attribution and positions. Recomputing regions from it would change the tests. Freeze the released four geographic partitions once with permanent evidence identifiers. No predictions, new observations or validation scores enter this file.
+Use the original 69 positive locations in [the 1707 Unit A input](../../../replay/fuji-1707-unit-a-fitting.csv). The [source candidate](../opening-candidate/README.md) changes attribution and positions. Recomputing regions from it would change the tests. Freeze the released four geographic partitions once with permanent evidence identifiers. No predictions, new observations or validation scores enter this file.
 
 The two source files at git `6888b9d71894f46ac6c8352ff9f99aaf3bcdee97` are `eruptions/fuji-1707/results/wrapped-angular-covariance/report.json` and `partitions.json`. Read their SHA-256 values, the input path and its SHA-256, the report's protocol and engine SHA-256 in [released-folds.json](released-folds.json). The original engine identifies these partitions only. Use the specified study engine for **both** survey editions.
 

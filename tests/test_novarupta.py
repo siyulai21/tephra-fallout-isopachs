@@ -69,7 +69,7 @@ def test_island_logs_and_lower_mageik_revision():
     phases = nova.read_csv(nova.PHASES)
     opening = nova.read_csv(nova.REPORTED)
     revised = novarupta_survey(opening, phases)
-    assert revised == nova.read_csv(nova.REPORTED.with_name("novarupta-1912-expanded-reported.csv"))
+    assert revised == nova.read_csv(nova.PHASES.with_name("novarupta-1912-expanded-reported.csv"))
     rows = {r["EvidenceID"]: r for r in revised}
     assert rows.keys() - {r["EvidenceID"] for r in opening} == {
         "KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC"}

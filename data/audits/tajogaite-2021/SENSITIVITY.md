@@ -4,7 +4,7 @@
 
 **On the common island footprint**, the wrapped primary median integrates to **11.87 million m³**, against **28.07 million m³** in the deposited Shatto inverse-distance raster. **Across the Earth**, the wrapped primary median integrates to **140.55 million m³**. About 87% comes from beyond the outermost fitted radius. The small integration errors below do not establish that the high distal contribution is physically correct. The combined evidence suggests both insufficient near-source thickness in the latent field and a poorly identified continuation beyond the island.
 
-All volumes below are bulk thickness times horizontal area. They do not include a separately measured cone volume or convert bulk volume to dense rock equivalent. The [input](../../inputs/tajogaite-2021-field-surveys-fitting.csv) has 262 measured totals and 20 early minima fitted as points. The **primary** median describes the reconstructed fallout field. The **bed** median predicts a local reading with additional site effects. A good bed prediction can coexist with a biased estimate of primary deposition. The three distinct volume calculations should remain separate.
+All volumes below are bulk thickness times horizontal area. They do not include a separately measured cone volume or convert bulk volume to dense rock equivalent. The [input](../../replay/tajogaite-2021-field-surveys-fitting.csv) has 262 measured totals and 20 early minima fitted as points. The **primary** median describes the reconstructed fallout field. The **bed** median predicts a local reading with additional site effects. A good bed prediction can coexist with a biased estimate of primary deposition. The three distinct volume calculations should remain separate.
 
 ## 1. Lithological and spatial evidence
 

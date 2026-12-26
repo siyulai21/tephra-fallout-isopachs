@@ -23,7 +23,7 @@ from src.empirical_isopach.visualization.deposit_field import PolarField, digest
 from src.empirical_isopach.visualization.deposit_integrals import within_cells
 
 AUDIT = ROOT / "data/audits/tajogaite-2021"
-FITTING = ROOT / "data/inputs/tajogaite-2021-field-surveys-fitting.csv"
+FITTING = ROOT / "data/replay/tajogaite-2021-field-surveys-fitting.csv"
 DEFAULT = ROOT / "eruptions/tajogaite-2021/results/wrapped-angular-covariance"
 WGS = EarthDomain.wgs84(VENT[1])
 SIZE = 40.  # km. Encloses all raster cells required for the island comparison.

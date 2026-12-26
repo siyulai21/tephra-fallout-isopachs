@@ -34,7 +34,8 @@ PAIRED = "paired.csv"
 
 
 def prepare(check_engine=False):
-    earlier.check_digest(design.DEST/"PROTOCOL.md", PROTOCOL)
+    # The fit receipt retains PROTOCOL. Only the historical CSV link moved.
+    earlier.check_digest(design.DEST/"PROTOCOL.md", "43d872bd364f21ca612cc3f6ef962d688e61751d8e12c1f9e35ba0e3bb0725a6")
     earlier.check_digest(design.DEST/"design.json", DESIGN)
     earlier.check_digest(lm.DEST/"posthoc.json", OMITTED)
     if check_engine:

@@ -30,7 +30,7 @@ NAMES = {2: "Coulls Hill", 3: "Richmond Vale Academy", 5: "Chateaubelair",
          10: "Windward Trail head", 11: "Old Sandy Bay", 15: "Sandy Bay School",
          20: "Barrouallie", 32: "Troumaca", 37: "Dark View Falls area",
          40: "Georgetown area", 62: "River Bed area", 67: "Dry Wallibou area"}
-INPUTS = ROOT / "data/inputs"
+INPUTS = ROOT / "data/replay"
 
 
 def case(unit):
@@ -47,7 +47,7 @@ def registry(unit):
     return dict(name=title, slug=case(unit),
                 presentation=dict(title=title, age=DATES[unit], target=TARGET[unit],
                                   age_source="https://doi.org/10.1144/SP539-2022-292"),
-                file=f"inputs/{path(unit).name}", audit=f"{audit_root}/provenance.json",
+                file=f"replay/{path(unit).name}", audit=f"{audit_root}/provenance.json",
                 audit_case="principal", archive_evidence=f"{audit_root}/archive-sites.json")
 
 

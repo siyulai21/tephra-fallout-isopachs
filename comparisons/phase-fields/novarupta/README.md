@@ -8,7 +8,7 @@
 
 ## Which measurements enter?
 
-Focus on the first 60 km from the vent. Take 12 measured totals and seven minimum depths from the [reported input](../../../data/inputs/novarupta-1912-airfall-reported.csv). Use each minimum at its stated depth in training. Test it only for underprediction. Leave out the S65 interval. At nine of these 19 stations we can also separate E, H or both. The **paired** calculation uses those 14 layer readings and the 19 cumulative readings, with each sum tied to its components.
+Focus on the first 60 km from the vent. Take 12 measured totals and seven minimum depths from the [reported input](../../../data/replay/novarupta-1912-airfall-reported.csv). Use each minimum at its stated depth in training. Test it only for underprediction. Leave out the S65 interval. At nine of these 19 stations we can also separate E, H or both. The **paired** calculation uses those 14 layer readings and the 19 cumulative readings, with each sum tied to its components.
 
 The **layers** calculation adds four E and ten H values at 13 other working positions, with both layers at S70. We leave S76H out because its distinct section number shares a rounded position with S7. We protect two more possible overlaps together. See the [station check and conflicting scales](../../../data/audits/novarupta-1912/LAYERS.md). This is a deliberately selected chemical sample set. Its distribution cannot establish the frequency of thin, missing or unrecognized deposits.
 

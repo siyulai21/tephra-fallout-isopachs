@@ -8,7 +8,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 See the [Y1–Y5 field register and expanded survey](PHASES.md) for the other airfall beds and the limits of combining incomplete logs.
 
-[Case and results](../../../eruptions/taupo-232/README.md) · [Field sources and search](../../sources/taupo-232/README.md) · [All localities](localities.csv) · [Reported](../../inputs/taupo-232-smith-rnc-reported.csv) · [Fitting](../../inputs/taupo-232-smith-rnc-fitting.csv) · [Observation atlas](../../../eruptions/taupo-232/observations/README.md)
+[Case and results](../../../eruptions/taupo-232/README.md) · [Field sources and search](../../sources/taupo-232/README.md) · [All localities](localities.csv) · [Reported](../../replay/taupo-232-smith-rnc-reported.csv) · [Fitting](../../replay/taupo-232-smith-rnc-fitting.csv) · [Observation atlas](../../../eruptions/taupo-232/observations/README.md)
 
 Smith surveyed 198 New Zealand sections. **147 distinct positions** constrain the bulk thickness of one airborne bed. Of these, 137 are measurements, six are two-sided intervals and four supply upper limits. The remaining [51 records](archive-sites.json) include five occurrences, eleven records with unclear thickness and 35 unresolved horizons. No site supplies a lower-only bound or an independently measured observation error. The fitting and reported inputs therefore have identical [hashes](provenance.json).
 

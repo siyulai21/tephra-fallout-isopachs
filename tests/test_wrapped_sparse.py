@@ -22,7 +22,7 @@ MASKS = ROOT / "audits/spurr-1992/design/masks.csv"
 
 
 def survey(month):
-    path = ROOT / f"inputs/spurr-1992-{month}-mcgimsey-2001-fitting.csv"
+    path = ROOT / f"replay/spurr-1992-{month}-mcgimsey-2001-fitting.csv"
     return path, *read_observations(path)
 
 

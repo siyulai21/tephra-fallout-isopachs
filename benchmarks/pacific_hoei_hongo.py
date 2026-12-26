@@ -45,6 +45,9 @@ def check_publications(directory):
         path = (FOLDER if r["file"] == ARTICLE else directory)
         if path is not None:
             path = path/r["file"]
+            if r["file"] == ARTICLE and not path.exists():
+                print(f"{ARTICLE}: external article absent locally. PDF bytes not checked.")
+                continue
             require(path.stat().st_size == int(r["bytes"]), f"Changed size at {path.name}")
             digest = sha256()
             with path.open("rb") as f:

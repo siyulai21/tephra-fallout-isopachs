@@ -4,6 +4,8 @@ Read only measured abscissae and station dots. Test the inferred correspondence
 between plotted orders, preserving grouped labels and unresolved cases.
 """
 import argparse
+import csv
+import json
 from collections import defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
@@ -44,6 +46,8 @@ FIG6 = dict(map_x0=67.106, x0=350.001, width_pt=239.065, width_ticks=900, y0=542
 
 def records():
     for name, expected in SOURCES.items():
+        if name == ARTICLE and not (FOLDER / ARTICLE).exists():
+            continue  # check_sources reports this absence and checks any supplied article
         if sha256((FOLDER/name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Hōei source edition changed at {name}")
     check_sources()
@@ -382,13 +386,39 @@ def granularity(full):
                    measured_x=v, measured_axis_cm=round(cm, 6), half_tick_cm=round(tol, 6), **tests)
 
 
+def reviewed_ticks():
+    """Replay the two transcriptions without claiming to have decoded a missing PDF."""
+    raw = (REVIEW / "provenance.json").read_bytes()
+    if sha256(raw).hexdigest() != "67cf1b026c3c211d0517b50cc3a6649919900244ae798853489d7d49c7a32905":
+        raise ValueError("Review the Magill transcription receipt")
+    receipt = json.loads(raw)
+
+    def table(name):
+        data = (REVIEW / name).read_bytes()
+        if sha256(data).hexdigest() != receipt["tables_sha256"][name]:
+            raise ValueError(f"Changed Magill transcription at {name}")
+        return csv.DictReader(data.decode("utf-8-sig").splitlines())
+
+    checked = {(r["phase"], int(r["ordinal"])): int(r["fig5_x"])
+               for r in table("phase-marks.csv") if r["fig5_x"]}
+    full = [(int(r["ordinal"]), int(r["loc_id"]) if r["loc_id"] else None,
+             int(r["map_x"]), int(r["map_y"]), int(r["measured_x"]))
+            for r in table("whole-sequence.csv")]
+    return checked, full, receipt
+
+
 def build():
     rows = records()
     panels, choices = ps_panels(rows)
-    pdf = (FOLDER/ARTICLE).read_bytes()
-    five, six = vector_stream(pdf, 157), vector_stream(pdf, 187)
-    checked = check_figure5(five, panels)
-    full = whole_marks(six, rows)
+    if (FOLDER / ARTICLE).exists():
+        pdf = (FOLDER / ARTICLE).read_bytes()
+        five, six = vector_stream(pdf, 157), vector_stream(pdf, 187)
+        checked = check_figure5(five, panels)
+        full = whole_marks(six, rows)
+        five_digest, six_digest = sha256(five).hexdigest(), sha256(six).hexdigest()
+    else:
+        checked, full, receipt = reviewed_ticks()
+        five_digest, six_digest = receipt["figure5"]["sha256"], receipt["figure6"]["sha256"]
     sums, trials, order = alignment_trials(panels, full)
     marks = mark_table(rows, panels, choices, checked)
     tables = {
@@ -403,8 +433,8 @@ def build():
     info = dict(sources_sha256=SOURCES, article="https://doi.org/10.1007/s00445-015-0967-2",
                 map_crs="EPSG:32654", extent_m=[E0, E0+WIDTH_M, N0, N0+HEIGHT_M],
                 conversion_kg_m2_per_cm=10, phase_grid=[750, HEIGHT], whole_grid=[900, WHOLE_HEIGHT],
-                figure5=dict(stream=157, sha256=sha256(five).hexdigest(), checked_pairs=len(checked), **FIG5),
-                figure6=dict(stream=187, sha256=sha256(six).hexdigest(), measured_pairs=len(full), **FIG6),
+                figure5=dict(stream=157, sha256=five_digest, checked_pairs=len(checked), **FIG5),
+                figure6=dict(stream=187, sha256=six_digest, measured_pairs=len(full), **FIG6),
                 tables_sha256={p.name: sha256(data).hexdigest() for p, data in files.items()})
     files[REVIEW/"provenance.json"] = json_bytes(info)
     return files

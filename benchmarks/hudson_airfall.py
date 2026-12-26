@@ -314,7 +314,7 @@ def build():
     transform, controls, alternate = registration(rows)
     supplementary(rows)
     checks = hudson_argentina.argentina(rows)
-    root = ROOT / "data/inputs"
+    root = ROOT / "data/replay"
     files = publication_files(SLUG, VENT, DEFINITION, rows, root / f"{STEM}-reported.csv", root / f"{STEM}-fitting.csv")
     probes, reaches = support(rows)
     files[AUDIT / "probe-support.csv"] = csv_bytes(list(probes[0]), probes)

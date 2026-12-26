@@ -25,7 +25,7 @@ The [Smithsonian Global Volcanism Program, volcano 321050](https://volcano.si.ed
 | 193–240 ZERO1–ZERO48 | 48 | 0 | Uncertain field provenance. Preserved in the ledger. |
 | **Total** | **235** | **180** | **180 distinct fitted coordinates.** |
 
-The [reported](../../inputs/mount-st-helens-1980-durant-2009-reported.csv) and [fitting](../../inputs/mount-st-helens-1980-durant-2009-fitting.csv) tables coincide. Each numerical entry receives one point likelihood, including the published loading equivalents. The ledger preserves MM verbatim. Division by ten converts millimetres to centimetres. For all 174 nonblank fixed-density loading entries, the MM value multiplied by 0.45 g/cm³ agrees with the printed kg/m² to within 0.05 kg/m². The variable-density column has rounded densities. Back-calculating thickness from either loading would discard information. The two loadings and the thickness describe the same deposit.
+The [reported](../../replay/mount-st-helens-1980-durant-2009-reported.csv) and [fitting](../../replay/mount-st-helens-1980-durant-2009-fitting.csv) tables coincide. Each numerical entry receives one point likelihood, including the published loading equivalents. The ledger preserves MM verbatim. Division by ten converts millimetres to centimetres. For all 174 nonblank fixed-density loading entries, the MM value multiplied by 0.45 g/cm³ agrees with the printed kg/m² to within 0.05 kg/m². The variable-density column has rounded densities. Back-calculating thickness from either loading would discard information. The two loadings and the thickness describe the same deposit.
 
 ### Positions and spatial support
 

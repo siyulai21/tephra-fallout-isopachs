@@ -192,7 +192,7 @@ def build(plates=False):
     section_controls = sections(rows, project, lonlat)
     # Match the reported coordinate precision across projection libraries.
     vent = tuple(round(float(v), 9) for v in vent)
-    data = ROOT / "data/inputs"
+    data = ROOT / "data/replay"
     files = publication_files(SLUG, vent, DEFINITION, rows, data / f"{STEM}-reported.csv", data / f"{STEM}-fitting.csv")
     files[AUDIT / "registration.json"] = json_bytes(receipt)
     files[AUDIT / "coastal-checks.csv"] = csv_bytes(list(ties[0]), ties)

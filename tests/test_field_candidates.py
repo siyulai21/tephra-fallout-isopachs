@@ -108,7 +108,7 @@ def test_identify_the_lake_panel_even_when_counts_tie():
     from benchmarks import andes_chaiten_teo as teo
 
     entry = fixture_entry(dict(
-        file=f"inputs/{teo.FITTING.name}", reported_file=f"inputs/{teo.REPORTED.name}",
+        file=f"replay/{teo.FITTING.name}", reported_file=f"replay/{teo.REPORTED.name}",
         audit="audits/chaiten-2008/teo/provenance.json", audit_case="principal",
         archive_evidence="audits/chaiten-2008/teo/archive-sites.json",
     ))

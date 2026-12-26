@@ -71,7 +71,11 @@ def catalogue() -> None:
 
 
 def pinned(root: Path, name: Path) -> bytes:
-    data = (root / name).read_bytes()
+    # PIN records the historical checkout. The replay copy must have exactly the same bytes.
+    path = root / name
+    if name == ACCEPTED and not path.exists():
+        path = root / "data/replay" / name.name
+    data = path.read_bytes()
     require(digest(data) == PIN[name], f"Different input {name}, need revision {FROZEN}")
     return data
 

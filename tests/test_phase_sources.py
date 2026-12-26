@@ -68,7 +68,7 @@ def test_millennium_northeast_assignment(tmp_path):
     sites = {"old-008", "yueliangwan"}
     assert sorted((r.section, r.phases, r.reported_cm) for r in table.readings if r.section in sites) == [
         ("old-008", "P2", (26,)), ("yueliangwan", "P2", (20, 40))]
-    raw = inv.rows(inv.DATA / "inputs/b-tm-two-phase-reported.csv")
+    raw = inv.rows(inv.DATA / "eruptions/B-Tm_two_phase.csv")
     ledger = inv.index(inv.rows(inv.BTM / "sites.csv"), "id")
     alt = tmp_path / "upper-only.csv"
     phases = list(inv.btm_phases(raw, ledger, northeast_p2=False))

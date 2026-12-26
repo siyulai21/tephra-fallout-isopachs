@@ -26,7 +26,7 @@ OLD = "1ef2870a1110a0263d50587f681fba3b5b056bec16fd182a613bf0fbd6a0d445"
 
 def profiles(path):
     data, keys, ids, lat = read_profile(path)
-    oldpath = path.with_name("mount-st-helens-1980-durant-2009-fitting.csv")
+    oldpath = path.parents[1] / "replay/mount-st-helens-1980-durant-2009-fitting.csv"
     old, meta = read_observations(oldpath)
     original_keys = pd.read_csv(oldpath)["EvidenceID"].to_numpy()[old.row_ids - 2]
     core = ~data.reported_minimum & ~data.interval

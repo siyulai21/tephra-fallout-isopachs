@@ -44,7 +44,7 @@ The [deletion census](deletions.csv) includes every five-record subset. A [separ
 
 None of the disjoint sets even meets one criterion. Among all disjoint sets the gap reaches 131.84° and support falls to 0.06896, as separate extrema. The geometry overlap matters. Four of five Gardner records are in the disputed group, so no disjoint set can match the observer counts. Among the [24 class and observer matches](matched.csv), all four joint cases remove AC-02 to AC-05 and pair those with one of 46, 47, 62 or 66. Only 47 and 66 satisfy the repair count. The latter is the observed case.
 
-The classes here are field evidence. The [fitting CSV](../../../inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv) models every reported minimum at the printed value and keeps its flag. All seven intervals retain their endpoints.
+The classes here are field evidence. The [fitting CSV](../../../replay/aniakchak-1931-t1-nicholson-2003-fitting.csv) models every reported minimum at the printed value and keeps its flag. All seven intervals retain their endpoints.
 
 The locations were chosen in a single field programme. Subsets share most readings. These counts describe the geometry available in that programme. They provide no sampling probability or significance level. Observer, azimuth, radial concentration, and a cluster of thin beds remain confounded. The count of controls cannot separate them.
 
@@ -69,7 +69,7 @@ python -S -m benchmarks.aniakchak_1931_ash_figure
 python -m pytest -q tests/test_aniakchak_1931_ash.py
 ```
 
-The [analysis](../../../../benchmarks/aniakchak_1931_ash.py) checks the frozen manifest and reads the [fitting rows](../../../inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv). It restores source order after model ingestion before binding any site labels. It writes new CSVs with `--output NEW_DIRECTORY` or otherwise compares released bytes. The [figure](../../../../benchmarks/aniakchak_1931_ash_figure.py) reads the released CSVs. The [source checks](evidence/README.md) can also be repeated from the public originals.
+The [analysis](../../../../benchmarks/aniakchak_1931_ash.py) checks the frozen manifest and reads the [fitting rows](../../../replay/aniakchak-1931-t1-nicholson-2003-fitting.csv). It restores source order after model ingestion before binding any site labels. It writes new CSVs with `--output NEW_DIRECTORY` or otherwise compares released bytes. The [figure](../../../../benchmarks/aniakchak_1931_ash_figure.py) reads the released CSVs. The [source checks](evidence/README.md) can also be repeated from the public originals.
 
 Use physical coordinates `p = (x/s, y·s)` in the WGS84 Lambert equal-area chart at the fixed Main Crater vent. Let `r` be their norm in km, `z = p / √(9+r²)`, `w = max(0, 1−r²/144)²`. In each retained set centre `z` on its weighted mean. For its weighted sum of outer products `C` after centring, the [model support](../../../../src/empirical_isopach/models/wrapped_angular/geometry.py) is the positive part of `Σ λ/(λ+2) − 1` over the two eigenvalues of `C`. Equivalently take the positive part of `(det C − 4)/(det C + 2 tr C + 4)`. Subtracting omitted weighted moments before centring avoids per-subset decompositions.
 

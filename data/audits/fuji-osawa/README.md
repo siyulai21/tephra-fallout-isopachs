@@ -12,7 +12,7 @@ The working horizon is **Ōsawa (Os, A-9), approximately 1400 BCE**, with summit
 | Distinct fitting positions | 122 |
 | Geolocated archive queries | 43 |
 
-[Reported observations](../../inputs/fuji-osawa-gsj-reported.csv) · [Fitting input](../../inputs/fuji-osawa-gsj-fitting.csv) · [Locality ledger](localities.csv) · [Archive](archive-sites.json) · [Provenance](provenance.json)
+[Reported observations](../../replay/fuji-osawa-gsj-reported.csv) · [Fitting input](../../replay/fuji-osawa-gsj-fitting.csv) · [Locality ledger](localities.csv) · [Archive](archive-sites.json) · [Provenance](provenance.json)
 
 The reported table preserves one-sided limits and both interval endpoints. Following the [minimum-fitting convention](../../../docs/methods/reported-minimum-fitting.md), lower limits enter the fit at the preserved minimum. Upper limits remain upper-censored. The ledger keeps excluded evidence and the original site identifiers. Empty cells indicate no quantified constraint. A separate archive query permits a model comparison without adding another observation.
 

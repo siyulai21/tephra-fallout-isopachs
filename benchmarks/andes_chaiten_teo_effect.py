@@ -22,7 +22,7 @@ from benchmarks.european_airfall import COLUMNS, json_bytes, read_csv
 from benchmarks.sakurajima_satsuma import csv_bytes
 
 OUT = teo.OUT/"influence"
-PLAN = "fe8dc74ad2791a55b19d45d471a8a4575076ef44ebeeba04d09398cdededfacb"
+PLAN = "0f9a6a10bf9a99411cd99c108bf327d607c093360eb4508c35ef48adb69eadba"
 LAKE_INPUT = "57e58470b2a8134a6576bfa9af31a7f23b58a560cae454035ecddc686d5d570b"
 COAST_POSTERIOR = "bb92df99beedc5c2a6e05dedec0b7a7149a0df4d417e617218183bc260da858f"
 CASES = ("omit", "2-cm", "3-cm")

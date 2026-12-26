@@ -16,8 +16,8 @@ from benchmarks.japanese_caldera_airfall import publication_files
 SOURCE, AUDIT = geo.SOURCE, geo.AUDIT
 SLUG = "aniakchak-1931-t1"
 STEM = SLUG+"-nicholson-2003"
-REPORTED = ROOT/"data"/"inputs"/(STEM+"-reported.csv")
-FITTING = ROOT/"data"/"inputs"/(STEM+"-fitting.csv")
+REPORTED = ROOT/"data"/"replay"/(STEM+"-reported.csv")
+FITTING = ROOT/"data"/"replay"/(STEM+"-fitting.csv")
 THESIS = "https://scholarworks.alaska.edu/uaf_grad_geosci/91"
 DEFINITION = (
     "Aniakchak 1931, opening magmatic tephra fall T1, first observed eruption activity 1 May local. "
@@ -69,7 +69,7 @@ def registry():
     return dict(name=title, slug=SLUG,
                 presentation=dict(title=title, age="May 1931",
                                   target="Opening magmatic fall, unit T1", age_source=THESIS),
-                file=f"inputs/{FITTING.name}", reported_file=f"inputs/{REPORTED.name}",
+                file=f"replay/{FITTING.name}", reported_file=f"replay/{REPORTED.name}",
                 audit="audits/aniakchak-1931/provenance.json", audit_case="principal",
                 archive_evidence="audits/aniakchak-1931/archive-sites.json")
 

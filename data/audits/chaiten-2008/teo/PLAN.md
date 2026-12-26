@@ -8,8 +8,8 @@ The target remains the earlier survey's asynchronous preserved bulk deposit. One
 
 ## Fixed surveys
 
-1. Omit the lake. Use the previous [coastal fitting CSV](../../../inputs/chaiten-2008-coastal-fitting.csv), SHA-256 `bb125a01929f738f46022eeedba6a1afcdc004fba259e064268e65a690a88927`. Its saved posterior has digest `bb92df99beedc5c2a6e05dedec0b7a7149a0df4d417e617218183bc260da858f`.
-2. Use the [Teo fitting CSV](../../../inputs/chaiten-2008-teo-fitting.csv), SHA-256 `57e58470b2a8134a6576bfa9af31a7f23b58a560cae454035ecddc686d5d570b`. The single addition is `LT-LTT-1` at 72°42′22.4″W, 42°54′8.1″S. Use a 3 cm measurement per Moreno et al. [Table DR1](https://doi.org/10.1130/2015031) p. 14, also 9 minus 6 cm in the same table and Appendix 1 p. 2.
+1. Omit the lake. Use the previous [coastal fitting CSV](../../../replay/chaiten-2008-coastal-fitting.csv), SHA-256 `bb125a01929f738f46022eeedba6a1afcdc004fba259e064268e65a690a88927`. Its saved posterior has digest `bb92df99beedc5c2a6e05dedec0b7a7149a0df4d417e617218183bc260da858f`.
+2. Use the [Teo fitting CSV](../../../replay/chaiten-2008-teo-fitting.csv), SHA-256 `57e58470b2a8134a6576bfa9af31a7f23b58a560cae454035ecddc686d5d570b`. The single addition is `LT-LTT-1` at 72°42′22.4″W, 42°54′8.1″S. Use a 3 cm measurement per Moreno et al. [Table DR1](https://doi.org/10.1130/2015031) p. 14, also 9 minus 6 cm in the same table and Appendix 1 p. 2.
 3. Replace that one thickness with 2 cm, rounded from the vertical span of the uppermost yellow section symbol. All other entries and coordinates remain fixed. This explicit disagreement between representations does not imply a 2–3 cm interval or establish a minimum.
 
 Keep Chumildén in all three. Do not add the two inferred β loads from the other 330-row study. Do not select the reading by model agreement. A material revision of the provenance must precede any change of primary observation.

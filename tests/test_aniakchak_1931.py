@@ -71,7 +71,7 @@ def test_portable_compare_preserves_signed_bytes_and_checks_exact_least_squares(
 
 
 def test_source_identity_and_station_census(replay):
-    assert study.verify_prefit() == "f64b180d5b3497cf43a125ca6a4f218b6e1fb31db1b6cb538d3c266927fb3aca"
+    assert study.verify_prefit() == "f23e466339a5e1bda1bc8ee58cb2fa39ee093bdbe12def20872dcfd0c6a96d0c"
     sources = keyed(read_csv(field.SOURCE/"sources.csv"), "source")
     assert len(sources) == 34 and sources["N03"]["sha256"] == (
         "d7b342fed396afb1ee4e23be383267090fb4075f9161b887fd01e0da5b6f0474")

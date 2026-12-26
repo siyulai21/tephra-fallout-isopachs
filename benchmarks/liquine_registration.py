@@ -10,6 +10,8 @@ from matplotlib import get_data_path
 from PIL import Image, ImageDraw, ImageFont
 from pyproj import Geod
 
+from benchmarks.source_documents import check_document
+
 SOURCE = Path(__file__).resolve().parents[1] / "data/sources/mocho-choshuenco/liquine"
 ORIGINALS = {
     "figure-3.jpg": "39c6e27b0e64e4b7e33b934bcb9b3be4818d75a0f55edd556c9b9728c98d1f56",
@@ -131,6 +133,9 @@ def main():
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     for name, digest in ORIGINALS.items():
+        if name == "41598_2021_85036_MOESM2_ESM.pdf":
+            check_document(SOURCE / name, digest)
+            continue
         if sha256((SOURCE / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Review the source for {name}")
     image = Image.open(SOURCE / "figure-3.jpg")

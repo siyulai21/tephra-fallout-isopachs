@@ -59,7 +59,7 @@ The principal dataset combines fallout from both phases, including the regional 
 |---:|---:|---:|---:|---:|
 | 150 | 75 | 34 | 13 | 28 |
 
-[Reported CSV](../../data/inputs/b-tm-two-phase-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-two-phase-fitting.csv) · [Field audit](../../data/audits/B-Tm/two-phase/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/B-Tm_two_phase.csv) · [Fitting CSV](../../data/eruptions/B-Tm_two_phase_minimum_fit.csv) · [Field audit](../../data/audits/B-Tm/two-phase/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 

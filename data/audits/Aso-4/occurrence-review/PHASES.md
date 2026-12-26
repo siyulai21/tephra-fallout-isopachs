@@ -44,7 +44,7 @@ The register carries each [accepted locality](localities.csv) once, without the 
 
 ## Where the four revised locations come from
 
-Keep the [116-site input](../../../inputs/aso-4-occurrence-review-reported.csv) as the earlier edition. Use the following north and east positions in the phase register and expanded survey. The [station checks](../../../../benchmarks/phase_sources.py) pin both editions by identifier. Distances use the WGS84 ellipsoid. The precision of the decimal conversion does not describe the footprint of a composite core.
+Keep the [116-site input](../../../eruptions/Aso-4_occurrence_review.csv) as the earlier edition. Use the following north and east positions in the phase register and expanded survey. The [station checks](../../../../benchmarks/phase_sources.py) pin both editions by identifier. Distances use the WGS84 ellipsoid. The precision of the decimal conversion does not describe the footprint of a composite core.
 
 | Station | Earlier degrees N, E | Revised degrees N, E | Movement | Primary register |
 |---|---|---|---:|---|

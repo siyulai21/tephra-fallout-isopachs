@@ -1,6 +1,6 @@
 # Which Hongō excavation preserves phase A?
 
-**The most likely locality is YGS02 at the University of Tokyo, about 278 m west-southwest of the published point.** Treat the linkage as an inference. Retain one approximate phase A measurement of **0.2 cm** from [Magill et al. (2015), p. 4](../../../sources/fuji-1707/s00445-015-0967-2.pdf). Those authors give about **2 cm for the entire bed**. No second thickness can be recovered from the excavation map. This review leaves the [existing signed input](../../fuji-1707/README.md) unchanged.
+**The most likely locality is YGS02 at the University of Tokyo, about 278 m west-southwest of the published point.** Treat the linkage as an inference. Retain one approximate phase A measurement of **0.2 cm** from [Magill et al. (2015), p. 4](https://doi.org/10.1007/s00445-015-0967-2). Those authors give about **2 cm for the entire bed**. No second thickness can be recovered from the excavation map. This review leaves the [existing signed input](../../fuji-1707/README.md) unchanged.
 
 [Excavation records](../../../sources/fuji-hoei-revision/hongo-2002/observations.csv) · [Sources and replay instructions](../../../sources/fuji-hoei-revision/hongo-2002/README.md) · [Positions and original plot cells](positions.csv) · [Registration checks](transforms.csv) · [Numerical record](receipt.json) · [Tests](../../../../tests/test_pacific_hoei_hongo.py)
 

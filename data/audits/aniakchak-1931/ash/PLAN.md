@@ -2,7 +2,7 @@
 
 ## Status and question
 
-14 December 2026 UTC. This is a **retrospective diagnosis** prompted by the first-tier Aniakchak T1 sensitivity study, separate from the [signed fit protocol](../PROTOCOL.md) and its [57-file manifest](../prefit.sha256), SHA-256 `f64b180d5b3497cf43a125ca6a4f218b6e1fb31db1b6cb538d3c266927fb3aca`. No extension of its preregistered claims is intended. This follow-up fixes a descriptive comparison before the deletion census, detailed lithologic contrasts and further assay searches.
+14 December 2026 UTC. This is a **retrospective diagnosis** prompted by the first-tier Aniakchak T1 sensitivity study, separate from the [signed fit protocol](../PROTOCOL.md) and its [original 57-file manifest](https://github.com/siyulai21/tephra-fallout-isopachs/blob/4af6b9a10ccba851f34bbac43991d7cd3d952fb3/data/audits/aniakchak-1931/prefit.sha256), SHA-256 `f64b180d5b3497cf43a125ca6a4f218b6e1fb31db1b6cb538d3c266927fb3aca`. The [current replay manifest](../prefit.sha256) changes two CSV paths and the path declarations in their builder. All observation digests are identical. This follow-up fixes a descriptive comparison before the deletion census, detailed lithologic contrasts and further assay searches.
 
 Already known before this plan:
 
@@ -21,7 +21,7 @@ The question is whether the `omit-ash` contrast isolates uncertainty in the **un
 
 ## Sampling design checks
 
-Use the unchanged [principal register](../../../inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv) and the fixed principal vent. Adopt the original WGS84 equal-area axes `(x/s, y·s)`, clockwise bearings and radial metric. Use distinct coordinate pairs for support and occupancies. Exact duplicates count once. Compute:
+Use the unchanged [principal register](../../../replay/aniakchak-1931-t1-nicholson-2003-fitting.csv) and the fixed principal vent. Adopt the original WGS84 equal-area axes `(x/s, y·s)`, clockwise bearings and radial metric. Use distinct coordinate pairs for support and occupancies. Exact duplicates count once. Compute:
 
 * The maximum circular gap including the wrap, with its start and end bearings. Report extrema of radius. Compute the original available directional support, including tapered weights through the second radial band, and verify the endpoints against the signed plan. A closed-form eigenvalue or trace calculation should agree with the original SVD implementation. Report numerical discrepancies rather than tuning a tolerance to favor a result.
 * The number of occupied 45° sectors anchored on true north as an edge and shifted 22.5°, for all radii and the fixed 1.5–10 km annulus. Use left-closed, right-open angular and radial intervals. Count distinct positions within the 12 km taper as well. Test the 66 duplicate by retaining its repaired position, placing it at its printed location coincident with 63, and excluding it. Use geometry alone. No duplicate depth is pooled or fitted. Repeat those three comparisons after removing only the four AC ash sites.

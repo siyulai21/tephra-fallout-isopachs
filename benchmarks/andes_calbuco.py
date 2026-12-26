@@ -20,7 +20,7 @@ from benchmarks.sakurajima_satsuma import csv_bytes
 SLUG = "calbuco-2015"
 FOLDER = SOURCE / SLUG
 AUDIT = ROOT / "data/audits" / SLUG
-INPUT = ROOT / "data/inputs" / f"{SLUG}-two-pulses-observations.csv"
+INPUT = ROOT / "data/replay" / f"{SLUG}-two-pulses-observations.csv"
 MANIFEST = "bc3746f38d62c63eea2153769897549844db1c49ca9590151d8b8c8b29aadc20"
 VENT = (-72.618, -41.330)
 GEOD = Geod(ellps="WGS84")

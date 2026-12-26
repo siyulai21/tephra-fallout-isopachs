@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from PIL import Image, ImageDraw, ImageFont
 from pyproj import Geod
 
+from benchmarks.source_documents import check_document
 from benchmarks.european_airfall import SOURCE, read_csv
 from benchmarks.sakurajima_satsuma import csv_bytes, sheet
 
@@ -235,7 +236,13 @@ def receipt():
 
 
 def build():
-    original = member(FIGURES, "word/media/image3.jpeg")
+    if check_document(FOLDER / FIGURES, HASH[FIGURES]):
+        original = member(FIGURES, "word/media/image3.jpeg")
+    else:
+        # The signed S3 raster still supports profile and tick replay.
+        original = (FOLDER / "s3.jpeg").read_bytes()
+        if sha256(original).hexdigest() != "df0d3ba1410e81db57527125d73f0b063e91f1f084960db0fe67c7ca88213f01":
+            raise ValueError("Figure S3 differs from the original extraction")
     image = Image.open(BytesIO(original)).convert("RGB")
     outputs = {"s3.jpeg": original}
     for name, data in [("crosswalk.csv", crosswalk()), ("profiles.csv", profile_table(image)),

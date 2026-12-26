@@ -17,7 +17,7 @@ from pyproj import Geod
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data/sources/tambora-1815"
 AUDIT = ROOT / "data/audits/tambora-1815"
-INPUT = ROOT / "data/inputs/tambora-supplied-observations.csv"
+INPUT = ROOT / "data/replay/tambora-supplied-observations.csv"
 ARCHIVE = ROOT / "data/eruptions/Tambora_tephra.csv"
 OLD = "76a07a260bdc4b6430b5c0034075a3be91f7c7f762f6d1f46d985fc9ae7883cf"
 HASHES = {

@@ -59,7 +59,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 Miyaji et al. provide 96 locations in a multilayer survey. The thickness audit checks 1,536 map labels. Only the first pale pumice fall is mapped. The field record at Tokyo-Hongo supports 0.2 cm after unit conversion.
 
-[Reported CSV](../../data/inputs/fuji-1707-unit-a-speedway-reported.csv) · [Fitting CSV](../../data/inputs/fuji-1707-unit-a-speedway-fitting.csv) · [Field audit](../../data/audits/fuji-1707/speedway/README.md) · [Sources](../../data/sources/fuji-1707/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/replay/fuji-1707-unit-a-speedway-reported.csv) · [Fitting CSV](../../data/replay/fuji-1707-unit-a-speedway-fitting.csv) · [Field audit](../../data/audits/fuji-1707/speedway/README.md) · [Sources](../../data/sources/fuji-1707/README.md) · [Observation atlas and site index](observations/README.md)
 
 **Speedway correction.** At Fuji Speedway (SPEED, HO-A-028), [Miyaji et al. (2011), Table 2, p. 232](../../data/audits/fuji-hoei-revision/nihon-review/README.md) give **3.5 cm** for Unit A. Replacing the rounded 4 cm map label with this measurement raises the median-map integral from 0.24326 to 0.24358 km³ (+0.13%). [Paired refits and source checks](../../data/audits/fuji-1707/speedway/README.md#what-changed-in-the-reconstruction)
 

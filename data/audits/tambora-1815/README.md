@@ -6,7 +6,7 @@
 
 **The supplied survey remains available for comparison.** Its 26 points reproduce the numeric rows of a published compilation in sequence with three field differences. That match recovers likely place names. It also exposes a zero changed into a thin deposit, uncertain localities, assigned depths and marine mixtures. Several warnings were explicit in the compilation but absent from the supplied CSV.
 
-[Supplied data](../../inputs/tambora-supplied-observations.csv) · [Current replacement](../../../eruptions/tambora/README.md) · [Sources and archive](../../sources/tambora-1815/README.md) · [All rows](supplied-crosswalk.csv) · [37 decisions](decisions.csv) · [25 conditional reconstructions](legacy/README.md) · [16 historical comparisons](accounts/README.md)
+[Supplied data](../../replay/tambora-supplied-observations.csv) · [Current replacement](../../../eruptions/tambora/README.md) · [Sources and archive](../../sources/tambora-1815/README.md) · [All rows](supplied-crosswalk.csv) · [37 decisions](decisions.csv) · [25 conditional reconstructions](legacy/README.md) · [16 historical comparisons](accounts/README.md)
 
 ## Crosswalk and discrepancies
 

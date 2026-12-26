@@ -2,7 +2,7 @@
 
 The working event is the **S-22 or Yu-2 fall, approximately 300 BCE**, following the [GSJ synthesis](https://doi.org/10.9795/bullgsj.71.517) and OFR 732 Table 1 row 29. Both the extent of the northern lobe and the attribution of the uppermost Kengamine ejecta are disputed. The survey retains the field measurements for these alternatives. It does not assume that every bed called Yu-2 in an older account belongs to one eruption.
 
-[Reported observations](../../inputs/fuji-s22-gsj-reported.csv) · [Fitting input](../../inputs/fuji-s22-gsj-fitting.csv) · [Locality ledger](localities.csv) · [Archive](archive-sites.json) · [Provenance](provenance.json)
+[Reported observations](../../replay/fuji-s22-gsj-reported.csv) · [Fitting input](../../replay/fuji-s22-gsj-fitting.csv) · [Locality ledger](localities.csv) · [Archive](archive-sites.json) · [Provenance](provenance.json)
 
 | Evidence | Count |
 |---|---:|

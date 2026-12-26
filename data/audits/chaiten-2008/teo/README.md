@@ -2,7 +2,7 @@
 
 **Include one 3 cm measurement at Lago Teo, 8.72 km from the vent at 210.89°.** A tabulated core interval of 6–9 cm supports this choice. Independent work on the source revealed a real disagreement between the tabulation and the roughly 2 cm symbol in several published figures. Compare both readings with omission under the [registered plan](PLAN.md). No field result determined acceptance.
 
-This [reported survey](../../../inputs/chaiten-2008-teo-reported.csv) and its [fitting translation](../../../inputs/chaiten-2008-teo-fitting.csv) append `LT-LTT-1` to the [329-site coastal edition](../west/CHECKLIST.md). All earlier rows remain byte-for-byte identical. The new edition has 330 distinct positions and 277 point measurements or estimates, 36 minimum reports, 10 upper limits and seven ranges. The model retains the repository’s treatment of reported minima. The [two inferred β loads](../loads/README.md) form a different alternative with the same row count, based on an earlier edition.
+This [reported survey](../../../replay/chaiten-2008-teo-reported.csv) and its [fitting translation](../../../replay/chaiten-2008-teo-fitting.csv) append `LT-LTT-1` to the [329-site coastal edition](../west/CHECKLIST.md). All earlier rows remain byte-for-byte identical. The new edition has 330 distinct positions and 277 point measurements or estimates, 36 minimum reports, 10 upper limits and seven ranges. The model retains the repository’s treatment of reported minima. The [two inferred β loads](../loads/README.md) form a different alternative with the same row count, based on an earlier edition.
 
 ## Which comparisons are defensible?
 

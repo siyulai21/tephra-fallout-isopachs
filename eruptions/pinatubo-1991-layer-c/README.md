@@ -63,7 +63,7 @@ The 235 records include 43 offshore reports. [Omitting four indirect reports](..
 |---:|---:|---:|---:|---:|
 | 235 | 147 | 31 | 39 | 18 |
 
-[Reported CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-reported.csv) · [Fitting CSV](../../data/inputs/pinatubo-1991-layer-c-field-review-fitting.csv) · [Field audit](../../data/audits/Pinatubo-1991/reaudit/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/Pinatubo_1991_layer_C_reviewed.csv) · [Fitting CSV](../../data/eruptions/Pinatubo_1991_layer_C_reviewed_minimum_fit.csv) · [Field audit](../../data/audits/Pinatubo-1991/reaudit/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 

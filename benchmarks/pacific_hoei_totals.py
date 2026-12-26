@@ -156,8 +156,11 @@ def build():
             raise ValueError(f"Check study edition at {name}")
     rows = plots.records()
     panels, _ = plots.ps_panels(rows)
-    stream = plots.vector_stream((plots.FOLDER / plots.ARTICLE).read_bytes(), 187)
-    full = plots.whole_marks(stream, rows)
+    article = plots.FOLDER / plots.ARTICLE
+    if article.exists():
+        full = plots.whole_marks(plots.vector_stream(article.read_bytes(), 187), rows)
+    else:
+        _, full, _ = plots.reviewed_ticks()
     hs = [(j, i, v, interval(v, 5500, HS_WIDTH)) for j, i, _, _, v in full]
     roster = [i for _, i, _, _ in hs[:32]]
     if len(rows) != 96 or roster != [i for _, i, _, _ in hs[:52] if i <= 40]:

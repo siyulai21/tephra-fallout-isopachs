@@ -13,6 +13,7 @@ from zipfile import ZipFile
 import numpy as np
 from pyproj import Geod, Transformer
 
+from benchmarks.source_documents import cited_documents
 from benchmarks.european_airfall import COLUMNS, ROOT, SOURCE, accept, hold, json_bytes, read_csv, record
 from benchmarks.sakurajima_satsuma import csv_bytes, sheet
 from benchmarks.japanese_caldera_field_maps import check_local_charts, fukushima, nagaoka, yamagata
@@ -333,7 +334,7 @@ def build(slug):
     data = ROOT / "data/eruptions"
     if slug == "shikotsu-1":
         # The legacy Shikotsu_1 pair is the signed input to the wrapped archive.
-        data = ROOT / "data/inputs"
+        data = ROOT / "data/replay"
         reported, fitting = (data / f"{slug}-field-review-{role}.csv" for role in ("reported", "fitting"))
     else:
         reported, fitting = data / f"{stem}.csv", data / f"{stem}_fit.csv"
@@ -382,6 +383,7 @@ def publication_files(slug, vent, definition, rows, reported_file, fitting_file,
         ("hudson-1991", "Streeter-F1.png"): "3d9de5283b602bfd6b4118ac9f2451321f575f269829e90550322d7462791255",
     }
     sources = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted((source_dir or SOURCE / slug).iterdir()) if p.is_file() and p.suffix != ".md"}
+    sources.update(cited_documents(source_dir or SOURCE / slug))
     non_redistributable = {"osumi_thickness_text.docx"}
     for (case_slug, fname), digest in archived_sources.items():
         if case_slug == slug and fname not in sources:

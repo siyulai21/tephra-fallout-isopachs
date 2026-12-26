@@ -161,9 +161,8 @@ def survey_extras(directory):
                 entry.create_system = 3
                 entry.external_attr = 0o100644 << 16
                 bundle.writestr(entry, original.read(name))
-    return {"emsr546-areas.zip": stream.getvalue(),
-            "bonadonna-trays.pdf": (directory / "bon-Table3.pdf").read_bytes(),
-            "bonadonna-fragmentation.pdf": (directory / "bon-Table6.pdf").read_bytes()}
+    # Keep the two upstream Bonadonna supplements in the acquisition directory only.
+    return {"emsr546-areas.zip": stream.getvalue()}
 
 
 def csv_bytes(columns, rows):

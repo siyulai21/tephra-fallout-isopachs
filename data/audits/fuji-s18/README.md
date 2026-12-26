@@ -2,7 +2,7 @@
 
 **S-18, approximately 550 BCE**, follows GSJ OFR 732 Table 1 row 34 and the [2020 synthesis](https://doi.org/10.9795/bullgsj.71.517). The survey includes attributed Msd summit ejecta. The later reassignment of some eastern profiles, incomplete summit sections and possible younger northeastern beds affect how this distribution should be interpreted.
 
-[Reported observations](../../inputs/fuji-s18-gsj-reported.csv) · [Fitting input](../../inputs/fuji-s18-gsj-fitting.csv) · [Locality ledger](localities.csv) · [Archive](archive-sites.json) · [Provenance](provenance.json)
+[Reported observations](../../replay/fuji-s18-gsj-reported.csv) · [Fitting input](../../replay/fuji-s18-gsj-fitting.csv) · [Locality ledger](localities.csv) · [Archive](archive-sites.json) · [Provenance](provenance.json)
 
 | Evidence | Count |
 |---|---:|

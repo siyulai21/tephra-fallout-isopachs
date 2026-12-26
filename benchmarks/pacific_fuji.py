@@ -64,8 +64,8 @@ def registry(slug):
     title = f"Mount Fuji {NAMES[unit]} eruption"
     target = {"Kng": "S-22 (Yu-2) scoria fall", "Msd": "S-18 scoria fall", "Syk": "Ōsawa scoria fall"}[unit]
     return dict(name=title, slug=slug, presentation=dict(title=title, age=AGE[unit], target=target,
-                age_source=SOURCE_DOI), file=f"inputs/{slug}-gsj-fitting.csv",
-                reported_file=f"inputs/{slug}-gsj-reported.csv", audit=f"audits/{slug}/provenance.json",
+                age_source=SOURCE_DOI), file=f"replay/{slug}-gsj-fitting.csv",
+                reported_file=f"replay/{slug}-gsj-reported.csv", audit=f"audits/{slug}/provenance.json",
                 audit_case="principal", archive_evidence=f"audits/{slug}/archive-sites.json")
 
 

@@ -169,7 +169,7 @@ def phase_records(opening):
 
     logs = read_csv(audit / "gsj-review/observations.csv")
     basal_sheets = set()
-    revision = read_csv(DATA / "inputs/fuji-1707-ho-ia-revision-reported.csv")
+    revision = read_csv(DATA / "replay/fuji-1707-ho-ia-revision-reported.csv")
     for row in revision:
         key = row["EvidenceID"]
         if key.startswith(("MY84-", "GS732-")):
@@ -298,7 +298,7 @@ def build():
     accept(site, "measurement", basal[0][1], "Use the centimetres tabulated for A in the same section. "
            "Keep the rounded KML label for provenance. Exclude the overlying 1 cm of B.")
     revised = [site if r is matched[0] else r for r in rows]
-    base = ROOT / "data/inputs" / f"{SLUG}-unit-a-speedway"
+    base = ROOT / "data/replay" / f"{SLUG}-unit-a-speedway"
     audit = ROOT / "data/audits" / SLUG / "speedway"
     files = publication_files(f"{SLUG}/speedway", VENT, TARGET, revised, Path(f"{base}-reported.csv"),
                               Path(f"{base}-fitting.csv"), source_dir=FOLDER)
@@ -365,7 +365,7 @@ def compare(control, corrected):
     output.writerow(["speedway_cm", "input_sha256", "draws_per_population", "lower95_km3",
                      "median_km3", "upper95_km3", "upper95_first_km3", "upper95_second_km3"])
     for suffix, folder in (("", control), ("-speedway", corrected)):
-        path = ROOT / "data/inputs" / f"{SLUG}-unit-a{suffix}-fitting.csv"
+        path = ROOT / "data/replay" / f"{SLUG}-unit-a{suffix}-fitting.csv"
         data, meta = audited_data(path)
         view, _ = open_field(folder, meta)
         report = json.loads((folder / "report.json").read_text())

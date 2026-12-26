@@ -22,9 +22,9 @@ from src.empirical_isopach.core.observations import read_observations
 from src.empirical_isopach.models.wrapped_angular.geometry import BANDS, directional_support
 
 DEST = AUDIT / "ash"
-PREFIT = "f64b180d5b3497cf43a125ca6a4f218b6e1fb31db1b6cb538d3c266927fb3aca"
-PLAN = "d7cb0742d67b994c65e5ba9c14cac304732624ff767df0b93e9e1b3e5ea6f7c6"
-FITTING = ROOT / "data/inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv"
+PREFIT = "f23e466339a5e1bda1bc8ee58cb2fa39ee093bdbe12def20872dcfd0c6a96d0c"
+PLAN = "0994a909356d36a379191d3b7f0bb9232659cb0383d66d4acc83caf3fce18d7d"
+FITTING = ROOT / "data/replay/aniakchak-1931-t1-nicholson-2003-fitting.csv"
 ASH = ("66", "AC-02", "AC-03", "AC-04", "AC-05")
 REPAIRS = ("47", "52", "66")
 GAP_EPS = 1e-8
