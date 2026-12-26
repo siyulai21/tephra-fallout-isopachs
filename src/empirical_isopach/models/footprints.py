@@ -8,6 +8,7 @@ from scipy.special import logsumexp, softmax
 from ..core.earth import EarthDomain
 from ..core.likelihood import censored_terms
 from ..core.validation import valid_training
+from .phase_flanks import Guard
 from .wrapped_angular.gap_thinning import Gap
 from .wrapped_angular.parsimonious import RegionalFlanks
 
@@ -36,7 +37,7 @@ def _chart(xy, earth):
     return np.asarray(xy) * [1 / earth.axis_scale, earth.axis_scale]
 
 
-def profile(x, params, *, derivative=False, pooled=False):
+def profile(x, params, *, derivative=False, pooled=False, guard=None):
     """Each distance is a norm minus a linear form. Their powered sum is convex."""
     peak, inner, outer = params[:3]
     r2 = (x*x).sum(axis=1)
@@ -46,7 +47,10 @@ def profile(x, params, *, derivative=False, pooled=False):
         jac = np.zeros((len(x), 9))
     for i, length, power in ((3, inner, 1), (5, outer, 3)):
         v = x @ params[i:i+2]
-        norm = np.sqrt(r2 + v*v + w*w)
+        squared = r2 + v*v + w*w
+        if guard is not None and power == 3:
+            squared += guard.squared(x)
+        norm = np.sqrt(squared)
         distance = (norm-v)*np.exp(-length)
         term = distance**power
         terms.append(term)
@@ -102,20 +106,25 @@ def _penalty(data, earth, scale):
     return x, np.repeat(2*np.log(r), len(theta)), cost, unsupported + penalty, pole
 
 
+def taper(raw, threshold):
+    """Smoothly steepen the unobserved tail, with derivative in log cm."""
+    delta = np.maximum(0., threshold - raw)
+    return raw - 1.8 * delta*delta / (1.+delta), 1. + 1.8*(1.-1./(1.+delta)**2)
+
+
 @dataclass(frozen=True)
 class Shape:
     earth: EarthDomain
     params: np.ndarray
     taper_log_cm: float
     pooled: bool
+    guard: Guard | None = None
 
     def log_cm(self, xy):
-        raw = profile(_chart(xy, self.earth), self.params, pooled=self.pooled)
+        raw = profile(_chart(xy, self.earth), self.params, pooled=self.pooled, guard=self.guard)
         if self.pooled:
             return raw
-        # Steepen the unobserved tail smoothly before joint calibration.
-        delta = np.maximum(0., self.taper_log_cm - raw)
-        return raw - 1.8 * delta*delta / (1.+delta)
+        return taper(raw, self.taper_log_cm)[0]
 
 
 def supported(data):
@@ -139,7 +148,7 @@ def _saddle(logs, weight):
     return .5*weight*np.sum(trough**2), gradient
 
 
-def infer(data, earth, *, bisector=None):
+def infer(data, earth, *, bisector=None, conditional=None):
     """A pooled unit enters once via its log sum. Bearings are scenario labels."""
     if not supported(data):
         raise ValueError("Insufficient direct phase support")
@@ -170,15 +179,31 @@ def infer(data, earth, *, bisector=None):
     anchor = np.array([[peak, target-1., target+.5, *u, *u, 0., 0.] for u in axes])
     sigma = np.array([2., 1.2, .9, 1.1, 1.1, 1.1, 1.1, 1., 1.])
     nodes, log_area, pressure, unsupported, pole = _penalty(data, earth, scale)
+    # Positive excesses can guide the geometry of an unresolved component.
+    # Score the original section endpoints against the sum, including sites
+    # where the frozen subtotal already meets or exceeds the observation.
+    values = data.log_value[positive]
+    threshold = min(np.log(12.), values.min(), values.max()-np.log(10.))
+    if conditional is None:
+        scored, background = data, -np.inf
+    else:
+        scored, background = conditional.data, conditional.background
+        if n != 1 or np.shape(background) != (len(scored.xy),) or not np.isfinite(background).all():
+            raise ValueError("Expected a finite subtotal at each scored section for one component")
+        x = _chart(scored.xy, earth)
 
     def objective(flat):
         p = flat.reshape(n, -1)
         grad = (p-anchor)/sigma**2
         loss = .5*np.sum(((p-anchor)/sigma)**2)
-        predictions, jac = zip(*(profile(x, q, derivative=True, pooled=n == 2) for q in p), strict=True)
+        if conditional is None:
+            predictions, jac = zip(*(profile(x, q, derivative=True, pooled=n == 2) for q in p), strict=True)
+        else:
+            prediction, derivative = conditional.response(x, p[0], threshold)
+            predictions, jac = (prediction,), (derivative,)
         z = np.asarray(predictions)
-        total = logsumexp(z, axis=0)
-        row, score = event(data, total, robust=1. if n == 1 else None)
+        total = np.logaddexp(logsumexp(z, axis=0), background)
+        row, score = event(scored, total, robust=1. if n == 1 else None)
         samples = [profile(nodes, q, derivative=True, pooled=n == 2) for q in p]
         loss += row.sum()
         for j, q in enumerate(p):
@@ -229,6 +254,4 @@ def infer(data, earth, *, bisector=None):
         if not (order.min() < 0. < order.max()):
             raise ValueError("Both fitted directions lie on one side of the proposed split")
         params = params[np.argsort(-order)]
-    values = data.log_value[positive]
-    taper = min(np.log(12.), values.min(), values.max()-np.log(10.))
-    return tuple(Shape(earth, q, taper, n == 2) for q in params)
+    return tuple(Shape(earth, q, threshold, n == 2) for q in params)

@@ -61,6 +61,11 @@ def main(argv=None):
     joint.add_argument("--phase-shapes", action="store_true",
                        help="Use Regional Reach with --from-sections and calibrate independent "
                             "phase shapes. Leave unsupported units unmapped")
+    joint.add_argument("--phase-flanks", action="store_true",
+                       help="Guard phase shapes against unsupported lateral spread after calibration")
+    joint.add_argument("--unresolved-ash", action="store_true",
+                       help="Allow a remainder and compare two conditional unassigned fallout fits "
+                            "with --phase-shapes. Does not establish a source mechanism")
     flank = joint.add_mutually_exclusive_group()
     flank.add_argument("--crosswind", action="store_true",
                        help="Apply experimental crosswind thinning when fitting new fields")
@@ -112,11 +117,15 @@ def main(argv=None):
                              sequence_input=args.sequence_input, fixed_total=args.fixed_total,
                              ghost=args.ghost, from_sections=args.from_sections, use_crosswind=args.crosswind,
                              split_lobes=args.split_lobes, regional=args.regional_flanks,
-                             proximal=args.proximal_shares, phase_shapes=args.phase_shapes)
+                             proximal=args.proximal_shares, phase_shapes=args.phase_shapes,
+                             phase_flanks=args.phase_flanks, unresolved_ash=args.unresolved_ash)
             except (ValueError, FileNotFoundError) as exc:
                 parser.error(str(exc))
         if "budget" in result:
             v = result["budget"]
+            if "comparison" in result:
+                print("Sensitivity only. Original phase predictions are retained alongside "
+                      "scenario_phase_log10_cm. Use sequence_log10_cm for totals.")
             print(f"Development sequence {v['sequence_km3']:.5g} km³. "
                   f"Mapped phases {sum(v['mapped_km3'].values()):.5g} km³. "
                   f"Unmapped {len(result['withheld'])}. Inspect the difference in {args.output}")
