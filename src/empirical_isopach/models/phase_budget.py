@@ -11,7 +11,7 @@ from ..core.phases import design
 from ..core.sections import reduce_sections
 from ..visualization.deposit_field import PolarField
 from ..visualization.deposit_integrals import within_cells
-from . import footprints, phase_flanks
+from . import footprints, phase_flanks, phase_transport
 from .fractions import _coordinates
 
 
@@ -187,10 +187,13 @@ def _guarded(model, study):
     return replace(model, shapes=tuple(shapes))
 
 
-def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budget=False):
+def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budget=False,
+        transport=False):
     """The only input from Regional Reach is a training-only scalar volume."""
     if not np.isfinite(sequence_km3) or sequence_km3 <= 0.:
         raise ValueError("Supply a finite positive training volume")
+    if transport and not flanks:
+        raise ValueError("Phase transport requires phase flanks")
     sections = reduce_sections(table)
     study = design(table, names, undifferentiated_as_total=False)
     earth = EarthDomain.wgs84(table.vent[1])
@@ -205,7 +208,7 @@ def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budg
         for key, shape in zip(labels if unit == name else (name,), group, strict=True):
             outputs.append(key)
             owners.append(name)
-            shapes.append(shape)
+            shapes.append(phase_transport.fit(shape, obs) if transport else shape)
             pivot.append(np.median(obs.log_value[~obs.censored]))
     if not shapes:
         return Reconstruction((), (), (), tuple(sparse), np.empty(0), np.empty((0, 3)),
@@ -216,6 +219,37 @@ def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budg
         counts[kind] = len(obs.xy)
         if len(obs.xy):
             terms.append(_term(obs, ops, owners, shapes, pivot, whole=kind == "section"))
+    coef = _calibrate(earth, shapes, pivot, terms, sequence_km3, partial=bool(sparse or open_budget))
+    model = Reconstruction(tuple(outputs), tuple(owners), tuple(shapes), tuple(sparse), pivot,
+                           coef, sequence_km3, counts, open_budget)
+    return _guarded(model, study) if flanks else model
+
+
+def fit_single(data, latitude, sequence_km3, *, transport=False):
+    """Compare a whole survey as one unit, without assigning it a stratigraphy.
+
+    Supply the accepted fitting observations (reported minima at threshold)
+    and the corresponding training-only volume. Both arms include flanks.
+    """
+    if not np.isfinite(sequence_km3) or sequence_km3 <= 0.:
+        raise ValueError("Supply a finite positive training volume")
+    if np.any(data.lower_censored & ~data.interval):
+        raise ValueError("Use fitting observations with lower limits at the reported minimum")
+    obs = data.canonical()
+    earth = EarthDomain.wgs84(latitude)
+    shape, = footprints.infer(obs, earth)
+    if transport:
+        shape = phase_transport.fit(shape, obs)
+    names = ("deposit",)
+    pivot = np.array([np.median(obs.log_value[~obs.censored])])
+    term = _term(obs, [(names,)]*len(obs.xy), names, [shape], pivot, whole=False)
+    coef = _calibrate(earth, [shape], pivot, [term], sequence_km3, partial=False)
+    shape = replace(shape, guard=phase_flanks.learn(obs, earth))
+    return Reconstruction(names, names, (shape,), (), pivot, coef, sequence_km3,
+                          dict(package=len(obs.xy), section=0))
+
+
+def _calibrate(earth, shapes, pivot, terms, sequence_km3, *, partial):
     volume = _volume_rule(earth, shapes, pivot)
     sigma = np.array([.35, .18, .23])
 
@@ -230,7 +264,7 @@ def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budg
             grad += g
         log_v, slope = volume(offset, core, tail)
         excess = log_v - np.log(sequence_km3)
-        if not (sparse or open_budget) or excess > 0.:
+        if not partial or excess > 0.:
             loss += .5*(excess/.06)**2
             grad += slope*(excess/.06**2)
         return loss, grad.ravel()
@@ -240,6 +274,4 @@ def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budg
                       options={"ftol": 1.e-11, "maxiter": 500})
     if not result.success or not np.isfinite(result.fun):
         raise ArithmeticError("Joint calibration failed")
-    model = Reconstruction(tuple(outputs), tuple(owners), tuple(shapes), tuple(sparse), pivot,
-                           result.x.reshape(-1, 3), sequence_km3, counts, open_budget)
-    return _guarded(model, study) if flanks else model
+    return result.x.reshape(-1, 3)

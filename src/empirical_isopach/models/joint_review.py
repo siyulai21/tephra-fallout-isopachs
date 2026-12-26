@@ -194,11 +194,11 @@ def _section_record(sections):
                         ["range", "upper", "minimum"], "measured"), strict=True))])
 
 
-def _ash_review(table, sections, fit, grid, output, report, flanks):
+def _ash_review(table, sections, fit, grid, output, report, flanks, transport):
     from . import unresolved_ash
     from .fractions import _phase_screen
 
-    scenarios, info = unresolved_ash.fit(table, sections, fit, grid, flanks=flanks)
+    scenarios, info = unresolved_ash.fit(table, sections, fit, grid, flanks=flanks, transport=transport)
     info["warning"] = ("Conditional alternatives for the same unresolved fallout. Neither identifies "
                        "co-ignimbrite ash. Do not add both or add either to the sequence field.")
     report["unresolved_ash"] = info
@@ -246,13 +246,15 @@ def _stack(grids, grid):
     return np.array([g.log10_cm for g in grids.values()]).reshape(len(grids), *grid.log10_cm.shape)
 
 
-def _shape_review(table, study, grid, sections, output, exclude, split, *, flanks=False, ash=False):
+def _shape_review(table, study, grid, sections, output, exclude, split, *, flanks=False, ash=False,
+                  transport=False):
     """Compare phase hypotheses. Never save their sum as the sequence."""
     from . import phase_budget
     from .fractions import _phase_screen
 
     volume = within_cells(grid)[0]
-    fit = phase_budget.fit(table, study.names, volume, split_lobes=split, flanks=flanks, open_budget=ash)
+    fit = phase_budget.fit(table, study.names, volume, split_lobes=split, flanks=flanks, open_budget=ash,
+                           transport=transport)
     grids = fit.grids(grid)
     budget = fit.balance(grid)
     report = dict(status="Development only. The section estimate and mapped sum may disagree "
@@ -266,12 +268,14 @@ def _shape_review(table, study, grid, sections, output, exclude, split, *, flank
                   sequence=review.support(grid, sections.data, {}, levels(grid)))
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
+    if transport:
+        report["phase_transport"] = True
     if flanks or ash:
         arrays = _paired_fields(table, study, grid, sections, split, fit, grids, report)
     else:
         arrays = dict(names=np.array(fit.names, dtype=str), phase_log10_cm=_stack(grids, grid))
     if ash:
-        arrays.update(_ash_review(table, sections, fit, grid, output, report, flanks))
+        arrays.update(_ash_review(table, sections, fit, grid, output, report, flanks, transport))
     np.savez_compressed(output / "fields.npz", radii_km=grid.radii, axis=grid.axis,
                         vent_lonlat=table.vent, sequence_log10_cm=grid.log10_cm, **arrays)
     _plate(output / "sequence.png", grid, sections.data, "Section constraints", volume)
@@ -318,6 +322,11 @@ def _shape_review(table, study, grid, sections, output, exclude, split, *, flank
             if flanks:
                 guard = fit.shapes[j].guard
                 info["flank_bands"] = guard.regional.summary() if guard else []
+            if transport:
+                steering = fit.shapes[j].transport
+                info["transport"] = steering.summary() if steering else None
+                info["proposed_indent_deg"] = fit.shapes[j].proposed_indent_deg
+                info["proposed_peak_log_gain"] = fit.shapes[j].proposed_peak_log_gain
             if len(direct.xy):
                 radius = fit.shapes[j].earth.rho(direct.xy[~direct.censored | direct.interval]).max()
                 info["farthest_positive_km"] = float(radius)
@@ -436,8 +445,10 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(),
         undifferentiated_as_total=True, latent_phase=None, sequence_fit=None,
         sequence_input=None, fixed_total=False, ghost=None, from_sections=False, use_crosswind=False,
         split_lobes=None, regional=False, proximal=False, phase_shapes=False,
-        phase_flanks=False, unresolved_ash=False):
+        phase_flanks=False, unresolved_ash=False, phase_transport=False):
     """Use a registered companion alone, or an explicit template-format CSV."""
+    if phase_transport and not phase_flanks:
+        raise ValueError("Use --phase-transport with --phase-flanks and --phase-shapes")
     if (phase_flanks or unresolved_ash) and not phase_shapes:
         raise ValueError("Use --phase-flanks or --unresolved-ash with --phase-shapes")
     if phase_shapes:
@@ -486,7 +497,7 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(),
                             n_angles=720 if isinstance(parent, ProtectedReach) else 240)
         if phase_shapes:
             return _shape_review(table, compiled, grid, sections, output, exclude, split_lobes,
-                                 flanks=phase_flanks, ash=unresolved_ash)
+                                 flanks=phase_flanks, ash=unresolved_ash, transport=phase_transport)
         model = joint.fit(compiled, sequence=grid, fixed_total=True, ghost=ghost, sections=sections,
                           split_lobes=split_lobes, regional=regional and split_lobes is not None,
                           proximal=proximal)

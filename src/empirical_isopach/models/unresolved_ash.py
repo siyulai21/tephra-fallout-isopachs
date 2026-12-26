@@ -7,7 +7,7 @@ from scipy.special import logsumexp
 from ..core.observations import Observations
 from ..visualization.deposit_field import PolarField
 from ..visualization.deposit_integrals import within_cells
-from . import footprints, phase_flanks
+from . import footprints, phase_flanks, phase_transport
 from .fractions import _coordinates
 
 
@@ -88,8 +88,10 @@ def _support(data, background):
     return support
 
 
-def fit(table, sections, model, grid, *, flanks=False):
+def fit(table, sections, model, grid, *, flanks=False, transport=False):
     """Condition on frozen mapped phases. Abstain on missing support or budget."""
+    if transport and not flanks:
+        raise ValueError("Phase transport requires phase flanks")
     if not model.open_budget:
         raise ValueError("Use an open phase budget for the unresolved ash scenario")
     if not model.shapes:
@@ -114,6 +116,8 @@ def fit(table, sections, model, grid, *, flanks=False):
     for key, objective in (("excess", free), ("closure", free.constrain(earth, remaining))):
         shape, = footprints.infer(support, earth, conditional=objective)
         shape = replace(shape, guard=guard)
+        if transport:
+            shape = phase_transport.fit(shape, support, conditional=objective)
         values = shape.log_cm(xy).reshape(grid.log10_cm.shape)
         field = PolarField(grid.radii, values / np.log(10.), grid.axis)
         raw = within_cells(field)[0]
@@ -128,4 +132,6 @@ def fit(table, sections, model, grid, *, flanks=False):
         scenarios[key] = Scenario(shape, field, volume, scale)
         info[key] = dict(fitted_km3=volume, difference_after_fit_km3=remaining-volume,
                          shape=shape.params.tolist(), log_scale=scale, taper_cm=np.exp(shape.taper_log_cm))
+        if transport:
+            info[key]["transport"] = shape.transport.summary() if shape.transport else None
     return scenarios, info
