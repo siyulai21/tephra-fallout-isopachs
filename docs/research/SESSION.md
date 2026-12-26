@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 26 December 2026 UTC · Expansion, Okhotsk and Patagonia
-
-The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-okhotsk-and-patagonia) covers 6,693 observations in 60 eruptions. Added 14 sites, moved BT22, dropped the mislocated [Paisley shelter](../../data/audits/Mazama/PHASES.md#paisley-cave-2) and revised Hudson LM_W03 coverage. Eight fits changed. Check the [Okhotsk](../../data/audits/kurile-lake-ko/README.md#sea-of-okhotsk-transect) remnants against undisturbed cores. Seek independent thicknesses near the eastern Argentine meadow and a survey pin for Washinoki. Preserve all prior surveys in replay.
-
 ## Handover on 26 December 2026 UTC · Expansion, Kamikita and Skyring
 
 The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-kamikita-and-skyring) covers 6,704 observations in 60 eruptions. Refit Tōya, Kikai, Reclús R1, MB2, Aniakchak and Novarupta. Check Tōya's empty contour selection at the 4 cm coverage threshold with the methods team. Seek an exact KY locality and separate LMP-2 to LMP-4 ash and mud contacts. [Toba hole logs](../../data/audits/YTT/drill-holes.md) share regional weights. Lengai grain sizes give no unique dates. Retain historical inputs in replay.
+
+## Handover on 26 December 2026 UTC · Discovery, Raluan Scoria
+
+[New Britain](../../data/audits/raluan-scoria/README.md) adds 26 sections of basaltic fallout, including the Adelaide Street and R19 minima. The atlas now covers 61 eruptions and 6,730 observations. The 291° unsampled sector limits the volume estimate. Seek the 1985–86 field logs for evidence of scour and new sections north and east of Kombiu. Keep the rhyolitic Tavui ignimbrite separate.
 
 ## Session cadence
 

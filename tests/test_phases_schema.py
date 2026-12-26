@@ -1860,3 +1860,40 @@ def test_vourvoulos_fall_marks_phira_revisit_and_lc21_contacts():
     assert Decimal(ash["Thickness"]) == (Decimal("9.709") - Decimal("9.707")) * 100
     assert (ash["Phases"], ash["SequenceScope"], ash["PhaseAttribution"]) == (
         "undifferentiated", "undifferentiated_distal", "unknown")
+
+
+def test_raluan_scoria_original_labels_and_adelaide_sections():
+    case = TABLES["raluan-scoria"]
+    groups = sections(case["slug"])
+    marks = read((DATA / case["audit"]).with_name("marks.csv"))
+    field = read(DATA / case["reported_file"])
+    fitted = read(DATA / case["file"])
+    assert len(marks) == len(groups) == len({(r["Lon"], r["Lat"]) for r in field}) == 26
+    assert [m["First_cm"] for m in marks] == (
+        "70 60 580 400 35 9 25 23 10 55 46 15 25 10 15 8 8 20 >5 16 16 17 7 12 8 8".split()
+    )
+    # The later redraw drops a label and a qualifier. It adds no independent sections.
+    assert [(m["Mark"], m["Copy_cm"]) for m in marks if m["Copy_cm"] != m["First_cm"]] == [
+        ("R07", ""), ("R19", "5"),
+    ]
+    assert [(m["Mark"], m["Easting"], m["Northing"]) for m in marks if m["Easting"]] == [
+        ("R03", "410050", "9534250"), ("R04", "409900", "9534100"),
+    ]
+    for mark, row, point in zip(marks, field, fitted, strict=True):
+        key = mark["Mark"]
+        bed, = groups[key]
+        assert key == row["EvidenceID"] == point["EvidenceID"] == bed["EvidenceID"]
+        assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
+            "RS", "single_phase", "certain")
+        assert all(bed[k] == v for k, v in row.items())
+        assert (bed["Lon"], bed["Lat"]) == (mark["Lon"], mark["Lat"])
+        cm = mark["Reread_cm"].lstrip(">")
+        assert cm == mark["First_cm"].lstrip(">") == point["Thickness"]
+        assert point["Kind"] == "measurement"
+        if key in {"R04", "R19"}:
+            assert (bed["SectionCompleteness"], bed["ThicknessCompleteness"]) == ("partial", "minimum")
+            assert (bed["Kind"], bed["Thickness"], bed["Limit_cm"]) == ("lower_limit", "", cm)
+            assert point["Reported_lower_limit_cm"] == cm
+        else:
+            assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
+            assert (bed["Kind"], bed["Thickness"], point["Reported_lower_limit_cm"]) == ("measurement", cm, "")

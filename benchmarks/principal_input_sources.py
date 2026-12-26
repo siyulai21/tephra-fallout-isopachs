@@ -214,6 +214,8 @@ def provenance_reader(slug):
                 label = "Satow et al. (2015) · Table 2"
             else:
                 label = "Wulf et al. (2020) · Table S1-1"
+        elif slug == "raluan-scoria":
+            label = "Nairn et al. (1995) · Figs. 6, 8" if identity == "R04" else "Nairn et al. (1995) · Fig. 8"
         elif slug == "kurile-lake-ko":
             if identity == "LV29-108-5":
                 label = "Lembke · LV29 II-97, K0"
