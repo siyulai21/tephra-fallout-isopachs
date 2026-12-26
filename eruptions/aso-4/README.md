@@ -1,24 +1,24 @@
 # Aso-4 caldera-forming eruption
 
-**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 121 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
+**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 122 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 121 observations · **577.1 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 122 observations · **580.1 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/takashima-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/PHASES.md)
+[Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/shibetsu-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/PHASES.md)
 
-[Phase observations](../../data/inputs/aso-4-phases.csv) · [121 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 113 complete, 8 partial
+[Phase observations](../../data/inputs/aso-4-phases.csv) · [122 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 114 complete, 8 partial
 
-Relocating BT22 leaves the 1 cm outline around all 121 sites. The median gives 9.9 cm at the incomplete Biwa core. Five near-source sites cannot separate the opening 4X fall from the much broader eastward ash field. The 104° gap southwest of Kyushu and long Pacific reach remain weakly constrained. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+One broad 1 cm curve runs beyond the Pacific cores and Hokkaido. The southwestern gap spans 104 degrees. Shibetsu constrains the northern edge and the seaward bend still relies on extrapolation. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Aso-4 caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 121 of 121 accepted records. The largest gap between station bearings spans 104.4° clockwise from 235.2°. It accounts for **36.3 km³ (6.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 122 of 122 accepted records. The largest gap between station bearings spans 104.4° clockwise from 235.2°. It accounts for **36.4 km³ (6.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 93.2 cm 66.1 km from the vent at 183.0° clockwise from north. The nearest accepted site is 39.1 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 93.6 cm 66.1 km from the vent at 183.0° clockwise from north. The nearest accepted site is 39.1 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,8 +29,8 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 89 | 1.395 | 95.4% | 6 | 1.060 |
-| Quadrants | 89 | 1.813 | 93.6% | 6 | 1.136 |
+| Geographic blocks | 89 | 1.372 | 100.0% | 6 | 0.982 |
+| Quadrants | 89 | 1.809 | 93.6% | 6 | 1.152 |
 | Outer distance band | 26 | 2.382 | 73.1% | 1 | 4.061 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 577.1 | 502.9 | 1038 | 646.7 |
+| 580.1 | 504.2 | 1035 | 628.6 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 344 and 1e+03 km³. The model supplies no joint volume interval. The three extrapolations use the **site-brackets-only** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 346 and 1.01e+03 km³. The model supplies no joint volume interval. The three extrapolations use the **site-brackets-only** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

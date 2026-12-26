@@ -6,18 +6,20 @@
     "numerical_backend": "accelerated",
     "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Monte Burney, MB2",
-    "input_sha256": "4df7a0999f136f0a0e069570e4a4720118d03f1cde8a0d3f17c7b53d889ef9ca",
+    "input_sha256": "c13f5ff38c1a4e9ef09cc16c0ac0517590e486b4f60c01912be40cb83dc93613",
     "inventory_sha256": "cb5b2449226ebbc7368111aa130f6d5b5604eecdefb71e907ea7dc757a2773e3",
     "presentation": {
       "title": "Monte Burney MB2 (southern Patagonia, Chile)",
       "age": "~4.2 cal ka BP",
-      "target": "Whole primary MB2 fallout, including terrestrial, lake and marine sections",
+      "target": "MB2 fallout \u00b7 31 sites including two 2004 fjord cores",
       "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
     },
-    "reported_source_sha256": "dd4c8931721c2289c62612d753a6995d7dfafc16349abe40b9a78c70890c528b"
+    "reported_source_sha256": "81f65afe3e448afdd99665ad5c232131900e2917e95d2a05855ffcc8df8d6457"
   },
-  "observations": 29,
+  "observations": 31,
   "training_rows": [
+    31,
+    32,
     2,
     30,
     5,
@@ -51,30 +53,30 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "4df7a0999f136f0a0e069570e4a4720118d03f1cde8a0d3f17c7b53d889ef9ca",
+    "input_sha256": "c13f5ff38c1a4e9ef09cc16c0ac0517590e486b4f60c01912be40cb83dc93613",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
     "regional_flanks": [
       {
-        "start_km": 24.0,
-        "axis_deg": 134.6742249939444,
-        "gap_deg": 296.4553620649457,
-        "centre_deg": 316.83216554154154,
-        "strength": 1.0
+        "start_km": 16.970562748477143,
+        "axis_deg": 169.3470992113243,
+        "gap_deg": 265.4107894980562,
+        "centre_deg": 332.35445182498637,
+        "strength": 0.9999242727999961
       },
       {
-        "start_km": 33.941125496954285,
-        "axis_deg": 123.82709875247451,
-        "gap_deg": 296.4553620649457,
-        "centre_deg": 316.83216554154154,
-        "strength": 1.0
+        "start_km": 24.0,
+        "axis_deg": 150.27915381736665,
+        "gap_deg": 265.4107894980562,
+        "centre_deg": 332.35445182498637,
+        "strength": 0.8329874138762359
       },
       {
         "start_km": 48.0,
-        "axis_deg": 118.63107607523776,
-        "gap_deg": 316.44245017202456,
-        "centre_deg": 306.83862148800216,
+        "axis_deg": 127.71846568457094,
+        "gap_deg": 265.4107894980562,
+        "centre_deg": 332.35445182498637,
         "strength": 1.0
       },
       {
@@ -100,23 +102,23 @@
       }
     ],
     "gap_thinning": {
-      "centre_deg": 316.83216554154154,
-      "width_deg": 296.4553620649457
+      "centre_deg": 332.35445182498637,
+      "width_deg": 265.4107894980562
     },
     "protected_arcs_deg": [
       {
-        "centre": 307.3933658716268,
-        "width": 317.551938939274
+        "centre": 322.7653961071901,
+        "width": 286.80787846814746
       }
     ],
-    "training_bearings": 26,
+    "training_bearings": 28,
     "rings_km": [
       166.58420699917798,
       333.16841399835596,
       666.3368279967119,
       1332.6736559934238
     ],
-    "station_max_error_log10_cm": 0.00015848762638925873
+    "station_max_error_log10_cm": 0.00014688580903010617
   },
   "validation": {
     "distal": {
@@ -124,7 +126,7 @@
       "minimum": 0,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.288286103708607,
+      "measured_nll": 1.2407515781546374,
       "minimum_nll": null,
       "upper_nll": null,
       "interval_nll": null,
@@ -133,16 +135,29 @@
       "checks": true
     },
     "geographic": {
-      "measured": 25,
+      "measured": 27,
       "minimum": 1,
       "upper": 0,
       "interval": 3,
-      "measured_nll": 1.3288872157273066,
-      "minimum_nll": 0.17669462136303693,
+      "measured_nll": 1.4851817784602668,
+      "minimum_nll": 0.32411497236984665,
       "upper_nll": null,
-      "interval_nll": 1.8856112400947433,
-      "coverage50": 0.41666666666666663,
-      "coverage95": 0.9083333333333333,
+      "interval_nll": 2.048412105391333,
+      "coverage50": 0.4285714285714286,
+      "coverage95": 0.8333333333333334,
+      "checks": true
+    },
+    "quadrants": {
+      "measured": 27,
+      "minimum": 1,
+      "upper": 0,
+      "interval": 3,
+      "measured_nll": 2.2933681907913512,
+      "minimum_nll": 0.34169750057963366,
+      "upper_nll": null,
+      "interval_nll": 2.7636158139848512,
+      "coverage50": 0.1346153846153846,
+      "coverage95": 1.0,
       "checks": true
     }
   },

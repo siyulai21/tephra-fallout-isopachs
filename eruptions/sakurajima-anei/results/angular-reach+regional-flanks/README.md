@@ -1,8 +1,8 @@
 # Sakurajima An-ei (1779–1782), P2 airfall
 
-**Angular Reach + gap and flank thinning** · 97 accepted observations · 1779–1782 CE · P2 airfall
+**Angular Reach + gap and flank thinning** · 97 accepted observations · 1779–1782 CE · P2 airfall · 97 sites including the Akechi volume per area range
 
-The whole-Earth median map integrates to **2.74 km³**. The pointwise 25th and 75th percentile surfaces integrate to 1.134 and 7.17 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **2.724 km³**. The pointwise 25th and 75th percentile surfaces integrate to 1.122 and 7.15 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 **Check before use.** The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **2.74 km³**. The pointwise 25th and 7
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 84 | 1.704 | 88.6% | 5 | 0.475 |
-| Quadrants | 84 | 1.494 | 90.4% | 5 | 0.350 |
-| Outer distance band | 18 | 2.260 | 77.8% | 3 | 0.545 |
+| Geographic blocks | 83 | 1.668 | 89.8% | 5 | 0.476 |
+| Quadrants | 83 | 1.483 | 90.7% | 5 | 0.350 |
+| Outer distance band | 17 | 2.111 | 82.4% | 3 | 0.545 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -29,18 +29,18 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 107.2° clockwise from 202.5°. It accounts for **0.0365 km³ (1.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 107.2° clockwise from 202.5°. It accounts for **0.0362 km³ (1.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 4 | 45.2 km | 79.5° | 0/75 | 0/2 | 4 | 0 |
+| 4 | 46.2 km | 78.0° | 0/75 | 0/2 | 5 | 0 |
 | 8 | 24.9 km | 84.0° | 2/67 | 0/1 | 7 | 0 |
-| 16 | 15.7 km | 87.0° | 7/40 | — | 12 | 2 |
-| 32 | 10.1 km | 90.0° | 4/27 | — | 10 | 1 |
-| 64 | 6.36 km | 93.0° | 4/18 | — | 6 | 2 |
-| 128 | 3.86 km | 96.0° | 5/11 | — | 4 | 0 |
+| 16 | 15.6 km | 87.0° | 7/40 | — | 12 | 2 |
+| 32 | 9.96 km | 90.0° | 4/27 | — | 10 | 1 |
+| 64 | 6.29 km | 93.0° | 4/18 | — | 6 | 2 |
+| 128 | 3.81 km | 96.0° | 5/11 | — | 3 | 0 |
 
 ## Thickness and area
 

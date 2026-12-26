@@ -1,11 +1,13 @@
 {
   "protocol": "angular-reach-regional-flanks-v1-thickness-area",
   "algorithm_sha256": "de16da821895ed13d8bab6101c923b234ba9cf15b9f9508b10ad0e0e5a804c6a",
-  "input_sha256": "4df7a0999f136f0a0e069570e4a4720118d03f1cde8a0d3f17c7b53d889ef9ca",
-  "native_manifest_sha256": "86b1b59588ecb3f35167d516cb1bae92a99af9e325d7458c4040b1db35448798",
-  "native_median_grid_sha256": "4a02bed9af1f2006e3fd41fcd46284f62ea54b4a4e22ec67c7ade5288ecfcce9",
+  "input_sha256": "c13f5ff38c1a4e9ef09cc16c0ac0517590e486b4f60c01912be40cb83dc93613",
+  "native_manifest_sha256": "7b23c52e59c436ef171ca20d68754ef2bb2e2df230a86ee9a9fb455bd4536c24",
+  "native_median_grid_sha256": "849e80e3227cf8a5766d2364818e7257bb613a6c47c70c395166a7785274a3f4",
   "observation_model": "all-site",
   "training_rows": [
+    31,
+    32,
     2,
     30,
     5,
@@ -37,14 +39,54 @@
     13
   ],
   "whole_earth_area_km2": 510065621.7240883,
-  "direct_km3": 6.683663552988427,
-  "principal_screen": null,
-  "fits": {},
+  "direct_km3": 8.022777718547347,
+  "principal_screen": "site-brackets-only",
+  "fits": {
+    "site-brackets-only": {
+      "segment_forecast_mae_log_cm": {
+        "1": 0.01930435169906497
+      },
+      "identifiable_counts": [
+        1,
+        2
+      ],
+      "parameters": {
+        "multi-segment exponential": {
+          "starts": [
+            99.45195582928484
+          ],
+          "log_thickness": [
+            1.9210125788718035
+          ],
+          "rates": [
+            0.0063416322005612966
+          ],
+          "counts": [
+            5
+          ]
+        },
+        "power law": {
+          "reference": 151.38979615164232,
+          "log_thickness": 1.559581156259877,
+          "exponent": 0.925198851653709
+        },
+        "Weibull": {
+          "family": "weibull",
+          "reference": 151.38979615164232,
+          "log_thickness": 1.6044025529191563,
+          "rate": 0.7488874329506268,
+          "shape": 1.8020516638424742,
+          "breakpoint": 0.0,
+          "inner_rate": 0.0
+        }
+      }
+    }
+  },
   "artifacts_sha256": {
-    "contour-selection.csv": "7e2121f5b3e3b9ea7a4b1c07db1465dfcee316cc25091216c20ab40bbde87895",
-    "profiles.csv": "b6194d41598253f995824b436230d64a05c78562b14b67ece92850eea0419932",
-    "thickness-area.png": "306e6951a694d94d12b15daa8d7db328ff33be628027bf34a5ce432b8d956964",
-    "volume-methods.csv": "1468f3379c89d715c934153e62eb2d64dd8895ef30c92706ae065193e0813118"
+    "contour-selection.csv": "e2fa406662aa3a30a4c36a9c1a18769209f2fcd4708de597ee23c0b3008e3b9b",
+    "profiles.csv": "46e2565a0cc6b079367d5b8460b935fde30ab4ba6e592f939e460b681a3585ab",
+    "thickness-area.png": "94804a2bcd6b3007244a3b62a155753c997c2784ebda4cad23661367f640105e",
+    "volume-methods.csv": "eceb3c16c9729eb12be5812b814d60b54786c355c25d6b6fed6786bfb583ca3b"
   },
   "model": "angular-reach+regional-flanks"
 }

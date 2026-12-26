@@ -1,5 +1,7 @@
 # Novarupta · What do the 1912 sections measure?
 
+**Current survey.** The [four SWAN soil pits](SWAN.md) bring the reconstruction to 83 locations. The [phase register](../../inputs/novarupta-1912-phases.csv) has 167 readings at 108 sections. The original survey and subsequent extensions follow.
+
 ## Local section coverage
 
 **novarupta-1912** · Of the previously undecided sections, 19 were judged complete and 8 partial. Treat field totals and buried ash intervals as local deposits. At Hidden Harbor the end of FGH may be the only sampled part. Allow for incomplete exposure at the two P localities and DR14 and uncertain recovered margins in the composite or mixed marine sections 646K1, 647K2, 649K2 and 657K1.

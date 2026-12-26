@@ -2,11 +2,11 @@
 
 ## Local section coverage
 
-**The revised survey covers 29 sections, 28 complete and one partial.** BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds three logged beds and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
+**The 31 sections include 30 complete records and one partial record.** The [2004 fjord cores](MARINE-2004.md) contribute a 6 cm bed at Bahía Arévalo and a 14 cm bed at Isla Parlamento. BA1 has enclosing sediment but only a >10 cm report. The Skyring transect adds three logged beds and locates CH1 more precisely. The earlier provisional LMP1 minimum is excluded after checking the individual lake cores.
 
-[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-reported.csv) · [Fit](../../inputs/monte-burney-mb2-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](skyring-provenance.json)
+[Reconstruction](../../../eruptions/monte-burney-mb2/README.md) · [Section ledger](ledger.csv) · [Reported](../../inputs/monte-burney-mb2-reported.csv) · [Fit](../../inputs/monte-burney-mb2-fitting.csv) · [Phases](../../inputs/monte-burney-mb2-phases.csv) · [Station checks](#registering-the-fjord-stations) · [Other records](archive-sites.json) · [Provenance](steinke-provenance.json)
 
-The sections occupy 26 mapped positions from 41.6 to 333.3 km, at bearings 105–169° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
+The sections occupy 28 mapped positions from 40.4 to 333.3 km, at bearings 105–200° from Monte Burney. Almost all azimuths outside this sector lack constraints. In particular the lake and fjord records along the plume cannot resolve how the ash thinned over the Pacific.
 
 ## Which eruption and which beds?
 
@@ -14,7 +14,7 @@ The sections occupy 26 mapped positions from 41.6 to 333.3 km, at bearings 105�
 
 The original columns show one correlated horizon for this eruption. None resolves multiple explosive fall units within MB2. The entire visible bed enters once at each section as `undifferentiated_distal`. A locally intact bed does not establish which pulses reached that site. Never add distinct cores, radiocarbon brackets, glass analyses or alternative determinations. Exclude older MB1 (~9 ka), separate smaller Burney falls including the ~5.47 ka marker, MB3 and younger events, Hudson H1, Aguilera A1 and Reclús R1. No flow, ignimbrite, erosion cap or known reworked thickness enters.
 
-Use `complete` for the whole local bed, including intact ranges. Closed intervals in a lake or fjord describe the preserved deposit. Wind, currents and focusing can change how much reached the core. The 25 measurements, three ranges and one lower bound use centimetres. Only BA1 enters the fit at its reported minimum of 10 cm.
+Use `complete` for the whole local bed, including intact ranges. Closed intervals in a lake or fjord describe the preserved deposit. Wind, currents and focusing can change how much reached the core. The 27 measurements, three ranges and one lower bound use centimetres. Only BA1 enters the fit at its reported minimum of 10 cm.
 
 ## Where the readings come from
 
@@ -92,6 +92,22 @@ A separate **5–10 cm** filled point credited to Hansen (oral communication, 20
 
 K03 Fig. 8 shows pumice deposits exceeding 5 m on the east to southeast slopes at 2–3 km. The authors suspect MB2. There is no mapped section with a verified eruption contact. Keep this magnitude as an independent check on proximal continuation. Likewise [Klaes et al. 2018](https://doi.org/10.5194/egqsj-67-1-2018) describe several soils near the MA1 cave. [Klaes et al. 2023](https://doi.org/10.1038/s41598-023-29727-1) describe redistribution into the soil profile. Neither a local maximum nor a mixed Andosol depth establishes a primary layer at the cave. [Broder et al. 2012](https://doi.org/10.5194/bg-9-1479-2012), Figs. 1–2, report depths at PBr2 and Sky II. The 175 and 265 cm depths and the processing intervals cannot supply additional bed widths.
 
+### Laguna Cascada
+
+[Unkel et al. (2010)](https://doi.org/10.1016/j.gloplacha.2010.07.003),
+Fig. 7 and Table 3, pp. 106–107, identify a light brown silty layer
+about 0.5 cm thick at 235 cm in unit 16 of core CAS. A sample directly
+below dates to 4785–4438 cal BP. Their proposed MB2 attribution rests
+on a broad published age comparison and dispersal direction. The
+authors also question whether the silt is tephra. The [Spanish
+description](https://doi.org/10.35537/10915/34395), p. 93, reports the
+same layer. With no diagnostic glass tie, retain this as a lead
+outside the fit. Do not combine the reading with the [older candidate
+R1 horizon](../reclus-r1/README.md#positions-and-non-quantitative-records)
+in the same core. The [archived paper](https://hdl.handle.net/11336/12693)
+has SHA-256 `d4b2a8d364b1c16dad849a5e72c170c04ebeadf838b405dc496c1a3404e2763b`,
+and the thesis `5ca225e017b38aef4e2737ba1e08b9b719bca99758cb4f4b6f42967b549f57cc`.
+
 ## Search and crosswalk · 24 December 2026
 
 Searched English and Spanish by volcano and by receiving archive. OpenAlex, Crossref, DataCite, SciELO Chile, Springer tables, the Universidad de Magallanes and Stirling repositories, PANGAEA and the available paper library were checked. Some index requests were rate-limited. The following are query examples and the limits of the resulting evidence.
@@ -116,13 +132,15 @@ Stop at the available logs and site evidence. Priority leads are a dated proxima
 
 ## How far do the observations constrain volume?
 
-The [29-section fit](../../../eruptions/monte-burney-mb2/README.md) gives **6.68 km³**, down from [8.90 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a533e7cb04996fee159570cc04550278619bc0f1/eruptions/monte-burney-mb2/results/angular-reach+regional-flanks/README.md). The local median at SK1 is 4.82 cm against a 21.5 cm bed. At VO1 the median is 7.09 cm against 2 cm. Fjord beds may differ substantially from the regional deposit at these sites.
+These comparisons retain the earlier 29-section survey. See the [case page](../../../eruptions/monte-burney-mb2/README.md) for the current fit including the two 2004 fjord cores.
+
+The 29-section fit gave **6.68 km³**, down from [8.90 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a533e7cb04996fee159570cc04550278619bc0f1/eruptions/monte-burney-mb2/results/angular-reach+regional-flanks/README.md). The local median at SK1 is 4.82 cm against a 21.5 cm bed. At VO1 the median is 7.09 cm against 2 cm. Fjord beds may differ substantially from the regional deposit at these sites.
 
 Two refits isolate the influence of the added cores. Keep the revised CH1 position and leave out LMP1 in both tests. Omitting SK1 alone gives 7.53 km³. Omitting SK1, VO1 and LMK1 together gives 8.37 km³. Both tests use the same regional-flanks fit and integrate the median over the WGS84 Earth. Geographic holdout loss for measurements rose from 0.867 to 1.329. Outer-band loss fell from 1.672 to 1.288 with ORO joining the seven earlier test sites.
 
 ### Earlier 27-section comparison
 
-The model and sensitivity tables below refer to the preceding 27-section edition, including the provisional LMP1. See the [current publication](../../../eruptions/monte-burney-mb2/README.md) for the 29-section fit.
+The model and sensitivity tables below refer to the preceding 27-section edition, including the provisional LMP1. See the [current publication](../../../eruptions/monte-burney-mb2/README.md) for the 31-section fit.
 
 [Transport trend](https://github.com/siyulai21/tephra-fallout-isopachs/tree/3038e6a49dad58a0f3684924defe307c31225f22/eruptions/monte-burney-mb2/results/angular-reach+transport-trend) and the [previous gap-thinning fit](https://github.com/siyulai21/tephra-fallout-isopachs/tree/6d05b152351c63cff0a05683373be0679166427b/eruptions/monte-burney-mb2/results/angular-reach+gap-thinning) use identical inputs and held-out rows. Each entry below comes from a full publication run. The two quartile integrals describe pointwise maps. They do not bound a joint volume distribution.
 

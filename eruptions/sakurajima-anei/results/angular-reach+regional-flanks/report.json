@@ -4,17 +4,17 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Sakurajima An-ei (1779\u20131782), P2 airfall",
-    "input_sha256": "0b0a7960ed36f021bcbff911407137af0f9b3654519e306e4996587defaa1f3b",
+    "input_sha256": "2e805e75f0cd7610a37aa5fe5dd2e2fca8e2edad5ed944c4ff1e8eed8e65bcb8",
     "inventory_sha256": "9cd471f7e1b4830f6f65031683fb426d1c625e49b9f0328ddd9bf10a78ad61ea",
     "presentation": {
       "title": "Sakurajima An-ei eruption",
       "age": "1779\u20131782 CE",
-      "target": "P2 airfall",
+      "target": "P2 airfall \u00b7 97 sites including the Akechi volume per area range",
       "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
     },
-    "reported_source_sha256": "5bd525df2539a4a5a1849a9c82b99fdd47d3915b28fa4953e54299e1d3633735"
+    "reported_source_sha256": "36b632d3b8f272a0d3b1b07f9ef8afcb489d3ef02cfb47327a9adf2e96f674c5"
   },
   "observations": 97,
   "training_rows": [
@@ -119,25 +119,10 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "0b0a7960ed36f021bcbff911407137af0f9b3654519e306e4996587defaa1f3b",
+    "input_sha256": "2e805e75f0cd7610a37aa5fe5dd2e2fca8e2edad5ed944c4ff1e8eed8e65bcb8",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
-    "protected_arcs_deg": [
-      {
-        "centre": 239.12489947884035,
-        "width": 141.3261980141418
-      }
-    ],
-    "training_bearings": 97,
-    "rings_km": [
-      402.5404391025154,
-      805.0808782050308,
-      1610.1617564100616,
-      3220.323512820123
-    ],
-    "station_max_error_log10_cm": 0.0005384275698207264,
-    "gap_thinning": null,
     "regional_flanks": [
       {
         "start_km": 6.0,
@@ -168,57 +153,60 @@
         "strength": 1.0
       }
     ],
-    "gap_thinning_reference": {
-      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
-      "artifacts_sha256": "45f3dfef64053fb67dbea248772ba42f5d0c306de88fb7231b3f7bdb10d74698",
-      "median_grid": "shifted",
-      "identical_folds": [
-        "distal-0",
-        "geographic-2",
-        "geographic-3",
-        "quadrants-2",
-        "quadrants-3"
-      ]
-    }
+    "gap_thinning": null,
+    "protected_arcs_deg": [
+      {
+        "centre": 239.12489947884035,
+        "width": 141.3261980141418
+      }
+    ],
+    "training_bearings": 97,
+    "rings_km": [
+      402.5404391025154,
+      805.0808782050308,
+      1610.1617564100616,
+      3220.323512820123
+    ],
+    "station_max_error_log10_cm": 0.000548155114923371
   },
   "validation": {
     "distal": {
-      "measured": 18,
+      "measured": 17,
       "minimum": 3,
       "upper": 0,
-      "interval": 4,
-      "measured_nll": 2.259738214,
-      "minimum_nll": 0.5454209743,
+      "interval": 5,
+      "measured_nll": 2.1108493670481328,
+      "minimum_nll": 0.5454209743438976,
       "upper_nll": null,
-      "interval_nll": 3.820996406,
-      "coverage50": 0.6111111111,
-      "coverage95": 0.7777777778,
+      "interval_nll": 4.24505801613095,
+      "coverage50": 0.6470588235294118,
+      "coverage95": 0.8235294117647058,
       "checks": true
     },
     "geographic": {
-      "measured": 84,
+      "measured": 83,
       "minimum": 5,
       "upper": 1,
-      "interval": 7,
-      "measured_nll": 1.7043614730425585,
-      "minimum_nll": 0.47512506672276766,
-      "upper_nll": 0.21887219210414166,
-      "interval_nll": 3.797677391529504,
-      "coverage50": 0.5077020201909092,
-      "coverage95": 0.8864898989954545,
+      "interval": 8,
+      "measured_nll": 1.667722258966296,
+      "minimum_nll": 0.4760987974691655,
+      "upper_nll": 0.2187160239257544,
+      "interval_nll": 3.9365546617214284,
+      "coverage50": 0.5166889483065954,
+      "coverage95": 0.897927807486631,
       "checks": true
     },
     "quadrants": {
-      "measured": 84,
+      "measured": 83,
       "minimum": 5,
       "upper": 1,
-      "interval": 7,
-      "measured_nll": 1.4940398851463375,
-      "minimum_nll": 0.34980567911728977,
-      "upper_nll": 0.2299124197,
-      "interval_nll": 3.0019597114960233,
-      "coverage50": 0.7201138519924098,
-      "coverage95": 0.9037001897533207,
+      "interval": 8,
+      "measured_nll": 1.4832751226220888,
+      "minimum_nll": 0.349526496281201,
+      "upper_nll": 0.22926307156292758,
+      "interval_nll": 3.1692408504504987,
+      "coverage50": 0.7212903225806452,
+      "coverage95": 0.9069354838709678,
       "checks": true
     }
   },

@@ -1,5 +1,7 @@
 # Satsuma P14 airfall by section
 
+[Uenohara and Tōji Taguchi A](uenohara.md) document the 12 cm exposure minimum, the F-6 position, the exclusion of a mixed layer and the excavation means and profile readings.
+
 **Current primary survey** · [77 sites and holdout scores](../../../eruptions/sakurajima-satsuma/README.md) · [Three-scale map](../../../eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
@@ -108,7 +110,7 @@ def review(f3, f4, f7, f8, west, east):
     return frame, cards, f4
 ```
 
-## Volume and prediction checks
+## Earlier volume and prediction checks
 
 [Reproduce the expanded fit](../../README.md) with `sakurajima-satsuma`. With transport trend the original and expanded median-map integrals are 7.93030 and **7.90866 km³**. Integrating the expanded pointwise quartiles gives 4.79399 and 14.80072 km³. These do not bound a joint volume interval. Exponential, power and Weibull extrapolations give 5.464, 518.556 and 5.264 km³. The power tail is unstable and the marine extent remains poorly sampled.
 

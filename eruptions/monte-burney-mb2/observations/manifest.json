@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/monte-burney-mb2-fitting.csv",
-  "input_sha256": "4df7a0999f136f0a0e069570e4a4720118d03f1cde8a0d3f17c7b53d889ef9ca",
+  "input_sha256": "c13f5ff38c1a4e9ef09cc16c0ac0517590e486b4f60c01912be40cb83dc93613",
   "presentation": {
     "title": "Monte Burney MB2 (southern Patagonia, Chile)",
     "age": "~4.2 cal ka BP",
-    "target": "Whole primary MB2 fallout, including terrestrial, lake and marine sections",
+    "target": "MB2 fallout \u00b7 31 sites including two 2004 fjord cores",
     "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
   },
   "projection": "+proj=laea +lat_0=-52.33 +lon_0=-73.4 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,16 +14,16 @@
   ],
   "reported_counts": {
     "Lower limit": 1,
-    "Measured": 25,
+    "Measured": 27,
     "Range": 3
   },
-  "n_rows": 29,
+  "n_rows": 31,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -27.727429786857943,
-    -210.20438265891167,
-    335.80998297416846,
-    27.727429786857943
+    -47.64842999022155,
+    -211.84923588671234,
+    337.4548362019691,
+    29.37228301465861
   ],
   "colour_limits_cm": [
     1.0,
@@ -83,10 +83,10 @@
     {
       "file": "detail-02.png",
       "bounds_km": [
-        -8.74816416041822,
-        -71.72779493204388,
-        172.87284032622432,
-        -5.119965190300594
+        -38.305485568653964,
+        -74.38542901509935,
+        175.9213532965805,
+        -2.0714522199444403
       ],
       "input_rows": [
         2,
@@ -99,19 +99,21 @@
         21,
         28,
         29,
-        30
+        30,
+        31,
+        32
       ]
     }
   ],
   "reported_input": "data/inputs/monte-burney-mb2-reported.csv",
-  "reported_input_sha256": "dd4c8931721c2289c62612d753a6995d7dfafc16349abe40b9a78c70890c528b",
-  "audit": "data/audits/monte-burney-mb2/skyring-provenance.json",
-  "audit_sha256": "27873bfbf76427a5a2ef8608c0534c1cd310eb324559980f62c16115f6ec32c9",
+  "reported_input_sha256": "81f65afe3e448afdd99665ad5c232131900e2917e95d2a05855ffcc8df8d6457",
+  "audit": "data/audits/monte-burney-mb2/steinke-provenance.json",
+  "audit_sha256": "e7f864e9a15cf0fb4c2d1f6155b78bd1da4f434588bcb8a6e642fa4e1256bc81",
   "files_sha256": {
-    "overview.png": "4eda2e7b4deb3d8223c7d7d803dca34d20bd1b5c7c8fbfd2970287f2033fb42f",
-    "detail-01.png": "cd0b1aacdf3b76bc6c791c3ad51286bc803b745b83d9434aea86a40a5da92f5e",
-    "detail-02.png": "482b3f8b18896c00041b1dd58039f8407b412df11894138772fe7891e42cd9ad",
-    "sites.csv": "8e6f7b7e768387ffa427b591baade1ce52fcc1010b2fe69b16977c2b3413042a",
-    "README.md": "e2a3df1ce2e703fb23aeb2475b31ccf1aa91fea0a73e621f975f7c97d57d4300"
+    "overview.png": "ce0be40c5a55824fb892ab557371997ff9f9fd3ecfe64f0e665883880fae6f34",
+    "detail-01.png": "4c71e08d6d2bad8a183bd420df94d730b9c9a3d5547f4198ff7d5e38f412749a",
+    "detail-02.png": "084b6cea61b261a4ff93cc790339517adf3d87c051958486792c8c3cfc3132cd",
+    "sites.csv": "8723a2346a2cd83c8145a21f57010c4983de7da5d8e53d9c8ac395bed42914ba",
+    "README.md": "93d3b2c884975dd5c927876312d87386db036f97d52e0021bcfd4ee9260cc3fc"
   }
 }
