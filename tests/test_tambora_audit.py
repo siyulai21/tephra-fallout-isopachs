@@ -222,7 +222,7 @@ def test_sequence_stations_units_and_qualifiers():
 
     record, = [r for r in datasets() if r["slug"] == "tambora"]
     audit = json.loads((SEQUENCE / "provenance.json").read_bytes())
-    assert len(audit["files"]) == 9 and record["phases_file"] in audit["files"] and "fitting_sha256" in audit
+    assert len(audit["files"]) == 10 and record["phases_file"] in audit["files"] and "fitting_sha256" in audit
     check_source_files(record)
     ledger = archive.rows(SEQUENCE / "localities.csv")
     other = json.loads((SEQUENCE / "archive-sites.json").read_bytes())["sites"]
@@ -232,7 +232,7 @@ def test_sequence_stations_units_and_qualifiers():
     register = archive.rows(SEQUENCE / "phase-register.csv")
     assert len(symbols) == len(register) == len({r["id"] for r in register}) == 62
     assert [r["station"] for r in symbols] == [r["id"] for r in register]
-    assert len(labels) == 122 and len(ledger) == 68 and len(other) == 59
+    assert len(labels) == 122 and len(ledger) == 75 and len(other) == 59
     terms = {r["station"]: {} for r in symbols}
     for unit, fig, scale, n in [("F1", "3", "mm", 22), ("F2", "6", "cm", 28),
                                ("F3", "8", "mm", 35), ("F4", "9", "cm", 37)]:
@@ -244,7 +244,7 @@ def test_sequence_stations_units_and_qualifiers():
     assert terms["SC03"]["F1_mm"] == "0" and terms["SC10"]["F1_mm"] == "<1"
     assert not terms["SC34"] and sum(r["first_pick"] != r["station"] for r in labels) == 4
     sites = {r["id"]: r for r in ledger}
-    assert len(sites) == 68 and sum(bool(v) for v in terms.values()) == 50
+    assert len(sites) == 75 and sum(bool(v) for v in terms.values()) == 50
     for row in register:
         key = row["id"]
         assert terms[key] == {k: v for k, v in row.items() if k.startswith("F") and v}
@@ -278,8 +278,8 @@ def test_tambora_companion_preserves_map_limits_and_disjoint_sections():
     assert phase_observations() == COMPANION.read_bytes()
     observations = archive.rows(COMPANION)
     beds = {r["EvidenceID"]: r for r in observations}
-    assert len(beds) == len(observations) == 154
-    assert len({(r["Lon"], r["Lat"]) for r in observations}) == 73
+    assert len(beds) == len(observations) == 161
+    assert len({(r["Lon"], r["Lat"]) for r in observations}) == 80
     assert not any(r["SequenceScope"] == "cumulative_all" for r in observations)
     for label in rows("phase-labels.csv"):
         station, unit, raw = label["station"], label["unit"], label["raw"]
@@ -288,7 +288,7 @@ def test_tambora_companion_preserves_map_limits_and_disjoint_sections():
             assert key == "SC03-F1" and key not in beds
             continue
         r = beds[key]
-        assert r["SectionID"] == (station if station in ("SC01", "SC24") else key)
+        assert r["SectionID"] == station
         if raw.startswith("<"):
             assert (key, r["Kind"], r["Limit_cm"], r["Thickness"]) == ("SC10-F1", "upper_limit", "0.1", "")
         else:
@@ -305,6 +305,81 @@ def test_tambora_companion_preserves_map_limits_and_disjoint_sections():
         assert beds[sid]["SequenceScope"] == "undifferentiated_distal"
     assert (beds["H07"]["Lower_cm"], beds["H07"]["Upper_cm"]) == ("20.32", "25.40")
     assert beds["GR"]["ThicknessCompleteness"] == "minimum"
+
+
+def test_station_overlays_close_against_both_primary_tables():
+    from collections import defaultdict
+    from benchmarks.tambora_readings import COMPANION, plate_offsets
+
+    groups = defaultdict(list)
+    for row in archive.rows(COMPANION):
+        groups[row["SectionID"]].append(row)
+    assert len(groups) == 81
+    root = archive.ROOT / "data/inputs"
+    reported, fitted = [{r["EvidenceID"]: r for r in archive.rows(root / f"tambora-1815-{name}.csv")}
+                        for name in ("reported", "fitting")]
+    assert len(reported) == len(fitted) == 75
+    assert groups.keys() - reported.keys() == {"TB-080", "TB-093", "TB-108", "TB141/142", "SANG-F6", "T7S1"}
+    mapped = [sid for sid in reported if sid.startswith("SC")]
+    assert len(mapped) == 50 and sum(len(groups[s]) > 1 for s in mapped) == 39
+    for sid in mapped:
+        beds = groups[sid]
+        assert len({b["Phases"] for b in beds}) == len(beds)
+        assert {b["SectionCompleteness"] for b in beds} == {"partial"}
+        assert {(b["Lon"], b["Lat"]) for b in beds} == {(reported[sid]["Lon"], reported[sid]["Lat"])}
+        # SC10's F1 ceiling supplies neither a positive increment nor an event maximum.
+        total = sum(Decimal(b["Thickness"]) for b in beds if b["Kind"] == "measurement")
+        assert reported[sid]["Kind"] == "lower_limit"
+        assert total == Decimal(reported[sid]["Limit_cm"]) == Decimal(fitted[sid]["Thickness"])
+        assert Decimal(fitted[sid]["Reported_lower_limit_cm"]) == total
+    assert groups["GULLY"][0]["Site"] != groups["T7S1"][0]["Site"]
+    symbols = rows("phase-symbols.csv")
+    labels = {(r["station"], r["unit"]): r for r in rows("phase-labels.csv")}
+    symbols[1]["F4_x"] = symbols[2]["F4_x"]
+    with pytest.raises(ValueError, match="cross-plate station"):
+        plate_offsets(symbols, labels)
+
+
+def test_alas_transect_and_western_paleosol():
+    from pyproj import Transformer
+    from benchmarks.tambora_readings import COMPANION
+
+    phases = {r["EvidenceID"]: r for r in archive.rows(COMPANION)}
+    survey = {r["id"]: r for r in archive.rows(SEQUENCE / "localities.csv")}
+    def check_location(sid, lon, lat):
+        for row, x, y in ((phases[sid], "Lon", "Lat"), (survey[sid], "longitude", "latitude")):
+            assert (row[x], row[y]) == (f"{lon:.6f}", f"{lat:.6f}")
+
+    # Mutaqin Fig. 2b. Infer UTM 50S from the printed grid and mapped islands.
+    to_geo = Transformer.from_crs(32750, 4326, always_xy=True).transform
+
+    def grid(x, y):
+        return 475000 + (x - 773) * 2500 / 138.25, 9055000 - (y - 186.5) * 2500 / 139
+
+    check_location("BEL-T6", *to_geo(*grid(751, 185)))
+    east, north = grid(855, 482)
+    direction = math.radians(6)
+    # Fig. 6 prints one shared T4/T5 section. T1–3 and P1 have separate columns.
+    keys = ["KIA-" + k for k in ("T45", "T3", "T2", "T1", "P1")]
+    assert {k for k in survey if k.startswith("KIA-")} == set(keys)
+    for k, metres in zip(keys, (41, 142, 156, 176, 211), strict=True):
+        check_location(k, *to_geo(east + (metres - 41) * math.cos(direction),
+                                  north + (metres - 41) * math.sin(direction)))
+        row = phases[k]
+        assert row["Thickness"] == survey[k]["cm"] == "20"
+        assert row["SectionCompleteness"] == "complete"
+        assert row["SequenceScope"] == "undifferentiated_distal"
+        distance = archive.km(*[(float(phases[key]["Lon"]), float(phases[key]["Lat"]))
+                                for key in (keys[0], k)])
+        assert 1000 * distance == pytest.approx(metres - 41, abs=0.5)
+    assert phases["BEL-T6"]["Thickness"] == survey["BEL-T6"]["cm"] == "15"
+    # Anda Fig. 1. The top and left ticks advance in steps of ten minutes.
+    check_location("SWS2", 117 + 40 / 60 + (346.5 - 193.5) / (6 * 385.3),
+                   -8 - 10 / 60 - (1785.5 - 1651.5) / (6 * 385))
+    pit = phases["SWS2"]
+    assert (pit["Lower_cm"], pit["Upper_cm"]) == (str(57 - 27), str(57 - 22))
+    assert (pit["PhaseAttribution"], pit["SectionCompleteness"]) == ("ambiguous", "partial")
+    assert (survey["SWS2"]["kind"], survey["SWS2"]["cm"]) == ("lower_limit", "30")
 
 
 def test_reading_cards_cover_each_symbol_without_embedding_source_images():
@@ -328,7 +403,7 @@ def test_tambora_challenge_edits_recover_the_recorded_numeric_inputs():
     edits = archive.rows(SEQUENCE / "edits.csv")
     results = archive.rows(SEQUENCE / "sensitivity.csv")
     columns = list(edits[0])[2:]
-    fitting = archive.rows(archive.ROOT / "data/inputs/tambora-1815-fitting.csv")
+    fitting = archive.rows(archive.ROOT / "data/replay/tambora-1815-fitting.csv")
     baseline = {r["EvidenceID"]: {c: r[c] for c in columns} for r in fitting}
     assert {r["trial"] for r in results} == {"base", *(r["trial"] for r in edits)}
     assert len(results) == 33

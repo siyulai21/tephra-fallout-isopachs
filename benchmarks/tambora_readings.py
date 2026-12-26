@@ -5,6 +5,8 @@ from collections import Counter
 from decimal import Decimal
 from hashlib import sha256
 
+import numpy as np
+
 from .phase_sources import index, phase_bytes, phase_row
 from .tambora_archive import AUDIT, ROOT, SOURCE, VENT, digest, encode, rows, verify_inputs
 
@@ -13,14 +15,48 @@ SC = "Sigurdsson & Carey (1989), doi:10.1007/BF01073515"
 KCS = "Kandlbauer et al. (2013), doi:10.1007/s00445-013-0708-3, Table 1"
 
 
+def plate_offsets(symbols, labels):
+    """Test the labelled stations on the common F3 grid without fitting their own ties."""
+    stations = index(symbols, "station")
+    base = np.array([(r["F3_x"], r["F3_y"]) for r in symbols], dtype=float)
+    offsets = {sid: dict.fromkeys(("offset_F1_px", "offset_F2_px", "offset_F4_px"), "")
+               for sid in stations}
+    for unit in ("F1", "F2", "F4"):
+        x, y = unit + "_x", unit + "_y"
+        # The Gambah triangle and obscured dots supply no alignment controls.
+        clear = [i for i, r in enumerate(symbols) if r[x] and r[y] and r["station"] != "SC24"]
+        for i, (sid, r) in enumerate(stations.items()):
+            if (sid, unit) not in labels:
+                continue
+            controls = [j for j in clear if j != i]
+            xy = np.array([(symbols[j][x], symbols[j][y], 1) for j in controls], dtype=float)
+            transform = np.linalg.lstsq(xy, base[controls], rcond=None)[0]
+            label = labels[sid, unit]
+            point = (r[x], r[y]) if r[x] else (label["second_x"], label["second_y"])
+            projected = np.array([*point, 1], dtype=float) @ transform
+            distances = np.linalg.norm(base - projected, axis=1)
+            # One 4 px symbol radius around the adopted mark. Reject competing marks.
+            if distances[i] >= 4 or np.count_nonzero(distances < 4) != 1:
+                raise ValueError(f"Recheck cross-plate station {sid} {unit}")
+            dx, dy = projected - base[i]
+            offsets[sid]["offset_" + unit + "_px"] = f"{dx:.2f} {dy:.2f}"
+    return offsets
+
+
 def plate_beds(locations):
-    """Repeated symbols on four maps are weaker ties than named stratigraphic columns."""
+    """Retain each printed fall once within its registered survey station."""
     labels = {}
     for r in rows(SOURCE / "phase-labels.csv"):
         station, unit = r["station"], r["unit"]
         if (station, unit) in labels or r["scale"] != ("mm" if unit in ("F1", "F3") else "cm"):
             raise ValueError(f"Check label and scale at {station} {unit}")
         labels[station, unit] = r
+    offsets = plate_offsets(rows(SOURCE / "phase-symbols.csv"), labels)
+    for station in rows(AUDIT / "sequence/phase-register.csv"):
+        if not offsets.pop(station["id"]).items() <= station.items():
+            raise ValueError(f"Check plate offsets at {station['id']}")
+    if offsets:
+        raise ValueError("Missing station in the plate register")
     for sid, loc in locations.items():
         if not sid.startswith("SC"):
             continue
@@ -50,7 +86,7 @@ def plate_beds(locations):
                 ref += f". Alternate dot(s) {label['alternatives']}."
             if key == "SC13-F4":
                 ref += " Possible duplicate of Calabai, Table 3, 0–20 cm."
-            yield phase_row(key, sid if sid == "SC01" else key, *place, unit, cm, ref,
+            yield phase_row(key, sid, *place, unit, cm, ref,
                             kind="upper_limit" if raw.startswith("<") else "measurement")
         if sid == "SC01":
             yield phase_row("SC01-F5", sid, *place, "F5", 20,
@@ -66,7 +102,13 @@ def phase_observations():
         if sid.startswith("SC") or sid == "GULLY":
             continue
         place = loc["site"], loc["longitude"], loc["latitude"], VENT
-        if sid.startswith("SU-"):
+        if sid == "SWS2":
+            # Wavy Ap base over C1–C4. Shared internal contacts rule out adding four ranges.
+            beds.append(phase_row(sid, sid, *place, "F1+F2+F3+F4", 57 - 27,
+                                  loc["reference"] + ". " + loc["decision"] + " Correlation by facies.",
+                                  scope="phase_subset", kind="interval", upper=57 - 22,
+                                  attribution="ambiguous"))
+        elif sid.startswith("SU-"):
             units = "F1+F2+F3+F4" + ("+SU_F5" if sid == "SU-1B" else "")
             beds.append(phase_row(sid, sid, *place, units, loc["cm"], loc["reference"] + ". " + loc["decision"],
                                   scope="phase_subset", kind=loc["kind"]))

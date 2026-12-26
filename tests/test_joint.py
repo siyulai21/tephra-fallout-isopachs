@@ -413,7 +413,7 @@ def test_default_tambora_limits_and_single_field_corbetti():
     beds = table.select([r.phases == "undifferentiated" for r in table.readings])
     study = design(beds, ("A", "B"))
     q = joint_review._assumed_constraints(study)
-    assert len(q) == 17 and sum(obs["kind"] == "measurement" for obs in q.values()) == 13
+    assert len(q) == 23 and sum(obs["kind"] == "measurement" for obs in q.values()) == 19
     assert {k: v["limit_cm"] for k, v in q.items() if v["kind"] == "lower_limit"} == {
         "GR": .34395833, "MD98-2160": 2., "GeoB10065-7": 3.}
     assert (q["H07"]["lower_cm"], q["H07"]["upper_cm"]) == (20.32, 25.4)

@@ -228,12 +228,12 @@ def test_redrawing_three_scales_keeps_the_complete_release_replayable(tmp_path, 
     from pathlib import Path
     from shutil import copytree
     from src.empirical_isopach.core.audit import audited_data
-    from src.empirical_isopach.core.catalog import resolve_dataset
+    from src.empirical_isopach.core.catalog import data_directory
     from src.empirical_isopach.models.wrapped_angular.packet import FAMILY
     from src.empirical_isopach.models.wrapped_angular.report import verified_release, write_manifest
     from src.empirical_isopach.visualization import deposit
 
-    data, meta = audited_data(resolve_dataset("tambora"))
+    data, meta = audited_data(data_directory() / "replay/tambora-1815-fitting.csv")
     folder = tmp_path / FAMILY
     copytree(Path(__file__).resolve().parents[1] / "eruptions/tambora/results" / FAMILY, folder)
     original = deposit.read_json(folder / "artifacts.json")
