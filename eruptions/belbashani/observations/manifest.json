@@ -1,0 +1,105 @@
+{
+  "input": "data/inputs/belbashani-fitting.csv",
+  "input_sha256": "4c78a5620aafdb0a76da15c3bc8763dae396d92ccdeda93e6523545f8f52d00e",
+  "presentation": {
+    "title": "Belba\u015fhan\u0131 (Hasanda\u011f, T\u00fcrkiye)",
+    "age": "ca. 400 ka",
+    "target": "Plinian pumice, terminal ash and intercalated pumice falls",
+    "age_source": "https://doi.org/10.1016/j.jvolgeores.2025.108345"
+  },
+  "projection": "+proj=laea +lat_0=38.125 +lon_0=34.26 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    34.26,
+    38.125
+  ],
+  "reported_counts": {
+    "Lower limit": 6,
+    "Measured": 9,
+    "Range": 2
+  },
+  "n_rows": 17,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -3.908355799498289,
+    -15.741798505345352,
+    16.267301348986564,
+    18.71862142852526
+  ],
+  "colour_limits_cm": [
+    54.0,
+    1390.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -3.1347402387720784,
+        -14.96818294461914,
+        15.493685788260354,
+        3.3718041903164764
+      ],
+      "input_rows": [
+        2,
+        4,
+        5,
+        6,
+        10,
+        11,
+        13,
+        15
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -0.24130637992096915,
+        3.3718041903164764,
+        14.819032357270753,
+        17.511825540191946
+      ],
+      "input_rows": [
+        3,
+        7,
+        8,
+        9,
+        12,
+        14,
+        16,
+        17,
+        18
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/belbashani-reported.csv",
+  "reported_input_sha256": "33bfe2fb0c86914689eb76cb9ed001af07848d661dfaba90c72c4c9f1fc4ad1e",
+  "audit": "data/audits/belbashani/provenance.json",
+  "audit_sha256": "746c5de98c46b12f5d7c5adf64e885dccdf7b7c88e74a10d2aeef932b494448d",
+  "files_sha256": {
+    "overview.png": "fd3a9b59dc98e945d6afed806553bc7305dfe6d156131042b9292b1d7fa3c7bf",
+    "detail-01.png": "f85cc449b201fc66286918a54624a9215be252a0a72a2efdab563fa78885b04e",
+    "detail-02.png": "a9fd43cbcca652dbcd7b6e9b319b95fd2f1e7d3fc12884b2f3fd5210c4d77f83",
+    "sites.csv": "2d4c3b0465aae5753192969615f384092ff6be0c6ff1e6990b730f2d1d780dd5",
+    "README.md": "61377f4b8654a91a87183380363772c9da9074d67c39cca6eda133582bc87cab"
+  }
+}

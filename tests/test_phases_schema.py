@@ -1365,3 +1365,53 @@ def test_cape_tripiti_pumice_catcher_and_distal_beds():
         bed, = groups[key]
         assert Decimal(bed["Thickness"]) == cm
         assert (bed["Lon"], bed["Lat"]) == (f"{lon:.8f}", f"{lat:.8f}")
+
+
+def test_belbashani_revised_stratigraphy_and_same_section_sums():
+    slug = "belbashani"
+    case = TABLES[slug]
+    audit = DATA / case["audit"]
+    for path, digest in json.loads(audit.read_bytes())["files"].items():
+        assert sha256((DATA / path).read_bytes()).hexdigest() == digest
+    ledger = read(audit.parent / "stations.csv")
+    logs = {int(s["Log2024"]): s for s in ledger if s["Log2024"]}
+    assert logs.keys() == set(range(1, 19))
+    assert sorted(int(s["Location2025"]) for s in ledger if s["Location2025"]) == list(range(1, 28))
+    assert len(ledger) == 18 + 27 - 9
+    assert {n: int(s["Location2025"]) for n, s in logs.items() if s["Location2025"]} == {
+        1: 1, 2: 2, 3: 3, 5: 6, 6: 7, 7: 11, 8: 17, 9: 16, 11: 19,
+    }
+    groups = sections(slug)
+    reported = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    fitted = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
+    # Old quarry PSK-19/21 is Ulukışla. Never stack it on the new PSK-261 log.
+    assert logs[2]["PSK2025"] == "19/21" and not logs[2]["SectionID"]
+    assert logs[11]["PSK2025"] == "261"
+    assert reported.keys() == fitted.keys() == groups.keys() == {f"BP{n:02d}" for n in logs if n != 2}
+    assert len({(r["Lon"], r["Lat"]) for r in reported.values()}) == 17
+    for n, station in logs.items():
+        if station["Location2025"]:
+            assert station["Lon2024"] == station["Lon2025"]
+            assert abs(Decimal(station["Lat2024"]) - Decimal(station["Lat2025"])) <= Decimal("0.000005")
+        if n == 2:
+            continue
+        key = station["SectionID"]
+        row = reported[key]
+        assert (row["Lon"], row["Lat"]) == (station["Lon2024"], station["Lat2024"])
+        partial = n in (1, 9, 10, 14, 15, 16)
+        status = "partial" if partial else "complete"
+        assert {p["SectionCompleteness"] for p in groups[key]} == {status}
+        assert (row["Kind"] == "lower_limit") == partial
+        if n in (5, 6, 11):
+            assert [p["Phases"] for p in groups[key]] == ["B1p", "B1a"] + (["B2"] if n == 11 else [])
+        else:
+            assert len(groups[key]) == 1
+        if n in (3, 11):
+            lo, hi = (200, 230) if n == 3 else (1000 + 20 + 40 + 100, 1160 + 30 + 120 + 80)
+            for r in (row, fitted[key]):
+                assert (r["Kind"], r["Lower_cm"], r["Upper_cm"]) == ("interval", str(lo), str(hi))
+        else:
+            total = Decimal(station["Table_m"]) * 100 + (20 if n in (5, 6) else 0)
+            assert total == Decimal(row["Limit_cm"] or row["Thickness"]) == Decimal(fitted[key]["Thickness"])
+    assert reported["BP11"]["Beds_cm"] == "1000+20+140-370"
+    assert [(p["Lower_cm"], p["Upper_cm"]) for p in groups["BP11"] if p["Phases"] == "B2"] == [("140", "370")]
