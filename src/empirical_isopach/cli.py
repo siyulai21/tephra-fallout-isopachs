@@ -123,6 +123,9 @@ def main(argv=None):
                 parser.error(str(exc))
         if "budget" in result:
             v = result["budget"]
+            if "comparison" in result:
+                print("Sensitivity only. Original phase predictions are retained alongside "
+                      "scenario_phase_log10_cm. Use sequence_log10_cm for totals.")
             print(f"Development sequence {v['sequence_km3']:.5g} km³. "
                   f"Mapped phases {sum(v['mapped_km3'].values()):.5g} km³. "
                   f"Unmapped {len(result['withheld'])}. Inspect the difference in {args.output}")

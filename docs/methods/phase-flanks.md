@@ -13,6 +13,50 @@ tephra-isopachs joint mazama --phases BAB LPU DAB UPU CIA --from-sections \
 
 For the original control omit both new flags. For a geometry-only test add just `--phase-flanks`. Both flags require `--from-sections --phase-shapes`. Use a fresh directory each time.
 
+## Prediction decision and fresh tests
+
+**Decline replacement of either predictive field.** The [review writer](../../src/empirical_isopach/models/joint_review.py) recomputes the original phase control from the same training inputs. Even with both flags, `names` and `phase_log10_cm` contain the original phase predictions and `sequence_log10_cm` remains the section prediction. Only `scenario_names` and `scenario_phase_log10_cm` carry the intervention. The phase plots, `budget` and phase review describe this scenario. Compare with `comparison.original_budget`. Use the scenario array when combining with either ash alternative. A test checks exact preservation of the control array.
+
+**Adopt a paired diagnostic.** When both fits map the same inventory, `lower_excess_across_fits_cm` subtracts the larger of the two subtotals from the measured or lower endpoint. Preserve the sign. This asks whether a local discrepancy survives both assumptions, without treating it as a confidence bound. At ≥250 km both models explain less than half the thickness at 54/62 measured Millennium sections, 37/37 Mazama and 7/7 Tambora. Five Millennium sites lose even the sign of the excess under the control. A ceiling has no lower excess.
+
+### Concealed ash recovery
+
+Test an actual missing label at two additional registers, outside the seven above. Use Minoan A + CIA and Pollena 472_PRIM + 472_ASH. In each register sort unique paired XY lexicographically, permute with NumPy `default_rng(20261226)` and split with `array_split` into three folds. Withhold **every row** at test positions. Collapse each remaining complete pair to one unlabelled ALL measurement in linear cm. Omit every other occurrence of the hidden label, including packages. Refit the section model, mapped subtotal and ash scenarios from scratch. Other Minoan units P1–P4 lack independent map support. Score the concealed second bed alone. No candidate changes followed the test.
+
+| Hidden layer | Sites | 10% of section | Positive subtraction | Excess | Closure |
+|---|---:|---:|---:|---:|---:|
+| Minoan CIA, mean absolute ln error | 22 | 1.134 | 0.974 | 0.740 | 0.754 |
+| Within a factor of two | 22 | 3 | 5 | 12 | 10 |
+| Mean absolute cm error | 22 | 5.21 | 8.97 | 5.83 | 6.00 |
+| Pollena ash, mean absolute ln error | 37 | 0.678 | 0.853 on 12 only | 0.956 | 0.899 |
+| Within a factor of two | 37 | 23 | 5 | 13 | 12 |
+| Mean absolute cm error | 37 | 2.91 | 3.69 | 5.49 | 5.00 |
+
+Simple subtraction takes the positive part of the predicted section minus the mapped sum. Its 25 zeros at Pollena count as misses and enter the cm score. The log score on its other 12 cannot be compared directly. The fixed fraction is a simple reference. The Minoan log improvement and Pollena failure support testing missing-layer hypotheses case by case. Even at Minoan the fixed fraction wins on absolute cm. These labels are register interpretations.
+
+### New held-out positions
+
+Freeze the candidate. For each of the seven registers independently permute all lexicographically sorted unique XY with the same seed and take the first ceiling of one fifth. Hold out co-located readings together. Refit on the remainder. This split is new but reuses familiar eruptions. The scenarios do not replace the controls.
+
+| Target | Paired / offered | Original phases | Flanks | Selected scenario | Plus excess | Plus closure | Section |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Seven registers, named | 388 / 392 | 0.4163 | 0.4183 | 0.4221 | — | — | — |
+| Mazama, named | 52 / 52 | 0.4400 | 0.4399 | 0.4399 | — | — | — |
+| Tambora, named | 32 / 32 | 0.4280 | 0.4281 | 0.4281 | — | — | — |
+| Millennium, total | 16 / 16 | 1.5283 | 1.5352 | 6.4251 | 0.4775 | 0.4800 | 0.4631 |
+| Mazama, total | 8 / 8 | 2.9628 | 3.2204 | 3.2204 | 0.8208 | 0.5962 | 0.5951 |
+| Tambora, total | 3 / 3 | 3.7289 | 3.9254 | 3.9254 | 0.4553 | 0.5555 | 0.2901 |
+
+Use mean absolute ln error. Named factor-two hits are 319, 319 and 318. On the 27 complete ALL or undifferentiated totals, the previous phase sum has three hits, adding the excess component gives 19 and adding the closure component gives 21. The section field also has 21 and the best mean log score. Never score the missing ash against a whole thickness by itself.
+
+### Ash contour review
+
+Inspect both choices at every level in full, regional and proximal views. The 40 levels on the six full-register ash maps and the 84 on the twelve concealed-label fits each form a single vent-enclosing loop with no 20° inward turn at the 2% scale. Smooth outlines alone provide no clearance.
+
+* Millennium has long, similarly oriented eastern ellipses. At 0.1 cm the maximum radii are 3,666 and 3,738 km for excess and closure. The regional west side is steep. The broad core lacks direct proximal measurements of the missing material.
+* Mazama has a diffuse northeast fan and broad proximal spacing in both. The 0.1 cm radius drops from 3,822 to 2,799 km under closure. At Tambora a very broad western fan contracts from 2,664 to 1,884 km. The smooth arcs extend far beyond the best support.
+* Minoan's eastward 0.1 cm radius varies across folds from 3,116–3,180 km under excess and 1,877–1,903 km under closure. The proximal window resolves little structure. Pollena's excess radius varies almost twofold, 228–441 km, against 367–455 km for closure. The regional fan and compressed near-vent side depend on a small cluster. Withhold quantitative attribution and publication for both.
+
 ## Where to increase thinning
 
 [Learn the correction](../../src/empirical_isopach/models/phase_flanks.py) separately for each mapped unit after joint calibration. Regional Reach needs a gap wider than 90°, a directional annulus and continuing axial measurements. No qualifying band means no change. This protects the marine sampling gap in the current Osumi AT1 register. Absence of a station supplies no thickness. This is a conservative extrapolation assumption. A genuine unobserved flank can be cut short.
@@ -34,7 +78,7 @@ The likelihood evaluates the original section endpoints against M + U in linear 
 1. **Excess** fits U from these section constraints without forcing its integral.
 2. **Closure** refits U with its own volume normalizer at every iteration, including the derivative of that normalizer. Midpoint quadrature uses 121 radial cells and 96 bearings. Reconcile the integral on the final continuous log-interpolated grid. The integral equals D by construction. Local totals can still disagree.
 
-Inspect the signed excess endpoints in `review.json`. Negative values flag a conflict, with no conversion to a zero or a non-detection. Both optional surfaces have zero direct observations. Grey points locate sections. The two arrays `unresolved_excess_log10_cm` and `unresolved_closure_log10_cm` in `fields.npz` are alternatives. Add at most one to the named components in linear cm, never to the sequence. If support fails, inspect the reason in the report. Do not label the component co-ignimbrite ash without independent evidence. In particular, [Millennium P1 and P2](../../data/audits/B-Tm/two-phase/README.md) distinguish stratigraphy and composition. Either could already include ash from currents.
+Inspect the signed excess endpoints in `review.json`. Negative values flag a conflict, with no conversion to a zero or a non-detection. Both optional surfaces have zero direct observations. Grey points locate sections. The two arrays `unresolved_excess_log10_cm` and `unresolved_closure_log10_cm` in `fields.npz` are alternatives. Add at most one to the scenario components in linear cm, never to the sequence. If support fails, inspect the reason in the report. Do not label the component co-ignimbrite ash without independent evidence. In particular, [Millennium P1 and P2](../../data/audits/B-Tm/two-phase/README.md) distinguish stratigraphy and composition. Either could already include ash from currents.
 
 ## Seven register checks
 

@@ -221,6 +221,31 @@ def _ash_review(table, sections, fit, grid, output, report, flanks):
     return fields
 
 
+def _paired_fields(table, study, grid, sections, split, model, grids, report):
+    """Keep the existing prediction arrays unchanged under a sensitivity request."""
+    from . import phase_budget
+
+    control = phase_budget.fit(table, study.names, model.reference_km3, split_lobes=split)
+    reference = control.grids(grid)
+    report["comparison"] = dict(
+        sequence="sequence_log10_cm", original="phase_log10_cm", scenario="scenario_phase_log10_cm",
+        original_names=control.names, original_budget=control.balance(grid),
+        scenario_names=model.names, same_inventory=control.owners == model.owners,
+        warning="The phase report and plots describe the scenario. Use the section field for total "
+                "prediction. Assess the scenario against the original before interpreting excess.")
+    if control.shapes:
+        original = np.exp(logsumexp(control.logs(sections.data.xy), axis=1))
+        for row, value in zip(report["section_fit"]["stacks"], original, strict=True):
+            row["original_mapped_sum_cm"] = float(value)
+    return dict(names=np.array(control.names, dtype=str),
+                phase_log10_cm=_stack(reference, grid), scenario_names=np.array(model.names, dtype=str),
+                scenario_phase_log10_cm=_stack(grids, grid))
+
+
+def _stack(grids, grid):
+    return np.array([g.log10_cm for g in grids.values()]).reshape(len(grids), *grid.log10_cm.shape)
+
+
 def _shape_review(table, study, grid, sections, output, exclude, split, *, flanks=False, ash=False):
     """Compare phase hypotheses. Never save their sum as the sequence."""
     from . import phase_budget
@@ -241,11 +266,14 @@ def _shape_review(table, study, grid, sections, output, exclude, split, *, flank
                   sequence=review.support(grid, sections.data, {}, levels(grid)))
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
-    alternatives = _ash_review(table, sections, fit, grid, output, report, flanks) if ash else {}
+    if flanks or ash:
+        arrays = _paired_fields(table, study, grid, sections, split, fit, grids, report)
+    else:
+        arrays = dict(names=np.array(fit.names, dtype=str), phase_log10_cm=_stack(grids, grid))
+    if ash:
+        arrays.update(_ash_review(table, sections, fit, grid, output, report, flanks))
     np.savez_compressed(output / "fields.npz", radii_km=grid.radii, axis=grid.axis,
-                        names=np.array(fit.names, dtype=str), vent_lonlat=table.vent,
-                        phase_log10_cm=np.array([g.log10_cm for g in grids.values()]).reshape(
-                            len(grids), *grid.log10_cm.shape), sequence_log10_cm=grid.log10_cm, **alternatives)
+                        vent_lonlat=table.vent, sequence_log10_cm=grid.log10_cm, **arrays)
     _plate(output / "sequence.png", grid, sections.data, "Section constraints", volume)
     if grids:
         log_sum = logsumexp(fit.logs(sections.data.xy), axis=1)
@@ -254,6 +282,10 @@ def _shape_review(table, study, grid, sections, output, exclude, split, *, flank
             if ash:
                 difference = row["value_cm"] - row["mapped_sum_cm"]
                 row["excess_lower_cm"] = None if row["kind"] == "upper" else difference
+                # Does the signed discrepancy survive the original calibration?
+                if report["comparison"]["same_inventory"] and row["kind"] != "upper":
+                    row["lower_excess_across_fits_cm"] = min(
+                        difference, row["value_cm"] - row["original_mapped_sum_cm"])
                 upper = row["upper_cm"] if row["kind"] == "range" else row["value_cm"]
                 row["excess_upper_cm"] = None if row["kind"] == "minimum" else upper - row["mapped_sum_cm"]
     for name in study.names:

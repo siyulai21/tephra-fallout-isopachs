@@ -121,12 +121,20 @@ def test_conditional_fit_keeps_fields_separate_and_matches_volume(tmp_path, monk
     out = tmp_path / "check"
     report = joint_review._shape_review(table, study, grid, sec, out, (), None, flanks=True, ash=True)
     assert json.loads((out/"review.json").read_text())["open_budget"]
+    control = phase_budget.fit(table, ("A",), within_cells(grid)[0])
+    assert report["comparison"]["same_inventory"]
+    for row in report["section_fit"]["stacks"]:
+        assert row["lower_excess_across_fits_cm"] == pytest.approx(
+            row["value_cm"] - max(row["mapped_sum_cm"], row["original_mapped_sum_cm"]))
     assert report["constraints"] == {"package": 20, "cap": 20}
     assert len(report["phases"]["A"]["evidence"]) == 20
     assert report["unresolved_ash"]["positive_positions"] == 20
     assert report["unresolved_ash"]["closure"]["review"]["geological_screen"]["disposition"] == "withhold"
     with np.load(out/"fields.npz") as f:
         assert list(f["names"]) == ["A"]
+        assert list(f["scenario_names"]) == ["A"]
+        np.testing.assert_array_equal(f["phase_log10_cm"][0], control.grids(grid)["A"].log10_cm)
+        assert not np.array_equal(f["phase_log10_cm"], f["scenario_phase_log10_cm"])
         z = f["unresolved_closure_log10_cm"]
         assert not np.array_equal(z, f["unresolved_excess_log10_cm"])
         volume = within_cells(replace(grid, log10_cm=z))[0]
