@@ -4,9 +4,9 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Hudson, Ho",
-    "input_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619",
+    "input_sha256": "d839e5f7e8af015106331ba999ae35f09c3d2715411ffe11e41b33c24f7878ec",
     "inventory_sha256": "91c9ca6ad8960d31d9b9fa23cfba2e360d9732498d5a5e3e0981215945059976",
     "presentation": {
       "title": "Hudson Ho (Patagonia, Chile)",
@@ -14,7 +14,7 @@
       "target": "Whole primary Ho fallout recorded in lake cores east and northeast of Hudson",
       "age_source": "https://doi.org/10.1007/s00445-015-0991-2"
     },
-    "reported_source_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619"
+    "reported_source_sha256": "d839e5f7e8af015106331ba999ae35f09c3d2715411ffe11e41b33c24f7878ec"
   },
   "observations": 9,
   "training_rows": [
@@ -31,21 +31,21 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619",
+    "input_sha256": "d839e5f7e8af015106331ba999ae35f09c3d2715411ffe11e41b33c24f7878ec",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
     "regional_flanks": [
       {
         "start_km": 33.941125496954285,
-        "axis_deg": 70.802269471274,
+        "axis_deg": 70.81936487203504,
         "gap_deg": 315.01070905743217,
         "centre_deg": 243.85149875830857,
         "strength": 1.0
       },
       {
         "start_km": 48.0,
-        "axis_deg": 70.802269471274,
+        "axis_deg": 70.81936487203504,
         "gap_deg": 315.01070905743217,
         "centre_deg": 243.85149875830857,
         "strength": 1.0
@@ -68,7 +68,7 @@
       430.3329433139406,
       860.6658866278812
     ],
-    "station_max_error_log10_cm": 0.0011657037780735124
+    "station_max_error_log10_cm": 0.0011700620490460167
   },
   "validation": {
     "distal": {
@@ -76,7 +76,7 @@
       "minimum": 0,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 0.9396968884596667,
+      "measured_nll": 0.9350842627760215,
       "minimum_nll": null,
       "upper_nll": null,
       "interval_nll": null,
@@ -89,7 +89,7 @@
       "minimum": 0,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 0.725851548723278,
+      "measured_nll": 0.7235082542742841,
       "minimum_nll": null,
       "upper_nll": null,
       "interval_nll": null,

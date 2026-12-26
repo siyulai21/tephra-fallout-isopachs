@@ -76,7 +76,19 @@ Full-resolution GSHHG places CAB, PH and CV1 in water. Distances to the nearby m
 
 The [other-site register](archive-sites.json) retains ten localities outside the fit. No visibility limit can be inferred. This includes the three [rock shelters](stern/README.md) and Tres Arroyos. A roof can intercept ash and run-in can concentrate it. The reports do not isolate the direct open-air component. AQ and CV additionally have conflicting widths and [DH](herraduras/README.md) has uncertain excavation context. [Cueva del Medio, Fig. 11](https://doi.org/10.4067/S0718-22442015000100010) shows water reworking. The [El Canal and Grey study](https://doi.org/10.5027/andgeoV42n2-a03) describes glacial transport. Do not turn clast diameters into bed thicknesses. Río Turbio is a [river sample](rivers/README.md) without a measured primary bed. S19 Table 1’s three unknown samples add no located exposure.
 
-[Isla de los Estados, p. 90 and unit 4](https://doi.org/10.35537/10915/34395) gives probable R1 at 475 cm in Laguna Cascada. The 5.5 cm interval is host gyttja. The [Hooker’s Point peat section](https://doi.org/10.1002/jqs.3150), Figs. 1–2, records distal glass. [Monteath et al. 2019](https://doi.org/10.1016/j.quageo.2019.01.003) discuss secondary transport. Neither a cryptotephra peak nor a negative search sets a zero or upper limit.
+**Laguna Cascada, Isla de los Estados (LC).** The [Spanish thesis](https://doi.org/10.35537/10915/34395),
+pp. 75, 93 and 119, gives one 523 cm core from the peat fringe at
+54°45′51.3″ S, 64°20′20.7″ W. [Unkel et al. (2010)](https://doi.org/10.1016/j.gloplacha.2010.07.003),
+pp. 100–101, identify the same 523 cm CAS record at the northeastern
+edge of the lake, distinct from Lago Galvarne Bog. The coring position
+is 28.73 km northeast of the earlier archive point (54°55′ S, 64°42′ W).
+Use the published core position for location checks. The median [archive prediction](../../../eruptions/reclus-r1/results/angular-reach+regional-flanks/archive-probes.json) there changes from 0.354 to 0.337 cm. These are model predictions only. All 31 fitted observations, the median map, volume and held-out scores stay unchanged. The [prior archive](archive-pre-cascada.json) preserves the earlier check. The probable R1
+layer occurs at 475 cm within unit 4. Its 477.5–472 cm limits describe
+the host gyttja and do not fix the ash contacts. The [0.5 cm silty
+layer](../monte-burney-mb2/README.md#laguna-cascada) at 235 cm is much
+younger. Neither level provides a quantified R1 measurement.
+
+ The [Hooker’s Point peat section](https://doi.org/10.1002/jqs.3150), Figs. 1–2, records distal glass. [Monteath et al. 2019](https://doi.org/10.1016/j.quageo.2019.01.003) discuss secondary transport. Neither a cryptotephra peak nor a negative search sets a zero or upper limit.
 
 ## Age and external comparisons
 

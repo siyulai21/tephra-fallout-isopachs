@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/novarupta-1912-expanded-fitting.csv",
-  "input_sha256": "5db199e3a79995d7eef4635725706fc6b8adb8009993376af0701d69946c8a27",
+  "input_sha256": "48827c912e2e5fadd770fee11b31e5483f0d6bf82e872a9b879ee8f9d9448a00",
   "presentation": {
     "title": "Novarupta (Katmai)",
     "age": "6\u20138 June 1912",
-    "target": "Primary airfall \u00b7 Episodes I\u2013III and undivided island ash",
+    "target": "Episodes I\u2013III, island ash and Katmai soil profiles",
     "age_source": "https://doi.org/10.3133/pp1791"
   },
   "projection": "+proj=laea +lat_0=58.2654 +lon_0=-155.1591 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,10 +14,11 @@
   ],
   "reported_counts": {
     "Lower limit": 10,
-    "Measured": 63,
-    "Range": 6
+    "Measured": 66,
+    "Range": 6,
+    "Upper limit": 1
   },
-  "n_rows": 79,
+  "n_rows": 83,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -148.21719756397144,
@@ -74,13 +75,14 @@
       "bounds_km": [
         -47.0,
         6.0,
-        -13.0,
+        -11.5,
         39.0
       ],
       "input_rows": [
         20,
         21,
-        22
+        22,
+        82
       ]
     },
     {
@@ -344,6 +346,20 @@
         78,
         79
       ]
+    },
+    {
+      "file": "detail-20.png",
+      "bounds_km": [
+        -74.0,
+        42.0,
+        11.0,
+        79.0
+      ],
+      "input_rows": [
+        81,
+        83,
+        84
+      ]
     }
   ],
   "regional_index": {
@@ -354,7 +370,7 @@
       -107.0,
       -105.0,
       199.0,
-      65.0
+      86.0
     ],
     "detail_numbers": [
       1,
@@ -369,39 +385,41 @@
       10,
       11,
       12,
-      19
+      19,
+      20
     ],
-    "observations": 66
+    "observations": 70
   },
   "row_sources": "data/inputs/novarupta-1912-phases.csv",
-  "row_sources_sha256": "46b952118141a2b836cf5985a0bb6a491f3482760a9f2675df8b15133f883b8b",
+  "row_sources_sha256": "8c46bf2c7964b2d2e05e7d1121a77e382251bf9f8e8af9ce7d12eef9858689b2",
   "reported_input": "data/inputs/novarupta-1912-expanded-reported.csv",
-  "reported_input_sha256": "3bd426d8bdf2f5615eebcc0bec70968b8d3d59b29130b70ff60807e3bf86f353",
-  "audit": "data/audits/novarupta-1912/isthmus-provenance.json",
-  "audit_sha256": "a675d829593f7a2ff3ab206ce2af70face6105d09b6f91c682f76d9fc67970c9",
+  "reported_input_sha256": "81bf489f71a2457dd1dd9c23051a5666643562f7e8b620ac5f584d372185243e",
+  "audit": "data/audits/novarupta-1912/swan-provenance.json",
+  "audit_sha256": "9f089601f8c847effb394f10adaf931f7dd72f2ee0be3e540dedc0f001fe79a7",
   "files_sha256": {
-    "overview.png": "55a27fa7fa27e727fe8c9024d14724119a289f7ed989a54ad0d3159606281b40",
-    "detail-01.png": "bea86c0f0cfe2e6338cfc4b4f1145be04ba13d96757b9007575f2eeac29a19d9",
-    "detail-02.png": "3290181cae1aafede4f39932f0bcba4bb4c4c68ec246a42781eb79e87021a42c",
-    "detail-03.png": "9df0c07f1ff88b2cfe55f2cc8a2311ce8079ef58f0487963224b202c01684f7a",
-    "detail-04.png": "195f05dc66291fa38a23fc3eb9d5de72f643c3080e31ef059f3949de2dab7b90",
-    "detail-05.png": "f7e03679e6fd57bbe9a5ecc4825ca434859eaf285721306a53f3a33e70f7f5be",
-    "detail-06.png": "775109486ae7422a8ed76b3a23992265b217e6415efa4681f8e2d2468daa7d4e",
-    "detail-07.png": "e0cf3a837dbb07df84a02dbc38eb8c47dd9cc8500601eef11733bdbda9e210f7",
-    "detail-08.png": "e27e4685eaf5e68aa4c61bdec32992ba0ab06cf31bf8dcb697d5459361866b73",
-    "detail-09.png": "4f1d1ac2f7fbcfb206dd94f6d5b39bf27adbbe9ea2497882e006088b7ed87d74",
-    "detail-10.png": "7fc4fd39539fb952c6299794d415f235dff7269be27b251e09357bb766931a47",
-    "detail-11.png": "7afef505c730c31302bb2f267b4f18db4aa851492eb8919133da0e8caa106c67",
-    "detail-12.png": "91489172ec40fdb75340b167d994bb9b0f31aa055e20258cb11fc7eb6dc3735c",
-    "detail-13.png": "2ae5f0581df05455fc61be9baa53e3584bc9e0d643ddaa53c34c7685f5c3616b",
-    "detail-14.png": "e07b0e41fd17325c79396cda635c1a1653c64269426814e1b766cdeab9b75767",
-    "detail-15.png": "507eda7305749c54eacac26201219c9a60a7a77be6b009f3fde86e5e8b4ea2a0",
-    "detail-16.png": "f0ed25e20c05d6f23fa64951abe99a8dc3aa116c556c6ded1994a3843883091a",
-    "detail-17.png": "831911357472b1856c3b54d60050b29874bbd4684dbf2231d0f8098a24454c62",
-    "detail-18.png": "e654c287bb2ac4009bf6d1cb2014d0ee38f476055ac57428b12dcef513d2eee2",
-    "detail-19.png": "8ff579983f2be1a3f8722a0e486cb944757daf6c70e3ac3f391f7bd543f966bb",
-    "near-vent.png": "fdff8c3bb4abad66d92e8c7f6d3d62fcd44f2be8078d6467120b5f1e46ef1447",
-    "sites.csv": "599bc7e60a2c5f30ff75b5cd9bddb2735a7dcafb8260819574cbbeb053ff3434",
-    "README.md": "527db2558dffa5b88c1f36356cb956e79767f0914d485107c4a074338ce61212"
+    "overview.png": "9506402acc9d8a7652000b8032d6d9928c8b4e09b498e49ea5ec5cf10d1ac874",
+    "detail-01.png": "bf02ade4af874fac2e91de48c2e051071252ea747e13a20f325021fd3f549df5",
+    "detail-02.png": "5c1334254b28fe234afda8daa59a812138dd9c4ecd1e42ee34b014a45e12509a",
+    "detail-03.png": "e5ede475e8bcaff192e503e57244ab7c817404d15512d44d02f45faba467d097",
+    "detail-04.png": "fc140a099080378d7e489fe66deec346e5320aacd51004ea0f24240cc06c445d",
+    "detail-05.png": "4130247dee9449b1eafb5c424250167a9a1640314e487a90d903a33307fef688",
+    "detail-06.png": "9decc7973afd85b6f5fe7bed97c8a29db8b940f99005084fea096cfd8c38d2a1",
+    "detail-07.png": "bb03c4caed5409e13142ff1e966b6bf40d338fa34570a38e84dcc03574e8e4d3",
+    "detail-08.png": "d97f3f43e8f36d516e8db684a3408e69165c9a33527441cacddda6957cb34677",
+    "detail-09.png": "80ca9a517d3b7515aa424608c8acfd3c3ba281a633e6f233beadeea3506b23ce",
+    "detail-10.png": "ba64ecbae534b703c692390cae422c31c4bc9e24945070f319958681052e4f98",
+    "detail-11.png": "918fe02f91b072fa88f2dcea6358ef67df2ea3a29a2f3560f559b534b9a6eb5e",
+    "detail-12.png": "bf1bd77a1135a910d07ea078682f425a5e1004b0d62658e04b40e2c9d3365f29",
+    "detail-13.png": "083d35e333db1b368967ace53296c088bb4fa7f1f80b8322ca431de54e2ac6fe",
+    "detail-14.png": "81ad86f24897c8639ba0eb287a73b700873b9c0ecdd8ce0c98322c4e2a8f607f",
+    "detail-15.png": "45e9576f835931f90f741f00f8c89b3cd09cea40108617e539b6e700f4b09191",
+    "detail-16.png": "a60a803432efb70abffd279b33b4181f01173cbef07e3ce94531181454f0bcb7",
+    "detail-17.png": "637daa5ef8af795c3b3807be034d7e193d54289b798a9affb4189c1776322840",
+    "detail-18.png": "7199e167777da190a433cae1641443da85a281b323878379246d7ca3b5c40dd7",
+    "detail-19.png": "4416612ef15b47a0b2b91b5d18e6103278609ee1ec981dde72742f93a5073da7",
+    "detail-20.png": "5d5539e47def0761931a4cdaa30813bf2f54d7d42ace526a5cae06a5cbfcbade",
+    "near-vent.png": "97828b0871c6de26dc0d1d0ccbb4abd4e4dabaf3629d928d50b8d8ef9919cc75",
+    "sites.csv": "491d8b52fd0050a40b65f9eac81c4fb85f0e1cee5c5b8573ac655d4af2d80134",
+    "README.md": "282a58acc115f78fa2007509976db3d44c2247e1d29de035eb666bd99a71d0cc"
   }
 }

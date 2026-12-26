@@ -1,37 +1,37 @@
 # Novarupta (Katmai)
 
-**Eruption age** 6–8 June 1912 · **Mapped fallout** Primary airfall · Episodes I–III and undivided island ash. [Dating reference](https://doi.org/10.3133/pp1791)
+**Eruption age** 6–8 June 1912 · **Mapped fallout** Episodes I–III, island ash and Katmai soil profiles. [Dating reference](https://doi.org/10.3133/pp1791)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 79 observations · **18.28 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 83 observations · **17.09 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/isthmus-provenance.json) · [Field audit and sensitivity](../../data/audits/novarupta-1912/ISTHMUS.md)
+[Reported CSV](../../data/inputs/novarupta-1912-expanded-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/novarupta-1912/swan-provenance.json) · [Field audit and sensitivity](../../data/audits/novarupta-1912/SWAN.md)
 
-[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [104 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 60 complete, 44 partial
+[Phase observations](../../data/inputs/novarupta-1912-phases.csv) · [108 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 64 complete, 44 partial
 
-The regional field extends southeast across Shelikof Strait toward Kodiak. The distinct Isthmus spruce section is close to the inland Kodiak pedon. The 8.35 cm local median falls below their 20 and 21 cm readings. The new point enters the outer holdout and replaces P-IZHUT. Retain the island contrast and treat the southern offshore reach cautiously. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+Nested proximal loops open into a broad eastward marine footprint. The four soil profiles constrain the northern side. The 1 cm curve reaches well past the eastern stations and bridges a 67 degree gap on the southwest. Three sites lie outside that footprint. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Novarupta (Katmai) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 76 of 79 accepted records. The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.314 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 80 of 83 accepted records. The largest gap between station bearings spans 67.5° clockwise from 180.0°. It accounts for **0.343 km³ (2.0%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 2.02e+03 cm at the vent. The nearest accepted site is 1.7 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 2.06e+03 cm at the vent. The nearest accepted site is 1.7 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 11/11 | 11 | 2 (2) | 0 (0) | 0 (0) |
-| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 3 (3) | 0 (0) | 0 (0) |
+| Displayed | 11/11 | 11 | 0 (0) | 0 (0) | 0 (0) |
+| 0.1, 0.25, 0.5 cm | 3/3 | 3 | 2 (2) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 63 | 1.462 | 100.0% | 10 | 0.679 |
-| Quadrants | 63 | 2.137 | 93.7% | 10 | 0.987 |
-| Outer distance band | 19 | 1.613 | 100.0% | 1 | 1.058 |
+| Geographic blocks | 66 | 1.625 | 96.7% | 10 | 0.668 |
+| Quadrants | 66 | 2.067 | 95.2% | 10 | 1.028 |
+| Outer distance band | 20 | 1.655 | 100.0% | 1 | 1.027 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 18.28 | 15.43 | 75.38 | 75.38 |
+| 17.09 | 14.68 | 65.07 | 65.07 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 10.8 and 32.1 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 10.3 and 29.5 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

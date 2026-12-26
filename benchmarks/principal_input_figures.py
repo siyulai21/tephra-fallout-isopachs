@@ -82,7 +82,7 @@ NEAR_VENT = {
     "minoan": ("Santorini and Therasia field sections", (-12., -12., 13., 12.)),
     "b-tm": ("Changbaishan–Tianchi area", (-47., -21., 71., 62.)),
     "ilopango-tbj": ("Lake Ilopango area", (-109., -48., 99., 80.)),
-    "novarupta-1912": ("Katmai, Shelikof Strait and Kodiak", (-107., -105., 199., 65.)),
+    "novarupta-1912": ("Katmai, Shelikof Strait and Kodiak", (-107., -105., 199., 86.)),
     "pinatubo-1991-layer-c": ("Mount Pinatubo area", (-42., -48., 60., 45.)),
 }
 # Give the nearby offshore and inland plates their own index when their numbers
@@ -264,7 +264,7 @@ def align_detail_panels(slug, xy, panels):
                 for b in frames], []
     if slug == "novarupta-1912":
         # Separate the vent logs and tight Kodiak soil clusters from remote Gulf stations.
-        frames = [(-98., 39., -77., 57.), (-47., 6., -13., 39.), (-11., -12., 16., 15.),
+        frames = [(-98., 39., -77., 57.), (-47., 6., -11.5, 39.), (-11., -12., 16., 15.),
                   (11., -32., 43., -12.8), (47., -13., 77., 9.), (45., -43., 87., -14.),
                   (82., -12., 122., 31.), (123., -20., 190., 34.), (89., -42., 122., -24.),
                   (55., -95., 127., -45.), (145., -63., 173., -38.), (154., -92., 178., -64.),
@@ -274,6 +274,10 @@ def align_detail_panels(slug, xy, panels):
         shuyak = (148.8, 34.2, 153.6, 39.1)
         if ((xy >= shuyak[:2]) & (xy <= shuyak[2:])).all(axis=1).any():
             frames.append(shuyak)
+        # Naknek, Coville and Hammersly lie north of the vent-area profiles.
+        northern = (-74., 42., 11., 79.)
+        if ((xy >= northern[:2]) & (xy <= northern[2:])).all(axis=1).any():
+            frames.append(northern)
         return [Panel(b, np.flatnonzero(((xy >= b[:2]) & (xy <= b[2:])).all(axis=1)))
                 for b in frames], []
     if slug == "hunga-2022":

@@ -1,10 +1,10 @@
 # Aira caldera-forming eruption · Observation atlas
 
-**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 157 of 213 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
+**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 158 of 214 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
 
-All 213 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
+All 214 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
 
-[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Audit provenance](../../../data/audits/aira-osumi/matsumoto-provenance.json) · [Source ledger](../../../data/inputs/aira-osumi-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Audit provenance](../../../data/audits/aira-osumi/taguchi-provenance.json) · [Source ledger](../../../data/inputs/aira-osumi-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 
@@ -12,7 +12,7 @@ The table shows the evidence ID and source citation alongside the reported or in
 
 ## Near-vent detail index
 
-**Box A · Kagoshima Bay and the Ōsumi Peninsula** contains 141 accepted observations. Match a numbered box to the links below for its site locations and readings. [05](detail-05.png), [06](detail-06.png), [07](detail-07.png), [09](detail-09.png), [10](detail-10.png), [11](detail-11.png), [12](detail-12.png), [13](detail-13.png), [15](detail-15.png), [16](detail-16.png), [17](detail-17.png), [18](detail-18.png), [19](detail-19.png), [21](detail-21.png)
+**Box A · Kagoshima Bay and the Ōsumi Peninsula** contains 141 accepted observations. Match a numbered box to the links below for its site locations and readings. [05](detail-05.png), [06](detail-06.png), [07](detail-07.png), [09](detail-09.png), [10](detail-10.png), [11](detail-11.png), [12](detail-12.png), [13](detail-13.png), [15](detail-15.png), [16](detail-16.png), [17](detail-17.png), [18](detail-18.png), [20](detail-20.png), [22](detail-22.png)
 
 ![Enlarged box A with numbered boundaries for the near-vent detail plates](near-vent.png)
 
@@ -38,15 +38,16 @@ The table shows the evidence ID and source citation alongside the reported or in
 | [16](detail-16.png) · A | 11 | 7.47 × 9.54 km |
 | [17](detail-17.png) · A | 2 | 3.06 × 9.18 km |
 | [18](detail-18.png) · A | 2 | 9.5 × 13.6 km |
-| [19](detail-19.png) · A | 14 | 35.1 × 35.3 km |
-| [20](detail-20.png) | 1 | 23.1 × 34.2 km |
-| [21](detail-21.png) · A | 8 | 18.6 × 40.7 km |
-| [22](detail-22.png) | 1 | 34 × 34.2 km |
-| [23](detail-23.png) | 1 | 24 × 34.2 km |
-| [24](detail-24.png) | 3 | 40.3 × 65.2 km |
-| [25](detail-25.png) | 1 | 34.2 × 34.2 km |
-| [26](detail-26.png) | 2 | 126 × 42.1 km |
-| [27](detail-27.png) | 12 | 229 × 172 km |
-| [28](detail-28.png) | 2 | 50.5 × 80.2 km |
-| [29](detail-29.png) | 16 | 305 × 110 km |
-| [30](detail-30.png) | 19 | 518 × 652 km |
+| [19](detail-19.png) | 1 | 30.5 × 34.2 km |
+| [20](detail-20.png) · A | 14 | 35.1 × 35.3 km |
+| [21](detail-21.png) | 1 | 23.1 × 34.2 km |
+| [22](detail-22.png) · A | 8 | 18.6 × 40.7 km |
+| [23](detail-23.png) | 1 | 34 × 34.2 km |
+| [24](detail-24.png) | 1 | 24 × 34.2 km |
+| [25](detail-25.png) | 3 | 40.3 × 65.2 km |
+| [26](detail-26.png) | 1 | 34.2 × 34.2 km |
+| [27](detail-27.png) | 2 | 126 × 42.1 km |
+| [28](detail-28.png) | 12 | 229 × 172 km |
+| [29](detail-29.png) | 2 | 50.5 × 80.2 km |
+| [30](detail-30.png) | 16 | 305 × 110 km |
+| [31](detail-31.png) | 19 | 518 × 652 km |

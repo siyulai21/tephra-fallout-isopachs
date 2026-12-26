@@ -1,10 +1,10 @@
 # What does a thin ash sample represent?
 
-**Current primary survey** · [79 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Three-scale map](../../../eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [83 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Three-scale map](../../../eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)
 
-The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+[Four new Katmai soil pits](SWAN.md) contribute three measured horizons and one upper limit. The 79-site comparison below preserves the earlier results.
 
-**[Primary map](../../../eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 79 sites · **18.278 km³** of bulk fallout
+**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 79 sites · **18.278 km³** of bulk fallout
 
 The 95% prediction intervals cover all 19 distal measurements. The Isthmus profile replaces P-IZHUT in that holdout. The median still smooths the contrast between Kodiak and Shuyak. At Isthmus it predicts 8.35 cm against 20 cm observed. The pointwise quartile surfaces integrate to 10.8 and 32.14 km³. Segmented exponential, power and Weibull extrapolations give 15.43, 75.38 and 75.38 km³.
 
@@ -59,7 +59,7 @@ Four specialists checked the nine profiles, Table 3a identities and archives, ad
 
 23 December 2026 UTC · [Phase CSV](../../inputs/novarupta-1912-phases.csv) · [Six new sections](../../sources/novarupta-1912/proximal.csv) · [Replay and checksums](provenance.json)
 
-The register now has **163 rows, 104 sections and 103 working positions**. The 79 sections in the revised survey contribute 135 rows, including the [Isthmus profile](ISTHMUS.md). S14 and PP46 each add one partial observation. Four E and eleven H thicknesses from Table 3a add 14 section numbers and 13 positions. Six photo captions and three further USGS sections contribute another 11 components at nine positions. West Mageik Lake gains a direct E range within the existing PP24 section. The 14 [archive candidates](archive-sites.json) still lack dependable attribution or thickness. They remain searchable separately.
+The register now has **167 rows, 108 sections and 107 working positions**. The 83 sections in the revised survey contribute 139 rows, including the [Isthmus profile](ISTHMUS.md). S14 and PP46 each add one partial observation. Four E and eleven H thicknesses from Table 3a add 14 section numbers and 13 positions. Six photo captions and three further USGS sections contribute another 11 components at nine positions. West Mageik Lake gains a direct E range within the existing PP24 section. The 14 [archive candidates](archive-sites.json) still lack dependable attribution or thickness. They remain searchable separately.
 
 Use the register **instead of** the overlapping survey readings for a component analysis. Block repeated SectionIDs and the possible aliases S7/S76, S4/S37 and PP45/S84 together in prediction tests. Never join sections by a common map position, local name or thickness. Keep the two ENE sites in the same holdout. Neither the earlier [experiment](../../../comparisons/phase-fields/novarupta/README.md) nor the published 72-site fit used this register.
 

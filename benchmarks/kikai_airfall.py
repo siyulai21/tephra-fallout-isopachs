@@ -257,6 +257,42 @@ def distal_beds(profiles):
                  "K-Ah, 3 cm pumice with accretionary lapilli and 15 cm fine ash. "
                  "Excavation proxy from Fig. 3, inferred Tokyo datum.")
 
+    # Uenohara, log 1. Exclude mixed 5a above the primary 5b marker.
+    yield phase_row("KA-UEN-E7", "KA-UEN-E7", "Uenohara E-7 south wall", "130.80173", "31.712545",
+                    VENT, "undifferentiated", 21,
+                    "Kagoshima report 23 (1997), doi:10.24484/sitereports.22907, pp. 20–21, 69. "
+                    "Fig. 1, graphic interval across 5b. Excavation proxy GSJ 737 D44:E44.",
+                    kind="interval", upper=23, scope="undifferentiated_distal", attribution="unknown")
+
+    # Site means for primary horizons only. Do not add the overlying soils.
+    for code, site, lon, lat, cm, table in (
+        ("16", "宮ヶ原遺跡", "130.942222", "31.554722", 5, "p. 20, Table 2, Vc"),
+        ("21", "野方前段遺跡 B", "130.928055", "31.503611", 12, "p. 168, Table 2, Vc"),
+        ("24", "柿木段遺跡 2", "130.908055", "31.483055", 40, "p. 206, Table 1, VIb"),
+    ):
+        yield marker("KA-1A-" + code, site, lon, lat, cm,
+                     f"Kagoshima report 173 (2012), doi:10.24484/sitereports.22656, {table}. "
+                     f"Mean primary K-Ah thickness. Site proxy GSJ 737 1A-{code}. Exclude secondary cover.")
+
+    # Separate pits within a 10 m grid, not replicate constraints on Unit A.
+    for cell, lon, lat, cm, upper, note in (
+        ("H16", "130.82795", "32.39931", 17, None, "pp. 187–189, log 1, 2 + 15 cm to excavation plane"),
+        ("G14", "130.82778", "32.39948", 24, None, "pp. 187–189, log 2 north wall, 2 + 22 cm under cover"),
+        ("G16", "130.82797", "32.39940", 20, None, "pp. 187–189, log 3, base outside section"),
+        ("F6", "130.82696", "32.39968", 7, None, "pp. 187–189, log 4, top outside section"),
+        ("B6", "130.82705", "32.40003", 20, None, "p. 14, description of 5-4, about 20 cm below 3a"),
+        ("D3", "130.82669", "32.39991", 18, 21, "pp. 12, 14, Fig. 5-2, scaled 3b under 3a"),
+        ("D7", "130.82721", "32.39981", 18, 21, "pp. 12, 14, Fig. 5-3, scaled 3b under 3a"),
+        ("A7", "130.82728", "32.40008", 17, 19, "pp. 12, 14, Fig. 5-5, scaled 3b under 3a"),
+        ("E8", "130.82729", "32.39971", 20, None, "pp. 12, 15, Fig. 5-8, scaled remnant after grading"),
+    ):
+        key = "KA-TAG-" + cell
+        kind = "interval" if upper else "measurement" if cell in {"B6", "G14"} else "lower_limit"
+        yield phase_row(key, key, "Tōji Taguchi A, Itsuki " + cell, lon, lat, VENT, "undifferentiated", cm,
+                        f"Kumamoto report 206 (2002), doi:10.24484/sitereports.15599, {note}. "
+                        "K-Ah marker. Fig. 6 grid proxy, inferred Tokyo datum.",
+                        kind=kind, upper=upper, scope="undifferentiated_distal", attribution="unknown")
+
 
 def miyawaki_beds(site):
     """Register two area means within one excavation, omitting the injected sands."""
@@ -287,7 +323,8 @@ def phase_register(rows, groups, profiles):
     beds.extend(distal_beds(profiles))
     partial.update({"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-YOKOO"})
     whole = {"KA-MIY88", "KA-KH82-4-8", "KA-KH76-2-7", "KA-CSH1", "KA-U1428A", "KA-SG06-0967"}
-    whole.update({"KA-MW97", "KA-MAT-T5"})
+    whole.update({"KA-MW97", "KA-MAT-T5", "KA-UEN-E7", "KA-1A-16", "KA-1A-21", "KA-1A-24",
+                  "KA-TAG-G14", "KA-TAG-B6", "KA-TAG-D3", "KA-TAG-D7", "KA-TAG-A7"})
     whole.update({"KA-BIW07-1", "KA-BIW07-2", "KA-BIW07-4", "KA-HK19", "KA-B5-3U"})
     whole.update(r["SectionID"] for r in beds
                  if r["SectionID"].startswith("KA-N22-") and r["Kind"] != "lower_limit"

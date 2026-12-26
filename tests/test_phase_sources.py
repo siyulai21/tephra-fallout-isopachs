@@ -137,7 +137,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 230, 44, 213),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (177, 18, 18), 231, 44, 214),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):

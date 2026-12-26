@@ -1,16 +1,42 @@
 # Tōya ash field audit
 
-## Current survey
+## Current reconstruction · 26 December 2026
+
+The [revised survey](../../../eruptions/toya/README.md) has 77 stations. Angular Reach with regional flanks gives a median-map bulk volume of **40.127 km³**, compared with [40.204 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](../../../eruptions/toya/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](../../../eruptions/toya/results/angular-reach+regional-flanks/report.json)
+
+The [T-H2 section on Ōnodai](#takanosu-basin-high-terraces) adds the 15–20 cm range once. The median at its proxy is 8.73 cm. The 90% threshold shifts from 4 to 2 cm. Only the 2 cm level now meets the connected display rule, with 76 of 77 sites inside. The change in the plotted outline accompanies a small volume difference. Much of the offshore reach remains unconstrained.
+
+To check sensitivity to the approximate location, move just O91-D by 6 km on WGS84 along bearings 344° and 155° and repeat the fit. The independent whole-Earth median integrals are 40.132 and 40.167 km³ respectively against 40.127 km³ for the published position (two scrambles of 4,096 points). These are position tests only. No shifted site enters the survey.
+
+The tables give negative log loss by observation type and nominal 95% coverage for measurements. Lower loss is better. Coverage averages the individual fold percentages. Counts refer to held-out observations. A dash marks an unavailable score. The outer split uses distance. Added `O91-D`.
+
+**Revised survey**
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.502 (50) | 97.9% | 0.442 (7) | 0.697 (7) | 2.015 (13) |
+| Quadrants | 1.737 (50) | 85.0% | 0.365 (7) | 0.543 (7) | 1.758 (13) |
+| Outer distance band | 1.140 (12) | 100.0% | 0.378 (1) | 0.395 (4) | 2.030 (3) |
+
+**Previous survey**
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.529 (50) | 97.9% | 0.451 (7) | 0.340 (7) | 1.976 (12) |
+| Quadrants | 1.725 (50) | 85.0% | 0.366 (7) | 0.538 (7) | 1.714 (12) |
+| Outer distance band | 1.140 (12) | 100.0% | 0.378 (1) | 0.395 (4) | 1.795 (2) |
+
+## Previous 76-site survey
 
 The median map integrates to **40.20 km³**. The coverage threshold rose
 from 2 to 4 cm. It covers 69 of 76 sites, but the current method finds
 no level at or above that threshold sharing a connected vent and
-observation footprint. The [published panels](../../../eruptions/toya/results/angular-reach+regional-flanks/deposit.png)
+observation footprint. The [published panels](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/results/angular-reach+regional-flanks/deposit.png)
 therefore show stations without contour lines. The heading describes the
-coverage test. Inspect the [area table](../../../eruptions/toya/results/angular-reach+regional-flanks/thickness-area.csv)
+coverage test. Inspect the [area table](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/results/angular-reach+regional-flanks/thickness-area.csv)
 for the gridded field. In separate exploratory refits with the same method, omitting all four Rokkasho sections gives 40.09 km³. Omitting Naganuma alone gives 39.98 km³. The station data remain in the primary estimate.
 
-The [76-site reconstruction](../../../eruptions/toya/README.md) includes the widespread ash and the opening fallout. The [Sanriku and Suzukawa logs](sanriku.md) add three coastal outcrops, a conditional upper limit in an auger section and a district-level position for 1 cm of basal Unit 1 at Goto Locality 14. The [Kamikita, Ōma and Date audit](kamikita.md) records the evidence, alternatives and registration. The [phase register](../../inputs/toya-phases.csv) records the exact 2, 1 and 1 cm of basal Unit 1 at Goto Localities 3–5. Only minima on the full sequence follow at those partial sections. The [reported survey](../../inputs/toya-expanded-reported.csv) retains these minima and the [fit](../../inputs/toya-expanded-fitting.csv) uses the stated depths. Surge and flow thicknesses are excluded. Ōma uses a town proxy. The competing explanations at T004, T007 and T026 concern the same undivided local beds.
+The [76-site reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/toya/README.md) includes the widespread ash and the opening fallout. The [Sanriku and Suzukawa logs](sanriku.md) add three coastal outcrops, a conditional upper limit in an auger section and a district-level position for 1 cm of basal Unit 1 at Goto Locality 14. The [Kamikita, Ōma and Date audit](kamikita.md) records the evidence, alternatives and registration. The [phase register](../../inputs/toya-phases.csv) records the exact 2, 1 and 1 cm of basal Unit 1 at Goto Localities 3–5. Only minima on the full sequence follow at those partial sections. The [reported survey](../../inputs/toya-expanded-reported.csv) retains these minima and the [fit](../../inputs/toya-expanded-fitting.csv) uses the stated depths. Surge and flow thicknesses are excluded. Ōma uses a town proxy. The competing explanations at T004, T007 and T026 concern the same undivided local beds.
 
 The [Naganuma gravel pit](naganuma.md) and [Aomori terrace logs](aomori-terraces.md) document the section measurements, position checks and reading uncertainty for N08-E, K04-02 and the four W08 outcrops.
 
@@ -61,6 +87,21 @@ The core review records the positions, stratigraphic and chemical evidence, alte
 Table 1 prints its coordinates to 0.1 arcminute and does not state a datum. For matching stations the input follows GSJ’s JGD2000 geometry. Decimal places retained from the GIS describe its encoding.
 
 The compiler’s rounded display value of 1 at ODP1150A, zeros at traces, and midranges at Towada never enter as measured thicknesses. The original fall table distinguishes ash fall, pumice fall and pyroclastic flow. Primary ash-and-pumice fall stations in the widespread ash layer remain in the input. [Table 1, pp. 132–133](https://doi.org/10.4116/jaqua.26.2_129) · [Kudo](https://doi.org/10.9795/bullgsj.69.31) · [Watanabe](https://doi.org/10.4116/jaqua.30.19) · [Anden coast](https://doi.org/10.4116/jaqua.36.183) · [Hachimori gazetteer search](https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A7%8B%E7%94%B0%E7%9C%8C%E5%85%AB%E5%B3%B0%E7%94%BA%E5%85%AB%E6%A3%AE)
+
+## Takanosu Basin high terraces
+
+[Otsuki (1991), pp. 1085–1088](https://doi.org/10.5026/jgeography.100.7_1077) describes **15–20 cm** of Tōya ash beneath weathered cover below the Towada flows. Table 2 gives glass chemistry for Tōya on the high terraces. The text gives a shared range. Log **d** provides its own thickness check at a distinct exposure.
+
+* In Fig. 7 and Table 5, **d** is the sole T-H2 section. On PDF page 11 rendered to 744 × 1050 px, the 0 and 5 m ticks are near y 191 and 318. Through d at x 320–335 the ash contacts centre near y 187.6 and 192.4. The difference corresponds to about 19 cm. Both contacts are drawn in the weathered sequence. The table gives 80 cm between Opfl and Tōya and 125 cm below Tōya to the terrace. These spacings corroborate the horizon. Neither is ash thickness. Use the published range once at `O91-D`. The plotted lines alone cannot resolve centimetres. Infer complete local recovery, with no basis to split the distal ash into eruptive units.
+* The paper places T-H2 on 大野台 between the Yoneshiro and Ani rivers, 77 m at the northern end to 105 m in the southeast. It places only T-H1 and T-H3 north of the Yoneshiro. The [GSI standard map](https://maps.gsi.go.jp/#13/40.1738/140.3613/) locates the **Ōnodai terrace area**. On 256 px tiles from x 7288–7291 and y 3094–3097 at zoom 13, take (512, 551) from the upper left, southwest of Ōdate–Noshiro Airport. The [GSI elevation service](https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=140.3613&lat=40.1738&outtype=JSON) gives 80.3 m there, consistent with the reported range. This only checks the plausibility of the landform proxy. Allow about 6 km for the position of the exposure within the terrace belt, from the northern terrace edge near (440, 310) to the southeast near (640, 865) at 14.6 m/px. T042 is about 27 km away.
+* Recheck the station symbols on Fig. 6 before refining that proxy or adding individual T-H1 and T-H3 localities. J-STAGE supplied the article text, Fig. 7 and Table 5, then returned HTTP 503 on retrieval for the location plate. No second copy surfaced under 鷹巣盆地 or Takanosu Basin. Keep a–c and e–g unplaced and h–j outside the T-H set. The PDF has SHA-256 `c48d7d3dc034f5d526d7d7ec004149d44f0825726e9d59e51fb2a8e390158557`.
+
+## Additional terrace and offshore comparisons
+
+On 26 December 2026 the J-STAGE and CiNii searches included 洞爺火山灰 テフラ 秋田, Toya テフラ 下北半島 海成段丘, Toya テフラ 男鹿半島 and Toya tephra offshore marine core Japan Sea. Compare these records before counting new stations.
+
+* [Oga field guide (2008), Fig. 10 G, p. 66](https://doi.org/10.5575/geosoc.114.S51) describes 0.3–0.4 m of Tōya in the Anden sand. This lies within T044's 15–55 cm envelope. [Umeda (1992), pp. 421–422](https://doi.org/10.2465/ganko.87.420) gives 20–30 cm in a regional account and 15–20 cm at Loc. 1 citing Machida et al. (1987). The latter is consistent with 18 cm at T026. Establish a separate exposure before using either as a new point.
+* [Chen et al. (2025), §§2.1, 3.3 and 4.1.3, Table 2](https://doi.org/10.1016/j.palaeo.2025.113219) correlate 15 rhyolitic shards at **JS1424–463** to Tōya and describe two outliers. The 463 cm value is a horizon depth in U1424A. The authors' sub-centimetre statement applies to three different, shallower tephras. [IODP 346 Table T3](https://publications.iodp.org/proceedings/346/105/105_t3.htm) shows 0.5 cm at 1H-4, 25.8–26.3 cm, roughly 476 cm on the [shipboard CSF-A log](https://publications.iodp.org/proceedings/346/EXP_REPT/CORES/CORU1424.PDF#page=1). Resolve the depth scales before assigning this width. [Hole U1424A](https://publications.iodp.org/proceedings/346/105/105_t1.htm) at 40°11.4001′ N, 138°13.9003′ E lies about 60 m from [ODP 794A](https://www-odp.tamu.edu/publications/127_IR/VOLUME/CHAPTERS/ir127_04.pdf#page=1) at 40°11.41′ N, 138°13.86′ E. Keep T055's direct 1.1 cm and record the nearby recovery separately.
 
 ## Marine station positions
 

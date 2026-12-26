@@ -1,0 +1,58 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "aef8774b333bf105bbe73ba071699fc0d3c76551857d2b69d7ac6e4bb6e1956a",
+      "definition": "Basal U1 minima and widespread ash. Site O91-D records the T-H2 log in the Ōnodai terrace sequence, with a regional position proxy."
+    }
+  },
+  "accounts": "audits/toya/README.md",
+  "previous_audit": "audits/toya/kamikita-provenance.json",
+  "phase_register": "inputs/toya-phases.csv",
+  "phase_sha256": "095996d6e2c3ec9e8ce51210284cc8ff49a47df2400bf15883b5fb3e471f2c4a",
+  "fitting_sha256": "61f8f429bd3dc0939ab5efd5de3f5c534456d63687741a711407ad8af81dd808",
+  "rows_fitted": 77,
+  "reported_events": {
+    "measurement": 50,
+    "lower_limit": 7,
+    "upper_limit": 7,
+    "interval": 13
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "T021",
+      "interpreted_upper_cm": 10.0,
+      "derivation": "The original marks this interval dispersed, with contaminated glass. The entire host interval is a conditional ceiling on compact preserved ash if vertical mixing kept it within the logged interval.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "T022",
+      "interpreted_upper_cm": 20.0,
+      "derivation": "The original marks this interval dispersed, with contaminated glass. The entire host interval is a conditional ceiling on compact preserved ash if vertical mixing kept it within the logged interval.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "T058",
+      "interpreted_upper_cm": 1.0,
+      "derivation": "At 2657.5 cmbsf the table reports very fine sand, spot, max 1 cm. A conditional ceiling on locally retained ash. Kakuwa Fig. 1b and the station paper place the core on Unnamed Ridge, away from the compiler pin on Umitaka Spur.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "NGA-1",
+      "interpreted_upper_cm": 65.0,
+      "derivation": "Two contacts enclose 65 cm of pale silty to fine sandy ash in peat; one internal sample has Tōya glass. The local peatland and separately recognizable ash support a conditional ceiling if deposition retained the local inventory and compaction or erosion did not hide a larger fall. Admixture and concentration can enlarge the host. The nearby 24.4 m ash is distinct. Test omission, a weaker cap and 65 cm as a complete bed.",
+      "qualifications": "Conditional on local retention within the reported host or spot."
+    },
+    {
+      "evidence_id": "MI18-11",
+      "interpreted_upper_cm": 14,
+      "derivation": "At Uge, 11-05 is the augered ash interval above terrace sediment. The largest span supported by the plotted contacts in Miyazaki and Ishimura (2018) Fig. 4 is 14 cm. Table 1 sample 73 has 28% glass.",
+      "qualifications": "Conditional ceiling on the locally retained bed if the host preserves the full fallout with comparable packing. Loss, export or auger disturbance can invalidate this transfer."
+    }
+  ],
+  "files": {
+    "inputs/toya-phases.csv": "095996d6e2c3ec9e8ce51210284cc8ff49a47df2400bf15883b5fb3e471f2c4a",
+    "inputs/toya-expanded-reported.csv": "aef8774b333bf105bbe73ba071699fc0d3c76551857d2b69d7ac6e4bb6e1956a",
+    "audits/toya/phase-provenance.json": "d2edb0aa470fb0ba1bd9c968063dca301f0a7d92a519133a36b81952415a0b7e",
+    "audits/toya/sanriku-provenance.json": "005b7ff70ea6d91b32a62ed8ef555ae0cebc20c80d7c06e190d9d0975d3fe668"
+  }
+}

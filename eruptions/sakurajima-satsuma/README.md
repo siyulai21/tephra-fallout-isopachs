@@ -1,24 +1,24 @@
 # Sakurajima Satsuma eruption
 
-**Eruption age** 12.8 cal ka BP · **Mapped fallout** P14 retained fallout · 77 sections, PDC beds excluded at Loc. 2 and 9-3. [Dating reference](https://doi.org/10.3389/feart.2022.988373)
+**Eruption age** 12.8 cal ka BP · **Mapped fallout** P14 retained fallout · 77 sites including Uenohara E-7. [Dating reference](https://doi.org/10.3389/feart.2022.988373)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 77 observations · **7.909 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 77 observations · **7.931 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-Satsuma/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-Satsuma/PHASES.md)
+[Reported CSV](../../data/inputs/sakurajima-satsuma-expanded-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Sakurajima-Satsuma/uenohara-provenance.json) · [Field audit and sensitivity](../../data/audits/Sakurajima-Satsuma/uenohara.md)
 
-[Phase observations](../../data/inputs/sakurajima-satsuma-phases.csv) · [77 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 72 complete, 5 partial
+[Phase observations](../../data/inputs/sakurajima-satsuma-phases.csv) · [77 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 71 complete, 6 partial
 
-The two sections with flow beds contribute only their preserved fall. The 8 cm line encloses 72 sites including three thinner measurements. The 64 cm line misses six measured beds and two minima.
+The 8 cm contour extends southeast across the strait. The 64 cm loop stays around the island. Uenohara is above its 12 cm floor on the median surface. The northern F-6 bed lies beyond the overview and the offshore bends have little direct control.
 
 ![Sakurajima Satsuma eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 8 cm outer contour encloses 72 of 77 accepted records. The largest gap between station bearings spans 41.4° clockwise from 326.6°. It accounts for **0.566 km³ (7.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 8 cm outer contour encloses 73 of 77 accepted records. The largest gap between station bearings spans 41.4° clockwise from 326.6°. It accounts for **0.566 km³ (7.1%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 101 cm at the vent. The nearest accepted site is 8.65 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 100 cm at the vent. The nearest accepted site is 8.65 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 62 | 1.063 | 98.6% | 5 | 1.782 |
-| Quadrants | 62 | 1.040 | 96.7% | 5 | 1.925 |
-| Outer distance band | 16 | 1.119 | 100.0% | 1 | 0.326 |
+| Geographic blocks | 62 | 1.054 | 98.7% | 6 | 1.686 |
+| Quadrants | 62 | 1.046 | 96.7% | 6 | 1.909 |
+| Outer distance band | 17 | 1.100 | 100.0% | 1 | 0.309 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 7.909 | 5.464 | 518.6 | 5.264 |
+| 7.931 | 5.468 | 541.2 | 5.24 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 4.79 and 14.8 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 4.78 and 14.9 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

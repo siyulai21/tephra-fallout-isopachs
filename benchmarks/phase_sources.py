@@ -794,9 +794,10 @@ def aniakchak_phases(reported):
     for key in ("PR126A-56", "PR126A-127"):
         s = sites[key]
         if key == "PR126A-56":
-            yield locality_bed(s, vent, "", "1931-fall", s["source_value_cm"],
+            # CONTACTS.md, Surprise Cone. T2 alone or combined with T1.
+            yield locality_bed(s, vent, "", "T2|T1+T2", s["source_value_cm"],
                                s["reference"] + ", bomb-bearing bed caps retained airborne share",
-                               scope="phase_subset", attribution="unknown", kind="upper_limit")
+                               scope="phase_subset", attribution="ambiguous", kind="upper_limit")
         else:
             yield locality_bed(s, vent, "", "undifferentiated", s["source_value_cm"],
                                s["reference"] + ", gray ash, 5.5 cm is separation",
@@ -902,6 +903,18 @@ def aira_phases(reported):
                     "doi:10.24484/sitereports.3823, pp. 72–74, Fig. 43, T-1 XII. "
                     "AT by facies, 3 + 15 cm. Excavation proxy from Fig. 3, inferred Tokyo datum.",
                     scope="undifferentiated_distal", attribution="unknown")
+
+    # Sample 6 is Ōsumi. Sample 5 is explicitly interpreted as airborne,
+    # tentatively tied to Tsumaya. The overlying 63 cm Ito current is separate.
+    taguchi = "AT-TAG-H16"
+    site = "Tōji Taguchi A, H-16 east, Itsuki"
+    source = ("Kumamoto Board of Education (2002), report 206, doi:10.24484/sitereports.15599, "
+              "pp. 187–189, log 1. H-16 cell proxy from Fig. 6, inferred Tokyo datum. ")
+    yield phase_row(taguchi + "-6", taguchi, site, "130.82795", "32.39931", vent, "AT1", 17,
+                    source + "Sample 6, coarse ash attributed to Ōsumi.")
+    yield phase_row(taguchi + "-5", taguchi, site, "130.82795", "32.39931", vent, "A-Tm_fall", 6,
+                    source + "Sample 5, fine fall ash tentatively tied to Tsumaya. Exclude 63 cm Ito.",
+                    attribution="ambiguous")
 
 
 def ulleung_at(path, vent):
@@ -1902,13 +1915,15 @@ ASO_POSITIONS = {
 
 def novarupta_survey(reported, phases):
     """Carry forward the 72 original sections, correcting the shaved B2 contact."""
-    additions = ("KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", "FKB-IST")
+    profiles = ("FKB-IST", "SWAN-COVI", "SWAN-THFO", "SWAN-NAK", "SWAN-HAM")
+    additions = ("KN60", "KN62", "SH-DM", "SH-BT", "SH-SP", "SH-SC", *profiles)
     survey = expanded_survey(reported, phases, additions)
-    # The Isthmus entry carries both vent fields in the field register.
-    marker = index(phases, "EvidenceID")["FKB-IST"]
-    isthmus = index(survey, "EvidenceID")["FKB-IST"]
-    for field in ("Vent Lon", "Vent Lat"):
-        isthmus[field] = marker[field]
+    # These soil profiles carry both vent fields in the field register.
+    markers = index(phases, "EvidenceID")
+    stations = index(survey, "EvidenceID")
+    for key in profiles:
+        for field in ("Vent Lon", "Vent Lat"):
+            stations[key][field] = markers[key][field]
     mageik = index(survey, "EvidenceID")["S5"]
     parts = [r for r in phases if r["SectionID"] == "S5"]
     if (len(parts) != 9 or {r["SectionCompleteness"] for r in parts} != {"partial"}
@@ -1961,6 +1976,18 @@ def verify_companions():
             # The legacy Aso-4 sheet also contains six display-only points.
             opening_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in reported if not r.get("Pseudo")}
             expanded_xy = {(Decimal(r["Lon"]), Decimal(r["Lat"])) for r in survey}
+            if slug == "sakurajima-satsuma":
+                # Yamanokuchi sample B-16 is a mixed, unconfirmed horizon.
+                # Replace the Taguchi site centroid by the logged F-6 cell.
+                original = index(reported, "EvidenceID")
+                current = index(survey, "EvidenceID")
+                for key in ("GSJ-1D-26", "GSJ-1F-02"):
+                    site = original[key]
+                    opening_xy.remove((Decimal(site["Lon"]), Decimal(site["Lat"])))
+                log = current["GSJ-1F-02"]
+                if "GSJ-1D-26" in current or (log["Lon"], log["Lat"]) != ("130.82696", "32.39968"):
+                    raise ValueError("Recheck the two P14 excavation decisions")
+                opening_xy.add((Decimal(log["Lon"]), Decimal(log["Lat"])))
             if slug in {"aso-4", "sakurajima-bunmei"}:
                 original = index([r for r in reported if not r.get("Pseudo")], "EvidenceID")
                 current = index(survey, "EvidenceID")

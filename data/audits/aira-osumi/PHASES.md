@@ -1,8 +1,34 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
-**Current primary survey** · [213 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
+## Current reconstruction · 26 December 2026
 
-The [phase register](../../inputs/aira-osumi-phases.csv) now has 261 readings in 230 sections. [Matsumoto T-1](../Sakurajima-historical/matsumoto.md) records an intact 18 cm AT layer. Five Lake Biwa cores constrain the local AT bed. Core 20EEZ-1 extends coverage in the Sea of Japan. The opening pumice observations remain unchanged.
+The [revised survey](../../../eruptions/aira-osumi/README.md) has 214 stations. Angular Reach with regional flanks gives a median-map bulk volume of **276.787 km³**, compared with [276.233 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/aira-osumi/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/report.json)
+
+The H-16 median of 9.65 cm falls short of the observed 23 cm minimum. The fitting input uses that minimum as a point while the source register keeps the lower bound. The split into two airborne units contributes one survey weight. Geographic coverage of measured sites falls from 66.7% to 59.1% at nominal 95%. This local failure warrants caution even though the outer score improves. Fold membership changed. IODP-U1428A moved from block 2 to block 0 and G003 from block 0 to block 1. H-16 entered block 2 as a minimum. Block 0 now misses all four measured values at nominal 95%, with measured loss 5.538. The geographic average weights the four blocks equally.
+
+Removing H-16 restores the previous input. The independent integration of the median with two scrambles of 4,096 points gives 276.198 km³ without H-16 and 276.752 km³ with it.
+
+The tables give negative log loss by observation type and nominal 95% coverage for measurements. Lower loss is better. Coverage averages the individual fold percentages. Counts refer to held-out observations. A dash marks an unavailable score. The outer split uses distance. Membership unchanged.
+
+**Revised survey**
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 2.982 (41) | 59.1% | 1.544 (158) | 0.074 (3) | 4.650 (12) |
+| Quadrants | 2.056 (41) | 84.4% | 1.003 (158) | 0.432 (3) | 4.037 (12) |
+| Outer distance band | 2.313 (34) | 97.1% | 3.259 (7) | 0.212 (3) | 4.747 (10) |
+
+**Previous survey**
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 2.410 (41) | 66.7% | 1.429 (157) | 0.063 (3) | 4.795 (12) |
+| Quadrants | 2.047 (41) | 84.4% | 0.969 (157) | 0.432 (3) | 4.037 (12) |
+| Outer distance band | 2.341 (34) | 97.1% | 3.209 (7) | 0.217 (3) | 4.756 (10) |
+
+**Current primary survey** · [214 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
+
+The [phase register](../../inputs/aira-osumi-phases.csv) now has 263 readings in 231 sections. [Tōji Taguchi A](../Sakurajima-Satsuma/uenohara.md) adds 17 cm of AT1 and 6 cm of airborne ash of uncertain Tsumaya affinity at one H-16 section. Use a single 23 cm minimum for the fit. [Matsumoto T-1](../Sakurajima-historical/matsumoto.md) records an intact 18 cm AT layer. Five Lake Biwa cores constrain the local AT bed. Core 20EEZ-1 extends coverage in the Sea of Japan.
 
 ## Kita-Yamato Trough · 20EEZ-1
 
@@ -13,7 +39,7 @@ The [phase register](../../inputs/aira-osumi-phases.csv) now has 261 readings in
 
 KoreaScience PDF SHA-256 `3fe9903b9a28894a2bea8494f7919505ea674f8c0d48d9974d3467f37877640e`.
 
-### Response to 20EEZ-1
+### Earlier response to 20EEZ-1
 
 The measured 6 cm bed lies outside the 4 cm contour, where the full-data median is 3.38 cm. The new input moves the median volume from 276.04 to **276.49 km³**. The outer holdout exchanges KM99-13 for 20EEZ-1. Measured loss falls from 2.319 to 1.888 and its 95% intervals cover 34 of 34 measurements. Geographic block loss rises from 2.363 to 2.436 with 65.9% coverage. Five 01GHP records remain in the [Ulleung register](ulleung-at.csv).
 

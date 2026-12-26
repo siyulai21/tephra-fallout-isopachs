@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/toya-expanded-fitting.csv",
-  "input_sha256": "5127cc57bf9121de01004b7e8c5c800613c25f34f7cbc3465fed53f83d68b442",
+  "input_sha256": "61f8f429bd3dc0939ab5efd5de3f5c534456d63687741a711407ad8af81dd808",
   "presentation": {
     "title": "T\u014dya caldera-forming eruption",
     "age": "109 \u00b1 3 ka",
-    "target": "Widespread T\u014dya ash and basal Unit 1 fallout \u00b7 76 sites",
+    "target": "Widespread T\u014dya ash and basal Unit 1 fallout \u00b7 77 sites",
     "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
   },
   "projection": "+proj=laea +lat_0=42.60514803 +lon_0=140.845617191 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -15,10 +15,10 @@
   "reported_counts": {
     "Lower limit": 7,
     "Measured": 50,
-    "Range": 12,
+    "Range": 13,
     "Upper limit": 7
   },
-  "n_rows": 76,
+  "n_rows": 77,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -314.55669935530403,
@@ -78,7 +78,8 @@
         49,
         51,
         52,
-        53
+        53,
+        78
       ]
     },
     {
@@ -278,26 +279,26 @@
     ]
   },
   "row_sources": "data/inputs/toya-phases.csv",
-  "row_sources_sha256": "938bd557d4975153fde6a33a3a8c008ceeed48c29e9f0aa8b46b3055a11bdb7d",
+  "row_sources_sha256": "095996d6e2c3ec9e8ce51210284cc8ff49a47df2400bf15883b5fb3e471f2c4a",
   "reported_input": "data/inputs/toya-expanded-reported.csv",
-  "reported_input_sha256": "b56f2fa6eeb4dbac30b9c778822cbde6b3830739f2e033f92496c5e3c8977c33",
-  "audit": "data/audits/toya/kamikita-provenance.json",
-  "audit_sha256": "61cca45717752655e472ebec16701876a037734b6929a07c08d211c6f0e5455b",
+  "reported_input_sha256": "aef8774b333bf105bbe73ba071699fc0d3c76551857d2b69d7ac6e4bb6e1956a",
+  "audit": "data/audits/toya/onodai-provenance.json",
+  "audit_sha256": "1685dd90151145426b4de9e04dc937dcea27b40ee752e8817f02447d7f23599d",
   "files_sha256": {
-    "overview.png": "c0276a92ebd4a2dc5b1ae7820bb26f177e881a80f12b8c649a63c95f3f312f08",
-    "detail-01.png": "8a25dfb72472f1ac6b750c35c4aebc565d6716d90de5db30e3e3947e19c8dab4",
-    "detail-02.png": "273bb1e592658275ebe6b8b8b3a42062afa927b40ed93378db30ced97d280a92",
-    "detail-03.png": "ab652986225d814c2ce73f84afb0e03cbb4d82c0d3a473cc6f7d2df0ca40eeb4",
-    "detail-04.png": "885aebb5159f54d40ac21ddaffc1b994fcd8c0fb6b3ce37922668f9e7ee7daf1",
-    "detail-05.png": "812d5df5928513aca2224d08a95f3949f6759ffc709524ae328d0d817761b847",
-    "detail-06.png": "fcf321002f35484bb965b99e92a008c8d63d60a01e681acb100bdcdc001c10c7",
-    "detail-07.png": "14dd63f3b179977a2c18e315dfd7acb34ae7f9580f4df923ff15c39b36c99467",
-    "detail-08.png": "2afacb552d6f7195f4f76a367d657040bd0fbbcee5f042ffac11aeb4b9690e57",
-    "detail-09.png": "9669e3e6176038ccc0be161cc388cd2846bf838c8081ea2e1c6c6e8b4f257f81",
-    "detail-10.png": "1397483d9d5192eb4cab9d0efb5a10057cf6119891a04746682dddaf90931643",
-    "detail-11.png": "cc522d5aff871cec494522f470bdc0fc94b11b1f827a6afab5554b665f0a4f64",
-    "near-vent.png": "0bb644e97244c30f24e43867c14303e47c894b583d24b65f6297f1c8c4785f3e",
-    "sites.csv": "772f71a34a90f9e33310e12fef54dbb6dbcac199378f97932f96ee49dce6f06e",
-    "README.md": "5e07756434317295ffa4bfd4421daf9718275913b22553a66135caf4943b108a"
+    "overview.png": "6462569b3df2a17cf6e23bade51f0612d1e3eb7597721ee745fb294783de77a4",
+    "detail-01.png": "8be2ef63087d23e0c1d723fcaf662304a00d815075f648c4f7c73eb28bdb3864",
+    "detail-02.png": "5fbbc268b94302b533cc87705d0f54353156b6cdddd9482b6e8902f0b1e3d7e2",
+    "detail-03.png": "ac9fbe352b9d2980856e910c3379cd576f40db76bbaf9c989954a7d2088c7205",
+    "detail-04.png": "1f2950b42cf06d5a89926f886645014d0f5d80c8f303e8c95d59f24749d7aba8",
+    "detail-05.png": "bc09e776dee89aa2da357d3ac5c4be53c9b9c8d0feeb15a57eef51f5dd337616",
+    "detail-06.png": "d960a90c34ea8cf6a6afd5cd37b2ac6d95149ff0db3b3eadf09cd40035d5eed1",
+    "detail-07.png": "045f16802bd50a0c823cb879c1d66768b0a7ab6ec64d4ce3e9e04aa267285b33",
+    "detail-08.png": "d240134fa7336ca2bebe871f8c799d5e6e0605e135e053f1de0079534ac5b6a5",
+    "detail-09.png": "083d5a0fe125e281d7bd0cce837ddc9ff52273d7bfe57acb0448c417c3a4cc0c",
+    "detail-10.png": "e06d018bb034ae1d5fd0930f80e73fd4d9a32c460731eece968512177a574f91",
+    "detail-11.png": "dbe870f5f277d44c67ab05bb55d1f60eaaf523ebe807fd794d18813607096f55",
+    "near-vent.png": "29f0ce8686fae01457d16e3ef163e87ae6e2e884278a7a84c379f2309490c738",
+    "sites.csv": "7dfe866b8dd5f2e057fb620c70d1c00ee317359c3069bf5621c2b6c370d93569",
+    "README.md": "ee9b3f5f85ca08ca31ae74b66b4dcf239e1fea9003f8efc90c12c66949a7ca29"
   }
 }

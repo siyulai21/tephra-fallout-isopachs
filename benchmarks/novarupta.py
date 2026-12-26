@@ -361,6 +361,43 @@ def phase_rows(ledger):
     yield phase(observation(site, "20"), "FKB-IST", "undifferentiated", scope="undifferentiated_distal")
 
 
+def swan_profiles():
+    """Read the named 1912 soil horizons, using the pit fixes where available."""
+    names = {"SWAN-COVI": "Coville RAWS, Wolverine Lake",
+             "SWAN-THFO": "Three Forks RAWS, Valley of Ten Thousand Smokes",
+             "SWAN-NAK": "Naknek Lake SWAN, adjacent soil plot",
+             "SWAN-HAM": "Hammersly Lake SWAN, adjacent soil plot"}
+    for r in read_csv(SOURCE / "katmai-raws.csv") + read_csv(SOURCE / "katmai-vegetation.csv"):
+        key = r["EvidenceID"]
+        top, base = r["top_cm"], r["base_cm"]
+        cm = str(int(base) - int(top))
+        if int(cm) <= 0:
+            raise ValueError(f"Check SWAN contacts at {key}")
+        bed = f"{r['unit']} {top}–{base} cm"
+        if "north_dm" in r:
+            xy = -sexagesimal(r["west_dm"]), sexagesimal(r["north_dm"])
+            state = "light gray" if key == "SWAN-COVI" else "slightly weathered"
+            ref = (f"Kirchner and Clark (2026), doi:10.57830/2317166, {key[5:]} RAWS "
+                   f"{r['field_date']} pp. 1–2, {bed} between {r['above']} and {r['below']}, "
+                   f"{state} Novarupta ash. Preserved bed at exposed site, possible wind loss.")
+        else:
+            xy = float(r["longitude_NAD83"]), float(r["latitude_NAD83"])
+            appendix = r["Wells2021_appendix"]
+            if r["unit"] == "COa":
+                cm = "<" + cm
+                pages = "367–368"
+                note = f"Organic matter in Novarupta {bed} caps retained ash."
+            else:
+                pages = "369–370"
+                note = (f"Novarupta {bed} between {r['above']} and {r['below']}, "
+                        "exposed site with possible wind loss.")
+            ref = (f"Wells et al. (2021), doi:10.36967/nrr-2287466, App. {appendix} and Table "
+                   f"{appendix}1 pp. {pages}, {r['ABR_plot']}. {note} "
+                   f"{r['SWAN_plot']} plot proxy, {r['location_reference']}.")
+        site = record(key, names[key], xy, ref, cm, "Enclosed local marker")
+        yield phase(observation(site, cm), key, "undifferentiated", scope="undifferentiated_distal")
+
+
 def build():
     if sha256((SOURCE / "figure-20.png").read_bytes()).hexdigest() != PLATE:
         raise ValueError("Check PP1791 source plate")
@@ -409,7 +446,8 @@ def build():
         path.write_bytes(reported)
         fitting = fitting_bytes(path)
     inventory = json_bytes(dict(schema="tephra-archive-evidence-v1", sites=archive, scenarios=[]))
-    hashes = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(SOURCE.glob("*.csv"))}
+    hashes = {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(SOURCE.glob("*.csv"))
+              if p.name not in {"katmai-raws.csv", "katmai-vegetation.csv"}}
     audit = dict(cases=dict(principal=dict(definition=DEFINITION, sha256=sha256(reported).hexdigest())),
                  principal_limits=[], fitting_sha256=sha256(fitting).hexdigest(), rows_reviewed=len(ledger),
                  rows_fitted=len(obs), vent_lonlat=VENT, reported_events=Counter(o["Kind"] for o in obs),
@@ -418,7 +456,14 @@ def build():
                            positions=len({(p["Lon"], p["Lat"]) for p in parts}),
                            scopes=Counter(p["SequenceScope"] for p in parts),
                            events=Counter(p["Kind"] for p in parts))
-    return {REPORTED: reported, FITTING: fitting, PHASES: phases, AUDIT / "archive-sites.json": inventory,
+    # Keep the 163-row edition and its provenance reproducible. The new
+    # profiles have their own source digests and both local contacts.
+    historical = REPORTED.with_name(f"{SLUG}-pre-swan-phases.csv")
+    swan = list(swan_profiles())
+    current = phase_bytes(parts + swan, complete=complete | {r["SectionID"] for r in swan},
+                          partial=partial)
+    return {REPORTED: reported, FITTING: fitting, historical: phases, PHASES: current,
+            AUDIT / "archive-sites.json": inventory,
             AUDIT / "localities.csv": csv_bytes(list(ledger[0]), ledger),
             AUDIT / "episodes.csv": csv_bytes(list(sums[0]), sums),
             AUDIT / "provenance.json": json_bytes(audit)}
@@ -436,7 +481,7 @@ def main():
             lines = zip(published.splitlines(keepends=True), payload.splitlines(keepends=True))
             line = next((i for i, (a, b) in enumerate(lines, 1) if a != b), "file length")
             raise ValueError(f"Check Novarupta evidence at {path}, first mismatch at {line}")
-    print(f"Novarupta verified, 104 ledger entries, 72 accepted sites, {len(read_csv(PHASES))} phase rows")
+    print(f"Novarupta verified, 72 original sites, {len(read_csv(PHASES))} phase rows")
 
 
 if __name__ == "__main__":

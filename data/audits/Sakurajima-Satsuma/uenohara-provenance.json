@@ -1,0 +1,23 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "e458b1ceb582844dc54630f4e11eda386d3370b12818640d1a2b2e253138c239",
+      "definition": "P14 primary airfall. Include the exposed thickness at Uenohara and keep the measured F-6 bed in its mapped square. Exclude Yamanokuchi B-16 and density-current beds."
+    }
+  },
+  "accounts": "audits/Sakurajima-Satsuma/uenohara.md",
+  "previous_audit": "audits/Sakurajima-Satsuma/phase-provenance.json",
+  "phase_register": "inputs/sakurajima-satsuma-phases.csv",
+  "phase_sha256": "1b1c7bb9d02bc00fdad99e7add841064585987b81224e3e1b33273634e06a82c",
+  "fitting_sha256": "8ddd27fadafddde9dbb6d1d695e6dda7fce5724bcd4558d32d4291dcd79053fd",
+  "rows_fitted": 77,
+  "reported_events": {
+    "measurement": 62,
+    "interval": 7,
+    "lower_limit": 6,
+    "upper_limit": 2
+  },
+  "source_sha256": {
+    "sources/sakurajima-satsuma/gsj-737.xlsx": "3365307898961dd5baa259b3969e8cf72fed3ae50c405f6398a375a996e90109"
+  }
+}

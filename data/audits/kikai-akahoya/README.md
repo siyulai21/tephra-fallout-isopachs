@@ -2,7 +2,7 @@
 
 ## Local section coverage
 
-The current register has 33 complete local sections and 193 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
+The current register has 42 complete local sections and 197 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
 
 **188 separate sites** constrain the primary ash and pumice fall of the opening Plinian phase. The input has 160 measurements, 18 minima and 10 intervals. It excludes the welded intraplinian current deposits of Unit B, climactic flow deposits, the widespread later Akahoya ash, tsunami sand and reworked material. A volume fitted to this target represents one eruption phase.
 
@@ -10,7 +10,7 @@ The current register has 33 complete local sections and 193 partial sections. Th
 
 ## Phase register across the eruption
 
-The [phase table](../../inputs/kikai-akahoya-phases.csv) has **355 readings at 226 sections**. It includes all 188 principal sections, 23 further K-Ah profiles, three additional Kyushu markers including [Matsumoto T-5](kyushu-logs.md#matsumoto-t-5-kunitomi), one island log, five marine cores, five lake cores and a delta core. Only the separately reported Unit A series feeds the published reconstruction. [Machida and Arai (1978), p. 143](https://doi.org/10.4116/jaqua.17.143) distinguish the opening pumice fall, currents and widespread ash fall associated with those currents. The register uses A0 through A4b for opening beds and D for the later ash where separated. A K-Ah marker alone identifies the eruption without demonstrating the fall phase or the entire local sequence.
+The [phase table](../../inputs/kikai-akahoya-phases.csv) has **368 readings at 239 sections**. It includes all 188 principal sections, 23 further K-Ah profiles, three additional Kyushu markers including [Matsumoto T-5](kyushu-logs.md#matsumoto-t-5-kunitomi), one island log, five marine cores, five lake cores, a delta core and [13 additional markers at the Kyushu excavations](../Sakurajima-Satsuma/uenohara.md). Nine of these new sections preserve both margins. Four have a single exposed limit. All 51 additional sections remain outside the Unit A fit. Only the separately reported Unit A series feeds the published reconstruction. [Machida and Arai (1978), p. 143](https://doi.org/10.4116/jaqua.17.143) distinguish the opening pumice fall, currents and widespread ash fall associated with those currents. The register uses A0 through A4b for opening beds and D for the later ash where separated. A K-Ah marker alone identifies the eruption without demonstrating the fall phase or the entire local sequence.
 
 **Opening beds.** The [source replay](../../../benchmarks/kikai_airfall.py) uses 302 component readings at 174 Haruta outcrops. Members at each section must share the workbook position and observation date. Use the components' own position even when the total has a rounded fix. Keep proximal and distal equivalents under the same unit name. Exclude the 38 nested tk8 entries, the alternative Takeshima Harbor profile and the questionable A1 at Sataura 1. Preserve numeric minima on the specific beds. The ten A2 readings bound possible co-current fallout from above because the primary share could be smaller than the logged bed. Their attribution remains ambiguous. The principal package intervals below stay separate from this partition.
 

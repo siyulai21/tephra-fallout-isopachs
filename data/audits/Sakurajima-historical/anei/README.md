@@ -1,5 +1,7 @@
 # An-ei P2 field audit
 
+**Current survey.** [Akechi](akechi.md) now contributes a partial 0.03–0.04 cm range. The 97 sections include 91 complete and six partial local records. The earlier field audit below retains the original map reading.
+
 ## Local section coverage
 
 **sakurajima-anei** · Of the previously undecided sections, 86 were judged complete and 5 partial. Read the P2 bulk logs and undivided An’ei station reports as the local preserved event. Assign the open minima, including the Iji exposures, to partial coverage because the recorded thickness does not close the column. Keep the cultivation and preservation caveats on conditional bounds.

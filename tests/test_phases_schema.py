@@ -362,7 +362,7 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 38
+    assert len(groups.keys() - original) == 51
     assert groups["KA-YOKOO"][0]["Limit_cm"] == "30"
     assert groups["KA-YOKOO"][0]["SectionCompleteness"] == "partial"
     assert groups["KA-MW97"][0]["Thickness"] == "20"
@@ -390,7 +390,8 @@ def test_kikai_components_and_distal_markers():
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (
-            key in {"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-N22-37", "KA-N22-49", "KA-YOKOO"})
+            key in {"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-N22-37", "KA-N22-49", "KA-YOKOO",
+                    "KA-TAG-F6", "KA-TAG-H16", "KA-TAG-G16", "KA-TAG-E8"})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -647,6 +648,10 @@ def test_reclus_fall_and_section_evidence():
     ledger = read(DATA / "audits" / slug / "ledger.csv")
     reported = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     assert len(ledger) == len(groups) == len(reported) == 31
+    inventory = json.loads((DATA / case["archive_evidence"]).read_text())
+    lc, = (r for r in inventory["sites"] if r["id"] == "LC")
+    assert (lc["longitude"], lc["latitude"]) == (-64.339083333, -54.76425)
+    assert lc["reading"] == "attribution_uncertain" and "LC" not in reported
     assert (reported["SK1"]["Thickness"], reported["SK1"]["Lat"]) == ("0.2", "-52.617529753")
     assert set(groups) == set(reported) == {r["SectionID"] for r in ledger}
     assert len({(r["Lon"], r["Lat"]) for r in ledger}) == 31
@@ -1088,7 +1093,7 @@ def test_monte_burney_mb2_sections_and_registration():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fit = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(ledger) == len(groups) == len(survey) == 29
+    assert len(ledger) == len(groups) == len(survey) == 31
     assert fit.keys() == groups.keys() == survey.keys() == {r["SectionID"] for r in ledger}
     positions = defaultdict(set)
     for entry in ledger:
@@ -1101,7 +1106,9 @@ def test_monte_burney_mb2_sections_and_registration():
         assert all(bed[k] == v for k, v in survey[key].items())
         assert all(entry[k] == bed[k] == fit[key][k] for k in ("Site", "Lon", "Lat"))
         positions[bed["Lon"], bed["Lat"]].add(key)
-    assert len(positions) == 26
+    assert len(positions) == 28
+    assert (survey["PAR04"]["Thickness"], survey["BA04"]["Thickness"]) == ("14", "6")
+    assert positions["-73.393333333", "-52.693150000"] == {"BA04"}
     assert sorted(sorted(ids) for ids in positions.values() if len(ids) > 1) == [
         ["GC1", "GC2"], ["PBR", "PH"], ["POR-131", "POR-93"]]
     assert {r["SectionID"] for r in ledger if r["SectionCompleteness"] == "partial"} == {"BA1"}
@@ -1181,7 +1188,8 @@ def test_new_registers_cover_every_field_station(slug):
 
 def test_joetsu_and_shimokita_horizons():
     aso = sections("aso-4")
-    assert len(aso) == 121
+    assert len(aso) == 122
+    assert endpoints(aso["HOK-SHIBETSU"][0]) == (10, 15)
     bt22, = aso["BIWA-BT22"]
     assert (bt22["Lon"], bt22["Lat"], bt22["Limit_cm"]) == ("136.0509918", "35.2481940", "2")
     for key, cm in (("AS10042", "130"), ("TK2751", "38")):
@@ -1203,7 +1211,8 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 76
+    assert len(toya) == len(survey) == 77
+    assert endpoints(survey["O91-D"]) == (15, 20)
     assert toya["K04-02"][0]["Thickness"] == "9"
     for key, interval in (("N08-E", (20, 36)), ("W08-01", (7, 13)), ("W08-02", (4, 11)),
                           ("W08-03", (6, 12)), ("W08-06", (10, 17))):
@@ -1411,6 +1420,7 @@ def test_hudson_ho_repeated_drives_and_top_contacts():
         assert bed["SectionCompleteness"] == record["SectionCompleteness"]
         assert record["contact_basis"].strip()
         assert record["record_cm"] == bed["Thickness"]
+    assert (survey["PC1103E"]["Lon"], survey["PC1103E"]["Lat"]) == ("-71.718888000", "-45.574722000")
     assert groups["PC1106A"][0]["SectionCompleteness"] == "partial"
     assert groups["PC1105B"][0]["SectionCompleteness"] == "complete"
     drives = read(folder / "drives.csv")
@@ -1940,6 +1950,43 @@ def test_matsumoto_separate_trenches_and_gsj_profiles():
     assert "MAT-17E" not in survey and survey["GSJ-1D-08"]["Thickness"] == "0.3"
     assert {k for k, r in survey.items() if "estimate of typical thickness" in r["Reference"]} == {
         "GSJ-1" + key for key in ("A-03", "A-05", "A-06", "A-08", "D-33", "D-39", "D-44", "D-45")}
+
+
+def test_itsuki_and_uenohara_excavation_logs():
+    aira = sections("aira-osumi")["AT-TAG-H16"]
+    assert [(r["Phases"], r["Thickness"]) for r in aira] == [("AT1", "17"), ("A-Tm_fall", "6")]
+    assert {r["SectionCompleteness"] for r in aira} == {"partial"}
+    total = expanded_rows("aira-osumi")["AT-TAG-H16"]
+    assert (total["Kind"], total["Limit_cm"]) == ("lower_limit", "23")
+
+    primary = expanded_rows("sakurajima-satsuma")
+    assert "GSJ-1D-26" not in primary
+    assert primary["GSJ-1B-12"]["Limit_cm"] == "12"
+    assert primary["GSJ-1F-02"]["Thickness"] == "4"
+    ka = sections("kikai-akahoya")
+    cells = {k: v[0] for k, v in ka.items() if k.startswith("KA-TAG-")}
+    assert len(cells) == len({(r["Lon"], r["Lat"]) for r in cells.values()}) == 9
+    assert {k: r["Limit_cm"] for k, r in cells.items() if r["Kind"] == "lower_limit"} == {
+        "KA-TAG-H16": "17", "KA-TAG-F6": "7", "KA-TAG-G16": "20", "KA-TAG-E8": "20"}
+    assert cells["KA-TAG-G14"]["Thickness"] == "24"
+    assert endpoints(ka["KA-UEN-E7"][0]) == (21, 23)
+    assert not cells.keys() & expanded_rows("kikai-akahoya").keys()
+
+
+def test_documentary_and_soil_profile_qualifiers():
+    akechi, = sections("sakurajima-anei")["T11-15-AK"]
+    assert akechi["SectionCompleteness"] == "partial"
+    # Convert 6–7 go per 36 square shaku and check the outward rounding.
+    for n, bound in zip((6, 7), endpoints(akechi)):
+        cm = Decimal("0.0064827") * n * 1000 / (36 * 33)
+        assert 0 < (cm - bound if n == 6 else bound - cm) < Decimal("0.01")
+    assert endpoints(expanded_rows("sakurajima-anei")["T11-15-AK"]) == endpoints(akechi)
+    katmai = sections("novarupta-1912")
+    assert [katmai["SWAN-" + code][0]["Thickness"] for code in ("COVI", "THFO", "HAM")] == ["3", "6", "2"]
+    mixed, = katmai["SWAN-NAK"]
+    assert (mixed["SectionCompleteness"], mixed["Kind"], mixed["Limit_cm"]) == ("complete", "upper_limit", "2")
+    cap, = sections("aniakchak-1931-t1")["PR126A-56"]
+    assert (cap["PhaseAttribution"], cap["Phases"], cap["Limit_cm"]) == ("ambiguous", "T2|T1+T2", "50")
 
 
 def test_cotopaxi_layer_5_map_and_transect_crosswalk():

@@ -46,3 +46,15 @@ Files checked on 26 December 2026 match the [registered PR126 hashes](../../sour
 |---|---:|---|
 | 733541 | 60,747 | `8163031f0ef27f4b9d7cd9646d7798f97666ed20284c3ff521d1b6ecc7da80a6` |
 | 733535 | 83,763 | `66216be6c1285c000cf5f764c3a1ee80213cb4863e344fd49efce7ed28bd1057` |
+
+## Which fallout is represented at Surprise Cone?
+
+[Browne et al. (2022)](https://doi.org/10.14509/30839), pp. 18–20, Fig. 9 and [Appendix A, row 56](https://dggs.alaska.gov/webpubs/data/pr126_Appendix-A.zip) place ANI-07-00 at 02ANBLB007, on the Surprise Cone rim about 4.9 km east of the 1931 Main Crater. The column separates 50 cm of 1931 deposits from the older Brown Pumice succession below. The authors identify lithic-rich fall with black, tan and banded pumice lapilli beneath breadcrust ballistics. The sample itself represents bombs. It cannot establish the composition or depth of a separate fall layer.
+
+Retain two interpretations for the airborne component of `PR126A-56`, **`T2|T1+T2`**, with `PhaseAttribution=ambiguous`. This is an interpretation of the facies and stratigraphic position. Browne et al. do not give a T-number.
+
+* [Nicholson (2003)](https://scholarworks.alaska.edu/cgi/viewcontent.cgi?article=1090&context=uaf_grad_geosci), §4.1.2, pp. 48, 50 and 54, describes widespread, especially lithic-rich T2. At medial sites the lapilli packages pass from tan to dark pumice and include banded clasts. This combination supports T2 in the upper fall. A T1-only interpretation would require the light, white-pumice-rich opening unit to account for that upper association. Although T1 can be dark and lithic-rich at its base (p. 42), its upper part is lighter. No comparable white upper package is documented here. The same distinction informs the tentative identification on young lava surfaces on p. 55.
+* A thin basal T1 within the undivided interval remains possible. East of the vent, Nicholson's sites 59 and 61 each preserve T1 beneath T2 (Appendix A, pp. 145 and 147). Both are over 2 km from this section. Individual T2 layers correlate poorly beyond 1 km (p. 48). Do not transfer a thickness or force a T1 boundary.
+* The T3 scoria sequence was identified only in the Main Crater, and the SA agglutinate mantled the crater interior (§§4.1.4–5, pp. 55 and 57, and §5.1, pp. 82–83). Neither diagnostic facies is logged here. A late cloud over Surprise Lake (p. 83) cannot identify a deposited unit at Surprise Cone. The origin of individual bombs can also be uncertain (pp. 81–82).
+
+These alternatives preserve the existing **50 cm upper limit**, partial section and single survey entry. There is no separate ballistic observation in the airfall register.

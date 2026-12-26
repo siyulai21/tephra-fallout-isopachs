@@ -232,13 +232,30 @@
       "presentation": {
         "title": "Aso-4 caldera-forming eruption",
         "age": "86.4 ± 1.1 ka",
-        "target": "Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 121 sites",
+        "target": "Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 122 sites",
         "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
       },
       "file": "inputs/aso-4-expanded-fitting.csv",
-      "audit": "audits/Aso-4/occurrence-review/takashima-provenance.json",
+      "audit": "audits/Aso-4/occurrence-review/shibetsu-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/aso-4-pre-shibetsu-fitting.csv",
+          "reported_file": "replay/aso-4-pre-shibetsu-reported.csv",
+          "audit": "audits/Aso-4/occurrence-review/takashima-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json",
+          "presentation": {
+            "title": "Aso-4 caldera-forming eruption",
+            "age": "86.4 ± 1.1 ka",
+            "target": "Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 121 sites",
+            "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
+          },
+          "phases_file": "replay/aso-4-pre-shibetsu-phases.csv",
+          "revision": "1288b28b0bd04fa2ba11ef36fe0e48f23637f23b",
+          "sha256": "1f093c19fdc15b8e644268e23ccac9daefe163b6dc0f599b22245c300dd2ee4c",
+          "reported_sha256": "4baa13682d033d9f264059746015719b5eab2fadaa649903c75bedc2d6a58c5a"
+        },
         {
           "file": "replay/aso-4-pre-takashima-fitting.csv",
           "reported_file": "replay/aso-4-pre-takashima-reported.csv",
@@ -607,14 +624,31 @@
       "presentation": {
         "title": "Sakurajima Satsuma eruption",
         "age": "12.8 cal ka BP",
-        "target": "P14 retained fallout · 77 sections, PDC beds excluded at Loc. 2 and 9-3",
+        "target": "P14 retained fallout · 77 sites including Uenohara E-7",
         "age_source": "https://doi.org/10.3389/feart.2022.988373"
       },
       "file": "inputs/sakurajima-satsuma-expanded-fitting.csv",
-      "audit": "audits/Sakurajima-Satsuma/phase-provenance.json",
+      "audit": "audits/Sakurajima-Satsuma/uenohara-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/Sakurajima-Satsuma/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/sakurajima-satsuma-pre-uenohara-fitting.csv",
+          "reported_file": "replay/sakurajima-satsuma-pre-uenohara-reported.csv",
+          "audit": "audits/Sakurajima-Satsuma/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Sakurajima-Satsuma/archive-probes.json",
+          "presentation": {
+            "title": "Sakurajima Satsuma eruption",
+            "age": "12.8 cal ka BP",
+            "target": "P14 retained fallout · 77 sections, PDC beds excluded at Loc. 2 and 9-3",
+            "age_source": "https://doi.org/10.3389/feart.2022.988373"
+          },
+          "phases_file": "replay/sakurajima-satsuma-pre-uenohara-phases.csv",
+          "revision": "1288b28b0bd04fa2ba11ef36fe0e48f23637f23b",
+          "sha256": "a1535c27bb90b771983229e0a7e6b7c875b17c1ecde2dbcd282bc99fe8d22b9d",
+          "reported_sha256": "d46b1f1a58129abf706254d83f057ffec4f26a1bd1f14365cc9edddf30056f68"
+        },
         {
           "file": "eruptions/Sakurajima_Satsuma_minimum_fit.csv",
           "reported_file": "eruptions/Sakurajima_Satsuma.csv",
@@ -778,19 +812,35 @@
       "presentation": {
         "title": "Sakurajima An-ei eruption",
         "age": "1779–1782 CE",
-        "target": "P2 airfall",
+        "target": "P2 airfall · 97 sites including the Akechi volume per area range",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
       "file": "inputs/sakurajima-anei-second-review-fitting.csv",
       "reported_file": "inputs/sakurajima-anei-second-review-reported.csv",
       "phases_file": "inputs/sakurajima-anei-phases.csv",
-      "audit": "audits/Sakurajima-historical/anei/provenance.json",
+      "audit": "audits/Sakurajima-historical/anei/akechi-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json",
-      "published_paths": {
-        "file": "eruptions/Sakurajima_Anei_fit.csv",
-        "reported_file": "eruptions/Sakurajima_Anei.csv"
-      }
+      "previous_inputs": [
+        {
+          "archive_evidence": "audits/Sakurajima-historical/anei/archive-probes.json",
+          "audit": "audits/Sakurajima-historical/anei/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Sakurajima An-ei eruption",
+            "age": "1779–1782 CE",
+            "target": "P2 airfall",
+            "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+          },
+          "file": "eruptions/Sakurajima_Anei_fit.csv",
+          "reported_file": "eruptions/Sakurajima_Anei.csv",
+          "revision": "1288b28b0bd04fa2ba11ef36fe0e48f23637f23b",
+          "phases_file": "replay/sakurajima-anei-pre-akechi-phases.csv",
+          "reported_sha256": "5bd525df2539a4a5a1849a9c82b99fdd47d3915b28fa4953e54299e1d3633735",
+          "sha256": "0b0a7960ed36f021bcbff911407137af0f9b3654519e306e4996587defaa1f3b",
+          "wrapped_archive": true
+        }
+      ]
     },
     {
       "name": "Laacher See (ca. 13 ka), primary airfall",
@@ -984,16 +1034,33 @@
       "presentation": {
         "title": "Aira caldera-forming eruption",
         "age": "ca. 30 ka",
-        "target": "Ōsumi and later airborne ash · 157 of 213 sites give minima",
+        "target": "Ōsumi and later airborne ash · 158 of 214 sites give minima",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
       "file": "inputs/aira-osumi-ulleung-fitting.csv",
       "reported_file": "inputs/aira-osumi-ulleung-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/matsumoto-provenance.json",
+      "audit": "audits/aira-osumi/taguchi-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-taguchi-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-taguchi-reported.csv",
+          "audit": "audits/aira-osumi/matsumoto-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash · 157 of 213 sites give minima",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-taguchi-phases.csv",
+          "revision": "1288b28b0bd04fa2ba11ef36fe0e48f23637f23b",
+          "sha256": "99d86a8ef8d311a6193df06f9ed1f8579e66bcf9ff48695a70fc6dc3a6e8e6ab",
+          "reported_sha256": "d40a5b748dbf9cd445aef58cc669229422df2c61db1144c48279920cb6353135"
+        },
         {
           "file": "replay/aira-osumi-pre-matsumoto-fitting.csv",
           "reported_file": "replay/aira-osumi-pre-matsumoto-reported.csv",
@@ -1235,16 +1302,33 @@
       "presentation": {
         "title": "Tōya caldera-forming eruption",
         "age": "109 ± 3 ka",
-        "target": "Widespread Tōya ash and basal Unit 1 fallout · 76 sites",
+        "target": "Widespread Tōya ash and basal Unit 1 fallout · 77 sites",
         "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
       },
       "file": "inputs/toya-expanded-fitting.csv",
       "reported_file": "inputs/toya-expanded-reported.csv",
-      "audit": "audits/toya/kamikita-provenance.json",
+      "audit": "audits/toya/onodai-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/toya/archive-sites.json",
       "phases_file": "inputs/toya-phases.csv",
       "previous_inputs": [
+        {
+          "file": "replay/toya-pre-onodai-fitting.csv",
+          "reported_file": "replay/toya-pre-onodai-reported.csv",
+          "audit": "audits/toya/kamikita-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/toya/archive-sites.json",
+          "presentation": {
+            "title": "Tōya caldera-forming eruption",
+            "age": "109 ± 3 ka",
+            "target": "Widespread Tōya ash and basal Unit 1 fallout · 76 sites",
+            "age_source": "https://www.gsj.jp/Map/JP/lvi.html#lvi05"
+          },
+          "phases_file": "replay/toya-pre-onodai-phases.csv",
+          "revision": "1288b28b0bd04fa2ba11ef36fe0e48f23637f23b",
+          "sha256": "5127cc57bf9121de01004b7e8c5c800613c25f34f7cbc3465fed53f83d68b442",
+          "reported_sha256": "b56f2fa6eeb4dbac30b9c778822cbde6b3830739f2e033f92496c5e3c8977c33"
+        },
         {
           "file": "replay/toya-pre-kamikita-fitting.csv",
           "reported_file": "replay/toya-pre-kamikita-reported.csv",
@@ -1958,16 +2042,33 @@
       "presentation": {
         "title": "Novarupta (Katmai)",
         "age": "6–8 June 1912",
-        "target": "Primary airfall · Episodes I–III and undivided island ash",
+        "target": "Episodes I–III, island ash and Katmai soil profiles",
         "age_source": "https://doi.org/10.3133/pp1791"
       },
       "file": "inputs/novarupta-1912-expanded-fitting.csv",
       "reported_file": "inputs/novarupta-1912-expanded-reported.csv",
       "phases_file": "inputs/novarupta-1912-phases.csv",
-      "audit": "audits/novarupta-1912/isthmus-provenance.json",
+      "audit": "audits/novarupta-1912/swan-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/novarupta-1912/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/novarupta-1912-pre-swan-fitting.csv",
+          "reported_file": "replay/novarupta-1912-pre-swan-reported.csv",
+          "audit": "audits/novarupta-1912/isthmus-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/novarupta-1912/archive-sites.json",
+          "presentation": {
+            "title": "Novarupta (Katmai)",
+            "age": "6–8 June 1912",
+            "target": "Primary airfall · Episodes I–III and undivided island ash",
+            "age_source": "https://doi.org/10.3133/pp1791"
+          },
+          "phases_file": "replay/novarupta-1912-pre-swan-phases.csv",
+          "revision": "1288b28b0bd04fa2ba11ef36fe0e48f23637f23b",
+          "sha256": "5db199e3a79995d7eef4635725706fc6b8adb8009993376af0701d69946c8a27",
+          "reported_sha256": "3bd426d8bdf2f5615eebcc0bec70968b8d3d59b29130b70ff60807e3bf86f353"
+        },
         {
           "file": "replay/novarupta-1912-pre-isthmus-fitting.csv",
           "reported_file": "replay/novarupta-1912-pre-isthmus-reported.csv",
@@ -2320,7 +2421,7 @@
           "reported_file": "replay/reclus-r1-pre-skyring-reported.csv",
           "audit": "audits/reclus-r1/provenance.json",
           "audit_case": "principal",
-          "archive_evidence": "audits/reclus-r1/archive-sites.json",
+          "archive_evidence": "audits/reclus-r1/archive-pre-cascada.json",
           "presentation": {
             "title": "Reclús R1 (southern Patagonia, Chile and Argentina)",
             "age": "~14.9 cal ka BP",
@@ -2341,17 +2442,34 @@
       "presentation": {
         "title": "Monte Burney MB2 (southern Patagonia, Chile)",
         "age": "~4.2 cal ka BP",
-        "target": "Whole primary MB2 fallout, including terrestrial, lake and marine sections",
+        "target": "MB2 fallout · 31 sites including two 2004 fjord cores",
         "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
       },
       "file": "inputs/monte-burney-mb2-fitting.csv",
       "reported_file": "inputs/monte-burney-mb2-reported.csv",
       "phases_file": "inputs/monte-burney-mb2-phases.csv",
-      "audit": "audits/monte-burney-mb2/skyring-provenance.json",
+      "audit": "audits/monte-burney-mb2/steinke-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/monte-burney-mb2-pre-steinke-fitting.csv",
+          "reported_file": "replay/monte-burney-mb2-pre-steinke-reported.csv",
+          "audit": "audits/monte-burney-mb2/skyring-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/monte-burney-mb2/archive-sites.json",
+          "presentation": {
+            "title": "Monte Burney MB2 (southern Patagonia, Chile)",
+            "age": "~4.2 cal ka BP",
+            "target": "Whole primary MB2 fallout, including terrestrial, lake and marine sections",
+            "age_source": "https://doi.org/10.1038/s43247-022-00358-0"
+          },
+          "phases_file": "replay/monte-burney-mb2-pre-steinke-phases.csv",
+          "revision": "1288b28b0bd04fa2ba11ef36fe0e48f23637f23b",
+          "sha256": "4df7a0999f136f0a0e069570e4a4720118d03f1cde8a0d3f17c7b53d889ef9ca",
+          "reported_sha256": "dd4c8931721c2289c62612d753a6995d7dfafc16349abe40b9a78c70890c528b"
+        },
         {
           "file": "replay/monte-burney-mb2-pre-skyring-fitting.csv",
           "reported_file": "replay/monte-burney-mb2-pre-skyring-reported.csv",
@@ -2384,11 +2502,30 @@
       "file": "inputs/hudson-ho-fitting.csv",
       "reported_file": "inputs/hudson-ho-reported.csv",
       "phases_file": "inputs/hudson-ho-phases.csv",
-      "audit": "audits/hudson-ho/provenance.json",
+      "audit": "audits/hudson-ho/unco-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/hudson-ho/archive-sites.json",
       "wrapped_archive": false,
-      "validation_design": "wrapped-outer-only-v1"
+      "validation_design": "wrapped-outer-only-v1",
+      "previous_inputs": [
+        {
+          "file": "replay/hudson-ho-pre-unco-fitting.csv",
+          "reported_file": "replay/hudson-ho-pre-unco-reported.csv",
+          "audit": "audits/hudson-ho/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/hudson-ho/archive-sites.json",
+          "presentation": {
+            "title": "Hudson Ho (Patagonia, Chile)",
+            "age": "17.37 ± 0.07 cal ka BP",
+            "target": "Whole primary Ho fallout recorded in lake cores east and northeast of Hudson",
+            "age_source": "https://doi.org/10.1007/s00445-015-0991-2"
+          },
+          "phases_file": "replay/hudson-ho-pre-unco-phases.csv",
+          "revision": "1288b28b0bd04fa2ba11ef36fe0e48f23637f23b",
+          "sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619",
+          "reported_sha256": "4c4686eb9d448161138c7c2e2887177a4dcb269c053acaaff26a58f3c56b7619"
+        }
+      ]
     },
     {
       "name": "Mentolat, MEN1",

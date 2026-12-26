@@ -6,17 +6,17 @@
     "numerical_backend": "accelerated",
     "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Aso-4",
-    "input_sha256": "1f093c19fdc15b8e644268e23ccac9daefe163b6dc0f599b22245c300dd2ee4c",
+    "input_sha256": "84a2d40933b86af28987fde3d7f68f2c368cbcc6ecf05120757f724ab54abba3",
     "inventory_sha256": "d2337d560c4e763efa3e3b2a9638d3dacb4a50091155ff3d85c58b73ea44b9f8",
     "presentation": {
       "title": "Aso-4 caldera-forming eruption",
       "age": "86.4 \u00b1 1.1 ka",
-      "target": "Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core \u00b7 121 sites",
+      "target": "Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core \u00b7 122 sites",
       "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
     },
-    "reported_source_sha256": "4baa13682d033d9f264059746015719b5eab2fadaa649903c75bedc2d6a58c5a"
+    "reported_source_sha256": "001e2a312ab1c8625858679a1f271c6866a1acad5270fff15b2c79fba5ff8296"
   },
-  "observations": 121,
+  "observations": 122,
   "training_rows": [
     102,
     86,
@@ -124,6 +124,7 @@
     116,
     22,
     55,
+    123,
     57,
     56,
     17,
@@ -143,7 +144,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "1f093c19fdc15b8e644268e23ccac9daefe163b6dc0f599b22245c300dd2ee4c",
+    "input_sha256": "84a2d40933b86af28987fde3d7f68f2c368cbcc6ecf05120757f724ab54abba3",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -171,17 +172,17 @@
       },
       {
         "start_km": 543.0580079512686,
-        "axis_deg": 53.36625568162422,
+        "axis_deg": 53.08233160193255,
         "gap_deg": 259.9055169792606,
         "centre_deg": 251.32701597549416,
-        "strength": 0.9964562680313274
+        "strength": 0.9973465536098668
       },
       {
         "start_km": 768.0,
-        "axis_deg": 51.72358227256583,
+        "axis_deg": 51.46503843076256,
         "gap_deg": 290.2237366204743,
         "centre_deg": 236.16790615488725,
-        "strength": 0.9998366715877208
+        "strength": 0.999971456596663
       }
     ],
     "gap_thinning": null,
@@ -191,25 +192,25 @@
         "width": 125.76470532470752
       }
     ],
-    "training_bearings": 121,
+    "training_bearings": 122,
     "rings_km": [
       1515.868424174555,
       3031.73684834911,
       6063.47369669822,
       12126.94739339644
     ],
-    "station_max_error_log10_cm": 0.00036629171630581103
+    "station_max_error_log10_cm": 0.0003610331115413423
   },
   "validation": {
     "distal": {
       "measured": 26,
       "minimum": 1,
-      "upper": 1,
-      "interval": 3,
+      "upper": 0,
+      "interval": 4,
       "measured_nll": 2.3816017378550813,
       "minimum_nll": 4.061022948615865,
-      "upper_nll": 0.008502328352522182,
-      "interval_nll": 2.059412574392979,
+      "upper_nll": null,
+      "interval_nll": 2.887597539183263,
       "coverage50": 0.3076923076923077,
       "coverage95": 0.7307692307692307,
       "checks": true
@@ -218,24 +219,24 @@
       "measured": 89,
       "minimum": 6,
       "upper": 11,
-      "interval": 15,
-      "measured_nll": 1.394588388913576,
-      "minimum_nll": 1.0595042477570782,
-      "upper_nll": 0.6369494570804403,
-      "interval_nll": 1.7854277847234445,
-      "coverage50": 0.4805788626154759,
-      "coverage95": 0.9537037037037037,
+      "interval": 16,
+      "measured_nll": 1.3722982423068584,
+      "minimum_nll": 0.9819185090662689,
+      "upper_nll": 0.6510426077161056,
+      "interval_nll": 1.8992780066558101,
+      "coverage50": 0.4769648829431438,
+      "coverage95": 1.0,
       "checks": true
     },
     "quadrants": {
       "measured": 89,
       "minimum": 6,
       "upper": 11,
-      "interval": 15,
-      "measured_nll": 1.813281121643467,
-      "minimum_nll": 1.136167170783768,
+      "interval": 16,
+      "measured_nll": 1.8085642349470896,
+      "minimum_nll": 1.1515567139484362,
       "upper_nll": 0.4354715973569162,
-      "interval_nll": 2.2455781957339203,
+      "interval_nll": 2.4864108231541397,
       "coverage50": 0.2606707317073171,
       "coverage95": 0.9359756097560976,
       "checks": true

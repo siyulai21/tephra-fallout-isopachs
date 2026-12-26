@@ -124,8 +124,18 @@ def build(unit, verify):
         review = SOURCES / "anei-review"
         sources.extend(sorted(p for p in review.rglob("*") if p.is_file() and p.suffix != ".md"))
         canonical = ROOT / "data/inputs"
-        publish(canonical / "sakurajima-anei-second-review-reported.csv", reported.read_bytes())
-        publish(canonical / "sakurajima-anei-second-review-fitting.csv", accepted.read_bytes())
+        # Keep Tsukui's rounded 0.4 mm in the historical edition and ledger.
+        # Appendix 15 gives volume per area. Carry both endpoints into the
+        # current survey, rounded outwards to 0.01 cm (anei/akechi.md).
+        current = [{k: r.get(k, "") for k in FIELDS} for r in selected]
+        akechi, = (r for r in current if r["EvidenceID"] == "T11-15-AK")
+        akechi.update(Kind="interval", Thickness="", Lower_cm="0.03", Upper_cm="0.04",
+                      Reference="Tsukui (2011), Appendix 15, pp. 90–91, 93. Akechi, 6–7 gō "
+                                "per square of side 6 shaku up to dusk. Appendix 16 reports "
+                                "fall into the evening. Local accumulation only.")
+        survey = canonical / "sakurajima-anei-second-review-reported.csv"
+        publish(survey, csv_bytes(FIELDS, current))
+        publish(canonical / "sakurajima-anei-second-review-fitting.csv", fitting_bytes(survey))
     provenance = dict(cases={"principal": dict(definition=f"{name} ({unit}) Plinian airfall, from field sections, archaeological horizons, published stations and site accounts.",
             sha256=sha256(reported.read_bytes()).hexdigest())}, fitting_sha256=sha256(accepted.read_bytes()).hexdigest(),
             rows_reviewed=len(rows), rows_fitted=len(selected), reported_events=dict(Counter(r["Kind"] for r in selected)),

@@ -1,6 +1,32 @@
 # Aso-4 ash in the Jōetsu cores
 
-**Current primary survey** · [121 sites and holdout scores](../../../../eruptions/aso-4/README.md) · [Three-scale map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)
+## Current reconstruction · 26 December 2026
+
+The [revised survey](../../../../eruptions/aso-4/README.md) has 122 stations. Angular Reach with regional flanks gives a median-map bulk volume of **580.130 km³**, compared with [577.144 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/aso-4/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/report.json)
+
+The median at the [Shibetsu cliff proxy](#shibetsu-coastal-cliffs) is only 2.12 cm against the logged 10–15 cm range. The new station replaces a distal station in the holdout. The nominal 95% intervals still cover just 19 of 26 outer measurements. The eastern offshore curve remains an extrapolation.
+
+The tables give negative log loss by observation type and nominal 95% coverage for measurements. Lower loss is better. Coverage averages the individual fold percentages. Counts refer to held-out observations. A dash marks an unavailable score. The outer split uses distance. Added `HOK-SHIBETSU`. Removed `ODP-795A`.
+
+**Revised survey**
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.372 (89) | 100.0% | 0.982 (6) | 0.651 (11) | 1.899 (16) |
+| Quadrants | 1.809 (89) | 93.6% | 1.152 (6) | 0.435 (11) | 2.486 (16) |
+| Outer distance band | 2.382 (26) | 73.1% | 4.061 (1) | — | 2.888 (4) |
+
+**Previous survey**
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.395 (89) | 95.4% | 1.060 (6) | 0.637 (11) | 1.785 (15) |
+| Quadrants | 1.813 (89) | 93.6% | 1.136 (6) | 0.435 (11) | 2.246 (15) |
+| Outer distance band | 2.382 (26) | 73.1% | 4.061 (1) | 0.009 (1) | 2.059 (3) |
+
+**Current primary survey** · [122 sites and holdout scores](../../../../eruptions/aso-4/README.md) · [Three-scale map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)
+
+## Earlier 121-site survey
 
 The [two 4X logs](opening-fall.md) establish 130 cm at Kurumiwara and 38 cm at Hinatame. Treat each as a measured opening bed and a minimum on total fallout. The map gives 87.6 and 85.8 cm respectively. The two sections cannot resolve the contribution of opening fall to the distal field. Relocating BT22 changes the median volume from 576.88 to **577.14 km³**. The outer holdout keeps the same 31 sites. The measured log loss changes from 2.381 to 2.382, with 19 of 26 inside their 95% intervals.
 
@@ -75,6 +101,14 @@ Kuwae et al. give 35°14′42″ N, 136°03′14″ E for the hole containing AT
 [Hunt & Najman (2002)](https://www-odp.tamu.edu/publications/186_SR/VOLUME/CHAPTERS/107.PDF) explain the 47 cm overlap at 1150A. Core 3H-CC at 22–25 cm and 4H-1 at 10–12 cm sample the same horizon. Keep one 2–3 cm range and leave completeness open. At SG06 keep 3.5 cm for SG06-4963. [Smith et al. (2013)](https://doi.org/10.1016/j.quascirev.2013.01.026) also list the deeper SG06-4979. [Albert et al. (2019), §3.2.2.2](https://doi.org/10.1016/j.quageo.2019.01.005) found the thinner SG06-4979 in just one borehole, absent in overlapping SG14 recoveries. They rejected a primary origin. This supersedes the “different event” explanation in the [earlier ledger](other-evidence.csv). Count no additional fallout here. Keep the neighbouring Mikata record separate.
 
 [Regional map](https://publications.iodp.org/proceedings/346/106/106_f1.htm) and hole checks also confirm [U1423B](https://publications.iodp.org/proceedings/346/104/104_t1.htm) and [U1429B](https://publications.iodp.org/proceedings/346/109/109_t2.htm) at published precision. Treat the minor rounding differences at 794A and 797B in the Leg 127 index as such. No change to their hole identities.
+
+## Shibetsu coastal cliffs
+
+[Ushioda et al. (2024), P80, p. 181](https://doi.org/10.18940/vsj.2024.0_181), 露頭観察・分析試料 and 分析結果・考察, describe a continuous **10–15 cm** bed along about 3 km of cliffs at 標津町. Peat encloses both contacts. There is no reported break, lamination or cross-bedding. The authors interpret this as primary fallout. Exclude the next 2–3 cm of peat and the higher probable KpII/III. Keep one interval for `HOK-SHIBETSU`, with complete local coverage. SEM-EDS of the rare low-silica glass suggests a link to 4A at Nakatsu, but cannot separate the contributions to this distal bed. Leave the bulk phase unresolved.
+
+The locality is a reach. On the [GSI standard map](https://maps.gsi.go.jp/#14/43.7419/145.0737/), mosaic 256 px tiles at zoom 14 from x 14792–14795 and y 5971–5974. From its upper left, the 古多糠川 and 忠類川 mouths lie near (524, 440) and (837, 955) px. Trace the intervening cliff line past (569, 623), (638, 739) and (730, 849). Its approximate midpoint (631, 727) gives 145.0737° E, 43.7419° N. Allow ±2.2 km over the full river-mouth bracket, wider than the exposed reach. The closest previous site is 6j, about 37 km away. The paper's Koshimizu material is a separate comparison of overlying tephra. The abstract PDF has SHA-256 `2a27e1952096f9893b3231e91e8437c370ee2ffeaf07a032bde04e0cacf9e813`.
+
+The 26 December 2026 J-STAGE search included Aso-4 火山灰 北海道 テフラ 段丘, Aso-4 テフラ 海成段丘 and Aso-4 日本海 海底 太平洋 テフラ. [Miyauchi (1985), p. 498 and Fig. 6B](https://doi.org/10.4157/grj1984a.58.8_492) describes 1–2 cm above AP in the standard Kamikita sequence. Without a distinct measured exposure, retain 5d as logged and do not copy the regional range onto terrace sites. [Sanriku core KH94-3 LM-8 (1999), p. 3](https://doi.org/10.4116/jaqua.38.1) confirms 753.4–763.4 cm, matching the existing 10 cm at `ASO-LEGACY-042`. Neither comparison adds a station.
 
 ## Seventeen intact local intervals
 
