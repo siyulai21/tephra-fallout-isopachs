@@ -31,6 +31,8 @@ class Core:
         decline = .1*np.logaddexp(0., 10.*drop)
         gain = self.amplitude*np.tanh(.8*decline/self.amplitude)
         fade = np.exp(-.5*(np.maximum(u-np.log(2.), 0.)/.3)**2)
+        # Retain some curvature in the outermost tip as support runs out.
+        rounding *= .5*(1.+fade)
         change = rounding + gate*gain*fade*np.exp(-(distance-rounding)/1.7)
         return np.where(radius > 0., change, 0.)
 
