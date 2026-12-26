@@ -2153,3 +2153,64 @@ def test_maca_mac1_fall_and_distal_core_crosswalk():
         if key == "PC1002A":
             assert row["Kind"] == "lower_limit" and fit["Kind"] == "measurement"
             assert row["Limit_cm"] == fit["Reported_lower_limit_cm"] == fit["Thickness"] == "7"
+
+
+def test_okmok_station_overlay_and_censored_phase_sums():
+    from benchmarks.minimum_fit_inputs import verify_phase_sums
+
+    case = TABLES["okmok-ii"]
+    verify_phase_sums(case)
+    groups = sections(case["slug"])
+    audit = DATA / Path(case["audit"]).parent
+    files = json.loads((DATA / case["audit"]).read_text())["files"]
+    for name in ("ledger.csv", "marks.csv"):
+        assert sha256((audit / name).read_bytes()).hexdigest() == files[f"audits/okmok-ii/{name}"]
+    ledger = read(audit / "ledger.csv")
+    marks = read(audit / "marks.csv")
+    assert len(marks) == len({r["Mark"] for r in marks}) == 72
+    # Independent of the accepted position, recover each original dot from
+    # the printed graticule. Sampled coastlines are not station controls.
+    registration = {
+        "3": (0.0002702702702702, -168.5033783784, -0.0001594264364991, 53.62882282955),
+        "4": (0.0002726146120105, -168.4793804000, -0.0001607846192524, 53.61824725568),
+        "5": (0.0002722940719726, -168.4780184298, -0.0001606898815683, 53.61979697634),
+    }
+    for mark in marks:
+        dx, west, dy, north = registration[mark["Figure"]]
+        assert abs(dx * int(mark["X_px"]) + west - float(mark["RawLon"])) < 6e-8
+        assert abs(dy * int(mark["Y_px"]) + north - float(mark["RawLat"])) < 6e-8
+    assert len(groups) == len(ledger) == 41
+    assert sum(len(beds) for beds in groups.values()) == 140
+    assert sum(entry["SectionCompleteness"] == "complete" for entry in ledger) == 11
+    for entry in ledger:
+        key = entry["SectionID"]
+        picks = [m for m in marks if m["SectionID"] == key]
+        assert [m["Mark"] for m in picks] == entry["Marks"].split()
+        assert all(m["Anchor"] == entry["Anchor"] for m in picks)
+        anchor, = [m for m in picks if m["Mark"] == entry["Anchor"]]
+        for mark in picks:
+            east = (float(mark["RawLon"]) - float(anchor["RawLon"])) * 66540
+            north = (float(mark["RawLat"]) - float(anchor["RawLat"])) * 111290
+            if mark["A_alignment"] == "translation":
+                assert mark["Figure"] == "3"
+                east -= 472.18
+                north += 526.14
+            distance = (east**2 + north**2)**0.5
+            assert abs(distance - float(mark["Residual_m"])) < 0.08
+            assert distance < 330
+        readings = ", ".join(m["Literal_cm"] for m in picks)
+        assert readings == entry["Components_cm"]
+        for part, reading in zip(groups[key], readings.split(", "), strict=True):
+            for axis in ("Lon", "Lat"):
+                assert abs(float(anchor["Raw" + axis]) - float(part[axis])) < 0.0000006
+                assert all(m[axis] == part[axis] for m in picks)
+            assert part["SectionCompleteness"] == entry["SectionCompleteness"]
+            sign = {"lower_limit": ">", "upper_limit": "<", "measurement": ""}[part["Kind"]]
+            assert reading == part["Phases"] + " " + sign + (part["Thickness"] or part["Limit_cm"])
+    totals = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    assert len(totals) == 34
+    assert groups.keys() - totals.keys() == {
+        "OK-A03", "OK-A06", "OK-A07", "OK-A15", "OK-A18", "OK-C02", "OK-C32"}
+    assert endpoints(totals["OK-A09"]) == (Decimal("44.5"), Decimal("44.9"))
+    assert totals["OK-B06"]["Limit_cm"] == "1.5" and totals["OK-C15"]["Limit_cm"] == "19.9"
+    assert totals["OK-A16"]["Limit_cm"] == "3" and totals["OK-C20"]["Limit_cm"] == "2.5"

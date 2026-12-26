@@ -1,0 +1,80 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Okmok II. Site constraints on primary airfall across A1–2, B1–2 and C1–3. Exclude current deposits, remobilized beds, unmeasured occurrences and phase ceilings without a local total.",
+      "sha256": "dd8b536c54d880b1d177d1ebbec7e62e40af8bfc134de23dd69072cfee7833ed"
+    }
+  },
+  "fitting_sha256": "1984cb0bb9a8e90df6de9908e57de35cb688ed68c681fb0779baa60c63ba9ba6",
+  "rows_fitted": 34,
+  "distinct_fitted_coordinates": 34,
+  "reported_events": {
+    "interval": 4,
+    "lower_limit": 23,
+    "upper_limit": 4,
+    "measurement": 3
+  },
+  "vent_lonlat": [
+    -168.13,
+    53.43
+  ],
+  "vent_basis": "GVP 311290, common caldera proxy. https://volcano.si.edu/volcano.cfm?vn=311290",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "complete": 11,
+      "partial": 30
+    },
+    "fitted": {
+      "complete": 11,
+      "partial": 23
+    },
+    "phase_rows": {
+      "complete": 54,
+      "partial": 86
+    }
+  },
+  "source_sha256": {
+    "okmok.pdf": "00478ea75e85eebea10735a1073ee00be78eb7e4726f70fa7b7644014f2cd5a9",
+    "alaska.pdf": "fc1aef06126098cb67b82683b80c6c8e3a140799bd5f7decfa2d25f6e76fd971",
+    "register.zip": "f3f5ef0480dbc841d9f02083c5ab9d0509cc0691004129e95f79185cf604c04d",
+    "radio.zip": "b8d4d5a9f806c2682724afc81fc97eb8a1f6a502efe2108210913932bb58e91a",
+    "chem.zip": "fc48a69546724be7ffa46ae6d2a38a41eec81975901d4b64c13d75edccbe7052",
+    "prelim.pdf": "ab220293f0a41fbd3281bb8e11ff6959a42a6b36c3d6ef202dbb845480dd7d68",
+    "simul.pdf": "e9a041eda81630e8b38058939ce33d368e2115f4464d5692b6e88ce8c903228a",
+    "rome.pdf": "aabc462b0a3ffc89c710d206132871cf5ef44fa0e293859854792856d90af69d",
+    "sulphur.pdf": "ef755b4385d65a1b54666066174685d686f239419739f634522d284f23b47342"
+  },
+  "files": {
+    "inputs/okmok-ii-reported.csv": "dd8b536c54d880b1d177d1ebbec7e62e40af8bfc134de23dd69072cfee7833ed",
+    "inputs/okmok-ii-phases.csv": "07f2e99ab5d2d10b90334dec7a1578cd0b51d75206ef29f0578e896b29183251",
+    "audits/okmok-ii/ledger.csv": "2e296afd7ca14bc8f6d7d739e20777d284c313ac15b61a2d997299400482876d",
+    "audits/okmok-ii/marks.csv": "f10af2a04912c7e83056eaba1c1a5c9416ff78825a3ffdea4726b7ade54af9e1"
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "OK-A17",
+      "interpreted_upper_cm": 8.2,
+      "derivation": "Sum of the printed individual maxima at A17 B10 C21.",
+      "qualifications": "Southwestern Umnak. Repeated ceiling pairs span A, B and both ends of C. Treat as a bounded local inventory, conditional on no stripping."
+    },
+    {
+      "evidence_id": "OK-B12",
+      "interpreted_upper_cm": 9.0,
+      "derivation": "Sum of the printed individual maxima at B12 C22.",
+      "qualifications": "Unalaska north coast. Terminal B and both outer C markers bounded together on the distal margin. Infer a thin local inventory under the current cover."
+    },
+    {
+      "evidence_id": "OK-B13",
+      "interpreted_upper_cm": 7.0,
+      "derivation": "Sum of the printed individual maxima at B13 C23.",
+      "qualifications": "Easternmost Unalaska station. Terminal B and both outer C markers bounded together. Infer the distal stack is retained."
+    },
+    {
+      "evidence_id": "OK-B21",
+      "interpreted_upper_cm": 17.0,
+      "derivation": "Sum of the printed individual maxima at B21 C31.",
+      "qualifications": "Eastern Unalaska. Distal terminal B and both ends of C jointly bounded. Infer retained thin local section."
+    }
+  ]
+}

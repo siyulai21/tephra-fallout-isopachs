@@ -1,0 +1,174 @@
+{
+  "input": "data/inputs/okmok-ii-fitting.csv",
+  "input_sha256": "1984cb0bb9a8e90df6de9908e57de35cb688ed68c681fb0779baa60c63ba9ba6",
+  "presentation": {
+    "title": "Okmok II (Alaska, USA)",
+    "age": "43 BCE",
+    "target": "Primary fallout from all seven mapped units A1\u2013A2, B1\u2013B2 and C1\u2013C3",
+    "age_source": "https://doi.org/10.1073/pnas.2002722117"
+  },
+  "projection": "+proj=laea +lat_0=53.43 +lon_0=-168.13 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -168.13,
+    53.43
+  ],
+  "reported_counts": {
+    "Lower limit": 23,
+    "Measured": 3,
+    "Range": 4,
+    "Upper limit": 4
+  },
+  "n_rows": 34,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -22.550053838342333,
+    -27.43292196250778,
+    53.94471553434385,
+    19.659722828282597
+  ],
+  "colour_limits_cm": [
+    1.0,
+    116.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "ETOPO / Copernicus GLO-30/90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774",
+    "regional_assets_sha256": "c959b423707ee121a91c3b417af1ae3d6a95d21fdd3e60ce641e564b8b7ca58b"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        -20.0,
+        -8.0,
+        4.7,
+        15.9
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        -17.0,
+        -24.0,
+        4.7,
+        -9.0
+      ],
+      "input_rows": [
+        10,
+        11,
+        13,
+        14,
+        35
+      ]
+    },
+    {
+      "file": "detail-03.png",
+      "bounds_km": [
+        5.2,
+        -10.0,
+        16.4,
+        -1.5
+      ],
+      "input_rows": [
+        7,
+        17,
+        18,
+        19,
+        20,
+        33,
+        34
+      ]
+    },
+    {
+      "file": "detail-04.png",
+      "bounds_km": [
+        9.0,
+        -1.0,
+        23.0,
+        10.5
+      ],
+      "input_rows": [
+        5,
+        6,
+        15,
+        16,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "file": "detail-05.png",
+      "bounds_km": [
+        18.0,
+        -17.0,
+        32.0,
+        -4.0
+      ],
+      "input_rows": [
+        9,
+        12,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "file": "detail-06.png",
+      "bounds_km": [
+        33.0,
+        -17.0,
+        51.0,
+        1.5
+      ],
+      "input_rows": [
+        21,
+        22,
+        27,
+        28
+      ]
+    }
+  ],
+  "row_sources": "data/audits/okmok-ii/ledger.csv",
+  "row_sources_sha256": "2e296afd7ca14bc8f6d7d739e20777d284c313ac15b61a2d997299400482876d",
+  "reported_input": "data/inputs/okmok-ii-reported.csv",
+  "reported_input_sha256": "dd8b536c54d880b1d177d1ebbec7e62e40af8bfc134de23dd69072cfee7833ed",
+  "audit": "data/audits/okmok-ii/provenance.json",
+  "audit_sha256": "c52325cd1dde88de9f6102bd4e7b7c043b0f650a4caec542c5ffb8a0fd0670ee",
+  "files_sha256": {
+    "overview.png": "dff928914144a77f0b670c5f467dd5744ae3f45697e0ee8ccdce73483a7b2c34",
+    "detail-01.png": "08302835d4b0f43259e1a43a120e0c6191a8dec145df11923becfd9279b402d9",
+    "detail-02.png": "f6da25407a83feb6af3a00871278182bebe7d41cf0f5ee2fd2b0c6bc33b9c133",
+    "detail-03.png": "43ced826793a636b5be42a512490b17712fbc419fcd8b909e6ed59da1605e449",
+    "detail-04.png": "290b56aaf4ad40728721ca6d31eb1d916ff93214ecaf5ca473a14f237e604612",
+    "detail-05.png": "427a91378c26b27fc0fe830a716dba244e9f20ac5b00894d6023f88536bba147",
+    "detail-06.png": "8dfac24114866f665bfe991c90a410a6372fb96f5fe99dc7f19b2a0082f3d22e",
+    "sites.csv": "fcb15a234333d40bc0a2c0ea81e17c5483ba5257f1891cecfbeae5fec1c28977",
+    "README.md": "53e09f2292074d63148363b574b7d421b70871bb4bc8c56ff070a2dfd30e82da"
+  }
+}
