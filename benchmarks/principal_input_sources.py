@@ -207,6 +207,13 @@ def provenance_reader(slug):
                 label = "Kutterolf et al. (2021) · Table 3"
             else:
                 label = "Wulf et al. (2020) · " + {"KL49": "Table 2", "SAN15-27": "Table S1-1"}[identity]
+        elif slug == "vourvoulos":
+            if identity.startswith("D"):
+                label = "Druitt et al. (1989) · Fig. 11"
+            elif identity == "LC21":
+                label = "Satow et al. (2015) · Table 2"
+            else:
+                label = "Wulf et al. (2020) · Table S1-1"
         elif slug == "kurile-lake-ko":
             if identity == "EL1":
                 label = "Lozhkin & Anderson (2020) · p. 15"
