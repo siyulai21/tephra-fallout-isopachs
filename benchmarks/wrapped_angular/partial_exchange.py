@@ -10,7 +10,7 @@ from . import partial_trial as trial
 CASE = "mount-st-helens-1980"
 LAWS = ("point", "threshold", "uniform", "high")
 MODULES = {
-    "partial_trial.py": "99009f4920af838e389b68b85f766ce1d77f62badd278f75d23743410a09706e",
+    "partial_trial.py": "4cf00ed33987333b75df0009db2771de317238816be0bf62c3c5c6d19b99c524",
     "partial_exposure.py": "1724b0863993ff8146d52f24daee7d5380b06650bc4a5c75c32e791d49a2c626",
 }
 VISITS = {"jd1": (96,), "jd21": (115,), "neither": (), "both": (96, 115)}

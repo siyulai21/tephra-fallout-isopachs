@@ -1,6 +1,6 @@
 # Recovering the Chaitén β layer from the grain-size study
 
-**Two conditional thickness candidates.** The grain-size data and the three plotted component loads imply about **1.0 cm at F23** and **17.0 cm at F43** in layer β, assigned to the climactic 6 May plume. These are reconstructions. The [accepted composite](../../../inputs/chaiten-2008-composite-reported.csv) keeps the whole-bed and preservation questions separate. A β thickness would be a component minimum there, conditional on the material assignment and retention. The published loading column alone would give very different answers.
+**Two conditional thickness candidates.** The grain-size data and the three plotted component loads imply about **1.0 cm at F23** and **17.0 cm at F43** in layer β, assigned to the climactic 6 May plume. These are reconstructions. The [accepted composite](../../../replay/chaiten-2008-composite-reported.csv) keeps the whole-bed and preservation questions separate. A β thickness would be a component minimum there, conditional on the material assignment and retention. The published loading column alone would give very different answers.
 
 [Reading index](index.md) · [Numbered panels](panels.svg) · [Load inversion](inversion.csv) · [Coordinate review](positions.csv) · [Independent rounding tests](../rounding/README.md) · [Cross-plots and distal errors](crosschecks/README.md) · [Parent audit](../README.md)
 

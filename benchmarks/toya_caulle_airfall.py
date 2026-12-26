@@ -178,7 +178,7 @@ def toya():
 def build(slug):
     rows, vent, extra = caulle() if slug == CAULLE else toya()
     edition, target = CASES[slug]
-    stem = ROOT / "data/inputs" / f"{slug}-{edition}"
+    stem = ROOT / ("data/replay" if slug == CAULLE else "data/inputs") / f"{slug}-{edition}"
     files = publication_files(slug, vent, target, rows, Path(f"{stem}-reported.csv"), Path(f"{stem}-fitting.csv"))
     files.update({ROOT / "data/audits" / slug / name: value for name, value in extra.items()})
     receipt = ROOT / "data/audits" / slug / "provenance.json"

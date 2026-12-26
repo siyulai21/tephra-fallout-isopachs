@@ -61,7 +61,7 @@ This reconstruction combines 253 field totals from Shatto et al., nine complete 
 
 The [584 source records](../../data/audits/tajogaite-2021/localities.csv) include 151 distinct zero reports retained for inspection. No common detection limit is documented. A further 66 observations have the count, location and precision expected of the drone-derived height differences. Individual method flags are missing. We keep these outside the bed fit. The [field audit](../../data/audits/tajogaite-2021/README.md) also records rejected and conflicting depths.
 
-[Reported CSV](../../data/inputs/tajogaite-2021-field-surveys-reported.csv) · [Fitting CSV](../../data/inputs/tajogaite-2021-field-surveys-fitting.csv) · [Sources](../../data/sources/tajogaite-2021/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/replay/tajogaite-2021-field-surveys-reported.csv) · [Fitting CSV](../../data/replay/tajogaite-2021-field-surveys-fitting.csv) · [Sources](../../data/sources/tajogaite-2021/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 

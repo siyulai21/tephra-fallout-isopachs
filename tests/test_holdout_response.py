@@ -191,7 +191,7 @@ def test_counts_and_example_use_raw_extent_and_supported_targets(capsys):
     from src.empirical_isopach.core.audit import audited_data
     from src.empirical_isopach.models.wrapped_angular.validation import DESIGNS, partitions
 
-    source = receipts.ROOT / "data/inputs/tambora-supplied-observations.csv"
+    source = receipts.ROOT / "data/replay/tambora-supplied-observations.csv"
     data, meta = audited_data(source)
     masks = {f"{d}-{k}": {"train": train.row_ids.tolist(), "test": test.row_ids.tolist()}
              for d in DESIGNS for k, train, test in partitions(data, meta, source, d)}

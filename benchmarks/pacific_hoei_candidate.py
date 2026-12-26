@@ -14,9 +14,9 @@ from benchmarks.pacific_hoei_miyaji import BASE, REVIEW, as_csv, require
 SOURCE, AUDIT = BASE/"opening-candidate", REVIEW/"opening-candidate"
 SLUG = "fuji-hoei-revision/opening-candidate"
 STEM = "fuji-1707-ho-ia-revision"
-REPORT = ROOT/f"data/inputs/{STEM}-reported.csv"
-FIT = ROOT/f"data/inputs/{STEM}-fitting.csv"
-RELEASE = ROOT/"data/inputs/fuji-1707-unit-a-reported.csv"
+REPORT = ROOT/f"data/replay/{STEM}-reported.csv"
+FIT = ROOT/f"data/replay/{STEM}-fitting.csv"
+RELEASE = ROOT/"data/replay/fuji-1707-unit-a-reported.csv"
 TITLE = ("Candidate. Preserved opening white pumice fallout of Fuji on 16 December 1707, "
          "Ho-Ia or A. Excludes probable Ho-Ib, unresolved composites and proximal surge.")
 LOCK = "7cc64abaf9514df3d350f72100ca58ebe05a93a088d692a583fc210285bfdc91"
@@ -27,7 +27,10 @@ def file_hashes():
     require(sha256(path.read_bytes()).hexdigest() == LOCK, "Review source pin")
     checks = json.loads(path.read_bytes())
     for k, v in checks.items():
-        require(sha256((ROOT/k).read_bytes()).hexdigest() == v, f"Review {k}")
+        path = ROOT / k
+        if path.parent == ROOT / "data/inputs" and path.name.startswith("fuji-1707-unit-a-"):
+            path = ROOT / "data/replay" / path.name
+        require(sha256(path.read_bytes()).hexdigest() == v, f"Review {k}")
     return checks
 
 

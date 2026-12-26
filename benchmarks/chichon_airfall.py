@@ -91,7 +91,7 @@ def build():
         raise ValueError("Check the vent hemispheres")
     vent = (-float(lon[:-1]), float(lat[:-1]))
     source("EC_wind.txt")
-    data = ROOT / "data/inputs"
+    data = ROOT / "data/replay"
     return publication_files(SLUG, vent, DEFINITION, field_rows(), data / f"{STEM}-reported.csv",
                              data / f"{STEM}-fitting.csv")
 

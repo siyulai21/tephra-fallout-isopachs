@@ -27,7 +27,7 @@ PREVIOUS = {
     coastal.REPORTED: "aaabd866a4f8fb9b389f046aa4467ae7d87f18ecab20f550a592e9ec5df5e407",
     coastal.FITTING: "bb125a01929f738f46022eeedba6a1afcdc004fba259e064268e65a690a88927",
     coastal.OUT/"additions.csv": "86fb20f331ade1c7572b1124834ff428f8f97ec77359326170a764da18c696a3",
-    coastal.OUT/"provenance.json": "107eac0ed433496821627d4b439242558704df031e90ac7f4b7486e95f49e2ec",
+    coastal.OUT/"provenance.json": "de06bb93c1fc9027a7a3a00aeb38f6fc8f8baeaf7162baa6708ba3fd959a6e80",
     SEARCH/"ruggieri.csv": "a3e9987907753ca7ab0cc3c6d10f450092c3d77d42b3e322cf55bb2bf63c5bbb",
     SEARCH/"originals.csv": "0b9a91601a90c2e2ad3cf30c90f9182f00387b7f0096285ffaf825d0c08f175b",
 }

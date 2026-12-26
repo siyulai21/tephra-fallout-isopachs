@@ -12,7 +12,9 @@ The [stratigraphic photograph at Ichikizuka](https://ars.els-cdn.com/content/ima
 
 ## Survey reuse and unit checks
 
-Magill, Mannen, Connor, Bonadonna and Connor (2015), [Simulating a multi-phase tephra fall event](https://doi.org/10.1007/s00445-015-0967-2), *Bulletin of Volcanology* 77, 81. [Open article PDF](s00445-015-0967-2.pdf) · [Original electronic supplements 1–5](Magill-2015-ESM.zip). The article is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The five publisher PostScript files are packaged together without changing their contents. The receipt identifies each member and its download.
+Magill, Mannen, Connor, Bonadonna and Connor (2015), [Simulating a multi-phase tephra fall event](https://doi.org/10.1007/s00445-015-0967-2), *Bulletin of Volcanology* 77, 81. [Original electronic supplements 1–5](Magill-2015-ESM.zip). The article is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The five publisher PostScript files are packaged together without changing their contents. The receipt identifies each member and its download.
+
+The dated upstream receipt records the files preserved at acquisition. The article is now available by reference. With the article absent, replay checks the signed Fig. 5 and Fig. 6 [transcriptions](../../audits/fuji-hoei-revision/magill-review/README.md) against the KML and supplement plots. To decode the PDF streams again, supply the matching local article under its receipt name.
 
 Page 4 specifies the density used to convert Miyaji's thicknesses to loadings and describes the Hongo layer. Table 1 gives the 69 Unit A stations. Pages 6 and 8 independently state the limiting loadings and the two distal observations. The authors reused Miyaji's survey. Their electronic supplement 1 provides a check of the units and identity of the **same** 69 stations. Only original KML coordinates and tabulated readings or explicit written thicknesses supply fitted fields. The check reproduces the positions and measured-axis abscissas by forward calculation. The inverted deposit and simulated accumulation supply no measurements.
 

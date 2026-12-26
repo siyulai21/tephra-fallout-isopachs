@@ -21,7 +21,7 @@ Use all six reported positive totals within 500 m of LM, including LM. Preserve 
 | LP34 | 64 | 350 | R18, 59 | 508 |
 | S268 | 140 | 450 | LP35, 428 | 579 |
 
-**LM never enters training.** All other groups are subsets of the original 282-site edition, using the [published fitting values](../../../../inputs/tajogaite-2021-field-surveys-fitting.csv) in unchanged order. The design uses six individually omitted targets and three distinct common training sets. The union of the six 500 m disks removes exactly the same training points as the 500 m LM disk. Keep the two definitions in the mask ledger, reuse the fit and count the result once. After detecting this identity and the lack of any training site as close to the vent as the targets under the 3 km screen, add the intermediate **1.5 km** challenge. This decision preceded all predictions for the new masks.
+**LM never enters training.** All other groups are subsets of the original 282-site edition, using the [published fitting values](../../../../replay/tajogaite-2021-field-surveys-fitting.csv) in unchanged order. The design uses six individually omitted targets and three distinct common training sets. The union of the six 500 m disks removes exactly the same training points as the 500 m LM disk. Keep the two definitions in the mask ledger, reuse the fit and count the result once. After detecting this identity and the lack of any training site as close to the vent as the targets under the 3 km screen, add the intermediate **1.5 km** challenge. This decision preceded all predictions for the new masks.
 
 | Design | Exclusion | Training records | Prior minima fitted as points | Use |
 |---|---|---:|---:|---|

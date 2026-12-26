@@ -19,7 +19,7 @@ from src.empirical_isopach.core.observations import read_observations
 OUT = REVIEW/"opening-study"
 WORK = ROOT/"results/pacific/hoei/opening"
 SOURCES = {
-    AUDIT/"receipt.json": "6345695f6180bc418ec18c3c441ec62803f3fb6bcb4d67e940b5b955f5827c52",
+    AUDIT/"receipt.json": "493ca08209612891e2fad0b90b2a4be11bbddf5b5bae51c329be979e67a859eb",
     REVIEW/"makuiwa-assignment/receipt.json": "21d9651d130c42d7c1e34205eaf15b84747e393dea6b5acda8844221f8ed9cc7",
 }
 BROAD = tuple(log(k) for k in ("011203-1", "020804-1", "090913-2"))

@@ -9,7 +9,7 @@ from benchmarks.sakurajima_satsuma import csv_bytes
 from benchmarks.wrapped_angular import calibration_calbuco_study as ledger
 
 AUDIT = original.AUDIT / "primary"
-REPORTED = ROOT / "data/inputs/calbuco-2015-primary-reported.csv"
+REPORTED = ROOT / "data/replay/calbuco-2015-primary-reported.csv"
 FITTING = REPORTED.with_name("calbuco-2015-primary-fitting.csv")
 MIXED = {"V-CAL028", "V-CAL029", "V-CAL030"}
 DUST = {f"V-CAL0{i}" for i in range(73, 80)}

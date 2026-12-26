@@ -132,7 +132,7 @@ def audit(study=STUDY):
     distinct = set()
     decisions, warnings = Counter(), Counter()
     for i, (case, source) in enumerate(CASES.items()):
-        raw = digest(BASE / "data" / "inputs" / source)
+        raw = digest(BASE / "data" / ("replay" if source.startswith("cordon-caulle-") else "inputs") / source)
         for j, (shape, controls) in enumerate(SHAPES.items()):
             old, fresh = bundle(study, i, case, j, shape, raw)
             distinct.update((old, *fresh))

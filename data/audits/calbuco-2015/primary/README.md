@@ -10,7 +10,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 **The corrected survey still has 205 sites. Two changed places.** Two documented upper bounds enter and two explicitly non-primary deposits leave. The [205-site reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/71b50ce8174ba52e5ce715d77f27aa432a4b377d/eruptions/calbuco-2015/README.md) estimates the combined airfall of 22–23 April. It cannot apportion the two pulses or remove all later ash, compaction, surface disturbance or lake focusing. The smaller 30 April event lies outside the target. Later measurements are imperfect proxies.
 
-[Reported depths](../../../inputs/calbuco-2015-primary-reported.csv) · [Fitting table](../../../inputs/calbuco-2015-primary-fitting.csv) · [335 decisions](localities.csv) · [30 probes](archive-sites.json) · [Nearby pairs](near-pairs.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json) · [Control site atlas](https://github.com/siyulai21/tephra-fallout-isopachs/blob/71b50ce8174ba52e5ce715d77f27aa432a4b377d/eruptions/calbuco-2015/observations/README.md)
+[Reported depths](../../../replay/calbuco-2015-primary-reported.csv) · [Fitting table](../../../replay/calbuco-2015-primary-fitting.csv) · [335 decisions](localities.csv) · [30 probes](archive-sites.json) · [Nearby pairs](near-pairs.csv) · [Coverage](coverage.csv) · [Source hashes](provenance.json) · [Control site atlas](https://github.com/siyulai21/tephra-fallout-isopachs/blob/71b50ce8174ba52e5ce715d77f27aa432a4b377d/eruptions/calbuco-2015/observations/README.md)
 
 ## Which evidence changed the input?
 
@@ -93,7 +93,7 @@ python -m benchmarks.andes_calbuco_primary --verify
 python -m benchmarks.andes_calbuco_comparison --verify
 python -m pytest -q tests/test_andes_calbuco_primary.py
 d=$(mktemp -d)
-tephra-isopachs fit --model wrapped-angular-covariance data/inputs/calbuco-2015-two-pulses-observations.csv --output "$d/control"
+tephra-isopachs fit --model wrapped-angular-covariance data/replay/calbuco-2015-two-pulses-observations.csv --output "$d/control"
 tephra-isopachs fit --model wrapped-angular-covariance calbuco-2015 --output "$d/primary"
 python -m benchmarks.andes_calbuco_comparison --fit "$d/arms"
 ~~~

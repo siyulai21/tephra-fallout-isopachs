@@ -15,7 +15,7 @@ from math import atan2, comb, cos, degrees, prod, radians, sin
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORTS = "data/inputs/aniakchak-1931-t1-nicholson-2003-reported.csv"
+REPORTS = "data/replay/aniakchak-1931-t1-nicholson-2003-reported.csv"
 STUDY = "data/audits/aniakchak-1931/ash/"
 HASHES = {
     REPORTS: "782780f98ecfab66a33efd7dd0309d2a711219622252a3ad1310837832ce1444",

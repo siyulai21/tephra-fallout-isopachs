@@ -29,7 +29,7 @@ def test_offline_replay_and_preceding_edition():
     assert receipt["source_sha256"] == {
         p.name: sha256(p.read_bytes()).hexdigest() for p in h.SOURCE.iterdir() if p.is_file() and p.suffix != ".md"
     }
-    previous = h.INPUT / f"{h.original.STEM}-reported.csv"
+    previous = h.INPUT.parent / "replay" / f"{h.original.STEM}-reported.csv"
     assert sha256(previous.read_bytes()).hexdigest() == h.PREVIOUS_SHA256
     assert read_csv(h.REPORTED)[:180] == read_csv(previous)
     assert receipt["fitting_sha256"] == sha256(files[h.FITTING]).hexdigest()

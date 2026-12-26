@@ -152,7 +152,7 @@ def build(plates=False):
     counts = Counter(r["kind"] for r in rows if r["kind"])
     if counts != {"measurement": 137, "interval": 6, "upper_limit": 4}:
         raise ValueError(f"Unexpected Rn-C evidence inventory: {counts}")
-    data = ROOT / "data/inputs"
+    data = ROOT / "data/replay"
     files = publication_files(SLUG, vent, DEFINITION, rows, data / f"{STEM}-reported.csv", data / f"{STEM}-fitting.csv")
     files[AUDIT / "registration.csv"] = csv_bytes(list(grid[0]), grid)
     with Image.open(SRC / "smith-fig4-14.png") as image:

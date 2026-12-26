@@ -18,7 +18,7 @@ The [IAVCEI file](../../sources/el-chichon-1982/thickness.txt) supplied by Steve
 
 ## Replaying the field table
 
-There are 69 lines of data after the five-line header, all at distinct geographic positions. The file contains no field codes. Each stable ID uses the original one-based physical line, so ECB-006 refers to the first station. The [reported](../../inputs/el-chichon-1982-carey-1986-reported.csv) and [fitting](../../inputs/el-chichon-1982-carey-1986-fitting.csv) files contain the same **63 positive thicknesses**, spanning 1 to 200 mm or 0.1 to 20 cm. Six zeros remain available for unconditioned predictions.
+There are 69 lines of data after the five-line header, all at distinct geographic positions. The file contains no field codes. Each stable ID uses the original one-based physical line, so ECB-006 refers to the first station. The [reported](../../replay/el-chichon-1982-carey-1986-reported.csv) and [fitting](../../replay/el-chichon-1982-carey-1986-fitting.csv) files contain the same **63 positive thicknesses**, spanning 1 to 200 mm or 0.1 to 20 cm. Six zeros remain available for unconditioned predictions.
 
 - Divide the first column, Thickness(mm), by ten for centimetres. Retain 1.5 mm at ECB-009 as 0.15 cm.
 - Use the authors' degrees, minutes and seconds. Apply the western sign to the whole longitude. A resolution of 15 arcseconds is common, or about 440–460 m per step here. The exported decimal places permit replay and imply no survey precision.

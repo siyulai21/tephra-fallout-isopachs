@@ -27,7 +27,7 @@ This table describes the original 72 positions. The [revision](LAYERS.md#island-
 | Shelikof and adjacent shelf | 22 | 12 | Reconcile 25 intervals, including three additional intervals in the same cores. |
 | Brown Bear | 8 | 5 | Hold a possible concentration and two possible mixtures. |
 
-[Reported observations](../../inputs/novarupta-1912-airfall-reported.csv) retain original event types. [Fitting observations](../../inputs/novarupta-1912-airfall-fitting.csv) apply the [minimum convention](../../../docs/methods/reported-minimum-fitting.md) once per accepted minimum. A ledger `>` represents a minimum, including interpreted ≥ endpoints. The [archive probes](archive-sites.json) cover 14 additional uncertain records. They supply no training thickness. Retain 507G1 and 542S1 at archive coordinates for screening only.
+[Reported observations](../../replay/novarupta-1912-airfall-reported.csv) retain original event types. [Fitting observations](../../replay/novarupta-1912-airfall-fitting.csv) apply the [minimum convention](../../../docs/methods/reported-minimum-fitting.md) once per accepted minimum. A ledger `>` represents a minimum, including interpreted ≥ endpoints. The [archive probes](archive-sites.json) cover 14 additional uncertain records. They supply no training thickness. Retain 507G1 and 542S1 at archive coordinates for screening only.
 
 ### What can be added?
 

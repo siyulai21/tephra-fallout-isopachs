@@ -10,8 +10,8 @@
 |---|---|
 | Rosi et al. PDF, 18 pages | `fda8cbf927d2279b4ccf0366c9ec1d8d05293a06270feade30f3dcf7106c8283` |
 | [Localities](../../../../data/audits/Pinatubo-1991/reaudit/localities.csv) | `3c4e2992297c6fa95f029e18f1b127313bea26f8f1e1067791548927e59bcab0` |
-| [Reported](../../../../data/inputs/pinatubo-1991-layer-c-field-review-reported.csv) | `2f895e0a143a0097a651cd25458059eff7c1b4e939ac70193b2b64a53ef4e8e8` |
-| [Fitting](../../../../data/inputs/pinatubo-1991-layer-c-field-review-fitting.csv) | `f2726bad82f67bfc76cb74c83e6fa2499b36d9a25cfcc04e7cb9626a1d292aed` |
+| [Reported](../../../../data/eruptions/Pinatubo_1991_layer_C_reviewed.csv) | `2f895e0a143a0097a651cd25458059eff7c1b4e939ac70193b2b64a53ef4e8e8` |
+| [Fitting](../../../../data/eruptions/Pinatubo_1991_layer_C_reviewed_minimum_fit.csv) | `f2726bad82f67bfc76cb74c83e6fa2499b36d9a25cfcc04e7cb9626a1d292aed` |
 | [Posterior](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/artifacts-latest/pinatubo-1991-layer-c-posterior.npz) | `2a361ff85d91ed1cff9d71a8a8ce16249914347a1a75902741b08018c84de022` |
 | [Report](https://github.com/siyulai21/tephra-fallout-isopachs/blob/c00cc436ec2b43e17f998d075ac5e4f38ca95a0f/eruptions/pinatubo-1991-layer-c/results/wrapped-angular-covariance/report.json) | `19b5708a6b56cb5009e14ddc8db18c688673f38d0bb004fc3ecc752b7833a27f` |
 

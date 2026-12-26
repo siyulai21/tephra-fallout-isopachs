@@ -191,7 +191,7 @@ def resurvey(rows):
 
 def build():
     vent, rows = survey()
-    data = ROOT / "data/inputs"
+    data = ROOT / "data/replay"
     files = publication_files(SLUG, vent, DEFINITION, rows, data / f"{STEM}-reported.csv",
                               data / f"{STEM}-fitting.csv")
     comparison = resurvey(rows)

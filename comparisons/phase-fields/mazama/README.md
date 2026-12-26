@@ -12,7 +12,7 @@ These are development comparisons with the current 304 locations. The principal 
 
 ## What is measured at the same place?
 
-[Young’s Appendix](../../../data/audits/Mazama/young1990-appendix1.csv) has separate positive lower (L) and upper (U) pumice readings at 100 of [138 sections](sections.csv). Of 106 Appendix IDs used directly in the [release](../../../data/inputs/mazama-young-sections-reported.csv), 97 have both. Three additional pairs have [possible duplicates](links.csv) in later fieldwork. Neither they nor six joined readings enter the comparison. The [inventory](../sources/young.csv) and [numbered register](../../../data/audits/Mazama/young-marker-review/section-register.csv) retain the other decisions.
+[Young’s Appendix](../../../data/audits/Mazama/young1990-appendix1.csv) has separate positive lower (L) and upper (U) pumice readings at 100 of [138 sections](sections.csv). Of 106 Appendix IDs used directly in the [release](../../../data/eruptions/Mazama_young_centroids.csv), 97 have both. Three additional pairs have [possible duplicates](links.csv) in later fieldwork. Neither they nor six joined readings enter the comparison. The [inventory](../sources/young.csv) and [numbered register](../../../data/audits/Mazama/young-marker-review/section-register.csv) retain the other decisions.
 
 | Direct sections | Count | Added cm, median (range) | Median increase over U | ≥10% | ≥25% | ≥50% |
 |---|---:|---:|---:|---:|---:|---:|

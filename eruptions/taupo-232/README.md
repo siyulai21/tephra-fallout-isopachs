@@ -59,7 +59,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 Smith logged 198 sections. The accepted records describe the Rotongaio C bed of phase 4. Four ranges start at zero and retain only an upper limit. The appendix and original field map provide the site crosswalk.
 
-[Reported CSV](../../data/inputs/taupo-232-smith-rnc-reported.csv) · [Fitting CSV](../../data/inputs/taupo-232-smith-rnc-fitting.csv) · [Field audit](../../data/audits/taupo-232/README.md) · [Sources](../../data/sources/taupo-232/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/replay/taupo-232-smith-rnc-reported.csv) · [Fitting CSV](../../data/replay/taupo-232-smith-rnc-fitting.csv) · [Field audit](../../data/audits/taupo-232/README.md) · [Sources](../../data/sources/taupo-232/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 

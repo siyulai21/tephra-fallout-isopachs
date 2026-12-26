@@ -59,7 +59,7 @@ ODP Hole 797B in the Yamato Basin contains a 3 cm Aso-4 bed. At Yasuda on the Og
 |---:|---:|---:|---:|---:|
 | 116 | 89 | 3 | 9 | 15 |
 
-[Reported CSV](../../data/inputs/aso-4-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-occurrence-review-fitting.csv) · [Field audit](../../data/audits/Aso-4/occurrence-review/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/Aso-4_occurrence_review.csv) · [Fitting CSV](../../data/eruptions/Aso-4_occurrence_review_fit.csv) · [Field audit](../../data/audits/Aso-4/occurrence-review/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 

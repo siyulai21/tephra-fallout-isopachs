@@ -30,7 +30,7 @@ What if AC-05 stays? Cut the circle there. The interior of a gap can contain at 
 
 ## Change the bearings
 
-For a fresh calculation use the [reported positions](../../../inputs/aniakchak-1931-t1-nicholson-2003-reported.csv) and the fixed Main Crater location. Measure the initial direction to each station on a unit sphere, or use the geodesic on the WGS84 ellipsoid. Neither calculation requires the fitted coordinate transform. **Recompute the reference gap in each geometry** before comparing all choices.
+For a fresh calculation use the [reported positions](../../../replay/aniakchak-1931-t1-nicholson-2003-reported.csv) and the fixed Main Crater location. Measure the initial direction to each station on a unit sphere, or use the geodesic on the WGS84 ellipsoid. Neither calculation requires the fitted coordinate transform. **Recompute the reference gap in each geometry** before comparing all choices.
 
 | Angular convention | All 37, degrees | Without the five ash assignments, degrees |
 |---|---:|---:|

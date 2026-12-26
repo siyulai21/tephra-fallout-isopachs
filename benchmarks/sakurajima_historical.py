@@ -10,6 +10,7 @@ import unicodedata
 
 from pyproj import Geod
 
+from benchmarks.source_documents import cited_documents
 from benchmarks.sakurajima_satsuma import BOOKS, SRC as WORKBOOKS, csv_bytes, sheet
 from src.empirical_isopach.core.fitting import fitting_bytes
 
@@ -131,17 +132,8 @@ def build(unit, verify):
             vent="JMA Minamidake summit reference, 31°34′38″ N 130°39′32″ E. Both events erupted from flank vents.",
             sources=sorted(
                 [dict(file=str(p.relative_to(ROOT)), sha256=sha256(p.read_bytes()).hexdigest()) for p in sources]
-                + (
-                    []
-                    if (SOURCES / "Nishihara-Fig-S1.pdf").is_file()
-                    else (
-                        print("Nishihara-Fig-S1.pdf: absent locally (non-redistributable third-party source); bytes not verified live.")
-                        or [dict(
-                            file="data/sources/sakurajima-historical/Nishihara-Fig-S1.pdf",
-                            sha256="ccdfbef6797bcd1a701577e5b1020ee2137ffa53908feb19ca805edb5dd9f8f1",
-                        )]
-                    )
-                ),
+                + [dict(file=str((SOURCES / name).relative_to(ROOT)), sha256=digest)
+                   for name, digest in cited_documents(SOURCES).items() if SOURCES / name not in sources],
                 key=lambda item: (
                     item["file"].startswith("data/sources/sakurajima-historical/"),
                     item["file"].startswith("data/sources/sakurajima-historical/anei-review/"),
@@ -151,7 +143,7 @@ def build(unit, verify):
     if unit == "P2":
         provenance["preceding_release"] = {
             "revision": "8bcef9e98d0277b867ced47ff5a393808e1f64be",
-            "input": "data/inputs/sakurajima-anei-p2-observations.csv",
+            "input": "data/replay/sakurajima-anei-p2-observations.csv",
             "sha256": "55a8951a70a7bcf21e2c7f4cf7815682585a7dd559170d3b99d57db394fb7f10",
             "observations": 74,
         }

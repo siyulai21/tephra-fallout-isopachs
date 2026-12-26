@@ -88,7 +88,7 @@ def test_speedway_comparison_uses_both_editions_at_equal_draw_counts():
     rows = read_csv(audit / "refinement.csv")
     grouped = {}
     for value, suffix in (("4", ""), ("3.5", "-speedway")):
-        path = ROOT / f"data/inputs/fuji-1707-unit-a{suffix}-fitting.csv"
+        path = ROOT / f"data/replay/fuji-1707-unit-a{suffix}-fitting.csv"
         digest = sha256(path.read_bytes()).hexdigest()
         steps = [r for r in rows if r["speedway_cm"] == value and r["input_sha256"] == digest]
         assert [int(r["draws_per_population"]) for r in steps] == [4096, 16384]
@@ -141,7 +141,7 @@ def test_field_correlations_limits_and_units():
 def test_askja_rim_sections_and_atlas_credits():
     from benchmarks.principal_input_sources import provenance_reader
 
-    rows = read_csv(ROOT / "data/inputs/askja-1875-sparks-layer-d-reported.csv")
+    rows = read_csv(ROOT / "data/replay/askja-1875-sparks-layer-d-reported.csv")
     entries = {r["EvidenceID"]: r for r in rows}
     _, lookup = provenance_reader("askja-1875")
     x1, meara = entries["ASK-X1"], entries["ASK-0761"]

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STUDY = Path("comparisons/wrapped-angular-covariance/calibration/calbuco-2015")
 MANIFEST = STUDY / "sources/manifest.json"
 MINGARI = Path("data/sources/calbuco-2015/calbuco2015.zip")
-ACCEPTED = Path("data/inputs/calbuco-2015-two-pulses-observations.csv")
+ACCEPTED = Path("data/replay/calbuco-2015-two-pulses-observations.csv")
 DIGESTS = {
     MANIFEST: "4fa2bc8d2939ad2abf154701995f0df0eb26adc3a41abf920d96c354f225b538",
     MINGARI: "9b271e1a114167fca6e41bac14cc088b1783913b7a22f13e092041399bc619ac",

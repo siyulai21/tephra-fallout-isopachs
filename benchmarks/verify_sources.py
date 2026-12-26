@@ -186,6 +186,23 @@ def main():
         from scripts.release_artifacts import ensure_artifacts
 
         ensure_artifacts()
+    if not args.list and (not args.case or "mazama" in args.case):
+        from benchmarks.source_documents import check_document
+
+        folder = ROOT / "data/sources/mazama"
+        manifest = (folder / "source-manifest.json").read_bytes()
+        receipt = json.loads((ROOT / "data/audits/Mazama/original-payload-verification.json").read_bytes())
+        if sha256(manifest).hexdigest() != receipt["source_manifest_sha256"]:
+            raise ValueError("Review the Mazama source inventory")
+        linked = 0
+        for source in json.loads(manifest):
+            path = folder / source["file"]
+            if not source["bundled"] and not path.exists():
+                linked += 1
+                continue
+            if not check_document(path, receipt["sources_verified"][source["file"]]):
+                raise FileNotFoundError(path)
+        print(f"Mazama: {linked} linked originals absent locally. Their bytes were not checked.")
     pending = PENDING.intersection(args.case) if args.case else PENDING
     for slug in sorted(pending):
         print(f"{slug}: accepted source audit pending. Check the provisional crosswalk and sensitivity separately.", flush=True)

@@ -13,6 +13,9 @@ from .partial_report import table, average, EXPERIMENT
 CASE = "mount-st-helens-1980"
 HERE = arch.HERE / "exchange"
 JOB = "89c950829584c980368523eb401fb2da53fb4b6cce49bd9977b20eb0e2485652"
+# The original JOB remains part of each archived identity. Only the trial
+# module pin changed in the worker for the relocated input directories.
+REPLAY_JOB = "758d3d4f8f99f258645980a40ec8fa4b0198a9f7dc492f9d978ccc676f2cfafe"
 SETS = {"neither": [], "jd1": [96], "jd21": [115], "both": [96, 115]}
 CONTROL = {"jd1": "distal-0", "jd21": "geographic-3"}
 FIELDS = ("observed", "primary", "bed", "score", "historical_score", "cdf")
@@ -22,7 +25,7 @@ def design():
     path = arch.HERE / arch.ARCHIVE
     arch.need(arch.digest(gzip.decompress(path.read_bytes())) == EXPERIMENT, "Original records changed")
     arch.need(
-        arch.digest(Path(__file__).with_name("partial_exchange.py").read_bytes()) == JOB, "Worker mismatch"
+        arch.digest(Path(__file__).with_name("partial_exchange.py").read_bytes()) == REPLAY_JOB, "Worker mismatch"
     )
     original, _ = arch.read(path)
     rows = arch.evidence(CASE)

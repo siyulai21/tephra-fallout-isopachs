@@ -19,7 +19,7 @@ def test_extension_changes_only_lake():
     expected = {
         teo.FITTING: "57e58470b2a8134a6576bfa9af31a7f23b58a560cae454035ecddc686d5d570b",
         teo.REPORTED: "9b115bd221e511432a8c134be38050d080d87547ca1d82ff818b96a1bdbba34d",
-        teo.OUT/"provenance.json": "87801129443624cf59904633006565909f8ec9c3b0ab44e7f255a9fd4d47abd1",
+        teo.OUT/"provenance.json": "73294ea35c6e5b593b1b7deaf3c39ad3a7832cff4c3cc669ad285639d4a86817",
         teo.OUT/"archive-sites.json": "dd7b4566afcc8a4f63c58610456718a9a5ede7ac9eb60146570e877fe61f1de6",
     }
     for p, checksum in expected.items():

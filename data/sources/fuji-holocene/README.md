@@ -9,8 +9,8 @@ The [source receipt](upstream.json) gives public locators, byte counts and SHA-2
 | GSJ open file | Material retained | Use |
 |---|---|---|
 | [601](https://www.gsj.jp/publications/pub/openfile/openfile0601.html) | [Eastern sections](gsj_openfile_601.xlsx) | Yamamoto’s 22 logs matched individually to OFR 732 |
-| [626](https://www.gsj.jp/publications/pub/openfile/openfile0626.html) | [Original summit profiles](gsj_openfile_626.pdf) and [transcription](summit-sections.csv) | All 23 pages, with component and unit columns, including unmeasured beds |
-| [691](https://www.gsj.jp/publications/pub/openfile/openfile0691.html) | [File 2](gsj_openfile_691_2.pdf) | Hōei crater exposure also in OFR 626 p. 23. The locality name refers to the later crater |
+| [626](https://www.gsj.jp/publications/pub/openfile/openfile0626.html) | [Original summit profiles](https://www.gsj.jp/data/openfile/no0626/gsj_openfile_626.pdf) and [transcription](summit-sections.csv) | All 23 pages, with component and unit columns, including unmeasured beds |
+| [691](https://www.gsj.jp/publications/pub/openfile/openfile0691.html) | [File 2](https://www.gsj.jp/data/openfile/no0691/gsj_openfile_691.zip) | Hōei crater exposure also in OFR 626 p. 23. The locality name refers to the later crater |
 | [702](https://www.gsj.jp/publications/pub/openfile/openfile0702.html) | [Sites](gsj_openfile_702_1.xlsx), [published volume analysis](gsj_openfile_702_2.xlsx), [external samples](gsj_openfile_702_3.xlsx), [summit samples](gsj_openfile_702_4.xlsx) | Register of 233 localities and independent checks on labels, assignments and published comparisons |
 | [732](https://www.gsj.jp/publications/pub/openfile/openfile0732.html) | [Stratigraphy](gsj_openfile_732_1.xlsx), [station register](gsj_openfile_732_2.xlsx), [profiles](gsj_openfile_732_3.xlsx) | Yamamoto’s revised and expanded 62 sections. The log identifiers, positions, cumulative depths and subbeds can be checked independently |
 | [777](https://www.gsj.jp/publications/pub/openfile/openfile0777.html) | [Crater polygons](Fuji_craters.zip) and [event workbook](OpenFile_Fuji_Craters_Eruptions.xlsx) | Present crater and named cone geometry used for geographic proxies |
@@ -46,7 +46,7 @@ Sources for the GSJ reports, sections and crater data are the Geological Survey 
 
 ## Replay from the repository root
 
-Use the project Python environment. The PDF transcription check additionally requires Poppler `pdftotext`.
+Use the project Python environment. The optional `--verify-pdf` transcription check requires Poppler `pdftotext` and local copies of OFR 626 and OFR 691 file 2 under the names in [the acquisition receipt](upstream.json). The default replay checks the signed transcription and reports absent originals.
 
 ```sh
 python -m benchmarks.pacific_fuji --verify

@@ -1,6 +1,7 @@
 """Small independent checks on the T1 release and the two follow-up diagnostics."""
 
 from collections import Counter
+from hashlib import sha256
 import json
 
 import numpy as np
@@ -25,7 +26,14 @@ def test_registered_runs_and_probes():
     engine = json.loads((PACKET / "report.json").read_bytes())["engine_sha256"]
     engines = {"reference": "e2399f0abcd2bcd45245d4300982388064181bbe76b684daf71116da03cc3916",
                "accelerated": engine}
-    prefit = verify_prefit()
+    # Check both editions. The relocated CSVs still have the original hashes.
+    assert verify_prefit() == "f23e466339a5e1bda1bc8ee58cb2fa39ee093bdbe12def20872dcfd0c6a96d0c"
+    prefit = "f64b180d5b3497cf43a125ca6a4f218b6e1fb31db1b6cb538d3c266927fb3aca"
+    historical = (AUDIT / "prefit.sha256").read_bytes().replace(
+        b"data/replay/", b"data/inputs/"
+    ).replace(b"c4dded5475c2c854ddbd27ee44145527f41b993a7c29ff7bcbd58f53b42b5a1d",
+              b"97ba7c2270d598a200268b9b763777c7536805b57eed6dbdd63ddb323daa2455")
+    assert sha256(historical).hexdigest() == prefit
     reference = {}
     for backend, expected in engines.items():
         rows = read_csv(DEST / f"{backend}-volumes.csv")

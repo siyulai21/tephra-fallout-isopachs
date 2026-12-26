@@ -1,6 +1,6 @@
 # U1 · Basal lapilli-rich fallout on St Vincent
 
-[Station decisions](localities.csv) · [59 measured sites](../../../inputs/soufriere-st-vincent-2021-u1-table-s1-observations.csv) · [Archive](archive-sites.json) · [Input audit](provenance.json) · [Joint source review](../README.md)
+[Station decisions](localities.csv) · [59 measured sites](../../../replay/soufriere-st-vincent-2021-u1-table-s1-observations.csv) · [Archive](archive-sites.json) · [Input audit](provenance.json) · [Joint source review](../README.md)
 
 Use U1 to study the **preserved bulk depth of the basal fall unit**, in cm. It spans several explosions during 9–10 April 2021. It can include an initial finer part, a coarser upper part and local concentrations of altered fragments. A thin brown laminated ash commonly marks its contact with [U2](../u2/README.md). The thin contact and lateral grain-size changes complicate recognition where the unit is only a few millimetres thick.
 
