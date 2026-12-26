@@ -60,19 +60,38 @@ def test_sparse_training_forecasts_do_not_claim_a_direction():
     assert np.isfinite(field.quartiles(x)).all()
 
 
-def test_inner_excess_requires_distinct_sites_and_decays():
+def test_thinning_preserves_order_and_has_no_jump_at_a_site_radius():
     d = observations()
-    r = np.linalg.norm(d.xy, axis=1)
-    residual = 3.*(r < 2.)
-    scale, lift = survey._inner(d, r, residual)
-    assert 0. < lift < 3. and 1.5 <= scale <= 3.1
-    indices = np.r_[0, 0, 0, 0, 1, 2, np.arange(4, len(r))]
-    assert survey._inner(d.subset(indices), r[indices], residual[indices])[1] == 0.
-    assert survey._inner(d, r, -residual)[1] == 0.
-    f = replace(survey.fit(d, 0.), scale=scale, lift=lift)
-    test = np.array([[0., 0.], [100., 0.]])
-    delta = f.median(test)-replace(f, lift=0.).median(test)
-    assert delta[0] == pytest.approx(lift) and 0 <= delta[1] < 1.e-5
+    f = survey.fit(d, 0.)
+    t = f.thinning
+    r = np.r_[0., np.geomspace(.001, f.earth.rho_max, 1000)]
+    level = np.full_like(r, 2.)
+    low = t.apply(level, 1., r)
+    high = t.apply(level+1., 1., r)
+    assert (np.diff(low) <= 1.e-12).all()
+    np.testing.assert_allclose(high-low, t.contrast)
+    assert t.contrast > 0
+    # One global amplitude anchor, independent of any particular contour.
+    pivot = f.model.pivot[0]
+    radius = np.median(f.earth.rho(d.xy))
+    z = t.apply(np.array([pivot]), pivot, np.array([radius]))
+    assert z[0] == pytest.approx(pivot)
+
+
+def test_smooth_profile_survives_one_removed_proximal_reading():
+    d = observations()
+    d.log_value[:4] += 2.
+    earth = survey.EarthDomain.wgs84(0.)
+    baseline = survey._shape(d, earth)
+    # Isolate the calibration from changes to the underlying geometry.
+    x = np.array([[0., 0.]])
+    raw = baseline.logs(x)[:, 0]
+    predictions = []
+    for omit in [None, 0, 1, 2, 3]:
+        subset = d if omit is None else d.subset(np.arange(len(d.xy)) != omit)
+        t = survey._thinning(subset, earth, baseline)
+        predictions.append(t.apply(raw, baseline.pivot[0], earth.rho(x))[0])
+    assert np.ptp(predictions) < np.log(2.)
 
 
 def test_smaller_steering_proposals_still_require_the_bend_screen(monkeypatch):
@@ -93,12 +112,13 @@ def test_smaller_steering_proposals_still_require_the_bend_screen(monkeypatch):
     np.testing.assert_array_equal(result.log_cm(d.xy), plain.log_cm(d.xy))
 
 
-def test_continuation_preserves_supported_levels_and_damps_remote_tail():
+def test_median_matches_one_profile_at_all_distances():
     d = observations()
-    f = replace(survey.fit(d, 0.), lift=0.)
-    near = f.model.logs(d.xy)[:, 0]
-    z = f.median(d.xy)
-    np.testing.assert_allclose(z[near >= f.threshold], near[near >= f.threshold])
-    assert np.all(z[near < f.threshold] < f.threshold)
-    outer = np.array([[f.earth.rho_max * f.earth.axis_scale, 0.]])
-    assert f.median(outer)[0] < f.threshold
+    f = survey.fit(d, 0.)
+    r = np.r_[0., f.earth.rho(d.xy), f.earth.rho_max]
+    xy = np.c_[r*f.earth.axis_scale, np.zeros(len(r))]
+    g = f.model.logs(xy)[:, 0]
+    expected = f.thinning.apply(g, f.model.pivot[0], r)
+    np.testing.assert_allclose(f.median(xy), expected)
+    assert np.isfinite(expected).all()
+    assert expected[-1] < expected[0]

@@ -3,6 +3,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 from scipy.optimize import minimize
+from scipy.special import logsumexp
 
 from ..core.distributions import Marginals
 from ..core.earth import EarthDomain
@@ -51,25 +52,71 @@ def _shape(data, earth):
     return Profile((shape,), pivot, fit.x[None, :])
 
 
-def _inner(data, r, residual):
-    """A positive, radially decreasing log lift for a resolved proximal excess."""
-    keep = ~data.censored | data.interval
-    xy, first, inverse, counts = np.unique(
-        data.xy[keep], axis=0, return_index=True, return_inverse=True, return_counts=True)
-    if len(xy) < 8:
-        return 1., 0.
-    radii = r[keep][first]
-    fourth = np.partition(radii, 3)[3]
-    scale = min(2.*fourth, .15*np.median(radii))
-    if scale <= 0. or fourth > scale:
-        return 1., 0.
-    h = 1./(1.+(r[keep]/scale)**4)
-    w = 1./counts[inverse.ravel()]
-    score = (h*w) @ np.clip(residual[keep], -4., 4.)
-    information = (h*w) @ h
-    penalty = .5*np.log(2.)*np.sqrt(information)
-    value = np.clip((score-penalty)/(.25+information), 0., np.log(32.))
-    return scale, value
+# The same octave lattice for every survey, from about a metre to Earth.
+# The basis at zero is defined by continuity.
+def _basis(r, knots):
+    return 1./(1.+(r[:, None]/knots)**4)
+
+
+@dataclass(frozen=True)
+class Thinning:
+    """One monotone log-radius function and one positive log contrast."""
+
+    knots: np.ndarray
+    centre: np.ndarray
+    weight: np.ndarray
+    contrast: float
+
+    def apply(self, raw, pivot, r):
+        result = pivot + self.contrast*(raw-pivot)
+        for start in range(0, len(r), 8192):
+            s = slice(start, start+8192)
+            result[s] += (_basis(r[s], self.knots)-self.centre) @ self.weight
+        return result
+
+
+def _thinning(data, earth, profile):
+    """Fit one order-preserving correction, identifiable at the median radius."""
+    xy, inverse, counts = np.unique(data.xy, axis=0, return_inverse=True, return_counts=True)
+    weight = 1./counts[inverse.ravel()]
+    knots = earth.rho_max * np.exp2(np.arange(-24, 1))
+    centre = _basis(np.array([np.median(earth.rho(xy))]), knots)[0]
+
+    def design(points):
+        log_cm = profile.logs(points)[:, 0]
+        radial = _basis(earth.rho(points), knots)-centre
+        return log_cm, np.column_stack([log_cm-profile.pivot[0], radial])
+
+    baseline, matrix = design(data.xy)
+    # Midpoints in log radius with exact annular areas. Only the gradient
+    # of log mass is needed, so common area and unit factors cancel.
+    edges = np.geomspace(knots[0], earth.rho_max, 97)
+    radii = np.r_[knots[0]/np.sqrt(2.), np.sqrt(edges[1:]*edges[:-1])]
+    areas = np.diff(np.r_[0., edges**2])
+    theta = np.arange(144)*(2.*np.pi/144)
+    q = earth.axis_scale
+    rays = np.c_[q*np.sin(theta), np.cos(theta)/q]
+    remote, nodes = design((radii[:, None, None]*rays).reshape(-1, 2))
+    remote += np.repeat(np.log(areas), len(theta))
+    # Regularize contrast around unity and the log loss per octave around
+    # zero. The weak log-mass term expresses parsimony without a volume target.
+    scale = np.r_[.2, np.ones(len(knots))]
+
+    def objective(v):
+        change = scale*v
+        losses, scores = footprints.event(data, baseline+matrix @ change)
+        mass = remote+nodes @ change
+        total = logsumexp(mass)
+        loss = weight @ losses + .5*(v @ v) + .25*total
+        grad = (weight*scores) @ matrix + .25*(np.exp(mass-total) @ nodes)
+        return loss, scale*grad+v
+
+    result = minimize(objective, np.zeros(len(scale)), jac=True, method="L-BFGS-B",
+                      bounds=[(-4., None)]+[(0., None)]*len(knots),
+                      options={"ftol": 1.e-11, "maxiter": 500})
+    if not result.success or not np.isfinite(result.fun):
+        raise ArithmeticError("Survey thinning fit failed")
+    return Thinning(knots, centre, result.x[1:], 1.+scale[0]*result.x[0])
 
 
 @dataclass(frozen=True)
@@ -78,10 +125,7 @@ class Survey:
     model: Profile | None
     reference: survey_uncertainty.Reference
     scatter: float
-    radius: float
-    threshold: float
-    scale: float
-    lift: float
+    thinning: Thinning | None
 
     @property
     def sparse(self):
@@ -95,16 +139,7 @@ class Survey:
             z = self.reference
             return z.intercept - 1.35*(np.log(r+z.length)-z.pivot)
         raw = self.model.logs(xy)[:, 0]
-        core = self.lift/(1.+(r/self.scale)**4)
-        # Ease only extreme log deficits below the survey floor. This
-        # increasing transform is the identity at and above the floor.
-        deficit = np.maximum(0., self.threshold-raw)
-        gap = np.maximum(0., r-self.radius)
-        relief = (.65*deficit**2/(1.+deficit))/(1.+(gap/(2.*self.radius))**2)
-        # A smooth distal sensitivity assumption on the Earth domain.
-        # It never clips a contour or rescales to a reference volume.
-        outer = np.maximum(0., r-2.*self.radius)/1000.
-        return raw + core + relief - np.log1p(outer**3)
+        return self.thinning.apply(raw, self.model.pivot[0], r)
 
     def distribution(self, xy, noise=False, log_sd=0.):
         z = self.median(xy)
@@ -137,16 +172,10 @@ def fit(data, latitude):
         raise ValueError("The survey needs a positive thickness or range")
     earth = EarthDomain.wgs84(latitude)
     x = footprints._chart(data.xy, earth)
-    r = np.linalg.norm(x, axis=1)
     reference = survey_uncertainty.reference(data, x)
     model = _shape(data, earth)
-    scale, lift = 1., 0.
-    if model is not None:
-        modelled = model.logs(data.xy)[:, 0]
-        value = np.where(data.interval, .5*(data.log_value+data.interval_log_upper), data.log_value)
-        scale, lift = _inner(data, r, value-modelled)
-    threshold = min(np.log(.1), data.log_value[h].min())
-    result = Survey(earth, model, reference, .6, r.max(), threshold, scale, lift)
+    thinning = None if model is None else _thinning(data, earth, model)
+    result = Survey(earth, model, reference, .6, thinning)
     # Stabilize the residual bed variance in small surveys. Do not
     # estimate it from the gap between a threshold and a prediction.
     exact = ~data.censored & ~data.reported_minimum
@@ -158,11 +187,14 @@ def fit(data, latitude):
 def checks(field):
     """Numerical checks for prediction, separate from map eligibility."""
     z = field.reference
-    scalars = [field.radius, field.scatter, field.scale, field.lift,
-               field.threshold, z.length, z.intercept, z.pivot]
-    return bool(np.isfinite(scalars).all() and field.scatter > 0 and field.scale > 0
-                and np.isfinite(z.weights).all() and np.all(z.root.diagonal() > 0)
-                and (field.sparse or np.isfinite(field.model.coefficients).all()))
+    scalars = [field.scatter, z.length, z.intercept, z.pivot]
+    t = field.thinning
+    valid = (t is None if field.sparse else
+             t is not None and np.isfinite(field.model.coefficients).all()
+             and np.isfinite(t.weight).all() and np.all(t.weight >= 0.)
+             and np.isfinite(t.contrast) and t.contrast > 0.)
+    return bool(valid and np.isfinite(scalars).all() and field.scatter > 0
+                and np.isfinite(z.weights).all() and np.all(z.root.diagonal() > 0))
 
 
 def candidate():
