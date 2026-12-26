@@ -4,17 +4,17 @@
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 168 observations · **34.06 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 168 observations · **34.11 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/minoan-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/minoan-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Minoan/occurrence-review/provenance.json)
+[Reported CSV](../../data/inputs/minoan-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/minoan-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Minoan/occurrence-review/marine-provenance.json) · [Field audit and sensitivity](../../data/audits/Minoan/occurrence-review/README.md)
 
 [Phase observations](../../data/inputs/minoan-phases.csv) · [195 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 103 complete, 92 partial
 
-The map combines Plinian and co-ignimbrite fallout. Several island sections record only the earlier pumice, and walls locally trapped ash at Akrotiri. The distal 0.1 cm contour extends far beyond most marine and lake cores.
+The 2 cm contour encloses 154 of 168 sites, extending far east across the Aegean. Corrected Vema positions leave large local mismatches. V10-50 has 196 cm against a 14 cm median, and V10-58 has at least 59 cm against 11.4 cm. Local redistribution remains possible. Outer intervals cover 30 of 31 measurements.
 
 ![Minoan eruption of Santorini (Thera) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 2 cm outer contour encloses 155 of 168 accepted records. The largest gap between station bearings spans 26.3° clockwise from 248.2°. It accounts for **0.576 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 154 of 168 accepted records. The largest gap between station bearings spans 26.3° clockwise from 248.2°. It accounts for **0.576 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 89 | 1.573 | 93.6% | 63 | 2.498 |
-| Quadrants | 89 | 1.667 | 92.6% | 63 | 3.263 |
-| Outer distance band | 31 | 1.666 | 96.8% | 0 | — |
+| Geographic blocks | 89 | 1.572 | 93.6% | 63 | 2.490 |
+| Quadrants | 89 | 1.667 | 92.6% | 63 | 3.269 |
+| Outer distance band | 31 | 1.672 | 96.8% | 0 | — |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 34.06 | 29.52 | 819.4 | 31.73 |
+| 34.11 | 29.52 | 820.7 | 31.52 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 23.7 and 51.9 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 23.8 and 51.9 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 
@@ -59,7 +59,7 @@ The principal dataset includes the measured pumice-fall sections on Santorini an
 |---:|---:|---:|---:|---:|
 | 168 | 89 | 63 | 4 | 12 |
 
-[Reported CSV](../../data/inputs/minoan-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/minoan-occurrence-review-fitting.csv) · [249 locality decisions](../../data/audits/Minoan/occurrence-review/localities.csv) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/Minoan_occurrence_review.csv) · [Fitting CSV](../../data/eruptions/Minoan_occurrence_review_fit.csv) · [249 locality decisions](../../data/audits/Minoan/occurrence-review/localities.csv) · [Current observation atlas](observations/README.md)
 
 Of the 48 sites in Bond and Sparks’ Figure 1b, 46 enter the fit. Two deposits thickened by downslope movement remain documented as phase-specific accumulations. At Akrotiri the fall has a 120 cm minimum with local thickening against walls. At Megalochori about 250 cm of basal fall lies beneath about 7 m of later deposits. [Numbered original map and close-ups](../../data/audits/Minoan/occurrence-review/bond-1976/README.md) · [Santorini and Therasia observation map](observations/near-vent.png)
 

@@ -165,8 +165,16 @@ def build(slug):
                    raw, unit + " field record", f"{a['source']}, {a['section']}")
         r.update(original_longitude=a["west"] + " W", original_latitude=a["south"] + " S")
         if a["id"] == "MC5-F":
-            # Composite litholog in the same sampling area as HT 07-04.1.
-            hold(r, "", a["reason"])
+            # Rawson SD6 joins the paired column F identifiers for MC4. Use only its GPS.
+            pair = dict(sheet(WORKBOOK, 6, expected_sha256=DIGEST))[24]
+            assert pair["A"] == "130111I09/140114-3"
+            r.update(longitude=decimal_degrees(pair["C"].lstrip("-")),
+                     latitude=decimal_degrees(pair["B"].lstrip("-")),
+                     profile="SD6 row 24 paired F locality", source_value_cm="20",
+                     reference="Rawson et al. (2015), Fig. 2 F, §3.2.1.2 and SD6 row 24 GPS. "
+                               "Approx. 20 cm from 140114-03E in Rawson (2015), Fig. 2.2 F. Thornhill (2026), Table 2.1, HT 07-04.1.")
+            accept(r, "measurement", "20", "One 20 cm tick for the MC5 pumice above separate scoria. "
+                   "Prefer the pink link to E and the Pirehueico sample at F to the conflicting Huilo reference in §3.2.2.")
         elif a["decision"] in {"measurement", "interval"}:
             field_reading(r, raw, a["reason"])
             assert r["kind"] == a["decision"]

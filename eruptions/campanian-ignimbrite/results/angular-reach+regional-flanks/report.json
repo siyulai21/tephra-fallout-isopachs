@@ -4,9 +4,9 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "a80e4f2dda75c4431e00d8b9aeba52097370a438ef51897fefb6aaf40e0c540f",
+    "engine_sha256": "0346bcc47c40e07467605e3f97ce9a026e78f27878d4fa3e8ef636a6a34f4bb6",
     "name": "Campanian Ignimbrite (ca. 39.9 ka), Y-5 airfall",
-    "input_sha256": "ee05d686ae8f320b5f6becf8412bf205b7c1c3cdf3ab5fbd19651d34053aaf1b",
+    "input_sha256": "1e3f93e424258dfe7bc1fb1810d6f6a417bb48b8d48a23969dca3f09daa0b747",
     "inventory_sha256": "46b9e4c1fdeb1578d653de4d36a05c5aa13bb1b78e88f62fa771837542eac99e",
     "presentation": {
       "title": "Campanian Ignimbrite eruption (Campi Flegrei)",
@@ -14,7 +14,7 @@
       "target": "Plinian and co-ignimbrite airfall (Y-5)",
       "age_source": "https://doi.org/10.1038/srep45940"
     },
-    "reported_source_sha256": "5fcd4f67ea86ac18a00fed93f5292928ceeea61b5725df0fc10792d32a938f91"
+    "reported_source_sha256": "240a6389aa287df73bb8b97569ff3fbde4b7e7f56b9dbcdb6a6396656ec60322"
   },
   "observations": 220,
   "training_rows": [
@@ -117,8 +117,8 @@
     116,
     88,
     117,
-    212,
     119,
+    212,
     120,
     174,
     69,
@@ -242,20 +242,10 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "ee05d686ae8f320b5f6becf8412bf205b7c1c3cdf3ab5fbd19651d34053aaf1b",
+    "input_sha256": "1e3f93e424258dfe7bc1fb1810d6f6a417bb48b8d48a23969dca3f09daa0b747",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
-    "protected_arcs_deg": [],
-    "training_bearings": 218,
-    "rings_km": [
-      1490.6084093976945,
-      2981.216818795389,
-      5962.433637590778,
-      11924.867275181556
-    ],
-    "station_max_error_log10_cm": 0.0003859783646196213,
-    "gap_thinning": null,
     "regional_flanks": [
       {
         "start_km": 12.0,
@@ -273,56 +263,57 @@
       },
       {
         "start_km": 24.0,
-        "axis_deg": 92.19028897783016,
+        "axis_deg": 89.38416350560786,
         "gap_deg": 110.99944116335708,
         "centre_deg": 318.6168628854691,
-        "strength": 0.01418133176093179
+        "strength": 0.02086206531556862
       },
       {
         "start_km": 33.941125496954285,
-        "axis_deg": 102.26709423662281,
+        "axis_deg": 102.29381865224694,
         "gap_deg": 110.99944116335708,
         "centre_deg": 318.6168628854691,
-        "strength": 0.00024797942151828995
+        "strength": 0.00024077660191256536
       },
       {
         "start_km": 271.5290039756343,
-        "axis_deg": 99.3247334165741,
+        "axis_deg": 99.32371134019922,
         "gap_deg": 257.1424613798513,
         "centre_deg": 275.6534540155124,
-        "strength": 0.7890729761376939
+        "strength": 0.7890516790908456
       },
       {
         "start_km": 384.0,
-        "axis_deg": 101.84818911311208,
+        "axis_deg": 101.84738675880541,
         "gap_deg": 257.1424613798513,
         "centre_deg": 275.6534540155124,
-        "strength": 0.839339155534224
+        "strength": 0.8393239558656976
       },
       {
         "start_km": 543.0580079512686,
-        "axis_deg": 99.69083437893512,
+        "axis_deg": 99.69056370152072,
         "gap_deg": 257.1424613798513,
         "centre_deg": 275.6534540155124,
-        "strength": 0.7966552756299455
+        "strength": 0.7966497039884528
       },
       {
         "start_km": 768.0,
-        "axis_deg": 85.82895682410339,
+        "axis_deg": 85.82921927428266,
         "gap_deg": 261.808308215352,
         "centre_deg": 273.3205305977621,
-        "strength": 0.902252772015857
+        "strength": 0.9022486777783069
       }
     ],
-    "gap_thinning_reference": {
-      "git_revision": "d0ae26d04bbf78d703a4a12b43ce0255ef151222",
-      "artifacts_sha256": "fcc9a9f7440a109741c70c2d4d2dca5799287d9389c2c8dc580e89306db6f2db",
-      "median_grid": "shifted",
-      "identical_folds": [
-        "geographic-1",
-        "quadrants-3"
-      ]
-    }
+    "gap_thinning": null,
+    "protected_arcs_deg": [],
+    "training_bearings": 218,
+    "rings_km": [
+      1490.6084093976945,
+      2981.216818795389,
+      5962.433637590778,
+      11924.867275181556
+    ],
+    "station_max_error_log10_cm": 0.00038583190512708754
   },
   "validation": {
     "distal": {
@@ -330,10 +321,10 @@
       "minimum": 0,
       "upper": 3,
       "interval": 1,
-      "measured_nll": 1.4444527988744726,
+      "measured_nll": 1.4445194495074118,
       "minimum_nll": null,
-      "upper_nll": 0.5303348603945616,
-      "interval_nll": 1.6602043198707928,
+      "upper_nll": 0.5300966867381703,
+      "interval_nll": 1.6601324428938478,
       "coverage50": 0.6666666666666666,
       "coverage95": 0.9607843137254902,
       "checks": true
@@ -343,12 +334,12 @@
       "minimum": 55,
       "upper": 12,
       "interval": 11,
-      "measured_nll": 2.1956273790843825,
-      "minimum_nll": 1.097620657452694,
-      "upper_nll": 0.49289324258571915,
-      "interval_nll": 1.5315335365844451,
-      "coverage50": 0.3020653105658425,
-      "coverage95": 0.7919258046891026,
+      "measured_nll": 2.194956281602737,
+      "minimum_nll": 1.100359411980841,
+      "upper_nll": 0.49290365089029,
+      "interval_nll": 1.5308710549690858,
+      "coverage50": 0.3020653105759489,
+      "coverage95": 0.7919258046917621,
       "checks": true
     },
     "quadrants": {
@@ -356,10 +347,10 @@
       "minimum": 55,
       "upper": 12,
       "interval": 11,
-      "measured_nll": 2.466482404931427,
-      "minimum_nll": 2.198932459221283,
-      "upper_nll": 0.44425444222877974,
-      "interval_nll": 1.930255914593749,
+      "measured_nll": 2.4550044026284374,
+      "minimum_nll": 2.132982693671678,
+      "upper_nll": 0.4458094233383025,
+      "interval_nll": 1.8980377914422841,
       "coverage50": 0.10882699675803124,
       "coverage95": 0.8952254641909815,
       "checks": true

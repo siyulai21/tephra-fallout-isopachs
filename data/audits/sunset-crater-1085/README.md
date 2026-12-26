@@ -37,6 +37,12 @@ Match SM1, SM2 and SM3 by printed T number. SM1 gives 1–61 and 64–69. SM2 al
 
 The 49 nonempty rows give 134 readings. T24 contributes 5 + 12 + 10 = 27 cm. T42 contributes 20 + 133 + 80 + 30 = 263 cm, and T55 contributes 158 + 15 = 173 cm. These conspicuous values survive visual rereading in the original thickness columns. Even T30 and T45, with all five unit depths, lack evidence for a complete roof and intervening deposits. All 49 sums remain minima. Eighteen table rows without a depth and map-only T70 stay in the inventory.
 
+#### Direct evidence for omitted falls
+
+At **21 of the 49** measured T stations, the authors sampled at least one additional unit for which they gave no thickness. These 25 unmeasured occurrences independently establish that the recorded phase rows represent a partial sequence. Every measured row at each of those stations shares the partial flag. The first row per section identifies the additional samples. T16 U2 and T43 U3 and U4 add three occurrences at two stations without any bed depth. Both stay in the station inventory only.
+
+To reproduce the [28 occurrences](sampled-units.csv), match all 67 printed T numbers in [Alfano et al., GSA 2018329](https://ndownloader.figshare.com/files/23312651), SM3 (pp. 5–6) and SM4 (pp. 7–8), to [the station ledger](stations.csv). Compare corresponding unit numbers within each T row. Retain a blank or dash in the thickness column if the same unit has a maximum clast diameter, a median and sorting pair, or both. Nineteen have both kinds of evidence, eight have diameter alone and T13 U3 has grain statistics alone. The original blank at T24 U3 has a 28 mm maximum clast, median −1.7 φ and sorting 0.7 φ. The blank at T41 U5 has no corresponding sample. These properties cannot establish a bed depth or detection limit. The other 28 measured T stations retain their prior preservation judgment.
+
 ### Pits north and east of the cone
 
 [Hooten & Ort (2007), chapter 7, pp. 87–93](https://www.academia.edu/11686253/Sunset_Crater_Archaeology_The_History_of_a_Volcanic_Landscape_Environmental_Analyses) · [Table 7.1](https://figures.academia-assets.com/37133462/table_034.jpg) · [Figure 7.1](https://figures.academia-assets.com/37133462/figure_092.jpg) · [Figure 7.3](https://figures.academia-assets.com/37133462/figure_094.jpg)

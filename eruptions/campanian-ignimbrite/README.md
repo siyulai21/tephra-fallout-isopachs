@@ -6,15 +6,15 @@
 
 **[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 220 observations · **344.9 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/provenance.json)
+[Reported CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Campanian-Ignimbrite/occurrence-review/marine-provenance.json) · [Field audit and sensitivity](../../data/audits/Campanian-Ignimbrite/occurrence-review/README.md)
 
 [Phase observations](../../data/inputs/campanian-ignimbrite-phases.csv) · [220 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 161 complete, 59 partial
 
-The 12 cm Y-5 bed at Borshchevo 5 lies outside the 4 cm contour in the northeastern fan. The 1 cm line contracts from 1,036 to 652 km due south, with its northeastern tip unchanged. The distal intervals cover 49 of 51 measured beds. The combined ash fall varies strongly between nearby sites. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The 2 cm line encloses 198 of 220 observations. Near the vent the tight loops open into a northeast fan with three inward bends of at least 20°. The median gives only 3.0 cm for the 10 cm V10-49 bed and 2.1 cm for the 12 cm Borshchevo bed. Correcting station positions leaves 49 of 51 outer measurements covered. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Campanian Ignimbrite eruption (Campi Flegrei) at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 2 cm outer contour encloses 198 of 220 accepted records. The largest gap between station bearings spans 56.4° clockwise from 263.1°. It accounts for **5.19 km³ (1.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 2 cm outer contour encloses 198 of 220 accepted records. The largest gap between station bearings spans 56.4° clockwise from 263.1°. It accounts for **5.18 km³ (1.5%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 142 | 2.196 | 79.2% | 55 | 1.098 |
-| Quadrants | 142 | 2.466 | 89.5% | 55 | 2.199 |
-| Outer distance band | 51 | 1.444 | 96.1% | 0 | — |
+| Geographic blocks | 142 | 2.195 | 79.2% | 55 | 1.100 |
+| Quadrants | 142 | 2.455 | 89.5% | 55 | 2.133 |
+| Outer distance band | 51 | 1.445 | 96.1% | 0 | — |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,7 +39,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 344.9 | 308.1 | 2403 | 2403 |
+| 344.9 | 308.1 | 2405 | 2405 |
 
 All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 238 and 516 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
@@ -59,7 +59,7 @@ Nineteen observations added in the worldwide review constrain the fit, including
 |---:|---:|---:|---:|---:|
 | 220 | 142 | 55 | 12 | 11 |
 
-The 220 observations occupy 218 positions. The reported minima enter the likelihood at the measured minimum. Upper limits and ranges retain their one- or two-sided likelihood. The ledger also preserves ash occurrences in disturbed deposits and observations without a quantitative thickness. The separate Black Sea review documents the 1 mm bed at BSC_721 and the ≤44 cm shell bracket at 24-GC3. [Reported CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [280 locality decisions](../../data/audits/Campanian-Ignimbrite/occurrence-review/localities.csv) · [Black Sea cores](../../data/audits/Campanian-Ignimbrite/black-sea/README.md) · [Observation atlas and site index](observations/README.md)
+The 220 observations occupy 218 positions. The reported minima enter the likelihood at the measured minimum. Upper limits and ranges retain their one- or two-sided likelihood. The ledger also preserves ash occurrences in disturbed deposits and observations without a quantitative thickness. The separate Black Sea review documents the 1 mm bed at BSC_721 and the ≤44 cm shell bracket at 24-GC3. [Reported CSV](../../data/eruptions/Campanian_Ignimbrite_occurrence_review.csv) · [Fitting CSV](../../data/eruptions/Campanian_Ignimbrite_occurrence_review_fit.csv) · [280 locality decisions](../../data/audits/Campanian-Ignimbrite/occurrence-review/localities.csv) · [Black Sea cores](../../data/audits/Campanian-Ignimbrite/black-sea/README.md) · [Current observation atlas](observations/README.md)
 
 ## Volumes and geographic prediction
 

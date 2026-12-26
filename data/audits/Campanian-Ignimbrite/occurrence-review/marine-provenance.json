@@ -1,0 +1,85 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "240a6389aa287df73bb8b97569ff3fbde4b7e7f56b9dbcdb6a6396656ec60322",
+      "definition": "Campanian Ignimbrite (Y-5), combined Plinian and co-ignimbrite airborne fallout."
+    }
+  },
+  "accounts": "audits/Campanian-Ignimbrite/occurrence-review/README.md",
+  "principal_limits": [
+    {
+      "evidence_id": "S2-Romania1",
+      "interpreted_upper_cm": 30.0,
+      "interpretation": "The 30 cm S2 point matches the rounded field locality and maximum. Sharp basal contact, diffuse loess-rich upper boundary and 21 analyzed shards. Replace the point with the reported maximum conditional on an intact local deposit."
+    },
+    {
+      "evidence_id": "M72-24-GC3",
+      "interpreted_upper_cm": 44.0,
+      "interpretation": "Nominal host bracket 885 − 842 = 43 cm. Allow 0.5 cm rounding at each shell depth for a 44 cm ceiling. Requires both shells to mark enclosing ordinary sediment, complete recovery across the basal contact and comparable original bulk volume. The deepest shell is at the recovery limit. Test half retention and omission. No local bed contacts or shard-count series were found."
+    },
+    {
+      "evidence_id": "ENG-10",
+      "interpreted_upper_cm": 75.0,
+      "interpretation": "The original investigators sampled the homogeneous thick end and saw no reworking there. Use the explicitly measured maximum as a conditional upper only for the tapered exposure, given possible preferential accumulation and complete retention. The two published maxima disagree."
+    },
+    {
+      "evidence_id": "I08T-30.14",
+      "interpreted_upper_cm": 25.0,
+      "interpretation": "Allocate all 7 cm missing during extraction to the 18 cm apparent layer. An ash dropstone and possible secondary upper portion prevent a positive primary floor. Requires containment outside the known extraction gap and comparable bulk volume."
+    },
+    {
+      "evidence_id": "RESET-MAR03-3",
+      "interpreted_upper_cm": 13.0,
+      "interpretation": "Original supplement identifies G5 in the geochemically linked γ group. The indexed sample depths use different core-top datums. Read the grey band's two edges on the common 0–11 m scale. Allow one original pixel on each edge plus outward centimetre rounding. Test double the edge allowance and omission."
+    },
+    {
+      "evidence_id": "PRAD-1653",
+      "interpreted_upper_cm": 10.0,
+      "interpretation": "Allow the censored peak its full 5 cm. In each uncapped sample use the smaller of its host width and its clear-shard index divided by an assumed yield. Five full counted reference peaks in the same core plus a spore-count control yield at least 27,778 index units/cm even at the weakest visible bed. At one fifth of this minimum the four CI bins allow 9.871 cm, rounded up to 10. Requires containment, comparable bulk and recovery. Test weaker yields, the 20 cm host and omission."
+    },
+    {
+      "evidence_id": "BAK1-Y5",
+      "interpreted_upper_cm": 4.0,
+      "interpretation": "Field logging traces the patches laterally as a distinct 4 cm horizon. Allow the entire package for local fallout conditional on vertical containment, comparable bulk and retention. Soil burrowing or wind removal can invalidate the ceiling. Score at 8 cm under half retention and with the horizon omitted."
+    },
+    {
+      "evidence_id": "VER-LUN",
+      "interpreted_upper_cm": 10.0,
+      "interpretation": "Glass and luminescence support CI. Allow all 10 cm at the measured outcrop to be local fallout if mixing retained the fallout within the described bed. The ash fraction of the gradational top is unknown."
+    },
+    {
+      "evidence_id": "TYR-CET1",
+      "interpreted_upper_cm": 4.0,
+      "interpretation": "The tables and geochemistry distinguish CI from Codola at CET1-7. Use the largest published local host span, 4 cm, conditional on settling after erosion, complete retention and comparable bulk volume. The erosional surface at 292 cm makes this assumption vulnerable. Test double the cap and omission."
+    },
+    {
+      "evidence_id": "TYR-CT85-5",
+      "interpreted_upper_cm": 44.0,
+      "interpretation": "A 44 cm conditional upper limit encloses both reported basal contacts. Requires retention of fallen material and comparable original and mixed bulk volumes. Shallow-water material, reworking and erosion weaken transfer. The overlying 10 cm unit has a separate turbidite interpretation. Test doubled capacity and omission."
+    },
+    {
+      "evidence_id": "SER-STALAC",
+      "interpreted_upper_cm": 70.0,
+      "interpretation": "Well-preserved CI glass in the L1 interstadial sequence. The 70 cm is the enclosing host unit. Use as a conditional maximum assuming full local retention between palaeosols and comparable bulk volume. Magnetic or sand peaks alone cannot isolate shard mass. Distinct visible L2 tephra is older."
+    },
+    {
+      "evidence_id": "MAR03-27-A5",
+      "interpreted_upper_cm": 10.0,
+      "interpretation": "Original supplement identifies A5 in the geochemically linked γ group. The indexed sample depths use different core-top datums. Read the grey band's two edges on the common 0–11 m scale. Allow one original pixel on each edge plus outward centimetre rounding. Test double the edge allowance and omission."
+    }
+  ],
+  "source_sha256": {
+    "audits/Campanian-Ignimbrite/occurrence-review/marine-stations.csv": "74f344fd74d7d33e42ba508e6b4ccf39b2f2f9a276fa9c0d9528c3b5aa9e130a"
+  },
+  "previous_audit": "audits/Campanian-Ignimbrite/occurrence-review/provenance.json",
+  "phase_register": "inputs/campanian-ignimbrite-phases.csv",
+  "phase_sha256": "b1a2cbdc14827edae34af5fb03cc678aa4a557395163f35cedcf73e6124aad01",
+  "fitting_sha256": "1e3f93e424258dfe7bc1fb1810d6f6a417bb48b8d48a23969dca3f09daa0b747",
+  "rows_fitted": 220,
+  "reported_events": {
+    "measurement": 142,
+    "lower_limit": 55,
+    "interval": 11,
+    "upper_limit": 12
+  }
+}

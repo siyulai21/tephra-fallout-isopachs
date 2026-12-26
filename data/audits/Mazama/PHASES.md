@@ -2,19 +2,19 @@
 
 **Current primary survey** · [324 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
 
-The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+With the [section 104 correction](#youngs-sampled-horizons-and-the-reworked-cap-at-section-104), the median map gives 31.9 cm there against 30 cm of preserved primary fall. The whole-Earth integral falls from 98.25 to 98.04 km³ relative to the [previous survey](../../replay/mazama-pre-cap-review-reported.csv). Earlier comparisons below retain their original targets and methods.
 
-**[Primary map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 324 sites · **98.25 km³** of bulk fallout
+**[Primary map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 324 sites · **98.04 km³** of bulk fallout
 
 Nominal 95% intervals cover 78.3% of measured beds on average across withheld quadrants. Interpreting the Montana and Idaho packages as ceilings requires retention of local ash.
 
 | Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 1.869 (49) | 88.7% | 0.664 (131) | 0.185 (114) | 2.936 (30) |
-| Quadrants | 2.329 (49) | 78.3% | 1.217 (131) | 0.108 (114) | 3.496 (30) |
-| Outer distance band | 1.508 (20) | 95.0% | 0.562 (2) | 0.219 (51) | 2.731 (8) |
+| Geographic blocks | 1.867 (49) | 88.7% | 0.667 (131) | 0.182 (114) | 2.934 (30) |
+| Quadrants | 2.326 (49) | 78.3% | 1.215 (131) | 0.108 (114) | 3.493 (30) |
+| Outer distance band | 1.510 (20) | 95.0% | 0.562 (2) | 0.218 (51) | 2.734 (8) |
 
-The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 11 displayed levels. The pointwise quartile maps integrate to 66.93 and 148.5 km³. Segmented exponential, power law and Weibull extrapolations give 88.38, 334.6 and 202.2 km³ respectively.
+The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 11 displayed levels. The pointwise quartile maps integrate to 66.8 and 148.1 km³. Segmented exponential, power law and Weibull extrapolations give 88.17, 335.7 and 204.4 km³ respectively.
 
 The [phase table](../../inputs/mazama-phases.csv) has **537 readings at 333 sections**. It retains 303 of the [304 earlier climactic records](../../eruptions/Mazama_young_centroids.csv), nine additional Young sections, two marine sites, one trench, five Montana exposures and [13 Idaho cuts](#idaho-ash-beds). The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The [30 m fen boring](#round-meadow-pumice-and-the-excluded-fen-boring) drops out. The wider field sequence also contains possible precursors. Keep the two inputs separate.
 
@@ -39,6 +39,25 @@ For a resolved-bed analysis use `--no-undifferentiated-as-total`. The five label
 * [Buckland S1](../../sources/mazama/buckland2024-s1.xlsx), samples MZ18061, 065 and 088, supplies 44 cm UPU and 12 cm LPU at Mount Bachelor and 35–40 cm UPU at Upper Kirk Road. The latter excludes 20 cm of slope cover. The [2020 photograph](https://doi.org/10.1007/s00445-020-1362-1), Fig. 3a, gives 7.6 cm of fine ash at Bachelor. Keep its assignment ambiguous given the [contact discrepancy](../../../comparisons/phase-fields/mazama/CONTACTS.md#mount-bachelor). No additional 64 cm total enters.
 * At Newberry, Young pp. 94, 130–131 describes 30–40 cm of underlying pumice across the three medial exposures, then 7 cm of dark sand and 3 cm of vitric ash at this exposure. Young identifies both co-Plinian and early co-ignimbrite material as possible contributors to the sand. Keep the local name and mark its attribution ambiguous. Only the cap with 33% mafic scoria constrains CIA. The coordinate locates the caldera. Do not copy the shared range to a different Bachelor pit or a guessed Fort Rock station. The Fort Rock cap (1.5 cm) and Elkhorn homogeneous ash (20–22 cm) still lack unique locations in the [other sections](additional-localities.csv).
 * [Cummings et al.](https://doi.org/10.4236/jwarp.2014.619158), pp. 1764–1766, place the local lower pumice at Wilshire within UPU. Retain ≥87 cm. No such tie is assumed for the residual Section 5 bed, Gold Lake, North Twin or the [other local components](BOUND_REVIEW.md). The [Kootenai section](DATED_SECTIONS.md) preserves BCV1 and BCV2 separately at 1.5–2 and 0.5–1 cm. BCV3 has no thickness. The 2 cm minimum on the combined target stays in the principal survey only.
+
+### Young’s sampled horizons and the reworked cap at section 104
+
+**Section 104.** [Young (1990)](https://ethos.bl.uk/OrderDetails.do?uin=uk.bl.ethos.315541), Fig. 4.14 and pp. 161–162 (PDF pp. 174–175), separates three intervals in the 43 cm upper pumice of Appendix 1c. The thickness axis gives heights above the base, with breaks at **10 and 30 cm**. Young interprets the lower two layers as primary fallout. He reports that the ashy top lacks the vitric enrichment expected in co-ignimbrite ash and interprets it as strongly reworked airfall. Appendix 6 lists this top separately, and Appendix 7g and 7h distinguish the ashy sample from the better preserved pumice.
+
+Retain **at least 30 cm** once at Y1990-A104, comprising 0–10 and 10–30 cm. Omit the 13 cm cap, whose original contribution cannot be recovered. Keep 43 cm in the [raw transcription](young1990-appendix1.csv), the historical release and the map register. The 4 cm LPU and 0.5 cm DAB at the same site remain disjoint in the wider field sequence. The principal limit continues to use UPU alone. The fit uses the 30 cm endpoint.
+
+**Station evidence.** Cross-checked 53 existing bed records at 35 sections against the original [source edition](../../sources/mazama/source-manifest.csv), including the correction above. The phase table now identifies sampled subdivisions in the reference field. Site numbers below are Young’s Appendix 1 identifiers, with site 3 corresponding to Y1990-A003. Grain sizes, component percentages and sampling heights supply evidence of unit identity and preservation only.
+
+| Unit | Sites | Evidence and decision |
+| --- | --- | --- |
+| LPU | 3, 4, 6, 12, 24, 25, 42, 70, 73, 85, 88, 92, 94, 96 | Appendix 6 (PDF p. 342) assigns the northern lobe directly. Appendix 7d (PDF pp. 347–350) distinguishes lower and upper samples at 3, 4, 12, 24 and 85 from whole-unit specimens elsewhere in this group. |
+| LPU | 31, 45, 54, 58, 65 | The same register assigns the eastern lobe. It gives both divisions at 45, whole-unit material at 31 and basal material at 54, 58 and 65. |
+| LPU | 15, 16, 107 | Young p. 151 places 15 and 16 between the lobes. The basal specimen at 107 has no lobe label. Keep one LPU reading per site. |
+| UPU | 3, 4, 5, 6, 12, 14, 15, 25, 30, 44, 45, 50, 58, 65, 70, 73, 85, 96, 99, 104, 105, 107 | Appendix 6 (PDF pp. 340–341) and Appendix 7f–h (PDF pp. 352–359) record layer identity, combined sampling and bulk material. Asterisks mark undivided units. Keep 5a and 5b as supporting samples only. The intra-Plinian flow at 107 is listed separately and supplies no extra fall. |
+| DAB | 1, 3, 6, 85 | Young pp. 151–153 and Appendix 7e record each entire divider bed. No independent depths separate the vitric and lithic parts. |
+| BAB | 16, 33, 46, 59, 102 | Young pp. 145–147 and Appendix 7c describe fine, sorted ash at 16 and 59 and coarse lithic-rich fall at 46. At 33 field signs of reworking may affect grain size but give no direction or amount of thickness bias. Young considers a flow origin unlikely at 102 despite poor sorting. The different, potentially flow-derived sample at 107 has no BAB thickness in Appendix 1b. |
+
+The five-layer log at 3 and the well-preserved uppermost pumice at 14 (pp. 157–159, Figs. 4.11–4.12) establish internal stratigraphy. Even near the top of layer 1 they do not demonstrate survival of the later fine ash. Young describes surface disturbance, erosion under ignimbrite and loss of medial ash where younger material did not promptly bury it (pp. 48–50, 88–94, 155). These sections remain partial. Preserve the original field unit labels across lobes and avoid extrapolating the 19 explicit lobe assignments by azimuth.
 
 ### Round Meadow pumice and the excluded fen boring
 

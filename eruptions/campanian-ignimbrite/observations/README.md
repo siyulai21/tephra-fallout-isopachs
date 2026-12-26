@@ -4,7 +4,7 @@
 
 All 220 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A groups the regional detail plates. Box B in that index enlarges the field sites near the vent. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
 
-[Go to the near-vent map](#near-vent-detail-plates) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [Audit provenance](../../../data/audits/Campanian-Ignimbrite/occurrence-review/provenance.json) · [Source ledger](../../../data/audits/Campanian-Ignimbrite/occurrence-review/localities.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Go to the near-vent map](#near-vent-detail-plates) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/campanian-ignimbrite-occurrence-review-reported.csv) · [Fitting CSV](../../../data/inputs/campanian-ignimbrite-occurrence-review-fitting.csv) · [Audit provenance](../../../data/audits/Campanian-Ignimbrite/occurrence-review/marine-provenance.json) · [Source ledger](../../../data/inputs/campanian-ignimbrite-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 
@@ -30,7 +30,7 @@ Sites previously grouped in [Detail 11](detail-11.png) now have a separate [Deta
 |---|---:|---:|
 | [01](detail-01.png) | 2 | 46.8 × 36.8 km |
 | [02](detail-02.png) · A | 1 | 46.4 × 56.1 km |
-| [03](detail-03.png) · A | 4 | 130 × 64.3 km |
+| [03](detail-03.png) · A | 4 | 131 × 63.8 km |
 | [04](detail-04.png) · B | 20 | 44.6 × 30.5 km |
 | [05](detail-05.png) · B | 21 | 60.3 × 34.1 km |
 | [06](detail-06.png) | 6 | 139 × 266 km |
@@ -40,9 +40,9 @@ Sites previously grouped in [Detail 11](detail-11.png) now have a separate [Deta
 | [10](detail-10.png) | 1 | 56.1 × 56.1 km |
 | [11](detail-11.png) | 4 | 340 × 207 km |
 | [12](detail-12.png) | 15 | 394 × 640 km |
-| [13](detail-13.png) | 15 | 249 × 456 km |
+| [13](detail-13.png) | 15 | 249 × 457 km |
 | [14](detail-14.png) | 22 | 168 × 443 km |
-| [15](detail-15.png) | 9 | 242 × 254 km |
+| [15](detail-15.png) | 9 | 242 × 253 km |
 | [16](detail-16.png) | 17 | 742 × 278 km |
 | [17](detail-17.png) | 23 | 848 × 679 km |
 | [18](detail-18.png) | 23 | 948 × 2.17e+03 km |

@@ -74,7 +74,10 @@ def review(slug):
             "without-SPEED": (["HO-A-028"], {}),
             "SPEED-map-label": ([], {"HO-A-028": ("measurement", 4, "")}),
         }
-    records = [r for r in read_csv(ROOT / "data/audits" / slug / "localities.csv") if r["kind"]]
+    ledger = ROOT / "data/audits" / slug / "localities.csv"
+    if slug == "mocho-pirehueico":
+        ledger = ROOT / "data/replay/mocho-pirehueico-pre-column-f/localities.csv"
+    records = [r for r in read_csv(ledger) if r["kind"]]
 
     def group(*prefixes):
         return [r["id"] for r in records if r["id"].startswith(prefixes)]

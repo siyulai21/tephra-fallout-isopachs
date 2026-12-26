@@ -20,7 +20,7 @@ SURVEYS = {
     "mocho-enco": (63, 41, 1, 0, 0, 18),
     "mocho-huilo": (49, 35, 0, 1, 1, 12),
     "mocho-neltume": (105, 57, 3, 3, 0, 39),
-    "mocho-pirehueico": (45, 26, 1, 3, 0, 14),
+    "mocho-pirehueico": (45, 27, 1, 3, 0, 14),
     "mount-st-helens-1980": (294, 180, 20, 6, 0, 7),
     "taupo-232": (198, 137, 0, 6, 4, 51),
     "vesuvius-pollena-472": (573, 37, 86, 0, 0, 60),
