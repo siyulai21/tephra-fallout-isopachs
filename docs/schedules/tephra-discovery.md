@@ -1,4 +1,4 @@
-Last-Updated-UTC: 2026-12-25T00:26Z
+Last-Updated-UTC: 2026-12-26T01:46Z
 Execute one authorized NEW ERUPTION DISCOVERY session on siyulai21/tephra-fallout-isopachs.
 
 
@@ -10,7 +10,7 @@ Execute one authorized NEW ERUPTION DISCOVERY session on siyulai21/tephra-fallou
 4. FIELD & MULTI-PHASE STANDARDS (from `docs/NEW_ERUPTION.md`):
    - ALL-PHASES RULE: Compile primary airfall across ALL explosive airfall phases of the eruption (never a single-layer shortcut).
    - MULTI-PHASE TABLE (REQUIRED): Always create `data/inputs/<slug>-phases.csv` matching `templates/phases.csv` (including `SectionID`, `Phases`, `SequenceScope`, `PhaseAttribution`, `ThicknessCompleteness`, and `SectionCompleteness`) and register `"phases_file"` in `data/datasets.json`.
-   - DISJOINT PARTITION & BINARY SECTION COMPLETENESS: Never double-count (`A`, `B`, `C` AND `A+B+C`) at the same `SectionID`, never sum non-coincident coordinates, and never enter literal `0` thicknesses. Classify `SectionCompleteness` strictly as `complete` or `partial` (no `unknown` option; when primary contact details are incomplete, make a reasoned scientific judgment from source context and presentation, and note the basis briefly in the audit README).
+   - DISJOINT PARTITION & BINARY SECTION COMPLETENESS: Never double-count (`A`, `B`, `C` AND `A+B+C`) at the same `SectionID`, never sum non-coincident coordinates, and never enter literal `0` thicknesses. When one study plots different phases on separate maps, stations that clearly coincide at the same physical section upon map overlay (within registration/symbol tolerance) should share one `SectionID` and one shared coordinate as disjoint phase rows in `*-phases.csv` and be summed once in `*-reported.csv`/`*-fitting.csv`, with overlay offsets documented in the audit. Classify `SectionCompleteness` strictly as `complete` or `partial` (no `unknown` option; when primary contact details are incomplete, make a reasoned scientific judgment from source context and presentation, and note the basis briefly in the audit README).
    - SEARCH & HYGIENE: Search in English AND source/receiving-region languages across both volcano and receiving archives (lakes, bogs, marine cruises, boreholes). Verify coordinates against primary station maps or ODP/IODP hole registers; never sample published isopach contours as observations.
 5. PUBLICATION PIPELINE:
    - Save `-reported.csv`, `-fitting.csv`, and `-phases.csv` under `data/inputs/`, register in `data/datasets.json`, and publish results using the repository's CURRENT primary method (always check `AGENTS.md`, `README.md`, and `scripts/README.md` for the active primary model and its `eruptions/<slug>/results/<primary-method>/` directory—never hardcode or reuse a retired method) along with `eruptions/map-reviews.csv` and `eruptions/<slug>/README.md`.
