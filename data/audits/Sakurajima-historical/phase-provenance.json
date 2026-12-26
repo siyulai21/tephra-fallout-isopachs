@@ -1,20 +1,28 @@
 {
   "cases": {
     "principal": {
-      "definition": "P3 fallout · 114 sections including Kurokami",
-      "sha256": "9525a7b73bbc987c585838f3d4951b07802e7698dc35bc5b92c7a2c33b84c83e"
+      "definition": "P3 fallout · 115 sections including Kurokami and Shirahama",
+      "sha256": "5ab44718369bfe5135ed0647973243dafd36b65cacd22dc9e06b827525ea8328"
     }
   },
-  "fitting_sha256": "998e42a913c46115b180dd9fdd149987f7f961a47cc4e9e61ae397deec7fe3f5",
-  "rows_fitted": 114,
+  "fitting_sha256": "c9085bd2ca8e25fc55c7d91fbcb5587825e7add416a8aea4c4dd42e712577312",
+  "rows_fitted": 115,
   "reported_events": {
     "measurement": 104,
     "lower_limit": 2,
     "interval": 5,
-    "upper_limit": 3
+    "upper_limit": 4
   },
   "accounts": "audits/Sakurajima-historical/PHASES.md",
   "phase_register": "inputs/sakurajima-bunmei-phases.csv",
-  "phase_sha256": "8c21a110fad1079c7114b565f4e6655024853c57ac019e9de4bbc1dfd6b183d9",
-  "previous_audit": "audits/Sakurajima-historical/bunmei/provenance.json"
+  "phase_sha256": "ebf9fb4b2723c8406ae11c2b82b784232a15b8c18c0f44b5a387fb882b5cd15c",
+  "previous_audit": "audits/Sakurajima-historical/bunmei/provenance.json",
+  "principal_limits": [
+    {
+      "evidence_id": "IK-MI-SH",
+      "interpreted_upper_cm": 10,
+      "derivation": "Ikuta et al. (2016), pp. 92–93, 102–103, Figs. 1c, 2b and 4–6, doi:10.5575/geosoc.2016.0003. Upper pumice-rich interval at ~3.7–3.6 m elevation. Conditional on local retention.",
+      "qualifications": "The upper envelope applies to local fall if retained without export or substantial compaction. Immediate redeposition and sediment mixing are possible. The lower unsampled horizon contributes no thickness."
+    }
+  ]
 }

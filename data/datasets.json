@@ -18,7 +18,7 @@
       "presentation": {
         "title": "Mount Mazama climactic eruption",
         "age": "7,682–7,584 cal yr BP",
-        "target": "Expanded climactic airfall, conditional Montana limits",
+        "target": "Climactic airfall with conditional Montana and Idaho limits",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
       "file": "inputs/mazama-expanded-fitting.csv",
@@ -26,6 +26,21 @@
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Expanded climactic airfall, conditional Montana limits",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "file": "replay/mazama-montana-fitting.csv",
+          "audit": "audits/Mazama/montana-provenance.json",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "audit_case": "principal",
+          "reported_file": "replay/mazama-montana-reported.csv",
+          "phases_file": "replay/mazama-montana-phases.csv",
+          "revision": "b81bd0829e330c6c13991a7c31b1fe7e966776de"
+        },
         {
           "file": "eruptions/Mazama_young_centroids_minimum_fit.csv",
           "reported_file": "eruptions/Mazama_young_centroids.csv",
@@ -484,7 +499,7 @@
       "presentation": {
         "title": "Sakurajima Bunmei eruption",
         "age": "1471–1476 CE",
-        "target": "P3 fallout · 114 sections including Kurokami",
+        "target": "P3 fallout · 115 sections including Kurokami and Shirahama",
         "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
       },
       "file": "inputs/sakurajima-bunmei-expanded-fitting.csv",
@@ -494,6 +509,21 @@
       "phases_file": "inputs/sakurajima-bunmei-phases.csv",
       "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
       "previous_inputs": [
+        {
+          "presentation": {
+            "title": "Sakurajima Bunmei eruption",
+            "age": "1471–1476 CE",
+            "target": "P3 fallout · 114 sections including Kurokami",
+            "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
+          },
+          "file": "replay/sakurajima-bunmei-kurp-fitting.csv",
+          "audit": "audits/Sakurajima-historical/kurp-provenance.json",
+          "audit_case": "principal",
+          "reported_file": "replay/sakurajima-bunmei-kurp-reported.csv",
+          "phases_file": "replay/sakurajima-bunmei-kurp-phases.csv",
+          "archive_evidence": "audits/Sakurajima-historical/bunmei/archive-probes.json",
+          "revision": "b81bd0829e330c6c13991a7c31b1fe7e966776de"
+        },
         {
           "file": "eruptions/Sakurajima_Bunmei_fit.csv",
           "reported_file": "eruptions/Sakurajima_Bunmei.csv",

@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/mount-st-helens-1980-reinspection-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-reinspection-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mount-st-helens-1980/reinspection/provenance.json)
 
-[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [208 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 184 complete, 24 partial
+[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [208 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 185 complete, 23 partial
 
 Thickness increases east of the vent from 0.5–0.6 cm at WH12 and DZ20_6 to more than 1.5 cm at JD8 and SW379 farther out. Those beds support distal widening of the 1 cm lobe, although SW379 remains outside it. The 1 cm tip stays near 440 km. Distal coverage rises from 40 to 41 of 52 measurements but log loss worsens from 2.326 to 2.473. The diagnostic 0.1 cm line loses its northern spur and both deep inward bends at the 2% scale. The secondary high east of the vent and the far tail still need scrutiny. Volume where the median is below 0.1 cm falls from 0.198 to 0.151 km³. **The 181.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 102/206 records.**
 

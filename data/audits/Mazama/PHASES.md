@@ -1,22 +1,22 @@
-# Mazama field sections, Saanich Inlet drill sites and Montana ash beds
+# Mazama field sections, Saanich Inlet drill sites and inland ash beds
 
-**Current primary survey** · [312 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [324 sites and holdout scores](../../../eruptions/mazama/README.md) · [Three-scale map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
-**[Primary map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 312 sites · **99.58 km³** of bulk fallout
+**[Primary map](../../../eruptions/mazama/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 324 sites · **98.25 km³** of bulk fallout
 
-The 95% intervals cover 79.2% of measured beds on average across withheld quadrants. The five Montana ceilings depend on the interpretation of the host sediment.
+Nominal 95% intervals cover 78.3% of measured beds on average across withheld quadrants. Interpreting the Montana and Idaho packages as ceilings requires retention of local ash.
 
 | Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 1.974 (49) | 87.5% | 0.678 (132) | 0.221 (101) | 2.934 (30) |
-| Quadrants | 2.358 (49) | 79.2% | 1.456 (132) | 0.108 (101) | 3.566 (30) |
-| Outer distance band | 1.582 (19) | 94.7% | 0.473 (2) | 0.238 (49) | 2.697 (8) |
+| Geographic blocks | 1.869 (49) | 88.7% | 0.664 (131) | 0.185 (114) | 2.936 (30) |
+| Quadrants | 2.329 (49) | 78.3% | 1.217 (131) | 0.108 (114) | 3.496 (30) |
+| Outer distance band | 1.508 (20) | 95.0% | 0.562 (2) | 0.219 (51) | 2.731 (8) |
 
-The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 11 displayed levels. The pointwise quartile maps integrate to 67.99 and 149.9 km³. Segmented exponential, power law and Weibull extrapolations give 88.92, 368.8 and 316.2 km³ respectively.
+The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 11 displayed levels. The pointwise quartile maps integrate to 66.93 and 148.5 km³. Segmented exponential, power law and Weibull extrapolations give 88.38, 334.6 and 202.2 km³ respectively.
 
-The [phase table](../../inputs/mazama-phases.csv) has **525 readings at 321 sections**. It covers all [304 climactic records](../../eruptions/Mazama_young_centroids.csv), nine additional Young sections, two marine sites, one trench and five Montana exposures. The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The wider field sequence also contains possible precursors. Keep the two inputs separate.
+The [phase table](../../inputs/mazama-phases.csv) has **537 readings at 333 sections**. It retains 303 of the [304 earlier climactic records](../../eruptions/Mazama_young_centroids.csv), nine additional Young sections, two marine sites, one trench, five Montana exposures and [13 Idaho cuts](#idaho-ash-beds). The [published map](../../../eruptions/mazama/README.md) targets climactic fallout. The [30 m fen boring](#round-meadow-pumice-and-the-excluded-fen-boring) drops out. The wider field sequence also contains possible precursors. Keep the two inputs separate.
 
 ## Which units can be reconstructed together?
 
@@ -24,21 +24,40 @@ The [phase table](../../inputs/mazama-phases.csv) has **525 readings at 321 sect
 
 | Observation | Count | Treatment |
 |---|---:|---|
-| BAB, LPU, DAB, UPU | 56, 98, 49, 109 | Each constrains its own field, including eight ash ceilings. |
+| BAB, LPU, DAB, UPU | 56, 98, 49, 117 | Each constrains its own field, including eight ash ceilings. |
 | Joined LPU+UPU | 6 | A single observation of the two pumices. Both ash units and the later cap remain separate. |
 | CIA | 2 | Newberry supplies a conditional minimum. The Mount Bachelor contact is disputed. |
-| Unseparated distal fallout | 176 | The [joint reader](../../../docs/methods/joint-phases.md) assumes totals by default. A complete local bed does not establish the presence of all five units. |
-| Other local components | 29 | Correlation remains unknown. Keep the upland beds at Antelope Unit, Huckleberry Springs and South Ice Cave and the LU4 bed in Connley Cave 2 out of assumed totals. See the [site ledger](LOCALITIES.md). |
+| Unseparated distal fallout | 189 | The [joint reader](../../../docs/methods/joint-phases.md) assumes totals by default. A complete local bed does not establish the presence of all five units. |
+| Other local components | 20 | The Newberry sand has two possible contributors. The other 19 correlations remain unknown. Keep the upland beds at Antelope Unit, Huckleberry Springs and South Ice Cave and the LU4 bed in Connley Cave 2 out of assumed totals. See the [site ledger](LOCALITIES.md). |
 
-For a resolved-bed analysis use `--no-undifferentiated-as-total`. The five labels give 319 usable observations under that setting. Only **one** CIA reading is secure enough for assignment, insufficient for a separate fitted field. A four-bed analysis must first omit CIA and must exclude unseparated beds that could include later ash. A climactic analysis must also resolve the lower pumice chronology. See the [window comparison](../../../comparisons/phase-fields/mazama/README.md).
+For a resolved-bed analysis use `--no-undifferentiated-as-total`. The five labels give 327 usable observations under that setting. Only **one** CIA reading is secure enough for assignment, insufficient for a separate fitted field. A four-bed analysis must first omit CIA and must exclude unseparated beds that could include later ash. A climactic analysis must also resolve the lower pumice chronology. See the [window comparison](../../../comparisons/phase-fields/mazama/README.md).
 
 ## Reading the sections
 
 * The [Appendix transcription](young1990-appendix1.csv) reproduced all 295 lines from the [archived edition](../../sources/mazama/source-manifest.csv) using the [extractor](extract_young_field_tables.py). Use the **Th** columns on PDF pp. 315–320 and the key on printed p. 299. MP and ML describe clasts. A plus is a minimum, a less-than sign gives a ceiling. A blank, printed zero or T (thin or reworked) supplies no positive thickness. The [marker register](young-marker-review/section-register.csv) and [numbered crops](young-marker-review/README.md) give positions and alternate registrations.
 * Of 138 sections, 115 contribute 314 rows. Sections 79, 84 and 102 add 1, 7 and 13 cm of basal ash. Sections 86, 135, 136, 146, 147 and 149 add joined pumices of ≥1,200, 1,000, 60, ≥500, 550 and ≥300 cm. Section 135 also has 7 cm of basal ash. Count J once even if repeated in both tables. Twenty sections have no usable Th reading in these four units. Retain the duplicate safeguards on 47, 103 and 128.
 * [Buckland S1](../../sources/mazama/buckland2024-s1.xlsx), samples MZ18061, 065 and 088, supplies 44 cm UPU and 12 cm LPU at Mount Bachelor and 35–40 cm UPU at Upper Kirk Road. The latter excludes 20 cm of slope cover. The [2020 photograph](https://doi.org/10.1007/s00445-020-1362-1), Fig. 3a, gives 7.6 cm of fine ash at Bachelor. Keep its assignment ambiguous given the [contact discrepancy](../../../comparisons/phase-fields/mazama/CONTACTS.md#mount-bachelor). No additional 64 cm total enters.
-* At Newberry, Young pp. 94, 130–131 describes 30–40 cm of underlying pumice across the three medial exposures, then 7 cm of dark sand and 3 cm of vitric ash at this exposure. The sand could mix co-Plinian and early co-ignimbrite material. Only the cap with 33% mafic scoria constrains CIA. The coordinate locates the caldera. Do not copy the shared range to a different Bachelor pit or a guessed Fort Rock station. The Fort Rock cap (1.5 cm) and Elkhorn homogeneous ash (20–22 cm) still lack unique locations in the [other sections](additional-localities.csv).
-* [Cummings et al.](https://doi.org/10.4236/jwarp.2014.619158), pp. 1764–1766, place the local lower pumice at Wilshire within UPU. Retain ≥87 cm. No such tie is assumed for the residual Section 5 bed, Round Meadow, Gold Lake, North Twin or the [other local components](BOUND_REVIEW.md). The [Kootenai section](DATED_SECTIONS.md) preserves BCV1 and BCV2 separately at 1.5–2 and 0.5–1 cm. BCV3 has no thickness. The 2 cm minimum on the combined target stays in the principal survey only.
+* At Newberry, Young pp. 94, 130–131 describes 30–40 cm of underlying pumice across the three medial exposures, then 7 cm of dark sand and 3 cm of vitric ash at this exposure. Young identifies both co-Plinian and early co-ignimbrite material as possible contributors to the sand. Keep the local name and mark its attribution ambiguous. Only the cap with 33% mafic scoria constrains CIA. The coordinate locates the caldera. Do not copy the shared range to a different Bachelor pit or a guessed Fort Rock station. The Fort Rock cap (1.5 cm) and Elkhorn homogeneous ash (20–22 cm) still lack unique locations in the [other sections](additional-localities.csv).
+* [Cummings et al.](https://doi.org/10.4236/jwarp.2014.619158), pp. 1764–1766, place the local lower pumice at Wilshire within UPU. Retain ≥87 cm. No such tie is assumed for the residual Section 5 bed, Gold Lake, North Twin or the [other local components](BOUND_REVIEW.md). The [Kootenai section](DATED_SECTIONS.md) preserves BCV1 and BCV2 separately at 1.5–2 and 0.5–1 cm. BCV3 has no thickness. The 2 cm minimum on the combined target stays in the principal survey only.
+
+### Round Meadow pumice and the excluded fen boring
+
+[Weatherford (2015)](https://web.pdx.edu/~i1kc/geolinq/thesis/texts/245-Weatherford-2015.pdf), pp. 4–5, explicitly correlates **both** local pumice divisions with Young's upper pumice. Young's lower pumice is absent here. Page 38 describes erosion and a lag of lithics and crystals above residual fall. Apply `UPU`, `single_phase` and `certain` to the eight retained intervals below. This identifies which phase the accepted primary component belongs to. Whether all the material in that interval is in place remains conditional, especially at V1 and PAD. Each row stays a minimum and the section stays partial. The [earlier register](revised-locality-ledger.csv) supplies the original UTM pairs and transfer assumptions. The thesis SHA-256 is `5f660c1a7b2b158946fba03a301b010c14951ff6d8ad3e77f3dd7d8a8769560d`.
+
+**Remove W2015-RM-30M.** At 611080 E, 4798907 N, Appendix E p. 121 logs lithic-bearing yellow-brown pumice from 58 cm to the end of the hole at 111 cm. The earlier 53 cm minimum assumed that this interval lay in the primary fall. In the same author's cross section (Fig. 15, p. 53) the 30 m piezometer ends in silt with subrounded pumice **above** the erosional contact. Page 52 reports penetration of the pumice aquifer at PAD and 60 m. The log alone cannot distinguish in-place fall at 30 m. Drop that minimum from both surveys and the phase register. Preserve the hole in the baseline as an occurrence. No zero, thickness inferred from the schematic, or substitution from the neighbouring holes enters.
+
+| W2015-RM suffix | Appendix E page | Retained minimum in cm and evidence |
+|---|---:|---|
+| V1 | 118 | 30 from the continuous oxidized base if part of the primary bed below the sand. No correction for whole-core shortening. |
+| V2 | 120 | 80 from the paleosol at 290 to the more conservative contact at 210 on the recovered scale. Omit lag and floating pumice. |
+| V3 | 118–119 | 200 from 330 to 130 including basal crystal and lithic sand above the kill horizon. Exclude the 10 cm upper lag and 20 cm of floated pumice. |
+| SOUTH | 120 | 73 from 94 to the end of the hole at 167. Both grain-size divisions are retained below the sorted sand. |
+| PAD | 121 | 16 from 116 to 132 if the basal yellow pumice below sand is intact. The water response on p. 52 supports penetration here. |
+| 60M | 122 | 168 from the primary contact at 70 through the basal sandy pumice to the paleosol at 238. |
+| 90M | 122 | 73 from the local lower pumice at 120 to cementation at 193. Omit deeper material to refusal. |
+| CHEET | 123 | 135 from 38 through 173, excluding underlying sandy material. The second description explicitly repeats the same hole. |
+
+At the outflow (pp. 71–73, Fig. 26 and p. 124), the cross section suggests fall beneath alluvium. The confluence log gives 51 cm of moderately sorted pumice under sand with rounded grains but no clear primary contact. The outlet log explicitly questions redeposition and describes slough. Continue to withhold both. The independent [Wilshire correlation](https://doi.org/10.4236/jwarp.2014.619158) remains unchanged.
 
 ### Checks against earlier assignments
 
@@ -109,19 +128,67 @@ At Effingham Inlet [Dallimore et al. (2008)](https://doi.org/10.1139/E08-042), p
 
 RWL-5 has the greatest location uncertainty. The section uses government lots in place of the printed subdivisions. Use Lot 5 as a proxy in the southeast of the northwest quarter. Its centroid lies about 130 m east of the [USGS mapped river](https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/9) at that latitude, consistent with the stream exposure in partly windblown colluvium. This is a geographic approximation only. The five stations lie 898–1,013 km from the vent at 53.6–55.1°, at least 107 km from any previous survey station. They extend one narrow sector.
 
-**Conditional upper limits.** Each selected log gives a positive bed thickness between named sediments with no reported pinch-out or internal lens. The authors assign the ash to Mazama on regional and mineralogical grounds (pp. H19, H23–H30). Individual ages and pulse identities are unresolved. Local fallout can occupy at most the logged package **if** it was retained without appreciable compaction. Imported ash or admixed sediment can make the package thicker. Erosion, wind export or compaction can invalidate the ceiling. Keep section coverage unknown and omit the group in the comparison below. The principal survey retains its [original exclusion](LATE_SOURCE_REVIEW.md).
+**Conditional upper limits.** Each selected log gives a positive bed thickness between named sediments with no reported pinch-out or internal lens. The authors assign the ash to Mazama on regional and mineralogical grounds (pp. H19, H23–H30). Individual ages and pulse identities are unresolved. Local fallout can occupy at most the logged package **if** it was retained without appreciable compaction. Imported ash or admixed sediment can make the package thicker. Erosion, wind export or compaction can invalidate the ceiling. The phase table infers complete local coverage subject to retention. The [original exclusion](LATE_SOURCE_REVIEW.md) applies to the earlier survey. See the omission test below.
 
 **Other records.** RWL-1 wedges out in pond deposits. RWL-2 has only a central section location and an unexplained 52 cm terrace accumulation. RWL-3 and 7 pinch out near Craig and RWL-6 includes the concentrated Galata channel fill. RWL-11, 13, 14 and HS-91 mix ash and sediment. HS-92, HS-176, 69W23 and 69W10 include pinch-outs or lenses. HS-94a and HS-522 lack surveyed positions and Fig. 2 has a conflicting number for the latter. Peat separates HS-204B and HS-206 at one location. At HS-255 reconcile burial depth with the exposed section height before transfer.
 
+## Idaho ash beds
+
+The new transect crosses four drainages in the White Cloud Peaks and Boulder Mountains, **618–647 km** from Crater Lake at initial bearings of 74–76°. The nearest earlier station to each cut is 22–51 km away (WGS84 geodesics). These 13 observations limit the maximum local fall **if the ash stayed at the site**. The survey provides no phase split or positive lower bound there.
+
+### Reading the cuts
+
+[Bloomfield (1983), Lehigh University](https://asa.lib.lehigh.edu/Record/10634165), [Appendix I, pp. 97–119](https://preserve.lehigh.edu/_flysystem/fedora/2023-11/preservebp-7979882.pdf#page=116), reports 23 outcrop logs. The [transcription and route controls](idaho.csv) give the PDF leaf, original thickness in both units, exposed length, contact evidence and decision for each. The scan SHA-256 is `13287c0a8fac0c7ca1c7e8ade7eb90205bb31bfabff792848ff18c7b259b8a82`. For correlation see pp. 57–64 and Table 10. The author uses petrography and glass refractive indices. CaO, FeO and K₂O also place BBC-1, EF-1, EF-11b and SpC-2 within or close to the Mazama reference field (p. 59, Fig. 16). The crystal proportions vary even within one bed. None of these analyses identifies an individual airborne pulse.
+
+* BBC-4 and BC-1 are Mount St. Helens set Ye and SRC-1 is set S. Of 20 Mazama logs, omit seven discontinuous beds or lenses (BBC-2, BBC-3b, EF-3, EF-12, SC-1, SC-2, SC-6). They do not demonstrate retention across the cut. BBC-3b overlies BBC-3 at one wall. Keep only the continuous basal bed. EF-11a, b and c sample **one** massive package at different depths.
+* The remaining packages extend across 12–80 ft of exposure between described lower and upper contacts. Assign `SectionCompleteness=complete` to the bounded local package, conditional on preservation as for the [Montana limits](#montana-ash-beds). Keep `undifferentiated_distal` and `PhaseAttribution=unknown`. This inference is weakest where contacts are diffuse or wavy. The fan, slope wash, colluvial and alluvial hosts can add sediment and transported ash. Bloomfield specifically recognizes regional reworking (p. 68). A ceiling requires no appreciable export of local ash or compaction. Where that assumption is unsuitable, omit the entire group as in the earlier 312-site comparison, which also retains the discarded fen row.
+* Each retained row carries the thickest observed package at that cut as an **upper limit**. EF-8 varies from 15.2 to 94.5 cm and EF-11 reaches 106.7 cm. Neither supplies a measurement of direct fall. Preserve the printed metric maximum when within 0.05 cm of the converted imperial maximum. SC-8 and SpC-1 pair 0.3 ft with 7.6 and 7.7 cm respectively. Take the larger alternative, 0.3 × 30.48 = 9.144 cm, in both cases. The decimal places record the conversion only. The printed lower endpoints, including the conflicting pair 2.3 ft and 71.1 cm at EF-11, do not enter the fit.
+
+### Locating the exposures
+
+Figures 6 and 19 check drainage and order. Use the original mileages along roads because the paired kilometre readings disagree at some sites (e.g. 16.7 mi versus 27.8 km at EF-1). [Census TIGER/Line 2024 Custer County roads](https://www2.census.gov/geo/tiger/TIGER2024/ROADS/tl_2024_16037_roads.zip), SHA-256 `a00da9f88d33801e9682da85409a80b30a51d44b099e4e3bd1fc9b8efa5f5a14`, supply the route vertices. Check the mouths against [USGS GNIS Idaho](https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames_ID_Text.zip) and the mill and dam against [GeoNames](https://download.geonames.org/export/dump/US.zip) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+| Cuts | TIGER LINEARID and origin |
+|---|---|
+| East Fork (EF) | Reverse 110500146441 from the ID 75 junction (US 93 in the logs), 127 m from GNIS 397673. Use 16.7, 11.8, 9.9 and 17.5 mi respectively for EF-1, 8, 11 and 13. |
+| Big Boulder (BBC) | Follow 110500150191 from East Fork Road for 1.6 and 0.9 mi to BBC-1 and 3. For BBC-5 move 0.9 mi back from Livingston Mill (GeoNames 5599228, 19 m off the road at 7,287 m). BBC-3 and 5 quote the same section number despite different quadrangles and reference points. Fig. 19 lacks a distinct BBC-5 label. Preserve both field descriptions and flag that uncertainty. |
+| Slate Creek (SC) | Reverse 110500149627 from the mouth (28 m from GNIS 390559), south 2.1 mi to SC-8. For SC-4 follow the branch 110500197320 after 7,960 m to reach 5.2 mi total. Choosing the alternative eastern road entrance would shift the origin by about 1.2 km. |
+| Spar Canyon (SpC) | SpC-1 is 4 mi along the EF route, near the canyon junction at 6,560 m. For SpC-2 and 3 use 0.1 and 0.2 mi along 110500149628, which starts 117 m from GNIS 391094. The road goes east-northeast locally despite the printed north direction. Keep the individual logs even though position errors may overlap. |
+
+**SC-5 is particularly uncertain.** The log places the road cut 0.6 mi west of Hoodoo Mine. The historical USGS [Livingston Creek](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/ID/24000/ID_Livingston%20Creek_236937_1964_24000_geo.pdf) and [Robinson Bar](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/ID/24000/ID_Robinson%20Bar_237896_1964_24000_geo.pdf) quadrangles locate Slate Creek Hot Spring and Hoodoo Lake near the sheet boundary. They do not establish the mine survey point. Use the end of the Slate Creek branch west of the spring as a proxy, 334 m from Hoodoo Mine Number One Dam (GeoNames 5595935). The dam is a different feature. Fig. 19 puts SC-5 beyond SC-4 but shows a smaller separation than the road estimates. Allow several kilometres here and about a kilometre elsewhere for road changes, directions and rounded distances. These allowances express judgment about positional uncertainty.
+
+[Replay](../../../benchmarks/phase_sources.py) projects the two bracketing NAD83 vertices to UTM 11N (EPSG:26911). Subtract the distance to the first vertex (`start_m`) from `origin_m + 1609.344 × route_mi`, interpolate along the segment and convert to WGS84. The ledger retains the branch adjustment, mill projection or road length in `origin_m`. Coordinates reproduce these estimates to six places. No isopach or symbol offset contributes a thickness. All four drainages are on [observation plate 14](../../../eruptions/mazama/observations/detail-14.png).
+
+### Core and phase checks on 26 December 2026
+
+* Bloomfield, pp. 65–74 and Appendix II, pp. 120–124. At Slate Creek bog SC-81-1, the EA doublet includes mottling and lenses in organic sediment. The text places the horizons at 1.33 and 1.42 m, while the appendix gives 139.7–144.2 and 149.0–150.3 cm. The 3,360 ± 140 BP date complicates attribution. Leave both out. IA-1 is St. Helens Ye. At Pole Creek PC-81-3, WA, MA and VA horizons in the 0.62–0.92 m sequence include redeposited outwash ash. S-1 at 1.66–1.67 m is Glacier Peak B. Neither core isolates a reliable primary package.
+* [Powers (1994)](https://ucalgary.scholaris.ca/bitstreams/39103a03-3e76-455b-b448-013230f69a0e/download), Beauvais Lake, sediment zone V and pp. 57–60, 120–121. The 340–410 cm tephra zone spans 70 cm. The discussion gives about 85 cm and attributes the thick accumulation to secondary deposition from steep lake walls. The 410–427 cm sample dates sediment below it. Omit all three intervals. [Matkowski (2019)](https://harvest.usask.ca/bitstream/10388/11973/1/MATKOWSKI-THESIS-2019.pdf) identifies thin glass shards at 1.68 m in Upper Hogarth Lake without bed thickness. [Hollingshead (2012)](https://uwo.scholaris.ca/bitstreams/11e731fe-263d-445d-a30f-d4b15e8d9ef1/download), pp. 32–34, gives Castor Lake chronology without an additional thickness.
+* Searches of OpenAlex, Crossref, institutional collections and the field archive combined Mazama, Crater Lake, White Cloud, Snake River, Cascadia, British Columbia, Alberta and Crowsnest Pass with pumice, tephra, ash, cendres volcaniques, bog, lake and marine cores. Rechecking Young pp. 74, 93–94 and 130–132 and Buckland S1 across BAB, LPU, DAB, UPU and CIA supports retaining partial sections where the upper fines may be lost. In particular the four logged units at A001 give no assurance of cap preservation. Young p. 131 identifies plausible contributors to the 7 cm Newberry sand. Its attribution changes to ambiguous. Table 4.7's normalized thicknesses and MZ18086–87 auger records provide no new resolved measurements. The open Fort Rock and Elkhorn location questions remain.
+
 ## Expanded climactic survey
 
-[312 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/mazama/results/expanded-transport-trend.png)
+[324 reported sites](../../inputs/mazama-expanded-reported.csv) · [Fitting input](../../inputs/mazama-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/mazama/results/expanded-transport-trend.png)
 
-The [expanded publication](../../README.md#publishing-an-expanded-survey) uses the 312-site regional-flanks fit. The historical transport comparison used `--model angular-reach+transport-trend`. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
+The [expanded publication](../../README.md#publishing-an-expanded-survey) uses the 324-site regional-flanks fit. The [312-site edition](https://github.com/siyulai21/tephra-fallout-isopachs/tree/b81bd0829e330c6c13991a7c31b1fe7e966776de/eruptions/mazama) preserves the survey before Idaho. To reproduce that fit use the [earlier fitting CSV](../../replay/mazama-montana-fitting.csv) with its [original reports](../../replay/mazama-montana-reported.csv), [phase register](../../replay/mazama-montana-phases.csv) and [hashes](montana-provenance.json). The historical transport comparison used `--model angular-reach+transport-trend`. For the omission run, take the same file at `ab4f3fd3` (the first 307 records). The [registry](../../datasets.json) supplies the fit input and map hashes. Run `python -m benchmarks.phase_sources --verify-companions` to check both against the phase register.
+
+### Sensitivity to the Idaho limits
+
+The [mapped medians](../../../eruptions/mazama/results/angular-reach+regional-flanks/sites.csv) at the 13 Idaho cuts range from 2.79 to 3.03 cm. They lie below all 13 conditional ceilings. The median volume falls by 1.33 km³ compared with the previous edition. This comparison includes the removal of the unsupported 30 m fen reading.
+
+| Regional-flanks survey | Sites | Median km³ | Geographic loss | Quadrant loss | Outer loss | Outer 95% coverage (n) |
+|---|---:|---:|---:|---:|---:|---:|
+| Before Idaho, including 30M | 312 | 99.58 | 1.974 | 2.358 | 1.582 | 94.7% (19) |
+| Five cuts, including 30M | 317 | 99.03 | 1.956 | 2.377 | 1.538 | 95.0% (20) |
+| One cut per drainage, without 30M | 315 | 98.91 | 1.963 | 2.382 | 1.551 | 94.7% (19) |
+| All accepted cuts, without 30M | 324 | 98.25 | 1.869 | 2.329 | 1.508 | 95.0% (20) |
+
+Loss columns score measured beds. Changing the survey can change fold membership. Treat these as development comparisons. To replay the five-cut check, append only BBC-1, BBC-5, EF-11, SC-4 and SpC-3 from the [fitting input](../../inputs/mazama-expanded-fitting.csv) to the earlier 312 rows. These cuts have planar, sharp to moderately sharp boundaries, consistent maxima and road distances. This local sensitivity run preserves 30M solely for comparison to the previous fit.
+
+To check the effect of closely spaced cuts, keep just BBC-1, EF-1, SC-4 and SpC-2 from Idaho in the corrected survey. The first, second and fourth have chemical checks. SC-4 has planar contacts. Compared with one cut per drainage, using all 13 reduces the median by 0.66 km³. Use `angular-reach+regional-flanks` on each CSV in a fresh directory.
 
 ### Effect of the Montana limits
 
-The expanded survey has 49 measured beds, 132 minima, 101 upper limits and 30 ranges. The five new limits reduce the transport-trend median integral by **2.523 km³**. Geographic log loss on measured beds increases while coverage improves. Scores average over populated folds, with lower loss preferred.
+Before Idaho the expanded survey had 49 measured beds, 132 minima, 101 upper limits and 30 ranges. The five new limits reduce the transport-trend median integral by **2.523 km³**. Geographic log loss on measured beds increases while coverage improves. Scores average over populated folds, with lower loss preferred.
 
 | Model and sites | Median km³ | Geographic loss | Geographic 95% coverage | Geographic minimum / ceiling / range loss | Quadrant measured loss | Outer measured loss |
 |---|---:|---:|---:|---:|---:|---:|
