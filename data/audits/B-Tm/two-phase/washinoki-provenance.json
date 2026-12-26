@@ -1,0 +1,121 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "dd3e0f5881cadb248595693f0203a2807f6701af23310e075cccb09a79413399",
+      "definition": "Airfall from both phases including the Washinoki sea cliff · 153 sites"
+    }
+  },
+  "accounts": "audits/B-Tm/two-phase/README.md",
+  "previous_audit": "audits/B-Tm/two-phase/phase-provenance.json",
+  "phase_register": "inputs/b-tm-phases.csv",
+  "phase_sha256": "bed117f0329d0075a7d15a5c8d97978cc814234a68c085bae0f112618a2cadc8",
+  "fitting_sha256": "5fe2efa1118fc150237e22e19615c20ec167a1b3ad8d797f1029e83122e6783f",
+  "rows_fitted": 153,
+  "reported_events": {
+    "measurement": 76,
+    "upper_limit": 14,
+    "lower_limit": 34,
+    "interval": 29
+  },
+  "principal_limits": [
+    {
+      "evidence_id": "longgang",
+      "interpreted_upper_cm": 0.06,
+      "lower_endpoint": "Strictly positive occurrence without a numerical lower thickness",
+      "original_reported_limit_cm": null,
+      "handling": "One upper-censored local observation term in each family. Never additionally weight this detection as a second archive reading.",
+      "source_observation": "conditional_concentration_depth_yield",
+      "unconditional_upper_cm": null
+    },
+    {
+      "evidence_id": "quanyang",
+      "interpreted_upper_cm": 0.64,
+      "lower_endpoint": "Strictly positive occurrence without a numerical lower thickness",
+      "original_reported_limit_cm": null,
+      "handling": "One upper-censored local observation term in each family. Never additionally weight this detection as a second archive reading.",
+      "source_observation": "conditional_mass_budget",
+      "unconditional_upper_cm": null
+    },
+    {
+      "evidence_id": "old-084",
+      "interpreted_upper_cm": 0.45,
+      "lower_endpoint": "Strictly positive occurrence without a numerical lower thickness",
+      "original_reported_limit_cm": null,
+      "handling": "One upper-censored local observation term in each family. Never additionally weight this detection as a second archive reading.",
+      "source_observation": "conditional_concentration_depth_yield",
+      "unconditional_upper_cm": null
+    },
+    {
+      "evidence_id": "naka-27",
+      "interpreted_upper_cm": 1.0,
+      "source_observation": "patch to measured locality maximum",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "One upper-censored locality under the documented multicore retention assumption."
+    },
+    {
+      "evidence_id": "naka-29",
+      "interpreted_upper_cm": 3.0,
+      "source_observation": "patch to measured locality maximum",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "One upper-censored locality under the documented multicore retention assumption."
+    },
+    {
+      "evidence_id": "naka-30",
+      "interpreted_upper_cm": 2.0,
+      "source_observation": "patch to measured locality maximum",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "One upper-censored locality under the documented multicore retention assumption."
+    },
+    {
+      "evidence_id": "naka-32",
+      "interpreted_upper_cm": 3.0,
+      "source_observation": "patch to measured locality maximum",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "One upper-censored locality under the documented multicore retention assumption."
+    },
+    {
+      "evidence_id": "naka-33",
+      "interpreted_upper_cm": 2.0,
+      "source_observation": "patch to measured locality maximum",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "One upper-censored locality under the documented multicore retention assumption."
+    },
+    {
+      "evidence_id": "naka-39",
+      "interpreted_upper_cm": 4.0,
+      "source_observation": "patch to measured locality maximum",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "One upper-censored locality under the documented multicore retention assumption."
+    },
+    {
+      "evidence_id": "naka-9",
+      "interpreted_upper_cm": 1.0,
+      "source_observation": "patch to measured locality maximum",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "One upper-censored locality under the documented multicore retention assumption."
+    },
+    {
+      "evidence_id": "old-054",
+      "interpreted_upper_cm": 2.0,
+      "source_observation": "Maximum 2 cm toward the margin. The central section contains only cryptotephra.",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "Use 2 cm as a conditional ceiling on representative local fallout if a sampled margin retained the primary fall without net thinning. The 730 m station locates the mire, and the exact marginal pit has no unique ID in the thickness report. The earlier compiler latitude was about 39 km too far south."
+    },
+    {
+      "evidence_id": "old-070",
+      "interpreted_upper_cm": 1.0,
+      "source_observation": "Sharp, discontinuous 1 cm ash pockets near the dispersion margin.",
+      "original_reported_limit_cm": null,
+      "unconditional_upper_cm": null,
+      "handling": "Treat 1 cm as a conditional ceiling on local background thickness if a retained pocket was at least as thick as the local original blanket. Loss from every pocket would invalidate the ceiling. Use omission or weaker retention in sensitivity."
+    }
+  ]
+}

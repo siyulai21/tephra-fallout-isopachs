@@ -1,8 +1,8 @@
 # Aso-4
 
-**Angular Reach + gap and flank thinning** · 121 accepted observations · 86.4 ± 1.1 ka · Aso-4 fallout including opening 4X pumice, the Shirouma trench and two MD179 sediment bounds · 121 sites
+**Angular Reach + gap and flank thinning** · 121 accepted observations · 86.4 ± 1.1 ka · Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 121 sites
 
-The whole-Earth median map integrates to **576.9 km³**. The pointwise 25th and 75th percentile surfaces integrate to 344.3 and 1000 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **577.1 km³**. The pointwise 25th and 75th percentile surfaces integrate to 344.5 and 1000 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 **Check before use.** The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -13,8 +13,8 @@ The whole-Earth median map integrates to **576.9 km³**. The pointwise 25th and 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
 | Geographic blocks | 89 | 1.395 | 95.4% | 6 | 1.060 |
-| Quadrants | 89 | 1.814 | 93.6% | 6 | 1.135 |
-| Outer distance band | 26 | 2.381 | 73.1% | 1 | 4.061 |
+| Quadrants | 89 | 1.813 | 93.6% | 6 | 1.136 |
+| Outer distance band | 26 | 2.382 | 73.1% | 1 | 4.061 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 

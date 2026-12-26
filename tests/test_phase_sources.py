@@ -22,9 +22,9 @@ BTM_POSITIONS = {
 
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
-    ("b-tm", 160, {"MORI-3", "MORI-4", "jma-V01"}, 20, 33, 14),
-    ("mazama", 537, set(inv.MAZAMA_ADDITIONS) |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 34, 122),
+    ("b-tm", 161, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012"}, 20, 33, 14),
+    ("mazama", 536, set(inv.MAZAMA_ADDITIONS) |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 33, 122),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -32,7 +32,7 @@ def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, range
     table = read_phases(path)
     raw = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
     assert len(table.readings) == n
-    omitted = {"old-031"} if slug == "b-tm" else {"W2015-RM-30M"}
+    omitted = {"old-031"} if slug == "b-tm" else {"W2015-RM-30M", "S2023-CONNLEY2"}
     assert {r.section for r in table.readings} == (raw.keys() - omitted) | extra
     for r in inv.rows(path):
         if slug == "b-tm" and r["SectionID"] in BTM_POSITIONS:
@@ -50,7 +50,7 @@ def test_millennium_partitions_and_station_102():
     fields = design(table, ("P1", "P2"))
     assert [fields.direct(i).sum() for i in range(2)] == [15, 28]
     assert fields.unresolved == ("MORI-4",)
-    assert len(fields.assumed_totals) == 99
+    assert len(fields.assumed_totals) == 100
     assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 60
     r = inv.index(inv.rows(path), "EvidenceID")
     assert (r["miy-V"]["Lat"], r["miy-V"]["Lon"]) == ("42.019028", "128.683306")
@@ -61,6 +61,9 @@ def test_millennium_partitions_and_station_102():
     assert [r["sun-SMFD-P2"][k] for k in ("Lower_cm", "Upper_cm")] == ["125", "145"]
     assert r["machida-11"]["Thickness"] == "130" and r["machida-12-P2"]["Thickness"] == "45"
     assert [r["MORI-3"][k] for k in ("Lower_cm", "Upper_cm")] == ["1", "3"]
+    coast = r["WASH-2012"]
+    assert (coast["Thickness"], coast["SectionCompleteness"], coast["SequenceScope"]) == (
+        "2", "complete", "undifferentiated_distal")
     assert r["MORI-4"]["Limit_cm"] == "8" and r["MORI-4"]["Kind"] == "upper_limit"
 
 
@@ -89,14 +92,14 @@ def test_millennium_northeast_assignment(tmp_path):
 def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
-    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01"}, 152),
-                               ("mazama", set(inv.MAZAMA_ADDITIONS), 324)):
+    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012"}, 153),
+                               ("mazama", set(inv.MAZAMA_ADDITIONS), 323)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
         current = inv.index(inv.rows(inv.DATA / edition["reported_file"]), "EvidenceID")
         assert len(current) == n and current.keys() - base.keys() == additions
-        assert base.keys() - current.keys() == ({"old-031"} if slug == "b-tm" else {"W2015-RM-30M"})
+        assert base.keys() - current.keys() == ({"old-031"} if slug == "b-tm" else {"W2015-RM-30M", "S2023-CONNLEY2"})
         changed = {k for k in base.keys() & current.keys() if current[k] != base[k]}
         if slug == "b-tm":
             assert changed == BTM_POSITIONS.keys() | {"kase-nakanogawa"}
@@ -125,7 +128,7 @@ def test_serialization_requires_a_binary_section_decision():
 
 
 @pytest.mark.parametrize("slug,names,counts,sections,unknown,survey_size", [
-    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 228, 42, 211),
+    ("aira-osumi", ("AT1", "AT3", "AT4"), (176, 18, 18), 229, 43, 212),
     ("aniakchak-1931-t1", ("T1", "T2", "T3"), (37, 42, 2), 58, 1, 58),
 ])
 def test_opening_surveys_and_extended_sections(slug, names, counts, sections, unknown, survey_size):
@@ -156,6 +159,13 @@ def test_aniakchak_bomb_screen_and_log_positions():
     assert rows["PR126A-127"]["Thickness"] == "1.8"
     assert rows["PR126A-56"]["Kind"] == "upper_limit"
     assert rows["N03-NA02-10C-fall"]["SequenceScope"] == "phase_subset"
+
+
+def test_kita_yamato_ash_contacts():
+    bed = inv.index(inv.rows(inv.DATA / "inputs/aira-osumi-phases.csv"), "EvidenceID")["AT-20EEZ-1"]
+    assert (float(bed["Lat"]), float(bed["Lon"])) == (39, 133 + 35.7 / 60)
+    assert float(bed["Thickness"]) == 134 - 128
+    assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("complete", "unknown")
 
 
 def test_aira_ulleung_ash_contacts():
@@ -550,10 +560,11 @@ def test_mazama_joint_pumices_and_drill_sites():
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 117, 1]
-    assert len(fields.assumed_totals) == 188 and len(fields.unresolved) == 22
+    assert len(fields.assumed_totals) == 188 and len(fields.unresolved) == 21
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}
-    assert {"B2020-026", "B2020-033", "B2020-038", "S2023-CONNLEY2"} <= set(fields.unresolved)
+    assert "S2023-CONNLEY2" not in {r.evidence for r in table.readings}
+    assert {"B2020-026", "B2020-033", "B2020-038"} <= set(fields.unresolved)
     assert {"B2020-046-CIA", "V2023-T1", "Y1990-C-NEW-fall",
             "Y1990-C-NEW-sand"} <= set(fields.unresolved)
     assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 327

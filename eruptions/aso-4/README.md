@@ -1,16 +1,16 @@
 # Aso-4 caldera-forming eruption
 
-**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Aso-4 fallout including opening 4X pumice, the Shirouma trench and two MD179 sediment bounds · 121 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
+**Eruption age** 86.4 ± 1.1 ka · **Mapped fallout** Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 121 sites. [Dating reference](https://doi.org/10.1016/j.jquageo.2019.01.005)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 121 observations · **576.9 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 121 observations · **577.1 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/opening-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/PHASES.md)
+[Reported CSV](../../data/inputs/aso-4-expanded-reported.csv) · [Fitting CSV](../../data/inputs/aso-4-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/Aso-4/occurrence-review/takashima-provenance.json) · [Field audit and sensitivity](../../data/audits/Aso-4/occurrence-review/PHASES.md)
 
 [Phase observations](../../data/inputs/aso-4-phases.csv) · [121 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 113 complete, 8 partial
 
-The opening 4X beds east of the caldera bring the close view to five sites. The median gives 87.6 cm at Kurumiwara, below its 130 cm minimum, and 85.8 cm at Hinatame, above its 38 cm minimum. All seven lines close, but the northeast 1 cm lobe extends far beyond the observations. Only 19 of 26 outer measurements fall inside their intervals. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+Relocating BT22 leaves the 1 cm outline around all 121 sites. The median gives 9.9 cm at the incomplete Biwa core. Five near-source sites cannot separate the opening 4X fall from the much broader eastward ash field. The 104° gap southwest of Kyushu and long Pacific reach remain weakly constrained. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Aso-4 caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
@@ -30,8 +30,8 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
 | Geographic blocks | 89 | 1.395 | 95.4% | 6 | 1.060 |
-| Quadrants | 89 | 1.814 | 93.6% | 6 | 1.135 |
-| Outer distance band | 26 | 2.381 | 73.1% | 1 | 4.061 |
+| Quadrants | 89 | 1.813 | 93.6% | 6 | 1.136 |
+| Outer distance band | 26 | 2.382 | 73.1% | 1 | 4.061 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,7 +39,7 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 576.9 | 502.8 | 1037 | 646.2 |
+| 577.1 | 502.9 | 1038 | 646.7 |
 
 All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 344 and 1e+03 km³. The model supplies no joint volume interval. The three extrapolations use the **site-brackets-only** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 

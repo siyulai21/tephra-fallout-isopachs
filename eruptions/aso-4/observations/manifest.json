@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/aso-4-expanded-fitting.csv",
-  "input_sha256": "c0df59d121af83afc3013fa2d30f28b822da40b5834053d34086523c61e000b7",
+  "input_sha256": "1f093c19fdc15b8e644268e23ccac9daefe163b6dc0f599b22245c300dd2ee4c",
   "presentation": {
     "title": "Aso-4 caldera-forming eruption",
     "age": "86.4 \u00b1 1.1 ka",
-    "target": "Aso-4 fallout including opening 4X pumice, the Shirouma trench and two MD179 sediment bounds \u00b7 121 sites",
+    "target": "Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core \u00b7 121 sites",
     "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
   },
   "projection": "+proj=laea +lat_0=32.884444 +lon_0=131.103889 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -296,25 +296,25 @@
     }
   ],
   "row_sources": "data/inputs/aso-4-phases.csv",
-  "row_sources_sha256": "3eac3dbc37a21c1866512fc7be21cbe0b862d73c89d98582e9a568824dc769e7",
+  "row_sources_sha256": "a254fbdd0a15521216e5ed55f8e8eeeabcbf57999e5cc4e01ca3f3dae86fa607",
   "reported_input": "data/inputs/aso-4-expanded-reported.csv",
-  "reported_input_sha256": "861ab995b7bf28cb6275be9f60dceddee71ce751198c272faaf06fb62eff1ec7",
-  "audit": "data/audits/Aso-4/occurrence-review/opening-provenance.json",
-  "audit_sha256": "b37e08e3a42710511be1a0a159315e0ca6967bcbe9f36f55a1294fbdefe77b4a",
+  "reported_input_sha256": "4baa13682d033d9f264059746015719b5eab2fadaa649903c75bedc2d6a58c5a",
+  "audit": "data/audits/Aso-4/occurrence-review/takashima-provenance.json",
+  "audit_sha256": "d641fdfa12f6bda35491f1fd60c46a7a424fb8d8540410458d3a3a5fd4abddcb",
   "files_sha256": {
-    "overview.png": "f19c906fb87c81c0cb4ed08f8e500243c835f5f79065a7ebbc88ba25fb45d470",
-    "detail-01.png": "c7eba79abc16a07a65d69d45d2fb1ebb2abea8b8ea7a15d60894570b7f342443",
-    "detail-02.png": "b1ceedcee355b2e5be6fab230e3031bef0c07c0bc8fba58b86efcb6c08426224",
-    "detail-03.png": "473612818318f9d1113a78db476430f5c6e884ff6afaf0ac792884c07111b247",
-    "detail-04.png": "dc80e9c5b09280e42a4769cdb4cfec923534a89987800f46d0acea81d086a2c7",
-    "detail-05.png": "7f519396f12d8e1793b166fc39bb6a033978347ca09b9de8f116a61719a74c8e",
-    "detail-06.png": "04f21d8bcacbfe50252ae2cd611d4ed6f9b327dc9b73a60930c0f8c6d3525325",
-    "detail-07.png": "336a738e29f4669553ce36a785f3b420afae4591bd94620a85db0ebe45b9c0a2",
-    "detail-08.png": "7afebb6ae305d0b9fd10caa1278271fa41923d60c08e3c28f6345419b7e7f674",
-    "detail-09.png": "926ba640125d7a8b3e84d21c3758a6d6db02446dedcbac40baac3e8594c68035",
-    "detail-10.png": "0975b8d5778016de0701a4dfc7af2d5bc5c08d860fad80fc4cd6d7e8d92e5a16",
-    "detail-11.png": "52476502a94c52dd596bd1bb2adf46f254bddda5f63803f154c8e52d03e4b909",
-    "sites.csv": "644316b4814479f0e370b1824195014dfbef4d19210dcefaceed41139c5bc16e",
-    "README.md": "90620d9abbb216bf87015e5dc20b2f832cc58b7c3d8948571262dcea026246d4"
+    "overview.png": "e0af9a72e25a99c5cfd090bbd9f4168cecbce104fef11c9b5c647b811ab1b58d",
+    "detail-01.png": "fb6718f0f75f4d59d73c9d99e53ddb5ea1ae21227a12389405f6684a0d12ff0d",
+    "detail-02.png": "7f8057cd37a06d31b6ee9941dfce4592b14d9fc1fe7f00540b5164900378e4df",
+    "detail-03.png": "1aed9adaa95e30e56eb573a83b1ed0dcbc4f1823b20f1449ebea5c7fbda6c087",
+    "detail-04.png": "6bcbf8bcb979561daaa52a846e196f8e5bf6288acd33becf5ed87aa338e3e78b",
+    "detail-05.png": "636032a5764ae961ce640f3c8cfe0ca0c536350bcee05739e7a23804122dde2b",
+    "detail-06.png": "abf7a85a266f0de6fab676698c9d9b9de086f5b0b90685d5cd64b3bbc336e00e",
+    "detail-07.png": "dbd59489cc6479ab85f91cfff19a3162e6d3fcc27829bfa7d6682af7fda2a7bd",
+    "detail-08.png": "21ebd762007890a3f15eedf1d104fc1892e2d7f874fce4fca953169cf8463c36",
+    "detail-09.png": "937ca45fdc851951897becc5d5db90eece77e1ccc913df43028f4bab25005669",
+    "detail-10.png": "486be991b7e9f8fc7ad311f4af4bb726b3ba4a2374f0878f920c9e1951019149",
+    "detail-11.png": "c222e66d0af98eff2137804b6562be17c5658212dfb8611e076e8b79960a7d0c",
+    "sites.csv": "3f9cb4a54b67ef0f743958d334b1b634117010f6263e2fbf1a349e861c8a6f3f",
+    "README.md": "cc6f4f50d4a7eed4a26a8feecae23d19d4d24035c19c1cb30ed074ead753f87c"
   }
 }

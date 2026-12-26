@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/shikotsu-1-expanded-fitting.csv",
-  "input_sha256": "8b109b4823b23accd61b6b8912b63690c9e60a22ef4cb32b5986091340666726",
+  "input_sha256": "78da7e20c0f27e8cb23b95cb3dafc1fcf23a8efc61f484b5f7f8207993c4b6eb",
   "presentation": {
     "title": "Shikotsu caldera-forming eruption",
     "age": "ca. 45\u201346 ka",
-    "target": "Preserved fallout \u00b7 292 sites, revised Opoppu minimum",
+    "target": "Preserved fallout \u00b7 293 sites including the Fumonke River minimum",
     "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
   },
   "projection": "+proj=laea +lat_0=42.74822 +lon_0=141.33339 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,12 +13,12 @@
     42.74822
   ],
   "reported_counts": {
-    "Lower limit": 48,
+    "Lower limit": 49,
     "Measured": 228,
     "Range": 10,
     "Upper limit": 6
   },
-  "n_rows": 292,
+  "n_rows": 293,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -406.61691744600654,
@@ -106,9 +106,9 @@
     {
       "file": "detail-03.png",
       "bounds_km": [
-        6.4887047859430576,
+        6.530260338549106,
         -6.341603571392286,
-        39.383987935921176,
+        39.03085868420142,
         3.898623825521066
       ],
       "input_rows": [
@@ -131,18 +131,18 @@
         105,
         106,
         132,
-        133,
         165,
         213,
-        216
+        216,
+        294
       ]
     },
     {
       "file": "detail-04.png",
       "bounds_km": [
-        39.383987935921176,
-        -5.322678088568381,
-        54.27745605041513,
+        39.03085868420142,
+        -5.362342263857875,
+        54.31712022570463,
         3.898623825521066
       ],
       "input_rows": [
@@ -164,6 +164,7 @@
         91,
         98,
         99,
+        133,
         134,
         135,
         214,
@@ -666,7 +667,7 @@
       25,
       27
     ],
-    "observations": 186,
+    "observations": 187,
     "split_details": [
       {
         "original_detail": 15,
@@ -683,42 +684,42 @@
     ]
   },
   "row_sources": "data/inputs/shikotsu-1-phases.csv",
-  "row_sources_sha256": "57b4091eee16ca71d4d38dc3430734939bb2b90b7d219061536cd24a7bcfa9aa",
+  "row_sources_sha256": "55ccf0d78047b7fe9c9b919d6b15a3c0849128cabc96fbf66a2b7f937d7f74f2",
   "reported_input": "data/inputs/shikotsu-1-expanded-reported.csv",
-  "reported_input_sha256": "21a9030ebb1954ede7cdc9d2185b159e2e597a9838205d83d5e5096a65c68b56",
-  "audit": "data/audits/shikotsu-1/phase-provenance.json",
-  "audit_sha256": "a5ae3e0e56b89702c86a23636c41b29cf0129f7d2823ae4072ad985b44e5cebb",
+  "reported_input_sha256": "15d7138a7ce04b18627ffd0cdb3b7b20a58a77365a067a02c20698e0b89605f3",
+  "audit": "data/audits/shikotsu-1/fumonke-provenance.json",
+  "audit_sha256": "a460726e36c0a47cb26f26fc49ba55349c4f82ef484df61e74044c0e9b009eed",
   "files_sha256": {
-    "overview.png": "7e7fbd3fe9c303d35d32bbb708e478e746966bc493a7558cc4241b956b038a15",
-    "detail-01.png": "0e1378f82c2af0be0674dd85c1345c3c7884c8a1b00b643ddd4b8595bf96c5fd",
-    "detail-02.png": "e85051bf9048843f68af0b37655ba7b2c2311aca9126ff0dd417cb4ca606b12c",
-    "detail-03.png": "7fdb8176c4ba0f7ca20429e0669ba2131621c6695c709aa8352d6d492c67028c",
-    "detail-04.png": "98f728a5083cebea81d0e324330e7378c50acf727f4ab4313463523b9da6f6e4",
-    "detail-05.png": "195ea6f886dfc0858eb3acfc02897a2b01c5405d27a367fdc1974c4235d8b662",
-    "detail-06.png": "5798d88e6c7be9eadd081ec121b6e2c36b2ce55d5fdbd5abed90cc6d5f3097ec",
-    "detail-07.png": "23b48b3e7634cd901fb76d7e972af3e0cb484f757050a016879c22fcaacb0948",
-    "detail-08.png": "db961d8e7f897d5b0f34ef0b846fa335dc1f6dcba81ab33bef51f28e23ae9c33",
-    "detail-09.png": "b1a956f553e4b18ef5ad0896fa99e7cbfd9c568492af16d5ed624f2d63026dda",
-    "detail-10.png": "7e8b16afecc71988e689a02b397b69776258313413f337769f83a54530e00787",
-    "detail-11.png": "5ec55810df5c01f87fed4c27bc4782345c35795189ad83bc184f362e90335d7f",
-    "detail-12.png": "d802f2f06fee4ba23cfdc5508d921f4fc72090b2abd63cc36d593ecbae7f83c2",
-    "detail-13.png": "cf42c1bffd658d5c5179cb122ed27085a2726bd0e96c1a7a1abc285531216b73",
-    "detail-14.png": "f46a3a219377ac8d55009d51a0c689f924c540782de7a3dd0f199c38d96b72cd",
-    "detail-15.png": "1d0376cdbac4dd15130acecc87bf3277e2b5c5b6f3e7ae024c25aeb999ef32a9",
-    "detail-16.png": "e2b726dff4e08013de6a45cea169fa89752e7f84e40a0a15bc26ecc593277211",
-    "detail-17.png": "6ddae1fd9f8b09c6fcb25a123b9dbb15b88900f9d010ffce4dc2e3d7c7460629",
-    "detail-18.png": "1b68d521d451ed817186066ea74610ec0a652b411f00a68b20dbbc4749846f1c",
-    "detail-19.png": "c94a731ad2504aeb9a27db66c5f5bf0341f5acc1ba8ec1db23b25015b424a844",
-    "detail-20.png": "6db90f690ebaa0a5613a3de526f7d3be3e16dfcea368f8f3f87d1d3ede339e2d",
-    "detail-21.png": "d74820158a59277ad3921b6a211e4e567f62d1eeb212931e72cd3434414b702e",
-    "detail-22.png": "eae6021f8bf7e2ab3c3a27f5ff1e1d507e637ec4fc4aaa43b44cae0d7597ac2b",
-    "detail-23.png": "10fe79c79b98d26974088abfc4ebade307c1e7c2bb392850978adbc179768731",
-    "detail-24.png": "19f73a2deea18c5fa89ea9d15789840bb11028148135319694b41b3daab60b23",
-    "detail-25.png": "d458755fd424b46003334120ebd2ff2e68cbe36e363fba7c871cde138ba3ab2b",
-    "detail-26.png": "24899ffbc66d5703593ac8401276a84380fd85259d89db81436dd492d72dfc81",
-    "detail-27.png": "c9d830b07df1f2bf556e3f9d6a85df06f04c3979e783f301b892bc9c5d5300ac",
-    "near-vent.png": "ec3edb5c59460b359d0049e559a04770c2677a941eeccf7c6b89fc6340fbd2fa",
-    "sites.csv": "4a43472ba812cff5da2d2639b83589c55446bc80052ee141f32bc717abfb0d62",
-    "README.md": "57c39641a69a73f81afa5e37e77926d33725752387c52e9893b3f4887c8ba4b1"
+    "overview.png": "788ebce76c04c2c639d19b30478a7db1443dfda933142bdbb94e279ae2e3499a",
+    "detail-01.png": "0f629545382f9655184d34d30282ebd99beac61f462434e82974c4f827862f10",
+    "detail-02.png": "d7fcb569e4cd6828c3f9bd1f219fc0959d7daa0d341ee9dbb99b167f48b6bd72",
+    "detail-03.png": "7269566dbf08b41e453f674046f239ba5d72bfecb4eedf9b616b9239e12350e4",
+    "detail-04.png": "3d4fbe06c5031a0d8840a79d86a2bd19bc5c1fd18121330e6b2a5337a9465cfa",
+    "detail-05.png": "952141312acdb713b4c1435629dd3ca5aa6efaf795f2f4be05ed936b1bfbc6b0",
+    "detail-06.png": "8e0a961b8950fda58a7b795898eaa9c5354d97a83132fffeaa8faf03bcc052f0",
+    "detail-07.png": "40f73b98dbf07c5188d3370d0164179843e8381b3713082e3e7e0113eda028d7",
+    "detail-08.png": "f1f2051c31693f4b30d0aa9913f02ee7b5610cdf773f5525bddf94e4fe1b6c3e",
+    "detail-09.png": "a6098dded449f41531d07371dbb57a658aa78e0f25e0246815f66955e4768085",
+    "detail-10.png": "3b3e5db069bd7e1d0e5802a0efcc9528d89da0ad3897db92ad8bdb29be5f39a7",
+    "detail-11.png": "3375726851f82705b51549226422cc25e50758355c76810482b6df9dcaa8bd5a",
+    "detail-12.png": "97ad7d33c407201cda80e42e15f2a315b9bccc99f75d2e734b03d36c20a2b2f8",
+    "detail-13.png": "745e0c743c5d37d53044b637104173e39a898b3da5fb5777051558e57cb89eb1",
+    "detail-14.png": "f6e82f0f4b8cd759d3f2b9745991cfb3bf3582ebff7cd75390682554c56a2bce",
+    "detail-15.png": "2dd41e89cc4580e87d15a909161184bf0bc3b3808f701dfc7959ed290589af5e",
+    "detail-16.png": "a981abcf6a49f4bc7128e8f52103081830dc8341b7f8580cb41ce20211695565",
+    "detail-17.png": "f5d3c9a7700ebf9899a9eb94d6331fc39bb024e0c5e7d999a41a2645007cb98e",
+    "detail-18.png": "c7f33a6bee54278f4a8cc663309425261d739d27cc9fbbca6ed920072e0b504d",
+    "detail-19.png": "fc5cbdfc252f070c700e56bb3db1e9a754b33cdfb29b4d2642456d851296fe8f",
+    "detail-20.png": "e57456cfbdf2db5d9b53fb8c108ffa3cadb9852f7c03d6a928ba0e919d7c7bf8",
+    "detail-21.png": "c9c62b861b687c59243fe3355d69179ebe29a7a565ce6ec393f546f92b00ebf2",
+    "detail-22.png": "66913fe93445ff0c3a68a6a78ee71d9b000869a0be62986424a75c2b5b2d9bb5",
+    "detail-23.png": "922a842ad764ad2d580d48bb5cad84a29e9d68076f3a7a3dce1a9eae9780792f",
+    "detail-24.png": "b388d742ce91c99d2a109da5383161c8f8a198a80e8c0564aa574ff771343311",
+    "detail-25.png": "22daf9c676e3245cd45960eeaa5a49eddd0a74b16a19230333023b10102ae224",
+    "detail-26.png": "3b6abf8389e4b5d8a29f42d983e9164784ebfcc9aa7157b130c9c20a4577f88d",
+    "detail-27.png": "73e66f61f95e088aa0cc37cbcb668b71b89726b7b5dd278f574c0205b82d11d8",
+    "near-vent.png": "7f2697bae90087dc454a3256dba9d850871d7ea953f2301abcb3a29d55382117",
+    "sites.csv": "313e8dda5a14ae12a3cc7e7222319caf72e9b6cde9b884c2d8961065fd6a1c5d",
+    "README.md": "e1ab81d1893270a8f53b49c547ca8665641a3773be8eea0d9d0fd32987ab75f7"
   }
 }

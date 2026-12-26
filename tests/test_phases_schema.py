@@ -260,6 +260,7 @@ def test_hudson_section_contacts_do_not_assign_pulses():
         bed, = groups[key]
         assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("complete", "unknown")
     assert groups["H91-T-CCL2_S06"][0]["SectionCompleteness"] == "partial"
+    assert groups["H91-T-LM_W03"][0]["SectionCompleteness"] == "partial"
     assert "H91-T-LS_G04" not in groups
     assert groups["H91-T-CCL3_G01"][0]["SectionCompleteness"] == "partial"
 
@@ -775,7 +776,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                               "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E"}),
     ("cordon-caulle-2011", {"PC-" + k for k in
-                            ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4")}),
+                            ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4",
+                             "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3")}),
 ])
 def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
     from benchmarks.phase_sources import baseline
@@ -814,7 +816,15 @@ def test_caulle_station_columns_and_limits():
     groups = sections("cordon-caulle-2011")
     table = read(DATA / "audits/cordon-caulle-2011/layer-table.csv")
     stations = {"PC-" + r["station"].split(" (")[0].replace(" ", "").upper(): r for r in table}
+    distal = {"PC-VE12-CCT15": "0.1", "PC-LL12-CCT16": "0.1", "PC-SR2011": "3.4",
+              "PC-WM1": "3", "PC-WM2": "5", "PC-WM3": "5"}
+    assert groups.keys() - stations.keys() == distal.keys()
     for key, beds in groups.items():
+        if key in distal:
+            bed, = beds
+            assert (bed["Kind"], bed["Limit_cm"]) == ("lower_limit", distal[key])
+            assert (bed["SequenceScope"], bed["SectionCompleteness"]) == ("undifferentiated_distal", "partial")
+            continue
         src = stations[key]
         for bed in beds:
             col = bed["EvidenceID"].removeprefix(key + "-").replace("Ktot", "K tot")
@@ -1032,7 +1042,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "unknown")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 86, 4), ("fuji-1707", 140, 8)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 92, 4), ("fuji-1707", 140, 8)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1145,6 +1155,8 @@ def test_new_registers_cover_every_field_station(slug):
 def test_joetsu_and_shimokita_horizons():
     aso = sections("aso-4")
     assert len(aso) == 121
+    bt22, = aso["BIWA-BT22"]
+    assert (bt22["Lon"], bt22["Lat"], bt22["Limit_cm"]) == ("136.0509918", "35.2481940", "2")
     for key, cm in (("AS10042", "130"), ("TK2751", "38")):
         bed, = aso[key]
         assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("4X", cm, "partial")
@@ -1193,7 +1205,11 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert [r["Thickness"] for r in groups["OPP-A"]] == ["20", "10"]
     assert groups["OPP-F"][0]["Thickness"] == "30"
     survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["shikotsu-1"]["reported_file"])}
-    assert len(survey) == 292 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    fumonke, = groups["IRG-2020"]
+    assert (fumonke["Lon"], fumonke["Lat"]) == ("141.781666667", "42.777222222")
+    assert (fumonke["Phases"], fumonke["SectionCompleteness"]) == ("Spfa1_package", "partial")
+    assert (survey["IRG-2020"]["Kind"], survey["IRG-2020"]["Limit_cm"]) == ("lower_limit", "140")
+    assert len(survey) == 293 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
     a2, = groups["GUIDE-3"]
     assert (a2["Phases"], a2["SectionCompleteness"]) == ("A2a_fall+A2b_fall", "partial")
     assert a2["Kind"] == "upper_limit" and a2["Limit_cm"] == "10"
@@ -1684,9 +1700,24 @@ def test_kurile_lake_ko_sections_and_lake_register():
     groups = sections(slug)
     survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
     fits = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
-    assert len(groups) == 63 and len(survey) == 45 and fits.keys() == survey.keys()
+    assert len(groups) == 66 and len(survey) == 48 and fits.keys() == survey.keys()
     assert {k for k, beds in groups.items() if beds[0]["SectionCompleteness"] == "partial"} == {
-        "K05", "K07", "Chs-4", "Chs-4a"}
+        "K05", "K07", "Chs-4", "Chs-4a", "LV29-108-4", "LV29-108-5", "LV29-112-2"}
+    for key, top, base, lon, lat in [
+        ("LV29-108-4", 313, 315, "153.584316667", "52.021850000"),
+        ("LV29-112-2", 499, 510, "154.289483333", "50.224950000"),
+    ]:
+        bed, = groups[key]
+        assert (bed["Lon"], bed["Lat"]) == (lon, lat)
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
+        assert (bed["Kind"], survey[key]["Limit_cm"], fits[key]["Thickness"]) == (
+            "lower_limit", str(base - top), str(base - top))
+    thin, = groups["LV29-108-5"]
+    assert (thin["Lon"], thin["Lat"]) == ("153.583433333", "52.022166667")
+    assert thin["Kind"] == "lower_limit" and "395.5 cm" in thin["Reference"]
+    assert Decimal(thin["Limit_cm"]) * 10 == 2
+    assert survey["LV29-108-5"]["Limit_cm"] == fits["LV29-108-5"]["Thickness"] == "0.2"
+    assert {"LV29-106-2", "LV28-43-5"}.isdisjoint(groups)
     assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == len(survey)
     marks = read(folder / "marks.csv")
     assert [m["SectionID"] for m in marks] == [f"K{i:02d}" for i in range(1, 12)]

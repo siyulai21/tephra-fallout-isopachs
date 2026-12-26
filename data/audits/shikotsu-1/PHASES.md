@@ -1,20 +1,20 @@
 # Shikotsu · separating fall beds from flow deposits
 
-**Current primary survey** · [292 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [293 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
-**[Primary map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 292 sites · **154.71 km³** of bulk fallout
+**[Primary map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 293 sites · **154.692 km³** of bulk fallout
 
-Both current surveys incorporate the [Pacific core review](README.md#pacific-core-corrections). The expanded survey raises the Opoppu minimum to 360 cm and treats six measured basal packages as minima for the broader target. These six enter the fit at their measured depths. The distal 95% prediction intervals cover 60 of 62 measured beds.
+The [Pacific core review](README.md#pacific-core-corrections), 360 cm Opoppu minimum and six basal packages fitted at their minima are unchanged. The map gives 244 cm against the Fumonke minimum of 140 cm. Adding this near-source exposure moves Y00-080 into the outer holdout. The measured loss there changes from 1.631 to 1.622. The 95% intervals now cover 62 of 63 measured beds in that band, up from 60 of 62.
 
 | Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 1.292 (228) | 96.3% | 1.528 (48) | 0.428 (6) | 1.974 (10) |
-| Quadrants | 1.714 (228) | 98.8% | 1.091 (48) | 0.294 (6) | 2.132 (10) |
-| Outer distance band | 1.631 (62) | 96.8% | 3.737 (3) | 0.845 (3) | 2.981 (5) |
+| Geographic blocks | 1.277 (228) | 96.2% | 1.501 (49) | 0.442 (6) | 1.961 (10) |
+| Quadrants | 1.717 (228) | 98.8% | 1.092 (49) | 0.293 (6) | 2.135 (10) |
+| Outer distance band | 1.622 (63) | 98.4% | 3.780 (3) | 0.834 (3) | 3.007 (5) |
 
-The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all six displayed levels. The pointwise quartile maps integrate to 96.23 and 256.20 km³. Segmented exponential, power law and Weibull extrapolations give 130.27, 1172.64 and 903.83 km³ respectively. Extrapolation beyond the outer fitted contour contributes over 800 km³ to each of the last two estimates.
+[Previous regional-flanks fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382/eruptions/shikotsu-1/results/angular-reach+regional-flanks/README.md) · 154.708 km³. Compare losses within each observation type. The samples can change when the outer distance band is redrawn.
 
 [Principal survey](README.md) · [Phase register](../../inputs/shikotsu-1-phases.csv) · [Expanded survey](../../inputs/shikotsu-1-expanded-reported.csv) · [Fitting data](../../inputs/shikotsu-1-expanded-fitting.csv)
 
@@ -29,6 +29,22 @@ The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all si
 | OPP-F | F1 ~30 | Figs. 3 and 15, pp. 261–263. Fall above reworked material. F2 is surge. Final activity is exposed at Loc. 2. No demonstrated common vertical with the B measurement. Register only. |
 
 B2a and B2b alternate surge and fall without separate numerical fall depths. B2c is a flow, as is B3. The text reports some charcoal in B2d but explicitly identifies it as pumice fall. Preserve the mixed intervals outside the subtotal. The B–C boundary shows erosion. No inference of absent fallout from the time breaks beneath the later units. The reviewed Japanese paper has SHA-256 `7e84b878f3d7f70b2ad7955dc20e1fb69641998db94945b077a96ba0b3c03e84`.
+
+## Fumonke River, Tomioka (IRG-2020)
+
+[Iwamizawa Research Group (2020), pp. 105–106, Figs. 1–2](https://doi.org/10.15080/agcjchikyukagaku.74.3_105) locate the Abira field section at 42°46′38″ N, 141°46′54″ E on a digital GSI map. Treat these as modern geographic coordinates at the printed precision. The nearest register site, GUIDE-3, lies 307 m southeast and exposes A1–A2–B1. IRG-2020 instead records the upper white Spfa1 pumice directly beneath the white to pink Spfl flow deposit. A11 and S095 lie 1.42 and 2.34 km away. Keep the sections separate.
+
+The Fig. 2 column ends within Spfa1 at a wavy cut. Record **at least 140 cm** of the named fall package in a partial section. The paper gives no finer pulse assignment. Exclude Spfl, the overlying secondary sandy gravel, Yo.Ps-3 and En-a. The dated plant material belongs to a peat-rich lens within that gravel.
+
+To repeat the reading, render the [source PDF](https://www.jstage.jst.go.jp/article/agcjchikyukagaku/74/3/74_105/_pdf) (SHA-256 `6074c6f8ed8a2c6af3982fced75aa2245c5de7a72441d084c3bde52b55f164ab`).
+
+```sh
+pdftoppm -f 2 -l 2 -singlefile -scale-to 5000 -x 520 -y 1460 -W 710 -H 1590 -png article.pdf column
+```
+
+Read y down from the crop top. The 3 m bar spans y = 132–468. The Spfa1 top lies at y = 1304–1308, the cut at y = 1479–1492. Allow five pixels inward at each end and five extra on the bar. This leaves 300 × (1474 − 1313) / (468 − 132 + 5) = 141.6 cm, rounded down to 140 cm. As a check, the gravel spans about 610 px or 5.45 m, consistent with the reported ~5.5 m.
+
+[Nojo et al. (2008), p. 309 and Fig. 3](https://doi.org/10.15080/agcjchikyukagaku.62.5_307) describe Spfa1 scattered or concentrated in silt at Naganuma. The host sediment thickness cannot be read as a separate primary pumice bed.
 
 ## Other logs and offshore checks
 

@@ -1,16 +1,89 @@
-# Cordón Caulle Unit I field audit
+# Cordón Caulle field audit
 
-**Current primary survey** · [86 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [92 sites and holdout scores](../../../eruptions/cordon-caulle-2011/README.md) · [Three-scale map](../../../eruptions/cordon-caulle-2011/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
+## Six additional sections beyond the Pistolesi survey
+
+The phase table records 92 sections, 38 complete and 54 partial. The
+published survey retains four directly corroborated totals and 88 minima.
+Of those minima, 34 have inferred local coverage in the phase table. That
+inference leaves their original measurement bounds intact.
+
+The six new rows each represent a single undivided local deposit. No field log
+identifies individual A–F, G, H, K or later beds at these stations. Each
+row is `undifferentiated_distal` with unknown phase attribution. Report
+a minimum where the survey predates the end of fallout or only the
+surviving layer is quantified. These bounds are catalogue interpretations
+of measured depths. The source measurements and their limitations follow.
+
+| Section | Latitude S, longitude W as published | Sample and depth | Nearest prior section, km |
+|---|---|---|---|
+| PC-VE12-CCT15 | 40.24931°, 72.22021° | Laguna Verde, 23 m water depth, ~1 mm (0.1 cm) | PC-051, 27.11 |
+| PC-LL12-CCT16 | 40.23983°, 72.19521° | Laguna Lluvia, 16 m water depth, ~1 mm (0.1 cm) | PC-051, 27.72 |
+| PC-SR2011 | 41°03′19″, 71°01′50″ | Estancia San Ramón, mean 3.4 ± 0.5 cm | PC-039, 1.05 |
+| PC-WM1 | 41°02′34.06″, 71°04′19.6″ | Western meadow profile, 0.03 m (3 cm) | PC-039, 4.77 |
+| PC-WM2 | 41°03′33.4″, 70°31′06.6″ | Central meadow profile, 0.05 m (5 cm) | PC-057R, 21.51 |
+| PC-WM3 | 41°35′19.4″, 69°22′39.0″ | Eastern meadow profile, 0.05 m (5 cm) | PC-055R, 31.84 |
+
+Coordinates come from the authors’ site lists. Convert degrees, minutes
+and seconds as −(d + m/60 + s/3600) for each southern or western coordinate.
+Treat these geographic positions as WGS84 for distance checks. The nearest
+new pair are the two Chilean lakes, 2.37 km apart. The San Ramón hectare
+lies 3.76 km from the western meadow. None shares an exposure with an
+existing station. No contour value or coordinate inferred from a map enters
+this extension.
+
+**Chilean lakes.** [Bertrand et al. (2014)](https://doi.org/10.1002/2014JF003321),
+Table 1, Fig. 4 and pp. 2562, 2564–2565, distinguish fine grey-beige silt
+in the two northern Uwitec cores from the river-fed Puyehue deposits.
+The field campaign ran 12–27 February 2012 and the eruption ended on
+23 April 2012. Some fines may still have been in suspension at Verde.
+Neither layer establishes a final local total. Exclude all ten Puyehue
+stations because the authors identify watershed redeposition. The three
+southern lakes and Los Mallines bog have no quantified positive bed or
+detection threshold. Route 215 hand samples have no individual thickness
+entries in Table 1.
+
+**Argentine grassland.** [Ghermandi & González (2012)](https://hdl.handle.net/11336/73515),
+*Ecología Austral* 22, pp. 145–146, measured accumulated ash in 20 randomly
+selected gaps on one hectare in October 2011 before removing it. Use the
+reported mean once. Keep the ±0.5 cm variability separate from interval endpoints.
+The sample represents exposed gaps during the eruption. Vegetation and
+microrelief can change local accumulation (p. 148). The January 2012
+follow-up counted plants.
+
+**Argentine wet meadows.** [Enriquez et al.](https://doi.org/10.1016/j.nbsj.2024.100205),
+§§2.4.1, 2.5 and 4.2, Fig. 4A–C and Table 4, link the three study sites
+to the western, central and eastern profiles in order. The old soil lies
+below the ash, with new organic soil above. Use the buried thickness
+column from the 2023, 2017 and 2023 profiles respectively. The central
+record repeats Enriquez et al. (2021). Its 2.5 cm burial depth is a
+different quantity. The authors explicitly exclude wind losses from
+the retained inventory. Both contacts constrain the preserved bed but
+the original fallout can exceed it. Exclude the mobile steppe patches
+in Fig. 4D–E, the manually cleared plots and regional mass estimates.
+
+## Sensitivity to the new transect
+
+The regional-flanks estimate rises from 1.785 to **2.534 km³**. The 2 cm outline covers 84 of 92 sites. At the eastern meadow, the median of 1.53 cm falls well below the retained 5 cm. The geographic score on four whole-bed measurements worsens from 1.262 to 1.735. The outer test adds the three meadows and San Ramón and moves PC-028, PC-032 and PC-040 into training. It has only two measurements.
+
+Two exploratory refits use the primary settings, dropping all three PC-WM sites together (1.716 km³) or the two Chilean lake cores together (2.921 km³). The first group supports the long Argentine reach. The two northern cores limit crosswind spread. Treat the integral as sensitive to preserved meadow ash, especially where local wind loss and trapping could differ.
+
+| Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
+|---|---:|---:|---:|---:|---:|
+| Geographic blocks | 1.735 (4) | 75.0% | 1.537 (88) | — | — |
+| Quadrants | 2.222 (4) | 83.3% | 2.860 (88) | — | — |
+| Outer distance band | 2.419 (2) | 50.0% | 3.103 (21) | — | — |
+
 ## Local section coverage
 
-**cordon-caulle-2011** · Of the 86 sections, 38 are complete and 48 partial. Four complete sections have corroborating illustrated totals. For 34 others infer coverage from a basal opening package and the late K sequence, allowing discontinuous intervening beds. An inclusive K subtotal can represent that sequence even where the individual subbeds are unresolved. Treat open ends and contradictory stacks as partial. See the [station checks](#checking-the-illustrated-columns) for the revision at GPS184.
+**cordon-caulle-2011** · Of the original 86 Pistolesi sections, 38 are complete and 48 partial. Four complete sections have corroborating illustrated totals. For 34 others infer coverage from a basal opening package and the late K sequence, allowing discontinuous intervening beds. An inclusive K subtotal can represent that sequence even where the individual subbeds are unresolved. Treat open ends and contradictory stacks as partial. See the [station checks](#checking-the-illustrated-columns) for the revision at GPS184.
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-The target is the primary A–F airfall erupted on 4–5 June 2011, the first 24–30 hours of the Puyehue–Cordón Caulle episode. The 96 surveyed sections form one opening-phase dataset. Deposits G, H and K were produced by later activity. Ballistic blocks, pyroclastic density currents, resuspended ash and the rhyolite lava flow have separate emplacement histories. The vent study reports 40°32′ S, 72°08′ W to minute precision. This origin represents the vent area throughout Unit I. [Source register](../../sources/cordon-caulle-2011/README.md)
+The original Unit I survey targets the primary A–F airfall erupted on 4–5 June 2011, the first 24–30 hours of the Puyehue–Cordón Caulle episode. The 96 surveyed sections form one opening-phase dataset. Deposits G, H and K were produced by later activity. Ballistic blocks, pyroclastic density currents, resuspended ash and the rhyolite lava flow have separate emplacement histories. The vent study reports 40°32′ S, 72°08′ W to minute precision. This origin represents the vent area throughout Unit I. [Source register](../../sources/cordon-caulle-2011/README.md)
 
 ## From the survey to 76 fitted sections
 
@@ -34,7 +107,7 @@ Seventy of 76 fitted sections lie east or southeast of the registered source. Th
 
 ## Airfall after the opening phase
 
-The [phase table](../../inputs/cordon-caulle-2011-phases.csv) covers 86 sections.
+The original Pistolesi subset of the [phase table](../../inputs/cordon-caulle-2011-phases.csv) covers 86 sections.
 It keeps 133 opening readings at the 76 survey stations and 199 later readings
 at 81 stations. Ten sites have quantitative later fall only (005, 053, 063,
 064, 068–070, CC12 MV, CC13 MV and GPS4). They have no measured positive
@@ -104,10 +177,10 @@ the full local cap. Withdraw that inference on all four rows. Keep the direct
 package once and the existing 0.9 + 0.9 + 2.9 + 4 = 8.7 minimum for the
 published expanded survey. No Unit I reading changes.
 
-## Expanded reconstruction of Units I–III
+## Earlier 86-section reconstruction of Units I–III
 
-[Reported survey](../../inputs/cordon-caulle-2011-expanded-reported.csv) ·
-[Fitting input](../../inputs/cordon-caulle-2011-expanded-fitting.csv) ·
+[Reported survey](../../replay/cordon-caulle-2011-pre-lakes-reported.csv) ·
+[Fitting input](../../replay/cordon-caulle-2011-pre-lakes-fitting.csv) ·
 [Three-scale transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/cordon-caulle-2011/results/expanded-transport-trend.png)
 
 The expanded field retains all 76 opening locations, raises the recorded

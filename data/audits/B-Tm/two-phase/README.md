@@ -1,6 +1,6 @@
 # Millennium Eruption airfall, second field audit
 
-**Current primary survey** · [152 sites and holdout scores](../../../../eruptions/b-tm/README.md) · [Three-scale map](../../../../eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [153 sites and holdout scores](../../../../eruptions/b-tm/README.md) · [Three-scale map](../../../../eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
@@ -10,21 +10,29 @@ The section survey now supplies the catalogue fit. Earlier comparisons below ret
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**[Primary map](../../../../eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 152 sites · **41.601 km³** of bulk fallout
+**[Primary map](../../../../eruptions/b-tm/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 153 sites · **41.415 km³** of bulk fallout
 
-At Atosanupuri the interpolated median is 0.74 cm against 5 cm observed. All 22 measured distal beds fall inside their 95% prediction intervals, but the median 1 cm contour still misses that borehole.
+The map gives 1.97 cm against about 2 cm at Washinoki and 0.74 cm against 5 cm at Atosanupuri. Shifting the Washinoki proxy [east and west along the shore](#washinoki-sea-cliff) gives 41.448 and 41.452 km³ respectively. These differences are within the precision of the integration. All 23 measured distal beds fall inside their 95% prediction intervals. The median 1 cm contour still misses the Atosanupuri borehole.
 
 | Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 1.308 (75) | 97.5% | 1.271 (34) | 0.586 (14) | 1.800 (29) |
-| Quadrants | 1.463 (75) | 90.0% | 1.627 (34) | 0.506 (14) | 1.921 (29) |
-| Outer distance band | 1.097 (22) | 100.0% | — | 0.445 (7) | 1.206 (9) |
+| Geographic blocks | 1.289 (76) | 97.5% | 1.258 (34) | 0.579 (14) | 1.787 (29) |
+| Quadrants | 1.470 (76) | 90.0% | 1.618 (34) | 0.509 (14) | 1.924 (29) |
+| Outer distance band | 1.081 (23) | 100.0% | — | 0.431 (7) | 1.213 (9) |
 
-The [primary fit](../../../README.md#publishing-an-expanded-survey) resolves all 10 displayed levels. The pointwise quartile maps integrate to 26.92 and 66.87 km³. Segmented exponential, power law and Weibull extrapolations give 41.13, 266 and 266 km³ respectively.
+[Previous regional-flanks fit](https://github.com/siyulai21/tephra-fallout-isopachs/blob/0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382/eruptions/b-tm/results/angular-reach+regional-flanks/README.md) · 41.601 km³. Compare losses within each observation type. The samples can change when the outer distance band is redrawn.
 
-## The two-phase register, 24 December 2026
+## The two-phase register, updated 26 December 2026
 
-The [phase table](../../../inputs/b-tm-phases.csv) contains **160 readings at 152 sections**. It counts the two Tashirotai reports once, updates the position of section V and five Japanese stations and adds two Hokkaido excavations and the Atosanupuri borehole. The current survey records the Nakanogawa ash in the hand core labelled in Kase et al. (2022), Fig. 3D. The [principal map](../../../../eruptions/b-tm/README.md) and its combined-bed tables below retain the earlier positions and selection.
+The [phase table](../../../inputs/b-tm-phases.csv) contains **161 readings at 153 sections**. It counts the two Tashirotai reports once and updates the position of section V and five Japanese stations. The Nakanogawa ash is in the hand core labelled in Kase et al. (2022), Fig. 3D. The Hokkaido additions comprise two excavations, the Atosanupuri borehole and the Washinoki coastal section.
+
+### Washinoki sea cliff
+
+[Nakagawa, Takahashi and Miyamoto (2012), B3-10, p. 91](https://doi.org/10.18940/vsj.2012.0_91) report about **2 cm of B-Tm** in black soil below Ko-d at 鷲の木海岸, Mori. Count only this bed. The second white 2 cm ash lies in older soil below intervening redeposition and is the subject of their Ko-e investigation. The buried B-Tm has soil above and below and no reported truncation. Infer complete local exposure. The authors do not partition P1 and P2, so retain one undifferentiated distal reading.
+
+The abstract locates the coast without a survey pin. Use **42.122° N, 140.529° E** as a locality proxy, with roughly 2 km alongshore uncertainty. On the [GSI standard map](https://maps.gsi.go.jp/#14/42.122/140.529/) the headland west of the harbour is near pixel (420, 137) from the upper left of the three-by-three zoom 14 mosaic, tile columns 14586–14588 and rows 6074–6076. The inland address and the archaeological site are distinct from the coastal exposure. Honkayabe 1 and Morikawa 3 and 4 are more than 3 km from the proxy. The east and west sensitivity runs shift the point to 42.117° N, 140.543° E and 42.129° N, 140.515° E respectively.
+
+Kamite et al. (2010, pp. 351–353 and Fig. 2) also describe the NMG07-2 core. An ash horizon at 153 cm and disruption on opening the pipe do not establish a second thickness. Preserve NMG07-1 and SMG07-1 only.
 
 ### Position and field checks
 
@@ -61,7 +69,7 @@ The 森川3遺跡 (2) report used here has SHA-256 `aadc86975fde1ccc37c6bd705d3b
 
 ### Expanded combined-bed survey
 
-[152 reported sites](../../../inputs/b-tm-expanded-reported.csv) · [Fitting input](../../../inputs/b-tm-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/b-tm/results/expanded-transport-trend.png)
+[Current reported sites](../../../inputs/b-tm-expanded-reported.csv) · [Fitting input](../../../inputs/b-tm-expanded-fitting.csv) · [Archived transport-trend map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/237f830f9d5255696e4c7914fd69a628224d2564/eruptions/b-tm/results/expanded-transport-trend.png)
 
 At Atosanupuri the deposit is **5 cm** thick, yet the transport-trend median surface gives just **0.74 cm**. The closest station, PK-GS1, has 0.5 cm against a fitted 1.03 cm. The 1 cm contour falls short of the borehole. Omitting Atosanupuri from the corrected survey reduces the median integral by 3.42 km³.
 

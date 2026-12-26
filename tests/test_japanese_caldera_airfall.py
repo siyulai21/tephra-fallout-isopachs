@@ -58,7 +58,9 @@ def test_shikotsu_core_constraints_and_archived_station_order():
     original, = wrapped_records([case])
     old = {r["EvidenceID"]: r for r in read_csv(original["path"])}
     current = accepted(case["slug"])
-    assert list(old) == list(current)
+    assert list(current) == [*old, "IRG-2020"]
+    fumonke = current["IRG-2020"]
+    assert fumonke["Thickness"] == fumonke["Reported_lower_limit_cm"] == "140"
     assert [old[k]["Thickness"] for k in ("S189", "S191", "S192")] == ["28", "15", "10"]
     assert current["S191"]["Thickness"] == current["S191"]["Reported_lower_limit_cm"] == "8"
     for source in (case["reported_file"], baseline(case)["reported_file"], case["phases_file"]):
@@ -81,6 +83,10 @@ def test_shikotsu_core_constraints_and_archived_station_order():
         assert (phases[key]["SectionCompleteness"], phases[key]["PhaseAttribution"]) == ("complete", "unknown")
     assert all(phases[key]["SectionCompleteness"] == "partial" for key in ("S189", "S190", "S191", "S192", "S201"))
     assert phases["KIM-MINA"]["Thickness"] == "41"
+    exposure = phases["IRG-2020"]
+    assert (exposure["Phases"], exposure["Kind"], exposure["Limit_cm"]) == (
+        "Spfa1_package", "lower_limit", "140")
+    assert (exposure["ThicknessCompleteness"], exposure["SectionCompleteness"]) == ("minimum", "partial")
 
 
 def test_osumi_minima_duplicates_and_map_readings():

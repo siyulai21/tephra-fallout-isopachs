@@ -18,14 +18,31 @@
       "presentation": {
         "title": "Mount Mazama climactic eruption",
         "age": "7,682–7,584 cal yr BP",
-        "target": "Climactic airfall with conditional Montana and Idaho limits",
+        "target": "Climactic airfall excluding the mislocated Paisley shelter · 323 sites",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
       "file": "inputs/mazama-expanded-fitting.csv",
-      "audit": "audits/Mazama/young-provenance.json",
+      "audit": "audits/Mazama/paisley-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-paisley-fitting.csv",
+          "reported_file": "replay/mazama-pre-paisley-reported.csv",
+          "audit": "audits/Mazama/young-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall with conditional Montana and Idaho limits",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-paisley-phases.csv",
+          "revision": "0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382",
+          "sha256": "36e2a9dbb2f621e59b799d69aa0c2b6cc5832c83f0c0d7e459310df3c8de1d14",
+          "reported_sha256": "e701faa73f207a8c9626178289265d552ae47f52aba256bce73e5039fe604791"
+        },
         {
           "file": "replay/mazama-pre-cap-review-fitting.csv",
           "reported_file": "replay/mazama-pre-cap-review-reported.csv",
@@ -198,13 +215,30 @@
       "presentation": {
         "title": "Aso-4 caldera-forming eruption",
         "age": "86.4 ± 1.1 ka",
-        "target": "Aso-4 fallout including opening 4X pumice, the Shirouma trench and two MD179 sediment bounds · 121 sites",
+        "target": "Aso-4 fallout including opening 4X pumice and the relocated Lake Biwa BT22 core · 121 sites",
         "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
       },
       "file": "inputs/aso-4-expanded-fitting.csv",
-      "audit": "audits/Aso-4/occurrence-review/opening-provenance.json",
+      "audit": "audits/Aso-4/occurrence-review/takashima-provenance.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/aso-4-pre-takashima-fitting.csv",
+          "reported_file": "replay/aso-4-pre-takashima-reported.csv",
+          "audit": "audits/Aso-4/occurrence-review/opening-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Aso-4/occurrence-review/archive-sites.json",
+          "presentation": {
+            "title": "Aso-4 caldera-forming eruption",
+            "age": "86.4 ± 1.1 ka",
+            "target": "Aso-4 fallout including opening 4X pumice, the Shirouma trench and two MD179 sediment bounds · 121 sites",
+            "age_source": "https://doi.org/10.1016/j.jquageo.2019.01.005"
+          },
+          "phases_file": "replay/aso-4-pre-takashima-phases.csv",
+          "revision": "0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382",
+          "sha256": "c0df59d121af83afc3013fa2d30f28b822da40b5834053d34086523c61e000b7",
+          "reported_sha256": "861ab995b7bf28cb6275be9f60dceddee71ce751198c272faaf06fb62eff1ec7"
+        },
         {
           "file": "replay/aso-4-pre-4x-fitting.csv",
           "reported_file": "replay/aso-4-pre-4x-reported.csv",
@@ -308,14 +342,31 @@
       "presentation": {
         "title": "Changbaishan (Paektu) Millennium Eruption",
         "age": "946 CE",
-        "target": "Expanded airfall from both phases including Atosanupuri",
+        "target": "Airfall from both phases including the Washinoki sea cliff · 153 sites",
         "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
       },
       "file": "inputs/b-tm-expanded-fitting.csv",
-      "audit": "audits/B-Tm/two-phase/phase-provenance.json",
+      "audit": "audits/B-Tm/two-phase/washinoki-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/B-Tm/two-phase/archive-evidence.json",
       "previous_inputs": [
+        {
+          "file": "replay/b-tm-pre-washinoki-fitting.csv",
+          "reported_file": "replay/b-tm-pre-washinoki-reported.csv",
+          "audit": "audits/B-Tm/two-phase/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/B-Tm/two-phase/archive-evidence.json",
+          "presentation": {
+            "title": "Changbaishan (Paektu) Millennium Eruption",
+            "age": "946 CE",
+            "target": "Expanded airfall from both phases including Atosanupuri",
+            "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
+          },
+          "phases_file": "replay/b-tm-pre-washinoki-phases.csv",
+          "revision": "0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382",
+          "sha256": "0ff679fb09710410cb8e54e28b202a146fc089aaea90c85354a52cbb2d25adb2",
+          "reported_sha256": "29a0089b076291baafc5024747560c756e518d1e3dfe87179a9e6025d000322e"
+        },
         {
           "file": "eruptions/B-Tm_two_phase_minimum_fit.csv",
           "reported_file": "eruptions/B-Tm_two_phase.csv",
@@ -899,16 +950,33 @@
       "presentation": {
         "title": "Aira caldera-forming eruption",
         "age": "ca. 30 ka",
-        "target": "Ōsumi and later airborne ash · 157 of 211 sites give minima",
+        "target": "Ōsumi and later airborne ash · 157 of 212 sites give minima",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
       "file": "inputs/aira-osumi-ulleung-fitting.csv",
       "reported_file": "inputs/aira-osumi-ulleung-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/biwa-provenance.json",
+      "audit": "audits/aira-osumi/kita-yamato-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-kita-yamato-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-kita-yamato-reported.csv",
+          "audit": "audits/aira-osumi/biwa-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash · 157 of 211 sites give minima",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-kita-yamato-phases.csv",
+          "revision": "0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382",
+          "sha256": "22b8350d631f470719699d0c35d5fc3e48c3d351977c24bb92a46f80b12f7efd",
+          "reported_sha256": "7eeca0b24e67d8591d6d69e372e60133b0382680fa0927e69b2297c231d4a13a"
+        },
         {
           "file": "replay/aira-osumi-pre-biwa-fitting.csv",
           "reported_file": "replay/aira-osumi-pre-biwa-reported.csv",
@@ -967,15 +1035,32 @@
       "presentation": {
         "title": "Shikotsu caldera-forming eruption",
         "age": "ca. 45–46 ka",
-        "target": "Preserved fallout · 292 sites, revised Opoppu minimum",
+        "target": "Preserved fallout · 293 sites including the Fumonke River minimum",
         "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
       },
       "file": "inputs/shikotsu-1-expanded-fitting.csv",
       "reported_file": "inputs/shikotsu-1-expanded-reported.csv",
-      "audit": "audits/shikotsu-1/phase-provenance.json",
+      "audit": "audits/shikotsu-1/fumonke-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-fumonke-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-fumonke-reported.csv",
+          "audit": "audits/shikotsu-1/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout · 292 sites, revised Opoppu minimum",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-fumonke-phases.csv",
+          "revision": "0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382",
+          "sha256": "8b109b4823b23accd61b6b8912b63690c9e60a22ef4cb32b5986091340666726",
+          "reported_sha256": "21a9030ebb1954ede7cdc9d2185b159e2e597a9838205d83d5e5096a65c68b56"
+        },
         {
           "file": "replay/shikotsu-1-field-review-fitting.csv",
           "reported_file": "replay/shikotsu-1-field-review-reported.csv",
@@ -1014,16 +1099,33 @@
       "presentation": {
         "title": "Cordón Caulle 2011 eruption",
         "age": "June 2011",
-        "target": "Units I–III · 4 whole sections and 82 minima",
+        "target": "Units I–III and distal fallout · 4 whole sections and 88 minima",
         "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
       },
       "file": "inputs/cordon-caulle-2011-expanded-fitting.csv",
       "reported_file": "inputs/cordon-caulle-2011-expanded-reported.csv",
       "phases_file": "inputs/cordon-caulle-2011-phases.csv",
-      "audit": "audits/cordon-caulle-2011/phase-provenance.json",
+      "audit": "audits/cordon-caulle-2011/lakes-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/cordon-caulle-2011-pre-lakes-fitting.csv",
+          "reported_file": "replay/cordon-caulle-2011-pre-lakes-reported.csv",
+          "audit": "audits/cordon-caulle-2011/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
+          "presentation": {
+            "title": "Cordón Caulle 2011 eruption",
+            "age": "June 2011",
+            "target": "Units I–III · 4 whole sections and 82 minima",
+            "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
+          },
+          "phases_file": "replay/cordon-caulle-2011-pre-lakes-phases.csv",
+          "revision": "0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382",
+          "sha256": "70cf71bded4733f39a99143454b9bc155b10ed6c7364f11c9136e980b99edf93",
+          "reported_sha256": "386cbc5768e7a2183849768d2a3b7825a8efce0b741bc9e8bfa7a8a0a6ac993f"
+        },
         {
           "file": "replay/cordon-caulle-2011-unit-i-fitting.csv",
           "reported_file": "replay/cordon-caulle-2011-unit-i-reported.csv",
@@ -1923,18 +2025,35 @@
       "presentation": {
         "title": "Sunset Crater (Arizona, USA)",
         "age": "c. 1085 CE",
-        "target": "Fissure and central-vent scoria, interbeds and waning ash",
+        "target": "Preserved fallout at 101 sites including two surveyed soil profiles",
         "age_source": "https://doi.org/10.1016/j.jvolgeores.2019.08.001"
       },
       "file": "inputs/sunset-crater-1085-fitting.csv",
       "reported_file": "inputs/sunset-crater-1085-reported.csv",
       "phases_file": "inputs/sunset-crater-1085-phases.csv",
-      "audit": "audits/sunset-crater-1085/provenance.json",
+      "audit": "audits/sunset-crater-1085/soil-provenance.json",
       "transport_trend_revision": "e80092141134641d874957f472ab85b236bd8137",
       "audit_case": "principal",
       "archive_evidence": "audits/sunset-crater-1085/archive-sites.json",
       "wrapped_archive": false,
       "previous_inputs": [
+        {
+          "file": "replay/sunset-crater-1085-pre-soil-fitting.csv",
+          "reported_file": "replay/sunset-crater-1085-pre-soil-reported.csv",
+          "audit": "audits/sunset-crater-1085/provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/sunset-crater-1085/archive-sites.json",
+          "presentation": {
+            "title": "Sunset Crater (Arizona, USA)",
+            "age": "c. 1085 CE",
+            "target": "Fissure and central-vent scoria, interbeds and waning ash",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2019.08.001"
+          },
+          "phases_file": "replay/sunset-crater-1085-pre-soil-phases.csv",
+          "revision": "0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382",
+          "sha256": "456259e1d8d35592f90ba80ce6e2de586f96ae22e7be977f028f5ae15b68e2ac",
+          "reported_sha256": "54738f4ea4db712d1bf4187447a72a46044003eb55faa1b4c5535375fcc1cb51"
+        },
         {
           "presentation": {
             "title": "Sunset Crater (Arizona, USA)",
@@ -2130,15 +2249,33 @@
       "presentation": {
         "title": "Kurile Lake KO (Kamchatka, Russia)",
         "age": "8.40 ± 0.02 cal ka BP",
-        "target": "Phreatoplinian ash, Plinian fall, co-ignimbrite ash and undifferentiated distal KO",
+        "target": "Kurile Lake airfall · 48 sites including three Sea of Okhotsk cores",
         "age_source": "https://doi.org/10.1594/PANGAEA.995594"
       },
       "file": "inputs/kurile-lake-ko-fitting.csv",
       "reported_file": "inputs/kurile-lake-ko-reported.csv",
       "phases_file": "inputs/kurile-lake-ko-phases.csv",
-      "audit": "audits/kurile-lake-ko/provenance.json",
+      "audit": "audits/kurile-lake-ko/komex-provenance.json",
       "audit_case": "principal",
-      "wrapped_archive": false
+      "wrapped_archive": false,
+      "previous_inputs": [
+        {
+          "file": "replay/kurile-lake-ko-pre-komex-fitting.csv",
+          "reported_file": "replay/kurile-lake-ko-pre-komex-reported.csv",
+          "audit": "audits/kurile-lake-ko/provenance.json",
+          "audit_case": "principal",
+          "presentation": {
+            "title": "Kurile Lake KO (Kamchatka, Russia)",
+            "age": "8.40 ± 0.02 cal ka BP",
+            "target": "Phreatoplinian ash, Plinian fall, co-ignimbrite ash and undifferentiated distal KO",
+            "age_source": "https://doi.org/10.1594/PANGAEA.995594"
+          },
+          "phases_file": "replay/kurile-lake-ko-pre-komex-phases.csv",
+          "revision": "0d2f0c4bbe7496bca4f0e589a4bd1d0084c9e382",
+          "sha256": "bc449670371ff50e3073fe3e657654ad41c5656063c694b65aa3f7724c50d65f",
+          "reported_sha256": "ddf48db4e275109d5f22146ae28056df800da2cbaa1ec063842a63d4a2ff1efd"
+        }
+      ]
     },
     {
       "name": "Vourvoulos, Santorini",
