@@ -1,5 +1,7 @@
 # Distal continuation in Steered Phase Shapes
 
+[Exponential map continuations without a volume target](phase-exponential.md)
+
 **Two independent experiments.** Use the [steered fit](phase-transport.md) as the control. Neither switch changes the default or the published reconstructions. The section reconstruction still provides the scalar volume reference. Its contour geometry does not set a phase shape.
 
 ```sh

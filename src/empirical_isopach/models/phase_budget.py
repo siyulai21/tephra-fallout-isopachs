@@ -23,7 +23,7 @@ class Reconstruction:
     withheld: tuple[str, ...]
     pivot: np.ndarray
     coefficients: np.ndarray
-    reference_km3: float
+    reference_km3: float | None
     constraints: dict
     open_budget: bool = False
 
@@ -55,8 +55,9 @@ class Reconstruction:
 
     def balance(self, grid):
         volumes = {name: within_cells(g)[0] for name, g in self.grids(grid).items()}
-        difference = self.reference_km3 - sum(volumes.values())
-        available = (self.withheld or self.open_budget) and self.shapes and difference >= 0.
+        difference = None if self.reference_km3 is None else self.reference_km3 - sum(volumes.values())
+        available = (difference is not None and difference >= 0. and self.shapes
+                     and (self.withheld or self.open_budget))
         return dict(sequence_km3=self.reference_km3, mapped_km3=volumes, difference_km3=difference,
                     residual_km3=difference if available else None)
 
@@ -189,10 +190,10 @@ def _guarded(model, study):
 
 def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budget=False,
         transport=False, core=False):
-    """The only input from Regional Reach is a training-only scalar volume."""
+    """Use a training-only scalar volume or explicitly pass None for local calibration."""
     if core and not transport:
         raise ValueError("A narrow phase core requires phase transport")
-    if not np.isfinite(sequence_km3) or sequence_km3 <= 0.:
+    if sequence_km3 is not None and (not np.isfinite(sequence_km3) or sequence_km3 <= 0.):
         raise ValueError("Supply a finite positive training volume")
     if transport and not flanks:
         raise ValueError("Phase transport requires phase flanks")
@@ -231,11 +232,11 @@ def fit_single(data, latitude, sequence_km3, *, transport=False, core=False):
     """Compare a whole survey as one unit, without assigning it a stratigraphy.
 
     Supply the accepted fitting observations (reported minima at threshold)
-    and the corresponding training-only volume. Both arms include flanks.
+    and the training-only volume or None for local calibration. Both arms include flanks.
     """
     if core and not transport:
         raise ValueError("A narrow phase core requires phase transport")
-    if not np.isfinite(sequence_km3) or sequence_km3 <= 0.:
+    if sequence_km3 is not None and (not np.isfinite(sequence_km3) or sequence_km3 <= 0.):
         raise ValueError("Supply a finite positive training volume")
     if np.any(data.lower_censored & ~data.interval):
         raise ValueError("Use fitting observations with lower limits at the reported minimum")
@@ -254,7 +255,7 @@ def fit_single(data, latitude, sequence_km3, *, transport=False, core=False):
 
 
 def _calibrate(earth, shapes, pivot, terms, sequence_km3, *, partial):
-    volume = _volume_rule(earth, shapes, pivot)
+    volume = None if sequence_km3 is None else _volume_rule(earth, shapes, pivot)
     sigma = np.array([.35, .18, .23])
 
     def objective(v):
@@ -266,6 +267,8 @@ def _calibrate(earth, shapes, pivot, terms, sequence_km3, *, partial):
             f, g = term(offset, core, tail)
             loss += f
             grad += g
+        if volume is None:
+            return loss, grad.ravel()
         log_v, slope = volume(offset, core, tail)
         excess = log_v - np.log(sequence_km3)
         if not partial or excess > 0.:

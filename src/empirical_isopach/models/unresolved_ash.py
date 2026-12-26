@@ -151,6 +151,8 @@ def fit(table, sections, model, grid, *, flanks=False, transport=False, continua
     if not model.shapes:
         return {}, dict(reason="No mapped subtotal")
     remaining = model.balance(grid)["difference_km3"]
+    if remaining is None:
+        raise ValueError("Closure needs a volume reference")
     data = _constraints(table, sections, model)
     background = logsumexp(model.logs(data.xy), axis=1)
     support = _support(data, background)
