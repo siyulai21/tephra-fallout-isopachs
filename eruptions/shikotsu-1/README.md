@@ -8,7 +8,7 @@
 
 [Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/shikotsu-1/phase-provenance.json) · [Field audit and sensitivity](../../data/audits/shikotsu-1/PHASES.md)
 
-[Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [294 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 239 complete, 55 partial
+[Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [295 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 239 complete, 56 partial
 
 Pacific cores anchor the eastward lobe. Opoppu remains a minimum. The 8 cm line misses one measurement and two minima. The 256 cm line misses 31 measurements and eight minima. Close inspection of the thick proximal field remains necessary. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 

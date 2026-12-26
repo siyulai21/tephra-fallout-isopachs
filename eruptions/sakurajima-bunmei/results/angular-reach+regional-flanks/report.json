@@ -4,19 +4,19 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "7db8105ce4f014fc2373fcc9e9d6da6952d9de0e4d9a218abcc91116e08917f3",
+    "engine_sha256": "8cea805a9aff7a8b95eacba449351c8a18cb8be8ef8989ec9be607023c4cd771",
     "name": "Sakurajima Bunmei (1471\u20131476), P3 airfall",
-    "input_sha256": "998e42a913c46115b180dd9fdd149987f7f961a47cc4e9e61ae397deec7fe3f5",
+    "input_sha256": "c9085bd2ca8e25fc55c7d91fbcb5587825e7add416a8aea4c4dd42e712577312",
     "inventory_sha256": "afba20d52b906bc445e56ea4ceb4a08c47bba93c9b8fcc98b18d0b631965bfd7",
     "presentation": {
       "title": "Sakurajima Bunmei eruption",
       "age": "1471\u20131476 CE",
-      "target": "P3 fallout \u00b7 114 sections including Kurokami",
+      "target": "P3 fallout \u00b7 115 sections including Kurokami and Shirahama",
       "age_source": "https://gbank.gsj.jp/volcano/Act_Vol/sakurajima/text/eng/exp01-3e.html"
     },
-    "reported_source_sha256": "9525a7b73bbc987c585838f3d4951b07802e7698dc35bc5b92c7a2c33b84c83e"
+    "reported_source_sha256": "5ab44718369bfe5135ed0647973243dafd36b65cacd22dc9e06b827525ea8328"
   },
-  "observations": 114,
+  "observations": 115,
   "training_rows": [
     59,
     73,
@@ -131,12 +131,13 @@
     35,
     36,
     34,
-    53
+    53,
+    116
   ],
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "998e42a913c46115b180dd9fdd149987f7f961a47cc4e9e61ae397deec7fe3f5",
+    "input_sha256": "c9085bd2ca8e25fc55c7d91fbcb5587825e7add416a8aea4c4dd42e712577312",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
@@ -187,52 +188,52 @@
         "width": 208.76072414482792
       }
     ],
-    "training_bearings": 114,
+    "training_bearings": 115,
     "rings_km": [
       41.27500982364094,
       82.55001964728189,
       165.10003929456377,
       330.20007858912754
     ],
-    "station_max_error_log10_cm": 0.0003639398465355992
+    "station_max_error_log10_cm": 0.00036547073128967433
   },
   "validation": {
     "distal": {
-      "measured": 24,
+      "measured": 23,
       "minimum": 0,
-      "upper": 3,
+      "upper": 4,
       "interval": 2,
-      "measured_nll": 1.144388373877388,
+      "measured_nll": 1.1548250420820525,
       "minimum_nll": null,
-      "upper_nll": 0.39881301985546824,
-      "interval_nll": 1.3515977431590125,
-      "coverage50": 0.6666666666666666,
+      "upper_nll": 0.3061688743972982,
+      "interval_nll": 1.3393095811470668,
+      "coverage50": 0.6521739130434783,
       "coverage95": 1.0,
       "checks": true
     },
     "geographic": {
       "measured": 104,
       "minimum": 2,
-      "upper": 3,
+      "upper": 4,
       "interval": 5,
-      "measured_nll": 1.5361266755134857,
-      "minimum_nll": 1.8400422510232675,
-      "upper_nll": 0.39881301985546824,
-      "interval_nll": 2.1729635026219536,
-      "coverage50": 0.45904558404558404,
-      "coverage95": 0.868945868945869,
+      "measured_nll": 1.5292735705273552,
+      "minimum_nll": 1.835073495300267,
+      "upper_nll": 0.34268746358986013,
+      "interval_nll": 2.1687774261999584,
+      "coverage50": 0.4824525313655748,
+      "coverage95": 0.8696072446072447,
       "checks": true
     },
     "quadrants": {
       "measured": 104,
       "minimum": 2,
-      "upper": 3,
+      "upper": 4,
       "interval": 5,
-      "measured_nll": 1.933007918295474,
+      "measured_nll": 1.9322544117426304,
       "minimum_nll": 0.962330802041965,
-      "upper_nll": 0.1598674144063228,
+      "upper_nll": 0.13903441301121489,
       "interval_nll": 3.36004724448005,
-      "coverage50": 0.3741105637657362,
+      "coverage50": 0.26299945265462504,
       "coverage95": 0.9761904761904763,
       "checks": true
     }

@@ -1,21 +1,21 @@
 {
   "cases": {
     "principal": {
-      "definition": "Expanded climactic airfall, conditional Montana limits",
-      "sha256": "425d8bd7031c9aa121a60415e73539cffd64597df1d40c03bd807a2b2a4bdd2f"
+      "definition": "Climactic airfall with conditional Montana and Idaho limits",
+      "sha256": "c8b1b016688b6fede4caaadd501e08017ca38b1e847a8bc6f57bf8558f3d475c"
     }
   },
-  "fitting_sha256": "1a434d3af664136849ee245f5dd0b04996faea19520294fe6bcc08468026e294",
-  "rows_fitted": 312,
+  "fitting_sha256": "a79de9d2e294f351e78f7ded863608a1263298ed38fbc39a27ad0008c0ea3431",
+  "rows_fitted": 324,
   "reported_events": {
-    "upper_limit": 101,
+    "upper_limit": 114,
     "interval": 30,
-    "lower_limit": 132,
+    "lower_limit": 131,
     "measurement": 49
   },
   "accounts": "audits/Mazama/PHASES.md",
   "phase_register": "inputs/mazama-phases.csv",
-  "phase_sha256": "22d6e7b518a61262f0424797d010718330348f3d28743f45010d071504a66bc3",
+  "phase_sha256": "fa11253cd6f8b75906f14878e9aa792a96c9a645731ff8e895725f86d8433040",
   "previous_audit": "audits/Mazama/young-marker-review/provenance.json",
   "principal_limits": [
     {
@@ -593,6 +593,84 @@
       "interpreted_upper_cm": 100,
       "derivation": "At the one registered sounding, the field report places a patchy Mazama marker between approximate 250 and 350 cm nonash occupation material. The gross ~100 cm section is a weak conditional outer bound. Other nearby patches have no registered whole-bed contacts. The reported burial depth of about 270 cm is not thickness.",
       "qualifications": "Conditional on complete local retention within this package and sufficient thickness after compaction. Extra catchment or lake sediment can enlarge the package. Erosion, compaction, or noncapture can invalidate the ceiling."
+    },
+    {
+      "evidence_id": "BL1983-BBC-1",
+      "interpreted_upper_cm": 21.3,
+      "derivation": "Bloomfield (1983), Appendix I, p. 97, BBC-1, 0.3–0.7 ft (9.1–21.3 cm). Fan. Very sharp planar base and sharp planar top. Chemical check in Fig. 16. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-BBC-3",
+      "interpreted_upper_cm": 9.1,
+      "derivation": "Bloomfield (1983), Appendix I, p. 99, BBC-3, 0.3 ft (9.1 cm). Fan. Sharp planar base and wavy upper contact. Exclude the overlying lenses. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-BBC-5",
+      "interpreted_upper_cm": 9.1,
+      "derivation": "Bloomfield (1983), Appendix I, p. 102, BBC-5, 0.3 ft (9.1 cm). Fan. Sharp planar contacts. Use the distance east of Livingston Mill. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-EF-1",
+      "interpreted_upper_cm": 9.1,
+      "derivation": "Bloomfield (1983), Appendix I, p. 103, EF-1, 0.2–0.3 ft (6.1–9.1 cm). Slope wash. Sharp planar base and diffuse top. Chemical check in Fig. 16. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-EF-8",
+      "interpreted_upper_cm": 94.5,
+      "derivation": "Bloomfield (1983), Appendix I, p. 105, EF-8, 0.5–3.1 ft (15.2–94.5 cm). Fan. Wavy contacts and large thickness variation. Weak ceiling. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-EF-11",
+      "interpreted_upper_cm": 106.7,
+      "derivation": "Bloomfield (1983), Appendix I, p. 106, EF-11, 2.3–3.5 ft (71.1–106.7 cm). Fan. Sharp planar contacts. Samples a, b and c in one thick bed. Chemical check on b. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-EF-13",
+      "interpreted_upper_cm": 9.1,
+      "derivation": "Bloomfield (1983), Appendix I, p. 108, EF-13, 0.2–0.3 ft (6.1–9.1 cm). Slope wash. Diffuse planar contacts. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-SC-4",
+      "interpreted_upper_cm": 6.1,
+      "derivation": "Bloomfield (1983), Appendix I, p. 111, SC-4, 0.1–0.2 ft (3.0–6.1 cm). Colluvium. Moderately sharp planar contacts. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-SC-5",
+      "interpreted_upper_cm": 6.1,
+      "derivation": "Bloomfield (1983), Appendix I, p. 112, SC-5, 0.2 ft (6.1 cm). Colluvium. Sharp planar base and moderately sharp planar top. Hoodoo road end proxy. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-SC-8",
+      "interpreted_upper_cm": 9.144,
+      "derivation": "Bloomfield (1983), Appendix I, p. 114, SC-8, 0.3 ft (7.6 cm). Fan. Moderately sharp base and diffuse planar top. Conflicting units. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-SpC-1",
+      "interpreted_upper_cm": 9.144,
+      "derivation": "Bloomfield (1983), Appendix I, p. 115, SpC-1, 0.3 ft (7.7 cm). Alluvium. Moderately sharp planar contacts. Conflicting units. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-SpC-2",
+      "interpreted_upper_cm": 12.2,
+      "derivation": "Bloomfield (1983), Appendix I, p. 116, SpC-2, 0.4 ft (12.2 cm). Alluvium. Diffuse contacts. Chemical check in Fig. 16. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
+    },
+    {
+      "evidence_id": "BL1983-SpC-3",
+      "interpreted_upper_cm": 24.4,
+      "derivation": "Bloomfield (1983), Appendix I, p. 117, SpC-3, 0.8 ft (24.4 cm). Alluvium. Sharp planar base and moderately sharp planar top. Conditional on retention of local fall. Road proxy.",
+      "qualifications": "Local ash retained in the continuous package, without material loss to erosion or compaction. Imported ash and sediment may inflate its thickness."
     }
   ]
 }

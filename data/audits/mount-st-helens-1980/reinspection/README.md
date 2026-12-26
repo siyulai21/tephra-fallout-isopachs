@@ -2,7 +2,7 @@
 
 ## Local section coverage
 
-**mount-st-helens-1980** · Of the previously undecided sections, 180 were judged complete and 2 partial. The IAVCEI station series is a survey of the May 18 deposit across the fallout area, so treat its undivided measurements as the local bed. The two USGS 359 columns record A3 and B only, without a complete local inventory.
+**mount-st-helens-1980** · Of the previously undecided sections, 181 are now judged complete and one partial. The IAVCEI station series is a survey of the May 18 deposit across the fallout area, so treat its undivided measurements as the local bed. Both southern columns in USGS Fig. 359C record only A3 and B. The contacts support local completeness at C2. C1 remains partial.
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
@@ -125,7 +125,7 @@ The [phase table](../../../inputs/mount-st-helens-1980-phases.csv) contains
 218 readings at 208 places. The 180 IAVCEI MM readings retain their original
 cm conversion. These point depths do not carry section-by-section contact logs.
 [Timing and chemical samples](TIMING.md) cannot allocate their thicknesses.
-Keep both phase attribution and section coverage unresolved. The
+Phase attribution remains unknown. Infer coverage from the inventory as described above. The
 [leachate study](https://doi.org/10.1007/s00445-015-0945-8) provides no
 additional contact tie. Later eruptions and delayed shedding from vegetation
 do not supply independent May 18 layers.
@@ -153,18 +153,27 @@ two rows of the band at the upper edge.
 |---|---|---|---|
 | A1 | D, B | 692–693 | complete |
 | A3 | D, C, B, A3 | 582–583, 596–598, 1139–1140 | complete |
-| B5 | D, A3 | 1776–1777 | complete |
-| C1 | B, A3 | 2253–2254 | unknown |
-| C2 | B, A3 | 2248–2249 | unknown |
+| B5 | D or C, A3 | 1776–1777 | complete |
+| C1 | B, A3 | 2253–2254 | partial |
+| C2 | B, A3 | 2248–2249 | complete |
 | C7 | D, C, B, A3 | 2151–2152, 2179–2180, 2212–2213 | complete |
 
 Follow the [scale calculation](GEOMETRY.md). Count pixels between inner
 edges and across outer edges, multiply by 20 cm and divide by 625 and
 621 pixels respectively. Round outward to 0.1 cm. Adjacent intervals share
-a contact and a scale. The outer stack bracket is a check only. The four
-bounded sections reach the waning D cap. At C1 and C2 the B envelope
-ends the drawing, dashed at C1, without establishing preservation of the
-upper surface. In total 184 readings lack section control.
+a contact and a scale. The outer stack bracket is a check only. In [Waitt and Dzurisin (1981)](https://doi.org/10.3133/pp1250), Fig. 359C,
+p. 609, the three dashed traces from C3 converge at the solid B top in C2
+(rows 2208–2210). This supports a local pinch-out of C and D, consistent
+with their more northerly distribution (pp. 611–613). Infer a complete
+local stack from A3 and B at C2. C1 ends at a dashed surface over scattered
+clasts and remains partial. Nearby symbols on the separate unit maps
+provide no additional thickness or zero at either column.
+
+At B5 the label reads D, but the plus symbols in rows 1766–1777 resemble
+the brown silt of C. Compare the legend with pp. 601, 613 and the
+[registration checks](GEOMETRY.md). Keep a single 0.2–0.4 cm interval,
+with the printed label first in `D|C` and attribution ambiguous.
+Neither decision changes the fitted stack interval.
 
 [Two observer accounts](OBSERVERS.md) add time-limited evidence at the
 mapped 20N and 22N symbols. Use one and two inches respectively (2.54 cm

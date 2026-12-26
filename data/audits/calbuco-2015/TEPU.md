@@ -50,6 +50,8 @@ The [earlier ledger](localities.csv) lists the Figure 1 labels and reports missi
 
 At DF02 and DF10 the two rows follow the 2016 paper's A+B and C+D split. At the Tepu tree the source groups A and B–D instead. Keep the timing conflict visible on both sides. DF06 and DF08 retain whole local packages because the reported B and C components cannot be separated consistently. DF09-1 remains undifferentiated. Each new station contributes exactly once to the two-pulse survey.
 
+At DF06 and DF08 the surviving B–D package is 6 cm and lacks A. [Romero et al. (2016)](https://doi.org/10.1016/j.jvolgeores.2016.02.027), pp. 15, 18, Fig. 3 and Table 2, assign B to the first pulse and C–D to the second. [Romero et al. (2023)](https://doi.org/10.5027/andgeoV50n3-3650), p. 326, §3.1, instead place B–D together in pulse 2. Store `P2|P1+P2` on one row at each site. The local total stays complete under either interpretation. Neither a separate B thickness nor a zero for A can be recovered. Keep the original groupings at DF02, DF10 and the Tepu tree to avoid overlapping contributions.
+
 **Check for repeats.** All five are orange symbols from 4–11 June. CAL104 (5 cm) and CAL102 (6.5 cm) are 0.41 and 0.57 km from DF06 and DF08, respectively. Both Van Eaton measurements date to 8 July. The nearest earlier site to DF09-1 is LB230415-2 (0.3 cm), surveyed in April and 0.94 km away. The stations have different field records. Their separation can be comparable to the map uncertainty. No independent replication at a shared point is assumed.
 
 Of 21 marks in panel B, five enter the primary edition, DF07 keeps its published polar position and 15 remain pending. Eleven lack a tied depth. DF05 has the same 13 cm as R-C2 within 0.90 km. CB42 is only 0.13 km from R-C6 and both report 0.2 cm. There is a possible KAL22 alias in Fig. 3. The closely spaced KAL18 and KAL21 marks project into lake water. Keep them out pending surveyed terrestrial coordinates. CB20 falls outside panel B and still lacks a tie distinguishing it from other pass observations.
@@ -196,7 +198,7 @@ For each sensitivity run pass the modified reported CSV to the fit command in pl
 | Romero et al. (2016) PDF | `b5d6f81ecea40f3e5316179db8ec40a9718ee528979f814ed52eeaa7aeaf9266` |
 | Native Fig. 1 | `6d2fe021ba7275927567da427a05f7bcf174acb0d57afcc3e43d8f9aacb61762` |
 | Fig. 1B positions | `e61bb134b5276a2c66cc7ff77992d7cf07bb92668cf5947737eac24d2aeb1e29` |
-| Phase register | `b0a9bcfc8bf70075f590cff9a9312215d5442845549eac612d97874f99e8ea1f` |
+| Phase register | `bfca897726af790132806a96eef4148330ac63d67a0841ac731b4805d8895678` |
 | Primary reported | `a432d4fd5628aca45b20cecdf2585818cff130d58ed19ac889f3eb604bc67086` |
 | Primary fitting | `ecdce6ceadf4207cab3c0084b6410339535256a64c4e8600ed766a180db7cf7f` |
 | Primary median grid | `00adfe174412b615cd2cf115cef002cc948e826d3503c1553a560df58cb226ad` |

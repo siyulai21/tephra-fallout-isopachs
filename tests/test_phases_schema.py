@@ -261,7 +261,16 @@ def test_satsuma_fall_only_and_profile_bounds():
 
 
 def test_kurokami_excavation_uses_separate_horizons():
-    p3 = sections("sakurajima-bunmei")["KURP"]
+    bunmei = sections("sakurajima-bunmei")
+    for key, cm in (("A24-YUN", "210"), ("A24-NAG", "10")):
+        bed, = bunmei[key]
+        assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == ("ALL", "cumulative_all", "certain")
+        assert bed["Thickness"] == cm and bed["SectionCompleteness"] == "complete"
+    sh, = bunmei["IK-MI-SH"]
+    assert (sh["Lon"], sh["Lat"], sh["SequenceScope"]) == ("131.477778", "31.788556", "undifferentiated_distal")
+    assert sh["Kind"] == "upper_limit" and sh["Limit_cm"] == "10" and not sh["Thickness"]
+    assert expanded_rows("sakurajima-bunmei")["IK-MI-SH"]["Limit_cm"] == "10"
+    p3 = bunmei["KURP"]
     p2 = sections("sakurajima-anei")["KURP"]
     assert len(p3) == 5 and {b["SectionCompleteness"] for b in p3} == {"partial"}
     assert tuple(map(sum, zip(*(endpoints(r) for r in p3)))) == (118, 145)
@@ -788,6 +797,9 @@ def test_calbuco_cores_and_preservation():
     assert {"M-LPT07", "M-LPT08", "M-EN02"}.isdisjoint(groups)
     assert groups["V-CAL112"][0]["SectionCompleteness"] == "partial"
     assert groups["V-CAL112bis"][0]["SectionCompleteness"] == "complete"
+    for key in ("RO-DF06", "RO-DF08"):
+        bed, = groups[key]
+        assert (bed["Phases"], bed["PhaseAttribution"], bed["Thickness"]) == ("P2|P1+P2", "ambiguous", "6")
     assert groups["RO-DF07"][0]["Phases"] == "P1+P2"
 
 
@@ -900,13 +912,20 @@ def test_calbuco_workbook_qualifiers_and_units():
 
 def test_helens_section_intervals_and_interim_observations():
     groups = sections("mount-st-helens-1980")
+    assert {r["SectionCompleteness"] for r in groups["MSH-USGS-359-C1"]} == {"partial"}
+    assert {r["SectionCompleteness"] for r in groups["MSH-USGS-359-C2"]} == {"complete"}
+    cap, = [r for r in groups["MSH-USGS-359-B5"] if r["EvidenceID"].endswith("-D")]
+    assert (cap["Phases"], cap["PhaseAttribution"]) == ("D|C", "ambiguous")
     path = DATA / "audits/mount-st-helens-1980/reinspection/columns.csv"
     for r in read(path):
         if not r["accepted_id"]:
             continue
         beds = groups[r["accepted_id"]]
         if r["status"] == "graphical":
-            assert [b["Phases"] for b in beds] == r["layers"].split(", ")
+            printed = r["layers"].split(", ")
+            if r["accepted_id"] == "MSH-USGS-359-B5":
+                printed[printed.index("D")] = "D|C"  # printed D, conflicting silt symbols
+            assert [b["Phases"] for b in beds] == printed
             low, high = map(sum, zip(*map(endpoints, beds)))
             assert low <= Decimal(r["reading_min_cm"]) < Decimal(r["reading_max_cm"]) <= high
         else:
@@ -1055,7 +1074,14 @@ def test_opoppu_uses_one_column_and_keeps_the_other_logs_separate():
     assert [r["Thickness"] for r in groups["OPP-A"]] == ["20", "10"]
     assert groups["OPP-F"][0]["Thickness"] == "30"
     survey = {r["EvidenceID"]: r for r in read(DATA / TABLES["shikotsu-1"]["reported_file"])}
-    assert len(survey) == 292 and {"OPP-A", "OPP-F"}.isdisjoint(survey)
+    assert len(survey) == 292 and {"OPP-A", "OPP-F", "GUIDE-3"}.isdisjoint(survey)
+    a2, = groups["GUIDE-3"]
+    assert (a2["Phases"], a2["SectionCompleteness"]) == ("A2a_fall+A2b_fall", "partial")
+    assert a2["Kind"] == "upper_limit" and a2["Limit_cm"] == "10"
+    for key in ("MD179-3296-14-044", "MD179-3299-14-135", "MD179-3304-08-139.1"):
+        bed, = groups[key]
+        assert bed["Phases"] == "pumice_fall|coignimbrite_ash|pumice_fall+coignimbrite_ash"
+        assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("phase_subset", "ambiguous")
     assert survey["OPP-B1"]["Limit_cm"] == "360"
     assert endpoints(survey["S201"]) == (4, 24)
     assert survey["S060"]["Limit_cm"] == "600"

@@ -323,7 +323,49 @@ MAZAMA_MONTANA = {
     "L1975-HS-808": ("H22", "MT200190N0070W0SN320ANENE", "MT200190N0070W0SN320ANWNE",
                      "MT200190N0070W0SN320ASENE", "MT200190N0070W0SN320ASWNE"),
 }
-MAZAMA_ADDITIONS = ("169S-1033B", "169S-1034B", "V2023-T1", *MAZAMA_MONTANA)
+MAZAMA_IDAHO = ("BBC-1", "BBC-3", "BBC-5", "EF-1", "EF-8", "EF-11", "EF-13",
+                 "SC-4", "SC-5", "SC-8", "SpC-1", "SpC-2", "SpC-3")
+MAZAMA_ADDITIONS = ("169S-1033B", "169S-1034B", "V2023-T1", *MAZAMA_MONTANA,
+                    *("BL1983-" + log for log in MAZAMA_IDAHO))
+
+
+def mazama_idaho(vent):
+    """Locate the Appendix I cuts along TIGER road segments, retaining conditional ceilings."""
+    from math import dist
+    from pyproj import Transformer
+
+    ledger = MAZAMA / "idaho.csv"
+    if sha256(ledger.read_bytes()).hexdigest() != "af718ffcbb6677e8b317f581006073f48675a3d7bba8f9cf9f10e1dae3bdbad2":
+        raise ValueError("Recheck Bloomfield log decisions and road vertices")
+    project = Transformer.from_crs(4269, 26911, always_xy=True).transform
+    geographic = Transformer.from_crs(26911, 4326, always_xy=True).transform
+    areas = {"BBC": "Big Boulder Creek", "EF": "East Fork Salmon River",
+             "SC": "Slate Creek", "SpC": "Spar Canyon"}
+    for r in rows(ledger):
+        if r["decision"] == "omit":
+            continue
+        log = r["log"]
+        key = "BL1983-" + log
+        a, b = [project(float(r["lon" + k]), float(r["lat" + k])) for k in ("1", "2")]
+        metres = float(r["origin_m"]) + 1609.344 * float(r["route_mi"])
+        offset = metres - float(r["start_m"])
+        if not 0 <= offset <= dist(a, b) + 1e-5:
+            raise ValueError(f"Check road chainage for {log}")
+        f = min(1.0, offset / dist(a, b))
+        lon, lat = geographic(*(x + f * (y - x) for x, y in zip(a, b)))
+        cm = Decimal(r["thickness_cm"].split("–")[-1])
+        feet = Decimal(r["thickness_ft"].split("–")[-1])
+        # Keep published metric readings within normal rounding. Use the larger
+        # endpoint for the two conflicting 0.3 ft conversions (SC-8, SpC-1).
+        converted = feet * Decimal("30.48")
+        if abs(converted - cm) > Decimal("0.05"):
+            cm = max(cm, converted)
+        ref = (f"Bloomfield (1983), Appendix I, p. {int(r['pdf_page']) - 19}, {log}, "
+               f"{r['thickness_ft']} ft ({r['thickness_cm']} cm). {r['field_notes']} "
+               "Conditional on retention of local fall. Road proxy.")
+        yield phase_row(key, key, f"{areas[log.split('-')[0]]}, Idaho · {log}",
+                        f"{lon:.6f}", f"{lat:.6f}", vent, "undifferentiated", str(cm),
+                        ref, kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
 
 
 def mazama_montana(vent):
@@ -346,6 +388,12 @@ def mazama_montana(vent):
             f"Lemke et al. (1975), Table 4 p. {page}, {key[6:]}. BLM {place}. "
             "Preserved ash gives a conditional ceiling assuming local retention.",
             kind="upper_limit", scope="undifferentiated_distal", attribution="unknown")
+
+
+def mazama_retained(reported):
+    # Weatherford (2015) Fig. 15 places the 30 m piezometer above the
+    # eroded Plinian contact. The basal 53 cm cannot bound primary fall.
+    return [r for r in reported if r["EvidenceID"] != "W2015-RM-30M"]
 
 
 def mazama_phases(reported):
@@ -397,7 +445,7 @@ def mazama_phases(reported):
                "C2014-SEC5": "residual_pumice", "B2023-GOLD": "coarse_tephra",
                "SW1995-GLB": "pumiceous_tephra", "J2025-NTL": "coarse_tephra",
                "SC2020-RS16": "discrete_base"}
-    for row in reported:
+    for row in mazama_retained(reported):
         key = row["EvidenceID"]
         if key.startswith("Y1990-A"):
             continue
@@ -419,14 +467,17 @@ def mazama_phases(reported):
                 kind="interval", upper=40, scope="phase_subset", attribution="unknown")
             yield phase_row(
                 key+"-sand", *location, "lower_sand", 7,
-                "Young (1990) pp. 94, 131, dark sand below cap, possible mixed airborne sources",
-                scope="phase_subset", attribution="unknown")
+                "Young (1990) pp. 94, 131, sand beneath vitric cap, possible co-Plinian and early co-ignimbrite mix",
+                scope="phase_subset", attribution="ambiguous")
             yield reported_bed(row, vent, ref + " pp. 94, 130–132, vitric cap", "CIA")
         elif key == "C2014-WIL":
             yield reported_bed(row, vent, ref + " local lower subunit within Young UPU", "UPU")
-        elif key.startswith(("W2015-RM-", "W1993-CC-")) or key in partial:
-            local = "basal_ash" if key.startswith("W1993") else "graded_pumice"
-            yield reported_bed(row, vent, ref, partial.get(key, local), attribution="unknown")
+        elif key.startswith("W2015-RM-"):
+            # The local lower and upper divisions both belong to Young's UPU.
+            # The phase tie is conditional on the fit's retained primary interval.
+            yield reported_bed(row, vent, ref + " pp. 4–5, 38, 118–123, local divisions of Young UPU", "UPU")
+        elif key.startswith("W1993-CC-") or key in partial:
+            yield reported_bed(row, vent, ref, partial.get(key, "basal_ash"), attribution="unknown")
         else:
             yield reported_bed(row, vent, ref)
 
@@ -445,6 +496,7 @@ def mazama_phases(reported):
         vent, "local_ABC", 70, "Vadman (2023) pp. 20–21, Fig. 6, 0.7–0.8 m including pedogenic A",
         kind="interval", upper=80, scope="phase_subset", attribution="unknown")
     yield from mazama_montana(vent)
+    yield from mazama_idaho(vent)
 
 
 BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01")
@@ -1351,9 +1403,10 @@ def hudson_phases(reported):
         cm = t["raw_cm"]
         yield phase_row(t["id"], t["id"], t["site"], t["longitude"], t["latitude"], vent,
                         "II-in-progress", cm.lstrip("<"), naranjo + ", pp. 19–20. 13 August, 10:30 local."
+                        + " Possible II-A with earlier fallout. Kratzmann et al. (2010), pp. 339–340, 349, 351."
                         + " Superseded in the map by " + t["linked"] + ".",
                         kind="upper_limit" if cm.startswith("<") else "measurement",
-                        scope="phase_subset", attribution="unknown")
+                        scope="phase_subset", attribution="ambiguous")
 
     # Saba & de Lamo (1994), Fig. 1 and pp. 115–116. The three locations
     # represent field areas. The site 3 proxy is south toward La Vizcaína.
@@ -1490,7 +1543,9 @@ def preserved_survey(slug, phases):
     if slug == "shikotsu-1":
         # The A and F logs share a reach locator with the B log. Only the
         # continuous Fig. 8 B column contributes to the single-field minimum.
-        phases = [r for r in phases if r["SectionID"] not in {"OPP-A", "OPP-F"}]
+        # At GUIDE-3 only the A2 component is bounded. The 3 m composite
+        # includes surge material and a truncated top.
+        phases = [r for r in phases if r["SectionID"] not in {"OPP-A", "OPP-F", "GUIDE-3"}]
         return list(section_survey(phases, use_coverage=True, preserve_single=True))
     if slug == "tajogaite-2021":
         # Biass et al. (2024), Fig. 3a and supplement pp. 10 and 14.
@@ -1694,7 +1749,7 @@ def verify_companions():
         elif slug == "b-tm":
             survey = btm_survey(reported, phases)
         elif slug == "mazama":
-            survey = expanded_survey(reported, phases, MAZAMA_ADDITIONS)
+            survey = expanded_survey(mazama_retained(reported), phases, MAZAMA_ADDITIONS)
         elif slug == "pinatubo-1991-layer-c":
             survey = pinatubo_survey(phases)
         elif slug == "taupo-232":
