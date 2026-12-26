@@ -899,16 +899,33 @@
       "presentation": {
         "title": "Aira caldera-forming eruption",
         "age": "ca. 30 ka",
-        "target": "Ōsumi and later airborne ash · 157 of 197 sites give minima",
+        "target": "Ōsumi and later airborne ash · 157 of 206 sites give minima",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
-      "file": "inputs/aira-osumi-expanded-fitting.csv",
-      "reported_file": "inputs/aira-osumi-expanded-reported.csv",
+      "file": "inputs/aira-osumi-ulleung-fitting.csv",
+      "reported_file": "inputs/aira-osumi-ulleung-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/phase-provenance.json",
+      "audit": "audits/aira-osumi/ulleung-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-ulleung-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-ulleung-reported.csv",
+          "audit": "audits/aira-osumi/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash · 157 of 197 sites give minima",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-ulleung-phases.csv",
+          "revision": "ea17cab4db96b059103156add68938dd50cfdcfa",
+          "sha256": "bee3f8217386ff91711c6feb75047561a2fe23e79ea03737e0bceb203c07db9e",
+          "reported_sha256": "84f55f796ee00e2581eb879ca4317c1731451d0e087901a5da6f35d629b83aff"
+        },
         {
           "file": "eruptions/Aira_Osumi_fit.csv",
           "reported_file": "eruptions/Aira_Osumi.csv",

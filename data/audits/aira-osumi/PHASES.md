@@ -1,22 +1,22 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
-**Current primary survey** · [197 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [206 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 
-**[Primary map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 197 sites · **279.95 km³** of bulk fallout
+**[Primary map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 206 sites · **277.35 km³** of bulk fallout
 
-Only two of the 24 measured distal beds fall inside the 95% prediction intervals. The 157 minima and the change from opening pumice to multi-phase fallout limit comparisons with the 178-site map.
+Only eight of the 30 measured outer beds fall inside the 95% prediction intervals. The 157 minima and the change from opening pumice to multi-phase fallout limit comparisons with the 178-site map.
 
 | Held out | Measured loss (n) | 95% coverage | Minimum loss (n) | Upper limit loss (n) | Range loss (n) |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 2.384 (25) | 85.5% | 1.138 (157) | 0.070 (3) | 5.776 (12) |
-| Quadrants | 2.011 (25) | 87.5% | 0.945 (157) | 0.473 (3) | 3.981 (12) |
-| Outer distance band | 5.372 (24) | 8.3% | 3.471 (12) | 0.020 (3) | 6.986 (11) |
+| Geographic blocks | 2.550 (34) | 73.1% | 1.179 (157) | 0.106 (3) | 4.585 (12) |
+| Quadrants | 2.033 (34) | 84.4% | 0.958 (157) | 0.440 (3) | 4.022 (12) |
+| Outer distance band | 4.261 (30) | 26.7% | 4.517 (8) | 0.027 (3) | 6.811 (11) |
 
-The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all 7 displayed levels. The pointwise quartile maps integrate to 162.6 and 509.1 km³. Segmented exponential, power law and Weibull extrapolations give 199.4, 1636 and 1636 km³ respectively.
+The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all seven displayed levels. The pointwise quartile maps integrate to 162.0 and 501.6 km³. Neither is a joint volume bound. The segmented exponential, power law and Weibull estimates are 197.0, 1559.8 and 1559.8 km³. The latter two extrapolate far beyond the mapped core.
 
-The [phase register](../../inputs/aira-osumi-phases.csv) contains **245 readings from 214 physical sections**, including all 178 earlier sites. It adds 67 readings and 36 sections. U1426 and KH79-3 station 3 each have two cores. The [original survey](README.md) and catalogue volume describe only the opening fall. The [expanded survey](../../inputs/aira-osumi-expanded-reported.csv) follows the airborne sequence. It is a sensitivity test, with 157 minimum thicknesses among 197 stations.
+The [phase register](../../inputs/aira-osumi-phases.csv) contains **254 readings from 223 physical sections**, including all 178 original sites. U1426 and KH79-3 station 3 each have two cores. The [original survey](README.md) covers only the opening fall. The [current survey](../../inputs/aira-osumi-ulleung-reported.csv) includes later airborne ash and the [nine Ulleung Basin beds](#ulleung-basin-piston-cores).
 
 ## Interpreting the strata
 
@@ -82,11 +82,52 @@ e4d6748a5c29b7403c427e161aa566f34e719e9207cedfcc10acb33777f64776
 d3b4cb4772891c79ed67f1561310dc16a9330bb56ca0805925131b4ac7b9fd51
 ```
 
+## Ulleung Basin piston cores
+
+The [core register](ulleung-at.csv) records nine AT beds, each once. The top and base are centimetres below the seafloor. Subtract within one core. GHP positions use degrees and decimal minutes. Chen's position uses degrees, minutes and seconds. The shipboard tables take precedence over symbols on small-scale maps. These sites span 160 km from 01GHP-02 on the western slope to 03GHP-02 in the east. The nearest approach to an earlier AT station is 9.3 km between 01GHP-01 and P103. They have different identifiers, locations and contacts.
+
+| Core | AT contacts (cm) | Bed (cm) | Evidence for the local bed |
+|---|---:|---:|---|
+| 01GHP-01 | 285–286.5 | 1.5 | Distinct ash beneath several younger layers. The gas voids below 6.4 m are much deeper. |
+| 01GHP-02 | 504–506.5 | 2.5 | The western slope core lacks the lower U-Ym marker. The paper identifies this ash by glass morphology, including a Y-shaped shard in Fig. 4b. |
+| 01GHP-04 | 352–352.4 | 0.4 | Keep the sub-centimetre contact pair. The deeper lapilli near 5.5 m are U-Ym. |
+| 01GHP-05 | 392–393 | 1 | Between U-Oki at 162–168 and U-Ym at 446–448. |
+| 01GHP-06 | 548–549 | 1 | Between U-Oki at 157–160 and U-Ym at 609–611. |
+| 03GHP-02 | 231–240 | 9 | Homogeneous mud separates the ash from slumped sandy mud below. The shallower 19–33 cm interval is U-Oki. |
+| 03GHP-03 | 240–248 | 8 | Between bioturbated and homogeneous mud. The 244 cm glass sample falls inside the bed. |
+| 03GHP-05 | 145–152.5 | 7.5 | The sample around 150 cm supports AT. The deeper 259–268 cm bed is U-Ym. |
+| 13PT-P4 | 389–392 | 3 | Segment 2a, light gray coarse ash between laminated and bioturbated mud. Ten glass analyses and the associated radiocarbon date support AT. |
+
+[Park, Kim & Ryu (2003)](https://doi.org/10.1007/BF02910214), pp. 123–126, [original text](https://data.kigam.re.kr/ieg/cmmn/downloadFile.do?fileName=K070203.PDF), §2, Figs. 1–4 and §3.3 supply the first three stations. The AT ash is rich in platy and bubble-wall glass. Fig. 2 distinguishes it from the surrounding turbiditic facies. Retain these three as conditional fallout observations. Redistribution remains plausible. [Kim et al. (2004)](https://data.kigam.re.kr/ieg/cmmn/downloadFile.do?fileName=A400101.PDF) report a coarser 352–353 cm interval at 01GHP-04. The original contact reading is more precise. [Chen et al. (2026)](https://doi.org/10.1016/j.epsl.2026.120093), Figs. 2 and 6, independently distinguish the younger horizons from AT in 01GHP-01, 01GHP-04 and 13PT-P4.
+
+[Kim et al. (2007)](https://koreascience.kr/article/JAKO200735822443506.pdf), Table 1, Fig. 2 and §4.1, pp. 607–609, give positions, correlations and contact pairs for the next five. [Park et al. (2003)](https://koreascience.kr/article/JAKO200311921710667.pdf), Fig. 2 and Table 1, give a study-wide 0.4–1.2 cm range for the western AT layers. The individual logs for 01GHP-05 and 06 resolve them to 1 cm each. [Park et al. (2007)](https://doi.org/10.1016/j.margeo.2007.06.006), Figs. 2 and 6, support the correlations. [Kim et al. (2014)](https://doi.org/10.1016/j.quaint.2014.07.022), Fig. 2, and [Lee et al. (2015)](https://koreascience.kr/article/JAKO201523047607252.pdf), p. 78, separate the lower AT bed at 03GHP-02 from other deposits. Kim et al. (2007) also report foraminiferal debris in tephra-bearing intervals. The three thicker eastern beds warrant a check on local sediment focusing.
+
+[Chen et al. (2024)](https://doi.org/10.1029/2023JB028563), §§2.1, 4.1 and 4.3 and Table 1, give the coordinates and contacts of 13PT-P4_392. Keep the overlying cryptotephra at 376 cm and deeper 411 and 425 horizons separate. The 2013 core and nearby 01GHP-07 are distinct. The 2026 description repeats the same AT bed.
+
+**Scope.** Each log brackets the visible bed with surrounding sediment. Infer a complete local section from those contacts. Preserve `undifferentiated_distal` with unknown membership in AT1, AT3 and AT4. No sequence of named phases or separately measurable opening pumice is demonstrated at these sites. The thicknesses describe preserved beds and may include marine redistribution or compaction.
+
+**Unresolved correlations.** In 01GHP-07, [Park et al. (2005)](https://koreascience.kr/article/JAKO200502637411392.pdf), Fig. 2 and p. 338, tentatively link the 442–443 cm bed to AT. Park et al. (2007) draw the tie at about 400 cm beside a slump. Kim et al. (2007) list the 442–443 cm interval without a clear AT tie. At 03GHP-04 the 274–275 cm interval conflicts with the plotted tie near 260 cm, marked AT(?) in Kim et al. (2014). Retain both outside the thickness survey pending a depth-specific glass match. No verified AT contacts were located for 01GHP-03. The 02GHP-02 tie is questioned in Park et al. (2003), and the documented bed at 03GHP-01 is U-Oki. A missing match gives no zero or ceiling.
+
 ## How much of the airborne deposit does one field recover?
 
-The [reported survey](../../inputs/aira-osumi-expanded-reported.csv) uses one location per station. Omit U1426D, KH79-3-L3 and 15 borehole ceilings that constrain only AT1. Where only part of the airborne sequence is known, use the lowest supported thickness as a minimum on the retained package. A measured lower endpoint of a single unit leaves the upper end of the sequence open. Where AT1 and later fall are logged together, use the disjoint layers at that exact section, preserving pinch-outs and both endpoints. The [fitting survey](../../inputs/aira-osumi-expanded-fitting.csv) uses 157 minima at their thresholds, 25 measurements, 12 ranges and three ceilings. These are different constraints from the original Ōsumi edition.
+The [reported survey](../../inputs/aira-osumi-ulleung-reported.csv) uses one location per station. Omit U1426D, KH79-3-L3 and 15 borehole ceilings that constrain only AT1. Where only part of the airborne sequence is known, use the lowest supported thickness as a minimum on the retained package. A measured lower endpoint of a single unit leaves the upper end of the sequence open. Where AT1 and later fall are logged together, use the disjoint layers at that exact section, preserving pinch-outs and both endpoints. The [fitting survey](../../inputs/aira-osumi-ulleung-fitting.csv) uses 157 minima at their thresholds, 34 measurements, 12 ranges and three ceilings. These are different constraints from the original Ōsumi edition.
 
-### Current 197-station survey
+### Effect of the Ulleung cores
+
+All four runs use Angular Reach with regional flanks. Coverage counts measured sites inside their 95% predictive intervals. The last column gives the longest radius of the 4 cm line.
+
+| Input | Sites | Median km³ | Outer measured log loss | Outer coverage | Radius (km) |
+|---|---:|---:|---:|---:|---:|
+| [Before Ulleung](../../replay/aira-osumi-pre-ulleung-reported.csv) | 197 | 279.950 | 5.3718 | 2/24 | 1079 |
+| Omit three western beds | 203 | 280.722 | 4.2838 | 6/28 | 1087 |
+| Treat those three as ceilings | 206 | 270.269 | 4.4238 | 6/27 | 1105 |
+| Nine beds as logged | 206 | 277.346 | 4.2608 | 8/30 | 1100 |
+
+The two sensitivity runs use the reported CSV with AT-01GHP-01, AT-01GHP-02 and AT-01GHP-04 removed together or recoded as upper limits at the logged widths. The latter asks how the estimate changes if transported material thickened each bed. No measurement has been edited to match the map. All nine new sites enter the outer band and seven older sites leave. The geographic holdout also changes, with measured coverage falling from 85.5% to 73.1%. The scores compare survey editions with different test sets.
+
+The 4 cm line contains 191 of 206 stations. The [station medians](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/sites.csv) smooth the west-to-east contrast. At 01GHP-04 the median is 3.14 cm against 0.4 cm logged. At 03GHP-02 it is 4.63 cm against 9 cm. The intermediate lobe extends east across Kyushu into sparsely sampled Pacific waters. Close to the vent the model gives 4.25 and 5.31 m at G016 and G017, well below their 40 m minima. The 8 cm contour misses ten of the 15 measurements at least that thick. The [published fit](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/README.md) retains the support warnings.
+
+### Earlier 197-station survey
 
 The [expanded publication](../../README.md#publishing-an-expanded-survey) uses regional flanks on the revised input. For the historical comparison both the survey at `0ab3d822` and the revision used `--model angular-reach+transport-trend`. Volumes in km³ integrate the median and pointwise quartile surfaces over Earth. There is no joint volume interval. The last three columns use the site-supported thickness–area fits.
 

@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 26 December 2026 UTC · Expansion, opening falls and core positions
-
-The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-aso-4x-and-core-stations) covers 58 eruptions and 6,538 observations. Two [Aso-4X beds](../../data/audits/Aso-4/occurrence-review/opening-fall.md), [Pirehueico F](../../data/audits/mocho-pirehueico/README.md#pirehueico-at-column-f), [Mazama 104](../../data/audits/Mazama/PHASES.md) and 31 Y-5/Z-2 station positions update five primary fits. Shikotsu and Sunset Crater change phase evidence only. Seek a glass analysis of 140114-03E to test the competing MC9 reading. Keep the two Vema deposits separate and verify the Trident 172-42 water depth if navigation sheets emerge.
-
 ## Handover on 26 December 2026 UTC · Discovery, Kurile Lake KO
 
 [Kurile Lake KO](../../data/audits/kurile-lake-ko/README.md) adds 13 Kamchatka locations and 32 northeast Siberian lake sites to the [Aso-4X edition](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-aso-4x-and-core-stations). The atlas covers 59 cases and 6,583 sites. The preserved layers sample a narrow distal sector. Seek original surveys of Priyatnoye and Julietta, contacts on Shumshu and direct fallout estimates for the mixed Okhotsk cores. Keep the additional 18 lake logs separate from fitted totals.
+
+## Handover on 26 December 2026 UTC · Expansion, Aira-Tn in the Ulleung Basin
+
+The [Ulleung update](../../data/audits/aira-osumi/PHASES.md#ulleung-basin-piston-cores) adds nine logged marine beds. The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-ulleung-at-and-kurile-lake) now covers 6,592 observations in 59 eruptions. Seek depth-specific glass profiles for 01GHP-07 and 03GHP-04 before using either. Check sediment focusing at the three eastern cores. Keep the individual AT pulses unresolved.
 
 ## Session cadence
 
