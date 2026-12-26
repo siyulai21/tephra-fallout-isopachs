@@ -132,6 +132,13 @@ def provenance_reader(slug):
         keyed = lookup(rows, "id")
     elif slug == "ytt":
         keyed = lookup(rows, "record_id")
+        with (AUDITS / "YTT/marine-stations.csv").open(newline="", encoding="utf-8") as f:
+            for key, update in lookup(csv.DictReader(f), "record_id").items():
+                row = keyed[key]
+                row.update(latitude=update["latitude"], longitude=update["longitude"])
+                row["source"] += ". Position from " + update["station"] + ", doi:" + update["position_doi"]
+                if update["log_review"]:
+                    row["source"] += ". " + update["log_review"]
     elif slug == "sakurajima-satsuma":
         keyed = lookup(rows, "evidence_id", accepted="accepted_csv_row")
     elif slug == "sakurajima-anei":

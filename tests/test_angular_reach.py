@@ -255,7 +255,10 @@ def test_crosswind_inclusive_limits_are_rotation_invariant():
 def test_st_helens_training_support_and_unresolved_surveys():
     from src.empirical_isopach.models.wrapped_angular.validation import partitions
 
-    path = resolve_dataset("mount-st-helens-1980")
+    from benchmarks.wrapped_angular import wrapped_input
+
+    # This regression fixes the training geometry of the signed 206-site survey.
+    path = wrapped_input("mount-st-helens-1980")
     data, meta = audited_data(path)
     earth = EarthDomain.wgs84(meta["vent_lonlat"][1])
     _, train, withheld = next(iter(partitions(data, meta, path, "distal")))

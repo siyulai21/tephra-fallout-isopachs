@@ -1,10 +1,10 @@
 # Cerro Hudson eruption · Observation atlas
 
-**Eruption age** 8–15 August 1991 · **Mapped fallout** Both August falls · 27 minima, four ranges and 96 measured beds. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions)
+**Eruption age** 8–15 August 1991 · **Mapped fallout** Both August falls · 27 minima, four ranges and 97 measured beds. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions)
 
-All 127 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
+All 128 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
 
-[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../../data/inputs/hudson-1991-expanded-fitting.csv) · [Audit provenance](../../../data/audits/hudson-1991/phase-provenance.json) · [Source ledger](../../../data/inputs/hudson-1991-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/hudson-1991-expanded-reported.csv) · [Fitting CSV](../../../data/inputs/hudson-1991-expanded-fitting.csv) · [Audit provenance](../../../data/audits/hudson-1991/serena-provenance.json) · [Source ledger](../../../data/inputs/hudson-1991-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 
@@ -18,7 +18,7 @@ The table shows the evidence ID and source citation alongside the reported or in
 
 ### Box B · Northern lake transects
 
-41 observations on plates [12](detail-12.png), [13](detail-13.png), [14](detail-14.png)
+42 observations on plates [12](detail-12.png), [13](detail-13.png), [14](detail-14.png)
 
 ![Northern lake transects](catchment-b.png)
 
@@ -43,7 +43,7 @@ The table shows the evidence ID and source citation alongside the reported or in
 | [09](detail-09.png) | 1 | 4.19 × 4.19 km |
 | [10](detail-10.png) | 1 | 4.19 × 4.19 km |
 | [11](detail-11.png) | 2 | 12 × 9.3 km |
-| [12](detail-12.png) · B | 15 | 0.264 × 0.124 km |
+| [12](detail-12.png) · B | 16 | 0.264 × 0.124 km |
 | [13](detail-13.png) · B | 15 | 0.138 × 0.283 km |
 | [14](detail-14.png) · B | 11 | 0.167 × 0.284 km |
 | [15](detail-15.png) · C | 18 | 0.391 × 0.315 km |

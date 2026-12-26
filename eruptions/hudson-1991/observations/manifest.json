@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/hudson-1991-expanded-fitting.csv",
-  "input_sha256": "0f66302db96b8edf18a2abf5d540563fca63af7cdeba0a29ba4f34a63c90760e",
+  "input_sha256": "ebb462edff53c8ac513851b587c72eecfaf17ee235a839485033dda44e69e185",
   "presentation": {
     "title": "Cerro Hudson eruption",
     "age": "8\u201315 August 1991",
-    "target": "Both August falls \u00b7 27 minima, four ranges and 96 measured beds",
+    "target": "Both August falls \u00b7 27 minima, four ranges and 97 measured beds",
     "age_source": "https://volcano.si.edu/volcano.cfm?vn=358057&vtab=Eruptions"
   },
   "projection": "+proj=laea +lat_0=-45.9 +lon_0=-72.97 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,10 +14,10 @@
   ],
   "reported_counts": {
     "Lower limit": 27,
-    "Measured": 96,
+    "Measured": 97,
     "Range": 4
   },
-  "n_rows": 127,
+  "n_rows": 128,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -19.98791415439253,
@@ -97,7 +97,7 @@
         117,
         120,
         122,
-        126
+        127
       ]
     },
     {
@@ -110,7 +110,7 @@
       ],
       "input_rows": [
         123,
-        127
+        128
       ]
     },
     {
@@ -122,7 +122,7 @@
         -147.9335603250173
       ],
       "input_rows": [
-        128
+        129
       ]
     },
     {
@@ -201,8 +201,8 @@
         56.323287693486364
       ],
       "input_rows": [
-        124,
-        125
+        125,
+        126
       ]
     },
     {
@@ -228,7 +228,8 @@
         65,
         66,
         67,
-        68
+        68,
+        124
       ]
     },
     {
@@ -409,7 +410,7 @@
         13,
         14
       ],
-      "observations": 41
+      "observations": 42
     },
     {
       "label": "C",
@@ -431,35 +432,35 @@
     }
   ],
   "row_sources": "data/inputs/hudson-1991-phases.csv",
-  "row_sources_sha256": "78cb748b04230be755b93bba77960215f281771b3755925b10a1df1f0d41609f",
+  "row_sources_sha256": "c3f450bfbe92ae3f176db0fc4fae187d330b47d8a8ea49e1b319151039c1e3aa",
   "reported_input": "data/inputs/hudson-1991-expanded-reported.csv",
-  "reported_input_sha256": "a33faa9e5a9ab2d3725595f77da201ed6889aa6bd6fcc719696673bb1f51e368",
-  "audit": "data/audits/hudson-1991/phase-provenance.json",
-  "audit_sha256": "7c2aeee8bf111955850c24996a1c2ffe6089fe8dd334fc85746b09ff127ca1f8",
+  "reported_input_sha256": "fcef65cbd659efaf4f20a3e19f7a3e41f16e0183cfb643aca3c0e2797928d398",
+  "audit": "data/audits/hudson-1991/serena-provenance.json",
+  "audit_sha256": "461f5dd0595b3a8e02c6cac3a4964c42b6238a574b576d56fbfd79613274e07b",
   "files_sha256": {
-    "overview.png": "14c2c07b46275604011a0823c5d0aedf3ef823273f6ce2994a554fd25269e29c",
-    "detail-01.png": "c3f75776c30f0ff3e403d1cbfe990ff7048e3b4aa0dddd1248a56fea9dbe1c03",
-    "detail-02.png": "c1c7affa12020c0c37c947d371236d74b12ef31f360bf1e6ca4346a689731dde",
-    "detail-03.png": "f0078da2a50e14dba09a9c49275cf47960f13f7e7c1ee605beae1e5848bcb2d1",
-    "detail-04.png": "3d3cbc2fa358121b922e0cb3314e54196913aa4ad24dd52f05922d5c4b450756",
-    "detail-05.png": "bb74f27597d5768821c280959dc89b1ccb925d53eb3582e8d29161dde3d384be",
-    "detail-06.png": "6b12323dde98de892e004aaaf081cf96335a18c76b812bd3e45f916b8984f209",
-    "detail-07.png": "c47a3ab15268e7d9e9f5a2c253f18e82640a0538b81eae8f5626d621c3540902",
-    "detail-08.png": "bd7b77fc345523896e94291baee7b54eda7bfb8d12bcf7ce2279e5383ec4a7dd",
-    "detail-09.png": "8df77761972e162cda6fde0706d9adc5c4101454efb7512fd7da150be016570e",
-    "detail-10.png": "118a328245f4a6cb8d7ba9dc70ccac0ac8cf3ea9fb8ecaff1770ec169864212f",
-    "detail-11.png": "d1e6412bda7e7f9cbd9808b9dab98896df5ce6b06014fc803318ad91f9132812",
-    "detail-12.png": "25be4360b65e869e2b9d7791306a55e3f7d466a8fa772ec3c7d7fd9d41af8eb7",
-    "detail-13.png": "0f484d58fb8652223a2a70816feb62db87072ba258de20fda6109f8b61d43c62",
-    "detail-14.png": "a59395f721bfce2a7fc2b3817ab94ea5568e222b0ef10e95a69d8a075454706e",
-    "detail-15.png": "d8f9fea81cf234d2a57555810f44b41742b5ff6d2c0f5dfa99459e6d502955bf",
-    "detail-16.png": "091f4698b83124b0e1c0c2847f3f3f6aa75bb671f15d037d68a0c70c1a9b40c2",
-    "detail-17.png": "9dfcd18d919767998cc90e57af37eac80f7042a6a5aa698d26986ecc8011a778",
-    "detail-18.png": "bafeb060635cc5c2b2179fe46b3ee1339476f90f2a772ddd9bd06eec897c9cd5",
-    "near-vent.png": "7f9c2344e34dd3af32337b317ebe8f7be6645a1f5d17b153524a7d9b5d2b873c",
-    "catchment-b.png": "090668272b8c35ba2cebbb367dc0905f05089499582ca171ff03811f05e68075",
-    "catchment-c.png": "da70eb154216d9fab89683a989fea1b7e2eae8900f39e4bcd8162a65f1df20ee",
-    "sites.csv": "a7bc080862e97b7840b0e6defa443e3aea63fd1cf510912760be15fa8c85d523",
-    "README.md": "2ebdcb9b597443d2792d865045b8a299425cc7fbde9b9e556980ffdc88444f21"
+    "overview.png": "38abfa9aa19d64598d391e2aedfbe54434f9640be9d43e4532f147e857a32bab",
+    "detail-01.png": "1caddb7a3ca32850cf5f16aed1423f17c49e980cd9cf133e3f298cf9ab9a13db",
+    "detail-02.png": "34582826ce0614511c449c65c58b9e6fceb08221ff592579dd8b0f2ab7a49755",
+    "detail-03.png": "4e9e92b807e9f5fb2ff056ce2b7f16b71a1ee3d9692efde848b46e2f06f9dc7b",
+    "detail-04.png": "d43088e2bf2abe9b3f22055601ce11e9a708a59db9583ec46c93af56cdc2887b",
+    "detail-05.png": "87a787487300cbce6bc84fedde6d0a21d9513d973a0ca1cd7d3db14cf03aeac8",
+    "detail-06.png": "115823af7299d659654586ef7a99b1dc81ac9c7df73aff3badeec396a3a48549",
+    "detail-07.png": "e59b8988b78f1a4461dc67c016b8c97d6e258f1f26f6dc52d676bb9e657fa7db",
+    "detail-08.png": "d178f21f421d3bbccf09f2fe3f19032c84d433919a9489f8d8b51fd0ec946c33",
+    "detail-09.png": "1707eb118c0b3c82b9c6fa97266007633b2b8e2d3efd2101af9abf015de25b3a",
+    "detail-10.png": "2eb9aa41d5fcac796bb5c0a7102ca79166668817968dac1a249a7718885f5bc7",
+    "detail-11.png": "5ab41747a050914e5fd5d047f2e33eb64dc11c38ac65644fd1e28d82e6bbdfb9",
+    "detail-12.png": "2d3e3a2692e0a48a03f53624fc02264110104375bbc83a33e80fb96095852d17",
+    "detail-13.png": "adc95e963c57affd8a7ceb28433fcf635aa6c58dc656cb671c5fb290bf9315e2",
+    "detail-14.png": "e4fe8ed0822736a862d565ac21b8e9f7f5962112c1e9acc36a081e58901faf0e",
+    "detail-15.png": "50df633f23b7151e3a8d581c846e174d5e9a44ecd70c8144e95bd1d6666d477b",
+    "detail-16.png": "bd15d072510000ce796a9d2213e68fe8c2b33ade8d5ecf00247a55527cc2aae2",
+    "detail-17.png": "a24f4529db97b6efd7c535c4e4fed8cfd54257857143e4fabb2670f311af54c4",
+    "detail-18.png": "6473f71c1c99c0287c99a6f865c15484469cc67c248a54cc00815ef5039e78fe",
+    "near-vent.png": "9ca6f584bd4eab0ac1919d932aa9010febc390e455012862d5941382d46dadd8",
+    "catchment-b.png": "373892636f0a5150c0119ae535af28158aba39f970f0a2a9ba994c106a57df30",
+    "catchment-c.png": "458676ba65b3c22812e7fc46fe7702f57baf7103da7fd734e2f703589f4c79ef",
+    "sites.csv": "240f7a7465b91b784d11bd17fc7ce5073a5280605ec080990016263d4384e3d7",
+    "README.md": "e9c2fb2591bcf27ce7049b8b38d421c3f72aea9e96e97b1e2e354a07b02962b1"
   }
 }

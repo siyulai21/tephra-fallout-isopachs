@@ -164,3 +164,5 @@ original estimates, land comparisons lacking an exposure description
 and point reports in the [source review](../SEARCH_AND_GAPS.md).
 A strict inequality describes the observation, without proving erosion,
 full recovery or membership of a specific pulse.
+
+[BGS 114389](https://webservices.bgs.ac.uk/accessions/item/114389) also asks whether the two grain-size modes reflect two phases at CAL094 (21.9 and 83.7 µm) and CAL095 (18.2 and 106.9 µm). CalbucoMapLocs K–M95–96 and CalbucoMapDistalGS I–K54–55 are copies. No contact or component thickness follows from that question. Keep the 6 July preserved intervals of 0.9–1.5 and 0.5–0.6 cm in S3 D101–102 undifferentiated.

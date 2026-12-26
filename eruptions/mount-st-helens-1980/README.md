@@ -1,37 +1,37 @@
 # Mount St. Helens eruption
 
-**Eruption age** 18 May 1980 · **Mapped fallout** Blast-cloud, sustained column and co-ignimbrite fallout. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
+**Eruption age** 18 May 1980 · **Mapped fallout** May 18 fallout · 1980 survey and seven preserved sections. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 206 observations · **0.7944 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 213 observations · **0.7965 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/mount-st-helens-1980-reinspection-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-reinspection-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mount-st-helens-1980/reinspection/provenance.json)
+[Reported CSV](../../data/inputs/mount-st-helens-1980-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mount-st-helens-1980/preserved-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/preserved-beds.md)
 
-[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [208 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 185 complete, 23 partial
+[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [215 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 187 complete, 28 partial
 
-Thickness increases east of the vent from 0.5–0.6 cm at WH12 and DZ20_6 to more than 1.5 cm at JD8 and SW379 farther out. Those beds support distal widening of the 1 cm lobe, although SW379 remains outside it. The 1 cm tip stays near 440 km. Distal coverage rises from 40 to 41 of 52 measurements but log loss worsens from 2.326 to 2.473. The diagnostic 0.1 cm line loses its northern spur and both deep inward bends at the 2% scale. The secondary high east of the vent and the far tail still need scrutiny. Volume where the median is below 0.1 cm falls from 0.198 to 0.151 km³. **The 181.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 102/206 records.**
+The 1 cm line encloses only 103 of 213 sites. At UA 3166 it misses the conditional 2 cm minimum with a median of 0.91 cm. The two lake profiles support thin eastern fallout, but the five soil depths depend on preservation and negligible enrichment. Outer coverage reaches 48/51 while quadrant coverage is only 59%. **The 181.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 103/213 records.**
 
 ![Mount St. Helens eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 102 of 206 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.0101 km³ (1.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 103 of 213 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.0099 km³ (1.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 9.36 cm 0.172 km from the vent at 90.0° clockwise from north. The nearest accepted site is 2.44 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 9.47 cm 0.172 km from the vent at 90.0° clockwise from north. The nearest accepted site is 2.44 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
-| Displayed | 3/3 | 4 | 0 (0) | 0 (0) | 1 (1) |
+| Displayed | 3/3 | 5 | 0 (0) | 0 (0) | 3 (2) |
 | 0.1, 0.25, 0.5 cm | 3/3 | 3 | 0 (0) | 0 (0) | 0 (0) |
 
 Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-shape) count once per continuous turn, with affected levels in parentheses. Deep inward bends also count toward ≥20°. [All scales and station conflicts](results/angular-reach+regional-flanks/support.json) · [Each contour and its field support](results/angular-reach+regional-flanks/README.md#shape-and-field-support)
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 180 | 1.765 | 90.0% | 20 | 1.501 |
-| Quadrants | 180 | 3.473 | 62.6% | 20 | 1.847 |
-| Outer distance band | 52 | 2.473 | 78.8% | 0 | — |
+| Geographic blocks | 182 | 1.578 | 92.9% | 25 | 1.308 |
+| Quadrants | 182 | 3.520 | 59.0% | 25 | 2.279 |
+| Outer distance band | 51 | 1.931 | 94.1% | 3 | 1.001 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.7944 | 0.7481 | 7.611 | 0.7124 |
+| 0.7965 | 0.7509 | 1.148 | 0.7291 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.573 and 1.12 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.577 and 1.12 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 
@@ -59,7 +59,7 @@ The following field notes, figures and estimates accompany the earlier wrapped m
 
 The 1980 survey combines local depths and some thickness equivalents inferred from loading. The revision adds 26 sites from [USGS Professional Paper 1250](https://doi.org/10.3133/pp1250), including the first section within 10 km. We screened 294 records and checked 561 map symbols for station links. A section through just one airborne component supplies a minimum for the combined fall. The six ranges bracket readings of illustrated stacks. The audit separates fallout from the material emplaced directly by the blast, flows and mudflows.
 
-[Reported CSV](../../data/inputs/mount-st-helens-1980-reinspection-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-reinspection-fitting.csv) · [Field audit](../../data/audits/mount-st-helens-1980/reinspection/README.md) · [Sources](../../data/sources/mount-st-helens-1980/reinspection/README.md) · [Observation atlas and site index](observations/README.md) · [Marked logs](../../data/audits/mount-st-helens-1980/reinspection/VISUAL-CHECK.md)
+[Reported CSV](../../data/replay/mount-st-helens-1980-reinspection-reported.csv) · [Fitting CSV](../../data/replay/mount-st-helens-1980-reinspection-fitting.csv) · [Field audit](../../data/audits/mount-st-helens-1980/reinspection/README.md) · [Sources](../../data/sources/mount-st-helens-1980/reinspection/README.md) · [Observation atlas and site index](observations/README.md) · [Marked logs](../../data/audits/mount-st-helens-1980/reinspection/VISUAL-CHECK.md)
 
 ## Volumes and geographic prediction
 

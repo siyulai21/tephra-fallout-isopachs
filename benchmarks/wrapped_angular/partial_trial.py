@@ -70,7 +70,7 @@ def identity(slug, meta, mode, law, power, name, training, target):
 def subjects(folder, slug):
     file, expected, sites, minima = INPUTS[slug]
     if folder is None:
-        folder = Path("data/inputs" if slug == "mount-st-helens-1980" else "data/replay")
+        folder = Path("data/replay")
     path = folder / file
     data, meta = read_observations(path)
     if (

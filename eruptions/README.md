@@ -2,11 +2,11 @@
 
 ## Angular Reach + gap and flank thinning
 
-[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-belbashani/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/regional-flanks.md) · [Earlier gap-thinning edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md) · [Transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
+[Interactive atlas](https://siyulai21.github.io/tephra-fallout-isopachs/) · [Three-scale atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-marine-logs/three-scale-atlas.pdf) · [Download results](../comparisons/principal-volumes.csv) · [Accepted data](../data/inputs/README.md) · [Method](../docs/methods/regional-flanks.md) · [Earlier gap-thinning edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/6d05b152351c63cff0a05683373be0679166427b/eruptions/README.md) · [Transport-trend edition](https://github.com/siyulai21/tephra-fallout-isopachs/blob/a71ab54b599844c1388d1bc14d871aee49bb6807/eruptions/README.md)
 
-**57 eruptions · 6,498 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
+**57 eruptions · 6,511 accepted records.** Each volume integrates the median thickness map over Earth. Read the named unit before comparing eruptions. A single layer can cover only part of the fallout. Open a case for the three map scales, field conflicts, quartile maps, thinning laws and [shape checks](../docs/ADDING_METHOD.md#quantifying-contour-shape).
 
-Field audits retain the sensitivity estimates for their original models. Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.411 and 1.686 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
+Field audits retain the sensitivity estimates for their original models. Gap volume is the share between the two most widely separated adjacent station bearings. It measures extrapolation. The two coverage columns test nominal 95% intervals for measured beds in geographic blocks and in the outer distance band. Each populated fold and then each eruption gets equal weight. Mean log losses are 1.408 and 1.673 respectively. These are development scores. A dash indicates no eligible measurements. [Smooth narrow](../docs/methods/angular-reach.md#second-choice-smooth-narrow) is the second choice.
 
 | Eruption and mapped fallout | Sites | Median km³ | Gap volume | Geographic coverage | Distal coverage |
 |---|---:|---:|---:|---:|---:|
@@ -25,7 +25,7 @@ Field audits retain the sensitivity estimates for their original models. Gap vol
 | [Cordón Caulle 2011 eruption · June 2011](cordon-caulle-2011/README.md)<br>Units I–III · 4 whole sections and 82 minima · **check warnings** | 86 | 1.785 | 0.4% | 83.3% | 50.0% |
 | [El Chichón eruption · 29 March–4 April 1982 UTC](el-chichon-1982/README.md)<br>Preserved A, B and C fallout · 116 minima, one range and one distal bed | 118 | 0.3625 | 2.0% | 100.0% | 100.0% |
 | [Mount Fuji Hōei eruption · 1707–1708](fuji-1707/README.md)<br>Hōei fallout · 8 whole sections and 132 minima · **check warnings** | 140 | 0.3818 | 17.5% | 100.0% | 100.0% |
-| [Cerro Hudson eruption · 8–15 August 1991](hudson-1991/README.md)<br>Both August falls · 27 minima, four ranges and 96 measured beds · **check warnings** | 127 | 5.311 | 10.3% | 93.6% | 95.8% |
+| [Cerro Hudson eruption · 8–15 August 1991](hudson-1991/README.md)<br>Both August falls · 27 minima, four ranges and 97 measured beds · **check warnings** | 128 | 5.317 | 10.3% | 93.6% | 95.8% |
 | [Hudson Ho (Patagonia, Chile) · 17.37 ± 0.07 cal ka BP](hudson-ho/README.md)<br>Whole primary Ho fallout recorded in lake cores east and northeast of Hudson · **check warnings** | 9 | 22.17 | 51.0% | 87.5% | 100.0% |
 | [Hunga Tonga–Hunga Haʻapai · 15 January 2022](hunga-2022/README.md)<br>Airfall · 62 positions including partial stages and a provisional western cap · **check warnings** | 62 | 2.259 | 19.7% | 100.0% | 100.0% |
 | [Ilopango Tierra Blanca Joven eruption (TBJ) · 431 ± 2 CE (Smith et al.)](ilopango-tbj/README.md)<br>Total primary airfall | 168 | 40.02 | 5.0% | 93.8% | 100.0% |
@@ -43,7 +43,7 @@ Field audits retain the sensitivity estimates for their original models. Gap vol
 | [Mocho-Choshuenco, Neltume eruption · 12,393–10,389 cal yr BP](mocho-neltume/README.md)<br>Main pumice fall, MC4C · **check warnings** | 63 | 3.894 | 1.6% | 94.2% | 100.0% |
 | [Mocho-Choshuenco, Pirehueico eruption · 11,549–8,828 cal yr BP](mocho-pirehueico/README.md)<br>Plinian fallout sequence, MC5 · **check warnings** | 30 | 2.359 | 11.5% | 75.0% | 42.9% |
 | [Monte Burney MB2 (southern Patagonia, Chile) · ~4.2 cal ka BP](monte-burney-mb2/README.md)<br>Whole primary MB2 fallout, including terrestrial, lake and marine sections · **check warnings** | 27 | 8.895 | 20.7% | 100.0% | 85.7% |
-| [Mount St. Helens eruption · 18 May 1980](mount-st-helens-1980/README.md)<br>Blast-cloud, sustained column and co-ignimbrite fallout · **check warnings** | 206 | 0.7944 | 1.3% | 90.0% | 78.8% |
+| [Mount St. Helens eruption · 18 May 1980](mount-st-helens-1980/README.md)<br>May 18 fallout · 1980 survey and seven preserved sections · **check warnings** | 213 | 0.7965 | 1.2% | 92.9% | 94.1% |
 | [Novarupta (Katmai) · 6–8 June 1912](novarupta-1912/README.md)<br>Primary airfall · Episodes I–III and undivided island ash · **check warnings** | 78 | 18.3 | 1.7% | 100.0% | 100.0% |
 | [Oldoinyo Lengai (Tanzania) · 2007–08 CE](oldoinyo-lengai-2007/README.md)<br>Cumulative ash and lapilli fall across all explosive phases | 146 | 0.08778 | 12.9% | 98.4% | 100.0% |
 | [Mount Pinatubo, 1991 · June–July 1991 CE](pinatubo-1991-layer-c/README.md)<br>Preserved A–D fallout · 268 sites after matching same-section beds · **check warnings** | 268 | 5.591 | 2.3% | 100.0% | 94.4% |
@@ -62,7 +62,7 @@ Field audits retain the sensitivity estimates for their original models. Gap vol
 | [Tajogaite eruption, La Palma · 19 September–13 December 2021](tajogaite-2021/README.md)<br>Ash and lapilli at 285 sites · three additional sections | 285 | 0.06897 | 3.1% | 98.8% | 95.8% |
 | [Mount Tambora eruption · April 1815 CE](tambora/README.md)<br>Preserved fallout sequence including basal F-1 · **check warnings** | 75 | 61.99 | 10.8% | 100.0% | 100.0% |
 | [Taupō eruption · 232 CE](taupo-232/README.md)<br>Preserved Y1–Y5 fallout · 248 of 257 sites give minima · **check warnings** | 257 | 8.416 | 2.2% | 100.0% | 28.6% |
-| [Tōya caldera-forming eruption · 109 ± 3 ka](toya/README.md)<br>Widespread Tōya ash and basal Unit 1 fallout · 65 sites | 65 | 41.52 | 17.2% | 95.8% | 100.0% |
+| [Tōya caldera-forming eruption · 109 ± 3 ka](toya/README.md)<br>Widespread Tōya ash and basal Unit 1 fallout · 70 sites | 70 | 39.89 | 17.5% | 97.9% | 100.0% |
 | [Veiðivötn, 1477 CE · 1477 CE](veidivotn-1477/README.md)<br>Basaltic primary fallout across units · **check warnings** | 43 | 7.091 | 3.7% | 87.5% | 100.0% |
 | [Somma–Vesuvius, 1631 eruption · 16 December 1631 CE (onset)](vesuvius-1631/README.md)<br>Primary fallout including late ash and tentative Monticchio bed · **check warnings** | 73 | 0.6797 | 39.8% | 100.0% | 100.0% |
 | [Somma–Vesuvius, Pollena eruption · 5 November 472 CE](vesuvius-pollena-472/README.md)<br>Main fallout sequence and late ash · **check warnings** | 123 | 0.7901 | 10.3% | 100.0% | 100.0% |

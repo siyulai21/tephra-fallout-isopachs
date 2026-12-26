@@ -752,7 +752,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 @pytest.mark.parametrize("slug,extra", [
     ("calbuco-2015", {"TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10"}),
-    ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N"}),
+    ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-SK83-GP", "MSH-SK83-BB",
+                              "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186"}),
     ("cordon-caulle-2011", {"PC-" + k for k in
                             ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4")}),
 ])
@@ -908,6 +909,9 @@ def test_calbuco_romero_station_positions_and_fall_beds():
 def test_calbuco_workbook_qualifiers_and_units():
     notes = read(DATA / "audits/calbuco-2015/field-notes.csv")
     groups = sections("calbuco-2015")
+    totals = {k for k, rows in groups.items() if k.startswith("V-") and rows[0]["SequenceScope"] == "cumulative_all"}
+    assert len(totals) == 24 and "V-LB230415-6" in totals
+    assert groups["V-LB230415-6"][0]["PhaseAttribution"] == "unknown"
     assert {n["EvidenceID"] for n in notes} == {k for k in groups if k.startswith("V-")}
     assert len({n["S3_row"] for n in notes}) == len(notes) == 156
     assert len({n["Map_row"] for n in notes if n["Map_row"]}) == 111
@@ -1095,8 +1099,11 @@ def test_joetsu_and_shimokita_horizons():
     toya = sections("toya")
     assert toya["BT1"][0]["SectionCompleteness"] == "complete"
     survey = expanded_rows("toya")
-    assert len(toya) == len(survey) == 65
-    for key, depth in (("G18-03", "2"), ("G18-04", "1"), ("G18-05", "1")):
+    assert len(toya) == len(survey) == 70
+    assert endpoints(toya["MI18-01"][0]) == (6, 11)
+    assert all(survey[k]["Thickness"] == "10" for k in ("MI18-08", "MI18-10"))
+    assert (survey["MI18-11"]["Kind"], survey["MI18-11"]["Limit_cm"]) == ("upper_limit", "14")
+    for key, depth in (("G18-03", "2"), ("G18-04", "1"), ("G18-05", "1"), ("G18-14", "1")):
         bed, = toya[key]
         assert (bed["Phases"], bed["Thickness"], bed["SectionCompleteness"]) == ("U1", depth, "partial")
         assert survey[key]["Kind"] == "lower_limit" and survey[key]["Limit_cm"] == depth
@@ -1107,6 +1114,8 @@ def test_joetsu_and_shimokita_horizons():
         assert bed["PhaseAttribution"] == "ambiguous" and "|" in bed["Phases"]
     assert toya["T054"][0]["Thickness"] == "6.5"
     assert endpoints(toya["T050"][0]) == (14, 22)
+    bibi, = sections("shikotsu-1")["S074"]
+    assert (bibi["Phases"], bibi["PhaseAttribution"], bibi["Limit_cm"]) == ("Spfa1_package", "certain", "300")
     g2, = sections("shikotsu-1")["S201"]
     assert endpoints(g2) == (4, 7 + 4 + 13)
     assert g2["SectionCompleteness"] == "partial"
@@ -1153,6 +1162,49 @@ def test_hongo_and_the_unresolved_ho_i_contact():
         row, = groups["GS732-" + key]
         assert (row["Phases"], row["PhaseAttribution"]) == ("A|B|A+B", "ambiguous")
         assert row["SectionCompleteness"] == "partial"
+
+
+def test_ytt_hole_register_and_contact_ranges():
+    def decimal_degrees(source):
+        degrees, *minutes = map(Decimal, source.split())
+        return degrees + sum(minutes, Decimal(0)) / 60
+
+    groups = sections("ytt")
+    previous = TABLES["ytt"]["previous_inputs"][0]
+    old = {r["EvidenceID"]: r for r in read(DATA / previous["reported_file"])}
+    current = expanded_rows("ytt")
+    stations = read(DATA / "audits/YTT/marine-stations.csv")
+    assert old.keys() == current.keys()
+    moved = {k for k, v in current.items() if (v["Lat"], v["Lon"]) != (old[k]["Lat"], old[k]["Lon"])}
+    assert len(moved) == 15 and moved == {v["record_id"] for v in stations}
+    for position in stations:
+        bed, = groups[position["record_id"]]
+        assert position["position_doi"] in bed["Reference"]
+        for column, field in (("Lat", "latitude"), ("Lon", "longitude")):
+            source = decimal_degrees(position[field + "_source"])
+            assert abs(source - Decimal(bed[column])) <= Decimal("0.000000005")
+    assert endpoints(groups["T021"][0]) == (45 - 40, 44 - 38)
+    assert endpoints(groups["P14"][0]) == (59 - 46, 59 - 45)
+    assert all(groups[k][0]["SectionCompleteness"] == "partial" for k in ("T027", "T028", "P13", "P14"))
+
+
+def test_helens_preserved_beds():
+    slug = "mount-st-helens-1980"
+    prior = read(DATA / TABLES[slug]["previous_inputs"][0]["reported_file"])
+    current = expanded_rows(slug)
+    assert len(prior) == 206 and all(current[r["EvidenceID"]] == r for r in prior)
+    groups = sections(slug)
+    for suffix, mm in {"3166": "20", "3167": "5", "3168": "0.25", "3180": "5", "3186": "7"}.items():
+        key = "MSH-UA" + suffix
+        bed, = groups[key]
+        assert bed["SectionCompleteness"] == "partial" and bed["Kind"] == "lower_limit"
+        assert Decimal(current[key]["Limit_cm"]) == Decimal(bed["Limit_cm"]) == Decimal(mm) / 10
+    assert groups["MSH-UA3180"][0]["Phases"] == "A3"
+    for key, mm in (("MSH-SK83-GP", "9.5"), ("MSH-SK83-BB", "6.4")):
+        bed, = groups[key]
+        assert Decimal(bed["Thickness"]) == Decimal(current[key]["Thickness"]) == Decimal(mm) / 10
+        assert bed["SequenceScope"] == "undifferentiated_distal" and bed["SectionCompleteness"] == "complete"
+    assert len(current) == 213
 
 
 def test_bounded_distal_beds_and_interim_ash():

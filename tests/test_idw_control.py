@@ -297,7 +297,7 @@ def test_helens_fixed_identical_targets_and_checked_envelopes():
     for file, expected in rec["uncompressed_sha256"].items():
         raw = (root / file).read_bytes()
         assert ic.digest(gzip.decompress(raw) if file.endswith(".gz") else raw) == expected
-    with (ic.ROOT / "data/inputs/mount-st-helens-1980-reinspection-fitting.csv").open() as f:
+    with (ic.ROOT / "data/replay/mount-st-helens-1980-reinspection-fitting.csv").open() as f:
         source = dict(enumerate(csv.DictReader(f), 2))
     with (root / "pairs.csv").open() as f:
         pairs = {(r["design"]+"-"+r["fold"], int(r["row_id"])): r for r in csv.DictReader(f)}

@@ -1410,6 +1410,18 @@ def hudson_phases(reported):
         else:
             yield reported_bed(r, vent, ref + ". Phase II package.", "+".join(units))
 
+    # LS01 lacks a field reading. The registered sample and the independent
+    # 55 mm circle in the northern survey agree (see the Laguna Serena audit).
+    ls, = (r for r in rows(source / "lake_core_measurements.csv") if r["Core_ID"] == "LS01")
+    if ls["Mean thickness (mm)"] != "NA" or ls["Sample collected?"] != "Y":
+        raise ValueError("Check the published LS01 field record")
+    yield phase_row("H91-C-LS01", "H91-C-LS01", "Laguna Serena LS01", ls["E"], ls["N"], vent,
+                    "undifferentiated", "5.5",
+                    "Lawson et al. (2024), lake_core_measurements.csv row 2, LS01. Inferred from "
+                    "Streeter (2023), doi:10.58052/IERTS0001 and Streeter et al. (2024), "
+                    "doi:10.3389/feart.2024.1433960, §3.3, Fig. 5A.",
+                    scope="undifferentiated_distal", attribution="unknown")
+
     naranjo = "Naranjo, Moreno & Banks (1993), Boletín 44"
     yield phase_row("H91-PC", "H91-PC", "Puerto Chacabuco", "-72.81667", "-45.46667", vent, "I", "0.5",
                     naranjo + ", pp. 11, 30. 5–7 mm on 8–9 August. GeoNames 3950166.",
@@ -1626,7 +1638,7 @@ def expanded_phase_bytes(slug, phases, survey):
         # Streeter §§2.3–2.4, 3.2 and Lawson's contact notes, plus Fagel
         # Fig. 2. The whole local layer can be visible without a pulse tie.
         if slug == "hudson-1991" and key in {
-                "H91-C-LS02", "H91-C-LS03", "H91-C-LS04", "H91-C-LS05a",
+                "H91-C-LS01", "H91-C-LS02", "H91-C-LS03", "H91-C-LS04", "H91-C-LS05a",
                 "H91-C-LLP01", "H91-C-LLP02", "H91-C-LLP03a", "H91-C-LLP04",
                 "H91-C-LLP05", "H91-C-LLP06", "H91-C-LM03", "H91-C-LM04", "H91-C-LM05",
                 *(f"H91-C-CCL{lake}_{drive:02d}" for lake in (1, 2, 3) for drive in range(1, 7)),
