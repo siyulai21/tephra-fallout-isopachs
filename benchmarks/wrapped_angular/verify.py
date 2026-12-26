@@ -113,10 +113,12 @@ def check_sparse_support(saved, replay):
         assert saved == replay
 
 
-def verify_native(record):
+def verify_native(record, primary_presentation):
     folder = result_home(record)
     data, meta = audited_data(record["path"])
-    presentation = record["presentation"]
+    # The shared page opens with the current survey. Its archive and signed maps use the earlier one.
+    assert meta["presentation"] == record["presentation"]
+    presentation = primary_presentation
     case_page = (folder.parents[1] / "README.md").read_text(encoding="utf-8")
     assert case_page.startswith(f"# {presentation['title']}\n\n{case_summary(presentation)}\n")
     assert "(observations/README.md)" in case_page
@@ -217,7 +219,8 @@ def verify(case=None, *, offline=False):
         raise ValueError(f"No wrapped archive for {case}")
     restore(slugs=[case] if case else None, offline=offline)
     ensure_artifacts(case=case, offline=offline)
-    rows = [verify_native(record) for record in records]
+    primary = {r["slug"]: r["presentation"] for r in registered}
+    rows = [verify_native(record, primary[record["slug"]]) for record in records]
     if case is None:
         pd.testing.assert_frame_equal(pd.DataFrame(rows), pd.read_csv(SUMMARY))
         _, archive = split_archive(CASE_INDEX.read_text(encoding="utf-8"))
