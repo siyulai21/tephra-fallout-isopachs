@@ -55,6 +55,7 @@ An audit traces a published measurement or bound to a site, records its units an
 | Tajogaite 2021 | Field totals and early partial sums on La Palma. [Evidence](tajogaite-2021/README.md) · [Matched land area and extrapolation](tajogaite-2021/SENSITIVITY.md) |
 | Tambora | [Current phase and locality ledger](tambora-1815/sequence/README.md) · [Supplied edition](tambora-1815/README.md) · [Sensitivity to six proxies and four cores](tambora-1815/legacy/README.md) · [Provisional map](../../eruptions/tambora/README.md) |
 | Taupō | Rotongaio C, local bounds, map registration and excluded sections. [Field audit](taupo-232/README.md) |
+| Upper Scoriae 2 | [Santorini fallout](upper-scoriae-2/README.md) · [Caldera stations](upper-scoriae-2/marks.csv) · [Offshore casts](upper-scoriae-2/stations.csv) |
 | Veiðivötn 1477 | [43 field sites and five separate records](veidivotn-1477/README.md) from the 1477 basaltic fall. [Provisional reconstruction](../../eruptions/veidivotn-1477/README.md). |
 | Vesuvius, 1631 | [Field audit](vesuvius-1631/README.md) · [Section and core positions](../sources/vesuvius-1631/README.md). Main fallout, late ash and the tentative Monticchio bed. |
 | Vesuvius, Pollena | Partial sums, inferred spreadsheet units, distal controls and conflicting VEI assessments. [Field audit](vesuvius-pollena-472/README.md) |

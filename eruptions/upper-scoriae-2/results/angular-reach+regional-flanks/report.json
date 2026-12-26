@@ -1,0 +1,108 @@
+{
+  "identity": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "observation_model": "all-site",
+    "numerical_backend": "accelerated",
+    "engine_sha256": "0346bcc47c40e07467605e3f97ce9a026e78f27878d4fa3e8ef636a6a34f4bb6",
+    "name": "Upper Scoriae 2, Santorini",
+    "input_sha256": "96e020560d7ef65230510ca308e48db9fbf071b88d8c47e634785855fd22a497",
+    "inventory_sha256": null,
+    "presentation": {
+      "title": "Upper Scoriae 2 (Santorini, Greece)",
+      "age": "54 \u00b1 3 ka",
+      "target": "US2-A pumice and undifferentiated marine fallout (CA10 and tentative upper X-1)",
+      "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+    },
+    "reported_source_sha256": "862f0c3bde384442fe30044eb1d852b6f3a21ab7650f6af22be0ae2b436d6ecf"
+  },
+  "observations": 24,
+  "training_rows": [
+    18,
+    15,
+    17,
+    16,
+    2,
+    3,
+    6,
+    4,
+    5,
+    14,
+    13,
+    8,
+    7,
+    9,
+    10,
+    12,
+    11,
+    25,
+    21,
+    19,
+    20,
+    22,
+    23,
+    24
+  ],
+  "fit": {
+    "model": "angular-reach+regional-flanks",
+    "protocol": "angular-reach-regional-flanks-v1",
+    "input_sha256": "96e020560d7ef65230510ca308e48db9fbf071b88d8c47e634785855fd22a497",
+    "numerical_backend": "accelerated",
+    "numerical_checks_passed": true,
+    "branch": "trend",
+    "regional_flanks": [],
+    "gap_thinning": null,
+    "protected_arcs_deg": [],
+    "training_bearings": 24,
+    "rings_km": [
+      74.43177223160302,
+      148.86354446320604,
+      297.7270889264121,
+      595.4541778528242
+    ],
+    "station_max_error_log10_cm": 0.00025809807598542456
+  },
+  "validation": {
+    "distal": {
+      "measured": 5,
+      "minimum": 1,
+      "upper": 0,
+      "interval": 0,
+      "measured_nll": 1.901248922681662,
+      "minimum_nll": 1.3618279713383523,
+      "upper_nll": null,
+      "interval_nll": null,
+      "coverage50": 0.4,
+      "coverage95": 1.0,
+      "checks": true
+    },
+    "geographic": {
+      "measured": 11,
+      "minimum": 12,
+      "upper": 0,
+      "interval": 1,
+      "measured_nll": 0.9562058094548284,
+      "minimum_nll": 1.2229733697287686,
+      "upper_nll": null,
+      "interval_nll": 5.401430640104682,
+      "coverage50": 0.43333333333333335,
+      "coverage95": 1.0,
+      "checks": true
+    },
+    "quadrants": {
+      "measured": 11,
+      "minimum": 12,
+      "upper": 0,
+      "interval": 1,
+      "measured_nll": 0.9441369626939332,
+      "minimum_nll": 1.1385633742544248,
+      "upper_nll": null,
+      "interval_nll": 5.520758771599725,
+      "coverage50": 0.35416666666666663,
+      "coverage95": 1.0,
+      "checks": true
+    }
+  },
+  "conditional_interval95_km3": null,
+  "volume_uncertainty": "Pointwise quantile integrals only. No joint spatial draws."
+}
