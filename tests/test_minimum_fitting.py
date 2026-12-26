@@ -84,7 +84,7 @@ def test_geometry_uses_the_same_points_as_independently_reported_measurements():
 
 
 @pytest.mark.parametrize("slug,minima,intervals,ceilings", [
-    ("tambora", 4, 1, 1),
+    ("tambora", 4, 2, 1),  # H07 and the SWS2 package both have two endpoints.
     ("vesuvius-pollena-472", 63, 2, 0),
 ])
 def test_phase_translation_preserves_intervals_and_upper_limits(tmp_path, slug, minima, intervals, ceilings):
