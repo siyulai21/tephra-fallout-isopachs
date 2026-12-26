@@ -1,6 +1,6 @@
 # Phase shapes and the unresolved volume
 
-**Development only.** [Regional Reach](regional-flanks.md) estimates the whole sequence from the section table. A phase has its own shape or remains unmapped. This is an alternative to [fixed fractions](fixed-fractions.md), where even a nearly constant fraction inherits the whole deposit's lobes. The two estimates can disagree locally and in volume. Use the sequence for the whole eruption.
+**Development only.** [Regional Reach](regional-flanks.md) estimates the whole sequence from the section table. A phase has its own shape or remains unmapped. This is an alternative to [fixed fractions](fixed-fractions.md), where even a nearly constant fraction inherits the whole deposit's lobes. The two estimates can disagree locally and in volume. Use the sequence for the whole eruption. For the follow-up experiment, see [phase flanks and unassigned fallout](phase-flanks.md).
 
 ```sh
 tephra-isopachs joint mazama --from-sections --phase-shapes \

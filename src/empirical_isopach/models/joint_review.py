@@ -194,13 +194,40 @@ def _section_record(sections):
                         ["range", "upper", "minimum"], "measured"), strict=True))])
 
 
-def _shape_review(table, study, grid, sections, output, exclude, split):
+def _ash_review(table, sections, fit, grid, output, report, flanks):
+    from . import unresolved_ash
+    from .fractions import _phase_screen
+
+    scenarios, info = unresolved_ash.fit(table, sections, fit, grid, flanks=flanks)
+    info["warning"] = ("Conditional alternatives for the same unresolved fallout. Neither identifies "
+                       "co-ignimbrite ash. Do not add both or add either to the sequence field.")
+    report["unresolved_ash"] = info
+    positions = sections.data
+    empty = positions.subset(np.zeros(len(positions.xy), bool))
+    fields = {}
+    for key, scenario in scenarios.items():
+        g = scenario.grid
+        # No direct observations of the missing component. Plot source
+        # section positions in grey, without claiming thickness support.
+        diagnostics = review.support(g, empty, {}, levels(g))
+        _phase_screen(diagnostics, 0)
+        info[key]["review"] = diagnostics
+        fields[f"unresolved_{key}_log10_cm"] = g.log10_cm
+        title = "Unassigned fallout from section excess" if key == "excess" else "All remaining volume"
+        _plate(output / f"unresolved-{key}.png", g, positions, title, scenario.fitted_km3, latent=True)
+        fitted = scenario.shape.log_cm(positions.xy) + scenario.log_scale
+        for row, value in zip(report["section_fit"]["stacks"], fitted, strict=True):
+            row[f"unresolved_{key}_cm"] = float(np.exp(value))
+    return fields
+
+
+def _shape_review(table, study, grid, sections, output, exclude, split, *, flanks=False, ash=False):
     """Compare phase hypotheses. Never save their sum as the sequence."""
     from . import phase_budget
     from .fractions import _phase_screen
 
     volume = within_cells(grid)[0]
-    fit = phase_budget.fit(table, study.names, volume, split_lobes=split)
+    fit = phase_budget.fit(table, study.names, volume, split_lobes=split, flanks=flanks, open_budget=ash)
     grids = fit.grids(grid)
     budget = fit.balance(grid)
     report = dict(status="Development only. The section estimate and mapped sum may disagree "
@@ -209,21 +236,28 @@ def _shape_review(table, study, grid, sections, output, exclude, split):
                   input_sha256=table.sha256, vent_lonlat=table.vent, excluded=sorted(exclude),
                   units=study.names, unassigned=study.unresolved, withheld=fit.withheld,
                   constraints=fit.constraints, budget=budget, split_lobes=split, phases={},
+                  phase_flanks=flanks, open_budget=ash,
                   section_fit=_section_record(sections),
                   sequence=review.support(grid, sections.data, {}, levels(grid)))
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
+    alternatives = _ash_review(table, sections, fit, grid, output, report, flanks) if ash else {}
     np.savez_compressed(output / "fields.npz", radii_km=grid.radii, axis=grid.axis,
                         names=np.array(fit.names, dtype=str), vent_lonlat=table.vent,
                         phase_log10_cm=np.array([g.log10_cm for g in grids.values()]).reshape(
-                            len(grids), *grid.log10_cm.shape), sequence_log10_cm=grid.log10_cm)
+                            len(grids), *grid.log10_cm.shape), sequence_log10_cm=grid.log10_cm, **alternatives)
     _plate(output / "sequence.png", grid, sections.data, "Section constraints", volume)
     if grids:
         log_sum = logsumexp(fit.logs(sections.data.xy), axis=1)
         for row, z in zip(report["section_fit"]["stacks"], log_sum, strict=True):
             row["mapped_sum_cm"] = float(np.exp(z))
+            if ash:
+                difference = row["value_cm"] - row["mapped_sum_cm"]
+                row["excess_lower_cm"] = None if row["kind"] == "upper" else difference
+                upper = row["upper_cm"] if row["kind"] == "range" else row["value_cm"]
+                row["excess_upper_cm"] = None if row["kind"] == "minimum" else upper - row["mapped_sum_cm"]
     for name in study.names:
-        mask = study.direct(study.names.index(name))
+        mask = phase_budget.direct(study, study.names.index(name), ash)
         sample = study.table.data.subset(mask)
         evidence = [study.evidence[j] for j in np.flatnonzero(mask)]
         if name in fit.withheld:
@@ -249,6 +283,9 @@ def _shape_review(table, study, grid, sections, output, exclude, split):
                         volume_km3=budget["mapped_km3"][key], shape=fit.shapes[j].params.tolist(),
                         pivot_log_cm=fit.pivot[j], calibration=fit.coefficients[j].tolist(),
                         taper_cm=None if branch else np.exp(fit.shapes[j].taper_log_cm))
+            if flanks:
+                guard = fit.shapes[j].guard
+                info["flank_bands"] = guard.regional.summary() if guard else []
             if len(direct.xy):
                 radius = fit.shapes[j].earth.rho(direct.xy[~direct.censored | direct.interval]).max()
                 info["farthest_positive_km"] = float(radius)
@@ -366,8 +403,11 @@ def _sequence(folder, source, vent, output):
 def run(source, phases, output, *, exclude=(), minimum_sections=(),
         undifferentiated_as_total=True, latent_phase=None, sequence_fit=None,
         sequence_input=None, fixed_total=False, ghost=None, from_sections=False, use_crosswind=False,
-        split_lobes=None, regional=False, proximal=False, phase_shapes=False):
+        split_lobes=None, regional=False, proximal=False, phase_shapes=False,
+        phase_flanks=False, unresolved_ash=False):
     """Use a registered companion alone, or an explicit template-format CSV."""
+    if (phase_flanks or unresolved_ash) and not phase_shapes:
+        raise ValueError("Use --phase-flanks or --unresolved-ash with --phase-shapes")
     if phase_shapes:
         if not from_sections or use_crosswind or fixed_total or ghost is not None or proximal:
             raise ValueError("Use --phase-shapes with --from-sections and no fixed-share options. "
@@ -413,7 +453,8 @@ def run(source, phases, output, *, exclude=(), minimum_sections=(),
         grid = sample_field(review.Median(base), sections.data, table.vent[1],
                             n_angles=720 if isinstance(parent, ProtectedReach) else 240)
         if phase_shapes:
-            return _shape_review(table, compiled, grid, sections, output, exclude, split_lobes)
+            return _shape_review(table, compiled, grid, sections, output, exclude, split_lobes,
+                                 flanks=phase_flanks, ash=unresolved_ash)
         model = joint.fit(compiled, sequence=grid, fixed_total=True, ghost=ghost, sections=sections,
                           split_lobes=split_lobes, regional=regional and split_lobes is not None,
                           proximal=proximal)
