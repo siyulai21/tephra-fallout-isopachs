@@ -1940,3 +1940,39 @@ def test_matsumoto_separate_trenches_and_gsj_profiles():
     assert "MAT-17E" not in survey and survey["GSJ-1D-08"]["Thickness"] == "0.3"
     assert {k for k, r in survey.items() if "estimate of typical thickness" in r["Reference"]} == {
         "GSJ-1" + key for key in ("A-03", "A-05", "A-06", "A-08", "D-33", "D-39", "D-44", "D-45")}
+
+
+def test_cotopaxi_layer_5_map_and_transect_crosswalk():
+    case = TABLES["cotopaxi-layer-5"]
+    groups = sections(case["slug"])
+    ledger = read((DATA / case["audit"]).with_name("marks.csv"))
+    paired = DATA / "audits" / "cotopaxi"
+    prior = {m["figure_id"]: m["cm"] for m in read(paired / "marks.csv") if m["layer"] == "5"}
+    assert len(prior) == 25
+    assert {m["ID"]: m["Map_cm"] for m in ledger if m["Map_cm"]} == prior
+    assert {m["ID"]: m["Repeat_cm"] for m in ledger if m["Repeat_cm"]} == prior
+    assert len(ledger) == 28 and {int(m["Fig1a_ID"]) for m in ledger} == set(range(1, 29))
+    assert [(m["ID"], m["Table_cm"], m["EvidenceID"]) for m in ledger if not m["Map_cm"]] == [
+        ("DW13", "35", "DW13"), ("XW53", "33", "XW53"), ("U01", "", ""),
+    ]
+    transects = [m for m in ledger if m["Table_cm"]]
+    assert len(transects) == 12 and sum(bool(m["Map_cm"]) for m in transects) == 10
+    assert {(m["Axis"], Decimal(m["Table_km"]), m["Table_cm"]) for m in transects} == {
+        (t["axis"], Decimal(t["km"]), t["cm"]) for t in read(paired / "transects.csv")
+    }
+    field = read(DATA / case["reported_file"])
+    assert field == read(DATA / case["file"])
+    assert len(groups) == len(field) == len({(m["Lon"], m["Lat"]) for m in field}) == 27
+    for mark, row in zip((m for m in ledger if m["EvidenceID"]), field, strict=True):
+        key = row["EvidenceID"]
+        bed, = groups[key]
+        assert key == mark["ID"] == mark["EvidenceID"]
+        assert (row["Lon"], row["Lat"]) == (mark["Lon"], mark["Lat"])
+        if mark["Table_cm"] and mark["Map_cm"]:
+            assert mark["Table_cm"] == mark["Map_cm"]
+        cm = "27.5" if key == "CP001" else mark["Table_cm"] or mark["Map_cm"]
+        assert cm == mark["Accepted_cm"] == row["Thickness"]
+        assert all(bed[k] == v for k, v in row.items())
+        assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
+            "L5", "single_phase", "certain")
+        assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
