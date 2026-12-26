@@ -65,7 +65,7 @@ We combine all three explosive episodes and delayed settling, excluding ignimbri
 
 The survey joins 55 land locations, including 17 soil profiles, to 12 shelf cores and five Gulf of Alaska stations. Fresh estimates, compacted soil horizons and seabed deposits retain differences in preservation. Primary origin, location and the completeness of some published totals remain uncertain. At [Hidden Harbor](../../data/audits/novarupta-1912/README.md#the-printed-stations) the printed 26 cm could represent only the upper fall package.
 
-[Observation atlas and site index](observations/README.md) · [Reported CSV](../../data/inputs/novarupta-1912-airfall-reported.csv) · [Fitting CSV](../../data/inputs/novarupta-1912-airfall-fitting.csv) · [Source register](../../data/sources/novarupta-1912/README.md)
+[Observation atlas and site index](observations/README.md) · [Reported CSV](../../data/replay/novarupta-1912-airfall-reported.csv) · [Fitting CSV](../../data/replay/novarupta-1912-airfall-fitting.csv) · [Source register](../../data/sources/novarupta-1912/README.md)
 
 ## Volumes and geographic prediction
 

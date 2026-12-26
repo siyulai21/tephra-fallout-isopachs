@@ -2,7 +2,7 @@
 
 [Observation](section.csv) · [Source digests and design](design.json) · [Nearby records](neighbours.csv) · [Pre-fit protocol](PROTOCOL.md) · [Published 282-site edition](../README.md)
 
-A field team logged **100 cm of tephra on 17 January 2022** on the LP-212 road, 1.48 km west-southwest of the Tajogaite vent. Their later paper explicitly identifies a complete 2021 deposit. Use one post-eruption reading in a separate test of the reconstruction. The [published survey](../../../inputs/tajogaite-2021-field-surveys-reported.csv) stays unchanged.
+A field team logged **100 cm of tephra on 17 January 2022** on the LP-212 road, 1.48 km west-southwest of the Tajogaite vent. Their later paper explicitly identifies a complete 2021 deposit. Use one post-eruption reading in a separate test of the reconstruction. The [published survey](../../../replay/tajogaite-2021-field-surveys-reported.csv) stays unchanged.
 
 The reading concerns preserved bulk fallout, including lapilli. The report does not provide a separate fine-ash thickness, uncompacted fresh depth, mass per area, uncertainty estimate, or a direct measure of bed loss. An exposed road may retain and shed fallout differently from adjacent farmland. The December eruption end preceded the observation by about five weeks. The source describes unremoved cover. Disturbance, compaction, wind redistribution, runoff and effects of earlier traffic cannot be excluded from the image alone. Avoid treating “100” as centimetre accuracy.
 

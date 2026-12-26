@@ -2,6 +2,12 @@
 
 These are the original publications, station tables, workbooks and figures used to audit individual sites. Each collection records attribution and available checksums. Site selection and unit conversions are documented in the corresponding field audit. [Field audits](../audits/README.md) · [Accepted datasets](../inputs/README.md)
 
+### Document access
+
+The [source checks](../../benchmarks/verify_sources.py) distinguish archived acquisition hashes from bytes verified in this checkout. The collection links to journal articles, publisher supplements, GSJ manuals and logs, and reports with mixed federal and university authorship. A public download or attribution licence alone does not establish public domain status. The retained federal publications are USGS reports and map plates for [Mazama](mazama/README.md) (OFR 85-443, OFR 86-342, MF-2266, SIR 2007-5174-B), [Mount St. Helens](mount-st-helens-1980/README.md) (OFR 80-1078) and [Spurr](spurr-1992/README.md) (OFR 96-70 and OFR 01-370 Figs. 8, 11 and 16).
+
+For direct verification, place an authorized copy temporarily under its receipt name. Check the digest before use and keep it out of Git. Where an original is unavailable, a successful check covers the identified transcripts, tables or figures only. See the case notes for the source pages and the specific evidence used.
+
 | Eruption or survey | Preserved material |
 |---|---|
 | Aira | GSJ point layers, field records and numbered Ōsumi sections. [Source collection](aira-osumi/README.md) |
@@ -20,7 +26,7 @@ These are the original publications, station tables, workbooks and figures used 
 | Katla | [Paired tephra and soil readings](katla-1918/README.md), grain size bins, site map and place names. |
 | Kikai–Akahoya | Component sheets for the opening Plinian fall and Miyawaki excavation. [Source collection](kikai-akahoya/README.md) |
 | Laacher See | LSTbase workbook, sections and field reviews. [Source collection](laacher-see/README.md) |
-| Mazama | Buckland supplements, Young sections and lake, outcrop and cryptotephra records. The inventory identifies 163 files by checksum and includes 58 public originals. [Source collection](mazama/README.md) |
+| Mazama | Buckland supplements, Young sections and lake, outcrop and cryptotephra records. See the source manifest for file checksums and availability. [Source collection](mazama/README.md) |
 | Minoan | Published workbook and catalogue with their distinct roles in the audit. [Source collection](minoan/README.md) |
 | Mocho-Choshuenco | SD6 workbook, thesis register, Argentine logs, regional crosswalk and Liquiñe terrace registration. [Source collection](mocho-choshuenco/README.md) |
 | Mount St. Helens | Survey of the 18 May 1980 fallout, USGS measurements and subsequent preservation studies. [Source collection](mount-st-helens-1980/README.md) |

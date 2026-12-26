@@ -16,9 +16,9 @@ from src.empirical_isopach.core.fitting import fitting_bytes
 SLUG = "novarupta-1912"
 AUDIT = ROOT / "data/audits" / SLUG
 SOURCE = ROOT / "data/sources" / SLUG
-REPORTED = ROOT / "data/inputs" / f"{SLUG}-airfall-reported.csv"
+REPORTED = ROOT / "data/replay" / f"{SLUG}-airfall-reported.csv"
 FITTING = REPORTED.with_name(f"{SLUG}-airfall-fitting.csv")
-PHASES = REPORTED.with_name(f"{SLUG}-phases.csv")
+PHASES = ROOT / "data/inputs" / f"{SLUG}-phases.csv"
 VENT = (-155.1591, 58.2654)
 GEOD = Geod(ellps="WGS84")
 UTM = Transformer.from_crs(32605, 4326, always_xy=True)

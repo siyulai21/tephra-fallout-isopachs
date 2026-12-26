@@ -11,7 +11,7 @@ from benchmarks.wrapped_angular.calibration_calbuco_positions import groups, sup
 from benchmarks.wrapped_angular.calibration_calbuco_public import verify_public
 from benchmarks.wrapped_angular.calibration_calbuco_readings import companion, proposal, reading
 from benchmarks.wrapped_angular.calibration_calbuco_sources import (
-    ROOT, ACCEPTED, MINGARI, PAIRS, PIN, PRIOR, RT2, S3, MAP, digest, dms, index, previous,
+    S3, MAP, dms, index, previous,
     workbooks,
 )
 from benchmarks.wrapped_angular.calibration_calbuco_study import (
@@ -26,9 +26,7 @@ def published(name):
 
 @pytest.fixture(scope="module")
 def old():
-    if any(not (ROOT / p).is_file() or digest((ROOT / p).read_bytes()) != PIN[p]
-           for p in (PRIOR, ACCEPTED, PAIRS, MINGARI, RT2)):
-        pytest.skip("Different survey edition. Use the pinned --prior-root replay.")
+    # previous() checks all five pinned inputs, including the survey in data/replay.
     return previous()
 
 

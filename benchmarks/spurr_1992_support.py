@@ -138,7 +138,7 @@ def build():
                for r in read(masks_path) if r["design"] != "inner"}
     rows, widths = [], []
     for month, digest in receipt["inputs"].items():
-        path = ROOT / f"data/inputs/spurr-1992-{month}-mcgimsey-2001-fitting.csv"
+        path = ROOT / f"data/replay/spurr-1992-{month}-mcgimsey-2001-fitting.csv"
         if sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected {month} input")
         lines = read(path)

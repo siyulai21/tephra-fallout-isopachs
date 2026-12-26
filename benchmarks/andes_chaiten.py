@@ -18,8 +18,8 @@ from benchmarks.japanese_caldera_airfall import publication_files
 from benchmarks.sakurajima_satsuma import csv_bytes
 
 SLUG = "chaiten-2008"
-REPORTED = ROOT / "data/inputs" / f"{SLUG}-composite-reported.csv"
-FITTING = ROOT / "data/inputs" / f"{SLUG}-composite-fitting.csv"
+REPORTED = ROOT / "data/replay" / f"{SLUG}-composite-reported.csv"
+FITTING = ROOT / "data/replay" / f"{SLUG}-composite-fitting.csv"
 VENT = (-72.6514, -42.8349)  # Global Volcanism Program 358041
 GEOD = Geod(ellps="WGS84")
 DEFINITION = ("Chaitén, May 2008 onset. Asynchronous bulk airfall as preserved at the survey dates. "

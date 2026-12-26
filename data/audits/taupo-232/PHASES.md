@@ -6,7 +6,7 @@ The section survey now supplies the catalogue fit. Earlier comparisons below ret
 
 [Case](../../../eruptions/taupo-232/README.md) · [Phase readings](../../inputs/taupo-232-phases.csv) · [Reported survey](../../inputs/taupo-232-expanded-reported.csv) · [Fitting survey](../../inputs/taupo-232-expanded-fitting.csv) · [Expanded map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/taupo-232/results/expanded-transport-trend.png) · [Signed Rn-C audit](README.md)
 
-**1,316 readings at 266 sections or visits occupy 264 distinct positions.** The [signed survey](../../inputs/taupo-232-smith-rnc-reported.csv) contributes all 147 Rn-C readings unchanged. Another 1,169 readings add 117 positions. The expanded comparison uses 257 positions. That is 110 more than the signed field. Seven others have only ceilings on individual components. **No section demonstrates complete deposition and preservation of every airfall phase.**
+**1,316 readings at 266 sections or visits occupy 264 distinct positions.** The [signed survey](../../replay/taupo-232-smith-rnc-reported.csv) contributes all 147 Rn-C readings unchanged. Another 1,169 readings add 117 positions. The expanded comparison uses 257 positions. That is 110 more than the signed field. Seven others have only ceilings on individual components. **No section demonstrates complete deposition and preservation of every airfall phase.**
 
 ## What the expanded map can support
 

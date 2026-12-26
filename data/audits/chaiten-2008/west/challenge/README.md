@@ -57,7 +57,7 @@ python -m pytest -q tests/test_andes_chaiten_challenge.py
 python -m benchmarks.andes_chaiten_challenge_plot --output /tmp/chaiten-check.png
 ```
 
-For a complete comparison use the model source at `5570b366e13399526e18171dbd93b0278c415418`, the archived [328-site input](../../../../inputs/chaiten-2008-composite-fitting.csv) and the signed packet. The following reads the historical `src` tree and bundled catalog index from Git. The fitting table remains in the current checkout. Use the current benchmark scripts and dependencies with Python 3.11 or later.
+For a complete comparison use the model source at `5570b366e13399526e18171dbd93b0278c415418`, the archived [328-site input](../../../../replay/chaiten-2008-composite-fitting.csv) and the signed packet. The following reads the historical `src` tree and bundled catalog index from Git. The fitting table remains in the current checkout. Use the current benchmark scripts and dependencies with Python 3.11 or later.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1

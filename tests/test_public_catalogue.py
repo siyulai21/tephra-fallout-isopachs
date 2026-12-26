@@ -68,6 +68,21 @@ def test_registered_package_data():
             assert set(row.get("published_paths", {}).values()) <= bundled
 
 
+def test_only_registered_current_csv_files_in_inputs():
+    root = data_directory()
+    active = {
+        row[key] for row in datasets()
+        for key in ("file", "reported_file", "phases_file") if row.get(key)
+    }
+    assert {f"inputs/{p.name}" for p in (root / "inputs").glob("*.csv")} == active
+    for row in datasets():
+        for prior in row.get("previous_inputs", []):
+            for key in ("file", "reported_file"):
+                if key in prior:
+                    assert not prior[key].startswith("inputs/")
+                    assert (root / prior[key]).is_file()
+
+
 def test_observation_sources():
     overrides = json.loads((export.DATA / "observation-dois.json").read_bytes())
     for rules in overrides.values():

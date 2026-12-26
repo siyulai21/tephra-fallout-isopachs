@@ -79,7 +79,7 @@ def check_example(root=ROOT, study=STUDY, *, rebuilt=None):
     action = evidence["surveys"]["tambora"]
     result = read_one(study, "tambora", action, evidence["base"])
     identity = result["identity"]
-    stations = root / "data/inputs/tambora-supplied-observations.csv"
+    stations = root / "data/replay/tambora-supplied-observations.csv"
     raw = checked(stations, identity["input_sha256"])
     records = dict(enumerate(csv.DictReader(raw.decode("utf-8-sig").splitlines()), 2))
     excluded = {i for i, r in records.items() if r["Pseudo"] == "Yes"}

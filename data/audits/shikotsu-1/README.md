@@ -29,7 +29,7 @@ Spfa-1 records the pumice and ash fallout of the VEI 7 Shikotsu caldera-forming 
 | Tokachi terrace and geological sheet localities | 5 | 1 | Shin-Yoshino 35 cm, unlocated thickness and redistributed or unmeasured occurrences |
 | **Total** | **398** | **292** | **234 measurements, 42 minima, 10 ranges and 6 upper bounds** |
 
-The native text field `Thickness1` preserves values that the numeric GIS display field rounds or substitutes. The 80 accepted numerical estimates marked “?” retain the authors’ estimates and qualifiers. Seven bare traces and two bare question marks establish no numeric thickness. S031 supplies the published upper bound <10 cm. For S148, “>30-200” establishes a minimum of 30 cm. Thirteen located records with unresolved field thickness have predictions only, counting the ambiguous 3301 bed once. [Complete locality ledger](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Reported CSV](../../inputs/shikotsu-1-field-review-reported.csv)
+The native text field `Thickness1` preserves values that the numeric GIS display field rounds or substitutes. The 80 accepted numerical estimates marked “?” retain the authors’ estimates and qualifiers. Seven bare traces and two bare question marks establish no numeric thickness. S031 supplies the published upper bound <10 cm. For S148, “>30-200” establishes a minimum of 30 cm. Thirteen located records with unresolved field thickness have predictions only, counting the ambiguous 3301 bed once. [Complete locality ledger](localities.csv) · [Source and input hashes](provenance.json) · [Archive records](archive-sites.json) · [Reported CSV](../../replay/shikotsu-1-field-review-reported.csv)
 
 The second review adds the visible NP02 bed, two conditional offshore upper bounds, four logged onshore sections and 57 mapped field points. [Second field review and source qualifications](second-review.md) · [Yamagata’s numbered map and individual readings](figures/yamagata.md)
 
@@ -88,7 +88,7 @@ The survey spans 9.9–1,078.6 km. Of 292 fitted sites, 173 lie east and 73 nort
 
 ## How much the Pacific readings matter
 
-These are whole-Earth median integrals with [Angular Reach and regional flanks](../../../docs/methods/regional-flanks.md). The omission and weaker-bound fits are local checks on the current field survey. Reproduce each by editing a **copy** of the [reported CSV](../../inputs/shikotsu-1-field-review-reported.csv) as indicated and running the default fit. Keep the same solver and holdout designs. Removing sites changes the fold populations.
+These are whole-Earth median integrals with [Angular Reach and regional flanks](../../../docs/methods/regional-flanks.md). The omission and weaker-bound fits are local checks on the current field survey. Reproduce each by editing a **copy** of the [reported CSV](../../replay/shikotsu-1-field-review-reported.csv) as indicated and running the default fit. Keep the same solver and holdout designs. Removing sites changes the fold populations.
 
 | Input | Sites | Bulk km³ | Geographic loss | Quadrant loss | Distal loss |
 |---|---:|---:|---:|---:|---:|

@@ -9,8 +9,8 @@ Target the preserved early fallout **U1 + U2** of La Soufrière, St Vincent, Apr
 | File at the starting revision | SHA-256 |
 |---|---|
 | [Table S1](../../../data/sources/soufriere-st-vincent-2021/constantinescu-s1.csv) | `e9afd56537d64572baaffbc77a466ef829f012cf74d1ad1bd194dc4e53d67b7c` |
-| [U1](../../../data/inputs/soufriere-st-vincent-2021-u1-table-s1-observations.csv) | `af169dd87ff302ed2d5b785449445986e72648ac4d8564a8cc5448e442235fa2` |
-| [U2](../../../data/inputs/soufriere-st-vincent-2021-u2-table-s1-observations.csv) | `8ab420a61b4602bd0c600b541b7aeebca0f125256419a6ba6e740f2355f10406` |
+| [U1](../../../data/replay/soufriere-st-vincent-2021-u1-table-s1-observations.csv) | `af169dd87ff302ed2d5b785449445986e72648ac4d8564a8cc5448e442235fa2` |
+| [U2](../../../data/replay/soufriere-st-vincent-2021-u2-table-s1-observations.csv) | `8ab420a61b4602bd0c600b541b7aeebca0f125256419a6ba6e740f2355f10406` |
 | [Horwell Table 1](../../../data/sources/soufriere-st-vincent-2021/horwell-table1.csv) | `dcbbf23d073071e3881b4039a5c6a07048b8973be7875cbeb4af2a3384d7b869` |
 | [Frey Table S1](../../../data/sources/soufriere-st-vincent-2021/frey-s1.csv) | `4148e1fff002f2144a5e7ed4a657b795f6e1a835748771c67175f11d99735c8a` |
 | [Cole Fig. 2](../../../data/sources/soufriere-st-vincent-2021/cole-figure2.jpeg) | `8c82cf26234886e03014bfef7e1d29d6754b345caef310c603960ee4d6bf9f9f` |

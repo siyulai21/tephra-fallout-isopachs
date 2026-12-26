@@ -10,6 +10,7 @@ from zipfile import ZipFile
 
 from pyproj import Transformer
 
+from benchmarks.source_documents import check_document
 from benchmarks.european_airfall import ROOT, SOURCE, accept, hold, record
 from benchmarks.japanese_caldera_airfall import GEOD, publication_files
 from benchmarks.sakurajima_satsuma import csv_bytes
@@ -28,6 +29,9 @@ MIYAJI = "Miyaji et al. (2011), Supplement 2"
 def check_sources():
     sources = json.loads((FOLDER / "upstream.json").read_text())["sources"]
     for name, info in sources.items():
+        if name == "s00445-015-0967-2.pdf":
+            check_document(FOLDER / name, info["sha256"])
+            continue
         if info["preserved"] and sha256((FOLDER / name).read_bytes()).hexdigest() != info["sha256"]:
             raise ValueError(f"Source differs from the audit receipt: {name}")
     members = sources[SUPPLEMENTS]["members"]
@@ -170,7 +174,7 @@ def build():
         )
         row.update(distance_km=f"{distance/1000:.3f}", bearing_deg=f"{azimuth%360:.2f}",
                    nearest_other_fitted=other, separation_m=f"{separation:.1f}")
-    base = ROOT / "data/inputs" / f"{SLUG}-unit-a"
+    base = ROOT / "data/replay" / f"{SLUG}-unit-a"
     files = publication_files(SLUG, VENT, TARGET, rows, Path(f"{base}-reported.csv"), Path(f"{base}-fitting.csv"))
     audit = ROOT / "data/audits" / SLUG
     for name, table in [("unit-check.csv", unit_check(fitted)), ("layer-table.csv", layers),

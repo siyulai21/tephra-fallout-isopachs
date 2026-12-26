@@ -61,7 +61,7 @@ The accepted edition includes the 5 mm bed at Bolan Lake. The review of Young’
 |---:|---:|---:|---:|---:|
 | 304 | 47 | 132 | 96 | 29 |
 
-[Reported CSV](../../data/inputs/mazama-young-sections-reported.csv) · [Fitting CSV](../../data/inputs/mazama-young-sections-fitting.csv) · [Field audit](../../data/audits/Mazama/young-marker-review/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/Mazama_young_centroids.csv) · [Fitting CSV](../../data/eruptions/Mazama_young_centroids_minimum_fit.csv) · [Field audit](../../data/audits/Mazama/young-marker-review/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 

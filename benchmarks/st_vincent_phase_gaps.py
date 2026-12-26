@@ -19,7 +19,7 @@ from benchmarks.phase_projection import predict
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/"comparisons/phase-fields/st-vincent"
 SOURCE = ROOT/"data/sources/soufriere-st-vincent-2021"
-INPUT = ROOT/"data/inputs"
+INPUT = ROOT/"data/replay"
 TABLE = SOURCE/"constantinescu-s1.csv"
 UNITS = [INPUT/f"soufriere-st-vincent-2021-u{k}-table-s1-observations.csv" for k in (1, 2)]
 HASHES = {

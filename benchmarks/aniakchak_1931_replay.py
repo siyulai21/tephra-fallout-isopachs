@@ -8,7 +8,7 @@ from io import StringIO
 from benchmarks import aniakchak_1931 as field
 from benchmarks import aniakchak_1931_study as study
 
-PREFIT = "f64b180d5b3497cf43a125ca6a4f218b6e1fb31db1b6cb538d3c266927fb3aca"
+PREFIT = "f23e466339a5e1bda1bc8ee58cb2fa39ee093bdbe12def20872dcfd0c6a96d0c"
 
 
 def coefficients(rows):

@@ -217,7 +217,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--incoming", type=Path, default=Path("data/inputs"))
+    parser.add_argument("--incoming", type=Path, default=Path("data/replay"))
     parser.add_argument("--packets", type=Path)
     parser.add_argument("--case", action="append", choices=ARCHIVED+tuple(INCOMING))
     parser.add_argument("--repeats", type=int, default=3)

@@ -22,7 +22,7 @@ Only eight sections give whole-deposit measurements. The outer holdout contains 
 
 The [primary fit](../../../README.md#publishing-an-expanded-survey) resolves all 3 displayed levels. The pointwise quartile maps integrate to 0.2047 and 0.7501 km³. Segmented exponential, power law and Weibull extrapolations give 0.2863, 17.54 and 0.2648 km³ respectively.
 
-**Adopt 3.5 cm once at HO-A-028.** On 18 December 2026 we corrected the opening Unit A reading at Fuji Speedway, maintaining all 69 stations, the reference vent, 27 archive probes and the seven validation splits. The [previous survey](../README.md) remains the source for all other decisions. [Current map and volumes](../../../../eruptions/fuji-1707/README.md) · [Reported data](../../../inputs/fuji-1707-unit-a-speedway-reported.csv) · [Fitting data](../../../inputs/fuji-1707-unit-a-speedway-fitting.csv) · [Localities](localities.csv) · [Receipt](provenance.json)
+**Adopt 3.5 cm once at HO-A-028.** On 18 December 2026 we corrected the opening Unit A reading at Fuji Speedway, maintaining all 69 stations, the reference vent, 27 archive probes and the seven validation splits. The [previous survey](../README.md) remains the source for all other decisions. [Current map and volumes](../../../../eruptions/fuji-1707/README.md) · [Reported data](../../../replay/fuji-1707-unit-a-speedway-reported.csv) · [Fitting data](../../../replay/fuji-1707-unit-a-speedway-fitting.csv) · [Localities](localities.csv) · [Receipt](provenance.json)
 
 ## Phase register for the Hōei sequence
 
@@ -66,7 +66,7 @@ At Kamitakatsuka, B7 and D5 support 15 cm while [A7 minus A6](../../fuji-hoei-re
 
 ### Hongō, Makuiwa and three light grey pumice logs · 24 December 2026
 
-**HO-072.** [Magill et al. (2015), p. 4](../../../sources/fuji-1707/s00445-015-0967-2.pdf#page=4) explicitly give about 2 mm of A within about 20 mm total at one campus locality. Retain A and the 18 mm remainder once, both with complete local coverage. The subtraction inherits the rounding of both estimates. `post_A` has no demonstrated split among later phases. This decision uses the authors' nesting of the two numbers. The [2002 excavation review](../../fuji-hoei-revision/hongo-2002/README.md) supports preservation between fills but cannot identify the exact patch. Do not move the station to the inferred YGS02 midpoint or use the coarse plot ticks for either depth.
+**HO-072.** [Magill et al. (2015), p. 4](https://doi.org/10.1007/s00445-015-0967-2) explicitly give about 2 mm of A within about 20 mm total at one campus locality. Retain A and the 18 mm remainder once, both with complete local coverage. The subtraction inherits the rounding of both estimates. `post_A` has no demonstrated split among later phases. This decision uses the authors' nesting of the two numbers. The [2002 excavation review](../../fuji-hoei-revision/hongo-2002/README.md) supports preservation between fills but cannot identify the exact patch. Do not move the station to the inferred YGS02 midpoint or use the coarse plot ticks for either depth.
 
 **HO-060.** [Miyaji, Noshiro and Minaki (1985), Fig. 2 on p. 247](https://doi.org/10.4116/jaqua.23.245) show scoria above the pumice at MK-2. The single 50 cm reading is partial under either correlation. Preserve A or B as alternatives. The roughly two metres from a [scaled drawing](../../fuji-hoei-revision/makuiwa/profiles.csv) include this pumice. No transfer from a new face in the same gully. Elsewhere a shared Magill map cell alone cannot prove that different survey depths came from one cut. At Ichikizuka the C and D leaders in the [Nihon paper, Fig. 2](https://nihon-u.repo.nii.ac.jp/record/2003942/files/046_P219.pdf#page=4) lack a separate measured C thickness. Retain unresolved coverage.
 
@@ -171,7 +171,7 @@ Only thickness and citation change in the two input rows. The [east sector](sect
 
 ## What changed in the reconstruction?
 
-The control uses the [previous 4 cm input](../../../inputs/fuji-1707-unit-a-fitting.csv) with the same reference engine as the new fit. It reproduces the [earlier release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/03ab85fc0ffcedf40027d333d0c6ead04f1fcde5/eruptions/fuji-1707) at the precision below. Both map integrals use the same whole-Earth domain.
+The control uses the [previous 4 cm input](../../../replay/fuji-1707-unit-a-fitting.csv) with the same reference engine as the new fit. It reproduces the [earlier release](https://github.com/siyulai21/tephra-fallout-isopachs/tree/03ab85fc0ffcedf40027d333d0c6ead04f1fcde5/eruptions/fuji-1707) at the precision below. Both map integrals use the same whole-Earth domain.
 
 | Result | 4 cm | 3.5 cm |
 |---|---:|---:|
@@ -208,7 +208,7 @@ python -m benchmarks.wrapped_angular.idw_control --verify --published fuji-1707
 python comparisons/wrapped-angular-covariance/idw-control/crosscheck.py --published fuji-1707
 mkdir -p results
 out=$(mktemp -d results/fuji-speedway.XXXXXX)
-tephra-isopachs fit --model wrapped-angular-covariance data/inputs/fuji-1707-unit-a-fitting.csv --output "$out/control"
+tephra-isopachs fit --model wrapped-angular-covariance data/replay/fuji-1707-unit-a-fitting.csv --output "$out/control"
 tephra-isopachs fit --model wrapped-angular-covariance fuji-1707 --output "$out/corrected"
 python -m benchmarks.fuji_speedway --compare "$out/control" "$out/corrected" > "$out/refinement.csv"
 ```

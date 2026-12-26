@@ -59,7 +59,7 @@ The P14 survey combines outcrop, excavation and core records. Five incomplete se
 |---:|---:|---:|---:|---:|
 | 57 | 50 | 5 | 2 | 0 |
 
-[Reported CSV](../../data/inputs/sakurajima-satsuma-p14-reported.csv) · [Fitting CSV](../../data/inputs/sakurajima-satsuma-p14-fitting.csv) · [Field audit](../../data/audits/Sakurajima-Satsuma/README.md) · [Observation atlas and site index](observations/README.md)
+[Reported CSV](../../data/eruptions/Sakurajima_Satsuma.csv) · [Fitting CSV](../../data/eruptions/Sakurajima_Satsuma_minimum_fit.csv) · [Field audit](../../data/audits/Sakurajima-Satsuma/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 

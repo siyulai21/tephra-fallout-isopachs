@@ -61,7 +61,7 @@ The median thickness map gives **2.06 km³ of bulk airfall**. Treat this as a pr
 
 The target combines primary fallout from the 15 January plume across its successive stages. Rain, wind, tsunami scour and uneven shelter may have removed or concentrated ash. The observations cannot resolve all stages separately. We use 58 island locations from [Kelly et al. (2024)](https://doi.org/10.1007/s00445-024-01744-6) and one western seabed location, the surface layer of [Tahi Moana core TM-6](https://doi.org/10.1029/2024GC011629). The western interpretation is uncertain. Using land alone gives 2.14 km³. We exclude precursor activity, tsunami sands and submarine current deposits. The estimate concerns the bulk fall deposit and excludes the rest of the erupted material.
 
-[Observation atlas and site index](observations/README.md) · [Reported CSV](../../data/inputs/hunga-2022-airfall-reported.csv) · [Fitting CSV](../../data/inputs/hunga-2022-airfall-fitting.csv) · [Field audit and omitted stations](../../data/audits/hunga-2022/README.md)
+[Observation atlas and site index](observations/README.md) · [Reported CSV](../../data/replay/hunga-2022-airfall-reported.csv) · [Fitting CSV](../../data/replay/hunga-2022-airfall-fitting.csv) · [Field audit and omitted stations](../../data/audits/hunga-2022/README.md)
 
 ## Volumes and geographic prediction
 

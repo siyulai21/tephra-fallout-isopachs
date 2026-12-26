@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-[Case](../../../eruptions/askja-1875/README.md) · [Original records and search](../../sources/askja-1875/README.md) · [Full ledger](localities.csv) · [Reported](../../inputs/askja-1875-sparks-layer-d-reported.csv) · [Fitting](../../inputs/askja-1875-sparks-layer-d-fitting.csv) · [Atlas](../../../eruptions/askja-1875/observations/README.md)
+[Case](../../../eruptions/askja-1875/README.md) · [Original records and search](../../sources/askja-1875/README.md) · [Full ledger](localities.csv) · [Reported](../../replay/askja-1875-sparks-layer-d-reported.csv) · [Fitting](../../replay/askja-1875-sparks-layer-d-fitting.csv) · [Atlas](../../../eruptions/askja-1875/observations/README.md)
 
 Sparks, Wilson and Sigurdsson mapped **136 local readings** at three scales in [Fig. 10a](../../sources/askja-1875/sparks-figure-10.png). From that map we use 133 measurements and one lower limit at **134 distinct locations**. Two dots have legible but interchangeable labels. Their positions remain in the [archive](archive-sites.json) and both possible assignments enter [separate sensitivity runs](wrapped-sensitivity.csv).
 

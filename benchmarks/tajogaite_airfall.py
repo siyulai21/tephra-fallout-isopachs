@@ -26,8 +26,8 @@ from benchmarks.tajogaite_sources import VENT
 from src.empirical_isopach.core.fitting import fitting_bytes
 
 AUDIT = ROOT / "data/audits" / SLUG
-REPORTED = ROOT / "data/inputs/tajogaite-2021-field-surveys-reported.csv"
-FITTING = ROOT / "data/inputs/tajogaite-2021-field-surveys-fitting.csv"
+REPORTED = ROOT / "data/replay/tajogaite-2021-field-surveys-reported.csv"
+FITTING = ROOT / "data/replay/tajogaite-2021-field-surveys-fitting.csv"
 TARGET = ("La Palma, 19 September–13 December 2021. Bulk ash and lapilli fallout from the "
           "Tajogaite eruption, with preserved field totals and early primary fall components as minima.")
 ROMERO = "Romero et al. (2022), https://doi.org/10.1016/j.jvolgeores.2022.107642"

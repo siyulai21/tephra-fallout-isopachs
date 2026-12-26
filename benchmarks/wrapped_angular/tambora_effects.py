@@ -65,7 +65,7 @@ def designs():
 
 
 def check_conditions(path):
-    data = ROOT / "data/inputs/tambora-supplied-observations.csv"
+    data = ROOT / "data/replay/tambora-supplied-observations.csv"
     require(sha256(data.read_bytes()).hexdigest() == OLD, "Different supplied survey")
     old = read(data)
     require([i for i, r in enumerate(old, 2) if r["Pseudo"]] == [28, 29], "Unexpected pseudo rows")

@@ -1,6 +1,6 @@
 # U2 · Overlying ash-rich fallout on St Vincent
 
-[Station decisions](localities.csv) · [71 measured sites](../../../inputs/soufriere-st-vincent-2021-u2-table-s1-observations.csv) · [Archive](archive-sites.json) · [Input audit](provenance.json) · [Joint source review](../README.md)
+[Station decisions](localities.csv) · [71 measured sites](../../../replay/soufriere-st-vincent-2021-u2-table-s1-observations.csv) · [Archive](archive-sites.json) · [Input audit](provenance.json) · [Joint source review](../README.md)
 
 U2 is the **ash-rich, stratified fall unit above U1**, measured as preserved bulk depth in cm. Its lower part is brown, generally finer at proximal sites. The greyer upper part contains more lapilli bands. Some bands thin distally to a single row of clasts. The target includes these bands, so the observations do not estimate ash alone. Keep U3 and the later units separate.
 

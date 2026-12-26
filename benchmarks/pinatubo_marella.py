@@ -32,8 +32,8 @@ SLUG = "pinatubo-1991-layer-c"
 OUT = ROOT / "comparisons/phase-fields/pinatubo/marella"
 PACKET = ROOT / "eruptions" / SLUG / "results/wrapped-angular-covariance"
 LEDGER = ROOT / "data/audits/Pinatubo-1991/reaudit/localities.csv"
-FITTING = ROOT / "data/inputs" / f"{SLUG}-field-review-fitting.csv"
-REPORTED = FITTING.with_name(f"{SLUG}-field-review-reported.csv")
+FITTING = ROOT / "data/eruptions/Pinatubo_1991_layer_C_reviewed_minimum_fit.csv"
+REPORTED = FITTING.with_name("Pinatubo_1991_layer_C_reviewed.csv")
 INPUTS = {
     LEDGER: "3c4e2992297c6fa95f029e18f1b127313bea26f8f1e1067791548927e59bcab0",
     FITTING: "f2726bad82f67bfc76cb74c83e6fa2499b36d9a25cfcc04e7cb9626a1d292aed",

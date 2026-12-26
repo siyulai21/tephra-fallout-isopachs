@@ -61,7 +61,7 @@ The opening fall of Aira’s VEI 7 eruption left at least 40 m of pumice at two 
 |---:|---:|---:|---:|---:|
 | 178 | 136 | 17 | 23 | 2 |
 
-The 499 source entries include a phase-resolved 2 cm bed at Uwa, a 5 mm lens in Wakasa Bay, basal opening glass in Lake Suigetsu, and a provisional 3–5 mm bed at Hikone. The lens and lake package supply conditional upper bounds. A separate 10.25 m core through the buried Kasanohara pumice supplies both contacts. Four additional archive records have predictions only. [Field interpretations and source sections](../../data/audits/aira-osumi/distal-review.md) · [Reported CSV](../../data/inputs/aira-osumi-field-review-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-field-review-fitting.csv) · [Field audit](../../data/audits/aira-osumi/README.md) · [Observation atlas and site index](observations/README.md)
+The 499 source entries include a phase-resolved 2 cm bed at Uwa, a 5 mm lens in Wakasa Bay, basal opening glass in Lake Suigetsu, and a provisional 3–5 mm bed at Hikone. The lens and lake package supply conditional upper bounds. A separate 10.25 m core through the buried Kasanohara pumice supplies both contacts. Four additional archive records have predictions only. [Field interpretations and source sections](../../data/audits/aira-osumi/distal-review.md) · [Reported CSV](../../data/eruptions/Aira_Osumi.csv) · [Fitting CSV](../../data/eruptions/Aira_Osumi_fit.csv) · [Field audit](../../data/audits/aira-osumi/README.md) · [Observation atlas and site index](observations/README.md)
 
 ## Volumes and geographic prediction
 

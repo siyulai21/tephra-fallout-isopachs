@@ -49,7 +49,7 @@ The two surveys reconstruct **different early fallout units of one explosive seq
 | Loading only, depth printed as a dash | 0 | 2 |
 | Possible repeats linked to retained rows | 4 | 4 |
 | Positive with disputed position, S1-73 | 1 | 1 |
-| Accepted measurements at distinct positions | [59](../../inputs/soufriere-st-vincent-2021-u1-table-s1-observations.csv) | [71](../../inputs/soufriere-st-vincent-2021-u2-table-s1-observations.csv) |
+| Accepted measurements at distinct positions | [59](../../replay/soufriere-st-vincent-2021-u1-table-s1-observations.csv) | [71](../../replay/soufriere-st-vincent-2021-u2-table-s1-observations.csv) |
 | Additional archive records, no likelihood term | [21](u1/archive-sites.json) | [8](u2/archive-sites.json) |
 | Source alternatives fixed before fitting | [14](u1/scenarios.json) | [18](u2/scenarios.json) |
 

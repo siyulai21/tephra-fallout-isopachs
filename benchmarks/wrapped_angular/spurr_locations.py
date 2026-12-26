@@ -22,7 +22,7 @@ from src.empirical_isopach.models.wrapped_angular.report import (
 )
 
 ROOT = Path(__file__).resolve().parents[2] / "data"
-INPUT = ROOT / "inputs/spurr-1992-june-mcgimsey-2001-fitting.csv"
+INPUT = ROOT / "replay/spurr-1992-june-mcgimsey-2001-fitting.csv"
 MASKS = ROOT / "audits/spurr-1992/design/masks.csv"
 INPUT_HASH = "51144463f9f663c1d815ab31925bed9b7d1fb81d2f496da96f4542316b8aaebf"
 MASK_HASH = "33ebf7eefd58d6925ab45fe561af732a31b6d877094a9a5f00114a24baa7b88b"

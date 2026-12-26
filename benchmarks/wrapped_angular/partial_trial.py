@@ -69,6 +69,8 @@ def identity(slug, meta, mode, law, power, name, training, target):
 
 def subjects(folder, slug):
     file, expected, sites, minima = INPUTS[slug]
+    if folder is None:
+        folder = Path("data/inputs" if slug == "mount-st-helens-1980" else "data/replay")
     path = folder / file
     data, meta = read_observations(path)
     if (
@@ -219,7 +221,7 @@ def run(inputs, base, cases, laws, stage, power, verify):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--inputs", type=Path, default=Path("data/inputs"))
+    p.add_argument("--inputs", type=Path, help="Override the catalogue and historical input directories")
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--case", choices=INPUTS, action="append")
     p.add_argument("--law", choices=partial.LAWS, action="append")

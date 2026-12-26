@@ -57,7 +57,7 @@ def task(i, j):
 
 def geometry(i, j):
     slug, file, n, digest = CASES[i]
-    path = data_directory() / "inputs" / file
+    path = data_directory() / ("replay" if file.startswith("cordon-caulle-") else "inputs") / file
     if sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError(f"Fitting input changed: {slug}")
     data, meta = audited_data(path)

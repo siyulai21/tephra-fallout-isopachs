@@ -2,7 +2,7 @@
 
 [Source editions and SHA-256](sources.csv) · [Observations and exclusions](observations.csv) · [Numerical controls](controls.json) · [Interpretation](../../../audits/fuji-hoei-revision/hongo-2002/README.md) · [Replay](../../../../benchmarks/pacific_hoei_hongo.py)
 
-The University of Tokyo excavation records supply independent spatial and stratigraphic evidence for the **identity** of the one Hongō station in [Magill et al.](../../fuji-1707/s00445-015-0967-2.pdf) p. 4. They have different goals and use different terminology. In particular, they document several deposits of reused Hōei ash. Keep all of those distinct from the reported thickness of phase A. All numerical readings are facts or approximate measurements by the project. No maps or photographs from the operator are copied here.
+The University of Tokyo excavation records supply independent spatial and stratigraphic evidence for the **identity** of the one Hongō station in [Magill et al.](https://doi.org/10.1007/s00445-015-0967-2) p. 4. They have different goals and use different terminology. In particular, they document several deposits of reused Hōei ash. Keep all of those distinct from the reported thickness of phase A. All numerical readings are facts or approximate measurements by the project. No maps or photographs from the operator are copied here.
 
 ## Source trail
 

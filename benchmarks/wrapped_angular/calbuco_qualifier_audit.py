@@ -25,7 +25,7 @@ from src.empirical_isopach.models.wrapped_angular.geometry import Continuation, 
 from .calbuco_qualifiers import scenarios
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "data/inputs/calbuco-2015-two-pulses-observations.csv"
+BASE = "data/replay/calbuco-2015-two-pulses-observations.csv"
 LEDGER = "comparisons/wrapped-angular-covariance/calibration/calbuco-2015/ledger/decisions.csv"
 FEED = "data/sources/calbuco-2015/calbuco2015.zip"
 DIGESTS = {

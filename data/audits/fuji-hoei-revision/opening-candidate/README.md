@@ -2,7 +2,7 @@
 
 **98 measured stations**, from 2.42 to 125.96 km from the interpreted opening point. These constrain preserved **Ho-Ia**, later termed **A**, at outcrops. This candidate was compared with the [original 69-site release](../../fuji-1707/README.md). The [later 69-site edition](../../fuji-1707/speedway/README.md) adopts the Speedway correction alone. The [paired study](../opening-study/README.md) retained the 93-site core as a development reconstruction because the volume depends strongly on the assumed vent.
 
-[Ledger](localities.csv) · [Changes](changes.csv) · [Reported table](../../../inputs/fuji-1707-ho-ia-revision-reported.csv) · [Fitting table](../../../inputs/fuji-1707-ho-ia-revision-fitting.csv) · [Unfitted sites](archive-sites.json) · [Checksums](receipt.json)
+[Ledger](localities.csv) · [Changes](changes.csv) · [Reported table](../../../replay/fuji-1707-ho-ia-revision-reported.csv) · [Fitting table](../../../replay/fuji-1707-ho-ia-revision-fitting.csv) · [Unfitted sites](archive-sites.json) · [Checksums](receipt.json)
 
 **Disputed station link.** The ledger preserves the initial B067 → MK-2 assignment for audit. [Geographic tests](../makuiwa-assignment/README.md) weaken that identification. Neither the location nor the opening-phase attribution of this 50 cm mark is settled. B067 remains outside the candidate, including as a possible repeat near MK-1 and MK-3. Use the [paired alternatives](../opening-study/PROTOCOL.md) to test the effect of the uncertainty.
 

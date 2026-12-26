@@ -12,6 +12,20 @@ from benchmarks.wrapped_angular import wrapped_records
 from src.empirical_isopach.core.catalog import datasets
 
 
+def test_external_document_check_distinguishes_absence_from_corruption(tmp_path, capsys):
+    from benchmarks.source_documents import check_document
+
+    document = tmp_path / "original.pdf"
+    document.write_bytes(b"reference")
+    expected = digest(document)
+    assert check_document(document, expected)
+    document.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="Source edition changed"):
+        check_document(document, expected)
+    assert not check_document(tmp_path / "other.pdf", expected)
+    assert "Original bytes not verified live" in capsys.readouterr().out
+
+
 def test_source_plan_covers_registered_editions_and_all_modules_exist():
     records = datasets()
     slugs = validate(records)

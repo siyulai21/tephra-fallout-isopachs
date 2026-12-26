@@ -23,10 +23,10 @@ from .andes_reclus_patice import rows as sheet_rows
 
 ROOT = inventory.ROOT
 STUDY = ROOT / "comparisons/phase-fields/mazama"
-REPORTED = ROOT / "data/inputs/mazama-young-sections-reported.csv"
+REPORTED = ROOT / "data/eruptions/Mazama_young_centroids.csv"
 APPENDIX = inventory.MAZAMA / "young1990-appendix1.csv"
 MARKERS = inventory.MAZAMA / "young-marker-review/section-register.csv"
-FITTING = ROOT / "data/inputs/mazama-young-sections-fitting.csv"
+FITTING = ROOT / "data/eruptions/Mazama_young_centroids_minimum_fit.csv"
 SOURCE = ROOT / "data/sources/mazama"
 B20 = SOURCE / "buckland2020-esm1.xlsx"
 B24 = SOURCE / "buckland2024-s1.xlsx"

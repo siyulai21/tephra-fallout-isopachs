@@ -101,7 +101,7 @@ PP1791 pp. 74–75, 79 and Houghton Figs. 7–11 associate Fall 3 with F. Local 
 
 **Exploratory only.** A 30 cm A bed, for example, tells us how much of A was seen. Training at 30 cm for the entire event where later units were never measured can pull the estimate down. The component register preserves the narrower observation. The earlier [withholding test](ROSTER.md) illustrates this risk with E and H.
 
-We appended one minimum per new section to the 72 [reported observations](../../inputs/novarupta-1912-airfall-reported.csv) in source-sheet order. For the three USGS sections use 400, ~50 and 30 cm. For the six Houghton sites use 400, 260, 280, 140, 270 and 185 cm. Sum only the three disjoint terms at PP15. Apply `fitting_bytes` once and refit Angular Reach + transport trend with the accelerated backend. Use [quantile_integrals](../../../src/empirical_isopach/publication/surface.py) on the WGS84 domain at 58.2654° N. Two scrambles of 4,096 points each met the 1% check. These local runs used no held-out data for selection.
+We appended one minimum per new section to the 72 [reported observations](../../replay/novarupta-1912-airfall-reported.csv) in source-sheet order. For the three USGS sections use 400, ~50 and 30 cm. For the six Houghton sites use 400, 260, 280, 140, 270 and 185 cm. Sum only the three disjoint terms at PP15. Apply `fitting_bytes` once and refit Angular Reach + transport trend with the accelerated backend. Use [quantile_integrals](../../../src/empirical_isopach/publication/surface.py) on the WGS84 domain at 58.2654° N. Two scrambles of 4,096 points each met the 1% check. These local runs used no held-out data for selection.
 
 | Extra minima | Sites | Median map integral (km³) |
 |---|---:|---:|

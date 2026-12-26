@@ -100,7 +100,7 @@ def definition(fig):
 
 def filenames(fig):
     stem = f"spurr-1992-{geo.MONTH[fig]}-mcgimsey-2001"
-    return tuple(INPUT / f"{stem}-{part}.csv" for part in ("reported", "fitting"))
+    return tuple(ROOT / "data/replay" / f"{stem}-{part}.csv" for part in ("reported", "fitting"))
 
 
 def registry(fig):
@@ -111,7 +111,7 @@ def registry(fig):
                 validation_design="wrapped-outer-only-v1",
                 presentation=dict(title=name, age=DATE[fig], target="All phases of this eruption's primary airborne fallout",
                                   age_source=DOI),
-                file=f"inputs/{fit.name}", reported_file=f"inputs/{report.name}",
+                file=f"replay/{fit.name}", reported_file=f"replay/{report.name}",
                 audit=f"audits/spurr-1992/{month}/provenance.json", audit_case="principal",
                 archive_evidence=f"audits/spurr-1992/{month}/archive-sites.json")
 

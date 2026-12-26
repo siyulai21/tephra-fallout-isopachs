@@ -10,7 +10,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 **Field recommendation.** Retain 37 positive readings of T1, the opening magmatic pumice fall at Main Crater. Of these, 24 are single thicknesses, seven are positive intervals and six describe incomplete sections. The positions span 1.22–15.53 km from the inferred source. The principal weaknesses are erosion, missing observations immediately around the vent, uncertain correlation of fine ash and two reconstructed locations. Keep the later T2 deposits, undivided 1931 ash and older Half Cone layers separate.
 
-[Reported evidence](../../inputs/aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting input](../../inputs/aniakchak-1931-t1-nicholson-2003-fitting.csv) · [All localities](localities.csv) · [Coverage](coverage.csv) · [Checksums](provenance.json) · [Pre-fit comparison](PROTOCOL.md)
+[Reported evidence](../../replay/aniakchak-1931-t1-nicholson-2003-reported.csv) · [Fitting input](../../replay/aniakchak-1931-t1-nicholson-2003-fitting.csv) · [All localities](localities.csv) · [Coverage](coverage.csv) · [Checksums](provenance.json) · [Pre-fit comparison](PROTOCOL.md)
 
 [Source file guide](../../sources/aniakchak-1931-t1/README.md) · [Section and map readings](READING-CHECK.md) · [Station coordinates and vent](POSITION.md) · [Held T2 and published volumes](T2.md) · [Source search and open questions](SEARCH.md)
 
