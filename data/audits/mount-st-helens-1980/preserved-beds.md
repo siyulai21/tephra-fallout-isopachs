@@ -2,7 +2,9 @@
 
 [Current reconstruction](../../../eruptions/mount-st-helens-1980/README.md) · [Reported depths](../../inputs/mount-st-helens-1980-expanded-reported.csv) · [Phase register](../../inputs/mount-st-helens-1980-phases.csv)
 
-The 213 stations comprise the [206 original field constraints](../../replay/mount-st-helens-1980-reinspection-reported.csv) and seven additional locations. The field release is the control for excluding all later surveys. Later sampling introduces preservation bias. Interpret the five soil limits conditionally and the two waterlain beds as local sediment thicknesses.
+Before the Ritzville update, the 213 stations comprised the [206 original field constraints](../../replay/mount-st-helens-1980-reinspection-reported.csv) and seven additional locations. The field release is the control for excluding all later surveys. Later sampling introduces preservation bias. Interpret the five soil limits conditionally and the two waterlain beds as local sediment thicknesses.
+
+The [216-site fit](../../../eruptions/mount-st-helens-1980/README.md) gives 0.79697 km³, compared with 0.79651 km³ for the [213-site survey](../../replay/mount-st-helens-1980-pre-ritzville-reported.csv). At fields A, D and E the regional medians of 1.98, 1.02 and 0.58 cm all fall short of the conditional minima. The outer band is unchanged, with 48 of 51 measured beds inside the 95% intervals and log loss moving from 1.931 to 1.927. Quadrant coverage remains weak at 59%.
 
 ## Two deep Lake Coeur d’Alene profiles
 
@@ -57,3 +59,42 @@ The [workbook](../../sources/mount-st-helens-1980/Cutler-thickness.xlsx) sheet *
 | UA 3186 | 84 | 7 | 0.7 | 16 | MSH-SW431 (21.431 km) |
 
 The authors identify UA 3180 as blast fall alone and find no appreciable Plinian deposition there. This is the airborne blast component A3. The other four glass suites include Plinian material, and §3.2 reports blast material throughout the sampled deposit. Glass proportions cannot partition thickness or establish a complete phase sequence. Retain one undifferentiated distal bed per section. Table A.1 confirms the unusually thin UA 3168 value. The remaining later positive entries lack this direct assay link, UA 3174 lacks a thickness key and later non-detections cannot constrain the fresh deposit.
+
+## Preserved 18 May ash south of Ritzville
+
+[Gough et al., USGS PP 1250](https://doi.org/10.3133/pp1250), [p. 761](../../sources/mount-st-helens-1980/reinspection/pp1250-p761.png), [p. 762, Fig. 447](../../sources/mount-st-helens-1980/reinspection/pp1250-p762.png) and [p. 776, Table 108](../../sources/mount-st-helens-1980/reinspection/pp1250-p776.png), document discrete surface ash four weeks after 18 May. They sampled ash and underlying plow horizons separately. The ash–soil blends simulated plowing. In [Table 107](../../sources/mount-st-helens-1980/reinspection/pp1250-p771.png), loss on ignition at 550°C is 0.4–0.5% in ash from A, D and E against 2.7–3.3% in their experimental mixtures. This supports separate ash sampling. It cannot rule out mineral entrainment or local redistribution.
+
+The [June 16–20 campaign](../../sources/mount-st-helens-1980/reinspection/pp1250-p763.png) predates the July 22 fall. The May 25 and June 12 principal fallout sectors lay elsewhere ([Sarna-Wojcicki et al., p. 590](../../sources/mount-st-helens-1980/reinspection/pp1250-p590.png)). Retain the authors' May 18 assignment. [About 50 mm of rain](../../sources/mount-st-helens-1980/reinspection/pp1250-p765.png) had leached the ash. Settling, wind loss and interception by wheat may reduce ground accumulation. Particles on the grain heads are excluded. Treat the surviving layer as a **conditional minimum** assuming negligible local concentration by runoff, wind trapping or canopy shedding and negligible later ash. No field correction quantifies these processes. Preserve one unsplit partial section per field, with no decompaction or separate thickness from the July crop sampling. Fitting uses the reported lower endpoints as measurements by convention.
+
+| Field | Fig. 447 native x,y | Table 108 plots, mm | Minimum, cm | Prior nearest and screen, km |
+|---|---|---|---|---|
+| A | 972,695 | A-1 40, A-2 40 | 4 | JD11 3.07 vs 2.51 |
+| D | 985,1027 | D-1 11, D-2 11 | 1.1 | JD7 6.26 vs 2.51 |
+| E | 988,1138 | E 7 | 0.7 | JD7 5.58 vs 2.46 |
+
+Use the [observed symbols](../../sources/mount-st-helens-1980/reinspection/ritzville-sites.csv) and existing [map registration](reinspection/GEOMETRY.md#agricultural-transect). The A and D pairs roughly 50 m apart have identical readings and one symbol each. The [positional screens](reinspection/ritzville-external.csv) still exclude B and C as potential repeats of JD10 and JD9. F's June trace below 0.1 mm gives no upper bound on fresh accumulation. Rechecking against all 213 earlier observations leaves the nearest stations unchanged. Location uncertainty exceeds the precision of the saved digits. The registered A–F span is 87.77 km versus about 75 km in the narrative.
+
+The [earlier comparison](reinspection/VOLUME-CHECK.md#a-separate-field-campaign-near-ritzville) kept all six fields external. Ash depth influenced field selection and the measurements share weather and sampling biases. The preserved-bed edition admits the three spatially distinct positive fields on the same conditional basis as the later land profiles. Their previous prediction discrepancies are historical results. They are no longer independent validation sites in the expanded fit.
+
+### Forest profiles screened separately
+
+The [NRCS STUTLER](https://soilseries.sc.egov.usda.gov/OSD_Docs/S/STUTLER.html) typical pedon, described May 16, 2000, at 47.5018387° N, 117.4042740° W has a discontinuous 1.5 mm band at the Oi/A boundary. The author identifies 1980 alone. The [July 22 plume](../../sources/mount-st-helens-1980/reinspection/pp1250-p595.jpeg) also reached the Spokane sector. [KAAT](https://soilseries.sc.egov.usda.gov/OSD_Docs/K/KAAT.html) and [WASKU](https://soilseries.sc.egov.usda.gov/OSD_Docs/W/WASKU.html) describe 1 cm and 6 mm respectively of 1980 ash mixed with litter on 66% and 20% slopes. None provides a dated May 18 layer isolated from other 1980 falls. Keep the three outside the survey.
+
+## Evidence for mixed fallout at ten sections
+
+[Eychenne et al. (2015)](https://doi.org/10.1002/2015JB012116), [accepted manuscript](https://research-information.bris.ac.uk/ws/files/44261542/Eychenne_et_al_JGR.pdf), §§3.2, 4.4 and 5.1, Figs. 2–3 and 5E, Table 2 (manuscript p. 34), identify six component samples from the USGS transects reanalysed by Durant et al. Match the Davis (III) and Bateridge (V) stations by traverse and number. The total loadings round to the [field file](../../sources/mount-st-helens-1980/MSH80_location-thickness.txt) variable-density column, including two positive traces printed as 0.0. No loading replaces an observed thickness.
+
+| Section | Sample | File line | Total kg/m² | Vesicular microlite-poor / microlite-rich kg/m² |
+|---|---|---|---|---|
+| JD1 | DAVIS 1 | 103 | 0.018 | 0.0057 / 0.0017 |
+| JD10 | DAVIS 10 | 111 | 14.7 | 4.4 / 0.95 |
+| JD14 | DAVIS 14 | 115 | 6.9 | 1.1 / 0.25 |
+| JD17 | DAVIS 17 | 118 | 0.91 | 0.10 / 0.042 |
+| JD21 | DAVIS 21 | 122 | 0.006 | 0.00028 / 0.00050 |
+| TB12 | BATE 12 | 159 | 0.14 | 0.045 / 0.012 |
+
+Microlite-rich particles indicate the cryptodome and co-blast cloud. Microlite-poor juvenile particles indicate Plinian magma. The possible contributions are co-blast plus direct vent fallout, co-blast plus fallout lofted from pumice flows, or a combination of the two later sources with co-blast. Delicate vesicles favor some direct fallout. Componentry cannot assign a unique combination of the proximal B, C and D beds.
+
+The [2018 glass file](../../sources/mount-st-helens-1980/Cutler-geochemistry.csv) independently narrows four preserved-bed assignments. Join each sample prefix to the MSB sheet row above and count distinct sample and oxide records ignoring the plotting legend. In the two descriptive SiO₂ bands of [Cutler et al. (2020)](https://doi.org/10.1016/j.jvolgeores.2020.106883), §3.2 and Fig. 5, the counts at 71–73 and 76–79 wt% respectively are 41 and 1 for UA 3166, 7 and 1 for UA 3167, 17 and 2 for UA 3168, and 14 and 2 for UA 3186. These figures support the authors' interpretation of blast material alongside Plinian glass in their distal samples. They are descriptive checks only. The ranges overlap other products and the authors used morphology as well. Their specific blast-only determination for UA 3180 stands.
+
+For these ten records, `ambiguous` marks positive evidence for mixed sources with unresolved bed membership. Keep one `undifferentiated_distal` thickness or preserved minimum at each site. No glass count or component loading provides a B, C or D thickness or verifies the full local sequence. Coverage and the [Montana conversion caveats](reinspection/loading/README.md) remain unchanged.

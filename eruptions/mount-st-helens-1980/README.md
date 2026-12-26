@@ -1,20 +1,20 @@
 # Mount St. Helens eruption
 
-**Eruption age** 18 May 1980 · **Mapped fallout** May 18 fallout · 1980 survey and seven preserved sections. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
+**Eruption age** 18 May 1980 · **Mapped fallout** May 18 fallout · field survey, lake beds and preserved ash. [Dating reference](https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 213 observations · **0.7965 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 216 observations · **0.797 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/mount-st-helens-1980-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mount-st-helens-1980/preserved-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/preserved-beds.md)
+[Reported CSV](../../data/inputs/mount-st-helens-1980-expanded-reported.csv) · [Fitting CSV](../../data/inputs/mount-st-helens-1980-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/mount-st-helens-1980/ritzville-provenance.json) · [Field audit and sensitivity](../../data/audits/mount-st-helens-1980/preserved-beds.md)
 
-[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [215 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 187 complete, 28 partial
+[Phase observations](../../data/inputs/mount-st-helens-1980-phases.csv) · [218 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 187 complete, 31 partial
 
-The 1 cm line encloses only 103 of 213 sites. At UA 3166 it misses the conditional 2 cm minimum with a median of 0.91 cm. The two lake profiles support thin eastern fallout, but the five soil depths depend on preservation and negligible enrichment. Outer coverage reaches 48/51 while quadrant coverage is only 59%. **The 181.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 103/213 records.**
+The 1 cm outline encloses 105/216 stations along the east-northeast axis. The 4 cm line closes around the vent and the 2 cm line crosses the intervening ridge. The three June minima exceed fitted medians, especially field A at 4 vs 1.98 cm. Outer coverage remains 48/51 but quadrant coverage is 59% and the southern flank is largely unobserved. **The 181.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 105/216 records.**
 
 ![Mount St. Helens eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 103 of 213 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.0099 km³ (1.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 105 of 216 accepted records. The largest gap between station bearings spans 181.9° clockwise from 133.1°. It accounts for **0.0099 km³ (1.2%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 182 | 1.578 | 92.9% | 25 | 1.308 |
-| Quadrants | 182 | 3.520 | 59.0% | 25 | 2.279 |
-| Outer distance band | 51 | 1.931 | 94.1% | 3 | 1.001 |
+| Geographic blocks | 182 | 1.579 | 92.8% | 28 | 1.038 |
+| Quadrants | 182 | 3.522 | 59.0% | 28 | 2.411 |
+| Outer distance band | 51 | 1.927 | 94.1% | 3 | 0.993 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.7965 | 0.7509 | 1.148 | 0.7291 |
+| 0.797 | 0.7513 | 1.146 | 0.7295 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.577 and 1.12 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.578 and 1.12 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

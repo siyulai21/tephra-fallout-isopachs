@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**Historical control.** See the [211-site primary survey](../TEPU.md) for the current field, fit and scores.
+**Historical control.** See the [256-site primary survey](../TEPU.md) for the current field, fit and scores.
 
 **The corrected survey still has 205 sites. Two changed places.** Two documented upper bounds enter and two explicitly non-primary deposits leave. The [205-site reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/71b50ce8174ba52e5ce715d77f27aa432a4b377d/eruptions/calbuco-2015/README.md) estimates the combined airfall of 22–23 April. It cannot apportion the two pulses or remove all later ash, compaction, surface disturbance or lake focusing. The smaller 30 April event lies outside the target. Later measurements are imperfect proxies.
 

@@ -1,10 +1,10 @@
 # Aira caldera-forming eruption · Observation atlas
 
-**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 157 of 206 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
+**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 157 of 211 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
 
-All 206 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
+All 211 accepted rows have a symbol at their registered coordinates on the overview and a labelled reading on one numbered detail plate. Box A on the overview marks the area shown in the near-vent detail index. Other numbered boxes lead directly to detail plates. A star marks the vent. Positions use a vent-centred equal-area grid in kilometres. Land shading shows elevation and slope. GSHHG supplies the coastline and inland water at the map’s scale. [NOAA ETOPO](https://doi.org/10.25921/fd45-gt74) · [Copernicus GLO-90](https://registry.opendata.aws/copernicus-dem/) · [GSHHG](https://doi.org/10.5281/zenodo.7007502)
 
-[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Audit provenance](../../../data/audits/aira-osumi/ulleung-provenance.json) · [Source ledger](../../../data/inputs/aira-osumi-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
+[Go to the near-vent map](#near-vent-detail-index) · [Eruption report](../README.md) · [Reported CSV](../../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Audit provenance](../../../data/audits/aira-osumi/biwa-provenance.json) · [Source ledger](../../../data/inputs/aira-osumi-phases.csv) · [Site index with coordinates and full input precision](sites.csv) · [Input hashes and panel bounds](manifest.json)
 
 The table shows the evidence ID and source citation alongside the reported or interpreted reading. A dash marks an unavailable evidence ID. Complete citations and unrounded values are in the site index. Upward triangles show reported lower limits (≥), which enter the fit as points at those values. Downward triangles show upper limits (≤), including interpreted limits, and squares show ranges. Marker colour represents the displayed thickness or limit, using the lower endpoint for ranges. Where rows share coordinates, a single diamond uses the first CSV row as its map key and the adjacent table lists each row.
 
@@ -47,6 +47,6 @@ Sites previously grouped in [Detail 20](detail-20.png) now have a separate [Deta
 | [23](detail-23.png) | 2 | 126 × 42.1 km |
 | [24](detail-24.png) | 12 | 229 × 172 km |
 | [25](detail-25.png) | 2 | 50.5 × 80.2 km |
-| [26](detail-26.png) | 14 | 192 × 474 km |
-| [27](detail-27.png) | 15 | 330 × 790 km |
+| [26](detail-26.png) | 16 | 305 × 110 km |
+| [27](detail-27.png) | 18 | 491 × 652 km |
 | [28](detail-28.png) · A | 13 | 52.4 × 33.8 km |

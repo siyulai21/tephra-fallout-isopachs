@@ -2,7 +2,7 @@
 
 ## Local section coverage
 
-**hudson-1991** · Of the previously undecided sections, 16 were judged complete and 25 partial. Use Streeter et al. §§2.3–2.4 and the pit sheets to infer whole beds for stable vegetated LLP and LM sites. Exposed shrub patches, variable CCL3 meadow retention and the diffuse LM06a core margins support partial coverage. Treat the PM and SD thickness reports as local totals or ranges without distinguishing pulses.
+**hudson-1991** · [The section review](PHASES.md#southern-shrub-sections-and-the-magdalena-repeat-core) now finds 34 complete and seven partial sections among the 41 originally undecided. The survey avoided exposed ash between shrubs. The remaining partial sections are the steep CCL2_S06 face and six CCL3 meadow pits. Keep PM and the SD reports as local totals or ranges without assigning pulses.
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 

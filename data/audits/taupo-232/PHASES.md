@@ -1,8 +1,43 @@
-# Taupō 232 CE · Airfall from the opening ash through the Taupō Plinian fall
+# Taupō 232 CE · Airfall from the opening ash through the late ash cloud
 
-**Current primary survey** · [257 sites and holdout scores](../../../eruptions/taupo-232/README.md) · [Three-scale map](../../../eruptions/taupo-232/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [262 sites and holdout scores](../../../eruptions/taupo-232/README.md) · [Three-scale map](../../../eruptions/taupo-232/results/angular-reach+regional-flanks/deposit.png)
 
-The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+The current [register](../../inputs/taupo-232-phases.csv) has **1,321 readings at 271 sections or visits** at 269 positions. Seven positions supply only component ceilings. Of 262 sites in the fit, 249 give minima, 11 give measurements and two give ranges. A fully recovered local ash bed can still lack any phase attribution. Each new core contributes one observation.
+
+## Offshore Tp across the date line
+
+[Carter, Nelson, Neil & Froggatt (1995)](https://doi.org/10.1080/00288306.1995.9514637), pp. 30–31, Fig. 1 and Table 1, column Tp, source 2, give the positions and intervals below. Read south and west as negative degrees plus negative decimal minutes. The three **station labels** in Fig. 7A agree with the compacted thicknesses. Use no contour readings or decompaction factor.
+
+| NZOI core | South | West | Water depth (m) | Tp depth (cm) | Preserved bed (cm) |
+|---|---|---|---:|---:|---:|
+| S936, Kermadec Trench | 36°22.7′ | 178°57′ | 4,990 | 2–6 | 4 |
+| R646, Hikurangi Drift | 36°38.09′ | 177°30′ | 5,821 | 0–5 | ≥5 |
+| S932, Hikurangi Fan | 37°15.08′ | 176°11.9′ | 5,235 | 5–20 | 15 |
+
+Treat S936 and S932 as locally complete from the two buried contacts. R646 reaches the core top, so loss above the recovered bed is possible. All three remain undifferentiated distal ash. At S932 the individual log and the 15 cm point agree despite the 11 cm maximum in Table 2. The authors report very poorly sorted fine ash (mean 18–24 μm) at R646 and S932, pp. 39–40. Ash aggregation and redistribution by currents are plausible. The deep western boundary current follows this region. The bed thicknesses are conditional records of local accumulation.
+
+Hold R539 and F690 for uncertain contacts. F590 needs a check of the station depth and conflicting distribution evidence. For H209 and H210 the 3 and 11 cm implied by the table disagree with the nearby 2 and 15 cm labels in Fig. 7A. Recover Kohn & Glasby's original records before assigning either pair. The isolated burial depths at S803, Q939, Q941, S783, S785, S775, S778, S780, Q929, F671, F681 and F595 lack paired contacts. Blank and dispersed entries supply no quantitative absence threshold.
+
+## Two independent lake logs
+
+Stephen Bryan Piva (2023), *Environmental and Climatic Responses to Two Large Explosive Eruptions from Taupō Volcano, New Zealand*, doctoral thesis, Victoria University of Wellington, separates primary ash and later catchment inputs.
+
+* **Rotokauri E4 Upper**, 2016. Figs. 5.2B and 5.3A–B, pp. 175–176 and 194–195, locate the core at 37°45′40″ S, 175°11′47″ E and bracket the 6 mm layer at 76–76.6 cm. The crosswind late cloud assignment is probable. Keep the bed locally complete and the phase ambiguous. Variable interception by vegetation prevents transferring nearby peat thicknesses to the lake.
+* **Tūtira LT24**, 2003. Use the approximate lake position at 39°13′30″ S, 176°53′53″ E, p. 212. Fig. 6.2B distinguishes the minimally deformed LT24 core in 37.4 m of water from LT16 and the swamp sites. Figs. 6.3, 6.5B, 6.6 and 6.9, pp. 215–223 and 238–240, separate about 6 cm of primary fall from about 9 cm of reworked sediment and inwash using the glass and spectral break. Retain the primary thickness once. The earlier gross 11.8 cm unit is unsuitable. Traces of older Ōruanui glass record excavation. The local package includes Y2 through Y5 and traces of late umbrella ash. There is no visible Y1 here and Y6 flow material is excluded.
+
+The late cloud adds an eighteenth possible component, `umbrella`. LT24 supplies a joint constraint without a separate thickness for that component. E4 remains ambiguous in a strict phase design. Twelve undivided beds, including the three marine records, carry no pulse allocation.
+
+## Offshore sensitivity
+
+**The eastern extent depends heavily on the three marine beds.** The current median map integrates to 44.003 km³, up from 8.416 km³ for the 257-site regional-flank fit. A check retaining the new lakes but withholding the marine cores gives 7.46 km³. Omitting S932 alone gives 25.30 km³. Treating 15 cm there as a ceiling instead gives 24.28 km³. That sensitivity assumes net enrichment and does not establish a bound on the primary ash. At S936, R646 and S932 the fitted medians are 3.81, 3.12 and 2.50 cm respectively. Even the extended 4 cm line misses all three. Redistribution and the wide unsampled sector make this an uncertain reconstruction of preserved deposits. The offshore extent cannot establish a total erupted volume.
+
+Outer 95% coverage changes from 2/7 to 3/11 measurements and log loss from 4.770 to 4.725. The five new sites replace RNC-092, 102, 128 and 129 in the outer band. Geographic block coverage falls from 100% to 83%. These tests reuse the catalogue design with changed partitions.
+
+To repeat the omissions, remove the named IDs from the reported survey, apply the standard minimum translation and refit Angular Reach with regional flanks. Integrate the median surface over the WGS84 Earth domain at the vent latitude with the publication quadrature (mean of both scrambles, 4,096 points per scramble). Sensitivities use quadrature alone. Published volumes use the signed grid.
+
+## Earlier 257-site reconstruction
+
+The [earlier phase register](../../replay/taupo-232-pre-hikurangi-phases.csv) and the comparisons below predate these five cores.
 
 [Case](../../../eruptions/taupo-232/README.md) · [Phase readings](../../inputs/taupo-232-phases.csv) · [Reported survey](../../inputs/taupo-232-expanded-reported.csv) · [Fitting survey](../../inputs/taupo-232-expanded-fitting.csv) · [Expanded map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/40203191a713f92ce585822ab29791720e17dcb7/eruptions/taupo-232/results/expanded-transport-trend.png) · [Signed Rn-C audit](README.md)
 
@@ -93,8 +128,8 @@ At **T23-415**, Tapscott pp. 94–95 identify both Y5 contacts in Fig. 4.15, UTM
 
 ## Search limits and replay
 
-On 23 December 2026 the search included the [older ledger](../../sources/taupo-232/README.md), New Zealand theses, soil and peat surveys, older 1.8–1.85 ka and AD 233 terminology, Taupo/Taupō, Hatepe, Rotongaio, Y1–Y7, Māori place names and Japanese タウポ噴火, 降下火山灰, コア and 層厚. Checked named lakes, boreholes, Bay of Plenty and Hawke’s Bay marine cores, MD97, ODP 1123/1124 and IODP U1519/U1520. No marine entry could be tied to a measured Unit Y bed and an unambiguous station or hole. The offshore statement on Tapscott p. 26 points to Froggatt et al. (1981) on log orientation. Retrieve the actual cruise register before using those reports.
+On 23 December 2026 the search included the [older ledger](../../sources/taupo-232/README.md), New Zealand theses, soil and peat surveys, older 1.8–1.85 ka and AD 233 terminology, Taupo/Taupō, Hatepe, Rotongaio, Y1–Y7, Māori place names and Japanese タウポ噴火, 降下火山灰, コア and 層厚. Checked named lakes, boreholes, Bay of Plenty and Hawke’s Bay marine cores, MD97, ODP 1123/1124 and IODP U1519/U1520. In that search no marine entry could be tied to a measured Unit Y bed and an unambiguous station or hole. The offshore statement on Tapscott p. 26 points to Froggatt et al. (1981) on log orientation. Retrieve the actual cruise register before using those reports.
 
-[Houghton et al. (2014)](https://doi.org/10.1130/G35400.1) and GSA item 2014144 remain leads for the Y5 station sheets. [Palaeomagnetic samples](https://doi.org/10.1186/s40623-023-01779-7) give no Y1 visibility threshold. Wilson & Walker pp. 212–213 and Fig. 15c describe scattered late ash, including a slumped and faulted bed at 3518 4150. Fig. 13 supplies contours only. Exclude rafted material, Oruanui, reworked shard tails and [Antarctic glass](https://doi.org/10.1038/s41598-023-42602-3) lacking a bed thickness.
+The supplement to [Houghton et al. (2014)](https://doi.org/10.1130/G35400.1), [GSA item 2014144](https://doi.org/10.1130/2014144), has plume heights in Table DR1, isopachs in Fig. DR1 and clast isopleths in Fig. DR2. It supplies no new station thicknesses. [Palaeomagnetic samples](https://doi.org/10.1186/s40623-023-01779-7) give no Y1 visibility threshold. Wilson & Walker pp. 212–213 and Fig. 15c describe scattered late ash, including a slumped and faulted bed at 3518 4150. Fig. 13 supplies contours only. Exclude rafted material, Oruanui, reworked shard tails and [Antarctic glass](https://doi.org/10.1038/s41598-023-42602-3) lacking a bed thickness.
 
-Run `python -m benchmarks.phase_sources --verify-companions` and the [expanded survey commands](../../README.md). Tapscott’s thesis SHA-256 is `c2f876cdc0d5ffc55e8623a9c34d05502b113ed10ece11c2a5798b32402aee56`. The [phase table](../../inputs/taupo-232-phases.csv) digest is `abba32962c3c678f1b9879fb2f5ee6afded3764b69371394168fb38b25e2ff01`. The [registry](../../datasets.json) pins the fitting input and map. Private papers and working images stay outside the published evidence.
+Run `python -m benchmarks.phase_sources --verify-companions` and the [expanded survey commands](../../README.md). Tapscott’s thesis SHA-256 is `c2f876cdc0d5ffc55e8623a9c34d05502b113ed10ece11c2a5798b32402aee56`. The [earlier phase table](../../replay/taupo-232-pre-hikurangi-phases.csv) digest is `abba32962c3c678f1b9879fb2f5ee6afded3764b69371394168fb38b25e2ff01`. The [registry](../../datasets.json) pins the fitting input and map. Private papers and working images stay outside the published evidence.

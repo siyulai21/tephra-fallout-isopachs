@@ -2,11 +2,13 @@
 
 [Contour naturalness across 38 eruptions](../docs/methods/contour-naturalness.md) compares shifts in direction, recurring indentations, detached highs and thin pockets. See the [settling correction](../src/empirical_isopach/models/README.md#controlling-unsupported-plume-growth) and [regional overlap experiment](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/v0-legacy-docs-archive) for the effects on held-out predictions.
 
-[Angular Reach + gap and flank thinning](../docs/methods/regional-flanks.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-ulleung-at-and-kurile-lake/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
+[Angular Reach + gap and flank thinning](../docs/methods/regional-flanks.md) supplies the [primary estimates](principal-volumes.csv). Each row contains the named fallout, four bulk volumes, measured prediction scores and coverage, extrapolation, [bend counts](../docs/ADDING_METHOD.md#quantifying-contour-shape) and field review. [Isopach atlas (PDF)](https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-kal-and-hikurangi/three-scale-atlas.pdf) · [Eruption catalogue](../eruptions/README.md)
 
-The primary catalogue has 59 cases and 6,592 observations. [Compare the maps and prediction scores](../docs/methods/regional-flanks.md#publication-comparison). The field audits below retain the sensitivity tests for their original models.
+The primary catalogue has 59 cases and 6,650 observations. [Compare the maps and prediction scores](../docs/methods/regional-flanks.md#publication-comparison). The field audits below retain the sensitivity tests for their original models.
 
-[Nine Ulleung Basin cores](../data/audits/aira-osumi/PHASES.md#ulleung-basin-piston-cores) extend Aira from the 197 sites in the historical comparison below to 206. The median map volume changes from 279.950 to 277.346 km³. The measured distal loss falls from 5.372 to 4.261 on a changed test set, while geographic loss rises from 2.384 to 2.550.
+The latest survey adds 45 [Calbuco sections](../data/audits/calbuco-2015/TEPU.md), five [Lake Biwa AT beds](../data/audits/aira-osumi/PHASES.md#five-aira-tn-beds-in-the-2007-lake-biwa-cores), five [Taupō beds](../data/audits/taupo-232/PHASES.md#offshore-sensitivity) and three [Mount St. Helens minima](../data/audits/mount-st-helens-1980/preserved-beds.md#preserved-18-may-ash-south-of-ritzville). The Taupō estimate is sensitive to marine accumulation. Its median volume rises from 8.42 to 44.00 km³ and just 3/11 measured outer beds fall inside the 95% prediction intervals.
+
+[Nine Ulleung Basin cores](../data/audits/aira-osumi/PHASES.md#ulleung-basin-piston-cores) extended Aira from the 197 sites in the historical comparison below to 206 before the Biwa additions. The median map volume changed from 279.950 to 277.346 km³. The measured distal loss fell from 5.372 to 4.261 on a changed test set, while geographic loss rose from 2.384 to 2.550.
 
 ## Primary survey revisions
 

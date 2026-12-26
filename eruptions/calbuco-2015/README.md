@@ -1,24 +1,24 @@
 # Calbuco 2015 eruption
 
-**Eruption age** 22–23 April 2015 · **Mapped fallout** Combined airfall from the first two pulses. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
+**Eruption age** 22–23 April 2015 · **Mapped fallout** First two pulses · 256 sections including the KAL transects. [Dating reference](https://doi.org/10.1016/j.jvolgeores.2016.02.027)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 211 observations · **0.3943 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 256 observations · **0.3825 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/calbuco-2015-field-review-reported.csv) · [Fitting CSV](../../data/inputs/calbuco-2015-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/calbuco-2015/field-provenance.json) · [Field audit and sensitivity](../../data/audits/calbuco-2015/TEPU.md)
+[Reported CSV](../../data/inputs/calbuco-2015-field-review-reported.csv) · [Fitting CSV](../../data/inputs/calbuco-2015-field-review-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/calbuco-2015/segura-provenance.json) · [Field audit and sensitivity](../../data/audits/calbuco-2015/TEPU.md)
 
-[Phase observations](../../data/inputs/calbuco-2015-phases.csv) · [211 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 203 complete, 8 partial
+[Phase observations](../../data/inputs/calbuco-2015-phases.csv) · [256 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 248 complete, 8 partial
 
-Six mapped sections strengthen the proximal northeast lobe. The 32 cm loop encloses all five qualifying sites and one thinner bed. The 1 cm line misses eleven measured beds. A 239° survey gap leaves the opposite flank uncertain. The 0.5 cm line misses 15 measured beds and four minima. The positions of DF09-1 and DF10 need field confirmation. **The 239.0° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 68/211 records.**
+The 1 cm line encloses 110/256 sites and curves across the Rupanco traverse. The 32 cm lobe runs northeast from the summit, reaching the vicinity of CALRO 2 (43 cm observed, 40.74 fitted). Thin Argentine fallout extends far beyond the frame. Outer coverage is 35/35 but the 239° gap and 74% quadrant coverage limit confidence on unsurveyed flanks. **The 239.0° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 110/256 records.**
 
 ![Calbuco 2015 eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 68 of 211 accepted records. The largest gap between station bearings spans 239.0° clockwise from 103.0°. It accounts for **0.0129 km³ (3.3%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 110 of 256 accepted records. The largest gap between station bearings spans 239.0° clockwise from 103.0°. It accounts for **0.00979 km³ (2.6%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 112 cm at the vent. The nearest accepted site is 4.95 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 81.2 cm at the vent. The nearest accepted site is 4.95 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 143 | 1.548 | 96.2% | 8 | 1.493 |
-| Quadrants | 143 | 2.067 | 86.8% | 8 | 3.583 |
-| Outer distance band | 32 | 1.945 | 84.4% | 1 | 0.770 |
+| Geographic blocks | 188 | 1.324 | 94.8% | 8 | 1.694 |
+| Quadrants | 188 | 2.022 | 74.4% | 8 | 4.061 |
+| Outer distance band | 35 | 1.589 | 100.0% | 2 | 1.243 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 0.3943 | 0.3033 | 0.9615 | 0.9615 |
+| 0.3825 | 0.2938 | 0.9631 | 0.9631 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.244 and 0.688 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 0.24 and 0.657 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

@@ -899,16 +899,33 @@
       "presentation": {
         "title": "Aira caldera-forming eruption",
         "age": "ca. 30 ka",
-        "target": "Ōsumi and later airborne ash · 157 of 206 sites give minima",
+        "target": "Ōsumi and later airborne ash · 157 of 211 sites give minima",
         "age_source": "https://doi.org/10.1029/2019GC008874"
       },
       "file": "inputs/aira-osumi-ulleung-fitting.csv",
       "reported_file": "inputs/aira-osumi-ulleung-reported.csv",
       "phases_file": "inputs/aira-osumi-phases.csv",
-      "audit": "audits/aira-osumi/ulleung-provenance.json",
+      "audit": "audits/aira-osumi/biwa-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/aira-osumi/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/aira-osumi-pre-biwa-fitting.csv",
+          "reported_file": "replay/aira-osumi-pre-biwa-reported.csv",
+          "audit": "audits/aira-osumi/ulleung-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/aira-osumi/archive-sites.json",
+          "presentation": {
+            "title": "Aira caldera-forming eruption",
+            "age": "ca. 30 ka",
+            "target": "Ōsumi and later airborne ash · 157 of 206 sites give minima",
+            "age_source": "https://doi.org/10.1029/2019GC008874"
+          },
+          "phases_file": "replay/aira-osumi-pre-biwa-phases.csv",
+          "revision": "7f28c468abcb33579ea42a1b23d979b80c2638f9",
+          "sha256": "e813c8bd8e558b36b71234287db57e25a4e378e5d0ac4c6945dccffda6f463fc",
+          "reported_sha256": "37ed6e8e09f4b7d60ca1d543dde99e471fb9558076dd786e9e59f2f9dde96a45"
+        },
         {
           "file": "replay/aira-osumi-pre-ulleung-fitting.csv",
           "reported_file": "replay/aira-osumi-pre-ulleung-reported.csv",
@@ -1177,16 +1194,33 @@
       "presentation": {
         "title": "Mount St. Helens eruption",
         "age": "18 May 1980",
-        "target": "May 18 fallout · 1980 survey and seven preserved sections",
+        "target": "May 18 fallout · field survey, lake beds and preserved ash",
         "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
       },
       "file": "inputs/mount-st-helens-1980-expanded-fitting.csv",
       "reported_file": "inputs/mount-st-helens-1980-expanded-reported.csv",
       "phases_file": "inputs/mount-st-helens-1980-phases.csv",
-      "audit": "audits/mount-st-helens-1980/preserved-provenance.json",
+      "audit": "audits/mount-st-helens-1980/ritzville-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/mount-st-helens-1980-pre-ritzville-fitting.csv",
+          "reported_file": "replay/mount-st-helens-1980-pre-ritzville-reported.csv",
+          "audit": "audits/mount-st-helens-1980/preserved-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/mount-st-helens-1980/reinspection/archive-sites.json",
+          "presentation": {
+            "title": "Mount St. Helens eruption",
+            "age": "18 May 1980",
+            "target": "May 18 fallout · 1980 survey and seven preserved sections",
+            "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
+          },
+          "phases_file": "replay/mount-st-helens-1980-pre-ritzville-phases.csv",
+          "revision": "7f28c468abcb33579ea42a1b23d979b80c2638f9",
+          "sha256": "9701ae3da12ba75a26a9c56d8789a80ee8c53b5f8ae009adae77b72413b07819",
+          "reported_sha256": "3fd1f3e0410ac640eccf35897250cb754496257d8d91b0c64b62532d18fb880f"
+        },
         {
           "file": "replay/mount-st-helens-1980-reinspection-fitting.csv",
           "reported_file": "replay/mount-st-helens-1980-reinspection-reported.csv",
@@ -1224,16 +1258,33 @@
       "presentation": {
         "title": "Taupō eruption",
         "age": "232 CE",
-        "target": "Preserved Y1–Y5 fallout · 248 of 257 sites give minima",
+        "target": "Preserved fallout including late ash · 249 of 262 sites give minima",
         "age_source": "https://doi.org/10.1177/0959683611425551"
       },
       "file": "inputs/taupo-232-expanded-fitting.csv",
       "reported_file": "inputs/taupo-232-expanded-reported.csv",
       "phases_file": "inputs/taupo-232-phases.csv",
-      "audit": "audits/taupo-232/phase-provenance.json",
+      "audit": "audits/taupo-232/hikurangi-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/taupo-232/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/taupo-232-pre-hikurangi-fitting.csv",
+          "reported_file": "replay/taupo-232-pre-hikurangi-reported.csv",
+          "audit": "audits/taupo-232/phase-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/taupo-232/archive-sites.json",
+          "presentation": {
+            "title": "Taupō eruption",
+            "age": "232 CE",
+            "target": "Preserved Y1–Y5 fallout · 248 of 257 sites give minima",
+            "age_source": "https://doi.org/10.1177/0959683611425551"
+          },
+          "phases_file": "replay/taupo-232-pre-hikurangi-phases.csv",
+          "revision": "7f28c468abcb33579ea42a1b23d979b80c2638f9",
+          "sha256": "9c874ab0437647d5c197c984cf22c047e25a4f9034d971eea54f752fb9e15346",
+          "reported_sha256": "d5c7d0863aa5622e3e1b6ba09e9f6f4fae6a2dc0fedcc1568096e671564c70e0"
+        },
         {
           "file": "replay/taupo-232-smith-rnc-fitting.csv",
           "reported_file": "replay/taupo-232-smith-rnc-reported.csv",
@@ -1456,16 +1507,33 @@
       "presentation": {
         "title": "Calbuco 2015 eruption",
         "age": "22–23 April 2015",
-        "target": "Combined airfall from the first two pulses",
+        "target": "First two pulses · 256 sections including the KAL transects",
         "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
       },
       "file": "inputs/calbuco-2015-field-review-fitting.csv",
       "reported_file": "inputs/calbuco-2015-field-review-reported.csv",
       "phases_file": "inputs/calbuco-2015-phases.csv",
-      "audit": "audits/calbuco-2015/field-provenance.json",
+      "audit": "audits/calbuco-2015/segura-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/calbuco-2015-pre-segura-fitting.csv",
+          "reported_file": "replay/calbuco-2015-pre-segura-reported.csv",
+          "audit": "audits/calbuco-2015/field-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/calbuco-2015/primary/archive-sites.json",
+          "presentation": {
+            "title": "Calbuco 2015 eruption",
+            "age": "22–23 April 2015",
+            "target": "Combined airfall from the first two pulses",
+            "age_source": "https://doi.org/10.1016/j.jvolgeores.2016.02.027"
+          },
+          "phases_file": "replay/calbuco-2015-pre-segura-phases.csv",
+          "revision": "7f28c468abcb33579ea42a1b23d979b80c2638f9",
+          "sha256": "ecdce6ceadf4207cab3c0084b6410339535256a64c4e8600ed766a180db7cf7f",
+          "reported_sha256": "a432d4fd5628aca45b20cecdf2585818cff130d58ed19ac889f3eb604bc67086"
+        },
         {
           "file": "replay/calbuco-2015-primary-fitting.csv",
           "reported_file": "replay/calbuco-2015-primary-reported.csv",

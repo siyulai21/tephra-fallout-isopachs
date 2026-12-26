@@ -1,10 +1,38 @@
 # Opening Ōsumi pumice and later Aira-Tn ash
 
-**Current primary survey** · [206 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [211 sites and holdout scores](../../../eruptions/aira-osumi/README.md) · [Three-scale map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)
 
-The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
+The [phase register](../../inputs/aira-osumi-phases.csv) now has 259 readings in 228 sections. Five additional Lake Biwa cores constrain the local AT bed. The opening pumice observations remain unchanged.
 
-**[Primary map](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 206 sites · **277.35 km³** of bulk fallout
+## Five Aira-Tn beds in the 2007 Lake Biwa cores
+
+[Takemura et al. (2010), pp. 149–154 and 157, Tables 1–2, Figs. 1, 3](https://doi.org/10.4116/jaqua.49.147) provide GPS positions and section depths. The authors identify visible AT in all five cores below by stratigraphy and predominantly bubble-wall glass with refractive index near 1.498–1.501. Each record represents one preserved local bed with logged top and base. No individual Aira pulse is resolved. Thickness equals the depth difference times 100. Section joins retain the published continuous interval.
+
+| Core and section | Latitude N | Longitude E | Water | Depth in core | AT |
+|---|---|---|---|---|---|
+| BIW07-2, 4-1 | 35°15′07.6″ | 136°03′00.1″ | 65 m | 8.055–8.165 m | 11 cm |
+| BIW07-3, 5-1 and 5-2 | 35°20′00.23″ | 136°13′49.66″ | 30 m | 4.83–4.94 m | 11 cm |
+| BIW07-4, 5-2 | 35°20′00.97″ | 136°12′57.68″ | 40 m | 6.505–6.625 m | 12 cm |
+| BIW07-5, 4-3 and 4-4 | 35°19′59.66″ | 136°11′53.95″ | 50 m | 9.26–9.41 m | 15 cm |
+| BIW07-6, 3-3 and 3-4 | 35°13′59.02″ | 136°02′51.89″ | 55 m | 9.54–9.87 m | 33 cm |
+
+BIW07-2 lies about 440 m from the 1986 Takashima BT10 core. They are different holes. At BIW07-3 and -4 the basal half-centimetre forms part of the graded bed. At BIW07-5 and -6, p. 152 describes white fines below a medium-to-fine graded upper portion. The unusually thick 33 cm in BIW07-6 is explicit in both the prose and Table 2. Overlying DSs at 9.370–9.375 and 9.380–9.385 m is separate. Only the much shallower K-Ah block is reported from drilling slime. The authors describe stable background accumulation at this saddle and discuss sediment focusing (p. 157). They also flag greater terrestrial influence at the shallow eastern sites. The 33 cm is a local visible bed, potentially thickened by redistribution. Check its influence before interpreting the deposit as regional fallout. BIW07-1 has no visible AT identification, and BIW08-A and -B have marker depths only (p. 155).
+
+J-STAGE PDF SHA-256 `e4db8e1e3c59d5a7450275d80303c3d02618a046cb2384ffdf00aba8b57a2549`.
+
+[Ajioka et al. (2011), p. 11](https://doi.org/10.14862/geochemproc.58.0.11.0) reproduce the same BIW07-6 coordinates, 55 m water depth and 18.42 m recovery. [Albert et al. (2019), Fig. 9E–F](https://doi.org/10.1016/j.quageo.2019.01.005) analysed BIW07-06-9.87 m and find a strong geochemical match to the Suigetsu AT. This supports the correlation but does not independently measure the bed or exclude local focusing.
+
+### Effect on the reconstruction
+
+The regional-flank median changes from 277.346 to **276.037 km³**. The predicted medians in these holes are 9.25–9.61 cm, well below the 33 cm saddle bed. Omitting AT-BIW07-6 gives 276.69 km³ using the same minimum translation, refit and whole-Earth median quadrature (mean of two 4,096-point scrambles). Treating 33 cm as a ceiling under a net enrichment scenario gives 276.69 km³ at the same precision. With all five measured beds the quadrature yields 276.00 km³. Local focusing at that hole remains a larger concern than its influence on the overall integral.
+
+Outer measured coverage rises from 8/30 to 32/33 and log loss falls from 4.261 to 2.319. All five cores enter the outer band. KM99-11, KM99-12, UWA-UT and N88-04 move into training. The changed training set matters even for sites far from Biwa. Geographic coverage declines from 73.1% to 66.9%. These comparisons cannot establish a general improvement in predictive accuracy.
+
+## Earlier 206-site survey
+
+The [pre-Biwa register](../../replay/aira-osumi-pre-biwa-phases.csv) underlies the figures below.
+
+**[Previous map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7f28c468abcb33579ea42a1b23d979b80c2638f9/eruptions/aira-osumi/results/angular-reach+regional-flanks/deposit.png)** · Angular Reach with regional flanks · 206 sites · **277.35 km³** of bulk fallout
 
 Only eight of the 30 measured outer beds fall inside the 95% prediction intervals. The 157 minima and the change from opening pumice to multi-phase fallout limit comparisons with the 178-site map.
 
@@ -16,7 +44,7 @@ Only eight of the 30 measured outer beds fall inside the 95% prediction interval
 
 The [primary fit](../../README.md#publishing-an-expanded-survey) resolves all seven displayed levels. The pointwise quartile maps integrate to 162.0 and 501.6 km³. Neither is a joint volume bound. The segmented exponential, power law and Weibull estimates are 197.0, 1559.8 and 1559.8 km³. The latter two extrapolate far beyond the mapped core.
 
-The [phase register](../../inputs/aira-osumi-phases.csv) contains **254 readings from 223 physical sections**, including all 178 original sites. U1426 and KH79-3 station 3 each have two cores. The [original survey](README.md) covers only the opening fall. The [current survey](../../inputs/aira-osumi-ulleung-reported.csv) includes later airborne ash and the [nine Ulleung Basin beds](#ulleung-basin-piston-cores).
+The [pre-Biwa register](../../replay/aira-osumi-pre-biwa-phases.csv) contains **254 readings from 223 physical sections**, including all 178 original sites. U1426 and KH79-3 station 3 each have two cores. The [original survey](README.md) covers only the opening fall. The [206-site survey](../../replay/aira-osumi-pre-biwa-reported.csv) includes later airborne ash and the [nine Ulleung Basin beds](#ulleung-basin-piston-cores).
 
 ## Interpreting the strata
 
@@ -123,9 +151,9 @@ All four runs use Angular Reach with regional flanks. Coverage counts measured s
 | Treat those three as ceilings | 206 | 270.269 | 4.4238 | 6/27 | 1105 |
 | Nine beds as logged | 206 | 277.346 | 4.2608 | 8/30 | 1100 |
 
-The two sensitivity runs use the reported CSV with AT-01GHP-01, AT-01GHP-02 and AT-01GHP-04 removed together or recoded as upper limits at the logged widths. The latter asks how the estimate changes if transported material thickened each bed. No measurement has been edited to match the map. All nine new sites enter the outer band and seven older sites leave. The geographic holdout also changes, with measured coverage falling from 85.5% to 73.1%. The scores compare survey editions with different test sets.
+The two sensitivity runs use the [206-site survey](../../replay/aira-osumi-pre-biwa-reported.csv) with AT-01GHP-01, AT-01GHP-02 and AT-01GHP-04 removed together or recoded as upper limits at the logged widths. The latter asks how the estimate changes if transported material thickened each bed. No measurement has been edited to match the map. All nine new sites enter the outer band and seven older sites leave. The geographic holdout also changes, with measured coverage falling from 85.5% to 73.1%. The scores compare survey editions with different test sets.
 
-The 4 cm line contains 191 of 206 stations. The [station medians](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/sites.csv) smooth the west-to-east contrast. At 01GHP-04 the median is 3.14 cm against 0.4 cm logged. At 03GHP-02 it is 4.63 cm against 9 cm. The intermediate lobe extends east across Kyushu into sparsely sampled Pacific waters. Close to the vent the model gives 4.25 and 5.31 m at G016 and G017, well below their 40 m minima. The 8 cm contour misses ten of the 15 measurements at least that thick. The [published fit](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/README.md) retains the support warnings.
+The 4 cm line contains 191 of 206 stations. The [station medians](https://github.com/siyulai21/tephra-fallout-isopachs/blob/7f28c468abcb33579ea42a1b23d979b80c2638f9/eruptions/aira-osumi/results/angular-reach+regional-flanks/sites.csv) smooth the west-to-east contrast. At 01GHP-04 the median is 3.14 cm against 0.4 cm logged. At 03GHP-02 it is 4.63 cm against 9 cm. The intermediate lobe extends east across Kyushu into sparsely sampled Pacific waters. Close to the vent the model gives 4.25 and 5.31 m at G016 and G017, well below their 40 m minima. The 8 cm contour misses ten of the 15 measurements at least that thick. The [published fit](../../../eruptions/aira-osumi/results/angular-reach+regional-flanks/README.md) retains the support warnings.
 
 ### Earlier 197-station survey
 

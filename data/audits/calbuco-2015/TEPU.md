@@ -1,8 +1,51 @@
-# Calbuco 2015 · six field sections and the condition of the ash
+# Calbuco 2015 · the two main falls
 
 [Two-pulse map](../../../eruptions/calbuco-2015/results/angular-reach+regional-flanks/deposit.png) · [Reported field](../../inputs/calbuco-2015-field-review-reported.csv) · [Fitting table](../../inputs/calbuco-2015-field-review-fitting.csv) · [Phase register](../../inputs/calbuco-2015-phases.csv) · [205-site control](primary/README.md)
 
-The 22–23 April survey gains **six sites**. Five field logs add 0.5–57 cm measurements across two transects. At the sectioned tree near T5, 16 cm of opening fall lies below the pyroclastic density currents and 40 cm of later fallout caps them. The primary field counts **56 cm** once. It also treats the surviving 7–8 cm at CAL112 as a minimum of 7 cm on the original deposit. The remaining 204 sites retain their numerical constraints.
+## Chilean station registers
+
+**The December 26 review adds 45 measured sites** to the 211-site survey. The [phase table](../../inputs/calbuco-2015-phases.csv) now has 278 rows at 256 sites. The regional addition is the 23 May 2015 traverse south of Lago Rupanco. KAL-39 through KAL-43 record 0.2, 0.3, 0.8, 1.5 and 1.5 cm at 51–56 km from the catalogue vent. The closest previous stations are 18–21 km away. These are field readings. No contour or regional mean enters the table.
+
+### Segura Acevedo, Anexo 2
+
+[Segura Acevedo (2016), Universidad de Chile](https://hdl.handle.net/2250/142799), Tables 30–31, pp. 90–91 (PDF pp. 102–103), lists 52 checks in [the station crosswalk](Segura-KAL.csv). I checked the two tables against the page images, Fig. 9 and the individual logs. The [University copy](https://repositorio.uchile.cl/rest/bitstreams/2c81f81f-2e29-4255-ab17-83479d670bdb/retrieve) has SHA-256 `c842860dbca72ebe0090533a6a0b8f329c3c9c01ea654f45d6abbc96b804ab0b`. Section 1.4.1 describes 47 thickness points and acknowledges additional observations in Argentina from Romero. The appendix yields 47 retained positions after the five exclusions below. Keep the Argentine stations in their original survey.
+
+* The two tables give WGS84 eastings and northings in metres. Infer UTM zone 18S from the Fig. 9 grid and the three surveyed matches below. Transform EPSG 32718 to 4326 in easting, northing order. Read decimal commas as decimal points. The [WorldCover 2021 mask](WATER.md) identifies land at all 47 checks inside the crop. Five of those have water within three rows and columns of the site (KAL-5, 6, 7, 32, 34). The five Rupanco sites are farther north. Sampling the same [ESA tile](https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S42W075_Map.tif) directly at those positions gives classes 10, 50, 10, 10, 10. This screens for permanent water only.
+* KAL-6, 12 and 49 agree with [McNamara et al. (2019), Table 1](https://doi.org/10.1007/s00445-019-1270-4) within 0.5, 1.1 and 0.5 m, at 5, 15 and 6 cm. Preserve all three existing positions and IDs. KAL-49 now has a partition. KAL-26 is 10.86 km from the catalogue vent and 29 cm thick in Table 31 and Fig. 10B. The 30 cm account at about 5.5 km has no independent fix.
+* For each of the 44 new sites the crosswalk records the closest earlier station and WGS84 geodesic separation. The closest pairs include KAL-55 and DB290415-2 (8.5 m, 23 vs 18.5 cm), KAL-9 and Chile_n.a.12 (17.5 m, 12 vs 14.5 cm), and KAL-38 and DB300415-3 (42.2 m, both 2 cm). The latter survey dates to 27–30 April. The three Segura records date to 25 May, 24 April and 23 May respectively. They have distinct GPS fixes and survey identities. Retain each observation separately, with possible local dependence. No shared log supports a sum.
+* KAL-17 has 52 cm in Table 31. The type log in Fig. 16 labels contacts at 9, 24, 42 and 52 cm. This resolves the 54 cm Fig. 10A caption in favour of 52. KAL-57 separately totals 54. KAL-50 and 54 plot together in Fig. 9, just one metre apart in Table 31. Retain KAL-50 on 24 May at 3 + 3 + 4 + 4 = 14 cm and withhold the conflicting undivided 7 cm on 25 May. The clast dimensions in Table 32 cannot settle station identity.
+* KAL-31, 35, 36 and 47 have no positive tabulated depth or stated detection threshold. Fig. 10D gives about 3 mm at KAL-36 on a leaf. Material concentrated along the midrib provides no level ground thickness. Keep these four out. The crosswalk leaves absent components and non-measurements blank.
+
+### Pulse assignment
+
+Tables 30–31 explicitly describe total fallout of the first two pulses. Infer whole local sections from that inventory, including its 26 undivided readings. The table dates are field visits, 23–25 April and 20–25 May. Page 15 reports no deposit record for the smaller southeast-directed 30 April pulse. Later visits cannot exclude an admixture. Keep the target at 22–23 April.
+
+[Segura Acevedo, §4.2, pp. 59–64](https://hdl.handle.net/2250/142799) and [Castruccio et al. (2016), p. 6](https://doi.org/10.1007/s00445-016-1058-8) favour level 0 in P1 and 1–3 in P2. [Romero et al. (2016)](https://doi.org/10.1016/j.jvolgeores.2016.02.027) move the boundary after the second bed. Preserve the numerical levels in the crosswalk and mark both pulse shares ambiguous at all 18 partitioned KAL sections. Each enters the survey once. KAL-42 has no level 2 reading. KAL-33 and 41 lack a distinct basal level, so keep their totals as `P2|P1+P2`. At KAL-43 the first three levels sum to 1.6 cm before adding a cap under 0.1 cm. Use the direct 1.5 cm total covering both pulses. Preserve the cap limit only in the crosswalk.
+
+### The 2019 section
+
+[Gutiérrez Astorga (2020)](https://hdl.handle.net/2250/176975), Anexo A1 p. 143 and Fig. 10, locate CALRO 2 on 6 January 2019 at 704417 E, 5428255 N (WGS84 UTM 18S). Fig. 56A identifies the **43 cm** fall at this site. Section 4.3.2, pp. 81–82 and Fig. 58 identify a basal 7 cm bed, 13 and 12 cm intermediate beds and an 11 cm cap. Infer a complete local section from this base-to-top log. Fig. 59 combines samples from two locations and supplies no thickness. Post-depositional compaction remains possible. Fig. 56 explicitly correlates a–d to levels 0–3, giving ambiguous shares of 7 and 36 cm under the same timing convention.
+
+The position is 528 m from KAL-28, the closest retained station. Keep the GPS fix despite a vent-distance difference (7.6 km reported, 8.16 km from the catalogue vent). CALRO 7 shares the KAL-17 fix, date and 52 cm log despite a similar vent-distance offset (5.6 vs 6.22 km). CALRO 1 lies 250 m from CALRO 2. The shared description on p. 76 cannot supply a second independent 43 cm reading. CALRO 3–6 concern earlier events.
+
+### Reconstruction with the additional sections
+
+The 256-site regional-flank median integrates to **0.38252 km³**. The [previous survey](../../replay/calbuco-2015-pre-segura-reported.csv) gave 0.39429 km³. Only 110 sites lie inside the 1 cm outline. The fitted medians at KAL-39 through 43 are 0.42, 0.60, 0.87, 1.14 and 1.21 cm. Thus the fit overestimates the two thinnest western beds and understates the two thicker eastern beds. The 239° gap leaves a substantial sector unsurveyed.
+
+Outer measured coverage rises from 27/32 to 35/35 and log loss falls from 1.945 to 1.589. The outer band grows from 53 to 64 stations. It adds 11 existing sites and leaves the new KAL records in training. Geographic coverage falls from 96.2% to 94.8%. Quadrant coverage is 74.4%. These are development checks with updated partitions.
+
+To check leverage, drop the indicated sections from the reported survey, apply the usual minimum conversion and refit the same model. The estimates below use the mean of both WGS84 median integrals, each with 4,096 points. Differences smaller than the spread between scrambles should be treated as unresolved.
+
+| Omission | Median integral (km³) |
+|---|---:|
+| None | 0.38262 |
+| KAL-39 through 43, northern traverse | 0.38221 |
+| KAL-9, 15, 38 and 55, nearby stations | 0.38231 |
+| KAL-50, possible alias of excluded KAL-54 | 0.38221 |
+
+## Earlier 211-site edition
+
+The 22–23 April survey gained **six sites**. Five field logs add 0.5–57 cm measurements across two transects. At the sectioned tree near T5, 16 cm of opening fall lies below the pyroclastic density currents and 40 cm of later fallout caps them. The primary field counts **56 cm** once. It also treats the surviving 7–8 cm at CAL112 as a minimum of 7 cm on the original deposit. The remaining 204 sites retain their numerical constraints.
 
 ## What the section records
 

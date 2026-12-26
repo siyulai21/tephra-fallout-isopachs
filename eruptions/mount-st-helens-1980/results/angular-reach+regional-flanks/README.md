@@ -1,10 +1,10 @@
 # Mount St. Helens eruption
 
-**Angular Reach + gap and flank thinning** · 213 accepted observations · 18 May 1980 · May 18 fallout · 1980 survey and seven preserved sections
+**Angular Reach + gap and flank thinning** · 216 accepted observations · 18 May 1980 · May 18 fallout · field survey, lake beds and preserved ash
 
-The whole-Earth median map integrates to **0.7965 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.5772 and 1.118 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **0.797 km³**. The pointwise 25th and 75th percentile surfaces integrate to 0.5778 and 1.118 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
-**Check before use.** The 181.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 103/213 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
+**Check before use.** The 181.9° survey gap activates an upwind-thinning prior. Wind direction remains uncertain. The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. The 1 cm line encloses only 105/216 records. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
 ![Median isopachs at three scales](deposit.png)
 
@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **0.7965 km³**. The pointwise 25th and
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 182 | 1.578 | 92.9% | 25 | 1.308 |
-| Quadrants | 182 | 3.520 | 59.0% | 25 | 2.279 |
-| Outer distance band | 51 | 1.931 | 94.1% | 3 | 1.001 |
+| Geographic blocks | 182 | 1.579 | 92.8% | 28 | 1.038 |
+| Quadrants | 182 | 3.522 | 59.0% | 28 | 2.411 |
+| Outer distance band | 51 | 1.927 | 94.1% | 3 | 0.993 |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -35,9 +35,9 @@ Inspect each contour at proximal, intermediate and full extent. Misses count rea
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 447 km | 72.5° | 13/89 | 3/16 | 3 | 0 |
-| 2 | 298 km | 69.5° | 13/52 | 5/8 | 1 | 0 |
-| 4 | 51.6 km | 61.5° | 23/30 | — | 1 | 1 |
+| 1 | 448 km | 72.5° | 13/89 | 3/18 | 3 | 0 |
+| 2 | 298 km | 69.5° | 13/52 | 6/9 | 1 | 0 |
+| 4 | 51.6 km | 61.5° | 23/30 | 1/1 | 1 | 1 |
 
 ## Thickness and area
 

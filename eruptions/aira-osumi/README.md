@@ -1,20 +1,20 @@
 # Aira caldera-forming eruption
 
-**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 157 of 206 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
+**Eruption age** ca. 30 ka · **Mapped fallout** Ōsumi and later airborne ash · 157 of 211 sites give minima. [Dating reference](https://doi.org/10.1029/2019GC008874)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 206 observations · **277.3 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 211 observations · **276 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/ulleung-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
+[Reported CSV](../../data/inputs/aira-osumi-ulleung-reported.csv) · [Fitting CSV](../../data/inputs/aira-osumi-ulleung-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/aira-osumi/biwa-provenance.json) · [Field audit and sensitivity](../../data/audits/aira-osumi/PHASES.md)
 
-[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [223 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 44 complete, 179 partial
+[Phase observations](../../data/inputs/aira-osumi-phases.csv) · [228 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 49 complete, 179 partial
 
-The 4 cm outline encloses 191 of 206 stations. The median smooths the Ulleung contrast, predicting 3.14 cm at 01GHP-04 (0.4 cm) and 4.63 cm at 03GHP-02 (9 cm). The eastward lobe extends beyond offshore support. Near the vent G016 and G017 remain far below their 40 m minima. The 8 cm line misses ten of 15 measured beds at least that thick. Only eight of 30 outer beds fall within their nominal 95% intervals. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The 4 cm contour encloses 196/211 stations and misses much of the Ulleung cluster. The 256 cm line crosses Kagoshima Bay. At Biwa the fitted 9–10 cm underestimates all five local beds, especially the 33 cm saddle record. New outer folds cover 32/33 measured sites, but block coverage falls to 67% and the southern lobe lacks controls. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Aira caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 4 cm outer contour encloses 191 of 206 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **4.8 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 4 cm outer contour encloses 196 of 211 accepted records. The largest gap between station bearings spans 20.4° clockwise from 306.1°. It accounts for **4.56 km³ (1.7%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 34 | 2.550 | 73.1% | 157 | 1.179 |
-| Quadrants | 34 | 2.033 | 84.4% | 157 | 0.958 |
-| Outer distance band | 30 | 4.261 | 26.7% | 8 | 4.517 |
+| Geographic blocks | 39 | 2.363 | 66.9% | 157 | 1.421 |
+| Quadrants | 39 | 2.035 | 84.4% | 157 | 0.967 |
+| Outer distance band | 33 | 2.319 | 97.0% | 7 | 3.177 |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 277.3 | 197 | 1560 | 1560 |
+| 276 | 199 | 1596 | 1596 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 162 and 502 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 162 and 496 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 
