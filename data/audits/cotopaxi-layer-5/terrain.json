@@ -1,0 +1,35 @@
+{
+  "credit": "Produced using Copernicus WorldDEM\u2122-30 \u00a9 DLR e.V. 2010-2014 and \u00a9 Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "licence": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+  "conditions": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM\u2122-30. Subsequent redistribution of the Copernicus-derived arrays and imagery is subject to the obligations in article 6 of the GLO-30 licence.",
+  "use": "Modern relief for the observation atlas. The regional locators use the packaged ETOPO grid.",
+  "grid": "WGS84 pixel edges west, south, east, north. Native one-arcsecond posts. Heights rounded to whole metres and floored at zero.",
+  "rebuild": "python -m benchmarks.build_isopach_relief /path/to/geotiffs --manifest data/audits/cotopaxi-layer-5/terrain.json --output data/audits/cotopaxi-layer-5/terrain.json --assets data/audits/cotopaxi-layer-5",
+  "sources": [
+    {
+      "file": "Copernicus_DSM_COG_10_S01_00_W079_00_DEM.tif",
+      "sha256": "09dca8c4e872a804cacdc87084f32510aec30b6ac18da9e4d1f9d358d1488d4b",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S01_00_W079_00_DEM/Copernicus_DSM_COG_10_S01_00_W079_00_DEM.tif",
+      "arcseconds": 1
+    }
+  ],
+  "tiles": [
+    {
+      "case": "cotopaxi-layer-5",
+      "view": "survey",
+      "file": "relief.npz",
+      "key": "elevation",
+      "arcseconds": 1,
+      "bounds": [
+        -78.70013888888889,
+        -0.810138888888889,
+        -78.40013888888889,
+        -0.5701388888888889
+      ],
+      "sources": [
+        "Copernicus_DSM_COG_10_S01_00_W079_00_DEM.tif"
+      ],
+      "sha256": "78bbb4c2fc6578518380330fb552b40c5005825cd43db3a23592b4b8da8e3a78"
+    }
+  ]
+}

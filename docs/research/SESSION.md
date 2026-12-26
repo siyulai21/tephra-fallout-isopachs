@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 26 December 2026 UTC · Discovery, Raluan Scoria
-
-[New Britain](../../data/audits/raluan-scoria/README.md) adds 26 sections of basaltic fallout, including the Adelaide Street and R19 minima. The atlas now covers 61 eruptions and 6,730 observations. The 291° unsampled sector limits the volume estimate. Seek the 1985–86 field logs for evidence of scour and new sections north and east of Kombiu. Keep the rhyolitic Tavui ignimbrite separate.
-
 ## Handover on 26 December 2026 UTC · Expansion, Rainier and Matsumoto
 
 The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-rainier-and-matsumoto) covers 6,743 observations in 61 eruptions. Eight surveys gained evidence. Matsumoto trench 5 adds a Kikai marker only. Check the [excavation grid](../../data/audits/Sakurajima-historical/matsumoto.md) for individual trench ties and seek a higher resolution Onekotan column. The 2011 and 2015 falls at Bahía Craft share a core, with separate contacts. Seek a second independent log of T7. The earlier surveys remain in replay.
+
+## Handover on 26 December 2026 UTC · Discovery, Cotopaxi Layer 5
+
+[Ecuador](../../data/audits/cotopaxi-layer-5/README.md) adds 27 sections of black scoria fallout, including two extra transect outcrops. The catalogue covers 62 eruptions and 6,770 observations. No eastern sampling. Seek the CP register for the 016/017 name conflict, the unnamed transect sites and the unquantified U01 marker. Keep the younger Layer 3 eruption separate.
 
 ## Session cadence
 
