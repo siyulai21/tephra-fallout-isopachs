@@ -1175,3 +1175,59 @@ def test_mentolat_men1_local_totals_and_distal_beds():
     assert (marine["Kind"], marine["Lower_cm"], marine["Upper_cm"]) == ("interval", "7", "9")
     assert (diffuse["Kind"], diffuse["Limit_cm"]) == ("upper_limit", "5")
     assert marine["Thickness"] == diffuse["Thickness"] == ""
+
+
+def test_kolumbo_casts_and_fall_interval_below_ignimbrite():
+    slug = "kolumbo-1650"
+    case = TABLES[slug]
+    audit = json.loads((DATA / case["audit"]).read_bytes())
+    for path, digest in audit["files"].items():
+        assert sha256((DATA / path).read_bytes()).hexdigest() == digest
+    tsv = (DATA / "sources/minoan/pangaea_937486.tsv").read_text(encoding="utf-8")
+    casts = defaultdict(list)
+    for row in csv.DictReader(tsv.split("*/\n")[1].splitlines(), delimiter="\t"):
+        casts[row["Event"]].append(row)
+    stations = read((DATA / case["audit"]).parent / "stations.csv")
+    assert len(stations) == len({s["Event"] for s in stations}) == 60
+    assert {s["Event"] for s in stations if int(s["TableRows"])} == casts.keys()
+    groups = sections(slug)
+    survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    fitted = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
+    assert len(groups) == 12 and groups.keys() == survey.keys() == fitted.keys()
+    assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 12
+    assert groups.keys() == {s["EvidenceID"] for s in stations if s["EvidenceID"]}
+    excluded = set()
+    for station in stations:
+        event = station["Event"]
+        assert len(casts[event]) == int(station["TableRows"])
+        layers = [r for r in casts[event] if r["Eruption"].startswith("Kolumbo")]
+        if not layers:
+            assert not station["EvidenceID"] and not station["Sample"]
+            continue
+        assert station["Basis"] and station["Glass"]
+        assert station["Sample"] == " | ".join(r["Sample label"] + " " + r["Eruption"] for r in layers)
+        assert station["Source_cm"] == " | ".join(r["Thick [cm]"] or "blank" for r in layers)
+        if not station["EvidenceID"]:
+            excluded.add(event)
+            continue
+        key = "P" + event.split("_")[1].zfill(4)
+        assert key == station["EvidenceID"]
+        bed, = groups[key]
+        assert all(bed[k] == v for k, v in survey[key].items())
+        assert (bed["Phases"], bed["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")
+        assert bed["SectionCompleteness"] == station["SectionCompleteness"] == (
+            "partial" if key in {"P07-1", "P16-2"} else "complete")
+        if key == "P16-2":
+            ig, layer = layers
+            assert (ig["Eruption"], ig["Thick [cm]"]) == ("Kolumbo IG", "79.0")
+            assert layer["Eruption"] == "Kolumbo Fall" and not layer["Thick [cm]"]
+            assert (bed["Kind"], bed["Thickness"], bed["Limit_cm"]) == ("lower_limit", "", "31")
+            assert fitted[key]["Reported_lower_limit_cm"] == "31"
+        else:
+            layer, = layers
+            assert bed["Kind"] == "measurement" and Decimal(bed["Thickness"]) == Decimal(layer["Thick [cm]"])
+        assert (bed["Lon"], bed["Lat"]) == (layer["Longitude"], layer["Latitude"])
+        assert layer["Sample label"] in station["Glass"]
+        cm = 100 * (Decimal(layer["Depth bot [m]"]) - Decimal(layer["Depth top [m]"]))
+        assert cm == Decimal(bed["Thickness"] or bed["Limit_cm"]) == Decimal(fitted[key]["Thickness"]) > 0
+    assert excluded == {"POS513_12-1", "POS513_26-1", "POS513_57-1", "POS513_58-2"}

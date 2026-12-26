@@ -1,0 +1,57 @@
+{
+  "cases": {
+    "principal": {
+      "definition": "Kolumbo CA1, September–December 1650 CE. All primary airborne phases preserved together in marine ash. Exclude density currents, undivided flow mixtures and redeposition.",
+      "sha256": "0d5f42ce64987f1e7394da94690df30a84893cef8f04ed112e07f8fbfa4c07fd"
+    }
+  },
+  "fitting_sha256": "5ed8c48522bcb44a2ced170d03c64b9d54e69a45b1d701418ce32588f52c79b2",
+  "rows_fitted": 12,
+  "distinct_fitted_coordinates": 12,
+  "reported_events": {
+    "measurement": 11,
+    "lower_limit": 1
+  },
+  "vent_lonlat": [
+    25.484,
+    36.527
+  ],
+  "vent_basis": "Approximate location of the Kolumbo symbol in Kutterolf et al. (2021), Part 1, Fig. 1b.",
+  "unit": "cm",
+  "section_completeness": {
+    "sections": {
+      "partial": 2,
+      "complete": 10
+    },
+    "phase_rows": {
+      "partial": 2,
+      "complete": 10
+    }
+  },
+  "source_sha256": {
+    "10.1594/PANGAEA.937494": "53b38f44dc035d8503b1d0241f7d6043706c3cc7ba0178ec338e58e5ebec5ea4",
+    "10.1594/PANGAEA.937662": "7c12146d5163ea9262e28bf324016a77c34b77310e4c968ae54dd902c6b7b545",
+    "10.1594/PANGAEA.937655": "6b1449374d91bb700bb13c99cf6a7411be8b66c12ad43025fb0dcdc8b6a92b22",
+    "10.1594/PANGAEA.937486": "ec840d2ff061d370f21dad6b6f8f7b1122f5dd3528b86a316f47aa9377feb326",
+    "https://www.pangaea.de/expeditions/events/POS513?format=textfile": "d8537b95534f8b90150fa26296077119668f50d3b5458971a6b0e238d1ad7041",
+    "10.1029/2021GC010010": "7b2c8dc86a617c0c2b8a7a58b028fc859b41baca35523eff85f8494c6eda4c6b",
+    "10.1029/2021GC010011": "eb6f6f51347640a9a09e5f1aed8fa6e0b9600bff2313b6ddd8ccffdebadef53e",
+    "10.23860/thesis-fuller-sarah-2015": "d1e7e4c5d5f1330b1d8dac518beb0dc6dc0f88de7fa58f7844e3dcfd74d14c8a",
+    "10.1007/s00445-025-01824-1": "bc385b4ba127606a3444ab7d9e69e1f84ebaf9e7d7382bc5ccd0c55c974b6bd9",
+    "10.1130/GEOL.S.31093381.v5 Table S7": "9c8339a8972b9dd446fabee0a0fa98d0eb4d0be82874fd34b0753ec1e13e76c1"
+  },
+  "files": {
+    "inputs/kolumbo-1650-reported.csv": "0d5f42ce64987f1e7394da94690df30a84893cef8f04ed112e07f8fbfa4c07fd",
+    "inputs/kolumbo-1650-phases.csv": "88b0c99f815eed30d9e063777bcf6afd198cdaf83b330e7f9ab556b77cb7f6a7",
+    "audits/kolumbo-1650/stations.csv": "a3297948b83cec2b183858556e6922f774512b53bdbddf29b296f780e0b491e1",
+    "sources/minoan/pangaea_937486.tsv": "ec840d2ff061d370f21dad6b6f8f7b1122f5dd3528b86a316f47aa9377feb326"
+  },
+  "recovered_minima": [
+    {
+      "evidence_id": "P16-2",
+      "interpreted_lower_cm": 31.0,
+      "derivation": "Recovered fall interval from 0.53 to 0.84 m below seabed.",
+      "qualifications": "No basal contact. Exclude overlying IG and composite 79 cm."
+    }
+  ]
+}
