@@ -1,6 +1,6 @@
 # What does a thin ash sample represent?
 
-**Current primary survey** · [83 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Three-scale map](../../../eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [83 sites and holdout scores](../../../eruptions/novarupta-1912/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/novarupta-1912/results/angular-reach+regional-flanks/deposit.png)
 
 [Four new Katmai soil pits](SWAN.md) contribute three measured horizons and one upper limit. The 79-site comparison below preserves the earlier results.
 

@@ -7,9 +7,9 @@ flanks at different distances. If forward evidence also ends, the method adds no
 Empty sectors can reflect field access, erosion or a coastline. Treat the smaller footprint as
 a conservative extrapolation. The method does not identify the wind or impose zero thickness.
 
-The default `fit` produces one field for the registered fallout target. It also uses the gradual
+The Regional Reach `fit` produces one field for the registered fallout target. It also uses the gradual
 [broad-to-narrow transition](crosswind.md) to reduce protrusions on thin contours.
-Keep [smooth narrow](angular-reach.md#second-choice-smooth-narrow) as the second choice.
+Regional Reach is the second-choice single-field predictor. Use `--model angular-reach+regional-flanks` to run it.
 Phase allocation, proposed lobe splits and the separate near-vent experiment remain development options.
 
 ```sh

@@ -2,7 +2,7 @@
 
 const byId = id => document.getElementById(id);
 const repo = "https://github.com/siyulai21/tephra-fallout-isopachs";
-const model = "angular-reach+regional-flanks";
+const model = "steered-phase-shapes";
 const symbols = {measurement: "●", lower_limit: "▲", upper_limit: "▼", interval: "◆"};
 
 function bandLabel({lower_cm: lower, upper_cm: upper}) {
@@ -217,6 +217,8 @@ function start(atlas) {
     for (const design of ["geographic", "distal"]) {
       const loss = active[design + (minimaOnly ? "_minimum_nll" : "_measured_negative_log_score")];
       const rate = active[design + "_measured_coverage95"];
+      const absolute = active[design + "_measured_absolute_log_error"];
+      byId(design + "-absolute").textContent = Number.isFinite(absolute) ? absolute.toFixed(3) : "—";
       byId(design + "-loss").textContent = Number.isFinite(loss) ? loss.toFixed(3) : "—";
       const cell = byId(design + "-coverage");
       cell.textContent = Number.isFinite(rate) ? (100 * rate).toFixed(1) + "%" : "—";

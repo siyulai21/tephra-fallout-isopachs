@@ -64,13 +64,16 @@ def with_transport(model: Model, transport: str) -> Model:
 
 def registry(*additional: Model) -> dict[str, Model]:
     """Return a fresh registry. Callers can supply families without changing existing fitters."""
+    from . import steered_single
     from .wrapped_angular import parsimonious, reach
     from .wrapped_angular.geometry import NARROW
 
     families = (
-        Model(parsimonious.NAME, "Primary Angular Reach with gap and flank thinning",
+        Model(steered_single.NAME, "Primary single-field Steered Phase Shapes",
+              steered_single.fit, steered_single.checks),
+        Model(parsimonious.NAME, "Second candidate, Regional Reach with gap and flank thinning",
               parsimonious.fit, wrapped_checks),
-        Model(SMOOTH_NARROW, "Second candidate, Angular Reach with smooth narrow transport",
+        Model(SMOOTH_NARROW, "Angular Reach with smooth narrow transport",
               partial(reach.fit, transport=NARROW), wrapped_checks),
         *additional,
     )

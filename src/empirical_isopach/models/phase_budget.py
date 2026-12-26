@@ -23,7 +23,7 @@ class Reconstruction:
     withheld: tuple[str, ...]
     pivot: np.ndarray
     coefficients: np.ndarray
-    reference_km3: float
+    reference_km3: float | None
     constraints: dict
     open_budget: bool = False
 
@@ -55,8 +55,8 @@ class Reconstruction:
 
     def balance(self, grid):
         volumes = {name: within_cells(g)[0] for name, g in self.grids(grid).items()}
-        difference = self.reference_km3 - sum(volumes.values())
-        available = (self.withheld or self.open_budget) and self.shapes and difference >= 0.
+        difference = None if self.reference_km3 is None else self.reference_km3 - sum(volumes.values())
+        available = (self.withheld or self.open_budget) and self.shapes and difference is not None and difference >= 0.
         return dict(sequence_km3=self.reference_km3, mapped_km3=volumes, difference_km3=difference,
                     residual_km3=difference if available else None)
 
@@ -227,21 +227,23 @@ def fit(table, names, sequence_km3, *, split_lobes=None, flanks=False, open_budg
     return _guarded(model, study) if flanks else model
 
 
-def fit_single(data, latitude, sequence_km3, *, transport=False, core=False):
+def fit_single(data, latitude, sequence_km3=None, *, transport=False, core=False, minimum_support=False):
     """Compare a whole survey as one unit, without assigning it a stratigraphy.
 
-    Supply the accepted fitting observations (reported minima at threshold)
-    and the corresponding training-only volume. Both arms include flanks.
+    Supply the accepted fitting observations (reported minima at threshold).
+    A supplied volume adds a soft training-only constraint. Without it, calibration
+    uses the observed thicknesses and regularization of the fitted thinning slopes.
+    Minimum support can include reported minima for a whole survey.
     """
     if core and not transport:
         raise ValueError("A narrow phase core requires phase transport")
-    if not np.isfinite(sequence_km3) or sequence_km3 <= 0.:
+    if sequence_km3 is not None and (not np.isfinite(sequence_km3) or sequence_km3 <= 0.):
         raise ValueError("Supply a finite positive training volume")
     if np.any(data.lower_censored & ~data.interval):
         raise ValueError("Use fitting observations with lower limits at the reported minimum")
     obs = data.canonical()
     earth = EarthDomain.wgs84(latitude)
-    shape, = footprints.infer(obs, earth)
+    shape, = footprints.infer(obs, earth, minimum_support=minimum_support)
     if transport:
         shape = phase_transport.fit(shape, obs, core=core)
     names = ("deposit",)
@@ -254,7 +256,7 @@ def fit_single(data, latitude, sequence_km3, *, transport=False, core=False):
 
 
 def _calibrate(earth, shapes, pivot, terms, sequence_km3, *, partial):
-    volume = _volume_rule(earth, shapes, pivot)
+    volume = _volume_rule(earth, shapes, pivot) if sequence_km3 is not None else None
     sigma = np.array([.35, .18, .23])
 
     def objective(v):
@@ -266,11 +268,12 @@ def _calibrate(earth, shapes, pivot, terms, sequence_km3, *, partial):
             f, g = term(offset, core, tail)
             loss += f
             grad += g
-        log_v, slope = volume(offset, core, tail)
-        excess = log_v - np.log(sequence_km3)
-        if not partial or excess > 0.:
-            loss += .5*(excess/.06)**2
-            grad += slope*(excess/.06**2)
+        if volume is not None:
+            log_v, slope = volume(offset, core, tail)
+            excess = log_v - np.log(sequence_km3)
+            if not partial or excess > 0.:
+                loss += .5*(excess/.06)**2
+                grad += slope*(excess/.06**2)
         return loss, grad.ravel()
 
     result = minimize(objective, np.zeros(3*len(shapes)), jac=True, method="L-BFGS-B",

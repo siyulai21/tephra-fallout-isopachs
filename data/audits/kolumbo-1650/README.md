@@ -77,7 +77,7 @@ The [28 fits](sensitivity.csv) use the same primary model and accelerated backen
 
 ## Reading the mapped deposit
 
-The [full-resolution reconstruction](../../../eruptions/kolumbo-1650/results/angular-reach+regional-flanks/README.md) integrates to **3.051 km³ of bulk airfall**. The pointwise quartile maps integrate to **1.165 and 9.471 km³**. These describe local uncertainties. No joint volume interval is available. The multi-segment exponential, power and Weibull fits all have too few consecutive supported contours to estimate volume. The mixed 4.4 km³ literature volume includes other transport mechanisms and assumed proximal thicknesses.
+The [full-resolution reconstruction](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/kolumbo-1650/results/angular-reach+regional-flanks/README.md) integrates to **3.051 km³ of bulk airfall**. The pointwise quartile maps integrate to **1.165 and 9.471 km³**. These describe local uncertainties. No joint volume interval is available. The multi-segment exponential, power and Weibull fits all have too few consecutive supported contours to estimate volume. The mixed 4.4 km³ literature volume includes other transport mechanisms and assumed proximal thicknesses.
 
 The full view contains all casts within the 1 cm loop. That loop reaches 232 km at 19.5° east of north, against a maximum sample distance of 99 km. The clearest field evidence for long transport is eastward. The northward extent is poorly constrained. The 122° gap across the south accounts for about 14% of the integral. **92.5% lies outside the station hull and 73.5% beyond the farthest cast.** Treat the bulk estimate as strongly dependent on extrapolation.
 

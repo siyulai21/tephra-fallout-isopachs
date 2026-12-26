@@ -1,6 +1,6 @@
 # Shikotsu · separating fall beds from flow deposits
 
-**Current primary survey** · [296 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [296 sites and holdout scores](../../../eruptions/shikotsu-1/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png)
 
 Correcting the source page for S129 changes only the input citation. The new run reproduces every value in the median field, the **155.047 km³** bulk volume and all three holdout results. The median at S129 is 48.6 cm, above the logged 10–40 cm. Earlier comparisons below retain their original targets and methods.
 
@@ -148,7 +148,7 @@ The expanded median gives 459 cm at Opoppu against the 360 cm minimum and 12.0 c
 
 ## Regional fit after the field review
 
-The [current map](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png) uses 296 regional observations. There are 307 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [154.6924 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/shikotsu-1/results/angular-reach+regional-flanks/README.md) to **155.0469 km³**. Exploratory omission of `H01-GZ` keeps the Bibi record and both Kondo sections. The median integral becomes 154.905 km³. This checks the effect of giving the nearby pit a separate observation. The field descriptions determine inclusion. Each check removes the named rows before fitting, without moving neighbouring sites. Use the primary model and the same whole-Earth integration settings.
+The [current map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/shikotsu-1/results/angular-reach+regional-flanks/deposit.png) uses 296 regional observations. There are 307 entries in the phase register. With Angular Reach and regional flanks, the whole-Earth median map integral changes from [154.6924 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/2d6c31bc630db1ad4f19b26f5d083991d1cfc515/eruptions/shikotsu-1/results/angular-reach+regional-flanks/README.md) to **155.0469 km³**. Exploratory omission of `H01-GZ` keeps the Bibi record and both Kondo sections. The median integral becomes 154.905 km³. This checks the effect of giving the nearby pit a separate observation. The field descriptions determine inclusion. Each check removes the named rows before fitting, without moving neighbouring sites. Use the primary model and the same whole-Earth integration settings.
 
 The 8 cm line includes 282 of 296 sites and reaches far into the sparsely sampled Pacific. Medians of 330 cm at Gozensui and 309 cm at Shizukawa fall below the 490 cm minimum and 670 cm borehole reading. At Karumai 218 cm falls below the graphical 230–250 cm bracket. Retain the distal minimum warning.
 
@@ -158,4 +158,4 @@ The 8 cm line includes 282 of 296 sites and reaches far into the sparsely sample
 | Quadrants | 1.714 (229) | 98.8% | 1.088 (50) | 0.294 (6) | 2.257 (11) |
 | Outer distance band | 1.619 (63) | 98.4% | 3.787 (3) | 0.839 (3) | 3.011 (5) |
 
-Measured negative log loss before and after the change, in table order, was 1.277 → 1.277 · 1.717 → 1.714 · 1.622 → 1.619. Smaller values indicate better prediction. Compare like observation types. The 95% column is measured coverage averaged across populated folds. Outer holdout membership compared with the previous edition — Membership unchanged. [Predictions by fold](../../../eruptions/shikotsu-1/results/angular-reach+regional-flanks/folds.csv).
+Measured negative log loss before and after the change, in table order, was 1.277 → 1.277 · 1.717 → 1.714 · 1.622 → 1.619. Smaller values indicate better prediction. Compare like observation types. The 95% column is measured coverage averaged across populated folds. Outer holdout membership compared with the previous edition — Membership unchanged. [Predictions by fold](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/shikotsu-1/results/angular-reach+regional-flanks/folds.csv).

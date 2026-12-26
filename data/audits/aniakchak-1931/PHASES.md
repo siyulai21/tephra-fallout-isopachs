@@ -1,6 +1,6 @@
 # Aniakchak 1931 airborne deposits from the opening pumice to the crater rim
 
-**Current primary survey** · [58 sites and holdout scores](../../../eruptions/aniakchak-1931-t1/README.md) · [Three-scale map](../../../eruptions/aniakchak-1931-t1/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [58 sites and holdout scores](../../../eruptions/aniakchak-1931-t1/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aniakchak-1931-t1/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 

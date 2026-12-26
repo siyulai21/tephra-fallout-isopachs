@@ -35,7 +35,7 @@
         <section>
           <p class="label">Global catalogue</p>
           <h1>Explore fallout</h1>
-          <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/regional-flanks.md">Angular Reach with gap and flank thinning</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-glacier-bogs-and-patagonia/three-scale-atlas.pdf">Three-scale atlas (PDF)</a></p>
+          <p>Select a vent or eruption to compare <a href="https://github.com/siyulai21/tephra-fallout-isopachs/blob/main/docs/methods/steered-single-field.md">Steered Phase Shapes</a> against field observations. <a href="https://github.com/siyulai21/tephra-fallout-isopachs/releases/download/atlas-glacier-bogs-and-patagonia/three-scale-atlas.pdf">Three-scale atlas (PDF)</a></p>
           <input type="search" id="filter" aria-label="Filter eruptions" placeholder="Search by volcano, unit or year">
         </section>
         <div id="list" aria-label="Matching eruptions"></div>
@@ -47,7 +47,7 @@
         <h1 id="name" tabindex="-1"></h1>
         <p id="unit"></p>
         <p id="caution" hidden>Provisional input. The source audit is pending.</p>
-        <p class="links"><a id="packet">Angular Reach with gap and flank thinning</a></p>
+        <p class="links"><a id="packet">Steered Phase Shapes</a></p>
         <details id="geology" open>
           <summary id="assessment">Geological review</summary>
           <p id="review"></p>
@@ -76,10 +76,10 @@
           <p id="gap"></p>
           <table id="scores" class="checks">
             <caption class="label">Withheld measured beds</caption>
-            <thead><tr><th scope="col">Holdout</th><th scope="col">Loss ↓</th><th scope="col">Coverage</th></tr></thead>
+            <thead><tr><th scope="col">Holdout</th><th scope="col">Log loss ↓</th><th scope="col">Abs. log error ↓</th><th scope="col">Coverage</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Geographic</th><td id="geographic-loss"></td><td id="geographic-coverage"></td></tr>
-              <tr><th scope="row">Distal</th><td id="distal-loss"></td><td id="distal-coverage"></td></tr>
+              <tr><th scope="row">Geographic</th><td id="geographic-loss"></td><td id="geographic-absolute"></td><td id="geographic-coverage"></td></tr>
+              <tr><th scope="row">Distal</th><td id="distal-loss"></td><td id="distal-absolute"></td><td id="distal-coverage"></td></tr>
             </tbody>
           </table>
           <p id="scores-note" class="small">Lower log loss is better. Coverage measures how often a bed falls within its 95% prediction interval.</p>

@@ -2,7 +2,7 @@
 
 ## Current reconstruction · 26 December 2026
 
-The [revised survey](../../../eruptions/hudson-ho/README.md) has 9 stations. Angular Reach with regional flanks gives a median-map bulk volume of **22.329 km³**, compared with [22.170 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/hudson-ho/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](../../../eruptions/hudson-ho/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](../../../eruptions/hudson-ho/results/angular-reach+regional-flanks/report.json)
+The [revised survey](../../../eruptions/hudson-ho/README.md) has 9 stations. Angular Reach with regional flanks gives a median-map bulk volume of **22.329 km³**, compared with [22.170 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/hudson-ho/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/hudson-ho/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/hudson-ho/results/angular-reach+regional-flanks/report.json)
 
 The median at PC1103 E is 47.04 cm against the observed 60 cm. Both editions use nine lake records and outer-only validation within the geographic and distance designs. There is no eligible quadrant score. The proxy correction leaves the western flank and near-vent thickness unconstrained.
 

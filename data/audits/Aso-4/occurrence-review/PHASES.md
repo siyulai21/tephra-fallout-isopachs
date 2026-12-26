@@ -2,7 +2,7 @@
 
 ## Current reconstruction · 26 December 2026
 
-The [revised survey](../../../../eruptions/aso-4/README.md) has 122 stations. Angular Reach with regional flanks gives a median-map bulk volume of **580.130 km³**, compared with [577.144 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/aso-4/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/report.json)
+The [revised survey](../../../../eruptions/aso-4/README.md) has 122 stations. Angular Reach with regional flanks gives a median-map bulk volume of **580.130 km³**, compared with [577.144 km³](https://github.com/siyulai21/tephra-fallout-isopachs/blob/e4827944417b22aa250871d175fcd3b98713c28c/eruptions/aso-4/results/angular-reach+regional-flanks/report.json) on the previous survey. [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png) · [Holdout results](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aso-4/results/angular-reach+regional-flanks/report.json)
 
 The median at the [Shibetsu cliff proxy](#shibetsu-coastal-cliffs) is only 2.12 cm against the logged 10–15 cm range. The new station replaces a distal station in the holdout. The nominal 95% intervals still cover just 19 of 26 outer measurements. The eastern offshore curve remains an extrapolation.
 
@@ -24,7 +24,7 @@ The tables give negative log loss by observation type and nominal 95% coverage f
 | Quadrants | 1.813 (89) | 93.6% | 1.136 (6) | 0.435 (11) | 2.246 (15) |
 | Outer distance band | 2.382 (26) | 73.1% | 4.061 (1) | 0.009 (1) | 2.059 (3) |
 
-**Current primary survey** · [122 sites and holdout scores](../../../../eruptions/aso-4/README.md) · [Three-scale map](../../../../eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)
+**Current primary survey** · [122 sites and holdout scores](../../../../eruptions/aso-4/README.md) · [Three-scale map](https://github.com/siyulai21/tephra-fallout-isopachs/blob/912b649b760d9f29d3045a90ea0bee73125154c6/eruptions/aso-4/results/angular-reach+regional-flanks/deposit.png)
 
 ## Earlier 121-site survey
 
