@@ -2,9 +2,7 @@
 
 ## Local section coverage
 
-**kikai-akahoya** · Of the previously undecided sections, 23 were judged complete and 2 partial. Treat the Nishihara station thicknesses, the U1428A marker and the Suigetsu bed as local K-Ah inventories. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
-
-These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
+The current register has 30 complete local sections and 191 partial sections. These decisions include inferences from survey context. The T-1 and MD98-2195 host limits have less secure margins. Allow for ash outside those intervals.
 
 **187 separate sites** constrain the primary ash and pumice fall of the opening Plinian phase. The input has 159 measurements, 18 minima and 10 intervals. It excludes the welded intraplinian current deposits of Unit B, climactic flow deposits, the widespread later Akahoya ash, tsunami sand and reworked material. A volume fitted to this target represents one eruption phase.
 
@@ -12,7 +10,7 @@ These judgments supersede earlier unresolved coverage labels. They include infer
 
 ## Phase register across the eruption
 
-The [phase table](../../inputs/kikai-akahoya-phases.csv) has **346 readings at 217 sections**. It includes all 187 principal sections, 23 further K-Ah profiles, one island log, five marine cores and a lake core. Only the separately reported Unit A series feeds the published reconstruction. [Machida and Arai (1978), p. 143](https://doi.org/10.4116/jaqua.17.143) distinguish the opening pumice fall, currents and widespread ash fall associated with those currents. The register uses A0 through A4b for opening beds and D for the later ash where separated. A K-Ah marker alone identifies the eruption without demonstrating the fall phase or the entire local sequence.
+The [phase table](../../inputs/kikai-akahoya-phases.csv) has **350 readings at 221 sections**. It includes all 187 principal sections, 23 further K-Ah profiles, one island log, five marine cores, four lake cores and a delta core. Only the separately reported Unit A series feeds the published reconstruction. [Machida and Arai (1978), p. 143](https://doi.org/10.4116/jaqua.17.143) distinguish the opening pumice fall, currents and widespread ash fall associated with those currents. The register uses A0 through A4b for opening beds and D for the later ash where separated. A K-Ah marker alone identifies the eruption without demonstrating the fall phase or the entire local sequence.
 
 **Opening beds.** The [source replay](../../../benchmarks/kikai_airfall.py) uses 302 component readings at 174 Haruta outcrops. Members at each section must share the workbook position and observation date. Use the components' own position even when the total has a rounded fix. Keep proximal and distal equivalents under the same unit name. Exclude the 38 nested tk8 entries, the alternative Takeshima Harbor profile and the questionable A1 at Sataura 1. Preserve numeric minima on the specific beds. The ten A2 readings bound possible co-current fallout from above because the primary share could be smaller than the logged bed. Their attribution remains ambiguous. The principal package intervals below stay separate from this partition.
 
@@ -20,7 +18,9 @@ At nine outcrops without quantified components, 2022102506 (only 3 cm of A0 agai
 
 ### Additional K-Ah sections
 
-Rechecked the [prior exclusions](search.md) and the [65-profile crosswalk](nishihara.csv). [Nishihara et al. (2022), Table S2, column AA](https://doi.org/10.3389/feart.2022.988373.s004) supplies 21 numeric K-Ah beds and two minima (>15 cm at 37 and 49). The original positions are 87–118 km from the vent. Retain the four named cross-references at their own fixes. No addition to nearby A4b is justified. The 41 blanks and `obs` at 53 lack calibrated detection thresholds. The 23 records and four below are `undifferentiated_distal`. Only the two minima have demonstrably partial coverage. For the other 25 infer 23 complete and two partial sections as described above.
+Rechecked the [prior exclusions](search.md) and the [65-profile crosswalk](nishihara.csv). [Nishihara et al. (2022), Table S2, column AA](https://doi.org/10.3389/feart.2022.988373.s004) supplies 21 numeric K-Ah beds and two minima (>15 cm at 37 and 49). The original positions are 87–118 km from the vent. Retain the four named cross-references at their own fixes. No addition to nearby A4b is justified. The 41 blanks and `obs` at 53 lack calibrated detection thresholds. The 23 records are `undifferentiated_distal`. Treat Locs. 1, 37 and 49 as partial and the other 20 as complete at the scale of the local bed.
+
+[Nishihara et al. (2022), Fig. 3B, Table 1 and Fig. 4](https://doi.org/10.3389/feart.2022.988373) support a change for **Loc. 1**. The column shows only an isolated K-Ah lens in the soil beneath P5. Keep the 10 cm reported in Table S2, AA7, but withdraw the inference of a complete local section. Locs. 2, 4, 5, 7-2, 8-1 and 9-1 show continuous beds with material above and below. At Loc. 8-2 the column ends at K-Ah, with no explicit evidence of erosion. At Loc. 6 the figures mark K-Ah, but Table 1 omits it, AA12 is blank and the photograph does not bracket both contacts well enough to recover a thickness. None of these columns assigns the ash to a specific Kikai pulse.
 
 | Field record | Constraint at the original station |
 |---|---|
@@ -38,6 +38,22 @@ At these three cores the ash has sediment above and below. Mark the local sectio
 For T-1, render the [accepted manuscript](https://archimer.ifremer.fr/doc/00226/33774/) p. 29 using `pdftoppm -f 29 -l 29 -singlefile -scale-to 4360 -x 1140 -y 900 -W 566 -H 1320 -png`. In the crop, 0, 0.4 and 0.5 m lie at y ≈ 185, 335 and 373. K-Ah spans y ≈ 224–327. The thinner T-1-1 draws as about 8 cm against 10 cm in the text. Use the enclosing surface-to-tick span, avoiding an exact digitized thickness. Both gross ceilings assume the primary bed is retained. Loss breaks that inference. Sediment focusing, mixing and coring disturbance also limit transfer to the original fall. Test omission of these records before a whole-eruption fit.
 
 **Other holes and field leads.** [Table T2](https://publications.iodp.org/proceedings/346/109/109_t2.htm) puts U1429C at 31°37.0315′ N, 128°59.8503′ E. Its [visual log, p. 44](https://publications.iodp.org/proceedings/346/EXP_REPT/CORES/CORU1429.PDF#page=44) shows an upward-mixed bed in 1H-2 at 124–145 cm. [Sagawa et al. (2018), Table S2, row 5](https://doi.org/10.1186/s40645-018-0168-7) sample NK454 at 145–147 cm only touches this boundary. The 2 cm sample and Lake Biwa BT3 value in AF cannot give a thickness for the hole. Nor can we transfer the tie to U1429A or the disturbed B core. [C9036B](https://doi.org/10.1038/s43247-024-01591-5) contains submarine current deposits. [Haruta and Maeno (2024), P114](https://doi.org/10.18940/vsj.2024.0_215) discuss 406 ash readings but supply no station matrix. Seek those logs and a direct U1429 bed correlation.
+
+### Lake Biwa and the Hii River delta
+
+[Takemura et al. (2010), pp. 149–155, Tables 1–2 and Figs. 1, 3](https://doi.org/10.4116/jaqua.49.147) locate the 2007 piston cores by GPS. We checked the station positions against Fig. 1 and used the depth pairs in Table 2. Each retained K-Ah bed has glassy ash, bubble-wall shards, enclosing fine lake sediments and two logged limits. These are complete sections at the visible-bed scale. Neither grain type nor a single K-Ah correlation separates the source phases. Core focusing or compaction may affect the recovered thickness.
+
+| Core and section | Latitude N | Longitude E | Depth below lake floor | Bed |
+|---|---|---|---|---|
+| BIW07-1, 5-1 | 35°12′57.5″ | 136°00′05.9″ | 5.45–5.47 m | 2 cm |
+| BIW07-2, 2-3 | 35°15′07.6″ | 136°03′00.1″ | 1.45–1.48 m | 3 cm |
+| BIW07-4, 4-2 | 35°20′00.97″ | 136°12′57.68″ | 2.605–2.650 m | 4.5 cm |
+
+At BIW07-3 (1.80–1.85 m) and BIW07-5 (1.95 m) the authors used magnetic susceptibility and dispersed ash. BIW07-6 yielded a block in drilling slime at uncertain depth. [Albert et al. (2019), Fig. 9](https://doi.org/10.1016/j.quageo.2019.01.005) confirm K-Ah chemistry in BIW07-06-1.45 m. This sample identifier adds no second contact. BIW08-A and B have horizon depths only (0.45 and 2.45 m, p. 155). None supplies an additional primary thickness. The same Table 2 identifies distinct, deeper, visible Aira-Tn beds at BIW07-2 through -6 respectively at 8.055–8.165, 4.83–4.94, 6.505–6.625, 9.26–9.41 and 9.54–9.87 m. These belong in the separate Aira assessment. The 2007 Takashima site lies about 440 m from the 1986 Takashima BT10 core.
+
+[Seto et al. (2023), pp. 48, 50–51, 54 and 57, Figs. 1 and 5a](https://doi.org/10.60290/laguna.30.0_47) place HK19 at 35°25′33.8″ N, 132°52′14.5″ E near the Hii mouth. Use this fix from the detailed tephra log. [Hayashida et al. (2022), p. 76](https://doi.org/10.60290/laguna.29.0_75) give 35°25′35.0″ N, 132°52′27.1″ E for the same core, a position discrepancy of about 320 m. Count the core once. In segment 29 a fining-upward bed with three density divisions lies in banded mud. Thin bubble-wall glass dominates, with mean refractive index 1.5124. Both contacts are recorded. The petrographic account places the base at 22.50 m, the lithological account and Table 1 at 22.51 m. The common top at 22.49 m gives an interval of **1–2 cm** for this complete local bed. Exclude the redeposited layer at 21.34–21.36 m in segment 28 (Fig. 5b).
+
+**Other Japanese logs screened.** [Ikehara et al. (2006), pp. 61, 69–70, 73–75, Figs. 1 and 7–9](https://doi.org/10.14825/kaseki.79.0_60) locate MD01-2422 at 32°08.7′ N, 133°51.8′ E. The 1.47–2.24 m K-Ah zone contains microscopic bubble-wall glass (index 1.510–1.513) with no distinct bed. The authors also describe stretching of the upper core. Its 77 cm span provides no secure fall constraint. In MD01-2423 the upper ash is a turbidite and the lower 4.55–4.99 m interval has an erosive base and possible transport. Exclude both. [Nagahashi et al. (2022), Tables 1–2, 5 and Fig. 2](https://doi.org/10.4116/jaqua.61.2111) identify WB6-T1, FM30 in the PL05 pilot core. The isolated 0.3 cm patch near 91.3 cm supplies no preservation calibration for a continuous bed. Do not assign it to piston core PC05. [Nakanishi and Takemura (2015), Figs. 2–4](https://doi.org/10.18940/kazan.60.3_299) correlate glass in D-2, D-4, Y220, Y325, S1 and S2. The sampling windows and glass distributions do not establish bed margins.
 
 ## Event, age and source location
 

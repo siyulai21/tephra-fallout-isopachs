@@ -68,7 +68,11 @@ def test_replay_distinguishes_core_and_pit_locations_without_adding_sites():
     for row in checks:
         assert row["water2020"] == row["water2021"] == ("80" if row in cores else "10")
     included = {r["EvidenceID"] for r in rows(case(CALBUCO)["path"])}
-    assert len(included) == 211
+    previous = {r["EvidenceID"] for r in rows(ROOT / "data/replay/calbuco-2015-pre-segura-fitting.csv")}
+    assert len(previous) == 211 and len(included) == 256
+    assert previous < included
+    assert len({k for k in included - previous if k.startswith("SA-KAL-")}) == 44
+    assert "GA-CALRO-2" in included - previous
     assert {"M-" + r["site"] for r in checks} - included == {"M-EN02", "M-LPT07", "M-LPT08"}
 
 
@@ -123,7 +127,7 @@ def test_coastal_detail_resolution(slug, lon, lat, span, seconds):
     np.testing.assert_allclose(z, sample(tile, x, y), atol=0.001)
 
 
-@pytest.mark.parametrize("slug,count,key", [(PALMA, 192, "la_palma"), (CALBUCO, 73, "calbuco")])
+@pytest.mark.parametrize("slug,count,key", [(PALMA, 192, "la_palma"), (CALBUCO, 113, "calbuco")])
 def test_distinct_map_layers_and_coverage(slug, count, key):
     record = case(slug)
     with atlas_terrain(slug):
@@ -133,6 +137,12 @@ def test_distinct_map_layers_and_coverage(slug, count, key):
     children = np.concatenate([panels[n - 1].indices for n in region["detail_numbers"]])
     assert len(children) == count
     np.testing.assert_array_equal(visible, np.sort(children))
+    if slug == CALBUCO:
+        # The five stations south of Lago Rupanco fall north of the inset.
+        ids = [r["EvidenceID"] for r in rows(record["path"])]
+        outside = set(ids) - {ids[i] for i in visible}
+        assert {k for k in outside if k.startswith("SA-KAL-")} == {
+            f"SA-KAL-{i}" for i in range(39, 44)}
     maps = json.loads((release(slug) / "deposit.json").read_bytes())["map_views"]
     local = manifest["basemap_shoreline"][key]
     for view in maps.values():

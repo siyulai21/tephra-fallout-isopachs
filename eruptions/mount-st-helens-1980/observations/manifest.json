@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/mount-st-helens-1980-expanded-fitting.csv",
-  "input_sha256": "9701ae3da12ba75a26a9c56d8789a80ee8c53b5f8ae009adae77b72413b07819",
+  "input_sha256": "c0664762c86c37dc54e436cf28fe89c635fde149d405b2c842163acb95ab8880",
   "presentation": {
     "title": "Mount St. Helens eruption",
     "age": "18 May 1980",
-    "target": "May 18 fallout \u00b7 1980 survey and seven preserved sections",
+    "target": "May 18 fallout \u00b7 field survey, lake beds and preserved ash",
     "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
   },
   "projection": "+proj=laea +lat_0=46.19919064 +lon_0=-122.1889974 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,11 +13,11 @@
     46.19919064
   ],
   "reported_counts": {
-    "Lower limit": 25,
+    "Lower limit": 28,
     "Measured": 182,
     "Range": 6
   },
-  "n_rows": 213,
+  "n_rows": 216,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -91.78204121986828,
@@ -216,9 +216,9 @@
       "file": "detail-08.png",
       "bounds_km": [
         154.67034384727845,
-        37.493299729252065,
-        226.76433332840563,
-        198.50424515427792
+        46.351832039701726,
+        183.4531200995413,
+        129.92728145246025
       ],
       "input_rows": [
         64,
@@ -232,49 +232,60 @@
         72,
         73,
         74,
+        176
+      ]
+    },
+    {
+      "file": "detail-09.png",
+      "bounds_km": [
+        183.4531200995413,
+        2.884698393296107,
+        252.1244739023286,
+        86.38424759275279
+      ],
+      "input_rows": [
         75,
-        76,
         77,
         78,
+        79,
+        81,
+        82,
+        83,
+        91,
+        92,
+        93,
+        94,
+        95
+      ]
+    },
+    {
+      "file": "detail-10.png",
+      "bounds_km": [
+        188.5863696684612,
+        86.38424759275279,
+        278.03028932183736,
+        193.9850214538271
+      ],
+      "input_rows": [
+        76,
+        80,
         84,
         85,
         86,
         87,
         88,
         89,
-        176,
-        177
-      ]
-    },
-    {
-      "file": "detail-09.png",
-      "bounds_km": [
-        226.76433332840563,
-        -8.377140558762134,
-        278.03028932183736,
-        198.16347114375384
-      ],
-      "input_rows": [
-        79,
-        80,
-        81,
-        82,
-        83,
         90,
-        91,
-        92,
-        93,
-        94,
-        95,
         116,
         117,
         118,
         119,
+        177,
         178
       ]
     },
     {
-      "file": "detail-10.png",
+      "file": "detail-11.png",
       "bounds_km": [
         278.03028932183736,
         8.910450879355782,
@@ -302,11 +313,14 @@
         113,
         114,
         115,
-        179
+        179,
+        215,
+        216,
+        217
       ]
     },
     {
-      "file": "detail-11.png",
+      "file": "detail-12.png",
       "bounds_km": [
         342.9574086447646,
         12.229066076827458,
@@ -341,7 +355,7 @@
       ]
     },
     {
-      "file": "detail-12.png",
+      "file": "detail-13.png",
       "bounds_km": [
         591.7032607520157,
         -16.259144914078266,
@@ -369,7 +383,7 @@
       ]
     },
     {
-      "file": "detail-13.png",
+      "file": "detail-14.png",
       "bounds_km": [
         567.2828674020113,
         141.6001195413544,
@@ -395,7 +409,7 @@
       ]
     },
     {
-      "file": "detail-14.png",
+      "file": "detail-15.png",
       "bounds_km": [
         738.0587330672175,
         15.024348228335967,
@@ -407,7 +421,7 @@
       ]
     },
     {
-      "file": "detail-15.png",
+      "file": "detail-16.png",
       "bounds_km": [
         38.577242455817895,
         -0.6724096654258567,
@@ -447,41 +461,42 @@
       3,
       4,
       5,
-      15
+      16
     ],
     "observations": 77,
     "split_details": [
       {
         "original_detail": 6,
-        "regional_detail": 15
+        "regional_detail": 16
       }
     ]
   },
   "row_sources": "data/inputs/mount-st-helens-1980-phases.csv",
-  "row_sources_sha256": "9775787f0ac71dd6d7053e632205453a352a17b3ee3029c642499fe13798ed70",
+  "row_sources_sha256": "86c6735a43dc87b82f254dfe6b178ac6c2ee3f3f05972cc6d5dc6f7913fd17f0",
   "reported_input": "data/inputs/mount-st-helens-1980-expanded-reported.csv",
-  "reported_input_sha256": "3fd1f3e0410ac640eccf35897250cb754496257d8d91b0c64b62532d18fb880f",
-  "audit": "data/audits/mount-st-helens-1980/preserved-provenance.json",
-  "audit_sha256": "82d5c55b903d13e21c67f94ca2900673757a0779910bef819eb60e74c9df3c0a",
+  "reported_input_sha256": "869ca19ab3822c69b86043541e89be96e6d1c3fe9e7efceef179dcf57a478bc4",
+  "audit": "data/audits/mount-st-helens-1980/ritzville-provenance.json",
+  "audit_sha256": "a391acbe9f2c13549c02138a7d999152546217efc8c262f083b8a0a792d371ca",
   "files_sha256": {
-    "overview.png": "114393a4d11a39ef6d9e607369ab21d4e6f24d16f09033f9846cf7d51164c810",
-    "detail-01.png": "865005dc43813cf6c28edae3c89eaf405f240d3b7bfde5766ce906c6c17394c2",
-    "detail-02.png": "526328a6dabb6e0531af0ad8946ac3df0ef5303e4115e1b4e6549647d92d9464",
-    "detail-03.png": "033f4683b52d64e88faabe4c16f141f155505bb7da470731bdf22d35d459d0f6",
-    "detail-04.png": "817514cedfa9234cc0bccb9c443461b9da806cc5b780ad71b7715980146f04fb",
-    "detail-05.png": "de1886d3578019b775ae11e0fce7546c7b10d2d519b0be799f7307b2311e2033",
-    "detail-06.png": "0d1ca88cbcc58132a43dfab5b1556abb5bf8fcbfd9f9a4e5a19c3267c5a9a231",
-    "detail-07.png": "e2d1a718208e46a3a5350fa059830a4a9100851af3bb387db38dae0c547fb539",
-    "detail-08.png": "b4a0a8e4e63c6ff90ac723e1569492377e216cae04347f017e7c88d6e267d808",
-    "detail-09.png": "a1f1d3be15624d3e1386533739477d0641201a3966026ba0cf812431041aebea",
-    "detail-10.png": "9221e553d5fd0333aad27276c3514b62e4ff9af9f3b4c6b9e9e999eaa999b2d4",
-    "detail-11.png": "a77f6d10515d4ce4a58ab939a4b0549bdc83b5cfee708a29222ab25a4d221bfd",
-    "detail-12.png": "045c1bd3dae2c6550d734771d491b21bef0f5da18ebbf1dbe80837816d140dd1",
-    "detail-13.png": "8202e8f9cdf28fdfbd08a29a49a473bc5fe64084868929300a8430bb08c693ed",
-    "detail-14.png": "d8eb120ae959ddeba223545d563e0886ee938e50447be92d3bedfb1d05382af8",
-    "detail-15.png": "13dfa6dd899b35f6d6cff01cfeab0501fc96562d34153a95a3282aafddbed4d3",
-    "near-vent.png": "9f69b03ae523f84ffe8635daf91254bbe30db0e38d087fe37a67fed73b334223",
-    "sites.csv": "0a2e86e032d4acb79ddad2bee92bdc4d37655783a6a8174e06adae93e0a0f814",
-    "README.md": "6c4b6a29202ac3e0edc31fdf57bb13f5e971b5236757bdd50453eb64c2cc9264"
+    "overview.png": "00c9b3cfee92c8cc966e79b6cc3cc5ff400cb2853a7d64d5ef0cb6875463b9a7",
+    "detail-01.png": "150e458dab43bd1cb9769e01c83c6f1ff7cef03e04248105dbdbd3fbbbae5f14",
+    "detail-02.png": "c1c711c78db09aae7a1348537a122de9207ac1c4cee5ec0a7f3dd13da82ecdbf",
+    "detail-03.png": "52e91cf1316429730690b5428a7b334ad25f7b67a9b49d9771a9b827b9ec6f84",
+    "detail-04.png": "674bf9cf2f2e5b426b9a4c491e6c63b2505b4124bf80011689c4070fe3170a61",
+    "detail-05.png": "e31567a50031071dd852a8580948fd0202271eb9c277b81dda910208721c41b4",
+    "detail-06.png": "4a31e08349e56f0d36eadcdb810ba9f7a8fcad5a2a6c93192c9dc57416fe5d2e",
+    "detail-07.png": "c6287023a31548cebfc14fe86fe45a23134dc6312bfe4824188ab9f869b7d3f4",
+    "detail-08.png": "3b85a4d2ce1d387d95493eaed57a44da71613090241e2348b4b3a91682991119",
+    "detail-09.png": "4b781a39ec42976dd3addf7705602243c704bbf0dfc2f2afd4234ecebf4e846f",
+    "detail-10.png": "024690f9b3ff4eecaf35bf6ab102e4ae05f97111089dd6e1fcc79a0f0c42ef08",
+    "detail-11.png": "1c4805d79a2e338c54a4a87fab5176be0ceb185017c7477c67fc52da2bab3269",
+    "detail-12.png": "8d9a6bb7d3efb1b334e793449e92675cedd04168cf63a74870712cc76e535b3d",
+    "detail-13.png": "dd27d6ebc844baa8b15d99632db7674a0ba5dc25108768671c17675c2c2ace68",
+    "detail-14.png": "417657ce417cbaaa6c551a15c1fabff37f2ee04c3f74745e569f498e6d7ea1bf",
+    "detail-15.png": "7da782a8c2e357832b7b944e698a7e98cd3c1a01f2fa3ef34aadab5b3639fa72",
+    "detail-16.png": "fe1c5598953e718f1fe8ca76f7c634adaef2a108c7efc3379356a1ad86544b82",
+    "near-vent.png": "9ff5e0616709b87d553eb40dac6142c5722b075ca5ffb15e58001e2a9098a2fa",
+    "sites.csv": "f1d1a51826c329c82e6c06a5dffb38c843d7c4c0a82edcd2326d96be75b3463d",
+    "README.md": "52eb4dc887dfd019c7adee5b7a7f531ea4fe61d8d25247d3b9059ca6f746dac0"
   }
 }

@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/taupo-232-expanded-fitting.csv",
-  "input_sha256": "9c874ab0437647d5c197c984cf22c047e25a4f9034d971eea54f752fb9e15346",
+  "input_sha256": "179d3a4ee62c5e9897c7d6b015f8fc7baea3e4beb84e0f7f760ed63ed348c4e3",
   "presentation": {
     "title": "Taup\u014d eruption",
     "age": "232 CE",
-    "target": "Preserved Y1\u2013Y5 fallout \u00b7 248 of 257 sites give minima",
+    "target": "Preserved fallout including late ash \u00b7 249 of 262 sites give minima",
     "age_source": "https://doi.org/10.1177/0959683611425551"
   },
   "projection": "+proj=laea +lat_0=-38.789611041 +lon_0=176.034004381 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -13,17 +13,17 @@
     -38.789611041
   ],
   "reported_counts": {
-    "Lower limit": 248,
-    "Measured": 7,
+    "Lower limit": 249,
+    "Measured": 11,
     "Range": 2
   },
-  "n_rows": 257,
+  "n_rows": 262,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
-    -83.63563761183116,
-    -66.38748981149874,
-    116.7226670302468,
-    171.56805342455036
+    -142.37485261932846,
+    -117.25339756616657,
+    756.6133142577949,
+    324.04555041675815
   ],
   "colour_limits_cm": [
     0.1,
@@ -247,15 +247,16 @@
     {
       "file": "detail-11.png",
       "bounds_km": [
-        69.95995081430435,
-        -51.72550982944275,
-        90.6277360979374,
-        -14.427935103764186
+        69.90841180784392,
+        -52.22521410947214,
+        90.67927510439783,
+        -14.376396097303756
       ],
       "input_rows": [
         252,
         253,
-        258
+        258,
+        263
       ]
     },
     {
@@ -475,10 +476,10 @@
     {
       "file": "detail-22.png",
       "bounds_km": [
-        -75.6914707971133,
-        82.36024193087057,
-        33.457496935746974,
-        163.6238866098325
+        -84.96991266404757,
+        81.40327259033475,
+        34.414466276282795,
+        164.58085595036835
       ],
       "input_rows": [
         248,
@@ -487,11 +488,26 @@
         254,
         255,
         256,
-        257
+        257,
+        262
       ]
     },
     {
       "file": "detail-23.png",
+      "bounds_km": [
+        422.4754466439946,
+        114.45160831395789,
+        715.4371483855558,
+        282.8693845445191
+      ],
+      "input_rows": [
+        259,
+        260,
+        261
+      ]
+    },
+    {
+      "file": "detail-24.png",
       "bounds_km": [
         -8.314632913879949,
         -17.5,
@@ -503,7 +519,7 @@
       ]
     },
     {
-      "file": "detail-24.png",
+      "file": "detail-25.png",
       "bounds_km": [
         -4.984715489020143,
         -17.5,
@@ -520,7 +536,7 @@
       ]
     },
     {
-      "file": "detail-25.png",
+      "file": "detail-26.png",
       "bounds_km": [
         -7.5,
         -15.269816154490181,
@@ -545,7 +561,7 @@
       ]
     },
     {
-      "file": "detail-26.png",
+      "file": "detail-27.png",
       "bounds_km": [
         -0.17613228412960613,
         -17.5,
@@ -563,7 +579,7 @@
       ]
     },
     {
-      "file": "detail-27.png",
+      "file": "detail-28.png",
       "bounds_km": [
         11.65,
         -16.991826214682444,
@@ -584,7 +600,7 @@
       ]
     },
     {
-      "file": "detail-28.png",
+      "file": "detail-29.png",
       "bounds_km": [
         10.401054093194084,
         -15.619493044334181,
@@ -597,7 +613,7 @@
       ]
     },
     {
-      "file": "detail-29.png",
+      "file": "detail-30.png",
       "bounds_km": [
         9.037750698850495,
         -10.64595120799425,
@@ -612,7 +628,7 @@
       ]
     },
     {
-      "file": "detail-30.png",
+      "file": "detail-31.png",
       "bounds_km": [
         8.454117653888375,
         -5.074349666178022,
@@ -656,81 +672,82 @@
       6,
       9,
       12,
-      24,
       25,
       26,
-      28,
+      27,
       29,
-      30
+      30,
+      31
     ],
     "observations": 112,
     "split_details": [
       {
         "original_detail": 1,
-        "regional_detail": 24
-      },
-      {
-        "original_detail": 2,
         "regional_detail": 25
       },
       {
-        "original_detail": 3,
+        "original_detail": 2,
         "regional_detail": 26
       },
       {
-        "original_detail": 7,
-        "regional_detail": 28
+        "original_detail": 3,
+        "regional_detail": 27
       },
       {
-        "original_detail": 10,
+        "original_detail": 7,
         "regional_detail": 29
       },
       {
-        "original_detail": 13,
+        "original_detail": 10,
         "regional_detail": 30
+      },
+      {
+        "original_detail": 13,
+        "regional_detail": 31
       }
     ]
   },
   "row_sources": "data/inputs/taupo-232-phases.csv",
-  "row_sources_sha256": "abba32962c3c678f1b9879fb2f5ee6afded3764b69371394168fb38b25e2ff01",
+  "row_sources_sha256": "fddf9b13c67eeb4d463ca8184b70833329d511ffdb5a794ce0e411a054048a86",
   "reported_input": "data/inputs/taupo-232-expanded-reported.csv",
-  "reported_input_sha256": "d5c7d0863aa5622e3e1b6ba09e9f6f4fae6a2dc0fedcc1568096e671564c70e0",
-  "audit": "data/audits/taupo-232/phase-provenance.json",
-  "audit_sha256": "2dc259c524366abe6a2cab8238a7ef291afb9dd98da9d435273865901f52bbdb",
+  "reported_input_sha256": "79260c96c39e6a775066ce1e871368e79524139c6e61f48537356517c5a34e19",
+  "audit": "data/audits/taupo-232/hikurangi-provenance.json",
+  "audit_sha256": "eb7fed5ab6deba11dc2297ac2eab13346a77e232280fa9b0c721b8626281ddc2",
   "files_sha256": {
-    "overview.png": "8cb52db078eaabb101b3656596e8a72931ad3413d786593f03bfad76e1ef78de",
-    "detail-01.png": "9005d9ced34885591cd0e97453b9dbbb8e4cc736bd0ba70d007bfe9ae5b739ab",
-    "detail-02.png": "3ab4a9d231e3519dfe461160edae51d1147eff24af56d8f1302ddb29a66369c9",
-    "detail-03.png": "ff1da10d8ae462ddd3ad80ec1a0416272b9d1b9490aa54a99cae102faddbcc33",
-    "detail-04.png": "61fcc4bd32d3784dcb410ae434c2b3ee6c814c5e1d09ee2ef5de7321e115435c",
-    "detail-05.png": "e627dee0a17d22f4c7c54422058759101cb55e1935d42f440280bf076334cf28",
-    "detail-06.png": "c64d3b420de48c311ab6eb3b6b223a2c346c8d071e2d0c5726361008e81ca377",
-    "detail-07.png": "3f20eb85e832b23e05ad82bb1581f166416cb81ddbf9fe1b20e839fabd2c18e4",
-    "detail-08.png": "2b6a41d553721da021144d65f0ba3d9a59da68c5c818796c09f77a87744b6cff",
-    "detail-09.png": "ded8332a37b14d2d8cfcb7ea8aa44a9905459c14ffeca966071f615938ca6f86",
-    "detail-10.png": "154149fc8b8992cb33989c098c13707455efa8b9846bd92fc190d3b132b0b937",
-    "detail-11.png": "c84426d8258b4a4e7a3778d4a11ea70570e8a6340d35a951768a72679ea49c79",
-    "detail-12.png": "289ce2fa296716613a83837009222fdf636587770124ef21624e2180207c76dd",
-    "detail-13.png": "8fe469b8504249014a033a995a5f3697b82d25aa285b5a4016386ad171447ddb",
-    "detail-14.png": "54f98b8e3abf917fa1105d112767175cac9d66da6fc9d1d1e7821d9b255dfd9a",
-    "detail-15.png": "01493ebd775d1c4f5abee01b1d9558ccb0da35c0ad74ab06999bd89ce27c6860",
-    "detail-16.png": "fde35e54f0c3f2f69772efcf381895e6e3fbe98579f5b412f86810c025ec1375",
-    "detail-17.png": "33c63ab148d2f5c040cde70737b1d809a7a0541929cc08930f1a66780d49ac7f",
-    "detail-18.png": "f0d2f2ad3f8553648be531da9e000f209cb80700aa010f8e90caae97368f5921",
-    "detail-19.png": "d0cd1555358dc784377f0dd166d5482886d017c7976078ab7b62e5f9833d7139",
-    "detail-20.png": "562f0ef74e3cf86e5e0702144dfa2a7f4bec90714ddd2865de7cd6fa41d9ee8d",
-    "detail-21.png": "6e3d7079ce86439859a6c63d1c9a20fd2e7dd570ac94eaac6c885a43b83f9d36",
-    "detail-22.png": "845f26007829145fb0fe0f03b86bde4d97f0254996d2b456e61094fe49515027",
-    "detail-23.png": "ebcdb50d59cc9fe51e8029721fcd9509dda9929134b319cfce42c83d303b2f44",
-    "detail-24.png": "c9dbad453a466046a486f11ad16f5bc1726951b00f19fdcea2d28e937e866db7",
-    "detail-25.png": "d1352da9e08ea2dacce4d6993d42ef97d4511fbeb5d645c06390b7d4c5f8dc9b",
-    "detail-26.png": "77c999d3a81dd901aaeff152cbe6810e7d8c7f18bd6678f9133892b61a6a030d",
-    "detail-27.png": "66ef9182dff242d62f9d37e46706365331b9afcf05d6ebc9d9de8b37498c2fd5",
-    "detail-28.png": "e1386078546a126c02d718e1df5b48c88c70a369f56b2917a1b443399c0973da",
-    "detail-29.png": "1d5755fd2c6dbdb153dad1939214bfc3ec388e16cd5b159d4bfafa468c501a09",
-    "detail-30.png": "07a9ee5bf0434e9ffd8cbbcf2295650cd3842f2d18da6b6cedfb5b2fff1c9f45",
-    "near-vent.png": "801c89c93043d2150ca3cdce67fb53874ef290ff8ae24f2345c8d7b19d5416bc",
-    "sites.csv": "4fd7cfeaea616c6631b7da2d8ed70d19d13790a8e13e6a6eabcd004e7c5c8464",
-    "README.md": "f8ba368df7a341e16b094aa1fc66e2684a9f7fc0438d2ff2d7ad97b5a5ae60b2"
+    "overview.png": "c9642ce325626f73992ed4861a786e26a868f8459731d67c1f21ef54990ffac1",
+    "detail-01.png": "a04e7a91cedbe63c8216897f07ecccba6b4387bde3be93740f6b736692f0b203",
+    "detail-02.png": "e6fdef8eeac8266f4b0bfb60ee3348847240624159973b77a6217cd0a56e2e35",
+    "detail-03.png": "956a878e19e7e4d70885e02017500ed57de5160bc2220d75224915c845fa0ce5",
+    "detail-04.png": "f082f223985f533ded975b089d42900e283f38a681e1c42145e33b465e4f169f",
+    "detail-05.png": "35edbdc65bd1284c6d772da476198731f4eaa477cb4663b25eecd5854edb21af",
+    "detail-06.png": "21ba31095cb5731299b956e1c059634aa5d2933a40a08debb73834d99c3719ea",
+    "detail-07.png": "3c18346866d385cda72cd616e2564a3537b56c1d23ad79b21e5220ddb41e0799",
+    "detail-08.png": "5cdd92594114f4c8bbc9e0dba60c5b23fee43d2ae3b40561bc5d90e239bd0ea2",
+    "detail-09.png": "6809fe3405781484f6e88fd9575c2ab9de4153f09decdb289df65eac1945e5f1",
+    "detail-10.png": "fae38fcc1014e97a81481e45970bee63d05a56183b30694ca512091b998d2598",
+    "detail-11.png": "30d7c1d71d5dc0f2e6061da77adf91c0b7d54a277b2d2991df833198a021c83f",
+    "detail-12.png": "b46b30ec6ba96eb887a6ec21026f73cb3cdefff887665d2b553381ecb6bc2ebc",
+    "detail-13.png": "e78bc43c08d17246451978ec664935d77f7bb9251e3658224990da668529f8d4",
+    "detail-14.png": "c9a9a5f7b127705f32db6848e8542fcc695a61d2606f699d0fa77284b2357576",
+    "detail-15.png": "69225e80af11f5386833e6e91e2828f804106d85c4ad5aa9bbc27398cb2bc416",
+    "detail-16.png": "57010665b72ac0661c0af9489d804128523cb1baeb2c4e1b5c4027035108b537",
+    "detail-17.png": "c95ce0cb46797883b174bb556fe7607dd7e2570e32ab2ade71e16478119f7e0f",
+    "detail-18.png": "cd52c8e1532e9a4f1d045a84879c66efc67bf00195f7e0ea81428e4f5981b107",
+    "detail-19.png": "acad41e6fd164a3efffffeacc539bc706a7c68d46c8113e77e146b23c71cb3f5",
+    "detail-20.png": "a1775644e6dd98e6a08a4e6604b72f180d292faf6e1b3415609f28329d1edc53",
+    "detail-21.png": "105f56d2ebe6419c4b52367d6fffd31f9a6a08082932ca921aabb5cf57b3f09c",
+    "detail-22.png": "51c17bed50b0275fdfdcaa84c84b63d4d65c91181e2129af32ec444d8b1f4e04",
+    "detail-23.png": "75346ef2e60d489ce1a78c5c60cc48231823d7f55590e0f7e2b401a548ec1fd4",
+    "detail-24.png": "df1a504fdb06c091fe9df89ba1ef5d585c1dc054cb6209790c2bb3f20f8b617a",
+    "detail-25.png": "27ce0af9f0c0e865359de2e1383b5f18b8e95b12f385e697c143088a3084844e",
+    "detail-26.png": "ede3b200530c5f9696831242a155f6acd19d7a2715f631f7685a49c180cf0ba9",
+    "detail-27.png": "680777e2b9e1c34daef5d5537d8e48497b7841393d6c2c25b823e19242085b32",
+    "detail-28.png": "535de8d43b19874bdd4e4710f880d02c5e34e435cc36d1f49c610b02c35cf9d8",
+    "detail-29.png": "066471662f1ba546c360b55b7e05a8dac792877f0391ad701b18eec13cc7c605",
+    "detail-30.png": "9535da64a8c82d1579cfb71d86a043d376fef2e3df1d760c428347b6f083ef0a",
+    "detail-31.png": "c473c1efbb98e052bf12e9280cf4ef4e88b627a10f2dfbd28c7a925dc4da63d0",
+    "near-vent.png": "3a9c58d3dc7ad274e8629b3dafe5c32af903cdda0149847ae568c63c3cfe8b88",
+    "sites.csv": "5d0b3f8123cad3bd11446d0f8a0d8956474730bba323888f1ea09a27f52df4d6",
+    "README.md": "670ef7177df6f461af805d8e09dfdb9f1c89d5233e11ea489e5228b89ee89808"
   }
 }

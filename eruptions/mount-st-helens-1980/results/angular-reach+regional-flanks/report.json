@@ -4,19 +4,19 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "46a81274cd069a2443c08230897421629693ac5b9adbcc51739d27a834e46483",
+    "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Mount St. Helens eruption",
-    "input_sha256": "9701ae3da12ba75a26a9c56d8789a80ee8c53b5f8ae009adae77b72413b07819",
+    "input_sha256": "c0664762c86c37dc54e436cf28fe89c635fde149d405b2c842163acb95ab8880",
     "inventory_sha256": "e66ecbfda4e8286beb464e762c7f7c87e700fb60634dfe24b9fd07ea9c1341a2",
     "presentation": {
       "title": "Mount St. Helens eruption",
       "age": "18 May 1980",
-      "target": "May 18 fallout \u00b7 1980 survey and seven preserved sections",
+      "target": "May 18 fallout \u00b7 field survey, lake beds and preserved ash",
       "age_source": "https://volcano.si.edu/volcano.cfm?vn=321050&vtab=Eruptions"
     },
-    "reported_source_sha256": "3fd1f3e0410ac640eccf35897250cb754496257d8d91b0c64b62532d18fb880f"
+    "reported_source_sha256": "869ca19ab3822c69b86043541e89be96e6d1c3fe9e7efceef179dcf57a478bc4"
   },
-  "observations": 213,
+  "observations": 216,
   "training_rows": [
     181,
     196,
@@ -157,8 +157,11 @@
     100,
     104,
     114,
+    215,
     105,
     103,
+    216,
+    217,
     102,
     106,
     101,
@@ -235,7 +238,7 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "9701ae3da12ba75a26a9c56d8789a80ee8c53b5f8ae009adae77b72413b07819",
+    "input_sha256": "c0664762c86c37dc54e436cf28fe89c635fde149d405b2c842163acb95ab8880",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "crosswind",
@@ -298,28 +301,28 @@
       },
       {
         "start_km": 96.0,
-        "axis_deg": 66.92776512907244,
+        "axis_deg": 67.2743343257461,
         "gap_deg": 315.999427689808,
         "centre_deg": 248.04691439712167,
         "strength": 1.0
       },
       {
         "start_km": 135.76450198781714,
-        "axis_deg": 68.29358275671586,
+        "axis_deg": 68.48111008344193,
         "gap_deg": 315.999427689808,
         "centre_deg": 248.04691439712167,
         "strength": 1.0
       },
       {
         "start_km": 192.0,
-        "axis_deg": 70.92997623952671,
+        "axis_deg": 70.98607951954862,
         "gap_deg": 319.00295262012145,
         "centre_deg": 249.54867686227834,
         "strength": 1.0
       },
       {
         "start_km": 271.5290039756343,
-        "axis_deg": 72.51860967084997,
+        "axis_deg": 72.51711706429401,
         "gap_deg": 319.00295262012145,
         "centre_deg": 249.54867686227834,
         "strength": 1.0
@@ -337,7 +340,7 @@
     ],
     "distal_centres": 66,
     "inner_centres": 3,
-    "station_max_error_log10_cm": 0.0035274440264830287
+    "station_max_error_log10_cm": 0.0035203044170603603
   },
   "validation": {
     "distal": {
@@ -345,8 +348,8 @@
       "minimum": 3,
       "upper": 0,
       "interval": 0,
-      "measured_nll": 1.9306310224503893,
-      "minimum_nll": 1.000783460651821,
+      "measured_nll": 1.927315129676293,
+      "minimum_nll": 0.9930604760555926,
       "upper_nll": null,
       "interval_nll": null,
       "coverage50": 0.4117647058823529,
@@ -355,24 +358,24 @@
     },
     "geographic": {
       "measured": 182,
-      "minimum": 25,
+      "minimum": 28,
       "upper": 0,
       "interval": 6,
-      "measured_nll": 1.5784534740791492,
-      "minimum_nll": 1.3077629358160419,
+      "measured_nll": 1.5789198276787606,
+      "minimum_nll": 1.0379383707505425,
       "upper_nll": null,
-      "interval_nll": 4.356554091820818,
-      "coverage50": 0.6147163735221136,
-      "coverage95": 0.9287147861626041,
+      "interval_nll": 4.331805079876933,
+      "coverage50": 0.593719165085389,
+      "coverage95": 0.9283301707779886,
       "checks": true
     },
     "quadrants": {
       "measured": 182,
-      "minimum": 25,
+      "minimum": 28,
       "upper": 0,
       "interval": 6,
-      "measured_nll": 3.519844955492156,
-      "minimum_nll": 2.2794481863442826,
+      "measured_nll": 3.521591253647442,
+      "minimum_nll": 2.4106383394191724,
       "upper_nll": null,
       "interval_nll": 5.010003506415601,
       "coverage50": 0.03508771929824561,

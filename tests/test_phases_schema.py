@@ -251,12 +251,15 @@ def test_ilopango_field_stops_and_excavations():
 
 def test_hudson_section_contacts_do_not_assign_pulses():
     groups = sections("hudson-1991")
-    for key in ("H91-C-LM05", "H91-C-CCL1_01", "H91-C-CCL2_06", "H91-T-LM_W04", "H91-LJe14B-E1",
+    for key in ("H91-C-LM06a",
+                *(f"H91-T-CCL{lake}_S{i:02d}" for lake in (1, 2, 3)
+                  for i in range(1, 7) if (lake, i) != (2, 6)),
+                "H91-C-LM05", "H91-C-CCL1_01", "H91-C-CCL2_06", "H91-T-LM_W04", "H91-LJe14B-E1",
                 *(f"H91-T-CCL{lake}_G{i:02d}" for lake in (1, 2) for i in range(1, 7)),
                 *(f"H91-T-LS_W{i:02d}" for i in range(1, 7)), "H91-T-LS_G05", "H91-T-LS_G06"):
         bed, = groups[key]
         assert (bed["SectionCompleteness"], bed["PhaseAttribution"]) == ("complete", "unknown")
-    assert groups["H91-C-LM06a"][0]["SectionCompleteness"] == "partial"
+    assert groups["H91-T-CCL2_S06"][0]["SectionCompleteness"] == "partial"
     assert "H91-T-LS_G04" not in groups
     assert groups["H91-T-CCL3_G01"][0]["SectionCompleteness"] == "partial"
 
@@ -358,7 +361,13 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 30
+    assert len(groups.keys() - original) == 34
+    for key, low, high in (("BIW07-1", 2, 2), ("BIW07-2", 3, 3),
+                           ("BIW07-4", 4.5, 4.5), ("HK19", 1, 2)):
+        bed, = groups["KA-" + key]
+        assert endpoints(bed) == (low, high)
+        assert (bed["SectionCompleteness"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
+            "complete", "undifferentiated_distal", "unknown")
     opening = "A0+A1+A2+A3+A4a+A4b"
     assert [(r["Phases"], r["Thickness"], r["SectionCompleteness"]) for r in groups["KA-MIY88"]] == [
         (opening, "10", "complete"), ("D", "30", "complete")]
@@ -376,7 +385,7 @@ def test_kikai_components_and_distal_markers():
         row, = groups[key]
         assert (row["SequenceScope"], row["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert (row["SectionCompleteness"] == "partial") == (
-            key in {"KA-T-1", "KA-MD98-2195", "KA-N22-37", "KA-N22-49"})
+            key in {"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-N22-37", "KA-N22-49"})
     assert {k: groups[k][0]["Thickness"] for k in marine} == marine
     assert groups["KA-N22-7-2"][0]["Lon"] != groups["KA-2023021204"][0]["Lon"]
     assert groups["KA-N22-37"][0]["Limit_cm"] == "15" and "KA-N22-53" not in groups
@@ -388,6 +397,14 @@ def test_kikai_components_and_distal_markers():
 
 def test_marine_markers_share_a_core_but_keep_their_own_intervals():
     kikai, aira, aso = map(sections, ("kikai-akahoya", "aira-osumi", "aso-4"))
+    for n, depth in ((2, 11), (3, 11), (4, 12), (5, 15), (6, 33)):
+        bed, = aira[f"AT-BIW07-{n}"]
+        assert endpoints(bed) == (depth, depth)
+        assert bed["SectionCompleteness"] == "complete" and bed["SequenceScope"] == "undifferentiated_distal"
+        if n in (2, 4):
+            shallow, = kikai[f"KA-BIW07-{n}"]
+            for axis in ("Lon", "Lat"):
+                assert abs(Decimal(shallow[axis]) - Decimal(bed[axis])) < Decimal("0.0000001")
     for core, thickness in (("KH82-4-8", ("5", "5")), ("KH76-2-7", ("12", "10")), ("CSH1", ("32", "12"))):
         shallow, = kikai["KA-" + core]
         deep, = aira["AT-" + core]
@@ -751,9 +768,12 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
 
 
 @pytest.mark.parametrize("slug,extra", [
-    ("calbuco-2015", {"TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10"}),
+    ("calbuco-2015", {"TEPU-T5", "RO-DF02", "RO-DF06", "RO-DF08", "RO-DF09-1", "RO-DF10",
+                       "GA-CALRO-2"} | {f"SA-KAL-{n:02d}" for n in range(1, 58)
+                                       if n not in {6, 12, 18, 19, 20, 21, 22, 31, 35, 36, 47, 49, 54}}),
     ("mount-st-helens-1980", {"MSH-OBS-20N", "MSH-OBS-22N", "MSH-SK83-GP", "MSH-SK83-BB",
-                              "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186"}),
+                              "MSH-UA3166", "MSH-UA3167", "MSH-UA3168", "MSH-UA3180", "MSH-UA3186",
+                              "MSH-G81-A", "MSH-G81-D", "MSH-G81-E"}),
     ("cordon-caulle-2011", {"PC-" + k for k in
                             ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4")}),
 ])
@@ -774,7 +794,10 @@ def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
             if key in reported:
                 for field in ("Lon", "Lat", "Vent Lon", "Vent Lat"):
                     assert Decimal(bed[field]) == Decimal(reported[key][field])
-        if slug == "calbuco-2015" and key in reported:
+        if slug == "calbuco-2015" and key == "M-KAL-49":
+            assert [r["Thickness"] for r in beds] == ["1", "5"]
+            assert reported[key]["Thickness"] == "6"
+        elif slug == "calbuco-2015" and key in reported:
             bed, = beds
             for field in ("Kind", "Thickness", "Limit_cm", "Lower_cm", "Upper_cm"):
                 assert bed[field] == reported[key][field]
@@ -816,6 +839,44 @@ def test_caulle_station_columns_and_limits():
     assert [r["Thickness"] for r in groups["PC-GPS184"] if r["Phases"].startswith("K")] == [k["K tot"]]
 
 
+def test_calbuco_segura_locations_and_disjoint_totals():
+    from pyproj import Transformer
+
+    survey = read(DATA / TABLES["calbuco-2015"]["reported_file"])
+    reported = {r["EvidenceID"]: r for r in survey}
+    assert len(reported) == len(survey)
+    groups = sections("calbuco-2015")
+    stations = read(DATA / "audits/calbuco-2015/Segura-KAL.csv")
+    to_wgs84 = Transformer.from_crs(32718, 4326, always_xy=True)
+    assert len(stations) == len({r["station"] for r in stations}) == 52
+    assert {r["station"] for r in stations if r["decision"] == "hold"} == {
+        "KAL-31", "KAL-35", "KAL-36", "KAL-47", "KAL-54"}
+    assert {r["SectionID"] for r in stations if r["decision"] == "match"} == {
+        "M-KAL-06", "M-KAL-12", "M-KAL-49"}
+    for r in stations:
+        key = r["SectionID"]
+        new_id = f"SA-KAL-{int(r['station'].split('-')[1]):02d}"
+        if r["decision"] != "add":
+            assert new_id not in groups and new_id not in reported
+        if r["decision"] == "hold":
+            assert not key
+            continue
+        assert key == (new_id if r["decision"] == "add" else r["nearest_prior_id"])
+        site = reported[key]
+        pos = to_wgs84.transform(float(r["easting_m"]), float(r["northing_m"]))
+        assert (float(site["Lon"]), float(site["Lat"])) == pytest.approx(pos, abs=0.00002)
+        beds = groups[key]
+        assert sum(Decimal(b["Thickness"]) for b in beds) == Decimal(site["Thickness"]) == Decimal(r["total_cm"])
+        if len(beds) == 2:
+            assert [b["Phases"] for b in beds] == ["P1", "P2"]
+            assert Decimal(beds[0]["Thickness"]) == Decimal(r["level0_cm"])
+            assert Decimal(beds[1]["Thickness"]) == sum(
+                Decimal(r[f"level{i}_cm"] or "0") for i in (1, 2, 3))
+            assert all(b["PhaseAttribution"] == "ambiguous" for b in beds)
+    assert [b["Thickness"] for b in groups["GA-CALRO-2"]] == ["7", "36"]
+    assert reported["GA-CALRO-2"]["Thickness"] == "43"
+
+
 def test_calbuco_cores_and_preservation():
     groups = sections("calbuco-2015")
     for site in ("LQ02", "LQ03", "LPT01", "LPT05", "LPT06", "TLS03"):
@@ -842,16 +903,16 @@ def test_calbuco_tepu_tree_and_preservation_basis():
     control, = (p for p in case["previous_inputs"] if p.get("wrapped_archive"))
     rows = read(DATA / case["reported_file"])
     survey = {r["EvidenceID"]: r for r in rows}
-    assert len(rows) == len(survey) == len(phases) == 211
+    assert len(rows) == len(survey) == len(phases) == 256
     assert survey.keys() == phases.keys()
     assert survey["TEPU-T5"]["Thickness"] == "56"
     assert survey["TEPU-T5"]["Lon"] == "-72.56950"
     assert survey["TEPU-T5"]["Lat"] == "-41.28122"
-    assert sum(r["Thickness_basis"] == "logged fall beds" for r in rows) == 7
+    assert sum(r["Thickness_basis"] == "logged fall beds" for r in rows) == 55
     assert sum(r["Thickness_basis"] == "preserved" for r in rows) == 84
     assert sum(r["Thickness_basis"] == "original" for r in rows) == 5
     assert sum(r["Thickness_basis"] == "original = preserved" for r in rows) == 19
-    assert sum(bool(r["Measurement_date"]) for r in rows) == 156
+    assert sum(bool(r["Measurement_date"]) for r in rows) == 204
     assert survey["V-CAL073"]["Qualification"] == "< 1 mm?"
     assert survey["V-CAL073"]["Thickness"] == "0.05"
     assert survey["V-CAL112"]["Thickness_basis"] == "preserved"
@@ -1194,8 +1255,10 @@ def test_ytt_hole_register_and_contact_ranges():
 
 def test_helens_preserved_beds():
     slug = "mount-st-helens-1980"
-    prior = read(DATA / TABLES[slug]["previous_inputs"][0]["reported_file"])
+    editions = TABLES[slug]["previous_inputs"]
+    prior = read(DATA / editions[1]["reported_file"])
     current = expanded_rows(slug)
+    assert list(current.values())[:213] == read(DATA / editions[0]["reported_file"])
     assert len(prior) == 206 and all(current[r["EvidenceID"]] == r for r in prior)
     groups = sections(slug)
     for suffix, mm in {"3166": "20", "3167": "5", "3168": "0.25", "3180": "5", "3186": "7"}.items():
@@ -1208,7 +1271,21 @@ def test_helens_preserved_beds():
         bed, = groups[key]
         assert Decimal(bed["Thickness"]) == Decimal(current[key]["Thickness"]) == Decimal(mm) / 10
         assert bed["SequenceScope"] == "undifferentiated_distal" and bed["SectionCompleteness"] == "complete"
-    assert len(current) == 213
+    external = read(DATA / "audits/mount-st-helens-1980/reinspection/ritzville-external.csv")
+    for field in external:
+        key = "MSH-G81-" + field["field"]
+        if field["field"] in {"B", "C", "F"}:
+            assert key not in current
+            continue
+        assert not field["inside_screen"]
+        bed, = groups[key]
+        assert bed["Kind"] == "lower_limit" and bed["SectionCompleteness"] == "partial"
+        assert (bed["Lon"], bed["Lat"]) == (field["longitude"], field["latitude"])
+        assert Decimal(current[key]["Limit_cm"]) * 10 == Decimal(field["observed_mm"])
+    for suffix in ("JD1", "JD10", "JD14", "JD17", "JD21", "TB12", "UA3166", "UA3167", "UA3168", "UA3186"):
+        bed, = groups["MSH-" + suffix]
+        assert bed["Phases"] == "undifferentiated" and bed["PhaseAttribution"] == "ambiguous"
+    assert len(current) == 216
 
 
 def test_bounded_distal_beds_and_interim_ash():

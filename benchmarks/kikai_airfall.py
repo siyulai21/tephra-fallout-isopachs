@@ -220,6 +220,21 @@ def distal_beds(profiles):
     yield marker("KA-CSH1", "Okinawa Trough CSH1", "128.72333333", "31.22833333", 106 - 74,
                  "Zou et al. (2020), §4.1, Fig. 3a, CSH1 K-Ah, 74–106 cm, tentative correlation")
 
+    yield marker("KA-BIW07-1", "Lake Biwa BIW07-1", number(136 + 5.9/3600),
+                 number(35 + 12/60 + 57.5/3600), 2,
+                 "Takemura et al. (2010), Tables 1–2, BIW07-1 section 5-1, K-Ah 5.45–5.47 m")
+    yield marker("KA-BIW07-2", "Lake Biwa BIW07-2", number(136 + 3/60 + .1/3600),
+                 number(35 + 15/60 + 7.6/3600), 3,
+                 "Takemura et al. (2010), Tables 1–2, BIW07-2 section 2-3, K-Ah 1.45–1.48 m")
+    yield marker("KA-BIW07-4", "Lake Biwa BIW07-4", number(136 + 12/60 + 57.68/3600),
+                 number(35 + 20/60 + .97/3600), "4.5",
+                 "Takemura et al. (2010), Tables 1–2, BIW07-4 section 4-2, K-Ah 2.605–2.650 m")
+    yield phase_row("KA-HK19", "KA-HK19", "Hii delta HK19", number(132 + 52/60 + 14.5/3600),
+                    number(35 + 25/60 + 33.8/3600), VENT, "undifferentiated", 1,
+                    "Seto et al. (2023), pp. 48, 50–51, 54, 57, Figs. 1, 5a, HK19 core 29, "
+                    "K-Ah 22.49 to 22.50 or 22.51 m", kind="interval", upper=2,
+                    scope="undifferentiated_distal", attribution="unknown")
+
 
 def miyawaki_beds(site):
     """Register two area means within one excavation, omitting the injected sands."""
@@ -243,10 +258,12 @@ def phase_register(rows, groups, profiles):
             partial.add(key)
             beds.extend(opening_beds(site, groups[key.removeprefix("KA-")]))
     beds.extend(distal_beds(profiles))
-    partial.update({"KA-T-1", "KA-MD98-2195"})
+    partial.update({"KA-T-1", "KA-MD98-2195", "KA-N22-1"})
     whole = {"KA-MIY88", "KA-KH82-4-8", "KA-KH76-2-7", "KA-CSH1", "KA-U1428A", "KA-SG06-0967"}
+    whole.update({"KA-BIW07-1", "KA-BIW07-2", "KA-BIW07-4", "KA-HK19"})
     whole.update(r["SectionID"] for r in beds
-                 if r["SectionID"].startswith("KA-N22-") and r["Kind"] != "lower_limit")
+                 if r["SectionID"].startswith("KA-N22-") and r["Kind"] != "lower_limit"
+                 and r["SectionID"] not in partial)
     return phase_bytes(beds, complete=whole, partial=partial)
 
 

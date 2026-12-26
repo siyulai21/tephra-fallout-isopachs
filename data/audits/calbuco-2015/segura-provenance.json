@@ -1,0 +1,29 @@
+{
+  "cases": {
+    "principal": {
+      "sha256": "b6359f7f9be7d1102658a25245580200cd3c6e9e4c39284baf18774f3f11ea7f",
+      "definition": "Preserved fallout from the 22–23 April pulses. Includes the surveys of Segura Acevedo (2016), Tables 30–31, and Gutiérrez Astorga (2020), CALRO 2. No independent 30 April thickness."
+    }
+  },
+  "accounts": "audits/calbuco-2015/TEPU.md",
+  "previous_audit": "audits/calbuco-2015/field-provenance.json",
+  "phase_register": "inputs/calbuco-2015-phases.csv",
+  "phase_sha256": "2358e27c683c21c7a06eaa788f851e6c4e00199fabe1544eb7223e2047e4f2de",
+  "fitting_sha256": "81f2f2ea64397ac785205bd36a7c0b7fbe2a1be393728630e42a051b5fcc674b",
+  "rows_fitted": 256,
+  "reported_events": {
+    "interval": 53,
+    "measurement": 188,
+    "lower_limit": 8,
+    "upper_limit": 7
+  },
+  "source_sha256": {
+    "audits/calbuco-2015/Segura-KAL.csv": "6c5d5ded71b9df00cb8e3340063a53152d76efca6341f4e8e3a27ad1cd603da4"
+  },
+  "acknowledgement": "Contains data supplied by UKRI.",
+  "bgs_accession": "114389",
+  "source_document_sha256": {
+    "Segura Acevedo (2016), handle 2250/142799": "c842860dbca72ebe0090533a6a0b8f329c3c9c01ea654f45d6abbc96b804ab0b",
+    "Gutiérrez Astorga (2020), handle 2250/176975": "47f85fc96aa4ffe20974e170fd840606a5d21868cb8a07aaac63d7938bc78cf2"
+  }
+}

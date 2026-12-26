@@ -12,13 +12,13 @@ Before summaries, give an unexposed reader only the neutral question, units, per
 
 Use the [agenda](README.md), [plan](PLAN.md) and [decisions](DECISIONS.md) within the assignment. Preserve unrelated work and private sources. Record revisions, limits, tests and next action. Verify remote state before reporting a merge.
 
-## Handover on 26 December 2026 UTC · Discovery, Kurile Lake KO
-
-[Kurile Lake KO](../../data/audits/kurile-lake-ko/README.md) adds 13 Kamchatka locations and 32 northeast Siberian lake sites to the [Aso-4X edition](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-aso-4x-and-core-stations). The atlas covers 59 cases and 6,583 sites. The preserved layers sample a narrow distal sector. Seek original surveys of Priyatnoye and Julietta, contacts on Shumshu and direct fallout estimates for the mixed Okhotsk cores. Keep the additional 18 lake logs separate from fitted totals.
-
 ## Handover on 26 December 2026 UTC · Expansion, Aira-Tn in the Ulleung Basin
 
 The [Ulleung update](../../data/audits/aira-osumi/PHASES.md#ulleung-basin-piston-cores) adds nine logged marine beds. The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-ulleung-at-and-kurile-lake) now covers 6,592 observations in 59 eruptions. Seek depth-specific glass profiles for 01GHP-07 and 03GHP-04 before using either. Check sediment focusing at the three eastern cores. Keep the individual AT pulses unresolved.
+
+## Handover on 26 December 2026 UTC · Expansion, KAL and Hikurangi
+
+The [atlas](https://github.com/siyulai21/tephra-fallout-isopachs/releases/tag/atlas-kal-and-hikurangi) covers 6,650 sites across 59 eruptions. New [Calbuco logs](../../data/audits/calbuco-2015/TEPU.md), [Taupō cores](../../data/audits/taupo-232/PHASES.md#offshore-sensitivity), Lake Biwa AT and Ritzville minima add 58 sites. Check S932 for current focusing and recover the H209/H210 logs. Without the offshore cores the Taupō estimate falls from 44 to 7.46 km³. Keep K-Ah separate from opening Unit A. Hudson, Kikai and ten May 18 sections received phase or preservation checks.
 
 ## Session cadence
 

@@ -4,19 +4,19 @@
     "protocol": "angular-reach-regional-flanks-v1",
     "observation_model": "all-site",
     "numerical_backend": "accelerated",
-    "engine_sha256": "0346bcc47c40e07467605e3f97ce9a026e78f27878d4fa3e8ef636a6a34f4bb6",
+    "engine_sha256": "3eeec07ee4e3f59ce8625d3a6b04624f7ddb02c3bb529b26c76b5122b0799f37",
     "name": "Aira caldera-forming eruption",
-    "input_sha256": "e813c8bd8e558b36b71234287db57e25a4e378e5d0ac4c6945dccffda6f463fc",
+    "input_sha256": "22b8350d631f470719699d0c35d5fc3e48c3d351977c24bb92a46f80b12f7efd",
     "inventory_sha256": "bcdf9dafbbc03cfcc68398f15a43737b2add58ba17fe7f5d75548d56db21041c",
     "presentation": {
       "title": "Aira caldera-forming eruption",
       "age": "ca. 30 ka",
-      "target": "\u014csumi and later airborne ash \u00b7 157 of 206 sites give minima",
+      "target": "\u014csumi and later airborne ash \u00b7 157 of 211 sites give minima",
       "age_source": "https://doi.org/10.1029/2019GC008874"
     },
-    "reported_source_sha256": "37ed6e8e09f4b7d60ca1d543dde99e471fb9558076dd786e9e59f2f9dde96a45"
+    "reported_source_sha256": "7eeca0b24e67d8591d6d69e372e60133b0382680fa0927e69b2297c231d4a13a"
   },
-  "observations": 206,
+  "observations": 211,
   "training_rows": [
     195,
     198,
@@ -214,8 +214,13 @@
     173,
     108,
     167,
+    212,
+    208,
     172,
     190,
+    211,
+    210,
+    209,
     109,
     193,
     191,
@@ -228,81 +233,81 @@
   "fit": {
     "model": "angular-reach+regional-flanks",
     "protocol": "angular-reach-regional-flanks-v1",
-    "input_sha256": "e813c8bd8e558b36b71234287db57e25a4e378e5d0ac4c6945dccffda6f463fc",
+    "input_sha256": "22b8350d631f470719699d0c35d5fc3e48c3d351977c24bb92a46f80b12f7efd",
     "numerical_backend": "accelerated",
     "numerical_checks_passed": true,
     "branch": "trend",
     "regional_flanks": [
       {
         "start_km": 192.0,
-        "axis_deg": 41.38975756986348,
+        "axis_deg": 42.7805933038764,
         "gap_deg": 147.21502039837415,
         "centre_deg": 279.7516308438944,
-        "strength": 0.5013565414762177
+        "strength": 0.5110807536231344
       },
       {
         "start_km": 271.5290039756343,
-        "axis_deg": 42.50749076855044,
+        "axis_deg": 43.39247804482974,
         "gap_deg": 147.21502039837415,
         "centre_deg": 279.7516308438944,
-        "strength": 0.30075757501022593
+        "strength": 0.35013428941984165
       },
       {
         "start_km": 384.0,
-        "axis_deg": 42.780567958844976,
+        "axis_deg": 43.6493830794204,
         "gap_deg": 147.21502039837415,
         "centre_deg": 279.7516308438944,
-        "strength": 0.2918343947751589
+        "strength": 0.34265670350182775
       }
     ],
     "gap_thinning": null,
     "protected_arcs_deg": [],
-    "training_bearings": 206,
+    "training_bearings": 211,
     "rings_km": [
       594.9239624858393,
       1189.8479249716786,
       2379.695849943357,
       4759.391699886714
     ],
-    "station_max_error_log10_cm": 0.0004372764760387504
+    "station_max_error_log10_cm": 0.000436946346343392
   },
   "validation": {
     "distal": {
-      "measured": 30,
-      "minimum": 8,
+      "measured": 33,
+      "minimum": 7,
       "upper": 3,
-      "interval": 11,
-      "measured_nll": 4.26078278823539,
-      "minimum_nll": 4.517288015910111,
-      "upper_nll": 0.026807997284424734,
-      "interval_nll": 6.811366300039541,
-      "coverage50": 0.0,
-      "coverage95": 0.26666666666666666,
+      "interval": 10,
+      "measured_nll": 2.318895941584701,
+      "minimum_nll": 3.176721402965376,
+      "upper_nll": 0.22178735850121742,
+      "interval_nll": 4.733900079046499,
+      "coverage50": 0.18181818181818182,
+      "coverage95": 0.9696969696969697,
       "checks": true
     },
     "geographic": {
-      "measured": 34,
+      "measured": 39,
       "minimum": 157,
       "upper": 3,
       "interval": 12,
-      "measured_nll": 2.550343821146745,
-      "minimum_nll": 1.179081574141963,
-      "upper_nll": 0.10556535168735985,
-      "interval_nll": 4.585010303705227,
-      "coverage50": 0.125,
-      "coverage95": 0.7314814814814814,
+      "measured_nll": 2.3627468764614976,
+      "minimum_nll": 1.4206157115398665,
+      "upper_nll": 0.06227671259767612,
+      "interval_nll": 4.811081024723001,
+      "coverage50": 0.375,
+      "coverage95": 0.6692708333333333,
       "checks": true
     },
     "quadrants": {
-      "measured": 34,
+      "measured": 39,
       "minimum": 157,
       "upper": 3,
       "interval": 12,
-      "measured_nll": 2.032828061341657,
-      "minimum_nll": 0.9583323781342051,
-      "upper_nll": 0.4402961748347554,
-      "interval_nll": 4.022297094976959,
-      "coverage50": 0.42329545454545453,
+      "measured_nll": 2.0354273768223266,
+      "minimum_nll": 0.9671545271944165,
+      "upper_nll": 0.4322695099323893,
+      "interval_nll": 4.03729367068798,
+      "coverage50": 0.4085648148148148,
       "coverage95": 0.84375,
       "checks": true
     }

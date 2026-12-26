@@ -837,6 +837,21 @@ def aira_phases(reported):
 
     yield from marine_at(folder / "marine-at.csv", vent)
     yield from ulleung_at(DATA / "audits/aira-osumi/ulleung-at.csv", vent)
+    # Takemura et al., Tables 1 and 2. Where the bed spans a section
+    # break the contacts are on the same continuous depth scale.
+    for i, lat, lon, sections, top, base in (
+            (2, (35, 15, 7.6), (136, 3, .1), "4-1", "8.055", "8.165"),
+            (3, (35, 20, .23), (136, 13, 49.66), "5-1 & 5-2", "4.83", "4.94"),
+            (4, (35, 20, .97), (136, 12, 57.68), "5-2", "6.505", "6.625"),
+            (5, (35, 19, 59.66), (136, 11, 53.95), "4-3 & 4-4", "9.26", "9.41"),
+            (6, (35, 13, 59.02), (136, 2, 51.89), "3-3 & 3-4", "9.54", "9.87")):
+        key = f"AT-BIW07-{i}"
+        ref = (f"Takemura et al. (2010), Tables 1–2, Figs. 1, 3, p. 154, doi:10.4116/jaqua.49.147. "
+               f"BIW07-{i} section {sections}, AT {top}–{base} m")
+        xy = [f"{d + m/60 + sec/3600:.12g}" for d, m, sec in (lon, lat)]
+        cm = (Decimal(base) - Decimal(top)) * 100
+        yield phase_row(key, key, f"Lake Biwa BIW07-{i}", *xy, vent, "undifferentiated",
+                        format(cm.normalize(), "f"), ref, scope="undifferentiated_distal", attribution="unknown")
 
 
 def ulleung_at(path, vent):
@@ -1233,11 +1248,40 @@ def taupo_phases(reported):
                        f"Eden et al. (1993) Table 1 bed {code}, {mm} mm, V20/454146", 10)
 
 
+    # Carter et al. Table 1 gives depths. Fig. 7A labels the compacted
+    # samples separately from the uncompacted contours. R646 starts at core top.
+    for core, lat_m, lon_m, top, base in (
+            ("S936", (36, 22.7), (178, 57), 2, 6),
+            ("R646", (36, 38.09), (177, 30), 0, 5),
+            ("S932", (37, 15.08), (176, 11.9), 5, 20)):
+        lon, lat = (f"{-d - m / 60:.7f}" for d, m in (lon_m, lat_m))
+        key = "TP-" + core
+        ref = (f"Carter et al. (1995), doi:10.1080/00288306.1995.9514637, Table 1, Figs. 1, 7A, "
+               f"{core} Tp {top}–{base} cm. Compacted bed" +
+               (", top recovery uncertain" if top == 0 else "") + ". Possible current modification.")
+        yield phase_row(key, key, "NZOI " + core, lon, lat, vent, "undifferentiated",
+                        str(base - top), ref, kind="measurement" if top else "lower_limit",
+                        scope="undifferentiated_distal", attribution="unknown")
+
+    # The late cloud fall is ash, separate from the ignimbrite. No pulse
+    # thicknesses can be split out of the primary interval at LT24.
+    yield phase_row("TP-E4", "TP-E4", "Lake Rotokauri E4 Upper",
+                    f"{175 + 11/60 + 47/3600:.7f}", f"{-37 - 45/60 - 40/3600:.7f}", vent,
+                    "umbrella", "0.6", "Piva (2023), Victoria University of Wellington, Figs. 5.2–5.3, "
+                    "pp. 194–195. 76–76.6 cm, probable late cloud ash.", attribution="ambiguous")
+    yield phase_row("TP-LT24", "TP-LT24", "Lake Tūtira LT24",
+                    f"{176 + 53/60 + 53/3600:.7f}", f"{-39 - 13/60 - 30/3600:.7f}", vent,
+                    "+".join(("Y2", HATEPE, ROTONGAIO, PLINIAN, "umbrella")), "6",
+                    "Piva (2023), Victoria University of Wellington, Figs. 6.2, 6.5, 6.9 and pp. 238–240. "
+                    "Lake proxy, ~6 cm primary Y2–Y5 and umbrella traces, excluding reworked cap.",
+                    scope="phase_subset")
+
+
 def taupo_survey(phases):
     """Use the stronger retained minimum at two shared UTM references, without merging visits."""
     selected = {}
     pairs = ({"T23-E", "W20-2"}, {"T23-G", "W20-7"})
-    for r in section_survey(phases):
+    for r in section_survey(phases, retained={"TP-E4", "TP-LT24"}):
         pos = r["Lon"], r["Lat"]
         if pos in selected:
             prev = selected[pos]
@@ -1588,6 +1632,8 @@ def section_survey(phases, *, use_coverage=False, retained=(), preserve_single=F
 def calbuco_survey(phases):
     """Use the depth actually retained at each site. Contains data supplied by UKRI."""
     notes = index(rows(DATA / "audits/calbuco-2015/field-notes.csv"), "EvidenceID")
+    kal = index([r for r in rows(DATA / "audits/calbuco-2015/Segura-KAL.csv")
+                 if r["decision"] in {"match", "add"}], "SectionID")
     for row in section_survey(phases, use_coverage=True, preserve_single=True):
         key = row["EvidenceID"]
         basis = date = qualifier = ""
@@ -1611,10 +1657,19 @@ def calbuco_survey(phases):
                 # CAL112 has a separate original estimate. The surviving range
                 # supplies only a floor for the complete airfall in this edition.
                 basis = "preserved"
+        elif key == "GA-CALRO-2":
+            basis, date = "logged fall beds", "06 Jan 2019"
+        elif key in kal:
+            field = kal.pop(key)
+            if row["Kind"] != "measurement" or Decimal(row["Thickness"]) != Decimal(field["total_cm"]):
+                raise ValueError(f"Reconcile Segura Tables 30–31 at {key}")
+            basis, date = "logged fall beds", field["date"]
         elif key == "TEPU-T5" or key.startswith("RO-DF"):
             basis = "logged fall beds"
         row.update(Thickness_basis=basis, Measurement_date=date, Qualification=qualifier)
         yield row
+    if kal:
+        raise ValueError(f"Unmatched KAL stations: {sorted(kal)}")
     if notes:
         raise ValueError(f"Unmatched Calbuco field notes: {sorted(notes)}")
 
@@ -1675,6 +1730,9 @@ def expanded_phase_bytes(slug, phases, survey):
         units = {r["Phases"] for r in beds}
         if any(r["Kind"] == "lower_limit" for r in beds):
             continue  # phase_bytes preserves loss across the entire section.
+        if slug == "taupo-232" and key in {"TP-LT24", "TP-E4"}:
+            complete.add(key)
+            continue
         # Whole local ash beds, independent of pulse identity. See Mazama/PHASES.md
         # for the contact pairs and reworked caps, and Morgan et al. (2023) Fig. 4.
         if slug == "mazama" and key in {
@@ -1686,9 +1744,12 @@ def expanded_phase_bytes(slug, phases, survey):
                 "M2023-YL92-1A", "M2023-YL92-2A", "M2023-YL92-3A"}:
             complete.add(key)
             continue
-        # Streeter §§2.3–2.4, 3.2 and Lawson's contact notes, plus Fagel
+        # Streeter §§2.3–2.4, 3.2–3.3 and Lawson's contact notes, plus Fagel
         # Fig. 2. The whole local layer can be visible without a pulse tie.
         if slug == "hudson-1991" and key in {
+                "H91-C-LM06a",
+                *(f"H91-T-CCL{lake}_S{i:02d}" for lake in (1, 2, 3)
+                  for i in range(1, 7) if (lake, i) != (2, 6)),
                 "H91-C-LS01", "H91-C-LS02", "H91-C-LS03", "H91-C-LS04", "H91-C-LS05a",
                 "H91-C-LLP01", "H91-C-LLP02", "H91-C-LLP03a", "H91-C-LLP04",
                 "H91-C-LLP05", "H91-C-LLP06", "H91-C-LM03", "H91-C-LM04", "H91-C-LM05",
@@ -1711,6 +1772,7 @@ def expanded_phase_bytes(slug, phases, survey):
             complete.add(key)
             continue
         if slug == "aira-osumi" and key in {
+                *(f"AT-BIW07-{i}" for i in range(2, 7)),
                 "AT-01GHP-01", "AT-01GHP-02", "AT-01GHP-04", "AT-01GHP-05", "AT-01GHP-06",
                 "AT-03GHP-02", "AT-03GHP-03", "AT-03GHP-05", "AT-13PT-P4",
                 "AT-P103", "AT-KH77-3-M3", "AT-KH79-3-C3", "AT-P124", "AT-P127", "AT-V28-268",
@@ -1746,7 +1808,7 @@ def expanded_phase_bytes(slug, phases, survey):
             whole = key in {"SER-HOSB", "SG06-AOS", "BIWA-BT10", "WAK-WB8", "IODP-U1426A", "IODP-U1426D",
                             "IODP-U1427A", "IODP-U1428A", "IODP-U1429C", "AT-KH77-3-M5"}
         elif slug == "hudson-1991":
-            whole = marker and not key.startswith(("H91-T-CCL", "H91-C-LM06a"))
+            whole = marker and not key.startswith("H91-T-CCL")
         elif slug == "askja-1875":
             whole = key == "ASK-SG25"
         elif slug == "aniakchak-1931-t1":
