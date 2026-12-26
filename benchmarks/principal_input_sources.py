@@ -193,6 +193,11 @@ def provenance_reader(slug):
             }[identity[0]]
         elif slug in ("hudson-ho", "mentolat-men1", "monte-burney-mb2", "reclus-r1"):
             label = source.split(", ", 1)[0]
+        elif slug == "cape-tripiti":
+            label = {
+                "SAN15-39": "Wulf et al. (2020) · Table S1-1",
+                "KL49": "Wulf et al. (2020) · Table 2",
+            }.get(identity, f"Kutterolf et al. (2021) · Table 3, {raw['Site']}")
         elif slug == "kolumbo-1650":
             label = f"Kutterolf et al. (2021) · Table 3, {raw['Site']}"
         elif slug == "salak-orange-tuff":

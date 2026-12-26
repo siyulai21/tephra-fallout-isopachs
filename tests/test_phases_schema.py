@@ -1231,3 +1231,61 @@ def test_kolumbo_casts_and_fall_interval_below_ignimbrite():
         cm = 100 * (Decimal(layer["Depth bot [m]"]) - Decimal(layer["Depth top [m]"]))
         assert cm == Decimal(bed["Thickness"] or bed["Limit_cm"]) == Decimal(fitted[key]["Thickness"]) > 0
     assert excluded == {"POS513_12-1", "POS513_26-1", "POS513_57-1", "POS513_58-2"}
+
+
+def test_cape_tripiti_pumice_catcher_and_distal_beds():
+    slug = "cape-tripiti"
+    case = TABLES[slug]
+    audit = json.loads((DATA / case["audit"]).read_bytes())
+    for path, digest in audit["files"].items():
+        assert sha256((DATA / path).read_bytes()).hexdigest() == digest
+    tsv = (DATA / "sources/minoan/pangaea_937486.tsv").read_text(encoding="utf-8")
+    source = list(csv.DictReader(tsv.split("*/\n")[1].splitlines(), delimiter="\t"))
+    ledger = read((DATA / case["audit"]).parent / "stations.csv")
+    stations = {s["Event"]: s for s in ledger}
+    assert len(stations) == len(ledger) == 60
+    assert {s["Event"] for s in ledger if int(s["TableRows"])} == {r["Event"] for r in source}
+    layers = [r for r in source if r["Eruption"] == "CapeTripiti"]
+    assert len(layers) == 7
+    assert {s["Event"] for s in ledger if s["Sample"]} == {r["Event"] for r in layers}
+    groups = sections(slug)
+    survey = {r["EvidenceID"]: r for r in read(DATA / case["reported_file"])}
+    fitted = {r["EvidenceID"]: r for r in read(DATA / case["file"])}
+    assert len(groups) == 8 and groups.keys() == survey.keys() == fitted.keys()
+    assert len({(r["Lon"], r["Lat"]) for r in survey.values()}) == 8
+    assert groups.keys() == {"SAN15-39", "KL49"} | {s["EvidenceID"] for s in ledger if s["EvidenceID"]}
+    for key, (bed,) in groups.items():
+        assert all(bed[k] == v for k, v in survey[key].items())
+        assert bed["Kind"] == "measurement" and bed["Thickness"] == fitted[key]["Thickness"]
+        assert bed["SectionCompleteness"] == ("partial" if key in {"P20-1", "SAN15-39"} else "complete")
+        if key == "SAN15-39":
+            assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == ("CTP", "single_phase", "certain")
+        else:
+            assert (bed["Phases"], bed["SequenceScope"]) == ("undifferentiated", "undifferentiated_distal")
+    for r in layers:
+        station = stations[r["Event"]]
+        assert station["Sample"] == r["Sample label"] + " CapeTripiti"
+        assert station["Source_cm"] == r["Thick [cm]"] and r["Sample label"] in station["Glass"]
+        key = station["EvidenceID"]
+        if r["Event"] == "POS513_41-1":
+            assert not key and "pod" in station["Glass"]
+            continue
+        assert key == "P" + r["Event"].split("_")[1]
+        bed, = groups[key]
+        assert (bed["Lon"], bed["Lat"]) == (r["Longitude"], r["Latitude"])
+        assert station["SectionCompleteness"] == bed["SectionCompleteness"]
+        cm = Decimal(bed["Thickness"])
+        assert cm == Decimal(r["Thick [cm]"]) > 0
+        if key == "P20-1":
+            assert r["Sample label"] == "20_CC" and cm == 2
+            assert not r["Depth top [m]"] and not r["Depth bot [m]"]
+        else:
+            assert cm == 100 * (Decimal(r["Depth bot [m]"]) - Decimal(r["Depth top [m]"]))
+    # Wulf et al. (2020), Table S1-1 (1 m) and Table 2 (depths in cm).
+    for key, cm, lon, lat in [
+        ("SAN15-39", 100, 25 + 20/60 + 38.04/3600, 36 + 24/60 + 50.44/3600),
+        ("KL49", 249 - 242, 25 + 33/60 + 51.6/3600, 36 + 8/60 + 46.2/3600),
+    ]:
+        bed, = groups[key]
+        assert Decimal(bed["Thickness"]) == cm
+        assert (bed["Lon"], bed["Lat"]) == (f"{lon:.8f}", f"{lat:.8f}")

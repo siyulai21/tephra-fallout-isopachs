@@ -1664,6 +1664,23 @@
       "audit": "audits/kolumbo-1650/provenance.json",
       "audit_case": "principal",
       "wrapped_archive": false
+    },
+    {
+      "name": "Cape Tripiti, Santorini",
+      "slug": "cape-tripiti",
+      "presentation": {
+        "title": "Cape Tripiti (Santorini, Greece)",
+        "age": "ca. 27.5 ka BP",
+        "target": "Cape Tripiti pumice and undivided marine fallout (CA5 and tentative Y-4)",
+        "age_source": "https://doi.org/10.1016/j.earscirev.2019.102964"
+      },
+      "file": "inputs/cape-tripiti-fitting.csv",
+      "reported_file": "inputs/cape-tripiti-reported.csv",
+      "phases_file": "inputs/cape-tripiti-phases.csv",
+      "audit": "audits/cape-tripiti/provenance.json",
+      "audit_case": "principal",
+      "wrapped_archive": false,
+      "validation_design": "wrapped-outer-only-v1"
     }
   ]
 }
