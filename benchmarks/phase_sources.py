@@ -326,7 +326,37 @@ MAZAMA_MONTANA = {
 MAZAMA_IDAHO = ("BBC-1", "BBC-3", "BBC-5", "EF-1", "EF-8", "EF-11", "EF-13",
                  "SC-4", "SC-5", "SC-8", "SpC-1", "SpC-2", "SpC-3")
 MAZAMA_ADDITIONS = ("169S-1033B", "169S-1034B", "V2023-T1", *MAZAMA_MONTANA,
-                    *("BL1983-" + log for log in MAZAMA_IDAHO))
+                    *("BL1983-" + log for log in MAZAMA_IDAHO),
+                    *("C1989-" + bog for bog in ("BOW", "NUM", "MCG", "EMG", "GR7", "BEN",
+                                                "SNY", "MFK", "CBB", "CL1", "CL4")))
+
+
+def mazama_glacier_bogs(vent):
+    """Use each recovered Mazama bed once, independently of older ashes in the same hole."""
+    for r in rows(MAZAMA / "glacier-bogs.csv"):
+        key = r["EvidenceID"]
+        cm = int(r["LoggedThickness_cm"])
+        top, base = r["Top_cm"], r["Base_cm"]
+        if (top or base) and int(base) - int(top) != cm:
+            raise ValueError(f"Recheck Carrara's contacts at {key}")
+        span = f"{top}–{base} cm" if top else "near the surface"
+        pages = "pp. 36–37" if key == "C1989-CL1" else "p. " + r["TextPage"]
+        ref = (f"Carrara (1989), USGS Bulletin 1902, doi:10.3133/b1902, {pages}, "
+               f"Figs. {r['MapFig']} and {r['LogFig']}. ")
+        if key == "C1989-BEN":
+            ref += "About "
+        ref += f"{cm} cm of {r['Color']} Mazama ash {r['Contacts']}, {span}."
+        if key in {"C1989-GR7", "C1989-BEN", "C1989-SNY", "C1989-MFK", "C1989-CBB"}:
+            ref += " Omit deeper Glacier Peak G."
+        ref += " " + {
+            "C1989-MFK": "Use the logged offset from Bear Creek mouth.",
+            "C1989-CL1": "Common bog symbol proxies hole 1.",
+            "C1989-CL4": "Approx. 100 m west of hole 1.",
+        }.get(key, "Station symbol proxy.")
+        if r["Kind"] == "upper_limit":
+            ref += " Mixed-bed ceiling conditional on retention."
+        yield phase_row(key, key, r["Site"], r["Lon"], r["Lat"], vent, "undifferentiated", cm,
+                        ref, kind=r["Kind"], scope="undifferentiated_distal", attribution="unknown")
 
 
 def mazama_idaho(vent):
@@ -547,9 +577,10 @@ def mazama_phases(reported):
         kind="interval", upper=80, scope="phase_subset", attribution="unknown")
     yield from mazama_montana(vent)
     yield from mazama_idaho(vent)
+    yield from mazama_glacier_bogs(vent)
 
 
-BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012")
+BTM_ADDITIONS = ("MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1")
 # Revised station support in the expanded edition. The original 150-site
 # publication keeps its own coordinates and figure-to-site links.
 BTM_LOCATIONS = {
@@ -697,6 +728,13 @@ def btm_phases(raw, sites, *, northeast_p2=True):
                     'Nakagawa, Takahashi & Miyamoto (2012), B3-10 p. 91, doi:10.18940/vsj.2012.0_91. '
                     'About 2 cm in black soil below Ko-d, Washinoki sea cliff. GSI coast proxy ±2 km',
                     scope='undifferentiated_distal', attribution='unknown')
+    yield phase_row(
+        "SAKA-1", "SAKA-1", "Sakaehama 1, Yakumo, K-31 paleogully", "140.4501", "42.1730",
+        vent, "undifferentiated", 1,
+        "Hokkaido Archaeological Operations Center, 調査年報 13, pp. 67–69, B-16-33. "
+        "Patches of B-Tm in upper III beneath Ko-d. Buried hollow preserved despite deep ploughing outside. "
+        "調査年報 14, pp. 48–49, protection and site grid, K-31 ±0.1 km.",
+        kind="interval", upper=3, scope="undifferentiated_distal", attribution="unknown")
 
 
 def btm_survey(reported, phases):
@@ -1847,7 +1885,7 @@ def expanded_phase_bytes(slug, phases, survey):
                 "old-046", "old-047", "old-043", "old-057", "old-074",
                 "old-044", "old-059", "old-034", "naka-31",
                 "old-033", "old-066", "old-067", "old-068", "old-080", "kase-nakanogawa",
-                "WASH-2012", "jma-V01", "jma-V105", "oga-ni", "oga-san", "ogawara12",
+                "SAKA-1", "WASH-2012", "jma-V01", "jma-V105", "oga-ni", "oga-san", "ogawara12",
                 "ogawara95", "tashiro-core", "old-052", "old-082"}:
             complete.add(key)
             continue
@@ -1981,12 +2019,14 @@ def verify_companions():
                 # Replace the Taguchi site centroid by the logged F-6 cell.
                 original = index(reported, "EvidenceID")
                 current = index(survey, "EvidenceID")
-                for key in ("GSJ-1D-26", "GSJ-1F-02"):
+                # At Nakao the 30 cm is soil hosting scattered pumice.
+                rejected = {"GSJ-1D-26", "GSJ-1A-30"}
+                for key in rejected | {"GSJ-1F-02"}:
                     site = original[key]
                     opening_xy.remove((Decimal(site["Lon"]), Decimal(site["Lat"])))
                 log = current["GSJ-1F-02"]
-                if "GSJ-1D-26" in current or (log["Lon"], log["Lat"]) != ("130.82696", "32.39968"):
-                    raise ValueError("Recheck the two P14 excavation decisions")
+                if rejected.intersection(current) or (log["Lon"], log["Lat"]) != ("130.82696", "32.39968"):
+                    raise ValueError("Recheck the P14 excavation decisions")
                 opening_xy.add((Decimal(log["Lon"]), Decimal(log["Lat"])))
             if slug in {"aso-4", "sakurajima-bunmei"}:
                 original = index([r for r in reported if not r.get("Pseudo")], "EvidenceID")

@@ -1,24 +1,24 @@
 # Changbaishan (Paektu) Millennium Eruption
 
-**Eruption age** 946 CE · **Mapped fallout** Airfall from both phases including the Washinoki sea cliff · 153 sites. [Dating reference](https://doi.org/10.1016/j.quascirev.2016.12.024)
+**Eruption age** 946 CE · **Mapped fallout** Airfall from both phases · 154 sites including Sakaehama 1. [Dating reference](https://doi.org/10.1016/j.quascirev.2016.12.024)
 
 ## Primary reconstruction
 
-**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 153 observations · **41.41 km³** of bulk fallout on the median map.
+**[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 154 observations · **41.08 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/b-tm-expanded-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/B-Tm/two-phase/washinoki-provenance.json) · [Field audit and sensitivity](../../data/audits/B-Tm/two-phase/README.md)
+[Reported CSV](../../data/inputs/b-tm-expanded-reported.csv) · [Fitting CSV](../../data/inputs/b-tm-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/B-Tm/two-phase/sakaehama-provenance.json) · [Field audit and sensitivity](../../data/audits/B-Tm/two-phase/README.md)
 
-[Phase observations](../../data/inputs/b-tm-phases.csv) · [153 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 115 complete, 38 partial
+[Phase observations](../../data/inputs/b-tm-phases.csv) · [154 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 116 complete, 38 partial
 
-The map gives 1.97 cm at Washinoki against about 2 cm in buried soil. The 1 cm contour encloses 143 of 153 sites and extends far beyond the last observations into the Pacific. Only seven sites constrain the tight near-vent contours. A 113° gap to the southwest limits the crosswind estimate. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The 1 cm contour surrounds 144 of 154 sites and extends offshore east of Hokkaido with sparse support. The inner loops tighten near the vent. The 8 cm tongue crosses the sea south of the main distal cluster. K-31 at Sakaehama has a fitted median of 1.95 cm within its 1–3 cm range. The 113° gap to the southwest persists. Geographic and outer measured loss fall slightly while quadrant loss rises. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Changbaishan (Paektu) Millennium Eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 
-The 1 cm outer contour encloses 143 of 153 accepted records. The largest gap between station bearings spans 113.4° clockwise from 171.5°. It accounts for **0.164 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The 1 cm outer contour encloses 144 of 154 accepted records. The largest gap between station bearings spans 113.4° clockwise from 171.5°. It accounts for **0.163 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 ### Geometry and prediction
 
-The median grid peaks at 964 cm at the vent. The nearest accepted site is 1.22 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
+The median grid peaks at 971 cm at the vent. The nearest accepted site is 1.22 km from this peak. Check the [station predictions](results/angular-reach+regional-flanks/sites.csv) before interpreting a maximum between sites.
 
 | Levels | Resolved | Loops | Inward ≥20° | Inward ≥45° | Outward ≥90° |
 |---|---:|---:|---:|---:|---:|
@@ -29,9 +29,9 @@ Bends at the [2% contour scale](../../docs/ADDING_METHOD.md#quantifying-contour-
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 76 | 1.289 | 97.5% | 34 | 1.258 |
-| Quadrants | 76 | 1.470 | 90.0% | 34 | 1.618 |
-| Outer distance band | 23 | 1.081 | 100.0% | 0 | — |
+| Geographic blocks | 76 | 1.280 | 97.5% | 34 | 1.260 |
+| Quadrants | 76 | 1.479 | 90.0% | 34 | 1.618 |
+| Outer distance band | 23 | 1.079 | 100.0% | 0 | — |
 
 Scores average populated folds equally. Coverage tests individual measurements. Minima are separate exceedance events. These are development tests. [Held-out predictions](results/angular-reach+regional-flanks/folds.csv) · [Fit diagnostics](results/angular-reach+regional-flanks/report.json) · [Map checks](results/angular-reach+regional-flanks/deposit.json)
 
@@ -39,9 +39,9 @@ Scores average populated folds equally. Coverage tests individual measurements. 
 
 | Median map | Exponential segments | Power law | Weibull |
 |---:|---:|---:|---:|
-| 41.41 | 40.52 | 261.6 | 261.6 |
+| 41.08 | 39.63 | 256 | 256 |
 
-All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 26.7 and 66.7 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
+All volumes are bulk km³ for the named target. The pointwise quartile maps integrate to 26.5 and 66.3 km³. The model supplies no joint volume interval. The three extrapolations use the **survey-majority** contour selection. They illustrate sensitivity to assumptions beyond the survey.
 
 ![Thickness and square root of area for the primary reconstruction](results/angular-reach+regional-flanks/volume-methods/thickness-area.png)
 

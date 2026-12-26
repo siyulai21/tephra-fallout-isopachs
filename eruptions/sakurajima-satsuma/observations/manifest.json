@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/sakurajima-satsuma-expanded-fitting.csv",
-  "input_sha256": "8ddd27fadafddde9dbb6d1d695e6dda7fce5724bcd4558d32d4291dcd79053fd",
+  "input_sha256": "e212196f843dc0fa1ee5c81540f5617bc2fa7d13ab4bfb6ee12b8945dfaafae3",
   "presentation": {
     "title": "Sakurajima Satsuma eruption",
     "age": "12.8 cal ka BP",
-    "target": "P14 retained fallout \u00b7 77 sites including Uenohara E-7",
+    "target": "P14 retained fallout \u00b7 76 sites after excluding Nakao soil",
     "age_source": "https://doi.org/10.3389/feart.2022.988373"
   },
   "projection": "+proj=laea +lat_0=31.592499999999998 +lon_0=130.65666666666667 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,11 +14,11 @@
   ],
   "reported_counts": {
     "Lower limit": 6,
-    "Measured": 62,
+    "Measured": 61,
     "Range": 7,
     "Upper limit": 2
   },
-  "n_rows": 77,
+  "n_rows": 76,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -183.1635158846871,
@@ -61,7 +61,7 @@
         8.574371883685075
       ],
       "input_rows": [
-        56
+        55
       ]
     },
     {
@@ -73,11 +73,11 @@
         -104.12014080003694
       ],
       "input_rows": [
+        44,
         45,
         46,
         47,
-        48,
-        57
+        56
       ]
     },
     {
@@ -89,6 +89,7 @@
         -5.798694770634791
       ],
       "input_rows": [
+        36,
         37,
         38,
         39,
@@ -96,16 +97,15 @@
         41,
         42,
         43,
-        44,
-        72,
-        73
+        71,
+        72
       ]
     },
     {
       "file": "detail-04.png",
       "bounds_km": [
         0.6217979964982794,
-        -35.55878494283559,
+        -29.91507089650614,
         57.8766840849442,
         -1.9608499562599035
       ],
@@ -126,13 +126,12 @@
         28,
         29,
         30,
-        31,
-        54,
-        58,
-        65,
+        53,
+        57,
+        64,
+        74,
         75,
-        76,
-        77
+        76
       ]
     },
     {
@@ -146,16 +145,16 @@
       "input_rows": [
         2,
         3,
+        31,
         32,
-        33,
+        34,
         35,
-        36,
+        65,
         66,
         67,
         68,
         69,
-        70,
-        71
+        70
       ]
     },
     {
@@ -178,18 +177,18 @@
         20,
         21,
         22,
-        34,
+        33,
+        49,
         50,
-        51,
-        53,
+        52,
+        58,
         59,
         60,
         61,
         62,
         63,
-        64,
-        74,
-        78
+        73,
+        77
       ]
     },
     {
@@ -201,8 +200,8 @@
         34.12586959717129
       ],
       "input_rows": [
-        49,
-        52
+        48,
+        51
       ]
     },
     {
@@ -214,27 +213,27 @@
         91.68705965394001
       ],
       "input_rows": [
-        55
+        54
       ]
     }
   ],
   "row_sources": "data/inputs/sakurajima-satsuma-phases.csv",
-  "row_sources_sha256": "1b1c7bb9d02bc00fdad99e7add841064585987b81224e3e1b33273634e06a82c",
+  "row_sources_sha256": "5f6e6635d28f3c493a0457fe641a64759d2b4b3ea20fd34dd636d4d4043e3e37",
   "reported_input": "data/inputs/sakurajima-satsuma-expanded-reported.csv",
-  "reported_input_sha256": "e458b1ceb582844dc54630f4e11eda386d3370b12818640d1a2b2e253138c239",
-  "audit": "data/audits/Sakurajima-Satsuma/uenohara-provenance.json",
-  "audit_sha256": "a0ef1bc27ef44fea75c423399487da45d3924f9d73d1c41988a0dfd5cd437962",
+  "reported_input_sha256": "7093fa28f9a9ae1d2c9e8787c04c6a8fad580859152de24e679cafeb73d88d48",
+  "audit": "data/audits/Sakurajima-Satsuma/nakao-provenance.json",
+  "audit_sha256": "f010b73e496b48024d91d59de5935d69f0bb9293e7ca0990c6366a3e0a3d07e7",
   "files_sha256": {
-    "overview.png": "3705b164ea1122211c1799a84d22da82536fc55e751d61b7f978c1370d2f33c7",
-    "detail-01.png": "1f301f06e4b62bc0f5c9ed0bc198ff3f0dc5cd129d137f363d405da408df4316",
-    "detail-02.png": "a208e584c976c77b5f41508f8067569d928991fe2bb9542f9c9c5f2898c9cce5",
-    "detail-03.png": "8f6073a5b132ee0e6807b9f6edf3df457d5bf73f41265aa9f932ed125c968812",
-    "detail-04.png": "8c6b11e9b8538853597e10fe413996291a46a457c7b340dd6d6cc4b5dd4f79a4",
-    "detail-05.png": "1ad565d0d87a8a5e306f154ef73a158d8832ef207d46aedbdb66fbe2d2722cb0",
-    "detail-06.png": "489ba897c2f407cb276cbc86245536c4c95323625b7b7859ce52f5cc0dda135d",
-    "detail-07.png": "29a3eca157cafd0f62f911693d3ca561714f4384214e33c9e18e29b5221ff78b",
-    "detail-08.png": "e3269cb74c851961f94eca9c9d5c88c9fa0271082d312c25d0fb342ffd8aae13",
-    "sites.csv": "73bde9750e40b413129dc6dee7f9cd780ebafdecad1f4efb63d88c577501a24c",
-    "README.md": "6c002fe2b821044c49e376f40f7516977b67f776cc138456d99dec9fa086f895"
+    "overview.png": "81e2108a36982b4b85b8ee1040d193db2a314f2d15dda29489096031e4cd7f5f",
+    "detail-01.png": "23e4708671153cc24a4652cbc82e685adc95a30ace999cd6464836ba652b9da4",
+    "detail-02.png": "c67c7241daabdd666d3c7d2365aed3057a7398245bb3eb83065cb91dae9c89d0",
+    "detail-03.png": "3e03cd5b29405db8b4f5f7425bb72147ca114265be723600695a475d61767364",
+    "detail-04.png": "3bb1c854dcd70a749cec8c1627c6e233d0205a68e757dc8b3581fe7c70c190da",
+    "detail-05.png": "f6dab5afce21fcec197c54e8febab5407d75c7d27f7346e6d3212be7b5f853a4",
+    "detail-06.png": "d80736b799cfd3ea276cebaa69dafeda717fd7a693ec0f807e32c0cbcd9d0ea8",
+    "detail-07.png": "e6e39642f40dc0dc6bf1a9a1d2a55ed545efbcd4bae2cb15b5ead5609a6bedc5",
+    "detail-08.png": "2c6124daef78c3a9f48f52ad2154e92be56c702ef78efac9561f37fd972315b2",
+    "sites.csv": "4eecb610f18a8cf42231a2ffa7746d23afcc26c8c1631ff05c45b085f1d9e4d3",
+    "README.md": "4b0bfb26c5ff16ea3f5b007686556412420b9c711ac84ddb989a46c414d8f00f"
   }
 }

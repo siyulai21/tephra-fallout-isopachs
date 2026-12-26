@@ -2,7 +2,9 @@
 
 [Uenohara and Tōji Taguchi A](uenohara.md) document the 12 cm exposure minimum, the F-6 position, the exclusion of a mixed layer and the excavation means and profile readings.
 
-**Current primary survey** · [77 sites and holdout scores](../../../eruptions/sakurajima-satsuma/README.md) · [Three-scale map](../../../eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/deposit.png)
+[Nakao and two neighbouring excavations](nakao.md) document the removal of a host soil and the separately logged beds of three eruptions.
+
+**Current primary survey** · [76 sites and holdout scores](../../../eruptions/sakurajima-satsuma/README.md) · [Three-scale map](../../../eruptions/sakurajima-satsuma/results/angular-reach+regional-flanks/deposit.png)
 
 The section survey now supplies the catalogue fit. Earlier comparisons below retain their original targets and methods.
 

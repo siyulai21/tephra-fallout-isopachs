@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/b-tm-expanded-fitting.csv",
-  "input_sha256": "5fe2efa1118fc150237e22e19615c20ec167a1b3ad8d797f1029e83122e6783f",
+  "input_sha256": "fb57bb069f92202dbd44073eb41f786c3ad59beed2b6c7a4896dc21d58dea1bf",
   "presentation": {
     "title": "Changbaishan (Paektu) Millennium Eruption",
     "age": "946 CE",
-    "target": "Airfall from both phases including the Washinoki sea cliff \u00b7 153 sites",
+    "target": "Airfall from both phases \u00b7 154 sites including Sakaehama 1",
     "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
   },
   "projection": "+proj=laea +lat_0=42.006 +lon_0=128.057 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -15,10 +15,10 @@
   "reported_counts": {
     "Lower limit": 34,
     "Measured": 76,
-    "Range": 29,
+    "Range": 30,
     "Upper limit": 14
   },
-  "n_rows": 153,
+  "n_rows": 154,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -249.12361750902866,
@@ -296,7 +296,8 @@
         141,
         151,
         152,
-        154
+        154,
+        155
       ]
     },
     {
@@ -380,29 +381,29 @@
     "observations": 52
   },
   "row_sources": "data/inputs/b-tm-phases.csv",
-  "row_sources_sha256": "bed117f0329d0075a7d15a5c8d97978cc814234a68c085bae0f112618a2cadc8",
+  "row_sources_sha256": "8bc46c876df32271562e2b1b471b872f336f5d569aa485cc0f13b54dabb2f174",
   "reported_input": "data/inputs/b-tm-expanded-reported.csv",
-  "reported_input_sha256": "dd3e0f5881cadb248595693f0203a2807f6701af23310e075cccb09a79413399",
-  "audit": "data/audits/B-Tm/two-phase/washinoki-provenance.json",
-  "audit_sha256": "c2e571373b0ebf4458ab4bc8c33d452408ff54a58c0f5a6e124093de7641de86",
+  "reported_input_sha256": "abe1930d6fde045af1d2fa1921bb1ad7d960047a697a76564e1fb398be3305bd",
+  "audit": "data/audits/B-Tm/two-phase/sakaehama-provenance.json",
+  "audit_sha256": "f4c02e3397b19f9f63c0ac036788be15a8ae946210d761bdc2885444d9f593ed",
   "files_sha256": {
-    "overview.png": "9a0886bc4fb8a98e10d315af1b5a0924a454c4c65df6ddbcb8ec0999d998fe5e",
-    "detail-01.png": "c3bc94d408cfd54b9a27646020286eba723627c6ff19a9d08845f41e5735b7fd",
-    "detail-02.png": "3c68b426a2719c2529eb9dd0aa3d24143ea7f5118a06a8026a15e0a8a6036db3",
-    "detail-03.png": "cc4d5c6b71fce9d973b38c5ccf13a25ea069c42ff5cea6c729125866909f3fa9",
-    "detail-04.png": "8093331d8fad35617cb38190f5551096ff7d215270634155e2dcd90e756b3c7f",
-    "detail-05.png": "e1899b289c195238630d2f897f9e355c6487366979382b0668c73e8eeae8bc63",
-    "detail-06.png": "eba466f6e85034d137c0258479f6d80e1dfbb5d41735724f6a9ddd64111729ed",
-    "detail-07.png": "9e462fa4a2c29e9133b0d8f157933e05df17fd9a8f4a43af6d9e806444501b9b",
-    "detail-08.png": "c43849c6c7659bc5caea1241e5d0b5ca13696d9456c63e8dd5e33b6cb87370cf",
-    "detail-09.png": "cde36a1dc0a2fc181e8ef62e9cbdc5dff64c8800eb2870ecdd1364a0887186c4",
-    "detail-10.png": "2114077a31e919852829f02d3371602c926a623268d9ea033048fcc1fd80f2d8",
-    "detail-11.png": "1f144aef4599085eaf11ddb8bc99705cba134e42c96645bc659b2a638009bfee",
-    "detail-12.png": "198b06d0ee003dcb1fdd4a7d9c6d2ffe757f48cd2956a256107fef3d39d48245",
-    "detail-13.png": "a90d2b932465277258c19887d4af135182d6341868d07274ede8702881852aa9",
-    "detail-14.png": "9e1585a1b61d71593fe5d4553e5bc1036722498289228426908bded35f7c1c34",
-    "near-vent.png": "d0bf9f19f6c55429fd3b43d56c42e82a90a36a2a13da0d1c82b1c1c72029a62a",
-    "sites.csv": "a29d5a6612f5d9d62e1091f345397e356d894c486407755c2fe1ee9cbd0bfc5e",
-    "README.md": "981b0031d8e60b34b399fe40def8007423286d84866a8d5e50265a99b77c8a5c"
+    "overview.png": "eb27b1894fa97036291a1b9ca368cd2df749370cfb40858f448078d49601fafd",
+    "detail-01.png": "824627ecc3471bd6485a42dba0b6994ffa11141bfea16e6ff6605b40a005b849",
+    "detail-02.png": "67d7bfcb657663f0b8876af7ba113e6d8ec3b6a55d535d99533d317b1376f25d",
+    "detail-03.png": "a8204f27cfc4ce3a65789a014763395bcea908e9a24a336c85d561c4d75480b7",
+    "detail-04.png": "3204061284fb41ef57ed300eaa36f1fd3f54effc9e5fead52848f0814be8f048",
+    "detail-05.png": "fbafd2f3b0a4d84d3e0885230fa68bbfe3e01cfbf267d51c6e5eb041f62e1eda",
+    "detail-06.png": "6571a5d9d8fd8868a698031b84d01b9013b83e2c0284e82948b25151e8e41a63",
+    "detail-07.png": "f89e87e3969251f8dfbe91786130fa0faf03af60f6eeaabb61c2a655f9d043ce",
+    "detail-08.png": "42d20f81293ba6da9d13ad7fae02a63e51ea0990175824e2cc08fa2f35909db3",
+    "detail-09.png": "d544a82dc4ebb606580643195473fcd684ea74b6eece96bef15fed63fc301fd1",
+    "detail-10.png": "05d454e0a26650f3031239a882d61de75c09afe1c0d9dcd745c811614f0039f8",
+    "detail-11.png": "70ab8dbe9d8a9630b9bbac35fdde1143cade975e88e3c0708ab1826a67c683d6",
+    "detail-12.png": "722b152f24058e5a7f0f1bf48a932a287cbe97e31ada56829bfdd9867f797e9a",
+    "detail-13.png": "956101d7c223f58c999f7209886b67e57f9538d44eb0fda3ba8c44155a709b2f",
+    "detail-14.png": "41c895e20139bd47f16914ea90b9f5e3102fdfc20cf0c03856cedbe436d31676",
+    "near-vent.png": "28fc7bf3963b63ba0f57aa0b0969fc81e1dd07aaebcd6d7bc19a1ec8264a052e",
+    "sites.csv": "4c7cd5530358c9adf202819dce93cc85fba8a29ff4255624940dfd4665007175",
+    "README.md": "64944f9604b1246e31843d778ee284894675cd47d59087239c3359bec4dc62b2"
   }
 }

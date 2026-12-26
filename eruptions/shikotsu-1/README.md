@@ -6,11 +6,11 @@
 
 **[Angular Reach + gap and flank thinning](../../docs/methods/regional-flanks.md)** · 296 observations · **155 km³** of bulk fallout on the median map.
 
-[Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/shikotsu-1/shizukawa-provenance.json) · [Field audit and sensitivity](../../data/audits/shikotsu-1/PHASES.md)
+[Reported CSV](../../data/inputs/shikotsu-1-expanded-reported.csv) · [Fitting CSV](../../data/inputs/shikotsu-1-expanded-fitting.csv) · [Observation atlas and site index](observations/README.md) · [Field provenance](../../data/audits/shikotsu-1/kagawa-provenance.json) · [Field audit and sensitivity](../../data/audits/shikotsu-1/PHASES.md)
 
 [Phase observations](../../data/inputs/shikotsu-1-phases.csv) · [299 sections](../../docs/NEW_ERUPTION.md#section-completeness) · 239 complete, 60 partial
 
-The 8 cm line includes 282 of 296 sites and reaches far into the sparsely sampled Pacific. Medians of 330 cm at Gozensui and 309 cm at Shizukawa fall below the 490 cm minimum and 670 cm borehole reading. At Karumai 218 cm falls below the graphical 230–250 cm bracket. Retain the distal minimum warning. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
+The 8 cm outline encloses 282 of 296 sites and sweeps far southeast across a sparsely sampled ocean sector. The proximal contours open eastward across the lake. The 32 cm loop passes east of the dense Hokkaido cluster. A 72° southwest gap persists. Updating the printed page for S129 leaves every numeric grid cell and all holdout scores unchanged. The fitted median of 48.6 cm there exceeds the 10–40 cm log range. **The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank.**
 
 ![Shikotsu caldera-forming eruption at full, proximal and intermediate scales](results/angular-reach+regional-flanks/deposit.png)
 

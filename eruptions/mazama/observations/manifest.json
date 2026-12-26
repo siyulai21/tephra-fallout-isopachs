@@ -1,10 +1,10 @@
 {
   "input": "data/inputs/mazama-expanded-fitting.csv",
-  "input_sha256": "d3fcab348436ccb4153a49b5d104076c05de7d061d111330d5e34a212a6bb9bd",
+  "input_sha256": "917cb34c9704ee0146f6b4f680b3ed88a0263aceb680291e97f0979b1e5ed88d",
   "presentation": {
     "title": "Mount Mazama climactic eruption",
     "age": "7,682\u20137,584 cal yr BP",
-    "target": "Climactic airfall \u00b7 328 sites including six Mount Rainier layer O logs",
+    "target": "Climactic airfall \u00b7 339 sites including eleven Glacier National Park profiles",
     "age_source": "https://doi.org/10.1177/0959683615576230"
   },
   "projection": "+proj=laea +lat_0=42.95 +lon_0=-122.1 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
@@ -14,11 +14,11 @@
   ],
   "reported_counts": {
     "Lower limit": 131,
-    "Measured": 51,
+    "Measured": 53,
     "Range": 31,
-    "Upper limit": 115
+    "Upper limit": 124
   },
-  "n_rows": 328,
+  "n_rows": 339,
   "pseudo_rows_omitted": [],
   "overview_bounds_km": [
     -398.04453655910254,
@@ -410,100 +410,22 @@
     {
       "file": "detail-16.png",
       "bounds_km": [
-        -210.03768107234453,
-        310.63074298832464,
-        -105.05299721016632,
-        405.529727366571
-      ],
-      "input_rows": [
-        105,
-        225
-      ]
-    },
-    {
-      "file": "detail-17.png",
-      "bounds_km": [
-        -242.07911282481945,
-        665.9294663938109,
-        -205.5271366567054,
-        702.4814425619248
-      ],
-      "input_rows": [
-        92
-      ]
-    },
-    {
-      "file": "detail-18.png",
-      "bounds_km": [
-        -131.651881900898,
-        596.8088778751879,
-        -83.18267560192523,
-        654.0238339362262
-      ],
-      "input_rows": [
-        39,
-        41,
-        43,
-        44,
-        45,
-        263,
-        264,
-        282,
-        283,
-        284,
-        285,
-        309,
-        310
-      ]
-    },
-    {
-      "file": "detail-19.png",
-      "bounds_km": [
-        -75.61630736900075,
-        383.8378482644536,
-        1.251525712143609,
-        567.0254715437181
-      ],
-      "input_rows": [
-        29,
-        33,
-        37,
-        298,
-        299
-      ]
-    },
-    {
-      "file": "detail-20.png",
-      "bounds_km": [
-        -76.17046885780405,
-        677.0936980715651,
-        -13.149711459233094,
-        838.9546493991562
-      ],
-      "input_rows": [
-        50,
-        51,
-        58,
-        61,
-        69,
-        70,
-        95
-      ]
-    },
-    {
-      "file": "detail-21.png",
-      "bounds_km": [
-        15.429339065098482,
-        317.00829599769827,
-        107.96917067977947,
-        461.2535601845457
+        -245.05890212557853,
+        277.5865660531572,
+        234.50058082771113,
+        481.786370666338
       ],
       "input_rows": [
         26,
+        28,
+        29,
         31,
         96,
         97,
         99,
+        105,
+        225,
+        299,
         304,
         305,
         306,
@@ -512,26 +434,53 @@
       ]
     },
     {
-      "file": "detail-22.png",
+      "file": "detail-17.png",
       "bounds_km": [
-        1.251525712143609,
-        508.73387852039326,
-        33.64300345403878,
-        545.2858546885072
+        -166.12489283871508,
+        481.786370666338,
+        256.92957309578475,
+        635.8376892572306
       ],
       "input_rows": [
-        34
+        33,
+        34,
+        37,
+        39,
+        41,
+        43,
+        44,
+        45,
+        93,
+        98,
+        101,
+        268,
+        282,
+        283,
+        284,
+        285,
+        298,
+        309,
+        310
       ]
     },
     {
-      "file": "detail-23.png",
+      "file": "detail-18.png",
       "bounds_km": [
-        16.70400383738678,
-        638.9814696379364,
-        21.906964328878473,
-        642.8340729975693
+        -254.15141287730577,
+        635.8376892572306,
+        33.64300345403878,
+        933.714371139261
       ],
       "input_rows": [
+        50,
+        51,
+        58,
+        61,
+        65,
+        69,
+        70,
+        92,
+        95,
         240,
         241,
         242,
@@ -540,69 +489,53 @@
         245,
         246,
         247,
-        248
+        248,
+        263,
+        264
       ]
     },
     {
-      "file": "detail-24.png",
-      "bounds_km": [
-        1.251525712143609,
-        885.0900949186606,
-        26.472976304530636,
-        921.6420710867745
-      ],
-      "input_rows": [
-        65
-      ]
-    },
-    {
-      "file": "detail-25.png",
+      "file": "detail-19.png",
       "bounds_km": [
         33.64300345403878,
-        565.0517321435043,
-        158.02206507109122,
-        756.8374958700056
+        635.8376892572306,
+        256.92957309578475,
+        1284.9029442559436
       ],
       "input_rows": [
+        48,
         53,
-        93,
-        101,
+        59,
+        60,
+        109,
         230,
         231,
+        233,
+        234,
         238,
+        267,
         269,
         270,
         271,
-        272
+        272,
+        286,
+        291,
+        292
       ]
     },
     {
-      "file": "detail-26.png",
+      "file": "detail-20.png",
       "bounds_km": [
-        42.49996102580574,
-        1114.5627841465014,
-        122.82409931153845,
-        1228.9699556680282
-      ],
-      "input_rows": [
-        234,
-        267
-      ]
-    },
-    {
-      "file": "detail-27.png",
-      "bounds_km": [
-        158.6761241529474,
+        256.92957309578475,
         277.5865660531572,
-        447.1587988940922,
-        721.38980514081
+        443.07416415851515,
+        693.9169305308294
       ],
       "input_rows": [
         23,
         24,
         25,
         27,
-        28,
         30,
         35,
         36,
@@ -611,22 +544,16 @@
         42,
         46,
         47,
-        48,
-        98,
-        108,
-        109,
-        268,
-        286,
-        292
+        108
       ]
     },
     {
-      "file": "detail-28.png",
+      "file": "detail-21.png",
       "bounds_km": [
-        448.34095900221143,
-        293.56963310609524,
-        872.2426074753545,
-        721.38980514081
+        451.41180508009575,
+        296.64047918397955,
+        869.17176139747,
+        633.090596972367
       ],
       "input_rows": [
         22,
@@ -636,76 +563,105 @@
         236,
         237,
         255,
-        280,
         287,
         288,
         312,
         313,
         314,
         315,
-        316
+        316,
+        337
       ]
     },
     {
-      "file": "detail-29.png",
+      "file": "detail-22.png",
       "bounds_km": [
-        158.6761241529474,
-        721.38980514081,
-        451.7974258796296,
-        1108.04748739535
+        572.5271582225315,
+        637.5010845546842,
+        645.7677702343146,
+        708.8922866668278
+      ],
+      "input_rows": [
+        280,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        338,
+        339,
+        340
+      ]
+    },
+    {
+      "file": "detail-23.png",
+      "bounds_km": [
+        259.92053535338994,
+        718.8626034777039,
+        590.8721840983792,
+        848.1157137245548
       ],
       "input_rows": [
         52,
-        59,
-        60,
-        63,
-        64,
-        71,
-        72,
-        100,
+        54,
         232,
-        233,
-        239,
         265,
         266,
-        277,
-        278,
-        290,
-        291,
-        297
+        289
       ]
     },
     {
-      "file": "detail-30.png",
+      "file": "detail-24.png",
       "bounds_km": [
-        451.7974258796296,
-        721.38980514081,
-        935.2606420631588,
-        1412.5072026099215
+        847.7989424949125,
+        804.6160409775497,
+        870.2054765532233,
+        813.1865093544934
       ],
       "input_rows": [
-        54,
         55,
         56,
         57,
-        62,
-        66,
-        67,
-        68,
-        73,
-        74,
-        75,
-        279,
-        281,
-        289,
-        293,
-        294,
         295,
         296
       ]
     },
     {
-      "file": "detail-31.png",
+      "file": "detail-25.png",
+      "bounds_km": [
+        256.92957309578475,
+        848.1157137245548,
+        918.2791789801034,
+        1411.5591939862504
+      ],
+      "input_rows": [
+        62,
+        63,
+        64,
+        66,
+        67,
+        68,
+        71,
+        72,
+        73,
+        74,
+        75,
+        100,
+        239,
+        277,
+        278,
+        279,
+        281,
+        290,
+        293,
+        294,
+        297
+      ]
+    },
+    {
+      "file": "detail-26.png",
       "bounds_km": [
         20.864888158679143,
         103.72012986351544,
@@ -742,57 +698,52 @@
       9,
       10,
       11,
-      31
+      26
     ],
     "observations": 137,
     "split_details": [
       {
         "original_detail": 12,
-        "regional_detail": 31
+        "regional_detail": 26
       }
     ]
   },
   "row_sources": "data/inputs/mazama-phases.csv",
-  "row_sources_sha256": "b4a98ec737ba9001e1d47a9cfd1c51203ca1938a3791ec311f8a37632fe8f802",
+  "row_sources_sha256": "086c258818154ebb4bafa1befe1089983a8e00f24b5d4231046e2164e80c2cda",
   "reported_input": "data/inputs/mazama-expanded-reported.csv",
-  "reported_input_sha256": "2e3733e9ce51b8832a163422bc7b57968fd4b73b1f654088bda180365f2ffc08",
-  "audit": "data/audits/Mazama/rainier-provenance.json",
-  "audit_sha256": "4be2b67b8cf764ca1b14fc638b78f5348f7f811401dcf20ce1eabbae56b6ea17",
+  "reported_input_sha256": "104270e98eed6cad4de16cb632962452bed84002cddbb673609bab6b7c2774e3",
+  "audit": "data/audits/Mazama/glacier-bogs-provenance.json",
+  "audit_sha256": "0a6406baa767768b603ee5b40de32ad890521d6293b365e34344c90876cb27ad",
   "files_sha256": {
-    "overview.png": "5bc62198a6c3db5bca88ac1fe3e9f9c264011b01de0f36febe54da8050a0bfc5",
-    "detail-01.png": "148a7d265ddc6322facd192e04d7582650a62910cd90cd70e201e6b87ae071e1",
-    "detail-02.png": "e7337438d27929bd6b0516b593a69b3e9535b415135ab55accabf608d5f1d171",
-    "detail-03.png": "578662cac4b34fe129ac9aecc9cd7fe0c673e3d3543165fc8aaf1cea3fc83ecd",
-    "detail-04.png": "843c5e99444ae17a18c2d6089a4ffd9ef5196c4a5357da11f92bef126c69ca82",
-    "detail-05.png": "e287940f29c01360349c456b050bdeca45abdad3ad6d078e000635ebacd091a3",
-    "detail-06.png": "42da5e1c740683f43d6e91551df8c2f03f21a27abb70dade6958ca1336f99809",
-    "detail-07.png": "e719bebc2513e6759dbed1a38809ae20a850a9d9bdfd312de361fd4a24c2c5fe",
-    "detail-08.png": "105be385127a2763f66810d5b68034e3ac9ef15b08fb71097f730dcd5b79ff11",
-    "detail-09.png": "f2ccce33a78dc71bb5158a40a523a9473dd0c4af28ade387d4ad41b1b4dbd219",
-    "detail-10.png": "315561d7259972eba6ecde24676ff2353c8bdd03272bbfca552b181ab6bf35db",
-    "detail-11.png": "9eaee4f54420a73f99eccb5da287ebe57082ff8e87aff263a05813142954d435",
-    "detail-12.png": "c2cfe98b1e1d17d973540be56f3359706ef28b195aef508c1d095ae6a6858c04",
-    "detail-13.png": "e253d20f379ccbdf2c34a08f51ca91d352f0eb47c634c17c64286b5ba9c9ecff",
-    "detail-14.png": "1c60f81d8f66e20adf739381c6ef2e470ced8621b22461d2f69d957178c8dab6",
-    "detail-15.png": "08dd62402b5d35da5b9f055b0fb36d77d28f5c156019d40b137f69256fb4efaf",
-    "detail-16.png": "b3bc9292a409d6839d2bff97b5cd38ccdb2feb0c75f266800333d3e9f1d71a2b",
-    "detail-17.png": "c8008d142b54eec0283d0868a7c4a15e297d833768ffbc81eab38de8d4f6e3c2",
-    "detail-18.png": "253749c73b949dc244b873269489a1c229bffff45a806d1ca9d22b8f8ccbef0f",
-    "detail-19.png": "fb85448420c527188a8bf58cd103c149279163ea6bf645e4a601c8ffa7e72a3a",
-    "detail-20.png": "eb86217466258bcd8330203909fcf944147a4c0b2628f99a510c6d6a297f45f6",
-    "detail-21.png": "43f4ee64902700f8af4089a9ce066ed2d090a1e638e10ab8569753e623b36a6a",
-    "detail-22.png": "8b07e08db40b87d8e36be7b10b36df7eb18e932482c10521f6d2fa44244c098e",
-    "detail-23.png": "368333b331ac9ed06ed3bc6ce7bcf0039c55924d4e90a5429350253ca7c6f3a4",
-    "detail-24.png": "e7c90afbe015b2389a290e6eaef6ddb48c4afae148f0a7a672be25989dbdd69d",
-    "detail-25.png": "6a61a42da0d5c6105f981c4b51f2ef8c283a57e27c257c06b172d17e6e1bb830",
-    "detail-26.png": "7ea69c2e620819e8d38ca00a9a395c2e05b213c176b5dd48a13489c09dd5cb98",
-    "detail-27.png": "37b914de158d198d5bc1d24a026981300dd54d2eed503bcd882694739dca68ac",
-    "detail-28.png": "c2fa4ab8ce64d401ab69fb6348fa1fae5de5e69c70e088993fe579b3d9c6fae8",
-    "detail-29.png": "27a233291aad0df62a893e73324e796baae875edd6e692afbe095d7fc45789b8",
-    "detail-30.png": "8f327af30457dd42815dad831ec5169414e39689858694aeee2126f7b1a258fe",
-    "detail-31.png": "6eb21962e1687cd20971277d95aa30c310b2cbdf21b254b5b2ac03cf2153eb54",
-    "near-vent.png": "ecf166722d7ad343e427b19cadc154e9b10d96f359c4f0128ffa52e06a5d31e9",
-    "sites.csv": "c43c32b005291b1725490c439d1d266a82cc99d6503303583bd8350f80999892",
-    "README.md": "54cc5da10b3c1115d0b300d5642e772199ba83d8302d88b733194ceffa914d83"
+    "overview.png": "127f50d1040cdb510005a733b53355c46a43c672455453a123a4ea79a85649c3",
+    "detail-01.png": "93d6d6d88145312178a0062f5d25cf63942d32f441ef50bbc13c9c520c17ba09",
+    "detail-02.png": "ab94a7cc068903a37f7e149751e58f36c8b4a0cb7b00280914ffab3a1a786440",
+    "detail-03.png": "0e598762b4a674586e237e9cf37db634725325bf12452934f85f558d0a236e1b",
+    "detail-04.png": "b076b9c7ade2462fa9cfc908d4ca0cbbd34b2506f73666ccf69511a8ac7dece8",
+    "detail-05.png": "23f36d4085a26313660f7f04d311ee19c46c7ad52426aa354723872707511a42",
+    "detail-06.png": "f100bc254e95891678bc648c9fed727643772d27d0e44bd531179a061d5afe19",
+    "detail-07.png": "016c35336b92dda50f98bbc433593b8e33e825a137a948d13e71ad56a93d9527",
+    "detail-08.png": "20a252f9b4aca58201c06a2ae7f1772b1fb45e0b791c0d28bade51b9eae57012",
+    "detail-09.png": "b748344585a7829db956a42763da2aacb14fde8ba28611f6045103ed92acc5c4",
+    "detail-10.png": "74f42bf58adb8019405af94fe68caed6b88ab6c036a8536c2b4aa2ec45bf1577",
+    "detail-11.png": "6bf89ad8641252b8e2020d1c9af788c58ed6d5d516abbb797758bfa19bf95f33",
+    "detail-12.png": "b83cb92aad53cfc9a4d37b14017d5744c03d5b1916dd357e4c00293718313b6b",
+    "detail-13.png": "c85b3999d57a2550d5f887b901e8742de3658a22deb0db3677f6685b9796875f",
+    "detail-14.png": "d48ae63f9b307724f96192f670f00d850b99fa3492ffc39ce08fbb09a2c62048",
+    "detail-15.png": "408e6acd7f0ac082d9aaa9c4c6acdc94bf7d5ff573cc9ee8ca0287c485f5b16f",
+    "detail-16.png": "477c41405cace081a970946bc2bb43d6caea4b16a88f5ac869f829adada5de3d",
+    "detail-17.png": "bcc4392e8da1a4daf7e98d2b442ac7b6fd6cd07d2f3ff4ed336fed96417173bc",
+    "detail-18.png": "9ce8600c9332cffa61f1175fb10d2134dab6aeff62a841068501b92f6eb82d52",
+    "detail-19.png": "22aef0fbba95f771e4bf86c0def2a3b184c26fd8d7a772bcf15952624631095f",
+    "detail-20.png": "7072e69de09902d887971a7db5b0a7b42ae4d06260d4ed52cad59ae3617946e2",
+    "detail-21.png": "2590ffd9d70c2b6d7b52a5eb78213b490c128e97f5d10c70582af5327f16c361",
+    "detail-22.png": "2f9e6f9168bb80de296aace93f10e22120eac0ddbb49b195f825f87983bba064",
+    "detail-23.png": "a84962e3d4a079d69839f9b5bbf6b227407e2cf43a6556e046b0b09063ca9607",
+    "detail-24.png": "1b97cbf1b7463d0d08667146522e11f15b0362054e99d1da77a57ba92db32748",
+    "detail-25.png": "0507e78cf50eb87af562e1acc63b694d0cde9897f470b6dc968a196d65481680",
+    "detail-26.png": "945936de6f92e37b3f82c6ed9279fdef59c370bac368b2669603a6c50c23d4e5",
+    "near-vent.png": "ee293779a30fbc816211eeb321d3886f53ef814b47a7bd48a504de3887632dcf",
+    "sites.csv": "92f62c642edf5b213ffd7721115dc676dab1719edbd19794c3dcba0f4d7ca19e",
+    "README.md": "395cc8ece3ab4182d0f1cec6a27debaa34d09112079ab21aa0c627e87ac85db2"
   }
 }

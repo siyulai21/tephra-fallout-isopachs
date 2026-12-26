@@ -6,7 +6,7 @@
 
 These judgments supersede earlier unresolved coverage labels. They include inferences from survey context. Phase attribution and measurement bounds are unchanged.
 
-**Revised fallout selection.** The [77-section survey](PHASES.md) replaces the mixed 95 cm at Loc. 2 with 19.2–32.7 cm of preserved fall, restores three two-sided intervals and adds 20 sites. The results below describe the original survey.
+**Revised fallout selection.** The [76-section survey](PHASES.md) excludes the [Nakao soil](nakao.md), replaces the mixed 95 cm at Loc. 2 with 19.2–32.7 cm of preserved fall, restores three two-sided intervals and adds 20 sites. The results below describe the original survey.
 
 **Fifty measured thicknesses, five lower bounds and two upper bounds** enter the [published wrapped fit](../../../eruptions/sakurajima-satsuma/README.md). There are at least two measured beds in every 45° sector from the Kitadake reference. The 202-row ledger covers all 65 field sections, all 132 archaeological sites and five additional literature records. Each accepted row has a unique site coordinate and an identifier that follows it into the fit. [Reported data](../../eruptions/Sakurajima_Satsuma.csv) · [Fitting input](../../eruptions/Sakurajima_Satsuma_minimum_fit.csv) · [Source transcription](../../eruptions/Sakurajima_Satsuma.csv) · [Full ledger](selection.csv) · [Source files and fingerprints](../../sources/sakurajima-satsuma/README.md)
 

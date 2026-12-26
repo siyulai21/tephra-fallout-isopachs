@@ -275,7 +275,10 @@ def expanded_rows(slug):
 def test_satsuma_fall_only_and_profile_bounds():
     groups = sections("sakurajima-satsuma")
     survey = expanded_rows("sakurajima-satsuma")
-    assert len(survey) == 77 and survey.keys() == groups.keys()
+    assert len(survey) == 76 and survey.keys() == groups.keys()
+    assert "GSJ-1A-30" not in survey  # Nakao VIII is the host soil.
+    assert survey["GSJ-1A-20"]["Thickness"] == "25"
+    assert survey["GSJ-1B-04"]["Thickness"] == "35"
     for section, bounds in {"S2-T8": ("19.2", "32.7"), "S2-T19": ("110.9", "127.6")}.items():
         beds = groups[section]
         assert [r["Phases"] for r in beds] == ["P14_lower", "P14_upper"]
@@ -362,7 +365,11 @@ def test_kikai_components_and_distal_markers():
     reported = read(DATA / TABLES["kikai-akahoya"]["reported_file"])
     original = {r["EvidenceID"] for r in reported}
     assert original <= groups.keys()
-    assert len(groups.keys() - original) == 51
+    assert len(groups.keys() - original) == 53
+    for key, cm in (("KA-1A-20", "10"), ("KA-1B-04", "20")):
+        bed, = groups[key]
+        assert key not in original and bed["Thickness"] == cm
+        assert bed["SectionCompleteness"] == "complete"
     assert groups["KA-YOKOO"][0]["Limit_cm"] == "30"
     assert groups["KA-YOKOO"][0]["SectionCompleteness"] == "partial"
     assert groups["KA-MW97"][0]["Thickness"] == "20"
@@ -464,6 +471,26 @@ def test_yellowstone_bed_recovery_is_independent_of_phase_identity():
         assert bed["SectionCompleteness"] == "complete"
         assert (bed["SequenceScope"], bed["PhaseAttribution"]) == ("undifferentiated_distal", "unknown")
         assert endpoints(bed) == (Decimal("0.4" if key == "YL16-2C" else "0.5"), Decimal("0.5"))
+
+
+def test_mazama_glacier_bogs_keep_disjoint_holes_and_bulk_ceilings():
+    groups = sections("mazama")
+    survey = expanded_rows("mazama")
+    logs = read(DATA / "audits/Mazama/glacier-bogs.csv")
+    assert len(logs) == len({r["EvidenceID"] for r in logs}) == 11
+    for log in logs:
+        key = log["EvidenceID"]
+        bed, = groups[key]
+        assert (bed["SectionCompleteness"], bed["SequenceScope"]) == ("complete", "undifferentiated_distal")
+        assert (bed["Lon"], bed["Lat"]) == (log["Lon"], log["Lat"])
+        cm = Decimal(log["LoggedThickness_cm"])
+        if key != "C1989-MCG":
+            assert Decimal(log["Base_cm"]) - Decimal(log["Top_cm"]) == cm
+        if key in {"C1989-MCG", "C1989-NUM"}:
+            assert endpoints(bed) == endpoints(survey[key]) == (cm, cm)
+        else:
+            assert endpoints(bed) == endpoints(survey[key]) == (0, cm)
+    assert Decimal(survey["C1989-CL4"]["Lon"]) < Decimal(survey["C1989-CL1"]["Lon"])
 
 
 def test_mazama_bounded_sections_exclude_reworked_caps():
@@ -787,7 +814,8 @@ def test_kelud_whole_local_falls_keep_their_observed_units():
                               "MSH-G81-A", "MSH-G81-D", "MSH-G81-E"}),
     ("cordon-caulle-2011", {"PC-" + k for k in
                             ("005", "053", "063", "064", "068", "069", "070", "CC12MV", "CC13MV", "GPS4",
-                             "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3")} | {"L24-PIE1-10422-T6"}),
+                             "VE12-CCT15", "LL12-CCT16", "SR2011", "WM1", "WM2", "WM3", "DV14-2", "DV14-3", "DV14-4",
+                             "S23-PT", "S23-PP", "S23-CNB", "S23-PSC", "S23-PSM")} | {"L24-PIE1-10422-T6"}),
 ])
 def test_phase_extensions_retain_positions_and_disjoint_beds(slug, extra):
     from benchmarks.phase_sources import baseline
@@ -830,6 +858,14 @@ def test_caulle_station_columns_and_limits():
               "PC-WM1": "3", "PC-WM2": "5", "PC-WM3": "5"}
     t6, = groups.pop("L24-PIE1-10422-T6")
     assert (t6["Thickness"], t6["SectionCompleteness"]) == ("3.5", "complete")
+    for key, cm in (("DV14-2", 43), ("DV14-3", 12), ("DV14-4", 10), ("S23-PT", 5)):
+        bed, = groups.pop("PC-" + key)
+        assert endpoints(bed) == (cm, cm)
+        assert bed["SectionCompleteness"] == "complete"
+    for code, lo, hi in (("PP", "0", "5"), ("CNB", "0", "4"), ("PSC", "3.5", "4"), ("PSM", "0.2", "0.4")):
+        bed, = groups.pop("PC-S23-" + code)
+        assert endpoints(bed) == (Decimal(lo), Decimal(hi))
+        assert bed["Kind"] == ("upper_limit" if lo == "0" else "interval")
     assert groups.keys() - stations.keys() == distal.keys()
     for key, beds in groups.items():
         if key in distal:
@@ -1054,7 +1090,7 @@ def test_helens_section_intervals_and_interim_observations():
         assert (b["Thickness"], b["SectionCompleteness"], b["PhaseAttribution"]) == (cm, "partial", "unknown")
 
 
-@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 93, 5), ("fuji-1707", 140, 8)])
+@pytest.mark.parametrize("slug,surveys,totals", [("cordon-caulle-2011", 101, 9), ("fuji-1707", 140, 8)])
 def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys, totals):
     ed = TABLES[slug]
     survey = {r["EvidenceID"]: r for r in read(DATA / ed["reported_file"])}
@@ -1070,6 +1106,12 @@ def test_expanded_airfall_uses_one_constraint_per_physical_section(slug, surveys
                     for r in beds if r["Kind"] != "upper_limit")
         obs = survey[key]
         assert {(r["Lon"], r["Lat"]) for r in beds} == {(obs["Lon"], obs["Lat"])}
+        if obs["Kind"] in ("upper_limit", "interval"):
+            bed, = beds
+            assert key in {"PC-S23-PP", "PC-S23-CNB", "PC-S23-PSC", "PC-S23-PSM"}
+            assert fit[key]["Kind"] == obs["Kind"] == bed["Kind"]
+            assert endpoints(fit[key]) == endpoints(obs) == endpoints(bed)
+            continue
         # The published edition used only independently documented totals.
         # Later inferences may complete a section without changing its signed bound.
         if obs["Kind"] == "measurement":

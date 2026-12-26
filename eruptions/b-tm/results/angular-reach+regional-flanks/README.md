@@ -1,8 +1,8 @@
 # B-Tm
 
-**Angular Reach + gap and flank thinning** · 153 accepted observations · 946 CE · Airfall from both phases including the Washinoki sea cliff · 153 sites
+**Angular Reach + gap and flank thinning** · 154 accepted observations · 946 CE · Airfall from both phases · 154 sites including Sakaehama 1
 
-The whole-Earth median map integrates to **41.41 km³**. The pointwise 25th and 75th percentile surfaces integrate to 26.73 and 66.7 km³. These describe local uncertainty. The model supplies no joint volume interval.
+The whole-Earth median map integrates to **41.08 km³**. The pointwise 25th and 75th percentile surfaces integrate to 26.48 and 66.27 km³. These describe local uncertainty. The model supplies no joint volume interval.
 
 **Check before use.** The fitted axis has forward observations where flank thinning begins. A survey boundary could also explain the empty flank. Predictions extend through unsurveyed areas and below the thinnest displayed contour.
 
@@ -12,9 +12,9 @@ The whole-Earth median map integrates to **41.41 km³**. The pointwise 25th and 
 
 | Held out | Measured beds | Log loss ↓ | 95% coverage | Minima | Exceedance loss ↓ |
 |---|---:|---:|---:|---:|---:|
-| Geographic blocks | 76 | 1.289 | 97.5% | 34 | 1.258 |
-| Quadrants | 76 | 1.470 | 90.0% | 34 | 1.618 |
-| Outer distance band | 23 | 1.081 | 100.0% | 0 | — |
+| Geographic blocks | 76 | 1.280 | 97.5% | 34 | 1.260 |
+| Quadrants | 76 | 1.479 | 90.0% | 34 | 1.618 |
+| Outer distance band | 23 | 1.079 | 100.0% | 0 | — |
 
 Loss is the negative log predictive density for measured log thicknesses. Coverage uses individual bed intervals. Each populated fold has equal weight. Minima enter fitting as points and evaluation as exceedance events. Upper limits and ranges have their own [event scores](folds.csv). These are development comparisons.
 
@@ -29,22 +29,22 @@ Loss is the negative log predictive density for measured log thicknesses. Covera
 
 Counts give distinct bends across all resolved loops, with affected levels in parentheses. Inward counts overlap. Each chord spans 2% of a loop on either side of the sample. The [geometry record](support.json) includes 1% and 5% checks and the closest station to each strongest turn. Inspect smooth, unsupported lobes as carefully as sharp bends.
 
-The largest gap between station bearings spans 113.4° clockwise from 171.5°. It accounts for **0.164 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
+The largest gap between station bearings spans 113.4° clockwise from 171.5°. It accounts for **0.163 km³ (0.4%)** of the median map. This is extrapolation. A survey gap gives no evidence of zero deposition or wind direction.
 
 Inspect each contour at proximal, intermediate and full extent. Misses count readings at least as thick as the line where the mapped median is thinner. The longest radius uses the outermost crossing on each ray. A tied direction is left blank.
 
 | cm | Longest radius | Bearing from north | Measured misses | Minimum misses | Thinner measurements inside | Limit or range conflicts |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1.83e+03 km | 93.0° | 2/72 | 1/34 | 4 | 1 |
-| 2 | 1.24e+03 km | 94.5° | 9/53 | 0/33 | 7 | 2 |
-| 4 | 708 km | 97.5° | 17/36 | 1/33 | 2 | 1 |
+| 1 | 1.8e+03 km | 93.0° | 2/72 | 1/34 | 4 | 1 |
+| 2 | 1.23e+03 km | 94.5° | 9/53 | 0/33 | 7 | 3 |
+| 4 | 707 km | 97.5° | 17/36 | 1/33 | 2 | 1 |
 | 8 | 324 km | 103.5° | 9/20 | 0/27 | 0 | 1 |
-| 16 | 157 km | 108.0° | 1/10 | 1/24 | 0 | 3 |
-| 32 | 89 km | 112.5° | 1/9 | 0/16 | 0 | 1 |
-| 64 | 53.4 km | 115.5° | 5/6 | 7/13 | 1 | 1 |
-| 128 | 31.3 km | 117.0° | 2/3 | 1/4 | 0 | 2 |
-| 256 | 15.4 km | 118.5° | — | 0/3 | 1 | 0 |
-| 512 | 3.9 km | 120.0° | — | 0/2 | 1 | 1 |
+| 16 | 158 km | 108.0° | 1/10 | 1/24 | 0 | 3 |
+| 32 | 89.7 km | 112.5° | 1/9 | 0/16 | 0 | 1 |
+| 64 | 53.9 km | 115.5° | 5/6 | 7/13 | 1 | 1 |
+| 128 | 31.8 km | 117.0° | 2/3 | 1/4 | 0 | 2 |
+| 256 | 15.8 km | 118.5° | — | 0/3 | 1 | 0 |
+| 512 | 4 km | 121.5° | — | 0/2 | 1 | 1 |
 
 ## Thickness and area
 

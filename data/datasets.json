@@ -18,14 +18,31 @@
       "presentation": {
         "title": "Mount Mazama climactic eruption",
         "age": "7,682–7,584 cal yr BP",
-        "target": "Climactic airfall · 328 sites including six Mount Rainier layer O logs",
+        "target": "Climactic airfall · 339 sites including eleven Glacier National Park profiles",
         "age_source": "https://doi.org/10.1177/0959683615576230"
       },
       "file": "inputs/mazama-expanded-fitting.csv",
-      "audit": "audits/Mazama/rainier-provenance.json",
+      "audit": "audits/Mazama/glacier-bogs-provenance.json",
       "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
       "audit_case": "principal",
       "previous_inputs": [
+        {
+          "file": "replay/mazama-pre-glacier-bogs-fitting.csv",
+          "reported_file": "replay/mazama-pre-glacier-bogs-reported.csv",
+          "audit": "audits/Mazama/rainier-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Mazama/principal-ranges/archive-sites.json",
+          "presentation": {
+            "title": "Mount Mazama climactic eruption",
+            "age": "7,682–7,584 cal yr BP",
+            "target": "Climactic airfall · 328 sites including six Mount Rainier layer O logs",
+            "age_source": "https://doi.org/10.1177/0959683615576230"
+          },
+          "phases_file": "replay/mazama-pre-glacier-bogs-phases.csv",
+          "revision": "90f99598a9c0328b48850ee67721c5dcff86613b",
+          "sha256": "d3fcab348436ccb4153a49b5d104076c05de7d061d111330d5e34a212a6bb9bd",
+          "reported_sha256": "2e3733e9ce51b8832a163422bc7b57968fd4b73b1f654088bda180365f2ffc08"
+        },
         {
           "file": "replay/mazama-pre-rainier-fitting.csv",
           "reported_file": "replay/mazama-pre-rainier-reported.csv",
@@ -376,14 +393,31 @@
       "presentation": {
         "title": "Changbaishan (Paektu) Millennium Eruption",
         "age": "946 CE",
-        "target": "Airfall from both phases including the Washinoki sea cliff · 153 sites",
+        "target": "Airfall from both phases · 154 sites including Sakaehama 1",
         "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
       },
       "file": "inputs/b-tm-expanded-fitting.csv",
-      "audit": "audits/B-Tm/two-phase/washinoki-provenance.json",
+      "audit": "audits/B-Tm/two-phase/sakaehama-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/B-Tm/two-phase/archive-evidence.json",
       "previous_inputs": [
+        {
+          "file": "replay/b-tm-pre-sakaehama-fitting.csv",
+          "reported_file": "replay/b-tm-pre-sakaehama-reported.csv",
+          "audit": "audits/B-Tm/two-phase/washinoki-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/B-Tm/two-phase/archive-evidence.json",
+          "presentation": {
+            "title": "Changbaishan (Paektu) Millennium Eruption",
+            "age": "946 CE",
+            "target": "Airfall from both phases including the Washinoki sea cliff · 153 sites",
+            "age_source": "https://doi.org/10.1016/j.quascirev.2016.12.024"
+          },
+          "phases_file": "replay/b-tm-pre-sakaehama-phases.csv",
+          "revision": "90f99598a9c0328b48850ee67721c5dcff86613b",
+          "sha256": "5fe2efa1118fc150237e22e19615c20ec167a1b3ad8d797f1029e83122e6783f",
+          "reported_sha256": "dd3e0f5881cadb248595693f0203a2807f6701af23310e075cccb09a79413399"
+        },
         {
           "file": "replay/b-tm-pre-washinoki-fitting.csv",
           "reported_file": "replay/b-tm-pre-washinoki-reported.csv",
@@ -624,14 +658,31 @@
       "presentation": {
         "title": "Sakurajima Satsuma eruption",
         "age": "12.8 cal ka BP",
-        "target": "P14 retained fallout · 77 sites including Uenohara E-7",
+        "target": "P14 retained fallout · 76 sites after excluding Nakao soil",
         "age_source": "https://doi.org/10.3389/feart.2022.988373"
       },
       "file": "inputs/sakurajima-satsuma-expanded-fitting.csv",
-      "audit": "audits/Sakurajima-Satsuma/uenohara-provenance.json",
+      "audit": "audits/Sakurajima-Satsuma/nakao-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/Sakurajima-Satsuma/archive-probes.json",
       "previous_inputs": [
+        {
+          "file": "replay/sakurajima-satsuma-pre-nakao-fitting.csv",
+          "reported_file": "replay/sakurajima-satsuma-pre-nakao-reported.csv",
+          "audit": "audits/Sakurajima-Satsuma/uenohara-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/Sakurajima-Satsuma/archive-probes.json",
+          "presentation": {
+            "title": "Sakurajima Satsuma eruption",
+            "age": "12.8 cal ka BP",
+            "target": "P14 retained fallout · 77 sites including Uenohara E-7",
+            "age_source": "https://doi.org/10.3389/feart.2022.988373"
+          },
+          "phases_file": "replay/sakurajima-satsuma-pre-nakao-phases.csv",
+          "revision": "90f99598a9c0328b48850ee67721c5dcff86613b",
+          "sha256": "8ddd27fadafddde9dbb6d1d695e6dda7fce5724bcd4558d32d4291dcd79053fd",
+          "reported_sha256": "e458b1ceb582844dc54630f4e11eda386d3370b12818640d1a2b2e253138c239"
+        },
         {
           "file": "replay/sakurajima-satsuma-pre-uenohara-fitting.csv",
           "reported_file": "replay/sakurajima-satsuma-pre-uenohara-reported.csv",
@@ -1158,10 +1209,27 @@
       },
       "file": "inputs/shikotsu-1-expanded-fitting.csv",
       "reported_file": "inputs/shikotsu-1-expanded-reported.csv",
-      "audit": "audits/shikotsu-1/shizukawa-provenance.json",
+      "audit": "audits/shikotsu-1/kagawa-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/shikotsu-1/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/shikotsu-1-pre-kagawa-fitting.csv",
+          "reported_file": "replay/shikotsu-1-pre-kagawa-reported.csv",
+          "audit": "audits/shikotsu-1/shizukawa-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/shikotsu-1/archive-sites.json",
+          "presentation": {
+            "title": "Shikotsu caldera-forming eruption",
+            "age": "ca. 45–46 ka",
+            "target": "Preserved fallout · 296 sites including Shizukawa, Karumai and Gozensui",
+            "age_source": "https://doi.org/10.1186/s40623-025-02255-0"
+          },
+          "phases_file": "replay/shikotsu-1-pre-kagawa-phases.csv",
+          "revision": "90f99598a9c0328b48850ee67721c5dcff86613b",
+          "sha256": "e4914e97d171fcb4ace22e903ad9789643508fe998b85d9af6f6fc0b78bc2a4c",
+          "reported_sha256": "ba730653a5bbd5bba01c6120f77ecaeafa82eb65cc74a3965c2997f2495059bb"
+        },
         {
           "file": "replay/shikotsu-1-pre-shizukawa-fitting.csv",
           "reported_file": "replay/shikotsu-1-pre-shizukawa-reported.csv",
@@ -1234,16 +1302,33 @@
       "presentation": {
         "title": "Cordón Caulle 2011 eruption",
         "age": "June 2011",
-        "target": "Preserved fallout · 93 sites including Bahía Craft T6",
+        "target": "Preserved fallout · 101 sites including three stream banks and five ports",
         "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
       },
       "file": "inputs/cordon-caulle-2011-expanded-fitting.csv",
       "reported_file": "inputs/cordon-caulle-2011-expanded-reported.csv",
       "phases_file": "inputs/cordon-caulle-2011-phases.csv",
-      "audit": "audits/cordon-caulle-2011/craft-provenance.json",
+      "audit": "audits/cordon-caulle-2011/riparian-provenance.json",
       "audit_case": "principal",
       "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
       "previous_inputs": [
+        {
+          "file": "replay/cordon-caulle-2011-pre-riparian-fitting.csv",
+          "reported_file": "replay/cordon-caulle-2011-pre-riparian-reported.csv",
+          "audit": "audits/cordon-caulle-2011/craft-provenance.json",
+          "audit_case": "principal",
+          "archive_evidence": "audits/cordon-caulle-2011/archive-sites.json",
+          "presentation": {
+            "title": "Cordón Caulle 2011 eruption",
+            "age": "June 2011",
+            "target": "Preserved fallout · 93 sites including Bahía Craft T6",
+            "age_source": "https://doi.org/10.1007/s00445-014-0898-3"
+          },
+          "phases_file": "replay/cordon-caulle-2011-pre-riparian-phases.csv",
+          "revision": "90f99598a9c0328b48850ee67721c5dcff86613b",
+          "sha256": "1d4c19b4f039ebb06ce73241f88d41bf7a991b5505bba45d07e87fa559384bee",
+          "reported_sha256": "b08651456d6de1c810de3f589af05169033718acc7fcffa73708f2f711b68371"
+        },
         {
           "file": "replay/cordon-caulle-2011-pre-craft-fitting.csv",
           "reported_file": "replay/cordon-caulle-2011-pre-craft-reported.csv",

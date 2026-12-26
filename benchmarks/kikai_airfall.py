@@ -293,6 +293,14 @@ def distal_beds(profiles):
                         "K-Ah marker. Fig. 6 grid proxy, inferred Tokyo datum.",
                         kind=kind, upper=upper, scope="undifferentiated_distal", attribution="unknown")
 
+    # Primary K-Ah markers. The second 20 cm at trench 8 is redeposited.
+    yield marker("KA-1A-20", "天神段遺跡２", "130.928055", "31.508888", 10,
+                 "Kagoshima report 6 (2016), doi:10.24484/sitereports.22418, pp. 267–268, Table 1. "
+                 "Vc fallout between Vb and VI. Excavation proxy GSJ 737 D21:E21.")
+    yield marker("KA-1B-04", "栫遺跡 trench 8", "130.717152", "31.869736", 20,
+                 "Kagoshima report 78 (2004), doi:10.24484/sitereports.64899, p. 11. "
+                 "Below secondary ash and above light brown soil. Excavation proxy GSJ 737 D36:E36.")
+
 
 def miyawaki_beds(site):
     """Register two area means within one excavation, omitting the injected sands."""
@@ -323,7 +331,8 @@ def phase_register(rows, groups, profiles):
     beds.extend(distal_beds(profiles))
     partial.update({"KA-T-1", "KA-MD98-2195", "KA-N22-1", "KA-YOKOO"})
     whole = {"KA-MIY88", "KA-KH82-4-8", "KA-KH76-2-7", "KA-CSH1", "KA-U1428A", "KA-SG06-0967"}
-    whole.update({"KA-MW97", "KA-MAT-T5", "KA-UEN-E7", "KA-1A-16", "KA-1A-21", "KA-1A-24",
+    whole.update({"KA-1A-20", "KA-1B-04", "KA-MW97", "KA-MAT-T5", "KA-UEN-E7",
+                  "KA-1A-16", "KA-1A-21", "KA-1A-24",
                   "KA-TAG-G14", "KA-TAG-B6", "KA-TAG-D3", "KA-TAG-D7", "KA-TAG-A7"})
     whole.update({"KA-BIW07-1", "KA-BIW07-2", "KA-BIW07-4", "KA-HK19", "KA-B5-3U"})
     whole.update(r["SectionID"] for r in beds

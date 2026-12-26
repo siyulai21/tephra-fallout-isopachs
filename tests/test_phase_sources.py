@@ -25,9 +25,9 @@ RAINIER = {"M1974-A", "M1974-B", "M1974-C", "NRCS-MOUNTWOW", "NRCS-UNICORNPEAK"}
 
 
 @pytest.mark.parametrize("slug,n,extra,minima,ranges,ceilings", [
-    ("b-tm", 161, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012"}, 20, 33, 14),
-    ("mazama", 541, set(inv.MAZAMA_ADDITIONS) | RAINIER |
-     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 123),
+    ("b-tm", 162, {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1"}, 20, 34, 14),
+    ("mazama", 552, set(inv.MAZAMA_ADDITIONS) | RAINIER |
+     {f"Y1990-A{i:03d}" for i in (79, 84, 86, 102, 135, 136, 146, 147, 149)}, 48, 35, 132),
 ])
 def test_registered_sections_and_source_qualifiers(slug, n, extra, minima, ranges, ceilings):
     record = inv.index(datasets(), "slug")[slug]
@@ -55,10 +55,13 @@ def test_millennium_partitions_and_station_102():
     fields = design(table, ("P1", "P2"))
     assert [fields.direct(i).sum() for i in range(2)] == [15, 28]
     assert fields.unresolved == ("MORI-4",)
-    assert len(fields.assumed_totals) == 100
+    assert len(fields.assumed_totals) == 101
     assert len(design(table, fields.names, undifferentiated_as_total=False).operators) == 60
     r = inv.index(inv.rows(path), "EvidenceID")
     assert (r["miy-V"]["Lat"], r["miy-V"]["Lon"]) == ("42.019028", "128.683306")
+    assert (r["SAKA-1"]["Lower_cm"], r["SAKA-1"]["Upper_cm"]) == ("1", "3")
+    assert r["SAKA-1"]["SectionCompleteness"] == "complete"
+    assert "SAKA-1" in fields.assumed_totals
     assert r["miy-V"]["Phases"] == "ALL" and r["miy-W"]["Phases"] == "P1|P1+P2"
     assert r["costa-P79"]["Thickness"] == "72" and "costa-P79-P1" not in r
     assert r["sun-YC-P1"]["Limit_cm"] == "35" and r["sun-YC-P2"]["Thickness"] == "60"
@@ -97,8 +100,8 @@ def test_millennium_northeast_assignment(tmp_path):
 def test_expanded_field_editions():
     inv.verify_companions()
     grouped = inv.index(datasets(), "slug")
-    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012"}, 153),
-                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER, 328)):
+    for slug, additions, n in (("b-tm", {"MORI-3", "MORI-4", "jma-V01", "WASH-2012", "SAKA-1"}, 154),
+                               ("mazama", set(inv.MAZAMA_ADDITIONS) | RAINIER, 339)):
         record = grouped[slug]
         edition = record
         base = inv.index(inv.rows(inv.DATA / inv.baseline(record)["reported_file"]), "EvidenceID")
@@ -575,7 +578,7 @@ def test_mazama_joint_pumices_and_drill_sites():
     table = read_phases(path)
     fields = design(table, ("BAB", "LPU", "DAB", "UPU", "CIA"))
     assert [fields.direct(i).sum() for i in range(5)] == [56, 98, 49, 117, 1]
-    assert len(fields.assumed_totals) == 193 and len(fields.unresolved) == 21
+    assert len(fields.assumed_totals) == 204 and len(fields.unresolved) == 21
     assert set(fields.assumed_totals) == {
         r.evidence for r in table.readings if r.scope == "undifferentiated_distal"} - {"S2009-FOY-C"}
     assert "S2023-CONNLEY2" not in {r.evidence for r in table.readings}
