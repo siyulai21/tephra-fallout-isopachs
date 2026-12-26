@@ -2111,3 +2111,45 @@ def test_cotopaxi_layer_3_whole_beds_and_lithic_only_station():
         assert (bed["Phases"], bed["SequenceScope"], bed["PhaseAttribution"]) == (
             "ALL", "cumulative_all", "certain")
         assert bed["SectionCompleteness"] == bed["ThicknessCompleteness"] == "complete"
+
+
+def test_maca_mac1_fall_and_distal_core_crosswalk():
+    slug = "maca-mac1"
+    case = TABLES[slug]
+    audit = json.loads((DATA / case["audit"]).read_text())
+    for path, digest in audit["files"].items():
+        assert sha256((DATA / path).read_bytes()).hexdigest() == digest
+    records = read(DATA / case["reported_file"])
+    fitted = read(DATA / case["file"])
+    groups = sections(slug)
+    ledger = read(DATA / Path(case["audit"]).parent / "ledger.csv")
+    assert len(records) == len(groups) == len({(r["Lon"], r["Lat"]) for r in records}) == 13
+    totals = {"T-35": ("10", "15"), "T-36": ("12", "15")}
+    measured = {"LEs14": "10", "PC1003A": "2", "PC1001D": "2", "PC1201A": "1",
+                "PC1103E": "1", "PC1106A": "8", "PC1203A": "8",
+                "CAS-T3": "2", "ESC-T3": "5.5"}
+    ceilings = {"MD07-3117": "14"}
+    assert groups.keys() == totals.keys() | measured.keys() | ceilings.keys() | {"PC1002A"}
+    for row, fit, entry in zip(records, fitted, ledger, strict=True):
+        key = row["EvidenceID"]
+        bed, = groups[key]
+        assert key == entry["SectionID"] == fit["EvidenceID"]
+        assert all(bed[k] == v for k, v in row.items())
+        assert all(bed[k] == entry[k] for k in ("Lon", "Lat", "SectionCompleteness"))
+        assert bed["SectionCompleteness"] == ("partial" if key == "PC1002A" else "complete")
+        if key in totals:
+            assert (bed["Phases"], bed["SequenceScope"]) == ("ALL", "cumulative_all")
+            assert (fit["Lower_cm"], fit["Upper_cm"]) == totals[key]
+            assert row["Kind"] == fit["Kind"] == "interval"
+        else:
+            assert (bed["Phases"], bed["SequenceScope"]) == (
+                "undifferentiated", "undifferentiated_distal")
+        if key in measured:
+            assert row["Kind"] == fit["Kind"] == "measurement"
+            assert row["Thickness"] == fit["Thickness"] == measured[key]
+        if key in ceilings:
+            assert row["Kind"] == fit["Kind"] == "upper_limit"
+            assert row["Limit_cm"] == fit["Limit_cm"] == ceilings[key]
+        if key == "PC1002A":
+            assert row["Kind"] == "lower_limit" and fit["Kind"] == "measurement"
+            assert row["Limit_cm"] == fit["Reported_lower_limit_cm"] == fit["Thickness"] == "7"

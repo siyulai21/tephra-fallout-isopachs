@@ -198,7 +198,7 @@ def provenance_reader(slug):
                 "H": "Majalah Arkeologi Indonesia (2014)",
                 "P": "Malawani et al. (2019) · Fig. 1",
             }[identity[0]]
-        elif slug in ("hudson-ho", "mentolat-men1", "monte-burney-mb2", "reclus-r1"):
+        elif slug in ("hudson-ho", "maca-mac1", "mentolat-men1", "monte-burney-mb2", "reclus-r1"):
             label = source.split(", ", 1)[0]
         elif slug == "upper-scoriae-2":
             if identity.startswith("D"):

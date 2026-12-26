@@ -1,0 +1,102 @@
+{
+  "input": "data/inputs/maca-mac1-fitting.csv",
+  "input_sha256": "3a755c7f46e4d7c8cfbf62e7ff7cf48e84008e950f0bb229e85aeeb6ca9eb61d",
+  "presentation": {
+    "title": "Mac\u00e1 MAC1 (Chile)",
+    "age": "1,440 \u00b1 60 cal yr BP",
+    "target": "Entire MAC1 fall from basal dark ash through light pumice, including distal D3",
+    "age_source": "https://doi.org/10.1007/s00445-015-0991-2"
+  },
+  "projection": "+proj=laea +lat_0=-45.1 +lon_0=-73.17 +x_0=0 +y_0=0 +datum=WGS84 +units=km +no_defs +type=crs",
+  "vent_lonlat": [
+    -73.17,
+    -45.1
+  ],
+  "reported_counts": {
+    "Lower limit": 1,
+    "Measured": 9,
+    "Range": 2,
+    "Upper limit": 1
+  },
+  "n_rows": 13,
+  "pseudo_rows_omitted": [],
+  "overview_bounds_km": [
+    -10.193436773286946,
+    -83.76211205838935,
+    123.45384536536413,
+    10.193436773286946
+  ],
+  "colour_limits_cm": [
+    1.0,
+    15.0
+  ],
+  "basemap_places_sha256": "1903389459d15d43e302b10f4c34398df35a944cfc437ce29852106f6a9d83a6",
+  "basemap_relief": {
+    "source": "NOAA ETOPO 2022 / Copernicus GLO-90",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "copernicus": "https://registry.opendata.aws/copernicus-dem/",
+    "style": "hypsometric tint and northwest hillshade",
+    "assets_sha256": "e39c409ed1b488e8410d3a79bedc55a8c6773cf54ddf6f7841062d13e9e5a774"
+  },
+  "basemap_shoreline": {
+    "source": "GSHHG 2.3.7",
+    "archive_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "pack_index": "src/empirical_isopach/assets/shorelines/index.json",
+    "pack_index_sha256": "a7986c880f23e84072c766cb94181c5bfd280a03c91996951c185f8494710eac",
+    "map_samples_long_side": 960,
+    "locator_samples_long_side": 440,
+    "km_per_sample_max_by_tier": {
+      "full": 0.3,
+      "high": 1.5
+    }
+  },
+  "observations_without_evidence_id": 0,
+  "details": [
+    {
+      "file": "detail-01.png",
+      "bounds_km": [
+        10.113691148963802,
+        -81.13918195488958,
+        88.26496613108763,
+        -0.16767583455710877
+      ],
+      "input_rows": [
+        2,
+        3,
+        4,
+        5,
+        14
+      ]
+    },
+    {
+      "file": "detail-02.png",
+      "bounds_km": [
+        94.96390502005609,
+        -72.06203649531673,
+        116.46899136032843,
+        -37.744151234890346
+      ],
+      "input_rows": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "reported_input": "data/inputs/maca-mac1-reported.csv",
+  "reported_input_sha256": "991abf71df1cc181e123bfde0af36ee610f0a7da2a979dd69f808bdc4c38eaa6",
+  "audit": "data/audits/maca-mac1/provenance.json",
+  "audit_sha256": "4d8cb30532b35f238e9cd4b0f0d61f7aeef4ada9d187cf34f47450f8dc3da47b",
+  "files_sha256": {
+    "overview.png": "a67194d33ee26ec4cd92259d017d1163e1290658d1b9f8bf19cf8cbe8d7ec6ed",
+    "detail-01.png": "0d199016fc79e3c5a6de039b2cc438f2519925fb52d90a1e56df8006399d0f75",
+    "detail-02.png": "d25bf5b54b330e226dddf7c4a27093302696388b5f126d48fbede94c0e2b15b2",
+    "sites.csv": "06aa4dfc346b1df3654169c139bc1a8d8ee44c080d53863a7cf71843d39e66d9",
+    "README.md": "81f58364e372d874994b173adf992cca137adb0ef4c12b38700cdde111900bf7"
+  }
+}

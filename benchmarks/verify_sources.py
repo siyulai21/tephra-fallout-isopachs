@@ -48,6 +48,7 @@ CHECKS = (
     Check("minimum_fit_inputs --direct-sections kolumbo-1650", ("kolumbo-1650",)),
     Check("minimum_fit_inputs --direct-sections milos-firiplaka", ("milos-firiplaka",)),
     Check("minimum_fit_inputs --direct-sections hudson-ho", ("hudson-ho",)),
+    Check("minimum_fit_inputs --direct-sections maca-mac1", ("maca-mac1",)),
     Check("minimum_fit_inputs --direct-sections mentolat-men1", ("mentolat-men1",)),
     Check("minimum_fit_inputs --direct-sections monte-burney-mb2", ("monte-burney-mb2",)),
     Check("minimum_fit_inputs --direct-sections salak-orange-tuff", ("salak-orange-tuff",)),
